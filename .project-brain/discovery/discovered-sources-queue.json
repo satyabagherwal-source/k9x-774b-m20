@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T07:57:44.550Z",
+  "updated_at": "2026-12-23T09:33:46.845Z",
   "stats": {
-    "total_discovered": 21957,
-    "approved_pending_harvest": 20882,
+    "total_discovered": 21958,
+    "approved_pending_harvest": 20883,
     "harvested_count": 0,
     "rejected_count": 1075,
     "category_distribution": {
       "COMMUNITY_AND_EXPERT": 20833,
       "OFFICIAL_DOCUMENTATION": 668,
-      "STANDARDS_AND_SPECIFICATIONS": 254,
+      "STANDARDS_AND_SPECIFICATIONS": 255,
       "ENGINEERING_BLOGS": 12,
       "SECURITY_ADVISORIES": 168,
       "LEGAL_AND_REGULATORY": 5,
@@ -475561,6 +475561,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/anymorph-ai-morph-code-learnings.md",
         "fileName": "anymorph-ai-morph-code-learnings.md"
+      }
+    },
+    "SRC-0585BC88B597": {
+      "id": "SRC-0585BC88B597",
+      "url": "https://www.rfc-editor.org/rfc/rfc2083",
+      "title": "IETF RFC 2083",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T09:33:46.845Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/anshpay-simbox-learnings.md",
+        "fileName": "anshpay-simbox-learnings.md"
       }
     }
   }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T09:05:23.955Z",
+  "last_updated": "2026-12-23T09:33:50.746Z",
   "total_verified_learnings": 9392,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40039,
+  "total_items": 40044,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "b8a01d71",
-      "content_hash": "69bedc09e6d4c4dd6da8542533ebd1b80c03f227ba42c0cfc5ac754b34e5d466",
+      "source_version": "996e7d63",
+      "content_hash": "2d7be4669a398604f444915be296c88596a11e9b5056a14b9dc32a939693d8d1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T02:04:45.073Z"
+      "persisted_at": "2026-12-23T09:33:40.865Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "b8a01d71",
-      "content_hash": "e051c8af27c94b04b56fbb19358a7d510a3fb88980ccafdf5960c2722e7dd762",
+      "source_version": "996e7d63",
+      "content_hash": "35c4f1764dd1edc8e848a77eef976755b8fc68f214f5df9f8c6d1da26c470513",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T02:04:45.443Z"
+      "persisted_at": "2026-12-23T09:33:41.648Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa2bae79334eec0653a8485ba143490373c758dd03666ec6fe15ff7a75ff2512",
+      "content_hash": "9e4dc9fd4be0d98f1e2a4dc76a06711a2c7c20743446e5d8c1f7404ab3bb23af",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T02:04:53.374Z"
+      "persisted_at": "2026-12-23T09:33:49.977Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "2fd531fdb1585a407116c0ef8bb449bbe719833b7f1b13644803d991bb217759",
+      "content_hash": "db6d8491d732492bcee6c1920a1259337fdc6c534212e0182e61bffc42405f4f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T02:04:53.739Z"
+      "persisted_at": "2026-12-23T09:33:50.746Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -225435,8 +225435,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "b8a01d71",
-      "content_hash": "a1d01cd08d3e9f8ce83600a18ea9ab3ea4e2e429fe471d9f93915b89c73e7ac1",
+      "source_version": "996e7d63",
+      "content_hash": "4926de594e3e91a73d3f7beea314c995cba8a72c13485cf898a709c9f6596afd",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -226034,6 +226034,11 @@
           "number": 15543,
           "title": "say why a service report has no logs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15596,
+          "title": "free code when it fills the disk budget and writes fail",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226041,7 +226046,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T02:04:43.810Z",
+      "verified_at": "2026-12-23T09:33:39.260Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280008,7 +280013,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
       "source_version": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-      "content_hash": "83426494be5e52f53f7ea3b05d9ea2b7f57edf691716a653ba9772aa0b4d36ac",
+      "content_hash": "fa23db24e3dbddb11af527a4d450878df52bdce9784b21d65b485342ce948695",
       "dossier_path": "07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md",
       "promoted_rules": [
@@ -280033,7 +280038,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T10:06:55.325Z",
+      "verified_at": "2026-12-23T09:33:24.242Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280050,9 +280055,9 @@
       "title": "Research & Knowledge Intelligence: HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF Core Invariants",
       "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
       "source_version": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-      "content_hash": "693cbe306418142edf4536c7ddc1f86d71eb930a36fcc65db7e1d4e55ab189ed",
+      "content_hash": "a748f3eb72076a29e08a16211d71ec77af2b3bdf832193c544a6b7ace1195756",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T04:32:04.111Z"
+      "persisted_at": "2026-12-23T09:33:25.328Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggr": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggr",
@@ -280062,9 +280067,9 @@
       "title": "Research & Knowledge Intelligence: hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings Core Invariants",
       "repository": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e6007058b42c9ec72a0c5b0cf9d8e903aa3e80614d49adb298a79a26befc5b9",
+      "content_hash": "61326d140beea14f022b043a176066a5c110595254f0c15399c1fd75ed5df5db",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T04:32:19.831Z"
+      "persisted_at": "2026-12-23T09:33:45.595Z"
     },
     "domain_intelligence-technical-construction-intelligence-stakater-reloader-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-stakater-reloader-learnings-core-invariants",
@@ -355186,10 +355191,10 @@
       "relative_path": "12_DECISIONS/ADR-freenet-freenet-core-adr-subsystem-boundary-modular-decoupling-in-freenet-freene.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "34a53e09",
-      "content_hash": "c64976c49c86e656545e4256cec02e04e9c3e9127eb1bb32e0b8c9b1adbc0389",
+      "source_version": "996e7d63",
+      "content_hash": "5ef3528cefcd0fab3e50efc5625dac33045680a4a8eaf3e094fea7bef38df7a1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T09:36:00.144Z"
+      "persisted_at": "2026-12-23T09:33:41.286Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ling-3-2-air-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ling-3-2-air-learnings-core-invar",
@@ -355223,9 +355228,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "0c77390a5cb8ba97023032190052f53eefd876f28f0ab975a63a0fec5627c06c",
+      "content_hash": "841db9f8bfbc631f37825fbfd8e5e2864dddba0166c26109eb96f836a04e179a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T04:54:05.374Z"
+      "persisted_at": "2026-12-23T09:33:50.391Z"
     },
     "rule-10131": {
       "learning_id": "rule-10131",
@@ -488650,8 +488655,8 @@
       "slug": "anshpay-simbox",
       "platform": "github",
       "source_url": "https://github.com/anshpay/simbox",
-      "source_version": "865458ad",
-      "content_hash": "9767ae6eec8c7a77207804c3c80bf5242151a92f8d1f44d37c1fa0fc54d4535a",
+      "source_version": "15ebc442",
+      "content_hash": "f8901ee19a972495834c1ae506ad9f6d3a11bf7a2a34b702bfacbc40f2b5a7eb",
       "dossier_path": "07_PROJECT_LEARNING/anshpay-simbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/anshpay-simbox-learnings.md",
       "promoted_rules": [
@@ -488669,6 +488674,11 @@
           "number": 15039,
           "title": "Keep build diagnostics when the checked-out revision changes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15595,
+          "title": "v0.4.0 coordinated multi-participant worlds and snapshot crash recovery",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -488676,7 +488686,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T20:53:57.834Z",
+      "verified_at": "2026-12-23T09:33:34.260Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -488718,10 +488728,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-anshpay-simbox-architecture-intelligence-anshpay-simbox-core-invariants.md",
       "title": "Architecture Intelligence: anshpay/simbox Core Invariants",
       "repository": "anshpay/simbox",
-      "source_version": "865458ad",
-      "content_hash": "3414bd273990c6a9c9f3fb515eb69f6c65ea5303d8838fad3010c4606e915303",
+      "source_version": "15ebc442",
+      "content_hash": "a45db21158682715a00646ab5ca7dae045b082bb3d9e8e76b62d01a398f5cbb2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T20:53:59.018Z"
+      "persisted_at": "2026-12-23T09:33:35.817Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-anshpay-simbox": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-anshpay-simbox",
@@ -488742,10 +488752,10 @@
       "relative_path": "08_VERIFICATION/anshpay-simbox-verification-protocol-empirical-defect-shield-for-anshpay-simbox.md",
       "title": "Verification Protocol: Empirical Defect Shield for anshpay/simbox",
       "repository": "anshpay/simbox",
-      "source_version": "865458ad",
-      "content_hash": "fbda65890c5aea869b90f5eeaf3150ccd6e2f63bac3b6fb1bfa42b86fb249278",
+      "source_version": "15ebc442",
+      "content_hash": "399984550b6f67ffefa752d8daa22f925fd4a990b4c65b1400c312a0c5650c32",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T20:53:59.281Z"
+      "persisted_at": "2026-12-23T09:33:36.294Z"
     },
     "rule-13603": {
       "learning_id": "rule-13603",
@@ -488819,9 +488829,9 @@
       "title": "Architecture Intelligence: anshpay-simbox-learnings Core Invariants",
       "repository": "anshpay-simbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4f4c5082cb172623d6f5245ae29347d7ea5ad58a69a96d2efaa98f1dd6c0e38",
+      "content_hash": "b5ce7096ae01fee0bb7a46a7b827a99f21dfbfbe13e036548828c8d4519818fa",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T20:54:07.861Z"
+      "persisted_at": "2026-12-23T09:33:47.993Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-anshpay-simbox-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-anshpay-simbox-learnings",
@@ -488843,9 +488853,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for anshpay-simbox-learnings",
       "repository": "anshpay-simbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e26e3384be6a14d7c4dc4f023f0fe8b4085aa5a1ec45a9ed2db81f2c2bf6cd4",
+      "content_hash": "f63896e9ef2af1720df6672b6202fb6a175e9346b240d94a1b52d68fb96932d7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T20:54:08.118Z"
+      "persisted_at": "2026-12-23T09:33:48.412Z"
     },
     "candidate_directive-build-bump-go-to-1-27-5": {
       "item_id": "candidate_directive-build-bump-go-to-1-27-5",
@@ -563134,6 +563144,70 @@
       "content_hash": "b5218177c20bbf536f0b4149b2ee35557e4ea66e7af0128beba1e4184e4f053f",
       "domain_letter": "H",
       "persisted_at": "2026-12-23T08:17:12.056Z"
+    },
+    "rule-15595": {
+      "learning_id": "rule-15595",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15595,
+      "title": "v0.4.0 coordinated multi-participant worlds and snapshot crash recovery",
+      "source_url": "https://github.com/anshpay/simbox",
+      "source_version": "15ebc442",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T09:33:34.260Z"
+    },
+    "candidate_directive-v0-4-0-coordinated-multi-participant-worlds-and-snapshot-crash-recovery": {
+      "item_id": "candidate_directive-v0-4-0-coordinated-multi-participant-worlds-and-snapshot-crash-recovery",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QXRU-v0-4-0-coordinated-multi-participant-worlds-and-snapshot-crash-recovery.md",
+      "title": "v0.4.0 coordinated multi-participant worlds and snapshot crash recovery",
+      "repository": "anshpay-simbox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a1bbb2f8977f1ec8b363eeb4c307890c12cfef14ed5e904a6d7393d957969a56",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T09:33:47.516Z"
+    },
+    "rule-15596": {
+      "learning_id": "rule-15596",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15596,
+      "title": "free code when it fills the disk budget and writes fail",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "996e7d63",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T09:33:39.260Z"
+    },
+    "candidate_directive-free-code-when-it-fills-the-disk-budget-and-writes-fail": {
+      "item_id": "candidate_directive-free-code-when-it-fills-the-disk-budget-and-writes-fail",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QSA1-free-code-when-it-fills-the-disk-budget-and-writes-fail.md",
+      "title": "free code when it fills the disk budget and writes fail",
+      "repository": "freenet/freenet-core",
+      "source_version": "996e7d63",
+      "content_hash": "4b8b72ccbcd0bb6ecebf3188f7ea21891fc9358c21c4f322063628ced621990f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T09:33:40.395Z"
+    },
+    "candidate_directive-hosting-free-code-when-it-fills-the-disk-budget-and-writes-fail": {
+      "item_id": "candidate_directive-hosting-free-code-when-it-fills-the-disk-budget-and-writes-fail",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QZBE-hosting-free-code-when-it-fills-the-disk-budget-and-writes-fail.md",
+      "title": "hosting): free code when it fills the disk budget and writes fail",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b33a3d99ee27037700e96f3b786103f4f31e81a885d214cdd261e118470cf1a7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T09:33:49.515Z"
     }
   },
   "ai-builder-brain": {

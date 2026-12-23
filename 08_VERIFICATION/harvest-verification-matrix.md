@@ -21267,3 +21267,6 @@
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T08:17:10.695Z` | `1jehuang-jcode` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-83DF609C` [Domain H] | Yes (`13f85e7f...`) |
 | `CYCLE-20261223-062X` | `2026-12-23T08:44:58.953Z` | `autotrust/AutoTrust-Decider-Pro-Vision-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-autotrust-decider-pro-vision-27b-learnings.md` | Yes (`adab1905...`) |
 | `CYCLE-20261223-Q8ZG` | `2026-12-23T09:05:15.772Z` | `IFM/PAN2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ifm-pan2-learnings.md` | Yes (`cdec2048...`) |
+| `CYCLE-20261223-QG7T` | `2026-12-23T09:33:24.762Z` | `HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md` | Yes (`fa23db24...`) |
+| `CYCLE-20261223-QNXU` | `2026-12-23T09:33:34.770Z` | `anshpay/simbox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15595` | Yes (`f8901ee1...`) |
+| `CYCLE-20261223-QRUS` | `2026-12-23T09:33:39.844Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15596` | Yes (`4926de59...`) |

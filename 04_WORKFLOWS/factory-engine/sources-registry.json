@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T09:05:19.000Z",
-    "lastVerified": "2026-12-23T09:05:19.000Z",
+    "lastChecked": "2026-12-23T09:33:44.572Z",
+    "lastVerified": "2026-12-23T09:33:44.572Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -247,9 +247,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-23T07:56:51.311Z",
+    "lastChecked": "2026-12-23T09:33:35.896Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-23T07:56:51.311Z"
+    "lastVerified": "2026-12-23T09:33:35.896Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -429,12 +429,12 @@
     "revisionIdentifier": "1e97e201"
   },
   "run-llama-llama_index": {
-    "name": "run-llama/llama_index",
+    "name": "llama_index",
     "officialUrl": "https://github.com/run-llama/llama_index",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-22T01:09:27.549Z",
-    "lastVerified": "2026-12-22T01:09:27.549Z",
+    "lastChecked": "2026-12-23T09:33:33.483Z",
+    "lastVerified": "2026-12-23T09:33:33.483Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-run-llama-llama_index",
@@ -443,7 +443,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "84453fa8"
   },
   "tabbyml-tabby": {
     "name": "tabby",
@@ -1320,14 +1321,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T02:04:42.321Z",
-    "lastVerified": "2026-12-23T02:04:42.321Z",
+    "lastChecked": "2026-12-23T09:33:37.304Z",
+    "lastVerified": "2026-12-23T09:33:37.304Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "a1d01cd08d3e9f8ce83600a18ea9ab3ea4e2e429fe471d9f93915b89c73e7ac1",
+    "contentHash": "4926de594e3e91a73d3f7beea314c995cba8a72c13485cf898a709c9f6596afd",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2901,9 +2902,9 @@
   "asciinema-asciinema": {
     "name": "asciinema",
     "officialUrl": "https://github.com/asciinema/asciinema",
-    "lastChecked": "2026-12-21T16:37:30.082Z",
+    "lastChecked": "2026-12-23T09:33:20.644Z",
     "revisionIdentifier": "563c3a05",
-    "lastVerified": "2026-12-21T16:37:30.082Z"
+    "lastVerified": "2026-12-23T09:33:20.644Z"
   },
   "hf-unsloth-qwen-image-2.1-gguf": {
     "name": "unsloth/Qwen-Image-2.1-GGUF",
@@ -6576,9 +6577,9 @@
   "camptocamp-terraboard": {
     "name": "terraboard",
     "officialUrl": "https://github.com/camptocamp/terraboard",
-    "lastChecked": "2026-12-22T03:50:02.661Z",
+    "lastChecked": "2026-12-23T09:33:28.426Z",
     "revisionIdentifier": "6f6b6b60",
-    "lastVerified": "2026-12-22T03:50:02.661Z"
+    "lastVerified": "2026-12-23T09:33:28.426Z"
   },
   "ytsaurus-ytsaurus": {
     "name": "ytsaurus/ytsaurus",
@@ -13359,14 +13360,14 @@
     "officialUrl": "https://github.com/anshpay/simbox",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-19T20:53:56.681Z",
-    "lastVerified": "2026-12-19T20:53:56.681Z",
+    "lastChecked": "2026-12-23T09:33:32.247Z",
+    "lastVerified": "2026-12-23T09:33:32.247Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-anshpay-simbox",
-    "contentHash": "9767ae6eec8c7a77207804c3c80bf5242151a92f8d1f44d37c1fa0fc54d4535a",
+    "contentHash": "f8901ee19a972495834c1ae506ad9f6d3a11bf7a2a34b702bfacbc40f2b5a7eb",
     "promotedRulesCount": 1,
-    "recentFixesCount": 9,
+    "recentFixesCount": 16,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -15025,13 +15026,13 @@
     "officialUrl": "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-17T10:04:51.070Z",
-    "lastVerified": "2026-12-17T10:04:51.070Z",
+    "lastChecked": "2026-12-23T09:33:23.410Z",
+    "lastVerified": "2026-12-23T09:33:23.410Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-    "contentHash": "83426494be5e52f53f7ea3b05d9ea2b7f57edf691716a653ba9772aa0b4d36ac",
-    "promotedRulesCount": 3,
+    "contentHash": "fa23db24e3dbddb11af527a4d450878df52bdce9784b21d65b485342ce948695",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

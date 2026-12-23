@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T02:04:52.819Z",
+  "timestamp": "2026-12-23T09:33:49.224Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T02:04:52.819Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T09:33:49.224Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `b8a01d71`  
+> **Source Version**: `996e7d63`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T02:04:42.327Z  
+> **Timestamp**: 2026-12-23T09:33:37.312Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T02:04:42.321Z  
+> **Harvest Timestamp**: 2026-12-23T09:33:37.304Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1763,11 +1763,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6913** (2026-12-23): **ci: let the Claude rule review run on fork PRs**
-  *Symptoms*: ## Problem  `anthropics/claude-code-action@v1` now skips fork pull requests unless `allow_fork_prs` is `"true"`; `allowed_non_write_users` does not imply it. Fork PRs were never reviewed and showed "Claude Rule Review: Failed to run" (for example #6879, [run](https://github.com/freenet/freenet-core/actions/runs/50883363473)). The token was fine.  ## Solution  Set `allow_fork_prs: "true"` on the review step, restoring what the workflow was designed to do. The existing defenses for untrusted fork input are unchanged: base-commit checkout, `Read`/`Glob`/`Grep` only, the deny list, and `persist-credentials: false`.  ## Testing  New assertion in `scripts/claude_pr_review_post_step_test.sh` fails without the setting and passes with it; the whole script passes. This workflow runs on `pull_request_target`, so the change takes effect only after merge, and this PR cannot exercise it.  ## Fixes  No issue filed.  [AI-assisted - Claude]
+- **Issue #6920** (2026-12-23): **fix(hosting): free code when it fills the disk budget and writes fail**
+  *Symptoms*: ## Problem  Disk admission counts contract state, parameters, contract code and the compile cache. Eviction charges each contract only for its state and parameters. A nearly full node can therefore refuse writes while eviction sees nothing to remove, and it stays that way until something else frees space.  #6650 closed the common case by subtracting code and cache from the eviction ceiling. Two cases remained:  - **Code alone fills the disk budget.** Little state is ever over the ceiling, so nothing is evicted while every new write is refused. - **A larger write is refused just under the admission ceiling.** The compile cache was only pruned at or over the ceiling, so the refusal freed nothing.  ## Approach  Both fixes act only on a node that has actually refused a write, so healthy nodes are unaffected.  - When code has filled the budget for three budget recomputes in a row and a write was refused since the last one, the sweep evicts 1/32 of the unsubscribed contracts. It picks only code that no subscribed hosted contract shares, so each eviction works towards freeing a blob. It never runs during the startup grace, when contracts users subscribe to still look unsubscribed. - A refused write now counts as an admission wedge, so the compile cache is pruned.  What stays refused:  - Writes on a node whose disk is filled by code that belongs to, or is shared with, subscribed contracts. Those are not dropped. Unsubscribed contracts with unshared code are shed first, even if that i
 
-- **Issue #6911** (2026-12-22): **fix: say why a service report has no logs**
-  *Symptoms*: ## Problem `freenet service report` showed `Logs: 0 bytes` when the log directory could not be listed, a log file could not be examined or read, or there was nothing to log. A support reader could not tell these apart.  ## Solution Log collection records each failure in a new optional `logs.logs_error` field (like `network_status_error`) and prints it on the summary's logs line. The field is sanitized like the logs, since it holds paths. A read error other than invalid UTF-8 now ends that file: skipping it looped forever on a path that opens but cannot be read.  ## Testing Regression tests in `commands/report.rs` cover each cause, the read-loop hang, the cap on repeated failures, sanitization and the summary wording. They failed before the fix. `cargo test -p freenet --bin freenet`, `cargo clippy --all-targets -- -D warnings` and `cargo fmt --check` pass.  ## Fixes Closes #5234  [AI-assisted - Claude] 
+- **Issue #6919** (2026-12-23): **fix: open the extension approval page from Firefox tabs.create**
+  *Symptoms*: ## Problem  When a Firefox extension opens an app grant's `approve_url` with `tabs.create`, the approval page answers `403 {"error":"open this page directly from the program that asked"}`. The user cannot approve the extension without clicking the address bar and pressing Enter. HostFat reported it on 0.2.180 (#6861).  Firefox reports that load as `Sec-Fetch-Site: cross-site`. The page accepted only `none` or `same-origin`, because the docs assumed `tabs.create` is always reported as a direct navigation.  ## Solution  Accept a cross-site load of the approval page only when the browser says it is a top-level document navigation (`Sec-Fetch-Dest: document` and `Sec-Fetch-Mode: navigate`) and the pending request came from an extension. Native requests stay strict, because a native client opens the page from outside the browser.  - The request is looked up before anything else changes, so a refused load does not replace the nonce of a page that is already open. - `Referer` is not a condition, because any site can suppress it. The random `approve_id`, the framing headers, the exact `Origin` check and the single-use nonce still protect the approval, and none of them change. - Every refused load still gets one answer. Its text now also mentions expiry, because a Firefox tab opened after the request expired is refused too. - The `tabs.create` text in the module docs and `docs/client-api-exposure.md` is corrected.  ## Testing  Live, with a small throwaway extension in Firefox 162.0.1:
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1784,1011 +1784,635 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a95a7979` (2026-12-22)
-**Commit Message**: fix: say why a service report has no logs (#6911)
+### Incident Patch 1: `996e7d63` (2026-12-23)
+**Commit Message**: fix(hosting): free code when it fills the disk budget and writes fail (#6920)
 
-**File**: `crates/core/src/bin/commands/report.rs` (modified, +368/-46)
+**File**: `crates/core/src/ring/hosting.rs` (modified, +378/-11)
 ```diff
-@@ -267,6 +267,12 @@ pub struct LogContents {
-     /// rather than by the time window the node's logs use.
-     #[serde(default, skip_serializing_if = "Option::is_none")]
-     pub wrapper_log: Option<String>,
-+    /// Why logs are missing or incomplete: the log directory or a log file
-+    /// (the wrapper log included) could not be read, or there was nothing
-+    /// there. Without it every one of those looks like a node that logged
-+    /// `0 bytes` (#5234).
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub logs_error: Option<String>,
- }
+@@ -99,7 +99,7 @@ pub(crate) use disk_usage::{
+ use freenet_stdlib::prelude::{ContractInstanceId, ContractKey};
+ use parking_lot::RwLock;
+ use std::collections::HashSet;
+-use std::sync::atomic::{AtomicU64, Ordering};
++use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+ use std::time::Duration;
+ use tokio::time::Instant;
  
- #[derive(Deserialize, Debug)]
-@@ -383,12 +389,26 @@ impl ReportCommand {
-             .or_else(get_log_dir)
-             .context("Unsupported platform for log collection")?;
+@@ -1257,6 +1257,17 @@ pub(crate) struct HostingManager {
+     /// budget so transient host free-disk dips do not immediately bulk-evict
+     /// hosted contracts.
+     disk_budget_debounce: parking_lot::Mutex<DiskBudgetDebounce>,
++    /// Consecutive budget recomputes in which code blobs (plus the compile
++    /// cache's floor) left no room for state above the eviction floor (#5652).
++    /// Eviction charges state and parameters, not code, so the disk axis alone
++    /// cannot act then.
++    code_pressure_readings: AtomicU64,
++    /// A disk admission was refused since the last budget recompute.
++    disk_write_refused: AtomicBool,
++    /// Set by a recompute when code pressure has lasted
++    /// [`DISK_BUDGET_SHRINK_WINDOW`] readings and writes are being refused;
++    /// the next sweep then sheds one batch to free code.
++    code_shed_due: AtomicBool,
  
--        // Find log files - support both legacy names and rolling log patterns
--        let main_log_files = find_log_files(&log_dir, "freenet");
--        let error_log_files = find_log_files(&log_dir, "freenet.error");
-+        let mut problems = LogProblems::default();
+     /// Bounded in-memory collector for per-contract eviction observations and
+     /// forwarded-GET outcome observations (#6636).
+@@ -1339,6 +1350,9 @@ impl HostingManager {
+             startup_hold_target: AtomicU64::new(NO_STARTUP_HOLD),
+             startup_grace_until: parking_lot::Mutex::new(None),
+             disk_budget_debounce: parking_lot::Mutex::new(DiskBudgetDebounce::default()),
++            code_pressure_readings: AtomicU64::new(0),
++            disk_write_refused: AtomicBool::new(false),
++            code_shed_due: AtomicBool::new(false),
+             observations: parking_lot::Mutex::new(HostingObservations::new()),
+             alt_retrievability: RwLock::new(estimators::AltRetrievabilityEstimator::new()),
+         }
+@@ -1579,6 +1593,7 @@ impl HostingManager {
+     ///    - `stats.total_bytes >= admission_budget` (the disk budget, plus
+     ///      [`WRITE_ADMISSION_HEADROOM_BYTES`] while the mount has room) with
+     ///      `projected_debounced <= raw_effective`
++    ///      or a write refused since the last recompute (#5652)
+     ///      (pre-write admission is already wedged, including when `current_state <= 16 MiB`
+     ///      and `raw_state_ceiling` hit `MIN_STATE_DISK_FLOOR_BYTES`).
+     ///
+@@ -1665,8 +1680,11 @@ impl HostingManager {
+         } else {
+             disk_budget
+         };
+-        let confirmed_admission_wedge =
+-            stats.total_bytes >= admission_budget && projected_debounced <= raw_effective;
++        // A refused write is a wedge even below the gate: the write that does
++        // not fit may be the only one arriving (#5652).
++        let confirmed_admission_wedge = (stats.total_bytes >= admission_budget
++            || self.disk_write_refused.load(Ordering::Relaxed))
++            && projected_debounced <= raw_effective;
+         if !confirmed_state_squeeze && !confirmed_admission_wedge {
+             return CompileCachePruneOutcome::default();
+         }
+@@ -1731,7 +1749,7 @@ impl HostingManager {
+     /// transient host free-disk dips do not bulk-evict hosted contracts. Initial
+     /// post-seed sizing and upward recoveries apply immediately.
+     pub(crate) fn recompute_effective_budget(&self, available: u64) -> Option<u64> {
+-        let (used, non_state_disk) = {
++        let (used, non_state_disk, unprunable_disk) = {
+             let guard = self.disk_tracker.read();
+             let tracker = guard.as_ref()?;
+             if !tracker.is_seeded() {
+@@ -1741,6 +1759,11 @@ impl HostingManager {
+             (
+                 stats.total_bytes,
+                 stats.wasm_bytes.saturating_add(stats.compile_cache_bytes),
++                stats.wasm_bytes.saturating_add(
++                    stats
++                        .compile_cache_bytes
++                        .min(MIN_RUNTIME_COMPILE_CACHE_FLOOR_BYTES),
++                ),
+             )
+         };
+         let pct = f64::from_bits(self.disk_pct_bits.load(Ordering::Relaxed));
+@@ -1751,8 +1774,22 @@ impl HostingManager {
+         // Retain a minimum 16 MiB floor (capped by `disk_budget`) so a tight disk
+         // full of WASM/compile cache never collapses the hard `DiskBytes` ceiling
+         // to `0` and wipes locally-subscribed Tier 2 contracts while still
+-        // eliminating the `#5652` dead-band on all normal disks.
++        // eliminating the `#5652` dead-band whenever state is what can be shed.
++        // When code itself leaves no room above the floor and writes are being
++        // refused, the sweep sheds contracts to reclaim it (`code_shed_due`).
+         let floor = cache::MIN_STATE_DISK_FLOOR_BYTES.min(disk_budget);
++        let refused = self.disk_write_refused.swap(false, Ordering::Relaxed);
++        let code_pressure = unprunable_disk.saturating_add(floor) >= disk_budget;
++    
+```
+
+**File**: `crates/core/src/ring/hosting/cache.rs` (modified, +146/-20)
+```diff
+@@ -21,10 +21,11 @@
+ //!    usage, closing `#5652`), while in-RAM hosting overhead is bounded
+ //!    separately by the resident-overhead memory axis (`#5647`).
  
--        let (main_log, main_log_original_size) = read_and_merge_log_files(&main_log_files);
--        let (error_log, error_log_original_size) = read_and_merge_log_files(&error_log_files);
-+        // Find log files - support both legacy names and rolling log patterns
-+        let main_log_files = find_log_files(&log_dir, "freenet", &mut problems);
-+        let error_log_files = find_log_files(&log_dir, "freenet.error", &mut problems);
++use std::cmp::Reverse;
+ use std::collections::HashMap;
+ use std::time::Duration;
+ 
+-use freenet_stdlib::prelude::{ContractInstanceId, ContractKey};
++use freenet_stdlib::prelude::{CodeHash, ContractInstanceId, ContractKey};
+ use tokio::time::Instant;
+ 
+ use super::decision::{
+@@ -1103,8 +1104,40 @@ impl<T: TimeSource> HostingCache<T> {
+             emit_shedding_log!(info);
+         }
+ 
+-        let mut evicted = Vec::with_capacity(plan.victims.len());
+-        for (key, dom_axis) in plan.victims {
++        let evicted = self.evict_victims(plan.victims, &sub_snapshot, own_location, now);
 +
-+        let (main_log, main_log_original_size) =
-+            read_and_merge_log_files(&main_log_files, &mut problems);
-+        let (error_log, error_log_original_size) =
-+            read_and_merge_log_files(&error_log_files, &mut problems);
-+
-+        // Nothing failed, yet there may be nothing to send: say which it is.
-+        if problems.0.is_empty() {
-+            if main_log_files.is_empty() && error_log_files.is_empty() {
-+                problems.push(format!("no log files found in {}", log_dir.display()));
-+            } else if main_log_original_size + error_log_original_size == 0 {
-+                problems.push(format!("log files are empty in {}", log_dir.display()));
++        // Tripwire when op-scoped backstop keeps an oversized in-flight contract
++        // while still over disk or memory budget.
++        if let Some(protected_key) = protected {
++            if (self.current_bytes > self.budget_bytes
++                || self.resident_overhead_bytes() > self.resident_overhead_budget_bytes)
++                && self.contracts.contains_key(protected_key)
++            {
++                tracing::warn!(
++                    contract = %protected_key,
++                    current_bytes = self.current_bytes,
++                    budget_bytes = self.budget_bytes,
++                    resident_overhead_bytes = self.resident_overhead_bytes(),
++                    resident_overhead_budget_bytes = self.resident_overhead_budget_bytes,
++                    "op-scoped backstop kept an in-flight contract while still over budget"
++                );
 +            }
 +        }
-+        let wrapper_log = read_wrapper_log_tail(&log_dir, MAX_WRAPPER_LOG_SIZE, &mut problems);
- 
-         // Calculate filtered content sizes
-         let main_log_size = main_log.as_ref().map(|s| s.len() as u64).unwrap_or(0);
-@@ -401,7 +421,8 @@ impl ReportCommand {
-             error_log_size_bytes: error_log_size,
-             main_log_original_size_bytes: main_log_original_size,
-             error_log_original_size_bytes: error_log_original_size,
--            wrapper_log: read_wrapper_log_tail(&log_dir, MAX_WRAPPER_LOG_SIZE),
-+            wrapper_log,
-+            logs_error: problems.into_message(),
-         })
-     }
- 
-@@ -656,19 +677,25 @@ fn summary_lines(report: &DiagnosticReport) -> Vec<String> {
-     let filtered_size = report.logs.main_log_size_bytes + report.logs.error_log_size_bytes;
-     let original_size =
-         report.logs.main_log_original_size_bytes + report.logs.error_log_original_size_bytes;
-+    let contents = log_contents(report.home_rewritten);
-+    // The note on what logs contain stays whenever any log is sent.
-+    let nothing_sent = filtered_size == 0 && report.logs.wrapper_log.is_none();
-+    let detail = match &report.logs.logs_error {
-+        Some(error) if nothing_sent => error.clone(),
-+        Some(error) => format!("{contents}; incomplete: {error}"),
-+        None => contents.to_string(),
-+    };
-     if original_size > filtered_size {
-         lines.push(format!(
--            "  - Logs: {} (last {} min of {} on disk; {})",
-+            "  - Logs: {} (last {} min of {} on disk; {detail})",
-             format_bytes(filtered_size),
-             LOG_RETENTION_MINUTES,
-             format_bytes(original_size),
--            log_contents(report.home_rewritten)
-         ));
-     } else {
-         lines.push(format!(
--            "  - Logs: {} ({})",
--            format_bytes(filtered_size),
--            log_contents(report.home_rewritten)
-+            "  - Logs: {} ({detail})",
-+            format_bytes(filtered_size)
-         ));
-     }
-     if let Some(wrapper) = &report.logs.wrapper_log {
-@@ -749,6 +776,7 @@ fn sanitize_report(report: &mut DiagnosticReport, homes: &[String], logins: &[St
-         &mut report.logs.main_log,
-         &mut report.logs.error_log,
-         &mut report.logs.wrapper_log,
-+        &mut report.logs.logs_error,
-         &mut report.network_status,
-         &mut report.network_status_error,
-         &mut report.auto_update_status,
-@@ -1604,37 +1632,82 @@ pub(super) fn printable_error_body(body: &str) -> String {
-     shown
- }
- 
-+/// How many log collection failures the report spells out; the rest are
-+/// counted. Every rotated file fails the same way when permissions are wrong.
-+const MAX_LOG_PROBLEMS: usize = 3;
 +
-+/// What went wrong while collecting logs, for [`LogContents::logs_error`].
-+#[derive(Def
-```
-
----
-
-### Incident Patch 2: `34b87069` (2026-12-22)
-**Commit Message**: fix(open-link): reach the local node when 127.0.0.1 is taken (#6908)
-
-**File**: `crates/core/src/bin/commands/open_link.rs` (modified, +565/-101)
-```diff
-@@ -3,7 +3,8 @@
- //! A `freenet://<contract-id><rest>` link is what the "Open in Freenet" button on
- //! <https://freenet.org/open> produces. The OS hands it to this handler, which
- //! opens the user's browser at the local peer:
--//! `http://127.0.0.1:<port>/v1/contract/web/<contract-id><rest>`.
-+//! `http://127.0.0.1:<port>/v1/contract/web/<contract-id><rest>` (or `[::1]` /
-+//! the configured `ws-api-address`).
- //!
- //! Any website can fire a `freenet://` link, so everything here treats the input
- //! as hostile:
-@@ -14,9 +15,11 @@
- //!   every vector, the page's JS was checked against the same file when the
- //!   handler was written, and freenet/web carries a CI check over a copy of it
- //!   (#5726 follow-up). Change a rule on both sides together with the file.
--//! * The output URL is a fixed `http://127.0.0.1:<port>/v1/contract/web/` prefix
--//!   plus the validated id and rest. Nothing in the input can choose the scheme,
--//!   host, port or contract.
-+//! * The output URL is a fixed `http://<answering-addr>/v1/contract/web/` prefix
-+//!   from the node's own configured endpoint plus the validated id and rest.
-+//!   Nothing in the input can choose the scheme, host, port or contract. A
-+//!   configured `ws-api-address` other than `::1`, `127.0.0.1` or a wildcard is
-+//!   the only address probed and opened, and only while this machine holds it.
- //! * The URL is handed to the browser opener as a single argument (`xdg-open`,
- //!   `open`) or wide string (`ShellExecuteW`), never through a shell.
- //! * The OS registrations put the link after a literal `--`
-@@ -40,17 +43,26 @@
- //! deliver a link if it is not running, exactly as a double-click would; the
- //! in-app handler then waits for the node it just started.
- //!
--//! The port comes from `ws-api-port` in the node's config (`--config-dir` /
--//! `CONFIG_DIR` if given, else the default config directory). The URL is
--//! always `127.0.0.1`, so a node bound only to a specific non-loopback address
--//! reads as "not running".
-+//! The endpoint comes from `ws-api-address` (default `::1`) and `ws-api-port`
-+//! (default `7509`) in the node's config (`--config-dir` / `CONFIG_DIR` if
-+//! given, else the default config directory). Wildcards map to their family's
-+//! loopback and dual-stack loopback/wildcard configs include the other-family
-+//! companion. A link opens only once the configured primary answers, with either
-+//! a verified (`x-freenet-node: true`) or a legacy `/v1/version` reply.
-+//! IPv4 loopback is opened in place of an IPv6 primary when both report the same
-+//! `x-freenet-instance` id, because browsers reject `[::1]` in CSP sources.
- 
- use anyhow::{Context, Result, bail};
- use clap::Args;
- use std::ffi::OsString;
-+use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, TcpStream};
- use std::path::{Path, PathBuf};
- use std::time::{Duration, Instant};
- 
-+/// Default HTTP/WebSocket API address, used when the user's config does not set
-+/// `ws-api-address`.
-+pub const DEFAULT_ADDRESS: IpAddr = freenet::config::default_local_address();
++        evicted
++    }
 +
- /// Default HTTP/WebSocket API port, used when the user's config does not set
- /// `ws-api-port`. Mirrors `default_ws_api_port()` in the library config.
- pub const DEFAULT_PORT: u16 = 7509;
-@@ -98,9 +110,10 @@ impl ShareTarget {
-         format!("/v1/contract/web/{}{}", self.contract_id, self.rest)
-     }
++    /// Remove `victims` from the cache, with the accounting every eviction
++    /// shares. `sub_snapshot` holds each victim's (local, downstream) counts.
++    fn evict_victims(
++        &mut self,
++        victims: Vec<(ContractKey, ResourceAxis)>,
++        sub_snapshot: &HashMap<ContractKey, (usize, usize)>,
++        own_location: Option<Location>,
++        now: Instant,
++    ) -> Vec<EvictedContract> {
++        let mut evicted = Vec::with_capacity(victims.len());
++        for (key, dom_axis) in victims {
+             let Some(entry) = self.contracts.remove(&key) else {
+                 continue;
+             };
+@@ -1187,26 +1220,71 @@ impl<T: TimeSource> HostingCache<T> {
+                 observation,
+             });
+         }
++        evicted
++    }
  
--    /// The URL to open: `http://127.0.0.1:<port>/v1/contract/web/<id><rest>`.
--    pub fn local_url(&self, port: u16) -> String {
--        format!("http://127.0.0.1:{port}{}", self.local_path())
-+    /// The URL to open: `http://<addr>/v1/contract/web/<id><rest>`.
-+    /// `SocketAddr`'s `Display` brackets IPv6 addresses automatically.
-+    pub fn local_url(&self, addr: SocketAddr) -> String {
-+        format!("http://{addr}{}", self.local_path())
-     }
- }
- 
-@@ -326,26 +339,44 @@ fn mode_is_local(content: &str) -> bool {
-         .unwrap_or(false)
- }
- 
-+/// `ws-api-address` from a `config.toml` body, if present and a valid IP.
-+fn address_from_config_toml(content: &str) -> Option<IpAddr> {
-+    let value: toml::Value = toml::from_str(content).ok()?;
-+    value.get("ws-api-address")?.as_str()?.trim().parse().ok()
-+}
-+
- /// `ws-api-port` from a `config.toml` body, if present and valid.
- fn port_from_config_toml(content: &str) -> Option<u16> {
-     let value: toml::Value = toml::from_str(content).ok()?;
-     let port = value.get("ws-api-port")?.as_integer()?;
-     u16::try_from(port).ok().filter(|p| *p != 0)
- }
- 
--/// The port the local node serves its HTTP API on: `ws-api-port` from the
--/// config in `config_dir` (or the default config directory, see
--/// [`node_config_content`]), else [`DEFAULT_PORT`].
--pub fn configured_port(config_dir: Option<&Path>) -> u16 {
-+/// The `(address, port)` the local node serves its HTTP API on: `ws-api-address`
-+/// and `ws-api-port` from the config in `config_dir` (or the default config
-+/// directory, see [`node_config_content`]), else `([`DEFAULT_ADDRESS`], [`DE
-```
-
-**File**: `crates/core/src/bin/freenet.rs` (modified, +43/-80)
-```diff
-@@ -106,9 +106,9 @@ enum Command {
-     ///
-     /// This is what the operating system runs when you click a freenet:// link
-     /// (for example "Open in Freenet" on freenet.org/open). It opens
--    /// http://127.0.0.1:<port>/v1/contract/web/<contract-id>/... using the port
--    /// from your Freenet config, or a page explaining that Freenet isn't
--    /// running.
-+    /// http://127.0.0.1:<port>/v1/contract/web/<contract-id>/... (or [::1] /
-+    /// your configured ws-api-address) using the endpoint from your Freenet
-+    /// config, or a page explaining that Freenet isn't running.
-     Open(OpenCommand),
-     /// Manage the node KEK (key encryption key) backend.
-     ///
-@@ -2095,13 +2095,13 @@ fn pid_process_name(_pid: u32) -> Option<String> {
- }
- 
- /// Overall wall-clock budget for probing `GET /v1/version` on an occupied port.
--/// Matches `commands::open_link::freenet_answers_on` (1500 ms) so a loaded
-+/// Matches `commands::open_link::probe_version_on` (1500 ms) so a loaded
- /// Freenet node has time to reply while a trickle/tarpit listener cannot stall
- /// startup past this bound.
- const HTTP_PROBE_TIMEOUT: std::time::Duration = std::time::Duration::from_millis(1500);
- 
- /// Maximum response bytes read during the `/v1/version` probe (matches
--/// `commands::open_link::freenet_answers_on`).
-+/// `commands::open_link::probe_version_on`).
- const HTTP_PROBE_MAX_BYTES: usize = 8192;
- 
- /// Send a bounded `GET /v1/version` request to `addr` to determine whether the
-@@ -2115,81 +2115,28 @@ fn probe_http_occupant_with_timeout(
-     addr: std::net::SocketAddr,
-     timeout: std::time::Duration,
- ) -> HttpProbeResult {
--    use std::io::{ErrorKind, Read, Write};
--    use std::net::TcpStream;
--    use std::time::Instant;
--
--    let deadline = Instant::now() + timeout;
--    let mut stream = match TcpStream::connect_timeout(&addr, timeout) {
--        Ok(s) => s,
--        Err(e)
--            if matches!(
--                e.kind(),
--                ErrorKind::ConnectionRefused | ErrorKind::AddrNotAvailable
--            ) =>
--        {
--            return HttpProbeResult::ConnectionRefused;
--        }
--        Err(_) => return HttpProbeResult::Inconclusive,
--    };
--    let Some(remaining) = deadline.checked_duration_since(Instant::now()) else {
--        return HttpProbeResult::Inconclusive;
--    };
--    if remaining.is_zero() || stream.set_write_timeout(Some(remaining)).is_err() {
--        return HttpProbeResult::Inconclusive;
--    }
--
--    let req = commands::open_link::build_version_probe_request(addr);
--    if stream.write_all(req.as_bytes()).is_err() {
--        return HttpProbeResult::Inconclusive;
--    }
--
--    let mut response = Vec::new();
--    let mut chunk = [0u8; 1024];
--    let mut saw_eof = false;
--    let mut timed_out = false;
--    while response.len() < HTTP_PROBE_MAX_BYTES {
--        let Some(remaining) = deadline.checked_duration_since(Instant::now()) else {
--            timed_out = true;
--            break;
--        };
--        if remaining.is_zero() || stream.set_read_timeout(Some(remaining)).is_err() {
--            timed_out = true;
--            break;
--        }
--        let max_read = chunk.len().min(HTTP_PROBE_MAX_BYTES - response.len());
--        match stream.read(&mut chunk[..max_read]) {
--            Ok(0) => {
--                saw_eof = true;
--                break;
--            }
--            Ok(n) => {
--                response.extend_from_slice(&chunk[..n]);
--                // Classify immediately as soon as we have a complete framed
--                // response (or clear non-HTTP bytes), without waiting for
--                // keep-alive EOF or the 1500 ms deadline. Close-delimited
--                // HTTP 200 responses have `saw_eof == false` here so we wait
--                // for EOF rather than accepting a JSON prefix mid-stream.
--                let partial = classify_http_probe_response(&response, false, false);
--                if matches!(
--                    partial,
--                    HttpProbeResult::FreenetVerified
--                        | HttpProbeResult::FreenetLegacy
--                        | HttpProbeResult::NonFreenet
--                ) {
--                    return partial;
--                }
--            }
--            Err(e) if e.kind() == ErrorKind::Interrupted => continue,
--            Err(_) => {
--                timed_out = true;
--                break;
--            }
--        }
-+    use commands::open_link::{VersionProbeOutcome, probe_version_tcp};
-+
-+    // Classify immediately as soon as we have a complete framed response (or
-+    // clear non-HTTP bytes), without waiting for keep-alive EOF or the 1500 ms
-+    // deadline. Close-delimited HTTP 200 responses have `saw_eof == false` mid-
-+    // stream so we wait for EOF rather than accepting a JSON prefix early.
-+    match probe_version_tcp(
-+        addr,
-+        timeout,
-+        HTTP_PROBE_MAX_BYTES,
-+        |bytes, saw_eof, hit_cap| match classify_http_probe_response(bytes, saw_eof, hit_cap
-```
-
-**File**: `crates/core/src/config.rs` (modified, +3/-1)
-```diff
-@@ -6493,8 +6493,10 @@ const fn default_listening_address() -> IpAddr {
-     IpAddr::V6(Ipv6Addr::UNSPECIFIED)
- }
- 
-+/// Default client-API address. `freenet open` probes this when the config sets
-+/// none, so the two must not drift.
- #[inline]
--const fn default_local_address() -> IpAddr {
-+pub const fn default_local_address() -> IpAddr {
-     IpAddr::V6(Ipv6Addr::LOCALHOST)
- }
- 
-```
-
-**File**: `crates/core/src/contract/executor.rs` (modified, +4/-0)
-```diff
-@@ -2994,6 +2994,10 @@ mod tests {
-                 "BROADCAST_COALESCE_MAX_BYTES",
-                 "leading-edge BroadcastStateChange coalescer buffer in p2p_protoc, flat 2 MiB ceiling across buffered states (like VERDICT_CACHE_MAX_BYTES); exceeding the cap flushes the incoming or growing update immediately",
-             ),
-+            (
-+                "VERSION_PROBE_MAX_BYTES",
-+                "transient read cap on one `/v1/version` probe response in the `freenet://` link handler, which runs in the `freenet open` CLI or the macOS tray/wrapper process, never in the node",
-+            ),
-             (
-                 "SMALL_LEG_BYTES",
-                 "per-leg size cutoff for the broadcast budget's small-leg fast path (#6841), an admission threshold on egress, not memory",
-```
-
-**File**: `crates/core/src/server.rs` (modified, +3/-1)
-```diff
-@@ -41,7 +41,9 @@ use crate::{
- pub use app_packaging::{MAX_DECOMPRESSED_STREAM_BYTES, MAX_XZ_DECODER_MEM_BYTES, WebApp};
- 
- // Export types needed for integration testing
--pub use client_api::{FREENET_NODE_HEADER, OriginContract, OriginContractMap};
-+pub use client_api::{
-+    FREENET_INSTANCE_HEADER, FREENET_NODE_HEADER, OriginContract, OriginContractMap,
-+};
- 
- /// API version for websocket and HTTP client API **routing**.
- ///
-```
-
-**File**: `crates/core/src/server/client_api.rs` (modified, +33/-8)
-```diff
-@@ -124,8 +124,8 @@ const CONTRACT_DOCUMENT_SANDBOX_CSP: &str = "sandbox";
- 
- /// Content-Security-Policy served with the sandboxed iframe that actually
- /// runs a webapp. The iframe has an opaque (null) origin because the
--/// sandbox attribute omits `allow-same-origin`, so CSP `'self'` would not
--/// match the local API server's origin. We therefore interpolate the
-+/// sandbox attribute omits `allow-same-origin`, and WebKit does not match CSP
-+/// `'self'` against the local API server there. We therefore interpolate the
- /// concrete origin derived from the request Host header.
- ///
- /// Prefixed with `CONTRACT_CONTENT_SANDBOX_CSP` so the opaque origin survives
-@@ -155,8 +155,12 @@ fn sandbox_csp_for_origin(origin: &str) -> String {
- ///   by default) while preserving the original in `X-Forwarded-Host`.
- ///
- /// A direct connection carries neither forwarded header and falls back to the
--/// previous behavior: `http://<Host>`. `'self'` only as a last resort when no
--/// host is available at all.
-+/// previous behavior: `http://<Host>`. `'self'` is returned when no host is
-+/// available or when the host is a bracketed IPv6 literal (e.g. `[::1]:7509`),
-+/// which browsers reject in CSP source expressions. `'self'` then lets Chromium
-+/// and Firefox load contract subresources. WebKit (Safari) does not match
-+/// `'self'` in the opaque-origin iframe, so apps stay broken there on `[::1]`;
-+/// the sources WebKit accepts would widen CSP to other hosts.
- ///
- /// Note: the forwarded headers are client-spoofable through a careless proxy,
- /// but the CSP is defence-in-depth, not a trust boundary — a mismatched origin
-@@ -180,7 +184,7 @@ fn sandbox_origin_from_headers(headers: &axum::http::HeaderMap) -> String {
-         // host; using the whole list would yield an invalid CSP origin like
-         // `https://public.example, proxy.internal` and re-break the app.
-         .map(|host| host.split(',').next().unwrap_or(host).trim())
--        .filter(|host| !host.is_empty())
-+        .filter(|host| !host.is_empty() && !host.starts_with('['))
-         .map(|host| format!("{scheme}://{host}"))
-         .unwrap_or_else(|| "'self'".to_string())
- }
-@@ -194,7 +198,7 @@ pub(crate) mod hosted_migrate;
- mod permission_prompts;
- pub(crate) mod telemetry;
- mod v1;
--pub use v1::FREENET_NODE_HEADER;
-+pub use v1::{FREENET_INSTANCE_HEADER, FREENET_NODE_HEADER};
- mod v2;
- 
- pub(crate) use permission_prompts::is_origin_trusted;
-@@ -2226,8 +2230,8 @@ mod tests {
-     }
- 
-     /// The sandbox iframe has an opaque (null) origin because the sandbox
--    /// attribute omits `allow-same-origin`, so CSP `'self'` wouldn't match
--    /// the local API server. `sandbox_csp_for_origin` must interpolate the
-+    /// attribute omits `allow-same-origin`, so WebKit doesn't match CSP `'self'`
-+    /// against the local API server. `sandbox_csp_for_origin` must interpolate the
-     /// explicit origin into BOTH `default-src` and `connect-src`, otherwise
-     /// the webapp inside the sandbox can't load its own resources or talk
-     /// to the local API — the same class of bug as #3842, different page.
-@@ -4470,6 +4474,27 @@ mod tests {
-         assert_eq!(sandbox_origin_from_headers(&hdrs(&[])), "'self'");
-     }
- 
-+    /// Bracketed IPv6 literal hosts (`[::1]:7509`, `[::1]`) are invalid in CSP3
-+    /// host-source expressions across browsers; returning `'self'` avoids
-+    /// emitting an ignored source token without widening CSP to `http:`.
-+    #[test]
-+    fn sandbox_origin_bracketed_ipv6_falls_back_to_self() {
-+        for headers in [
-+            hdrs(&[("host", "[::1]:7509")]),
-+            hdrs(&[("host", "[::1]")]),
-+            hdrs(&[
-+                ("host", "127.0.0.1:7509"),
-+                ("x-forwarded-host", "[::1]:8443"),
-+            ]),
-+        ] {
-+            let origin = sandbox_origin_from_headers(&headers);
-+            assert_eq!(origin, "'self'");
-+            let csp = sandbox_csp_for_origin(&origin);
-+            assert!(csp.contains("'self'"), "{csp}");
-+            assert!(!csp.contains("[::1]"), "{csp}");
+-        // Tripwire when op-scoped backstop keeps an oversized in-flight contract
+-        // while still over disk or memory budget.
+-        if let Some(protected_key) = protected {
+-            if (self.current_bytes > self.budget_bytes
+-                || self.resident_overhead_bytes() > self.resident_overhead_budget_bytes)
+-                && self.contracts.contains_key(protected_key)
+-            {
+-                tracing::warn!(
+-                    contract = %protected_key,
+-                    current_bytes = self.current_bytes,
+-                    budget_bytes = self.budget_bytes,
+-                    resident_overhead_bytes = self.resident_overhead_bytes(),
+-                    resident_overhead_budget_bytes = self.resident_overhead_budget_bytes,
+-                    "op-scoped backstop kept an in-flight contract while still over budget"
+-                );
++    /// Evict up to 1/`divisor` (at least one) of the unsubscribed contracts,
++    /// picking only code that no subscribed contract shares, so that the code
++    /// can be reclaimed once all its copies are gone (#5652). Codes with the
++    /// fewest copies go first, then the least recently used.
++    ///
++    /// Writes stay refused if all the code filling the disk belongs to, or is
++    /// shared with, subscribed contracts: those are not dropped for this.
++    pub(crate) fn evict_for_code<G>(
++        &mut self,
++        subscriber_counts: G,
++        own_location: Option<Location>,
++        divisor: u64,
++    ) -> Vec<EvictedContract>
++    where
++        G: Fn(&ContractKey) -> (usize, usize),
++    {
++        // Per code hash: its copies, or `None` once any of them is subscribed.
++        type Copies = Option<Vec<(Duration, u64, ContractKey)>>;
++        // Longest idle first, with key bytes so ties do not depend on the
++        // maps' iteration order.
++        fn order(
++            &(idle, seq, ref key): &(Duration, u64, ContractKey),
++        ) -> (Reverse<Duration>, u64, &[u8]) {
++            (Reverse(idle), seq, key.as_bytes())
 +        }
-+    }
-+
-     /// Multi-proxy: comma-separated `X-Forwarded-Host`/`-Proto` must use the
-     /// first (client-facing) entry, not the whole list (which is an invalid
-     /// CSP origin that would re-break the app).
++        let now = self.time_source.now();
++        let mut by_code: HashMap<CodeHash, Copies> = HashMap::new();
++        let mut sub_snapshot = HashMap::new();
++        let mut unsubscribed = 0u64;
++        for (key, entry) in &self.contracts {
++            let (local, downstream) = subscriber_counts(key);
++            let copies = by_code
++                .entry(*key.code_hash())
++                .or_insert_with(|| Some(Vec::new()));
++            if SubscriptionTier::fro
 ```
 
-**File**: `crates/core/src/server/client_api/v1.rs` (modified, +23/-1)
+**File**: `docs/design/hosting-eviction.md` (modified, +4/-3)
 ```diff
-@@ -47,6 +47,18 @@ struct RuntimeVersion {
- /// HTTP server that also happens to return `{"version": "..."}`.
- pub const FREENET_NODE_HEADER: &str = "x-freenet-node";
+@@ -15,11 +15,12 @@ A peer hosts the contracts it is most likely to be asked for, within a budget si
+ Hosting retention and transit offer admission are governed by one unified multi-resource optimization decision (`ring/hosting/decision.rs` and `ring/hosting/estimators.rs`), replacing the separate legacy triggers (byte-budget LRU, 150s-debounced resident-overhead rate-capped eviction, 7-day idle-TTL with closer-co-host quorum, `#4861` cost-pressure eviction + binary quarantine, the unwired `MemoryPressure::Overflow` valve, and the dormant MAD governance reaper).
  
-+/// Response header on `/v1/version` carrying a random per-process id (hex), so
-+/// `freenet open` can tell whether two loopback addresses are served by
-+/// the same node or by a second one (e.g. an `ssh -L` forward, #6872). It is
-+/// not authentication: any local process can echo it.
-+pub const FREENET_INSTANCE_HEADER: &str = "x-freenet-instance";
-+
-+fn instance_id() -> &'static str {
-+    static ID: std::sync::LazyLock<String> =
-+        std::sync::LazyLock::new(|| format!("{:016x}", crate::config::GlobalRng::random_u64()));
-+    &ID
-+}
-+
- /// `GET /v1/version` — reports the running node's version so the homepage JS
- /// can detect when it is rendering a stale, cached page from an older binary.
- ///
-@@ -56,7 +68,10 @@ pub const FREENET_NODE_HEADER: &str = "x-freenet-node";
- /// during the startup window before the snapshot exists.
- async fn runtime_version() -> impl IntoResponse {
-     (
--        [(FREENET_NODE_HEADER, "true")],
-+        [
-+            (FREENET_NODE_HEADER, "true"),
-+            (FREENET_INSTANCE_HEADER, instance_id()),
-+        ],
-         axum::Json(RuntimeVersion {
-             version: crate::config::PCK_VERSION,
-         }),
-@@ -188,6 +203,13 @@ mod tests {
-             Some("true"),
-             "endpoint must include the product-specific Freenet identity header"
-         );
-+        let id = response.headers()[FREENET_INSTANCE_HEADER].clone();
-+        assert!(u64::from_str_radix(id.to_str().unwrap(), 16).is_ok());
-+        assert_eq!(
-+            runtime_version().await.into_response().headers()[FREENET_INSTANCE_HEADER],
-+            id,
-+            "one process must report one instance id on every request"
-+        );
- 
-         let body = to_bytes(response.into_body(), usize::MAX).await.unwrap();
-         let json: serde_json::Value = serde_json::from_slice(&body).unwrap();
-```
-
-**File**: `crates/core/tests/playwright/README.md` (modified, +4/-3)
-```diff
-@@ -31,9 +31,10 @@ standalone node that is not hosted, restarts the same data directory in hosted
- mode, puts `hosted-tls-proxy.mjs` in front of it (https with the test
- certificate in `crates/core/tests/data/tls_native_roots/`, adding
- `X-Forwarded-Proto: https` as a same-host TLS proxy does), and runs
--`npx playwright test --grep @hosted`. The first harness test runs every other
--spec with `--grep-invert @hosted`. Without `FREENET_PLAYWRIGHT=1` the hosted
--test returns before booting any node.
-+`npx playwright test --grep @hosted`. The first harness test runs every spec
-+that has no special-pass tag. `@ipv6-loopback` specs run in
-+`ipv6_loopback_shell_via_playwright`, against a node on `[::1]`. Without
-+`FREENET_PLAYWRIGHT=1` the hosted test returns before booting any node.
- 
- The Playwright step is opt-in: the harness only launches the browser when
- `FREENET_PLAYWRIGHT=1`. A plain `cargo test`/`cargo nextest` run publishes the
+ - **Objective.** Each hosted contract's expected retrievability loss if dropped is `B_i = lambda_i * (1 - P_alt(d_i))`, where `lambda_i` is the discounted Gamma-Poisson posterior read rate (`H = 4 days`, separating local client+delegate reads from transit reads with online empirical-Bayes negative-binomial MoM priors fitted over Tier-0 unsubscribed contracts using post-admission Tier-0 reads only) and `P_alt(d_i)` is the monotone non-decreasing PAV alternative-retrievability curve fitted from unbiased `!was_hosted` forwarded-GET outcomes and evaluated with prequential Brier skill (`SkillTracker`), with `P_alt(d_i)` gently blending up to 25% of the cold-start prior floor beyond `d = 0.06` so outer-ring misses cannot flatten `P_alt` below the blended prior floor (or inflate `loss_weight` above the corresponding cap) across `[0.06, 0.50]`.
+-- **Six resource ceilings.** An 8-pass coordinate-ascent Lagrangian dual computes non-negative shadow prices `p_r >= 0` across six ceilings: disk state bytes (`disk_budget - wasm_bytes - compile_cache_bytes`, fixing `#5652`), resident memory overhead (`1/8` of host/cgroup memory limit, `#5647`, with `--hosting-mem-share` retired as a hidden no-op), update CPU rate, broadcast fan-out bandwidth rate (wired live to `LiveBandwidthControl`), broadcast update message rate, and the Tier-0 (unsubscribed) hosted-contract count bound (`DEFAULT_MAX_TIER0_HOSTED_CONTRACTS = 8,192`, derived as half of `MAX_CACHED_INTEREST_HASHES_PER_PEER = 16,384` and strictly below `MAX_ADVERTISED_CONTRACTS_PER_NEIGHBOR = 65,536`). Subscribed (Tier 1/2) copies are never counted against `Tier0ContractCount` and never evicted by it.
+-- **Zero slack eviction.** When all six ceilings have headroom, all shadow prices are `0.0` and zero contracts are evicted.
++- **Six resource ceilings.** An 8-pass coordinate-ascent Lagrangian dual computes non-negative shadow prices `p_r >= 0` across six ceilings: disk state bytes (`disk_budget - wasm_bytes - compile_cache_bytes`, fixing `#5652` while state is what can be shed; see "Code pressure" below for when code is not), resident memory overhead (`1/8` of host/cgroup memory limit, `#5647`, with `--hosting-mem-share` retired as a hidden no-op), update CPU rate, broadcast fan-out bandwidth rate (wired live to `LiveBandwidthControl`), broadcast update message rate, and the Tier-0 (unsubscribed) hosted-contract count bound (`DEFAULT_MAX_TIER0_HOSTED_CONTRACTS = 8,192`, derived as half of `MAX_CACHED_INTEREST_HASHES_PER_PEER = 16,384` and strictly below `MAX_ADVERTISED_CONTRACTS_PER_NEIGHBOR = 65,536`). Subscribed (Tier 1/2) copies are never counted against `Tier0ContractCount` and never evicted by it.
++- **Code pressure (`#5652`).** No ceiling charges code. When code (plus the compile cache's floor) has left no room above the state floor for three recomputes, and a disk admission was refused since the last one, the sweep also sheds 1/32 of the unsubscribed contracts, choosing only code that no subscribed contract shares (fewest copies first, then least recently used). Never during `STARTUP_SHRINK_GRACE`. Writes stay refused if the code filling the disk all belongs to, or is shared with, subscribed contracts.
++- **Zero slack eviction.** Apart from code pressure above, when all six ceilings have headroom, all shadow prices are `0.0` and zero contracts are evicted.
+ - **Subscription-first tiering.** Unsubscribed contracts (Tier 0) are always evicted before downstream-subscribed contracts (Tier 1), which are always evicted before locally-subscribed contracts (Tier 2). Within a tier, victims are ordered ascending by net score `B_i - sum_r p_r * C_{i,r}` with deterministic `recency_seq` and key-bytes tiebreaks.
+ - **Transit offers (`AdmissionPolicy::Offer`, `#4735`).** Non-terminus transit PUT hops and non-subscribing transit GET return paths evaluate `evaluate_offer` before storing: they admit under slack or when strictly beating Tier 0 victims, never displacing subscribed incumbents or higher-value Tier 0 incumbents. Recently evicted contracts' ongoing CPU/bandwidth/message costs are remembered in a bounded decaying LRU (`PostEvictionCostHistory`, cap 1024, `H = 4 days`) so storm contracts re-offered on transit are priced honestly without a binary quarantine.
+-- **Disk-sized default state budget and gradual shrink pacing.** Contract state lives on disk, not in RAM. When no explicit `--max-hosting-storage` cap is set
 ```
 
 ---
 
-### Incident Patch 3: `61287b2d` (2026-12-22)
-**Commit Message**: fix(service): reap same-version orphans on macOS exit 43 with a launchd guard (#6905)
+### Incident Patch 2: `09a5aff8` (2026-12-23)
+**Commit Message**: fix: open the extension approval page from Firefox tabs.create (#6919)
 
-**File**: `crates/core/src/bin/commands/service.rs` (modified, +632/-265)
+**File**: `crates/core/src/server/client_api/app_grants.rs` (modified, +62/-14)
 ```diff
-@@ -2291,11 +2291,19 @@ mod tests {
-         let binary_path = PathBuf::from("/usr/local/bin/freenet");
-         let script = macos::generate_wrapper_script(&binary_path);
- 
--        // The exit-43 branch must invoke the self-heal routine BEFORE the
--        // polite `exit 0`. Without the fix the branch was just a log + exit 0.
-+        // #5577: Exit-43 must unify onto version-blind `reap_orphan_nodes`
-+        // rather than version-gating with `heal_stale_orphan_or_defer` /
-+        // `ondisk_version` (which spared same-version PPID==1 orphans and
-+        // caused launchd to exit 0 and stop supervising the node).
-         assert!(
--            script.contains("heal_stale_orphan_or_defer"),
--            "exit-43 path must call the stale-orphan self-heal routine"
-+            script.contains("reap_orphan_nodes"),
-+            "exit-43 path must call version-blind reap_orphan_nodes"
-+        );
-+        assert!(
-+            !script.contains("heal_stale_orphan_or_defer")
-+                && !script.contains("ondisk_version")
-+                && !script.contains("version_line"),
-+            "version-gating exit-43 helpers must be removed (#5577)"
-         );
- 
-         // It must detect the port holder (both standalone `freenet` and
-@@ -2305,89 +2313,79 @@ mod tests {
-                 && script.contains(
-                     "pgrep -f -u \"$(id -u)\" '(^|/)freenet(-bin)? network($|[[:space:]])'"
-                 ),
--            "self-heal must enumerate the port holder process(es)"
--        );
--
--        // It must compare versions: query the holder binary's --version and
--        // the on-disk binary's --version, matching the `Freenet version:` line.
--        assert!(
--            script.contains("--version") && script.contains("Freenet version:"),
--            "self-heal must compare holder vs on-disk `Freenet version:` lines"
--        );
--        assert!(
--            script.contains("ondisk_version"),
--            "self-heal must compute the on-disk binary version for comparison"
-+            "reap_orphan_nodes must enumerate the port holder process(es)"
-         );
- 
--        // MUST-FIX #3: the kill is gated on the holder being an init-adopted
--        // ORPHAN (PPID==1). A user-run `freenet network` (PPID!=1) is never
--        // killed even on a version mismatch. The decision is `[ "$ppid" = "1" ]
--        // && { mismatch || no-holder-version }`, so PPID==1 is a REQUIRED
--        // conjunct, not a mere fallback.
-+        // #5577: Direct LaunchAgent jobs have PPID==1 by construction; guard
-+        // against reaping them via `launchctl list`.
-         assert!(
--            script.contains("[ \"$ppid\" = \"1\" ] && {"),
--            "self-heal must REQUIRE PPID==1 (orphan) before killing, not just as a fallback"
-+            script.contains("is_direct_launchd_job_in_snapshot")
-+                && script.contains("launchctl list"),
-+            "macOS orphan reaper must guard direct LaunchAgent jobs via launchctl list (#5577)"
-         );
- 
--        // MUST-FIX #4: an unreadable on-disk version ($ondisk empty) must NOT
--        // make every holder look mismatched. version_mismatch is only set when
--        // ondisk is non-empty AND holder_ver is non-empty AND they differ.
-+        // #5577: SIGTERM drain grace must be 45s (matching systemd
-+        // TimeoutStopSec=45 and default_shutdown_drain_secs()=30s + headroom).
-         assert!(
-             script.contains(
--                "[ -n \"$ondisk\" ] && [ -n \"$holder_ver\" ] && [ \"$holder_ver\" != \"$ondisk\" ]"
-+                "ORPHAN_REAP_SIGTERM_GRACE_SECS=\"${ORPHAN_REAP_SIGTERM_GRACE_SECS:-45}\""
-             ),
--            "version-mismatch kill signal must require a readable on-disk version (#4 guard)"
-+            "macOS orphan reaper must default SIGTERM grace to 45s while allowing env override (#5577)"
-+        );
-+        assert!(
-+            script.contains("STOP_REQUESTED") && script.contains("WRAPPER_CHILD_PID=\"\""),
-+            "macOS wrapper must clear WRAPPER_CHILD_PID after wait and abort reap/loop on SIGTERM (#5577)"
-         );
- 
--        // Escalation: SIGTERM, wait, then SIGKILL (the incident's orphan
--        // ignored SIGTERM for >11s and needed -9).
-+        // Escalation: SIGTERM, poll, then SIGKILL.
-         assert!(
-             script.contains("kill -TERM") && script.contains("kill -KILL"),
--            "self-heal must escalate SIGTERM -> SIGKILL"
-+            "reap_orphan_nodes must escalate SIGTERM -> SIGKILL"
-         );
-         assert!(
-             script.contains("kill -0"),
--            "self-heal must poll for liveness between SIGTERM and SIGKILL"
-+            "reap_orphan_nodes must poll for liveness between SIGTERM and SIGKILL"
-         );
- 
--        // On a detected stale orphan it must RELAUNCH (continue), not exit 0.
--        assert!(
--            script.contains("if heal_stale_orphan_or_defer; then"),
--            "exit-43 path must branch on the self-heal result"
--        );
-+        //
-```
-
-**File**: `crates/core/src/bin/commands/service/macos.rs` (modified, +760/-157)
-```diff
-@@ -176,7 +176,15 @@ MIN_FAST_CRASH_RUNTIME=60
- # #4073 60s commit window and the 300s max backoff.
- MIN_HEALTHY_RUNTIME=300
- PORT_CONFLICT_KILLS=0
-+EXIT_43_REAP_ATTEMPTS=0
- MAX_PORT_CONFLICT_KILLS=3  # Give up after this many kill attempts
-+WRAPPER_CHILD_PID=""
-+STOP_REQUESTED=0
-+# Grace period (seconds) after SIGTERM before escalating to SIGKILL when reaping
-+# an init-adopted orphan node (#5577). Matches linux.rs TimeoutStopSec=45 and
-+# leaves 15s of headroom past default_shutdown_drain_secs() (30s) so a live
-+# orphan finishes draining in-flight operations cleanly.
-+ORPHAN_REAP_SIGTERM_GRACE_SECS="${{ORPHAN_REAP_SIGTERM_GRACE_SECS:-45}}"
- 
- # Lifecycle messages route through `logger`, which writes to macOS unified
- # logging (auto-rotated, queryable via `log show --predicate 'process ==
-@@ -225,43 +233,105 @@ give_up_if_failing() {{
-     fi
- }}
- 
--# Print a binary's full version identity line, e.g.
--#   Freenet version: 0.2.71 (abc1234)
--# Bounded by a 5s timeout so a wedged binary can't stall the whole self-heal
--# before ExecStart. `timeout` may be absent on a bare macOS box, so fall back
--# to invoking the binary directly when it isn't on PATH.
--version_line() {{
-+# Enumerate PIDs of `freenet network` / `freenet-bin network` processes owned
-+# by the current user (#6097).
-+holder_pids() {{
-+    pgrep -f -u "$(id -u)" '(^|/)freenet(-bin)? network($|[[:space:]])' 2>/dev/null
-+}}
-+
-+# Run `launchctl list` with a hard 5-second timeout that works on stock macOS
-+# (which does not ship GNU `timeout` in LaunchAgent's default PATH) (#5577).
-+run_launchctl_list_bounded() {{
-     if command -v timeout >/dev/null 2>&1; then
--        timeout 5 "$1" --version 2>/dev/null | grep '^Freenet version:'
-+        timeout 5 launchctl list 2>/dev/null
-+        return $?
-+    elif command -v perl >/dev/null 2>&1; then
-+        perl -e '
-+            my $p = fork();
-+            defined($p) or exit 1;
-+            if ($p == 0) {{ exec @ARGV; exit 127; }}
-+            $SIG{{ALRM}} = sub {{ kill 9, $p; exit 124; }};
-+            alarm 5;
-+            waitpid($p, 0);
-+            exit($? & 127 ? 128 + ($? & 127) : $? >> 8);
-+        ' launchctl list 2>/dev/null
-+        return $?
-     else
--        "$1" --version 2>/dev/null | grep '^Freenet version:'
-+        local tmp_out pid waited=0 rc
-+        tmp_out="$(mktemp "${{TMPDIR:-/tmp}}/freenet-launchctl.XXXXXX" 2>/dev/null)" || return 1
-+        launchctl list > "$tmp_out" 2>/dev/null &
-+        pid=$!
-+        while kill -0 "$pid" 2>/dev/null; do
-+            if [ "$waited" -ge 5 ]; then
-+                kill -TERM "$pid" 2>/dev/null || true
-+                kill -KILL "$pid" 2>/dev/null || true
-+                wait "$pid" 2>/dev/null || true
-+                rm -f "$tmp_out"
-+                return 124
-+            fi
-+            sleep 1
-+            waited=$((waited + 1))
-+        done
-+        wait "$pid" 2>/dev/null
-+        rc=$?
-+        if [ "$rc" -eq 0 ]; then
-+            cat "$tmp_out"
-+        fi
-+        rm -f "$tmp_out"
-+        return "$rc"
-     fi
- }}
- 
--# Print the on-disk binary's full version identity line. Used on the exit-43
--# self-heal path to tell a stale orphan apart from a legitimate second
--# instance running the SAME binary we would launch.
--ondisk_version() {{
--    version_line "{binary}"
--}}
--
--# Enumerate PIDs of `freenet network` / `freenet-bin network` processes owned
--# by the current user (#6097).
--holder_pids() {{
--    pgrep -f -u "$(id -u)" '(^|/)freenet(-bin)? network($|[[:space:]])' 2>/dev/null
-+# Snapshot live PIDs from column 1 of `launchctl list` once per reap phase
-+# (#5577). Sets `LAUNCHD_SNAPSHOT_STATE` to:
-+#   - `absent`: `launchctl` is not installed (e.g. non-macOS test host)
-+#   - `ok`: `launchctl list` succeeded and started with the `PID` header;
-+#     `LAUNCHD_SNAPSHOT_PIDS` holds space-delimited numeric PIDs > 1
-+#   - `failed`: `launchctl list` failed, timed out, or returned empty /
-+#     headerless stdout (fail-safe: callers spare all candidates)
-+# Scope note: `launchctl list` reports the caller's launchd domain (typically
-+# `gui/<uid>` under a LaunchAgent). A system LaunchDaemon using `UserName=<user>`
-+# in another domain is outside `launchctl list`, and detached `nohup`/`disown`
-+# default-instance nodes whose shell exited also have PPID==1 (matching Linux
-+# `linux.rs`).
-+snapshot_launchd_pids() {{
-+    local out pids
-+    LAUNCHD_SNAPSHOT_PIDS=""
-+    if ! command -v launchctl >/dev/null 2>&1; then
-+        LAUNCHD_SNAPSHOT_STATE="absent"
-+        return 0
-+    fi
-+    if ! out="$(run_launchctl_list_bounded)"; then
-+        LAUNCHD_SNAPSHOT_STATE="failed"
-+        return 1
-+    fi
-+    # Valid `launchctl list` output always starts with `PID\tStatus\tLabel`.
-+    # Treat empty or headerless stdout as a query failure (fail-closed) because
-+    # legacy `launchctl` can exit 0 after printing an error to stderr.
-+    if ! printf '%s\n' "$out" | awk 'NF > 0 {{ ok = ($1 == "PID"); exit }} END {{ exit !ok }}'; then
-+  
-```
-
-**File**: `crates/core/src/bin/commands/service/purge.rs` (modified, +232/-22)
-```diff
-@@ -22,15 +22,17 @@ pub(super) fn doctor_log_dir() -> PathBuf {
+@@ -44,11 +44,15 @@
+ //! waiting for the user and [`MAX_POLLS_PER_ORIGIN`] polls open, so one
+ //! extension the user never approved cannot take every slot.
+ //!
+-//! The extension should open `approve_url` as a new top-level tab of its own
+-//! (`chrome.tabs.create` / `browser.tabs.create`), which the browser reports
+-//! as a direct navigation. A link or `window.open` from the extension's page
+-//! is reported as a cross-site load, which the approval page refuses like any
+-//! other site's.
++//! The extension should open `approve_url` as a new top-level tab
++//! (`chrome.tabs.create` / `browser.tabs.create`). Chromium reports that as a
++//! direct navigation (`Sec-Fetch-Site: none`), but Firefox reports it as a
++//! `cross-site` one (#6910), as both do a link or `window.open` from the
++//! extension's page. So for a request an extension made, the approval page
++//! also accepts a cross-site load that is a top-level document navigation.
++//! The headers do not say who started it: what keeps web sites out is that
++//! only the extension that asked is given the random `approve_id`, and that
++//! answering needs the page's nonce and the node's own `Origin`.
+ //!
+ //! On the WebSocket the extension presents the token as the subprotocol
+ //! `freenet-grant.<token>` (`new WebSocket(url, ["freenet-grant." + token])`),
+@@ -114,7 +118,9 @@
+ //! - Approval page and approve POST: loopback peer and loopback `Host` (so a
+ //!   DNS-rebound page is refused), no forwarding headers, not hosted. The page
+ //!   is refused when the browser says it was requested by another site or not
+-//!   as a top-level document. The POST additionally needs an `Origin` exactly
++//!   as a top-level document, except that a request an extension made may be
++//!   opened by a cross-site top-level navigation (see above). A refused load
++//!   changes nothing. The POST additionally needs an `Origin` exactly
+ //!   equal to the node's own origin and the single-use nonce minted for the
+ //!   page. The page may not be framed.
+ //! - The Apps and permissions list and revoke routes use the same loopback
+@@ -957,16 +963,48 @@ async fn extension_preflight(
+     with_cors(response, &origin)
  }
  
- /// Maximum time to wait after SIGTERM for orphaned nodes to drain before
--/// escalating to SIGKILL (#3967, #6097).
-+/// escalating to SIGKILL (#3967, #5577, #6097).
- ///
--/// Intentionally shorter than `default_shutdown_drain_secs()` (30s) so a
--/// wedged desktop orphan does not stall app startup for half a minute; healthy
--/// idle orphans typically exit within 1-3s, and tray Quit interrupts the wait
--/// within one `ORPHAN_REAP_POLL_INTERVAL` slice.
-+/// Matches `linux.rs` (`TimeoutStopSec=45`) and `macos.rs`
-+/// (`ORPHAN_REAP_SIGTERM_GRACE_SECS=45`), giving a live node's 30s
-+/// `default_shutdown_drain_secs()` 15s of headroom so in-flight client
-+/// operations finish draining instead of being aborted mid-drain. Idle orphans
-+/// still exit within 1-3s, and tray Quit interrupts the wait within one
-+/// `ORPHAN_REAP_POLL_INTERVAL` slice.
- #[cfg_attr(not(unix), allow(dead_code))]
- pub(super) const ORPHAN_REAP_SIGTERM_GRACE: std::time::Duration =
--    std::time::Duration::from_secs(12);
-+    std::time::Duration::from_secs(45);
- 
- /// Maximum time to wait after SIGKILL for the kernel to reap the process and
- /// release its sockets before restarting.
-@@ -76,6 +78,10 @@ pub(super) struct ReapSummary {
-     pub escalated: usize,
-     /// True if `should_abort` fired before the reap finished (e.g. tray Quit).
-     pub aborted: bool,
-+    /// True if the macOS `launchctl list` guard failed/timed out while at
-+    /// least one candidate existed so callers (e.g. exit 43) can back off
-+    /// rather than mistaking an indeterminate check for a legitimate holder.
-+    pub launchd_query_failed: bool,
- }
- 
- #[cfg_attr(not(unix), allow(dead_code))]
-@@ -477,6 +483,13 @@ pub(super) trait OrphanReapOps {
-     fn record_deliberate_stop(&self, pid: u32);
-     fn sleep_step(&self, duration: std::time::Duration);
-     fn should_abort(&self) -> bool;
-+    /// Refresh any per-phase OS supervisor snapshot (e.g. macOS `launchctl list`)
-+    /// once before candidate inspection and once before SIGKILL escalation.
-+    fn begin_reap_phase(&self) {}
-+    /// Whether the supervisor guard failed during candidate inspection.
-+    fn launchd_query_failed(&self) -> bool {
-+        false
-+    }
- }
- 
- /// Core shared orphan-reaping state machine (#6097):
-@@ -515,13 +528,16 @@ pub(super) fn reap_orphan_freenet_processes_with_ops<O: OrphanReapOps>(
-         return ReapSummary::default();
-     }
- 
-+    ops.begin_reap_phase();
-+
-     let mut signaled_victims: Vec<(u32, Option<String>)> = Vec::new();
-     for pid in candidates {
-         if ops.should_abort() {
-             return ReapSummary {
-                 signaled: signaled_victims.len(),
-                 escalated: 0,
-                 aborted: true,
-+                launchd_query_failed: ops.launchd_query_failed(),
-             };
-         }
-         let Some(info) = ops.inspect_pid(pid) else {
-@@ -537,7 +553,10 @@ pub(super) fn reap_orphan_freenet_processes_with_ops<O: OrphanReapOps>(
-     }
- 
-     if signaled_victims.is_empty() {
--        return ReapSummary::default();
-+        return ReapSummary {
-+            launchd_query_failed: ops.launchd_query_failed(),
-+            ..Default::default()
-+        };
-     }
- 
-     // Wall-clock time is required here: this is CLI/service-wrapper OS process
-@@ -557,6 +576,7 @@ pub(super) fn reap_orphan_freenet_processes_with_ops<O: OrphanReapOps>(
-                 signaled: signaled_victims.len(),
-                 escalated: 0,
-                 aborted: true,
-+                launchd_query_failed: ops.launchd_query_failed(),
-             };
-         }
-         ops.sleep_step(poll_interval);
-@@ -565,6 +585,7 @@ pub(super) fn reap_orphan_freenet_processes_with_ops<O: OrphanReapOps>(
-                 signaled: signaled_victims.len(),
-                 escalated: 0,
-                 aborted: true,
-+                launchd_query_failed: ops.launchd_query_failed(),
-             };
-         }
-         alive.retain(|(pid, expected_lstart)| match ops.poll_pid(*pid) {
-@@ -579,13 +600,18 @@ pub(super) fn reap_orphan_freenet_processes_with_ops<O: OrphanReapOps>(
-         }
-     }
- 
-+    if !alive.is_empty() {
-+        ops.begin_reap_phase();
-+    }
-+
-     let mut killed_victims: Vec<(u32, Option<String>)> = Vec::new();
-     for (pid, expected_lstart) in alive {
-         if ops.should_abort() {
-             return ReapSummary {
-                 signaled: signaled_victims.len(),
-                 escalated: killed_victims.len(),
-                 aborted: true,
-+                launchd_query_failed: ops.launchd_query_failed(),
-             };
-         }
-         let Some(expected) = expected_lstart.as_deref() else {
-@@ -617,6 +643,7 @@ pub(super) fn reap_orphan_freenet_processes_with_ops<O: OrphanReapOps>(
-                     signaled: signaled_victims.len(),
-                     escalated: killed_victims.len(),
-                     aborted: true,
-+                    launchd_query_failed: 
-```
-
-**File**: `crates/core/src/bin/commands/service/wrapper.rs` (modified, +218/-40)
-```diff
-@@ -98,13 +98,13 @@ pub(super) const WRAPPER_STUCK_NOTIFY_THRESHOLD: u32 = 3;
- pub(super) const STUCK_STATUS_FILE_NAME: &str = "wrapper-stuck-status.json";
- 
- /// File name (under the log directory) where the wrapper persists a
--/// *cross-process* identical-failure streak (#4382). The dominant #3967
--/// manifestation — a stale orphan answering on the dashboard port — makes the
--/// child exit 43 (`WRAPPER_EXIT_ALREADY_RUNNING`); the wrapper then exits and
--/// (on macOS) launchd relaunches `service run-wrapper` fresh, resetting the
--/// in-memory streak to 0 every cycle. Without disk persistence the in-process
--/// `WRAPPER_STUCK_NOTIFY_THRESHOLD` is never reached across relaunches and the
--/// signal never fires. This file lets consecutive exit-43 relaunches accumulate.
-+/// *cross-process* identical-failure streak (#4382). On Unix, exit 43
-+/// (`WRAPPER_EXIT_ALREADY_RUNNING`) now attempts a bounded in-process orphan
-+/// reap first (#5577), so in-process retries accumulate via the in-memory
-+/// streak. When exit 43 still terminates the wrapper process (`WrapperAction::Exit`,
-+/// e.g. on Windows or when a non-orphan holder is running and launchd relaunches
-+/// `service run-wrapper` fresh), disk persistence lets consecutive exit-43
-+/// relaunches accumulate across wrapper lifetimes.
- pub(super) const STUCK_STREAK_FILE_NAME: &str = "wrapper-stuck-streak.json";
- 
- /// TTL for the persisted cross-process streak file (#4382). If the last update
-@@ -134,6 +134,10 @@ pub(super) struct WrapperState {
-     pub(super) backoff_secs: u64,
-     pub(super) consecutive_failures: u32,
-     pub(super) port_conflict_kills: u32,
-+    /// Separate bounded counter for exit-43 orphan reap attempts (#5577) so
-+    /// generic port-conflict retries cannot cause exit 43 to skip reaping or
-+    /// alter Windows exit-43 defer behavior.
-+    pub(super) exit_43_reap_attempts: u32,
-     /// Signature of the most recent failure, used to count *identical*
-     /// repeats (#4382). `None` before the first failure or after a success
-     /// resets the streak.
-@@ -165,6 +169,7 @@ impl WrapperState {
-             backoff_secs: WRAPPER_INITIAL_BACKOFF_SECS,
-             consecutive_failures: 0,
-             port_conflict_kills: 0,
-+            exit_43_reap_attempts: 0,
-             last_failure_signature: None,
-             identical_failure_streak: 0,
-             stuck_notified: false,
-@@ -221,6 +226,8 @@ pub(super) enum WrapperAction {
-     Exit,
-     /// Kill stale processes and retry immediately.
-     KillAndRetry,
-+    /// An orphaned node was already reaped on exit 43; wait briefly and relaunch (#5577).
-+    RetryAfterOrphanReap,
-     /// Wait (with jitter) then relaunch.
-     BackoffAndRelaunch { secs: u64 },
- }
-@@ -245,6 +252,7 @@ pub(super) fn note_child_runtime(state: &mut WrapperState, runtime_secs: u64) {
-     if runtime_secs >= WRAPPER_MIN_HEALTHY_RUNTIME_SECS {
-         state.consecutive_failures = 0;
-         state.port_conflict_kills = 0;
-+        state.exit_43_reap_attempts = 0;
-         state.backoff_secs = WRAPPER_INITIAL_BACKOFF_SECS;
-     }
- }
-@@ -575,8 +583,157 @@ fn probation_update_after_task_end(
-     )
- }
- 
--/// Pure function: given current state and exit info, determine the next action
--/// and update the state. Testable without spawning processes.
-+/// Outcome of attempting a Unix orphan reap on exit 43 (#5577).
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+// Only the Unix loop constructs the reap variants.
-+#[cfg_attr(not(unix), allow(dead_code))]
-+pub(super) enum Exit43ReapOutcome {
-+    /// At least one orphaned node was signaled and reaped.
-+    Reaped,
-+    /// Completed normally and no eligible orphan existed (supervised or user-run holder).
-+    NoOrphan,
-+    /// macOS `launchctl list` failed/timed out while a candidate existed (spared safely).
-+    GuardFailed,
-+    /// Reap was interrupted by tray Quit; wrapper must exit cleanly.
-+    Aborted,
+-/// The approval page is meant to be opened directly, as a top-level page,
+-/// from the program that asked. Refuse a load the browser reports as coming
+-/// from another site or as a subresource/frame (which would also rotate the
+-/// page's nonce). Browsers that send no `Sec-Fetch-*` headers are not refused.
+-fn page_fetch_is_direct(headers: &HeaderMap) -> bool {
++/// How the browser says the approval page was requested.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++enum PageFetch {
++    /// Opened directly as a top-level page, or by a client that sends no
++    /// `Sec-Fetch-*` headers.
++    Direct,
++    /// A top-level document navigation started by another site. Firefox
++    /// reports an extension's `tabs.create` this way (#6910).
++    CrossSiteNavigation,
++    /// Anything else: a frame, a subresource, a script's fetch, or a
++    /// same-site load.
++    Other,
 +}
 +
-+/// Whether the Unix wrapper loop should attempt an orphan reap on exit 43
-+/// (`WRAPPER_EXIT_ALREADY_RUNNING`) before deciding to exit or back off
-+/// (#5577). Uses its own counter bounded by `WRAPPER_MAX_PORT_CONFLICT_KILLS`
-+/// so a perpetually respawning or unkillable orphan cannot spin without
-+/// backoff, while generic port-conflict kills never interfere with exit 43.
-+pub(super) fn should_reap_orphan_on_exit_43(state: &WrapperState) -> bool {
-+    state.exit_43_reap_attempts < WRAPPER_MAX_PORT_CONFLICT_KILLS
++/// Classify a load of the approval page from its `Sec-Fetch-*` headers.
++/// `CrossSiteNavigation` needs all three headers present: only a missing
++/// header on an otherwise direct load is given the benefit of the doubt.
++fn classify_page_fetch(headers: &HeaderMap) -> PageFetch {
+     let header = |name: &str| headers.get(name).and_then(|v| v.to_str().ok());
++    let is = |name: &str, want: &str| header(name).is_some_and(|v| v.eq_ignore_ascii_case(want));
+     let dest_ok = header("sec-fetch-dest").is_none_or(|d| d.eq_ignore_ascii_case("document"));
+     let site_ok = header("sec-fetch-site")
+         .is_none_or(|s| s.eq_ignore_ascii_case("none") || s.eq_ignore_ascii_case("same-origin"));
+-    dest_ok && site_ok
++    if dest_ok && site_ok {
++        PageFetch::Direct
++    } else if is("sec-fetch-site", "cross-site")
++        && is("sec-fetch-dest", "document")
++        && is("sec-fetch-mode", "navigate")
++    {
++        PageFetch::CrossSiteNavigation
++    } else {
++        PageFetch::Other
++    }
 +}
 +
-+/// Pure state-machine transition for child exit 43 (`WRAPPER_EXIT_ALREADY_RUNNING`),
-+/// mirroring the macOS launchd wrapper (#3967, #5577):
-+/// - Records `FailureSignature { exit_code: 43, is_port_conflict: true }`.
-+/// - `Exit43ReapOutcome::Reaped` (below budget): increments `exit_43_reap_attempts`,
-+///   resets initial backoff when `consecutive_failures == 0`, and returns
-+///   [`WrapperAction::RetryAfterOrphanReap`].
-+/// - `Exit43ReapOutcome::GuardFailed`: spares candidates and backs off
-+///   exponentially via [`Wr
++/// Whether `approve_id` names a live request made by a browser extension.
++fn is_extension_request(state: &AppGrantState, approve_id: &str) -> bool {
++    let mut pending = state.0.pending.lock();
++    sweep_expired(&mut pending, Instant::now());
++    pending
++        .values()
++        .any(|p| p.approve_id == approve_id && p.extension_origin.is_some())
+ }
+ 
+ #[derive(Deserialize)]
+@@ -1581,10 +1619,20 @@ async fn approve_page(
+     if let Some(r) = local_gate(connect_info.as_ref(), &headers) {
+         return r;
+     }
+-    if !page_fetch_is_direct(&headers) {
++    // Decided before the grant store is read or a nonce is minted, so that a
++    // refused load leaves a page that is already open usable.
++    let allowed = match classify_page_fetch(&headers) {
++        PageFetch::Direct => true,
++        PageFetch::CrossSiteNavigation => is_extension_request(&state, &approve_id),
++     
 ```
 
-**File**: `crates/core/src/config.rs` (modified, +5/-2)
+**File**: `crates/core/src/server/client_api/app_grants/tests.rs` (modified, +136/-0)
 ```diff
-@@ -2872,9 +2872,12 @@ fn first_warning(warned: &AtomicBool) -> bool {
-     !warned.swap(true, std::sync::atomic::Ordering::Relaxed)
+@@ -710,6 +710,126 @@ async fn approval_page_refuses_framed_and_cross_site_loads() {
+     assert_eq!(send(&r, req).await.0, StatusCode::OK);
  }
  
--/// Default graceful-shutdown drain window.
-+/// Default graceful-shutdown drain window, in seconds. Public so the service
-+/// wrappers' orphan-reap grace can be tested against it (#5577).
-+pub const DEFAULT_SHUTDOWN_DRAIN_SECS: u64 = 30;
++/// The headers Firefox sends when an extension opens a page with
++/// `tabs.create` (#6910).
++const FIREFOX_TABS_CREATE: [(&str, &str); 3] = [
++    ("sec-fetch-site", "cross-site"),
++    ("sec-fetch-mode", "navigate"),
++    ("sec-fetch-dest", "document"),
++];
 +
- fn default_shutdown_drain_secs() -> u64 {
--    30
-+    DEFAULT_SHUTDOWN_DRAIN_SECS
- }
++fn page_req_with(approve_id: &str, headers: &[(&'static str, &str)]) -> Request<Body> {
++    let mut req = page_req(approve_id);
++    for (name, value) in headers {
++        req.headers_mut().insert(*name, value.parse().unwrap());
++    }
++    req
++}
++
++/// #6910: Firefox reports an extension's `tabs.create` as a cross-site
++/// navigation. The page must open, and Allow on it must complete the grant.
++#[tokio::test]
++async fn firefox_tabs_create_opens_the_page_and_allow_completes_the_grant() {
++    let (state, _) = new_state();
++    let r = router(&state);
++    let (request_id, approve_id) = ext_create(&r, FIREFOX).await;
++
++    let (status, html) = send(&r, page_req_with(&approve_id, &FIREFOX_TABS_CREATE)).await;
++    assert_eq!(status, StatusCode::OK, "{html}");
++    assert!(
++        html.contains(FIREFOX),
++        "the page shows the extension origin"
++    );
++
++    let allow = approve_req(&approve_id, &nonce_of(&html), true, Some(SELF_ORIGIN));
++    let (status, body) = send(&r, allow).await;
++    assert_eq!(status, StatusCode::OK, "{body}");
++    // Reloaded before the extension connects, the page says it was answered.
++    let (status, _) = send(&r, page_req_with(&approve_id, &FIREFOX_TABS_CREATE)).await;
++    assert_eq!(status, StatusCode::GONE);
++
++    let (status, _, body) = send_cors(&r, ext_poll_req(&request_id, FIREFOX)).await;
++    assert_eq!(status, StatusCode::OK, "{body}");
++    let token = json(&body)["token"].as_str().unwrap().to_string();
++    assert!(matches!(
++        resolve_ext(&state, &token, FIREFOX).await,
++        GrantLookup::Granted(_)
++    ));
++}
++
++/// The cross-site exception is for extension requests only: a native client
++/// opens the page from outside the browser, so no site is ever its initiator.
++/// An id that names no request is refused the same way.
++#[tokio::test]
++async fn cross_site_navigation_is_refused_unless_an_extension_asked() {
++    let (state, _) = new_state();
++    let r = router(&state);
++    let (_, native) = create(&r).await;
++    let nonce = open_page(&r, &native).await;
++    for id in [native.as_str(), &"a".repeat(64)] {
++        let (status, _) = send(&r, page_req_with(id, &FIREFOX_TABS_CREATE)).await;
++        assert_eq!(status, StatusCode::FORBIDDEN, "{id}");
++    }
++    // An expired extension request is refused like an unknown one.
++    let (request_id, expired) = ext_create(&r, FIREFOX).await;
++    state.0.pending.lock().get_mut(&request_id).unwrap().expires = Instant::now();
++    let (status, body) = send(&r, page_req_with(&expired, &FIREFOX_TABS_CREATE)).await;
++    assert_eq!(status, StatusCode::FORBIDDEN);
++    assert!(body.contains("expired"), "{body}");
++    // The refused load did not replace the open page's nonce.
++    let allow = approve_req(&native, &nonce, true, Some(SELF_ORIGIN));
++    assert_eq!(send(&r, allow).await.0, StatusCode::OK);
++}
++
++/// Even for an extension request, a cross-site load is accepted only as a
++/// top-level document navigation that the browser reports as one, and no
++/// refused load replaces the nonce of the page already open.
++#[tokio::test]
++async fn extension_page_refuses_other_cross_site_loads_and_keeps_its_nonce() {
++    let (state, _) = new_state();
++    let r = router(&state);
++    let (_, approve_id) = ext_create(&r, FIREFOX).await;
++    let nonce = open_page(&r, &approve_id).await;
++    let cross = ("sec-fetch-site", "cross-site");
++    let navigate = ("sec-fetch-mode", "navigate");
++    let document = ("sec-fetch-dest", "document");
++    let refused: &[&[(&'static str, &str)]] = &[
++        &[cross, navigate, ("sec-fetch-dest", "iframe")],
++        &[cross, navigate, ("sec-fetch-dest", "object")],
++        &[cross, navigate, ("sec-fetch-dest", "empty")],
++        &[cross, document, ("sec-fetch-mode", "no-cors")],
++        &[cross, document, ("sec-fetch-mode", "cors")],
++        // A header the exception needs is missing.
++        &[cross, navigate],
++        &[cross, document],
++        &[cross],
++        // Never how a browser reports an extension: another port or subdomain
++        // of this host.
++        &[("sec-fetch-site", "same-site"), navigate, document],
++    ];
++    for headers in refused {
++        let (status, _) = send(&r, page_req_with(&approve_id, headers)).await;
++        assert_eq!(status, StatusCode::FORBIDDEN, "{headers:?}");
++    }
++    let allow = approve_req(&approve_id, &nonce, true, Some(SELF_ORIGIN));
++    assert_eq!(send(&r, allow).await.0, StatusCode::OK);
++}
++
++/// A refused load is answered before the grant store is consulted, so a full
++/// store does not turn the
+```
+
+**File**: `docs/client-api-exposure.md` (modified, +4/-1)
+```diff
+@@ -267,7 +267,10 @@ the user and two polls open. The approval page shows the extension's origin
+ next to the app, and the grant is bound to that origin and listed with it on
+ the Apps and permissions page. Extension grants count toward the same limit
+ as native grants. The extension should open the approval page with
+-`tabs.create`; the page refuses a load the browser reports as cross-site.
++`tabs.create`. Firefox reports that as a cross-site load (#6910), so for a
++request an extension made, the page accepts a cross-site load that is a
++top-level document navigation. It refuses every other cross-site load, such as
++a frame or a script's fetch, and refuses all of them for a native request.
  
- /// Per-node resident memory profile.
+ An upgrade whose `Origin` is an extension's is never accepted for its scheme
+ alone. It is accepted only when its single `freenet-grant.<token>` WebSocket
+```
+
+---
+
+### Incident Patch 3: `e95c26e7` (2026-12-23)
+**Commit Message**: fix(put): end the attempt when the code-hash hop times out (#6918)
+
+**File**: `.claude/rules/operations.md` (modified, +7/-0)
+```diff
+@@ -402,6 +402,13 @@ cap still allows one, the driver asks that hop once more if it is still
+ connected (`reask_live_hop`, once per PUT): a stream failure usually leaves the
+ connection up, and on a one-peer node that hop is the only retry. A dispatch
+ failure clears the hop, so it is never re-asked.
++A code-hash forward (#5707) waits on a transaction of its own, so once the
++loopback relay's `OPERATION_TTL` wait for it elapses nothing can answer the
++attempt: the relay reports `PUT_HOP_TIMED_OUT_CAUSE` and the driver treats it
++as an ambiguous timeout (#3465). A relay path that stops listening for an
++attempt's reply should likewise end the attempt, not leave it to the stall
++watchdog. Not yet done for a code-hash waiter that closes without a reply (a
++local callback drop): that arm still defers to the originator's own timeout.
+ Each undelivered attempt raises the advancement cap by one, up to
+ `MAX_PEER_ADVANCEMENTS_NON_STREAMING`, and a streaming PUT's retries share one
+ `STREAMING_ATTEMPT_TIMEOUT_CAP` wall-clock budget. A timeout alone stays
+```
+
+**File**: `crates/core/src/operations/op_ctx.rs` (modified, +10/-7)
+```diff
+@@ -587,14 +587,15 @@ pub(crate) trait RetryDriver {
+     /// that peer as a later attempt's FIRST hop (see
+     /// [`Self::first_hop_exclusions`]), and nowhere else: a relay also answers
+     /// `NotFound` when its own downstream send failed or its connection
+-    /// dropped, so the peer may still be the only route to a host. Timeouts
+-    /// and disconnects are not reported here. Default: ignore.
++    /// dropped, so the peer may still be the only route to a host. The loop's
++    /// own timeouts and disconnects are not reported here. Default: ignore.
+     fn on_not_found_hop(&mut self, _hop: Option<&crate::ring::PeerKeyLocation>) {}
+ 
+     /// How the router labels the attempt that just ended in
+     /// [`AttemptOutcome::Retry`]. Defaults to `NotFound`; a driver whose
+     /// `classify` saw a reply for a different contract than the one requested
+-    /// returns `WrongReply`, a definite failure for the peer that sent it.
++    /// returns `WrongReply`, a definite failure for the peer that sent it, and
++    /// PUT returns `Timeout` for a hop its loopback relay reports as silent.
+     /// Called once per `Retry`, after [`Self::on_not_found_hop`].
+     fn retry_failure_label(&mut self) -> crate::operations::route_attempt::AttemptFailure {
+         crate::operations::route_attempt::AttemptFailure::NotFound
+@@ -1121,11 +1122,13 @@ pub(crate) async fn drive_retry_loop<D: RetryDriver>(
+                     outcome = "retry",
+                     "{op_label}: peer indicated retry; advancing"
+                 );
+-                // `Retry` means the peer answered but could not serve the
+-                // request: GET's `NotFound`, and PUT's `ReplyClass::Overloaded`
++                // `Retry` means the attempt got an answer that did not serve
++                // the request: GET's `NotFound`, PUT's `ReplyClass::Overloaded`
+                 // (a hop that could not take the PUT for overload,
+-                // ANT-2026-K0YQ8CG4). Both are recorded as a NotFound-class
+-                // attempt failure against that hop.
++                // ANT-2026-K0YQ8CG4) or `WrongKey`, and PUT's `HopTimedOut`,
++                // where the loopback relay answers for a silent hop (#3465).
++                // The driver's `retry_failure_label` says how the hop is
++                // labelled.
+                 driver.on_not_found_hop(attempt_hop.as_ref());
+                 let retry_label = driver.retry_failure_label();
+                 record_attempt_failure(driver, attempt_hop, retry_label);
+```
+
+**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +271/-25)
+```diff
+@@ -241,8 +241,9 @@ fn exclude_first_hop(excluded: &mut Vec<std::net::SocketAddr>, hop: Option<&Peer
+ /// A streaming PUT gets one attempt
+ /// (`MAX_PEER_ADVANCEMENTS_STREAMING == 0`), plus one more for each attempt
+ /// known not to have left this node (see "Known-undelivered attempts" below).
+-/// Its watchdog abandoning the wait for a downstream reply is the way it
+-/// reaches `Exhausted` with the last attempt ambiguous, and by construction (`drive_relay_put`'s Step 1) the contract is already
++/// Giving up on a downstream reply (its stall watchdog, or the first hop
++/// leaving the code-hash request unanswered) is the way it reaches `Exhausted`
++/// with the last attempt ambiguous, and by construction (`drive_relay_put`'s Step 1) the contract is already
+ /// durably stored on this node before any downstream dispatch is even
+ /// attempted. So "exhausted" there means "we gave up waiting to hear back",
+ /// not "the PUT failed" — PROVIDED the local store had actually finished
+@@ -649,6 +650,10 @@ async fn drive_client_put_inner(
+         /// while another candidate exists; `retry_failure_label` then
+         /// consumes it.
+         last_reply_wrong_key: bool,
++        /// The last classified reply said the first hop timed out
++        /// ([`PUT_HOP_TIMED_OUT_CAUSE`]). Gets the same hop exclusion and router
++        /// label as an attempt that timed out in `drive_retry_loop`.
++        last_reply_hop_timed_out: bool,
+         /// The first hop of the attempt that just ended with its connection
+         /// reported lost (`on_attempt_peer_disconnected`). Cleared when the
+         /// next attempt starts. Read by `advance`, which may ask that hop
+@@ -712,6 +717,7 @@ async fn drive_client_put_inner(
+ 
+         fn classify(&mut self, reply: NetMessage) -> AttemptOutcome<Self::Terminal> {
+             self.last_reply_wrong_key = false;
++            self.last_reply_hop_timed_out = false;
+             match classify_reply(&self.key, &reply) {
+                 // The loopback relay's own local finalization (no peer left to
+                 // forward to) answers `Stored` with hop_count 0, which no
+@@ -739,6 +745,12 @@ async fn drive_client_put_inner(
+                     // hop never saw the request.
+                     AttemptOutcome::Retry
+                 }
++                // Neither undelivered nor a failure to report: `advance` treats
++                // it as it does a driver-side timeout (#5458).
++                ReplyClass::HopTimedOut => {
++                    self.last_reply_hop_timed_out = true;
++                    AttemptOutcome::Retry
++                }
+                 ReplyClass::TerminalError { cause } => AttemptOutcome::Terminal((Err(cause), None)),
+                 ReplyClass::Overloaded => {
+                     self.last_reply_overloaded = true;
+@@ -872,12 +884,12 @@ async fn drive_client_put_inner(
+         }
+ 
+         // Called on every `Retry`, with the hop the loopback relay forwarded
+-        // that attempt to. For PUT only an overload reply or a reply for
+-        // another contract produces `Retry`; the flags keep it so if that
+-        // ever changes.
++        // that attempt to. For PUT only an overload reply, a reply for another
++        // contract or a first-hop timeout excludes the hop. An undelivered
++        // forward does not: the hop never saw it.
+         fn on_not_found_hop(&mut self, hop: Option<&PeerKeyLocation>) {
+             let overloaded = std::mem::take(&mut self.last_reply_overloaded);
+-            if !overloaded && !self.last_reply_wrong_key {
++            if !overloaded && !self.last_reply_wrong_key && !self.last_reply_hop_timed_out {
+                 return;
+             }
+             exclude_first_hop(&mut self.excluded_first_hops, hop);
+@@ -886,6 +898,8 @@ async fn drive_client_put_inner(
+         fn retry_failure_label(&mut self) -> crate::operations::route_attempt::AttemptFailure {
+             if std::mem::take(&mut self.last_reply_wrong_key) {
+                 crate::operations::route_attempt::AttemptFailure::WrongReply
++            } else if std::mem::take(&mut self.last_reply_hop_timed_out) {
++                crate::operations::route_attempt::AttemptFailure::Timeout
+             } else {
+                 crate::operations::route_attempt::AttemptFailure::NotFound
+             }
+@@ -962,6 +976,7 @@ async fn drive_client_put_inner(
+         excluded_first_hops: initial_exclusions,
+         last_reply_overloaded: false,
+         last_reply_wrong_key: false,
++        last_reply_hop_timed_out: false,
+         last_disconnected_hop: None,
+         reasked_live_hop: false,
+         undelivered_attempts: 0,
+@@ -1871,6 +1886,10 @@ enum ReplyClass {
+     /// (`PUT_FORWARD_UNDELIVERED_CAUSE`): the PUT is known not to have left
+     /// this node. Not terminal: the driver tries its next peer.
+     ForwardUndelivered,
++    /// The originator-loopback relay's code-hash request to the first hop went
++    /// unanswered (`PUT_HOP_TIMED_OUT_CAUSE`). An ambiguo
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6913** (2026-12-23): ci: let the Claude rule review run on fork PRs (@sanity)
-- **PR #6911** (2026-12-22): fix: say why a service report has no logs (@sanity)
-- **PR #6908** (2026-12-22): fix(open-link): reach the local node when 127.0.0.1 is taken (@sanity)
-- **PR #6905** (2026-12-22): fix(service): reap same-version orphans on macOS exit 43 with a launchd guard (@sanity)
-- **PR #6904** (2026-12-22): build: sync main to 0.2.180 after release (@sanity)
-- **PR #6903** (2026-12-22): fix(get): fail fast with EmptyRing when no gateways are reachable (@sanity)
+- **PR #6920** (2026-12-23): fix(hosting): free code when it fills the disk budget and writes fail (@sanity)
+- **PR #6919** (2026-12-23): fix: open the extension approval page from Firefox tabs.create (@sanity)
+- **PR #6918** (2026-12-23): fix(put): end the attempt when the code-hash hop times out (@sanity)
+- **PR #6917** (2026-12-23): fix(gateway): follow dark mode on the shell page background (@sanity)
+- **PR #6916** (2026-12-23): fix(config): state the real connection-count defaults in --help (@sanity)
+- **PR #6915** (2026-12-23): fix: bound the contract handler response and control queues (@sanity)
 
 ---
 
@@ -2808,61 +2432,55 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. say why a service report has no logs
+## X. hosting): free code when it fills the disk budget and writes fail
 
 **RULE**:
-When implementing operations in `crates/core/src/bin/commands/report.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/ring/hosting.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a95a7979`: say why a service report has no logs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `996e7d63`: hosting): free code when it fills the disk budget and writes fail. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/bin/commands/report.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/ring/hosting.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Why logs are missing or incomplete: the log directory or a log file
-    /// (the wrapper log included) could not be read, or there was nothing
-    /// there. Without it every one of those looks like a node that logged
-    /// `0 bytes` (#5234).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub logs_error: Option<String>,
-        let mut problems = LogProblems::default();
-        // Find log files - support both legacy names and rolling log patterns
-        let main_log_files = find_log_files(&log_dir, "freenet", &mut problems);
-        let error_log_files = find_log_files(&log_dir, "freenet.error", &mut problems);
-
-        let (main_log, main_log_original_size) =
-            read_and_merge_log_files(&main_log_files, &mut problems);
-        let (error_log, error_log_original_size) =
-            read_and_merge_log_files(&error_log_files, &mut problems);
-
-        // Nothing failed, yet there may be nothing to send: say which it is.
-        if problems.0.is_empty() {
-            if main_log_files.is_empty() && error_log_files.is_empty() {
-                problems.push(format!("no log files found in {}", log_dir.display()));
-            } else if main_log_or
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+    /// Consecutive budget recomputes in which code blobs (plus the compile
+    /// cache's floor) left no room for state above the eviction floor (#5652).
+    /// Eviction charges state and parameters, not code, so the disk axis alone
+    /// cannot act then.
+    code_pressure_readings: AtomicU64,
+    /// A disk admission was refused since the last budget recompute.
+    disk_write_refused: AtomicBool,
+    /// Set by a recompute when code pressure has lasted
+    /// [`DISK_BUDGET_SHRINK_WINDOW`] readings and writes are being refused;
+    /// the next sweep then sheds one batch to free code.
+    code_shed_due: AtomicBool,
+            code_pressure_readings: AtomicU64::new(0),
+            disk_write_refused: AtomicBool::new(false),
+            code_shed_due: AtomicBool::new(false),
+    ///      or a write refused since the last recompute (#5652)
+        // A refused write is a wedge even below the gate: the write that does
+        // not fit may be the only one arriving (#5652).
+        let confirmed_admission_wedge = (stats.total_bytes >= admission_budget
+            || self.disk_write_refused.load(Ordering::Relaxed))
+       
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        // Find log files - support both legacy names and rolling log patterns
-        let main_log_files = find_log_files(&log_dir, "freenet");
-        let error_log_files = find_log_files(&log_dir, "freenet.error");
-        let (main_log, main_log_original_size) = read_and_merge_log_files(&main_log_files);
-        let (error_log, error_log_original_size) = read_and_merge_log_files(&error_log_files);
-            wrapper_log: read_wrapper_log_tail(&log_dir, MAX_WRAPPER_LOG_SIZE),
-            "  - Logs: {} (last {} min of {} on disk; {})",
-            log_contents(report.home_rewritten)
-            "  - Logs: {} ({})",
-            format_bytes(filtered_size),
-            log_contents(report.home_rewritten)
+use std::sync::atomic::{AtomicU64, Ordering};
+        let confirmed_admission_wedge =
+            stats.total_bytes >= admission_budget && projected_debounced <= raw_effective;
+        let (used, non_state_disk) = {
+        // eliminating the `#5652` dead-band on all normal disks.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a95a7979` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `996e7d63` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

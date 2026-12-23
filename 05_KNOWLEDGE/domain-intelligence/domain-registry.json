@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T09:05:23.644Z",
+  "last_updated": "2026-12-23T09:33:49.977Z",
   "total_records": 4671,
   "domains": {
     "A": {
@@ -12037,8 +12037,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "69bedc09e6d4c4dd6da8542533ebd1b80c03f227ba42c0cfc5ac754b34e5d466",
-      "created_at": "2026-12-23T02:04:45.073Z"
+      "content_hash": "2d7be4669a398604f444915be296c88596a11e9b5056a14b9dc32a939693d8d1",
+      "created_at": "2026-12-23T09:33:40.865Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -12115,8 +12115,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "fa2bae79334eec0653a8485ba143490373c758dd03666ec6fe15ff7a75ff2512",
-      "created_at": "2026-12-23T02:04:53.374Z"
+      "content_hash": "9e4dc9fd4be0d98f1e2a4dc76a06711a2c7c20743446e5d8c1f7404ab3bb23af",
+      "created_at": "2026-12-23T09:33:49.977Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -26752,8 +26752,8 @@
       "title": "Research & Knowledge Intelligence: HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-research-knowled.md",
       "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
-      "content_hash": "693cbe306418142edf4536c7ddc1f86d71eb930a36fcc65db7e1d4e55ab189ed",
-      "created_at": "2026-12-09T04:32:04.111Z"
+      "content_hash": "a748f3eb72076a29e08a16211d71ec77af2b3bdf832193c544a6b7ace1195756",
+      "created_at": "2026-12-23T09:33:25.328Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggr": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggr",
@@ -26761,8 +26761,8 @@
       "title": "Research & Knowledge Intelligence: hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings-resear.md",
       "repository": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings",
-      "content_hash": "2e6007058b42c9ec72a0c5b0cf9d8e903aa3e80614d49adb298a79a26befc5b9",
-      "created_at": "2026-12-09T04:32:19.831Z"
+      "content_hash": "61326d140beea14f022b043a176066a5c110595254f0c15399c1fd75ed5df5db",
+      "created_at": "2026-12-23T09:33:45.595Z"
     },
     "domain_intelligence-technical-construction-intelligence-stakater-reloader-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stakater-reloader-learnings-core-invariants",
@@ -68939,8 +68939,8 @@
       "title": "Architecture Intelligence: anshpay/simbox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-anshpay-simbox-architecture-intelligence-anshpay-simbox-core-invariants.md",
       "repository": "anshpay/simbox",
-      "content_hash": "3414bd273990c6a9c9f3fb515eb69f6c65ea5303d8838fad3010c4606e915303",
-      "created_at": "2026-12-19T20:53:59.018Z"
+      "content_hash": "a45db21158682715a00646ab5ca7dae045b082bb3d9e8e76b62d01a398f5cbb2",
+      "created_at": "2026-12-23T09:33:35.817Z"
     },
     "DOM-D-474BE051": {
       "record_id": "DOM-D-474BE051",
@@ -68999,8 +68999,8 @@
       "title": "Architecture Intelligence: anshpay-simbox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-anshpay-simbox-learnings-architecture-intelligence-anshpay-simbox-learnings-core.md",
       "repository": "anshpay-simbox-learnings",
-      "content_hash": "c4f4c5082cb172623d6f5245ae29347d7ea5ad58a69a96d2efaa98f1dd6c0e38",
-      "created_at": "2026-12-19T20:54:07.861Z"
+      "content_hash": "b5ce7096ae01fee0bb7a46a7b827a99f21dfbfbe13e036548828c8d4519818fa",
+      "created_at": "2026-12-23T09:33:47.993Z"
     },
     "domain_intelligence-human-need-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-dnscontrol-dnscontrol-core-invariants",

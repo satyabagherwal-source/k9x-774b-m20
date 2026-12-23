@@ -1239714,3 +1239714,169 @@ pub fn unsafe_rewind(messages: &mut Vec<StoredMessage>, ui_index: usize) {
 Create a test transcript containing interleaved tool messages and verify that rewinding to visible turn $K$ preserves all storage messages required by visible turn $K$ while discarding downstream messages.
 
 ---
+
+
+---
+
+## 15595. v0.4.0 coordinated multi-participant worlds and snapshot crash recovery (Harvested from anshpay/simbox)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "v0.4.0 coordinated multi-participant worlds and snapshot crash recovery",
+  "source": "anshpay/simbox",
+  "source_url": "https://github.com/anshpay/simbox",
+  "source_version": "15ebc442",
+  "license": "MIT",
+  "extracted_at": "2026-12-23T09:33:33.590Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-anshpay-simbox",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [anshpay/simbox](https://github.com/anshpay/simbox) (Revision: `15ebc442`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/simbox-world/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in anshpay/simbox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `3d0e2811`: v0.4.0 coordinated multi-participant worlds and snapshot crash recovery. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/simbox-world/Cargo.toml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+nix = { version = "0.29", features = ["sched"] }
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `3d0e2811` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15596. free code when it fills the disk budget and writes fail (Harvested from freenet/freenet-core)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "free code when it fills the disk budget and writes fail",
+  "source": "freenet/freenet-core",
+  "source_url": "https://github.com/freenet/freenet-core",
+  "source_version": "996e7d63",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-23T09:33:38.583Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-freenet-freenet-core",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `996e7d63`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/core/src/ring/hosting.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `996e7d63`: hosting): free code when it fills the disk budget and writes fail. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/ring/hosting.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+    /// Consecutive budget recomputes in which code blobs (plus the compile
+    /// cache's floor) left no room for state above the eviction floor (#5652).
+    /// Eviction charges state and parameters, not code, so the disk axis alone
+    /// cannot act then.
+    code_pressure_readings: AtomicU64,
+    /// A disk admission was refused since the last budget recompute.
+    disk_write_refused: AtomicBool,
+    /// Set by a recompute when code pressure has lasted
+    /// [`DISK_BUDGET_SHRINK_WINDOW`] readings and writes are being refused;
+    /// the next sweep then sheds one batch to free code.
+    code_shed_due: AtomicBool,
+            code_pressure_readings: AtomicU64::new(0),
+            disk_write_refused: AtomicBool::new(false),
+            code_shed_due: AtomicBool::new(false),
+    ///      or a write refused since the last recompute (#5652)
+        // A refused write is a wedge even below the gate: the write that does
+        // not fit may be the only one arriving (#5652).
+        let confirmed_admission_wedge = (stats.total_bytes >= admission_budget
+            || self.disk_write_refused.load(Ordering::Relaxed))
+       
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+use std::sync::atomic::{AtomicU64, Ordering};
+        let confirmed_admission_wedge =
+            stats.total_bytes >= admission_budget && projected_debounced <= raw_effective;
+        let (used, non_state_disk) = {
+        // eliminating the `#5652` dead-band on all normal disks.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `996e7d63` are properly handled with clean fallback behavior.

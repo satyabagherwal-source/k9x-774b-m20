@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "b8a01d71",
+    "sourceVersion": "996e7d63",
     "license": "NOASSERTION",
-    "contentHash": "a1d01cd08d3e9f8ce83600a18ea9ab3ea4e2e429fe471d9f93915b89c73e7ac1",
-    "lastHarvestedAt": "2026-12-23T02:04:44.291Z",
+    "contentHash": "4926de594e3e91a73d3f7beea314c995cba8a72c13485cf898a709c9f6596afd",
+    "lastHarvestedAt": "2026-12-23T09:33:39.851Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -12705,8 +12705,8 @@
     "sourceUrl": "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
     "sourceVersion": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
     "license": "Open-Source",
-    "contentHash": "83426494be5e52f53f7ea3b05d9ea2b7f57edf691716a653ba9772aa0b4d36ac",
-    "lastHarvestedAt": "2026-12-17T10:06:55.683Z",
+    "contentHash": "fa23db24e3dbddb11af527a4d450878df52bdce9784b21d65b485342ce948695",
+    "lastHarvestedAt": "2026-12-23T09:33:24.768Z",
     "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf"
   },
   "hf-n4ze3m-tiny-voca": {
@@ -14713,10 +14713,10 @@
     "repository": "anshpay/simbox",
     "platform": "github",
     "sourceUrl": "https://github.com/anshpay/simbox",
-    "sourceVersion": "865458ad",
+    "sourceVersion": "15ebc442",
     "license": "MIT",
-    "contentHash": "9767ae6eec8c7a77207804c3c80bf5242151a92f8d1f44d37c1fa0fc54d4535a",
-    "lastHarvestedAt": "2026-12-19T20:53:58.318Z",
+    "contentHash": "f8901ee19a972495834c1ae506ad9f6d3a11bf7a2a34b702bfacbc40f2b5a7eb",
+    "lastHarvestedAt": "2026-12-23T09:33:34.777Z",
     "learningId": "learn-github-anshpay-simbox"
   },
   "pierridotite-mobile-agent-testers": {

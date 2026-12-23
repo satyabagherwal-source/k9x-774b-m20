@@ -21300,3 +21300,6 @@ Every entry in this ledger must capture:
 | `learn-dom-h-83df609c` | `project://1jehuang-jcode` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/1jehuang-jcode-learnings.md` | 2026-12-23T08:17:10.695Z |
 | `learn-huggingface-autotrust-autotrust-decider-pro-vision-27b` | `https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-23T08:44:58.961Z |
 | `learn-huggingface-ifm-pan2` | `https://huggingface.co/IFM/PAN2` | `hf-ifm-pan` | Multi-dimensional audit evidence | 2026-12-23T09:05:15.779Z |
+| `learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf` | `https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | `hf-hauhauc` | Multi-dimensional audit evidence | 2026-12-23T09:33:24.768Z |
+| `learn-github-anshpay-simbox` | `https://github.com/anshpay/simbox` | `15ebc442` | Multi-dimensional audit evidence | 2026-12-23T09:33:34.777Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `996e7d63` | Multi-dimensional audit evidence | 2026-12-23T09:33:39.851Z |

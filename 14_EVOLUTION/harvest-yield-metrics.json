@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T09:05:15.786Z",
-  "total_cycles_completed": 19963,
-  "total_learnings_persisted": 19963,
-  "total_rules_promoted": 16861,
+  "last_updated": "2026-12-23T09:33:39.861Z",
+  "total_cycles_completed": 19966,
+  "total_learnings_persisted": 19966,
+  "total_rules_promoted": 16863,
   "history": [
-    {
-      "timestamp": "2026-12-22T17:10:51.287Z",
-      "repository": "LoyalAI/loyal-6gb",
-      "learningId": "learn-huggingface-loyalai-loyal-6gb",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T17:10:55.821Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T17:11:00.766Z",
-      "repository": "sozercan/kaset",
-      "learningId": "learn-github-sozercan-kaset",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T17:11:02.772Z",
       "repository": "nats-io/nats.go",
@@ -1403,6 +1382,27 @@
       "repository": "IFM/PAN2",
       "learningId": "learn-huggingface-ifm-pan2",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T09:33:24.778Z",
+      "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+      "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T09:33:34.786Z",
+      "repository": "anshpay/simbox",
+      "learningId": "learn-github-anshpay-simbox",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T09:33:39.861Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
