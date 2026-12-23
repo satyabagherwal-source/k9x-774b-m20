@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T16:12:36.476Z",
-    "lastVerified": "2026-12-23T16:12:36.476Z",
+    "lastChecked": "2026-12-23T16:34:04.425Z",
+    "lastVerified": "2026-12-23T16:34:04.425Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -172,5 +172,84 @@
     "lastChecked": "2026-12-23T16:12:36.471Z",
     "revisionIdentifier": "883a0729",
     "lastVerified": "2026-12-23T16:12:36.471Z"
+  },
+  "herdrdev-herdr": {
+    "name": "herdr",
+    "officialUrl": "https://github.com/herdrdev/herdr",
+    "lastChecked": "2026-12-23T16:33:36.719Z",
+    "revisionIdentifier": "fc0f99a5",
+    "lastVerified": "2026-12-23T16:33:36.719Z"
+  },
+  "hf-abenzerps-qwen-image-2.1-uncensored-gguf": {
+    "name": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+    "officialUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-23T16:33:40.201Z",
+    "lastVerified": "2026-12-23T16:33:40.201Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
+    "contentHash": "a26325c0d4f93a3aa52ec61e43ee07d7dd70edafc4cc93323f035df0256b6be0",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "storybookjs-storybook": {
+    "name": "storybookjs/storybook",
+    "officialUrl": "https://github.com/storybookjs/storybook",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-23T16:33:46.716Z",
+    "lastVerified": "2026-12-23T16:33:46.716Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-storybookjs-storybook",
+    "contentHash": "3908fafb2d3ae5a705f0bef75f1059bd0b7de94b38560f2a40e50dd23e23f74e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "actions-actions-runner-controller": {
+    "name": "actions-runner-controller",
+    "officialUrl": "https://github.com/actions/actions-runner-controller",
+    "lastChecked": "2026-12-23T16:33:44.423Z",
+    "revisionIdentifier": "98a91128",
+    "lastVerified": "2026-12-23T16:33:44.423Z"
+  },
+  "microsoft-agent-governance-toolkit": {
+    "name": "agent-governance-toolkit",
+    "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
+    "lastChecked": "2026-12-23T16:33:46.692Z",
+    "revisionIdentifier": "fff735d1",
+    "lastVerified": "2026-12-23T16:33:46.692Z"
+  },
+  "pathwaycom-llm-app": {
+    "name": "llm-app",
+    "officialUrl": "https://github.com/pathwaycom/llm-app",
+    "lastChecked": "2026-12-23T16:33:49.481Z",
+    "revisionIdentifier": "53c6382b",
+    "lastVerified": "2026-12-23T16:33:49.481Z"
+  },
+  "nucleoidai-nucleoid": {
+    "name": "NucleoidAI/Nucleoid",
+    "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-23T16:33:56.950Z",
+    "lastVerified": "2026-12-23T16:33:56.950Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "f00eae0e9176c3521758aac63e46c0bbe1429e90353ecc407e6b6ecbe99bf625",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

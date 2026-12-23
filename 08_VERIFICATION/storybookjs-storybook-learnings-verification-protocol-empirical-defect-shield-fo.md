@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T10:57:10.920Z",
+  "timestamp": "2026-12-23T16:34:06.686Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-storybookjs-storybook-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [storybookjs-storybook-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T10:57:10.920Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T16:34:06.686Z`  
 > **Learning ID**: `LEARN-EVO-storybookjs-storybook-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source**: github ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
-> **Source Version**: `383d90d6`  
+> **Source Version**: `7c4070b4`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T10:57:00.566Z  
+> **Timestamp**: 2026-12-23T16:33:46.722Z  
 > **Learning ID**: `learn-github-storybookjs-storybook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T10:57:00.560Z  
+> **Harvest Timestamp**: 2026-12-23T16:33:46.716Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 92072 stars
+- **Stars / Engagement**: 92077 stars
 
 ---
 
@@ -601,443 +601,71 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5be000be` (2026-12-22)
-**Commit Message**: Merge pull request #38335 from mohitkale/fix/nextjs-vite-tsconfig-paths-oom
+### Incident Patch 1: `7c4070b4` (2026-12-23)
+**Commit Message**: Merge pull request #38447 from storybookjs/docs-fix-nightly-docs-check
 
-Nextjs-Vite: Fix out-of-memory crash when vite-tsconfig-paths is registered twice
+Docs: Fix broken CSF link and missing CSF 3 banners in indexer docs
 
-**File**: `code/lib/vite-plugin-storybook-nextjs/src/index.ts` (modified, +2/-9)
+**File**: `docs/_snippets/main-config-indexers-custom-naming-story.md` (modified, +2/-0)
 ```diff
-@@ -3,11 +3,11 @@ import { dirname, resolve } from 'pathe';
- import { createRequire } from 'node:module';
- import type { NextConfigComplete } from 'next/dist/server/config-shared.js';
- import type { PluginOption } from 'vite';
--import tsconfigPaths from 'vite-tsconfig-paths';
+@@ -83,6 +83,7 @@ export const Default = meta.story({
+ ```
  
- import { vitePluginNextEnv } from './plugins/next-env/plugin.ts';
- import { vitePluginNextFont } from './plugins/next-font/plugin.ts';
- import { vitePluginNextSwc } from './plugins/next-swc/plugin.ts';
-+import { vitePluginTsconfigPaths } from './plugins/tsconfig-paths/plugin.ts';
+ ```js filename="src/Widget.demo.js" renderer="common" language="js" tabTitle="CSF 3"
++// ⚠️ CSF versions 1, 2, and 3 will be removed in a future version of Storybook. Upgrade to CSF 4: https://storybook.js.org/docs/11/writing-stories/csf/upgrade
+ export default {
+   title: 'Example/Widget',
+ };
+@@ -93,6 +94,7 @@ export const Default = {
+ ```
  
- import './polyfills/promise-with-resolvers.ts';
- import nextLoadJsConfig from 'next/dist/build/load-jsconfig.js';
-@@ -68,14 +68,7 @@ function VitePlugin({ dir = process.cwd(), image }: PluginOptions = {}): PluginO
-       ? null
-       : nextConfigResolver.promise.then(async (nextConfig) => {
-           const loadedJSConfig = await loadJsConfig(resolvedDir, nextConfig);
--          const { enforce, ...tsconfigPathConfig } = tsconfigPaths({
--            root: resolvedDir,
--            ...(loadedJSConfig.jsConfigPath ? { projects: [loadedJSConfig.jsConfigPath] } : {}),
--          });
--
--          return {
--            ...tsconfigPathConfig,
--          };
-+          return vitePluginTsconfigPaths(resolvedDir, loadedJSConfig.jsConfigPath);
-         }),
-     {
-       name: 'vite-plugin-storybook-nextjs',
-```
-
-**File**: `code/lib/vite-plugin-storybook-nextjs/src/plugins/tsconfig-paths/plugin.test.ts` (added, +103/-0)
-```diff
-@@ -0,0 +1,103 @@
-+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
-+import { tmpdir } from 'node:os';
-+import { join } from 'pathe';
-+import { afterEach, beforeEach, expect, it } from 'vitest';
-+
-+import { type Plugin, createServer } from 'vite';
-+import tsconfigPaths from 'vite-tsconfig-paths';
-+
-+import { vitePluginTsconfigPaths } from './plugin.ts';
-+
-+let root: string;
-+
-+beforeEach(async () => {
-+  root = await mkdtemp(join(tmpdir(), 'storybook-tsconfig-paths-'));
-+  await mkdir(join(root, 'src'));
-+  await writeFile(join(root, 'src/Button.ts'), 'export default 1;');
-+});
-+
-+afterEach(async () => {
-+  await rm(root, { recursive: true, force: true });
-+});
-+
-+async function resolve(plugins: Plugin[], id: string) {
-+  let calls = 0;
-+  const server = await createServer({
-+    root,
-+    configFile: false,
-+    server: { middlewareMode: true, watch: null },
-+    optimizeDeps: { noDiscovery: true },
-+    plugins: [
-+      {
-+        name: 'fail-on-recursion',
-+        enforce: 'pre',
-+        resolveId() {
-+          // Fail before a regression can exhaust the test worker's memory.
-+          if (++calls > 20) {
-+            throw new Error('Recursive path mapping');
-+          }
-+        },
-+      },
-+      ...plugins,
-+    ],
-+  });
-+
-+  try {
-+    return await server.pluginContainer.resolveId(id, join(root, 'src/story.ts'));
-+  } finally {
-+    await server.close();
-+  }
-+}
-+
-+it('keeps Next.js aliases when the project plugin targets a different tsconfig', async () => {
-+  await mkdir(join(root, 'ui'));
-+  await writeFile(join(root, 'ui/tsconfig.json'), '{}');
-+  await writeFile(
-+    join(root, 'tsconfig.json'),
-+    JSON.stringify({ compilerOptions: { paths: { '@/*': ['./src/*'] } } })
-+  );
-+
-+  const project = tsconfigPaths({ root, projects: ['ui/tsconfig.json'] });
-+  const storybook = vitePluginTsconfigPaths(root, join(root, 'tsconfig.json'));
-+  const result = await resolve([project, storybook], '@/Button');
-+  expect(result?.id).toBe(join(root, 'src/Button.ts'));
-+});
-+
-+it.each(['alias', 'plugin'])(
-+  'resolves a second Next.js path after redirecting via %s',
-+  async (kind) => {
-+    const config = join(root, 'tsconfig.json');
-+    await writeFile(config, JSON.stringify({ compilerOptions: { paths: { '@/*': ['./src/*'] } } }));
-+    const target = /^.*[\\/]src[\\/]redirect$/;
-+    const redirect: Plugin = {
-+      name: 'redirect',
-+      config() {
-+        if (kind === 'alias') {
-+          return { resolve: { alias: [{ find: target, replacement: '@/Button' }] } };
-+        }
-+      },
-+      resolveId(id, importer, options) {
-+        if (kind === 'plugin' && target.test(id)) {
-+          return this.resolve('@/Button', importer, { ...options });
-+        }
-+      },
-+    };
-+
-+    const result = await resolve([vitePluginTsconfigPaths(root, config), redirect], '@/redirect');
-+    expect(result?.id).toBe(join(root, 'src/Button.ts'));
-+  }
-+);
-+
-+it.each(['project', 'storybook'])(
-+  'stops recursive wildcard mappings with another %s plugin',
-+  async (kind) => {
-+    const config = join(root, 'tsconfig.json');
-+    await writeFile(config, JSON.stringify({ compilerOptions: { paths: { '*': ['./src/*'] } } }));
-+    const first =
-+      kind === 'project' ? tsconfigPaths({ root }) : vitePluginTsconfigPaths(root, config);
-+
-+    expect(
-+      await resolve([first, vitePluginTsconfigPaths(root, config)], 'missing-package')
-+    ).toBeNull();
-+  }
-+);
-```
-
-**File**: `code/lib/vite-plugin-storybook-nextjs/src/plugins/tsconfig-paths/plugin.ts` (added, +31/-0)
-```diff
-@@ -0,0 +1,31 @@
-+import { isAbsolute } from 'pathe';
-+
-+import type { Plugin } from 'vite';
-+import tsconfigPaths from 'vite-tsconfig-paths';
-+
-+const resolving = 'storybook:nextjs:tsconfig-paths';
-+
-+export function vitePluginTsconfigPaths(root: string, jsConfigPath?: string): Plugin {
-+  // Let Vite resolve packages before trying the Next.js paths.
-+  const { enforce, resolveId, ...plugin } = tsconfigPaths({
-+    root,
-+    ...(jsConfigPath ? { projects: [jsConfigPath] } : {}),
-+  });
-+
-+  return {
-+    ...plugin,
-+    resolveId(id, importer, options) {
-+      // Vite's skipSelf only skips the same id and importer. A "*" mapping creates a
-+      // new absolute id each time. Stop remapping those paths, but let a redirect
-+      // to another alias in the same chain resolve normally.
-+      if (options.custom?.[resolving] && isAbsolute(id)) {
-+        return;
-+      }
-+
-+      return resolveId.call(this, id, importer, {
-+        ...options,
-+        custom: { ...options.custom, [resolving]: true },
-+      });
-+    },
-+  };
-+}
-```
-
----
-
-### Incident Patch 2: `c9d0b120` (2026-12-22)
-**Commit Message**: Merge pull request #38389 from inj-src/fix/story-render-play-throw-cleanup
-
-Core: Forward keyboard shortcuts again after a play function throws
-
-**File**: `code/core/src/preview-api/modules/preview-web/render/StoryRender.test.ts` (modified, +44/-0)
-```diff
-@@ -406,6 +406,50 @@ describe('StoryRender', () => {
-     });
-   });
- 
-+  describe('when the play function throws', () => {
-+    const renderWithThrowingPlay = async () => {
-+      const story = buildStory({
-+        parameters: {},
-+        playFunction: vi.fn(async () => {
-+          throw new Error('Test error');
-+        }),
-+      });
-+      const render = new StoryRender(
-+        new Channel({}),
-+        buildStore(),
-+        vi.fn() as any,
-+        { showException: vi.fn() } as any,
-+        entry.id,
-+        'story',
-+        { autoplay: true },
-+        story
-+      );
-+      await render.renderToElement({} as any);
-+      return render;
-+    };
-+
-+    it('forwards key presses to the manager', async () => {
-+      const render = await renderWithThrowingPlay();
-+
-+      expect(render.disableKeyListeners).toBe(false);
-+    });
-+
-+    it('removes its unhandled error listeners', async () => {
-+      const addSpy = vi.spyOn(window, 'addEventListener');
-+      const removeSpy = vi.spyOn(window, 'removeEventListener');
-+
-+      await renderWithThrowingPlay();
-+
-+      const added = addSpy.mock.calls.filter(
-+        ([type]) => type === 'error' || type === 'unhandledrejection'
-+      );
-+      expect(added).toHaveLength(2);
-+      added.forEach(([type, listener]) => {
-+        expect(removeSpy).toHaveBeenCalledWith(type, listener);
-+      });
-+    });
-+  });
-+
-   describe('teardown', () => {
-     it('throws PREPARE_ABORTED if torndown during prepare', async () => {
-       const [importGate, openImportGate] = createGate();
-```
-
-**File**: `code/core/src/preview-api/modules/preview-web/render/StoryRender.ts` (modified, +4/-3)
-```diff
-@@ -372,16 +372,17 @@ export class StoryRender<TRenderer extends Renderer> implements Render<TRenderer
-             throw error;
-           }
-           console.error(error);
-+        } finally {
-+          this.disableKeyListeners = false;
-+          window?.removeEventListener?.('unhandledrejection', onUnhandledRejection);
-+          window?.removeEventListener?.('error', onError);
-         }
-         if (!ignoreUnhandledErrors && unhandledErrors.size > 0) {
-           this.channel.emit(
-             UNHANDLED_ERRORS_WHILE_PLAYING,
-             Array.from(unhandledErrors).map(serializeError)
-           );
-         }
--        this.disableKeyListeners = false;
--        window?.removeEventListener?.('unhandledrejection', onUnhandledRejection);
--        window?.removeEventListener?.('error', onError);
- 
-         if (abortSignal.aborted) {
-           return;
-```
-
----
-
-### Incident Patch 3: `383d90d6` (2026-12-23)
-**Commit Message**: Merge pull request #36274 from storybookjs/ghengeveld/fix-testbuild-docs-undefined
-
-Addon-docs: Keep test builds from crashing when docs config is missing
-
-**File**: `code/addons/docs/src/preset.test.ts` (modified, +11/-1)
-```diff
-@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
- 
- import type { Options } from 'storybook/internal/types';
- 
--import { optimizeViteDeps } from './preset.ts';
-+import { docs, optimizeViteDeps } from './preset.ts';
- 
- const optionsWithResolvedReact = (resolvedReact: Record<string, string>) =>
-   ({
-@@ -51,3 +51,13 @@ describe('optimizeViteDeps', () => {
-     ]);
-   });
- });
-+
-+describe('docs', () => {
-+  it('returns an empty object when autodocs is disabled for a test build', () => {
-+    const result = docs({ defaultName: 'Docs' }, {
-+      build: { test: { disableAutoDocs: true } },
-+    } as Parameters<typeof docs>[1]);
-+
-+    expect(result).toEqual({});
-+  });
-+});
-```
-
-**File**: `code/addons/docs/src/preset.ts` (modified, +1/-1)
-```diff
-@@ -138,7 +138,7 @@ async function webpack(webpackConfig: any = {}, options: DocsOptions) {
- 
- const docs: PresetProperty<'docs'> = (input = {}, options) => {
-   if (options?.build?.test?.disableAutoDocs) {
--    return undefined;
-+    return {};
-   }
- 
-   const result: StorybookConfigRaw['docs'] = {
-```
-
-**File**: `code/core/src/common/presets.test.ts` (modified, +21/-0)
-```diff
-@@ -795,6 +795,27 @@ describe('loadPreset', () => {
-       ]
-     `);
-   });
-+
-+  it.each([
-+    [
-+      'a Windows path',
-+      'C:\\project\\node_modules\\@storybook\\addon-docs',
-+      '@storybook/addon-docs',
-+    ],
-+    ['a POSIX path', '/project/node_modules/@storybook/addon-docs', '@storybook/addon-docs'],
-+    ['a relative path', './local/addons', './local/addons'],
-+  ])('filters out a disabled addon referenced by %s', async (_, addon, disabledAddon) => {
-+    mockedResolveUtils.safeResolveModule.mockImplementation(({ specifier }) => specifier);
-+
-+    const loaded = await loadPreset(
-+      // @ts-expect-error (invalid use)
-+      { name: '', type: 'virtual', addons: [addon, 'addon-bar'] },
-+      0,
-+      { build: { test: { disabledAddons: [disabledAddon] } } }
-+    );
-+
-+    expect(loaded.map(({ name }) => name).slice(0, -1)).toEqual(['addon-bar']);
-+  });
- });
- 
- describe('getPresets sequential module loading', () => {
-```
-
-**File**: `code/core/src/common/presets.ts` (modified, +5/-3)
-```diff
-@@ -14,7 +14,7 @@ import type {
- 
- import { readFileSync } from 'node:fs';
- 
--import { isAbsolute, join, parse, resolve } from 'pathe';
-+import { isAbsolute, join, normalize, parse, resolve } from 'pathe';
- import { dedent } from 'ts-dedent';
- 
- import type { ChannelLike } from '../channels/index.ts';
-@@ -221,9 +221,11 @@ export async function loadPreset(
-       ) {
-         filter = (i: PresetConfig) => {
-           // @ts-expect-error (Converted from ts-ignore)
--          const name = i.name ? i.name : i;
-+          const name = normalize(i.name ? i.name : i);
- 
--          return !storybookOptions.build?.test?.disabledAddons?.find((n) => name.includes(n));
-+          return !storybookOptions.build?.test?.disabledAddons?.find((n) =>
-+            name.includes(normalize(n))
-+          );
-         };
-       }
+ ```ts filename="src/Widget.demo.ts" renderer="common" language="ts" tabTitle="CSF 3"
++// ⚠️ CSF versions 1, 2, and 3 will be removed in a future version of Storybook. Upgrade to CSF 4: https://storybook.js.org/docs/11/writing-stories/csf/upgrade
+ // Replace your-framework with the framework you are using, e.g. react-vite, nextjs, vue3-vite, etc.
+ import type { Meta, StoryObj } from '@storybook/your-framework';
  
 ```
 
-**File**: `code/core/src/core-server/presets/common-preset.ts` (modified, +1/-0)
+**File**: `docs/_snippets/main-config-indexers-custom-naming.md` (modified, +2/-0)
 ```diff
-@@ -580,6 +580,7 @@ export const storyIndexGenerator: PresetPropertyFn<
-       configDir,
-       indexers,
-       docs,
-+      build: options.build,
-       features,
-       storySorts: await options.presets.apply('storySorts', []),
-     });
+@@ -127,6 +127,7 @@ export default defineMain({
+ ```
+ 
+ ```js filename=".storybook/main.js" renderer="common" language="js" tabTitle="CSF 3"
++// ⚠️ CSF versions 1, 2, and 3 will be removed in a future version of Storybook. Upgrade to CSF 4: https://storybook.js.org/docs/11/writing-stories/csf/upgrade
+ export default {
+   // Replace your-framework with the framework you are using, e.g. react-vite, nextjs, vue3-vite, etc.
+   framework: '@storybook/your-framework',
+@@ -144,6 +145,7 @@ export default {
+ ```
+ 
+ ```ts filename=".storybook/main.ts" renderer="common" language="ts" tabTitle="CSF 3"
++// ⚠️ CSF versions 1, 2, and 3 will be removed in a future version of Storybook. Upgrade to CSF 4: https://storybook.js.org/docs/11/writing-stories/csf/upgrade
+ // Replace your-framework with the framework you are using, e.g. react-vite, nextjs, vue3-vite, etc.
+ import type { StorybookConfig } from '@storybook/your-framework';
+ 
 ```
 
-**File**: `code/core/src/core-server/presets/story-index-generator.test.ts` (added, +38/-0)
+**File**: `docs/api/main-config/main-config-indexers.mdx` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,38 @@
-+import { join } from 'node:path';
-+
-+import { beforeEach, expect, it, vi } from 'vitest';
-+
-+import type { Options } from 'storybook/internal/types';
-+
-+let commonPreset: typeof import('./common-preset.ts');
-+
-+beforeEach(async () => {
-+  // The generator is module state, so each test needs a fresh `common-preset` instance.
-+  vi.resetModules();
-+  commonPreset = await import('./common-preset.ts');
-+});
-+
-+it.each([
-+  { disableAutoDocs: false, expected: ['docs', 'story'] },
-+  { disableAutoDocs: true, expected: ['story'] },
-+])(
-+  'indexes $expected entries when disableAutoDocs is $disableAutoDocs',
-+  async ({ disableAutoDocs, expected }) => {
-+    const values: Record<string, unknown> = {
-+      stories: ['./B.stories.ts'],
-+      experimental_indexers: [commonPreset.csfIndexer],
-+      docs: {},
-+      features: {},
-+    };
-+    const options = {
-+      configDir: join(import.meta.dirname, '../utils/__mockdata__/src'),
-+      build: { test: { disableAutoDocs } },
-+      presets: { apply: async (key: string, fallback?: unknown) => values[key] ?? fallback },
-+    } as unknown as Options;
-+
-+    const generator = await commonPreset.storyIndexGenerator(undefined as never, options);
-+    const { entries } = await generator!.getIndex();
-+
-+    expect(Object.values(entries).map(({ type }) => type)).toEqual(expected);
-+  }
-+);
+@@ -295,7 +295,7 @@ If your files already contain CSF but use a different suffix, such as `Widget.de
+ 
+ This configuration finds the indexer that handles a standard `Widget.stories.tsx` file and copies it with a matcher for `.demo` files. It preserves the existing indexers, so standard stories continue to work. The copied indexer keeps the original `createIndex` implementation, including CSF parsing and title generation.
+ 
+-For example, create the following file. The CSF Next variants use your existing [preview configuration](../csf/csf-next.mdx#definepreview):
++For example, create the following file. The CSF Next variants use your existing [preview configuration](../../writing-stories/csf/api.mdx#definepreview):
+ 
+ <CodeSnippets path="main-config-indexers-custom-naming-story.md" />
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #38447** (2026-12-23): Docs: Fix broken CSF link and missing CSF 3 banners in indexer docs (@obvious-autobuild[bot])
 - **PR #38440** (2026-12-22): Release: Prerelease 11.2.0-alpha.1 (@github-actions[bot])
 - **PR #38438** (2026-12-22): Build: Remove the Cursor cloud agent rule (@ndelangen)
 - **PR #38437** (2026-12-22): Release: Preminor alpha 11.2.0-alpha.0 (@github-actions[bot])
 - **PR #38435** (2026-12-22): Release: Minor 11.1.0 (@github-actions[bot])
 - **PR #38433** (2026-12-22): Release: Prerelease 11.1.0-alpha.5 (@github-actions[bot])
-- **PR #38432** (2026-12-22): Release: Keep the trailing newline when bumping package.json files (@ndelangen)
 
 ---
 
@@ -1057,40 +685,32 @@ Addon-docs: Keep test builds from crashing when docs config is missing
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in index.ts
+## X. Empirical Invariant Guard in main-config-indexers-custom-naming-story.md
 
 **RULE**:
-When implementing operations in `code/lib/vite-plugin-storybook-nextjs/src/index.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/_snippets/main-config-indexers-custom-naming-story.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5be000be`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7c4070b4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/lib/vite-plugin-storybook-nextjs/src/index.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/_snippets/main-config-indexers-custom-naming-story.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { vitePluginTsconfigPaths } from './plugins/tsconfig-paths/plugin.ts';
-          return vitePluginTsconfigPaths(resolvedDir, loadedJSConfig.jsConfigPath);
+// ⚠️ CSF versions 1, 2, and 3 will be removed in a future version of Storybook. Upgrade to CSF 4: https://storybook.js.org/docs/11/writing-stories/csf/upgrade
+// ⚠️ CSF versions 1, 2, and 3 will be removed in a future version of Storybook. Upgrade to CSF 4: https://storybook.js.org/docs/11/writing-stories/csf/upgrade
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-import tsconfigPaths from 'vite-tsconfig-paths';
-          const { enforce, ...tsconfigPathConfig } = tsconfigPaths({
-            root: resolvedDir,
-            ...(loadedJSConfig.jsConfigPath ? { projects: [loadedJSConfig.jsConfigPath] } : {}),
-          });
-
-          return {
-            ...tsconfigPathConfig,
-          };
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5be000be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7c4070b4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

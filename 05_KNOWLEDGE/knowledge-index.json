@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T16:12:41.533Z",
+  "last_updated": "2026-12-23T16:34:14.018Z",
   "total_verified_learnings": 9394,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40163,
+  "total_items": 40167,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114278,10 +114278,10 @@
       "relative_path": "12_DECISIONS/ADR-storybookjs-storybook-adr-subsystem-boundary-modular-decoupling-in-storybookjs-s.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in storybookjs/storybook",
       "repository": "storybookjs/storybook",
-      "source_version": "383d90d6",
-      "content_hash": "f15f9d673b56262a701941a21634d87c2483d74a5036597b535a5d9c01b502bf",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-23T10:57:03.396Z"
+      "source_version": "7c4070b4",
+      "content_hash": "0e4d30f9bda41a45ee0a939a707b3501e207b824a504db07e7ab6ca4c2afedf6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T16:33:50.870Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook",
@@ -114290,10 +114290,10 @@
       "relative_path": "08_VERIFICATION/storybookjs-storybook-verification-protocol-empirical-defect-shield-for-storyboo.md",
       "title": "Verification Protocol: Empirical Defect Shield for storybookjs/storybook",
       "repository": "storybookjs/storybook",
-      "source_version": "383d90d6",
-      "content_hash": "96b83ee721c138c7b194b2f59b3e254970cfb89dcf3b02ddff5ad8f520702134",
+      "source_version": "7c4070b4",
+      "content_hash": "a5f90e2177cca00981799a70f699c8633181a0c2a9bd88f335ea7634968fe900",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T10:57:03.816Z"
+      "persisted_at": "2026-12-23T16:33:51.276Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-akatz-ai-minimax-h3-character-swap-lora-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-akatz-ai-minimax-h3-character-swap-lora-learn",
@@ -114327,9 +114327,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in storybookjs-storybook-learnings",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "46bf8bd4dd4885f1e4ef2db972f5839a988238d3b5e3a568f846c8d5848904fd",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-23T10:57:12.011Z"
+      "content_hash": "028291c98be2334fe57638c650fd80a9a5979dd45777160c2edc53c8d7fd5f19",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T16:34:07.930Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook-learning",
@@ -114339,9 +114339,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for storybookjs-storybook-learnings",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "91a7133b2d6e94abb8891572a90c6828244b4f9fa0f9e5a19562ace0496df5b3",
+      "content_hash": "d4149cb4b2f79dbb9d72949db32c2048b53418840fb6252774db1ef2618a455a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T10:57:12.408Z"
+      "persisted_at": "2026-12-23T16:34:08.354Z"
     },
     "candidate_directive-deps-bump-the-npm-dependencies-group-in-packages-ui-with-6-updates-766": {
       "item_id": "candidate_directive-deps-bump-the-npm-dependencies-group-in-packages-ui-with-6-updates-766",
@@ -239071,8 +239071,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "a92b23c2",
-      "content_hash": "87fd76425a30972cddc5a537a39af56d687f7ad6ffdfeed24789fad2d3a2eda6",
+      "source_version": "8eeb9a6c",
+      "content_hash": "f00eae0e9176c3521758aac63e46c0bbe1429e90353ecc407e6b6ecbe99bf625",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -239935,6 +239935,11 @@
           "number": 15637,
           "title": "Show where each ARC solver version gets its data in its process flow",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15645,
+          "title": "Draft NUC 254 JSON Fact Sources",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239942,7 +239947,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T14:58:19.836Z",
+      "verified_at": "2026-12-23T16:33:58.820Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239996,10 +240001,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "a92b23c2",
-      "content_hash": "586739bfcd8334dedcd899a0d5e9134708b1f1132f08a02a2f5e5eee91da1404",
+      "source_version": "8eeb9a6c",
+      "content_hash": "6445b6c1360bf89078be19aac416a0a2daa5821b998795bec2f5177280c2954e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T14:58:22.083Z"
+      "persisted_at": "2026-12-23T16:34:01.413Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -241639,9 +241644,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "221f97a8d41827bedacedd9d68be36bad996cfd97d7b517966af19210859f156",
+      "content_hash": "aba13663b4429923e766f651eacc89fb46f4461c2c77998a4d09b7a67e8057ff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T22:11:53.484Z"
+      "persisted_at": "2026-12-23T16:34:14.018Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -242215,10 +242220,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "a92b23c2",
-      "content_hash": "c02f749991bf2bbf45efda5e80f6f0e5c5eddc0e99f69b02ce14fe0e542bcaa9",
+      "source_version": "8eeb9a6c",
+      "content_hash": "573549edfc46e3f1ccbba19d14e54c499666ef93eabcabd25a1f5b75da37e538",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T14:58:21.230Z"
+      "persisted_at": "2026-12-23T16:34:00.441Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -242240,9 +242245,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "37c49aae9d885bc0e02d2c36793fa678d44f0a23e3b4738a8d13a9dcc878446f",
+      "content_hash": "98b0bd03cd4488ac7912cf8122009a19adc5d4aff744a3c72bd62677ac0789d4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T22:11:52.622Z"
+      "persisted_at": "2026-12-23T16:34:13.116Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -255562,13 +255567,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-research-knowledge-intelligence-aben.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "source_version": "hf-abenzerps-qwen-image-2.1-turbo-quantized",
-      "content_hash": "e2fccf938fe66991c6bce136728d39f5dba501b10130b641a48a4cc30857add1",
+      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-gguf",
+      "content_hash": "9fb4de55fcd8563bc2b5e3206b48001bf80cb630624c47a32c141dd37f32cbdc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T20:43:45.733Z"
+      "persisted_at": "2026-12-23T16:33:42.169Z"
     },
     "learn-github-dnscontrol-dnscontrol": {
       "learning_id": "learn-github-dnscontrol-dnscontrol",
@@ -293307,8 +293312,8 @@
       "slug": "storybookjs-storybook",
       "platform": "github",
       "source_url": "https://github.com/storybookjs/storybook",
-      "source_version": "383d90d6",
-      "content_hash": "5d81fe1a6105568156148ab4fe04e940639d692e1d86e391a474184b37ca51c5",
+      "source_version": "7c4070b4",
+      "content_hash": "3908fafb2d3ae5a705f0bef75f1059bd0b7de94b38560f2a40e50dd23e23f74e",
       "dossier_path": "07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
       "promoted_rules": [
@@ -293381,6 +293386,11 @@
           "number": 14398,
           "title": "Empirical Invariant Guard in test-manager.test.ts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15644,
+          "title": "Empirical Invariant Guard in main-config-indexers-custom-naming-story.md",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -293388,7 +293398,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T10:57:01.523Z",
+      "verified_at": "2026-12-23T16:33:48.518Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293430,10 +293440,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-storybookjs-storybook-architecture-intelligence-storybookjs-storybook-core-invar.md",
       "title": "Architecture Intelligence: storybookjs/storybook Core Invariants",
       "repository": "storybookjs/storybook",
-      "source_version": "69f59581",
-      "content_hash": "eb8ba320e9d04fe2a4d1391202df88b351415237f8ab1a45a36a7c955c0fc429",
+      "source_version": "7c4070b4",
+      "content_hash": "bc7bc73486da6c295e51d0c448635267495925852b737e69181fbdf0a565d330",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T15:38:08.712Z"
+      "persisted_at": "2026-12-23T16:33:50.268Z"
     },
     "rule-8901": {
       "learning_id": "rule-8901",
@@ -293493,9 +293503,9 @@
       "title": "Architecture Intelligence: storybookjs-storybook-learnings Core Invariants",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c3c324c889eff57f0682631e8240107a478f3100d01ca82df7616d00b45df03",
+      "content_hash": "5f7c8d2c035402300bdc3c40ae1bf042612eeadee9cf56dc834e0baaadcf1816",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T15:38:43.928Z"
+      "persisted_at": "2026-12-23T16:34:07.458Z"
     },
     "learn-github-transact-rs-sqlx": {
       "learning_id": "learn-github-transact-rs-sqlx",
@@ -304526,7 +304536,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF",
       "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-gguf",
-      "content_hash": "5920b85e7187a79b97bbeaff951c2c168bf23814cd1f7685f9fbe1d4ae9e10c9",
+      "content_hash": "a26325c0d4f93a3aa52ec61e43ee07d7dd70edafc4cc93323f035df0256b6be0",
       "dossier_path": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings.md",
       "promoted_rules": [],
@@ -304535,7 +304545,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T19:41:22.970Z",
+      "verified_at": "2026-12-23T16:33:40.959Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -304604,9 +304614,9 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "649091fe4561902a1e2d7b48c861fd627405d1f300a4d577360419c4f369f376",
+      "content_hash": "d36d23b3a70cc43fa22002987d543b54ef95faa2eca72cb0e260e9f30deb8415",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T19:41:45.270Z"
+      "persisted_at": "2026-12-23T16:34:05.344Z"
     },
     "rule-9062": {
       "learning_id": "rule-9062",
@@ -374392,10 +374402,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "a92b23c2",
-      "content_hash": "0d2e193d5f81a45141b984f02b959ace6081e189a9256da08a3fa9b1c2d15693",
+      "source_version": "8eeb9a6c",
+      "content_hash": "85819324af2f91c9cda8eb14284d87e4ffbf317ebb729670f7a8c55abec1b78c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T14:58:21.697Z"
+      "persisted_at": "2026-12-23T16:34:00.942Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -544635,9 +544645,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "93dd5fcd9a1ba63343c5cb745a6ee440ed9329413eba1c4dada5b5b3ee5f6c91",
+      "content_hash": "a62a9a9966ce8a30b3ffad982ea5ad45a24da9009ee7baaabf9bf9b656cc0899",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T22:11:53.076Z"
+      "persisted_at": "2026-12-23T16:34:13.590Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -564998,6 +565008,58 @@
       "content_hash": "1d726653ae3c556daf2ed8c37ea434ef82e6bc4509e18fb3e7ec9e0ee1dbd22d",
       "domain_letter": "H",
       "persisted_at": "2026-12-23T15:58:17.372Z"
+    },
+    "rule-15644": {
+      "learning_id": "rule-15644",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15644,
+      "title": "Empirical Invariant Guard in main-config-indexers-custom-naming-story.md",
+      "source_url": "https://github.com/storybookjs/storybook",
+      "source_version": "7c4070b4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T16:33:48.518Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-main-config-indexers-custom-naming-story-md": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-main-config-indexers-custom-naming-story-md",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RH6F-empirical-invariant-guard-in-main-config-indexers-custom-naming-story-md.md",
+      "title": "Empirical Invariant Guard in main-config-indexers-custom-naming-story.md",
+      "repository": "storybookjs-storybook-learnings",
+      "source_version": "HEAD",
+      "content_hash": "753b9b026b307f5d1bfa928f080a590badbac97245451af76933a0bbe734dd4d",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-23T16:34:06.903Z"
+    },
+    "rule-15645": {
+      "learning_id": "rule-15645",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15645,
+      "title": "Draft NUC 254 JSON Fact Sources",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "8eeb9a6c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T16:33:58.821Z"
+    },
+    "candidate_directive-draft-nuc-254-json-fact-sources": {
+      "item_id": "candidate_directive-draft-nuc-254-json-fact-sources",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RLJU-draft-nuc-254-json-fact-sources.md",
+      "title": "Draft NUC 254 JSON Fact Sources",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9d313b481864e60bd74f8423f03428c448e8edb50f79d9d3a21104f58395be54",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T16:34:12.571Z"
     }
   },
   "ai-builder-brain": {

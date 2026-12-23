@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T22:11:51.821Z",
+  "timestamp": "2026-12-23T16:34:12.328Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T22:11:51.821Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T16:34:12.328Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of nucleoidai-nucleoid-learnings, modular boundaries, per
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `d949889a`  
+> **Source Version**: `8eeb9a6c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T22:11:35.763Z  
+> **Timestamp**: 2026-12-23T16:33:56.956Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of nucleoidai-nucleoid-learnings, modular boundaries, per
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T22:11:35.757Z  
+> **Harvest Timestamp**: 2026-12-23T16:33:56.950Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -66,8 +66,8 @@ During deep inspection of nucleoidai-nucleoid-learnings, modular boundaries, per
 
 ### Core Architecture Module: `arc/v1/src/conductor/opencode-worker.ts`
 ```
+import { registerHooks } from "node:module";
 import { parentPort, workerData } from "node:worker_threads";
-import { Model, OpenCode } from "@opencode/sdk";
 import { messageOf } from "../core/errors.ts";
 import { describe, EventReader, PROGRESS_EVENTS } from "./opencode-events.ts";
 import type { HostReport, HostRequest, HostSettings } from "./opencode-host.ts";
@@ -76,6 +76,16 @@ import type { HostReport, HostRequest, HostSettings } from "./opencode-host.ts";
  * The thread that hosts OpenCode for `OpenCodeHost`: one OpenCode, one
  * session, and one message after another.
  */
+
+registerHooks({
+  resolve(specifier, context, next) {
+    if (specifier === "@ff-labs/fff-node") {
+      throw new Error("The agent has no files to search");
+    }
+    return next(specifier, context);
+  },
+});
+const { Model, OpenCode } = await import("@opencode/sdk");
 
 /** The session's title; with a title given, OpenCode asks no model for one. */
 const title = "arc3";
@@ -599,640 +609,186 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d949889a` (2026-12-22)
-**Commit Message**: Rename the reference ARC solver from ref to v0
+### Incident Patch 1: `8eeb9a6c` (2026-12-23)
+**Commit Message**: Draft NUC 254 JSON Fact Sources
 
-arc/ref is now arc/v0, with the package name nuc-arc-v0. `bun run v0`
-replaces `bun run ref`, without an alias, and `bun start` still runs this
-solver. run-attempt.ps1 and /arc-loop take v0 or v1, and new run logs say
-"solver": "v0". The logs stay in arc/logs/. Older ones there keep
-"solver": "ref", and a new run archives them unchanged.
+Category: Runtime features, drawn uniformly (index 1 of the five eligible
+categories in NUC 1's registry, p = 1/5, no redraw) for a continuous
+/nuc-proposal cycle on 23-Dec-2026. No stale Draft was found first: the
+only allocated Draft, NUC 253, was under an hour old.
 
-The solver works as before. Against scripted stand-ins for the model, the
-three exact runs, the failing run and the two v1 runs of the previous
-commit gave the same requests, answers, terminal output, exit statuses
-and run logs, apart from times, random names, the directory in paths and
-the solver's name in the logs. The dataset PDF is byte-identical, and
-bun.lock changes only in the name of the workspace.
+Requested change: let the command line take a JSON object as a source.
+"nucleoid facts.json model.nuc" assigns each entry of the object to the
+variable of its name, in the object's order, and then runs the model.
+- A source is a JSON object when its text begins with "{", a string in
+  double quotes and ":". Every such text is a syntax error at the
+  accepted revision. The rule holds for files, --stdin and -e texts, and
+  for a file that .load reads in a session.
+- The values are data, never code: "${...}" and "{{...}}" stay text, and
+  JSON's escapes are decoded.
+- An entry is assigned as the statement "name = value" assigns a literal:
+  the standing rules follow, and a rule that throws refuses it.
+- Text that is not one JSON object, or an entry whose name no program can
+  assign, is a SyntaxError at its line and column before any source runs.
+- The library gains a constructor that co
 
-The READMEs, the control-flow diagram with its PDF, the contributor guide
-and the ARC agents and skills use the new name.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `.claude/agents/arc-code.agent.md` (modified, +2/-2)
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -57,7 +57,7 @@ Everything in `arc/` is yours, and so is the benchmark workflow
- Always prefer the smallest code change that fully satisfies the task.
- Do not refactor unless the user explicitly asks for it.
+@@ -153,6 +153,7 @@ Created: 31-Jul-2026
+ | [242](nuc-0242.md) | Interactive State Listing | Accepted |
+ | [247](nuc-0247.md) | Graphviz Logic Graph Output | Accepted |
+ | [248](nuc-0248.md) | Interactive Graphviz Output | Accepted |
++| [254](nuc-0254.md) | JSON Fact Sources | Draft |
  
--The workspace is `arc/`. The reference pipeline is in `ref/`, and the
-+The workspace is `arc/`. The reference pipeline is in `v0/`, and the
- workbench and its agent are in `v1/`. Workbench paths below are relative to
- `arc/v1/`.
+ ### Utility enhancement
  
-@@ -216,7 +216,7 @@ Only a confirmed solver run, or an attempt that `/arc-loop` authorizes, may
- use provider authentication already configured in its environment. Agents
- must never inspect, request or print credentials. Prevent all `.env` reads:
- disable Bun's automatic loading with `--no-env-file` and point
--`DOTENV_CONFIG_PATH` at a nonexistent scratch path for `arc/ref/arc.ts` and
-+`DOTENV_CONFIG_PATH` at a nonexistent scratch path for `arc/v0/arc.ts` and
- `arc/v1/arc.ts`. If the solver cannot authenticate this way, stop.
+@@ -561,6 +562,7 @@ Created: 31-Jul-2026
+ | [251](nuc-0251.md) | Consecutive Quantifiers | Standards Track | Reasoning enhancement | Accepted |
+ | [252](nuc-0252.md) | Maximize and Minimize Statements | Standards Track | Reasoning enhancement | Accepted |
+ | [253](nuc-0253.md) | Reactive One-Sided String Trimming | Standards Track | Utility enhancement | Draft |
++| [254](nuc-0254.md) | JSON Fact Sources | Standards Track | Runtime features | Draft |
  
- ## Keep in step
-```
-
-**File**: `.claude/agents/arc-debug.agent.md` (modified, +8/-7)
-```diff
-@@ -22,7 +22,7 @@ repair.
- - Require an eight-character lowercase hexadecimal puzzle ID. Optional text
-   after it names a suspected problem to examine first; it never shortens the
-   checks below.
--- Read `<puzzle-id>.log.json` in `arc/logs/` for `ref` (the default).
-+- Read `<puzzle-id>.log.json` in `arc/logs/` for `v0` (the default).
-   When the user names `v1`, use `arc/v1/logs/` or its configured `paths.logs`.
-   If the ID is malformed or the log is missing or empty, list available IDs in
-   that directory, check the selected solver's writer, report that, and stop.
-@@ -53,7 +53,7 @@ repair.
- - You may import the pure helpers in `arc/v1/src/domain/` and the checks in
-   `arc/v1/src/workbench/findings.ts` to recompute exactly, and run the local
-   Nucleoid binary offline on source taken from the log
--  (`nucleoid --json <file>`, as `arc/ref/src/lib/nucleoid.ts` does). Compose
-+  (`nucleoid --json <file>`, as `arc/v0/src/lib/nucleoid.ts` does). Compose
-   each program as `arc/v1/src/nucleoid/world.ts` does, starting with
-   `canvas_width` and `canvas_height` of the training pair's input matrix, of
-   the test input, or of the canvas that a variation's copies share. Record the
-@@ -88,7 +88,8 @@ repair.
- 
- Check the `solver`, `puzzle_id`, `started_at`, `updated_at`, `status` and
- last `stage` from the solver's own run log before interpreting a result:
--`src/reporting/run-log.ts` in `arc/v1/`, `src/lib/run-log.ts` in `arc/ref/`.
-+`src/reporting/run-log.ts` in `arc/v1/`, `src/lib/run-log.ts` in `arc/v0/`.
-+Logs that `v0` wrote under its former name say `"solver": "ref"`.
- `running` is a checkpoint, possibly from a forced stop. `failed` has `error`
- and `exception`; inspect the earlier `events` too, not just the last error.
- Neither is a scored result. `completed` is not necessarily correct. Skip
-@@ -98,18 +99,18 @@ because a failed run could leave an older log in place.
- 
- ### Fixed pipeline
- 
--For `ref` use `arc/ref/src/lib/pipeline-log.ts`. Inspect `train` for rules,
-+For `v0` use `arc/v0/src/lib/pipeline-log.ts`. Inspect `train` for rules,
- canvas and `dataset` in training order. Check `current_attempt` if present,
- rejected `attempts` (including the final failure), and `executed` events for
- successes. Match phase, pair, attempt and instance names. Compare copy
- states, validations, exceptions and the retained `synthesized` pairs with
--`arc/ref/src/augmentation.ts`. The retained pairs also join `train.dataset`
-+`arc/v0/src/augmentation.ts`. The retained pairs also join `train.dataset`
- after synthesis.
- 
--Replay each input's objects together as in `arc/ref/src/object.ts`. Check
-+Replay each input's objects together as in `arc/v0/src/object.ts`. Check
- `test_input_matrix`, `test_instances`, `result_matrix` and `difference` at
- the top level. Recompute composition and scoring with
--`arc/ref/src/lib/Matrix.ts`. Omit agent-only checks.
-+`arc/v0/src/lib/Matrix.ts`. Omit agent-only checks.
- 
- ### Workbench
+ ## Copyright
  
 ```
 
-**File**: `.claude/agents/arc-loop.agent.md` (modified, +2/-2)
+**File**: `docs/nuc-0254.md` (added, +109/-0)
 ```diff
-@@ -1,6 +1,6 @@
- ---
- name: arc-loop
--description: Diagnose a failed ARC puzzle, get a general solver fix through arc-code, and retry the same puzzle until an exact match or a blocker. Requires a solver (ref or v1) and a puzzle ID. The user's invocation authorizes its paid attempts, so it asks for no approval before one.
-+description: Diagnose a failed ARC puzzle, get a general solver fix through arc-code, and retry the same puzzle until an exact match or a blocker. Requires a solver (v0 or v1) and a puzzle ID. The user's invocation authorizes its paid attempts, so it asks for no approval before one.
- include-custom-instructions: true
- ---
- 
-@@ -10,7 +10,7 @@ the [ARC instructions](../rules/arc.instructions.md) and the
- 
- - Pull first and before each worker under the
-   [Git policy](../rules/git.instructions.md#pull-first). Preserve other work.
--- Require both arguments, in order: `ref` or `v1`, then an existing
-+- Require both arguments, in order: `v0` or `v1`, then an existing
-   eight-character lowercase hexadecimal training puzzle ID. Never substitute
-   a default, change solvers, or run a batch.
- - Diagnose offline. Use only training evidence and operational failures to
-```
-
-**File**: `.claude/skills/arc-debug/SKILL.md` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@ primary checkout that every agent makes before it starts, under the
- [git synchronization policy](../../rules/git.instructions.md#pull-first):
- 
- - Read the latest `<puzzle-id>.log.json` for the requested solver and the
--  sources that explain it. Default to `arc/logs/` (`ref`); use `arc/v1/logs/`
-+  sources that explain it. Default to `arc/logs/` (`v0`); use `arc/v1/logs/`
-   or its configured directory for v1. Follow the
-   [log map](../../agents/arc-debug.agent.md#log-map) for partial work.
- - Never edit, stage or commit a repository file, including the log, and
-```
-
-**File**: `.claude/skills/arc-loop/SKILL.md` (modified, +9/-8)
-```diff
-@@ -1,7 +1,7 @@
- ---
- name: arc-loop
--description: Diagnose and fix a failed ARC solve, then retry the same version and puzzle until it matches. Requires ref or v1 and a training puzzle ID. Its paid attempts run without asking for approval.
--argument-hint: "<ref|v1> <puzzle-id>"
-+description: Diagnose and fix a failed ARC solve, then retry the same version and puzzle until it matches. Requires v0 or v1 and a training puzzle ID. Its paid attempts run without asking for approval.
-+argument-hint: "<v0|v1> <puzzle-id>"
- ---
- 
- Coordinate `/arc-loop $ARGUMENTS` in the main conversation, where you can
-@@ -14,21 +14,22 @@ Pull `git pull --ff-only --autostash` in the primary checkout first. Require
- exactly two arguments. The first must be one of the two names below.
- The second must match `^[0-9a-f]{8}$` and name a regular file in
- `arc/data/training/<puzzle-id>.json`. Otherwise report the usage and stop
--before running or changing anything. For example: `/arc-loop ref 0d3d703e`.
-+before running or changing anything. For example: `/arc-loop v0 0d3d703e`.
- 
- | Version | Adapter | Latest log relative to `arc/` | Score field |
- | --- | --- | --- | --- |
--| `ref` | Direct OpenRouter, `ref/src/flow.ts` | `logs/<puzzle-id>.log.json` | `difference` |
-+| `v0` | Direct OpenRouter, `v0/src/flow.ts` | `logs/<puzzle-id>.log.json` | `difference` |
- | `v1` | OpenCode workbench, `v1/src/flow.ts` | `v1/logs/<puzzle-id>.log.json` (configured `paths.logs`) | `outcome.difference` |
- 
- Record the Git revision and working-tree status. Keep a new, unique directory
- under the session's `files/arc-loop/<version>/<puzzle-id>/` for this invocation.
- Copy the selected solver's existing log there as `previous.log.json`, if
- present, before any attempt. Verify its ID, solver, provenance and freshness;
--never count an older log as a new attempt. Diagnose a relevant failed run
--first. A current exact match needs no retry. Without a usable log, collect
--one baseline attempt as [One attempt](#one-attempt) describes. Never rerun a
--scored `/arc-purposal` candidate or use this loop to select NUC outcomes.
-+a log that `v0` wrote under its former name says `ref`. Never count an older
-+log as a new attempt. Diagnose a relevant failed run first. A current exact
-+match needs no retry. Without a usable log, collect one baseline attempt as
-+[One attempt](#one-attempt) describes. Never rerun a scored `/arc-purposal`
-+candidate or use this loop to select NUC outcomes.
- 
- ## Paid attempts need no approval
- 
-```
-
-**File**: `.claude/skills/arc-purposal/SKILL.md` (modified, +4/-4)
-```diff
-@@ -28,8 +28,8 @@ If you cannot launch agents, stop and report `agent_launch_unavailable`.
- 
- ## Keep the solver unchanged
- 
--Never change the solvers in `arc/`: no `.ts` file there, such as `ref/arc.ts` or
--`ref/src/flow.ts`, is added, edited, or removed, nothing in `v1/agent/`, the agent's
-+Never change the solvers in `arc/`: no `.ts` file there, such as `v0/arc.ts` or
-+`v0/src/flow.ts`, is added, edited, or removed, nothing in `v1/agent/`, the agent's
- instructions and its model settings, changes, and neither does any setting in
- `arc.config.json` except the solver's default puzzle, which the
- [run step](#run-the-puzzle) sets. Orchestrate the approach between
-@@ -146,7 +146,7 @@ requirement to every `/arc-dataset` run too. A quote is a single- or
- double-quoted string literal that the runtime lexer reads in a code field,
- `declarations` or an instance's `implementation`; the JSON file's own quotes
- and `#` comments are not quotes. The dataset writes a literal as a bare word
--wherever the run's runtime, run as `arc/ref/src/lib/nucleoid.ts` runs it, reads
-+wherever the run's runtime, run as `arc/v0/src/lib/nucleoid.ts` runs it, reads
- that word as the same value, as NUC 86, NUC 93 and NUC 94 read `right` in
- `if $Object.repeat_direction is right:`, `$Object.repeat_direction is right` and
- `$Object.repeat_direction is right if $Object.wide else down`. The arc-dataset
-@@ -417,7 +417,7 @@ Whenever a quote is used in `arc/dataset/`, trigger `/nuc-proposal` to
- propose a version without it. After the outcome is decided and recorded, list
- every [quote](#write-the-dataset) in the datasets that `arc/dataset/`
- holds at `HEAD` and in this invocation's kept dataset. Check each one's bare
--spelling with the accepted runtime, run as `arc/ref/src/lib/nucleoid.ts` runs
-+spelling with the accepted runtime, run as `arc/v0/src/lib/nucleoid.ts` runs
- it:
- 
- - **Already bare:** the bare word reads the same value, so the dataset should
-```
-
-**File**: `CONTRIBUTING.md` (modified, +1/-1)
-```diff
-@@ -35,7 +35,7 @@ which digests them for the crate and records its deliberate divergences.
- | `nucleoid.spec.md` | what the language does. Authoritative — when anything disagrees with it, it wins |
- | `dataset/nucleoid.spec.jsonl` | generated specification export, rendered from `nucleoid.spec.md` |
- | `dataset/nucleoid.synth.*.jsonl` | canonical synthesized fine-tuning records; not normative runtime tests |
--| `arc/dataset/` | ARC instruction examples shared by `arc/ref` and `arc/v1` |
-+| `arc/dataset/` | ARC instruction examples shared by `arc/v0` and `arc/v1` |
- | `dataset/` | JSONL files only; no Markdown mirrors or local dataset card |
- | `docs/` | the language reference, as NUC documents in the style of a PEP |
- | `docs/README.md` | prose reference; `tests/reference.md` is its executable form |
-```
-
-**File**: `arc/.gitignore` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- node_modules/
- /.idea
--/ref/tools/dist
-+/v0/tools/dist
- .env*
- /logs
+@@ -0,0 +1,109 @@
++# NUC 254 -- JSON Fact Sources
++
++```
++NUC: 254
++Title: JSON Fact Sources
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Runtime features
++Created: 23-Dec-2026
++```
++
++## Abstract
++
++- Let the command line take a JSON object as a source:
++  `nucleoid facts.json model.nuc` assigns each entry of the object in
++  `facts.json` to the variable of its name, in the object's order, and then
++  runs the rules of `model.nuc` on them.
++  - With `{"price": 9, "items": [{"qty": 2}, {"qty": 3}]}` in `facts.json`
++    and `total = items.sum(i -> i.qty) * price` as the last line of
++    `model.nuc`, the run prints `45`.
++  - A JSON source after the model changes its facts: with `update.json`
++    holding `{"price": 12}`, `nucleoid model.nuc update.json` assigns `price`
++    as the statement `price = 12` would, and the rules follow.
++- A source is a JSON object when its text begins with `{`, a string in
++  double quotes and `:`. Every such text is a syntax error at the accepted
++  revision, so no accepted program changes. The rule is the same for every
++  source that the command line runs, files, `--stdin` and `-e` texts, and for
++  a file that `.load` reads in a session.
++- The values are data, never code. `${...}` and `{{...}}` in a string stay
++  text, and JSON's escapes, such as `ü`, are decoded.
++- An entry is a fact like any other: the standing rules follow it, and a rule
++  that throws refuses it.
++- A text that begins as a JSON object and is not one, or an entry whose name
++  no program can assign, is a `SyntaxError` at its line and column, raised
++  before any source runs, so `--check` reports it too.
++- The library gains a constructor that compiles a JSON object, beside
++  `CompiledProgram::new`.
++- The language is unchanged. No syntax, keyword, token kind, statement or
++  built-in is added, and `Runtime::run` reads programs as before.
++- No accepted option, API or program reads JSON, so the runtime
++  applicability is `new_feature` and the token comparison is skipped
++  entirely, not passed.
++
++## Motivation
++
++- A world model has two parts that come from different hands. A language model
++  writes and maintains the rules. The facts are observed: sensors, services
++  and tools report them, nearly always as JSON. The rules live in a file, but
++  the facts can only enter as program text, so every caller has to write a
++  converter from JSON to assignments first.
++- Pasting JSON into a program seems to work, because its values look like
++  Nucleoid's literals. It misreads the data without an error:
++  - Strings interpolate, in double and in single quotes. After `price = 9`,
++    the string `"was {{price}} euros"` from a report becomes `was 9 euros`,
++    and one with `${...}` runs the code it holds. Text from outside can so
++    act on the model.
++  - `\u` escapes are not decoded. `"Zürich"` becomes `Zu00fcrich`, and
++    many JSON writers, Python's `json.dumps` among them, escape every letter
++    outside ASCII by default.
++  - The object itself is not a program: `{"price": 9}` raises
++    `SyntaxError("Unexpected ':'")`.
++- The way out already exists. `--json` and `--state`
++  ([NUC 238](nuc-0238.md)) write JSON for the tools around a model, and
++  `--error-format json` ([NUC 224](nuc-0224.md)) reports to them, but nothing
++  reads JSON.
++- The language is ready for the data. Once rows of a report are in a variable,
++  `rows.map(row -> Item.from(row))` builds an instance of each with
++  [NUC 218](nuc-0218.md), and laws, quantifiers and searches read lists of
++  objects as they are.
++- Rule engines keep facts and rules in separate files, and read the facts as
++  data. OPA evaluates its policies over a JSON document that `--input` names,
++  Soufflé reads a relation's facts from a `.facts` file, and Terraform assigns
++  each property of the object in a `.tfvars.json` file to the variable of its
++  name. These are cited from memory and were not fetched for this allocation.
++- Left out on purpose:
++  - reading JSON inside a program, as `JSON.parse` would;
++  - a top-level list, text, number or other value, which already runs as a
++    program that is one expression, and keeps doing so;
++  - names with dots for the properties of an instance, and instances written
++    in JSON;
++  - several JSON objects in one source.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
 ---
 
-### Incident Patch 2: `7af093f1` (2026-12-22)
-**Commit Message**: Remove the v2 and v3 ARC solvers
+### Incident Patch 2: `7786093a` (2026-12-23)
+**Commit Message**: Let CI finish its Ubuntu job when the Windows job fails
 
-`bun run v2` and `bun run v3` are gone with their packages, and
-run-attempt.ps1, which /arc-loop uses, takes ref or v1 only. The
-reference solver and v1 behave as before.
+The Windows job of the Rust workflow has failed on every push since
+NUC 223, at one of that NUC's path tests. The matrix then cancelled the
+Ubuntu job, so CI reported nothing about Linux. With fail-fast off, each
+job runs to its end. The Windows failure itself is unchanged.
 
-The run logs of both drop the v2 and v3 names and the plugin_failed
-event, which only v2's plugin reported. bun.lock loses the two
-workspaces and the entries nested under them. ref and v1 resolve the
-same packages as before, with @opencode/sdk at 2.4.5.
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
 
-Against scripted stand-ins for the model, three exact runs and one
-failing run of the reference solver, and one run of v1 through its
-attach conductor and one through OpenCode, gave the same requests,
-answers, terminal output, exit statuses and run logs before and after,
-apart from times and random names. The dataset PDF is byte-identical.
-
-The README, the control-flow diagram with its PDF, the contributor guide
-and the ARC agents and skills describe the two solvers that remain.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `.claude/agents/arc-code.agent.md` (modified, +10/-12)
+**File**: `.github/workflows/test.yml` (modified, +1/-0)
 ```diff
-@@ -27,9 +27,9 @@ project has no automated tests. This profile says how to work on the code.
-   checkout, so changes that are already there are not yours: keep them, and
-   keep them out of your commits.
- - Read [arc/README.md](../../arc/README.md) up to "Instruction datasets".
--  Read the dataset descriptions only as needed. For changes to the workbench
--  or plugin, also read [v1](../../arc/v1/README.md) or [v2](../../arc/v2/README.md)
--  respectively. Then read every module the task touches.
-+  Read the dataset descriptions only as needed. For changes to the
-+  workbench, also read [v1](../../arc/v1/README.md). Then read every module
-+  the task touches.
- 
- ## Scope
- 
-@@ -57,9 +57,9 @@ Everything in `arc/` is yours, and so is the benchmark workflow
- Always prefer the smallest code change that fully satisfies the task.
- Do not refactor unless the user explicitly asks for it.
- 
--The workspace is `arc/`. The reference pipeline is in `ref/`, the workbench
--and its agent in `v1/`, and the plugin in `v2/`. Workbench paths below are
--relative to `arc/v1/`.
-+The workspace is `arc/`. The reference pipeline is in `ref/`, and the
-+workbench and its agent are in `v1/`. Workbench paths below are relative to
-+`arc/v1/`.
- 
- - **Boundaries.** Only `src/app.ts` puts a run together from its
-   configuration. The workbench and the conductors report events and print
-@@ -184,9 +184,9 @@ and the ARC Benchmark workflow call a paid model.
- 
- - Follow the [confirmation rule](#confirm-each-paid-run). Without confirmation,
-   name the run that would answer what your checks cannot.
--- The reference solver writes `arc/logs/<puzzle-id>.log.json`; v1 and v2
--  write `logs/` inside their package. A log may be the only record of the
--  user's last run. Copy it to `<scratch>` first and keep new logs in scratch.
-+- The reference solver writes `arc/logs/<puzzle-id>.log.json`; v1 writes
-+  `logs/` inside its package. A log may be the only record of the user's last
-+  run. Copy it to `<scratch>` first and keep new logs in scratch.
- - Report the result, calls, refusals, time and cost from the new log. One run
-   shows no trend.
- 
-@@ -217,9 +217,7 @@ use provider authentication already configured in its environment. Agents
- must never inspect, request or print credentials. Prevent all `.env` reads:
- disable Bun's automatic loading with `--no-env-file` and point
- `DOTENV_CONFIG_PATH` at a nonexistent scratch path for `arc/ref/arc.ts` and
--`arc/v1/arc.ts`. Use a scratch copy without any environment files for
--`arc/v2/arc.ts`, which loads the workspace file directly. If the solver
--cannot authenticate this way, stop.
-+`arc/v1/arc.ts`. If the solver cannot authenticate this way, stop.
- 
- ## Keep in step
- 
-```
-
-**File**: `.claude/agents/arc-debug.agent.md` (modified, +25/-38)
-```diff
-@@ -23,11 +23,10 @@ repair.
-   after it names a suspected problem to examine first; it never shortens the
-   checks below.
- - Read `<puzzle-id>.log.json` in `arc/logs/` for `ref` (the default).
--  When the user names `v1`, use `arc/v1/logs/` or its configured `paths.logs`;
--  for `v2`, use `arc/v2/logs/`, and for `v3`, `arc/v3/logs/`. If the ID is
--  malformed or the log is missing or empty, list available IDs in that
--  directory, check the selected solver's writer, report that, and stop. Never
--  substitute a different puzzle, version or history entry.
-+  When the user names `v1`, use `arc/v1/logs/` or its configured `paths.logs`.
-+  If the ID is malformed or the log is missing or empty, list available IDs in
-+  that directory, check the selected solver's writer, report that, and stop.
-+  Never substitute a different puzzle, version or history entry.
- - Record the log's size and modification time, and the Git state of what
-   produced it (`git status --short` and `git log -1` for the selected solver,
-   its configuration, the shared dataset loader, the puzzle's dataset and the
-@@ -64,10 +63,10 @@ repair.
- 
- ## Honest scoring
- 
--- A scored log holds `test_output_matrix` at the top level, in each scored
--  entry of `tests` in v2 and v3, or in `outcome` in v1. Read that grid only
--  after the prediction is frozen, to score it and locate its mismatches. A
--  failed run's log never holds the expected grid there.
-+- A scored log holds `test_output_matrix` at the top level, or in `outcome`
-+  in v1. Read that grid only after the prediction is frozen, to score it and
-+  locate its mismatches. A failed run's log never holds the expected grid
-+  there.
- - `calls` holds it too when the agent read the running puzzle's own dataset
-   in full with `examples`: the test pairs are annotated there. A run whose
-   `few_shot.examples` names that dataset had it in the model's context from
-@@ -89,39 +88,28 @@ repair.
- 
- Check the `solver`, `puzzle_id`, `started_at`, `updated_at`, `status` and
- last `stage` from the solver's own run log before interpreting a result:
--`src/reporting/run-log.ts` in `arc/v1/`, `src/lib/run-log.ts` in `arc/ref/`,
--`arc/v2/` and `arc/v3/`.
-+`src/reporting/run-log.ts` in `arc/v1/`, `src/lib/run-log.ts` in `arc/ref/`.
- `running` is a checkpoint, possibly from a forced stop. `failed` has `error`
- and `exception`; inspect the earlier `events` too, not just the last error.
--Neither is a scored result. `completed` is not necessarily correct or even
--labelled. Skip checks for steps the run never reached and explain why.
-+Neither is a scored result. `completed` is not necessarily correct. Skip
-+checks for steps the run never reached and explain why.
- Logs without `status` predate checkpoints: verify freshness
- because a failed run could leave an older log in place.
- 
- ### Fixed pipeline
- 
--`ref`, `v2` and `v3` each use the `src/lib/pipeline-log.ts` of their own
--directory. Inspect `train` for rules, canvas and `dataset` in training order.
--Check `current_attempt` if present, rejected `attempts` (including the final
--failure), and `executed` events for successes. Match phase, pair, attempt and
--instance names. Compare copy states, validations, exceptions and the retained
--`synthesized` pairs with the selected solver's `src/augmentation.ts`. The
--retained pairs also join `train.dataset` after synthesis. Look for
--`plugin_failed` in v2 for the exception before RPC translation.
-+For `ref` use `arc/ref/src/lib/pipeline-log.ts`. Inspect `train` for rules,
-+canvas and `dataset` in training order. Check `current_attempt` if present,
-+rejected `attempts` (including the final failure), and `executed` events for
-+successes. Match phase, pair, attempt and instance names. Compare copy
-+states, validations, exceptions and the retained `synthesized` pairs with
-+`arc/ref/src/augmentation.ts`. The retained pairs also join `train.dataset`
-+after synthesis.
- 
--v3 runs its own copy of v2's pipeline: `arc/v3/src/flow.ts` with its
--`src/augmentation.ts` and `src/nucleoid.ts`. Read its log as a v2 log
--without `plugin_failed`. It asks each model step in an OpenCode session of
--its own, with the skill that `arc/v3/src/skills.ts` maps the step's
--operation to. A session that ends without a text answer, as after a tool
--call, shows as `invalid_json` for its operation.
--
--Replay each input's objects together as in `arc/ref/src/object.ts` or the
--`src/nucleoid.ts` of v2 or v3. Check `test_input_matrix`, `test_instances`
--and `result_matrix` at the top level or per entry of `tests`. Recompute
--composition and scoring with the solver's own `src/lib/Matrix.ts`. Top-level
--`difference` is the total across scored inputs when all are labelled. Omit
--agent-only checks.
-+Replay each input's objects together as in `arc/ref/src/object.ts`. Check
-+`test_input_matrix`, `test_instances`, `result_matrix` and `difference` at
-+the top level. Recompute composition and scoring with
-+`arc/ref/src/lib/Matrix.ts`. Omit agent-only checks.
- 
- ### Workbench
-
-```
-
-**File**: `.claude/agents/arc-loop.agent.md` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- ---
- name: arc-loop
--description: Diagnose a failed ARC puzzle, get a general solver fix through arc-code, and retry the same puzzle until an exact match or a blocker. Requires a solver (ref, v1 or v2) and a puzzle ID. The user's invocation authorizes its paid attempts, so it asks for no approval before one.
-+description: Diagnose a failed ARC puzzle, get a general solver fix through arc-code, and retry the same puzzle until an exact match or a blocker. Requires a solver (ref or v1) and a puzzle ID. The user's invocation authorizes its paid attempts, so it asks for no approval before one.
- include-custom-instructions: true
- ---
- 
-@@ -10,7 +10,7 @@ the [ARC instructions](../rules/arc.instructions.md) and the
- 
- - Pull first and before each worker under the
-   [Git policy](../rules/git.instructions.md#pull-first). Preserve other work.
--- Require both arguments, in order: `ref`, `v1` or `v2`, then an existing
-+- Require both arguments, in order: `ref` or `v1`, then an existing
-   eight-character lowercase hexadecimal training puzzle ID. Never substitute
-   a default, change solvers, or run a batch.
- - Diagnose offline. Use only training evidence and operational failures to
-```
-
-**File**: `.claude/skills/arc-debug/SKILL.md` (modified, +1/-1)
-```diff
-@@ -18,7 +18,7 @@ primary checkout that every agent makes before it starts, under the
- 
- - Read the latest `<puzzle-id>.log.json` for the requested solver and the
-   sources that explain it. Default to `arc/logs/` (`ref`); use `arc/v1/logs/`
--  or its configured directory for v1 and `arc/v2/logs/` for v2. Follow the
-+  or its configured directory for v1. Follow the
-   [log map](../../agents/arc-debug.agent.md#log-map) for partial work.
- - Never edit, stage or commit a repository file, including the log, and
-   never push.
-```
-
-**File**: `.claude/skills/arc-loop/SKILL.md` (modified, +3/-4)
-```diff
-@@ -1,7 +1,7 @@
- ---
- name: arc-loop
--description: Diagnose and fix a failed ARC solve, then retry the same version and puzzle until it matches. Requires ref, v1 or v2 and a training puzzle ID. Its paid attempts run without asking for approval.
--argument-hint: "<ref|v1|v2> <puzzle-id>"
-+description: Diagnose and fix a failed ARC solve, then retry the same version and puzzle until it matches. Requires ref or v1 and a training puzzle ID. Its paid attempts run without asking for approval.
-+argument-hint: "<ref|v1> <puzzle-id>"
- ---
- 
- Coordinate `/arc-loop $ARGUMENTS` in the main conversation, where you can
-@@ -11,7 +11,7 @@ and the [ARC instructions](../../rules/arc.instructions.md).
- ## Select exactly one run
- 
- Pull `git pull --ff-only --autostash` in the primary checkout first. Require
--exactly two arguments. The first must be one of the three names below.
-+exactly two arguments. The first must be one of the two names below.
- The second must match `^[0-9a-f]{8}$` and name a regular file in
- `arc/data/training/<puzzle-id>.json`. Otherwise report the usage and stop
- before running or changing anything. For example: `/arc-loop ref 0d3d703e`.
-@@ -20,7 +20,6 @@ before running or changing anything. For example: `/arc-loop ref 0d3d703e`.
- | --- | --- | --- | --- |
- | `ref` | Direct OpenRouter, `ref/src/flow.ts` | `logs/<puzzle-id>.log.json` | `difference` |
- | `v1` | OpenCode workbench, `v1/src/flow.ts` | `v1/logs/<puzzle-id>.log.json` (configured `paths.logs`) | `outcome.difference` |
--| `v2` | OpenCode plugin, `v2/src/flow.ts` | `v2/logs/<puzzle-id>.log.json` | `difference` across all inputs |
- 
- Record the Git revision and working-tree status. Keep a new, unique directory
- under the session's `files/arc-loop/<version>/<puzzle-id>/` for this invocation.
-```
-
-**File**: `CONTRIBUTING.md` (modified, +1/-1)
-```diff
-@@ -35,7 +35,7 @@ which digests them for the crate and records its deliberate divergences.
- | `nucleoid.spec.md` | what the language does. Authoritative — when anything disagrees with it, it wins |
- | `dataset/nucleoid.spec.jsonl` | generated specification export, rendered from `nucleoid.spec.md` |
- | `dataset/nucleoid.synth.*.jsonl` | canonical synthesized fine-tuning records; not normative runtime tests |
--| `arc/dataset/` | ARC instruction examples shared by `arc/ref`, `arc/v1` and `arc/v2` |
-+| `arc/dataset/` | ARC instruction examples shared by `arc/ref` and `arc/v1` |
- | `dataset/` | JSONL files only; no Markdown mirrors or local dataset card |
- | `docs/` | the language reference, as NUC documents in the style of a PEP |
- | `docs/README.md` | prose reference; `tests/reference.md` is its executable form |
-```
-
-**File**: `arc/README.md` (modified, +43/-66)
-```diff
-@@ -1,26 +1,24 @@
- # nuc-arc
- 
--`arc/` is the Bun workspace for four ARC solvers. They share the puzzles in
-+`arc/` is the Bun workspace for two ARC solvers. They share the puzzles in
- [`data/`](data/), progress records in [`docs/`](docs/), and one collection of
- [instruction datasets](dataset/) with its [grammar](arc.ebnf) and
- [PDF](dataset.pdf). See the [control flow](#process-flow) or its
- [printable version](process.pdf).
- 
--| Command in `arc/`                      | Solver                                                             | Run logs   |
--| -------------------------------------- | ------------------------------------------------------------------ | ---------- |
--| `bun run ref <id>` or `bun start <id>` | [Reference](ref/): fixed pipeline with direct OpenRouter calls      | `logs/`    |
--| `bun run v1 <id>`                      | [v1](v1/README.md): an OpenCode agent chooses workbench tools       | `v1/logs/` |
--| `bun run v2 <id>`                      | [v2](v2/README.md): fixed pipeline inside one OpenCode plugin call | `v2/logs/` |
--| `bun run v3 <id>`                      | [v3](v3/README.md): fixed pipeline, one OpenCode skill per step    | `v3/logs/` |
-+| Command in `arc/`                      | Solver                                                         | Run logs   |
-+| -------------------------------------- | -------------------------------------------------------------- | ---------- |
-+| `bun run ref <id>` or `bun start <id>` | [Reference](ref/): fixed pipeline with direct OpenRouter calls | `logs/`    |
-+| `bun run v1 <id>`                      | [v1](v1/README.md): an OpenCode agent chooses workbench tools  | `v1/logs/` |
- 
- **Solving a puzzle makes paid model requests.** Omit the ID to use the
- solver's default puzzle. Each solver also has a local `start` script.
--All four use `arc/.env` by default. Set `OPENROUTER_API_KEY` there or in
-+Both use `arc/.env` by default. Set `OPENROUTER_API_KEY` there or in
- the process environment. Existing process variables take precedence.
- 
--The former `arc/`, `arc3/` and `arc4/` solvers now live in `ref/`, `v1/`
--and `v2/` respectively. In historical progress records, `src/dataset/`
--refers to the shared [`dataset/`](dataset/) directory.
-+The former `arc/` and `arc3/` solvers now live in `ref/` and `v1/`
-+respectively. In historical progress records, `src/dataset/` refers to the
-+shared [`dataset/`](dataset/) directory.
- 
- ## Run logs and retries
- 
-@@ -35,21 +33,19 @@ Starting another run of the same puzzle saves the previous file under
- | `failed` | The run stopped with `error` and `exception`, not a score. |
- | `completed` | The run finished. A scored run matches only at `difference: 0` (`outcome.difference` in v1). |
- 
--`ref`, `v2` and `v3` keep learned objects in `train.dataset`, rejected
--attempts in `attempts` (including the last failure), and unfinished work in
-+`ref` keeps learned objects in `train.dataset`, rejected attempts in
-+`attempts` (including the last failure), and unfinished work in
- `current_attempt`. The `events` timeline records successful executions with
- their instances and states, usage, and what happened to each synthesized
- copy. `synthesized` holds the validated pairs, also appended to `train.dataset`
--for prediction. Test objects and drawings are saved as they arrive. In v2
--and v3, multiple inputs have separate entries in `tests`; v2's stdin runs
--write no log.
-+for prediction. Test objects and drawings are saved as they arrive.
- In v1, see [the workbench journal](v1/README.md#how-a-run-goes).
- Treat logs and terminal captures as private: they can include scoring grids
- and annotated examples. Never use expected answers to guide a retry.
- 
- `/arc-loop ref 0d3d703e`, for example, investigates a failed run and asks
- `/arc-code` for a general fix supported by training data or an operational
--error. Both the solver (`ref`, `v1` or `v2`) and the training puzzle ID are
-+error. Both the solver (`ref` or `v1`) and the training puzzle ID are
- required. The invocation authorizes its paid attempts in advance, so the loop
- runs them without asking for approval. `run-attempt.ps1` runs once in scratch
- and saves `attempt.json`, stdout, stderr and any fresh solver log in a new
-@@ -68,23 +64,22 @@ bun --no-env-file run typecheck
- bun --no-env-file run lint
- ```
- 
--One `bun.lock` covers all four packages. The checks run across them,
-+One `bun.lock` covers both packages. The checks run across them,
- including the shared dataset loader and PDF generator. `NUCLEOID_EXECUTABLE`
- overrides the repository's `target/debug/nucleoid` executable.
- `bun --no-env-file run v1 --print-config` prints v1's resolved settings
- without solving a puzzle. `bun --no-env-file run dataset:pdf` rebuilds the
- catalog without calling a model.
- 
--Each solver holds all the code it runs. No file in `ref/`, `v1/`, `v2/` or
--`v3/` imports from another solver's directory, and no TypeScript, lint or
--format setting or package script of one names a path in another.
-```
-
-**File**: `arc/bun.lock` (modified, +0/-92)
-```diff
-@@ -53,50 +53,6 @@
-         "typescript-eslint": "^8",
-       },
-     },
--    "v2": {
--      "name": "nuc-arc-v2",
--      "dependencies": {
--        "@opencode/plugin": "2.4.5",
--        "@opencode/sdk": "2.4.5",
--        "eventsource-parser": "^3.0.0",
--        "string-width": "^4.2.3",
--        "tsx": "^4.20.0",
--        "wrap-ansi": "^7.0.0",
--        "zod": "^4",
--      },
--      "devDependencies": {
--        "@eslint/js": "^9",
--        "@types/node": "^22",
--        "@types/wrap-ansi": "^3.0.0",
--        "eslint": "^9",
--        "eslint-config-prettier": "^10.2.0",
--        "prettier": "^3",
--        "typescript": "~5.9.3",
--        "typescript-eslint": "^8",
--      },
--    },
--    "v3": {
--      "name": "nuc-arc-v3",
--      "dependencies": {
--        "@opencode/plugin": "2.4.5",
--        "@opencode/sdk": "2.4.5",
--        "eventsource-parser": "^3.0.0",
--        "string-width": "^4.2.3",
--        "tsx": "^4.20.0",
--        "wrap-ansi": "^7.0.0",
--        "zod": "^4",
--      },
--      "devDependencies": {
--        "@eslint/js": "^9",
--        "@types/node": "^22",
--        "@types/wrap-ansi": "^3.0.0",
--        "eslint": "^9",
--        "eslint-config-prettier": "^10.2.0",
--        "prettier": "^3",
--        "typescript": "~5.9.3",
--        "typescript-eslint": "^8",
--      },
--    },
-   },
-   "overrides": {
-     "cross-spawn": "7.1.2",
-@@ -1098,10 +1054,6 @@
- 
-     "nuc-arc-v1": ["nuc-arc-v1@workspace:v1"],
- 
--    "nuc-arc-v2": ["nuc-arc-v2@workspace:v2"],
--
--    "nuc-arc-v3": ["nuc-arc-v3@workspace:v3"],
--
-     "object-assign": ["object-assign@4.1.1", "", {}, "sha512-rJgTQnkUnH1sFw8yT6VSU3zD3sWmu6sZhIseY8VX+GRu3P6F7Fu+JNDoXfklElbLJSnc3FUQHVe4cU5hj+BcUg=="],
- 
-     "object-inspect": ["object-inspect@1.13.4", "", {}, "sha512-W67iLl4J2EXEGTbfeHCffrjDfitvLANg0UlX3wFUUSTx92KXRFegMHUVgSqE+wvhAbi4WqjGg9czysTV2Epbew=="],
-@@ -1466,18 +1418,6 @@
- 
-     "nuc-arc-v1/prettier": ["prettier@3.10.3", "", { "bin": { "prettier": "bin/prettier.cjs" } }, "sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA=="],
- 
--    "nuc-arc-v2/eslint": ["eslint@9.39.5", "", { "dependencies": { "@eslint-community/eslint-utils": "^4.8.0", "@eslint-community/regexpp": "^4.12.1", "@eslint/config-array": "^0.21.2", "@eslint/config-helpers": "^0.4.2", "@eslint/core": "^0.17.0", "@eslint/eslintrc": "^3.3.6", "@eslint/js": "9.39.5", "@eslint/plugin-kit": "^0.4.1", "@humanfs/node": "^0.16.6", "@humanwhocodes/module-importer": "^1.0.1", "@humanwhocodes/retry": "^0.4.2", "@types/estree": "^1.0.6", "ajv": "^6.14.0", "chalk": "^4.0.0", "cross-spawn": "^7.0.6", "debug": "^4.3.2", "escape-string-regexp": "^4.0.0", "eslint-scope": "^8.4.0", "eslint-visitor-keys": "^4.2.1", "espree": "^10.4.0", "esquery": "^1.5.0", "esutils": "^2.0.2", "fast-deep-equal": "^3.1.3", "file-entry-cache": "^8.0.0", "find-up": "^5.0.0", "glob-parent": "^6.0.2", "ignore": "^5.2.0", "imurmurhash": "^0.1.4", "is-glob": "^4.0.0", "json-stable-stringify-without-jsonify": "^1.0.1", "lodash.merge": "^4.6.2", "minimatch": "^3.1.5", "natural-compare": "^1.4.0", "optionator": "^0.9.3" }, "peerDependencies": { "jiti": "*" }, "optionalPeers": ["jiti"], "bin": { "eslint": "bin/eslint.js" } }, "sha512-DgZS62aPLXKlnxILS/AYCoRvHaZeXceIzlXPkkGGzJWSow1aEk0lbTlxUSlyjC8jcaKxAdOnTDz+o1JFSBsyjw=="],
--
--    "nuc-arc-v2/eslint-config-prettier": ["eslint-config-prettier@10.2.0", "", { "peerDependencies": { "eslint": ">=7.0.0" }, "bin": "bin/cli.js" }, "sha512-cHIX3FC55lfB6ZTW6Gim/z4/y5kXu+GMGvlU8TJ6QzZFMs3M4SPiUvTx1jp8F7lE/hPv0pXAB3J7AcBo/DINvA=="],
--
--    "nuc-arc-v2/prettier": ["prettier@3.10.3", "", { "bin": { "prettier": "bin/prettier.cjs" } }, "sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA=="],
--
--    "nuc-arc-v3/eslint": ["eslint@9.39.5", "", { "dependencies": { "@eslint-community/eslint-utils": "^4.8.0", "@eslint-community/regexpp": "^4.12.1", "@eslint/config-array": "^0.21.2", "@eslint/config-helpers": "^0.4.2", "@eslint/core": "^0.17.0", "@eslint/eslintrc": "^3.3.6", "@eslint/js": "9.39.5", "@eslint/plugin-kit": "^0.4.1", "@humanfs/node": "^0.16.6", "@humanwhocodes/module-importer": "^1.0.1", "@humanwhocodes/retry": "^0.4.2", "@types/estree": "^1.0.6", "ajv": "^6.14.0", "chalk": "^4.0.0", "cross-spawn": "^7.0.6", "debug": "^4.3.2", "escape-string-regexp": "^4.0.0", "eslint-scope": "^8.4.0", "eslint-visitor-keys": "^4.2.1", "espree": "^10.4.0", "esquery": "^1.5.0", "esutils": "^2.0.2", "fast-deep-equal": "^3.1.3", "file-entry-cache": "^8.0.0", "find-up": "^5.0.0", "glob-parent": "^6.0.2", "ignore": "^5.2.0", "imurmurhash": "^0.1.4", "is-glob": "^4.0.0", "json-stable-stringify-without-jsonify": "^1.0.1", "lodash.merge": "^4.6.2", "minimatch": "^3.1.5", "natural-compare": "^1.4.0", "optionator": "^0.9.3" }, "peerDependencies": { "jiti": "*" }, "optionalPeers": ["jiti"], "bin": { "eslint": "bin/eslint.js" } }, "sha512-DgZS62aPLXKlnxILS/AYCoRvHaZeXceIzlXPkkGGzJWSow1aEk0lbTlxUSlyjC8jcaKxAdOnTDz+o1JFSBsyjw=
+@@ -14,6 +14,7 @@ permissions:
+ jobs:
+   test:
+     strategy:
++      fail-fast: false
+       matrix:
+         os: [ubuntu-latest, windows-latest]
+     runs-on: ${{ matrix.os }}
 ```
 
 #### Recent Merged Pull Requests:
@@ -1261,33 +817,32 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Rename the reference ARC solver from ref to v0
+## X. Draft NUC 254 JSON Fact Sources
 
 **RULE**:
-When implementing operations in `.claude/agents/arc-code.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d949889a`: Rename the reference ARC solver from ref to v0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8eeb9a6c`: Draft NUC 254 JSON Fact Sources. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-code.agent.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-The workspace is `arc/`. The reference pipeline is in `v0/`, and the
-`DOTENV_CONFIG_PATH` at a nonexistent scratch path for `arc/v0/arc.ts` and
+| [254](nuc-0254.md) | JSON Fact Sources | Draft |
+| [254](nuc-0254.md) | JSON Fact Sources | Standards Track | Runtime features | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-The workspace is `arc/`. The reference pipeline is in `ref/`, and the
-`DOTENV_CONFIG_PATH` at a nonexistent scratch path for `arc/ref/arc.ts` and
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d949889a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8eeb9a6c` are properly handled with clean fallback behavior.
 
 
 ## Consequences

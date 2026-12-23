@@ -21353,3 +21353,6 @@
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T15:58:15.540Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C0D6C6DD` [Domain H] | Yes (`1966f62c...`) |
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T15:59:11.209Z` | `gravitl-netmaker` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0D2283E9` [Domain D] | Yes (`fe0a2656...`) |
 | `CYCLE-20261223-ZKUB` | `2026-12-23T16:12:25.283Z` | `Edge0/Audio8-ASR-Infinite` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md` | Yes (`5d7cd1f0...`) |
+| `CYCLE-20261223-QXNH` | `2026-12-23T16:33:41.597Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings.md` | Yes (`a26325c0...`) |
+| `CYCLE-20261223-R3HS` | `2026-12-23T16:33:49.168Z` | `storybookjs/storybook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15644` | Yes (`3908fafb...`) |
+| `CYCLE-20261223-RBE3` | `2026-12-23T16:33:59.403Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15645` | Yes (`f00eae0e...`) |

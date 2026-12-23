@@ -135,8 +135,8 @@
     "sourceUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF",
     "sourceVersion": "hf-abenzerps-qwen-image-2.1-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "5920b85e7187a79b97bbeaff951c2c168bf23814cd1f7685f9fbe1d4ae9e10c9",
-    "lastHarvestedAt": "2026-12-18T19:41:23.490Z",
+    "contentHash": "a26325c0d4f93a3aa52ec61e43ee07d7dd70edafc4cc93323f035df0256b6be0",
+    "lastHarvestedAt": "2026-12-23T16:33:41.605Z",
     "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf"
   },
   "hf-sentence-transformers-all-minilm-l6-v2": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "a92b23c2",
+    "sourceVersion": "8eeb9a6c",
     "license": "Apache-2.0",
-    "contentHash": "87fd76425a30972cddc5a537a39af56d687f7ad6ffdfeed24789fad2d3a2eda6",
-    "lastHarvestedAt": "2026-12-23T14:58:20.323Z",
+    "contentHash": "f00eae0e9176c3521758aac63e46c0bbe1429e90353ecc407e6b6ecbe99bf625",
+    "lastHarvestedAt": "2026-12-23T16:33:59.411Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -10293,10 +10293,10 @@
     "repository": "storybookjs/storybook",
     "platform": "github",
     "sourceUrl": "https://github.com/storybookjs/storybook",
-    "sourceVersion": "383d90d6",
+    "sourceVersion": "7c4070b4",
     "license": "MIT",
-    "contentHash": "5d81fe1a6105568156148ab4fe04e940639d692e1d86e391a474184b37ca51c5",
-    "lastHarvestedAt": "2026-12-23T10:57:01.975Z",
+    "contentHash": "3908fafb2d3ae5a705f0bef75f1059bd0b7de94b38560f2a40e50dd23e23f74e",
+    "lastHarvestedAt": "2026-12-23T16:33:49.176Z",
     "learningId": "learn-github-storybookjs-storybook"
   },
   "enaqx-awesome-react": {

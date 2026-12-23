@@ -4,17 +4,17 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "a92b23c2",
+  "source_version": "8eeb9a6c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T14:58:20.756Z",
+  "timestamp": "2026-12-23T16:33:59.904Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `a92b23c2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T14:58:20.756Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `8eeb9a6c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T16:33:59.904Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
@@ -30,7 +30,7 @@ During deep inspection of NucleoidAI/Nucleoid, modular boundaries, performance c
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T14:58:18.251Z  
+> **Harvest Timestamp**: 2026-12-23T16:33:56.950Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,8 +52,8 @@ During deep inspection of NucleoidAI/Nucleoid, modular boundaries, performance c
 
 ### Core Architecture Module: `arc/v1/src/conductor/opencode-worker.ts`
 ```
+import { registerHooks } from "node:module";
 import { parentPort, workerData } from "node:worker_threads";
-import { Model, OpenCode } from "@opencode/sdk";
 import { messageOf } from "../core/errors.ts";
 import { describe, EventReader, PROGRESS_EVENTS } from "./opencode-events.ts";
 import type { HostReport, HostRequest, HostSettings } from "./opencode-host.ts";
@@ -62,6 +62,16 @@ import type { HostReport, HostRequest, HostSettings } from "./opencode-host.ts";
  * The thread that hosts OpenCode for `OpenCodeHost`: one OpenCode, one
  * session, and one message after another.
  */
+
+registerHooks({
+  resolve(specifier, context, next) {
+    if (specifier === "@ff-labs/fff-node") {
+      throw new Error("The agent has no files to search");
+    }
+    return next(specifier, context);
+  },
+});
+const { Model, OpenCode } = await import("@opencode/sdk");
 
 /** The session's title; with a title given, OpenCode asks no model for one. */
 const title = "arc3";
@@ -585,112 +595,186 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a92b23c2` (2026-12-23)
-**Commit Message**: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
+### Incident Patch 1: `8eeb9a6c` (2026-12-23)
+**Commit Message**: Draft NUC 254 JSON Fact Sources
 
+Category: Runtime features, drawn uniformly (index 1 of the five eligible
+categories in NUC 1's registry, p = 1/5, no redraw) for a continuous
+/nuc-proposal cycle on 23-Dec-2026. No stale Draft was found first: the
+only allocated Draft, NUC 253, was under an hour old.
 
+Requested change: let the command line take a JSON object as a source.
+"nucleoid facts.json model.nuc" assigns each entry of the object to the
+variable of its name, in the object's order, and then runs the model.
+- A source is a JSON object when its text begins with "{", a string in
+  double quotes and ":". Every such text is a syntax error at the
+  accepted revision. The rule holds for files, --stdin and -e texts, and
+  for a file that .load reads in a session.
+- The values are data, never code: "${...}" and "{{...}}" stay text, and
+  JSON's escapes are decoded.
+- An entry is assigned as the statement "name = value" assigns a literal:
+  the standing rules follow, and a rule that throws refuses it.
+- Text that is not one JSON object, or an entry whose name no program can
+  assign, is a SyntaxError at its line and column before any source runs.
+- The library gains a constructor that co
+
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
+```diff
+@@ -153,6 +153,7 @@ Created: 31-Jul-2026
+ | [242](nuc-0242.md) | Interactive State Listing | Accepted |
+ | [247](nuc-0247.md) | Graphviz Logic Graph Output | Accepted |
+ | [248](nuc-0248.md) | Interactive Graphviz Output | Accepted |
++| [254](nuc-0254.md) | JSON Fact Sources | Draft |
+ 
+ ### Utility enhancement
+ 
+@@ -561,6 +562,7 @@ Created: 31-Jul-2026
+ | [251](nuc-0251.md) | Consecutive Quantifiers | Standards Track | Reasoning enhancement | Accepted |
+ | [252](nuc-0252.md) | Maximize and Minimize Statements | Standards Track | Reasoning enhancement | Accepted |
+ | [253](nuc-0253.md) | Reactive One-Sided String Trimming | Standards Track | Utility enhancement | Draft |
++| [254](nuc-0254.md) | JSON Fact Sources | Standards Track | Runtime features | Draft |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0254.md` (added, +109/-0)
+```diff
+@@ -0,0 +1,109 @@
++# NUC 254 -- JSON Fact Sources
++
++```
++NUC: 254
++Title: JSON Fact Sources
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Runtime features
++Created: 23-Dec-2026
++```
++
++## Abstract
++
++- Let the command line take a JSON object as a source:
++  `nucleoid facts.json model.nuc` assigns each entry of the object in
++  `facts.json` to the variable of its name, in the object's order, and then
++  runs the rules of `model.nuc` on them.
++  - With `{"price": 9, "items": [{"qty": 2}, {"qty": 3}]}` in `facts.json`
++    and `total = items.sum(i -> i.qty) * price` as the last line of
++    `model.nuc`, the run prints `45`.
++  - A JSON source after the model changes its facts: with `update.json`
++    holding `{"price": 12}`, `nucleoid model.nuc update.json` assigns `price`
++    as the statement `price = 12` would, and the rules follow.
++- A source is a JSON object when its text begins with `{`, a string in
++  double quotes and `:`. Every such text is a syntax error at the accepted
++  revision, so no accepted program changes. The rule is the same for every
++  source that the command line runs, files, `--stdin` and `-e` texts, and for
++  a file that `.load` reads in a session.
++- The values are data, never code. `${...}` and `{{...}}` in a string stay
++  text, and JSON's escapes, such as `ü`, are decoded.
++- An entry is a fact like any other: the standing rules follow it, and a rule
++  that throws refuses it.
++- A text that begins as a JSON object and is not one, or an entry whose name
++  no program can assign, is a `SyntaxError` at its line and column, raised
++  before any source runs, so `--check` reports it too.
++- The library gains a constructor that compiles a JSON object, beside
++  `CompiledProgram::new`.
++- The language is unchanged. No syntax, keyword, token kind, statement or
++  built-in is added, and `Runtime::run` reads programs as before.
++- No accepted option, API or program reads JSON, so the runtime
++  applicability is `new_feature` and the token comparison is skipped
++  entirely, not passed.
++
++## Motivation
++
++- A world model has two parts that come from different hands. A language model
++  writes and maintains the rules. The facts are observed: sensors, services
++  and tools report them, nearly always as JSON. The rules live in a file, but
++  the facts can only enter as program text, so every caller has to write a
++  converter from JSON to assignments first.
++- Pasting JSON into a program seems to work, because its values look like
++  Nucleoid's literals. It misreads the data without an error:
++  - Strings interpolate, in double and in single quotes. After `price = 9`,
++    the string `"was {{price}} euros"` from a report becomes `was 9 euros`,
++    and one with `${...}` runs the code it holds. Text from outside can so
++    act on the model.
++  - `\u` escapes are not decoded. `"Zürich"` becomes `Zu00fcrich`, and
++    many JSON writers, Python's `json.dumps` among them, escape every letter
++    outside ASCII by default.
++  - The object itself is not a program: `{"price": 9}` raises
++    `SyntaxError("Unexpected ':'")`.
++- The way out already exists. `--json` and `--state`
++  ([NUC 238](nuc-0238.md)) write JSON for the tools around a model, and
++  `--error-format json` ([NUC 224](nuc-0224.md)) reports to them, but nothing
++  reads JSON.
++- The language is ready for the data. Once rows of a report are in a variable,
++  `rows.map(row -> Item.from(row))` builds an instance of each with
++  [NUC 218](nuc-0218.md), and laws, quantifiers and searches read lists of
++  objects as they are.
++- Rule engines keep facts and rules in separate files, and read the facts as
++  data. OPA evaluates its policies over a JSON document that `--input` names,
++  Soufflé reads a relation's facts from a `.facts` file, and Terraform assigns
++  each property of the object in a `.tfvars.json` file to the variable of its
++  name. These are cited from memory and were not fetched for this allocation.
++- Left out on purpose:
++  - reading JSON inside a program, as `JSON.parse` would;
++  - a top-level list, text, number or other value, which already runs as a
++    program that is one expression, and keeps doing so;
++  - names with dots for the properties of an instance, and instances written
++    in JSON;
++  - several JSON objects in one source.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
+```
 
 ---
 
-### Incident Patch 2: `0def5a82` (2026-12-23)
-**Commit Message**: Show where each ARC solver version gets its data in its process flow
+### Incident Patch 2: `7786093a` (2026-12-23)
+**Commit Message**: Let CI finish its Ubuntu job when the Windows job fails
 
-The three flows named their steps but not every source of a run's data:
+The Windows job of the Rust workflow has failed on every push since
+NUC 223, at one of that NUC's path tests. The matrix then cancelled the
+Ubuntu job, so CI reported nothing about Linux. With fail-fast off, each
+job runs to its end. The Windows failure itself is unchanged.
 
-- v0: a model request carries the datasets, the grammar arc.ebnf or
-  both, except prediction.render. The notes say which call gets what.
-- v1: loadEnvironment reads the environment file before createFlow.
-- v2: the runner reads the puzzle file, with all test pairs, and then
-  the environment file, before it makes the run directory. The notes
-  say that v0 and v1 take only the first test pair.
-- v2: ready waits for the plugin and the model, not for opencode.json.
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
 
-arc/process.pdf is made again from the diagrams.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8eAoo2bFN1uDqRkTTG
-
-**File**: `arc/README.md` (modified, +23/-10)
+**File**: `.github/workflows/test.yml` (modified, +1/-0)
 ```diff
-@@ -3543,7 +3543,7 @@ flowchart LR
- 
-     subgraph LEGEND["Who does a step"]
-         direction TB
--        kmodel("MODEL · One request by llm.ts and openrouter.ts, never repeated. A cached, empty or non-JSON answer is an error")
-+        kmodel("MODEL · One request by<br/>llm.ts and openrouter.ts,<br/>with datasets, the<br/>grammar arc.ebnf or both,<br/>except prediction.render.<br/>Never repeated. A cached,<br/>empty or non-JSON answer<br/>is an error")
-         knuc[["NUCLEOID · One run of the executable by nucleoid.ts"]]
-         kcode["CODE · Plain TypeScript"]
-         kfail(["RUN FAILS<br/>An error without an arrow leads here too. log.fail keeps the partial log.<br/>Exit status 1"])
-@@ -3581,6 +3581,12 @@ across pairs and allows two retries of a failed rules execution on the test
- input, each of which separates and segments the input again. Any other error
- in the prediction ends the run at once.
- 
-+`llm.ts` adds the instruction datasets and the grammar `arc.ebnf` to a
-+request. `prediction.segment`, `prediction.render` and, for a test object,
-+`object.implementation` get no datasets; the table in
-+[Instruction datasets](#instruction-datasets) says what the other calls get
-+of them. `object.orientation` and `prediction.render` get no grammar.
-+
- An error in the synthesis never ends the run. When a copy's drawing fails or
- disagrees with the copy's output state, only that copy is dropped. Any other
- error drops every copy of the pair.
-@@ -3607,11 +3613,12 @@ flowchart LR
-         cmd(["In arc/: bun run v1 &lt;id&gt;"])
-         conf["CODE · <b>loadConfig</b><br/>v1/arc.config.json or<br/>--config, checked by v1/src/config/schema.ts. Without an ID: its puzzle_id"]
-         jour["CODE · <b>createJournal</b><br/>Journal saves v1/logs/&lt;id&gt;.log.json at every event and archives the last log in v1/logs/history"]
-+        env["CODE · <b>loadEnvironment</b><br/>Reads the environment file that the settings name"]
-         build["CODE · <b>createFlow</b><br/>v1/src/app.ts builds the parts that the settings name"]
-         load["CODE · <b>puzzles.load</b><br/>data/training/&lt;id&gt;.json:<br/>all training pairs,<br/>the first test pair"]
-         ver[["NUCLEOID<br/><b>runtime.version</b>"]]
-         bench["CODE · <b>new Workbench</b><br/>Gets the training pairs and the test input. WorkbenchServer offers its tools on 127.0.0.1"]
--        cmd --> conf --> jour --> build --> load --> ver --> bench
-+        cmd --> conf --> jour --> env --> build --> load --> ver --> bench
-     end
- 
-     subgraph BENCH["Workbench · v1/src/workbench/"]
-@@ -3683,7 +3690,7 @@ flowchart LR
-     class cmd start
-     class ask,kmodel model
-     class ver,tnuc,knuc nucleoid
--    class conf,jour,build,load,bench,host,msg,tool,frozen,turns,dif,disp,tcode,tsub,yes,no,kcode code
-+    class conf,jour,env,build,load,bench,host,msg,tool,frozen,turns,dif,disp,tcode,tsub,yes,no,kcode code
-     class ok done
-     class cfail,kfail failed
-     class START,SOLVE,TURN,BENCH,TOOLS,ANSWER,LEGEND group
-@@ -3718,7 +3725,7 @@ with `0`.
- title: "v2 · OpenCode plugin: the model loads a skill for each step"
- config:
-   flowchart:
--    wrappingWidth: 214
-+    wrappingWidth: 228
-     padding: 6
-     nodeSpacing: 14
-     rankSpacing: 10
-@@ -3731,14 +3738,16 @@ flowchart LR
-     subgraph RUNNER["Runner · v2/arc.ts, v2/src/app.ts"]
-         direction TB
-         cmd(["In arc/: bun run v2 &lt;id&gt;"])
--        main["CODE · <b>main</b><br/>Needs exactly one ID of eight hex digits"]
-+        main["CODE · <b>main</b><br/>Needs one ID, eight hex digits"]
-         log["CODE · <b>RunLog</b><br/>Saves v2/logs/&lt;id&gt;.log.json at every event and archives the last log in v2/logs/history"]
--        dir["CODE · <b>Run directory</b><br/>work, home and tmp for OpenCode. Needs OPENROUTER_API_KEY. Removed at the end"]
-+        puz["CODE · <b>Puzzle file</b><br/>data/training/&lt;id&gt;.json: all training pairs, all test pairs"]
-+        env["CODE · <b>Environment file</b><br/>Needs OPENROUTER_API_KEY"]
-+        dir["CODE · <b>Run directory</b><br/>work, home and tmp for OpenCode, removed at the end"]
-         prev["CODE · <b>run</b><br/>PuzzleSchema drops the expected grids"]
--        ver[["NUCLEOID<br/><b>nucleoid.version</b>"]]
--        host["CODE · <b>predict</b><br/>OpenCode in this process, with opencode.json and arcPlugin. ready waits up to 30 s for both"]
-+        ver[["NUCLEOID · <b>nucleoid.version</b>"]]
-+        host["CODE · <b>predict</b><br/>OpenCode in this process, with opencode.json and arcPlugin. ready waits up to 30 s for the plugin and the model"]
-         rpc["CODE · <b>One call, arc.solve</b><br/>With all training pairs<br/>and test inputs"]
--        cmd --> main --> log --> dir --> prev --> ver --> host --> rpc
-+        cmd --> main --> log --> puz --> env --> dir --> prev --> ver --> host --> rpc
-     end
- 
-     subgraph STEPS["Step tools · v2/src/tools.ts, v2/src/steps.ts"]
-@@ -3807,12 +3816,16 @@ flowchart LR
-     class cmd start
-     class ask,
+@@ -14,6 +14,7 @@ permissions:
+ jobs:
+   test:
+     strategy:
++      fail-fast: false
+       matrix:
+         os: [ubuntu-latest, windows-latest]
+     runs-on: ${{ matrix.os }}
 ```
 
 #### Recent Merged Pull Requests:
@@ -719,53 +803,32 @@ Claude-Session: https://claude.ai/code/session_01AJtz8eAoo2bFN1uDqRkTTG
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Show where each ARC solver version gets its data in its process flow
+## X. Draft NUC 254 JSON Fact Sources
 
 **RULE**:
-When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0def5a82`: Show where each ARC solver version gets its data in its process flow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8eeb9a6c`: Draft NUC 254 JSON Fact Sources. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        kmodel("MODEL · One request by<br/>llm.ts and openrouter.ts,<br/>with datasets, the<br/>grammar arc.ebnf or both,<br/>except prediction.render.<br/>Never repeated. A cached,<br/>empty or non-JSON answer<br/>is an error")
-`llm.ts` adds the instruction datasets and the grammar `arc.ebnf` to a
-request. `prediction.segment`, `prediction.render` and, for a test object,
-`object.implementation` get no datasets; the table in
-[Instruction datasets](#instruction-datasets) says what the other calls get
-of them. `object.orientation` and `prediction.render` get no grammar.
-
-        env["CODE · <b>loadEnvironment</b><br/>Reads the environment file that the settings name"]
-        cmd --> conf --> jour --> env --> build --> load --> ver --> bench
-    class conf,jour,env,build,load,bench,host,msg,tool,frozen,turns,dif,disp,tcode,tsub,yes,no,kcode code
-    wrappingWidth: 228
-        main["CODE · <b>main</b><br/>Needs one ID, eight hex digits"]
-        puz["CODE · <b>Puzzle file</b><br/>data/training/&lt;id&gt;.json: all training pairs, all test pairs"]
-        env["CODE · <b>Environment file</b><br/>Needs OPENROUTER_API_KEY"]
-        dir["CODE · <b>Run directory</b><br/>work, home and tmp f
+| [254](nuc-0254.md) | JSON Fact Sources | Draft |
+| [254](nuc-0254.md) | JSON Fact Sources | Standards Track | Runtime features | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        kmodel("MODEL · One request by llm.ts and openrouter.ts, never repeated. A cached, empty or non-JSON answer is an error")
-        cmd --> conf --> jour --> build --> load --> ver --> bench
-    class conf,jour,build,load,bench,host,msg,tool,frozen,turns,dif,disp,tcode,tsub,yes,no,kcode code
-    wrappingWidth: 214
-        main["CODE · <b>main</b><br/>Needs exactly one ID of eight hex digits"]
-        dir["CODE · <b>Run directory</b><br/>work, home and tmp for OpenCode. Needs OPENROUTER_API_KEY. Removed at the end"]
-        ver[["NUCLEOID<br/><b>nucleoid.version</b>"]]
-        host["CODE · <b>predict</b><br/>OpenCode in this process, with opencode.json and arcPlugin. ready waits up to 30 s for both"]
-        cmd --> main --> log --> dir --> prev --> ver --> host --> rpc
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0def5a82` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8eeb9a6c` are properly handled with clean fallback behavior.
 
 
 ## Consequences

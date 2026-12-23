@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T16:12:41.212Z",
+  "last_updated": "2026-12-23T16:34:13.116Z",
   "total_records": 4690,
   "domains": {
     "A": {
@@ -18453,8 +18453,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "c02f749991bf2bbf45efda5e80f6f0e5c5eddc0e99f69b02ce14fe0e542bcaa9",
-      "created_at": "2026-12-23T14:58:21.230Z"
+      "content_hash": "573549edfc46e3f1ccbba19d14e54c499666ef93eabcabd25a1f5b75da37e538",
+      "created_at": "2026-12-23T16:34:00.441Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18513,8 +18513,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "37c49aae9d885bc0e02d2c36793fa678d44f0a23e3b4738a8d13a9dcc878446f",
-      "created_at": "2026-12-22T22:11:52.622Z"
+      "content_hash": "98b0bd03cd4488ac7912cf8122009a19adc5d4aff744a3c72bd62677ac0789d4",
+      "created_at": "2026-12-23T16:34:13.116Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -21089,10 +21089,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-research-knowledge-intelligence-aben.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "content_hash": "e2fccf938fe66991c6bce136728d39f5dba501b10130b641a48a4cc30857add1",
-      "created_at": "2026-12-22T20:43:45.733Z"
+      "content_hash": "9fb4de55fcd8563bc2b5e3206b48001bf80cb630624c47a32c141dd37f32cbdc",
+      "created_at": "2026-12-23T16:33:42.169Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -28829,8 +28829,8 @@
       "title": "Architecture Intelligence: storybookjs/storybook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-storybookjs-storybook-architecture-intelligence-storybookjs-storybook-core-invar.md",
       "repository": "storybookjs/storybook",
-      "content_hash": "eb8ba320e9d04fe2a4d1391202df88b351415237f8ab1a45a36a7c955c0fc429",
-      "created_at": "2026-11-26T15:38:08.712Z"
+      "content_hash": "bc7bc73486da6c295e51d0c448635267495925852b737e69181fbdf0a565d330",
+      "created_at": "2026-12-23T16:33:50.268Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-facebook-sam-3d-body-dinov3-learnings-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-facebook-sam-3d-body-dinov3-learnings-core-in",
@@ -28889,8 +28889,8 @@
       "title": "Architecture Intelligence: storybookjs-storybook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-storybookjs-storybook-learnings-architecture-intelligence-storybookjs-storybook-.md",
       "repository": "storybookjs-storybook-learnings",
-      "content_hash": "1c3c324c889eff57f0682631e8240107a478f3100d01ca82df7616d00b45df03",
-      "created_at": "2026-11-26T15:38:43.928Z"
+      "content_hash": "5f7c8d2c035402300bdc3c40ae1bf042612eeadee9cf56dc834e0baaadcf1816",
+      "created_at": "2026-12-23T16:34:07.458Z"
     },
     "domain_intelligence-technical-construction-intelligence-transact-rs-sqlx-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-transact-rs-sqlx-core-invariants",
@@ -31421,8 +31421,8 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-learnings-research-knowledge-intelli.md",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings",
-      "content_hash": "649091fe4561902a1e2d7b48c861fd627405d1f300a4d577360419c4f369f376",
-      "created_at": "2026-12-18T19:41:45.270Z"
+      "content_hash": "d36d23b3a70cc43fa22002987d543b54ef95faa2eca72cb0e260e9f30deb8415",
+      "created_at": "2026-12-23T16:34:05.344Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-minilm-l6-v2-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-minilm-l6-v2-core-inva",
