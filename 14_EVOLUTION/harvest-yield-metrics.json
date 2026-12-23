@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T18:00:00.089Z",
-  "total_cycles_completed": 20055,
-  "total_learnings_persisted": 20055,
-  "total_rules_promoted": 16925,
+  "last_updated": "2026-12-23T18:17:48.882Z",
+  "total_cycles_completed": 20058,
+  "total_learnings_persisted": 20058,
+  "total_rules_promoted": 16927,
   "history": [
-    {
-      "timestamp": "2026-12-23T00:13:07.875Z",
-      "repository": "yugabyte/yugabyte-db",
-      "learningId": "learn-github-yugabyte-yugabyte-db",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T00:13:09.254Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T00:31:11.168Z",
-      "repository": "NousResearch/Arete-27B",
-      "learningId": "learn-huggingface-nousresearch-arete-27b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T00:31:23.767Z",
       "repository": "gravitl/netmaker",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-23T18:00:00.089Z",
       "repository": "jordond/MaterialKolor",
       "learningId": "learn-github-jordond-materialkolor",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T18:17:37.587Z",
+      "repository": "deepseek-ai/DeepSeek-R1",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-r1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T18:17:40.057Z",
+      "repository": "Automattic/harper",
+      "learningId": "learn-github-automattic-harper",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T18:17:48.882Z",
+      "repository": "gardener/gardener",
+      "learningId": "learn-github-gardener-gardener",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

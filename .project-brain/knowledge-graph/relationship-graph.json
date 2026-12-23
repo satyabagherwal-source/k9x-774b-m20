@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-23T15:59:11.202Z",
+  "updated_at": "2026-12-23T18:18:33.193Z",
   "statistics": {
-    "total_nodes": 1195,
-    "total_edges": 416,
+    "total_nodes": 1196,
+    "total_edges": 417,
     "domain_distribution": {
       "D": 568,
       "M": 1,
-      "H": 321,
+      "H": 322,
       "J": 42,
       "K": 107,
       "L": 34,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 402,
+      "CONSTRAINED_BY_ARCHITECTURE": 403,
       "VERIFIED_BY_TEST": 10,
       "STYLED_BY_DESIGN": 4
     }
@@ -26634,6 +26634,29 @@
       ],
       "created_at": "2026-12-23T15:59:11.202Z",
       "updated_at": "2026-12-23T15:59:11.202Z"
+    },
+    "DOM-H-977D3638": {
+      "id": "DOM-H-977D3638",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Skip desktop builds for VS Code publishing workflow changes",
+      "summary": "Prevents defects observed in production commit `a85179f4`: Skip desktop builds for VS Code publishing workflow changes. Unvalidated executio -> When implementing operations in `.buildkite/pipeline.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and ",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://automattic-harper/automattic-harper-learnings.md",
+        "source_version": "a85179f4",
+        "observed_at": "2026-12-23T18:17:37.283Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (automattic-harper)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "A"
+      ],
+      "created_at": "2026-12-23T18:18:33.193Z",
+      "updated_at": "2026-12-23T18:18:33.193Z"
     }
   },
   "edges": [
@@ -30796,6 +30819,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-C0D6C6DD [H] with Domain G",
       "created_at": "2026-12-23T15:58:15.533Z"
+    },
+    {
+      "id": "EDGE-EDE606E2174F",
+      "sourceId": "DOM-H-977D3638",
+      "targetId": "NODE-A-domain-bridge-a",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-977D3638 [H] with Domain A",
+      "created_at": "2026-12-23T18:18:33.193Z"
     }
   ]
 }

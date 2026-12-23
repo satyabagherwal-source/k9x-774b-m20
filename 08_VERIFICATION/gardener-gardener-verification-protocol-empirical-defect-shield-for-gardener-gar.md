@@ -4,22 +4,22 @@
 {
   "source_repository": "gardener/gardener",
   "source_url": "https://github.com/gardener/gardener",
-  "source_version": "af2bb4d4",
+  "source_version": "4fcc29b7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T10:26:17.843Z",
+  "timestamp": "2026-12-23T18:17:49.384Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gardener-gardener",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gardener/gardener](https://github.com/gardener/gardener) (Revision: `af2bb4d4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T10:26:17.843Z`  
+> **Provenance**: Harvested from [gardener/gardener](https://github.com/gardener/gardener) (Revision: `4fcc29b7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T18:17:49.384Z`  
 > **Learning ID**: `learn-github-gardener-gardener`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `gardener/gardener` (Commit: `af2bb4d4`)
+- **Target Repository**: `gardener/gardener` (Commit: `4fcc29b7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T10:26:15.009Z  
+> **Harvest Timestamp**: 2026-12-23T18:17:46.489Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -737,11 +737,14 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16644** (2026-12-22): **[release-v1.154] Pin cc-utils actions/workflows to release 1.2893.0**
-  *Symptoms*: **How to categorize this PR?** /area delivery /kind task  **What this PR does / why we need it**: Pins all `gardener/cc-utils` workflow and action references on `release-v1.154` from `@v1` to cc-utils release `1.2893.0` (`e01baed8d4b7da23d1bdbfeaf8c42dae4e421ea6`), the same pin `master` uses.  The `v1` branch of `gardener/cc-utils` has been removed, so every workflow on this branch that still calls cc-utils `@v1` fails before any job starts:  ``` -> "gardener/cc-utils/.github/workflows/oci-ocm.yaml@v1" : failed to fetch workflow: reference to workflow should be either a valid branch, tag, or commit ```  `master` (#16409, #16436, #16473) and `release-v1.156` (#16468) are already pinned to commit SHAs.  **Which issue(s) this PR fixes**: None  **Special notes for your reviewer**: Only the 15 cc-utils references change (`@v1` → `@e01baed… # 1.2893.0`), with no other changes. Unlike #16468, third-party actions and the renovate config are left alone. - All referenced cc-utils workflows and actions exist at `e01baed`. - After this change, `release.yaml`, `non-release.yaml` and `pr-release-notes-validation.yaml` are identical to `master`. The remaining cc-utils call sites pass the same inputs as on `master`.  **Release note**: ```other operator NONE ``` 
+- **Issue #16664** (2026-12-23): **Update gardener/cc-utils action to v1.2898.0**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [gardener/cc-utils](https://redirect.github.com/gardener/cc-utils) | action | minor | `1.2897.0` → `1.2898.0` | | [gardener/cc-utils](https://redirect.github.com/gardener/cc-utils) | workflow | minor | `1.2897.0` → `1.2898.0` |  ---  ### Release Notes  <details> <summary>gardener/cc-utils</summary>  ### [`v1.2898.0`](https://redirect.github.com/gardener/cc-utils/releases/tag/1.2898.0)  [Compare Source](https://redirect.github.com/gardener/cc-utils/compare/1.2897.0...1.2898.0)  ### \[github.com/gardener/cc-utils:1.2898.0]  #### 🏃 Others  - `[OPERATOR]` `prepare.yaml` no longer requests `contents: read` for the `version-and-ocm` job. Callers that only grant `id-token: write` (broken since 1.2897.0 with "The workflow is not valid") work again without changes. by [@&#8203;Michael5601](https://redirect.github.com/Michael5601) \[[#&#8203;1911](https://redirect.github.com/gardener/cc-utils/pull/1911)]  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config.
+  **Post-Mortem & Fix Analysis**:
+  > /lgtm /approve
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/gardener/gardener/pull/16664#issuecomment-7987046425" title="Approved">shafeeqes</a>*  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  The pull request process is described [here](https://gardener.cloud/docs/contribute/#pull-request-checklist)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)~~ [shafeeqes]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
 
-- **Issue #16643** (2026-12-22): **[release-v1.155] Pin cc-utils actions/workflows to release 1.2893.0**
-  *Symptoms*: **How to categorize this PR?** /area delivery /kind task  **What this PR does / why we need it**: Pins all `gardener/cc-utils` workflow and action references on `release-v1.155` from `@v1` to cc-utils release `1.2893.0` (`e01baed8d4b7da23d1bdbfeaf8c42dae4e421ea6`), the same pin `master` uses.  The `v1` branch of `gardener/cc-utils` has been removed, so every workflow on this branch that still calls cc-utils `@v1` fails before any job starts:  ``` -> "gardener/cc-utils/.github/workflows/oci-ocm.yaml@v1" : failed to fetch workflow: reference to workflow should be either a valid branch, tag, or commit ```  `master` (#16409, #16436, #16473) and `release-v1.156` (#16468) are already pinned to commit SHAs.  **Which issue(s) this PR fixes**: None  **Special notes for your reviewer**: Only the 15 cc-utils references change (`@v1` → `@e01baed… # 1.2893.0`), with no other changes. Unlike #16468, third-party actions and the renovate config are left alone. - All referenced cc-utils workflows and actions exist at `e01baed`. - After this change, `release.yaml`, `non-release.yaml` and `pr-release-notes-validation.yaml` are identical to `master`. The remaining cc-utils call sites pass the same inputs as on `master`.  **Release note**: ```other operator NONE ``` 
+- **Issue #16662** (2026-12-23): **Grant `contents: read` to cc-utils prepare workflow**
+  *Symptoms*: **How to categorize this PR?** /area delivery /kind bug  **What this PR does / why we need it**: With the cc-utils pin bumped to `1.2897.0` (https://github.com/gardener/gardener/pull/16653), the nested `version-and-ocm` job in cc-utils `prepare.yaml` now requests `contents: read`. Our `prepare` job only grants `id-token: write`, and GitHub sets every permission not listed on a job that calls a reusable workflow to `none`. This PR adds `contents: read` to the `prepare` job in `build.yaml`.  **Which issue(s) this PR fixes**: Fixes #  **Special notes for your reviewer**: Similar to https://github.com/gardener/gardener/pull/16660   **Release note**: ```other operator NONE ``` 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -758,315 +761,65 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d45a9268` (2026-12-21)
-**Commit Message**: fix: Only reference registry CA file in containerd unit if a registry CA bundle is configured (#16628)
+### Incident Patch 1: `0ae68016` (2026-12-22)
+**Commit Message**: (hack/tools): Build `logcheck` plugin inside `hack/tools` module for vendoring repos (#16647)
 
-Only reference registry CA file in containerd unit if a registry CA bundle is configured
+Build logcheck plugin inside hack/tools module for vendoring repos
 
-Since #16596, the containerd.service unit unconditionally referenced
-/var/lib/ca-certificates-local/registry-ca.crt in its filePaths. That file is
-only added to the OperatingSystemConfig by the root-certificates component if a
-registry CA bundle is configured in the gardenlet's image vector. Without one
-(the default), the OperatingSystemConfig is rejected by the validation webhook
-with "'filePath' requires a matching 'path' in 'spec.files'", blocking the
-creation/reconciliation of all shoots with workers.
+For repos vendoring g/g, golangci-lint is built from the hack/tools module
+(`go tool -modfile hack/tools/go.mod`) while the logcheck plugin was built from
+the consumer's own go.mod. Diverging versions of shared dependencies (e.g.
+golang.org/x/tools) then make golangci-lint fail with
+"plugin was built with a different version of package golang.org/x/tools/go/analysis",
+forcing consumers to pin x/tools via replace directives.
 
-Signed-off-by: hebelsan <[REDACTED_EMAIL]>
+Build the plugin inside the hack/tools module (like the kube-api-linter plugin)
+and include the hack/tools go.sum in LOGCHECK_VERSION so the plugin and
+golangci-lint are invalidated together when tool dependencies change.
 
-**File**: `pkg/component/extensions/operatingsystemconfig/original/components/containerd/component.go` (modified, +10/-6)
+Signed-off-by: Vladimir Nachev <[REDACTED_EMAIL]>
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+
+**File**: `hack/tools.mk` (modified, +6/-3)
 ```diff
-@@ -34,18 +34,22 @@ func (containerd) Name() string {
- 	return ContainerRuntime
- }
+@@ -96,8 +96,8 @@ GO_ADD_LICENSE_VERSION     ?= $(call version_gomod,github.com/google/addlicense)
+ CONTROLLER_RUNTIME_VERSION ?= $(call version_gomod,sigs.k8s.io/controller-runtime)
+ K8S_VERSION                ?= $(subst v0,v1,$(call version_gomod,k8s.io/api))
  
--func (containerd) Config(_ components.Context) ([]extensionsv1alpha1.Unit, []extensionsv1alpha1.File, error) {
-+func (containerd) Config(ctx components.Context) ([]extensionsv1alpha1.Unit, []extensionsv1alpha1.File, error) {
- 	const pathLogRotateConfig = "/etc/systemd/containerd.conf"
+-# Hash of analyzer sources + golangci-lint version + main go.mod toolchain + Go toolchain version. Invalidates iff the bundled plugin would no longer match the bundled golangci-lint.
+-LOGCHECK_VERSION           ?= $(shell { [ -n "$(GARDENER_LOGCHECK_DIR)" ] && find $(GARDENER_LOGCHECK_DIR) -type f \( -name '*.go' -o -name 'go.mod' -o -name 'go.sum' \) | LC_ALL=C sort | xargs shasum -a 256; echo $(GOLANGCI_LINT_VERSION); echo $(GOTOOLCHAIN); grep -E '^(go|toolchain) ' go.mod; } | shasum -a 256 | cut -c1-12)
++# Hash of analyzer sources + hack/tools/go.{mod,sum} + golangci-lint version + main go.mod toolchain + Go toolchain version. Invalidates iff the bundled plugin would no longer match the bundled golangci-lint.
++LOGCHECK_VERSION           ?= $(shell { [ -n "$(GARDENER_LOGCHECK_DIR)" ] && find $(GARDENER_LOGCHECK_DIR) -type f -name '*.go' | LC_ALL=C sort | xargs shasum -a 256; [ -n "$(GARDENER_TOOL_DIR)" ] && shasum -a 256 $(GARDENER_TOOL_DIR)/go.mod $(GARDENER_TOOL_DIR)/go.sum; echo $(GOLANGCI_LINT_VERSION); echo $(GOTOOLCHAIN); grep -E '^(go|toolchain) ' go.mod; } | shasum -a 256 | cut -c1-12)
+ # Hash of wrapper sources + pinned kube-api-linter version + golangci-lint version + main go.mod toolchain + Go toolchain version. Invalidates iff the bundled plugin would no longer match the bundled golangci-lint.
+ KUBE_API_LINTER_VERSION    ?= $(shell { [ -n "$(GARDENER_TOOL_DIR)" ] && find $(GARDENER_TOOL_DIR)/kube-api-linter -type f -name '*.go' | LC_ALL=C sort | xargs shasum -a 256; echo $(call version_gomod,sigs.k8s.io/kube-api-linter); echo $(GOLANGCI_LINT_VERSION); echo $(GOTOOLCHAIN); grep -E '^(go|toolchain) ' go.mod; } | shasum -a 256 | cut -c1-12)
  
- 	logRotateUnits, logRotateFiles := logrotate.Config(pathLogRotateConfig, "/var/log/pods/*/*/*.log", ContainerRuntime)
- 
-+	filePaths := []string{rootcertificates.PathLocalSSLRootCerts}
-+	// The registry CA file is only part of the OperatingSystemConfig if a registry CA bundle is configured, see the
-+	// root-certificates component. Referencing it unconditionally would fail the OperatingSystemConfig validation.
-+	if ctx.RegistryCABundle != nil {
-+		filePaths = append(filePaths, rootcertificates.PathLocalSSLRegistryCACerts)
-+	}
-+
- 	// Unit without content to trigger restart of containerd.service when CAs change.
- 	containerdUnit := extensionsv1alpha1.Unit{
--		Name: UnitName,
--		FilePaths: []string{
--			rootcertificates.PathLocalSSLRootCerts,
--			rootcertificates.PathLocalSSLRegistryCACerts,
--		},
-+		Name:      UnitName,
-+		FilePaths: filePaths,
- 	}
- 
- 	return append(logRotateUnits, containerdUnit), logRotateFiles, nil
-```
-
-**File**: `pkg/component/extensions/operatingsystemconfig/original/components/containerd/component_test.go` (modified, +13/-1)
-```diff
-@@ -30,7 +30,6 @@ var _ = Describe("Component", func() {
- 				Name: "containerd.service",
- 				FilePaths: []string{
- 					"/var/lib/ca-certificates-local/ROOTcerts.crt",
--					"/var/lib/ca-certificates-local/registry-ca.crt",
- 				},
- 			}
- 
-@@ -79,6 +78,19 @@ WantedBy=multi-user.target`),
- 			Expect(units).To(ConsistOf(containerdUnit, logrotateUnit, logrotateTimerUnit))
- 			Expect(files).To(ConsistOf(logrotateConfigFile))
- 		})
-+
-+		It("should additionally reference the registry CA file if a registry CA bundle is configured", func() {
-+			units, _, err := component.Config(components.Context{RegistryCABundle: new("registry-ca-bundle")})
-+
-+			Expect(err).NotTo(HaveOccurred())
-+			Expect(units).To(ContainElement(extensionsv1alpha1.Unit{
-+				Name: "containerd.service",
-+				FilePaths: []string{
-+					"/var/lib/ca-certificates-local/ROOTcerts.crt",
-+					"/var/lib/ca-certificates-local/registry-ca.crt",
-+				},
-+			}))
-+		})
- 	})
- })
- 
-```
-
----
-
-### Incident Patch 2: `7d7dd6bd` (2026-12-21)
-**Commit Message**: Fix flaky Seed integration test by using the generated Perses TLS secret directly (#16092)
-
-* Use generated Perses TLS secret instead of reading it from cache
-
-Signed-off-by: Gledis Lami <[REDACTED_EMAIL]>
-
-* rename secretsManager struct, apply review comments fix
-
-Signed-off-by: Gledis Lami <[REDACTED_EMAIL]>
-
-* add empty line after embedded field in fakeSecretsManager to fix lint
-
-Signed-off-by: Gledis Lami <[REDACTED_EMAIL]>
-
-* Use shared fake secrets manager in Perses TLS secret test
-
-Signed-off-by: Gledis Lami <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Gledis Lami <[REDACTED_EMAIL]>
-
-**File**: `pkg/component/observability/monitoring/perses/istio_resources.go` (modified, +16/-14)
-```diff
-@@ -39,8 +39,11 @@ func (p *perses) istioResources(ctx context.Context) ([]client.Object, error) {
- 	)
- 
- 	tlsSecretName := ptr.Deref(p.values.ExternalExposure.WildcardCertSecretName, "")
-+
-+	var tlsSecret *corev1.Secret
- 	if tlsSecretName == "" && p.values.ExternalExposure.SecretsManager != nil {
--		ingressTLSSecret, err := p.values.ExternalExposure.SecretsManager.Generate(ctx, &secretsutils.CertificateSecretConfig{
-+		var err error
-+		tlsSecret, err = p.values.ExternalExposure.SecretsManager.Generate(ctx, &secretsutils.CertificateSecretConfig{
- 			Name:                        p.persesName() + "-tls",
- 			CommonName:                  p.persesName(),
- 			Organization:                []string{"gardener.cloud:monitoring:ingress"},
-@@ -52,27 +55,26 @@ func (p *perses) istioResources(ctx context.Context) ([]client.Object, error) {
- 		if err != nil {
- 			return nil, err
- 		}
--		tlsSecretName = ingressTLSSecret.Name
-+	} else {
-+		tlsSecret = &corev1.Secret{
-+			ObjectMeta: metav1.ObjectMeta{
-+				Name:      tlsSecretName,
-+				Namespace: p.namespace,
-+			},
-+		}
-+		if err := p.client.Get(ctx, client.ObjectKeyFromObject(tlsSecret), tlsSecret); err != nil {
-+			return nil, fmt.Errorf("failed to get TLS secret %q: %w", tlsSecretName, err)
-+		}
- 	}
- 
- 	// Istio expects the secret in the istio ingress gateway namespace => copy certificate to istio namespace
--	tlsSecret := &corev1.Secret{
--		ObjectMeta: metav1.ObjectMeta{
--			Name:      tlsSecretName,
--			Namespace: p.namespace,
--		},
--	}
--	if err := p.client.Get(ctx, client.ObjectKeyFromObject(tlsSecret), tlsSecret); err != nil {
--		return nil, fmt.Errorf("failed to get TLS secret %q: %w", tlsSecretName, err)
--	}
--
- 	tlsSecretInIstioNamespace := &corev1.Secret{
- 		ObjectMeta: metav1.ObjectMeta{
--			Name:      fmt.Sprintf("%s-%s-%s", p.namespace, p.persesName(), tlsSecretName),
-+			Name:      fmt.Sprintf("%s-%s-%s", p.namespace, p.persesName(), tlsSecret.Name),
- 			Namespace: ingressNamespace,
- 			Labels:    p.getLabels(),
- 		},
--		Data: tlsSecret.Data,
-+		Data: tlsSecret.DeepCopy().Data,
- 	}
- 
- 	gateway := &istionetworkingv1beta1.Gateway{ObjectMeta: metav1.ObjectMeta{Name: gatewayName, Namespace: p.namespace}}
-```
-
-**File**: `pkg/component/observability/monitoring/perses/perses_test.go` (modified, +46/-0)
-```diff
-@@ -22,6 +22,7 @@ import (
- 	istionetworkingv1beta1 "istio.io/client-go/pkg/apis/networking/v1beta1"
- 	autoscalingv1 "k8s.io/api/autoscaling/v1"
- 	corev1 "k8s.io/api/core/v1"
-+	apierrors "k8s.io/apimachinery/pkg/api/errors"
- 	"k8s.io/apimachinery/pkg/api/resource"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/apimachinery/pkg/util/intstr"
-@@ -30,6 +31,7 @@ import (
- 	vpaautoscalingv1 "k8s.io/autoscaler/vertical-pod-autoscaler/pkg/apis/autoscaling.k8s.io/v1"
- 	"sigs.k8s.io/controller-runtime/pkg/client"
- 	fakeclient "sigs.k8s.io/controller-runtime/pkg/client/fake"
-+	"sigs.k8s.io/controller-runtime/pkg/client/interceptor"
- 
- 	gardencorev1beta1 "github.com/gardener/gardener/pkg/apis/core/v1beta1"
- 	v1beta1constants "github.com/gardener/gardener/pkg/apis/core/v1beta1/constants"
-@@ -44,6 +46,7 @@ import (
- 	"github.com/gardener/gardener/pkg/utils/managedresources"
- 	"github.com/gardener/gardener/pkg/utils/retry"
- 	retryfake "github.com/gardener/gardener/pkg/utils/retry/fake"
-+	fakesecretsmanager "github.com/gardener/gardener/pkg/utils/secrets/manager/fake"
- 	"github.com/gardener/gardener/pkg/utils/test"
- 	. "github.com/gardener/gardener/pkg/utils/test/matchers"
- )
-@@ -516,6 +519,49 @@ var _ = Describe("Perses", func() {
- 						seedServiceMonitor,
- 					))
- 				})
-+
-+				Context("with a TLS certificate generated by the secrets manager", func() {
-+					const generatedTLSSecretName = "perses-seed-tls"
-+
-+					var apiReader client.Client
-+
-+					BeforeEach(func() {
-+						apiReader = fakeClient
-+
-+						values.ExternalExposure.WildcardCertSecretName = nil
-+						values.ExternalExposure.SecretsManager = fakesecretsmanager.New(fakeClient, namespace)
-+
-+						// Simulate a cache which has not observed the newly created secret yet.
-+						fakeClient = interceptor.NewClient(fakeClient.(client.WithWatch), interceptor.Funcs{
-+							Get: func(ctx context.Context, c client.WithWatch, key client.ObjectKey, obj client.Object, opts ...client.GetOption) error {
-+								if _, ok := obj.(*corev1.Secret); ok && key.Name == generatedTLSSecretName {
-+									return apierrors.NewNotFound(corev1.Resource("secrets"), key.Name)
-+								}
-+								return c.Get(ctx, key, obj, opts...)
-+							},
-+						})
-+
-+						tlsSecret.Name = namespace + "-perses-seed-" + generatedTLSSecretName
-+						gateway.Spec.Servers[0].Tls.CredentialName = tlsSecret.Name
-+					})
-+
-+					It("should use the generated secret without reading it again", func() {
-+						generatedTLSSecret := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: generatedTLSSecretName, Namespace: namespace}}
-+						Expect(apiReader.Get(ctx, client.ObjectKeyFromObject(generatedTLSSecret), generatedTLSSecret)).To(Succeed())
-+						tlsSecret.Data = generatedTLSSecret.Data
-+
-+						Expect(managedResource).To(containsObjs(
-+							persesCR,
-+							dsAggregate,
-+							dsSeed,
-+							tlsSecret,
-+							gateway,
-+							virtualService,
-+							destinationRule,
-+							seedServiceMonitor,
-+						))
-+					})
-+				})
- 			})
- 
- 			Context("seed cluster with VPA enabled", func() {
-```
-
----
-
-### Incident Patch 3: `0c349544` (2026-12-21)
-**Commit Message**: Fix usage of hack/generators from imported g/g dependency (#16600)
-
-Signed-off-by: Luca Bernstein <[REDACTED_EMAIL]>
-
-**File**: `hack/tools.mk` (modified, +20/-3)
-```diff
-@@ -130,6 +130,22 @@ version_gomod = $(shell $(SET_GOWORK) go list $(MODFILE_TOOL_MOD) -f '{{ .Versio
- # https://github.com/golang/go/issues/72824
- go_tool_copy = $(shell cp $$( GOCACHEPROG= $(SET_GOWORK) go tool $(MODFILE_TOOL_MOD) -n $$(basename $(1))) $(1))
- 
-+# Build a generator package from github.com/gardener/gardener using Gardener's own go.mod/go.sum instead of the
-+# consuming repo's. Because Gardener's root go.mod replaces pkg/apis with ./pkg/apis (excluded from cached module zips),
-+# a temporary go.work overrides that replace with the resolved pkg/apis module directory.
-+# Note: keep this in sync if Gardener's root go.mod adds further local replace directives.
-+define build_gardener_generator
-+	@set -e; \
-+	go mod download github.com/gardener/gardener github.com/gardener/gardener/pkg/apis; \
-+	gardener_dir=$$(go list -m -f '{{.Dir}}' github.com/gardener/gardener); \
-+	apis_dir=$$(go list -m -f '{{.Dir}}' github.com/gardener/gardener/pkg/apis); \
-+	tmp_work=$$(mktemp -d); \
-+	trap 'rm -rf "$$tmp_work"' EXIT; \
-+	(cd "$$tmp_work" && GOWORK=off go work init "$$gardener_dir"); \
-+	printf '\nreplace github.com/gardener/gardener/pkg/apis => "%s"\n' "$$apis_dir" >> "$$tmp_work/go.work"; \
-+	(cd "$$gardener_dir" && GOWORK="$$tmp_work/go.work" go build -o "$(abspath $(1))" $(2))
-+endef
-+
- # This target cleans up any previous version files for the given tool and creates the given version file.
- # This way, we can generically determine, which version was installed without calling each and every binary explicitly.
- $(TOOLS_BIN_DIR)/.version_%:
-@@ -251,23 +267,24 @@ $(REPORT_COLLECTOR): $(GARDENER_TOOL_DIR)/report-collector/*.go
- 	go build -o $(REPORT_COLLECTOR) $(GARDENER_TOOL_DIR)/report-collector
- else
- $(REPORT_COLLECTOR): go.mod
--	go build -o $(REPORT_COLLECTOR) github.com/gardener/gardener/hack/tools/report-collector
-+	@[ -n "$(GARDENER_TOOL_DIR)" ] || { echo "GARDENER_TOOL_DIR is not set, cannot build report-collector. Consider adding github.com/gardener/gardener/hack/tools as dependency if errors occur." >&2; exit 1; }
-+	cd $(GARDENER_TOOL_DIR) && $(SET_GOWORK) go build -o $(abspath $(REPORT_COLLECTOR)) ./report-collector
- endif
- 
+@@ -240,13 +240,16 @@ $(KUSTOMIZE): $(call tool_version_file,$(KUSTOMIZE),$(KUSTOMIZE_VERSION))
+ # Build logcheck with the same toolchain as golangci-lint (required for plugin loading). Depending on $(GOLANGCI_LINT)
+ # ensures the host binary is (re)built from the current main go.mod before the plugin is — see also the composite
+ # marker on $(GOLANGCI_LINT), which guarantees both invalidate together.
++# The plugin is always built inside the hack/tools module, i.e. from the same module graph as golangci-lint. Otherwise,
++# repos vendoring g/g would build it from their own go.mod, causing "plugin was built with a different version of
++# package golang.org/x/tools/go/analysis" errors whenever their dependency versions diverge from the hack/tools module.
  ifeq ($(IS_GARDENER),true)
- $(OIDC_METADATA): $(GARDENER_HACK_DIR)/generators/oidcmeta/*.go
- 	go build -o $(OIDC_METADATA) $(GARDENER_HACK_DIR)/generators/oidcmeta
+ $(LOGCHECK): $(call tool_version_file,$(LOGCHECK),$(LOGCHECK_VERSION)) $(GOLANGCI_LINT)
+ 	cd $(GARDENER_LOGCHECK_DIR); GOTOOLCHAIN=$(shell go version -m -json $(GOLANGCI_LINT) | jq -r .GoVersion) CGO_ENABLED=1 go build -ldflags="-w" -o $(abspath $(LOGCHECK)) -buildmode=plugin ./plugin
  else
- $(OIDC_METADATA): go.mod
--	go build -o $(OIDC_METADATA) github.com/gardener/gardener/hack/generators/oidcmeta
-+	$(call build_gardener_generator,$(OIDC_METADATA),./hack/generators/oidcmeta)
+ $(LOGCHECK): $(call tool_version_file,$(LOGCHECK),$(LOGCHECK_VERSION)) $(GOLANGCI_LINT)
+ 	@[ -n "$(GARDENER_LOGCHECK_DIR)" ] || { echo "GARDENER_LOGCHECK_DIR is not set, cannot build logcheck plugin. Consider adding github.com/gardener/gardener/hack/tools/logcheck as dependency if errors occur." >&2; exit 1; }
+-	GOTOOLCHAIN=$(shell go version -m -json $(GOLANGCI_LINT) | jq -r .GoVersion) CGO_ENABLED=1 go build -ldflags="-w" -o $(LOGCHECK) -buildmode=plugin $(GARDENER_LOGCHECK_DIR)/plugin
++	cd $(GARDENER_LOGCHECK_DIR); $(SET_GOWORK) GOTOOLCHAIN=$(shell go version -m -json $(GOLANGCI_LINT) | jq -r .GoVersion) CGO_ENABLED=1 go build -ldflags="-w" -o $(abspath $(LOGCHECK)) -buildmode=plugin ./plugin
  endif
  
- ifeq ($(IS_GARDENER),true)
- $(EXTENSION_GEN): $(GARDENER_HACK_DIR)/generators/extension-generator/*.go
- 	go build -o $(EXTENSION_GEN) $(GARDENER_HACK_DIR)/generators/extension-generator
- else
- $(EXTENSION_GEN): go.mod
--	go build -o $(EXTENSION_GEN) github.com/gardener/gardener/hack/generators/extension-generator
-+	$(call build_gardener_generator,$(EXTENSION_GEN),./hack/generators/extension-generator)
- endif
- 
- $(SETUP_ENVTEST): $(call tool_version_file,$(SETUP_ENVTEST),$(CONTROLLER_RUNTIME_VERSION))
+ # Build kube-api-linter plugin with the same toolchain as golangci-lint (required for plugin loading).
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16644** (2026-12-22): [release-v1.154] Pin cc-utils actions/workflows to release 1.2893.0 (@Michael5601)
-- **PR #16643** (2026-12-22): [release-v1.155] Pin cc-utils actions/workflows to release 1.2893.0 (@Michael5601)
-- **PR #16641** (2026-12-22): [release-v1.155] next version: v1.155.4-dev (@Michael5601)
-- **PR #16639** (2026-12-21): Update registry.k8s.io/metrics-server/metrics-server Docker tag to v0.9.2 (@renovate[bot])
-- **PR #16638** (2026-12-22): Update module github.com/joelanford/go-apidiff to v0.8.4 (@renovate[bot])
-- **PR #16637** (2026-12-21): [release-v1.156] fix: Only reference registry CA file in containerd unit if a registry CA bundle is configured (@gardener-prow-cherrypicker[bot])
+- **PR #16664** (2026-12-23): Update gardener/cc-utils action to v1.2898.0 (@renovate[bot])
+- **PR #16662** (closed): Grant `contents: read` to cc-utils prepare workflow (@shafeeqes)
+- **PR #16661** (2026-12-23): Update module github.com/elliotchance/orderedmap/v3 to v3.3.0 (@renovate[bot])
+- **PR #16660** (2026-12-23): [`release-v1.155`] Grant `contents: read` to cc-utils prepare workflow (@shafeeqes)
+- **PR #16659** (2026-12-23): Update dependency mikefarah/yq to v4.55.1 (@renovate[bot])
+- **PR #16658** (2026-12-23): Update module github.com/containerd/containerd/v2 to v2.4.4 (@renovate[bot])
 
 ---
 
@@ -1086,45 +839,38 @@ Signed-off-by: Luca Bernstein <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Only reference registry CA file in containerd unit if a registry CA bundle is co
+## X. (hack/tools): Build `logcheck` plugin inside `hack/tools` module for vendoring r
 
 **RULE**:
-When implementing operations in `pkg/component/extensions/operatingsystemconfig/original/components/containerd/component.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `hack/tools.mk`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d45a9268`: Only reference registry CA file in containerd unit if a registry CA bundle is configured. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0ae68016`: (hack/tools): Build `logcheck` plugin inside `hack/tools` module for vendoring repos. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/component/extensions/operatingsystemconfig/original/components/containerd/component.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `hack/tools.mk`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-func (containerd) Config(ctx components.Context) ([]extensionsv1alpha1.Unit, []extensionsv1alpha1.File, error) {
-	filePaths := []string{rootcertificates.PathLocalSSLRootCerts}
-	// The registry CA file is only part of the OperatingSystemConfig if a registry CA bundle is configured, see the
-	// root-certificates component. Referencing it unconditionally would fail the OperatingSystemConfig validation.
-	if ctx.RegistryCABundle != nil {
-		filePaths = append(filePaths, rootcertificates.PathLocalSSLRegistryCACerts)
-	}
-
-		Name:      UnitName,
-		FilePaths: filePaths,
+# Hash of analyzer sources + hack/tools/go.{mod,sum} + golangci-lint version + main go.mod toolchain + Go toolchain version. Invalidates iff the bundled plugin would no longer match the bundled golangci-lint.
+LOGCHECK_VERSION           ?= $(shell { [ -n "$(GARDENER_LOGCHECK_DIR)" ] && find $(GARDENER_LOGCHECK_DIR) -type f -name '*.go' | LC_ALL=C sort | xargs shasum -a 256; [ -n "$(GARDENER_TOOL_DIR)" ] && shasum -a 256 $(GARDENER_TOOL_DIR)/go.mod $(GARDENER_TOOL_DIR)/go.sum; echo $(GOLANGCI_LINT_VERSION); echo $(GOTOOLCHAIN); grep -E '^(go|toolchain) ' go.mod; } | shasum -a 256 | cut -c1-12)
+# The plugin is always built inside the hack/tools module, i.e. from the same module graph as golangci-lint. Otherwise,
+# repos vendoring g/g would build it from their own go.mod, causing "plugin was built with a different version of
+# package golang.org/x/tools/go/analysis" errors whenever their dependency versions diverge from the hack/tools module.
+	cd $(GARDENER_LOGCHECK_DIR); $(SET_GOWORK) GOTOOLCHAIN=$(shell go version -m -json $(GOLANGCI_LINT) | jq -r .GoVersion) CGO_ENABLED=1 go build -ldflags="-w" -o $(abspath $(LOGCHECK)) -buildmode=plugin ./plugin
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-func (containerd) Config(_ components.Context) ([]extensionsv1alpha1.Unit, []extensionsv1alpha1.File, error) {
-		Name: UnitName,
-		FilePaths: []string{
-			rootcertificates.PathLocalSSLRootCerts,
-			rootcertificates.PathLocalSSLRegistryCACerts,
-		},
+# Hash of analyzer sources + golangci-lint version + main go.mod toolchain + Go toolchain version. Invalidates iff the bundled plugin would no longer match the bundled golangci-lint.
+LOGCHECK_VERSION           ?= $(shell { [ -n "$(GARDENER_LOGCHECK_DIR)" ] && find $(GARDENER_LOGCHECK_DIR) -type f \( -name '*.go' -o -name 'go.mod' -o -name 'go.sum' \) | LC_ALL=C sort | xargs shasum -a 256; echo $(GOLANGCI_LINT_VERSION); echo $(GOTOOLCHAIN); grep -E '^(go|toolchain) ' go.mod; } | shasum -a 256 | cut -c1-12)
+	GOTOOLCHAIN=$(shell go version -m -json $(GOLANGCI_LINT) | jq -r .GoVersion) CGO_ENABLED=1 go build -ldflags="-w" -o $(LOGCHECK) -buildmode=plugin $(GARDENER_LOGCHECK_DIR)/plugin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d45a9268` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0ae68016` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

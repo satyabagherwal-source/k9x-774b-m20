@@ -21403,3 +21403,7 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `f7384233` | Multi-dimensional audit evidence | 2026-12-23T17:45:51.592Z |
 | `learn-huggingface-black-forest-labs-flux-1-dev` | `https://huggingface.co/black-forest-labs/FLUX.1-dev` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-23T17:59:57.854Z |
 | `learn-github-jordond-materialkolor` | `https://github.com/jordond/MaterialKolor` | `dad9b242` | Multi-dimensional audit evidence | 2026-12-23T18:00:00.081Z |
+| `learn-huggingface-deepseek-ai-deepseek-r1` | `https://huggingface.co/deepseek-ai/DeepSeek-R1` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-23T18:17:37.579Z |
+| `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `a85179f4` | Multi-dimensional audit evidence | 2026-12-23T18:17:40.048Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `4fcc29b7` | Multi-dimensional audit evidence | 2026-12-23T18:17:48.875Z |
+| `learn-dom-h-977d3638` | `project://automattic-harper` | `a85179f4` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/automattic-harper-learnings.md` | 2026-12-23T18:18:33.202Z |

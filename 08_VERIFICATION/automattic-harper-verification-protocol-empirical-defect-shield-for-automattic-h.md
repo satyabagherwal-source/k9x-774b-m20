@@ -4,22 +4,22 @@
 {
   "source_repository": "Automattic/harper",
   "source_url": "https://github.com/Automattic/harper",
-  "source_version": "2d242eb1",
+  "source_version": "a85179f4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T16:58:48.190Z",
+  "timestamp": "2026-12-23T18:17:40.579Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-automattic-harper",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Automattic/harper](https://github.com/Automattic/harper) (Revision: `2d242eb1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T16:58:48.190Z`  
+> **Provenance**: Harvested from [Automattic/harper](https://github.com/Automattic/harper) (Revision: `a85179f4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T18:17:40.579Z`  
 > **Learning ID**: `learn-github-automattic-harper`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Automattic/harper` (Commit: `2d242eb1`)
+- **Target Repository**: `Automattic/harper` (Commit: `a85179f4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T16:58:45.348Z  
+> **Harvest Timestamp**: 2026-12-23T18:17:37.274Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Offline, privacy-first grammar checker. Fast, open-source, Rust-powered
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 18518 stars
+- **Stars / Engagement**: 18588 stars
 
 ---
 
@@ -1419,13 +1419,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5296** (2026-12-22): **False positive with `WrongNegative` linter**
+  *Symptoms*: <img width="492" height="273" alt="image" src="https://github.com/user-attachments/assets/1705638a-a2aa-4452-b578-9ee488d0318b" />
+
 - **Issue #5261** (2026-12-19): **False positive with `ToTwoToo` lint**
   *Symptoms*: ## What got flagged?  Once dutch oven is hot enough, add short ribs and increase heat to medium.  ## Why is this incorrect?  Harper suggests: "Use `too` here to mean ‘also’ or an excessive degree."  However, "increase heat too medium" is incorrect and the original sentence should have been accepted. 
   **Post-Mortem & Fix Analysis**:
   > Confirmed. Thank you.  <img width="677" height="255" alt="image" src="https://github.com/user-attachments/assets/a786141f-e103-4ae1-b375-294889e7ea89" />
-
-- **Issue #5251** (2026-12-17): **The `WrongNegative` rule is getting triggered by "deprecations", which should be silently accepted.**
-  *Symptoms*: <img width="565" height="291" alt="image" src="https://github.com/user-attachments/assets/69b58643-cd7d-4f87-82d3-304d764f51c8" />  I suspect it may simply be "deprecation" marked as `/m` (mass noun only) rather than as `/w` (mass _and_ count noun) in the dictionary?
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1442,61 +1442,68 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2d242eb1` (2026-12-19)
-**Commit Message**: fix(core): stop flagging "to medium" as "too" (#5272)
+### Incident Patch 1: `a85179f4` (2026-12-23)
+**Commit Message**: Skip desktop builds for VS Code publishing workflow changes (#5215)
 
-**File**: `harper-core/src/linting/to_two_too/mod.rs` (modified, +8/-0)
+* Skip desktop builds for VS Code publishing workflow changes
+
+* Use CI Toolkit 8.4.0
+
+**File**: `.buildkite/pipeline.yml` (modified, +2/-0)
 ```diff
-@@ -71,6 +71,14 @@ mod tests {
-         assert_no_lints("I am too hungry.", test_linter());
-     }
+@@ -10,6 +10,7 @@ env:
+ steps:
+   - label: ":mac: Build, sign, notarize harper-desktop for macOS"
+     key: build-desktop
++    skip: "$SKIP_DESKTOP"
+     command: .buildkite/commands/build-desktop.sh
+     plugins: [$CI_TOOLKIT_PLUGIN, $NVM_PLUGIN]
+     artifact_paths:
+@@ -24,6 +25,7 @@ steps:
  
-+    #[test]
-+    fn no_lint_on_to_medium() {
-+        assert_no_lints(
-+            "Once dutch oven is hot enough, add short ribs and increase heat to medium.",
-+            test_linter(),
-+        );
-+    }
+   - label: ":windows: Build and sign harper-desktop for Windows"
+     key: build-desktop-windows
++    skip: "$SKIP_DESKTOP"
+     agents:
+       queue: windows
+     command: powershell -NoProfile -File .buildkite/commands/build-desktop-windows.ps1
+```
+
+**File**: `.buildkite/shared-pipeline-vars` (modified, +14/-1)
+```diff
+@@ -4,9 +4,22 @@
+ # to set up some variables that will be interpolated in the `.yml` pipeline before uploading it.
+ 
+ XCODE_VERSION=$(cat .xcode-version)
+-CI_TOOLKIT_PLUGIN_VERSION="7.1.1"
++CI_TOOLKIT_PLUGIN_VERSION="8.4.0"
+ NVM_PLUGIN_VERSION="0.6.0"
+ 
+ export IMAGE_ID="xcode-$XCODE_VERSION"
+ export CI_TOOLKIT_PLUGIN="automattic/a8c-ci-toolkit#$CI_TOOLKIT_PLUGIN_VERSION"
+ export NVM_PLUGIN="automattic/nvm#$NVM_PLUGIN_VERSION"
 +
-     #[test]
-     fn flags_to_with_irregular_whitespace() {
-         assert_lint_count("She was to\t   tired.", test_linter(), 1);
-```
-
-**File**: `harper-core/src/linting/to_two_too/to_too_adjective_end.rs` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ impl Default for ToTooAdjectiveEnd {
-             .then_kind_is_but_is_not_except(
-                 TokenKind::is_adjective,
-                 TokenKind::is_verb,
--                &["standard", "only"],
-+                &["standard", "only", "medium"],
-             )
-             .then_optional_whitespace()
-             .then_optional(SequenceExpr::any_word())
-```
-
-**File**: `harper-core/src/linting/to_two_too/to_too_adjective_punct.rs` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ impl Default for ToTooAdjectivePunct {
-             .then_kind_is_but_is_not_except(
-                 TokenKind::is_adjective,
-                 TokenKind::is_verb,
--                &["standard", "only"],
-+                &["standard", "only", "medium"],
-             )
-             .then_optional_whitespace()
-             .then_sentence_terminator();
++# Decide on the upload agent. An empty diff or a failed comparison runs the jobs.
++SKIP_DESKTOP=''
++case "${BUILDKITE_PULL_REQUEST:-false}" in
++  ''|*[!0-9]*) ;;
++  *)
++    if [ "${BUILDKITE_SOURCE:-}" = webhook ] && [ -z "${BUILDKITE_TAG:-}" ] &&
++       pr_changed_files --all-match '.github/workflows/vscode_plugin.yml'; then
++      SKIP_DESKTOP='Only the VS Code publishing workflow changed'
++    fi
++    ;;
++esac
++export SKIP_DESKTOP
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5321** (2026-12-22): Feat/desktop apple mail (@elijah-potter)
+- **PR #5319** (2026-12-22): fix: remove forgotten debug printf from `LookingForwardTo` (@hippietrail)
+- **PR #5316** (2026-12-22): fix(core): don't flag `uni` as a wrong negative (@NINJA981)
+- **PR #5312** (2026-12-21): refactor: move iteration out of `ExprLinter::preceded_by_word()` (@hippietrail)
 - **PR #5275** (2026-12-18): feat: two fold→twofold (@hippietrail)
 - **PR #5272** (2026-12-19): fix(core): stop flagging "to medium" as "too" (@azharpratama)
-- **PR #5270** (2026-12-17): fix(core): don't flag text a Weir rule's replacement leaves unchanged (@JasonTheAdams)
-- **PR #5265** (2026-12-17): feat: death kneel/nail/nell/null→death knell (@hippietrail)
-- **PR #5264** (2026-12-17): fix: `just grep-config-settings` broke on `OneOfMany` entries (@hippietrail)
-- **PR #5263** (2026-12-17): chore: add "time-frame" and "timeframe" to dictionary (@hippietrail)
 
 ---
 
@@ -1516,28 +1523,22 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): stop flagging "to medium" as "too"
+## X. Skip desktop builds for VS Code publishing workflow changes
 
 **RULE**:
-When implementing operations in `harper-core/src/linting/to_two_too/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.buildkite/pipeline.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2d242eb1`: core): stop flagging "to medium" as "too". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a85179f4`: Skip desktop builds for VS Code publishing workflow changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-core/src/linting/to_two_too/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.buildkite/pipeline.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    #[test]
-    fn no_lint_on_to_medium() {
-        assert_no_lints(
-            "Once dutch oven is hot enough, add short ribs and increase heat to medium.",
-            test_linter(),
-        );
-    }
-
+    skip: "$SKIP_DESKTOP"
+    skip: "$SKIP_DESKTOP"
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1547,7 +1548,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2d242eb1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a85179f4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T18:00:21.920Z",
-  "total_records": 4692,
+  "last_updated": "2026-12-23T18:18:42.324Z",
+  "total_records": 4693,
   "domains": {
     "A": {
       "total": 60,
@@ -2605,7 +2605,7 @@
       ]
     },
     "H": {
-      "total": 1276,
+      "total": 1277,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3882,7 +3882,8 @@
         "DOM-H-9A2C4402",
         "DOM-H-5E03E9DA",
         "DOM-H-21156534",
-        "DOM-H-C0D6C6DD"
+        "DOM-H-C0D6C6DD",
+        "DOM-H-977D3638"
       ]
     },
     "I": {
@@ -14281,8 +14282,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "59b1be0e54fef098a9632d2c7e788e393cfd271f43e8203343927ccbb28a0ce6",
-      "created_at": "2026-12-22T10:26:18.307Z"
+      "content_hash": "f7967a255abd1e8278d6e5ca13989ff088c833be76653e4828316894d230f17f",
+      "created_at": "2026-12-23T18:17:49.829Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -14376,8 +14377,8 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-learnings-deployment-operations-intelligence-gardener-gardener.md",
       "repository": "gardener-gardener-learnings",
-      "content_hash": "ab98e7c735d361abaf3b11ec0b51ff6dc5243aae49948afa16d34a29229f67d3",
-      "created_at": "2026-12-22T10:27:04.400Z"
+      "content_hash": "b4bd7ffb3da666bac181012f70d08f98d6028a3664a601456c221f7b5115cead",
+      "created_at": "2026-12-23T18:18:42.324Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari",
@@ -31696,8 +31697,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-R1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-r1-research-knowledge-intelligence-deepseek-ai-deepseek-.md",
       "repository": "deepseek-ai/DeepSeek-R1",
-      "content_hash": "237f84897e43d74d18e83d32941c4101f9db366d24eec774adf927663a243d3c",
-      "created_at": "2026-12-18T21:04:21.061Z"
+      "content_hash": "a6cde158a6fa0468a73b413072600cfcd86aa06781b803406f8e524dab3163ee",
+      "created_at": "2026-12-23T18:17:38.161Z"
     },
     "domain_intelligence-quality-verification-intelligence-xerj-org-xerj-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-xerj-org-xerj-core-invariants",
@@ -31714,8 +31715,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-r1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-r1-learnings-research-knowledge-intelligence-hf-deepseek.md",
       "repository": "hf-deepseek-ai-deepseek-r1-learnings",
-      "content_hash": "a7e64d23ba643b805f854526b27dc6b8f0cca576cdc13dbd6d4359c34105b785",
-      "created_at": "2026-12-18T21:04:46.635Z"
+      "content_hash": "2d6a1417ceac4e6b94d8e5c49bdb4d256560d9302e6a4c8378d5e78626c768fe",
+      "created_at": "2026-12-23T18:18:37.762Z"
     },
     "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-core-invariants",
@@ -33557,8 +33558,8 @@
       "title": "Research & Knowledge Intelligence: Automattic/harper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-automattic-harper-research-knowledge-intelligence-automattic-harper-core-invaria.md",
       "repository": "Automattic/harper",
-      "content_hash": "6c39e3eeeec7830220540d581e7ee774f1cf9463b86a45ff7a2eede4802c9305",
-      "created_at": "2026-12-23T02:19:46.232Z"
+      "content_hash": "53c96430d49c412048891da358517863067256315d23528768e654f952a023ef",
+      "created_at": "2026-12-23T18:17:41.101Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-core-invariants",
@@ -33575,8 +33576,8 @@
       "title": "Research & Knowledge Intelligence: automattic-harper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-automattic-harper-learnings-research-knowledge-intelligence-automattic-harper-le.md",
       "repository": "automattic-harper-learnings",
-      "content_hash": "8cdda75ea156e8bbddf761a26451a22b0a70614cbfe19e62bcdf57779314a2dc",
-      "created_at": "2026-12-23T02:20:44.609Z"
+      "content_hash": "cbde4c926a437963e2c117042617919bc8b331852171a37a62dbe130f475b481",
+      "created_at": "2026-12-23T18:18:34.709Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in",
@@ -85144,6 +85145,54 @@
       "repository": "jordond-materialkolor-learnings",
       "content_hash": "a7c49dba0fff46ef277be6e562804ed130321f65ac0e34661750555f9ae6c472",
       "created_at": "2026-12-23T18:00:18.454Z"
+    },
+    "DOM-H-977D3638": {
+      "record_id": "DOM-H-977D3638",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        },
+        {
+          "letter": "A",
+          "id": "human_need",
+          "name": "Human & Need Intelligence"
+        }
+      ],
+      "title": "Skip desktop builds for VS Code publishing workflow changes",
+      "content": "When implementing operations in `.buildkite/pipeline.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "0ed1d649d1494d81ce740db4e9524ac9ead7e6a1a0222778e5a418a1b3099fc6",
+      "summary": "Prevents defects observed in production commit `a85179f4`: Skip desktop builds for VS Code publishing workflow changes. Unvalidated executio -> When implementing operations in `.buildkite/pipeline.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and ",
+      "provenance": {
+        "source_uri": "project://automattic-harper/automattic-harper-learnings.md",
+        "source_version": "a85179f4",
+        "observed_at": "2026-12-23T18:17:37.283Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (automattic-harper)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of automattic-harper"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H",
+          "A"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-23T18:18:33.105Z"
     }
   }
 }

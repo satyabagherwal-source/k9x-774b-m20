@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T18:00:22.756Z",
+  "last_updated": "2026-12-23T18:18:43.146Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-23T18:00:20.318Z",
@@ -288,7 +288,7 @@
       "staged_for_review": 1
     },
     "automattic-harper-learnings.md": {
-      "processed_at": "2026-12-23T02:20:43.155Z",
+      "processed_at": "2026-12-23T18:18:33.202Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
     },
@@ -358,7 +358,7 @@
       "staged_for_review": 1
     },
     "gardener-gardener-learnings.md": {
-      "processed_at": "2026-12-22T10:27:02.559Z",
+      "processed_at": "2026-12-23T18:18:38.297Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1783,7 +1783,7 @@
       "staged_for_review": 1
     },
     "hf-deepseek-ai-deepseek-r1-learnings.md": {
-      "processed_at": "2026-12-18T21:04:46.026Z",
+      "processed_at": "2026-12-23T18:18:35.556Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5248,7 +5248,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13245,
-  "total_canonical_promoted": 1179,
-  "total_staged_for_review": 9794
+  "total_dossiers_evaluated": 13248,
+  "total_canonical_promoted": 1180,
+  "total_staged_for_review": 9795
 }

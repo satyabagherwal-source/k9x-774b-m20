@@ -21370,3 +21370,7 @@
 | `CYCLE-20261223-BQOY` | `2026-12-23T17:45:51.586Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3556` | Yes (`f0c86749...`) |
 | `CYCLE-20261223-TVO8` | `2026-12-23T17:59:57.848Z` | `black-forest-labs/FLUX.1-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md` | Yes (`7eed6730...`) |
 | `CYCLE-20261223-TXE3` | `2026-12-23T18:00:00.075Z` | `jordond/MaterialKolor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15652` | Yes (`0da6040c...`) |
+| `CYCLE-20261223-GLD0` | `2026-12-23T18:17:37.572Z` | `deepseek-ai/DeepSeek-R1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md` | Yes (`4df84b39...`) |
+| `CYCLE-20261223-GN9L` | `2026-12-23T18:17:40.041Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15653` | Yes (`9caa94a9...`) |
+| `CYCLE-20261223-GU2T` | `2026-12-23T18:17:48.869Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15654` | Yes (`c4e8c83b...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T18:18:33.202Z` | `automattic-harper` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-977D3638` [Domain H] | Yes (`0ed1d649...`) |

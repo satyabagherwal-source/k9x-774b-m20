@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-605H",
-    "timestamp": "2026-12-21T19:58:01.541Z",
-    "repository": "mswjs/msw",
-    "learningId": "learn-github-mswjs-msw",
-    "contentHash": "66de72b2587e3e11088fa87941b42951977d7f5aa48e64f2ad3fb1c08f66165a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-67BX",
-    "timestamp": "2026-12-21T19:58:10.845Z",
-    "repository": "genkit-ai/genkit",
-    "learningId": "learn-github-genkit-ai-genkit",
-    "contentHash": "e7d7c202d9121266ca552f6359104ebb468b867a1788abaa40906581d44a65d8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-V2VP",
-    "timestamp": "2026-12-21T20:17:31.477Z",
-    "repository": "jellyfin/Swiftfin",
-    "learningId": "learn-github-jellyfin-swiftfin",
-    "contentHash": "1a4db8c39b1630c05234af66e3e060132b4209cefbe697596cdd49caa79c8075",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-V9XK",
     "timestamp": "2026-12-21T20:17:40.616Z",
     "repository": "RediSearch/RediSearch",
@@ -7490,6 +7445,51 @@
     "repository": "jordond/MaterialKolor",
     "learningId": "learn-github-jordond-materialkolor",
     "contentHash": "0da6040c4bdf1a313a332f26b1b6deaba1e90c856c118cff74c254e5fe472a0a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-GLD0",
+    "timestamp": "2026-12-23T18:17:37.572Z",
+    "repository": "deepseek-ai/DeepSeek-R1",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-r1",
+    "contentHash": "4df84b39a4119860da1664abe659d500d761fd8b40d8bb60a26fe6ea3fe170e5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-GN9L",
+    "timestamp": "2026-12-23T18:17:40.041Z",
+    "repository": "Automattic/harper",
+    "learningId": "learn-github-automattic-harper",
+    "contentHash": "9caa94a971b2a09768d876a3b60da63652707994649f1e027467a219df48c51c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-GU2T",
+    "timestamp": "2026-12-23T18:17:48.869Z",
+    "repository": "gardener/gardener",
+    "learningId": "learn-github-gardener-gardener",
+    "contentHash": "c4e8c83b3d31e0ec52f7cbf2641b46d4c717a13e8af59f8991f3e3e46defabee",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
