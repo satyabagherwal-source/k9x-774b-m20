@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T01:34:41.881Z",
+  "last_updated": "2026-12-23T01:48:21.334Z",
   "total_records": 4654,
   "domains": {
     "A": {
@@ -10760,8 +10760,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "f41e41573a5e668777cbba131dcc86747b7f27581cc457af9f20182d62d68ac8",
-      "created_at": "2026-12-21T19:31:55.304Z"
+      "content_hash": "adf4b226267f11f36fdf1a994839a2b8dda5ad56ff4a01cd50edd110a7e0dd1d",
+      "created_at": "2026-12-23T01:48:08.025Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -11993,8 +11993,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "17fef372a3a72ad30794b7749ea082c46cf95981ba5723484c6f2a6da0335764",
-      "created_at": "2026-12-21T19:32:12.510Z"
+      "content_hash": "084924f53e3d500b6ca4509f2403b7d9cf6bc712a067a5650192c7365abc3816",
+      "created_at": "2026-12-23T01:48:18.710Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -14633,8 +14633,8 @@
       "title": "Research & Knowledge Intelligence: Scantist/GLM-5.3-SLIM-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-scantist-glm-5-3-slim-gguf-research-knowledge-intelligence-scantist-glm-5-3-s.md",
       "repository": "Scantist/GLM-5.3-SLIM-GGUF",
-      "content_hash": "722cdf8ad870bb1fe6bd3857f6de214b7e3f616afc7313801d773d4d9baed7b3",
-      "created_at": "2026-12-17T03:17:08.950Z"
+      "content_hash": "6662ff9ceac0fbbd08edec1bb1fb0936ed79d57f99fee1a12c539d0096b3bc2b",
+      "created_at": "2026-12-23T01:47:53.466Z"
     },
     "DOM-D-0C0C2CB4": {
       "record_id": "DOM-D-0C0C2CB4",
@@ -14684,8 +14684,8 @@
       "title": "Research & Knowledge Intelligence: hf-scantist-glm-5.3-slim-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-scantist-glm-5-3-slim-gguf-learnings-research-knowledge-intelligence-hf-scant.md",
       "repository": "hf-scantist-glm-5.3-slim-gguf-learnings",
-      "content_hash": "d5ab093f9f9e8f882da37cc276282f80f51ea77615fe7b7ffcba8fcf0b7da9aa",
-      "created_at": "2026-12-17T03:17:20.753Z"
+      "content_hash": "8f83c3b2c3d85ac7084b4ca72f6cee07bb5201e39bda5a716a5f2213df21f18a",
+      "created_at": "2026-12-23T01:48:15.504Z"
     },
     "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-h3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-h3-core-invariants",
@@ -25913,8 +25913,8 @@
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "repository": "ytsaurus/ytsaurus",
-      "content_hash": "ee2c920a118e8f92916a07ebb782843d76521300dd0483fb65e33c5c2c61be17",
-      "created_at": "2026-12-21T18:15:39.899Z"
+      "content_hash": "0a52f9911f99335fa311720ef7de041cc13a48d1871c96c25f83a62f1348bbdb",
+      "created_at": "2026-12-23T01:48:11.358Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -25931,8 +25931,8 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-learnings-technical-construction-intelligence-ytsaurus-ytsauru.md",
       "repository": "ytsaurus-ytsaurus-learnings",
-      "content_hash": "ee45bc78de7867ceee3be3c7f164ac113ce7dc991e15690a9f88b0ff8dabda32",
-      "created_at": "2026-12-21T18:15:51.472Z"
+      "content_hash": "3cccd172ac65813a5849cc02930275f2651879f5013e4cedf69648833c6dc1bf",
+      "created_at": "2026-12-23T01:48:21.334Z"
     },
     "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants",

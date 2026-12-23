@@ -21166,3 +21166,6 @@
 | `CYCLE-20261223-MCU4` | `2026-12-23T01:34:20.284Z` | `mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md` | Yes (`919939b3...`) |
 | `CYCLE-20261223-MDRU` | `2026-12-23T01:34:21.498Z` | `lapce/lapce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`3f096b71...`) |
 | `CYCLE-20261223-MJT6` | `2026-12-23T01:34:29.322Z` | `makecindy/cindy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15539` | Yes (`9b8e9446...`) |
+| `CYCLE-20261223-3RXT` | `2026-12-23T01:47:53.009Z` | `Scantist/GLM-5.3-SLIM-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md` | Yes (`82837245...`) |
+| `CYCLE-20261223-42TM` | `2026-12-23T01:48:07.114Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15540` | Yes (`4047e5ba...`) |
+| `CYCLE-20261223-45FI` | `2026-12-23T01:48:10.494Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15541` | Yes (`b12383db...`) |

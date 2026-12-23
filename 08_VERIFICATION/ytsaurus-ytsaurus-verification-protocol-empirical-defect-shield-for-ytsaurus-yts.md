@@ -4,22 +4,22 @@
 {
   "source_repository": "ytsaurus/ytsaurus",
   "source_url": "https://github.com/ytsaurus/ytsaurus",
-  "source_version": "d8c3b330",
+  "source_version": "bf26938c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T18:15:39.446Z",
+  "timestamp": "2026-12-23T01:48:10.938Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ytsaurus-ytsaurus",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `d8c3b330`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T18:15:39.446Z`  
+> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `bf26938c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T01:48:10.938Z`  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ytsaurus/ytsaurus` (Commit: `d8c3b330`)
+- **Target Repository**: `ytsaurus/ytsaurus` (Commit: `bf26938c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T18:15:37.057Z  
+> **Harvest Timestamp**: 2026-12-23T01:48:08.239Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1206,545 +1206,537 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `438482e0` (2026-12-21)
-**Commit Message**: YQL-21935 fix distinct
+### Incident Patch 1: `32d25c0b` (2026-12-22)
+**Commit Message**: YT-18571: Support timeouts in all future combiners
 
-#### Fix DISTINCT over rows without columns ✎
+All seven combiners accept `Timeout` and `TimeoutInvoker` in `TFutureCombinerOptions`. A single timer avoids per-input timers and wrapper promises. The delayed executor uses its own invoker by default.
 
-`SELECT DISTINCT *` over an empty input of rows without columns previously produced one empty row. With the new `FixSqlAggregateAllEmptyStruct` feature (effective from language version 2026.03), such a query now returns an empty result; nonempty input still yields exactly one empty row.
+Timeout enforcement is asynchronous and best-effort. Each undelivered input can contribute a `Timeout` error under the combiner’s usual rules. `AllSet` preserves results already delivered. `CancelInputOnShortcut` controls whether pending work is canceled.
 
-Behavior is controlled by a new query-wide pragma, `EmptyStructDistinctFix`, with three explicit modes: `legacy` keeps the old behavior, `new` applies the fixed behavior, and `fail` reports a type-checking error whenever the row type has no columns (useful to detect affected queries regardless of input size). The pragma accepts exactly one value and rejects invalid ones, and is not allowed in project settings; it is also excluded from the generic configuration flag listing since it is exposed through this dedicated pragma.
+`AllSetWithTimeout` remains available as a deprecated wrapper. Use `AllSet(futures, {.Timeout = timeout, .TimeoutInvoker = invoker})` instead.
+commit_hash:614fede782848e250e80443b360eb1009f3aba5a
 
-The changelog and pragma reference documentation were updated in both English and Russian, and test coverage was added for the new behavior, the rollback paths on earlier language versions, and the error cases for `fail` mode across SQL, YQL select, and union queries.
-
-<a href="https://nda.ya.ru/t/qa0kX64r7Dq
-
-**File**: `yql/essentials/core/common_opt/yql_co_simple1.cpp` (modified, +8/-0)
+**File**: `yt/yt/core/actions/future-inl.h` (modified, +183/-116)
 ```diff
-@@ -5,6 +5,7 @@
- #include "yql_co_sqlselect.h"
- #include "yql_co_yqlselect.h"
+@@ -2198,10 +2198,13 @@ class TFutureCombinerBase
+     : public TRefCounted
+ {
+ protected:
++    //! Repeated futures occupy distinct input slots.
+     const std::vector<TFuture<T>> Futures_;
++    const bool CancelInputOnShortcut_;
  
-+#include <yql/essentials/core/langver/feature.gen.h>
- #include <yql/essentials/core/sql_types/yql_atom_enums.h>
- #include <yql/essentials/core/yql_expr_type_annotation.h>
- #include <yql/essentials/core/yql_join.h>
-@@ -7632,6 +7633,13 @@ void RegisterCoSimpleCallables1(TCallableOptimizerMap& map) {
+-    explicit TFutureCombinerBase(std::vector<TFuture<T>> futures)
++    TFutureCombinerBase(std::vector<TFuture<T>> futures, bool cancelInputOnShortcut)
+         : Futures_(std::move(futures))
++        , CancelInputOnShortcut_(cancelInputOnShortcut)
+     { }
  
-     map["SqlAggregateAll"] = [](const TExprNode::TPtr& node, TExprContext& ctx, TOptimizeContext& optCtx) {
-         YQL_CLOG(DEBUG, Core) << "Expand " << node->Content();
-+        const auto* itemType = GetSeqItemType(node->Head().GetTypeAnn());
-+        const auto mode = optCtx.Types->EmptyStructDistinctMode.GetOrElse(
-+            IsAvailable(NFeature::FixSqlAggregateAllEmptyStruct, *optCtx.Types) ? EEmptyStructDistinctMode::New : EEmptyStructDistinctMode::Legacy);
-+        if (mode == EEmptyStructDistinctMode::New && itemType && itemType->Cast<TStructExprType>()->GetSize() == 0) {
-+            auto one = ctx.NewCallable(node->Pos(), "Uint64", {ctx.NewAtom(node->Pos(), "1")});
-+            return KeepColumnOrder(ctx.NewCallable(node->Pos(), "Take", {node->HeadPtr(), one}), *node, ctx, *optCtx.Types);
-+        }
-         auto voidNode = ctx.NewCallable(node->Pos(), "Void", {});
-         auto emptyTuple = ctx.NewList(node->Pos(), {});
-         auto res = ctx.NewCallable(node->Pos(), "Aggregate", { node->HeadPtr(), voidNode, emptyTuple, emptyTuple});
-```
-
-**File**: `yql/essentials/core/type_ann/type_ann_core.cpp` (modified, +1/-1)
-```diff
-@@ -16509,7 +16509,7 @@ TSyncFunctionsMap::TSyncFunctionsMap() {
-     ExtFunctions["AggregationTraits"] = &AggregationTraitsWrapper;
-     ExtFunctions["MultiAggregate"] = &MultiAggregateWrapper;
-     Functions["AggOverState"] = &AggOverStateWrapper;
--    Functions["SqlAggregateAll"] = &SqlAggregateAllWrapper;
-+    ExtFunctions["SqlAggregateAll"] = &SqlAggregateAllWrapper;
-     Functions["CountedAggregateAll"] = &CountedAggregateAllWrapper;
-     Functions["AggApply"] = &AggApplyWrapper;
-     Functions["AggApplyState"] = &AggApplyWrapper;
-```
-
-**File**: `yql/essentials/core/type_ann/type_ann_list.cpp` (modified, +19/-1)
-```diff
-@@ -3325,6 +3325,9 @@ namespace {
-         if (isUniversal) {
-             input->SetTypeAnn(ctx.Expr.MakeType<TUniversalExprType>());
-         } else {
-+            if (input->IsCallable("Union") && !EnsureDistinctRowType(input->Pos(), *structType, ctx)) {
-+                return IGraphTransformer::TStatus::Error;
-+            }
-             input->SetTypeAnn(ctx.Expr.MakeType<TListExprType>(structType));
-         }
- 
-@@ -3355,6 +3358,9 @@ namespace {
-             input->SetTypeAnn(ctx.Expr.MakeType<TUniversalExprType>());
-             return IGraphTransformer::TStatus::Ok;
-         } else {
-+            if (input->IsCallable("UnionPositional") && !EnsureDistinctRowType(input->Pos(), *resultStructType, ctx)) {
-+                return IGraphTransformer::TStatus::Error;
-+            }
-             input->SetTypeAnn(ctx.Expr.MakeType<TListExprType>(resultStructType));
-             return ctx.Types.SetColumnOrder(*input, resultColumnOrder, ctx.Expr);
-         }
-@@ -6683,7 +6689,16 @@ namespace {
+     void CancelFutures(const TError& error)
+@@ -2211,78 +2214,156 @@ class TFutureCombinerBase
          }
      }
  
--    IGraphTransformer::TStatus SqlAggregateAllWrapper(const TExprNode::TPtr& input, TExprNode::TPtr& output, TContext& ctx) {
-+    bool EnsureDistinctRowType(TPositionHandle pos, const TStructExprType& rowType, TExtContext& ctx) {
-+        if (rowType.GetSize() == 0 && ctx.Types.EmptyStructDistinctMode == EEmptyStructDistinctMode::Fail) {
-+            ctx.Expr.AddError(TIssue(ctx.Expr.GetPosition(pos),
-+                "DISTINCT on rows without columns changes behavior in language version 2026.03"));
-+            return false;
-+        }
-+        return true;
-+    }
-+
-+    IGraphTransformer::TStatus SqlAggregateAllWrapper(const TExprNode::TPtr& input, TExprNode::TPtr& output, TExtContext& ctx) {
-         if (!EnsureArgsCount(*input, 1, ctx.Expr)) {
-             return IGraphTransformer::TStatus::Error;
-         }
-@@ -6712,6 +6727,9 @@ namespace {
-         }
+-    bool TryAcquireFuturesCancelLatch()
++    bool TryAcquireCancelationLatch()
+     {
+-        return !FuturesCancelLatch_.exchange(true);
++        return !CancelationLatch_.exchange(true);
+     }
  
-         auto inputStructType = inputItemType->Cast<TStructExprType>();
-+        if (!EnsureDistinctRowType(input->Pos(), *inputStructType, ctx)) {
-+            return IGraphTransformer::TStatus::Error;
-+        }
-         for (auto& item : inputStructType->GetItems()) {
-             auto columnName = item->GetName();
-             auto columnType = item->GetItemType();
-```
-
-**File**: `yql/essentials/core/type_ann/type_ann_list.h` (modified, +2/-1)
-```diff
-@@ -116,7 +116,8 @@ namespace NYql::NTypeAnnImpl {
-     IGraphTransformer::TStatus MultiAggregateWrapper(const TExprNode::TPtr& input, TExprNode::TPtr& output, TExtContext& ctx);
-     IGraphTransformer::TStatus AggregateWrapper(const TExprNode::TPtr& input, TExprNode::TPtr& output, TExtContext& ctx);
-     IGraphTransformer::TStatus AggOverStateWrapper(const TExprNode::TPtr& input, TExprNode::TPtr& output, TContext& ctx);
--    IGraphTransformer::TStatus SqlAggregateAllWrapper(const TExprNode::TPtr& input, TExprNode::TPtr& output, TContext& ctx);
-+    bool EnsureDistinctRowType(TPositionHandle pos, const TStructExprType& rowType, TExtContext& ctx);
-+    IGraphTransformer::TStatus SqlAggregateAllWrapper(const TExprNode::TPtr& input, TExprNode::TPtr& output, TExtContext& ctx);
-     IGraphTransformer::TStatus CountedAggregateAllWrapper(const TExprNode::TPtr& input, TExprNode::TPtr& output, TContext& ctx);
-     IGraphTransformer::TStatus AggApplyWrapper(const TExprNode::TPtr& input, TExprNode::TPtr& output, TContext& ctx);
-     IGraphTransformer::TStatus AggBlockApplyWrapper(const TExprNode::TPtr& input, TExprNode::TPtr& output, TContext& ctx);
-```
-
-**File**: `yql/essentials/core/type_ann/type_ann_sql.cpp` (modified, +4/-0)
-```diff
-@@ -5931,6 +5931,10 @@ IGraphTransformer::TStatus SqlSetItemWrapper(const TExprNode::TPtr& input, TExpr
+     void OnCanceled(const TError& error)
+     {
+-        if (TryAcquireFuturesCancelLatch()) {
++        if (TryAcquireCancelationLatch()) {
+             CancelFutures(error);
          }
      }
  
-+    if (HasSetting(options, "distinct_all") && !EnsureDistinctRowType(input->Pos(), *outputRowType, ctx)) {
-+        return IGraphTransformer::TStatus::Error;
+-private:
+-    std::atomic<bool> FuturesCancelLatch_ = false;
+-};
++    template <class TResult, class TOnResult>
++    TFuture<TResult> RunWithTimeout(
++        const TPromise<TResult>& promise,
++        const TFutureCombinerOptions& options,
++        TOnResult onResult)
++    {
++        ResultLatches_ = std::make_unique<std::atomic<bool>[]>(Futures_.size());
++        SubscriptionCookies_.resize(Futures_.size(), NullFutureCallbackCookie);
++        for (int index = 0; index < std::ssize(Futures_) && !promise.IsSet(); ++index) {
++            SubscriptionCookies_[index] = Futures_[index].Subscribe(BIND_NO_PROPAGATE(
++                [this_ = MakeStrong(this), index, onResult] (const TErrorOr<T>& result) {
++                    if (this_->TryAcquireResultLatch(index)) {
++                        onResult(index, result);
++                    }
++                }));
++        }
+ 
+-template <class T>
+-class TFutureCombinerWithSubscriptionBase
+-    : public TFutureCombinerBase<T>
+-{
+-protected:
+-    using TFutureCombinerBase<T>::TFutureCombinerBase;
++        bool propagateCancelation = options.PropagateCancelationToInput;
++        if (propagateCancelation) {
++            promise.OnCanceled(BIND_NO_PROPAGATE(&TFutureCombinerBase::OnCanceled, MakeWeak(this)));
++        }
++
++        // Lock the combiner before accessing its promise or calling onResult.
++        auto cookie = NConcurrency::TDelayedExecutor::Submit(
++            BIND_NO_PROPAGATE([weakThis = MakeWeak(this), &promise, onResult, propagateCancelation] (bool aborted) {
++                auto this_ = weakThis.Lock();
++                if (!this_ || promise.IsSet()) {
++                    return;
++                }
++
++                if (aborted) {
++                    auto error = TError(NYT::EErrorCode::Canceled, "Combiner timeout aborted");
++                    if (promise.TrySet(error) && this_->CancelInputOnShortcut_ && this_->TryAcquireCancelationLatch()) {
++                        this_->CancelFutures(error);
++                    }
++                    return;
++                }
++
++                // Defer shortcut cancelation until repeated inputs have received their timeouts.
++                bool cancel = false;
++                auto error = TError(NYT::EErrorCode::Timeout, "Operation timed out");
++                for (int index = 0; index < std::ssize(this_->Futures_) && !promise.IsSet(); ++index) {
++                    if (this_->TryAcquireResultLatch(index)) {
++                        if (this_->CancelInputOnShortcut_ && !cancel) {
++                            cancel = this_->TryAcquireCancelationLatch();
++                        }
++                        onResult(index, error);
++                    }
++                }
++                if (cancel && (propagateCancelation || !promise.IsCanceled())) {
++                    this_->CancelFutures(error);
++                }
++            }),
++            *options.Timeout,
++            options.TimeoutInvoker);
++
++        promise.ToFuture().AsVoid().Subscribe(BIND_NO_PROPAGATE([this_ = MakeStrong(this), cookie] (const TError& /*error*/) {
++            NConcurrency::TDelayedExecutor::Cancel(cookie);
++            this_->UnsubscribeFromFutures();
++        }));
++        return promise;
 +    }
-+
-     input->SetTypeAnn(ctx.Expr.MakeType<TListExprType>(outputRowType));
-     return IGraphTransformer::TStatus::Ok;
- }
-```
-
-**File**: `yql/essentials/core/yql_type_annotation.h` (modified, +7/-0)
-```diff
-@@ -375,6 +375,12 @@ enum class EBlockEngineMode {
-     Force /* "force" */,
- };
  
-+enum class EEmptyStructDistinctMode {
-+    Legacy /* "legacy" */,
-+    Fail /* "fail" */,
-+    New /* "new" */,
-+};
-+
- enum class EDecimalConversionMode {
-     WithoutCommonTypeFixup /* "without_common_type_fixup" */,
-     WithCommonTypeFixup /* "with_common_type_fixup" */,
-@@ -541,6 +547,7 @@ struct TTypeAnnotationContext: public TThrRefBase {
-     bool UseBlocks = false;
-     bool SimulateUseBlocks = false;
-     EBlockEngineMode BlockEngineMode = EBlockEngineMode::Disable;
-+    TMaybe<EEmptyStructDistinctMode> EmptyStructDistinctMode;
-     TMaybe<bool> PgEmitAggApply;
-     IArrowResolver::TPtr ArrowResolver;
-     TFileStoragePtr FileStorage;
-```
-
-**File**: `yql/essentials/data/language/features.json` (modified, +4/-0)
-```diff
-@@ -38,6 +38,10 @@
-         "description": "Correct TestBit result types and NULL handling for strings",
-         "min_langver": "2026.03"
-     },
-+    "FixSqlAggregateAllEmptyStruct": {
-+        "description": "Preserve empty input when deduplicating rows without columns",
-+        "min_langver": "2026.03"
-+    },
-     "FixLibraryTranslationLangver": {
-         "description": "Use the query language version when translating attached SQL libraries",
-         "min_langver": "2026.03"
-```
-
-**File**: `yql/essentials/data/language/pragmas_opensource.json` (modified, +6/-0)
-```diff
-@@ -2327,6 +2327,12 @@
-     "min_values": 0,
-     "max_values": 0
-   },
-+  {
-+    "name": "EmptyStructDistinctFix",
-+    "allow_in_project_settings": false,
-+    "min_values": 1,
-+    "max_values": 1
-+  },
-   {
-     "name": "EnableSystemColumns",
-     "allow_in_project_settings": false,
-```
-
----
-
-### Incident Patch 2: `cef2a307` (2026-12-21)
-**Commit Message**: YT-29665: Fix Babenko issues (cosmetics)
-
-Address 14 minor review comments on chaos leases, replication card attributes and versioned blob storage.
-commit_hash:cdc769cddf5047c2474c431b1d096bb4ee999339
-
-**File**: `yt/yt/server/lib/chaos_election/chaos_lease.h` (modified, +2/-1)
-```diff
-@@ -46,7 +46,8 @@ class TChaosLeaseFactory
+     void RegisterSubscriptionCookies(std::vector<TFutureCallbackCookie>&& cookies)
+     {
+         SubscriptionCookies_ = std::move(cookies);
+-        YT_ASSERT(this->Futures_.size() == SubscriptionCookies_.size());
++        YT_ASSERT(Futures_.size() == SubscriptionCookies_.size());
+         MaybeUnsubscribeFromFutures();
+     }
  
-     YT_DECLARE_SPIN_LOCK(TSpinLock, CellIdsLock_);
-     std::vector<NObjectClient::TCellId> CellIds_;
--    //! Cells where creation last failed; cleared whenever the cell list is refetched.
-+    //! Cells where lease creation failed because the cell was disabled or the error was retryable.
-+    //! A successful creation removes its cell. Only a successful refetch clears the whole set.
-     THashSet<NObjectClient::TCellId> FailedCellIds_;
-     TInstant CellIdsDeadline_ = TInstant::Zero();
-     //! The refetch in flight, if any; concurrent creations share it instead of each hitting Cypress.
-```
-
-**File**: `yt/yt/server/lib/misc/unittests/versioned_blob_storage_ut.cpp` (modified, +8/-8)
-```diff
-@@ -20,8 +20,8 @@ TEST(TVersionedBlobStorageTest, LoadsGenerationsNewestFirst)
-     TTempDir directory;
-     TVersionedBlobStorage storage(directory.Name(), New<TVersionedBlobStorageConfig>());
+     void OnCombinerFinished()
+     {
+-        MaybeUnsubscribeFromFutures();
++        // Timed combiners unsubscribe via the promise, including on external cancelation.
++        if (!ResultLatches_) {
++            MaybeUnsubscribeFromFutures();
++        }
+     }
  
--    storage.Save(1, "first");
--    storage.Save(2, "second");
-+    storage.Save(/*formatVersion*/ 1, "first");
-+    storage.Save(/*formatVersion*/ 2, "second");
- 
-     auto latest = storage.LoadLatest();
-     ASSERT_TRUE(latest);
-@@ -43,8 +43,8 @@ TEST(TVersionedBlobStorageTest, IgnoresCorruptedLatestGeneration)
-     TTempDir directory;
-     TVersionedBlobStorage storage(directory.Name(), New<TVersionedBlobStorageConfig>());
- 
--    storage.Save(1, "first");
--    storage.Save(1, "second");
-+    storage.Save(/*formatVersion*/ 1, "first");
-+    storage.Save(/*formatVersion*/ 1, "second");
- 
-     std::string path = directory.Path().Child("versioned_blobs").Child("blob-2.snapshot").GetPath();
-     TFile file(path.c_str(), OpenExisting | RdWr);
-@@ -64,7 +64,7 @@ TEST(TVersionedBlobStorageTest, RejectsCorruptedHeader)
-     TTempDir directory;
-     TVersionedBlobStorage storage(directory.Name(), New<TVersionedBlobStorageConfig>());
- 
--    storage.Save(1, "state");
-+    storage.Save(/*formatVersion*/ 1, "state");
- 
-     std::string path = directory.Path().Child("versioned_blobs").Child("blob-1.snapshot").GetPath();
-     TFile file(path.c_str(), OpenExisting | RdWr);
-@@ -82,16 +82,16 @@ TEST(TVersionedBlobStorageTest, KeepsOnePreviousValidGenerationPastRetention)
-     config->RetentionPeriod = TDuration::Hours(1);
-     TVersionedBlobStorage storage(directory.Name(), config);
- 
--    storage.Save(1, "first");
-+    storage.Save(/*formatVersion*/ 1, "first");
-     auto oldTime = std::filesystem::file_time_type::clock::now() - std::chrono::hours(2);
-     std::string firstPath = directory.Path().Child("versioned_blobs").Child("blob-1.snapshot").GetPath();
-     std::filesystem::last_write_time(firstPath, oldTime);
- 
--    storage.Save(1, "second");
-+    storage.Save(/*formatVersion*/ 1, "second");
-     std::string secondPath = directory.Path().Child("versioned_blobs").Child("blob-2.snapshot").GetPath();
-     std::filesystem::last_write_time(secondPath, oldTime);
- 
--    storage.Save(1, "third");
-+    storage.Save(/*formatVersion*/ 1, "third");
- 
-     auto candidates = storage.LoadCandidates();
-     ASSERT_EQ(2, candidates.size());
-```
-
-**File**: `yt/yt/server/lib/misc/versioned_blob_storage.cpp` (modified, +6/-6)
-```diff
-@@ -29,11 +29,11 @@ struct TSnapshotHeader
- {
-     static constexpr ui64 ExpectedSignature = 0x3130424c42565459ull; // YTVBLB01
- 
--    ui32 HeaderChecksum;
--    ui64 Signature;
--    ui32 FormatVersion;
--    ui64 Generation;
--    ui32 BodyChecksum;
-+    ui32 HeaderChecksum = 0;
-+    ui64 Signature = 0;
-+    ui32 FormatVersion = 0;
-+    ui64 Generation = 0;
-+    ui32 BodyChecksum = 0;
- };
- 
- #pragma pack(pop)
-@@ -158,7 +158,7 @@ void TVersionedBlobStorage::Save(ui32 formatVersion, std::string_view blob)
-                 .With("path", parentPath);
-         }
- 
--        NFS::MakeDirRecursive(Path_, 0700);
-+        NFS::MakeDirRecursive(Path_, /*mode*/ 0700);
-         NFS::FlushDirectory(parentPath);
-         NFS::CleanTempFiles(Path_);
-         DirectoryPrepared_ = true;
-```
-
-**File**: `yt/yt/server/lib/misc/versioned_blob_storage.h` (modified, +3/-2)
-```diff
-@@ -27,8 +27,8 @@ DEFINE_REFCOUNTED_TYPE(TVersionedBlobStorageConfig)
- 
- struct TStoredBlob
- {
--    ui32 FormatVersion;
--    ui64 Generation;
-+    ui32 FormatVersion = 0;
-+    ui64 Generation = 0;
-     std::string Data;
- };
- 
-@@ -45,6 +45,7 @@ class TVersionedBlobStorage
  private:
-     const std::string Path_;
-     const TVersionedBlobStorageConfigPtr Config_;
++    //! Only one of caller cancelation, shortcut, and timeout may cancel the inputs.
++    std::atomic<bool> CancelationLatch_ = false;
++ 
+```
+
+**File**: `yt/yt/core/actions/future.h` (modified, +11/-3)
+```diff
+@@ -753,6 +753,15 @@ struct TFutureCombinerOptions
+     //! when the combined future gets set. E.g. when #AnySucceeded
+     //! notices some of its inputs being set, it cancels the others.
+     bool CancelInputOnShortcut = true;
 +
-     bool DirectoryPrepared_ = false;
- 
-     void Rotate(ui64 currentGeneration) const;
-```
-
-**File**: `yt/yt/server/master/chaos_server/helpers.cpp` (modified, +1/-1)
-```diff
-@@ -155,7 +155,7 @@ TFuture<TYsonString> GetReplicationCardAttribute(
-                             const auto& replicaHistory = replica.History;
-                             auto minTimestamp = GetReplicationProgressMinTimestamp(replica.ReplicationProgress);
-                             bool replicaReachedLastOwnEra =
--                                (!replicaHistory.empty() && minTimestamp >= replicaHistory.back().Timestamp);
-+                                !replicaHistory.empty() && minTimestamp >= replicaHistory.back().Timestamp;
-                             fluent
-                                 .Item(ToString(replicaId))
-                                 .BeginMap()
-```
-
-**File**: `yt/yt/server/master/table_server/table_node_proxy_detail.cpp` (modified, +2/-0)
-```diff
-@@ -300,6 +300,7 @@ void TTableNodeProxy::ListSystemAttributes(std::vector<TAttributeDescriptor>* de
-         .SetWritable(true)
-         .SetExternal(isExternal)
-         .SetPresent(isDynamic && trunkTable->GetReplicationCardId()));
++    //! The timeout is enforced asynchronously on a best-effort basis.
++    //! A single timer avoids the per-input timers and promises created by WithTimeout.
++    //! Pending inputs get EErrorCode::Timeout. CancelInputOnShortcut controls input cancelation.
++    std::optional<TDuration> Timeout = std::nullopt;
 +
-     if (isChaosTable) {
-         descriptors->push_back(TAttributeDescriptor(EInternedAttributeKey::Era)
-             .SetExternal(isExternal));
-@@ -313,6 +314,7 @@ void TTableNodeProxy::ListSystemAttributes(std::vector<TAttributeDescriptor>* de
-             .SetExternal(isExternal)
-             .SetOpaque(true));
-     }
++    //! Runs the timeout callback. If null, the delayed executor uses its own invoker.
++    //! Use a custom invoker for large batches to avoid delaying unrelated timers.
++    IInvokerPtr TimeoutInvoker = nullptr;
+ };
+ 
+ //! Result type returned by #AnySetMatching.
+@@ -826,9 +835,8 @@ TFuture<std::vector<TErrorOr<T>>> AllSet(
+     std::vector<TFuture<T>> futures,
+     TFutureCombinerOptions options = {});
+ 
+-//! Same as above, but with an additional timeout parameter: a timeout error is returned for futures
+-//! that don't complete within the given duration.
+-//! The timeout event is handled in #invoker (DelayedExecutor is null).
++//! \deprecated Use `AllSet(futures, {.Timeout = timeout, .TimeoutInvoker = invoker})`.
++//! #timeout and a non-null #invoker override the corresponding options.
+ template <class T>
+ TFuture<std::vector<TErrorOr<T>>> AllSetWithTimeout(
+     std::vector<TFuture<T>> futures,
+```
+
+**File**: `yt/yt/core/actions/unittests/future_ut.cpp` (modified, +209/-0)
+```diff
+@@ -1498,6 +1498,147 @@ TEST_F(TFutureTest, AllCombinerDontPropagateCancelation)
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+ 
++TEST_F(TFutureTest, AllSetTimeout)
++{
++    auto promise = NewPromise<int>();
++    auto combined = AllSet(
++        std::vector{MakeFuture(42), promise.ToFuture()},
++        {.CancelInputOnShortcut = false, .Timeout = TDuration::Zero()});
 +
-     descriptors->push_back(TAttributeDescriptor(EInternedAttributeKey::ReplicationProgress)
-         .SetExternal(isExternal)
-         .SetPresent(isDynamic)
-```
++    auto results = WaitFor(combined)
++        .ValueOrThrow();
++    ASSERT_EQ(2u, results.size());
++    ASSERT_TRUE(results[0].IsOK());
++    EXPECT_EQ(42, results[0].Value());
++    EXPECT_EQ(NYT::EErrorCode::Timeout, results[1].GetCode());
++    EXPECT_FALSE(promise.IsCanceled());
++    promise.Set(17);
++}
++
++TEST_F(TFutureTest, TimedAllSetReleasesInputsOnCancelation)
++{
++    auto pending = NewPromise<TRefCountedPtr>();
++    TWeakPtr<TRefCounted> weak;
++    {
++        auto value = New<TRefCounted>();
++        weak = MakeWeak(value);
++        auto combined = AllSet(
++            std::vector{MakeFuture(std::move(value)), pending.ToFuture()},
++            {.PropagateCancelationToInput = false, .Timeout = TDuration::Minutes(1)});
++
++        EXPECT_TRUE(combined.Cancel(TError("Canceled")));
++        EXPECT_FALSE(pending.IsCanceled());
++    }
++
++    WaitFor(TDelayedExecutor::MakeDelayed(TDuration::Zero()))
++        .ThrowOnError();
++    EXPECT_TRUE(weak.IsExpired());
++}
++
++TEST_F(TFutureTest, SingleInputTimeout)
++{
++    auto promise = NewPromise<void>();
++    std::vector futures{promise.ToFuture()};
++    TFutureCombinerOptions options{
++        .CancelInputOnShortcut = false,
++        .Timeout = TDuration::Zero(),
++    };
++
++    EXPECT_EQ(NYT::EErrorCode::Timeout, WaitFor(AnySet(futures, options)).GetCode());
++    EXPECT_EQ(NYT::EErrorCode::Timeout, WaitFor(AllSucceeded(futures, options)).GetCode());
++    for (const auto& combined : {AnySucceeded(futures, options), AnyNSucceeded(futures, /*n*/ 1, options)}) {
++        auto error = WaitFor(combined);
++        EXPECT_EQ(NYT::EErrorCode::FutureCombinerFailure, error.GetCode());
++        ASSERT_EQ(1u, error.InnerErrors().size());
++        EXPECT_EQ(NYT::EErrorCode::Timeout, error.InnerErrors()[0].GetCode());
++    }
++    EXPECT_FALSE(promise.IsCanceled());
++}
++
++TEST_F(TFutureTest, AnySetTimeoutBeforeReadyInputCallback)
++{
++    auto queue = New<TActionQueue>();
++    auto invoker = CreateSuspendableInvoker(queue->GetInvoker());
++    WaitUntilSet(invoker->Suspend());
++
++    auto pending = NewPromise<int>();
++    auto ready = NewPromise<int>();
++    auto combined = AnySet(
++        std::vector{pending.ToFuture(), ready.ToFuture()},
++        {.Timeout = TDuration::Zero(), .TimeoutInvoker = invoker});
++
++    ready.ToFuture().AsVoid().Subscribe(BIND([invoker, combined] (const TError& /*error*/) {
++        invoker->Resume();
++        EXPECT_TRUE(combined.BlockingWait(TDuration::Seconds(5)));
++    }));
++    ready.Set(42);
++
++    EXPECT_EQ(NYT::EErrorCode::Timeout, combined.GetOrCrash().GetCode());
++}
++
++TEST_F(TFutureTest, AnyNSetTimeout)
++{
++    auto promise = NewPromise<int>();
++    auto combined = AnyNSet(
++        std::vector{promise.ToFuture(), MakeFuture(42), promise.ToFuture()},
++        /*n*/ 2,
++        {.Timeout = TDuration::Zero()});
++
++    auto results = WaitFor(combined)
++        .ValueOrThrow();
++    ASSERT_EQ(2u, results.size());
++    ASSERT_TRUE(results[0].IsOK());
++    EXPECT_EQ(42, results[0].Value());
++    EXPECT_EQ(NYT::EErrorCode::Timeout, results[1].GetCode());
++}
++
++TEST_F(TFutureTest, AnySetMatchingCancelationDuringTimeout)
++{
++    auto queue = New<TActionQueue>();
++    auto invoker = queue->GetInvoker();
++    auto pending = NewPromise<void>();
++    auto entered = NewPromise<void>();
++    auto resume = NewPromise<void>();
++    auto combined = AnySetMatching(
++        std::vector{pending.ToFuture()},
++        [entered, resume] (const TError& /*error*/) noexcept {
++            entered.Set();
++            EXPECT_TRUE(resume.ToFuture().BlockingWait(TDuration::Seconds(5)));
++            return false;
++        },
++        {
++            .PropagateCancelationToInput = false,
++            .Timeout = TDuration::Zero(),
++            .TimeoutInvoker = invoker,
++        });
++
++    ASSERT_TRUE(entered.ToFuture().BlockingWait(TDuration::Seconds(5)));
++    EXPECT_TRUE(combined.Cancel(TError("Canceled")));
++    resume.Set();
++    WaitFor(BIND([] { }).AsyncVia(invoker).Run())
++        .ThrowOnError();
++    EXPECT_FALSE(pending.IsCanceled());
++}
++
++TEST_F(TFutureTest, AnySetMatchingTimeout)
++{
++    auto queue = New<TActionQueue>();
++    auto invoker = queue->GetInvoker();
++    auto promise = NewPromise<void>();
++    auto combined = AnySetMatching(
++        std::vector{OKFuture, promise.ToFuture()},
++        [invoker] (const TError& error) noexcept {
++            return error.GetCode() == NYT::EErrorCode::Timeout && GetCurrentInvoker() == invoker.Get();
++        },
++        {.Timeout = TDuration::Zero(), .TimeoutInvoker = invoker});
++
++    auto result = WaitFor(combined)
 
-**File**: `yt/yt/tests/cpp/test_chaos_lease/test_chaos_lease.cpp` (modified, +2/-3)
-```diff
-@@ -24,7 +24,6 @@
- #include <util/random/random.h>
- 
- #include <atomic>
--#include <optional>
- 
- namespace NYT::NCppTests {
- 
-@@ -61,7 +60,7 @@ class TChaosLeaseTest
- 
-     TCellId EnabledCell_;
-     TCellId DisabledCell_;
--    std::optional<TCellId> SuspendedCoordinator_;
-+    TCellId SuspendedCoordinator_;
- 
-     static void SetUpTestCase()
-     {
-@@ -86,7 +85,7 @@ class TChaosLeaseTest
-     void TearDown() override
-     {
-         if (SuspendedCoordinator_) {
--            WaitFor(Client_->ResumeCoordinator(*SuspendedCoordinator_))
-+            WaitFor(Client_->ResumeCoordinator(SuspendedCoordinator_))
-                 .ThrowOnError();
-         }
- 
-```
-
-**File**: `yt/yt/ytlib/api/native/transaction.cpp` (modified, +2/-1)
-```diff
-@@ -2653,7 +2653,8 @@ class TTransaction
-                         .With("CoordinatorCellIds", coordinatorCellIds);
- 
-                     if (coordinatorCellIds.empty()) {
--                        THROW_ERROR_EXCEPTION(NTransactionClient::EErrorCode::ChaosCoordinatorsAreNotAvailable,
-+                        THROW_ERROR_EXCEPTION(
-+                            NTransactionClient::EErrorCode::ChaosCoordinatorsAreNotAvailable,
-                             "Coordinators are not available")
-                             .With("chaos_lease_id", chaosLeaseId);
-                     }
 ```
 
 ---
 
-### Incident Patch 3: `f12f1e65` (2026-12-21)
-**Commit Message**: YT-30964: fix incorrect object_type attribute of an authorization error in Sequoia
-commit_hash:951e924feec46c85a03230f7bbcce001a286a66c
+### Incident Patch 2: `9fb57dc6` (2026-12-22)
+**Commit Message**: matplotlib: fix Path.__deepcopy__ recursion on Python 3.14
 
-**File**: `yt/yt/server/cypress_proxy/access_control.cpp` (modified, +2/-1)
+Чинит contrib/python/Cartopy/tests (cartopy.tests.mpl.test_ticker.py::test_lonlatformatter_non_geoaxes[LongitudeFormatter-E] и [LatitudeFormatter-N]) на Python 3.14:
+
+    File "matplotlib/path.py", line 285, in __deepcopy__
+        p = copy.deepcopy(super(), memo)
+    ... (повторяется до RecursionError)
+
+**Root cause.** Python 3.14 регистрирует copyreg-редьюсер для `super` (`copyreg.pickle_super`), поэтому `copy.deepcopy(super(), memo)` в `Path.__deepcopy__` восстанавливает super-объект через deepcopy его `__self__` (самого Path) до того, как Path попадёт в memo, и рекурсивно вызывает `Path.__deepcopy__`. Это ломает любой deepcopy Path — в частности копирование свойств тиков обычной `matplotlib.axis.Axis`.
+
+**Фикс.** Backport upstream matplotlib c7edce3820d9 "Implement Path.__deepcopy__ avoiding infinite recursion" (есть в 3.10.x) как `patches/06-pr30198-path-deepcopy.patch`
+  (https://github.com/matplotlib/matplotlib/pull/30198): копия создаётся через `cls.__new__`, кладётся в memo, затем deepcopy-ятся элементы `__dict__`; `deepcopy()` становится обычным методом, делегирующим `copy.deepcopy`. Заодно обновлён `path.pyi`.
+
+
+
+**File**: `contrib/python/matplotlib/py3/matplotlib/path.py` (modified, +23/-3)
 ```diff
-@@ -81,7 +81,8 @@ void LogAndThrowAuthorizationError(
-         FormatCypressNodeName(errorPath),
-         errorPath,
-         resultObjectName,
--        resultSubjectName);
-+        resultSubjectName,
-+        /*convertSequoiaTypeToCypress*/ true);
+@@ -276,17 +276,37 @@ def copy(self):
+         """
+         return copy.copy(self)
+ 
+-    def __deepcopy__(self, memo=None):
++    def __deepcopy__(self, memo):
+         """
+         Return a deepcopy of the `Path`.  The `Path` will not be
+         readonly, even if the source `Path` is.
+         """
+         # Deepcopying arrays (vertices, codes) strips the writeable=False flag.
+-        p = copy.deepcopy(super(), memo)
++        cls = type(self)
++        memo[id(self)] = p = cls.__new__(cls)
++
++        for k, v in self.__dict__.items():
++            setattr(p, k, copy.deepcopy(v, memo))
++
+         p._readonly = False
+         return p
+ 
+-    deepcopy = __deepcopy__
++    def deepcopy(self, memo=None):
++        """
++        Return a deep copy of the `Path`.  The `Path` will not be readonly,
++        even if the source `Path` is.
++
++        Parameters
++        ----------
++        memo : dict, optional
++            A dictionary to use for memoizing, passed to `copy.deepcopy`.
++
++        Returns
++        -------
++        Path
++            A deep copy of the `Path`, but not readonly.
++        """
++        return copy.deepcopy(self, memo)
+ 
+     @classmethod
+     def make_compound_path_from_polys(cls, XY):
+```
+
+**File**: `contrib/python/matplotlib/py3/matplotlib/path.pyi` (modified, +2/-2)
+```diff
+@@ -44,8 +44,8 @@ class Path:
+     @property
+     def readonly(self) -> bool: ...
+     def copy(self) -> Path: ...
+-    def __deepcopy__(self, memo: dict[int, Any] | None = ...) -> Path: ...
+-    deepcopy = __deepcopy__
++    def __deepcopy__(self, memo: dict[int, Any]) -> Path: ...
++    def deepcopy(self, memo: dict[int, Any] | None = None) -> Path: ...
+ 
+     @classmethod
+     def make_compound_path_from_polys(cls, XY: ArrayLike) -> Path: ...
+```
+
+---
+
+### Incident Patch 3: `b738739c` (2026-12-22)
+**Commit Message**: [client] fix throw instead of abort on missing value in yson pull parser
+commit_hash:89dd9cc94dfe5ba78e9448752bf1d10a95f4f9d0
+
+**File**: `yt/yt/client/complex_types/check_yson_token.cpp` (modified, +0/-10)
+```diff
+@@ -17,16 +17,6 @@ void ThrowUnexpectedYsonTokenException(
+     ThrowUnexpectedYsonTokenException(descriptor.GetDescription(), cursor, expected);
  }
  
- } // namespace
-```
-
-**File**: `yt/yt/server/lib/CMakeLists.darwin-arm64.txt` (modified, +1/-1)
-```diff
-@@ -30,6 +30,7 @@ add_subdirectory(exec_node)
- add_subdirectory(job_proxy)
- add_subdirectory(api_service)
- add_subdirectory(security_server)
-+add_subdirectory(sequoia)
- add_subdirectory(nbd)
- add_subdirectory(lsm)
- add_subdirectory(tablet_node)
-@@ -48,7 +49,6 @@ add_subdirectory(cross_cluster_replicated_state)
- add_subdirectory(s3)
- add_subdirectory(object_server)
- add_subdirectory(cypress_proxy)
--add_subdirectory(sequoia)
- add_subdirectory(table_server)
+-void EnsureVariantValuePresent(
+-    const TComplexTypeFieldDescriptor& descriptor,
+-    const TYsonPullParserCursor& cursor)
+-{
+-    if (cursor->GetType() == EYsonItemType::EndList) {
+-        THROW_ERROR_EXCEPTION("Missing variant value while parsing %Qv",
+-            descriptor.GetDescription());
+-    }
+-}
+-
+ ////////////////////////////////////////////////////////////////////////////////
  
- add_library(ytserver INTERFACE)
+ } // namespace NYT::NComplexTypes
 ```
 
-**File**: `yt/yt/server/lib/CMakeLists.darwin-x86_64.txt` (modified, +1/-1)
+**File**: `yt/yt/client/complex_types/check_yson_token.h` (modified, +0/-5)
 ```diff
-@@ -30,6 +30,7 @@ add_subdirectory(exec_node)
- add_subdirectory(job_proxy)
- add_subdirectory(api_service)
- add_subdirectory(security_server)
-+add_subdirectory(sequoia)
- add_subdirectory(nbd)
- add_subdirectory(lsm)
- add_subdirectory(tablet_node)
-@@ -48,7 +49,6 @@ add_subdirectory(cross_cluster_replicated_state)
- add_subdirectory(s3)
- add_subdirectory(object_server)
- add_subdirectory(cypress_proxy)
--add_subdirectory(sequoia)
- add_subdirectory(table_server)
+@@ -19,11 +19,6 @@ void ThrowUnexpectedYsonTokenException(
+     const NYson::TYsonPullParserCursor& cursor,
+     const std::vector<NYson::EYsonItemType>& expected);
  
- add_library(ytserver INTERFACE)
-```
-
-**File**: `yt/yt/server/lib/CMakeLists.linux-aarch64.txt` (modified, +1/-1)
-```diff
-@@ -36,6 +36,7 @@ add_subdirectory(exec_node)
- add_subdirectory(job_proxy)
- add_subdirectory(api_service)
- add_subdirectory(security_server)
-+add_subdirectory(sequoia)
- add_subdirectory(nbd)
- add_subdirectory(lsm)
- add_subdirectory(tablet_node)
-@@ -50,7 +51,6 @@ add_subdirectory(cross_cluster_replicated_state)
- add_subdirectory(discovery_server)
- add_subdirectory(incumbent_client)
- add_subdirectory(object_server)
--add_subdirectory(sequoia)
- add_subdirectory(table_server)
- add_subdirectory(timestamp_server)
- add_subdirectory(cypress_registrar)
-```
-
-**File**: `yt/yt/server/lib/CMakeLists.linux-x86_64.txt` (modified, +1/-1)
-```diff
-@@ -36,6 +36,7 @@ add_subdirectory(exec_node)
- add_subdirectory(job_proxy)
- add_subdirectory(api_service)
- add_subdirectory(security_server)
-+add_subdirectory(sequoia)
- add_subdirectory(nbd)
- add_subdirectory(lsm)
- add_subdirectory(tablet_node)
-@@ -50,7 +51,6 @@ add_subdirectory(cross_cluster_replicated_state)
- add_subdirectory(discovery_server)
- add_subdirectory(incumbent_client)
- add_subdirectory(object_server)
--add_subdirectory(sequoia)
- add_subdirectory(table_server)
- add_subdirectory(timestamp_server)
- add_subdirectory(cypress_registrar)
-```
-
-**File**: `yt/yt/server/lib/CMakeLists.windows-x86_64.txt` (modified, +1/-1)
-```diff
-@@ -34,6 +34,7 @@ add_subdirectory(exec_node)
- add_subdirectory(job_proxy)
- add_subdirectory(api_service)
- add_subdirectory(security_server)
-+add_subdirectory(sequoia)
- add_subdirectory(nbd)
- add_subdirectory(lsm)
- add_subdirectory(tablet_node)
-@@ -48,7 +49,6 @@ add_subdirectory(cross_cluster_replicated_state)
- add_subdirectory(s3)
- add_subdirectory(object_server)
- add_subdirectory(cypress_proxy)
--add_subdirectory(sequoia)
- add_subdirectory(table_server)
+-//! Throws if #cursor points to the end of a variant list, i.e. the variant value is missing.
+-void EnsureVariantValuePresent(
+-    const NTableClient::TComplexTypeFieldDescriptor& descriptor,
+-    const NYson::TYsonPullParserCursor& cursor);
+-
+ ////////////////////////////////////////////////////////////////////////////////
  
- add_library(ytserver INTERFACE)
+ } // namespace NYT::NComplexTypes
 ```
 
-**File**: `yt/yt/server/lib/security_server/CMakeLists.darwin-arm64.txt` (modified, +1/-0)
+**File**: `yt/yt/client/complex_types/yson_format_conversion.cpp` (modified, +0/-2)
 ```diff
-@@ -48,6 +48,7 @@ target_link_libraries(server-lib-security_server PUBLIC
-   yutil
-   yt-yt-client
-   server-lib-misc
-+  server-lib-sequoia
-   contrib-libs-protobuf
- )
+@@ -837,7 +837,6 @@ TYsonCursorConverter CreateNamedToPositionalVariantStructConverter(
+                 descriptor.GetDescription());
+         }
+         cursor->Next();
+-        EnsureVariantValuePresent(descriptor, *cursor);
+ 
+         const auto& [variantIndex, converter] = it->second;
+         ysonConsumer->OnBeginList();
+@@ -910,7 +909,6 @@ TYsonCursorConverter CreateVariantStructFieldsConverter(
+         ysonConsumer->OnInt64Scalar(tag);
+ 
+         cursor->Next();
+-        EnsureVariantValuePresent(descriptor, *cursor);
+         ysonConsumer->OnListItem();
+         alternatives[tag].second(cursor, ysonConsumer);
  
 ```
 
-**File**: `yt/yt/server/lib/security_server/CMakeLists.darwin-x86_64.txt` (modified, +1/-0)
+**File**: `yt/yt/client/complex_types/yson_scanners.h` (modified, +0/-1)
 ```diff
-@@ -48,6 +48,7 @@ target_link_libraries(server-lib-security_server PUBLIC
-   yutil
-   yt-yt-client
-   server-lib-misc
-+  server-lib-sequoia
-   contrib-libs-protobuf
- )
+@@ -81,7 +81,6 @@ TComplexTypeYsonScanner CreateVariantScanner(
+                 alternatives.size());
+         }
+         cursor->Next();
+-        EnsureVariantValuePresent(descriptor, *cursor);
  
+         applier.OnVariantAlternative(alternatives[tag], cursor, consumer);
+ 
+```
+
+**File**: `yt/yt/client/unittests/named_yson_token_ut.cpp` (modified, +11/-1)
+```diff
+@@ -207,7 +207,8 @@ TEST(TNamedPositionalYsonConverterTest, VariantStruct)
+     CHECK_BIDIRECTIONAL(IntStringVariant, "[1; foo]", "[string; foo]");
+ 
+     CHECK_NAMED_TO_POSITIONAL_THROWS(IntStringVariant, "[str; foo]", "Unknown variant field");
+-    CHECK_NAMED_TO_POSITIONAL_THROWS(IntStringVariant, "[int]", "Missing variant value");
++    CHECK_NAMED_TO_POSITIONAL_THROWS(IntStringVariant, "[int]", "while expecting a value");
++    CHECK_POSITIONAL_TO_NAMED_THROWS(IntStringVariant, "[0]", "while expecting a value");
+ }
+ 
+ TEST(TNamedPositionalYsonConverterTest, Optional)
+@@ -252,6 +253,9 @@ TEST(TNamedPositionalYsonConverterTest, Tuple)
+         Tuple(KeyValueStruct, IntStringVariant, Utf8()),
+         "[[foo; bar]; [0; 5]; foo]",
+         "[{key=foo; value=bar}; [int; 5]; foo;]");
++
++    CHECK_POSITIONAL_TO_NAMED_THROWS(Tuple(KeyValueStruct, Utf8()), "[[foo; bar];]", "while expecting a value");
++    CHECK_NAMED_TO_POSITIONAL_THROWS(Tuple(KeyValueStruct, Utf8()), "[{key=foo; value=bar};]", "while expecting a value");
+ }
+ 
+ TEST(TNamedPositionalYsonConverterTest, VariantTuple)
+@@ -261,6 +265,9 @@ TEST(TNamedPositionalYsonConverterTest, VariantTuple)
+     CHECK_BIDIRECTIONAL(type, "[0; [foo; #]]", "[0; {key=foo; value=#}]");
+     CHECK_BIDIRECTIONAL(type, "[1; [1; bar]]", "[1; [string; bar]]");
+     CHECK_BIDIRECTIONAL(type, "[2; qux]", "[2; qux]");
++
++    CHECK_POSITIONAL_TO_NAMED_THROWS(type, "[2]", "while expecting a value");
++    CHECK_NAMED_TO_POSITIONAL_THROWS(type, "[2]", "while expecting a value");
+ }
+ 
+ TEST(TNamedPositionalYsonConverterTest, Dict)
+@@ -269,6 +276,9 @@ TEST(TNamedPositionalYsonConverterTest, Dict)
+         Dict(KeyValueStruct, IntStringVariant),
+         "[ [[foo; #]; [0; 0]] ; [[bar; qux;]; [1; baz;]]; ]",
+         "[ [{key=foo; value=#}; [int; 0]] ; [{key=bar; value=qux;}; [string; baz;]] ]");
++
++    CHECK_POSITIONAL_TO_NAMED_THROWS(Dict(KeyValueStruct, Utf8()), "[[[foo; #]]]", "while expecting a value");
++    CHECK_NAMED_TO_POSITIONAL_THROWS(Dict(KeyValueStruct, Utf8()), "[[{key=foo; value=#}]]", "while expecting a value");
+ }
+ 
+ TEST(TNamedPositionalYsonConverterTest, StringDictAsYsonMap)
+```
+
+**File**: `yt/yt/core/yson/pull_parser-inl.h` (modified, +4/-1)
+```diff
+@@ -861,10 +861,13 @@ void TYsonPullParser::TraverseComplexValueOrAttributes(
+             visitor->OnString(previousItem.UncheckedAsString());
+             return;
+ 
++        case EYsonItemType::EndList:
++            THROW_ERROR_EXCEPTION("Unexpected %Qlv while expecting a value",
++                previousItem.GetType());
++
+         case EYsonItemType::EndOfStream:
+         case EYsonItemType::EndAttributes:
+         case EYsonItemType::EndMap:
+-        case EYsonItemType::EndList:
+             YT_ABORT();
+     }
+     YT_ABORT();
 ```
 
 #### Recent Merged Pull Requests:
@@ -1773,38 +1765,68 @@ commit_hash:951e924feec46c85a03230f7bbcce001a286a66c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. YQL-21935 fix distinct
+## X. YT-18571: Support timeouts in all future combiners
 
 **RULE**:
-When implementing operations in `yql/essentials/core/common_opt/yql_co_simple1.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yt/yt/core/actions/future-inl.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `438482e0`: YQL-21935 fix distinct. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `32d25c0b`: YT-18571: Support timeouts in all future combiners. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yql/essentials/core/common_opt/yql_co_simple1.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yt/core/actions/future-inl.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <yql/essentials/core/langver/feature.gen.h>
-        const auto* itemType = GetSeqItemType(node->Head().GetTypeAnn());
-        const auto mode = optCtx.Types->EmptyStructDistinctMode.GetOrElse(
-            IsAvailable(NFeature::FixSqlAggregateAllEmptyStruct, *optCtx.Types) ? EEmptyStructDistinctMode::New : EEmptyStructDistinctMode::Legacy);
-        if (mode == EEmptyStructDistinctMode::New && itemType && itemType->Cast<TStructExprType>()->GetSize() == 0) {
-            auto one = ctx.NewCallable(node->Pos(), "Uint64", {ctx.NewAtom(node->Pos(), "1")});
-            return KeepColumnOrder(ctx.NewCallable(node->Pos(), "Take", {node->HeadPtr(), one}), *node, ctx, *optCtx.Types);
+    //! Repeated futures occupy distinct input slots.
+    const bool CancelInputOnShortcut_;
+    TFutureCombinerBase(std::vector<TFuture<T>> futures, bool cancelInputOnShortcut)
+        , CancelInputOnShortcut_(cancelInputOnShortcut)
+    bool TryAcquireCancelationLatch()
+        return !CancelationLatch_.exchange(true);
+        if (TryAcquireCancelationLatch()) {
+    template <class TResult, class TOnResult>
+    TFuture<TResult> RunWithTimeout(
+        const TPromise<TResult>& promise,
+        const TFutureCombinerOptions& options,
+        TOnResult onResult)
+    {
+        ResultLatches_ = std::make_unique<std::atomic<bool>[]>(Futures_.size());
+        SubscriptionCookies_.resize(Futures_.size(), NullFutureCallbackCookie);
+        for (int index = 0; index < std::ssize(Futures_) && !promise.IsSet(); ++index) {
+            SubscriptionCookies_[index] = Futures_[index].Subscribe(BIND_NO_PROPAGATE(
+                [this_ = MakeStrong(this), index, onResult] (const TErrorOr<T>& result) {
+                    if (this_->TryAcquireResultLatch(index)) {
+                        onResult(index, result);
+                    }
+                }));
         }
+        bool propagateCancelation = 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    explicit TFutureCombinerBase(std::vector<TFuture<T>> futures)
+    bool TryAcquireFuturesCancelLatch()
+        return !FuturesCancelLatch_.exchange(true);
+        if (TryAcquireFuturesCancelLatch()) {
+private:
+    std::atomic<bool> FuturesCancelLatch_ = false;
+};
+template <class T>
+class TFutureCombinerWithSubscriptionBase
+    : public TFutureCombinerBase<T>
+{
+protected:
+    using TFutureCombinerBase<T>::TFutureCombinerBase;
+        YT_ASSERT(this->Futures_.size() == SubscriptionCookies_.size());
+        MaybeUnsubscribeFromFutures();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `438482e0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `32d25c0b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

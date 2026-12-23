@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T01:34:42.637Z",
+  "last_updated": "2026-12-23T01:48:21.693Z",
   "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39896,
+  "total_items": 39901,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112826,10 +112826,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "6333e041",
-      "content_hash": "f41e41573a5e668777cbba131dcc86747b7f27581cc457af9f20182d62d68ac8",
+      "source_version": "7af8b57a",
+      "content_hash": "adf4b226267f11f36fdf1a994839a2b8dda5ad56ff4a01cd50edd110a7e0dd1d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T19:31:55.304Z"
+      "persisted_at": "2026-12-23T01:48:08.025Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
@@ -112838,10 +112838,10 @@
       "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "6333e041",
-      "content_hash": "1fedf5952dbd8041f3479a13aa9e4f8eaad4963dea1808c1cedec04a76c5a542",
+      "source_version": "7af8b57a",
+      "content_hash": "925d4cb63db411a6393129793a7865f65861058c454f34ed5c3bb9ef05e0f9c6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T19:31:55.754Z"
+      "persisted_at": "2026-12-23T01:48:08.394Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -114603,9 +114603,9 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "17fef372a3a72ad30794b7749ea082c46cf95981ba5723484c6f2a6da0335764",
+      "content_hash": "084924f53e3d500b6ca4509f2403b7d9cf6bc712a067a5650192c7365abc3816",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T19:32:12.510Z"
+      "persisted_at": "2026-12-23T01:48:18.710Z"
     },
     "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_": {
       "item_id": "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_",
@@ -218298,8 +218298,8 @@
       "slug": "provablehq-snarkos",
       "platform": "github",
       "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "6333e041",
-      "content_hash": "fc691b4dc574ac781c9132b550f62332ddbcbc3a81497cf8730c36a2a7b64458",
+      "source_version": "7af8b57a",
+      "content_hash": "4047e5ba7fa159e57775ade99ce664cc59beb162cc98cfc5e91d431abdc7b51f",
       "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
@@ -218542,6 +218542,11 @@
           "number": 14753,
           "title": "Dual-Tier Memory Partitioning for Priority-Admitted Mempools",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15540,
+          "title": "Empirical Invariant Guard in test_upgrade_required.sh",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218549,7 +218554,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T19:31:53.283Z",
+      "verified_at": "2026-12-23T01:48:06.546Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225091,9 +225096,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for provablehq-snarkos-learnings",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a3bc90124b169004a02016918751ad6a48b96d0c323b9b01fc84022a131b7b5",
+      "content_hash": "9657b9f417b8f4e9392f29a06be446af47ad9ada2721c90132e81fef7bb4a6a0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T19:32:12.982Z"
+      "persisted_at": "2026-12-23T01:48:19.064Z"
     },
     "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions": {
       "item_id": "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions",
@@ -226346,7 +226351,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF",
       "source_version": "hf-scantist-glm-5.3-slim-gguf",
-      "content_hash": "3e03f13acacbd739b004f5668fcea46c9ffd7fec58cc8ed26d9c40c18c53a243",
+      "content_hash": "82837245a723b6cddc4487297986b9be25d0dd11020851fcffdc32edcb1b4093",
       "dossier_path": "07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md",
       "promoted_rules": [],
@@ -226355,7 +226360,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T03:17:08.273Z",
+      "verified_at": "2026-12-23T01:47:52.471Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226372,9 +226377,9 @@
       "title": "Research & Knowledge Intelligence: Scantist/GLM-5.3-SLIM-GGUF Core Invariants",
       "repository": "Scantist/GLM-5.3-SLIM-GGUF",
       "source_version": "hf-scantist-glm-5.3-slim-gguf",
-      "content_hash": "722cdf8ad870bb1fe6bd3857f6de214b7e3f616afc7313801d773d4d9baed7b3",
+      "content_hash": "6662ff9ceac0fbbd08edec1bb1fb0936ed79d57f99fee1a12c539d0096b3bc2b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T03:17:08.950Z"
+      "persisted_at": "2026-12-23T01:47:53.466Z"
     },
     "rule-8413": {
       "learning_id": "rule-8413",
@@ -226410,9 +226415,9 @@
       "title": "Research & Knowledge Intelligence: hf-scantist-glm-5.3-slim-gguf-learnings Core Invariants",
       "repository": "hf-scantist-glm-5.3-slim-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5ab093f9f9e8f882da37cc276282f80f51ea77615fe7b7ffcba8fcf0b7da9aa",
+      "content_hash": "8f83c3b2c3d85ac7084b4ca72f6cee07bb5201e39bda5a716a5f2213df21f18a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T03:17:20.753Z"
+      "persisted_at": "2026-12-23T01:48:15.504Z"
     },
     "candidate_directive-deps-dev-bump-the-build-tooling-group-across-1-directory-with-2-updates": {
       "item_id": "candidate_directive-deps-dev-bump-the-build-tooling-group-across-1-directory-with-2-updates",
@@ -250384,8 +250389,8 @@
       "slug": "ytsaurus-ytsaurus",
       "platform": "github",
       "source_url": "https://github.com/ytsaurus/ytsaurus",
-      "source_version": "d8c3b330",
-      "content_hash": "000875c72137c2a750dc50e4e06c232389da5e0c9d0d9c5ebe0b7ded8d8ac30a",
+      "source_version": "bf26938c",
+      "content_hash": "b12383db4dfb82ec1c6f46eed71a9b87ff7f2f7c0aa108ea4b1f02dadfb438da",
       "dossier_path": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "promoted_rules": [
@@ -250558,6 +250563,11 @@
           "number": 15314,
           "title": "YQL-21935 fix distinct",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15541,
+          "title": "Support timeouts in all future combiners",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250565,7 +250575,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T18:15:38.484Z",
+      "verified_at": "2026-12-23T01:48:09.899Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250619,10 +250629,10 @@
       "relative_path": "08_VERIFICATION/ytsaurus-ytsaurus-verification-protocol-empirical-defect-shield-for-ytsaurus-yts.md",
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus/ytsaurus",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "d8c3b330",
-      "content_hash": "e03e8ec879958a84521a402fe1b61759136c82484d9cc931dff0aec33a18d03d",
+      "source_version": "bf26938c",
+      "content_hash": "d65e5e48864594c2bd54c77ded4364c8cff6f090d628a30c307d4b79c35fcb8d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T18:15:40.331Z"
+      "persisted_at": "2026-12-23T01:48:11.729Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core",
@@ -250680,9 +250690,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus-ytsaurus-learnings",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "f354f707f10e9302d5a20990b79e41e70974e6d8964e5e532301887f805cfc06",
+      "content_hash": "bbb39019c45c9cb1cfc82eff402c878849a1966a27a08b624578f153da21f3fe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T18:15:51.894Z"
+      "persisted_at": "2026-12-23T01:48:21.693Z"
     },
     "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf": {
       "learning_id": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
@@ -274709,10 +274719,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "d8c3b330",
-      "content_hash": "ee2c920a118e8f92916a07ebb782843d76521300dd0483fb65e33c5c2c61be17",
+      "source_version": "bf26938c",
+      "content_hash": "0a52f9911f99335fa311720ef7de041cc13a48d1871c96c25f83a62f1348bbdb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T18:15:39.899Z"
+      "persisted_at": "2026-12-23T01:48:11.358Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -274734,9 +274744,9 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee45bc78de7867ceee3be3c7f164ac113ce7dc991e15690a9f88b0ff8dabda32",
+      "content_hash": "3cccd172ac65813a5849cc02930275f2651879f5013e4cedf69648833c6dc1bf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T18:15:51.472Z"
+      "persisted_at": "2026-12-23T01:48:21.334Z"
     },
     "rule-8701": {
       "learning_id": "rule-8701",
@@ -561027,6 +561037,70 @@
       "content_hash": "30e7b70ae62683ad50f1aa83d2e15f598de92ad11f59e0d185214d9326acd9bf",
       "domain_letter": "H",
       "persisted_at": "2026-12-23T01:34:42.286Z"
+    },
+    "rule-15540": {
+      "learning_id": "rule-15540",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15540,
+      "title": "Empirical Invariant Guard in test_upgrade_required.sh",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "7af8b57a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T01:48:06.546Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-test_upgrade_required-sh": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-test_upgrade_required-sh",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4BDP-empirical-invariant-guard-in-test_upgrade_required-sh.md",
+      "title": "Empirical Invariant Guard in test_upgrade_required.sh",
+      "repository": "provablehq-snarkos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c9c1eee97e84ffb399f79ad2373044e7840c83d126e6a343ba2e44d30d1203e5",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-23T01:48:18.206Z"
+    },
+    "rule-15541": {
+      "learning_id": "rule-15541",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15541,
+      "title": "Support timeouts in all future combiners",
+      "source_url": "https://github.com/ytsaurus/ytsaurus",
+      "source_version": "bf26938c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T01:48:09.899Z"
+    },
+    "candidate_directive-support-timeouts-in-all-future-combiners": {
+      "item_id": "candidate_directive-support-timeouts-in-all-future-combiners",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-45RU-support-timeouts-in-all-future-combiners.md",
+      "title": "Support timeouts in all future combiners",
+      "repository": "ytsaurus/ytsaurus",
+      "source_version": "bf26938c",
+      "content_hash": "b94bfe6f89f527fb0356981ed365d093737364dde42b2cb3e55a35abddc32f8d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T01:48:10.939Z"
+    },
+    "candidate_directive-yt-18571-support-timeouts-in-all-future-combiners": {
+      "item_id": "candidate_directive-yt-18571-support-timeouts-in-all-future-combiners",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4DHI-yt-18571-support-timeouts-in-all-future-combiners.md",
+      "title": "YT-18571: Support timeouts in all future combiners",
+      "repository": "ytsaurus-ytsaurus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ae881915f0a68ae0a8268236fa491386c2942aed4202745be01dcccea550f31a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T01:48:20.935Z"
     }
   },
   "ai-builder-brain": {

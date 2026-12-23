@@ -21199,3 +21199,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf` | `https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | `hf-mraderm` | Multi-dimensional audit evidence | 2026-12-23T01:34:20.291Z |
 | `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `fb9151b0` | Multi-dimensional audit evidence | 2026-12-23T01:34:21.504Z |
 | `learn-github-makecindy-cindy` | `https://github.com/makecindy/cindy` | `ce6fe1f2` | Multi-dimensional audit evidence | 2026-12-23T01:34:29.328Z |
+| `learn-huggingface-scantist-glm-5-3-slim-gguf` | `https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF` | `hf-scantis` | Multi-dimensional audit evidence | 2026-12-23T01:47:53.017Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `7af8b57a` | Multi-dimensional audit evidence | 2026-12-23T01:48:07.122Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `bf26938c` | Multi-dimensional audit evidence | 2026-12-23T01:48:10.502Z |

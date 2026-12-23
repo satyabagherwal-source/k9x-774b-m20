@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T01:34:41.429Z",
+  "last_updated": "2026-12-23T01:48:20.935Z",
   "directives": [
     {
       "id": "CD-001",
@@ -181498,6 +181498,48 @@
       "source_repo": "makecindy-cindy-learnings",
       "source_commit": "HEAD",
       "staged_file": "11_INBOX/candidate-directives/CD-MT5F-web.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-4BDP",
+      "directive_title": "Empirical Invariant Guard in test_upgrade_required.sh",
+      "source_repo": "provablehq-snarkos-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4BDP-empirical-invariant-guard-in-test_upgrade_required-sh.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-45RU",
+      "directive_title": "Support timeouts in all future combiners",
+      "source_repo": "ytsaurus/ytsaurus",
+      "source_commit": "bf26938c",
+      "staged_file": "11_INBOX/candidate-directives/CD-45RU-support-timeouts-in-all-future-combiners.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-4F17F6",
+      "directive_title": "Empirical Invariant Guard in test_upgrade_required.sh",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "provablehq-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4F17F6-empirical-invariant-guard-in-test-upgrad.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-4DHI",
+      "directive_title": "YT-18571: Support timeouts in all future combiners",
+      "source_repo": "ytsaurus-ytsaurus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4DHI-yt-18571-support-timeouts-in-all-future-combiners.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-23",

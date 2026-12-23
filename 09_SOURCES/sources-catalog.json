@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "6333e041",
+    "sourceVersion": "7af8b57a",
     "license": "Apache-2.0",
-    "contentHash": "fc691b4dc574ac781c9132b550f62332ddbcbc3a81497cf8730c36a2a7b64458",
-    "lastHarvestedAt": "2026-12-21T19:31:54.141Z",
+    "contentHash": "4047e5ba7fa159e57775ade99ce664cc59beb162cc98cfc5e91d431abdc7b51f",
+    "lastHarvestedAt": "2026-12-23T01:48:07.122Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -5623,10 +5623,10 @@
     "repository": "ytsaurus/ytsaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/ytsaurus/ytsaurus",
-    "sourceVersion": "d8c3b330",
+    "sourceVersion": "bf26938c",
     "license": "Apache-2.0",
-    "contentHash": "000875c72137c2a750dc50e4e06c232389da5e0c9d0d9c5ebe0b7ded8d8ac30a",
-    "lastHarvestedAt": "2026-12-21T18:15:39.006Z",
+    "contentHash": "b12383db4dfb82ec1c6f46eed71a9b87ff7f2f7c0aa108ea4b1f02dadfb438da",
+    "lastHarvestedAt": "2026-12-23T01:48:10.502Z",
     "learningId": "learn-github-ytsaurus-ytsaurus"
   },
   "franken-ui-ui": {
@@ -12215,8 +12215,8 @@
     "sourceUrl": "https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF",
     "sourceVersion": "hf-scantist-glm-5.3-slim-gguf",
     "license": "Open-Source",
-    "contentHash": "3e03f13acacbd739b004f5668fcea46c9ffd7fec58cc8ed26d9c40c18c53a243",
-    "lastHarvestedAt": "2026-12-17T03:17:08.621Z",
+    "contentHash": "82837245a723b6cddc4487297986b9be25d0dd11020851fcffdc32edcb1b4093",
+    "lastHarvestedAt": "2026-12-23T01:47:53.017Z",
     "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf"
   },
   "wquguru-cicada": {

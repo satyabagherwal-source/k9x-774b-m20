@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261220-HJRP",
-    "timestamp": "2026-12-20T19:23:20.533Z",
-    "repository": "meshery/meshery",
-    "learningId": "learn-github-meshery-meshery",
-    "contentHash": "3f41fad14294aa1a2840f627561507136a22446b10b414f273cc7f3b31e75ccf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-FS75",
-    "timestamp": "2026-12-20T19:49:57.761Z",
-    "repository": "ouch-org/ouch",
-    "learningId": "learn-github-ouch-org-ouch",
-    "contentHash": "d9296dd4b66b4b9aa75fe0851d30ea0a34bce5df39f7112887dfc6dddb427401",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-G15O",
-    "timestamp": "2026-12-20T19:50:09.372Z",
-    "repository": "rustls/rustls",
-    "learningId": "learn-github-rustls-rustls",
-    "contentHash": "a5cbeffca186aee7b28763a0e5661bffc83aeed41da66880b6da6e1ee631b883",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261220-XB74",
     "timestamp": "2026-12-20T20:03:35.536Z",
     "repository": "jesdga/Mistral-5-Nano-Basalt",
@@ -7490,6 +7445,51 @@
     "repository": "makecindy/cindy",
     "learningId": "learn-github-makecindy-cindy",
     "contentHash": "9b8e944695d13325a78cc6c4da5995d6b83faa15c2cb5e09320cce0e5080df98",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-3RXT",
+    "timestamp": "2026-12-23T01:47:53.009Z",
+    "repository": "Scantist/GLM-5.3-SLIM-GGUF",
+    "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf",
+    "contentHash": "82837245a723b6cddc4487297986b9be25d0dd11020851fcffdc32edcb1b4093",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-42TM",
+    "timestamp": "2026-12-23T01:48:07.114Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "4047e5ba7fa159e57775ade99ce664cc59beb162cc98cfc5e91d431abdc7b51f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-45FI",
+    "timestamp": "2026-12-23T01:48:10.494Z",
+    "repository": "ytsaurus/ytsaurus",
+    "learningId": "learn-github-ytsaurus-ytsaurus",
+    "contentHash": "b12383db4dfb82ec1c6f46eed71a9b87ff7f2f7c0aa108ea4b1f02dadfb438da",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

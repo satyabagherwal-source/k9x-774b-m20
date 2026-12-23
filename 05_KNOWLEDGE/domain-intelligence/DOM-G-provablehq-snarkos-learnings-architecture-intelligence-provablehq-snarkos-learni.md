@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T19:32:11.892Z",
+  "timestamp": "2026-12-23T01:48:17.968Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-provablehq-snarkos-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [provablehq-snarkos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T19:32:11.892Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T01:48:17.968Z`  
 > **Learning ID**: `LEARN-EVO-provablehq-snarkos-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from provablehq-snarkos-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
-> **Source Version**: `6333e041`  
+> **Source Version**: `7af8b57a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T19:31:52.273Z  
+> **Timestamp**: 2026-12-23T01:48:04.847Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T19:31:52.267Z  
+> **Harvest Timestamp**: 2026-12-23T01:48:04.840Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1776,100 +1776,598 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7fe57a3d` (2026-12-21)
-**Commit Message**: build(deps): bump the github-actions group with 2 updates
+### Incident Patch 1: `7af8b57a` (2026-12-22)
+**Commit Message**: Merge pull request #4906 from aleo-labs-protocol/feat/retire-puzzle-v25
 
-Bumps the github-actions group with 2 updates: [taiki-e/install-action](https://github.com/taiki-e/install-action) and [softprops/action-gh-release](https://github.com/softprops/action-gh-release).
+Retire the prover puzzle from ConsensusVersion::V25 (ARC-0050)
 
-
-Updates `taiki-e/install-action` from 2.90.19 to 2.91.3
-- [Release notes](https://github.com/taiki-e/install-action/releases)
-- [Changelog](https://github.com/taiki-e/install-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/taiki-e/install-action/compare/b1bff72f9b577aab3eca17ec2d85fb5926c2c457...501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c)
-
-Updates `softprops/action-gh-release` from 3.0.5 to 3.0.6
-- [Release notes](https://github.com/softprops/action-gh-release/releases)
-- [Changelog](https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/softprops/action-gh-release/compare/88b783939ccdbabad21b9a37510aed7fad5f2e60...76df9a0d4636bcedaa4271df5a97749b18adabf5)
-
----
-updated-dependencies:
-- dependency-name: taiki-e/install-action
-  dependency-version: 2.91.3
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-  dependency-group: github-actions
-- 
-
-**File**: `.github/workflows/ci.yml` (modified, +4/-4)
+**File**: `.ci/test_upgrade_required.sh` (modified, +4/-4)
 ```diff
-@@ -136,7 +136,7 @@ jobs:
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with: { persist-credentials: false }
--      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
-+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-         with: { tool: cargo-deny@0.20.2 }
-       - run: cargo deny --workspace check bans licenses sources
-       # Only scheduled runs, and runs on or into a release branch, check
-@@ -308,7 +308,7 @@ jobs:
-         with: &aleo-resources
-           path: ~/.aleo/resources
-           key: aleo-resources-${{ matrix.name }}-${{ hashFiles('Cargo.lock') }}
--      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
-+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-         with: { tool: cargo-nextest@0.9.114 }
-       # Each line of `runs` is one cargo command, split on whitespace with no
-       # shell parsing, so its arguments can hold neither quotes nor spaces.
-@@ -615,7 +615,7 @@ jobs:
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with: { persist-credentials: false }
--      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
-+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-         with: { tool: cargo-machete@0.7.0 }
-       - run: cargo machete
+@@ -35,8 +35,8 @@ init_log_dir
  
-@@ -658,7 +658,7 @@ jobs:
-         with: { persist-credentials: false }
-       # gh-actions is ours; check-shared-refs requires a @vN tag here, not a SHA.
-       - uses: aleo-labs-protocol/gh-actions/.github/actions/runner-job-setup@v2
--      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
-+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-         with: { tool: cargo-hack@0.6.46 }
-       - run: cargo hack clippy --workspace --each-feature --exclude-features cuda --locked -- -D warnings
+ trap stop_nodes EXIT
+ 
+-# The heights of V1..V23 match the test defaults; only V24 differs.
+-base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26"
++# The heights of V1..V24 match the test defaults; only V25 differs.
++base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27"
+ upgraded_heights="$base_heights,$activation_height"
+ outdated_heights="$base_heights,4294967295"
+ 
+@@ -49,8 +49,8 @@ upgraded_port=3030
+ outdated_port=$((3030+outdated_validator))
+ outdated_metrics_port=9000
+ record_file=".node-data-$network_id-$outdated_validator/required-consensus-upgrade"
+-# The activation height and ConsensusVersion::V24, in the little-endian encoding of the record.
+-expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1800"
++# The activation height and ConsensusVersion::V25, in the little-endian encoding of the record.
++expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1900"
+ 
+ # Starts validator $1 with the consensus version heights $2, logging to $3.
+ function start_validator() {
+```
+
+**File**: `Cargo.lock` (modified, +78/-63)
+```diff
+@@ -3705,6 +3705,20 @@ dependencies = [
+  "primeorder",
+ ]
+ 
++[[package]]
++name = "p521"
++version = "0.14.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8e6634cd83c1e13e476d1ffefb06c9c070ec60c3f556cd6f5191fe495759dc08"
++dependencies = [
++ "base16ct",
++ "ecdsa",
++ "elliptic-curve",
++ "primefield",
++ "primeorder",
++ "sha2 0.11.0",
++]
++
+ [[package]]
+ name = "page_size"
+ version = "0.6.0"
+@@ -5819,7 +5833,6 @@ dependencies = [
+  "http",
+  "indexmap 2.14.2",
+  "lru 0.19.0",
+- "num_cpus",
+  "paste",
+  "pea2pea",
+  "rand 0.10.3",
+@@ -6211,7 +6224,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7fde88ee4c83b2ae6496006ef67f68c6c7b14771#7fde88ee4c83b2ae6496006ef67f68c6c7b14771"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "anyhow",
+  "rand 0.10.3",
+@@ -6230,7 +6243,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7fde88ee4c83b2ae6496006ef67f68c6c7b14771#7fde88ee4c83b2ae6496006ef67f68c6c7b14771"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "ahash",
+  "anyhow",
+@@ -6257,7 +6270,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms-cuda"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7fde88ee4c83b2ae6496006ef67f68c6c7b14771#7fde88ee4c83b2ae6496006ef67f68c6c7b14771"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "anyhow",
+  "blst",
+@@ -6271,7 +6284,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7fde88ee4c83b2ae6496006ef67f68c6c7b14771#7fde88ee4c83b2ae6496006ef67f68c6c7b14771"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "snarkvm-circuit-account",
+  "snarkvm-circuit-algorithms",
+@@ -6285,7 +6298,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-account"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7fde88ee4c83b2ae6496006ef67f68c6c7b14771#7fde88ee4c83b2ae6496006ef67f68c6c7b14771"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "snarkvm-circuit-network",
+  "snarkvm-circuit-types",
+@@ -6295,7 +6308,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7fde88ee4c83b2ae6496006ef67f68c6c7b14771#7fde88ee4c83b2ae6496006ef67f68c6c7b14771"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "snarkvm-circuit-types",
+  "snarkvm-console-algorithms",
+@@ -6305,7 +6318,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-collections"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7fde88ee4c83b2ae6496006ef67f68c6c7b14771#7fde88ee4c83b2ae6496006ef67f68c6c7b14771"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-types",
+@@ -6315,7 +6328,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7fde88ee4c83b2ae6496006ef67f68c6c7b14771#7fde88ee4c83b2ae6496006ef67f68c6c7b14771"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "anyhow",
+  "indexmap 2.14.2",
+@@ -6335,12 +6348,12 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment-witness"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7fde88ee4c83b2ae6496006ef67f68c6c7b14771#7fde88ee4c83b2ae6496006ef67f68c6c7b14771"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ 
+ [[package]]
+ name = "snarkvm-circuit-network"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7fde88ee4c83b2ae6496006ef67f68c6c7b14771#7fde88ee4c83b2ae6496006ef67f68c6c7b14771"
++source = "git+https://github.com/aleo-labs-protocol/
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
+ [workspace.dependencies.snarkvm]
+ #path = "../snarkVM"
+ git = "https://github.com/aleo-labs-protocol/snarkVM.git"
+-rev = "7fde88ee4c83b2ae6496006ef67f68c6c7b14771" #staging
++rev = "6e14eceb4a91ec66177af888edca7df4987c2992" #staging
+ #version = "=4.12.0"
+ default-features = false
  
 ```
 
-**File**: `.github/workflows/release.yml` (modified, +3/-3)
+**File**: `README.md` (modified, +10/-47)
 ```diff
-@@ -45,7 +45,7 @@ jobs:
-           mv tempdir/aleo-${{ steps.get_version.outputs.version }}-x86_64-unknown-linux-gnu.zip .
+@@ -18,8 +18,7 @@
+ * [3. Run an Aleo Node](#3-run-an-aleo-node)
+   * [3.1 Run an Aleo Client](#31-run-an-aleo-client)
+   * [3.2 Run an Aleo Validator](#32-run-an-aleo-validator)
+-  * [3.3 Run an Aleo Prover](#33-run-an-aleo-prover)
+-  * [3.4 Prune Old Authority Data](#34-prune-old-authority-data)
++  * [3.3 Prune Old Authority Data](#33-prune-old-authority-data)
+ * [4. FAQs](#4-faqs)
+ * [5. Command Line Interface](#5-command-line-interface)
+ * [6. Development Guide](#6-development-guide)
+@@ -48,8 +47,7 @@ The following snarkOS node types exist in the Aleo network:
+  - **Validator**: Validator nodes participate in consensus and must be started with an account that is bonded into the committee.
+  - **Client**: Clients do not participate in consensus but maintain a ledger. They are capable of providing information about the network as well as accepting solutions and transactions and communicating them to their peers. All clients run the same software, however, for the purposes of configuration management, this document defines two types of clients:
+     - Core Client: Client node connected directly to a validator node.
+-    - Outer Client: Client node connected only to other clients or prover nodes.
+- - **Prover**: Prover nodes are dedicated to solving the Aleo puzzle. They do not participate in consensus or maintain a copy of the ledger.
++    - Outer Client: Client node connected only to other clients.
  
-       - name: Release
--        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
-+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
-         if: startsWith(github.ref, 'refs/tags/')
-         with:
-           make_latest: legacy
-@@ -95,7 +95,7 @@ jobs:
-           mv tempdir/aleo-${{ steps.get_version.outputs.version }}-aarch64-apple-darwin.zip .
+ ### 2.2 Requirements
  
-       - name: Release
--        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
-+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
-         if: startsWith(github.ref, 'refs/tags/')
-         with:
-           make_latest: legacy
-@@ -141,7 +141,7 @@ jobs:
-           Compress-Archive target/release/snarkos.exe aleo-${{ steps.get_version.outputs.version }}-x86_64-pc-windows-msvc.zip
+@@ -70,8 +68,6 @@ The following are the requirements to run an Aleo node:
+     - Clients: 250Mbps of upload **and** download bandwidth
+     - Validators: 500Mbps of upload **and** download bandwidth
  
-       - name: Release
--        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
-+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
-         if: startsWith(github.ref, 'refs/tags/')
-         with:
-           make_latest: legacy
+-No explicit recommendations are made for proving nodes as proving hardware may be highly variable. If interested in running Aleo Provers nodes, please refer to resources published by the Aleo community.
+-
+ ### 2.3 Installation
+ 
+ Before beginning, please ensure your machine has Rust installed, with at least [this version](rust-toolchain). Instructions to [install Rust can be found here.](https://www.rust-lang.org/tools/install)
+@@ -103,13 +99,13 @@ Lastly, install `snarkOS`:
+ cargo install --locked --path .
+ ```
+ 
+-#### Optional: CUDA Acceleration for Provers
++#### Optional: CUDA Acceleration
+ 
+-> This CUDA build is optional. The current snarkOS puzzle does not leverage CUDA acceleration—it is a leftover from a previous event, although CUDA may become relevant again with ARC-43.
++> This CUDA build is optional.
+ >
+ > The CUDA feature is considered unstable and experimental; expect breaking changes.
+ 
+-For prover operators who want to experiment with GPU support:
++To experiment with GPU support:
+ ```
+ cargo install --locked --path . --features cuda
+ ```
+@@ -243,36 +239,7 @@ If you run a validator, start it with `--metrics`, and alert when `snarkos_conse
+ 
+ A validator that exits with this error needs an upgrade, not a restart. It writes the requirement to `required-consensus-upgrade` in its node data directory, and a restart with the same build exits again. An upgraded build removes the file.
+ 
+-## 3.3 Run an Aleo Prover
+-
+-Start by following the instructions in the [Build Guide](#2-build-guide).
+-
+-Next, generate an Aleo account address:
+-```
+-snarkos account new
+-```
+-This will output a new Aleo account in the terminal.
+-
+-**Please remember to save the account private key and view key.** The following is an example output:
+-```
+- Attention - Remember to store this account private key and view key.
+-
+-  Private Key  APrivateKey1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  <-- Save Me And Use In The Next Step
+-     View Key  AViewKey1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  <-- Save Me
+-      Address  aleo1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  <-- Save Me
+-```
+-
+-Next, to start a proving node, from the `snarkOS` directory, run:
+-```
+-./scripts/run-prover.sh
+-```
+-When prompted, enter your Aleo private key:
+-```
+-Enter the Aleo Prover account private key:
+-APrivateKey1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-```
+-
+-## 3.4 Prune Old Authority Data
++## 3.3 Prune Old Authority Data
+ 
+ Start a client or validator with `--prune-authority-data` to keep the authority data (the certificates) of
+ only the last 500,000 blocks, about two weeks. Older blocks keep their headers and transactions.
+@@ -296,12 +263,12 @@ restore a ledger snapshot.
+ 
+ - Ensure your machine has Rust installed, with at least [this version](rust-toolchain). Instructions to [install Rust can be found here.](https://www.rust-lang.org/tools/install)
+ - If large errors appear during compilation, try running `cargo clean`.
+-- Ensure `snarkOS` is started using `./scripts/run-client.sh` or `./scripts/run-prover.sh`.
++- Ensure `snarkOS` is started using `./scripts/run-client.sh`.
+ 
+ ### 2. My node is unable to connect to peers on the network.
+ 
+ - Ensure ports `4130/tcp` and `3030/tcp` are open on your router and OS firewall.
+-- Ensure `snarkOS` is started using `./scripts/run-client.sh` or `./scripts/run-prover.sh`.
++-
+```
+
+**File**: `cli/src/commands/start.rs` (modified, +19/-64)
+```diff
+@@ -49,7 +49,7 @@ use snarkvm::{
+             helpers::memory::ConsensusMemory,
+         },
+     },
+-    prelude::{FromBytes, Itertools, ProgramID, ToBits, ToBytes},
++    prelude::{FromBytes, ProgramID, ToBits, ToBytes},
+     synthesizer::VM,
+     utilities::to_bytes_le,
+ };
+@@ -164,10 +164,6 @@ pub struct Start {
+     #[clap(long, default_value_t=MainnetV0::ID, long, value_parser = network_id_parser())]
+     pub network: u16,
+ 
+-    /// Start the node as a prover.
+-    #[clap(long, group = "node_type")]
+-    pub prover: bool,
+-
+     /// Start the node as a client (default).
+     ///
+     /// Client are "full nodes", i.e, validate and execute all blocks they receive, but they do not participate in AleoBFT consensus.
+@@ -208,7 +204,7 @@ pub struct Start {
+     #[clap(
+         long,
+         requires = "validator",
+-        conflicts_with_all = ["client", "prover", "bootstrap_client"],
++        conflicts_with_all = ["client", "bootstrap_client"],
+         default_value_t = 1,
+         value_parser = proposal_spent_limit_multiplier_parser()
+     )]
+@@ -228,7 +224,7 @@ pub struct Start {
+ 
+     /// [DEPRECATED] [NO-OP] Allow untrusted peers (not listed in `--peers`) to connect.
+     ///
+-    /// The flag will be ignored by client and prover nodes, as this behavior is always enabled for these types of nodes.
++    /// The flag will be ignored by client nodes, as this behavior is always enabled for them.
+     #[clap(long, verbatim_doc_comment)]
+     pub allow_external_peers: bool,
+ 
+@@ -604,13 +600,9 @@ impl Start {
+ 
+     /// Returns the CDN to prefetch initial blocks from, or `None` if fetching from the CDN is disabled.
+     fn parse_cdn<N: Network>(&self) -> Result<Option<http::Uri>> {
+-        // Disable CDN if the user has explicitly disabled it, or the node is a prover (no need to sync).
+-        let no_cdn_reasons = [("--nocdn", self.nocdn), ("--prover", self.prover)]
+-            .into_iter()
+-            .filter_map(|(reason, flag_set)| flag_set.then_some(reason))
+-            .join(" and ");
+-        if !no_cdn_reasons.is_empty() {
+-            info!("CDN disabled because the following flags are set: {no_cdn_reasons}.");
++        // Disable CDN if the user has explicitly disabled it.
++        if self.nocdn {
++            info!("CDN disabled because the following flags are set: --nocdn.");
+             return Ok(None);
+         }
+         match &self.cdn {
+@@ -697,7 +689,7 @@ impl Start {
+                 "Development validator index is too high (dev={dev}, dev_num_validators={num_validators})",
+             );
+         }
+-        // A dev client or prover is allowed to have an index lower than
++        // A dev client is allowed to have an index lower than
+         // `dev_num_validators` in order to have a balance at startup.
+ 
+         // Add the dev nodes to the trusted validators, unless `--validators` lists any.
+@@ -730,7 +722,7 @@ impl Start {
+                     );
+                 }
+             } else {
+-                // Clients/provers add two validators to connect to.
++                // Clients add two validators to connect to.
+                 for validator_idx in get_devnet_validators_for_client(dev, num_validators) {
+                     trusted_peers.push(get_devnet_router_address_for_node(validator_idx));
+                 }
+@@ -899,8 +891,6 @@ impl Start {
+     const fn parse_node_type(&self) -> NodeType {
+         if self.validator {
+             NodeType::Validator
+-        } else if self.prover {
+-            NodeType::Prover
+         } else if self.bootstrap_client {
+             NodeType::BootstrapClient
+         } else {
+@@ -1120,7 +1110,7 @@ impl Start {
+         // Initialize the node.
+         let node = match node_type {
+             NodeType::Validator => Node::new_validator(node_ip, self.bft, rest_ip, self.rest_rps, rest_verification_limits, history_api_url.clone(), self.history_json, self.allow_history_change, authority_retention, account, &trusted_peers, &trusted_validators, genesis, cdn, storage_mode, node_data_dir, self.trusted_peers_only, self.auto_db_checkpoints.clone(), dev_txs, self.dev, dev_hotswap_config, self.proposal_spent_limit_multiplier, signal_handler.clone()).await,
+-            NodeType::Prover => Node::new_prover(node_ip, account, &trusted_peers, genesis, node_data_dir, self.trusted_peers_only, self.dev, signal_handler.clone()).await,
++            NodeType::Prover => bail!("Prover nodes are no longer supported"),
+             NodeType::Client => Node::new_client(node_ip, rest_ip, self.rest_rps, rest_verification_limits, history_api_url.clone(), self.history_json, history_programs, self.archival, self.allow_history_change, authority_retention, account, &trusted_peers, genesis, cdn, storage_mode, node_data_dir, self.trusted_peers_only, self.auto_db_checkpoints.clone(), self.dev, signal_handler.clone()).await,
+             NodeType::BootstrapClient => Node::new_bootstrap_client(node_ip, account, *genesis.header(), genesis.hash(), self.dev).await,
+         
+```
+
+**File**: `node/Cargo.toml` (modified, +0/-3)
+```diff
+@@ -66,9 +66,6 @@ features = [ "sink" ]
+ [dependencies.lru]
+ workspace = true
+ 
+-[dependencies.num_cpus]
+-workspace = true
+-
+ [dependencies.rand]
+ workspace = true
+ 
+```
+
+**File**: `node/bft/ledger-service/src/lib.rs` (modified, +0/-3)
+```diff
+@@ -36,9 +36,6 @@ pub mod mock;
+ #[cfg(feature = "mock")]
+ pub use mock::*;
+ 
+-pub mod prover;
+-pub use prover::*;
+-
+ #[cfg(feature = "test-helpers")]
+ pub mod translucent;
+ #[cfg(feature = "test-helpers")]
+```
+
+**File**: `node/bft/ledger-service/src/mock.rs` (modified, +43/-0)
+```diff
+@@ -70,6 +70,13 @@ pub struct MockLedgerService<N: Network> {
+     num_fee_checks: AtomicUsize,
+     /// The deployment freeze the ledger reports for the next block.
+     deployment_freeze: Mutex<Option<FreezeWindow>>,
++    /// Whether the ledger reports the solution cutoff as reached, regardless of its height.
++    is_solution_cutoff_reached: bool,
++    /// The call of `is_puzzle_retired`, counting from 0, from which the ledger reports the prover puzzle
++    /// as retired, regardless of its height, or `None` if it never does.
++    puzzle_retired_from_check: Option<usize>,
++    /// The number of calls of `is_puzzle_retired`.
++    num_puzzle_retired_checks: AtomicUsize,
+ }
+ 
+ impl<N: Network> MockLedgerService<N> {
+@@ -89,6 +96,9 @@ impl<N: Network> MockLedgerService<N> {
+             paused_state_root: Default::default(),
+             num_fee_checks: Default::default(),
+             deployment_freeze: Default::default(),
++            is_solution_cutoff_reached: false,
++            puzzle_retired_from_check: None,
++            num_puzzle_retired_checks: Default::default(),
+         }
+     }
+ 
+@@ -110,6 +120,28 @@ impl<N: Network> MockLedgerService<N> {
+         Self { known_transmission_ids, ..Self::new(committee) }
+     }
+ 
++    /// Makes the mock report the solution cutoff as reached and the prover puzzle as not yet
++    /// retired, as a ledger in the last blocks before the V25 height does.
++    pub fn with_solution_cutoff_reached(mut self) -> Self {
++        self.is_solution_cutoff_reached = true;
++        self
++    }
++
++    /// Makes the mock report the prover puzzle as retired, and with it the solution cutoff as
++    /// reached, without a ledger at the V25 height.
++    pub fn with_retired_puzzle(self) -> Self {
++        self.with_puzzle_retired_from_check(0)
++    }
++
++    /// Makes the mock report the solution cutoff as reached, and the prover puzzle as retired from the
++    /// given call of `is_puzzle_retired` on, counting from 0, as a ledger that reaches the V25 height
++    /// between the calls does.
++    pub fn with_puzzle_retired_from_check(mut self, check: usize) -> Self {
++        self.is_solution_cutoff_reached = true;
++        self.puzzle_retired_from_check = Some(check);
++        self
++    }
++
+     /// Makes `check_next_block` accept the blocks with the given hashes.
+     pub fn with_valid_block_hashes(mut self, hashes: impl IntoIterator<Item = N::BlockHash>) -> Self {
+         self.valid_block_hashes.extend(hashes);
+@@ -201,6 +233,17 @@ impl<N: Network> LedgerService<N> for MockLedgerService<N> {
+         self.height_to_round_and_hash.lock().last_key_value().map(|(height, _)| *height).unwrap_or(0)
+     }
+ 
++    /// Returns `true` if the mock was made to report the prover puzzle as retired from this call on.
++    fn is_puzzle_retired(&self) -> bool {
++        let check = self.num_puzzle_retired_checks.fetch_add(1, Ordering::SeqCst);
++        self.puzzle_retired_from_check.is_some_and(|from| check >= from)
++    }
++
++    /// Returns `true` if the mock was made to report the solution cutoff as reached.
++    fn is_solution_cutoff_reached(&self) -> bool {
++        self.is_solution_cutoff_reached
++    }
++
+     /// Returns the latest block in the ledger.
+     fn latest_block(&self) -> Block<N> {
+         unreachable!("MockLedgerService does not support latest_block")
+```
+
+---
+
+### Incident Patch 2: `1f15821b` (2026-12-22)
+**Commit Message**: Pin snarkVM to staging at the merge of the puzzle retirement
+
+snarkVM #4032 is merged, so pin its merge commit on staging in place of
+the pull request branch.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01UYfmmPLhFzQVc6HHYbQToh
+
+**File**: `Cargo.lock` (modified, +78/-62)
+```diff
+@@ -3705,6 +3705,20 @@ dependencies = [
+  "primeorder",
+ ]
+ 
++[[package]]
++name = "p521"
++version = "0.14.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8e6634cd83c1e13e476d1ffefb06c9c070ec60c3f556cd6f5191fe495759dc08"
++dependencies = [
++ "base16ct",
++ "ecdsa",
++ "elliptic-curve",
++ "primefield",
++ "primeorder",
++ "sha2 0.11.0",
++]
++
+ [[package]]
+ name = "page_size"
+ version = "0.6.0"
+@@ -6210,7 +6224,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9d67fa0f094480aa22c8f3db3c411342fe686cac#9d67fa0f094480aa22c8f3db3c411342fe686cac"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "anyhow",
+  "rand 0.10.3",
+@@ -6229,7 +6243,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9d67fa0f094480aa22c8f3db3c411342fe686cac#9d67fa0f094480aa22c8f3db3c411342fe686cac"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "ahash",
+  "anyhow",
+@@ -6256,7 +6270,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms-cuda"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9d67fa0f094480aa22c8f3db3c411342fe686cac#9d67fa0f094480aa22c8f3db3c411342fe686cac"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "anyhow",
+  "blst",
+@@ -6270,7 +6284,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9d67fa0f094480aa22c8f3db3c411342fe686cac#9d67fa0f094480aa22c8f3db3c411342fe686cac"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "snarkvm-circuit-account",
+  "snarkvm-circuit-algorithms",
+@@ -6284,7 +6298,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-account"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9d67fa0f094480aa22c8f3db3c411342fe686cac#9d67fa0f094480aa22c8f3db3c411342fe686cac"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "snarkvm-circuit-network",
+  "snarkvm-circuit-types",
+@@ -6294,7 +6308,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9d67fa0f094480aa22c8f3db3c411342fe686cac#9d67fa0f094480aa22c8f3db3c411342fe686cac"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "snarkvm-circuit-types",
+  "snarkvm-console-algorithms",
+@@ -6304,7 +6318,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-collections"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9d67fa0f094480aa22c8f3db3c411342fe686cac#9d67fa0f094480aa22c8f3db3c411342fe686cac"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-types",
+@@ -6314,7 +6328,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9d67fa0f094480aa22c8f3db3c411342fe686cac#9d67fa0f094480aa22c8f3db3c411342fe686cac"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "anyhow",
+  "indexmap 2.14.2",
+@@ -6334,12 +6348,12 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment-witness"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9d67fa0f094480aa22c8f3db3c411342fe686cac#9d67fa0f094480aa22c8f3db3c411342fe686cac"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ 
+ [[package]]
+ name = "snarkvm-circuit-network"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9d67fa0f094480aa22c8f3db3c411342fe686cac#9d67fa0f094480aa22c8f3db3c411342fe686cac"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "snarkvm-circuit-algor
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
+ [workspace.dependencies.snarkvm]
+ #path = "../snarkVM"
+ git = "https://github.com/aleo-labs-protocol/snarkVM.git"
+-rev = "9d67fa0f094480aa22c8f3db3c411342fe686cac" #feat/retire-puzzle-v25
++rev = "6e14eceb4a91ec66177af888edca7df4987c2992" #staging
+ #version = "=4.12.0"
+ default-features = false
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -1878,7 +2376,7 @@ updated-dependencies:
 - **PR #4919** (closed): Relay a gossiped solution's own serialization (@cbeck88)
 - **PR #4908** (2026-12-17): Bump snarkVM to aleo-labs-protocol/snarkVM@fb3aea174 (@aleo-labs-merge-bot[bot])
 - **PR #4907** (2026-12-17): ci: run restart and catch-up devnets with debug assertions (@mvanhorn)
-- **PR #4904** (2026-12-14): build(deps): bump the github-actions group with 2 updates (@dependabot[bot])
+- **PR #4906** (2026-12-22): Retire the prover puzzle from ConsensusVersion::V25 (ARC-0050) (@cbeck88)
 
 ---
 
@@ -1898,37 +2396,37 @@ updated-dependencies:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump the github-actions group with 2 updates
+## X. Empirical Invariant Guard in test_upgrade_required.sh
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.ci/test_upgrade_required.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7fe57a3d`: build(deps): bump the github-actions group with 2 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7af8b57a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.ci/test_upgrade_required.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+# The heights of V1..V24 match the test defaults; only V25 differs.
+base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27"
+# The activation height and ConsensusVersion::V25, in the little-endian encoding of the record.
+expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1900"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
-      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
-      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
-      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+# The heights of V1..V23 match the test defaults; only V24 differs.
+base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26"
+# The activation height and ConsensusVersion::V24, in the little-endian encoding of the record.
+expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1800"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7fe57a3d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7af8b57a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

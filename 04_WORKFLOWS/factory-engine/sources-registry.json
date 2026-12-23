@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T01:34:34.129Z",
-    "lastVerified": "2026-12-23T01:34:34.129Z",
+    "lastChecked": "2026-12-23T01:48:14.685Z",
+    "lastVerified": "2026-12-23T01:48:14.685Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,8 +144,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T00:46:44.542Z",
-    "lastVerified": "2026-12-23T00:46:44.542Z",
+    "lastChecked": "2026-12-23T01:48:04.168Z",
+    "lastVerified": "2026-12-23T01:48:04.168Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -446,9 +446,9 @@
   "tabbyml-tabby": {
     "name": "tabby",
     "officialUrl": "https://github.com/TabbyML/tabby",
-    "lastChecked": "2026-12-21T07:27:48.315Z",
+    "lastChecked": "2026-12-23T01:47:49.176Z",
     "revisionIdentifier": "21b29048",
-    "lastVerified": "2026-12-21T07:27:48.315Z"
+    "lastVerified": "2026-12-23T01:47:49.176Z"
   },
   "hf-cross-encoder-ms-marco-minilm-l6-v2": {
     "name": "cross-encoder/ms-marco-MiniLM-L6-v2",
@@ -1200,22 +1200,21 @@
     "lastVerified": "2026-12-22T12:00:41.177Z"
   },
   "provablehq-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-22T18:37:02.259Z",
-    "lastVerified": "2026-12-22T18:37:02.259Z",
+    "lastChecked": "2026-12-23T01:48:04.840Z",
+    "lastVerified": "2026-12-23T01:48:04.840Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "fc691b4dc574ac781c9132b550f62332ddbcbc3a81497cf8730c36a2a7b64458",
+    "contentHash": "4047e5ba7fa159e57775ade99ce664cc59beb162cc98cfc5e91d431abdc7b51f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "6333e041"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "clockworklabs-spacetimedb": {
     "name": "SpacetimeDB",
@@ -4690,12 +4689,12 @@
     "revisionIdentifier": "9c70dd03"
   },
   "clastix-kamaji": {
-    "name": "clastix/kamaji",
+    "name": "kamaji",
     "officialUrl": "https://github.com/clastix/kamaji",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-21T20:56:46.759Z",
-    "lastVerified": "2026-12-21T20:56:46.759Z",
+    "lastChecked": "2026-12-23T01:47:56.593Z",
+    "lastVerified": "2026-12-23T01:47:56.593Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clastix-kamaji",
@@ -4704,7 +4703,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "1991417a"
   },
   "typedb-typedb": {
     "name": "typedb/typedb",
@@ -6558,14 +6558,14 @@
     "officialUrl": "https://github.com/ytsaurus/ytsaurus",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-21T18:15:37.057Z",
-    "lastVerified": "2026-12-21T18:15:37.057Z",
+    "lastChecked": "2026-12-23T01:48:08.239Z",
+    "lastVerified": "2026-12-23T01:48:08.239Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "000875c72137c2a750dc50e4e06c232389da5e0c9d0d9c5ebe0b7ded8d8ac30a",
+    "contentHash": "b12383db4dfb82ec1c6f46eed71a9b87ff7f2f7c0aa108ea4b1f02dadfb438da",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12474,9 +12474,9 @@
   "margelo-react-native-blur": {
     "name": "react-native-blur",
     "officialUrl": "https://github.com/margelo/react-native-blur",
-    "lastChecked": "2026-12-19T13:17:14.976Z",
+    "lastChecked": "2026-12-23T01:47:54.540Z",
     "revisionIdentifier": "7edfaa0f",
-    "lastVerified": "2026-12-19T13:17:14.976Z"
+    "lastVerified": "2026-12-23T01:47:54.540Z"
   },
   "pallets-flask": {
     "name": "flask",
@@ -14502,12 +14502,12 @@
     "officialUrl": "https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-17T03:17:07.710Z",
-    "lastVerified": "2026-12-17T03:17:07.710Z",
+    "lastChecked": "2026-12-23T01:47:51.780Z",
+    "lastVerified": "2026-12-23T01:47:51.780Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf",
-    "contentHash": "3e03f13acacbd739b004f5668fcea46c9ffd7fec58cc8ed26d9c40c18c53a243",
+    "contentHash": "82837245a723b6cddc4487297986b9be25d0dd11020851fcffdc32edcb1b4093",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
