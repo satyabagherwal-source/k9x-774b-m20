@@ -12695,8 +12695,8 @@
     "sourceUrl": "https://huggingface.co/IFM/PAN2",
     "sourceVersion": "hf-ifm-pan2",
     "license": "Open-Source",
-    "contentHash": "7d0fc9793e72a335c202034683678136756af0af57a312e588462ebd9b91f4cb",
-    "lastHarvestedAt": "2026-12-17T09:43:44.695Z",
+    "contentHash": "cdec2048a13f4f2d2e7d13a3af704bc8f32d4bd137fe54667ddb8de327ee1587",
+    "lastHarvestedAt": "2026-12-23T09:05:15.779Z",
     "learningId": "learn-huggingface-ifm-pan2"
   },
   "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf": {

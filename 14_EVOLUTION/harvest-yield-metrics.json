@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T08:44:58.969Z",
-  "total_cycles_completed": 19962,
-  "total_learnings_persisted": 19962,
+  "last_updated": "2026-12-23T09:05:15.786Z",
+  "total_cycles_completed": 19963,
+  "total_learnings_persisted": 19963,
   "total_rules_promoted": 16861,
   "history": [
-    {
-      "timestamp": "2026-12-22T16:55:58.523Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T17:10:51.287Z",
       "repository": "LoyalAI/loyal-6gb",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-23T08:44:58.969Z",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
       "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T09:05:15.786Z",
+      "repository": "IFM/PAN2",
+      "learningId": "learn-huggingface-ifm-pan2",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

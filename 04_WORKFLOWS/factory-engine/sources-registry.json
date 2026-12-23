@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T08:45:04.521Z",
-    "lastVerified": "2026-12-23T08:45:04.521Z",
+    "lastChecked": "2026-12-23T09:05:19.000Z",
+    "lastVerified": "2026-12-23T09:05:19.000Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -146,8 +146,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T07:42:32.936Z",
-    "lastVerified": "2026-12-23T07:42:32.936Z",
+    "lastChecked": "2026-12-23T09:04:38.262Z",
+    "lastVerified": "2026-12-23T09:04:38.262Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -330,9 +330,9 @@
   "pathwaycom-llm-app": {
     "name": "llm-app",
     "officialUrl": "https://github.com/pathwaycom/llm-app",
-    "lastChecked": "2026-12-22T00:56:21.823Z",
+    "lastChecked": "2026-12-23T09:04:35.722Z",
     "revisionIdentifier": "53c6382b",
-    "lastVerified": "2026-12-22T00:56:21.823Z"
+    "lastVerified": "2026-12-23T09:04:35.722Z"
   },
   "nucleoidai-nucleoid": {
     "name": "Nucleoid",
@@ -1211,12 +1211,12 @@
     "lastVerified": "2026-12-22T12:00:41.177Z"
   },
   "provablehq-snarkos": {
-    "name": "aleo-labs-protocol/snarkOS",
+    "name": "snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T01:48:04.840Z",
-    "lastVerified": "2026-12-23T01:48:04.840Z",
+    "lastChecked": "2026-12-23T09:04:33.241Z",
+    "lastVerified": "2026-12-23T09:04:33.241Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -1225,7 +1225,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7af8b57a"
   },
   "clockworklabs-spacetimedb": {
     "name": "SpacetimeDB",
@@ -2821,12 +2822,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "orange-opensource-hurl": {
-    "name": "Orange-OpenSource/hurl",
+    "name": "hurl",
     "officialUrl": "https://github.com/Orange-OpenSource/hurl",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T16:24:40.184Z",
-    "lastVerified": "2026-12-21T16:24:40.184Z",
+    "lastChecked": "2026-12-23T09:04:23.251Z",
+    "lastVerified": "2026-12-23T09:04:23.251Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-orange-opensource-hurl",
@@ -2835,7 +2836,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "14db97e2"
   },
   "hf-akatz-ai-minimax-h3-character-swap-lora": {
     "name": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
@@ -6518,9 +6520,9 @@
   "someengineering-fixinventory": {
     "name": "fixinventory",
     "officialUrl": "https://github.com/someengineering/fixinventory",
-    "lastChecked": "2026-12-22T03:37:06.606Z",
+    "lastChecked": "2026-12-23T09:04:30.736Z",
     "revisionIdentifier": "298d940a",
-    "lastVerified": "2026-12-22T03:37:06.606Z"
+    "lastVerified": "2026-12-23T09:04:30.736Z"
   },
   "lindb-lindb": {
     "name": "lindb",
@@ -13331,9 +13333,9 @@
   "mengangs-ipadn": {
     "name": "ipadn",
     "officialUrl": "https://github.com/mengangs/ipadn",
-    "lastChecked": "2026-12-19T20:42:34.041Z",
+    "lastChecked": "2026-12-23T09:04:28.174Z",
     "revisionIdentifier": "40aa8ddc",
-    "lastVerified": "2026-12-19T20:42:34.041Z"
+    "lastVerified": "2026-12-23T09:04:28.174Z"
   },
   "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf": {
     "name": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
@@ -15006,13 +15008,13 @@
     "officialUrl": "https://huggingface.co/IFM/PAN2",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-17T09:39:36.282Z",
-    "lastVerified": "2026-12-17T09:39:36.282Z",
+    "lastChecked": "2026-12-23T09:04:26.077Z",
+    "lastVerified": "2026-12-23T09:04:26.077Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ifm-pan2",
-    "contentHash": "7d0fc9793e72a335c202034683678136756af0af57a312e588462ebd9b91f4cb",
-    "promotedRulesCount": 2,
+    "contentHash": "cdec2048a13f4f2d2e7d13a3af704bc8f32d4bd137fe54667ddb8de327ee1587",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

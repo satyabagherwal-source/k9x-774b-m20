@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T08:44:58.974Z",
+  "last_updated": "2026-12-23T09:05:15.790Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -19131,14 +19131,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ifm-pan2",
-      "content_hash": "7d0fc9793e72a335c202034683678136756af0af57a312e588462ebd9b91f4cb",
-      "verified_at": "2026-12-17T09:43:44.705Z",
+      "content_hash": "cdec2048a13f4f2d2e7d13a3af704bc8f32d4bd137fe54667ddb8de327ee1587",
+      "verified_at": "2026-12-23T09:05:15.789Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T09:43:44.705Z"
+      "last_updated": "2026-12-23T09:05:15.789Z"
     },
     "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF": {
       "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",

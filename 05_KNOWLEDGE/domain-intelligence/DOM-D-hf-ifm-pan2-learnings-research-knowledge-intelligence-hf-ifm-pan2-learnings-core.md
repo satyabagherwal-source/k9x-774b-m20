@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T04:21:47.426Z",
+  "timestamp": "2026-12-23T09:05:19.522Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-ifm-pan2-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-ifm-pan2-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T04:21:47.426Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T09:05:19.522Z`  
 > **Learning ID**: `LEARN-EVO-hf-ifm-pan2-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-ifm-pan2`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T04:21:30.955Z  
+> **Timestamp**: 2026-12-23T09:05:14.844Z  
 > **Learning ID**: `learn-huggingface-ifm-pan2`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ifm-pan2-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/IFM/PAN2](https://huggingface.co/IFM/PAN2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T04:21:30.833Z  
+> **Harvest Timestamp**: 2026-12-23T09:04:26.077Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-video
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1139 downloads | 215 likes
+- **Stars / Engagement**: 541 downloads | 221 likes
 
 ---
 
