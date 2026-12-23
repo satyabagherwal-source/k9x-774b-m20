@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T05:35:30.857Z",
+  "last_updated": "2026-12-23T05:48:47.018Z",
   "directives": [
     {
       "id": "CD-001",
@@ -182239,6 +182239,68 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F3D28D-font-imports-and-css-variables-replace-g.md",
       "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-PGA9",
+      "directive_title": "repair warm-run warnings, cache keys and linked roots",
+      "source_repo": "fallow-rs-fallow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PGA9-repair-warm-run-warnings-cache-keys-and-linked-roots.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-OF1I",
+      "directive_title": "Bump hono",
+      "source_repo": "microsoft/agent-governance-toolkit",
+      "source_commit": "fff735d1",
+      "staged_file": "11_INBOX/candidate-directives/CD-OF1I-bump-hono.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-OHU9",
+      "directive_title": "distinguish user facts from assistant statements and one-off requests",
+      "source_repo": "volcengine/OpenViking",
+      "source_commit": "05a76d02",
+      "staged_file": "11_INBOX/candidate-directives/CD-OHU9-distinguish-user-facts-from-assistant-statements-and-one-off-requests.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-REV-5FC791",
+      "directive_title": "repair warm-run warnings, cache keys and linked roots",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "fallow-rs-fallow",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5FC791-repair-warm-run-warnings-cache-keys-and-.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-REV-E81BD1",
+      "directive_title": "Forensic Learning Record (Deep Inspection): chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E81BD1-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-PKQ2",
+      "directive_title": "deps): Bump hono",
+      "source_repo": "microsoft-agent-governance-toolkit-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PKQ2-deps-bump-hono.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "G"
     }
   ]
 }

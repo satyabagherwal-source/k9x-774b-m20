@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T05:35:22.366Z",
-  "total_cycles_completed": 19930,
-  "total_learnings_persisted": 19930,
-  "total_rules_promoted": 16841,
+  "last_updated": "2026-12-23T05:47:56.198Z",
+  "total_cycles_completed": 19934,
+  "total_learnings_persisted": 19934,
+  "total_rules_promoted": 16843,
   "history": [
-    {
-      "timestamp": "2026-12-22T14:12:14.464Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T14:28:17.719Z",
-      "repository": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
-      "learningId": "learn-huggingface-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T14:28:19.547Z",
-      "repository": "zenbu-labs/terminal-browser",
-      "learningId": "learn-github-zenbu-labs-terminal-browser",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T14:28:31.043Z",
-      "repository": "SeekStorm/SeekStorm",
-      "learningId": "learn-github-seekstorm-seekstorm",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T14:43:33.869Z",
       "repository": "LiconStudio/Minimax-H3-VBVR",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-23T05:35:22.366Z",
       "repository": "abue-ammar/tinycast",
       "learningId": "learn-github-abue-ammar-tinycast",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T05:47:41.137Z",
+      "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+      "learningId": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T05:47:43.087Z",
+      "repository": "fallow-rs/fallow",
+      "learningId": "learn-github-fallow-rs-fallow",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T05:47:52.563Z",
+      "repository": "microsoft/agent-governance-toolkit",
+      "learningId": "learn-github-microsoft-agent-governance-toolkit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T05:47:56.198Z",
+      "repository": "volcengine/OpenViking",
+      "learningId": "learn-github-volcengine-openviking",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

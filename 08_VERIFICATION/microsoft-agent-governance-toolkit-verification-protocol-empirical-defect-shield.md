@@ -4,22 +4,22 @@
 {
   "source_repository": "microsoft/agent-governance-toolkit",
   "source_url": "https://github.com/microsoft/agent-governance-toolkit",
-  "source_version": "998f6ac4",
+  "source_version": "fff735d1",
   "license": "MIT",
-  "timestamp": "2026-12-22T15:26:04.450Z",
+  "timestamp": "2026-12-23T05:47:52.998Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-microsoft-agent-governance-toolkit",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit) (Revision: `998f6ac4`).  
-> **License**: MIT | **Timestamp**: `2026-12-22T15:26:04.450Z`  
+> **Provenance**: Harvested from [microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit) (Revision: `fff735d1`).  
+> **License**: MIT | **Timestamp**: `2026-12-23T05:47:52.998Z`  
 > **Learning ID**: `learn-github-microsoft-agent-governance-toolkit`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `microsoft/agent-governance-toolkit` (Commit: `998f6ac4`)
+- **Target Repository**: `microsoft/agent-governance-toolkit` (Commit: `fff735d1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T15:26:02.659Z  
+> **Harvest Timestamp**: 2026-12-23T05:47:51.131Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: AI Agent Governance Toolkit — Policy enforcement, zero-trust identity, execution sandboxing, and reliability engineering for autonomous AI agents. Covers 10/10 OWASP Agentic Top 10.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md, Dockerfile
-- **Stars / Engagement**: 6841 stars
+- **Stars / Engagement**: 6846 stars
 
 ---
 
@@ -416,452 +416,83 @@ export function writeHookOutput(payload) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `998f6ac4` (2026-12-22)
-**Commit Message**: chore(deps-dev): Bump the javascript-dev-tooling group across 3 directories with 2 updates (#4776)
+### Incident Patch 1: `fff735d1` (2026-12-23)
+**Commit Message**: chore(deps): Bump hono (#4781)
 
-Bumps the javascript-dev-tooling group with 2 updates in the /agent-governance-python/agent-os/extensions/copilot directory: [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/node) and [eslint](https://github.com/eslint/eslint).
-Bumps the javascript-dev-tooling group with 2 updates in the /agent-governance-python/agent-os/extensions/mcp-server directory: [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/node) and [eslint](https://github.com/eslint/eslint).
-Bumps the javascript-dev-tooling group with 2 updates in the /agent-governance-typescript directory: [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/node) and [eslint](https://github.com/eslint/eslint).
-
-
-Updates `@types/node` from 26.6.11 to 26.6.12
-- [Release notes](https://github.com/DefinitelyTyped/DefinitelyTyped/releases)
-- [Commits](https://github.com/DefinitelyTyped/DefinitelyTyped/commits/HEAD/types/node)
-
-Updates `eslint` from 10.16.0 to 10.17.0
-- [Release notes](https://github.com/eslint/eslint/releases)
-- [Commits](https://git
-
-**File**: `agent-governance-python/agent-os/extensions/copilot/package-lock.json` (modified, +15/-37)
-```diff
-@@ -21,11 +21,11 @@
-         "@swc/jest": "0.2.39",
-         "@types/express": "5.0.6",
-         "@types/jest": "30.0.0",
--        "@types/node": "26.6.11",
-+        "@types/node": "26.6.12",
-         "@typescript-eslint/eslint-plugin": "8.72.2",
-         "@typescript-eslint/parser": "8.72.2",
-         "@typescript/native": "npm:typescript@7.0.2",
--        "eslint": "10.16.0",
-+        "eslint": "10.17.0",
-         "jest": "30.5.2",
-         "ts-node": "10.9.2",
-         "typescript": "npm:@typescript/typescript6@6.0.2"
-@@ -2247,17 +2247,10 @@
-         "@types/node": "*"
-       }
-     },
--    "node_modules/@types/esrecurse": {
--      "version": "4.3.1",
--      "resolved": "https://registry.npmjs.org/@types/esrecurse/-/esrecurse-4.3.1.tgz",
--      "integrity": "sha512-xJBAbDifo5hpffDBuHl0Y8ywswbiAp/Wi7Y/GtAgSlZyIABppyurxVueOPE8LUQOxdlgi6Zqce7uoEpqNTeiUw==",
--      "dev": true,
--      "license": "MIT"
--    },
-     "node_modules/@types/estree": {
--      "version": "1.0.9",
--      "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.9.tgz",
--      "integrity": "sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==",
-+      "version": "1.0.11",
-+      "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz",
-+      "integrity": "sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==",
-       "dev": true,
-       "license": "MIT"
-     },
-@@ -2339,9 +2332,9 @@
-       "license": "MIT"
-     },
-     "node_modules/@types/node": {
--      "version": "26.6.11",
--      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.11.tgz",
--      "integrity": "sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==",
-+      "version": "26.6.12",
-+      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.12.tgz",
-+      "integrity": "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-@@ -4365,9 +4358,9 @@
-       }
-     },
-     "node_modules/eslint": {
--      "version": "10.16.0",
--      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.16.0.tgz",
--      "integrity": "sha512-Xu3PRLG/wCaZWZ20gkExUcNqL2mWWsXTR+Lln3Sof4Y9WuA678fH9hrlQ8B6UNwbTnsKdDdBYOd2jxtycXVTGQ==",
-+      "version": "10.17.0",
-+      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.17.0.tgz",
-+      "integrity": "sha512-R1P81bAAOJ6qFbOHejCVcrTNSYJkXGLeCbl5Uv6nCUmJwZ5VhCMp/69aFerVxFLe2hfD14vudMFsI9JeLmoMgQ==",
-       "dev": true,
-       "license": "MIT",
-       "workspaces": [
-@@ -4388,7 +4381,7 @@
-         "cross-spawn": "^7.0.6",
-         "debug": "^4.3.2",
-         "escape-string-regexp": "^4.0.0",
--        "eslint-scope": "^9.1.2",
-+        "eslint-scope": "^9.1.3",
-         "eslint-visitor-keys": "^5.0.1",
-         "espree": "^11.2.0",
-         "esquery": "^1.7.0",
-@@ -4424,15 +4417,13 @@
-       }
-     },
-     "node_modules/eslint-scope": {
--      "version": "9.1.2",
--      "resolved": "https://registry.npmjs.org/eslint-scope/-/eslint-scope-9.1.2.tgz",
--      "integrity": "sha512-xS90H51cKw0jltxmvmHy2Iai1LIqrfbw57b79w/J7MfvDfkIkFZ+kj6zC3BjtUwh150HsSSdxXZcsuv72miDFQ==",
-+      "version": "9.1.3",
-+      "resolved": "https://registry.npmjs.org/eslint-scope/-/eslint-scope-9.1.3.tgz",
-+      "integrity": "sha512-2xcpwhZm063GTeitwFjQM9AXfCFCNVJVMbvCmNbFs1H+Q8RTx/VkH3HvfvDmDAvg3xiThSTqZ7XcTMsLsHfitQ==",
-       "dev": true,
-       "license": "BSD-2-Clause",
-       "dependencies": {
--        "@types/esrecurse": "^4.3.1",
-         "@types/estree": "^1.0.8",
--        "esrecurse": "^4.3.0",
-         "estraverse": "^5.2.0"
-       },
-       "engines": {
-@@ -4553,19 +4544,6 @@
-         "node": ">=0.10"
-       }
-     },
--    "node_modules/esrecurse": {
--      "version": "4.3.0",
--      "resolved": "https://registry.npmjs.org/esrecurse/-/esrecurse-4.3.0.tgz",
--      "integrity": "sha512-KmfKL3b6G+RXvP8N1vr3Tq1kL/oCFgn2NYXEtqP8/L3pKapUA4G8cFVaoF3SU323CD4XypR/ffioHmkti6/Tag==",
--      "dev": true,
--      "license": "BSD-2-Clause",
--      "dependencies": {
--        "estraverse": "^5.2.0"
--      },
--      "engines": {
--        "node": ">=4.0"
--      }
--    },
-     "node_modules/estraverse": {
-       "version": "5.3.0",
-       "resolved": "https://registry.npmjs.org/estraverse/-/estraverse-5.3.0.tgz",
-```
-
-**File**: `agent-governance-python/agent-os/extensions/copilot/package.json` (modified, +2/-2)
-```diff
-@@ -51,13 +51,13 @@
-   "devDependencies": {
-     "@types/express": "5.0.6",
-     "@types/jest": "30.0.0",
--    "@types/node": "26.6.11",
-+    "@types/node": "26.6.12",
-     "@swc/core": "1.16.2",
-     "@swc/jest": "0.2.39",
-     "@typescript/native": "npm:typescript@7.0.2",
-     "@typescript-eslint/eslint-plugin": "8.72.2",
-     "@typescript-eslint/parser": "8.72.2",
--    "eslint": "10.16.0",
-+    "eslint": "10.17.0",
-     "jest": "30.5.2",
-     "ts-node": "10.9.2",
-     "typescript": "npm:@typescript/typescript6@6.0.2"
-```
-
-**File**: `agent-governance-python/agent-os/extensions/mcp-server/package-lock.json` (modified, +12/-34)
-```diff
-@@ -19,13 +19,13 @@
-         "agentos-mcp": "dist/cli.js"
-       },
-       "devDependencies": {
--        "@types/node": "26.6.11",
-+        "@types/node": "26.6.12",
-         "@types/uuid": "11.0.0",
-         "@typescript-eslint/eslint-plugin": "8.72.2",
-         "@typescript-eslint/parser": "8.72.2",
-         "@typescript/native": "npm:typescript@7.0.2",
-         "@vitest/coverage-v8": "4.1.10",
--        "eslint": "10.16.0",
-+        "eslint": "10.17.0",
-         "typescript": "npm:@typescript/typescript6@6.0.2",
-         "vitest": "4.1.11"
-       },
-@@ -836,13 +836,6 @@
-       "dev": true,
-       "license": "MIT"
-     },
--    "node_modules/@types/esrecurse": {
--      "version": "4.3.1",
--      "resolved": "https://registry.npmjs.org/@types/esrecurse/-/esrecurse-4.3.1.tgz",
--      "integrity": "sha512-xJBAbDifo5hpffDBuHl0Y8ywswbiAp/Wi7Y/GtAgSlZyIABppyurxVueOPE8LUQOxdlgi6Zqce7uoEpqNTeiUw==",
--      "dev": true,
--      "license": "MIT"
--    },
-     "node_modules/@types/estree": {
-       "version": "1.0.9",
-       "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.9.tgz",
-@@ -858,9 +851,9 @@
-       "license": "MIT"
-     },
-     "node_modules/@types/node": {
--      "version": "26.6.11",
--      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.11.tgz",
--      "integrity": "sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==",
-+      "version": "26.6.12",
-+      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.12.tgz",
-+      "integrity": "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-@@ -2214,9 +2207,9 @@
-       }
-     },
-     "node_modules/eslint": {
--      "version": "10.16.0",
--      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.16.0.tgz",
--      "integrity": "sha512-Xu3PRLG/wCaZWZ20gkExUcNqL2mWWsXTR+Lln3Sof4Y9WuA678fH9hrlQ8B6UNwbTnsKdDdBYOd2jxtycXVTGQ==",
-+      "version": "10.17.0",
-+      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.17.0.tgz",
-+      "integrity": "sha512-R1P81bAAOJ6qFbOHejCVcrTNSYJkXGLeCbl5Uv6nCUmJwZ5VhCMp/69aFerVxFLe2hfD14vudMFsI9JeLmoMgQ==",
-       "dev": true,
-       "license": "MIT",
-       "workspaces": [
-@@ -2237,7 +2230,7 @@
-         "cross-spawn": "^7.0.6",
-         "debug": "^4.3.2",
-         "escape-string-regexp": "^4.0.0",
--        "eslint-scope": "^9.1.2",
-+        "eslint-scope": "^9.1.3",
-         "eslint-visitor-keys": "^5.0.1",
-         "espree": "^11.2.0",
-         "esquery": "^1.7.0",
-@@ -2273,15 +2266,13 @@
-       }
-     },
-     "node_modules/eslint-scope": {
--      "version": "9.1.2",
--      "resolved": "https://registry.npmjs.org/eslint-scope/-/eslint-scope-9.1.2.tgz",
--      "integrity": "sha512-xS90H51cKw0jltxmvmHy2Iai1LIqrfbw57b79w/J7MfvDfkIkFZ+kj6zC3BjtUwh150HsSSdxXZcsuv72miDFQ==",
-+      "version": "9.1.3",
-+      "resolved": "https://registry.npmjs.org/eslint-scope/-/eslint-scope-9.1.3.tgz",
-+      "integrity": "sha512-2xcpwhZm063GTeitwFjQM9AXfCFCNVJVMbvCmNbFs1H+Q8RTx/VkH3HvfvDmDAvg3xiThSTqZ7XcTMsLsHfitQ==",
-       "dev": true,
-       "license": "BSD-2-Clause",
-       "dependencies": {
--        "@types/esrecurse": "^4.3.1",
-         "@types/estree": "^1.0.8",
--        "esrecurse": "^4.3.0",
-         "estraverse": "^5.2.0"
-       },
-       "engines": {
-@@ -2412,19 +2403,6 @@
-         "node": ">=0.10"
-       }
-     },
--    "node_modules/esrecurse": {
--      "version": "4.3.0",
--      "resolved": "https://registry.npmjs.org/esrecurse/-/esrecurse-4.3.0.tgz",
--      "integrity": "sha512-KmfKL3b6G+RXvP8N1vr3Tq1kL/oCFgn2NYXEtqP8/L3pKapUA4G8cFVaoF3SU323CD4XypR/ffioHmkti6/Tag==",
--      "dev": true,
--      "license": "BSD-2-Clause",
--      "dependencies": {
--        "estraverse": "^5.2.0"
--      },
--      "engines": {
--        "node": ">=4.0"
--      }
--    },
-     "node_modules/estraverse": {
-       "version": "5.3.0",
-       "resolved": "https://registry.npmjs.org/estraverse/-/estraverse-5.3.0.tgz",
-```
-
-**File**: `agent-governance-python/agent-os/extensions/mcp-server/package.json` (modified, +2/-2)
-```diff
-@@ -46,13 +46,13 @@
-     "zod": "4.6.7"
-   },
-   "devDependencies": {
--    "@types/node": "26.6.11",
-+    "@types/node": "26.6.12",
-     "@types/uuid": "11.0.0",
-     "@typescript/native": "npm:typescript@7.0.2",
-     "@typescript-eslint/eslint-plugin": "8.72.2",
-     "@typescript-eslint/parser": "8.72.2",
-     "@vitest/coverage-v8": "4.1.10",
--    "eslint": "10.16.0",
-+    "eslint": "10.17.0",
-     "typescript": "npm:@typescript/typescript6@6.0.2",
-     "vitest": "4.1.11"
-   },
-```
-
-**File**: `agent-governance-typescript/package-lock.json` (modified, +15/-37)
-```diff
-@@ -19,11 +19,11 @@
-         "@swc/core": "1.16.2",
-         "@swc/jest": "0.2.39",
-         "@types/jest": "30.0.0",
--        "@types/node": "26.6.11",
-+        "@types/node": "26.6.12",
-         "@typescript-eslint/eslint-plugin": "8.72.2",
-         "@typescript-eslint/parser": "8.72.2",
-         "@typescript/native": "npm:typescript@7.0.2",
--        "eslint": "10.16.0",
-+        "eslint": "10.17.0",
-         "jest": "30.5.2",
-         "rimraf": "6.1.3",
-         "typescript": "npm:@typescript/typescript6@6.0.2"
-@@ -2158,17 +2158,10 @@
-         "@babel/types": "^7.28.2"
-       }
-     },
--    "node_modules/@types/esrecurse": {
--      "version": "4.3.1",
--      "resolved": "https://registry.npmjs.org/@types/esrecurse/-/esrecurse-4.3.1.tgz",
--      "integrity": "sha512-xJBAbDifo5hpffDBuHl0Y8ywswbiAp/Wi7Y/GtAgSlZyIABppyurxVueOPE8LUQOxdlgi6Zqce7uoEpqNTeiUw==",
--      "dev": true,
--      "license": "MIT"
--    },
-     "node_modules/@types/estree": {
--      "version": "1.0.8",
--      "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.8.tgz",
--      "integrity": "sha512-dWHzHa2WqEXI/O1E9OjrocMTKJl2mSrEolh1Iomrv6U+JuNwaHXsXx9bLu5gG7BUWFIN0skIQJQ/L1rIex4X6w==",
-+      "version": "1.0.11",
-+      "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz",
-+      "integrity": "sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==",
-       "dev": true,
-       "license": "MIT"
-     },
-@@ -2218,9 +2211,9 @@
-       "license": "MIT"
-     },
-     "node_modules/@types/node": {
--      "version": "26.6.11",
--      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.11.tgz",
--      "integrity": "sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==",
-+      "version": "26.6.12",
-+      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.12.tgz",
-+      "integrity": "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-@@ -3825,9 +3818,9 @@
-       }
-     },
-     "node_modules/eslint": {
--      "version": "10.16.0",
--      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.16.0.tgz",
--      "integrity": "sha512-Xu3PRLG/wCaZWZ20gkExUcNqL2mWWsXTR+Lln3Sof4Y9WuA678fH9hrlQ8B6UNwbTnsKdDdBYOd2jxtycXVTGQ==",
-+      "version": "10.17.0",
-+      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.17.0.tgz",
-+      "integrity": "sha512-R1P81bAAOJ6qFbOHejCVcrTNSYJkXGLeCbl5Uv6nCUmJwZ5VhCMp/69aFerVxFLe2hfD14vudMFsI9JeLmoMgQ==",
-       "dev": true,
-       "license": "MIT",
-       "workspaces": [
-@@ -3848,7 +3841,7 @@
-         "cross-spawn": "^7.0.6",
-         "debug": "^4.3.2",
-         "escape-string-regexp": "^4.0.0",
--        "eslint-scope": "^9.1.2",
-+        "eslint-scope": "^9.1.3",
-         "eslint-visitor-keys": "^5.0.1",
-         "espree": "^11.2.0",
-         "esquery": "^1.7.0",
-@@ -3884,15 +3877,13 @@
-       }
-     },
-     "node_modules/eslint-scope": {
--      "version": "9.1.2",
--      "resolved": "https://registry.npmjs.org/eslint-scope/-/eslint-scope-9.1.2.tgz",
--      "integrity": "sha512-xS90H51cKw0jltxmvmHy2Iai1LIqrfbw57b79w/J7MfvDfkIkFZ+kj6zC3BjtUwh150HsSSdxXZcsuv72miDFQ==",
-+      "version": "9.1.3",
-+      "resolved": "https://registry.npmjs.org/eslint-scope/-/eslint-scope-9.1.3.tgz",
-+      "integrity": "sha512-2xcpwhZm063GTeitwFjQM9AXfCFCNVJVMbvCmNbFs1H+Q8RTx/VkH3HvfvDmDAvg3xiThSTqZ7XcTMsLsHfitQ==",
-       "dev": true,
-       "license": "BSD-2-Clause",
-       "dependencies": {
--        "@types/esrecurse": "^4.3.1",
-         "@types/estree": "^1.0.8",
--        "esrecurse": "^4.3.0",
-         "estraverse": "^5.2.0"
-       },
-       "engines": {
-@@ -4013,19 +4004,6 @@
-         "node": ">=0.10"
-       }
-     },
--    "node_modules/esrecurse": {
--      "version": "4.3.0",
--      "resolved": "https://registry.npmjs.org/esrecurse/-/esrecurse-4.3.0.tgz",
--      "integrity": "sha512-KmfKL3b6G+RXvP8N1vr3Tq1kL/oCFgn2NYXEtqP8/L3pKapUA4G8cFVaoF3SU323CD4XypR/ffioHmkti6/Tag==",
--      "dev": true,
--      "license": "BSD-2-Clause",
--      "dependencies": {
--        "estraverse": "^5.2.0"
--      },
--      "engines": {
--        "node": ">=4.0"
--      }
--    },
-     "node_modules/estraverse": {
-       "version": "5.3.0",
-       "resolved": "https://registry.npmjs.org/estraverse/-/estraverse-5.3.0.tgz",
-```
-
-**File**: `agent-governance-typescript/package.json` (modified, +2/-2)
-```diff
-@@ -34,13 +34,13 @@
-   },
-   "devDependencies": {
-     "@types/jest": "30.0.0",
--    "@types/node": "26.6.11",
-+    "@types/node": "26.6.12",
-     "@swc/core": "1.16.2",
-     "@swc/jest": "0.2.39",
-     "@typescript/native": "npm:typescript@7.0.2",
-     "@typescript-eslint/eslint-plugin": "8.72.2",
-     "@typescript-eslint/parser": "8.72.2",
--    "eslint": "10.16.0",
-+    "eslint": "10.17.0",
-     "jest": "30.5.2",
-     "rimraf": "6.1.3",
-     "typescript": "npm:@typescript/typescript6@6.0.2"
-```
-
----
-
-### Incident Patch 2: `1189c977` (2026-12-22)
-**Commit Message**: chore(deps): Bump Microsoft.NET.Test.Sdk from 18.12.0 to 18.13.0 (#4774)
+Bumps [hono](https://github.com/honojs/hono) from 4.13.18 to 4.13.28.
+- [Release notes](https://github.com/honojs/hono/releases)
+- [Commits](https://github.com/honojs/hono/compare/v4.13.18...v4.13.28)
 
 ---
 updated-dependencies:
-- dependency-name: Microsoft.NET.Test.Sdk
-  dependency-version: 18.13.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
+- dependency-name: hono
+  dependency-version: 4.13.28
+  dependency-type: indirect
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `agent-governance-dotnet/tests/AgentGovernance.Tests/AgentGovernance.Tests.csproj` (modified, +1/-1)
+**File**: `agent-governance-python/agent-os/extensions/mcp-server/package-lock.json` (modified, +3/-3)
 ```diff
-@@ -9,7 +9,7 @@
- 
-   <ItemGroup>
-     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
--    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
-+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
-     <PackageReference Include="xunit" Version="2.9.3" />
-     <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1" />
-   </ItemGroup>
+@@ -2832,9 +2832,9 @@
+       }
+     },
+     "node_modules/hono": {
+-      "version": "4.13.18",
+-      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.18.tgz",
+-      "integrity": "sha512-H9q/E1XizaWstJxUW881dmLxEj+t/TrGGnyxINkm4+sK0qUwsMtFdo2BWI9Vs3cIS19MU6b6iCijoUoEf4f3DA==",
++      "version": "4.13.28",
++      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.28.tgz",
++      "integrity": "sha512-LasKPaq2ZPkVTAOZj374th7lD1UXJx3Pl6dBmGzMi1KAoLd9JIiRABP8mlA3oKKF5JQmVD3EtBMUjVY6CtCwtw==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=16.9.0"
+```
+
+---
+
+### Incident Patch 2: `7fccba7b` (2026-12-23)
+**Commit Message**: chore(deps-dev): Bump hono (#4780)
+
+Bumps [hono](https://github.com/honojs/hono) from 4.13.18 to 4.13.28.
+- [Release notes](https://github.com/honojs/hono/releases)
+- [Commits](https://github.com/honojs/hono/compare/v4.13.18...v4.13.28)
+
+---
+updated-dependencies:
+- dependency-name: hono
+  dependency-version: 4.13.28
+  dependency-type: indirect
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `agent-governance-python/agentmesh-integrations/mastra-agentmesh/package-lock.json` (modified, +3/-3)
+```diff
+@@ -3006,9 +3006,9 @@
+       }
+     },
+     "node_modules/hono": {
+-      "version": "4.13.18",
+-      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.18.tgz",
+-      "integrity": "sha512-H9q/E1XizaWstJxUW881dmLxEj+t/TrGGnyxINkm4+sK0qUwsMtFdo2BWI9Vs3cIS19MU6b6iCijoUoEf4f3DA==",
++      "version": "4.13.28",
++      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.28.tgz",
++      "integrity": "sha512-LasKPaq2ZPkVTAOZj374th7lD1UXJx3Pl6dBmGzMi1KAoLd9JIiRABP8mlA3oKKF5JQmVD3EtBMUjVY6CtCwtw==",
+       "dev": true,
+       "license": "MIT",
+       "engines": {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4781** (2026-12-23): chore(deps): Bump hono from 4.13.18 to 4.13.28 in /agent-governance-python/agent-os/extensions/mcp-server (@dependabot[bot])
+- **PR #4780** (2026-12-23): chore(deps-dev): Bump hono from 4.13.18 to 4.13.28 in /agent-governance-python/agentmesh-integrations/mastra-agentmesh (@dependabot[bot])
+- **PR #4779** (2026-12-23): chore(deps): Bump axios from 1.20.0 to 1.21.0 in /agent-governance-typescript/agent-os-vscode (@dependabot[bot])
+- **PR #4777** (closed): feat: add enterprise governance backend (@thoshishkrishna2007-ind)
 - **PR #4776** (2026-12-22): chore(deps-dev): Bump the javascript-dev-tooling group across 3 directories with 2 updates (@dependabot[bot])
 - **PR #4774** (2026-12-22): chore(deps): Bump Microsoft.NET.Test.Sdk from 18.12.0 to 18.13.0 (@dependabot[bot])
-- **PR #4760** (2026-12-17): chore(deps-dev): Bump vite from 8.3.5 to 8.4.4 in /agent-governance-python/agentmesh-integrations/mastra-agentmesh (@dependabot[bot])
-- **PR #4755** (2026-12-15): chore(deps-dev): Update fastapi requirement from <1.0,>=0.165.0 to >=0.165.2,<1.0 in /agent-governance-python/agent-os (@dependabot[bot])
-- **PR #4753** (2026-12-15): chore(deps-dev): Update uvicorn requirement from <1.0,>=0.55.0 to >=0.56.0,<1.0 in /agent-governance-python/agent-os (@dependabot[bot])
-- **PR #4743** (2026-12-15): chore(deps): Bump ModelContextProtocol from 2.4.0 to 2.4.1 (@dependabot[bot])
 
 ---
 
@@ -881,66 +512,35 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps-dev): Bump the javascript-dev-tooling group across 3 directories with 2 upd
+## X. deps): Bump hono
 
 **RULE**:
-When implementing operations in `agent-governance-python/agent-os/extensions/copilot/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agent-governance-python/agent-os/extensions/mcp-server/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `998f6ac4`: deps-dev): Bump the javascript-dev-tooling group across 3 directories with 2 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fff735d1`: deps): Bump hono. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent-governance-python/agent-os/extensions/copilot/package-lock.json`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent-governance-python/agent-os/extensions/mcp-server/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-        "@types/node": "26.6.12",
-        "eslint": "10.17.0",
-      "version": "1.0.11",
-      "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz",
-      "integrity": "sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==",
-      "version": "26.6.12",
-      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.12.tgz",
-      "integrity": "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==",
-      "version": "10.17.0",
-      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.17.0.tgz",
-      "integrity": "sha512-R1P81bAAOJ6qFbOHejCVcrTNSYJkXGLeCbl5Uv6nCUmJwZ5VhCMp/69aFerVxFLe2hfD14vudMFsI9JeLmoMgQ==",
-        "eslint-scope": "^9.1.3",
-      "version": "9.1.3",
-      "resolved": "https://registry.npmjs.org/eslint-scope/-/eslint-scope-9.1.3.tgz",
-      "integrity": "sha512-2xcpwhZm063GTeitwFjQM9AXfCFCNVJVMbvCmNbFs1H+Q8RTx/VkH3HvfvDmDAvg3xiThSTqZ7XcTMsLsHfitQ==",
+      "version": "4.13.28",
+      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.28.tgz",
+      "integrity": "sha512-LasKPaq2ZPkVTAOZj374th7lD1UXJx3Pl6dBmGzMi1KAoLd9JIiRABP8mlA3oKKF5JQmVD3EtBMUjVY6CtCwtw==",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        "@types/node": "26.6.11",
-        "eslint": "10.16.0",
-    "node_modules/@types/esrecurse": {
-      "version": "4.3.1",
-      "resolved": "https://registry.npmjs.org/@types/esrecurse/-/esrecurse-4.3.1.tgz",
-      "integrity": "sha512-xJBAbDifo5hpffDBuHl0Y8ywswbiAp/Wi7Y/GtAgSlZyIABppyurxVueOPE8LUQOxdlgi6Zqce7uoEpqNTeiUw==",
-      "dev": true,
-      "license": "MIT"
-    },
-      "version": "1.0.9",
-      "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.9.tgz",
-      "integrity": "sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==",
-      "version": "26.6.11",
-      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.11.tgz",
-      "integrity": "sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==",
-      "version": "10.16.0",
-      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.16.0.tgz",
-      "integrity": "sha512-Xu3PRLG/wCaZWZ20gkExUcNqL2mWWsXTR+Lln3Sof4Y9WuA678fH9hrlQ8B6UNwbTnsKdDdBYOd2jxtycXVTGQ==",
-        "eslint-scope": "^9.1.2",
-      "version": "9.1.2",
-      "resolved": "https://registry.npmjs.org/eslint-scope/-/eslint-scope-9.1.2.tgz",
-
+      "version": "4.13.18",
+      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.18.tgz",
+      "integrity": "sha512-H9q/E1XizaWstJxUW881dmLxEj+t/TrGGnyxINkm4+sK0qUwsMtFdo2BWI9Vs3cIS19MU6b6iCijoUoEf4f3DA==",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `998f6ac4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fff735d1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

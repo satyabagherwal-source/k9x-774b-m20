@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source**: github ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
-> **Source Version**: `10840642`  
+> **Source Version**: `a7ae0fee`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T13:41:42.567Z  
+> **Timestamp**: 2026-12-23T05:47:41.870Z  
 > **Learning ID**: `learn-github-fallow-rs-fallow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T13:41:42.559Z  
+> **Harvest Timestamp**: 2026-12-23T05:47:41.862Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Keep TypeScript and JavaScript codebases clean without reading every line. Catches dead code, duplication, architecture rule violations, import cycles, complexity hotspots, styling drift, and weak tests. Gates PRs and guides coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5560 stars
+- **Stars / Engagement**: 5580 stars
 
 ---
 
@@ -578,20 +578,108 @@ fn create_suppression_inventory_fixture() -> WarmEngineFixture {
 //! `setup hooks install --target agent` engine so both entry points stay
 //! byte-identical.
 
-use super::{Ctx, Harness, Mode, Reason, Scope, Step, StepReport, StepStatus};
+use super::{Ctx, Harness, Mode, Reason, Scope, Step, StepReport, StepRow as _, StepStatus};
 use crate::agent_install::CtxFlags;
 use crate::setup_hooks::SetupHooksFlags;
 use crate::setup_hooks::{
     AgentsBlockReport, AgentsOutcome, GateReport, HookAgentArg, ScriptOutcome, SettingsOutcome,
-    SetupHooksOptions, execute_agent_hooks, symlinked_hook_target,
+    SetupHooksOptions, execute_agent_hooks, gate_script_refusal, symlinked_hook_target,
 };
 
 pub fn install(ctx: &Ctx, harnesses: &[Harness]) -> Vec<StepReport> {
+    let blockers = preflight(ctx, harnesses);
+    if !blockers.is_empty() {
+        return blockers;
+    }
     harnesses.iter().flat_map(|h| run(ctx, *h)).collect()
 }
 
 pub fn uninstall(ctx: &Ctx, harnesses: &[Harness]) -> Vec<StepReport> {
+    let blockers = preflight(ctx, harnesses);
+    if !blockers.is_empty() {
+        return blockers;
+    }
     harnesses.iter().flat_map(|h| run(ctx, *h)).collect()
+}
+
+/// Pre-validate all selected harness gates before any harness writes or deletes
+/// files. Returns blocker rows when any gate would refuse or fail.
+pub fn preflight(ctx: &Ctx, harnesses: &[Harness]) -> Vec<StepReport> {
+    let mut blockers = Vec::new();
+    for &harness in harnesses {
+        let Some(agent) = hook_agent(harness) else {
+            continue;
+        };
+        let dry_opts = hook_options(ctx, agent, true);
+        match symlinked_hook_target(&dry_opts, ctx.mode) {
+            Ok(Some(_)) => continue,
+            Ok(None) => {}
+            Err(message) => {
+                blockers.push(StepReport::failed(
+                    Some(harness),
+                    Step::Hooks,
+                    ctx.scope(),
+                    message,
+                ));
+                continue;
+            }
+        }
+        match gate_script_refusal(&dry_opts, ctx.mode) {
+            Ok(Some((script_path, message))) => {
+                blockers.push(
+                    StepReport::new(Some(harness), Step::Hooks, StepStatus::Refused, ctx.scope())
+                        .path(ctx, &script_path)
+                        .reason(Reason::UserEdited)
+                        .detail(message),
+                );
+                continue;
+            }
+            Ok(None) => {}
+            Err(message) => {
+                blockers.push(StepReport::failed(
+                    Some(harness),
+                    Step::Hooks,
+                    ctx.scope(),
+                    message,
+                ));
+                continue;
+            }
+        }
+        if let Err(message) = execute_agent_hooks(&dry_opts, ctx.mode) {
+            blockers.push(StepReport::failed(
+                Some(harness),
+                Step::Hooks,
+                ctx.scope(),
+                message,
+            ));
+        }
+    }
+    blockers
+}
+
+const fn hook_agent(harness: Harness) -> Option<HookAgentArg> {
+    match harness {
+        Harness::Claude => Some(HookAgentArg::Claude),
+        Harness::Codex => Some(HookAgentArg::Codex),
+        Harness::Grok => Some(HookAgentArg::Grok),
+        Harness::Opencode | Harness::Gemini | Harness::Copilot => None,
+    }
+}
+
+fn hook_options(ctx: &Ctx, agent: HookAgentArg, dry_run: bool) -> SetupHooksOptions<'_> {
+    SetupHooksOptions {
+        root: &ctx.root,
+        agent: Some(agent),
+        flags: fallow_types::flag_set!(SetupHooksFlags {
+            DRY_RUN: dry_run,
+            FORCE: ctx.flags.contains(CtxFlags::FORCE),
+            USER: ctx.flags.contains(CtxFlags::USER),
+            GITIGNORE_CLAUDE: ctx.flags.contains(CtxFlags::GITIGNORE_CLAUDE),
+            UNINSTALL: ctx.mode == Mode::Uninstall,
+        }),
+        home: ctx.home.as_deref(),
+        strict: ctx.strict,
+    }
 }
 
 fn run(ctx: &Ctx, harness: Harness) -> Vec<StepReport> {
@@ -621,25 +709,32 @@ fn run(ctx: &Ctx, harness: Harness) -> Vec<StepReport> {
             ];
         }
     };
-    let opts = SetupHooksOptions {
-        root: &ctx.root,
-        agent: Some(agent),
-        flags: fallow_types::flag_set!(SetupHooksFlags {
-            DRY_RUN: ctx.flags.contains(CtxFlags::DRY_RUN),
-            FORCE: ctx.flags.contains(CtxFlags::FORCE),
-            USER: ctx.flags.contains(CtxFlags::USER),
-            GITIGNORE_CLAUDE: ctx.flags.contains(CtxFlags::GITIGNORE_CLAUDE),
-            UNINSTALL: ctx.mode == Mode::Uninstall,
-        }),
-        home: ctx.home.as_deref(),
-        strict: ctx.strict,
-    };
+    let opts = hook_options(ctx, agent, ctx.flags.contains(CtxFlags::DRY_RUN));
     match symlinked_hook_target(&opts, ctx.mode) {
         Ok(Some(target)) => {
             return vec![
                 StepReport::new(Some(harness), Step::Hooks, StepStatus::Skipped, ctx.scope())
                     .path(ctx, &target.path)
                     .symlinked(ctx, &target.link),
+            ];
+        }
+        Ok(None) => {}
+        Err(message) => {
+            return vec![StepReport::failed(
+                Some(harness),
+                Step::Hooks,
+                ctx.scope(),
+                message,
+            )];
+        }
+    }
+    match gate_script_refusal(&opts, ctx.mode) {
+        Ok(Some((script_path, message))) => {
+            return vec![
+                StepReport::new(Some(harness), Step::Hooks, StepStatus::Refused, ctx.scope())
+                    .path(ctx, &script_path)
+                    .reason(Reason::UserEdited)
+                    .detail(message),
             ];
         }
         Ok(None) => {}
@@ -721,7 +816,8 @@ fn gate_steps(
         .path(ctx, &gate.script_path)
         .detail("gate script");
     if matches!(gate.script_outcome, ScriptOutcome::UserEditedPreserved) {
-        script.detail = Some("no fallow marker; pass --force to replace it".to_string());
+        script.detail =
+            Some("modified or not fallow-generated; pass --force to replace it".to_string());
     }
     script.reason = reason;
     vec![handler, script]
@@ -742,13 +838,7 @@ fn routing_block_step(ctx: &Ctx, harness: Harness, block: &AgentsBlockReport) ->
         }
         _ => "routing block".to_string(),
     };
-    let mut step = StepReport::new(Some(harness), Step::Hooks, status, Scope::Shared)
-        .path(ctx, &block.path)
-        .detail(detail);
-    step.reason = reason;
-    step
-}
-
+    let mut step = StepReport::new(Some(harness), Step::Hooks, status
 ```
 
 ### Core Architecture Module: `crates/cli/src/cli_hooks/hook_runtime.rs`
@@ -1105,10 +1195,13 @@ use std::path::Path;
 use std::process::ExitCode;
 
 use fallow_config::OutputFormat;
-use serde::Serialize;
+use fallow_output::{
+    HookActionEntry, HookActionKind, HookActionOutcome, HookActionSurface, HooksActionOutput,
+    HooksTarget,
+};
 
 use crate::error::emit_input_error_with_style;
-use crate::init::{self, GitHookManager, GitHookOutcome, GitHookReport};
+use crate::init::{self, GitHookOutcome, GitHookReport};
 use crate::json_style::JsonStyle;
 use crate::setup_hooks;
 
@@ -1207,34 +1300,6 @@ pub enum HooksCli {
     },
 }
 
-#[derive(Serialize)]
-struct HookActionEntry {
-    surface: &'static str,
-    kind: &'static str,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    path: Option<String>,
-    outcome: &'static str,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    detail: Option<String>,
-}
-
-#[derive(Serialize)]
-struct HooksActionEnvelope {
-    kind: &'static str,
-    mode: Mode,
-    target: &'static str,
-    dry_run: bool,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    manager: Option<GitHookManager>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    path: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    outcome: Option<GitHookOutcome>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    hint: Option<String>,
-    entries: Vec<HookActionEntry>,
-}
-
 pub fn run_hooks_command(
     root: &Path,
     subcommand: HooksCli,
@@ -1265,32 +1330,22 @@ fn ensure_hooks_output_format(
     ))
 }
 
-fn emit_hooks_json(
-    envelope: &HooksActionEnvelope,
-    output: OutputFormat,
-    json_style: JsonStyle,
-) -> ExitCode {
-    match json_style.serialize(envelope) {
-        Ok(json) => {
-            crate::report::sink::outln!("{json}");
-            ExitCode::SUCCESS
-        }
-        Err(error) => emit_input_error_with_style(
-            &format!("failed to serialize hooks output: {error}"),
-            output,
-            json_style,
-        ),
-    }
+fn emit_hooks_json(envelope: &HooksActionOutput, json_style: JsonStyle) -> ExitCode {
+    let kind = match envelope.mode {
+        Mode::Install => "hooks-install",
+        Mode::Uninstall => "hooks-uninstall",
+    };
+    crate::report::emit_kind_json(envelope, kind, json_style, crate::exit_codes::EXIT_OK)
 }
 
-fn git_hook_envelope(mode: Mode, dry_run: bool, report: &GitHookReport) -> HooksActionEnvelope {
+fn git_hook_envelope(mode: Mode, dry_run: bool, report: &GitHookReport) -> HooksActionOutput {
     let outcome_name = match report.outcome {
-        GitHookOutcome::Created => "created",
-        GitHookOutcome::Updated => "updated",
-        GitHookOutcome::Unchanged => "unchanged",
-        GitHookOutcome::Removed => "removed",
-        GitHookOutcome::NotPresent => "not_present",
-        GitHookOutcome::Manual => "manual",
+        GitHookOutcome::Created => HookActionOutcome::Created,
+        GitHookOutcome::Updated => HookActionOutcome::Updated,
+        GitHookOutcome::Unchanged => HookActionOutcome::Unchanged,
+        GitHookOutcome::Removed => HookActionOutcome::Removed,
+        GitHookOutcome::NotPresent => HookActionOutcome::NotPresent,
+        GitHookOutcome::Manual => HookActionOutcome::Manual,
     };
     let detail = match (report.outcome, dry_run) {
         (GitHookOutcome::Created, true) => Some("would create".to_owned()),
@@ -1303,21 +1358,17 @@ fn git_hook_envelope(mode: Mode, dry_run: bool, report: &GitHookReport) -> Hooks
         (GitHookOutcome::NotPresent, _) => Some("not present".to_owned()),
         (GitHookOutcome::Manual, _) => Some("manual configuration required".to_owned()),
     };
-    HooksActionEnvelope {
-        kind: match mode {
-            Mode::Install => "hooks-install",
-            Mode::Uninstall => "hooks-uninstall",
-        },
+    HooksActionOutput {
         mode,
-        target: "git",
+        target: HooksTarget::Git,
         dry_run,
         manager: Some(report.manager),
         path: report.path.clone(),
         outcome: Some(report.outcome),
         hint: report.hint.clone(),
         entries: vec![HookActionEntry {
-            surface: "git",
-            kind: "hook",
+            surface: HookActionSurface::Git,
+            kind: HookActionKind::Hook,
             path: report.path.clone(),
             outcome: outcome_name,
             detail,
@@ -1327,36 +1378,36 @@ fn git_hook_envelope(mode: Mode, dry_run: bool, report: &GitHookReport) -> Hooks
 
 fn push_gate_entries(
     entries: &mut Vec<HookActionEntry>,
-    surface: &'static str,
+    surface: HookActionSurface,
     root: &Path,
     gate: &GateReport,
     dry_run: bool,
     mode: Mode,
 ) {
     let settings_outcome = match gate.settings_outcome {
-        SettingsOutcome::Created => "created",
-        SettingsOutcome::Updated { .. } => "updated",
-        SettingsOutcome::Unchanged { .. } => "unchanged",
-        SettingsOutcome::NotPresent => "not_present",
+        SettingsOutcome::Created => HookActionOutcome::Created,
+        SettingsOutcome::Updated { .. } => HookActionOutcome::Updated,
+        SettingsOutcome::Unchanged { .. } => HookActionOutcome::Unchanged,
+        SettingsOutcome::NotPresent => HookActionOutcome::NotPresent,
     };
     entries.push(HookActionEntry {
         surface,
-        kind: "settings",
+        kind: HookActionKind::Settings,
         path: Some(display_rel(root, &gate.settings_path)),
         outcome: settings_outcome,
         detail: Some(describe_settings(&gate.settings_outcome, dry_run)),
     });
     let script_outcome = match gate.script_outcome {
-        ScriptOutcome::Created => "created",
-        ScriptOutcome::Updated => "updated",
-        ScriptOutcome::Unchanged => "unchanged",
-        ScriptOutcome::Removed => "removed",
-        ScriptOutcome::UserEditedPreserved => "user_edited_preserved",
-        ScriptOutcome::NotPresent => "not_present",
+        ScriptOutcome::Created => HookActionOutcome::Created,
+        ScriptOutcome::Updated => HookActionOutcome::Updated,
+        ScriptOutcome::Unchanged => HookActionOutcome::Unchanged,
+        ScriptOutcome::Removed => HookActionOutcome::Removed,
+        ScriptOutcome::UserEditedPreserved => HookActionOutcome::UserEditedPreserved,
+        ScriptOutcome::NotPresent => HookActionOutcome::NotPresent,
     };
     entries.push(HookActionEntry {
         surface,
-        kind: "script",
+        kind: HookActionKind::Script,
         path: Some(display_rel(root, &gate.script_path)),
         outcome: script_outcome,
         detail: Some(describe_script(&gate.script_outcome, dry_run, mode)),
@@ -1365,23 +1416,23 @@ fn push_gate_entries(
 
 fn push_agents_block_entry(
     entries: &mut Vec<HookActionEntry>,
-    surface: &'static str,
+    surface: HookActionSurface,
     root: &Path,
     block: &AgentsBlockReport,
     dry_run: bool,
     mode: Mode,
 ) {
     let outcome = match block.outcome {
-        AgentsOutcome::Inserted => "inserted",
-        AgentsOutcome::Replaced => "replaced",
-        AgentsOutcome::Unchanged => "unchanged",
-        AgentsOutcome::Removed => "removed",
-        AgentsOutcome::MalformedPreserved => "malformed_preserved",
-        AgentsOutcome::NotPresent => "not_present",
+        AgentsOutcome::Inserted => HookActionOutcome::Inserted,
+        AgentsOutcome::Replaced => HookActionOutcome::Replaced,
+        AgentsOutcome::Unchanged => HookActionOutcome::Unchanged,
+        AgentsOutcome::Removed => HookActionOutcome::Removed,
+        AgentsOutcome::MalformedPreserved => HookActionOutcome::MalformedPreserved,
+        AgentsOutcome::NotPresent => HookActionOutcome::NotPresent,
     };
     entries.push(HookActionEntry {
         surface,
-        kind: "agents_block",
+        kind: HookActionKind::AgentsBlock,
         path: Some(display_rel(root, &block.path)),
         outcome,
         detail: Some(describe_agents(&block.outcome, dry_run, mode)),
@@ -1393,8 +1444,31 @@ fn agent_hooks_envelope(
     mode: Mode,
     dry_run: bool,
     report: &setup_hooks::Report,
-) -> HooksActionEnvelope {
-    let mut ent
+) -> HooksActionOutput {
+    let mut entries = Vec::new();
+    if let Some(claude) = &report.claude {
+        push_gate_entries(
+            &mut entries,
+            HookActionSurface::Claude,
+            root,
+            claude,
+            dry_run,
+            mode,
+        );
+    }
+    if let Some(grok) = &report.grok {
+        push_gate_entries(
+            &mut entries,
+            HookActionSurface::Grok,
+            root,
+            grok,
+            dry_run,
+            mode,
+        );
+    }
+    if let Some(codex) = &report.codex {
+        push_gate_entries(
+  
 ```
 
 ### Core Architecture Module: `crates/cli/src/init_git_hook_location.rs`
@@ -1647,14 +1721,13 @@ mod grok;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use serde::Serialize;
-
 #[path = "setup_hooks_symlink_guard.rs"]
 pub mod symlink_guard;
 pub use symlink_guard::{execute_agent_hooks, symlinked_hook_target};
 
 #[path = "setup_hooks_gitignore.rs"]
 mod gitignore;
+use crate::report::sink::outln;
 use crate::state_file::{read_optional_text, read_optional_text_in_root as read_in_root};
 pub use gitignore::ensure_gitignore_entry;
 use gitignore::gitignore_needs_entry;
@@ -1665,7 +1738,7 @@ pub use options::{HookAgentArg, SetupHooksFlags, SetupHooksOptions};
 
 #[path = "setup_hooks_status.rs"]
 mod status;
-use status::{HookInspection, gate_hook_status};
+use status::{HookInspection, gate_hook_status, render_hooks_status_json};
 pub use status::{HookSurfaceStatus, HooksStatusReport, grok_status};
 
 #[path = "setup_hooks_render.rs"]
@@ -1678,7 +1751,8 @@ use render::posix_single_quote;
 #[cfg(test)]
 pub use render::{FALLOW_GATE_SCRIPT, render_gate_script, rendered_gate_script};
 pub use render::{
-    is_generated_gate_script, is_strict_gate_script, is_user_scope_gate_script, render_event_script,
+    GateScope, is_generated_gate_script, is_strict_gate_script, is_unmodified_gate_script,
+    is_user_scope_gate_script, render_event_script,
 };
 pub use script::strict_choice;
 
@@ -1761,21 +1835,7 @@ const CODEX_GATE_WINDOWS_SUFFIX: &str = "\\.codex\\hooks\\fallow-gate.sh";
 /// the gate.
 const CODEX_HOOK_MATCHER: &str = "^Bash$";
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "snake_case")]
-pub enum Mode {
-    Install,
-    Uninstall,
-}
-
-impl Mode {
-    pub const fn as_str(self) -> &'static str {
-        match self {
-            Self::Install => "install",
-            Self::Uninstall => "uninstall",
-        }
-    }
-}
+pub use fallow_output::SetupMode as Mode;
 
 #[cfg(test)]
 fn run_setup_hooks(opts: &SetupHooksOptions<'_>) -> ExitCode {
@@ -1816,7 +1876,7 @@ pub fn run_hooks_status(
     match output {
         fallow_config::OutputFormat::Json => match render_hooks_status_json(&report, json_style) {
             Ok(json) => {
-                crate::report::sink::outln!("{json}");
+                outln!("{json}");
                 ExitCode::SUCCESS
             }
             Err(error) => crate::error::emit_input_error_with_style(
@@ -1826,18 +1886,27 @@ pub fn run_hooks_status(
             ),
         },
         fallow_config::OutputFormat::Human => {
-            println!("Git hook: {}", describe_status(&report.git));
-            println!("Claude hook: {}", describe_status(&report.claude));
-            println!("Grok Build hook: {}", describe_status(&report.grok));
-            println!("Codex hook: {}", describe_status(&report.codex_gate));
-            println!("Codex block: {}", describe_status(&report.codex));
+            outln!("Git hook: {}", describe_status(&report.git));
+            outln!("Claude hook: {}", describe_status(&report.claude));
+            outln!("Grok Build hook: {}", describe_status(&report.grok));
+            outln!("Codex hook: {}", describe_status(&report.codex_gate));
+            outln!("Codex block: {}", describe_status(&report.codex));
             ExitCode::SUCCESS
         }
         _ => crate::error::emit_input_error("setup hooks status supports human and json", output),
     }
 }
 
-fn re
+#[derive(Debug, Default)]
+struct Plan {
+    claude: Option<GateTargets>,
+    grok: Option<GateTargets>,
+    codex: Option<CodexTargets>,
+}
+
+#[derive(Debug)]
+struct CodexTargets {
+    /// `None` under `--user`: the routing block lives in th
 ```
 
 
@@ -1846,11 +1915,11 @@ fn re
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7058** (2026-12-21): **Agent gate on Windows does not follow `cd C:/...` and audits the session directory instead**
-  *Symptoms*: ### What happened?  On Windows, the agent commit gate does not follow `cd C:/...`. It audits the session directory instead of the worktree that the commit goes to, so the commit passes unchecked.  | Command, with the session in `main` | Audited | Result | |---|---|---| | `cd /c/demo/feature && git commit -m x` | `feature` | blocked, correct | | `git -C C:/demo/feature commit -m x` | `feature` | blocked, correct | | `cd C:/demo/feature && git commit -m x` | **`main`** | **passes, wrong** |  ### Reproduction  Run in Git Bash on Windows:  ```bash cd "$(mktemp -d)" && mkdir main && cd main git init -q -b main echo '{"name":"demo","private":true,"main":"index.js"}' > package.json echo 'console.log("hi");' > index.js echo node_modules > .gitignore npm i -D fallow@3.59.1 --silent npx fallow hooks install --target agent git add -A && git commit -qm init  # A worktree with one unused file, which the gate should block. git worktree add -q ../feature -b feature echo 'export const unused = 1;' > ../feature/dead.js git -C ../feature add -A  session=$(cygpath -m "$PWD")               # C:/.../main win=$(cygpath -m "$(cd ../feature && pwd)") # C:/.../feature unix=$(cygpath -u "$win")                  # /c/.../feature  for cmd in "cd $unix && git commit -m x" "git -C $win commit -m x" "cd $win && git commit -m x"; do   echo "\$ $cmd"   printf '{"cwd":"%s","tool_name":"Bash","tool_input":{"command":"%s"}}' "$session" "$cmd" |     FALLOW_AUDIT_BASE=main FALLOW_GATE_DEBUG=1 bash .claude/hooks/f
+- **Issue #7289** (2026-12-23): **False positive: unused-class-member on an instance from an async helper that wraps an imported factory**
+  *Symptoms*: v4 reports a class member as unused when the instance comes from an async helper, and that helper gets the instance from an imported async factory. 3.59.1 credits the member. `fallow dead-code` can thus exit 1 after the upgrade on unchanged code.  ### Reproduction  `package.json`  ```json { "name": "t", "version": "1.0.0", "type": "module", "main": "src/main.ts" } ```  `src/store.ts`  ```ts export class Store {   static async load(): Promise<Store> {     return new Store();   }   async open(id: string) {     return id;   } } ```  `src/factory.ts`  ```ts import { Store } from "./store.js"; export async function createStore(): Promise<Store> {   const store = await Store.load();   return store; } ```  `src/main.ts`  ```ts import { createStore } from "./factory.js"; async function setup() {   const store = await createStore();   return { store }; } const { store } = await setup(); await store.open("a"); ```  ### Result  | Version | Command | Unused members | | --- | --- | --- | | 3.59.1 | `fallow dead-code --unused-class-members` | none | | 4.0.0 (`main` at cd953f810) | `fallow dead-code --only-rules unused-class-member` | `Store.open` |  ### What changes the result  - An explicit return type on `setup` (`Promise<{ store: Store }>`) does not help. - `return store` in place of `return { store }` gives the same false positive. - v4 credits the member when `setup` calls `Store.load()` directly.  ### Expected  v4 credits `Store.open`, as 3.59.1 does.  A public project that uses this
 
-- **Issue #7036** (2026-12-19): **audit JSON omits skipped-large-file when only health or duplication skipped the file**
-  *Symptoms*: ## Problem  `fallow audit --format json` omits `skipped-large-file` when only the health or the duplication walk skipped the file. A consumer cannot see that a section did not read part of the code.  This is the same gap as #7028, for the skip kinds of the walk. #7028 covers only files that failed to read or to parse.  ## Reproduction  Measured on `main` at adf122119ee and with the fix for #7022. A project with one entry file, an unused `orphan.ts` and a `huge.test.ts` above the size limit of 5 MiB. A second commit changes `orphan.ts`.  | Command | `skipped-large-file` in the report | | --- | --- | | `fallow health` | yes | | `fallow dupes` | yes | | `fallow audit --base HEAD~1 --only dead-code` | yes, under `dead_code.workspace_diagnostics` | | `fallow audit --base HEAD~1 --only health` | no | | `fallow audit --base HEAD~1 --only dupes` | no | | `fallow audit --base HEAD~1 --production-dead-code` | no |  The result does not depend on the order of the walks.  ## Cause  `crates/cli/src/audit_output.rs` near lines 1398 and 1478 serializes only the duplication payload and the health report. `crates/output/src/audit_output.rs` near line 162 keeps only run notices at the root. `crates/api/src/runtime_json.rs` near line 217 selects run notices too.  ## Expected  Use the rule of #7028: a skip that the dead-code section does not report goes into the `workspace_diagnostics` array at the `audit` root, one entry per file, in a fixed order. No new field.  ## Checks for the fix  - The six
+- **Issue #7191** (2026-12-22): **Review envelope reports `exit_code: 0` when the process exits 1**
+  *Symptoms*: `fallow --format review-github` prints a review envelope with `exit_code: 0` when an enforced gate fails and the process exits 1. The `json` format of the same run prints `exit_code: 1`.  ## Reproduction  1. Create a project with one unused export and one unused dependency. 2. Run `fallow dead-code --format review-github --quiet`. 3. Compare `exit_code` in the document with the exit status of the process.  | Command | Format | Process | `exit_code` | | --- | --- | --- | --- | | `fallow dead-code` | `json` | 1 | 1 | | `fallow dead-code` | `review-github` | 1 | 0 | | `fallow` | `json` | 1 | 1 | | `fallow` | `review-github` | 1 | 0 |  The body of the same envelope says `Gates: failed error-severity-findings`, and `meta.check_conclusion` is `failure`.  ## Cause  `into_report` in `crates/output/src/wire.rs` adds `exit_code` from `gate_outcomes`. The review envelope has no `gate_outcomes`, so the function uses 0.  ## Expected  `exit_code` in the review envelope is the exit status of the process, as in the other reports. The render paths for `review-gitlab`, `fallow audit`, `fallow report --from` and the other analysis commands need the same check.  ## Test  `validate_review_envelope` in `crates/cli/tests/integration/schema_conformance.rs` does not compare the exit code because of this defect. Add `assert_exit_code_matches` there with the fix.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1867,1902 +1936,1005 @@ fn re
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e201b938` (2026-12-21)
-**Commit Message**: fix(extract): skip SFC data scripts, merged interface members, and env method calls (#7125)
+### Incident Patch 1: `cd953f81` (2026-12-22)
+**Commit Message**: fix: repair warm-run warnings, cache keys and linked roots (#7262)
 
-* fix(extract): skip SFC data scripts, merged interface members, and env method calls
+* fix: repair warm-run warnings, cache keys and linked roots
 
-Fix three extraction false positives in fallow-extract:
+- A graph cache hit prints the re-export cycle warnings and the warnings
+  about a tsconfig that does not load. The cache stores the tsconfig errors.
+  The cycle warnings come from the cached graph.
+- The run stores no graph cache when the resolver read a tsconfig that the
+  cache key does not cover. A stored entry would keep an old warning.
+- The graph cache keys keep a literal backslash on Unix. The keys of
+  findings do not change. GRAPH_CACHE_VERSION is 4013.
+- Each installed-read recording belongs to one worker pool, so overlapping
+  runs in one process do not share their records. A read with no known run
+  goes to each open recording.
+- The agent gate scans a command without child processes. A child that
+  fails can no longer hide a repository from the gate.
+- The resolved view and the regression recovery command print relative
+  paths when the root is behind a link.
 
-- Skip non-executable data <script> blocks (such as application/ld+json,
-  application/json, importmap, speculationrules, text/plain, and text/html)
-  during SFC script extraction while keeping HTML masking, byte offsets,
-  module scripts, and TypeScript scripts intact.
-- Skip class-member enrichment on a type-only export (such as a merged
-  interface beside a same-name exported class) when a matching value export
-  already owns those members. Preserve legitimate value aliases.
-- Skip Object.prototype method calls in callee position on process.env and
-  import.meta.env (both dot and static bracket forms) so security env-read
-  extraction keeps only real property reads.
-- Bump extraction CACHE_VERSION from 4001 to 4002 so warm caches refresh
-  affected modules.
+Closes #7052
+Closes #6993
+Closes #7037
+Closes #6976
+Closes #6836
+Closes #6995
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-* fix(extract,graph): bump graph cache version and unwrap TS callee expressions
+* fix(graph): refuse the graph cache for a missing p
 
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-------
-
-**File**: `changelog.d/fix-extract-svelte-nestjs-env-methods.md` (added, +5/-0)
+**File**: `changelog.d/fix-v401-cache-warm-hooks-symlinks.md` (added, +24/-0)
 ```diff
-@@ -0,0 +1,5 @@
+@@ -0,0 +1,24 @@
 +### Fixed
 +
-+- **SFC extraction skips data `<script>` blocks.** Data scripts such as `<script type="application/ld+json">` no longer trigger `source-parse-degraded` in Svelte and Vue components.
-+- **Merged interface and class exports no longer duplicate `unused-class-member` findings.** `enrich_local_class_exports` skips type-only exports when a matching value export already owns those class members.
-+- **Env-read extraction ignores `Object.prototype` method calls on `process.env` and `import.meta.env`.** Direct dot, bracket, and TypeScript-wrapped calls no longer report as `client-server-leak` reads. Bumped extraction `CACHE_VERSION` to `4002` and `GRAPH_CACHE_VERSION` to `4007`.
++- **A warm run repeats the warnings of a cold run.** A run that used the graph
++  cache did not print the warnings about re-export cycles, re-export self-loops
++  and a `tsconfig.json` that does not load. Each run now prints them.
++  (Closes [#7052](https://github.com/fallow-rs/fallow/issues/7052),
++  [#6993](https://github.com/fallow-rs/fallow/issues/6993))
++- **The graph cache keeps `a\b.ts` and `a/b.ts` apart on macOS and Linux.** Both
++  files had the same cache key, so a project with both files never used the
++  cache. The first run after the update builds the graph cache again.
++  (Closes [#6836](https://github.com/fallow-rs/fallow/issues/6836))
++- **Security runs that overlap in one process use the correct cache entry.** Two
++  runs in the MCP server or the Node API shared one record of the installed
++  files that they read. Each run now has its own record.
++  (Closes [#7037](https://github.com/fallow-rs/fallow/issues/7037))
++- **The agent commit gate does not lose a repository when a child process
++  fails.** The gate now finds the repositories of a `git commit` or `git push`
++  command without child processes. Run `fallow setup hooks install --target agent`
++  again to update an installed gate.
++  (Closes [#6976](https://github.com/fallow-rs/fallow/issues/6976))
++- **Fallow prints relative paths when the project root is behind a link.**
++  `fallow config show --resolved` and the recovery command for a regression
++  baseline printed absolute paths, for example in the macOS temp directory.
++  (Closes [#6995](https://github.com/fallow-rs/fallow/issues/6995))
 ```
 
-**File**: `crates/extract/src/cache/types.rs` (modified, +1/-1)
+**File**: `crates/cli/src/regression/recovery.rs` (modified, +10/-3)
 ```diff
-@@ -12,7 +12,7 @@ use crate::MemberKind;
- /// extraction semantics change, and give the reason in the commit message and
- /// the CHANGELOG. A stale version serves old extraction results from a warm
- /// cache. The `assert_cached_type_size!` guards below catch shape changes.
--pub(super) const CACHE_VERSION: u32 = 4001;
-+pub(super) const CACHE_VERSION: u32 = 4002;
- 
- /// Duplication token cache version. Bump it when duplicate tokenization,
- /// normalization, or the on-disk token cache schema changes, and give the
-```
-
-**File**: `crates/extract/src/html.rs` (modified, +13/-0)
-```diff
-@@ -340,6 +340,19 @@ fn script_source_type(script_type: ScriptTypeAttr<'_>) -> Option<SourceType> {
-         .then(SourceType::script)
+@@ -99,9 +99,7 @@ impl BaselineCommand<'_> {
+         // The loader resolves paths from the working directory. Migration uses the project root.
+         let absolute = self
+             .root_flag()
+-            .filter(|root| {
+-                path.is_relative() && std::env::current_dir().is_ok_and(|cwd| cwd != *root)
+-            })
++            .filter(|root| path.is_relative() && !is_current_dir(root))
+             .and_then(|_| std::path::absolute(path).ok());
+         append_path(
+             &mut command,
+@@ -125,6 +123,15 @@ impl BaselineCommand<'_> {
+     }
  }
  
-+/// Return `true` when the `type` attribute of a `<script>` opening tag
-+/// selects an executable JavaScript or Partytown script instead of a data
-+/// block such as `application/ld+json`, `application/json`, `importmap`, or
-+/// `speculationrules`.
-+pub fn is_executable_script_attrs(attrs: &str) -> bool {
-+    let parsed = parse_script_attrs(attrs, 0, true);
-+    script_source_type(parsed.script_type).is_some()
-+        || matches!(
-+            parsed.script_type,
-+            ScriptTypeAttr::Present(value) if value.trim().eq_ignore_ascii_case(PARTYTOWN_SCRIPT_TYPE)
-+        )
++/// True when `root` is the working directory, also through a directory link.
++fn is_current_dir(root: &Path) -> bool {
++    std::env::current_dir().is_ok_and(|cwd| {
++        cwd == root
++            || dunce::canonicalize(root)
++                .is_ok_and(|root| dunce::canonicalize(cwd).is_ok_and(|cwd| cwd == root))
++    })
 +}
 +
- /// `true` when the page has an inline script with a body. A module script can
- /// import any module, and a classic script can call `import()`. Extraction
- /// records the imports of such a script, but not the calls of the imported
+ fn flags_command(retirement: Option<&RetirementArgs>) -> String {
+     let mut command = "fallow flags --retirement".to_owned();
+     if let Some(args) = retirement {
 ```
 
-**File**: `crates/extract/src/sfc.rs` (modified, +4/-1)
+**File**: `crates/cli/src/setup_hooks/fallow-gate.sh` (modified, +26/-14)
 ```diff
-@@ -195,7 +195,10 @@ pub fn extract_sfc_scripts(source: &str) -> Vec<SfcScript> {
+@@ -1252,35 +1252,38 @@ gate_unquote() {
+   printf '%s\n' "$word"
+ }
  
-     script_blocks(source)
-         .into_iter()
--        .filter(|block| !in_ranges(&comment_ranges, block.span.start))
-+        .filter(|block| {
-+            !in_ranges(&comment_ranges, block.span.start)
-+                && crate::html::is_executable_script_attrs(&source[block.attrs.clone()])
-+        })
-         .map(|block| {
-             let attrs = &source[block.attrs.clone()];
-             let byte_offset = block.body.start;
-```
-
-**File**: `crates/extract/src/tests/js_ts/env_reads.rs` (modified, +51/-0)
-```diff
-@@ -94,3 +94,54 @@ fn skips_vite_built_ins_only_on_import_meta_env() {
-         .collect();
-     assert_eq!(names, ["process.env.SSR"]);
+-# Prints the parent directory of path $1, as dirname does for a path without
+-# a trailing slash.
++# Sets PARENT to the parent directory of path $1, as dirname does for a path
++# without a trailing slash. The command scan calls this function and gate_join
++# without `$(...)`. A child process that fails gives an empty path. The gate
++# then misses a tree without a message (issue #6976).
+ gate_parent() {
+   local p="$1"
+   if [ "$GATE_IS_WINDOWS" -eq 1 ]; then
+     case "$p" in
+       [ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz]:[\\/]*)
+         p="${p//\\//}"
+         case "$p" in
+-          ?:/*/*) printf '%s\n' "${p%/*}" ;;
+-          *) printf '%s/\n' "${p:0:2}" ;;
++          ?:/*/*) PARENT="${p%/*}" ;;
++          *) PARENT="${p:0:2}/" ;;
+         esac
+         return 0
+         ;;
+     esac
+   fi
+   case "$p" in
+-    /*/*) printf '%s\n' "${p%/*}" ;;
+-    /*) printf '/\n' ;;
+-    */*) printf '%s\n' "${p%/*}" ;;
+-    *) printf '.\n' ;;
++    /*/*) PARENT="${p%/*}" ;;
++    /*) PARENT=/ ;;
++    */*) PARENT="${p%/*}" ;;
++    *) PARENT=. ;;
+   esac
  }
-+
-+#[test]
-+fn skips_object_prototype_methods_in_callee_position() {
-+    let info = parse_ts(
-+        "export function check(other: object) {\n\
-+         \tconst a = process.env.hasOwnProperty('IS_RR_BUILD_REQUEST')\n\
-+         \tconst b = process.env['hasOwnProperty']('IS_RR_BUILD_REQUEST')\n\
-+         \tconst c = (process.env.hasOwnProperty)('IS_RR_BUILD_REQUEST')\n\
-+         \tconst d = process.env?.hasOwnProperty('IS_RR_BUILD_REQUEST')\n\
-+         \tconst e = process.env.toString()\n\
-+         \tconst f = process.env.valueOf()\n\
-+         \tconst g = process.env.isPrototypeOf(other)\n\
-+         \tconst h = process.env.propertyIsEnumerable('X')\n\
-+         \tconst i = process.env.toLocaleString()\n\
-+         \tconst j = import.meta.env.hasOwnProperty('SECRET')\n\
-+         \tconst k = import.meta.env['toString']()\n\
-+         \tconst l = process.env.hasOwnProperty!('IS_RR_BUILD_REQUEST')\n\
-+         \tconst m = (process.env.hasOwnProperty as any)('IS_RR_BUILD_REQUEST')\n\
-+         \tconst n = (process.env.hasOwnProperty satisfies Function)('IS_RR_BUILD_REQUEST')\n\
-+         \treturn [a, b, c, d, e, f, g, h, i, j, k, l, m, n]\n\
-+         }\n",
-+    );
-+    assert!(info.env_reads().is_empty(), "{:?}", info.env_reads());
-+}
-+
-+#[test]
-+fn keeps_real_env_reads_alongside_object_prototype_calls() {
-+    let info = parse_ts(
-+        "export function read() {\n\
-+         \tconst a = process.env.hasOwnProperty('IS_RR_BUILD_REQUEST') && process.env.IS_RR_BUILD_REQUEST\n\
-+         \tconst b = process.env.hasOwnProperty(process.env.SECRET_KEY)\n\
-+         \tconst c = (process.env.hasOwnProperty as any)(process.env.WRAPPED_KEY)\n\
-+         \tconst d = process.env.hasOwnProperty\n\
-+         \treturn [a, b, c, d]\n\
-+         }\n",
-+    );
-+    let names: Vec<&str> = info
-+        .env_reads()
-+        .iter()
-+        .map(|read| read.name.as_str())
-+        .collect();
-+    assert_eq!(
-+        names,
-+        [
-+            "process.env.IS_RR_BUILD_REQUEST",
-+            "process.env.SECRET_KEY",
-+            "process.env.WRAPPED_KEY",
-+            "process.env.hasOwnProperty",
-+        ]
-+    );
-+}
-```
-
-**File**: `crates/extract/src/tests/js_ts/exports.rs` (modified, +58/-0)
-```diff
-@@ -236,3 +236,61 @@ fn unions_emit_one_shared_name() {
-         ]
-     );
+ 
++# Sets JOINED to path $2 as seen from directory $1.
+ gate_join() {
+   if gate_is_abs_path "$2"; then
+-    printf '%s\n' "$2"
++    JOINED="$2"
+   else
+-    printf '%s\n' "${1:+${1%/}/}$2"
++    JOINED="${1:+${1%/}/}$2"
+   fi
  }
-+
-+#[test]
-+fn merged_interface_and_class_export_assigns_members_only_to_value_export() {
-+    for source in [
-+        "export interface NodeRouter { (): void }\nexport class NodeRouter { delete(): void {} }",
-+        "export class NodeRouter { delete(): void {} }\nexport interface NodeRouter { (): void }",
-+        "export interface NodeRouter { (): void }\nclass NodeRouter { delete(): void {} }\nexport { NodeRouter };",
-+    ] {
-+        let info = parse_source(source);
-+        let matching: Vec<_> = info
-+            .exports
-+            .iter()
-+            .filter(|export| export.name == ExportName::Named("NodeRouter".to_string()))
-+            .collect();
-+        assert_eq!(matching.len(), 2, "source:\n{source}");
-+
-+        let type_export = matching
-+            .iter()
-+            .find(|export| export.is_type_only())
-+            .expect("interface export");
-+        let value_export = matching
-+            .iter()
-+            .find(|export| !export.is_type_only())
-+            .expect("class export");
-+
-+        assert!(
-+            type_export.members().is_empty(),
-+            "merged interface export must not duplicate class members:\n{source}"
-+        );
-+        let value_member_names: Vec<&str> = value_export
-+            .members()
-+            .iter()
-+            .map(|member| member.name.as_str())
-+            .collect();
-+        assert_eq!(value_member_names, ["delete"], "source:\n{source}");
-+    }
-+}
-+
-+#[test]
-+fn local_class_value_aliases_keep_members() {
-+    let source = "class Service { run(): void {} }\nexport { Service as ApiService };\nexport default Service;";
-+    let info = parse_source(source);
-+    let alias = info
-+        .exports
-+        .iter()
-+        .find(|export| export.name == ExportName::Named("ApiService".to_string()))
-+        .expect("named alias");
-+    let default = info
-+        .exports
-+        .iter()
-+        .find(|export| export.name == ExportName::Default)
-+        .expect("default alias");
-+
-+    assert_eq!(alias.members().len(), 1);
-+    assert_eq!(alias.members()[0].name, "run");
-+    assert_eq!(default.members().len(), 1);
-+    assert_eq!(default.members()[0].name, "run");
-+}
+ 
+@@ -1430,7 +1433,8 @@ is_git_write_command() {
+               value="${value%/}"
+             fi
+             if [ "${value##*/}" = .git ]; then
+-              GIT_WRITE_CANDIDATES+=("$cd_dir$GATE_REST_SEP$(gate_parent "$value")")
++              gate_parent "$value"
++              GIT_WRITE_CANDIDATES+=("$cd_dir$GATE_REST_SEP$PARENT")
+             fi
+             ;;
+         esac
+@@ -1482,16 +1486,24 @@ is_git_write_command() {
+             ;;
+         esac
+         case "$1" in
+-          -C) dir="$(gate_join "$dir" "$value")" ;;
+-          --work-tree) GIT_WRITE_CANDIDATES+=("$cd_dir$GATE_REST_SEP$(gate_join "$dir" "$value")") ;;
++          -C)
++            gate_join "$dir" "$value"
++            dir="$JOINED"
++            ;;
++          --work-tree)
++            gate_join "$dir" "$value"
++            GIT_WRITE_CANDIDATES+=("$cd_dir$GATE_REST_SEP$JOINED")
++            ;;
+           --git-dir)
+             value="${value%/}"
+             if [ "$GATE_IS_WINDOWS" -eq 1 ]; then
+               value="${value//\\//}"
+               value="${value%/}"
+             fi
+             if [ "${value##*/}" = .git ]; then
+-              GIT_WRITE_CANDIDATES+=("$cd_dir$GATE_REST_SEP$(gate_join "$dir" "$(gate_parent "$value")")")
++              gate_parent "$value"
++              gate_join "$dir" "$PARENT"
++              GIT_WRITE_CANDIDATES+=("$cd_dir$GATE_REST_SEP$JOINED")
+             fi
+             ;;
+         esac
 ```
 
-**File**: `crates/extract/src/tests/sfc_blocks.rs` (modified, +75/-0)
+**File**: `crates/cli/src/setup_hooks_gate_tests.rs` (modified, +4/-1)
 ```diff
-@@ -162,3 +162,78 @@ mod regex_parity {
+@@ -2457,8 +2457,10 @@ fn gate_keeps_the_subshell_directory_rule_for_a_long_command() {
+ /// Homebrew bash crashes at random when it restores the locale in a forked
+ /// child, and the gate then skipped the audit without a message (issue #6949).
+ /// So no function that sets `LC_ALL` runs in `$(...)`, `<(...)` or a pipeline.
++/// The two path functions of the command scan have the same rule, because a
++/// lost child hides a tree from the gate (issue #6976).
+ #[test]
+-fn gate_sets_the_locale_only_in_the_main_shell() {
++fn gate_scans_the_command_in_the_main_shell() {
+     let script = rendered_gate_script();
+     let mut current = "";
+     let mut functions = Vec::new();
+@@ -2470,6 +2472,7 @@ fn gate_sets_the_locale_only_in_the_main_shell() {
          }
      }
- }
-+
-+#[test]
-+fn svelte_data_script_blocks_are_excluded_without_parse_degradation() {
-+    let source = concat!(
-+        "<script>export let foo;</script>\n",
-+        "<svelte:head>\n",
-+        "  <script type=\"application/ld+json\">{\"name\":\"x\"}</script>\n",
-+        "  <script type=\"application/json\">{\"a\":1}</script>\n",
-+        "  <script type=\"importmap\">{\"imports\":{}}</script>\n",
-+        "  <script type=\"speculationrules\">{\"prerender\":[]}</script>\n",
-+        "  <script type=\"text/plain\">not js {{</script>\n",
-+        "  <script type=\"text/html\"><div>hi</div></script>\n",
-+        "</svelte:head>\n",
-+        "<p>{foo}</p>\n",
-+    );
-+
-+    let scripts = extract_sfc_scripts(source);
-+    assert_eq!(scripts.len(), 1);
-+    assert_eq!(scripts[0].body, "export let foo;");
-+    assert_eq!(scripts[0].byte_offset, "<script>".len());
-+
-+    let template_regions = extract_sfc_template_regions(source);
-+    assert!(
-+        template_regions
-+            .iter()
-+            .all(|region| !region.body.contains("application/ld+json")
-+                && !region.body.contains("\"name\"")),
-+        "data scripts must stay masked from template regions"
-+    );
-+
-+    let module = crate::sfc::parse_sfc_to_module_with_mode(
-+        fallow_types::discover::FileId(0),
-+        std::path::Path::new("Plain.svelte"),
-+        source,
-+        0,
-+        false,
-+        crate::module_parse::ExtractionGates::STANDARD,
-+    );
-+    assert_eq!(
-+        module.parse_error_count, 0,
-+        "data script must not trigger parse errors"
-+    );
-+    assert!(
-+        !module
-+            .module_flags
-+            .contains(fallow_types::extract::ModuleFlags::PARSE_PANICKED),
-+        "data script must not trigger parse panic flag"
-+    );
-+}
-+
-+#[test]
-+fn executable_script_type_variants_are_preserved() {
-+    let source = concat!(
-+        "<script module lang=\"ts\">export const a: number = 1;</script>\n",
-+        "<script type=\"module\">export const b = 2;</script>\n",
-+        "<script type=\"text/javascript; charset=utf-8\">const c = 3;</script>\n",
-+        "<script data-type=\"application/ld+json\">const d = 4;</script>\n",
-+        "<script type=\"application/ld+json\">{\"ignored\":true}</script>\n",
-+    );
-+    let scripts = extract_sfc_scripts(source);
-+    assert_eq!(scripts.len(), 4);
-+    assert!(
-+        scripts[0]
-+            .flags
-+            .contains(crate::sfc::SfcScriptFlags::IS_CONTEXT_MODULE)
-+    );
-+    assert!(
-+        scripts[0]
-+            .flags
-+            .contains(crate::sfc::SfcScriptFlags::IS_TYPESCRIPT)
-+    );
-+    assert_eq!(scripts[1].body, "export const b = 2;");
-+    assert_eq!(scripts[2].body, "const c = 3;");
-+    assert_eq!(scripts[3].body, "const d = 4;");
-+}
+     assert!(functions.contains(&"gate_replace"), "{functions:?}");
++    functions.extend(["gate_join", "gate_parent"]);
+     for name in functions {
+         for prefix in ["$(", "<(", "| "] {
+             let call = format!("{prefix}{name} ");
 ```
 
-**File**: `crates/extract/src/visitor/local_class_heritage.rs` (modified, +23/-1)
+**File**: `crates/cli/tests/integration/config_resolved_tests.rs` (modified, +38/-21)
 ```diff
-@@ -1,7 +1,7 @@
- //! Builds the heritage of exported classes from the classes that the file
- //! declares locally.
- 
--use fallow_types::extract::{ClassHeritageInfo, MemberAccess, SemanticFact};
-+use fallow_types::extract::{ClassHeritageInfo, ExportName, MemberAccess, SemanticFact};
- use rustc_hash::{FxHashMap, FxHashSet};
- 
- use super::{LocalClassExportInfo, ModuleInfoExtractor};
-@@ -29,6 +29,21 @@ impl ModuleInfoExtractor {
-             return;
-         }
- 
-+        // Skip type-only exports (for example a merged `export interface Foo`
-+        // beside `export class Foo`) when a value export with the same export
-+        // name and local class already owns the class members.
-+        let value_exported_classes: Vec<(ExportName, &str)> = self
-+            .exports
-+            .iter()
-+            .filter(|export| !export.is_type_only())
-+            .filter_map(|export| {
-+                let local_name = export.local_name()?;
-+                self.local_class_exports
-+                    .get_key_value(local_name)
-+                    .map(|(class_name, _)| (export.name.clone(), class_name.as_str()))
-+            })
-+            .collect();
-+
-         let mut heritage_names: FxHashSet<String> = self
-             .class_heritage
-             .iter()
-@@ -44,6 +59,13 @@ impl ModuleInfoExtractor {
-             else {
-                 continue;
-             };
-+            if export.is_type_only()
-+                && value_exported_classes
-+                    .iter()
-+                    .any(|(name, local)| *local == class_name.as_str() && name == &export.name)
-+            {
-+                continue;
-+            }
-             let enriched = enriched_exports.entry(class_name.as_str()).or_insert(0);
-             if *enriched == MAX_ENRICHED_EXPORTS_PER_CLASS {
-                 continue;
-```
-
----
-
-### Incident Patch 2: `c36c0b6f` (2026-12-21)
-**Commit Message**: fix(cli): preserve summary paths, hook JSON, Bun labels, and cached mutation header (#7118)
-
-* fix(cli): preserve summary paths, hook JSON, Bun labels, and cached mutation header
-
-- Preserve repository-relative paths in single and combined GitHub summaries while keeping the absolute-path privacy guard.
-- Emit structured wire-envelope JSON for setup hooks install and uninstall across git and agent targets, and treat identical managed Git hooks as unchanged on repeat runs.
-- Prefer explicit package manager evidence for workspace detection, avoid labeling settings-only pnpm-workspace.yaml files as monorepos, and disclose init seed overrides against defaults in init and recommend.
-- Report a cached or neutral header in human mutation output when no project tests ran in the current invocation.
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* fix(cli): harden hook uninstall, summary paths, and mutation header
-
-Require an exact match against unmodified Fallow-managed Git hook templates
-before `setup hooks uninstall --target git` removes a hook without `--force`.
-Read existing Git hooks as raw bytes so `--force` can replace non-UTF-8 files,
-and repair a missing Unix executable bit on
-
-**File**: `crates/cli/src/cli_hooks/mod.rs` (modified, +331/-34)
-```diff
-@@ -1,9 +1,16 @@
--use crate::setup_hooks::SetupHooksFlags;
-+use crate::setup_hooks::{
-+    AgentsBlockReport, AgentsOutcome, GateReport, Mode, ScriptOutcome, SettingsOutcome,
-+    SetupHooksFlags, describe_agents, describe_script, describe_settings, display_rel,
-+};
- use std::path::Path;
- use std::process::ExitCode;
- 
--use crate::error::emit_input_error;
--use crate::init;
-+use fallow_config::OutputFormat;
-+use serde::Serialize;
-+
-+use crate::error::emit_input_error_with_style;
-+use crate::init::{self, GitHookManager, GitHookOutcome, GitHookReport};
-+use crate::json_style::JsonStyle;
- use crate::setup_hooks;
- 
- mod hook_runtime;
-@@ -101,25 +108,276 @@ pub enum HooksCli {
-     },
+@@ -46,15 +46,20 @@ fn project(files: &[(&str, &str)]) -> TempDir {
+     tmp
  }
  
-+#[derive(Serialize)]
-+struct HookActionEntry {
-+    surface: &'static str,
-+    kind: &'static str,
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    path: Option<String>,
-+    outcome: &'static str,
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    detail: Option<String>,
-+}
-+
-+#[derive(Serialize)]
-+struct HooksActionEnvelope {
-+    kind: &'static str,
-+    mode: Mode,
-+    target: &'static str,
-+    dry_run: bool,
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    manager: Option<GitHookManager>,
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    path: Option<String>,
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    outcome: Option<GitHookOutcome>,
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    hint: Option<String>,
-+    entries: Vec<HookActionEntry>,
-+}
-+
- pub fn run_hooks_command(
-     root: &Path,
-     subcommand: HooksCli,
--    output: fallow_config::OutputFormat,
--    json_style: crate::json_style::JsonStyle,
-+    output: OutputFormat,
-+    json_style: JsonStyle,
- ) -> ExitCode {
-     match subcommand {
-         HooksCli::Status => setup_hooks::run_hooks_status(root, output, json_style),
--        install @ HooksCli::Install { .. } => run_hooks_install(root, &install, output),
--        uninstall @ HooksCli::Uninstall { .. } => run_hooks_uninstall(root, &uninstall, output),
-+        install @ HooksCli::Install { .. } => run_hooks_install(root, &install, output, json_style),
-+        uninstall @ HooksCli::Uninstall { .. } => {
-+            run_hooks_uninstall(root, &uninstall, output, json_style)
-+        }
-+    }
-+}
-+
-+fn ensure_hooks_output_format(
-+    verb: &str,
-+    output: OutputFormat,
-+    json_style: JsonStyle,
-+) -> Result<(), ExitCode> {
-+    if matches!(output, OutputFormat::Human | OutputFormat::Json) {
-+        return Ok(());
-+    }
-+    Err(emit_input_error_with_style(
-+        &format!("setup hooks {verb} supports human and json"),
-+        output,
-+        json_style,
-+    ))
-+}
-+
-+fn emit_hooks_json(
-+    envelope: &HooksActionEnvelope,
-+    output: OutputFormat,
-+    json_style: JsonStyle,
-+) -> ExitCode {
-+    match json_style.serialize(envelope) {
-+        Ok(json) => {
-+            crate::report::sink::outln!("{json}");
-+            ExitCode::SUCCESS
-+        }
-+        Err(error) => emit_input_error_with_style(
-+            &format!("failed to serialize hooks output: {error}"),
-+            output,
-+            json_style,
-+        ),
-+    }
-+}
-+
-+fn git_hook_envelope(mode: Mode, dry_run: bool, report: &GitHookReport) -> HooksActionEnvelope {
-+    let outcome_name = match report.outcome {
-+        GitHookOutcome::Created => "created",
-+        GitHookOutcome::Updated => "updated",
-+        GitHookOutcome::Unchanged => "unchanged",
-+        GitHookOutcome::Removed => "removed",
-+        GitHookOutcome::NotPresent => "not_present",
-+        GitHookOutcome::Manual => "manual",
-+    };
-+    let detail = match (report.outcome, dry_run) {
-+        (GitHookOutcome::Created, true) => Some("would create".to_owned()),
-+        (GitHookOutcome::Created, false) => Some("created".to_owned()),
-+        (GitHookOutcome::Updated, true) => Some("would overwrite".to_owned()),
-+        (GitHookOutcome::Updated, false) => Some("updated".to_owned()),
-+        (GitHookOutcome::Unchanged, _) => Some("unchanged (already installed)".to_owned()),
-+        (GitHookOutcome::Removed, true) => Some("would remove".to_owned()),
-+        (GitHookOutcome::Removed, false) => Some("removed".to_owned()),
-+        (GitHookOutcome::NotPresent, _) => Some("not present".to_owned()),
-+        (GitHookOutcome::Manual, _) => Some("manual configuration required".to_owned()),
-+    };
-+    HooksActionEnvelope {
-+        kind: match mode {
-+            Mode::Install => "hooks-install",
-+            Mode::Uninstall => "hooks-uninstall",
-+        },
-+        mode,
-+        target: "git",
-+        dry_run,
-+        manager: Some(report.manager),
-+        path: report.path.clone(),
-+        outcome: Some(report.outcome),
-+        hint: report.hint.clone(),
-+        entries: vec![HookActionEntry {
-+            surface: "git",
-+            kind: "hook",
-+            path: report.path.clone(),
-+            outcome: outcome_name,
-+            detail,
-+        }],
-     }
- }
- 
-+fn push_gate_entri
-```
-
-**File**: `crates/cli/src/init.rs` (modified, +239/-180)
-```diff
-@@ -16,7 +16,10 @@ mod agents_guide_tests;
- mod hook_script_tests;
- #[path = "init_project_files.rs"]
- mod project_files;
--use project_files::{display_hook_path, ensure_gitignore, refuse_config_link, refuse_outside_link};
-+use project_files::{
-+    check_outside_link, display_hook_path, ensure_gitignore, refuse_config_link,
-+    refuse_outside_link,
-+};
- 
- const AGENTS_GUIDE_FILENAME: &str = "AGENTS.md";
- /// Static template used as the ground truth for the empty-project case and
-@@ -26,7 +29,7 @@ const AGENTS_GUIDE_TEMPLATE: &str = include_str!("init_agents_guide_template.md"
- 
- pub use fallow_engine::programmatic::runtime::config_seed::{
-     ProjectInfo, ProjectInfoFlags, build_json_config, detect_project,
--    detect_project_with_dependencies, has_local_schema_file,
-+    detect_project_with_dependencies, has_local_schema_file, init_seed_adjustments,
- };
- 
- /// Build an AGENTS.md guide string tailored to the detected project.
-@@ -259,7 +262,8 @@ fn build_toml_config(info: &ProjectInfo) -> String {
- 
-     lines.push("[duplication]".to_string());
-     lines.push(
--        "# Hide pair-only clones; focus on widespread copy-paste worth refactoring.".to_string(),
-+        "# Seed override: changed from default 2 to 3 to hide pair-only clones on a first run."
-+            .to_string(),
-     );
-     lines.push("# Lower to 2 to report every duplicate pair.".to_string());
-     lines.push("minOccurrences = 3".to_string());
-@@ -280,28 +284,30 @@ fn build_toml_config(info: &ProjectInfo) -> String {
-             .to_string(),
-     );
-     lines.push("[rules]".to_string());
--    if info.test_framework.is_some() {
-+    if let Some(framework) = &info.test_framework {
-+        lines.push(format!(
-+            "# Seed override: lowered from default \"error\" to \"warn\" because {framework} was detected."
-+        ));
-+        lines.push("# Remove this override to restore the default \"error\" severity.".to_string());
-         lines.push("unused-dependency = \"warn\"".to_string());
-     }
- 
-     lines.push(String::new());
-     lines.join("\n")
- }
- 
--/// Print a summary of what was detected.
-+/// Print a summary of what was detected and any non-default seed adjustments.
- fn print_detection_summary(info: &ProjectInfo) {
--    let mut detections = Vec::new();
--
-     let type_label = if info.flags.contains(ProjectInfoFlags::HAS_TYPESCRIPT) {
-         "TypeScript"
-     } else {
-         "JavaScript"
-     };
-     if info.flags.contains(ProjectInfoFlags::IS_MONOREPO) {
--        let tool = info.workspace_tool.as_deref().unwrap_or("unknown");
--        detections.push(format!("{type_label} monorepo ({tool})"));
-+        let tool = info.workspace_label().unwrap_or("workspace");
-+        eprintln!("  Detected: {type_label} monorepo ({tool})");
-     } else {
--        detections.push(type_label.to_string());
-+        eprintln!("  Detected: {type_label}");
-     }
- 
-     let mut frameworks = Vec::new();
-@@ -315,11 +321,7 @@ fn print_detection_summary(info: &ProjectInfo) {
-         frameworks.push("Storybook");
-     }
-     if !frameworks.is_empty() {
--        detections.push(frameworks.join(", "));
--    }
--
--    for detection in &detections {
--        eprintln!("  Detected: {detection}");
-+        eprintln!("  Detected: {}", frameworks.join(", "));
-     }
- 
-     let mut customizations = Vec::new();
-@@ -335,6 +337,17 @@ fn print_detection_summary(info: &ProjectInfo) {
-     if !customizations.is_empty() {
-         eprintln!("  Config includes {}", customizations.join(" and "));
-     }
-+
-+    let adjustments = init_seed_adjustments(info);
-+    if !adjustments.is_empty() {
-+        eprintln!("  Seed adjustments from defaults:");
-+        for adj in adjustments {
-+            eprintln!(
-+                "    - {} = {} (default: {}): {}",
-+                adj.setting, adj.seed_value, adj.default_value, adj.reason
-+            );
-+        }
-+    }
- }
- 
- fallow_types::flag_set! {
-@@ -548,15 +561,23 @@ fi
- run_fallow audit --staged --quiet --gate-marker pre-commit
- "#;
- 
-+/// Hint message when an existing pre-commit hook prevents installation.
-+fn existing_hook_conflict_message(hook_path: &str, prune_baselines: bool) -> String {
-+    let body = indent_block(&hook_body(prune_baselines), "  ");
-+    format!(
-+        "{hook_path} already exists. Add the following block to your existing hook:\n\n{}",
-+        body.trim_end()
-+    )
-+}
-+
- /// Hint printed when an existing pre-commit hook prevents installation.
- /// Mirrors the resolution block emitted by [`run_git_hooks_install`] so the
- /// caller can paste it into their existing hook by hand.
-+#[cfg(test)]
- fn existing_hook_hint(hook_path: &str, prune_baselines: bool) -> String {
--    let body = hook_body(prune_baselines);
--    let body = indent_block(&body, "  ");
-     format!(
--        "Error: {hook_path} already exists. Add the following block to your existing hook:\n\n{}",
--        body.trim_end()
-+        "Error: {}",
-+        existing_hook_conflict_message(hook_path, prune_baselines)
-     )
- }
- 
-```
-
-**File**: `crates/cli/src/init_git_hook_location.rs` (modified, +32/-15)
-```diff
-@@ -2,9 +2,6 @@
- //! --target git` manages.
- 
- use std::path::{Path, PathBuf};
--use std::process::ExitCode;
--
--use crate::exit_codes::exit_invalid_input;
- 
- /// The hook manager that `setup hooks install --target git` writes for.
- pub(super) enum HookTarget {
-@@ -17,10 +14,10 @@ pub(super) enum HookTarget {
- ///
- /// A Husky or Lefthook path that links out of the project is refused before
- /// the probe, so the answer does not depend on the link target.
--pub(super) fn detect_hook_target(root: &Path, removing: bool) -> Result<HookTarget, ExitCode> {
--    super::project_files::refuse_outside_link(root, &root.join(".husky"))?;
-+pub(super) fn detect_hook_target(root: &Path, removing: bool) -> Result<HookTarget, String> {
-+    super::project_files::check_outside_link(root, &root.join(".husky"))?;
-     for name in [".lefthook", "lefthook.yml", "lefthook.json"] {
--        super::project_files::refuse_outside_link_to_check(root, &root.join(name))?;
-+        super::project_files::check_outside_link_to_check(root, &root.join(name))?;
-     }
-     if root.join(".husky").is_dir() {
-         Ok(HookTarget::Husky(root.join(".husky/pre-commit")))
-@@ -40,33 +37,32 @@ pub(super) fn detect_hook_target(root: &Path, removing: bool) -> Result<HookTarg
- /// A `core.hooksPath` outside the repository can be shared by other
- /// repositories, so install refuses it. Uninstall (`removing`) then uses
- /// `.git/hooks/pre-commit` instead, where an earlier release wrote the hook.
--pub fn git_pre_commit_target(root: &Path, removing: bool) -> Result<PathBuf, ExitCode> {
-+fn git_pre_commit_target(root: &Path, removing: bool) -> Result<PathBuf, String> {
-     let legacy = root.join(".git/hooks/pre-commit");
-     let Ok(dir) = fallow_engine::changed_files::resolve_git_hooks_dir(root) else {
-         if root.join(".git/hooks").is_dir() {
-             return Ok(legacy);
-         }
--        eprintln!(
--            "Error: No .git directory found. Run `git init` first, or use --hooks \
-+        return Err(
-+            "No .git directory found. Run `git init` first, or use --hooks \
-              from the repository root."
-+                .to_string(),
-         );
--        return Err(exit_invalid_input());
-     };
-     let Some(top) = repository_folder_of(root, &dir) else {
-         if removing {
-             return Ok(legacy);
-         }
--        eprintln!(
--            "Error: Git runs the hooks of this repository from {}, which core.hooksPath \
-+        return Err(format!(
-+            "Git runs the hooks of this repository from {}, which core.hooksPath \
-              sets outside the repository. Other repositories can share that folder, so \
-              fallow does not write to it. Add `fallow audit --staged` to that pre-commit \
-              hook yourself, or set core.hooksPath for this repository only.",
-             dir.display()
--        );
--        return Err(exit_invalid_input());
-+        ));
-     };
-     let hook = dir.join("pre-commit");
--    super::project_files::refuse_tracked_hook_link(&top, &hook)?;
-+    super::project_files::check_tracked_hook_link(&top, &hook)?;
-     Ok(rebase_on_root(root, hook))
- }
- 
-@@ -116,3 +112,24 @@ pub fn write_hook(path: &Path, content: &str) -> std::io::Result<()> {
-     }
-     Ok(())
- }
-+
-+/// Returns whether `path` has at least one executable permission bit on Unix.
-+/// Always returns `true` on non-Unix platforms where Git does not gate hooks on mode bits.
-+pub(super) fn is_hook_executable(path: &Path) -> bool {
+-/// The project root without links. The macOS temp directory is behind one, and
+-/// the resolved view prints an absolute path below a linked root.
+-fn resolved_root(tmp: &TempDir) -> PathBuf {
+-    dunce::canonicalize(tmp.path()).unwrap()
++/// The project root without links, and on Unix also through a link in `links`.
++fn roots_with_link(tmp: &TempDir, links: &TempDir) -> Vec<PathBuf> {
++    let real = dunce::canonicalize(tmp.path()).unwrap();
++    let link = links.path().join("linked-root");
 +    #[cfg(unix)]
-+    {
-+        use std::os::unix::fs::PermissionsExt;
-+        return std::fs::metadata(path).is_ok_and(|meta| meta.permissions().mode() & 0o111 != 0);
-+    }
-+    #[cfg_attr(
-+        unix,
-+        expect(
-+            unreachable_code,
-+            reason = "non-Unix platforms do not gate Git hooks on mode bits"
-+        )
-+    )]
-+    {
-+        let _ = path;
-+        true
-+    }
-+}
-```
-
-**File**: `crates/cli/src/init_hook_script_tests.rs` (modified, +63/-0)
-```diff
-@@ -245,3 +245,66 @@ fn resolution_block_accepts_a_fallow_at_or_above_the_hook_floor() {
-         assert_eq!(stdout.trim(), format!("fallow {version}"), "{output:?}");
-     }
- }
-+
-+#[test]
-+fn git_hooks_uninstall_removes_managed_hook() {
-+    let dir = tempfile::tempdir().unwrap();
-+    let root = dir.path();
-+    std::fs::create_dir_all(root.join(".git/hooks")).unwrap();
-+    assert_eq!(
-+        super::run_git_hooks_install(&super::GitHooksInstallOptions {
-+            root,
-+            dry_run: false,
-+            force: false,
-+            prune_baselines: false,
-+        }),
-+        std::process::ExitCode::SUCCESS
-+    );
-+    let hook_path = root.join(".git/hooks/pre-commit");
-+    assert!(hook_path.exists());
-+    assert_eq!(
-+        super::run_git_hooks_uninstall(&super::GitHooksUninstallOptions {
-+            root,
-+            dry_run: false,
-+            force: false,
-+        }),
-+        std::process::ExitCode::SUCCESS
-+    );
-+    assert!(!hook_path.exists());
-+}
-+
-+#[test]
-+fn git_hooks_uninstall_preserves_user_hook_without_force() {
-+    let dir = tempfile::tempdir().unwrap();
-+    let root = dir.path();
-+    std::fs::create_dir_all(root.join(".git/hooks")).unwrap();
-+    let hook_path = root.join(".git/hooks/pre-commit");
-+    std::fs::write(&hook_path, "#!/bin/sh\necho user\n").unwrap();
-+    assert_eq!(
-+        super::run_git_hooks_uninstall(&super::GitHooksUninstallOptions {
-+            root,
-+            dry_run: false,
-+            force: false,
-+        }),
-+        crate::exit_codes::exit_invalid_input()
-+    );
-+    assert!(hook_path.exists());
-+}
-+
-+#[test]
-+fn git_hooks_uninstall_force_removes_user_hook() {
-+    let dir = tempfile::tempdir().unwrap();
-+    let root = dir.path();
-+    std::fs::create_dir_all(root.join(".git/hooks")).unwrap();
-+    let hook_path = root.join(".git/hooks/pre-commit");
-+    std::fs::write(&hook_path, "#!/bin/sh\necho user\n").unwrap();
-+    assert_eq!(
-+        super::run_git_hooks_uninstall(&super::GitHooksUninstallOptions {
-+            root,
-+            dry_run: false,
-+            force: true,
-+        }),
-+        std::process::ExitCode::SUCCESS
-+    );
-+    assert!(!hook_path.exists());
-+}
-```
-
-**File**: `crates/cli/src/init_project_files.rs` (modified, +31/-15)
-```diff
-@@ -17,15 +17,27 @@ pub(super) fn display_hook_path(root: &Path, path: &Path) -> String {
-         .map_or_else(|_| path.display().to_string(), |p| p.display().to_string())
++    std::os::unix::fs::symlink(&real, &link).unwrap();
++    [real, link]
++        .into_iter()
++        .filter(|root| root.exists())
++        .collect()
  }
  
--/// [`refuse_outside_link`] for a Git hook in the work tree, such as a
-+/// [`check_outside_link`] for a Git hook in the work tree, such as a
- /// `core.hooksPath` of `.githooks`. A hook under `.git`, or in the common
- /// Git directory of a linked worktree, skips this check: a clone cannot
- /// commit files there, and users link `.git/hooks` on purpose.
--pub(super) fn refuse_tracked_hook_link(root: &Path, path: &Path) -> Result<(), ExitCode> {
-+pub(super) fn check_tracked_hook_link(root: &Path, path: &Path) -> Result<(), String> {
-     if !path.starts_with(root) || path.starts_with(root.join(".git")) {
-         return Ok(());
-     }
--    refuse_outside_link(root, path)
-+    check_outside_link(root, path)
-+}
-+
-+/// Return an error message when `path` goes through a symlink that resolves
-+/// outside `root`.
-+pub(super) fn check_outside_link(root: &Path, path: &Path) -> Result<(), String> {
-+    check_with(root, path, refusal_message)
-+}
-+
-+/// [`check_outside_link`] for a path that the command only checks and does
-+/// not write.
-+pub(super) fn check_outside_link_to_check(root: &Path, path: &Path) -> Result<(), String> {
-+    check_with(root, path, check_refusal_message)
+ fn config(tmp: &TempDir, args: &[&str], env: &[(&str, &str)]) -> CommandOutput {
+-    let root = resolved_root(tmp);
+-    let mut all = vec!["config", "show", "--root", root.to_str().unwrap()];
++    let mut all = vec!["config", "show", "--root", tmp.path().to_str().unwrap()];
+     all.extend_from_slice(args);
+     run_fallow_raw_with_env(&all, env)
  }
- 
- /// Print an error and fail when `path` goes through a symlink that resolves
-@@ -36,7 +48,7 @@ pub(super) fn refuse_outside_link(root: &Path, path: &Path) -> Result<(), ExitCo
- 
- /// [`refuse_outside_link`] for a path that the command only checks and does
- /// not write.
--pub(super) fn refuse_outside_link_to_check(root: &Path, path: &Path) -> Result<(), ExitCode> {
-+fn refuse_outside_link_to_check(root: &Path, path: &Path) -> Result<(), ExitCode> {
-     refuse_with(root, path, check_refusal_message)
- }
- 
-@@ -56,22 +68,26 @@ pub(super) fn refuse_config_link(root: &Path, path: &Path, use_toml: bool) -> Re
-     }
- }
- 
-+fn check_with(root: &Path, path: &Path, message: fn(&str, &str) -> String) -> Result<(), String> {
-+    let Some(link) = fallow_io::path_guard::outside_link(root, path) else {
-+        return Ok(());
-+    };
-+    Err(message(
-+        &display_hook_path(root, path),
-+        &display_hook_path(root, &link),
-+    ))
-+}
-+
- fn refuse_with(
-     root: &Path,
-     path: &Path,
-     message: fn(&str, &str) -> String,
- ) -> Result<(), ExitCode> {
--    let Some(link) = fallow_io::path_guard::outside_link(root, path) else {
--        return Ok(());
--    };
--    eprintln!(
--        "Error: {}",
--        message(
--            &display_hook_path(root, path),
--            &display_hook_path(root, &link)
--        )
+@@ -473,21 +478,33 @@ fn resolved_view_shows_the_winning_project_list_relative_to_the_root() {
+         ),
+         ("tsconfig.json", "{}"),
+     ]);
+-    let path = resolved_root(&tmp).join("tsconfig.json");
+-    let output = config(
+-        &tmp,
+-        &["--resolved", "--type-aware-project", path.to_str().unwrap()],
+-        &[("FALLOW_TYPE_AWARE_PROJECTS", "other.json")],
 -    );
--    Err(exit_invalid_input())
-+    if let Err(msg) = check_with(root, path, message) {
-+        eprintln!("Error: {msg}");
-+        return Err(exit_invalid_input());
+-    assert_eq!(output.code, 0, "{}", output.stdout);
+-    assert_eq!(
+-        parse_json(&output)["settings"]["type_aware_projects"],
+-        serde_json::json!({
+-            "value": ["tsconfig.json"],
+-            "scope": "global",
+-            "source": {"kind": "given", "origin": {"kind": "flag", "name": "--type-aware-project"}}
+-        })
+-    );
++    let links = TempDir::new().unwrap();
++    for root in roots_with_link(&tmp, &links) {
++        let path = root.join("tsconfig.json");
++        let output = run_fallow_raw_with_env(
++            &[
++                "config",
++                "show",
++                "--root",
++                root.to_str().unwrap(),
++                "--resolved",
++                "--type-aware-project",
++                path.to_str().unwrap(),
++            ],
++            &[("FALLOW_TYPE_AWARE_PROJECTS", "other.json")],
++        );
++        assert_eq!(output.code, 0, "{}", output.stdout);
++        assert_eq!(
++            parse_json(&output)["settings"]["type_aware_projects"],
++            serde_json::json!({
++                "value": ["tsconfig.json"],
++                "scope": "global",
++                "source": {"kind": "given", "origin": {"kind": "flag", "name": "--type-aware-project"}}
++            }),
++            "root: {}",
++            root.display()
++        );
 +    }
-+    Ok(())
  }
  
- /// Ensure `.fallow/` is listed in the project's `.gitignore`.
+ #[test]
 ```
 
-**File**: `crates/cli/src/mutation_cli_tests.rs` (modified, +201/-0)
+**File**: `crates/cli/tests/integration/main.rs` (modified, +1/-0)
 ```diff
-@@ -1266,6 +1266,207 @@ fn the_header_says_that_tests_ran_only_when_a_mutant_ran() {
-     insta::assert_snapshot!(text);
- }
+@@ -323,6 +323,7 @@ mod trace_path_tests;
+ mod trace_plugin_credit_tests;
+ mod trace_sfc_default_tests;
+ mod trace_tooling_credit_tests;
++mod tsconfig_warning_tests;
+ mod type_aware_backend_tests;
+ mod type_aware_constant_parameter_tests;
+ mod type_aware_coupling_tests;
+```
+
+**File**: `crates/cli/tests/integration/regression_flag_scope_tests.rs` (modified, +12/-3)
+```diff
+@@ -14,8 +14,8 @@ use crate::common::{CommandOutput, parse_json, run_fallow_raw_in_dir};
  
-+#[test]
-+fn the_header_distinguishes_executed_cached_and_neutral_runs() {
-+    let fake_runner = fallow_output::MutationRunnerOutput {
-+        name: "vitest".to_owned(),
-+        version: "4.1.5".to_owned(),
-+        protocol_version: 1,
-+        runtime: fallow_output::MutationRuntimeOutput {
-+            name: "node".to_owned(),
-+            version: "24.0.0".to_owned(),
-+        },
-+        concurrency: 2,
-+        notes: Vec::new(),
-+        worker_modes: None,
+ /// A small project with one source file.
+ ///
+-/// The returned root has no links. The macOS temp directory is behind one, and
+-/// the recovery message prints an absolute path below a linked root.
++/// The returned root has no links, so a test can compare it with a path that
++/// the process prints. The macOS temp directory is behind a link.
+ fn write_project() -> (tempfile::TempDir, PathBuf) {
+     let dir = tempfile::tempdir().expect("create temp dir");
+     let root = dunce::canonicalize(dir.path()).unwrap().join("project");
+@@ -592,7 +592,16 @@ fn unused_deps_rejects_regression_counts_that_include_misplaced_packages() {
+ #[test]
+ fn legacy_regression_recovery_upgrades_the_saved_counts_at_their_original_path() {
+     let (_dir, root) = write_project();
+-    for version in [1, 2] {
++    // The printed command is the same when `--root` is a link to the project.
++    #[cfg(unix)]
++    let other_root = {
++        let link = root.with_file_name("linked-project");
++        std::os::unix::fs::symlink(&root, &link).unwrap();
++        link
 +    };
-+
-+    // Executed tests: mutant ran in this invocation.
-+    let mut executed = report(
-+        vec![mutant("m1", "src/a.ts", 1, MutantStatus::Killed)],
-+        Vec::new(),
-+    );
-+    executed.runner = Some(fake_runner.clone());
-+    executed.cache = Some(fallow_output::MutationCacheOutput {
-+        hits: 0,
-+        stored: 1,
-+        dry_run_hits: 0,
-+        dry_run_misses: 1,
-+        dry_run_miss_reasons: std::collections::BTreeMap::new(),
-+        dry_run_stored: 1,
-+        not_keyed: Vec::new(),
-+        reach_selection: None,
-+        test_run: None,
-+    });
-+    assert!(
-+        run_text(&executed, &OPTIONS).starts_with("Mutation testing (ran the project tests)\n"),
-+        "{}",
-+        run_text(&executed, &OPTIONS)
-+    );
-+
-+    // Partial cache (all mutants cached, but one dry-run missed and executed).
-+    let mut partial = report(
-+        vec![mutant("m1", "src/a.ts", 1, MutantStatus::Killed)],
-+        Vec::new(),
-+    );
-+    partial.runner = Some(fake_runner.clone());
-+    partial.cache = Some(fallow_output::MutationCacheOutput {
-+        hits: 1,
-+        stored: 0,
-+        dry_run_hits: 0,
-+        dry_run_misses: 1,
-+        dry_run_miss_reasons: std::collections::BTreeMap::new(),
-+        dry_run_stored: 0,
-+        not_keyed: Vec::new(),
-+        reach_selection: None,
-+        test_run: None,
-+    });
-+    assert!(
-+        run_text(&partial, &OPTIONS).starts_with("Mutation testing (ran the project tests)\n"),
-+        "{}",
-+        run_text(&partial, &OPTIONS)
-+    );
-+
-+    // Fully cached run: 0 mutants executed, 0 dry runs executed, all from cache.
-+    let mut fully_cached = report(
-+        vec![
-+            mutant("m1", "src/a.ts", 1, MutantStatus::Killed),
-+            mutant("m2", "src/a.ts", 2, MutantStatus::Survived),
-+        ],
-+        Vec::new(),
-+    );
-+    fully_cached.runner = Some(fake_runner.clone());
-+    fully_cached.cache = Some(fallow_output::MutationCacheOutput {
-+        hits: 2,
-+        stored: 0,
-+        dry_run_hits: 3,
-+        dry_run_misses: 0,
-+        dry_run_miss_reasons: std::collections::BTreeMap::new(),
-+        dry_run_stored: 0,
-+        not_keyed: Vec::new(),
-+        reach_selection: None,
-+        test_run: None,
-+    });
-+    assert!(
-+        run_text(&fully_cached, &OPTIONS)
-+            .starts_with("Mutation testing (all results from cache)\n"),
-+        "{}",
-+        run_text(&fully_cached, &OPTIONS)
-+    );
-+
-+    // Runner present without execution evidence or cache hits -> neutral header.
-+    let mut neutral = report(Vec::new(), Vec::new());
-+    neutral.runner = Some(fake_runner);
-+    assert!(
-+        run_text(&neutral, &OPTIONS).starts_with("Mutation testing\n"),
-+        "{}",
-+        run_text(&neutral, &OPTIONS)
-+    );
-+}
-+
-+#[test]
-+fn the_header_handles_mixed_recheck_and_authored_provenance() {
-+    use fallow_output::{
-+        AuthoredMutantResult, AuthoredMutantStatus, MutationAuthoredOutput, MutationCacheOutput,
-+        MutationRecheck,
-+    };
-+
-+    let cache_dry_hit = |hits: usize| MutationCacheOutput {
-+        hits,
-+        stored: 0,
-+        dry_run_hits: 1,
-+        dry_run_misses: 0,
-+        dry_run_miss_reasons: std::collections::BTreeMap::new(),
-+        dry_run_stored: 0,
-+        not_keyed: Vec::new(),
-+        reach_selection: None,
-+        test_run: None,
-+    };
-+    let make_recheck = |killed: usize, carried: usize| MutationRecheck {
-+        report_sha256: "a".repeat(64),
-+        killed,
-+        survived: 0,
-+        no_coverage: 0,
-+        tests_fail_on_original: 0,
-+        unsettled: 0,
-+        mutants: Vec::new(),
-+        carried,
-+        stale_files: Vec::new(),
-+    };
-+
-+    // Mixed recheck: 1 fresh kill + 1 carried no_coverage + dry-run cache hit must say tests ran.
-+    let mut carried_nc = mutant("m2", "src/a.ts", 2, MutantStatus::NoCoverage);
-+    carried_nc.carried = true;
-+    let mut mixed = report(
-+        vec![
-+            mutant("m1", "src/a.ts", 1, MutantStatus::Killed),
-+            carried_nc,
-+        ],
-+        Vec::new(),
-+    );
-+    mixed.recheck = Some(make_recheck(1, 1));
-+    mixed.cache = Some(cache_dry_hit(0));
-+    let mixed_out = run_text(&mixed, &OPTIONS);
-+    assert!(
-+        mixed_out.starts_with("Mutation testing (ran the project tests)\n"),
-+        "fresh kill + carried no_coverage must report tests ran:\n{mixed_out}"
-+    );
-+
-+    
++    #[cfg(not(unix))]
++    let other_root = root.clone();
++    for (version, root) in [(1, root), (2, other_root)] {
+         let source = serde_json::json!({
+             "schema_version":version,
+             "timestamp":"2025-01-01T00:00:00Z",
 ```
 
-**File**: `crates/cli/src/mutation_human.rs` (modified, +4/-6)
+**File**: `crates/cli/tests/integration/tsconfig_warning_tests.rs` (added, +322/-0)
 ```diff
-@@ -1500,14 +1500,12 @@ fn render_kill_matrix(out: &mut String, matrix: &MutationKillMatrix) {
-     render_test_kill_rows(out, "Observed test kills", &other_rows);
- }
- 
-+#[path = "mutation_human_header.rs"]
-+mod header;
+@@ -0,0 +1,322 @@
++//! A tsconfig file that does not load and a re-export cycle each give one
++//! warning for each run, with a cold cache, with a warm cache and without a
++//! cache.
++//!
++//! A production run starts a second analysis that looks for test files that
++//! import an export. The warnings of that analysis do not reach stderr.
 +
- /// Renders the human report of a run.
- pub fn render_run(report: &MutationReport, options: &RunReportOptions<'_>) -> String {
--    let tested = report.summary.counts.executed();
--    let mut out = if report.runner.is_some() || tested > 0 {
--        String::from("Mutation testing (ran the project tests)\n")
--    } else {
--        String::from("Mutation testing (no test ran)\n")
--    };
-+    let mut out = String::from(header::run_header(report));
-     let _ = writeln!(out, "Scope: {}", scope_line(&report.scope));
-     let _ = writeln!(out, "{}", summary_line(report, options.min_score));
-     render_status_lines(&mut out, report, options);
-```
-
-**File**: `crates/cli/src/mutation_human_header.rs` (added, +160/-0)
-```diff
-@@ -0,0 +1,160 @@
-+//! Header selection for human mutation reports based on execution and cache evidence.
++#![allow(
++    clippy::unwrap_used,
++    clippy::expect_used,
++    reason = "tests and benches use unwrap and expect to keep fixture setup concise"
++)]
 +
-+use fallow_output::{AuthoredMutantStatus, MutantResult, MutantStatus, MutationReport};
++use crate::common::fallow_command;
 +
-+const fn is_executed_mutant_status(status: MutantStatus) -> bool {
-+    matches!(
-+        status,
-+        MutantStatus::Killed
-+            | MutantStatus::Timeout
-+            | MutantStatus::Survived
-+            | MutantStatus::RuntimeError
-+            | MutantStatus::Flaky
-+            | MutantStatus::CompileError
-+            | MutantStatus::NotKilledByTarget
-+    )
++const WARNING: &str = "tsconfig chain not fully loaded: ";
++const GRAPH_HIT: &str = "Graph cache hit: skipping import resolution";
++
++struct Project {
++    root: tempfile::TempDir,
++    cache: tempfile::TempDir,
 +}
 +
-+const fn is_executed_authored_status(status: AuthoredMutantStatus) -> bool {
-+    matches!(
-+        status,
-+        AuthoredMutantStatus::Killed
-+            | AuthoredMutantStatus::Timeout
-+            | AuthoredMutantStatus::Survived
-+            | AuthoredMutantStatus::RuntimeError
-+            | AuthoredMutantStatus::Flaky
-+            | AuthoredMutantStatus::NotKilledByTarget
-+    )
++/// The warnings of one run, and if the run used the stored graph.
++struct Run {
++    /// The error text of each tsconfig warning.
++    warnings: Vec<String>,
++    /// Each re-export cycle warning, from the word `Re-export`.
++    cycles: Vec<String>,
++    graph_hit: bool,
++    /// The JSON report without the fields that differ between equal runs.
++    report: serde_json::Value,
 +}
 +
-+fn count_executed_with(report: &MutationReport, pred: fn(&MutantResult) -> bool) -> usize {
-+    report
-+        .mutants
-+        .iter()
-+        .filter(|m| pred(m) && is_executed_mutant_status(m.status))
-+        .count()
-+}
-+
-+fn worker_run_count(report: &MutationReport) -> usize {
-+    report
-+        .runner
-+        .as_ref()
-+        .and_then(|r| r.worker_modes.as_ref())
-+        .map_or(0, |m| m.isolated.runs + m.shared.runs + m.reused.runs)
-+}
-+
-+struct ExecutionCounts {
-+    tested: usize,
-+    authored_executed: usize,
-+    cache_hits: usize,
-+    cache_stored: usize,
-+    dry_run_hits: usize,
-+    dry_run_misses: usize,
-+    dry_run_stored: usize,
-+    resumed_hits: usize,
-+    operator_reused: usize,
-+    worker_runs: usize,
-+    baseline_failures: usize,
-+}
-+
-+impl ExecutionCounts {
-+    fn from_report(report: &MutationReport) -> Self {
-+        let tested = report.summary.counts.executed();
-+        let (cache_hits, cache_stored, dry_run_hits, dry_run_misses, dry_run_stored) =
-+            report.cache.as_ref().map_or((0, 0, 0, 0, 0), |c| {
-+                (
-+                    c.hits,
-+                    c.stored,
-+                    c.dry_run_hits,
-+                    c.dry_run_misses,
-+                    c.dry_run_stored,
-+                )
-+            });
-+        let resumed_hits = report.resume.as_ref().map_or(0, |r| r.reused);
-+        let carried_executed = count_executed_with(report, |m| m.carried);
-+        let cached_flag_executed = count_executed_with(report, |m| m.cached);
-+        let resumed_flag_executed = count_executed_with(report, |m| m.resumed);
-+        let authored_executed = report.authored.as_ref().map_or(0, |a| {
-+            a.mutants
-+                .iter()
-+                .filter(|m| is_executed_authored_status(m.status))
-+                .count()
-+        });
-+        let operator_cached = if authored_executed == 0 {
-+            cache_hits.max(cached_flag_executed)
-+        } else if cached_flag_executed > 0 {
-+            cached_flag_executed
-+        } else {
-+            cache_hits.min(tested)
++impl Project {
++    fn new(files: &[(&str, &str)]) -> Self {
++        let project = Self {
++            root: tempfile::tempdir().expect("temp project"),
++            cache: tempfile::tempdir().expect("temp cache"),
 +        };
-+        let operator_reused = operator_cached
-+            .saturating_add(resumed_hits.max(resumed_flag_executed))
-+            .saturating_add(carried_executed);
-+        Self {
-+            tested,
-+            authored_executed,
-+            cache_hits,
-+            cache_stored,
-+            dry_run_hits,
-+            dry_run_misses,
-+            dry_run_stored,
-+            resumed_hits,
-+            operator_reused,
-+            worker_runs: worker_run_count(report),
-+            baseline_failures: report.baseline_failures.len(),
++        project.write(
++            "package.json",
++            r#"{"name":"app","private":true,"main":"src/index.ts"}"#,
++        );
++        project.write("src/index.ts", "import { used } from './a';\nused();\n");
++        project.write("src/a.ts", "export const used = () => 1;\n");
++        for (path, content) in files {
++            project.write(path, content);
++        }
++        project
++    }
++
++    fn write(&self, path: &str, content: &str) {
++        let path = self.root.path().join(path);
++        std::fs::create_dir_all(path.parent().expect("parent")).expect("project dir");
++        std::fs::write(path, content).expect("write project file");
++    }
++
++    fn run(&self, args: &[&str]) -> Run {
++        let output = fallow_command()
++            .env("RUST_LOG", "debug")
++            .env("NO_COLOR", "1")
++            .env("FALLOW_CACHE_DIR", self.cache.path())
++            .args(["dead-code", "--format", "json", "--root"])
++            .arg(self.root.path())
++            .args(args)
++            .output()
++            .expect("run fallow");
++        let stderr = String::from_utf8_lossy(&output.stderr);
++        let mut report: serde_json::Value =
++            serde_json::from_slice(&output.stdout).expect("JSON report");
++        let fields = report.as_object_mut().expect("JSON object");
++        fields.remove("elapsed_ms");
++        fields.remove("_meta");
++        Run {
++            warnings: stderr
++                .lines()
++                .filter_map(|line| line.split_once(WARNING))
++                .filter_map(|(_, text)| text.split_once(". Falling back"))
++                .map(|(error, _)| error.to_string())
++                .collect(),
++            cycles: stderr
++                .lines()
++                .filter(|line| line.contains("WARN"))
++                .filter_map(|line| {
++                    line.find("Re-export")
++                        .map(|start| line[start..].to_string())
++                })
++                .collect(),
++            graph_hit: stderr.contains(GRAPH_HIT),
++            report,
 +        }
 +    }
-+
-+    const fn total_executed(&self) -> usize {
-+        self.tested.saturating_add(self.authored_executed)
-+    }
-+
-+    const fn authored_executed_now(&self, has_recheck: bool) -> bool {
-+        // Authored entries do not carry per-entry `cached` or `carried` flags, so
-+        // an authored execution is certain only when recheck and resume are absent
-+        // and total executed mutants exceed cache hits.
-+        !has_recheck
-+            && self.resumed_hits == 0
-+            && self.authored_executed > 0
-+            && self.total_executed() > self.cache_hits
-+    }
-+
-+    const fn ran_tests(&self, has_recheck: bool) -> bool {
-+        self.tested > self.operator_reused
-+            || self.authored_executed_now(has_recheck)
-+            || self.cache_stored > 0
-+            || self.dry_run_misses > 0
-+            || self.dry_run_stored > 0
-+            || self.worker_runs > 0
-+            || self.baseline_failures > 0
-+    }
-+
-+    const fn all_from_cache(&self, has_recheck_or_carried: bool) -> bool {
-+        !has_recheck_or_carried
-+            && self.resumed_hits == 0
-+            && self.total_executed() <= self.cache_hits
-+            && (self.cache_hits > 0 || self.dry_run_hits > 0)
-+    }
 +}
 +
-+/// Selects the header line for a mutation run from execution and cache evidence.
-+pub(super) fn run_header(report: &Mutat
++const BROKEN: &str = r#"{"extends":"./missing.json"}"#;
++const BROKEN_ELSEWHERE: &str = r#"{"extends":"./different.json"}"#;
++const VALID: &str = "{}";
++
++/// Change a tsconfig file that the cache key does not cover from `before` to
++/// `after`. A run with the cache then prints the warnings of a run without
++/// one, and they name the `expected` file.
++///
++/// The first project finds the file through the `main` field of a package. The
++/// second one has the file at the end of a long `extends` chain.
++fn assert_change_reaches_the_warning(before: &str, after: &str, expected: Option<&str>) {
++    let main_field = Project::new(&[
++        ("tsconfig.json", r#"{"extends":"shared"}"#),
++        (
++            "node_modules/shared/package.json",
++            r#"{"name":"shared","version":"1.0.0","main":"./base.json"}"#,
++        ),
++    ]);
++    let long_chain = Project::new(&[("tsconfig.json", r#"{"extends":"./b1.json"}"#)]);
++    for level in 1..20 {
++        long_chain.write(
++            &format!("b{level}.json"),
++            &format!(r#"{{"extends":"./b{}.json"}}"#, level + 1),
++        );
++    }
++
++    let mut failures = Vec::new();
++    for (name, project, config) in [
++        ("main field", main_field, "node_modules/shared/base.json"),
++        ("long chain", long_chain, "b20.json"),
++    ] {
++        project.write(config, before);
++        let cold = project.run(&[]).warnings;
++        assert_eq!(project.run(&[]).warnings, cold, "{name}: unchanged project");
++
++        project.write(config, after);
++        let 
 ```
 
 ---
 
-### Incident Patch 3: `f6bf9b29` (2026-12-21)
-**Commit Message**: fix(viz): repair Verify commands, show unused packages, and fix Health details (#7115)
+### Incident Patch 2: `69461c64` (2026-12-23)
+**Commit Message**: fix(locks): release file locks at once and make three tests independent of timing (#7291)
 
-* refactor(viz): move panel parts, lens sections and dependency findings out
+* fix(locks): release file locks when a child process holds a copy
 
-panel.ts and viz.rs are over the 2000-line limit. Move the small DOM builders that several panel sections share into panel-parts.ts, the Health tab of a file into panel-health.ts, and the dead-code section of a file into panel-unused.ts. Move the projection of dependency findings into viz_dependency_findings.rs. The moved code does not change.
+The guards of the telemetry prompt, the telemetry upload and the coverage setup
+released their lock with a close of the file. A child that another thread forks
+holds a copy of the descriptor until it calls exec, so the lock stayed taken
+after the guard was gone. Each guard now unlocks the file when it drops.
+
+The lock tests hold a copy of the descriptor, so they cover this without a
+race. The spool lock test no longer retries.
+
+Closes #6742
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-* fix(viz): repair Verify commands, show unused packages, correct Health details
+* test: remove the timing dependence from two tests
 
-The Unused detail panels showed two Verify commands that exited with
-code 2. The file panel now shows `fallow dead-code --trace-file <path>`.
-The export panel now shows `fallow dead-code --trace <path>:<export>`.
-Each target is shell-quoted, so a path with a space stays one argument.
+The test of the installed file record needed two writes with different change
+times, but the clock for file times is coarse. The record already uses the
+content hash for a new file. The test now checks that case, and the change
+time case with an edit that is repeated until the change time moves.
 
-The viz payload dropped unused `dependencies`, `devDependencies` and
-`optionalDependencies` entries, so a project with only an unused package
-showed no finding. The Dependencies family now carries these records with
-their manifest path and line. The Unused lens lists
+The shared worker test had a time budget of 20 seconds. A slow machine used the
+budget before the check started. The test now has no budget and compares the
+time of the check with the setup ti
 
-**File**: `changelog.d/fix-viz-verify-deps-health-details.md` (added, +5/-0)
+**File**: `changelog.d/fix-lock-release-and-flaky-tests.md` (added, +3/-0)
 ```diff
-@@ -0,0 +1,5 @@
+@@ -0,0 +1,3 @@
 +### Fixed
 +
-+- **`fallow viz` shows Verify commands that run.** The Unused detail panel of a file showed `fallow dead-code --trace <path>`, and the panel of an export showed `fallow trace <path>#<export>`. Both commands exited with code 2. The panels now show `fallow dead-code --trace-file=<path>` and `fallow dead-code --trace=<path>:<export>`. A path with a space stays one shell argument, and a path that starts with `-` is not read as a flag.
-+- **`fallow viz` shows unused dependencies.** A project whose only dead code was an unused `dependencies`, `devDependencies` or `optionalDependencies` entry showed no finding in the report. The Unused lens now lists each unused package with its `package.json` line and a `--trace-dependency` Verify command. A package that another workspace imports names that workspace. The Dependencies lens lists the same packages by name. The Unused file count does not include packages.
-+- **`fallow viz` Health details name the correct cause.** A file with only coverage gaps showed `Health threshold exceeded`. The panel now says that no test reaches the file, and lists the gaps under `Coverage gaps`. A function over several limits showed one card per rule. It now shows one card that lists each exceeded limit and each distinct action, and the file tab counts it one time.
++- **Fallow releases four file locks at once when it is done with them.** The locks of the coverage setup, the type-aware setup, the telemetry upload and the telemetry prompt could stay taken for a short time while the same process started a child process. Another run could then report that a setup was still active, or skip an upload. (Closes [#6742](https://github.com/fallow-rs/fallow/issues/6742))
 ```
 
-**File**: `crates/engine/src/viz.rs` (modified, +7/-118)
+**File**: `crates/connect/src/telemetry.rs` (modified, +18/-46)
 ```diff
-@@ -24,12 +24,18 @@ use fallow_types::results::{AnalysisResults, FeatureFlag, SecurityFinding};
+@@ -1169,10 +1169,20 @@ fn parse_spool_line(line: &str) -> serde_json::Result<(serde_json::Value, Option
+ /// drain or an over-cap trim does, so at most one process rewrites the spool at a
+ /// time. The `.lock` sidecar is intentionally never deleted: an
+ /// unlinked-but-flocked inode plus a racer's `open(O_CREAT)` would split the lock
+-/// across two inodes. The kernel releases the lock when the file handle drops,
+-/// including at process exit, so an abandoned drain never wedges the next run.
++/// across two inodes. The kernel releases the lock when the last copy of the
++/// descriptor closes, also at process exit, so an abandoned drain never wedges
++/// the next run.
+ struct SpoolLock {
+-    _file: std::fs::File,
++    file: std::fs::File,
++}
++
++impl Drop for SpoolLock {
++    /// Unlocks the file, because a close alone can keep the lock. A child that
++    /// another thread forks holds a copy of the descriptor until it calls
++    /// exec, and the lock stays until each copy is closed (issue #6742).
++    fn drop(&mut self) {
++        let _ = self.file.unlock();
++    }
+ }
  
- use crate::module_graph::RetainedModuleGraph;
+ /// Why [`SpoolLock::acquire`] did not hand back the lock.
+@@ -1209,7 +1219,7 @@ impl SpoolLock {
+             .open(lock_path)
+             .map_err(SpoolLockUnavailable::Unusable)?;
+         match file.try_lock() {
+-            Ok(()) => Ok(Self { _file: file }),
++            Ok(()) => Ok(Self { file }),
+             // Another process holds the lock; skip and let the next run retry.
+             Err(std::fs::TryLockError::WouldBlock) => Err(SpoolLockUnavailable::Contended),
+             Err(std::fs::TryLockError::Error(err)) => Err(SpoolLockUnavailable::Unusable(err)),
+@@ -2171,13 +2181,6 @@ mod tests {
+         );
+     }
  
-+#[path = "viz_dependency_findings.rs"]
-+mod dependency_findings;
- #[path = "viz_files.rs"]
- mod files;
- #[path = "viz_framework_findings.rs"]
- mod framework_findings;
-+#[path = "viz_path_keys.rs"]
-+mod path_keys;
-+use dependency_findings::build_dependencies;
- use files::build_files;
- use framework_findings::build_framework_findings;
-+use path_keys::{is_path_collection_key, is_path_key};
+-    /// How many times the post-drop reacquire is retried before the test
+-    /// calls the lock genuinely stuck. Generous on purpose: the failure this
+-    /// guards against is a release that never becomes visible, not one that
+-    /// takes a few milliseconds under load.
+-    const RELEASE_VISIBILITY_ATTEMPTS: u32 = 50;
+-    const RELEASE_VISIBILITY_BACKOFF: std::time::Duration = std::time::Duration::from_millis(20);
+-
+     #[test]
+     fn spool_lock_excludes_concurrent_acquire() {
+         let dir = tempfile::tempdir().expect("tempdir");
+@@ -2197,43 +2200,12 @@ mod tests {
+                 panic!("second acquire should contend, not fail to open the lock file: {err}")
+             }
+         }
++        // A child between fork and exec holds a copy of the descriptor too.
++        let _forked = first.file.try_clone().expect("copy of the descriptor");
+         drop(first);
+-        // Retry the post-drop reacquire instead of demanding it succeed on the
+-        // first attempt. Dropping the holder closes the descriptor, but the
+-        // kernel does not promise the release is visible to the next
+-        // `flock` immediately, and under a loaded parallel test run it
+-        // measurably is not (issue #2460: this assertion is the one that fires,
+-        // and it fires as Contended, meaning the file opened fine and the lock
+-        // was simply still held).
+-        //
+-        // Retrying is honest rather than a mask because production never needs
+-        // an immediate release. Both callers of `try_acquire`
+-        // (`trim_spool_if_oversized` and the drain) treat contention as "skip,
+-        // the next run picks it up", so a release that becomes visible a
+-        // moment later costs nothing. What still matters, and is still
+-        // asserted, is that the lock DOES come free once its holder is gone.
+-        let mut reacquired = None;
+-        for _ in 0..RELEASE_VISIBILITY_ATTEMPTS {
+-            match SpoolLock::acquire(&lock_path) {
+-                Ok(lock) => {
+-                    reacquired = Some(lock);
+-                    break;
+-                }
+-                Err(SpoolLockUnavailable::Contended) => {
+-                    std::thread::sleep(RELEASE_VISIBILITY_BACKOFF);
+-                }
+-                Err(SpoolLockUnavailable::Unusable(err)) => panic!(
+-                    "lock file became unusable between acquires, which is an environment \
+-                     failure rather than a locking failure: {err}"
+-                ),
+-            }
++        if let Err(err) = SpoolLock::acquire(&lock_path) {
++            panic!("the lock should be free after its holder dropped, got {err:?}");
+         }
+-        assert!(
+-            reacquired.is_some(),
+-            "lock never came free after the holder dropped, across {RELEASE_VISIBILITY_ATTEMPTS} \
+-             attempts over {:?}",
+-            RELEASE_VISIBILITY_BACKOFF * RELEASE_VISIBILITY_ATTEMPTS,
+-        );
+     }
  
- /// A file counts as a complexity hotspot at or above this cyclomatic score.
- const HOTSPOT_CYCLOMATIC_FLOOR: u16 = 10;
-@@ -115,7 +121,7 @@ pub struct VizData {
-     pub violations: Vec<VizViolation>,
-     /// Architecture findings that do not fit the legacy graph overlays alone.
-     pub architecture: VizFindingAnalysis,
--    /// Dependency and public-API findings, excluding unused dependencies.
-+    /// Dependency and public-API findings, including unused package entries.
-     pub dependencies: VizFindingAnalysis,
-     /// Real health scoring and hotspot data from the shared analysis session.
-     pub health: VizHealthData,
-@@ -1198,40 +1204,6 @@ fn relativize_keyed_paths(value: &mut Value, root: &Path, is_path: bool) {
+     #[test]
+```
+
+**File**: `crates/connect/src/telemetry_prompt.rs` (modified, +17/-6)
+```diff
+@@ -150,12 +150,12 @@ fn now_secs() -> u64 {
+ 
+ /// An advisory OS lock on `telemetry-prompt.lock`, so that two servers that
+ /// claim at the same time cannot both ask. The claim does not wait for the
+-/// lock. The kernel releases the lock when the file handle closes, also when
+-/// the process dies, so a lock file that a dead process left never blocks a
+-/// claim. The lock file is never removed: a racer that opens the path after
+-/// a removal would lock a different inode.
++/// lock. The kernel releases the lock when the last copy of the descriptor
++/// closes, also when the process dies, so a leftover lock file never blocks a
++/// claim. The lock file is never removed: a racer that opens the path after a
++/// removal would lock a different inode.
+ struct PromptLock {
+-    _file: std::fs::File,
++    file: std::fs::File,
+ }
+ 
+ impl PromptLock {
+@@ -167,7 +167,16 @@ impl PromptLock {
+             .open(path)
+             .ok()?;
+         file.try_lock().ok()?;
+-        Some(Self { _file: file })
++        Some(Self { file })
++    }
++}
++
++impl Drop for PromptLock {
++    /// Unlocks the file, because a close alone can keep the lock. A child that
++    /// another thread forks holds a copy of the descriptor until it calls
++    /// exec, and the lock stays until each copy is closed (issue #6742).
++    fn drop(&mut self) {
++        let _ = self.file.unlock();
      }
  }
  
--fn is_path_key(key: &str) -> bool {
--    matches!(
--        key,
--        "path"
--            | "file"
--            | "from_path"
--            | "to_path"
--            | "consumer_path"
--            | "source_path"
--            | "definition_path"
--            | "template_path"
--            | "inherited_from"
--            | "reachable_via"
--            | "new_path"
--            | "old_path"
--            | "cycle_path"
--            | "docs_path"
--            | "meta_docs_path"
--            | "full_report_path"
--    )
--}
--
--fn is_path_collection_key(key: &str) -> bool {
--    matches!(
--        key,
--        "files"
--            | "paths"
--            | "conflicting_paths"
--            | "used_in_workspaces"
--            | "hardcoded_consumers"
--            | "hot_paths"
--    )
--}
--
- fn serialized_label<T: Serialize>(value: &T) -> String {
-     serde_json::to_value(value)
-         .ok()
-@@ -1312,89 +1284,6 @@ fn build_architecture(
-     analysis_from_records(findings, total_findings, violation_count, "violations")
- }
- 
--fn build_dependencies(
--    results: &AnalysisResults,
--    index: &FileIndex<'_>,
--    root: &Path,
--) -> VizFindingAnalysis {
--    let mut findings = Vec::new();
--    let mut count = 0;
--    macro_rules! add {
--        ($field:ident, $kind:literal, $title:literal) => {
--            count += results.$field.len();
--            push_findings(&mut findings, $kind, $title, &results.$field, root, index);
--        };
--    }
--    add!(unresolved_imports, "unresolved-import", "Unresolved import");
--    add!(
--        unlisted_dependencies,
--        "unlisted-dependency",
--        "Unlisted dependency"
--    );
--    add!(unlisted_binaries, "unlisted-binary", "Unlisted binary");
--    add!(
--        type_only_dependencies,
--        "type-only-dependency",
--        "Type-only dependency"
--    );
--    add!(
--        test_only_dependencies,
--        "test-only-dependency",
--        "Test-only dependency"
--    );
--    add!(
--        dev_dependencies_in_production,
--        "dev-dependency-in-production",
--        "Development dependency used in production"
--    );
--    add!(
--        duplicate_exports,
--        "duplicate-export",
--        "Duplicate public export"
--    );
--    add!(
--        duplicate_export_aliases,
--        "duplicate-export-alias",
--        "Binding exported under several names"
--    );
--    add!(
--        private_type_leaks,
--        "private-type-leak",
--        "Private type leaked by public API"
--    );
--    add!(
--        deprecated_exports_in_use,
--        "deprecated-export-in-use",
--        "Deprecated export still in use"
--    );
--    add!(
--        unused_catalog_entries,
--        "unused-catalog-entry",
--        "Unused catalog entry"
--    );
--    add!(
--        empty_catalog_groups,
--        "empty-catalog-group",
--        "Empty catalog group"
--    );
--    add!(
--        unresolved_catalog_references,
--        "unresolved-catalog-reference",
--        "Unresolved catalog reference"
--    );
--    add!(
--        unused_dependency_overrides,
--        "unused-dependency-override",
--        "Unused dependency override"
--    );
--    add!(
--        misconfigured_dependency_overrides,
--        "misconfigured-dependency-override",
--        "Misconfigured dependency override"
--    );
--    analysis_from_records(findings, count, count, "findings")
--}
--
- fn build_frameworks(
-     results: &AnalysisResults,
-     index: &FileIndex<'_>,
+@@ -216,6 +225,8 @@ mod tests {
+         let lock = dir.path().join(PROMPT_LOCK_NAME);
+         let held = PromptLock::acquire(&lock).expect("first lock");
+         assert!(PromptLock::acquire(&lock).is_none(), "the lock is held");
++        // A child between fork and exec holds a copy of the descriptor too.
++        let _forked = held.file.try_clone().expect("copy of the descriptor");
+         drop(held);
+         assert!(
+             PromptLock::acquire(&lock).is_some(),
 ```
 
-**File**: `crates/engine/src/viz_dependency_findings.rs` (added, +103/-0)
+**File**: `crates/connect/src/type_aware_setup/cleanup.rs` (modified, +18/-3)
 ```diff
-@@ -0,0 +1,103 @@
-+//! Visualizer findings of dependency and public-API rules.
+@@ -113,8 +113,23 @@ pub fn cleanup_targets(store: &Path) -> CleanupPlan {
+     plan
+ }
+ 
+-/// Hold the setup lock of `store` until the returned file drops.
+-pub fn lock_store(store: &Path) -> Result<std::fs::File, String> {
++/// The setup lock of a store. The lock is free again when this value drops.
++#[derive(Debug)]
++pub struct StoreLock {
++    pub(super) file: std::fs::File,
++}
 +
-+use super::*;
++impl Drop for StoreLock {
++    /// Unlocks the file, because a close alone can keep the lock. A child that
++    /// another thread forks holds a copy of the descriptor until it calls
++    /// exec, and the lock stays until each copy is closed (issue #6742).
++    fn drop(&mut self) {
++        let _ = self.file.unlock();
++    }
++}
 +
-+pub(super) fn build_dependencies(
-+    results: &AnalysisResults,
-+    index: &FileIndex<'_>,
-+    root: &Path,
-+) -> VizFindingAnalysis {
-+    let mut findings = Vec::new();
-+    let mut count = 0;
-+    macro_rules! add {
-+        ($field:ident, $kind:literal, $title:literal) => {
-+            count += results.$field.len();
-+            push_findings(&mut findings, $kind, $title, &results.$field, root, index);
++/// Hold the setup lock of `store` until the returned value drops.
++pub fn lock_store(store: &Path) -> Result<StoreLock, String> {
+     let path = store.join(SETUP_LOCK);
+     let file = std::fs::OpenOptions::new()
+         .create(true)
+@@ -123,7 +138,7 @@ pub fn lock_store(store: &Path) -> Result<std::fs::File, String> {
+         .open(&path)
+         .map_err(|error| format!("cannot open {}: {error}", path.display()))?;
+     match try_lock_briefly(&file) {
+-        Ok(true) => Ok(file),
++        Ok(true) => Ok(StoreLock { file }),
+         Ok(false) => Err(format!(
+             "another `fallow setup type-aware setup` runs for {}; wait until it ends",
+             store.display()
+```
+
+**File**: `crates/connect/src/type_aware_setup/tests.rs` (modified, +2/-0)
+```diff
+@@ -494,6 +494,8 @@ fn a_second_setup_waits_for_the_lock_of_a_running_one() {
+         error.contains("another `fallow setup type-aware setup` runs"),
+         "{error}"
+     );
++    // A child between fork and exec holds a copy of the descriptor too.
++    let _forked = held.file.try_clone().expect("copy of the descriptor");
+     drop(held);
+     lock_store(store.path()).expect("the lock is free after the first setup");
+ }
+```
+
+**File**: `crates/coverage-runner/src/coverage/mod.rs` (modified, +11/-2)
+```diff
+@@ -307,7 +307,16 @@ struct SetupRecipeState {
+ 
+ #[derive(Debug)]
+ struct CoverageSetupLock {
+-    _file: File,
++    file: File,
++}
++
++impl Drop for CoverageSetupLock {
++    /// Unlocks the file, because a close alone can keep the lock. A child that
++    /// another thread forks holds a copy of the descriptor until it calls
++    /// exec, and the lock stays until each copy is closed (issue #6742).
++    fn drop(&mut self) {
++        let _ = self.file.unlock();
++    }
+ }
+ 
+ impl Default for CoverageSetupState {
+@@ -333,7 +342,7 @@ impl CoverageSetupLock {
+             .open(&lock_path)
+             .map_err(|err| format!("failed to open {}: {err}", lock_path.display()))?;
+         match file.try_lock() {
+-            Ok(()) => Ok(Self { _file: file }),
++            Ok(()) => Ok(Self { file }),
+             Err(std::fs::TryLockError::WouldBlock) => Err(format!(
+                 "another fallow coverage setup is already running for this project. \
+                  The advisory lock is at {}; retry after that process finishes.",
+```
+
+**File**: `crates/coverage-runner/src/coverage/mod_tests.rs` (modified, +6/-1)
+```diff
+@@ -712,14 +712,19 @@ fn setup_context_fingerprint_changes_when_recipe_inputs_change() {
+ #[test]
+ fn setup_lock_reports_contention() {
+     let dir = tempdir().expect("tempdir should be created");
+-    let _first =
++    let first =
+         super::CoverageSetupLock::try_acquire(dir.path()).expect("first lock should acquire");
+ 
+     let err = super::CoverageSetupLock::try_acquire(dir.path())
+         .expect_err("second lock should report contention");
+ 
+     assert!(err.contains("another fallow coverage setup is already running"));
+     assert!(err.replace('\\', "/").contains(".fallow/setup.lock"));
++
++    // A child between fork and exec holds a copy of the descriptor too.
++    let _forked = first.file.try_clone().expect("copy of the descriptor");
++    drop(first);
++    super::CoverageSetupLock::try_acquire(dir.path()).expect("the lock is free after the drop");
+ }
+ 
+ #[cfg(unix)]
+```
+
+**File**: `crates/engine/src/installed_reads.rs` (modified, +54/-13)
+```diff
+@@ -141,8 +141,22 @@ fn file_is_current(record: &InstalledFileRecord) -> bool {
+ mod tests {
+     use super::*;
+ 
++    /// Writes `content` and restores the modification time.
++    fn edit_and_restore_mtime(path: &Path, content: &str) {
++        let modified = std::fs::metadata(path)
++            .and_then(|metadata| metadata.modified())
++            .expect("mtime");
++        std::fs::write(path, content).expect("edit");
++        std::fs::File::options()
++            .write(true)
++            .open(path)
++            .and_then(|file| file.set_modified(modified))
++            .expect("restore mtime");
++    }
++
+     /// An edit that keeps the length and restores the modification time still
+-    /// makes the record stale.
++    /// makes the record stale. The content hash shows the edit when the file
++    /// was new at the read. The change time shows it when the file was old.
+     #[test]
+     fn a_record_is_current_until_the_content_changes() {
+         let dir = tempfile::tempdir().expect("temp dir");
+@@ -158,20 +172,47 @@ mod tests {
+         reads.files.retain(|path, _| *path == preset);
+         reads.lookups.clear();
+         reads.conflict = false;
+-        let record = context_record(reads).expect("a record");
+-        assert_eq!(record.files.len(), 1);
+-        assert!(installed_context_is_current(&record));
+-
+-        let modified = std::fs::metadata(&preset)
++        let read_at = |started: std::time::SystemTime| {
++            let mut reads = reads.clone();
++            for read in reads.files.values_mut() {
++                read.started = started;
++            }
++            context_record(reads).expect("a record")
 +        };
-+    }
-+    // A manifest is not a graph node, so these records carry a path and a
-+    // line but no file index.
-+    add!(
-+        unused_dependencies,
-+        "unused-dependency",
-+        "Unused dependency"
-+    );
-+    add!(
-+        unused_dev_dependencies,
-+        "unused-dev-dependency",
-+        "Unused dev dependency"
-+    );
-+    add!(
-+        unused_optional_dependencies,
-+        "unused-optional-dependency",
-+        "Unused optional dependency"
-+    );
-+    add!(unresolved_imports, "unresolved-import", "Unresolved import");
-+    add!(
-+        unlisted_dependencies,
-+        "unlisted-dependency",
-+        "Unlisted dependency"
-+    );
-+    add!(unlisted_binaries, "unlisted-binary", "Unlisted binary");
-+    add!(
-+        type_only_dependencies,
-+        "type-only-dependency",
-+        "Type-only dependency"
-+    );
-+    add!(
-+        test_only_dependencies,
-+        "test-only-dependency",
-+        "Test-only dependency"
-+    );
-+    add!(
-+        dev_dependencies_in_production,
-+        "dev-dependency-in-production",
-+        "Development dependency used in production"
-+    );
-+    add!(
-+        duplicate_exports,
-+        "duplicate-export",
-+        "Duplicate public export"
-+    );
-+    add!(
-+        duplicate_export_aliases,
-+        "duplicate-export-alias",
-+        "Binding exported under several names"
-+    );
-+    add!(
-+        private_type_leaks,
-+        "private-type-leak",
-+        "Private type leaked by public API"
-+    );
-+    add!(
-+        deprecated_exports_in_use,
-+        "deprecated-export-in-use",
-+        "Deprecated export still in use"
-+    );
-+    add!(
-+        unused_catalog_entries,
-+        "unused-catalog-entry",
-+        "Unused catalog entry"
-+    );
-+    add!(
-+        empty_catalog_groups,
-+        "empty-catalog-group",
-+        "Empty catalog group"
-+    );
-+    add!(
-+        unresolved_catalog_references,
-+        "unresolved-catalog-reference",
-+        "Unresolved catalog reference"
-+    );
-+    add!(
-+        unused_dependency_overrides,
-+        "unused-dependency-override",
-+        "Unused dependency override"
-+    );
-+    add!(
-+        misconfigured_dependency_overrides,
-+        "misconfigured-dependency-override",
-+        "Misconfigured dependency override"
-+    );
-+    analysis_from_records(findings, count, count, "findings")
-+}
-```
-
-**File**: `crates/engine/src/viz_path_keys.rs` (added, +37/-0)
-```diff
-@@ -0,0 +1,37 @@
-+//! Keys of analyzer records whose values are file paths. The visualizer
-+//! collects these paths and makes them relative to the project root.
++        let written = std::fs::metadata(&preset)
+             .and_then(|metadata| metadata.modified())
+             .expect("mtime");
+-        std::fs::write(&preset, r#"{"a":2}"#).expect("edit");
+-        std::fs::File::options()
+-            .write(true)
+-            .open(&preset)
+-            .and_then(|file| file.set_modified(modified))
+-            .expect("restore mtime");
+-        assert!(!installed_context_is_current(&record));
++        let new_file = read_at(written);
++        let old_file = read_at(written + std::time::Duration::from_mins(1));
++        assert_eq!(new_file.files.len(), 1);
++        assert_eq!(new_file.files[0].ctime_ns, 0, "the hash decides");
++        assert!(installed_context_is_current(&new_file));
++        assert!(installed_context_is_current(&old_file));
 +
-+pub(super) fn is_path_key(key: &str) -> bool {
-+    matches!(
-+        key,
-+        "path"
-+            | "file"
-+            | "from_path"
-+            | "to_path"
-+            | "consumer_path"
-+            | "source_path"
-+            | "definition_path"
-+            | "template_path"
-+            | "inherited_from"
-+            | "reachable_via"
-+            | "new_path"
-+            | "old_path"
-+            | "cycle_path"
-+            | "docs_path"
-+            | "meta_docs_path"
-+            | "full_report_path"
-+    )
-+}
++        edit_and_restore_mtime(&preset, r#"{"a":2}"#);
++        assert!(!installed_context_is_current(&new_file));
 +
-+pub(super) fn is_path_collection_key(key: &str) -> bool {
-+    matches!(
-+        key,
-+        "files"
-+            | "paths"
-+            | "conflicting_paths"
-+            | "used_in_workspaces"
-+            | "declared_and_imported_in"
-+            | "hardcoded_consumers"
-+            | "hot_paths"
-+    )
-+}
-```
-
-**File**: `crates/engine/src/viz_tests.rs` (modified, +124/-2)
-```diff
-@@ -5,9 +5,14 @@ use fallow_graph::graph::ModuleGraph;
- use fallow_graph::resolve::{ResolveResult, ResolvedImport, ResolvedModule};
- use fallow_types::duplication::{CloneGroup, CloneInstance};
- use fallow_types::extract::ImportInfo;
--use fallow_types::output_dead_code::{BoundaryViolationFinding, CircularDependencyFinding};
-+use fallow_types::output_dead_code::{
-+    BoundaryViolationFinding, CircularDependencyFinding, UnusedDependencyFinding,
-+    UnusedDevDependencyFinding, UnusedOptionalDependencyFinding,
-+};
- use fallow_types::output_format::OutputFormat;
--use fallow_types::results::{BoundaryViolation, CircularDependency};
-+use fallow_types::results::{
-+    BoundaryViolation, CircularDependency, DependencyLocation, UnusedDependency,
-+};
++        // The kernel clock for file times is coarse, so the edit can have the
++        // change time of the first write. A real old file cannot: a record
++        // keeps the change time only when it is seconds older than the read.
++        #[cfg(unix)]
++        {
++            let stored = old_file.files[0].ctime_ns;
++            assert_ne!(stored, 0, "the change time decides");
++            let change_time = || {
++                let metadata = std::fs::metadata(&preset).expect("metadata");
++                SourceFingerprint::from_metadata(&metadata).ctime_ns
++            };
++            for _ in 0..1_000 {
++                if change_time() != stored {
++                    break;
++                }
++                std::thread::sleep(std::time::Duration::from_millis(5));
++                edit_and_restore_mtime(&preset, r#"{"a":2}"#);
++            }
++            assert_ne!(change_time(), stored, "the change time does not move");
++        }
++        assert!(!installed_context_is_current(&old_file));
+     }
  
- use super::*;
- use crate::discover::{EntryPoint, EntryPointSource, FileId};
-@@ -630,6 +635,123 @@ fn external_absolute_paths_are_redacted() {
-     assert_eq!(conflicts["conflicting_paths"][1], "app/b.ts");
- }
- 
-+fn unused_dependency(
-+    package_name: &str,
-+    location: DependencyLocation,
-+    path: PathBuf,
-+) -> UnusedDependency {
-+    UnusedDependency {
-+        package_name: package_name.to_owned(),
-+        location,
-+        path,
-+        line: 7,
-+        used_in_workspaces: Vec::new(),
-+        declared_and_imported_in: Vec::new(),
-+    }
-+}
-+
-+/// A manifest is not a graph node. Unused package records must still reach
-+/// the Dependencies family with their manifest path and line, or a project
-+/// whose only finding is an unused package shows no finding anywhere.
-+#[test]
-+fn unused_dependencies_reach_the_dependencies_family_without_graph_nodes() {
-+    let mut fx = fixture();
-+    let root = project_root();
-+    fx.results.unused_dependencies =
-+        vec![UnusedDependencyFinding::with_actions(unused_dependency(
-+            "left-pad",
-+            DependencyLocation::Dependencies,
-+            root.join("package.json"),
-+        ))];
-+    fx.results.unused_dev_dependencies =
-+        vec![UnusedDevDependencyFinding::with_actions(unused_dependency(
-+            "unused-dev-tool",
-+            DependencyLocation::DevDependencies,
-+            root.join("lib/package.json"),
-+        ))];
-+    fx.results.unused_optional_dependencies = vec![UnusedOptionalDependencyFinding::with_actions(
-+        unused_dependency(
-+            "unused-optional",
-+            DependencyLocation::OptionalDependencies,
-+            root.join("package.json"),
-+        ),
-+    )];
-+
-+    let data = build_viz_data(&fx.input());
-+    let value = serde_json::to_value(&data).expect("viz data serializes");
-+
-+    assert_eq!(value["summary"]["unused_deps"], 3);
-+    assert_eq!(value["dependencies"]["availability"]["count"], 3);
-+    let findings = value["dependencies"]["findings"]
-+        .as_array()
-+        .expect("findings array");
-+    let projected: Vec<(&str, &str, &str, u64)> = findings
-+        .iter()
-+        .map(|finding| {
-+            let package = finding["facts"]
-+                .as_array()
-+                .and_then(|facts| facts.iter().find(|fact| fact["label"] == "package_name"))
-+                .and_then(|fact| fact["value"].as_str())
-+                .expect("package name fact");
-+            assert!(
-+                finding.get("file").is_none(),
-+                "a manifest has no file index"
-+            );
-+            (
-+                finding["kind"].as_str().expect("kind"),
-+                package,
-+                finding["path"].as_str().expect("manifest path"),
-+                finding["line"].as_u64().expect("manifest line"),
-+            )
-+        })
-+        .collect();
-+    assert_eq!(
-+        projected,
-+        vec![
-+            ("unused-dependency", "left-pad", "package.json", 7),
-+            (
-+                "unused-dev-dependency",
-+                "unused-dev-tool",
-+                "lib/package.json",
-+                7
-+            ),
-+            (
-+                "unused-optional-dependency",
-+                "unused-optional",
-+                "package.json",
-+                7
-+            ),
-+        ]
-+    );
-+}
-+
-+/// A root finding lists the workspaces whose own manifest declares the
-+/// package. Those entries are absolute paths and must reach the payload
-+/// relative to the project root, like every other path.
-+#[test]
-+fn workspace_paths_of_unused_dependencies_stay_relative() {
-+    let mut fx = fixture();
-+    let root = project_root();
-+    let mut dependency = unused_dependency(
-+        "react",
-+        DependencyLocation::Dependencies,
-+        root.join("package.json"),
-+    );
-+    dependency.used_in_workspaces = vec![root.join("packages/app")];
-+    dependency.declared_and_imported_in = vec![root.join("packages/web")];
-+    fx.results.unused_dependencies = vec![UnusedDependencyFinding::with_actions(dependency)];
-+
-+    let data = build_viz_data(&fx.input());
-+    let payload = serde_json::to_string(&data.dependencies).expect("dependencies serialize");
-+
-+    assert!(
-+        !payload.contains(root.to_str
+     /// A cache file can name any path. A path that leaves its directory, or
 ```
 
-**File**: `crates/viz/assets/viz.css` (modified, +6/-0)
+---
+
+### Incident Patch 3: `6386247b` (2026-12-23)
+**Commit Message**: fix!: use baselines.deadCode and reject v3 duplication modes (#7309)
+
+* fix(config): use baselines.deadCode and reject v3 duplication modes
+
+Keep baselines.deadCode in camelCase for the config key so 3.59.1 configs load without edits, while keeping dead_code in JSON reports, baseline files, and regression counts. Reject baselines.dead_code in v4 loading and migrate it to baselines.deadCode.
+
+Remove the deprecated v3 duplication.mode aliases (strict, mild, weak, semantic) and DetectionMode::Weak. Reject all four names with exact replacement errors across config, CLI, MCP, NAPI, VS Code, Action, and GitLab CI, map Cargo-only MCP modes to cargo-fallow flags, keep fallow migrate v4 upgrades and extends normalization preservation intact, and update corpus scripts, contracts, and docs.
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+* refactor(cli,napi): extract duplication arg and parse error helpers
+
+Move duplication CLI argument rewrite helpers out of invocations.rs into duplication_args.rs. Move NAPI duplication mode parsing out of lib.rs into duplication_mode.rs. Extract removed-argument error handling out of handle_cli_parse_error in cli_startup.rs. Preserve runtime behavior w
+
+**File**: `.agents/skills/fallow-setup/references/ci-gate.md` (modified, +1/-1)
 ```diff
-@@ -1716,6 +1716,12 @@ button {
-   cursor: help;
- }
+@@ -60,4 +60,4 @@ fallow duplication --format json --quiet --report-only --save-baseline fallow-ba
  
-+#panel .fn-rules {
-+  margin-top: 6px;
-+  font-size: var(--fs-xs);
-+  color: var(--text-low);
-+}
-+
- #panel .fn-fix {
-   margin-top: 6px;
-   color: var(--text-low);
+ `--report-only` makes each baseline save exit 0 on an existing backlog. Omit `--report-only` on later `--baseline` runs so CI enforces new findings.
+ 
+-Commit the baseline files. Pass each file to the matching command with `--baseline <path>`. On bare `fallow`, `--baseline` holds the dead-code baseline only: set `baselines.health` and `baselines.duplication` in the config for the other two files. The GitHub Action takes one baseline file as the `baseline` input, and the GitLab template as `FALLOW_BASELINE`. `fallow audit` uses `--dead-code-baseline`, `--health-baseline`, and `--duplication-baseline` instead. `--fail-on-baseline-growth` makes a committed baseline shrink-only. After a fix, `fallow config baselines prune` removes entries that match no current finding and tightens downgraded health severity buckets, so `--fail-on-stale-baseline` stays green. Point `baselines.dead_code`, `baselines.health` and `baselines.duplication` in the config at the files. Then every command reads its baseline without a flag, and one `fallow config baselines prune` prunes all three. `--no-baseline` turns the config baselines off for one run. Tell the user how many findings the baseline contains, and suggest that the team removes them by category.
++Commit the baseline files. Pass each file to the matching command with `--baseline <path>`. On bare `fallow`, `--baseline` holds the dead-code baseline only: set `baselines.health` and `baselines.duplication` in the config for the other two files. The GitHub Action takes one baseline file as the `baseline` input, and the GitLab template as `FALLOW_BASELINE`. `fallow audit` uses `--dead-code-baseline`, `--health-baseline`, and `--duplication-baseline` instead. `--fail-on-baseline-growth` makes a committed baseline shrink-only. After a fix, `fallow config baselines prune` removes entries that match no current finding and tightens downgraded health severity buckets, so `--fail-on-stale-baseline` stays green. Point `baselines.deadCode`, `baselines.health` and `baselines.duplication` in the config at the files. Then every command reads its baseline without a flag, and one `fallow config baselines prune` prunes all three. `--no-baseline` turns the config baselines off for one run. Tell the user how many findings the baseline contains, and suggest that the team removes them by category.
 ```
 
-**File**: `tools/viz-frontend/src/data.ts` (modified, +25/-0)
+**File**: `.agents/skills/fallow/references/cli/audit.md` (modified, +1/-1)
 ```diff
-@@ -394,6 +394,31 @@ export const findingsForAnalysis = (
-   return analysisFindings(data, id).map(findingView);
- };
+@@ -145,7 +145,7 @@ fallow audit \
+   --dead-code-baseline fallow-baselines/dead-code.json \
+   --health-baseline    fallow-baselines/health.json \
+   --duplication-baseline     fallow-baselines/duplication.json
+-# Set baselines.dead_code, baselines.health and baselines.duplication in the config to use these paths for each audit.
++# Set baselines.deadCode, baselines.health and baselines.duplication in the config to use these paths for each audit.
+ # Use the analysis flags above. The global --baseline and --save-baseline flags exit with code 2 on audit.
+ ```
  
-+/** Dependency kinds for a package entry that no source file imports. */
-+const UNUSED_PACKAGE_KINDS: ReadonlySet<string> = new Set([
-+  "unused-dependency",
-+  "unused-dev-dependency",
-+  "unused-optional-dependency",
-+]);
-+
-+/** Whether a Dependencies finding is an unused `package.json` entry. */
-+export const isUnusedPackageFinding = (finding: GenericFindingView): boolean =>
-+  UNUSED_PACKAGE_KINDS.has(finding.kind);
-+
-+/** The package name of a Dependencies finding, or null when it names no package. */
-+export const findingPackageName = (finding: GenericFindingView): string | null =>
-+  finding.metrics.find(([label]) => label === "Package Name")?.[1] ?? null;
-+
-+/**
-+ * Unused `package.json` entries. A manifest is not a source file, so these
-+ * findings carry a manifest path and line but no file index, and the Unused
-+ * file count leaves them out.
-+ */
-+export const unusedPackageFindings = (data: VizData): GenericFindingView[] =>
-+  data.dependencies.availability.state === "complete"
-+    ? findingsForAnalysis(data, "dependencies").filter(isUnusedPackageFinding)
-+    : [];
-+
- export const findingsForFile = (
-   data: VizData,
-   id: Exclude<AnalysisId, "unused" | "duplication" | "security">,
 ```
 
-**File**: `tools/viz-frontend/src/panel-health.ts` (added, +339/-0)
+**File**: `.agents/skills/fallow/references/cli/duplication.md` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,339 @@
-+// The Health tab of one file: the reason, the score tiles and each function to fix.
-+import type { AppState } from "./state";
-+import type { VizFile, VizHealthFile } from "./types";
-+import { analysisAvailability, findingsForFile, formatCount } from "./data";
-+import type { FindingActionView, GenericFindingView } from "./data";
-+import { el } from "./dom";
-+import { healthReason, severityRank } from "./explain";
-+import { availabilityMessage, commandHint, genericFindingEl, sectionEl } from "./panel-parts";
-+
-+/** Plain next step for a Health action id, falling back to its own text. */
-+export const healthActionText = (action: FindingActionView): string | null => {
-+  const key = action.label.toLowerCase();
-+  if (key.startsWith("refactor")) return "Make it easier to read";
-+  if (key.startsWith("add tests")) return "Add tests";
-+  if (key.startsWith("increase coverage")) return "Add tests for the branches without coverage";
-+  if (key.startsWith("suppress")) return null;
-+  return action.description ?? null;
-+};
-+
-+/** A metric tile: value, unit, and a tone that says whether it is a problem. */
-+const metricTile = (
-+  label: string,
-+  value: string,
-+  tone: "error" | "warn" | "ok" | "",
-+): HTMLElement => {
-+  const tile = el("div", `metric-tile${tone ? ` tone-${tone}` : ""}`);
-+  tile.appendChild(el("span", "mt-value", value));
-+  tile.appendChild(el("span", "mt-label", label));
-+  return tile;
-+};
-+
-+/** Metric chips of a flagged function, keyed by the lower-cased fact label. */
-+const FUNCTION_METRIC_CHIPS: ReadonlyArray<{
-+  fact: string;
-+  text: (value: string) => string;
-+  hint: string;
-+}> = [
-+  {
-+    fact: "cyclomatic",
-+    text: (value) => `${value} branches`,
-+    hint: "Cyclomatic complexity: the number of paths through the function.",
-+  },
-+  {
-+    fact: "cognitive",
-+    text: (value) => `difficulty ${value}`,
-+    hint: "Cognitive complexity: how hard the function is to follow.",
-+  },
-+  {
-+    fact: "line count",
-+    text: (value) => `${value} lines`,
-+    hint: "Lines of code in the function.",
-+  },
-+];
-+
-+/** Coverage chip per coverage tier; a fully covered function gets none. */
-+const COVERAGE_CHIPS = new Map<string, { text: string; hint: string }>([
-+  ["none", { text: "no tests", hint: "No test covers this function." }],
-+  ["partial", { text: "some tests", hint: "Tests cover part of this function." }],
-+]);
-+
-+/** The chip row of one flagged function, or null when no fact applies. */
-+const functionChips = (facts: Map<string, string>): HTMLElement | null => {
-+  const chips = el("div", "fn-chips");
-+  const chip = (text: string, hint: string): void => {
-+    const node = el("span", "fn-chip", text);
-+    node.dataset.tip = hint;
-+    chips.appendChild(node);
-+  };
-+  for (const spec of FUNCTION_METRIC_CHIPS) {
-+    const value = facts.get(spec.fact);
-+    if (value) chip(spec.text(value), spec.hint);
-+  }
-+  const coverage = COVERAGE_CHIPS.get(facts.get("coverage tier") ?? "");
-+  if (coverage) chip(coverage.text, coverage.hint);
-+  return chips.childNodes.length > 0 ? chips : null;
-+};
-+
-+/**
-+ * The collapsed suppress hints of a card, one per distinct comment, or null
-+ * without a command. A function over several limits needs one comment per
-+ * rule, so each comment stays visible.
-+ */
-+const suppressDetails = (actions: FindingActionView[]): HTMLElement | null => {
-+  const commands = [
-+    ...new Set(
-+      actions
-+        .filter((action) => action.label.toLowerCase().startsWith("suppress"))
-+        .flatMap((action) => (action.command ? [action.command] : [])),
-+    ),
-+  ];
-+  if (commands.length === 0) return null;
-+  const more = el("details", "finding-more") as HTMLDetailsElement;
-+  more.appendChild(el("summary", undefined, "Suppress"));
-+  for (const command of commands) more.appendChild(commandHint("comment", command));
-+  return more;
-+};
-+
-+/** Readable rule names of a Health `exceeded` value. */
-+const EXCEEDED_RULES: Readonly<Record<string, readonly string[]>> = {
-+  cyclomatic: ["cyclomatic complexity"],
-+  cognitive: ["cognitive complexity"],
-+  crap: ["CRAP score"],
-+  both: ["cyclomatic complexity", "cognitive complexity"],
-+  cyclomatic_crap: ["cyclomatic complexity", "CRAP score"],
-+  cognitive_crap: ["cognitive complexity", "CRAP score"],
-+  all: ["cyclomatic complexity", "cognitive complexity", "CRAP score"],
-+  file_lines: ["file length"],
-+};
-+
-+/** One function that Health flagged, with every rule it breaks merged into one card. */
-+interface HealthFunctionCard {
-+  name: string;
-+  line: number | null;
-+  severity: string | null;
-+  metrics: Array<[string, string]>;
-+  rules: string[];
-+  actions: FindingActionView[];
-+}
-+
-+const metricValue = (finding: GenericFindingView, label: string): string | null =>
-+  finding.metrics.find(([key]) => key.toLowerCase() === label)?.[1] ?? null;
-+
-+const sameAction = (left: FindingActionView, right: FindingActionView): boolean =>
-+  left.label === right.label &&
-+  left.command === r
+@@ -14,7 +14,7 @@ By default, `fallow duplication` excludes two independent groups of files before
+ |---|---|---|---|
+ | `--only-rules` | `string` | - | Report only these rules or groups (comma-separated, repeatable). An empty list reports nothing. Use a report rule code or a group. Valid names: suppressions, code-duplication, stale-suppression, invalid-suppression-marker. |
+ | `--skip-rules` | `string` | - | Exclude these rules or groups (comma-separated, repeatable). Use a report rule code or a group. Valid names: suppressions, code-duplication, stale-suppression, invalid-suppression-marker. |
+-| `--mode` | `exact\|structural\|loose` | - | Match exact tokens (default), local renames (structural) or all names and literals (loose). The v3 aliases strict, mild, weak and semantic are deprecated |
++| `--mode` | `exact\|structural\|loose` | - | Match exact tokens (default), local renames (structural) or all names and literals (loose) |
+ | `--near` | `bool` | `false` | Enable function-scoped near-miss clone detection |
+ | `--min-tokens` | `string` | - | Minimum token count for a clone group. Defaults to the config file value, or `50` if unset |
+ | `--min-lines` | `string` | - | Minimum line count for a clone group. Defaults to the config file value, or `5` if unset |
+@@ -43,7 +43,7 @@ With `--group-by`, each clone group goes to its **largest owner** (the most inst
+ | `structural` | Allow consistent local renames and strip annotations inside functions with bodies |
+ | `loose` | Normalize all names and literal values |
+ 
+-The deprecated names `strict` and `mild` select `exact`. The name `weak` selects `exact` with `ignoreStringValues: true`. The name `semantic` selects `loose`.
++V4 rejects the v3 mode names `strict`, `mild`, `weak`, and `semantic` with exact replacements (`exact`, `exact` with `ignoreStringValues: true`, and `loose` with `consistentIdentifiers: false` to keep v3 matches). Run `fallow migrate v4 --write` to upgrade v3 configs.
+ 
+ Use `--near` for advisory Type-3 matches. Read `near_clone_groups` for their `similarity`. Only `code-duplication` findings count toward duplication statistics and gates. Omit the threshold to disable it. Zero permits no duplication.
+ 
+```
+
+**File**: `.agents/skills/fallow/references/gotchas.md` (modified, +1/-1)
+```diff
+@@ -212,7 +212,7 @@ fallow dead-code --format json --quiet --save-baseline fallow-baselines/dead-cod
+ fallow dead-code --format json --quiet --baseline fallow-baselines/dead-code.json --fail-on-findings
+ ```
+ 
+-Commit the baseline file to your repo. When a fix removes a finding or lowers a health finding severity, its entry stays in the file until you prune it. `fallow config baselines prune` removes entries that match no current finding, tightens downgraded health severity buckets (reported in `tightened[]`), and never adds an entry, so it is safe to run after each fix. It reads the paths in `baselines.dead_code`, `baselines.health` and `baselines.duplication`. A prune runs in one mode and refuses a file saved in another mode, because the run cannot see the findings of that file. For a file saved with `--production` or `--include-entry-exports`, pass the same flag to the prune. When other configured baselines use a different mode, pass `--only-analyses <dead-code|health|duplication>` to select only the matching kinds. The refusal exits 2 and prints the command to use. Do not save the file again to clear a refusal without a review of its findings.
++Commit the baseline file to your repo. When a fix removes a finding or lowers a health finding severity, its entry stays in the file until you prune it. `fallow config baselines prune` removes entries that match no current finding, tightens downgraded health severity buckets (reported in `tightened[]`), and never adds an entry, so it is safe to run after each fix. It reads the paths in `baselines.deadCode`, `baselines.health` and `baselines.duplication`. A prune runs in one mode and refuses a file saved in another mode, because the run cannot see the findings of that file. For a file saved with `--production` or `--include-entry-exports`, pass the same flag to the prune. When other configured baselines use a different mode, pass `--only-analyses <dead-code|health|duplication>` to select only the matching kinds. The refusal exits 2 and prints the command to use. Do not save the file again to clear a refusal without a review of its findings.
+ 
+ ---
+ 
+```
+
+**File**: `.agents/skills/fallow/references/patterns.md` (modified, +2/-2)
+```diff
+@@ -345,7 +345,7 @@ As you fix existing findings or lower the severity of baselined health findings,
+ fallow config baselines prune --only-analyses dead-code --dead-code-baseline fallow-baselines/dead-code.json --format json --quiet
+ ```
+ 
+-With `baselines.dead_code`, `baselines.health` and `baselines.duplication` in the config, every command reads its baseline without a flag, and `fallow config baselines prune` prunes all three files in one run. Pass `--only-analyses <dead-code|health|duplication>` to select specific baseline kinds when other configured baselines use a different mode. Pass `--production` or `--include-entry-exports` when the file was saved with that flag, or the prune refuses the file. Use `--save-baseline` only to record new findings on purpose. `fallow setup hooks install --target git --prune-baselines` runs the prune in the pre-commit hook and stages the pruned files.
++With `baselines.deadCode`, `baselines.health` and `baselines.duplication` in the config, every command reads its baseline without a flag, and `fallow config baselines prune` prunes all three files in one run. Pass `--only-analyses <dead-code|health|duplication>` to select specific baseline kinds when other configured baselines use a different mode. Pass `--production` or `--include-entry-exports` when the file was saved with that flag, or the prune refuses the file. Use `--save-baseline` only to record new findings on purpose. `fallow setup hooks install --target git --prune-baselines` runs the prune in the pre-commit hook and stages the pruned files.
+ 
+ ### Duplication baseline
+ 
+@@ -886,7 +886,7 @@ Caveat for root-only path aliases: in monorepos where TypeScript path aliases (e
+ 
+ Save counts to a separate file with `--save-regression-baseline counts.json`. Use `--regression-baseline counts.json` for the comparison.
+ 
+-The paths in `baselines.dead_code`, `baselines.health` and `baselines.duplication` can name one v4 file. Each save updates the selected analysis. Architecture shares the dead-code keys. Health compares function identities. If the analysis settings differ, the comparison exits with code 2. Run with the saved settings or save a new baseline after review.
++The paths in `baselines.deadCode`, `baselines.health` and `baselines.duplication` can name one v4 file. Each save updates the selected analysis. Architecture shares the dead-code keys. Health compares function identities. If the analysis settings differ, the comparison exits with code 2. Run with the saved settings or save a new baseline after review.
+ 
+ Run `fallow migrate --from old.json` to print the converted baseline. Check the settings before you use it. If the old file lacks identities, save a new baseline from the original project revision.
+ 
+```
+
+**File**: `.claude/skills/fallow-setup/references/ci-gate.md` (modified, +1/-1)
+```diff
+@@ -60,4 +60,4 @@ fallow duplication --format json --quiet --report-only --save-baseline fallow-ba
+ 
+ `--report-only` makes each baseline save exit 0 on an existing backlog. Omit `--report-only` on later `--baseline` runs so CI enforces new findings.
+ 
+-Commit the baseline files. Pass each file to the matching command with `--baseline <path>`. On bare `fallow`, `--baseline` holds the dead-code baseline only: set `baselines.health` and `baselines.duplication` in the config for the other two files. The GitHub Action takes one baseline file as the `baseline` input, and the GitLab template as `FALLOW_BASELINE`. `fallow audit` uses `--dead-code-baseline`, `--health-baseline`, and `--duplication-baseline` instead. `--fail-on-baseline-growth` makes a committed baseline shrink-only. After a fix, `fallow config baselines prune` removes entries that match no current finding and tightens downgraded health severity buckets, so `--fail-on-stale-baseline` stays green. Point `baselines.dead_code`, `baselines.health` and `baselines.duplication` in the config at the files. Then every command reads its baseline without a flag, and one `fallow config baselines prune` prunes all three. `--no-baseline` turns the config baselines off for one run. Tell the user how many findings the baseline contains, and suggest that the team removes them by category.
++Commit the baseline files. Pass each file to the matching command with `--baseline <path>`. On bare `fallow`, `--baseline` holds the dead-code baseline only: set `baselines.health` and `baselines.duplication` in the config for the other two files. The GitHub Action takes one baseline file as the `baseline` input, and the GitLab template as `FALLOW_BASELINE`. `fallow audit` uses `--dead-code-baseline`, `--health-baseline`, and `--duplication-baseline` instead. `--fail-on-baseline-growth` makes a committed baseline shrink-only. After a fix, `fallow config baselines prune` removes entries that match no current finding and tightens downgraded health severity buckets, so `--fail-on-stale-baseline` stays green. Point `baselines.deadCode`, `baselines.health` and `baselines.duplication` in the config at the files. Then every command reads its baseline without a flag, and one `fallow config baselines prune` prunes all three. `--no-baseline` turns the config baselines off for one run. Tell the user how many findings the baseline contains, and suggest that the team removes them by category.
+```
+
+**File**: `.claude/skills/fallow/references/cli/audit.md` (modified, +1/-1)
+```diff
+@@ -145,7 +145,7 @@ fallow audit \
+   --dead-code-baseline fallow-baselines/dead-code.json \
+   --health-baseline    fallow-baselines/health.json \
+   --duplication-baseline     fallow-baselines/duplication.json
+-# Set baselines.dead_code, baselines.health and baselines.duplication in the config to use these paths for each audit.
++# Set baselines.deadCode, baselines.health and baselines.duplication in the config to use these paths for each audit.
+ # Use the analysis flags above. The global --baseline and --save-baseline flags exit with code 2 on audit.
+ ```
+ 
+```
+
+**File**: `.claude/skills/fallow/references/cli/duplication.md` (modified, +2/-2)
+```diff
+@@ -14,7 +14,7 @@ By default, `fallow duplication` excludes two independent groups of files before
+ |---|---|---|---|
+ | `--only-rules` | `string` | - | Report only these rules or groups (comma-separated, repeatable). An empty list reports nothing. Use a report rule code or a group. Valid names: suppressions, code-duplication, stale-suppression, invalid-suppression-marker. |
+ | `--skip-rules` | `string` | - | Exclude these rules or groups (comma-separated, repeatable). Use a report rule code or a group. Valid names: suppressions, code-duplication, stale-suppression, invalid-suppression-marker. |
+-| `--mode` | `exact\|structural\|loose` | - | Match exact tokens (default), local renames (structural) or all names and literals (loose). The v3 aliases strict, mild, weak and semantic are deprecated |
++| `--mode` | `exact\|structural\|loose` | - | Match exact tokens (default), local renames (structural) or all names and literals (loose) |
+ | `--near` | `bool` | `false` | Enable function-scoped near-miss clone detection |
+ | `--min-tokens` | `string` | - | Minimum token count for a clone group. Defaults to the config file value, or `50` if unset |
+ | `--min-lines` | `string` | - | Minimum line count for a clone group. Defaults to the config file value, or `5` if unset |
+@@ -43,7 +43,7 @@ With `--group-by`, each clone group goes to its **largest owner** (the most inst
+ | `structural` | Allow consistent local renames and strip annotations inside functions with bodies |
+ | `loose` | Normalize all names and literal values |
+ 
+-The deprecated names `strict` and `mild` select `exact`. The name `weak` selects `exact` with `ignoreStringValues: true`. The name `semantic` selects `loose`.
++V4 rejects the v3 mode names `strict`, `mild`, `weak`, and `semantic` with exact replacements (`exact`, `exact` with `ignoreStringValues: true`, and `loose` with `consistentIdentifiers: false` to keep v3 matches). Run `fallow migrate v4 --write` to upgrade v3 configs.
+ 
+ Use `--near` for advisory Type-3 matches. Read `near_clone_groups` for their `similarity`. Only `code-duplication` findings count toward duplication statistics and gates. Omit the threshold to disable it. Zero permits no duplication.
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7130** (2026-12-21): fix(type-aware): handle explicit solution configs, directories, and duplicate paths (@BartWaardenburg)
-- **PR #7128** (2026-12-21): fix(cli): validate init and project list formats and write boundaries to stdout (@BartWaardenburg)
-- **PR #7127** (2026-12-21): fix(suppressions,cli): fix suppression inventory, reason counts, and CLI formats (@BartWaardenburg)
-- **PR #7125** (2026-12-21): fix(extract): skip SFC data scripts, merged interface members, and env method calls (@BartWaardenburg)
-- **PR #7124** (2026-12-21): fix(hooks): follow Windows drive-letter paths in the agent gate (@BartWaardenburg)
-- **PR #7123** (2026-12-21): chore(action): remove unused summary-fix.jq (@BartWaardenburg)
+- **PR #7331** (2026-12-23): fix(migrate): keep test files out after a migration with Fallow 3.59 (@BartWaardenburg)
+- **PR #7313** (2026-12-23): fix(migrate): convert the baselines that only a command option names (@BartWaardenburg)
+- **PR #7309** (2026-12-23): fix!: use baselines.deadCode and reject v3 duplication modes (@BartWaardenburg)
+- **PR #7308** (2026-12-23): perf(plugins): skip needless page globs and root lookups in cold runs (@BartWaardenburg)
+- **PR #7307** (2026-12-23): fix!: align v4 inspect-target kind, remove email hash alias and dead statusBar setting (@BartWaardenburg)
+- **PR #7297** (2026-12-23): fix(migrate): continue past clone keys and baseline entries without a match (@BartWaardenburg)
 
 ---
 
@@ -3782,25 +2954,39 @@ their manifest path and line. The Unused lens lists
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. extract): skip SFC data scripts, merged interface members, and env method calls
+## X. repair warm-run warnings, cache keys and linked roots
 
 **RULE**:
-When implementing operations in `changelog.d/fix-extract-svelte-nestjs-env-methods.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/fix-v401-cache-warm-hooks-symlinks.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e201b938`: extract): skip SFC data scripts, merged interface members, and env method calls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cd953f81`: repair warm-run warnings, cache keys and linked roots. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/fix-extract-svelte-nestjs-env-methods.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/fix-v401-cache-warm-hooks-symlinks.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
 ### Fixed
 
-- **SFC extraction skips data `<script>` blocks.** Data scripts such as `<script type="application/ld+json">` no longer trigger `source-parse-degraded` in Svelte and Vue components.
-- **Merged interface and class exports no longer duplicate `unused-class-member` findings.** `enrich_local_class_exports` skips type-only exports when a matching value export already owns those class members.
-- **Env-read extraction ignores `Object.prototype` method calls on `process.env` and `import.meta.env`.** Direct dot, bracket, and TypeScript-wrapped calls no longer report as `client-server-leak` reads. Bumped extraction `CACHE_VERSION` to `4002` and `GRAPH_CACHE_VERSION` to `4007`.
+- **A warm run repeats the warnings of a cold run.** A run that used the graph
+  cache did not print the warnings about re-export cycles, re-export self-loops
+  and a `tsconfig.json` that does not load. Each run now prints them.
+  (Closes [#7052](https://github.com/fallow-rs/fallow/issues/7052),
+  [#6993](https://github.com/fallow-rs/fallow/issues/6993))
+- **The graph cache keeps `a\b.ts` and `a/b.ts` apart on macOS and Linux.** Both
+  files had the same cache key, so a project with both files never used the
+  cache. The first run after the update builds the graph cache again.
+  (Closes [#6836](https://github.com/fallow-rs/fallow/issues/6836))
+- **Security runs that overlap in one process use the correct cache entry.** Two
+  runs in the MCP server or the Node API shared one record of the installed
+  files that they read. Each run now has its own record.
+  (Closes [#7037](https://github.com/fallow-rs/fallow/issues/7037))
+- **The agent commit gate does not lose a repository when a child process
+  fails.** The gate now finds the repositories of a `git commit` or `git push`
+  command without child processes. Run `fallow setup hooks install --target agent`
+  again to update a
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3810,4 +2996,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e201b938` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cd953f81` are properly handled with clean fallback behavior.

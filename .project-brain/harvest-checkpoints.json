@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T05:35:22.370Z",
+  "last_updated": "2026-12-23T05:47:56.202Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2541,14 +2541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-volcengine-openviking",
-      "content_hash": "d5c11c39818be8d5788e2e0ee9af08face7904796dca1b0d7580dfa2e199615e",
-      "verified_at": "2026-12-21T22:21:50.167Z",
+      "content_hash": "dc77a03e116060f9e589ea9310b6a72dfd1969489b3ee64e73336b6798b1832d",
+      "verified_at": "2026-12-23T05:47:56.201Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T22:21:50.167Z"
+      "last_updated": "2026-12-23T05:47:56.201Z"
     },
     "Saffsanity/sill": {
       "repository": "Saffsanity/sill",
@@ -3321,14 +3321,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-microsoft-agent-governance-toolkit",
-      "content_hash": "9cf2988ccd9d5a2fb5de1f09c9c0d1f92b87ba3ba8f677a606e8e51f7162c01c",
-      "verified_at": "2026-12-22T15:26:04.123Z",
+      "content_hash": "e62f8bae04ca9edf178869faeff860de2972de7d369f199819579af13e8f8db3",
+      "verified_at": "2026-12-23T05:47:52.566Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T15:26:04.123Z"
+      "last_updated": "2026-12-23T05:47:52.566Z"
     },
     "SynaLinks/synalinks-skills": {
       "repository": "SynaLinks/synalinks-skills",
@@ -4896,14 +4896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fallow-rs-fallow",
-      "content_hash": "ce1f811df2da4f60ea899d709222141a9b9f496dba6ae290d1279d6536929910",
-      "verified_at": "2026-12-21T13:41:43.899Z",
+      "content_hash": "c31eaa4a8cb97dec6a5515fae8b12917663db382c75d8d5e6c59ce4b2f0190d3",
+      "verified_at": "2026-12-23T05:47:43.090Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T13:41:43.899Z"
+      "last_updated": "2026-12-23T05:47:43.090Z"
     },
     "expo/create-react-native-app": {
       "repository": "expo/create-react-native-app",
@@ -18801,14 +18801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
-      "content_hash": "dce924eb2b1e5f93a2cee3b6a4126ee2f33894fd9fe06f121d92ed0bd8e3f100",
-      "verified_at": "2026-12-17T06:43:38.032Z",
+      "content_hash": "b04c590e176f92d4f5ba9478c52e2016acd7a640aeafa5a0fa580a950b10f06c",
+      "verified_at": "2026-12-23T05:47:41.140Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T06:43:38.032Z"
+      "last_updated": "2026-12-23T05:47:41.140Z"
     },
     "Edge0/Edge0-145B-NVFP4": {
       "repository": "Edge0/Edge0-145B-NVFP4",

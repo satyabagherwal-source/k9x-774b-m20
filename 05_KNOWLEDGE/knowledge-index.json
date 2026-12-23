@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T05:35:31.453Z",
+  "last_updated": "2026-12-23T05:48:48.226Z",
   "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39987,
+  "total_items": 39992,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113414,10 +113414,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-architecture-intelligence-microsoft-agent-gov.md",
       "title": "Architecture Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "c2e5be62",
-      "content_hash": "8bfa973090a93a028f212c4e6dfd11d68477b251ed7d436efde20244520e07eb",
+      "source_version": "fff735d1",
+      "content_hash": "0f902a87886f56d27f00756819c67d73d398c249e63f23cb660249988e376d69",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T00:40:54.695Z"
+      "persisted_at": "2026-12-23T05:47:53.453Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit",
@@ -113426,10 +113426,10 @@
       "relative_path": "12_DECISIONS/ADR-microsoft-agent-governance-toolkit-adr-subsystem-boundary-modular-decoupling-in-.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in microsoft/agent-governance-toolkit",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "998f6ac4",
-      "content_hash": "6644c6dea859b46550cc04f3c133383e6cfe9919c5db7baeed9a8aaf2287f608",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-22T15:26:05.166Z"
+      "source_version": "fff735d1",
+      "content_hash": "cbb6a361b324ec6ac95bdf649be3de12d9d77709d8e64f17b6e4fa2e26f2eefb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T05:47:53.849Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too",
@@ -113439,9 +113439,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for microsoft-agent-governance-toolkit-learnings",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "60517581757f0266bee2d62332dc775b8b193f327754ce133b57f0234cd87320",
+      "content_hash": "d11d2375335343383af69fed7e4e644bfe8e6b7efb03af3ada474d7e0263545e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T15:26:13.790Z"
+      "persisted_at": "2026-12-23T05:48:48.226Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari",
@@ -113463,9 +113463,9 @@
       "title": "Architecture Intelligence: microsoft-agent-governance-toolkit-learnings Core Invariants",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "42a969ea055c84e026ae04d4609c6ab2716fc7a5ac4f30f18c09a1ad0c76f834",
+      "content_hash": "de86fad96ed9fab1ba278daf83398f645de8a225ab7d69c264222af6d57b1ab6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T00:41:03.350Z"
+      "persisted_at": "2026-12-23T05:48:47.517Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit-": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit-",
@@ -113475,9 +113475,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in microsoft-agent-governance-toolkit-learnings",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea3b205bfab49f892dbb46489d278717f49ab604d4aa46c82741cf7dee267293",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-22T15:26:13.487Z"
+      "content_hash": "27a141b7c4b12deeef938e36189dae856d2975ef0623d2017f9f97dbee94ab3b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T05:48:47.892Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants",
@@ -113546,10 +113546,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "repository": "volcengine/OpenViking",
-      "source_version": "41a2347c",
-      "content_hash": "d707efa77d656d57c2b186bedb3ec1750848cc29ffaf645bd8c3e8f841fff20e",
+      "source_version": "05a76d02",
+      "content_hash": "72c2d98e82f9e359a127e950eee1b8b437db315da46d901c371df475958226f2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T22:21:51.034Z"
+      "persisted_at": "2026-12-23T05:47:56.999Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking",
@@ -113558,10 +113558,10 @@
       "relative_path": "08_VERIFICATION/volcengine-openviking-verification-protocol-empirical-defect-shield-for-volcengi.md",
       "title": "Verification Protocol: Empirical Defect Shield for volcengine/OpenViking",
       "repository": "volcengine/OpenViking",
-      "source_version": "41a2347c",
-      "content_hash": "ef3cb386fc0ad1981167d7594132f05217673fb1bdeaf1086362aba3bd9841f8",
+      "source_version": "05a76d02",
+      "content_hash": "28da3168172a4494ae5e4db6cd3d3db59f11fbea4ec780bdc49b9d7a21a01b43",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T22:21:51.529Z"
+      "persisted_at": "2026-12-23T05:47:57.435Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar",
@@ -220426,8 +220426,8 @@
       "slug": "microsoft-agent-governance-toolkit",
       "platform": "github",
       "source_url": "https://github.com/microsoft/agent-governance-toolkit",
-      "source_version": "998f6ac4",
-      "content_hash": "9cf2988ccd9d5a2fb5de1f09c9c0d1f92b87ba3ba8f677a606e8e51f7162c01c",
+      "source_version": "fff735d1",
+      "content_hash": "e62f8bae04ca9edf178869faeff860de2972de7d369f199819579af13e8f8db3",
       "dossier_path": "07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md",
       "promoted_rules": [
@@ -220500,6 +220500,11 @@
           "number": 15459,
           "title": "Bump the javascript-dev-tooling group across 3 directories with 2 upd",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": "EXISTING",
+          "title": "Bump hono",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220507,7 +220512,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T15:26:03.804Z",
+      "verified_at": "2026-12-23T05:47:52.053Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231531,7 +231536,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
       "source_version": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized",
-      "content_hash": "dce924eb2b1e5f93a2cee3b6a4126ee2f33894fd9fe06f121d92ed0bd8e3f100",
+      "content_hash": "b04c590e176f92d4f5ba9478c52e2016acd7a640aeafa5a0fa580a950b10f06c",
       "dossier_path": "07_PROJECT_LEARNING/hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings.md",
       "promoted_rules": [],
@@ -231540,7 +231545,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T06:43:37.527Z",
+      "verified_at": "2026-12-23T05:47:40.588Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231557,9 +231562,9 @@
       "title": "Research & Knowledge Intelligence: chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized Core Invariants",
       "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
       "source_version": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized",
-      "content_hash": "7a6374841c1fa7b1740622f57fd510d0c3b6804bd6e8cbdec8eb92141cb51e22",
+      "content_hash": "94c35d27070fe0bfe1fb08b4f9cf7443b894f947c4b834391de84ca3998d3d3f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T06:43:38.442Z"
+      "persisted_at": "2026-12-23T05:47:41.608Z"
     },
     "learn-huggingface-meta-llama-llama-2-7b-chat-hf": {
       "learning_id": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
@@ -231608,9 +231613,9 @@
       "title": "Research & Knowledge Intelligence: hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings Core Invariants",
       "repository": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings",
       "source_version": "HEAD",
-      "content_hash": "0c6d0f7eb7c060591d3a13345931c10f72fce571cc2187990a255e7ef7eaec90",
+      "content_hash": "1701287f0baeffca0a12456816c03a3aa28a2e85ab3ee476dd6d7d29b0e64934",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T06:44:30.314Z"
+      "persisted_at": "2026-12-23T05:48:43.230Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-2-7b-chat-hf-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-2-7b-chat-hf-learnings-core-",
@@ -256511,8 +256516,8 @@
       "slug": "volcengine-openviking",
       "platform": "github",
       "source_url": "https://github.com/volcengine/OpenViking",
-      "source_version": "41a2347c",
-      "content_hash": "d5c11c39818be8d5788e2e0ee9af08face7904796dca1b0d7580dfa2e199615e",
+      "source_version": "05a76d02",
+      "content_hash": "dc77a03e116060f9e589ea9310b6a72dfd1969489b3ee64e73336b6798b1832d",
       "dossier_path": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "promoted_rules": [
@@ -256645,6 +256650,11 @@
           "number": 15345,
           "title": "take the credential revision lock under the caller's lease",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15576,
+          "title": "distinguish user facts from assistant statements and one-off requests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256652,7 +256662,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T22:21:49.666Z",
+      "verified_at": "2026-12-23T05:47:55.743Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258507,8 +258517,8 @@
       "slug": "fallow-rs-fallow",
       "platform": "github",
       "source_url": "https://github.com/fallow-rs/fallow",
-      "source_version": "10840642",
-      "content_hash": "ce1f811df2da4f60ea899d709222141a9b9f496dba6ae290d1279d6536929910",
+      "source_version": "a7ae0fee",
+      "content_hash": "c31eaa4a8cb97dec6a5515fae8b12917663db382c75d8d5e6c59ce4b2f0190d3",
       "dossier_path": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "promoted_rules": [
@@ -258608,7 +258618,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T13:41:43.182Z",
+      "verified_at": "2026-12-23T05:47:42.453Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258648,10 +258658,10 @@
       "relative_path": "08_VERIFICATION/fallow-rs-fallow-verification-protocol-empirical-defect-shield-for-fallow-rs-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs/fallow",
       "repository": "fallow-rs/fallow",
-      "source_version": "10840642",
-      "content_hash": "1c8f3aaa033b116c5c443b457c2704c7264ce1b7aedb57b9aba3907471d45502",
+      "source_version": "a7ae0fee",
+      "content_hash": "26e98bcafcbb7a4a4eac5cd92a247fd20cbe2286a07e20f477a350e1c8d1847c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T13:41:45.411Z"
+      "persisted_at": "2026-12-23T05:47:44.302Z"
     },
     "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf": {
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
@@ -258785,9 +258795,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs-fallow-learnings",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "4da9faf6457527aa8de4d8161a949d1c876e1d69da637b37ac1f1ca895795573",
+      "content_hash": "355999cc12a76c2f3deb1ef903b5c0dc654510eb059e785ab132f6362b95a2d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T13:42:01.137Z"
+      "persisted_at": "2026-12-23T05:48:42.170Z"
     },
     "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment": {
       "item_id": "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment",
@@ -284296,10 +284306,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "repository": "fallow-rs/fallow",
-      "source_version": "10840642",
-      "content_hash": "6286bff2a6087fbe97dd208ffbde042343225bf3082927e8472b1127b60c0420",
+      "source_version": "a7ae0fee",
+      "content_hash": "ef4134ffcc9276731e697bbdad8fe6f359b4f59eaeda259327924eb703b98909",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T13:41:44.934Z"
+      "persisted_at": "2026-12-23T05:47:43.968Z"
     },
     "learn-github-sozercan-kaset": {
       "learning_id": "learn-github-sozercan-kaset",
@@ -284460,9 +284470,9 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b846fe09ec833558d2565efe3b150879a85d46205c71c1401184a6660e1dfcc",
+      "content_hash": "f6992fe97eb4cf77c1737e57d5df92afc7358145f473ba4fabb73f7bbc2c6429",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T13:42:00.744Z"
+      "persisted_at": "2026-12-23T05:48:41.779Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -562356,6 +562366,68 @@
       "content_hash": "a7e868705183a6e68e660faf27f5378581853e067d1061d05f71afcd0a01e772",
       "domain_letter": "F",
       "persisted_at": "2026-12-23T05:35:30.857Z"
+    },
+    "candidate_directive-repair-warm-run-warnings-cache-keys-and-linked-roots": {
+      "item_id": "candidate_directive-repair-warm-run-warnings-cache-keys-and-linked-roots",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PGA9-repair-warm-run-warnings-cache-keys-and-linked-roots.md",
+      "title": "repair warm-run warnings, cache keys and linked roots",
+      "repository": "fallow-rs-fallow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6853ed74165e2a55390a351aa817355d96e2c1bd6c3fe858c936bd09e0a3bf3c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-23T05:48:41.267Z"
+    },
+    "candidate_directive-bump-hono": {
+      "item_id": "candidate_directive-bump-hono",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OF1I-bump-hono.md",
+      "title": "Bump hono",
+      "repository": "microsoft/agent-governance-toolkit",
+      "source_version": "fff735d1",
+      "content_hash": "ed58a1daf16d4f43a3a63553708f0db1a5bf03fab57b5fa68c1cd78963211c71",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T05:47:52.999Z"
+    },
+    "rule-15576": {
+      "learning_id": "rule-15576",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15576,
+      "title": "distinguish user facts from assistant statements and one-off requests",
+      "source_url": "https://github.com/volcengine/OpenViking",
+      "source_version": "05a76d02",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T05:47:55.743Z"
+    },
+    "candidate_directive-distinguish-user-facts-from-assistant-statements-and-one-off-requests": {
+      "item_id": "candidate_directive-distinguish-user-facts-from-assistant-statements-and-one-off-requests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OHU9-distinguish-user-facts-from-assistant-statements-and-one-off-requests.md",
+      "title": "distinguish user facts from assistant statements and one-off requests",
+      "repository": "volcengine/OpenViking",
+      "source_version": "05a76d02",
+      "content_hash": "83eb4340b9e5532ee1be8c4948195a3a05eba3118a9209550c9931d09a9ac469",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-23T05:47:56.626Z"
+    },
+    "candidate_directive-deps-bump-hono": {
+      "item_id": "candidate_directive-deps-bump-hono",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PKQ2-deps-bump-hono.md",
+      "title": "deps): Bump hono",
+      "repository": "microsoft-agent-governance-toolkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "735b5c8c478b66847989af0393f5ebf7fedcc6dbc58b31bb5c22fca2345c7148",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T05:48:47.018Z"
     }
   },
   "ai-builder-brain": {

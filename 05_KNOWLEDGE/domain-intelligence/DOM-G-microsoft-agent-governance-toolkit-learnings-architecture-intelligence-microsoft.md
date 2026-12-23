@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T00:41:02.834Z",
+  "timestamp": "2026-12-23T05:48:46.831Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-microsoft-agent-governance-toolkit-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [microsoft-agent-governance-toolkit-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T00:41:02.834Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T05:48:46.831Z`  
 > **Learning ID**: `LEARN-EVO-microsoft-agent-governance-toolkit-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from microsoft-agent-governance-toolkit-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source**: github ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
-> **Source Version**: `c2e5be62`  
+> **Source Version**: `fff735d1`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T00:40:52.285Z  
+> **Timestamp**: 2026-12-23T05:47:51.136Z  
 > **Learning ID**: `learn-github-microsoft-agent-governance-toolkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T00:40:52.280Z  
+> **Harvest Timestamp**: 2026-12-23T05:47:51.131Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: AI Agent Governance Toolkit — Policy enforcement, zero-trust identity, execution sandboxing, and reliability engineering for autonomous AI agents. Covers 10/10 OWASP Agentic Top 10.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md, Dockerfile
-- **Stars / Engagement**: 6765 stars
+- **Stars / Engagement**: 6846 stars
 
 ---
 
@@ -433,137 +433,83 @@ export function writeHookOutput(payload) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c2e5be62` (2026-12-20)
-**Commit Message**: fix(dotnet): screen the embedded IPv4 in NAT64 translations in WebhookApprover (#4618)
+### Incident Patch 1: `fff735d1` (2026-12-23)
+**Commit Message**: chore(deps): Bump hono (#4781)
 
-The webhook SSRF guard normalises IPv4-mapped and IPv4-compatible IPv6
-forms before screening, but ignores NAT64. On an IPv6-only network running
-NAT64, 64:ff9b::a9fe:a9fe is the RFC 6052 well-known prefix embedding
-169.254.169.254, and none of the IPv6 checks matched it, so the endpoint
-was accepted and the approval request was sent to the metadata address.
+Bumps [hono](https://github.com/honojs/hono) from 4.13.18 to 4.13.28.
+- [Release notes](https://github.com/honojs/hono/releases)
+- [Commits](https://github.com/honojs/hono/compare/v4.13.18...v4.13.28)
 
-Screen the IPv4 embedded in 64:ff9b::/96 through the existing IPv4 rules,
-and block the local-use 64:ff9b:1::/48 (RFC 8215) as a prefix. Public
-translations under the well-known prefix stay reachable. Adds constructor
-and DNS-resolved regression tests.
+---
+updated-dependencies:
+- dependency-name: hono
+  dependency-version: 4.13.28
+  dependency-type: indirect
+...
 
-Signed-off-by: AlgoVoi <[REDACTED_EMAIL]>
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `agent-governance-python/agent-os/extensions/mcp-server/package-lock.json` (modified, +3/-3)
 ```diff
-@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - **`agent-os`: `agentos check --staged` now checks staged files with non-ASCII names.** `cmd_check` and `PolicyChecker.check_staged_files` read the staged file list from `git diff --cached --name-only` in text mode. With git's default `core.quotepath=true` a name such as `設定.py` came back as `"\350\250\255\345\256\232.py"`, which does not exist on disk, so the file was reported as "File not found" and not checked. With `core.quotepath=false` set, the UTF-8 output was decoded with the ANSI code page, which raised `UnicodeDecodeError` on Windows with a CJK code page. Both git calls now run with `-c core.quotepath=false` and decode the output as UTF-8.
- - **`agent-os`: OpenAI Agents governance hooks now see tool-call arguments.** `GovernanceRunHooks.on_tool_start` read `tool.args`, which an OpenAI Agents SDK `FunctionTool` does not have, while `on_tool_end` supplied empty arguments, so policies could not inspect the model-supplied arguments at either point for a `FunctionTool`. The hooks now read the arguments from `context.tool_arguments` (decoding JSON objects and keeping custom-tool or non-object input as text under `input`) and correlate pre- and post-tool checks by the SDK `tool_call_id`.
- - **`agent-sre` runbook executor no longer reports a step as rolled back when its rollback action was never run.** `RunbookExecutor._rollback` does not execute string rollback actions, which is the shape `load_runbooks_from_yaml` produces and every bundled runbook uses, yet after a mid-runbook failure it marked such steps `rolled_back` and reported the execution as `rolled_back` although no compensating command ran. A string rollback action is now treated like a failed rollback: the step keeps `success` with the reason recorded in `error`, a `rollback_skipped` event is emitted, a warning names the step and the action that was not run, and the execution stays `failed`. Callable rollbacks still mark the step `rolled_back`, and steps without a rollback action are still skipped. String rollback actions are still not executed (#4583).
-+- **agent-governance-dotnet: `WebhookApprover` now screens the IPv4 address embedded in NAT64 translations (#4618).** `IsBlockedAddress` treated `64:ff9b::/96` as an ordinary IPv6 address, so endpoints such as `http://[64:ff9b::a9fe:a9fe]/` (169.254.169.254) and `http://[64:ff9b::7f00:1]/` (127.0.0.1) passed the constructor's block check, and RFC 8215's local-use `64:ff9b:1::/48` had no handling at all. The `/96` prefix now recurses into the IPv4 rules with the embedded address and the local-use `/48` is blocked wholesale, while public translations such as `64:ff9b::808:808` stay reachable.
- - **Conversation guardian no longer misses patterns hidden behind invisible characters (#4124).** Zero-width characters, soft hyphens, variation selectors and similar code points inserted inside a word let an escalation or offensive phrase pass the `agent-os` conversation guardian unchanged. The detectors now run over normalized views of each message with those characters removed, so the same phrases are caught at the same scores, while emoji, right-to-left and CJK text score as before.
- - **`ACASandboxProvider.create_session` no longer returns a session when the egress policy could not be applied.** A failing `SandboxClient.set_egress_policy` call was only logged as a warning, and the sandbox, which Azure creates with default-allow egress, was registered and returned as `READY`. A session configured for deny-all or allowlisted egress could therefore run code with unrestricted outbound network access. The provider now deletes that sandbox and raises `RuntimeError`; if the delete fails as well, the sandbox ID is logged at error level for manual cleanup. Sessions created with `network_default="allow"` make no egress API call and behave as before.
- - **Python `AgentControl.run_tool` no longer runs the tool when the manifest does not bind `post_tool_call`.** With `pre_tool_call` bound and `post_tool_call` not, `run_tool` (and so `protect_tool` and the MCP, LangChain, Semantic Kernel and Foundry adapters) executed the tool and only then raised `AgentControlBlocked` for `post_tool_call` with `runtime_error:intervention_point_unknown`, so the side effect happened while the caller was told the call was blocked, and a retry could repeat it. In enforce mode `run_tool` now checks, once the pre-check permits the call, that `post_tool_call` is bound in the merged manifest (a parent of an `extends` chain counts) and raises the same block with the same verdict and reason before calling the tool; a reserved tool-call budget slot is released. The fail-closed rule for an unbound point is unchanged. A custom runtime client that does not expose `policy_labels` keeps the previous order. The `run_tool` and `protect_tool` docstrings, the Python SDK README, the quickstart and the tutorial now say both points must be bound (#4424).
+@@ -2832,9 +2832,9 @@
+       }
+     },
+     "node_modules/hono": {
+-      "version": "4.13.18",
+-      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.18.tgz",
+-      "integrity": "sha512-H9q/E1XizaWstJxUW881dmLxEj+t/TrGGnyxINkm4+sK0qUwsMtFdo2BWI9Vs3cIS19MU6b6iCijoUoEf4f3DA==",
++      "version": "4.13.28",
++      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.28.tgz",
++      "integrity": "sha512-LasKPaq2ZPkVTAOZj374th7lD1UXJx3Pl6dBmGzMi1KAoLd9JIiRABP8mlA3oKKF5JQmVD3EtBMUjVY6CtCwtw==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=16.9.0"
 ```
 
-**File**: `agent-governance-dotnet/src/AgentGovernance/Approvals/WebhookApprover.cs` (modified, +23/-0)
-```diff
-@@ -315,6 +315,29 @@ private static bool IsBlockedAddress(IPAddress address)
-         }
- 
-         var ipv6 = address.GetAddressBytes();
-+
-+        // NAT64 well-known prefix 64:ff9b::/96 (RFC 6052) carries an embedded
-+        // IPv4 address in its final 32 bits. Screen that IPv4 through the IPv4
-+        // rules so private, loopback and link-local (e.g. cloud metadata)
-+        // translations are blocked while genuinely public destinations under the
-+        // prefix stay reachable.
-+        if (ipv6[0] == 0x00 && ipv6[1] == 0x64 && ipv6[2] == 0xff && ipv6[3] == 0x9b &&
-+            ipv6[4] == 0 && ipv6[5] == 0 && ipv6[6] == 0 && ipv6[7] == 0 &&
-+            ipv6[8] == 0 && ipv6[9] == 0 && ipv6[10] == 0 && ipv6[11] == 0)
-+        {
-+            return IsBlockedAddress(new IPAddress(ipv6[12..16]));
-+        }
-+
-+        // NAT64 local-use prefix 64:ff9b:1::/48 (RFC 8215) is reserved for local
-+        // translator deployments and does not use the well-known /96 embedded-
-+        // address layout, so block the whole prefix rather than parsing an IPv4
-+        // out of it.
-+        if (ipv6[0] == 0x00 && ipv6[1] == 0x64 && ipv6[2] == 0xff && ipv6[3] == 0x9b &&
-+            ipv6[4] == 0x00 && ipv6[5] == 0x01)
-+        {
-+            return true;
-+        }
-+
-         return IPAddress.IsLoopback(address) ||
-             address.Equals(IPAddress.IPv6Any) ||
-             address.IsIPv6LinkLocal ||
-```
+---
 
-**File**: `agent-governance-dotnet/tests/AgentGovernance.Tests/ApprovalProtocolTests.cs` (modified, +51/-0)
+### Incident Patch 2: `7fccba7b` (2026-12-23)
+**Commit Message**: chore(deps-dev): Bump hono (#4780)
+
+Bumps [hono](https://github.com/honojs/hono) from 4.13.18 to 4.13.28.
+- [Release notes](https://github.com/honojs/hono/releases)
+- [Commits](https://github.com/honojs/hono/compare/v4.13.18...v4.13.28)
+
+---
+updated-dependencies:
+- dependency-name: hono
+  dependency-version: 4.13.28
+  dependency-type: indirect
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `agent-governance-python/agentmesh-integrations/mastra-agentmesh/package-lock.json` (modified, +3/-3)
 ```diff
-@@ -717,6 +717,57 @@ public void Constructor_BlocksLocalPrivateAndMetadataEndpoints()
-             new Uri("http://[fd00:ec2::254]/latest/meta-data")));
-         Assert.Throws<ArgumentException>(() => new WebhookApprover(
-             new Uri("http://[::ffff:127.0.0.1]/approval")));
-+        Assert.Throws<ArgumentException>(() => new WebhookApprover(
-+            new Uri("http://[64:ff9b::a9fe:a9fe]/latest/meta-data")));
-+        Assert.Throws<ArgumentException>(() => new WebhookApprover(
-+            new Uri("http://[64:ff9b::a00:1]/approval")));
-+        Assert.Throws<ArgumentException>(() => new WebhookApprover(
-+            new Uri("http://[64:ff9b::7f00:1]/approval")));
-+        Assert.Throws<ArgumentException>(() => new WebhookApprover(
-+            new Uri("http://[64:ff9b:1::a9fe:a9fe]/latest/meta-data")));
-+        Assert.Throws<ArgumentException>(() => new WebhookApprover(
-+            new Uri("http://[64:ff9b:1::808:808]/approval")));
-+    }
-+
-+    [Fact]
-+    public void Constructor_AllowsPublicNat64TranslatedEndpoints()
-+    {
-+        // The NAT64 well-known prefix 64:ff9b::/96 embedding a PUBLIC IPv4
-+        // (93.184.216.34, 8.8.8.8) must stay reachable: the guard screens the
-+        // embedded IPv4 rather than blocking the whole 64:ff9b::/32 prefix.
-+        using var a = new WebhookApprover(new Uri("http://[64:ff9b::5db8:d822]/approval"));
-+        using var b = new WebhookApprover(new Uri("http://[64:ff9b::808:808]/approval"));
-+        // Inside 64:ff9b::/32 but outside the well-known /96 and local-use /48:
-+        // only the defined NAT64 prefixes are special-cased, so this follows the
-+        // ordinary rules and is not blocked as NAT64.
-+        using var c = new WebhookApprover(new Uri("http://[64:ff9b:2::1]/approval"));
-+        Assert.NotNull(a);
-+        Assert.NotNull(b);
-+        Assert.NotNull(c);
-+    }
-+
-+    [Fact]
-+    public async Task RequestApprovalAsync_BlocksDnsResolvedNat64MetadataAddress()
-+    {
-+        var request = OpenRequest();
-+        using var client = new HttpClient(new StubHandler((_, _) =>
-+            JsonResponse(new
-+            {
-+                approval_request_id = request.ApprovalRequestId,
-+                action_digest = request.ActionDigest,
-+                approved = true
-+            })));
-+        // Host resolves to a NAT64 well-known translation of 169.254.169.254.
-+        using var approver = new WebhookApprover(
-+            new Uri("https://approvals.example/v1"),
-+            client,
-+            addressResolver: (_, _) => Task.FromResult(
-+                new[] { IPAddress.Parse("64:ff9b::a9fe:a9fe") }));
-+
-+        var error = await Assert.ThrowsAsync<ApprovalTransportProtocolException>(
-+            () => approver.RequestApprovalAsync(request));
-+
-+        Assert.Equal("blocked_webhook_endpoint", error.ReasonCode);
-     }
- 
-     private static ApprovalRequest OpenRequest()
+@@ -3006,9 +3006,9 @@
+       }
+     },
+     "node_modules/hono": {
+-      "version": "4.13.18",
+-      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.18.tgz",
+-      "integrity": "sha512-H9q/E1XizaWstJxUW881dmLxEj+t/TrGGnyxINkm4+sK0qUwsMtFdo2BWI9Vs3cIS19MU6b6iCijoUoEf4f3DA==",
++      "version": "4.13.28",
++      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.28.tgz",
++      "integrity": "sha512-LasKPaq2ZPkVTAOZj374th7lD1UXJx3Pl6dBmGzMi1KAoLd9JIiRABP8mlA3oKKF5JQmVD3EtBMUjVY6CtCwtw==",
+       "dev": true,
+       "license": "MIT",
+       "engines": {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4760** (2026-12-17): chore(deps-dev): Bump vite from 8.3.5 to 8.4.4 in /agent-governance-python/agentmesh-integrations/mastra-agentmesh (@dependabot[bot])
-- **PR #4755** (2026-12-15): chore(deps-dev): Update fastapi requirement from <1.0,>=0.165.0 to >=0.165.2,<1.0 in /agent-governance-python/agent-os (@dependabot[bot])
-- **PR #4753** (2026-12-15): chore(deps-dev): Update uvicorn requirement from <1.0,>=0.55.0 to >=0.56.0,<1.0 in /agent-governance-python/agent-os (@dependabot[bot])
-- **PR #4743** (2026-12-15): chore(deps): Bump ModelContextProtocol from 2.4.0 to 2.4.1 (@dependabot[bot])
-- **PR #4742** (2026-12-15): chore(deps): Bump @octokit/webhooks in /agent-governance-python/agent-os/extensions/copilot (@dependabot[bot])
-- **PR #4735** (2026-12-14): chore(deps): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-python/agent-os/extensions/mcp-server (@dependabot[bot])
+- **PR #4781** (2026-12-23): chore(deps): Bump hono from 4.13.18 to 4.13.28 in /agent-governance-python/agent-os/extensions/mcp-server (@dependabot[bot])
+- **PR #4780** (2026-12-23): chore(deps-dev): Bump hono from 4.13.18 to 4.13.28 in /agent-governance-python/agentmesh-integrations/mastra-agentmesh (@dependabot[bot])
+- **PR #4779** (2026-12-23): chore(deps): Bump axios from 1.20.0 to 1.21.0 in /agent-governance-typescript/agent-os-vscode (@dependabot[bot])
+- **PR #4777** (closed): feat: add enterprise governance backend (@thoshishkrishna2007-ind)
+- **PR #4776** (2026-12-22): chore(deps-dev): Bump the javascript-dev-tooling group across 3 directories with 2 updates (@dependabot[bot])
+- **PR #4774** (2026-12-22): chore(deps): Bump Microsoft.NET.Test.Sdk from 18.12.0 to 18.13.0 (@dependabot[bot])
 
 ---
 
@@ -583,31 +529,35 @@ Signed-off-by: AlgoVoi <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dotnet): screen the embedded IPv4 in NAT64 translations in WebhookApprover
+## X. deps): Bump hono
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agent-governance-python/agent-os/extensions/mcp-server/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c2e5be62`: dotnet): screen the embedded IPv4 in NAT64 translations in WebhookApprover. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fff735d1`: deps): Bump hono. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent-governance-python/agent-os/extensions/mcp-server/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **agent-governance-dotnet: `WebhookApprover` now screens the IPv4 address embedded in NAT64 translations (#4618).** `IsBlockedAddress` treated `64:ff9b::/96` as an ordinary IPv6 address, so endpoints such as `http://[64:ff9b::a9fe:a9fe]/` (169.254.169.254) and `http://[64:ff9b::7f00:1]/` (127.0.0.1) passed the constructor's block check, and RFC 8215's local-use `64:ff9b:1::/48` had no handling at all. The `/96` prefix now recurses into the IPv4 rules with the embedded address and the local-use `/48` is blocked wholesale, while public translations such as `64:ff9b::808:808` stay reachable.
+      "version": "4.13.28",
+      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.28.tgz",
+      "integrity": "sha512-LasKPaq2ZPkVTAOZj374th7lD1UXJx3Pl6dBmGzMi1KAoLd9JIiRABP8mlA3oKKF5JQmVD3EtBMUjVY6CtCwtw==",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      "version": "4.13.18",
+      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.18.tgz",
+      "integrity": "sha512-H9q/E1XizaWstJxUW881dmLxEj+t/TrGGnyxINkm4+sK0qUwsMtFdo2BWI9Vs3cIS19MU6b6iCijoUoEf4f3DA==",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c2e5be62` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fff735d1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

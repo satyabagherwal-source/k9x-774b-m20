@@ -4,22 +4,22 @@
 {
   "source_repository": "volcengine/OpenViking",
   "source_url": "https://github.com/volcengine/OpenViking",
-  "source_version": "41a2347c",
+  "source_version": "05a76d02",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-21T22:21:50.592Z",
+  "timestamp": "2026-12-23T05:47:56.626Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-volcengine-openviking",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `41a2347c`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-21T22:21:50.592Z`  
+> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `05a76d02`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-23T05:47:56.626Z`  
 > **Learning ID**: `learn-github-volcengine-openviking`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `volcengine/OpenViking` (Commit: `41a2347c`)
+- **Target Repository**: `volcengine/OpenViking` (Commit: `05a76d02`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T22:21:48.123Z  
+> **Harvest Timestamp**: 2026-12-23T05:47:54.308Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 43936 stars
+- **Stars / Engagement**: 43989 stars
 
 ---
 
@@ -1310,369 +1310,942 @@ async def run_cached_scenario(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e0e18f8b` (2026-12-21)
-**Commit Message**: fix(privacy): take the credential revision lock under the caller's lease (#9566)
+### Incident Patch 1: `4e3e77d6` (2026-12-22)
+**Commit Message**: fix(memory): distinguish user facts from assistant statements and one-off requests (#9444)
 
-Provisioning writes of a new user run the privacy sanitizer, whose
-credential revision lock waited for the Tree lease the same request
-already held, so create_account and register_user failed after 30 s
-with privacy mode auto. Pass the write's lease_ref down to the lock
-as owner_lease_ref.
+* fix(memory): distinguish speakers from subjects in profile and preference extraction
 
-Co-authored-by: Petr Jendrejovsky <[REDACTED_EMAIL]>
+* fix(memory): route task progress to events and preserve unfinished steps
 
-**File**: `openviking/privacy/sanitizer.py` (modified, +15/-4)
+* fix(memory): check user evidence before routing assistant and tentative statements
+
+* fix(memory): separate task status from durable facts at field level
+
+* fix(memory): distinguish temporary needs from reusable preferences
+
+* fix(memory): check for duplicated task status before writing user memories
+
+* fix(memory): scope corrections and guard against destructive memory edits
+
+* fix(memory): validate each replacement block and review proposed removals in context
+
+* fix(memory): distinguish last-fact removal from blank updates and scope event summaries
+
+* fix(memory): review removal scope line by line using bound memory objects
+
+* chore(review): keep the regression harness local and restore upstream tests
+
+* fix(memory): scope corrections to requested facts and separate address preferences from identity
+
+* fix(memory): preserve unrelated profile facts during targeted changes
+
+* fix(memory): protect replacement targets and avoid a
+
+**File**: `openviking/session/memory/merge_op/patch_handler.py` (modified, +9/-0)
 ```diff
-@@ -229,6 +229,7 @@ async def sanitize(
-         max_replacements: int | None = None,
-         fail_on_match_limit: bool = True,
-         settings: ResolvedPrivacyConfig | None = None,
-+        lease_ref: dict[str, Any] | None = None,
-     ) -> PrivacySanitizationResult:
-         """Replace registered values in an explicitly selected document."""
-         if (
-@@ -248,7 +249,7 @@ async def sanitize(
-         if effective_max_replacements <= 0:
-             raise ValueError("max_replacements must be positive")
-         scope = self.scope_from_uri(uri, ctx)
--        matcher = await self._matcher(ctx, scope=scope, settings=settings)
-+        matcher = await self._matcher(ctx, scope=scope, settings=settings, lease_ref=lease_ref)
-         if not matcher.has_values:
-             return PrivacySanitizationResult(content=content)
-         content_bytes = len(content.encode("utf-8"))
-@@ -341,6 +342,7 @@ async def sanitize_for_write(
-         ctx: RequestContext,
-         uri: str,
-         settings: ResolvedPrivacyConfig | None = None,
-+        lease_ref: dict[str, Any] | None = None,
-     ) -> str:
-         """Apply automatic matching, keeping input on overflow or structure failure."""
-         if not content:
-@@ -352,7 +354,12 @@ async def sanitize_for_write(
-         reason = "match_limit_exceeded"
-         try:
-             result = await self.sanitize(
--                content, ctx=ctx, uri=uri, settings=settings, fail_on_match_limit=False
-+                content,
-+                ctx=ctx,
-+                uri=uri,
-+                settings=settings,
-+                fail_on_match_limit=False,
-+                lease_ref=lease_ref,
+@@ -231,6 +231,15 @@ def _delete_complete_lines(content: str, delete_content: str) -> str:
+     start = content.index(delete_content)
+     end = start + len(delete_content)
+ 
++    body = delete_content.strip("\r\n")
++    if not body:
++        raise PatchParseError("DELETE must contain more than line endings")
++
++    # The same body may occur elsewhere, so stay within the original match.
++    if body != delete_content:
++        start = content.index(body, start, end)
++        end = start + len(body)
++
+     starts_at_line_boundary = start == 0 or content[start - 1] == "\n"
+     ends_at_line_boundary = (
+         end == len(content) or content.startswith("\r\n", end) or content.startswith("\n", end)
+```
+
+**File**: `openviking/session/memory/session_extract_context_provider.py` (modified, +4/-1)
+```diff
+@@ -282,9 +282,12 @@ def instruction(self) -> str:
+ When a memory item describes a peer, set peer_id to one of the peer_id values allowed by
+ the output schema. Do not invent peer_id values.
+ For memory items that carry a message-range field, the system derives self/peer targets from that range.
+-Message role is authoritative for newly extracted facts: attribute each fact to the speaker whose
++Message role is authoritative for newly extracted facts about the speaker: attribute each fact to the speaker whose
+ message states it, and follow each enabled memory type's own schema rules for which role its content
+ comes from. Do not infer ownership from neighboring messages.
++Distinguish the speaker from the person described. The assistant's "I" and the user's "you"
++can both refer to the assistant. Do not save the assistant's own traits, plans or preferences
++in a user's memories.
+ Facts already stored in pre-fetched or explicitly read memories remain valid sources for
+ maintenance and may be preserved, normalized, merged, split, or moved between enabled memory
+ types when required by their schemas.
+```
+
+**File**: `openviking/system_assets/memory/memory_templates/builtin/preferences.yaml` (modified, +2/-1)
+```diff
+@@ -1,7 +1,8 @@
+ memory_type: preferences
+ description: |
+   User preference memory - captures "what the user likes/dislikes or is accustomed to".
+-  Extract specific preferences the user has expressed across conversations.
++  Extract specific preferences, habits and standing instructions stated by the user.
++  Never infer a preference or habit from a one-off command.
+   Each preference should be about a specific topic (not generic).
+   Topics can be: code style, communication style, tools, workflow, food, commute, etc.
+   Store different topics as separate memory files, do NOT mix unrelated preferences.
+```
+
+**File**: `openviking/system_assets/memory/memory_templates/builtin/profile.yaml` (modified, +3/-2)
+```diff
+@@ -7,8 +7,9 @@ description: |
+   H1 heading.
+ 
+   Use the same language as the user's conversation. Extract only facts explicitly stated
+-  or confirmed by that participant. Never infer attributes from assistant text, jokes,
+-  hypotheticals, or role-play.
++  or confirmed by that participant.
++  Omit uncertain self-descriptions. Uncertainty about a trait is not a milder form of it.
++  Never infer attributes from assistant text, jokes, hypotheticals, or role-play.
+ 
+   # Profile inclusion rule: current durable states only
+   A fact belongs in PROFILE only when it describes a current state that is expected to
+```
+
+**File**: `tests/session/memory/test_extraction_output_protocol.py` (modified, +15/-0)
+```diff
+@@ -309,6 +309,21 @@ def test_python_contract_renders_builtin_field_descriptions_like_json(
+     )
+ 
+ 
++@pytest.mark.parametrize("output_format", ["python", "json"])
++@pytest.mark.parametrize("memory_type", ["preferences", "profile"])
++def test_extraction_guidance_is_scoped_to_enabled_memory_type(output_format, memory_type):
++    registry = MemoryTypeRegistry(load_schemas=False)
++    registry.load_from_yaml(str(builtin_memory_templates_dir() / f"{memory_type}.yaml"))
++    context = _context([registry.get(memory_type)])
++
++    contract = create_extraction_output_protocol(output_format).render_contract(context)
++
++    assert ("Never infer a preference or habit from a one-off command" in contract) == (
++        memory_type == "preferences"
++    )
++    assert ("Omit uncertain self-descriptions" in contract) == (memory_type == "profile")
++
++
+ def test_python_field_description_keeps_dsl_patch_instructions():
+     schema = _preference_schema()
+     schema.fields[1].description = (
+```
+
+**File**: `tests/session/memory/test_memory_react_system_prompt.py` (modified, +2/-0)
+```diff
+@@ -88,6 +88,8 @@ def test_instruction_explains_peer_memory_routing(self):
+         assert "attribute each fact to the speaker whose" in instruction
+         assert "follow each enabled memory type's own schema rules" in instruction
+         assert "Do not infer ownership from neighboring messages" in instruction
++        assert "Distinguish the speaker from the person described" in instruction
++        assert "Do not save the assistant's own traits, plans or preferences" in instruction
+         assert "Facts already stored in pre-fetched or explicitly read memories" in instruction
+         assert "remain valid sources for" in instruction
+         assert "maintenance and may be preserved" in instruction
+```
+
+**File**: `tests/session/memory/test_merge_ops.py` (modified, +40/-3)
+```diff
+@@ -381,6 +381,7 @@ def test_empty_patch(self):
+         ("original", "search", "expected"),
+         [
+             ("hello world", "hello world", "updated"),
++            ("title\n\nbody", "title\n", "updated\nbody"),
+             ("hello world", "hello worle", "updated"),
+             ("hello world\nhello world", "hello worle", "hello world\nupdated"),
+             ("标题：‘天气’晴朗🌞", "标题：'天气'晴朗🌞", "updated"),
+@@ -401,24 +402,60 @@ def test_simple_replace(self, original, search, expected):
+             ("line 1\nline 2", "line 1", "line 2"),
+             ("line 1", "line 1", ""),
+             ("line 1\r\nline 2\r\nline 3", "line 2", "line 1\r\nline 3"),
++            ("first\nsecond", "first\n", "second"),
++            ("first\nsecond", "\nsecond", "first"),
++            ("first\n\nsecond", "first\n", "\nsecond"),
++            ("first\nsecond\n", "second\n", "first\n"),
++            ("A\nB\nA", "\nA", "A\nB"),
++            ("keep\r\nlast\r\n", "last\r\n", "keep\r\n"),
++            ("keep\r\n  a \r\nb\r\nend", "\r\n  a \r\nb\r\n", "keep\r\nend"),
+         ],
+     )
+     def test_delete_complete_lines(self, original, delete, expected):
+         patch = StrPatch(blocks=[DeleteBlock(delete=delete)])
+ 
+         assert apply_str_patch(original, patch) == expected
+ 
++    def test_delete_rejects_only_line_endings(self):
++        with pytest.raises(PatchParseError, match="more than line endings"):
++            apply_str_patch("\n", StrPatch(blocks=[DeleteBlock(delete="\n")]))
++
+     def test_delete_rejects_partial_line(self):
+         patch = StrPatch(blocks=[DeleteBlock(delete="world")])
+ 
+         with pytest.raises(PatchParseError, match="complete lines"):
+             apply_str_patch("hello world", patch)
+ 
+-    def test_duplicate_delete_is_rejected(self):
+-        patch = StrPatch(blocks=[DeleteBlock(delete="duplicate")])
++    def test_delete_does_not_strip_newlines_before_fuzzy_matching(self):
++        patch = StrPatch(blocks=[DeleteBlock(delete="B\n")])
++
++        with pytest.raises(PatchParseError, match="search content not found"):
++            apply_str_patch("A\nB", patch)
++
++    def test_wrapped_delete_allows_exact_batch(self):
++        patch = StrPatch(
++            blocks=[
++                DeleteBlock(delete="first\n"),
++                SearchReplaceBlock(search="last", replace="done"),
++            ]
++        )
++
++        assert apply_str_patch("first\nkeep\nlast", patch) == "keep\ndone"
++
++    @pytest.mark.parametrize("delete_first", [True, False])
++    def test_wrapped_delete_at_eof_allows_batch_fuzzy_fallback(self, delete_first):
++        delete = DeleteBlock(delete="delete this sentence\n")
++        edit = SearchReplaceBlock(search="hello worle", replace="done")
++        patch = StrPatch(blocks=[delete, edit] if delete_first else [edit, delete])
++
++        assert apply_str_patch("hello world\nB\ndelete this sentence\n", patch) == "done\nB"
++
++    @pytest.mark.parametrize("delete", ["duplicate", "duplicate\n"])
++    def test_duplicate_delete_is_rejected(self, delete):
++        patch = StrPatch(blocks=[DeleteBlock(delete=delete)])
+ 
+         with pytest.raises(PatchParseError, match="matched 2 locations"):
+-            apply_str_patch("duplicate\nduplicate", patch)
++            apply_str_patch("duplicate\nduplicate\n", patch)
+ 
+     def test_duplicate_search_is_rejected(self):
+         """Ambiguous SEARCH content must fail instead of replacing globally."""
+```
+
+---
+
+### Incident Patch 2: `73a9a20d` (2026-12-22)
+**Commit Message**: fix(sdk)!: 统一文件系统和会话删除接口的返回结果 (#9687)
+
+* fix(sdk)!: return filesystem removal results
+
+Return the full server result from Python sync and async rm methods, expose the TypeScript result type, and decode the Go Remove response. Preserve task IDs and optional deletion status fields, add regression coverage, and document the Go return signature migration.
+
+Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+
+* fix(sdk)!: return directory, move and session deletion results
+
+Return full API results from Python async and sync mkdir, mv and session deletion methods, including Session wrappers. Expose TypeScript result types and decode Go response maps. Preserve Item declaration validation, add regression coverage, and document Go signature migrations.
+
+Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+
+* test(sdk): keep focused operation result regressions
+
+Remove documentation changes and consolidate result tests into one core case per operation. Retain deletion task IDs, Item identifiers, Python sync and async clients, Session wrappers, and TypeScript return type coverage.
+
+Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+
+* docs(api): 移除文件系统文档中 Python mkdir 返回 N
+
+**File**: `docs/en/reference/api/filesystem.md` (modified, +1/-1)
+```diff
+@@ -311,7 +311,7 @@ curl -X POST http://localhost:1933/api/v1/fs/mkdir \
+ 
+ **Response fields**: `uri` (canonical created directory URI). When `as_item=true`, response also includes server-generated `item_uuid` and `item_attrs`. Errors: `400 INVALID_ARGUMENT` (managed tools/skill URI or client-supplied `item_uuid`), `403 PERMISSION_DENIED`, `501 NOT_IMPLEMENTED` (`as_item=true` on local index).
+ 
+-**SDK**: Python `client.mkdir(uri, description=..., acl=..., as_item=..., item_attrs=...)` (returns `None`) · TypeScript `client.mkdir(uri, description, acl)` · Go `client.Mkdir(ctx, uri, description, acl...)`
++**SDK**: Python `client.mkdir(uri, description=..., acl=..., as_item=..., item_attrs=...)` · TypeScript `client.mkdir(uri, description, acl)` · Go `client.Mkdir(ctx, uri, description, acl...)`
+ 
+ ### Delete Entry
+ 
+```
+
+**File**: `docs/zh/reference/api/filesystem.md` (modified, +1/-1)
+```diff
+@@ -311,7 +311,7 @@ curl -X POST http://localhost:1933/api/v1/fs/mkdir \
+ 
+ **返回字段**：`uri`（创建的目录规范 URI）。`as_item=true` 时响应额外返回服务端生成的 `item_uuid` 与 `item_attrs`。常见错误：`400 INVALID_ARGUMENT`（托管工具/Skill 路径或客户端传入 `item_uuid`）、`403 PERMISSION_DENIED`、`501 NOT_IMPLEMENTED`（本地索引开启 `as_item=true`）。
+ 
+-**SDK**：Python `client.mkdir(uri, description=..., acl=..., as_item=..., item_attrs=...)`（返回 `None`） · TypeScript `client.mkdir(uri, description, acl)` · Go `client.Mkdir(ctx, uri, description, acl...)`
++**SDK**：Python `client.mkdir(uri, description=..., acl=..., as_item=..., item_attrs=...)` · TypeScript `client.mkdir(uri, description, acl)` · Go `client.Mkdir(ctx, uri, description, acl...)`
+ 
+ ### 删除文件或目录
+ 
+```
+
+**File**: `sdk/go/filesystem.go` (modified, +16/-10)
+```diff
+@@ -174,34 +174,40 @@ func (c *Client) Attrs(ctx context.Context, uri string) (map[string]any, error)
+ 	return result, err
+ }
+ 
+-// Mkdir creates a directory.
+-func (c *Client) Mkdir(ctx context.Context, uri string, description string, acl ...ACLSpec) error {
++// Mkdir creates a directory and returns the server result.
++func (c *Client) Mkdir(ctx context.Context, uri string, description string, acl ...ACLSpec) (map[string]any, error) {
+ 	payload := map[string]any{"uri": NormalizeURI(uri)}
+ 	setString(payload, "description", description)
+ 	if len(acl) > 0 {
+ 		payload["acl"] = acl[0]
+ 	}
+-	return c.doJSON(ctx, http.MethodPost, "/api/v1/fs/mkdir", nil, payload, nil)
++	var result map[string]any
++	err := c.doJSON(ctx, http.MethodPost, "/api/v1/fs/mkdir", nil, payload, &result)
++	return result, err
+ }
+ 
+-// Remove deletes a URI.
+-func (c *Client) Remove(ctx context.Context, uri string, opts *RemoveOptions) error {
++// Remove deletes a URI and returns the server result, including task_id when present.
++func (c *Client) Remove(ctx context.Context, uri string, opts *RemoveOptions) (map[string]any, error) {
+ 	if opts == nil {
+ 		opts = &RemoveOptions{}
+ 	}
+ 	query := url.Values{}
+ 	query.Set("uri", NormalizeURI(uri))
+ 	queryBool(query, "recursive", opts.Recursive)
+ 	queryBool(query, "wait", opts.Wait)
+-	return c.doJSON(ctx, http.MethodDelete, "/api/v1/fs", query, nil, nil)
++	var result map[string]any
++	err := c.doJSON(ctx, http.MethodDelete, "/api/v1/fs", query, nil, &result)
++	return result, err
+ }
+ 
+-// Move moves a URI to another URI.
+-func (c *Client) Move(ctx context.Context, fromURI, toURI string) error {
+-	return c.doJSON(ctx, http.MethodPost, "/api/v1/fs/mv", nil, map[string]any{
++// Move moves a URI to another URI and returns the server result.
++func (c *Client) Move(ctx context.Context, fromURI, toURI string) (map[string]any, error) {
++	var result map[string]any
++	err := c.doJSON(ctx, http.MethodPost, "/api/v1/fs/mv", nil, map[string]any{
+ 		"from_uri": NormalizeURI(fromURI),
+ 		"to_uri":   NormalizeURI(toURI),
+-	}, nil)
++	}, &result)
++	return result, err
+ }
+ 
+ // Read reads file content.
+```
+
+**File**: `sdk/go/operation_results_test.go` (added, +45/-0)
+```diff
+@@ -0,0 +1,45 @@
++// Copyright (c) 2026 Beijing Volcano Engine Technology Co., Ltd.
++// SPDX-License-Identifier: Apache-2.0
++
++package openviking
++
++import (
++	"context"
++	"net/http"
++	"reflect"
++	"testing"
++)
++
++func TestOperationReturnsServerResult(t *testing.T) {
++	ctx := context.Background()
++	for _, tc := range []struct {
++		name     string
++		expected map[string]any
++		call     func(*Client) (map[string]any, error)
++	}{
++		{"remove", map[string]any{"uri": "viking://resources/docs", "task_id": "delete-1", "queue_status": "queued"},
++			func(c *Client) (map[string]any, error) {
++				return c.Remove(ctx, "resources/docs", &RemoveOptions{Recursive: true, Wait: false})
++			}},
++		{"mkdir", map[string]any{"uri": "viking://resources/docs"},
++			func(c *Client) (map[string]any, error) { return c.Mkdir(ctx, "resources/docs", "Docs") }},
++		{"move", map[string]any{"from": "viking://resources/a", "to": "viking://resources/b"},
++			func(c *Client) (map[string]any, error) { return c.Move(ctx, "resources/a", "resources/b") }},
++		{"delete session", map[string]any{"session_id": "session-1"},
++			func(c *Client) (map[string]any, error) { return c.DeleteSession(ctx, "session-1") }},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			client, closeServer := testClient(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++				writeOK(t, w, tc.expected)
++			}))
++			defer closeServer()
++			result, err := tc.call(client)
++			if err != nil {
++				t.Fatal(err)
++			}
++			if !reflect.DeepEqual(result, tc.expected) {
++				t.Fatalf("result = %#v, want %#v", result, tc.expected)
++			}
++		})
++	}
++}
+```
+
+**File**: `sdk/go/sessions.go` (modified, +5/-3)
+```diff
+@@ -106,9 +106,11 @@ func (c *Client) GetSessionArchive(ctx context.Context, sessionID, archiveID str
+ 	return result, err
+ }
+ 
+-// DeleteSession deletes a session.
+-func (c *Client) DeleteSession(ctx context.Context, sessionID string) error {
+-	return c.doJSON(ctx, http.MethodDelete, "/api/v1/sessions/"+url.PathEscape(sessionID), nil, nil, nil)
++// DeleteSession deletes a session and returns the server result.
++func (c *Client) DeleteSession(ctx context.Context, sessionID string) (map[string]any, error) {
++	var result map[string]any
++	err := c.doJSON(ctx, http.MethodDelete, "/api/v1/sessions/"+url.PathEscape(sessionID), nil, nil, &result)
++	return result, err
+ }
+ 
+ // AddMessage appends a message to a session.
+```
+
+**File**: `sdk/python/openviking_sdk/client.py` (modified, +22/-19)
+```diff
+@@ -251,8 +251,8 @@ async def commit(
+             options=options,
+         )
+ 
+-    async def delete(self) -> None:
+-        await self._client.delete_session(self.session_id)
++    async def delete(self) -> Dict[str, Any]:
++        return await self._client.delete_session(self.session_id)
+ 
+     async def load(self) -> Dict[str, Any]:
+         return await self._client.get_session(self.session_id)
+@@ -308,8 +308,8 @@ def commit_async(
+     ) -> Dict[str, Any]:
+         return self.commit(keep_recent_count=keep_recent_count, options=options)
+ 
+-    def delete(self) -> None:
+-        self._client.delete_session(self.session_id)
++    def delete(self) -> Dict[str, Any]:
++        return self._client.delete_session(self.session_id)
+ 
+     def load(self) -> Dict[str, Any]:
+         return self._client.get_session(self.session_id)
+@@ -1650,7 +1650,7 @@ async def mkdir(
+         acl: Optional[Dict[str, Any]] = None,
+         as_item: bool = False,
+         item_attrs: Optional[Dict[str, str]] = None,
+-    ) -> None:
++    ) -> Dict[str, Any]:
+         payload = {"uri": VikingURI.normalize(uri)}
+         if description is not None:
+             payload["description"] = description
+@@ -1672,25 +1672,27 @@ async def mkdir(
+                 "the target URI; an ordinary directory may already have been created.",
+                 details={"uri": payload["uri"], "stage": "item_declaration_confirmation"},
              )
-             if not result.match_limit_exceeded:
-                 return result.content
-@@ -378,6 +385,7 @@ async def _matcher(
-         settings: ResolvedPrivacyConfig,
-         snapshot: UserPrivacyConfigVersion | None = None,
-         seal: bool = False,
-+        lease_ref: dict[str, Any] | None = None,
-     ) -> _PreparedMatcher:
-         settings_hash = hashlib.sha256(
-             json.dumps(asdict(settings), sort_keys=True).encode("utf-8")
-@@ -386,7 +394,9 @@ async def _matcher(
-             # A separate cache entry: the storage paths must keep matching
-             # current Credential values only.
-             settings_hash += ":seal"
--        cache_key, current = await self._matcher_state(ctx, scope, settings_hash, snapshot)
-+        cache_key, current = await self._matcher_state(
-+            ctx, scope, settings_hash, snapshot, lease_ref
-+        )
-         now = self._monotonic_clock()
-         cached = self._cache.get(cache_key)
-         if cached is not None and now - cached[0] < self._cache_ttl_seconds:
-@@ -439,6 +449,7 @@ async def _matcher_state(
-         scope: tuple[str, str] | None,
-         settings_hash: str,
-         snapshot: UserPrivacyConfigVersion | None,
-+        lease_ref: dict[str, Any] | None = None,
-     ) -> tuple[
-         tuple[str, str, str, str, tuple[str, str] | None, int, str],
-         UserPrivacyConfigVersion | None,
-@@ -454,7 +465,7 @@ async def _matcher_state(
-                 ctx.user.user_id,
-                 # Persisted and shared by workers, so another worker's write
-                 # invalidates this cache on the next call; the TTL is a backstop.
--                await self._privacy.credential_revision(ctx),
-+                await self._privacy.credential_revision(ctx, owner_lease_ref=lease_ref),
-                 settings_hash,
-                 scope,
-                 current.version if current else 0,
++        return result
+ 
+     async def rm(
+         self,
+         uri: str,
+         recursive: bool = False,
+         wait: bool = False,
+         timeout: Optional[float] = None,  # Deprecated and ignored.
+-    ) -> None:
++    ) -> Dict[str, Any]:
++        """Remove a URI and return the server result, including task_id when present."""
+         params = {"uri": VikingURI.normalize(uri), "recursive": recursive, "wait": wait}
+         response = await self._request("DELETE", "/api/v1/fs", params=params)
+-        self._handle_response(response)
++        return self._handle_response(response)
+ 
+-    async def mv(self, from_uri: str, to_uri: str) -> None:
++    async def mv(self, from_uri: str, to_uri: str) -> Dict[str, Any]:
+         response = await self._request(
+             "POST",
+             "/api/v1/fs/mv",
+             json={"from_uri": VikingURI.normalize(from_uri), "to_uri": VikingURI.normalize(to_uri)},
+         )
+-        self._handle_response(response)
++        return self._handle_response(response)
+ 
+     @overload
+     async def read(
+@@ -2135,10 +2137,10 @@ async def get_session_archive(self, session_id: str, archive_id: str) -> Dict[st
+         )
+         return self._handle_response(response)
+ 
+-    async def delete_session(self, session_id: str) -> None:
++    async def delete_session(self, session_id: str) -> Dict[str, Any]:
+         session_path = self._path_segment(session_id)
+         response = await self._request("DELETE", f"/api/v1/sessions/{session_path}")
+-        self._handle_response(response)
++        return self._handle_response(response)
+ 
+     async def get_task(self, task_id: str) -> Optional[Dict[str, Any]]:
+         response = await self._request("GET", f"/api/v1/tasks/{task_id}")
+@@ -3687,8 +3689,8 @@ def mkdir(
+         acl: Optional[Dict[str, Any]] = None,
+         as_item: bool = False,
+         item_attrs: Optional[Dict[str, str]] = None,
+-    ) -> None:
+-        run_async(
++    ) -> Dict[str, Any]:
++        return run_async(
+             self._async_client.mkdir(
+                 uri,
+                 description=description,
+@@ -3704,11 +3706,12 @@ def rm(
+         recursive: bool = False,
+         wait: bool = False,
+         timeout: Optional[float] = None,  # Deprecated and ignored.
+-    ) -> None:
+-        run_async(self._async_client.rm(uri, recursive=recursive, wait=wait))
++    ) -> Dict[str, Any]:
++        """Remove a URI and return the server result, including task_id when present."""
++        return run_async(self._async_client.rm(uri, recursive=recursive, wait=wait))
+ 
+-    def mv(self, from_uri: str, to_uri: str) -> None:
+-        run_async(self._async_client.mv(from_uri, to_uri))
++    def mv(self, from_uri: str, to_uri: str) -> Dict[str, Any]:
++        return run_async(self._async_client.mv(from_uri, to_uri))
+ 
+     @overload
+     def read(
+@@ -3971,8 +3974,8 @@ def get_session_context(self, session_id: str, token_budget: int = 128_000) -> D
+     def get_session_archive(self, session_id: str, archive_id: str) -> Dict[str, Any]:
+         return run_async(self._async_client.get_session_archive(session_id, archive_id))
+ 
+-    def delete_session(self, session_id: str) -> None:
+-        run_async(self._async_client.delete_session(session_id))
++    def delete_session(self, session_id: str) -> Dict[str, Any]:
++        return run_async(self._async_client.delete_session(session_id))
+ 
+     def get_task(self, task_id: str) -> Optional[Dict[str, Any]]:
+         return run_async(self._async_client.get_task(task_id))
 ```
 
-**File**: `openviking/privacy/service.py` (modified, +15/-5)
+**File**: `sdk/python/tests/test_operation_results.py` (added, +54/-0)
 ```diff
-@@ -75,7 +75,9 @@ def data_policies(self) -> UserDataPolicyService:
-     def _credential_revision_uri(self, ctx: RequestContext) -> str:
-         return f"{self._user_root(ctx)}/settings/{_CREDENTIAL_REVISION_FILE}"
- 
--    async def credential_revision(self, ctx: RequestContext) -> str:
-+    async def credential_revision(
-+        self, ctx: RequestContext, owner_lease_ref: Optional[dict[str, Any]] = None
-+    ) -> str:
-         """Return the caller's persisted Credential catalog revision.
- 
-         The revision is an opaque random token shared by every worker. A user
-@@ -85,7 +87,9 @@ async def credential_revision(self, ctx: RequestContext) -> str:
-         revision = await self._read_credential_revision(ctx)
-         if revision is not None:
-             return revision
--        async with self._exact_lock(ctx, self._credential_revision_uri(ctx)) as lease:
-+        async with self._exact_lock(
-+            ctx, self._credential_revision_uri(ctx), owner_lease_ref=owner_lease_ref
-+        ) as lease:
-             # Another worker may have created it while this one waited.
-             revision = await self._read_credential_revision(ctx)
-             if revision is not None:
-@@ -237,17 +241,23 @@ async def enroll_lock(self, ctx: RequestContext) -> AsyncIterator[Optional[dict[
- 
-     @asynccontextmanager
-     async def _exact_lock(
--        self, ctx: RequestContext, uri: str
-+        self, ctx: RequestContext, uri: str, owner_lease_ref: Optional[dict[str, Any]] = None
-     ) -> AsyncIterator[Optional[dict[str, Any]]]:
--        """Wait for a short exclusive lock on one file; concurrent writers would otherwise fail."""
-+        """Wait for a short exclusive lock on one file; concurrent writers would otherwise fail.
+@@ -0,0 +1,54 @@
++# Copyright (c) 2026 Beijing Volcano Engine Technology Co., Ltd.
++# SPDX-License-Identifier: Apache-2.0
 +
-+        A caller that already holds a lease covering ``uri`` passes it as ``owner_lease_ref``
-+        so the lock is acquired reentrantly instead of waiting for that lease.
-+        """
-         uri_to_path = getattr(self._viking_fs, "_uri_to_path", None)
-         agfs = getattr(self._viking_fs, "_async_agfs", None)
-         acquire = getattr(agfs, "pathlock_acquire_exact", None)
-         release = getattr(agfs, "pathlock_release", None)
-         if not callable(uri_to_path) or not callable(acquire) or not callable(release):
-             yield None
-             return
--        lease = await acquire(uri_to_path(uri, ctx=ctx), timeout_secs=30.0)
-+        lease = await acquire(
-+            uri_to_path(uri, ctx=ctx), timeout_secs=30.0, owner_lease_ref=owner_lease_ref
-+        )
++import httpx
++import pytest
++from openviking_sdk import AsyncHTTPClient, SyncHTTPClient
++
++
++@pytest.mark.asyncio
++@pytest.mark.parametrize("client_type", [AsyncHTTPClient, SyncHTTPClient])
++@pytest.mark.parametrize(
++    "method,args,kwargs,expected",
++    [
++        (
++            "rm",
++            ("resources/docs",),
++            {"recursive": True, "wait": False},
++            {"uri": "viking://resources/docs", "task_id": "delete-1", "queue_status": "queued"},
++        ),
++        (
++            "mkdir",
++            ("resources/docs",),
++            {"as_item": True},
++            {
++                "uri": "viking://resources/docs",
++                "item_uuid": "item-1",
++                "item_attrs": {"kind": "docs"},
++            },
++        ),
++        (
++            "mv",
++            ("resources/a", "resources/b"),
++            {},
++            {"from": "viking://resources/a", "to": "viking://resources/b"},
++        ),
++        ("delete_session", ("session-1",), {}, {"session_id": "session-1"}),
++        ("delete", (), {}, {"session_id": "session-1"}),
++    ],
++)
++async def test_operation_returns_server_result(
++    client_type, method, args, kwargs, expected, sdk_transport
++):
++    sdk_transport(lambda request: httpx.Response(200, json={"status": "ok", "result": expected}))
++    client = client_type(url="http://localhost:1933")
++    async_client = client if client_type is AsyncHTTPClient else client._async_client
++    await async_client.initialize()
++    try:
++        target = client.session("session-1") if method == "delete" else client
++        result = getattr(target, method)(*args, **kwargs)
++        if client_type is AsyncHTTPClient:
++            result = await result
++        assert result == expected
++    finally:
++        await async_client.close()
+```
+
+**File**: `sdk/typescript/src/client.ts` (modified, +5/-5)
+```diff
+@@ -775,7 +775,7 @@ export class OpenVikingClient {
+     });
+   }
+   /** Create a directory. */
+-  mkdir(uri: string, description?: string, acl?: AclSpec): Promise<void> {
++  mkdir(uri: string, description?: string, acl?: AclSpec): Promise<JsonObject> {
+     return this.request("POST", "/api/v1/fs/mkdir", {
+       body: compact({ uri: normalizeURI(uri), description, acl }),
+     });
+@@ -809,7 +809,7 @@ export class OpenVikingClient {
+       query: { uri: normalizeURI(uri) },
+     });
+   }
+-  /** Remove a resource or directory. */
++  /** Remove a resource or directory and return the server result, including task_id when present. */
+   remove(
+     uri: string,
+     options: {
+@@ -818,7 +818,7 @@ export class OpenVikingClient {
+       /** @deprecated Accepted for compatibility and ignored. */
+       timeout?: number;
+     } = {},
+-  ): Promise<void> {
++  ): Promise<JsonObject> {
+     return this.request("DELETE", "/api/v1/fs", {
+       query: {
+         uri: normalizeURI(uri),
+@@ -828,7 +828,7 @@ export class OpenVikingClient {
+     });
+   }
+   /** Move a URI. */
+-  move(fromUri: string, toUri: string): Promise<void> {
++  move(fromUri: string, toUri: string): Promise<JsonObject> {
+     return this.request("POST", "/api/v1/fs/mv", {
+       body: { from_uri: normalizeURI(fromUri), to_uri: normalizeURI(toUri) },
+     });
+@@ -1088,7 +1088,7 @@ export class OpenVikingClient {
+     }
+   }
+   /** Delete a session. */
+-  deleteSession(sessionId: string): Promise<void> {
++  deleteSession(sessionId: string): Promise<JsonObject> {
+     return this.request("DELETE", `/api/v1/sessions/${pathPart(sessionId)}`);
+   }
+   /** Assemble session context within a token budget. */
+```
+
+---
+
+### Incident Patch 3: `8bf7beee` (2026-12-22)
+**Commit Message**: fix(acl,parse): 兼容空 ACL mode 并映射飞书鉴权与网页抓取错误 (#9686)
+
+- 兼容离线索引或存量记录中空串 acl_mode，避免单条记录触发全库 500
+- 在 FeishuAccessor 捕获 ObtainAccessTokenException/NoAuthorizationException 并复用 _raise_from_lark_response
+- 在 ScrapyWebCrawler 边界记录结构化入口页失败码，由 WebImporter 替代裸 RuntimeError
+
+**File**: `openviking/parse/accessors/feishu_accessor.py` (modified, +30/-12)
+```diff
+@@ -228,6 +228,7 @@ def _raise_from_lark_response(
+     operation: str,
+     resource: str | None = None,
+     required_scope: str | None = None,
++    default_code: str = "INVALID_ARGUMENT",
+ ) -> NoReturn:
+     code = getattr(response, "code", None)
+     msg = getattr(response, "msg", None) or "Feishu API request failed"
+@@ -267,7 +268,7 @@ def _raise_from_lark_response(
+         elif code == _FEISHU_LEGACY_DOC_LOGIN_REQUIRED:
+             public_code = "UNAUTHENTICATED"
+         else:
+-            public_code = error_code_from_http_status(http_status)
++            public_code = error_code_from_http_status(http_status, default=default_code)
+         message = f"Feishu {operation} failed: code={code}, msg={msg}"
+ 
+     raise OpenVikingError(message, code=public_code, details=details)
+@@ -1942,6 +1943,8 @@ def _user_request_option(feishu_access_token: Optional[str]):
+         return RequestOption.builder().user_access_token(feishu_access_token).build()
+ 
+     def _call_api(self, method, request, feishu_access_token: Optional[str] = None):
++        from lark_oapi.core.exception import NoAuthorizationException, ObtainAccessTokenException
++
+         option = self._user_request_option(feishu_access_token)
+         if option is None and self._require_session().tenant_access_token:
+             from lark_oapi.core.model import RequestOption
+@@ -1951,10 +1954,17 @@ def _call_api(self, method, request, feishu_access_token: Optional[str] = None):
+                 .tenant_access_token(self._require_session().tenant_access_token)
+                 .build()
+             )
+-        if option is not None:
+-            return method(request, option)
+-        with self._require_session().tenant_token_cache_scope():
+-            return method(request)
++        try:
++            if option is not None:
++                return method(request, option)
++            with self._require_session().tenant_token_cache_scope():
++                return method(request)
++        except (NoAuthorizationException, ObtainAccessTokenException) as exc:
++            _raise_from_lark_response(
++                exc,
++                operation="obtain access token",
++                default_code="UNAUTHENTICATED",
++            )
+ 
+     @classmethod
+     def _raw_feishu_error(cls, raw_resp: Any) -> Optional[Tuple[int, str]]:
+@@ -2025,18 +2035,26 @@ def _stream_download(config, request, option, max_bytes: int):
+         return raw
+ 
+     def _raw_request_option(self, client, request, feishu_access_token):
++        from lark_oapi.core.exception import NoAuthorizationException, ObtainAccessTokenException
+         from lark_oapi.core.model import RequestOption
+         from lark_oapi.core.token import verify
+ 
+         option = self._user_request_option(feishu_access_token) or RequestOption()
+-        if feishu_access_token:
+-            verify(client._config, request, option)
+-        elif self._require_session().tenant_access_token:
+-            option.tenant_access_token = self._require_session().tenant_access_token
+-            verify(client._config, request, option)
+-        else:
+-            with self._require_session().tenant_token_cache_scope():
++        try:
++            if feishu_access_token:
++                verify(client._config, request, option)
++            elif self._require_session().tenant_access_token:
++                option.tenant_access_token = self._require_session().tenant_access_token
+                 verify(client._config, request, option)
++            else:
++                with self._require_session().tenant_token_cache_scope():
++                    verify(client._config, request, option)
++        except (NoAuthorizationException, ObtainAccessTokenException) as exc:
++            _raise_from_lark_response(
++                exc,
++                operation="obtain access token",
++                default_code="UNAUTHENTICATED",
++            )
+         return option
+ 
+     async def _download_export_file(self, client, request, feishu_access_token, *, max_bytes: int):
+```
+
+**File**: `openviking/parse/accessors/web_crawler/models.py` (modified, +1/-0)
+```diff
+@@ -15,6 +15,7 @@ class CrawledPage:
+     html: Optional[str] = None
+     source: str = "scrapy_static"
+     error: Optional[str] = None
++    error_code: Optional[str] = None
+ 
+ 
+ @dataclass
+```
+
+**File**: `openviking/parse/accessors/web_crawler/scrapy_spider.py` (modified, +31/-8)
+```diff
+@@ -9,11 +9,13 @@
+ 
+ import scrapy
+ from parsel import Selector
+-from scrapy.exceptions import CloseSpider
++from scrapy.exceptions import CloseSpider, IgnoreRequest
++from scrapy.spidermiddlewares.httperror import HttpError
+ 
+ from openviking.parse.accessors.http_accessor import URLType, URLTypeDetector
+ from openviking.parse.accessors.web_crawler.config import CrawlConfig
+ from openviking.parse.accessors.web_crawler.models import CrawledDownload, CrawledPage
++from openviking.utils.exceptions import error_code_from_http_status
+ 
+ _DOWNLOAD_URL_TYPES = frozenset(
+     {
+@@ -98,14 +100,14 @@ async def parse(self, response):
          try:
-             yield lease
-         finally:
-```
-
-**File**: `openviking/storage/viking_fs/_ops.py` (modified, +3/-1)
-```diff
-@@ -2628,7 +2628,9 @@ async def _write_file_content(
-         if isinstance(content, str):
-             sanitizer = getattr(self, "_privacy_sanitizer", None)
-             if sanitizer is not None and ctx is not None:
--                content = await sanitizer.sanitize_for_write(content, ctx=ctx, uri=uri)
-+                content = await sanitizer.sanitize_for_write(
-+                    content, ctx=ctx, uri=uri, lease_ref=lease_ref
-+                )
-             content = content.encode("utf-8")
+             self._validate_url(final_url)
+         except Exception as exc:
+-            self._add_failed(response.url, final_url, depth, str(exc))
++            self._add_failed(response.url, final_url, depth, str(exc), error_code="PERMISSION_DENIED")
+             return
  
-         path = self._uri_to_path(uri, ctx=ctx)
+         if not self._is_html_response(response):
+-            self._add_skipped(final_url, depth, "non-html response")
++            self._add_skipped(final_url, depth, "non-html response", error_code="INVALID_ARGUMENT")
+             return
+         if len(response.body or b"") > self.config.max_html_bytes:
+-            self._add_skipped(final_url, depth, "html too large")
++            self._add_skipped(final_url, depth, "html too large", error_code="INVALID_ARGUMENT")
+             return
+ 
+         page_html = response.text
+@@ -142,7 +144,21 @@ async def parse(self, response):
+     def errback(self, failure):
+         request = failure.request
+         depth = int(request.meta.get("depth", 0) or 0)
+-        self._add_failed(request.url, request.url, depth, failure.getErrorMessage())
++        detail = failure.getErrorMessage()
++        if failure.check(HttpError):
++            status = failure.value.response.status
++            code, detail = error_code_from_http_status(status), f"HTTP {status}"
++        elif failure.check(IgnoreRequest):
++            code = (
++                "PERMISSION_DENIED"
++                if "request_validator" in detail.lower()
++                else "FAILED_PRECONDITION"
++            )
++        elif "timeout" in type(failure.value).__name__.lower():
++            code = "DEADLINE_EXCEEDED"
++        else:
++            code = "UNAVAILABLE"
++        self._add_failed(request.url, request.url, depth, detail, error_code=code)
+ 
+     def _iter_unique_links(self, html: str, base_url: str) -> Iterator[str]:
+         try:
+@@ -228,18 +244,25 @@ def _is_html_response(response) -> bool:
+         content_type = response.headers.get("content-type", b"").decode("latin1").lower()
+         return not content_type or "html" in content_type
+ 
+-    def _add_skipped(self, url: str, depth: int, reason: str) -> None:
++    def _add_skipped(
++        self, url: str, depth: int, reason: str, *, error_code: str | None = None
++    ) -> None:
+         self.collector.append(
+-            CrawledPage(url=url, final_url=url, depth=depth, status="skipped", error=reason)
++            CrawledPage(
++                url=url, final_url=url, depth=depth, status="skipped", error=reason, error_code=error_code
++            )
+         )
+ 
+-    def _add_failed(self, url: str, final_url: str, depth: int, error: str) -> None:
++    def _add_failed(
++        self, url: str, final_url: str, depth: int, error: str, *, error_code: str | None = None
++    ) -> None:
+         self.collector.append(
+             CrawledPage(
+                 url=url,
+                 final_url=final_url,
+                 depth=depth,
+                 status="failed",
+                 error=error,
++                error_code=error_code,
+             )
+         )
 ```
 
-**File**: `tests/server/test_admin_api.py` (modified, +18/-0)
+**File**: `openviking/parse/accessors/web_importer.py` (modified, +13/-17)
 ```diff
-@@ -2771,6 +2771,24 @@ async def test_create_duplicate_account_fails(admin_client: httpx.AsyncClient):
- # ---- User CRUD ----
+@@ -12,7 +12,6 @@
+ from urllib.parse import unquote, urlsplit, urlunsplit
+ 
+ from openviking.parse.accessors.http_accessor import HTTPAccessor
+-from openviking.parse.temp import get_parser_download_temp_dir
+ from openviking.parse.accessors.web_crawler import CrawlConfig, ScrapyWebCrawler
+ from openviking.parse.accessors.web_feed_accessor import (
+     FeedEntry,
+@@ -21,7 +20,12 @@
+     _sanitize_filename,
+     url_to_relpath,
+ )
+-from openviking_cli.exceptions import FailedPreconditionError, InvalidArgumentError
++from openviking.parse.temp import get_parser_download_temp_dir
++from openviking_cli.exceptions import (
++    FailedPreconditionError,
++    InvalidArgumentError,
++    OpenVikingError,
++)
+ 
+ DEPTH_UNLIMITED = -1
+ MAX_PAGES_UNLIMITED = -1
+@@ -93,11 +97,15 @@ async def import_to_directory(
+         crawl_result = await ScrapyWebCrawler(config).crawl(root_url)
+         success_pages = self._dedupe_success_pages(crawl_result.pages)
+         if not any(page.depth == 0 for page in success_pages):
+-            detail = self._entry_failure_detail(crawl_result.pages)
++            entry = next(
++                (p for p in crawl_result.pages if p.depth == 0 and p.status != "success"), None
++            )
++            detail = entry.error if entry and entry.error else ""
+             message = _entry_failure_message(root_url, detail)
+             if detail and "robots.txt" in detail.lower():
+                 raise FailedPreconditionError(message)
+-            raise RuntimeError(message)
++            code = getattr(entry, "error_code", None) or "UNAVAILABLE"
++            raise OpenVikingError(message, code=code, details={"source": root_url})
+ 
+         temp_root = Path(
+             tempfile.mkdtemp(prefix="ov_web_", dir=get_parser_download_temp_dir())
+@@ -139,18 +147,6 @@ async def import_to_directory(
+             },
+         )
+ 
+-    @staticmethod
+-    def _entry_failure_detail(pages) -> str:
+-        """Return the failure reason of the entry page, if one was recorded.
+-
+-        Without this the caller only sees the generic "Failed to fetch entry
+-        page" message instead of the underlying error (e.g. an SSRF rejection).
+-        """
+-        for page in pages:
+-            if page.depth == 0 and page.status != "success" and page.error:
+-                return page.error
+-        return ""
+-
+     @staticmethod
+     def _dedupe_success_pages(pages) -> list[Any]:
+         seen: set[str] = set()
+@@ -171,7 +167,7 @@ def _safe_dest(root: Path, relpath: str) -> Path:
+         root_resolved = root.resolve()
+         try:
+             dest.relative_to(root_resolved)
+-        except ValueError as exc:
++        except ValueError:
+             digest = hashlib.sha1(relpath.encode("utf-8")).hexdigest()[:8]
+             dest = root_resolved / f"page-{digest}.html"
+         return dest
+```
+
+**File**: `openviking/storage/acl.py` (modified, +1/-1)
+```diff
+@@ -381,7 +381,7 @@ def _effective_from_record(record: Mapping[str, Any]) -> EffectiveAcl:
+         direct = DirectAcl.from_context_fields(record, "acl_direct")
+         inherited = DirectAcl.from_context_fields(record, "acl_inherited")
+         raw_mode = record.get(ACL_MODE_FIELD, AclMode.NONE.value)
+-        if raw_mode is None:
++        if not raw_mode:
+             raw_mode = AclMode.NONE.value
+         try:
+             mode = AclMode(raw_mode)
+```
+
+**File**: `tests/unit/test_web_importer.py` (modified, +3/-3)
+```diff
+@@ -9,7 +9,7 @@
+     WebImportOptions,
+     parse_web_import_options,
+ )
+-from openviking_cli.exceptions import FailedPreconditionError, InvalidArgumentError
++from openviking_cli.exceptions import FailedPreconditionError, InvalidArgumentError, OpenVikingError
  
  
-+async def test_provisioning_with_automatic_privacy(admin_app, admin_client: httpx.AsyncClient):
-+    """Provisioning writes of a new user sanitize under the workspace lease they already hold."""
-+    admin_app.state.config.user_config_defaults = UserConfig(privacy={"mode": "auto"})
-+    acct = _uid()
-+    created = await admin_client.post(
-+        "/api/v1/admin/accounts",
-+        json={"account_id": acct, "admin_user_id": "alice"},
-+        headers=root_headers(),
-+    )
-+    assert created.status_code == 200, created.text
-+    registered = await admin_client.post(
-+        f"/api/v1/admin/accounts/{acct}/users",
-+        json={"user_id": "bob", "role": "user"},
-+        headers=root_headers(),
-+    )
-+    assert registered.status_code == 200, registered.text
-+
-+
- @pytest.mark.parametrize("caller", ["root", "admin"])
- async def test_register_user(admin_client: httpx.AsyncClient, caller):
-     """ROOT and account ADMIN can issue a key for a regular account user."""
-```
-
-**File**: `tests/unit/test_privacy_sanitizer.py` (modified, +1/-1)
-```diff
-@@ -40,7 +40,7 @@ def __init__(self, configs=None):
-     async def get_settings(self, _ctx):
-         return self.settings
+ class TestParseWebImportOptions:
+@@ -224,7 +224,7 @@ async def crawl(self, root_url):
  
--    async def credential_revision(self, _ctx):
-+    async def credential_revision(self, _ctx, owner_lease_ref=None):
-         self.revision_reads += 1
-         return str(self.credentials_revision)
+         monkeypatch.setattr("openviking.parse.accessors.web_importer.ScrapyWebCrawler", FakeCrawler)
  
-```
-
----
-
-### Incident Patch 2: `c188ad71` (2026-12-21)
-**Commit Message**: fix(plugins): probe and scope legacy peer recall under actor scope (#7485) (#9312)
-
-Under recallPeerScope="actor", buildRecallBlockDetailed() previously ran an
-unconditional second recall for legacyPeerId with the same session_id and
-concatenated two <openviking-context> wrappers, duplicating shared self
-memories and advancing the session RecallLedger twice per turn.
-
-Replace the unconditional second recall with a structured client flow:
-- Probe GET /api/v1/fs/stat?uri=viking://~/peers/<legacyPeerId> as the legacy
-  peer first (with a 10-minute per-fetchJSON WeakMap cache for definitive
-  200/404 answers): short-circuit on 404 or non-directory, allow 405/501 for
-  older servers, and log recall_legacy_peer_probe_skipped on 403/5xx/network
-  errors without caching transient failures.
-- Share one token budget across both passes and skip probing when remaining
-  budget is below 64 tokens.
-- Drop sessionId on the legacy pass so RecallLedger advances once per turn.
-- Filter legacy hits strictly on structured entries with a positive peer
-  subtree allowlist (peers/<legacyPeerId>/), seen primary URIs, and caller
-  excludeUris before local compression; forward-render trimmed entries with
-  
-
-**File**: `examples/agent-hook-plugin/.claude-plugin/plugin.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "openviking-memory",
--  "version": "1.0.7",
-+  "version": "1.0.8",
-   "description": "Persistent context for Claude Code, powered by OpenViking. Auto-recall relevant context (memories, resources and skills) at session start and capture important information during conversations.",
-   "author": {
-     "name": "OpenViking",
-```
-
-**File**: `examples/agent-hook-plugin/.codex-plugin/plugin.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "openviking-memory",
--  "version": "1.0.7",
-+  "version": "1.0.8",
-   "description": "Persistent context for Codex, powered by OpenViking. Recall on UserPromptSubmit, incremental add_message on Stop (per turn), commit on SessionEnd (Codex >= 0.145) and on PreCompact; the server's session policy commits by threshold and idle time. Includes a local stdio MCP proxy that reads OpenViking credentials from env/ovcli.conf.",
-   "author": {
-     "name": "OpenViking",
-```
-
-**File**: `examples/agent-hook-plugin/hosts/codebuddy/plugin.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "openviking-memory",
--  "version": "1.0.7",
-+  "version": "1.0.8",
-   "description": "Persistent context for the CodeBuddy Code CLI, powered by OpenViking. Injects relevant context at session start and on each prompt, and captures the conversation back into OpenViking.",
-   "author": {
-     "name": "OpenViking",
-```
-
-**File**: `examples/agent-hook-plugin/hosts/copilot/openviking.integration.json` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- {
-   "schemaVersion": 1,
-   "id": "openviking-memory",
--  "version": "1.0.7",
-+  "version": "1.0.8",
-   "clients": [
-     "copilot"
-   ],
-```
-
-**File**: `examples/agent-hook-plugin/hosts/cursor/openviking.integration.json` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- {
-   "schemaVersion": 1,
-   "id": "openviking-memory",
--  "version": "1.0.7",
-+  "version": "1.0.8",
-   "clients": [
-     "cursor"
-   ],
-```
-
-**File**: `examples/agent-hook-plugin/hosts/kimicode/kimi.plugin.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "openviking-memory",
--  "version": "1.0.7",
-+  "version": "1.0.8",
-   "description": "Persistent context for Kimi Code CLI, powered by OpenViking.",
-   "author": {
-     "name": "OpenViking",
-```
-
-**File**: `examples/agent-hook-plugin/hosts/kimicode/openviking.integration.json` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- {
-   "schemaVersion": 1,
-   "id": "openviking-memory",
--  "version": "1.0.7",
-+  "version": "1.0.8",
-   "clients": [
-     "kimicode"
-   ],
-```
-
-**File**: `examples/agent-hook-plugin/hosts/mcode/openviking.integration.json` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- {
-   "schemaVersion": 1,
-   "id": "openviking-memory",
--  "version": "1.0.7",
-+  "version": "1.0.8",
-   "clients": [
-     "mcode"
-   ],
-```
-
----
-
-### Incident Patch 3: `0b088451` (2026-12-21)
-**Commit Message**: fix(config): preserve unset pgvector fields during resolution (#9671)
-
-* fix(config): preserve unset pgvector fields during resolution
-
-Signed-off-by: wangshun <[REDACTED_EMAIL]>
-
-* test(config): remove redundant unit tests
-
-Signed-off-by: qin-ctx <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: wangshun <[REDACTED_EMAIL]>
-Signed-off-by: qin-ctx <[REDACTED_EMAIL]>
-Co-authored-by: qin-ctx <[REDACTED_EMAIL]>
-
-**File**: `openviking/config/vector.py` (modified, +1/-1)
-```diff
-@@ -124,7 +124,7 @@ def resolve_effective_vectordb(
-         account = AccountVectorDBConfig.model_validate(account)
-     if cluster is None and account is None:
-         raise ValueError("Account requires settings.vectordb or cluster storage.vectordb")
--    base = cluster.model_dump(by_alias=True) if cluster is not None else {}
-+    base = cluster.model_dump(by_alias=True, exclude_unset=True) if cluster is not None else {}
-     override = _account_values(account)
-     if "project_name" in override:
-         override["project"] = override.pop("project_name")
+-        with pytest.raises(RuntimeError, match="Failed to fetch entry page"):
++        with pytest.raises(OpenVikingError, match="Failed to fetch entry page"):
+             await WebImporter().import_to_directory(
+                 root_url="https://example.com",
+                 options=WebImportOptions(),
+@@ -256,7 +256,7 @@ async def crawl(self, root_url):
+ 
+         monkeypatch.setattr("openviking.parse.accessors.web_importer.ScrapyWebCrawler", FakeCrawler)
+ 
+-        with pytest.raises(RuntimeError, match="blocked by SSRF"):
++        with pytest.raises(OpenVikingError, match="blocked by SSRF"):
+             await WebImporter().import_to_directory(
+                 root_url="https://example.com",
+                 options=WebImportOptions(),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9693** (2026-12-21): fix(superagent): pick the download source by measured speed, and do not let OV block an install (@krsish)
-- **PR #9685** (2026-12-21): perf(storage): retain PostgreSQL pool connections and default to 32 (@zhanglistar)
-- **PR #9682** (closed): Fix understandingapi account (@Riveru18)
-- **PR #9675** (2026-12-21): fix(memory): include the parser error in JSON extraction format retries (@Tong-bit-art)
-- **PR #9671** (2026-12-21): fix(config): preserve unset pgvector fields during resolution (@xixi-box)
-- **PR #9670** (2026-12-21): fix(superagent): handle large Lark message pages and add time and sender filters (@PapriKey)
+- **PR #9781** (2026-12-23): fix(superagent): list TraeX's custom models and run each model on its provider (@krsish)
+- **PR #9777** (2026-12-23): docs(onboarding): simplify personal onboarding to three turns and two decisions (@t0saki)
+- **PR #9767** (2026-12-23): fix(observability): backport Understanding usage attribution to v0.5.9-hotfix (@dingerchen)
+- **PR #9762** (2026-12-22): fix(frontend): restore FilePreview level tab padding and VikingBot history menu button styles (@LaamGinghong)
+- **PR #9760** (2026-12-22): fix(frontend): focus boundary menu item on arrow keys in FilePreviewMenu (@LaamGinghong)
+- **PR #9757** (2026-12-22): feat(frontend): add VikingBot standard model protocol adapters (@LaamGinghong)
 
 ---
 
@@ -1692,48 +2265,39 @@ Co-authored-by: qin-ctx <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. privacy): take the credential revision lock under the caller's lease
+## X. memory): distinguish user facts from assistant statements and one-off requests
 
 **RULE**:
-When implementing operations in `openviking/privacy/sanitizer.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `openviking/session/memory/merge_op/patch_handler.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e0e18f8b`: privacy): take the credential revision lock under the caller's lease. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4e3e77d6`: memory): distinguish user facts from assistant statements and one-off requests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `openviking/privacy/sanitizer.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `openviking/session/memory/merge_op/patch_handler.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-        lease_ref: dict[str, Any] | None = None,
-        matcher = await self._matcher(ctx, scope=scope, settings=settings, lease_ref=lease_ref)
-        lease_ref: dict[str, Any] | None = None,
-                content,
-                ctx=ctx,
-                uri=uri,
-                settings=settings,
-                fail_on_match_limit=False,
-                lease_ref=lease_ref,
-        lease_ref: dict[str, Any] | None = None,
-        cache_key, current = await self._matcher_state(
-            ctx, scope, settings_hash, snapshot, lease_ref
-        )
-        lease_ref: dict[str, Any] | None = None,
-                await self._privacy.credential_revision(ctx, owner_lease_ref=lease_ref),
+    body = delete_content.strip("\r\n")
+    if not body:
+        raise PatchParseError("DELETE must contain more than line endings")
+
+    # The same body may occur elsewhere, so stay within the original match.
+    if body != delete_content:
+        start = content.index(body, start, end)
+        end = start + len(body)
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        matcher = await self._matcher(ctx, scope=scope, settings=settings)
-                content, ctx=ctx, uri=uri, settings=settings, fail_on_match_limit=False
-        cache_key, current = await self._matcher_state(ctx, scope, settings_hash, snapshot)
-                await self._privacy.credential_revision(ctx),
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e0e18f8b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4e3e77d6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

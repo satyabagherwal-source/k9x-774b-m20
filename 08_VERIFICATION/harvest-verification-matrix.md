@@ -21231,3 +21231,8 @@
 | `CYCLE-20261223-86N7` | `2026-12-23T05:35:15.619Z` | `ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings.md` | Yes (`6443f508...`) |
 | `CYCLE-20261223-88L5` | `2026-12-23T05:35:18.137Z` | `unhappychoice/gitlogue` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15574` | Yes (`5e5e7c02...`) |
 | `CYCLE-20261223-8BUA` | `2026-12-23T05:35:22.354Z` | `abue-ammar/tinycast` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15575` | Yes (`2c6f3556...`) |
+| `CYCLE-20261223-O5VO` | `2026-12-23T05:47:41.124Z` | `chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings.md` | Yes (`b04c590e...`) |
+| `CYCLE-20261223-O79I` | `2026-12-23T05:47:42.918Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | Yes (`c31eaa4a...`) |
+| `CYCLE-20261223-OEP2` | `2026-12-23T05:47:52.550Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`e62f8bae...`) |
+| `CYCLE-20261223-OHI1` | `2026-12-23T05:47:56.185Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15576` | Yes (`dc77a03e...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T05:48:38.770Z` | `fallow-rs-fallow` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B0E8C3F7` [Domain H] | Yes (`a5179807...`) |

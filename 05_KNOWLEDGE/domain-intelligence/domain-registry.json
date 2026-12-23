@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T05:35:31.176Z",
-  "total_records": 4665,
+  "last_updated": "2026-12-23T05:48:47.517Z",
+  "total_records": 4666,
   "domains": {
     "A": {
       "total": 58,
@@ -2591,7 +2591,7 @@
       ]
     },
     "H": {
-      "total": 1269,
+      "total": 1270,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3861,7 +3861,8 @@
         "domain_intelligence-technical-construction-intelligence-indexable-inc-blaze-learnings-core-invariant",
         "DOM-H-1AA7F0F5",
         "domain_intelligence-technical-construction-intelligence-facebook-dinov3-vitl16-pretrain-lvd1689m-cor",
-        "domain_intelligence-technical-construction-intelligence-hf-facebook-dinov3-vitl16-pretrain-lvd1689m-"
+        "domain_intelligence-technical-construction-intelligence-hf-facebook-dinov3-vitl16-pretrain-lvd1689m-",
+        "DOM-H-B0E8C3F7"
       ]
     },
     "I": {
@@ -11155,8 +11156,8 @@
       "title": "Architecture Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-architecture-intelligence-microsoft-agent-gov.md",
       "repository": "microsoft/agent-governance-toolkit",
-      "content_hash": "8bfa973090a93a028f212c4e6dfd11d68477b251ed7d436efde20244520e07eb",
-      "created_at": "2026-12-21T00:40:54.695Z"
+      "content_hash": "0f902a87886f56d27f00756819c67d73d398c249e63f23cb660249988e376d69",
+      "created_at": "2026-12-23T05:47:53.453Z"
     },
     "DOM-D-21095CB7": {
       "record_id": "DOM-D-21095CB7",
@@ -11215,8 +11216,8 @@
       "title": "Architecture Intelligence: microsoft-agent-governance-toolkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-learnings-architecture-intelligence-microsoft.md",
       "repository": "microsoft-agent-governance-toolkit-learnings",
-      "content_hash": "42a969ea055c84e026ae04d4609c6ab2716fc7a5ac4f30f18c09a1ad0c76f834",
-      "created_at": "2026-12-21T00:41:03.350Z"
+      "content_hash": "de86fad96ed9fab1ba278daf83398f645de8a225ab7d69c264222af6d57b1ab6",
+      "created_at": "2026-12-23T05:48:47.517Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants",
@@ -11242,8 +11243,8 @@
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "repository": "volcengine/OpenViking",
-      "content_hash": "d707efa77d656d57c2b186bedb3ec1750848cc29ffaf645bd8c3e8f841fff20e",
-      "created_at": "2026-12-21T22:21:51.034Z"
+      "content_hash": "72c2d98e82f9e359a127e950eee1b8b437db315da46d901c371df475958226f2",
+      "created_at": "2026-12-23T05:47:56.999Z"
     },
     "DOM-D-E243BB51": {
       "record_id": "DOM-D-E243BB51",
@@ -15693,8 +15694,8 @@
       "title": "Research & Knowledge Intelligence: chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quantized-research-knowledge-intelli.md",
       "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
-      "content_hash": "7a6374841c1fa7b1740622f57fd510d0c3b6804bd6e8cbdec8eb92141cb51e22",
-      "created_at": "2026-12-17T06:43:38.442Z"
+      "content_hash": "94c35d27070fe0bfe1fb08b4f9cf7443b894f947c4b834391de84ca3998d3d3f",
+      "created_at": "2026-12-23T05:47:41.608Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-llama-2-7b-chat-hf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-llama-2-7b-chat-hf-core-invariants",
@@ -15711,8 +15712,8 @@
       "title": "Research & Knowledge Intelligence: hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quantized-learnings-research-knowled.md",
       "repository": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings",
-      "content_hash": "0c6d0f7eb7c060591d3a13345931c10f72fce571cc2187990a255e7ef7eaec90",
-      "created_at": "2026-12-17T06:44:30.314Z"
+      "content_hash": "1701287f0baeffca0a12456816c03a3aa28a2e85ab3ee476dd6d7d29b0e64934",
+      "created_at": "2026-12-23T05:48:43.230Z"
     },
     "DOM-J-2672FCA2": {
       "record_id": "DOM-J-2672FCA2",
@@ -27397,8 +27398,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "repository": "fallow-rs/fallow",
-      "content_hash": "6286bff2a6087fbe97dd208ffbde042343225bf3082927e8472b1127b60c0420",
-      "created_at": "2026-12-21T13:41:44.934Z"
+      "content_hash": "ef4134ffcc9276731e697bbdad8fe6f359b4f59eaeda259327924eb703b98909",
+      "created_at": "2026-12-23T05:47:43.968Z"
     },
     "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants",
@@ -27415,8 +27416,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-learnings-quality-verification-intelligence-fallow-rs-fallow-le.md",
       "repository": "fallow-rs-fallow-learnings",
-      "content_hash": "2b846fe09ec833558d2565efe3b150879a85d46205c71c1401184a6660e1dfcc",
-      "created_at": "2026-12-21T13:42:00.744Z"
+      "content_hash": "f6992fe97eb4cf77c1737e57d5df92afc7358145f473ba4fabb73f7bbc2c6429",
+      "created_at": "2026-12-23T05:48:41.779Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -84446,6 +84447,40 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-23T05:22:21.696Z"
+    },
+    "DOM-H-B0E8C3F7": {
+      "record_id": "DOM-H-B0E8C3F7",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "-: Report only these rules or groups comma-separated repeatable An empty list r",
+      "content": "Report only these rules or groups (comma-separated, repeatable). An empty list reports nothing. Use a report rule code or a group. Valid names: suppressions, code-duplication, stale-suppression, invalid-suppression-marker.",
+      "content_hash": "a517980762a4e51113307221dca393ea6612eb99fd598e4d728dcdae07b65448",
+      "summary": "Report only these rules or groups (comma-separated, repeatable). An empty list reports nothing. Use a report rule code or a group. Valid nam -> Report only these rules or groups (comma-separated, repeatable). An empty list reports nothing. Use a report rule code or a group. Valid nam",
+      "provenance": {
+        "source_uri": "project://fallow-rs-fallow/fallow-rs-fallow-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`--only-rules`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (fallow-rs-fallow)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of fallow-rs-fallow"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-23T05:48:38.700Z"
     }
   }
 }

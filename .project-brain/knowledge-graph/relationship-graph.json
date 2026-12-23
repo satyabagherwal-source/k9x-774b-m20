@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-23T05:22:21.752Z",
+  "updated_at": "2026-12-23T05:48:38.764Z",
   "statistics": {
-    "total_nodes": 1181,
+    "total_nodes": 1182,
     "total_edges": 412,
     "domain_distribution": {
       "D": 565,
       "M": 1,
-      "H": 314,
+      "H": 315,
       "J": 41,
       "K": 106,
       "L": 34,
@@ -26322,6 +26322,28 @@
       ],
       "created_at": "2026-12-23T05:22:21.752Z",
       "updated_at": "2026-12-23T05:22:21.752Z"
+    },
+    "DOM-H-B0E8C3F7": {
+      "id": "DOM-H-B0E8C3F7",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "-: Report only these rules or groups comma-separated repeatable An empty list r",
+      "summary": "Report only these rules or groups (comma-separated, repeatable). An empty list reports nothing. Use a report rule code or a group. Valid nam -> Report only these rules or groups (comma-separated, repeatable). An empty list reports nothing. Use a report rule code or a group. Valid nam",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://fallow-rs-fallow/fallow-rs-fallow-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`--only-rules`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (fallow-rs-fallow)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-23T05:48:38.764Z",
+      "updated_at": "2026-12-23T05:48:38.764Z"
     }
   },
   "edges": [

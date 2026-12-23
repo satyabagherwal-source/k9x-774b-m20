@@ -21264,3 +21264,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf` | `https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF` | `hf-ukisai-` | Multi-dimensional audit evidence | 2026-12-23T05:35:15.626Z |
 | `learn-github-unhappychoice-gitlogue` | `https://github.com/unhappychoice/gitlogue` | `40b4dcea` | Multi-dimensional audit evidence | 2026-12-23T05:35:18.143Z |
 | `learn-github-abue-ammar-tinycast` | `https://github.com/abue-ammar/tinycast` | `847f0606` | Multi-dimensional audit evidence | 2026-12-23T05:35:22.360Z |
+| `learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized` | `https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized` | `hf-chatrla` | Multi-dimensional audit evidence | 2026-12-23T05:47:41.130Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `a7ae0fee` | Multi-dimensional audit evidence | 2026-12-23T05:47:42.923Z |
+| `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `fff735d1` | Multi-dimensional audit evidence | 2026-12-23T05:47:52.556Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `05a76d02` | Multi-dimensional audit evidence | 2026-12-23T05:47:56.191Z |
+| `learn-dom-h-b0e8c3f7` | `project://fallow-rs-fallow` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | 2026-12-23T05:48:38.770Z |

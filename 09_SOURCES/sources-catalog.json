@@ -1603,10 +1603,10 @@
     "repository": "volcengine/OpenViking",
     "platform": "github",
     "sourceUrl": "https://github.com/volcengine/OpenViking",
-    "sourceVersion": "41a2347c",
+    "sourceVersion": "05a76d02",
     "license": "AGPL-3.0",
-    "contentHash": "d5c11c39818be8d5788e2e0ee9af08face7904796dca1b0d7580dfa2e199615e",
-    "lastHarvestedAt": "2026-12-21T22:21:50.157Z",
+    "contentHash": "dc77a03e116060f9e589ea9310b6a72dfd1969489b3ee64e73336b6798b1832d",
+    "lastHarvestedAt": "2026-12-23T05:47:56.191Z",
     "learningId": "learn-github-volcengine-openviking"
   },
   "saffsanity-sill": {
@@ -2123,10 +2123,10 @@
     "repository": "microsoft/agent-governance-toolkit",
     "platform": "github",
     "sourceUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "sourceVersion": "998f6ac4",
+    "sourceVersion": "fff735d1",
     "license": "MIT",
-    "contentHash": "9cf2988ccd9d5a2fb5de1f09c9c0d1f92b87ba3ba8f677a606e8e51f7162c01c",
-    "lastHarvestedAt": "2026-12-22T15:26:04.116Z",
+    "contentHash": "e62f8bae04ca9edf178869faeff860de2972de7d369f199819579af13e8f8db3",
+    "lastHarvestedAt": "2026-12-23T05:47:52.556Z",
     "learningId": "learn-github-microsoft-agent-governance-toolkit"
   },
   "synalinks-synalinks-skills": {
@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "10840642",
+    "sourceVersion": "a7ae0fee",
     "license": "MIT",
-    "contentHash": "ce1f811df2da4f60ea899d709222141a9b9f496dba6ae290d1279d6536929910",
-    "lastHarvestedAt": "2026-12-21T13:41:43.741Z",
+    "contentHash": "c31eaa4a8cb97dec6a5515fae8b12917663db382c75d8d5e6c59ce4b2f0190d3",
+    "lastHarvestedAt": "2026-12-23T05:47:42.923Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -12495,8 +12495,8 @@
     "sourceUrl": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
     "sourceVersion": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized",
     "license": "Open-Source",
-    "contentHash": "dce924eb2b1e5f93a2cee3b6a4126ee2f33894fd9fe06f121d92ed0bd8e3f100",
-    "lastHarvestedAt": "2026-12-17T06:43:38.014Z",
+    "contentHash": "b04c590e176f92d4f5ba9478c52e2016acd7a640aeafa5a0fa580a950b10f06c",
+    "lastHarvestedAt": "2026-12-23T05:47:41.130Z",
     "learningId": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized"
   },
   "hf-edge0-edge0-145b-nvfp4": {
