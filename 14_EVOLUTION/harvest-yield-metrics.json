@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T10:15:27.869Z",
-  "total_cycles_completed": 19973,
-  "total_learnings_persisted": 19973,
-  "total_rules_promoted": 16868,
+  "last_updated": "2026-12-23T10:36:10.941Z",
+  "total_cycles_completed": 19975,
+  "total_learnings_persisted": 19975,
+  "total_rules_promoted": 16869,
   "history": [
-    {
-      "timestamp": "2026-12-22T17:50:39.803Z",
-      "repository": "burner22/numbat",
-      "learningId": "learn-huggingface-burner22-numbat",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T18:05:09.400Z",
-      "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "learningId": "learn-huggingface-edge0-audio8-tts-realistic-air",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T18:05:15.226Z",
       "repository": "zed-industries/zed",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-23T10:15:27.869Z",
       "repository": "react/react-native",
       "learningId": "learn-github-react-react-native",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T10:36:04.443Z",
+      "repository": "nex-agi/Nex-N2.6",
+      "learningId": "learn-huggingface-nex-agi-nex-n2-6",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T10:36:10.941Z",
+      "repository": "rook/rook",
+      "learningId": "learn-github-rook-rook",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

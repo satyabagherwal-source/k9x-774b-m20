@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T10:16:06.963Z",
+  "last_updated": "2026-12-23T10:36:21.319Z",
   "directives": [
     {
       "id": "CD-001",
@@ -134382,14 +134382,14 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-KNFA",
+      "id": "CD-ZE86",
       "directive_title": "docs: fix typos in README",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-KNFA-docs-fix-typos-in-readme.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZE86-docs-fix-typos-in-readme.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-22",
+      "date_staged": "2026-12-23",
       "domain_letter": "I"
     },
     {
@@ -182846,6 +182846,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-23",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-ZC78",
+      "directive_title": "Empirical Invariant Guard in operator-chart.md",
+      "source_repo": "rook-rook-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZC78-empirical-invariant-guard-in-operator-chart-md.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-A34D12",
+      "directive_title": "Empirical Invariant Guard in operator-chart.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rook-rook",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A34D12-empirical-invariant-guard-in-operator-ch.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-REV-801081",
+      "directive_title": "docs: fix typos in README",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-801081-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-23"
     }
   ]
 }

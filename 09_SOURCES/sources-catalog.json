@@ -5963,10 +5963,10 @@
     "repository": "rook/rook",
     "platform": "github",
     "sourceUrl": "https://github.com/rook/rook",
-    "sourceVersion": "4778e5f2",
+    "sourceVersion": "5a23cb27",
     "license": "Apache-2.0",
-    "contentHash": "f4a7d54aa389ad74b054c1cc81b47e5f612d6317d766b7ff19467082dcb0c05c",
-    "lastHarvestedAt": "2026-12-22T04:34:21.019Z",
+    "contentHash": "c8e757433bba0d1e49dd7fe2c389ce4d3381866d1d3418dc69060f0b6b64c7cc",
+    "lastHarvestedAt": "2026-12-23T10:36:10.933Z",
     "learningId": "learn-github-rook-rook"
   },
   "genkit-ai-genkit": {
@@ -12755,8 +12755,8 @@
     "sourceUrl": "https://huggingface.co/nex-agi/Nex-N2.6",
     "sourceVersion": "hf-nex-agi-nex-n2.6",
     "license": "Open-Source",
-    "contentHash": "1e4d65bff4a6e19ca226f83847fca1d27c0a4464fb1aeaf181fb9e6a2ab1ad48",
-    "lastHarvestedAt": "2026-12-17T11:03:59.535Z",
+    "contentHash": "e987fd472d0969a317f61a26a1f6caf57292255eb72d43a3142af3cf3be6b994",
+    "lastHarvestedAt": "2026-12-23T10:36:04.432Z",
     "learningId": "learn-huggingface-nex-agi-nex-n2-6"
   },
   "hf-maxwell-model-maxwell-v1-flash": {

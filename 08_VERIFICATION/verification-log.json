@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-V5S9",
-    "timestamp": "2026-12-21T10:29:43.305Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "5561d4d7b35fbd712d9f5eb51bde35dbc1250f33ce577d2aeb24746786bd3ae9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-1K2S",
-    "timestamp": "2026-12-21T10:34:41.764Z",
-    "repository": "axios/axios",
-    "learningId": "learn-github-axios-axios",
-    "contentHash": "a1fa74e07faade9c1a644c6405369d2d2e1cd648720b26a4883c966d201f47e4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-FU5T",
     "timestamp": "2026-12-21T11:13:47.633Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7460,36 @@
     "repository": "react/react-native",
     "learningId": "learn-github-react-react-native",
     "contentHash": "aa813417a9d6d44305b5153ad42e41a387cd4ac21ab52b93b4a3e0f74db85d3e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-Z16X",
+    "timestamp": "2026-12-23T10:36:04.425Z",
+    "repository": "nex-agi/Nex-N2.6",
+    "learningId": "learn-huggingface-nex-agi-nex-n2-6",
+    "contentHash": "e987fd472d0969a317f61a26a1f6caf57292255eb72d43a3142af3cf3be6b994",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-Z67J",
+    "timestamp": "2026-12-23T10:36:10.927Z",
+    "repository": "rook/rook",
+    "learningId": "learn-github-rook-rook",
+    "contentHash": "c8e757433bba0d1e49dd7fe2c389ce4d3381866d1d3418dc69060f0b6b64c7cc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

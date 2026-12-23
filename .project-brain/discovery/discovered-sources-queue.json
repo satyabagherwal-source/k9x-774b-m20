@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T10:16:06.402Z",
+  "updated_at": "2026-12-23T10:36:18.049Z",
   "stats": {
-    "total_discovered": 21986,
+    "total_discovered": 21987,
     "approved_pending_harvest": 20911,
     "harvested_count": 0,
-    "rejected_count": 1075,
+    "rejected_count": 1076,
     "category_distribution": {
       "COMMUNITY_AND_EXPERT": 20861,
-      "OFFICIAL_DOCUMENTATION": 668,
+      "OFFICIAL_DOCUMENTATION": 669,
       "STANDARDS_AND_SPECIFICATIONS": 255,
       "ENGINEERING_BLOGS": 12,
       "SECURITY_ADVISORIES": 168,
@@ -476199,6 +476199,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md",
         "fileName": "react-react-native-learnings.md"
+      }
+    },
+    "SRC-D7C0200DF15B": {
+      "id": "SRC-D7C0200DF15B",
+      "url": "http://docs.ceph.com/docs/master/rados/operations/crush-map",
+      "title": "http://docs.ceph.com/docs/master/rados/operations/crush-map",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "OFFICIAL_DOCUMENTATION",
+      "discovered_at": "2026-12-23T10:36:18.049Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rook-rook-learnings.md",
+        "fileName": "rook-rook-learnings.md"
       }
     }
   }

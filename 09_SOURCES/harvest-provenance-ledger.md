@@ -21311,3 +21311,5 @@ Every entry in this ledger must capture:
 | `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `2dcc8f09` | Multi-dimensional audit evidence | 2026-12-23T10:15:21.952Z |
 | `learn-github-react-react-native` | `https://github.com/react/react-native` | `c0ae58a0` | Multi-dimensional audit evidence | 2026-12-23T10:15:27.863Z |
 | `learn-dom-h-c010fc98` | `project://react-react-native` | `c0ae58a0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-23T10:16:05.177Z |
+| `learn-huggingface-nex-agi-nex-n2-6` | `https://huggingface.co/nex-agi/Nex-N2.6` | `hf-nex-agi` | Multi-dimensional audit evidence | 2026-12-23T10:36:04.432Z |
+| `learn-github-rook-rook` | `https://github.com/rook/rook` | `5a23cb27` | Multi-dimensional audit evidence | 2026-12-23T10:36:10.933Z |

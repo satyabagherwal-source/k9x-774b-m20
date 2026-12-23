@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T04:34:28.514Z",
+  "timestamp": "2026-12-23T10:36:18.500Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rook-rook-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rook-rook-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T04:34:28.514Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T10:36:18.500Z`  
 > **Learning ID**: `LEARN-EVO-rook-rook-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source**: github ([https://github.com/rook/rook](https://github.com/rook/rook))  
-> **Source Version**: `4778e5f2`  
+> **Source Version**: `5a23cb27`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T04:34:19.270Z  
+> **Timestamp**: 2026-12-23T10:36:08.824Z  
 > **Learning ID**: `learn-github-rook-rook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rook/rook](https://github.com/rook/rook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T04:34:19.266Z  
+> **Harvest Timestamp**: 2026-12-23T10:36:08.817Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Storage Orchestration for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 13744 stars
+- **Stars / Engagement**: 13745 stars
 
 ---
 
@@ -1452,31 +1452,366 @@ func quanityToInt64(qty string) (*int64, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4778e5f2` (2026-12-21)
-**Commit Message**: Merge pull request #19102 from roopeshvs/fix/example-nvmeof-cpu-alert
+### Incident Patch 1: `5a23cb27` (2026-12-22)
+**Commit Message**: Merge pull request #19116 from imusmanmalik/helm-operator-affinity
 
-monitoring: correct NVMe-oF gateway CPU alert in the example rules
+helm: add affinity value for the operator deployment
 
-**File**: `deploy/examples/monitoring/localrules.yaml` (modified, +1/-1)
+**File**: `Documentation/Helm-Charts/operator-chart.md` (modified, +1/-0)
 ```diff
-@@ -839,7 +839,7 @@ spec:
-           annotations:
-             description: "Typically, high CPU may indicate degraded performance. Consider increasing the number of reactor cores"
-             summary: "CPU used by {{ $labels.instance }} NVMe-oF Gateway is high on cluster {{ $labels.cluster }}"
--          expr: "label_replace(avg by(instance, cluster) (rate(ceph_nvmeof_reactor_seconds_total{mode=\"busy\"}[1m])),\"instance\",\"$1\",\"instance\",\"(.*):.*\") > 80.00"
-+          expr: "100 * label_replace(avg by(instance, cluster) (rate(ceph_nvmeof_reactor_seconds_total{mode=\"busy\"}[1m])),\"instance\",\"$1\",\"instance\",\"(.*):.*\") > 80.00"
-           for: "10m"
-           labels:
-             severity: "warning"
+@@ -45,6 +45,7 @@ The following table lists the configurable parameters of the rook-operator chart
+ 
+ | Parameter | Description | Default |
+ |-----------|-------------|---------|
++| `affinity` | Kubernetes [`affinity`](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity) to add to the Deployment. | `{}` |
+ | `allowLoopDevices` | If true, loop devices are allowed to be used for osds in test clusters | `false` |
+ | `annotations` | Pod annotations | `{}` |
+ | `ceph-csi-operator.controllerManager.manager.env.csiServiceAccountPrefix` |  | `""` |
+```
+
+**File**: `deploy/charts/rook-ceph/templates/deployment.yaml` (modified, +4/-0)
+```diff
+@@ -130,6 +130,10 @@ spec:
+       nodeSelector:
+         {{- . | toYaml | nindent 8 }}
+       {{- end }}
++      {{- with .Values.affinity }}
++      affinity:
++        {{- . | toYaml | nindent 8 }}
++      {{- end }}
+       {{- if .Values.rbacEnable }}
+       serviceAccountName: rook-ceph-system
+       {{- end }}
+```
+
+**File**: `deploy/charts/rook-ceph/tests/deployment_test.yaml` (added, +30/-0)
+```diff
+@@ -0,0 +1,30 @@
++suite: operator deployment
++templates:
++  - deployment.yaml
++tests:
++  - it: leaves affinity unset by default
++    asserts:
++      - isKind:
++          of: Deployment
++      - notExists:
++          path: spec.template.spec.affinity
++
++  - it: passes affinity to the operator pod
++    set:
++      affinity:
++        nodeAffinity:
++          requiredDuringSchedulingIgnoredDuringExecution:
++            nodeSelectorTerms:
++              - matchExpressions:
++                  - key: node-role.kubernetes.io/control-plane
++                    operator: DoesNotExist
++    asserts:
++      - equal:
++          path: spec.template.spec.affinity
++          value:
++            nodeAffinity:
++              requiredDuringSchedulingIgnoredDuringExecution:
++                nodeSelectorTerms:
++                  - matchExpressions:
++                      - key: node-role.kubernetes.io/control-plane
++                        operator: DoesNotExist
+```
+
+**File**: `deploy/charts/rook-ceph/values.yaml` (modified, +10/-0)
+```diff
+@@ -34,6 +34,16 @@ nodeSelector: {}
+ # For more info, see https://kubernetes.io/docs/concepts/configuration/assign-pod-node/#nodeselector
+ #  disktype: ssd
+ 
++# -- Kubernetes [`affinity`](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity) to add to the Deployment.
++affinity: {}
++# Keep the rook-ceph-operator Deployment off control plane nodes.
++#  nodeAffinity:
++#    requiredDuringSchedulingIgnoredDuringExecution:
++#      nodeSelectorTerms:
++#        - matchExpressions:
++#            - key: node-role.kubernetes.io/control-plane
++#              operator: DoesNotExist
++
+ # -- List of Kubernetes [`tolerations`](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/) to add to the Deployment.
+ tolerations: []
+ 
+```
+
+---
+
+### Incident Patch 2: `325ab630` (2026-12-22)
+**Commit Message**: Merge pull request #18947 from taraasrita10/check-deviceclass-12062
+
+pool: require consistent deviceClass usage across all pools
+
+**File**: `Documentation/CRDs/Block-Storage/ceph-block-pool-crd.md` (modified, +1/-1)
+```diff
+@@ -227,7 +227,7 @@ then you will have two replicas per `datacenter` where each replica ends up on a
+ 
+     !!! caution
+         Neither Rook nor Ceph prevents the creation of a cluster or pool where replicated data (or Erasure Coded chunks) cannot be written safely. By design, Ceph will delay checking for suitable OSDs until a write request is made and this write can hang if there are not sufficient OSDs to satisfy the request.
+-* `deviceClass`: Configure the CRUSH rule for this pool to distribute data only on OSDs of the specified device class. If left empty or unspecified, the pool will use the cluster's default CRUSH root, which usually distributes data over all OSDs, regardless of their class. If `deviceClass` is specified on any pool, ensure that it is added to *every* pool in the cluster, otherwise Ceph will warn about pools with overlapping roots. Additionally, the PG autoscaler and the Ceph Balancer may be confounded.  Be careful to examine the `.mgr` pool's CRUSH rule too.
++* `deviceClass`: Configure the CRUSH rule for this pool to distribute data only on OSDs of the specified device class. If left empty or unspecified, the pool will use the cluster's default CRUSH root, which usually distributes data over all OSDs, regardless of their class. Rook now enforces consistent deviceClass usage across all pools: CephBlockPool, CephFilesystem, CephObjectStore, and CephObjectZone resources must either all specify a `deviceClass` or all omit it (hybrid storage pools are exempt). Mixing pools with and without `deviceClass` will cause reconciliation to fail. Additionally, the PG autoscaler and the Ceph Balancer may be confounded. Be careful to examine the `.mgr` pool's CRUSH rule too.
+ * `crushRoot`: The root in the CRUSH topology to be used by the pool. If left empty or unspecified, the default root will be used. Creating a custom CRUSH root for OSDs currently requires the Rook toolbox to run the Ceph tools described [here](http://docs.ceph.com/docs/master/rados/operations/crush-map/#modifying-the-crush-map).
+ * `enableCrushUpdates`: Enables Rook to update the pool's CRUSH rule using Pool Spec. Can cause data remapping if the CRUSH rule is changed, Defaults to `false`.
+ * `enableRBDStats`: Enables collecting RBD per-volume IO statistics by enabling
+```
+
+**File**: `PendingReleaseNotes.md` (modified, +1/-0)
+```diff
+@@ -11,6 +11,7 @@ Notes for the v1.22.0 release, including breaking changes and new features.
+ 
+ ## Breaking Changes
+ 
++- Rook now enforces consistent deviceClass usage across all pools in a cluster. All pools must either specify a `deviceClass` or all must omit it. Existing clusters with mixed pools (some with deviceClass, some without) will fail pool reconciles with the error "pool must specify a deviceClass since the cluster is using device classes; omitting deviceClass causes overlapping CRUSH roots". To resolve, either add deviceClass to all pools that lack it, or remove deviceClass from all pools that specify it.
+ 
+ ## Features
+ 
+```
+
+**File**: `pkg/operator/ceph/file/controller.go` (modified, +8/-1)
+```diff
+@@ -33,6 +33,7 @@ import (
+ 	"github.com/rook/rook/pkg/operator/ceph/config/keyring"
+ 	opcontroller "github.com/rook/rook/pkg/operator/ceph/controller"
+ 	"github.com/rook/rook/pkg/operator/ceph/file/mds"
++	"github.com/rook/rook/pkg/operator/ceph/pool"
+ 	"github.com/rook/rook/pkg/operator/ceph/reporting"
+ 	"github.com/rook/rook/pkg/operator/k8sutil"
+ 	"github.com/rook/rook/pkg/util/log"
+@@ -370,8 +371,14 @@ func (r *ReconcileCephFilesystem) reconcile(request reconcile.Request) (reconcil
+ 			opcontroller.ErrorCephUpgradingRequeue(desiredCephVersion, runningCephVersion)
+ 	}
+ 
++	// Scan all pools to check if cluster uses device classes
++	usesDeviceClass, err := pool.ClusterUsesDeviceClasses(r.opManagerContext, r.client, r.clusterInfo)
++	if err != nil {
++		return reconcile.Result{}, *cephFilesystem, errors.Wrap(err, "failed to scan device classes")
++	}
++
+ 	// validate the filesystem settings
+-	if err := validateFilesystem(r.context, r.clusterInfo, r.cephClusterSpec, cephFilesystem); err != nil {
++	if err := validateFilesystem(r.context, r.clusterInfo, r.cephClusterSpec, cephFilesystem, usesDeviceClass); err != nil {
+ 		if strings.Contains(err.Error(), opcontroller.UninitializedCephConfigError) {
+ 			log.NamedInfo(request.NamespacedName, logger, opcontroller.OperatorNotInitializedMessage)
+ 			return opcontroller.WaitForRequeueIfOperatorNotInitialized, *cephFilesystem, nil
+```
+
+**File**: `pkg/operator/ceph/file/filesystem.go` (modified, +3/-3)
+```diff
+@@ -137,7 +137,7 @@ func deleteFilesystem(
+ 	return nil
+ }
+ 
+-func validateFilesystem(context *clusterd.Context, clusterInfo *cephclient.ClusterInfo, clusterSpec *cephv1.ClusterSpec, f *cephv1.CephFilesystem) error {
++func validateFilesystem(context *clusterd.Context, clusterInfo *cephclient.ClusterInfo, clusterSpec *cephv1.ClusterSpec, f *cephv1.CephFilesystem, usesDeviceClass bool) error {
+ 	if f.Name == "" {
+ 		return errors.New("missing name")
+ 	}
+@@ -160,12 +160,12 @@ func validateFilesystem(context *clusterd.Context, clusterInfo *cephclient.Clust
+ 	}
+ 
+ 	localMetadataPoolSpec := f.Spec.MetadataPool.PoolSpec
+-	if err := cephpool.ValidatePoolSpec(context, clusterInfo, clusterSpec, &localMetadataPoolSpec); err != nil {
++	if err := cephpool.ValidatePoolSpec(context, clusterInfo, clusterSpec, &localMetadataPoolSpec, usesDeviceClass); err != nil {
+ 		return errors.Wrap(err, "invalid metadata pool")
+ 	}
+ 	for _, p := range f.Spec.DataPools {
+ 		localPoolSpec := p.PoolSpec
+-		if err := cephpool.ValidatePoolSpec(context, clusterInfo, clusterSpec, &localPoolSpec); err != nil {
++		if err := cephpool.ValidatePoolSpec(context, clusterInfo, clusterSpec, &localPoolSpec, usesDeviceClass); err != nil {
+ 			return errors.Wrap(err, "Invalid data pool")
+ 		}
+ 	}
+```
+
+**File**: `pkg/operator/ceph/file/filesystem_test.go` (modified, +6/-6)
+```diff
+@@ -49,28 +49,28 @@ func TestValidateSpec(t *testing.T) {
+ 	clusterSpec := &cephv1.ClusterSpec{}
+ 
+ 	// missing name
+-	assert.NotNil(t, validateFilesystem(context, clusterInfo, clusterSpec, fs))
++	assert.NotNil(t, validateFilesystem(context, clusterInfo, clusterSpec, fs, false))
+ 	fs.Name = "myfs"
+ 
+ 	// missing namespace
+-	assert.NotNil(t, validateFilesystem(context, clusterInfo, clusterSpec, fs))
++	assert.NotNil(t, validateFilesystem(context, clusterInfo, clusterSpec, fs, false))
+ 	fs.Namespace = "myns"
+ 
+ 	// missing data pools
+-	assert.NotNil(t, validateFilesystem(context, clusterInfo, clusterSpec, fs))
++	assert.NotNil(t, validateFilesystem(context, clusterInfo, clusterSpec, fs, false))
+ 	p := cephv1.PoolSpec{Replicated: cephv1.ReplicatedSpec{Size: 1, RequireSafeReplicaSize: false}}
+ 	fs.Spec.DataPools = append(fs.Spec.DataPools, cephv1.NamedPoolSpec{PoolSpec: p})
+ 
+ 	// missing metadata pool
+-	assert.NotNil(t, validateFilesystem(context, clusterInfo, clusterSpec, fs))
++	assert.NotNil(t, validateFilesystem(context, clusterInfo, clusterSpec, fs, false))
+ 	fs.Spec.MetadataPool.PoolSpec = p
+ 
+ 	// missing mds count
+-	assert.NotNil(t, validateFilesystem(context, clusterInfo, clusterSpec, fs))
++	assert.NotNil(t, validateFilesystem(context, clusterInfo, clusterSpec, fs, false))
+ 	fs.Spec.MetadataServer.ActiveCount = 1
+ 
+ 	// valid!
+-	assert.Nil(t, validateFilesystem(context, clusterInfo, clusterSpec, fs))
++	assert.Nil(t, validateFilesystem(context, clusterInfo, clusterSpec, fs, false))
+ }
+ 
+ func TestHasDuplicatePoolNames(t *testing.T) {
+```
+
+**File**: `pkg/operator/ceph/object/rgw.go` (modified, +8/-2)
+```diff
+@@ -358,15 +358,21 @@ func (r *ReconcileCephObjectStore) validateStore(s *cephv1.CephObjectStore) erro
+ 		return err
+ 	}
+ 
++	// Scan all pools to check if cluster uses device classes
++	usesDeviceClass, err := pool.ClusterUsesDeviceClasses(r.opManagerContext, r.client, r.clusterInfo)
++	if err != nil {
++		return errors.Wrap(err, "failed to scan device classes")
++	}
++
+ 	// Validate the pool settings, but allow for empty pools specs in case they have already been created
+ 	// such as by the ceph mgr
+ 	if !EmptyPool(s.Spec.MetadataPool) {
+-		if err := pool.ValidatePoolSpec(r.context, r.clusterInfo, r.clusterSpec, &s.Spec.MetadataPool); err != nil {
++		if err := pool.ValidatePoolSpec(r.context, r.clusterInfo, r.clusterSpec, &s.Spec.MetadataPool, usesDeviceClass); err != nil {
+ 			return errors.Wrap(err, "invalid metadata pool spec")
+ 		}
+ 	}
+ 	if !EmptyPool(s.Spec.DataPool) {
+-		if err := pool.ValidatePoolSpec(r.context, r.clusterInfo, r.clusterSpec, &s.Spec.DataPool); err != nil {
++		if err := pool.ValidatePoolSpec(r.context, r.clusterInfo, r.clusterSpec, &s.Spec.DataPool, usesDeviceClass); err != nil {
+ 			return errors.Wrap(err, "invalid data pool spec")
+ 		}
+ 	}
+```
+
+**File**: `pkg/operator/ceph/object/spec_test.go` (modified, +13/-2)
+```diff
+@@ -17,6 +17,7 @@ limitations under the License.
+ package object
+ 
+ import (
++	"context"
+ 	_ "embed"
+ 	"fmt"
+ 	"maps"
+@@ -44,6 +45,8 @@ import (
+ 	k8serrors "k8s.io/apimachinery/pkg/api/errors"
+ 	"k8s.io/apimachinery/pkg/api/resource"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/client-go/kubernetes/scheme"
++	"sigs.k8s.io/controller-runtime/pkg/client/fake"
+ )
+ 
+ func configureSSEWithVaultAgent(c *clusterConfig) {
+@@ -492,10 +495,18 @@ func TestValidateSpec(t *testing.T) {
+ 		}
+ 		return "", errors.Errorf("unexpected ceph command %q", args)
+ 	}
+-	context := &clusterd.Context{Executor: executor}
++	ctx := &clusterd.Context{Executor: executor}
++
++	// Register ceph types in k8s scheme so fake client knows them
++	assert.NoError(t, cephv1.AddToScheme(scheme.Scheme))
++
++	// Create fake k8s client for testing
++	fakeClient := fake.NewClientBuilder().WithScheme(scheme.Scheme).Build()
+ 
+ 	r := &ReconcileCephObjectStore{
+-		context: context,
++		context:          ctx,
++		opManagerContext: context.Background(),
++		client:           fakeClient,
+ 		clusterSpec: &cephv1.ClusterSpec{
+ 			External: cephv1.ExternalSpec{
+ 				Enable: false,
+```
+
+**File**: `pkg/operator/ceph/object/zone/controller.go` (modified, +17/-10)
+```diff
+@@ -30,6 +30,7 @@ import (
+ 	"github.com/rook/rook/pkg/operator/ceph/reporting"
+ 	"k8s.io/apimachinery/pkg/runtime"
+ 	"k8s.io/client-go/tools/events"
++	"sigs.k8s.io/controller-runtime/pkg/client"
+ 	"sigs.k8s.io/controller-runtime/pkg/controller"
+ 	"sigs.k8s.io/controller-runtime/pkg/handler"
+ 	"sigs.k8s.io/controller-runtime/pkg/manager"
+@@ -49,7 +50,6 @@ import (
+ 	kerrors "k8s.io/apimachinery/pkg/api/errors"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/types"
+-	"sigs.k8s.io/controller-runtime/pkg/client"
+ )
+ 
+ const (
+@@ -196,13 +196,6 @@ func (r *ReconcileObjectZone) reconcile(request reconcile.Request) (reconcile.Re
+ 		return reconcile.Result{}, *cephObjectZone, errors.Wrap(err, "failed to populate cluster info")
+ 	}
+ 
+-	// validate the zone settings
+-	err = r.validateZoneCR(cephObjectZone)
+-	if err != nil {
+-		r.updateStatus(k8sutil.ObservedGenerationNotAvailable, request.NamespacedName, k8sutil.ReconcileFailedStatus)
+-		return reconcile.Result{}, *cephObjectZone, errors.Wrapf(err, "invalid CephObjectZone CR %q", cephObjectZone.Name)
+-	}
+-
+ 	// Make sure an ObjectZoneGroup is present
+ 	realmName, reconcileResponse, err := r.getCephObjectZoneGroup(cephObjectZone)
+ 	if err != nil {
+@@ -226,6 +219,13 @@ func (r *ReconcileObjectZone) reconcile(request reconcile.Request) (reconcile.Re
+ 		return res, *cephObjectZone, err
+ 	}
+ 
++	// validate the zone settings (after deletion check so zones can be deleted even in mixed state)
++	err = r.validateZoneCR(cephObjectZone)
++	if err != nil {
++		r.updateStatus(k8sutil.ObservedGenerationNotAvailable, request.NamespacedName, k8sutil.ReconcileFailedStatus)
++		return reconcile.Result{}, *cephObjectZone, errors.Wrapf(err, "invalid CephObjectZone CR %q", cephObjectZone.Name)
++	}
++
+ 	// Start object reconciliation, updating status for this
+ 	r.updateStatus(k8sutil.ObservedGenerationNotAvailable, request.NamespacedName, k8sutil.ReconcilingStatus)
+ 
+@@ -425,10 +425,17 @@ func (r *ReconcileObjectZone) validateZoneCR(z *cephv1.CephObjectZone) error {
+ 	if z.Spec.ZoneGroup == "" {
+ 		return errors.New("missing zonegroup")
+ 	}
+-	if err := pool.ValidatePoolSpec(r.context, r.clusterInfo, r.clusterSpec, &z.Spec.MetadataPool); err != nil {
++
++	// Scan all pools to check if cluster uses device classes
++	usesDeviceClass, err := pool.ClusterUsesDeviceClasses(r.opManagerContext, r.client, r.clusterInfo)
++	if err != nil {
++		return errors.Wrap(err, "failed to scan device classes")
++	}
++
++	if err := pool.ValidatePoolSpec(r.context, r.clusterInfo, r.clusterSpec, &z.Spec.MetadataPool, usesDeviceClass); err != nil {
+ 		return errors.Wrap(err, "invalid metadata pool spec")
+ 	}
+-	if err := pool.ValidatePoolSpec(r.context, r.clusterInfo, r.clusterSpec, &z.Spec.DataPool); err != nil {
++	if err := pool.ValidatePoolSpec(r.context, r.clusterInfo, r.clusterSpec, &z.Spec.DataPool, usesDeviceClass); err != nil {
+ 		return errors.Wrap(err, "invalid data pool spec")
+ 	}
+ 	return nil
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #19119** (2026-12-22): helm: add affinity value for the operator deployment (backport #19116) (@mergify[bot])
+- **PR #19116** (2026-12-22): helm: add affinity value for the operator deployment (@imusmanmalik)
 - **PR #19106** (2026-12-21): monitoring: correct NVMe-oF gateway CPU alert in the example rules (backport #19102) (@mergify[bot])
 - **PR #19102** (2026-12-21): monitoring: correct NVMe-oF gateway CPU alert in the example rules (@roopeshvs)
 - **PR #19098** (2026-12-18): csi: update ceph-csi-operator to v1.1.1 and cephcsi to v3.18.2 (backport #19089) (@mergify[bot])
 - **PR #19097** (2026-12-18): build: Set release version to v1.21.5 (@travisn)
-- **PR #19089** (2026-12-18): csi: update ceph-csi-operator to v1.1.1 and cephcsi to v3.18.2 (@travisn)
-- **PR #19088** (2026-12-18): ceph: Update more tests to run on Ceph Umbrella (v21) (backport #19077) (@mergify[bot])
 
 ---
 
@@ -1496,31 +1831,31 @@ monitoring: correct NVMe-oF gateway CPU alert in the example rules
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in localrules.yaml
+## X. Empirical Invariant Guard in operator-chart.md
 
 **RULE**:
-When implementing operations in `deploy/examples/monitoring/localrules.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Documentation/Helm-Charts/operator-chart.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4778e5f2`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5a23cb27`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `deploy/examples/monitoring/localrules.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/Helm-Charts/operator-chart.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-          expr: "100 * label_replace(avg by(instance, cluster) (rate(ceph_nvmeof_reactor_seconds_total{mode=\"busy\"}[1m])),\"instance\",\"$1\",\"instance\",\"(.*):.*\") > 80.00"
+| `affinity` | Kubernetes [`affinity`](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity) to add to the Deployment. | `{}` |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-          expr: "label_replace(avg by(instance, cluster) (rate(ceph_nvmeof_reactor_seconds_total{mode=\"busy\"}[1m])),\"instance\",\"$1\",\"instance\",\"(.*):.*\") > 80.00"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4778e5f2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5a23cb27` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

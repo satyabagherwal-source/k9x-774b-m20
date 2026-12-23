@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T10:15:31.823Z",
-    "lastVerified": "2026-12-23T10:15:31.823Z",
+    "lastChecked": "2026-12-23T10:36:15.759Z",
+    "lastVerified": "2026-12-23T10:36:15.759Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -146,8 +146,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T09:04:38.262Z",
-    "lastVerified": "2026-12-23T09:04:38.262Z",
+    "lastChecked": "2026-12-23T10:36:12.010Z",
+    "lastVerified": "2026-12-23T10:36:12.010Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -197,9 +197,9 @@
   "justjavac-free-programming-books-zh_cn": {
     "name": "free-programming-books-zh_CN",
     "officialUrl": "https://github.com/justjavac/free-programming-books-zh_CN",
-    "lastChecked": "2026-12-19T21:33:27.270Z",
+    "lastChecked": "2026-12-23T10:36:01.692Z",
     "revisionIdentifier": "cc1108ac",
-    "lastVerified": "2026-12-19T21:33:27.270Z"
+    "lastVerified": "2026-12-23T10:36:01.692Z"
   },
   "bitnami-sealed-secrets": {
     "name": "sealed-secrets",
@@ -621,8 +621,8 @@
     "officialUrl": "https://github.com/VectifyAI/PageIndex",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-22T01:56:45.992Z",
-    "lastVerified": "2026-12-22T01:56:45.992Z",
+    "lastChecked": "2026-12-23T10:36:09.244Z",
+    "lastVerified": "2026-12-23T10:36:09.244Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vectifyai-pageindex",
@@ -1588,9 +1588,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-23T02:45:44.832Z",
+    "lastChecked": "2026-12-23T10:36:06.963Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-23T02:45:44.832Z"
+    "lastVerified": "2026-12-23T10:36:06.963Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -3089,9 +3089,9 @@
   "orf-gping": {
     "name": "gping",
     "officialUrl": "https://github.com/orf/gping",
-    "lastChecked": "2026-12-21T17:18:07.705Z",
+    "lastChecked": "2026-12-23T10:35:56.709Z",
     "revisionIdentifier": "32c80e01",
-    "lastVerified": "2026-12-21T17:18:07.705Z"
+    "lastVerified": "2026-12-23T10:35:56.709Z"
   },
   "hf-alissonerdx-bfs-best-face-swap": {
     "name": "Alissonerdx/BFS-Best-Face-Swap",
@@ -6787,14 +6787,14 @@
     "officialUrl": "https://github.com/rook/rook",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-22T04:34:19.266Z",
-    "lastVerified": "2026-12-22T04:34:19.266Z",
+    "lastChecked": "2026-12-23T10:36:08.817Z",
+    "lastVerified": "2026-12-23T10:36:08.817Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rook-rook",
-    "contentHash": "f4a7d54aa389ad74b054c1cc81b47e5f612d6317d766b7ff19467082dcb0c05c",
+    "contentHash": "c8e757433bba0d1e49dd7fe2c389ce4d3381866d1d3418dc69060f0b6b64c7cc",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -15078,12 +15078,12 @@
     "officialUrl": "https://huggingface.co/nex-agi/Nex-N2.6",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-17T11:03:47.521Z",
-    "lastVerified": "2026-12-17T11:03:47.521Z",
+    "lastChecked": "2026-12-23T10:35:59.353Z",
+    "lastVerified": "2026-12-23T10:35:59.353Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nex-agi-nex-n2-6",
-    "contentHash": "1e4d65bff4a6e19ca226f83847fca1d27c0a4464fb1aeaf181fb9e6a2ab1ad48",
+    "contentHash": "e987fd472d0969a317f61a26a1f6caf57292255eb72d43a3142af3cf3be6b994",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

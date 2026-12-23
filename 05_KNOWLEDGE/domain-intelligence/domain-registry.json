@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T10:16:07.394Z",
+  "last_updated": "2026-12-23T10:36:21.780Z",
   "total_records": 4672,
   "domains": {
     "A": {
@@ -12512,8 +12512,8 @@
       "title": "Architecture Intelligence: rook/rook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-architecture-intelligence-rook-rook-core-invariants.md",
       "repository": "rook/rook",
-      "content_hash": "67c0a8c08296be009f2d68d3f34d67f6b09a624729703f0e5e11d0b3c1e58dd5",
-      "created_at": "2026-12-22T04:34:21.830Z"
+      "content_hash": "74235a658be2db9e827c7a5d433aa4d2223b6011402104513fb27c3de66905fb",
+      "created_at": "2026-12-23T10:36:11.917Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants",
@@ -14063,8 +14063,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "f8bd9baddbf45dfef8fd54fa90dac35ca1fb79e7363231a196a2795feebc7f98",
-      "created_at": "2026-12-22T03:37:19.318Z"
+      "content_hash": "7e061807670d62a87e7350325749adc401a8b3d39fd8d1c5e7ea3a9bf55b3430",
+      "created_at": "2026-12-23T10:36:21.780Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -22093,8 +22093,8 @@
       "title": "Architecture Intelligence: rook-rook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-learnings-architecture-intelligence-rook-rook-learnings-core-invariant.md",
       "repository": "rook-rook-learnings",
-      "content_hash": "41e8e3ba9fc103cdbf8f0a1f4027ed5e93a28066012016834dff0692bfda333a",
-      "created_at": "2026-12-22T04:34:29.030Z"
+      "content_hash": "82f1974fa1a133c95351517c6b453bec2fc6813d0a1546739874019f8c71cc4d",
+      "created_at": "2026-12-23T10:36:19.180Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-",
@@ -29686,8 +29686,8 @@
       "title": "Research & Knowledge Intelligence: nex-agi/Nex-N2.6 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nex-agi-nex-n2-6-research-knowledge-intelligence-nex-agi-nex-n2-6-core-invari.md",
       "repository": "nex-agi/Nex-N2.6",
-      "content_hash": "5d09bc4565253d5a4229fabffd01cd520699ad3046525d597f5fe1c8a2507b18",
-      "created_at": "2026-12-17T11:04:00.033Z"
+      "content_hash": "377e0d9b0aa7c215582d34022005f9fb53f7444f54579046f9042ec3586c15c4",
+      "created_at": "2026-12-23T10:36:04.927Z"
     },
     "domain_intelligence-research-knowledge-intelligence-maxwell-model-maxwell-v1-flash-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-maxwell-model-maxwell-v1-flash-core-invariants",
@@ -29797,8 +29797,8 @@
       "title": "Research & Knowledge Intelligence: hf-nex-agi-nex-n2.6-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nex-agi-nex-n2-6-learnings-research-knowledge-intelligence-hf-nex-agi-nex-n2-.md",
       "repository": "hf-nex-agi-nex-n2.6-learnings",
-      "content_hash": "f29c42353ecb1b0bbffe244c2426d78d758796f343548d1011ff28a5d7872ddb",
-      "created_at": "2026-12-17T11:04:11.338Z"
+      "content_hash": "45314b0e425f433b150aeb4fa1168f2470938eefde7ed42640503dbc52e0fb6e",
+      "created_at": "2026-12-23T10:36:16.584Z"
     },
     "DOM-D-4085BE40": {
       "record_id": "DOM-D-4085BE40",
