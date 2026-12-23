@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T15:10:27.685Z",
+  "last_updated": "2026-12-23T15:29:02.339Z",
   "total_verified_learnings": 9393,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40150,
+  "total_items": 40152,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d7e1c615551e0cc3b8acc17bcd14bbf5be24e6da6e9dc0617847c4d99a9d9d5",
+      "content_hash": "4b88b2d153f11ea475ff132886d14b1a165c9264c6aa429d2310cee3b7bd67b0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T14:58:30.712Z"
+      "persisted_at": "2026-12-23T15:29:02.339Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -218017,8 +218017,8 @@
       "slug": "react-navigation-react-navigation",
       "platform": "github",
       "source_url": "https://github.com/react-navigation/react-navigation",
-      "source_version": "addc528e",
-      "content_hash": "714abcbd385b09b9504e454ad7c595fae9860b26ad71627b0fd162f4e162570e",
+      "source_version": "e38e417d",
+      "content_hash": "04c945d414e58ba4c732fec5bd8d7792f85427d1cc0d00fae05442507c387835",
       "dossier_path": "07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md",
       "promoted_rules": [
@@ -218066,6 +218066,11 @@
           "number": 15071,
           "title": "prevent hanging symbolicate requests from blocking devtools events",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15639,
+          "title": "don't add top inset for modals",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218073,7 +218078,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T01:22:40.527Z",
+      "verified_at": "2026-12-23T15:28:22.781Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218128,9 +218133,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-navigation-react-navigation-learnings",
       "repository": "react-navigation-react-navigation-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd734196262e2ecedebc0f57aaa8df61396a29a75af3561d9475299ea21fa770",
+      "content_hash": "10670bbbd7fe5345bf7ed980c2722d1c399e9d1e197ac527ab8c8f062b1eacf9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T01:23:27.410Z"
+      "persisted_at": "2026-12-23T15:29:00.124Z"
     },
     "learn-github-envoyproxy-envoy": {
       "learning_id": "learn-github-envoyproxy-envoy",
@@ -296689,9 +296694,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "120916d1c7f55710cfcec9377ec904b0f504e30d4bedd95ebcac3bb4083498e5",
+      "content_hash": "fb3ecafa5b8e77b3ebd0b63d8548d9e41a190ce5398053ad8324093af3169db6",
       "domain_letter": "A",
-      "persisted_at": "2026-12-23T14:58:30.293Z"
+      "persisted_at": "2026-12-23T15:29:01.997Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -297144,10 +297149,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-navigation-react-navigation-technical-construction-intelligence-react-navi.md",
       "title": "Technical Construction Intelligence: react-navigation/react-navigation Core Invariants",
       "repository": "react-navigation/react-navigation",
-      "source_version": "addc528e",
-      "content_hash": "0497a115c4616cf783b5eac31daf1c063a228b22c93fc2a8ddf78a39865d4b11",
+      "source_version": "e38e417d",
+      "content_hash": "a6c966e931ce507996dbe435984188db0abf8684971e4501fd0cf1cc30ca716b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T01:22:41.668Z"
+      "persisted_at": "2026-12-23T15:28:23.894Z"
     },
     "candidate_directive-sync-make-the-syncblocker-hand-off-one-shot-and-lock-free": {
       "item_id": "candidate_directive-sync-make-the-syncblocker-hand-off-one-shot-and-lock-free",
@@ -297193,9 +297198,9 @@
       "title": "Technical Construction Intelligence: react-navigation-react-navigation-learnings Core Invariants",
       "repository": "react-navigation-react-navigation-learnings",
       "source_version": "HEAD",
-      "content_hash": "0205fb53b416de68beba7e439ae6dd9d0b2e50fbb4e3f356b3aa2e003d6ab94a",
+      "content_hash": "e7b1f305702870aeadcdf2a438c9f0dbf29e1462eede451d835cfaddfd357ea9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T01:23:27.072Z"
+      "persisted_at": "2026-12-23T15:28:59.788Z"
     },
     "rule-8961": {
       "learning_id": "rule-8961",
@@ -321229,7 +321234,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/RadixArk/DaisyRose-27B",
       "source_version": "hf-radixark-daisyrose-27b",
-      "content_hash": "3ab7a5121723f83508e99d82842df714c373ba55921d37947f990bdc10e73f00",
+      "content_hash": "923962775a8317f31f839d3979156e4044100ff7d7a6064abbc3c1da939f57e2",
       "dossier_path": "07_PROJECT_LEARNING/hf-radixark-daisyrose-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-radixark-daisyrose-27b-learnings.md",
       "promoted_rules": [
@@ -321254,7 +321259,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T15:58:25.507Z",
+      "verified_at": "2026-12-23T15:28:13.194Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -321271,9 +321276,9 @@
       "title": "Research & Knowledge Intelligence: RadixArk/DaisyRose-27B Core Invariants",
       "repository": "RadixArk/DaisyRose-27B",
       "source_version": "hf-radixark-daisyrose-27b",
-      "content_hash": "db24f48e06a9baa8ba33ab64182e4178a7be9dcf76502162fded4ba7ead9bf66",
+      "content_hash": "67e9238732c8ff83e928bfff453043aeb693e4c14a74d8ec97fe0a79c5c9602e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T15:58:26.483Z"
+      "persisted_at": "2026-12-23T15:28:13.940Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-radixark-daisyrose-27b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-radixark-daisyrose-27b-learnings-core-invaria",
@@ -321283,9 +321288,9 @@
       "title": "Research & Knowledge Intelligence: hf-radixark-daisyrose-27b-learnings Core Invariants",
       "repository": "hf-radixark-daisyrose-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "85412389ab61cee0aca76f8983bfdebffb2899598d6fa71837444a96641fa6f6",
+      "content_hash": "1374e3d8c4c854037c8a7828a9b62a44e30943bd305282541390c56f895d4f40",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T15:58:40.719Z"
+      "persisted_at": "2026-12-23T15:28:27.669Z"
     },
     "rule-9369": {
       "learning_id": "rule-9369",
@@ -564671,13 +564676,13 @@
       "item_id": "candidate_directive-importer-slack-fix-crash-and-misplaced-replies-when-converting-threads",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-CIGR-importer-slack-fix-crash-and-misplaced-replies-when-converting-threads.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-FRU5-importer-slack-fix-crash-and-misplaced-replies-when-converting-threads.md",
       "title": "importer/slack: Fix crash and misplaced replies when converting threads.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab9dc28d608f6084b830125b8482916135a59e970207aab41addbda357fd2d79",
+      "content_hash": "23789af0c141fd63a1523f4ab697482753c9c37f55609ef4c72a2bb9eb03b4c9",
       "domain_letter": "A",
-      "persisted_at": "2026-12-23T14:58:29.883Z"
+      "persisted_at": "2026-12-23T15:29:01.613Z"
     },
     "rule-15636": {
       "learning_id": "rule-15636",
@@ -564792,6 +564797,32 @@
       "content_hash": "de3e2e76a41ebc5f8ccc25ae3281d539c49912a10388c2ba63750ebbba0ed457",
       "domain_letter": "H",
       "persisted_at": "2026-12-23T15:10:25.377Z"
+    },
+    "rule-15639": {
+      "learning_id": "rule-15639",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15639,
+      "title": "don't add top inset for modals",
+      "source_url": "https://github.com/react-navigation/react-navigation",
+      "source_version": "e38e417d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T15:28:22.781Z"
+    },
+    "candidate_directive-don-t-add-top-inset-for-modals": {
+      "item_id": "candidate_directive-don-t-add-top-inset-for-modals",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FQ4T-don-t-add-top-inset-for-modals.md",
+      "title": "don't add top inset for modals",
+      "repository": "react-navigation-react-navigation-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e24e2041f1544d88b9f38357076218073fccb671fc6fcdef7139a63fb343e52e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T15:28:59.405Z"
     }
   },
   "ai-builder-brain": {

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T15:10:27.393Z",
-  "total_records": 4684,
+  "last_updated": "2026-12-23T15:29:01.997Z",
+  "total_records": 4685,
   "domains": {
     "A": {
       "total": 60,
@@ -2599,7 +2599,7 @@
       ]
     },
     "H": {
-      "total": 1274,
+      "total": 1275,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3874,7 +3874,8 @@
         "DOM-H-83DF609C",
         "DOM-H-C010FC98",
         "DOM-H-9A2C4402",
-        "DOM-H-5E03E9DA"
+        "DOM-H-5E03E9DA",
+        "DOM-H-21156534"
       ]
     },
     "I": {
@@ -29671,8 +29672,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "120916d1c7f55710cfcec9377ec904b0f504e30d4bedd95ebcac3bb4083498e5",
-      "created_at": "2026-12-23T14:58:30.293Z"
+      "content_hash": "fb3ecafa5b8e77b3ebd0b63d8548d9e41a190ce5398053ad8324093af3169db6",
+      "created_at": "2026-12-23T15:29:01.997Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -29878,8 +29879,8 @@
       "title": "Technical Construction Intelligence: react-navigation/react-navigation Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-navigation-react-navigation-technical-construction-intelligence-react-navi.md",
       "repository": "react-navigation/react-navigation",
-      "content_hash": "0497a115c4616cf783b5eac31daf1c063a228b22c93fc2a8ddf78a39865d4b11",
-      "created_at": "2026-12-20T01:22:41.668Z"
+      "content_hash": "a6c966e931ce507996dbe435984188db0abf8684971e4501fd0cf1cc30ca716b",
+      "created_at": "2026-12-23T15:28:23.894Z"
     },
     "domain_intelligence-technical-construction-intelligence-tiangolo-fastapi-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tiangolo-fastapi-learnings-core-invariants",
@@ -29938,8 +29939,8 @@
       "title": "Technical Construction Intelligence: react-navigation-react-navigation-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-navigation-react-navigation-learnings-technical-construction-intelligence-.md",
       "repository": "react-navigation-react-navigation-learnings",
-      "content_hash": "0205fb53b416de68beba7e439ae6dd9d0b2e50fbb4e3f356b3aa2e003d6ab94a",
-      "created_at": "2026-12-20T01:23:27.072Z"
+      "content_hash": "e7b1f305702870aeadcdf2a438c9f0dbf29e1462eede451d835cfaddfd357ea9",
+      "created_at": "2026-12-23T15:28:59.788Z"
     },
     "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-h3-image-pe-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-h3-image-pe-core-invariants",
@@ -35745,8 +35746,8 @@
       "title": "Research & Knowledge Intelligence: RadixArk/DaisyRose-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-radixark-daisyrose-27b-research-knowledge-intelligence-radixark-daisyrose-27b.md",
       "repository": "RadixArk/DaisyRose-27B",
-      "content_hash": "db24f48e06a9baa8ba33ab64182e4178a7be9dcf76502162fded4ba7ead9bf66",
-      "created_at": "2026-12-17T15:58:26.483Z"
+      "content_hash": "67e9238732c8ff83e928bfff453043aeb693e4c14a74d8ec97fe0a79c5c9602e",
+      "created_at": "2026-12-23T15:28:13.940Z"
     },
     "DOM-D-14D059C0": {
       "record_id": "DOM-D-14D059C0",
@@ -35796,8 +35797,8 @@
       "title": "Research & Knowledge Intelligence: hf-radixark-daisyrose-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-radixark-daisyrose-27b-learnings-research-knowledge-intelligence-hf-radixark-.md",
       "repository": "hf-radixark-daisyrose-27b-learnings",
-      "content_hash": "85412389ab61cee0aca76f8983bfdebffb2899598d6fa71837444a96641fa6f6",
-      "created_at": "2026-12-17T15:58:40.719Z"
+      "content_hash": "1374e3d8c4c854037c8a7828a9b62a44e30943bd305282541390c56f895d4f40",
+      "created_at": "2026-12-23T15:28:27.669Z"
     },
     "domain_intelligence-architecture-intelligence-zvec-ai-zvec-grep-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zvec-ai-zvec-grep-core-invariants",
@@ -84932,6 +84933,48 @@
       "repository": "mufeedvh-code2prompt-learnings",
       "content_hash": "2c75f587233dff7c0cfcc71b5fc3addda3a15a3d1e32b980d9bab67c61955c35",
       "created_at": "2026-12-23T14:58:26.527Z"
+    },
+    "DOM-H-21156534": {
+      "record_id": "DOM-H-21156534",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "don't add top inset for modals",
+      "content": "When implementing operations in `packages/elements/src/Header/getDefaultHeaderHeight.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "19ff6469c8540c3258d2a24d7d41dd1839737efd89bc10e9243611dbeaecc883",
+      "summary": "Prevents defects observed in production commit `1193486e`: don't add top inset for modals. Unvalidated execution paths cause runtime excepti -> When implementing operations in `packages/elements/src/Header/getDefaultHeaderHeight.tsx`, engineers MUST enforce rigorous boundary validati",
+      "provenance": {
+        "source_uri": "project://react-navigation-react-navigation/react-navigation-react-navigation-learnings.md",
+        "source_version": "e38e417d",
+        "observed_at": "2026-12-23T15:28:21.375Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-navigation-react-navigation)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-navigation-react-navigation"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-23T15:28:58.389Z"
     }
   }
 }

@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T15:10:20.092Z",
-    "lastVerified": "2026-12-23T15:10:20.092Z",
+    "lastChecked": "2026-12-23T15:28:27.021Z",
+    "lastVerified": "2026-12-23T15:28:27.021Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -142,12 +142,12 @@
     "revisionIdentifier": "5290caa9"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T14:26:34.395Z",
-    "lastVerified": "2026-12-23T14:26:34.395Z",
+    "lastChecked": "2026-12-23T15:28:25.137Z",
+    "lastVerified": "2026-12-23T15:28:25.137Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -156,7 +156,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "883a0729"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -393,12 +394,12 @@
     "lastVerified": "2026-12-23T11:15:33.071Z"
   },
   "nginx-kubernetes-ingress": {
-    "name": "nginx/kubernetes-ingress",
+    "name": "kubernetes-ingress",
     "officialUrl": "https://github.com/nginx/kubernetes-ingress",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-22T08:21:57.463Z",
-    "lastVerified": "2026-12-22T08:21:57.463Z",
+    "lastChecked": "2026-12-23T15:28:17.310Z",
+    "lastVerified": "2026-12-23T15:28:17.310Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nginx-kubernetes-ingress",
@@ -407,7 +408,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f1832325"
   },
   "openziti-zrok": {
     "name": "zrok",
@@ -602,8 +604,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T06:44:27.251Z",
-    "lastVerified": "2026-12-23T06:44:27.251Z",
+    "lastChecked": "2026-12-23T15:28:19.734Z",
+    "lastVerified": "2026-12-23T15:28:19.734Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -1637,14 +1639,14 @@
     "officialUrl": "https://github.com/react-navigation/react-navigation",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-20T01:22:39.138Z",
-    "lastVerified": "2026-12-20T01:22:39.138Z",
+    "lastChecked": "2026-12-23T15:28:21.370Z",
+    "lastVerified": "2026-12-23T15:28:21.370Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-react-navigation-react-navigation",
-    "contentHash": "714abcbd385b09b9504e454ad7c595fae9860b26ad71627b0fd162f4e162570e",
+    "contentHash": "04c945d414e58ba4c732fec5bd8d7792f85427d1cc0d00fae05442507c387835",
     "promotedRulesCount": 1,
-    "recentFixesCount": 9,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2037,9 +2039,9 @@
   "zilliztech-claude-context": {
     "name": "claude-context",
     "officialUrl": "https://github.com/zilliztech/claude-context",
-    "lastChecked": "2026-12-22T05:40:53.965Z",
+    "lastChecked": "2026-12-23T15:28:22.383Z",
     "revisionIdentifier": "c5326ccb",
-    "lastVerified": "2026-12-22T05:40:53.965Z"
+    "lastVerified": "2026-12-23T15:28:22.383Z"
   },
   "fallow-rs-fallow": {
     "name": "fallow-rs/fallow",
@@ -4053,9 +4055,9 @@
   "chmln-sd": {
     "name": "sd",
     "officialUrl": "https://github.com/chmln/sd",
-    "lastChecked": "2026-12-21T21:10:09.038Z",
+    "lastChecked": "2026-12-23T15:28:09.761Z",
     "revisionIdentifier": "44febdf8",
-    "lastVerified": "2026-12-21T21:10:09.038Z"
+    "lastVerified": "2026-12-23T15:28:09.761Z"
   },
   "hf-amazon-chronos-2": {
     "name": "amazon/chronos-2",
@@ -15379,12 +15381,12 @@
     "officialUrl": "https://huggingface.co/RadixArk/DaisyRose-27B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-17T15:58:24.842Z",
-    "lastVerified": "2026-12-17T15:58:24.842Z",
+    "lastChecked": "2026-12-23T15:28:12.552Z",
+    "lastVerified": "2026-12-23T15:28:12.552Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-radixark-daisyrose-27b",
-    "contentHash": "3ab7a5121723f83508e99d82842df714c373ba55921d37947f990bdc10e73f00",
+    "contentHash": "923962775a8317f31f839d3979156e4044100ff7d7a6064abbc3c1da939f57e2",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

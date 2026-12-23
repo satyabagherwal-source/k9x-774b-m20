@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T15:10:27.966Z",
+  "last_updated": "2026-12-23T15:29:02.635Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-23T14:58:28.374Z",
+      "processed_at": "2026-12-23T15:29:00.500Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2163,7 +2163,7 @@
       "staged_for_review": 0
     },
     "react-navigation-react-navigation-learnings.md": {
-      "processed_at": "2026-12-20T01:23:25.594Z",
+      "processed_at": "2026-12-23T15:28:58.451Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
     },
@@ -3508,7 +3508,7 @@
       "staged_for_review": 1
     },
     "hf-radixark-daisyrose-27b-learnings.md": {
-      "processed_at": "2026-12-17T15:58:40.259Z",
+      "processed_at": "2026-12-23T15:28:27.215Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5238,7 +5238,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13215,
-  "total_canonical_promoted": 1175,
-  "total_staged_for_review": 9777
+  "total_dossiers_evaluated": 13218,
+  "total_canonical_promoted": 1176,
+  "total_staged_for_review": 9778
 }

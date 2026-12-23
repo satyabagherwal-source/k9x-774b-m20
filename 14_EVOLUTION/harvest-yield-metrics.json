@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T15:10:16.071Z",
-  "total_cycles_completed": 20027,
-  "total_learnings_persisted": 20027,
-  "total_rules_promoted": 16909,
+  "last_updated": "2026-12-23T15:28:23.212Z",
+  "total_cycles_completed": 20029,
+  "total_learnings_persisted": 20029,
+  "total_rules_promoted": 16910,
   "history": [
-    {
-      "timestamp": "2026-12-22T22:28:06.028Z",
-      "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
-      "learningId": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T22:28:09.442Z",
-      "repository": "erkamyaman/rust-anything",
-      "learningId": "learn-github-erkamyaman-rust-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T22:28:21.858Z",
       "repository": "rqlite/rqlite",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-23T15:10:16.071Z",
       "repository": "langchain4j/langchain4j",
       "learningId": "learn-github-langchain4j-langchain4j",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T15:28:13.576Z",
+      "repository": "RadixArk/DaisyRose-27B",
+      "learningId": "learn-huggingface-radixark-daisyrose-27b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T15:28:23.212Z",
+      "repository": "react-navigation/react-navigation",
+      "learningId": "learn-github-react-navigation-react-navigation",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

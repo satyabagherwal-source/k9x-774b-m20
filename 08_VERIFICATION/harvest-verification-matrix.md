@@ -21338,3 +21338,6 @@
 | `CYCLE-20261223-CB31` | `2026-12-23T14:58:20.317Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15637` | Yes (`87fd7642...`) |
 | `CYCLE-20261223-RBA5` | `2026-12-23T15:10:00.413Z` | `Reson8/Rumble-2-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-reson8-rumble-2-flash-learnings.md` | Yes (`c0254ed0...`) |
 | `CYCLE-20261223-RNCS` | `2026-12-23T15:10:16.060Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15638` | Yes (`b08da3f2...`) |
+| `CYCLE-20261223-EQRF` | `2026-12-23T15:28:13.563Z` | `RadixArk/DaisyRose-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-radixark-daisyrose-27b-learnings.md` | Yes (`92396277...`) |
+| `CYCLE-20261223-EY73` | `2026-12-23T15:28:23.199Z` | `react-navigation/react-navigation` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15639` | Yes (`04c945d4...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T15:28:58.450Z` | `react-navigation-react-navigation` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-21156534` [Domain H] | Yes (`19ff6469...`) |

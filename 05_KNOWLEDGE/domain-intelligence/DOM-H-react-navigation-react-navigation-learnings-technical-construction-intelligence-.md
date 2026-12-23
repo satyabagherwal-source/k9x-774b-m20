@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T01:23:26.527Z",
+  "timestamp": "2026-12-23T15:28:59.208Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-react-navigation-react-navigation-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [react-navigation-react-navigation-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T01:23:26.527Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T15:28:59.208Z`  
 > **Learning ID**: `LEARN-EVO-react-navigation-react-navigation-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md`  
 > **Source**: github ([https://github.com/react-navigation/react-navigation](https://github.com/react-navigation/react-navigation))  
-> **Source Version**: `addc528e`  
+> **Source Version**: `e38e417d`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T01:22:39.143Z  
+> **Timestamp**: 2026-12-23T15:28:21.375Z  
 > **Learning ID**: `learn-github-react-navigation-react-navigation`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react-navigation/react-navigation](https://github.com/react-navigation/react-navigation))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T01:22:39.138Z  
+> **Harvest Timestamp**: 2026-12-23T15:28:21.370Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -407,6 +407,7 @@ export function BaseNavigationContainer<ParamList extends {} = RootParamList>({
         return;
       }
 
+      // oxlint-disable-next-line unicorn/error-message -- DevTools strips the bare Error header.
       const error = new Error();
 
       if (Error.captureStackTrace) {
@@ -599,8 +600,7 @@ export function BaseNavigationContainer<ParamList extends {} = RootParamList>({
         if (type === 'state') {
           let listener = listeners.get(callback);
 
-          if (listener === undefined) {
-            // Root's state change events can contain stale and undef
+          i
 ```
 
 
@@ -630,135 +630,81 @@ export function BaseNavigationContainer<ParamList extends {} = RootParamList>({
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e63f8b6c` (2026-12-19)
-**Commit Message**: fix: prevent hanging symbolicate requests from blocking devtools events
+### Incident Patch 1: `1193486e` (2026-12-21)
+**Commit Message**: fix: don't add top inset for modals
 
-**File**: `packages/devtools/src/useDevToolsBase.tsx` (modified, +13/-7)
+**File**: `packages/elements/src/Header/getDefaultHeaderHeight.tsx` (modified, +11/-5)
 ```diff
-@@ -75,11 +75,18 @@ export function useDevToolsBase(
+@@ -1,4 +1,4 @@
+-import { PixelRatio, Platform } from 'react-native';
++import { Platform } from 'react-native';
  
-     try {
-       const url = new URL(urlMatch[0]);
+ import { isLiquidGlassSupported } from '../LiquidGlassView';
+ import { BUTTON_SIZE } from './HeaderButton';
+@@ -47,10 +47,16 @@ export function getDefaultHeaderHeight({
+   // On models with Dynamic Island the status bar height is smaller than the safe area top inset.
+   const hasDynamicIsland =
+     Platform.OS === 'ios' && !Platform.isTV && topInset > 50;
+-  const statusBarHeight = Math.max(
+-    topInset - (hasDynamicIsland ? 5 + 1 / PixelRatio.get() : 0),
+-    0
+-  );
 +
-+      const controller = new AbortController();
++  // On the first models with Dynamic Island, the top inset is rounded by iOS.
++  // So we need to tweak the offset we add.
++  const hasOriginalDynamicIsland = hasDynamicIsland && topInset === 59;
 +
-+      // Use a timeout instead of `AbortSignal.timeout` for older React Native versions
-+      setTimeout(() => controller.abort(), 10000);
++  const dynamicIslandOffset = hasDynamicIsland
++    ? 5 + (hasOriginalDynamicIsland ? 1 : 2) / 3
++    : 0;
 +
-       const result: StackResult = await fetch(
-         `${url.protocol}//${url.host}/symbolicate`,
-         {
-           method: 'POST',
-           body: JSON.stringify({ stack: frames }),
-+          signal: controller.signal,
-         }
-       ).then((res) => res.json());
++  const statusBarHeight = Math.max(topInset - dynamicIslandOffset, 0);
  
-@@ -115,6 +122,11 @@ export function useDevToolsBase(
-   const pendingPromiseRef = React.useRef<Promise<void>>(Promise.resolve());
- 
-   const send = React.useCallback((data: ResultData) => {
-+    const symbolicated =
-+      'stack' in data && data.stack
-+        ? symbolicate(data.stack).catch(() => undefined)
-+        : undefined;
+   if (Platform.OS === 'ios') {
+     if (Platform.isPad || Platform.isTV) {
+```
+
+**File**: `packages/stack/src/views/Stack/CardStack.tsx` (modified, +7/-8)
+```diff
+@@ -223,8 +223,14 @@ const getHeaderHeights = (
+   previous: HeaderHeights
+ ) => {
+   return scenes.reduce<HeaderHeights>((acc, curr, index) => {
++    const interpolationIndex = getInterpolationIndex(scenes, index);
++    const isModal =
++      curr.descriptor.options.headerMode === 'float'
++        ? isParentModal
++        : getIsInModalPresentation(curr, interpolationIndex, isParentModal);
 +
-     // We need to make sure that our callbacks executed in the same order
-     // So we add check if the last promise is settled before sending the next one
-     pendingPromiseRef.current = pendingPromiseRef.current
-@@ -124,13 +136,7 @@ export function useDevToolsBase(
-       .then(async () => {
-         // eslint-disable-next-line promise/always-return
-         if ('stack' in data && data.stack) {
--          let stack: string | undefined;
+     const {
+-      headerStatusBarHeight = isParentHeaderShown ? 0 : insets.top,
++      headerStatusBarHeight = isModal || isParentHeaderShown ? 0 : insets.top,
+       headerStyle,
+     } = curr.descriptor.options;
+ 
+@@ -235,13 +241,6 @@ const getHeaderHeights = (
+         ? style.height
+         : undefined;
+ 
+-    const interpolationIndex = getInterpolationIndex(scenes, index);
+-    const isModal = getIsInModalPresentation(
+-      curr,
+-      interpolationIndex,
+-      isParentModal
+-    );
 -
--          try {
--            stack = await symbolicate(data.stack);
--          } catch (err) {
--            // Ignore errors from symbolicate
--          }
-+          const stack = await symbolicated;
- 
-           callbackRef.current({ ...data, stack });
-         } else {
-```
-
----
-
-### Incident Patch 2: `238ae95a` (2026-12-17)
-**Commit Message**: fix: avoid keeping previous descriptors alive in development (#13366)
-
-Memory leak: on unoptimized Hermes (dev builds), each time a route's
-descriptor is rebuilt, it retains a reference to the previous descriptor
-so it builds up a chain of old descriptors and their elements: `render`
-(created inside the `reduce` callback holding `previous`) -> `previous`
--> previous descriptor and its `render` and so on. Optimized Hermes
-keeps only `element`, so release builds aren't affected.
-
-**File**: `packages/core/src/useDescriptors.tsx` (modified, +3/-3)
-```diff
-@@ -50,6 +50,8 @@ export type ScreenConfigWithParent<
-   >;
- };
- 
-+const createRender = (element: React.JSX.Element) => () => element;
-+
- type ScreenLayout<ScreenOptions extends {}> = (props: {
-   route: RouteProp<ParamListBase, string>;
-   options: ScreenOptions;
-@@ -398,9 +400,7 @@ export function useDescriptors<
-     const descriptor = {
-       route,
-       navigation,
--      render() {
--        return element;
--      },
-+      render: createRender(element),
-       options: customOptions,
-     };
- 
-```
-
----
-
-### Incident Patch 3: `835b509b` (2026-12-18)
-**Commit Message**: fix: reset inactive stack card gestures when layout direction changes
-
-**File**: `packages/stack/src/views/Stack/CardStack.tsx` (modified, +11/-2)
-```diff
-@@ -374,12 +374,21 @@ export class CardStack extends React.Component<Props, State> {
-       const descriptor = props.descriptors[curr.key];
-       const { animation } = descriptor?.options || {};
- 
-+      const isInactive = isInactiveRoute(curr, props.routes);
-+
-+      // Recreate gesture for preloaded or retained screens when the direction changes
-+      // So the animation can start from the correct distance for the new direction
-+      const gesture =
-+        isInactive && props.direction !== state.direction
-+          ? undefined
-+          : state.gestures[curr.key];
-+
-       acc[curr.key] =
--        state.gestures[curr.key] ||
-+        gesture ||
-         new Animated.Value(
-           (props.openingRouteKeys.includes(curr.key) &&
-             getAnimationEnabled(animation)) ||
--            isInactiveRoute(curr, props.routes)
-+            isInactive
-             ? getDistanceFromOptions(
-                 state.layout,
-                 descriptor?.options,
+     if (typeof height === 'number') {
+       acc[curr.route.key] = { measured: true, value: height };
+     } else {
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #13372** (2026-12-19): fix: end tab view pager spring once the slide settles on web (@KJ21-ENG)
+- **PR #13371** (closed): fix(stack): update scene progress when direction changes (@ecryptoguru)
 - **PR #13366** (2026-12-17): fix: avoid keeping previous descriptors alive in development (@yhpark)
 - **PR #13365** (2026-12-13): feat: add support for swiftpm (@satya164)
 - **PR #13364** (closed): fix: resolve real package path in Android copyMaterialFonts (@kodespire)
 - **PR #13361** (2026-12-13): perf: derive route configs once per navigator children (@ziagrosvenor)
-- **PR #13360** (closed): [web][drawer] fix: hide drawer overlay on web when closed (@creambyemute)
 
 ---
 
@@ -778,49 +724,45 @@ keeps only `element`, so release builds aren't affected.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. prevent hanging symbolicate requests from blocking devtools events
+## X. don't add top inset for modals
 
 **RULE**:
-When implementing operations in `packages/devtools/src/useDevToolsBase.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/elements/src/Header/getDefaultHeaderHeight.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e63f8b6c`: prevent hanging symbolicate requests from blocking devtools events. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1193486e`: don't add top inset for modals. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/devtools/src/useDevToolsBase.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/elements/src/Header/getDefaultHeaderHeight.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
+import { Platform } from 'react-native';
 
-      const controller = new AbortController();
+  // On the first models with Dynamic Island, the top inset is rounded by iOS.
+  // So we need to tweak the offset we add.
+  const hasOriginalDynamicIsland = hasDynamicIsland && topInset === 59;
 
-      // Use a timeout instead of `AbortSignal.timeout` for older React Native versions
-      setTimeout(() => controller.abort(), 10000);
+  const dynamicIslandOffset = hasDynamicIsland
+    ? 5 + (hasOriginalDynamicIsland ? 1 : 2) / 3
+    : 0;
 
-          signal: controller.signal,
-    const symbolicated =
-      'stack' in data && data.stack
-        ? symbolicate(data.stack).catch(() => undefined)
-        : undefined;
-
-          const stack = await symbolicated;
+  const statusBarHeight = Math.max(topInset - dynamicIslandOffset, 0);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-          let stack: string | undefined;
-
-          try {
-            stack = await symbolicate(data.stack);
-          } catch (err) {
-            // Ignore errors from symbolicate
-          }
+import { PixelRatio, Platform } from 'react-native';
+  const statusBarHeight = Math.max(
+    topInset - (hasDynamicIsland ? 5 + 1 / PixelRatio.get() : 0),
+    0
+  );
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e63f8b6c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1193486e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

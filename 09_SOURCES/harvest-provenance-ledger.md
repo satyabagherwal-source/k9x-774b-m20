@@ -21371,3 +21371,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a92b23c2` | Multi-dimensional audit evidence | 2026-12-23T14:58:20.323Z |
 | `learn-huggingface-reson8-rumble-2-flash` | `https://huggingface.co/Reson8/Rumble-2-Flash` | `hf-reson8-` | Multi-dimensional audit evidence | 2026-12-23T15:10:00.420Z |
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `98f6254e` | Multi-dimensional audit evidence | 2026-12-23T15:10:16.065Z |
+| `learn-huggingface-radixark-daisyrose-27b` | `https://huggingface.co/RadixArk/DaisyRose-27B` | `hf-radixar` | Multi-dimensional audit evidence | 2026-12-23T15:28:13.569Z |
+| `learn-github-react-navigation-react-navigation` | `https://github.com/react-navigation/react-navigation` | `e38e417d` | Multi-dimensional audit evidence | 2026-12-23T15:28:23.205Z |
+| `learn-dom-h-21156534` | `project://react-navigation-react-navigation` | `e38e417d` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md` | 2026-12-23T15:28:58.450Z |

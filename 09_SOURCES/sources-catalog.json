@@ -2733,10 +2733,10 @@
     "repository": "react-navigation/react-navigation",
     "platform": "github",
     "sourceUrl": "https://github.com/react-navigation/react-navigation",
-    "sourceVersion": "addc528e",
+    "sourceVersion": "e38e417d",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "714abcbd385b09b9504e454ad7c595fae9860b26ad71627b0fd162f4e162570e",
-    "lastHarvestedAt": "2026-12-20T01:22:40.970Z",
+    "contentHash": "04c945d414e58ba4c732fec5bd8d7792f85427d1cc0d00fae05442507c387835",
+    "lastHarvestedAt": "2026-12-23T15:28:23.205Z",
     "learningId": "learn-github-react-navigation-react-navigation"
   },
   "easegress-io-easegress": {
@@ -12965,8 +12965,8 @@
     "sourceUrl": "https://huggingface.co/RadixArk/DaisyRose-27B",
     "sourceVersion": "hf-radixark-daisyrose-27b",
     "license": "Open-Source",
-    "contentHash": "3ab7a5121723f83508e99d82842df714c373ba55921d37947f990bdc10e73f00",
-    "lastHarvestedAt": "2026-12-17T15:58:26.040Z",
+    "contentHash": "923962775a8317f31f839d3979156e4044100ff7d7a6064abbc3c1da939f57e2",
+    "lastHarvestedAt": "2026-12-23T15:28:13.569Z",
     "learningId": "learn-huggingface-radixark-daisyrose-27b"
   },
   "xevrion-hatchzip": {
