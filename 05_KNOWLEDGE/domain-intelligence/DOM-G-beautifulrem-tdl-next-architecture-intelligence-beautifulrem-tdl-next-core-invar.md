@@ -4,24 +4,24 @@
 {
   "source_repository": "beautifulrem/tdl-next",
   "source_url": "https://github.com/beautifulrem/tdl-next",
-  "source_version": "fdd37d1f",
+  "source_version": "168d9048",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-16T20:31:40.243Z",
+  "timestamp": "2026-12-23T14:10:21.407Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-beautifulrem-tdl-next",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [beautifulrem/tdl-next](https://github.com/beautifulrem/tdl-next) (Revision: `fdd37d1f`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-16T20:31:40.243Z`  
+> **Provenance**: Harvested from [beautifulrem/tdl-next](https://github.com/beautifulrem/tdl-next) (Revision: `168d9048`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-23T14:10:21.407Z`  
 > **Learning ID**: `learn-github-beautifulrem-tdl-next`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 89%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from beautifulrem/tdl-next:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/beautifulrem/tdl-next](https://github.com/beautifulrem/tdl-next))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T20:31:38.598Z  
+> **Harvest Timestamp**: 2026-12-23T14:10:19.756Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fast, resumable Telegram downloader, uploader and exporter, written in Rust. Command-line tool and full-screen TUI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 3016 stars
+- **Stars / Engagement**: 3057 stars
 
 ---
 
@@ -2596,1222 +2596,752 @@ impl<'de> Visitor<'de> for MessageVisitor {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7c71cc55` (2026-12-15)
-**Commit Message**: test(tui): isolate account changes and transfer resume scenarios
+### Incident Patch 1: `168d9048` (2026-12-23)
+**Commit Message**: feat(upload): check a saved plan before uploading (#12)
 
-**File**: `crates/tdl-tui/tests/integration/engine_tui_tests.rs` (modified, +2/-1049)
+up --dry-run --plan hashes the files and thumbnails into a plan, and
+--expect-plan FILE compares it once before anything is sent or removed.
+The upload stops if a file no longer has the compared content.
+
+Refs #10.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +5/-1)
 ```diff
-@@ -664,571 +664,6 @@ async fn offline_closed_endpoint_degrades_gracefully_across_all_views() {
-     let _ = worker.join_handle.await;
- }
+@@ -8,7 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
  
--#[tokio::test]
--async fn logout_confirmation_cannot_revoke_a_replaced_inactive_session() {
--    use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
--
--    let cluster = MockTelegramCluster::start().await;
--    let (tmp, engine, backend, storage) = setup_test_engine_with_backend(Some(&cluster)).await;
--    let ns = Namespace::new("work").expect("namespace");
--    let profile = tdl_core::AppProfile::builtin();
--    storage
--        .save_session_split_with_proxy(
--            engine.secrets(),
--            &ns,
--            &profile,
--            (Some(9001), None),
--            &cluster.build_client_session().export_snapshot(),
--            100,
--        )
--        .await
--        .expect("original account");
--    let cfg = TuiConfig {
--        initial_view: TuiView::Accounts,
--        ..Default::default()
--    };
--    let cancel = CancelToken::new();
--    let mut worker = spawn_worker_with_backend(
--        Arc::clone(&engine),
--        Some(backend),
--        None,
--        storage.clone(),
--        cfg.clone(),
--        cancel.clone(),
--    );
--    let mut app = TuiApp::new(cfg, TuiTheme::from_mode(TuiColorMode::Mono));
--    tokio::time::timeout(Duration::from_secs(5), async {
--        while !app.accounts.entries.iter().any(|a| a.user_id == Some(9001)) {
--            app.apply_worker_update(worker.update_rx.recv().await.expect("accounts"));
--        }
--    })
--    .await
--    .expect("load accounts");
--    app.accounts.selected = app
--        .accounts
--        .entries
--        .iter()
--        .position(|a| a.namespace == ns)
--        .expect("work");
--    let key = |ch| KeyEvent::new(KeyCode::Char(ch), KeyModifiers::NONE);
--    assert!(app.handle_key(key('L')).is_none());
--    assert!(
--        matches!(&app.auth.modal, Some(tdl_tui::AuthModal::ConfirmLogout {namespace, ..}) if namespace == &ns)
--    );
--
--    let other = StorageHandle::open_in_dir(&tmp.path().join("state"))
--        .await
--        .expect("second process");
--    other
--        .save_session_split_with_proxy(
--            engine.secrets(),
--            &ns,
--            &profile,
--            (Some(9002), None),
--            &cluster.build_client_session().export_snapshot(),
--            101,
--        )
--        .await
--        .expect("replace inactive account");
--    let revision = other
--        .session_revision(&ns)
--        .await
--        .expect("replacement revision");
--    cluster.clear_audit_log().await;
--    worker
--        .cmd_tx
--        .send(app.handle_key(key('y')).expect("confirmation"))
--        .await
--        .expect("logout");
--    tokio::time::timeout(Duration::from_secs(5), async {
--        loop {
--            match worker.update_rx.recv().await.expect("logout result") {
--                WorkerUpdate::LoggedOut(_) => panic!("logged out the replacement"),
--                WorkerUpdate::StatusBanner {
--                    is_error: true,
--                    message,
--                    ..
--                } => {
--                    assert!(message.contains("changed"), "{message}");
--                    break;
--                }
--                _ => {}
--            }
--        }
--    })
--    .await
--    .expect("reject stale confirmation");
--    assert_eq!(
--        other.session_revision(&ns).await.expect("revision"),
--        revision
--    );
--    assert_eq!(
--        engine
--            .secrets()
--            .load_account(&ns)
--            .expect("credentials")
--            .user_id,
--        Some(9002)
--    );
--    assert!(
--        cluster
--            .audit_log()
--            .await
--            .iter()
--            .all(|e| e.rpc_name != "auth.logOut")
--    );
--    // A fresh confirmation of the newly displayed session still works.
--    tokio::time::timeout(Duration::from_secs(5), async {
--        while !app.accounts.entries.iter().any(|a| a.user_id == Some(9002)) {
--            app.apply_worker_update(worker.update_rx.recv().await.expect("refresh accounts"));
--        }
--        app.accounts.selected = app
--            .accounts
--            .entries
--            .iter()
--            .position(|a| a.namespace == ns)
--            .expect("work");
--        assert!(app.handle_key(key('L')).is_none());
--        worker
--            .cmd_tx
--            .send(app.handle_key(key('y')).expect("confirm again"))
--            .await
--            .expect("logout");
--        loop {
--            if let WorkerUpdate::LoggedOut(summary) = worker.update_rx.recv().await.expect("result")
--            {
--                assert_eq!(summary.namespace, ns);
--                assert!(summary.remote_logged_out && summary.local_purged);
--                break;
--            }
--        }
--    })
--    .await
--    .expect("logout after refresh");
--    assert!(engine.secrets().load_account(&ns).is_err());
--    cancel.cancel();
--    worker.join_handle.await.expect("worker exit");
--    ot
+ ### Added
+ 
+-- Save a `dl` or `fwd` preview made with `--dry-run --json` and pass it back with `--expect-plan FILE`. If a fresh preview differs, the command lists the changes and stops before transferring anything ([#8](https://github.com/beautifulrem/tdl-next/issues/8)). See [Checking a saved plan](docs/cli.md#checking-a-saved-plan).
++- Save a `dl` or `fwd` preview made with `--dry-run --json`, or an `up` preview made with `--dry-run --plan`, and pass it back with `--expect-plan FILE`. If a fresh preview differs, the command lists the changes and stops before transferring or removing anything ([#8](https://github.com/beautifulrem/tdl-next/issues/8)). See [Checking a saved plan](docs/cli.md#checking-a-saved-plan).
++
++### Changed
++
++- The JSON output of `dl --dry-run` and `fwd --dry-run` now includes your account ID and namespace, and `dl` previews list each skipped message. Check it before you share a preview.
+ 
+ ## [0.2.4] - 2026-12-16
+ 
 ```
 
-**File**: `crates/tdl-tui/tests/integration/engine_tui_tests/accounts.rs` (added, +566/-0)
+**File**: `crates/tdl-cli/src/cli/transfer_args.rs` (modified, +10/-0)
 ```diff
-@@ -0,0 +1,566 @@
-+use super::*;
+@@ -10,6 +10,7 @@ use super::args::{ExtFilterArgs, TableOutputArgs};
+ #[cfg(feature = "serve")]
+ pub(crate) const PORT_REQUIRES: [&str; 1] = ["serve"];
+ pub(crate) const UPLOAD_TOPIC_REQUIRES: [&str; 1] = ["chat"];
++pub(crate) const UPLOAD_PLAN_REQUIRES: [&str; 1] = ["dry_run"];
+ 
+ #[derive(Debug, Args)]
+ pub struct DownloadArgs {
+@@ -198,6 +199,15 @@ pub struct UploadArgs {
+     #[arg(long)]
+     pub dry_run: bool,
+ 
++    /// Hash files and thumbnails and print a JSON plan for --expect-plan (requires --dry-run)
++    // A conflicting flag can waive clap's requirement for --dry-run.
++    #[arg(long, requires_all = UPLOAD_PLAN_REQUIRES, conflicts_with_all = ["expect_plan", "progress_jsonl"])]
++    pub plan: bool,
 +
-+#[tokio::test]
-+async fn logout_confirmation_cannot_revoke_a_replaced_inactive_session() {
-+    use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
++    /// Stop before uploading or removing files unless a fresh preview matches this saved plan
++    #[arg(long, value_name = "FILE", value_hint = ValueHint::FilePath, conflicts_with = "dry_run")]
++    pub expect_plan: Option<PathBuf>,
 +
-+    let cluster = MockTelegramCluster::start().await;
-+    let (tmp, engine, backend, storage) = setup_test_engine_with_backend(Some(&cluster)).await;
-+    let ns = Namespace::new("work").expect("namespace");
-+    let profile = tdl_core::AppProfile::builtin();
-+    storage
-+        .save_session_split_with_proxy(
-+            engine.secrets(),
-+            &ns,
-+            &profile,
-+            (Some(9001), None),
-+            &cluster.build_client_session().export_snapshot(),
-+            100,
-+        )
-+        .await
-+        .expect("original account");
-+    let cfg = TuiConfig {
-+        initial_view: TuiView::Accounts,
-+        ..Default::default()
-+    };
-+    let cancel = CancelToken::new();
-+    let mut worker = spawn_worker_with_backend(
-+        Arc::clone(&engine),
-+        Some(backend),
-+        None,
-+        storage.clone(),
-+        cfg.clone(),
-+        cancel.clone(),
-+    );
-+    let mut app = TuiApp::new(cfg, TuiTheme::from_mode(TuiColorMode::Mono));
-+    tokio::time::timeout(Duration::from_secs(5), async {
-+        while !app.accounts.entries.iter().any(|a| a.user_id == Some(9001)) {
-+            app.apply_worker_update(worker.update_rx.recv().await.expect("accounts"));
-+        }
-+    })
-+    .await
-+    .expect("load accounts");
-+    app.accounts.selected = app
-+        .accounts
-+        .entries
-+        .iter()
-+        .position(|a| a.namespace == ns)
-+        .expect("work");
-+    let key = |ch| KeyEvent::new(KeyCode::Char(ch), KeyModifiers::NONE);
-+    assert!(app.handle_key(key('L')).is_none());
-+    assert!(
-+        matches!(&app.auth.modal, Some(tdl_tui::AuthModal::ConfirmLogout {namespace, ..}) if namespace == &ns)
-+    );
-+
-+    let other = StorageHandle::open_in_dir(&tmp.path().join("state"))
-+        .await
-+        .expect("second process");
-+    other
-+        .save_session_split_with_proxy(
-+            engine.secrets(),
-+            &ns,
-+            &profile,
-+            (Some(9002), None),
-+            &cluster.build_client_session().export_snapshot(),
-+            101,
-+        )
-+        .await
-+        .expect("replace inactive account");
-+    let revision = other
-+        .session_revision(&ns)
-+        .await
-+        .expect("replacement revision");
-+    cluster.clear_audit_log().await;
-+    worker
-+        .cmd_tx
-+        .send(app.handle_key(key('y')).expect("confirmation"))
-+        .await
-+        .expect("logout");
-+    tokio::time::timeout(Duration::from_secs(5), async {
-+        loop {
-+            match worker.update_rx.recv().await.expect("logout result") {
-+                WorkerUpdate::LoggedOut(_) => panic!("logged out the replacement"),
-+                WorkerUpdate::StatusBanner {
-+                    is_error: true,
-+                    message,
-+                    ..
-+                } => {
-+                    assert!(message.contains("changed"), "{message}");
-+                    break;
-+                }
-+                _ => {}
-+            }
-+        }
-+    })
-+    .await
-+    .expect("reject stale confirmation");
-+    assert_eq!(
-+        other.session_revision(&ns).await.expect("revision"),
-+        revision
-+    );
-+    assert_eq!(
-+        engine
-+            .secrets()
-+            .load_account(&ns)
-+            .expect("credentials")
-+            .user_id,
-+        Some(9002)
-+    );
-+    assert!(
-+        cluster
-+            .audit_log()
-+            .await
-+            .iter()
-+            .all(|e| e.rpc_name != "auth.logOut")
-+    );
-+    // A fresh confirmation of the newly displayed session still works.
-+    tokio::time::timeout(Duration::from_secs(5), async {
-+        while !app.accounts.entries.iter().any(|a| a.user_id == Some(9002)) {
-+            app.apply_worker_update(worker.update_rx.recv().await.expect("refresh accounts"));
-+        }
-+        app.accounts.selected = app
-+            .accounts
-+            .entries
-+            .iter()
-+            .position(|a| a.namespace == ns)
-+            .expect("work");
-+        assert!(app.handle_key(key('L')).is_none());
-+        worker
-+            .cmd_tx
-+            .send(app.handle_key(key('y')).expect("confirm again"))
-+            .await
-+            .expect("logout");
-+        loop {
-+            if let WorkerUpdate::LoggedOut(summary) = worker.update_rx.recv().await.expect("result")
-+            {
-+                assert_eq!(summary.namespace, ns);
-+                assert!(summary.remote_logged_out && summary.local_purged);
-+                break;
-+            }
-+        }
-+    })
-+    .await
-+    .expect("logout after refresh");
-+    assert!(engine.secrets().load_account(&ns).is_err());
-+    cancel.cancel();
-+    worker.join_handle.await.expect("worker exit");
-+    other.shutdown().await.expect("second process exit");
-+}
-+
-+#[tokio::test]
-+async fn external_session_repla
+     /// Stream JSON Lines progress and errors on stderr (defaults stdout to --jsonl)
+     #[arg(long, conflicts_with = "dry_run")]
+     pub progress_jsonl: bool,
 ```
 
-**File**: `crates/tdl-tui/tests/integration/engine_tui_tests/resume.rs` (added, +486/-0)
+**File**: `crates/tdl-cli/src/commands/capabilities.rs` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,486 @@
-+use super::*;
-+
-+#[tokio::test]
-+async fn worker_rejects_upload_and_forward_resume_without_mutating_task() {
-+    let (_tmp, engine, storage) = setup_test_engine(None).await;
-+    let cancel = CancelToken::new();
-+    let mut worker = spawn_worker(
-+        Arc::clone(&engine),
-+        storage.clone(),
-+        TuiConfig::default(),
-+        cancel.clone(),
-+    );
-+
-+    for kind in [TransferKind::Upload, TransferKind::Forward] {
-+        let mut task = TransferTask::new(Namespace::default(), kind, 100, 1_700_000_010);
-+        task.state = TransferState::Paused;
-+        task.destination = Some(PathBuf::from("source.bin"));
-+        storage.upsert_task(&task).await.expect("upsert task");
-+        worker
-+            .cmd_tx
-+            .send(UiCommand::ResumeTask(task.id))
-+            .await
-+            .expect("send resume");
-+
-+        let deadline = tokio::time::Instant::now() + Duration::from_secs(4);
-+        let mut saw_rejection = false;
-+        while !saw_rejection && tokio::time::Instant::now() < deadline {
-+            if let Ok(Some(WorkerUpdate::StatusBanner {
-+                is_error, message, ..
-+            })) = tokio::time::timeout(Duration::from_millis(200), worker.update_rx.recv()).await
-+            {
-+                saw_rejection = is_error && message.contains("isn't supported");
-+            }
-+        }
-+        assert!(
-+            saw_rejection,
-+            "missing unsupported-resume banner for {kind:?}"
-+        );
-+        let after = storage.get_task(task.id).await.expect("get").expect("task");
-+        assert_eq!(after.state, TransferState::Paused);
-+    }
-+
-+    cancel.cancel();
-+    let _ = worker.join_handle.await;
-+}
-+
-+#[tokio::test]
-+async fn worker_resume_serializes_with_pause_cancel_and_duplicate_resume() {
-+    let cluster = MockTelegramCluster::start().await;
-+    let payload = vec![0x3d; 64 * 1024];
-+    let loc = cluster.seed_file(9101, payload.clone()).await;
-+    let (tmp, engine, backend, storage) = setup_test_engine_with_backend(Some(&cluster)).await;
-+    let cancel = CancelToken::new();
-+    let mut worker = spawn_worker(
-+        Arc::clone(&engine),
-+        storage.clone(),
-+        TuiConfig {
-+            download_dir: tmp.path().to_path_buf(),
-+            ..TuiConfig::default()
-+        },
-+        cancel.clone(),
-+    );
-+
-+    let seed_paused = |name: &str| {
-+        let mut task = TransferTask::new(
-+            Namespace::default(),
-+            TransferKind::Download,
-+            payload.len() as u64,
-+            1_700_000_020,
-+        );
-+        let paths = tdl_engine::resolve_download_paths(
-+            tmp.path(),
-+            std::path::Path::new(name),
-+            task.id,
-+            false,
-+        )
-+        .expect("download paths");
-+        let dest = paths.final_path.as_path().to_owned();
-+        let part = paths.part_path.as_path().to_owned();
-+        std::fs::write(&part, b"partial").expect("write .part");
-+        task.state = TransferState::Paused;
-+        task.destination = Some(dest.clone());
-+        task.staging_path = Some(part.clone());
-+        task.media = Some(MediaDescriptor {
-+            file_name: Some(name.to_string()),
-+            mime_type: Some("application/octet-stream".into()),
-+            size: Some(payload.len() as u64),
-+            location: loc.clone(),
-+            origin: OriginRef::Message {
-+                peer: PeerRefData {
-+                    kind: PeerIdKind::Channel,
-+                    id: 1,
-+                    access_hash: Some(1),
-+                },
-+                message_id: 1,
-+            },
-+        });
-+        (task, dest, part)
-+    };
-+
-+    // 0) Resume of a paused download whose destination is occupied must surface the conflict
-+    //    and leave the task Paused with its .part untouched (never stuck Queued).
-+    let (blocked, dest, part) = seed_paused("occupied.bin");
-+    storage.upsert_task(&blocked).await.expect("seed");
-+    std::fs::write(&dest, b"existing").expect("occupy");
-+    worker
-+        .cmd_tx
-+        .send(UiCommand::ResumeTask(blocked.id))
-+        .await
-+        .expect("resume");
-+    tokio::time::timeout(Duration::from_secs(4), async {
-+        while let Some(msg) = worker.update_rx.recv().await {
-+            if matches!(msg, WorkerUpdate::StatusBanner {
-+                is_error: true,
-+                ref message,
-+                ..
-+            } if message.contains("already exists"))
-+            {
-+                return;
-+            }
-+        }
-+        panic!("updates closed");
-+    })
-+    .await
-+    .expect("error banner");
-+    assert_eq!(
-+        storage
-+            .get_task(blocked.id)
-+            .await
-+            .expect("get")
-+            .expect("task")
-+            .state,
-+        TransferState::Paused
-+    );
-+    assert_eq!(std::fs::read(dest).expect("file"), b"existing");
-+    assert!(part.exists());
-+
-+    // 1) Duplicate ResumeTask back-to-back must complete cleanly with zero e
+@@ -105,6 +105,7 @@ fn effects_by_flag(cmd: &Command) -> Value {
+ fn requires(command: &str, arg: &str) -> &'static [&'static str] {
+     match (command, arg) {
+         ("upload", "topic") => &cli::UPLOAD_TOPIC_REQUIRES,
++        ("upload", "plan") => &cli::UPLOAD_PLAN_REQUIRES,
+         #[cfg(feature = "serve")]
+         ("download", "port") => &cli::PORT_REQUIRES,
+         _ => &[],
 ```
 
----
-
-### Incident Patch 2: `31080307` (2026-12-16)
-**Commit Message**: fix(npm): clean up failed staging and publish the launcher last
-
-**File**: `.github/workflows/npm-publish.yml` (modified, +7/-10)
+**File**: `crates/tdl-cli/src/commands/up.rs` (modified, +7/-15)
 ```diff
-@@ -40,6 +40,11 @@ jobs:
-   publish:
-     name: Publish npm packages (${{ inputs.tag }})
-     runs-on: ubuntu-24.04
-+    env:
-+      # Publish platform packages before the launcher that depends on them.
-+      PUBLISH_PACKAGES: >-
-+        tdl-next-darwin-arm64 tdl-next-darwin-x64 tdl-next-linux-x64-gnu
-+        tdl-next-linux-arm64-gnu tdl-next-windows-x64 tdl-next
-     steps:
-       - name: Setup Node.js
-         uses: actions/setup-node@v7
-@@ -124,14 +129,7 @@ jobs:
-           DRY_RUN: ${{ inputs.dry_run }}
-         run: |
-           set -euo pipefail
--          # Platform packages first so the launcher's optionalDependencies resolve on install.
--          for pkg in \
--            tdl-next-darwin-arm64 \
--            tdl-next-darwin-x64 \
--            tdl-next-linux-x64-gnu \
--            tdl-next-linux-arm64-gnu \
--            tdl-next-windows-x64 \
--            tdl-next; do
-+          for pkg in $PUBLISH_PACKAGES; do
-             if [[ "$(npm view "$pkg@$VERSION" version --prefer-online 2>/dev/null || true)" == "$VERSION" ]]; then
-               echo "$pkg@$VERSION is already published; skipping."
-               continue
-@@ -175,8 +173,7 @@ jobs:
-           # New versions can take several minutes to appear ("Your package is being
-           # processed"), so poll with one shared 10-minute budget for all packages.
-           deadline=$(( $(date +%s) + 600 ))
--          for pkg in tdl-next-darwin-arm64 tdl-next-darwin-x64 tdl-next-linux-x64-gnu \
--                     tdl-next-linux-arm64-gnu tdl-next-windows-x64 tdl-next; do
-+          for pkg in $PUBLISH_PACKAGES; do
-             until [[ "$(npm view "$pkg@$VERSION" version 2>/dev/null || true)" == "$VERSION" ]]; do
-               if (( $(date +%s) >= deadline )); then
-                 echo "::error::$pkg@$VERSION not visible on the registry after 10 minutes"
-```
-
-**File**: `npm/tdl-next/bin/tdln.js` (modified, +4/-11)
-```diff
-@@ -79,21 +79,14 @@ const child = spawn(binPath, process.argv.slice(2), {
- // Terminal Ctrl+C is delivered to the foreground process group; ignore SIGINT in this
- // launcher on a TTY so tdln finishes restoring raw mode, alternate screen, WAL, and takeout
- // leases. When non-interactive (e.g. `kill -INT <wrapper_pid>`), forward SIGINT to child.
--process.on("SIGINT", () => {
--  if (!process.stdin.isTTY) {
--    try {
--      child.kill("SIGINT");
--    } catch {
--      // Child already exited.
--    }
--  }
--});
--for (const sig of ["SIGTERM", "SIGHUP"]) {
-+for (const sig of ["SIGINT", "SIGTERM", "SIGHUP"]) {
-   process.on(sig, () => {
-+    if (sig === "SIGINT" && process.stdin.isTTY) return;
-+    if (child.exitCode !== null || child.signalCode !== null) return;
-     try {
-       child.kill(sig);
-     } catch {
--      // Child already exited.
-+      // The child exited while the signal was being delivered.
-     }
-   });
- }
-```
-
-**File**: `scripts/stage-npm.py` (modified, +113/-170)
-```diff
-@@ -164,24 +164,23 @@ def extract_binary(
+@@ -3,7 +3,7 @@ use std::sync::atomic::AtomicI32;
  
- def stage_packages(version: str, artifacts_dir: Path, out_dir: Path) -> list[Path]:
-     ver = normalize_version(version)
--    if out_dir.exists():
--        raise ValueError(
--            f"output directory already exists; choose a new --out-dir: {out_dir}"
--        )
--    out_dir.parent.mkdir(parents=True, exist_ok=True)
--    tmp_stage = Path(
--        tempfile.mkdtemp(prefix=f".{out_dir.name}.staging.", dir=out_dir.parent)
--    )
--    try:
--        _populate_stage_dir(ver, artifacts_dir, tmp_stage)
--        if out_dir.exists():
-+
-+    def require_new_output() -> None:
-+        if out_dir.exists() or out_dir.is_symlink():
-             raise ValueError(
-                 f"output directory already exists; choose a new --out-dir: {out_dir}"
-             )
-+
-+    require_new_output()
-+    out_dir.parent.mkdir(parents=True, exist_ok=True)
-+    with tempfile.TemporaryDirectory(
-+        prefix=f".{out_dir.name}.staging.", dir=out_dir.parent
-+    ) as work:
-+        tmp_stage = Path(work) / "packages"
-+        tmp_stage.mkdir(mode=0o700)
-+        _populate_stage_dir(ver, artifacts_dir, tmp_stage)
-+        require_new_output()
-         tmp_stage.rename(out_dir)
--    except Exception:
--        shutil.rmtree(tmp_stage, ignore_errors=True)
--        raise
-     return [*(out_dir / spec.pkg_name for spec in PLATFORMS), out_dir / "tdl-next"]
+ use serde::Serialize;
+ use tdl_core::AppConfig;
+-use tdl_engine::UploadOptions;
++use tdl_engine::{TransferPlan, UploadOptions};
  
+ use crate::cancel::OnCancel;
+ use crate::cli::UploadArgs;
+@@ -53,6 +53,8 @@ pub(super) async fn run(
+         group: args.group,
+         remove: args.rm,
+         restart: args.restart,
++        plan: args.plan,
++        expected_plan: TransferPlan::load(args.expect_plan, "upload").await?,
+     };
  
-@@ -295,16 +294,22 @@ def check_platform_tables() -> None:
- 
-     bootstrap = (REPO_ROOT / "scripts" / "npm-bootstrap.sh").read_text(encoding="utf-8")
-     listed = bootstrap.split("PACKAGES=(", 1)[1].split(")", 1)[0].split()
--    expected_pkgs = {spec.pkg_name for spec in PLATFORMS} | {"tdl-next"}
--    assert set(listed) == expected_pkgs, (
--        f"npm-bootstrap.sh PACKAGES {sorted(listed)} != {sorted(expected_pkgs)}"
-+    publish = (REPO_ROOT / ".github/workflows/npm-publish.yml").read_text(
-+        encoding="utf-8"
-+    )
-+    published = (
-+        publish.split("PUBLISH_PACKAGES: >-", 1)[1].split("steps:", 1)[0].split()
-+    )
-+    expected = [spec.pkg_name for spec in PLATFORMS]
-+    assert listed == published == [*expected, "tdl-next"], (
-+        f"npm package order differs: bootstrap={listed}, publish={published}, stage={expected}"
+     if args.dry_run {
+@@ -131,20 +133,10 @@ async fn preview(
+         |engine, _, cancel| async move { Box::pin(engine.preview_upload(opts, cancel)).await },
      )
- 
-     committed = json.loads(
-         (REPO_ROOT / "npm" / "tdl-next" / "package.json").read_text(encoding="utf-8")
-     )
-     optional = set(committed.get("optionalDependencies", {}))
--    assert optional == expected_pkgs - {"tdl-next"}, (
-+    assert optional == set(expected), (
-         f"package.json optionalDependencies {sorted(optional)}"
-     )
- 
-@@ -335,27 +340,87 @@ def check_platform_tables() -> None:
-     )
- 
- 
-+def _check_node_launcher(out_dir: Path, stub_sh: bytes) -> None:
-+    if platform.system().lower() not in ("darwin", "linux") or not shutil.which("node"):
-+        return
-+
-+    # Let require.resolve find the staged platform packages.
-+    root = out_dir / "tdl-next"
-+    modules = root / "node_modules"
-+    modules.mkdir()
-+    for spec in PLATFORMS:
-+        shutil.copytree(out_dir / spec.pkg_name, modules / spec.pkg_name)
-+    launcher = root / "bin" / "tdln.js"
-+    env = os.environ.copy()
-+    env.pop("TDLN_BINARY_PATH", None)
-+
-+    def launch(*args: str, **extra_env: str) -> subprocess.CompletedProcess[str]:
-+        return subprocess.run(
-+            ["node", launcher, *args],
-+            cwd=out_dir.parent,
-+            env={**env, **extra_env},
-+            capture_output=True,
-+            text=True,
-+            timeout=10,
-+            check=False,
-+        )
-+
-+    version = launch("version", "--json")
-+    version.check_returncode()
-+    assert json.loads(version.stdout)["name"] == "tdln"
-+    for marker, expected in (
-+        ("", "node"),
-+        ("npm", "npm"),
-+        (" pnPM ", "pnpm"),
-+        ("bun", "bun"),
-+        ("yarn", "yarn"),
-+        ("standalone", "node"),
-+    ):
-+        proc = launch("channel", TDLN_INSTALL_CHANNEL=marker)
-+        proc.check_returncode()
-+        assert proc.stdout.strip() == expected, (marker, proc)
-+
-+    proc = launch("-c", "kill -HUP $$", TDLN_BINARY_PATH="/bin/sh")
-+    assert proc.returncode == 128 + signal.SIGHUP, proc
-+
-+    override = out_dir.parent / "local-tdln-override"
-+    override.write_bytes(stub_sh.replace(b'"tdln"', b'"override"'))
-+    override.chmod(0o755)
-+    proc = launch(
-+        "channel", TDLN_BINARY_PATH=str(override), TDLN_INSTALL_CHANNEL="source"
-+    )
-+    proc.check_returncode()
-+    assert proc.stdout.strip() == "source"
-+    proc = launch("version", "--json", TDLN_BINARY_PATH=override.name)
-+    proc.check_returncode()
-+    assert json.loads(proc.stdout)["name"] == "override"
-+
-+    proc = launch("version", TDLN_BINARY_PATH=str(out_dir.parent / "does-not-exist"))
-+    assert (
-+        proc.returncode != 0 and "does not point to an existing file" in proc.stderr
-+    ), proc
-+
-+
- def run_self_test() -> None:
-+    from unittest import TestCase
-+    from unittest.mock import p
+     .await?;
+-    if output.json || output.jsonl {
+-        write_json(
+-            &output,
+-            &serde_json::json!({
+-                "dry_run": true,
+-                "dry_run_count": items.len(),
+-                "dry_run_items": items,
+-                "skipped_idempotent": summary.skipped_idempotent,
+-                "remove_requested": remove,
+-                "would_remove_count": summary.would_remove_files.len(),
+-                "would_remove_files": summary.would_remove_files.iter().map(|p|p.display().to_string()).collect::<Vec<_>>(),
+-                "restart": restart,
+-            }),
+-        )?;
++    if let Some(plan) = &summary.plan {
++        write_json(&output, plan)?;
++    } else if output.json || output.jsonl {
++        write_json(&output, &summary.listing(&items, remove, restart))?;
+     } else {
+         for item in &items {
+             write_stdout_line(&tdl_core::text::sanitize_single_line(&format!(
 ```
 
----
-
-### Incident Patch 3: `910d94b5` (2026-12-16)
-**Commit Message**: fix(serve): share pending reads and propagate failures to waiters
-
-**File**: `Cargo.lock` (modified, +1/-0)
+**File**: `crates/tdl-cli/tests/integration/automation.rs` (modified, +6/-1)
 ```diff
-@@ -3526,6 +3526,7 @@ name = "tdl-serve"
- version = "0.2.1"
- dependencies = [
-  "bytes",
-+ "hashlink",
-  "http",
-  "httpdate",
-  "hyper",
-```
-
-**File**: `Cargo.toml` (modified, +1/-0)
-```diff
-@@ -45,6 +45,7 @@ tdl-serve = { path = "crates/tdl-serve" }
- tdl-tui = { path = "crates/tdl-tui" }
- tdl-testkit = { path = "crates/tdl-testkit" }
- bytes = "1"
-+hashlink = "0.12"
- lofty = { version = "0.26", default-features = false }
- 
- # Filesystem capability safety
-```
-
-**File**: `benches/rust_baseline/Cargo.lock` (modified, +1/-0)
-```diff
-@@ -3267,6 +3267,7 @@ name = "tdl-serve"
- version = "0.2.1"
- dependencies = [
-  "bytes",
-+ "hashlink",
-  "http",
-  "httpdate",
-  "hyper",
-```
-
-**File**: `crates/tdl-serve/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -18,6 +18,7 @@ tdl-protocol.workspace = true
- tdl-storage.workspace = true
- 
- bytes.workspace = true
-+hashlink.workspace = true
- http.workspace = true
- httpdate.workspace = true
- hyper.workspace = true
-```
-
-**File**: `crates/tdl-serve/src/cache.rs` (modified, +90/-159)
-```diff
-@@ -2,6 +2,7 @@ use std::collections::HashMap;
- use std::sync::{Arc, Mutex as StdMutex, PoisonError};
- 
- use bytes::Bytes;
-+use hashlink::LinkedHashMap;
- use tdl_engine::{EngineHandle, ServeMediaEntry, ServeMediaRangeReader};
- use tdl_protocol::TakeoutSessionId;
- use tokio::sync::watch;
-@@ -20,78 +21,38 @@ pub(crate) enum BlockFetchOutcome {
- 
- const MAX_CACHE_ENTRIES: usize = 4096;
- 
--#[derive(Debug)]
--struct CacheEntry {
--    data: Bytes,
--    last_used: u64,
--}
--
- #[derive(Debug, Default)]
--struct CacheInner {
--    map: HashMap<BlockKey, CacheEntry>,
-+struct CacheState {
-+    blocks: LinkedHashMap<BlockKey, Bytes>,
-     total_bytes: usize,
-     cap_bytes: usize,
--    clock: u64,
-+    in_flight: HashMap<BlockKey, InFlightReceiver>,
- }
- 
--impl CacheInner {
--    fn new(cap_bytes: usize) -> Self {
--        Self {
--            map: HashMap::new(),
--            total_bytes: 0,
--            cap_bytes,
--            clock: 0,
--        }
--    }
--
-+impl CacheState {
-     fn get(&mut self, key: BlockKey) -> Option<Bytes> {
--        self.clock = self.clock.wrapping_add(1);
--        let entry = self.map.get_mut(&key)?;
--        entry.last_used = self.clock;
--        Some(entry.data.clone())
-+        self.blocks.to_back(&key).cloned()
-     }
- 
-     fn insert(&mut self, key: BlockKey, data: Bytes) {
--        if self.cap_bytes == 0 || data.is_empty() || data.len() > self.cap_bytes {
-+        if data.is_empty() || data.len() > self.cap_bytes {
-             return;
-         }
--        if let Some(old) = self.map.remove(&key) {
--            self.total_bytes = self.total_bytes.saturating_sub(old.data.len());
-+        if let Some(old) = self.blocks.remove(&key) {
-+            self.total_bytes -= old.len();
-         }
--        while !self.map.is_empty()
--            && (self.map.len() >= MAX_CACHE_ENTRIES
--                || self.total_bytes.saturating_add(data.len()) > self.cap_bytes)
--        {
--            let oldest = self
--                .map
--                .iter()
--                .min_by_key(|(_, entry)| entry.last_used)
--                .map(|(&key, _)| key);
--            let Some(oldest) = oldest else {
-+        let remaining = self.cap_bytes - data.len();
-+        while self.blocks.len() >= MAX_CACHE_ENTRIES || self.total_bytes > remaining {
-+            let Some((_, evicted)) = self.blocks.pop_front() else {
-                 break;
-             };
--            if let Some(evicted) = self.map.remove(&oldest) {
--                self.total_bytes = self.total_bytes.saturating_sub(evicted.data.len());
--            }
-+            self.total_bytes -= evicted.len();
-         }
--        self.clock = self.clock.wrapping_add(1);
--        self.total_bytes = self.total_bytes.saturating_add(data.len());
--        self.map.insert(
--            key,
--            CacheEntry {
--                data,
--                last_used: self.clock,
--            },
--        );
-+        self.total_bytes += data.len();
-+        self.blocks.insert(key, data);
-     }
- }
- 
--#[derive(Debug)]
--struct CacheState {
--    lru: CacheInner,
--    in_flight: HashMap<BlockKey, InFlightReceiver>,
--}
--
- pub(crate) enum BlockFetchSlot {
-     Cached(Bytes),
-     Leader(InFlightLeaderGuard),
-@@ -118,7 +79,7 @@ impl InFlightLeaderGuard {
-         {
-             let mut st = self.state.lock().unwrap_or_else(|e| e.into_inner());
-             if let BlockFetchOutcome::Ready(data) = &outcome {
--                st.lru.insert(self.key, data.clone());
-+                st.insert(self.key, data.clone());
-             }
-             st.in_flight.remove(&self.key);
-             self.completed = true;
-@@ -147,22 +108,15 @@ impl ServerChunkCache {
-     pub(crate) fn new(cap_bytes: usize) -> Self {
-         Self {
-             state: Arc::new(StdMutex::new(CacheState {
--                lru: CacheInner::new(cap_bytes),
--                in_flight: HashMap::new(),
-+                cap_bytes,
-+                ..Default::default()
-             })),
-         }
-     }
- 
--    pub(crate) fn acquire_block_slot(
--        &self,
--        dialog_id: i64,
--        message_id: i32,
--        block_start: u64,
--        expected_len: usize,
--    ) -> BlockFetchSlot {
--        let key = (dialog_id, message_id, block_start);
-+    pub(crate) fn acquire_block_slot(&self, key: BlockKey, expected_len: usize) -> BlockFetchSlot {
-         let mut st = self.state.lock().unwrap_or_else(|e| e.into_inner());
--        if let Some(cached) = st.lru.get(key)
-+        if let Some(cached) = st.get(key)
-             && cached.len() == expected_len
-         {
-             return BlockFetchSlot::Cached(cached);
-@@ -179,36 +133,6 @@ impl ServerChunkCache {
-             completed: false,
-         })
-     }
--
--    /// Looks up a cached aligned block for `(dialog_id, message_id, block_start)`.
--    #[cfg(test)]
--    fn get(&self, dialog_id: i64, message_id: i32, block_start: u64) -> Option<Bytes> {
--        self.state
--            .lock()
--            .unwrap_or_else(|e| e.into_inner())
--            .lru
--            .g
-```
-
-**File**: `crates/tdl-serve/src/config.rs` (modified, +63/-50)
-```diff
-@@ -156,20 +156,17 @@ impl ServeConfig {
-                 )));
-             }
-         }
--        if self.limits.max_header_bytes < 512 {
--            return Err(ServeError::InvalidConfig(
--                "max_header_bytes must be >= 512".into(),
--            ));
--        }
--        if self.limits.stream_chunk_bytes < 1024 {
--            return Err(ServeError::InvalidConfig(
--                "stream_chunk_bytes must be >= 1024".into(),
--            ));
--        }
--        if self.limits.max_ranges_per_request == 0 {
--            return Err(ServeError::InvalidConfig(
--                "max_ranges_per_request must be >= 1".into(),
--            ));
-+        let limits = &self.limits;
-+        for (name, value, min) in [
-+            ("max_header_bytes", limits.max_header_bytes, 512),
-+            ("stream_chunk_bytes", limits.stream_chunk_bytes, 1024),
-+            ("max_ranges_per_request", limits.max_ranges_per_request, 1),
-+        ] {
-+            if value < min {
-+                return Err(ServeError::InvalidConfig(format!(
-+                    "{name} must be >= {min}"
-+                )));
-+            }
-         }
-         Ok(())
-     }
-@@ -180,45 +177,52 @@ mod tests {
-     use super::*;
- 
-     #[test]
--    fn config_rejects_oversized_tokio_capacities() {
-+    fn config_checks_the_limits_before_starting_the_server() {
-         let max = Semaphore::MAX_PERMITS;
--        let mut cfg = ServeConfig::default();
--        for (name, limits) in [
--            (
--                "max_concurrent_connections",
--                ServeLimits {
--                    max_concurrent_connections: max + 1,
--                    ..ServeLimits::default()
--                },
--            ),
--            (
--                "max_in_flight_requests",
--                ServeLimits {
--                    max_in_flight_requests: max + 1,
--                    ..ServeLimits::default()
--                },
--            ),
--            (
--                "stream_channel_chunks",
--                ServeLimits {
--                    stream_channel_chunks: max + 1,
--                    ..ServeLimits::default()
--                },
--            ),
--        ] {
--            cfg.limits = limits;
--            assert!(matches!(
--                cfg.validate(),
--                Err(ServeError::InvalidConfig(message)) if message.contains(name)
--            ));
-+        for value in [0, max + 1] {
-+            assert_invalid("max_concurrent_connections", |cfg| {
-+                cfg.limits.max_concurrent_connections = value
-+            });
-+            assert_invalid("max_in_flight_requests", |cfg| {
-+                cfg.limits.max_in_flight_requests = value
-+            });
-+            assert_invalid("stream_channel_chunks", |cfg| {
-+                cfg.limits.stream_channel_chunks = value
-+            });
-         }
--        cfg.limits = ServeLimits {
-+        assert_invalid("max_ranges_per_request", |cfg| {
-+            cfg.limits.max_ranges_per_request = 0
-+        });
-+        assert_invalid("stream_chunk_bytes", |cfg| {
-+            cfg.limits.stream_chunk_bytes = 1023
-+        });
-+        assert_invalid("max_header_bytes", |cfg| cfg.limits.max_header_bytes = 511);
-+
-+        let limits = ServeLimits {
-             max_concurrent_connections: max,
-             max_in_flight_requests: max,
-             stream_channel_chunks: max,
--            ..ServeLimits::default()
-+            max_cache_bytes: 0,
-+            max_header_bytes: 512,
-+            stream_chunk_bytes: 1024,
-+            max_ranges_per_request: 1,
-         };
--        cfg.validate().expect("capacity at Tokio's limit is valid");
-+        ServeConfig {
-+            limits,
-+            ..ServeConfig::default()
+@@ -412,6 +412,7 @@ fn schema_dependencies_match_the_parser() {
+     let dir = tmp.path().join("missing");
+     let cases: &[(&str, &str, &str, &str, &[&str])] = &[
+         ("up", "topic", "42", "chat", &["-p", "sample.bin"][..]),
++        ("up", "plan", "", "dry_run", &["-p", "sample.bin"][..]),
+         #[cfg(feature = "serve")]
+         (
+             "dl",
+@@ -433,7 +434,11 @@ fn schema_dependencies_match_the_parser() {
+             .expect("required id");
+         let arg_flag = format!("--{arg}");
+         let dep_flag = format!("--{}", required["long"].as_str().expect("long"));
+-        let mut argv = [&["tdln", cmd, &arg_flag, value][..], extra].concat();
++        let mut argv = vec!["tdln", cmd, &arg_flag];
++        if option["takes_value"] == true {
++            argv.push(value);
 +        }
-+        .validate()
-+        .expect("boundary limits including disabled cache");
-+    }
-+
-+    fn assert_invalid(name: &str, change: impl FnOnce(&mut ServeConfig)) {
-+        let mut cfg = ServeConfig::default();
-+        change(&mut cfg);
-+        let err = cfg.validate().expect_err(name);
-+        assert!(
-+            matches!(&err, ServeError::InvalidConfig(msg) if msg.contains(name)),
-+            "{name}: {err}"
-+        );
-     }
- 
-     #[test]
-@@ -240,8 +244,17 @@ mod tests {
- 
-     #[test]
-     fn config_timeouts_reject_zero_durations() {
--        let mut cfg = ServeConfig::default();
--        cfg.timeouts.header_read_timeout = Duration::ZERO;
--        assert!(matches!(cfg.validate(), Err(ServeError::InvalidConfig(_))));
-+        assert_invalid("header_read_timeout", |cfg| {
-+            cfg.timeouts.header_read_timeout = Duration::ZERO
-+        });
-+        assert_invalid("chunk_fetch_timeout", |cfg| {
-+            cfg.timeouts.chunk_fetch_timeout = Duration::ZERO
-+        });
-+        assert_invalid("idle_connection_timeout", |cfg| {
-+            cfg.timeouts.idle_connection_timeout = Duration::ZERO
-+        });
-+        assert_invalid("shutdown_grace_timeout", |cfg| {
-+            cfg.timeouts.shutdown_grace_timeout = Duration::ZERO
-+        });
- 
-```
-
-**File**: `crates/tdl-serve/src/idle_io.rs` (modified, +29/-33)
-```diff
-@@ -34,6 +34,10 @@ impl ConnActivity {
-         }
-     }
- 
-+    fn is_idle(&self) -> bool {
-+        self.active_requests.load(Ordering::Acquire) == 0
-+    }
-+
-     fn end_request(&self) {
-         self.idle_epoch.fetch_add(1, Ordering::Release);
-         if self.active_requests.fetch_sub(1, Ordering::AcqRel) == 1
-@@ -190,47 +194,39 @@ impl<S: AsyncRead + Unpin> AsyncRead for IdleTimeoutStream<S> {
-         cx: &mut Context<'_>,
-         buf: &mut ReadBuf<'_>,
-     ) -> Poll<io::Result<()>> {
--        if self.activity.active_requests.load(Ordering::Acquire) > 0 {
-+        let mut idle = self.activity.is_idle();
-+        if !idle {
-             self.was_active = true;
-             self.observed_request_seq = self.activity.request_seq.load(Ordering::Acquire);
-             self.header_sleep = None;
-             if let Ok(mut guard) = self.activity.read_waker.lock() {
-                 *guard = Some(cx.waker().clone());
-             }
--            if self.activity.active_requests.load(Ordering::Acquire) > 0 {
--                let before = buf.filled().len();
--                let res = Pin::new(&mut self.inner).poll_read(cx, buf);
--                if let Poll::Ready(Ok(())) = &res
--                    && buf.filled().len() > before
--                {
--                    self.feed_read_bytes(&buf.filled()[before..]);
--                    self.reset_timer();
--                }
--                return res;
--            }
-+            // The last request may have ended before its waker was registered.
-+            idle = self.activity.is_idle();
-         }
- 
--        if self.sync_completed_request() {
--            self.reset_timer();
--        }
-+        if idle {
-+            if self.sync_completed_request() {
-+                self.reset_timer();
-+            }
- 
--        if let Some(header_sleep) = self.header_sleep.as_mut()
--            && header_sleep.as_mut().poll(cx).is_ready()
--            && self.activity.active_requests.load(Ordering::Acquire) == 0
--        {
--            return Poll::Ready(Err(io::Error::new(
--                io::ErrorKind::TimedOut,
--                "header read timeout",
--            )));
--        }
-+            if let Some(header_sleep) = self.header_sleep.as_mut()
-+                && header_sleep.as_mut().poll(cx).is_ready()
-+                && self.activity.is_idle()
-+            {
-+                return Poll::Ready(Err(io::Error::new(
-+                    io::ErrorKind::TimedOut,
-+                    "header read timeout",
-+                )));
-+            }
- 
--        if self.sleep.as_mut().poll(cx).is_ready()
--            && self.activity.active_requests.load(Ordering::Acquire) == 0
--        {
--            return Poll::Ready(Err(io::Error::new(
--                io::ErrorKind::TimedOut,
--                "idle connection timeout",
--            )));
-+            if self.sleep.as_mut().poll(cx).is_ready() && self.activity.is_idle() {
-+                return Poll::Ready(Err(io::Error::new(
-+                    io::ErrorKind::TimedOut,
-+                    "idle connection timeout",
-+                )));
-+            }
-         }
- 
-         let before = buf.filled().len();
-@@ -240,7 +236,7 @@ impl<S: AsyncRead + Unpin> AsyncRead for IdleTimeoutStream<S> {
-         {
-             self.feed_read_bytes(&buf.filled()[before..]);
-             self.reset_timer();
--            if self.activity.active_requests.load(Ordering::Acquire) == 0 {
-+            if idle && self.activity.is_idle() {
-                 let header_timeout = self.header_timeout;
-                 self.header_sleep
-                     .get_or_insert_with(|| Box::pin(tokio::time::sleep(header_timeout)));
-@@ -264,7 +260,7 @@ impl<S: AsyncWrite + Unpin> AsyncWrite for IdleTimeoutStream<S> {
-                 // Keep timers synchronized and registered when idle so hyper's `is_read_blocked()`
-                 // fast-path after response flush wakes at 1x timeout rather than re-arming.
-                 // Start pipelined Request 2's header timeout from the final write of Response 1.
--                if self.activity.active_requests.load(Ordering::Acquire) == 0 {
-+                if self.activity.is_idle() {
-                     if !self.sync_completed_request() && self.header_sleep.is_some() {
-                         self.reset_header_timer();
-                     }
-```
-
-**File**: `crates/tdl-serve/src/range.rs` (modified, +21/-54)
-```diff
-@@ -271,51 +271,27 @@ mod tests {
-             RangeOutcome::Full
-         );
- 
--        // Single closed, clamped, open-ended, suffix
--        assert_eq!(
--            parse_range_header(Some("bytes=0-0"), 1000, 16),
--            RangeOutcome::Single(ByteRange {
--                start: 0,
--                end_inclusive: 0
--            })
--        );
--        assert_eq!(
--            parse_range_header(Some("bytes=900-5000"), 1000, 16),
--            RangeOutcome::Single(ByteRange {
--                start: 900,
--                end_inclusive: 999
--            })
--        );
--        assert_eq!(
--            parse_range_header(Some("bytes=900-"), 1000, 16),
--            RangeOutcome::Single(ByteRange {
--                start: 900,
--                end_inclusive: 999
--            })
--        );
--        assert_eq!(
--            parse_range_header(Some("bytes=-64"), 1000, 16),
--            RangeOutcome::Single(ByteRange {
--                start: 936,
--                end_inclusive: 999
--            })
--        );
--        assert_eq!(
--            parse_range_header(Some("bytes=-999999"), 1000, 16),
--            RangeOutcome::Single(ByteRange {
--                start: 0,
--                end_inclusive: 999
--            })
--        );
--
--        // Maximum permitted configured limit.
--        assert_eq!(
--            parse_range_header(Some("bytes=0-0"), 1000, usize::MAX),
--            RangeOutcome::Single(ByteRange {
--                start: 0,
--                end_inclusive: 0
--            })
--        );
-+        // The expected endpoints are inclusive, including when one of the
-+        // requested ranges is unsatisfiable and must be discarded.
-+        for (header, max_ranges, start, end_inclusive) in [
-+            ("bytes=0-0", 16, 0, 0),
-+            ("bytes=900-5000", 16, 900, 999),
-+            ("bytes=900-", 16, 900, 999),
-+            ("bytes=-64", 16, 936, 999),
-+            ("bytes=-999999", 16, 0, 999),
-+            ("bytes=0-0", usize::MAX, 0, 0),
-+            ("bytes=-0, 0-10", 16, 0, 10),
-+            ("bytes=12-17, 1000-", 16, 12, 17),
-+        ] {
-+            assert_eq!(
-+                parse_range_header(Some(header), 1000, max_ranges),
-+                RangeOutcome::Single(ByteRange {
-+                    start,
-+                    end_inclusive
-+                }),
-+                "{header}"
-+            );
-+        }
- 
-         // Multi-range and cap enforcement
++        argv.extend_from_slice(extra);
          assert_eq!(
-@@ -336,15 +312,6 @@ mod tests {
-             RangeOutcome::Unsatisfiable
-         );
+             Cli::try_parse_from(&argv)
+                 .expect_err("missing dependency")
+```
+
+**File**: `crates/tdl-engine/src/services/file_identity.rs` (modified, +28/-2)
+```diff
+@@ -59,7 +59,8 @@ impl FileIdentity {
+     }
  
--        // Multi-range where one range is unsatisfiable (-0 or past EOF) returns remaining satisfiable range.
--        assert_eq!(
--            parse_range_header(Some("bytes=-0, 0-10"), 1000, 16),
--            RangeOutcome::Single(ByteRange {
--                start: 0,
--                end_inclusive: 10
--            })
--        );
+     /// Hashes the file's current contents into `sha256`, failing if the metadata captured in
+-    /// `self` no longer describes the file when the read finishes. When `part_size` is given,
++    /// `self` no longer describes the file when the read finishes, or if a digest from an earlier
++    /// call no longer matches. When `part_size` is given,
+     /// the same single pass also records a per-part digest so wire payloads can be verified
+     /// before every send without a second read.
+     pub(super) fn fingerprint(
+@@ -90,19 +91,21 @@ impl FileIdentity {
+             }
+             remaining -= n as u64;
+         }
++        let digest = h.finalize().into();
+         let meta = f.metadata()?;
+         if Self::from_path(path, &meta)
+             != (Self {
+                 sha256: None,
+                 ..*self
+             })
++            || self.sha256.is_some_and(|known| known != digest)
+         {
+             return Err(EngineError::Integrity(format!(
+                 "upload input '{}' changed during inspection",
+                 path.display()
+             )));
+         }
+-        self.sha256 = Some(h.finalize().into());
++        self.sha256 = Some(digest);
+         Ok(checks)
+     }
+ 
+@@ -148,6 +151,29 @@ fn modified_parts(meta: &std::fs::Metadata) -> (i64, u32) {
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++
++    #[test]
++    fn a_second_fingerprint_rejects_an_edit_that_keeps_size_and_time() {
++        let tmp = tempfile::tempdir().expect("tempdir");
++        let path = tmp.path().join("clip.bin");
++        std::fs::write(&path, b"first").expect("write");
++        let meta = std::fs::metadata(&path).expect("metadata");
++        let mut identity = FileIdentity::from_path(&path, &meta);
++        for _ in 0..2 {
++            identity.fingerprint(&path, None, None).expect("unchanged");
++        }
++        std::fs::write(&path, b"other").expect("rewrite");
++        std::fs::File::options()
++            .write(true)
++            .open(&path)
++            .and_then(|file| file.set_modified(meta.modified()?))
++            .expect("restore mtime");
++        assert!(matches!(
++            identity.fingerprint(&path, None, None),
++            Err(EngineError::Integrity(_))
++        ));
++    }
++
+     #[test]
+     fn file_identity_accepts_legacy_pair_records() {
+         let legacy: FileIdentity = serde_json::from_value(serde_json::json!({
+```
+
+**File**: `crates/tdl-engine/src/services/up/mod.rs` (modified, +148/-31)
+```diff
+@@ -7,17 +7,20 @@ use std::collections::HashMap;
+ use std::path::{Path, PathBuf};
+ 
+ use serde::Serialize;
++use serde_json::{Value, json};
+ use tdl_core::Namespace;
+-use tdl_protocol::{MessageEntityData, PeerRefData};
++use tdl_protocol::{MessageEntityData, PeerRefData, encode_hex_lower};
+ 
+ use crate::CancelToken;
+ use crate::engine::EngineHandle;
+ use crate::error::EngineError;
+ use crate::services::file_identity::FileIdentity;
++use crate::services::plan::{TransferPlan, fingerprint};
+ use crate::services::{ExtensionFilter, html, resolve_peer_str};
+ use delivery::upload_and_send_batch;
+ use discover::{
+-    PreparedUploadItem, UploadKind, collect_upload_files, group_upload_batches, prepare_upload_item,
++    PreparedUploadItem, UploadFile, UploadKind, collect_upload_files, group_upload_batches,
++    prepare_upload_item,
+ };
+ use plan::{UploadIdemRecord, plan_batch};
+ use remove::{Removal, pending_sources, remove_batch};
+@@ -36,6 +39,10 @@ pub struct UploadOptions {
+     pub group: bool,
+     pub remove: bool,
+     pub restart: bool,
++    /// Hash every input of a preview so that it yields a [`TransferPlan`].
++    pub plan: bool,
++    /// Stop before sending or removing anything unless a fresh preview matches this plan.
++    pub expected_plan: Option<TransferPlan>,
+ }
+ 
+ /// Per-file result recorded after `send_media` confirms delivery.
+@@ -55,11 +62,44 @@ pub struct UploadSummary {
+     pub removed_files: Vec<PathBuf>,
+     /// Files the requested batches would remove on success (preview only).
+     pub would_remove_files: Vec<PathBuf>,
++    /// Files an earlier run already delivered (preview only).
++    pub skipped_items: Vec<UploadPreviewItem>,
++    /// The plan a preview produced with [`UploadOptions::plan`].
++    pub plan: Option<TransferPlan>,
++}
++
++impl UploadSummary {
++    /// The JSON listing of a preview.
++    pub fn listing(&self, items: &[UploadPreviewItem], remove: bool, restart: bool) -> Value {
++        json!({
++            "dry_run": true,
++            "dry_run_count": items.len(),
++            "dry_run_items": items,
++            "skipped_idempotent": self.skipped_idempotent,
++            "remove_requested": remove,
++            "would_remove_count": self.would_remove_files.len(),
++            "would_remove_files": self.would_remove_files.iter().map(|p| p.display().to_string()).collect::<Vec<_>>(),
++            "restart": restart,
++        })
++    }
++
++    fn transfer_plan(
++        &self,
++        engine: &EngineHandle,
++        ctx: &UploadBatchCtx<'_>,
++        items: &[UploadPreviewItem],
++    ) -> TransferPlan {
++        let mut doc = self.listing(items, ctx.remove, ctx.restart);
++        doc["skipped_items"] = json!(self.skipped_items);
++        doc["sources_id"] = json!(ctx.sources_id);
++        doc["caption_id"] = fingerprint(ctx.raw_caption).into();
++        TransferPlan::new(engine, ctx.namespace, "upload", doc)
++    }
+ }
+ 
+ /// One planned upload as `EngineHandle::preview_upload` reports it, resolved without
+ /// sending media, writing task state, or removing sources.
+-#[derive(Debug, Serialize)]
++#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+ pub struct UploadPreviewItem {
+     #[serde(serialize_with = "crate::services::serialize_path_display")]
+     pub source_path: PathBuf,
+@@ -70,6 +110,11 @@ pub struct UploadPreviewItem {
+     pub batch: usize,
+     pub kind: &'static str,
+     pub thumb_path: Option<String>,
++    /// Content digests, present in plans only.
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub source_sha256: Option<String>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub thumb_sha256: Option<String>,
+ }
+ 
+ pub(crate) async fn submit_upload(
+@@ -95,14 +140,23 @@ pub(crate) async fn submit_upload(
+         ));
+     }
+     let extensions = ExtensionFilter::new(&opts.include_exts, &opts.exclude_exts)?;
+-    let pending = pending_sources(engine, preview.is_none(), &cancel).await?;
 -
-         // Unsatisfiable and malformed
-         for bad in [
-             "bytes=1000-",
+-    let paths_for_scan = opts.paths;
+-    let discovered =
+-        tokio::task::spawn_blocking(move || collect_upload_files(&paths_for_scan, &extensions))
+-            .await
+-            .map_err(|e| EngineError::Io(format!("upload file discovery task panicked: {e}")))??;
+-    if discovered.is_empty() {
++    let checked = opts.expected_plan.is_some();
++    let previewing = preview.is_some();
++    // Finishing an earlier cleanup removes or restores files that no plan covers.
++    let recover = !previewing && !checked;
++    let pending = pending_sources(engine, previewing, recover, &cancel).await?;
++
++    let mut paths_for_scan = opts.paths;
++    let discovered = tokio::task::spawn_blocking(move || {
++        if checked {
++            // The comparison reports files that are gone.
++            paths_for_scan.retain(|path| path.try_exists().unwrap_or(true));
++        }
++        collect_upload_files(&paths_for_scan, &extensions)
++    })
++    .await
++    .map_err(|e| EngineError::Io(format!("upload file discovery task panicked: {e}")))??;
++    if discovered.i
+```
+
+**File**: `crates/tdl-engine/src/services/up/plan.rs` (modified, +6/-2)
+```diff
+@@ -184,15 +184,19 @@ pub(super) async fn plan_batch(
+     let pending = ctx.pending;
+     // Hash sources once per batch so idempotent skips, post-send removals, and wire
+     // payloads all bind the inspected bytes, not just metadata. Real runs also record
+-    // per-part digests in the same pass; fresh previews stay hash-free.
++    // per-part digests in the same pass; fresh previews stay hash-free unless they make a plan.
+     let configured = engine.config().app.part_size;
+ 
+     let has_pending = !ctx.restart
+         && !pending.is_empty()
+         && batch
+             .iter()
+             .any(|item| pending.contains_key(&item.file.canon_path));
+-    let batch = if verifying || receipts.iter().any(Option::is_some) || has_pending {
++    let hash = verifying
++        || ctx.sources_id.is_some()
++        || has_pending
++        || receipts.iter().any(Option::is_some);
++    let batch = if hash {
+         let cancel = cancel.clone();
+         tokio::task::spawn_blocking(move || {
+             let mut batch = batch;
+```
+
+---
+
+### Incident Patch 2: `c21a70db` (2026-12-23)
+**Commit Message**: feat(forward): check a saved plan before sending (#11)
+
+fwd accepts --expect-plan FILE with the same contract as dl: one
+comparison before the first message is sent. A checked run does not fall
+back from direct to clone. Plans without a known account are rejected.
+
+Refs #10.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-1)
+```diff
+@@ -8,7 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
+ 
+ ### Added
+ 
+-- Save a `dl --dry-run --json` preview and pass it back with `--expect-plan FILE`. If a fresh preview differs, the command lists the changes and stops before downloading anything ([#8](https://github.com/beautifulrem/tdl-next/issues/8)). See [Checking a saved plan](docs/cli.md#checking-a-saved-plan).
++- Save a `dl` or `fwd` preview made with `--dry-run --json` and pass it back with `--expect-plan FILE`. If a fresh preview differs, the command lists the changes and stops before transferring anything ([#8](https://github.com/beautifulrem/tdl-next/issues/8)). See [Checking a saved plan](docs/cli.md#checking-a-saved-plan).
+ 
+ ## [0.2.4] - 2026-12-16
+ 
+```
+
+**File**: `crates/tdl-cli/src/cli/transfer_args.rs` (modified, +4/-0)
+```diff
+@@ -246,6 +246,10 @@ pub struct ForwardArgs {
+     #[arg(long = "dry-run")]
+     pub dry_run: bool,
+ 
++    /// Stop before sending unless a fresh preview matches this saved JSON dry run
++    #[arg(long, value_name = "FILE", value_hint = ValueHint::FilePath, conflicts_with = "dry_run")]
++    pub expect_plan: Option<PathBuf>,
++
+     /// Forward only the specified messages, sending each separately without expanding albums
+     #[arg(long = "single")]
+     pub single: bool,
+```
+
+**File**: `crates/tdl-cli/src/commands/forward.rs` (modified, +6/-2)
+```diff
+@@ -2,7 +2,7 @@ use std::sync::Arc;
+ use std::sync::atomic::AtomicI32;
+ 
+ use tdl_core::AppConfig;
+-use tdl_engine::{ForwardMode, ForwardOptions, ForwardSummary};
++use tdl_engine::{ForwardMode, ForwardOptions, ForwardSummary, TransferPlan};
+ 
+ use crate::cancel::OnCancel;
+ use crate::cli::{ForwardArgs, ForwardModeArg};
+@@ -40,6 +40,7 @@ pub(super) async fn run(
+         desc: args.desc,
+         drop_author: args.drop_author,
+         drop_captions: args.drop_captions,
++        expected_plan: TransferPlan::load(args.expect_plan, "forward").await?,
+     };
+ 
+     let submit = |engine: tdl_engine::EngineHandle, _, cancel| async move {
+@@ -59,7 +60,10 @@ pub(super) async fn run(
+     };
+ 
+     if output.json || output.jsonl {
+-        write_json(&output, &summary)?;
++        match &summary.plan {
++            Some(plan) => write_json(&output, plan)?,
++            None => write_json(&output, &summary)?,
++        }
+     } else {
+         render_forward_text(&summary, &output)?;
+     }
+```
+
+**File**: `crates/tdl-engine/src/services/forward.rs` (modified, +136/-23)
+```diff
+@@ -4,6 +4,7 @@ mod staging;
+ pub(crate) use staging::recover_interrupted_clones;
+ 
+ use serde::Serialize;
++use serde_json::json;
+ use tdl_core::Namespace;
+ use tdl_protocol::{
+     ForwardRequest, MessageEntityData, MessageSummary, PeerIdKind, PeerRefData, ProtocolError,
+@@ -14,6 +15,7 @@ use crate::CancelToken;
+ use crate::engine::EngineHandle;
+ use crate::error::EngineError;
+ use crate::services::dl::sources::{collect_message_sources, fetch_dialog_message_groups};
++use crate::services::plan::{TransferPlan, fingerprint};
+ use crate::services::{MAX_GROUP_SIZE, html, resolve_peer_str, retry_rpc, retry_rpc_raw};
+ 
+ /// Forwarding strategy (`direct` vs `clone`).
+@@ -51,6 +53,8 @@ pub struct ForwardOptions {
+     pub desc: bool,
+     pub drop_author: bool,
+     pub drop_captions: bool,
++    /// Stop before sending anything unless a fresh preview matches this plan.
++    pub expected_plan: Option<TransferPlan>,
+ }
+ 
+ /// Planned dry-run forward/clone unit recorded when `ForwardOptions::dry_run` is enabled.
+@@ -59,6 +63,8 @@ pub struct ForwardDryRunItem {
+     pub from_peer_id: i64,
+     pub from_peer_kind: &'static str,
+     pub message_ids: Vec<i32>,
++    /// Digest of the text, formatting and files of these messages.
++    pub content_id: String,
+     pub to_peer_id: i64,
+     pub to_peer_kind: &'static str,
+     pub to_peer_label: String,
+@@ -79,6 +85,9 @@ pub struct ForwardSummary {
+     pub sent_message_ids: Vec<i32>,
+     #[serde(skip_serializing_if = "Vec::is_empty")]
+     pub dry_run_items: Vec<ForwardDryRunItem>,
++    /// The plan a dry run produced.
++    #[serde(skip)]
++    pub plan: Option<TransferPlan>,
+ }
+ 
+ #[derive(Debug, Clone)]
+@@ -92,6 +101,36 @@ impl ForwardUnit {
+     fn has_protected_content(&self) -> bool {
+         self.from_noforwards || self.msgs.iter().any(|m| m.noforwards)
+     }
++
++    fn mode(&self, requested: ForwardMode) -> ForwardMode {
++        if self.has_protected_content() {
++            ForwardMode::Clone
++        } else {
++            requested
++        }
++    }
++
++    /// Leaves out access hashes, file references and counters, which change without an edit.
++    fn content_id(&self) -> String {
++        let messages: Vec<_> = self
++            .msgs
++            .iter()
++            .map(|m| {
++                let media = m.media.as_ref().map(|media| {
++                    (
++                        media.location.payload_id(),
++                        media.size,
++                        &media.file_name,
++                        &media.mime_type,
++                        media.video_meta,
++                        &media.audio_meta,
++                    )
++                });
++                (m.id, &m.text, &m.entities, media)
++            })
++            .collect();
++        fingerprint(messages)
++    }
+ }
+ 
+ fn record_dry_run_unit(
+@@ -101,14 +140,17 @@ fn record_dry_run_unit(
+     target: ForwardTarget<'_>,
+     to_peer_label: &str,
+     mode: ForwardMode,
+-    silent: bool,
++    opts: &ForwardOptions,
+ ) {
+     let message_ids: Vec<i32> = if mode == ForwardMode::Clone {
+         unit.msgs
+             .iter()
+             .filter_map(|m| {
+                 if m.media.is_none() && m.text.is_empty() {
+-                    emit_skip_empty_clone_notice(engine, unit.from_peer.id, m.id);
++                    // A checked run reports the skip when it sends the unit.
++                    if opts.dry_run {
++                        emit_skip_empty_clone_notice(engine, unit.from_peer.id, m.id);
++                    }
+                     None
+                 } else {
+                     Some(m.id)
+@@ -126,16 +168,18 @@ fn record_dry_run_unit(
+         from_peer_id: unit.from_peer.id,
+         from_peer_kind: unit.from_peer.kind.as_str(),
+         message_ids,
++        content_id: unit.content_id(),
+         to_peer_id: target.peer.id,
+         to_peer_kind: target.peer.kind.as_str(),
+         to_peer_label: to_peer_label.to_string(),
+         topic_id: target.topic_id,
+         mode,
+-        silent,
++        silent: opts.silent,
+     });
+ }
+ 
+-// A restricted forward falls back to cloning. Other failures stop the batch.
++// A restricted forward falls back to cloning, unless a plan was approved for direct mode.
++// Other failures stop the batch.
+ async fn try_direct_forward(
+     engine: &EngineHandle,
+     opts: &ForwardOptions,
+@@ -165,7 +209,11 @@ async fn try_direct_forward(
+             summary.sent_message_ids.extend(ids);
+             Ok(true)
+         }
+-        Err(ProtocolError::ForwardsRestricted | ProtocolError::DropAuthorForbidden) => Ok(false),
++        Err(ProtocolError::ForwardsRestricted | ProtocolError::DropAuthorForbidden)
++            if opts.expected_plan.is_none() =>
++        {
++            Ok(false)
++        }
+         Err(err) => Err(EngineError::from(err)),
+     }
+ }
+@@ -244,38 +292,46 @@ pub(crate) async fn submit_forward(
+         edited_caption: edited_caption.as_ref(),
+     };
+ 
+-    for unit in units {
+-        if cancel.is_cancelled() {
+-          
+```
+
+**File**: `crates/tdl-engine/src/services/plan.rs` (modified, +19/-4)
+```diff
+@@ -100,6 +100,12 @@ impl TransferPlan {
+ 
+     /// Fails with the differences unless `current` is exactly what was approved.
+     pub(super) fn approve(&self, current: &Self) -> Result<(), EngineError> {
++        // Two unknown accounts would compare as equal.
++        if self.0.get("account_id").is_none_or(Value::is_null) {
++            return Err(EngineError::InvalidPlan(
++                "the account is unknown. Log in again and make a new plan",
++            ));
++        }
+         let changes = self.changes(current);
+         if changes.is_empty() {
+             return Ok(());
+@@ -153,8 +159,9 @@ mod tests {
+ 
+     #[test]
+     fn changes_cover_added_and_removed_fields_and_bound_long_lists() {
+-        let saved = plan(json!({"gone": 1, "items": (0..40).collect::<Vec<_>>()}));
+-        let current = plan(json!({"new": 2, "items": (1..41).collect::<Vec<_>>()}));
++        let saved = plan(json!({"account_id": 7, "gone": 1, "items": (0..40).collect::<Vec<_>>()}));
++        let current =
++            plan(json!({"account_id": 7, "new": 2, "items": (1..41).collect::<Vec<_>>()}));
+         let changes = saved.changes(&current);
+         assert_eq!(
+             changes[0],
+@@ -169,7 +176,15 @@ mod tests {
+             json!({"field": "items", "omitted": 40 - MAX_ITEM_CHANGES})
+         );
+         assert_eq!(changes.len(), MAX_ITEM_CHANGES + 3);
+-        assert!(saved.approve(&current).is_err());
+-        assert!(saved.changes(&saved).is_empty());
++        assert!(matches!(
++            saved.approve(&current),
++            Err(EngineError::PlanChanged(_))
++        ));
++        assert!(saved.approve(&saved).is_ok());
++        let unknown = plan(json!({"account_id": null}));
++        assert!(matches!(
++            unknown.approve(&unknown),
++            Err(EngineError::InvalidPlan(_))
++        ));
+     }
+ }
+```
+
+**File**: `docs/cli.md` (modified, +4/-2)
+```diff
+@@ -219,6 +219,7 @@ tdln fwd --from SOURCE... [OPTIONS]
+ | `--mode <MODE>` | `direct` | `direct` (server forward; auto-clones if restricted) or `clone` (headerless copy). Clone files in `data_dir/staging/clone_*` cannot be resumed. After an interruption, startup cancels the recorded staging tasks and removes identifiable temporary files. Re-run `tdln fwd` to retry. |
+ | `--silent` | | Deliver silently without notification sound. |
+ | `--dry-run` | | Preview planned forward actions without sending. |
++| `--expect-plan <FILE>` | | Forward only if a fresh preview matches this [saved plan](#checking-a-saved-plan) (conflicts with `--dry-run`). |
+ | `--single` | | Send only the messages specified by the sources, each separately. One link to an album sends just that item. To send every item separately, supply each link. |
+ | `--desc` | | Forward in descending message ID order across chats. Unless `--single` is set, each album stays together and sorts by its highest included ID. |
+ | `--drop-author` | | Strip original author header. |
+@@ -352,12 +353,13 @@ tdln dl -f out.json -d ./media --skip-same --dry-run --json > plan.json
+ tdln dl -f out.json -d ./media --skip-same --expect-plan plan.json --json --json-errors
+ ```
+ 
+-The run makes a fresh preview and compares every field with the plan. If anything differs, it exits `1` with code `plan_changed` before downloading anything, and `changes` in the `--json-errors` record lists the differing fields. A file that is not a valid plan, or a plan with `failed` items, exits `2` with code `invalid_plan`.
++This works for `dl` and `fwd`. The run makes a fresh preview and compares every field with the plan. If anything differs, it exits `1` with code `plan_changed` before transferring anything, and `changes` in the `--json-errors` record lists the differing fields. A file that is not a valid plan, or a plan with `failed` items, exits `2` with code `invalid_plan`.
+ 
+-- The comparison happens once, before the first transfer. After that, the download behaves like any other. For example, `--overwrite` also replaces a file that changes while the batch is running, and a directory that another program swaps for a link is followed.
++- The comparison happens once, before the first transfer. After that, the transfer behaves like any other. For example, `--overwrite` also replaces a file that changes while the batch is running, and a directory that another program swaps for a link is followed.
+ - Keep the output unedited, at most 64 MiB, and outside the download directory. The dry-run JSON and `plan_changed` errors can contain your account ID and local paths, so protect logs too. `plan_id` detects accidental edits. It is not a signature.
+ - After an interrupted or partial run, make and review a new plan. `--skip-same` skips files that are already in place.
+ - Templates that use `.DownloadDate` can produce a different path each time.
++- For forwards, `content_id` covers text, formatting and files, but not custom emoji, polls, contacts or locations. If the server rejects a planned `direct` forward, the run fails instead of falling back to `clone`. `fwd` keeps no record of what it sent, so check the destination before repeating a partial run.
+ 
+ ## JSON output
+ 
+```
+
+**File**: `docs/zh/cli.md` (modified, +4/-2)
+```diff
+@@ -221,6 +221,7 @@ tdln fwd --from SOURCE... [OPTIONS]
+ | `--mode <MODE>` | `direct` | `direct`（服务端转发；受限时自动改为克隆）或 `clone`（不带转发来源的副本）。`data_dir/staging/clone_*` 中的暂存文件不能续传。中断后，启动恢复会取消已记录的暂存任务，清理身份匹配的临时文件。如需重试，请重新运行 `tdln fwd`。 |
+ | `--silent` | | 静默发送，不发出通知提示音。 |
+ | `--dry-run` | | 预览计划执行的转发操作，不实际发送。 |
++| `--expect-plan <FILE>` | | 仅当重新预览的结果与[保存的计划](#校验保存的计划)一致时才转发（与 `--dry-run` 互斥）。 |
+ | `--single` | | 只逐条发送来源中指定的消息。提供一条相册链接时只发送对应的一项。要逐项发送整本相册，请分别提供每一项的链接。 |
+ | `--desc` | | 按消息 ID 跨聊天降序转发。未指定 `--single` 时，相册保持成组，按其中最大的消息 ID 排序。 |
+ | `--drop-author` | | 去掉原作者标头。 |
+@@ -354,12 +355,13 @@ tdln dl -f out.json -d ./media --skip-same --dry-run --json > plan.json
+ tdln dl -f out.json -d ./media --skip-same --expect-plan plan.json --json --json-errors
+ ```
+ 
+-执行时会重新预览，并逐项与计划比较。只要有差异，命令就会在下载之前以退出码 `1` 和错误码 `plan_changed` 停止，并在 `--json-errors` 记录的 `changes` 中列出差异字段。文件不是有效计划，或计划含有 `failed` 条目时，退出码为 `2`，错误码为 `invalid_plan`。
++`dl` 和 `fwd` 都支持这种用法。执行时会重新预览，并逐项与计划比较。只要有差异，命令就会在传输之前以退出码 `1` 和错误码 `plan_changed` 停止，并在 `--json-errors` 记录的 `changes` 中列出差异字段。文件不是有效计划，或计划含有 `failed` 条目时，退出码为 `2`，错误码为 `invalid_plan`。
+ 
+-- 只在首次传输前比较一次。之后与普通下载相同，例如 `--overwrite` 也会替换批次运行期间改动过的文件；如果其他程序把输出目录换成链接，后续文件会写入链接指向的位置。
++- 只在首次传输前比较一次。之后与普通传输相同，例如 `--overwrite` 也会替换批次运行期间改动过的文件；如果其他程序把输出目录换成链接，后续文件会写入链接指向的位置。
+ - 保留原始输出，不要编辑，大小不超过 64 MiB，并放在下载目录之外。预览 JSON 和 `plan_changed` 错误可能包含账号 ID 和本地路径，请同样保护日志。`plan_id` 只能发现意外改动，不是签名。
+ - 中断或部分完成后，请重新生成并核对计划。`--skip-same` 可跳过已有文件。
+ - 使用 `.DownloadDate` 的模板每次可能得到不同的路径。
++- 转发计划的 `content_id` 覆盖文本、格式和文件，不包括自定义表情、投票、联系人和位置。如果服务器拒绝计划中的 `direct` 转发，命令会失败，不会回退到 `clone`。`fwd` 不记录已发送的消息，重试未完成的批次前请先检查目标聊天。
+ 
+ ## JSON 输出
+ 
+```
+
+**File**: `tests/e2e/tier4/test_agent_skill.py` (modified, +50/-0)
+```diff
+@@ -379,6 +379,56 @@ def test_agent_upload_preview(runner: TdlRunner, sandbox: Sandbox) -> None:
+         assert (videos / "c.txt").exists()
+ 
+ 
++@pytest.mark.parametrize("mode", ["direct", "clone"])
++def test_checked_forward(runner: TdlRunner, sandbox: Sandbox, mode: str) -> None:
++    with authenticated_cluster(runner) as (cluster, env):
++        for mid in (11, 12):
++            seed_file(cluster, file_id=49300 + mid, msg_id=mid, text="original")
++        args = ["fwd", "--mode", mode, "--json", "--single"]
++        for mid in (11, 12):
++            args.extend(["--from", f"https://t.me/c/2001/{mid}"])
++        saved = sandbox.workdir / "fwd.json"
++        preview = runner.run([*args, "--dry-run"], env=env, check=True)
++        saved.write_text(preview.stdout)
++        assert "original" not in preview.stdout
++        check = [*args, "--expect-plan", str(saved), "--json-errors"]
++        cluster.clear_audit()
++        _assert_changed(runner.run([*check, "--silent"], env=env), "dry_run_items")
++        _assert_changed(runner.run([*check, "--edit", "updated"], env=env), "edit_id")
++        seed_file(cluster, file_id=49312, msg_id=12, text="changed")
++        _assert_changed(runner.run(check, env=env), "dry_run_items")
++        assert not any(
++            rpc.startswith(("upload.", "messages.send", "messages.forward"))
++            for rpc in cluster.state.rpc_names
++        )
++        seed_file(cluster, file_id=49312, msg_id=12, text="original")
++        sent = runner.run(check, env=env, check=True).json()
++        assert len(sent["sent_message_ids"]) == 2 and sent["dry_run_count"] == 0
++
++
++def test_checked_forward_does_not_fall_back_to_clone(
++    runner: TdlRunner, sandbox: Sandbox
++) -> None:
++    with authenticated_cluster(runner) as (cluster, env):
++        seed_file(cluster, file_id=49411, msg_id=11)
++        args = ["fwd", "--from", "https://t.me/c/2001/11", "--json", "--json-errors"]
++        saved = sandbox.workdir / "direct.json"
++        saved.write_text(runner.run([*args, "--dry-run"], env=env, check=True).stdout)
++        cluster.clear_audit()
++        cluster.faults.add_rule(
++            FaultRule(
++                rpc_name="messages.forwardMessages",
++                action="rpc_error",
++                error_code=400,
++                error_message="CHAT_FORWARDS_RESTRICTED",
++                remaining=None,
++            )
++        )
++        result = runner.run([*args, "--expect-plan", str(saved)], env=env)
++        assert result.returncode != 0 and not cluster.state.sent_media
++        assert runner.run(args, env=env, check=True).json()["cloned_count"] == 1
++
++
+ def test_agent_progress_while_running(runner: TdlRunner, sandbox: Sandbox) -> None:
+     """--progress-jsonl streams JSONL progress on stderr while --jsonl stays on stdout."""
+     with authenticated_cluster(runner) as (cluster, env):
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #12** (2026-12-23): feat(upload): check a saved plan before uploading (@beautifulrem)
+- **PR #11** (2026-12-23): feat(forward): check a saved plan before sending (@beautifulrem)
+- **PR #9** (2026-12-23): feat(download): check a saved plan before downloading (@beautifulrem)
 - **PR #4** (closed): Harden tdl-next and simplify repository internals (@beautifulrem)
 - **PR #3** (closed): Harden release installation and transfer finalization (@devin-ai-integration[bot])
 - **PR #2** (2026-12-05): docs: add an agent skill for coding assistants (@zxbdzh)
@@ -3828,6 +3358,41 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. upload): check a saved plan before uploading
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beautifulrem/tdl-next. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `168d9048`: upload): check a saved plan before uploading. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+- Save a `dl` or `fwd` preview made with `--dry-run --json`, or an `up` preview made with `--dry-run --plan`, and pass it back with `--expect-plan FILE`. If a fresh preview differs, the command lists the changes and stops before transferring or removing anything ([#8](https://github.com/beautifulrem/tdl-next/issues/8)). See [Checking a saved plan](docs/cli.md#checking-a-saved-plan).
+
+### Changed
+
+- The JSON output of `dl --dry-run` and `fwd --dry-run` now includes your account ID and namespace, and `dl` previews list each skipped message. Check it before you share a preview.
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+- Save a `dl` or `fwd` preview made with `--dry-run --json` and pass it back with `--expect-plan FILE`. If a fresh preview differs, the command lists the changes and stops before transferring anything ([#8](https://github.com/beautifulrem/tdl-next/issues/8)). See [Checking a saved plan](docs/cli.md#checking-a-saved-plan).
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `168d9048` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T13:56:00.822Z",
+  "updated_at": "2026-12-23T14:10:31.308Z",
   "stats": {
-    "total_discovered": 22107,
-    "approved_pending_harvest": 21029,
+    "total_discovered": 22110,
+    "approved_pending_harvest": 21032,
     "harvested_count": 0,
     "rejected_count": 1078,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20980,
+      "COMMUNITY_AND_EXPERT": 20983,
       "OFFICIAL_DOCUMENTATION": 670,
       "STANDARDS_AND_SPECIFICATIONS": 255,
       "ENGINEERING_BLOGS": 12,
@@ -478840,6 +478840,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
         "fileName": "fabio-rovai-open-ontologies-learnings.md"
+      }
+    },
+    "SRC-43A305EAABD9": {
+      "id": "SRC-43A305EAABD9",
+      "url": "https://github.com/beautifulrem/tdl-next/issues/8",
+      "title": "https://github.com/beautifulrem/tdl-next/issues/8",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T14:10:30.924Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md",
+        "fileName": "beautifulrem-tdl-next-learnings.md"
+      }
+    },
+    "SRC-EC5D9ED1A850": {
+      "id": "SRC-EC5D9ED1A850",
+      "url": "https://t.me/c/2001/%7Bmid",
+      "title": "https://t.me/c/2001/%7Bmid",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T14:10:31.104Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md",
+        "fileName": "beautifulrem-tdl-next-learnings.md"
+      }
+    },
+    "SRC-913E8D10E2BA": {
+      "id": "SRC-913E8D10E2BA",
+      "url": "https://t.me/c/2001/11",
+      "title": "https://t.me/c/2001/11",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T14:10:31.308Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md",
+        "fileName": "beautifulrem-tdl-next-learnings.md"
       }
     }
   }

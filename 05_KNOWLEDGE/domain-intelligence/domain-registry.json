@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T13:56:01.562Z",
+  "last_updated": "2026-12-23T14:10:36.202Z",
   "total_records": 4681,
   "domains": {
     "A": {
@@ -20331,8 +20331,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "56150d59e1f2a45c48ef99b32e407d7239961a083b616456be2228d68cb3c50b",
-      "created_at": "2026-12-23T08:45:13.439Z"
+      "content_hash": "f0e4c82d54b0cc7ded1e240125982f5e6e96d3d61484e71d329d138d89cf6d80",
+      "created_at": "2026-12-23T14:10:36.202Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -34143,8 +34143,8 @@
       "title": "Research & Knowledge Intelligence: briaai/RMBG-3.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-rmbg-3-0-research-knowledge-intelligence-briaai-rmbg-3-0-core-invarian.md",
       "repository": "briaai/RMBG-3.0",
-      "content_hash": "dcaf6833867ff825af6aac90fa26849bf7d440f0ee29e68ea554937872dd1354",
-      "created_at": "2026-12-17T14:33:13.905Z"
+      "content_hash": "ce71cf13fd8500c9d327616f7f7f066ac8f58b3bca21e9554c99b3f13328e028",
+      "created_at": "2026-12-23T14:10:22.563Z"
     },
     "DOM-D-EE4276B2": {
       "record_id": "DOM-D-EE4276B2",
@@ -34194,8 +34194,8 @@
       "title": "Research & Knowledge Intelligence: hf-briaai-rmbg-3.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-rmbg-3-0-learnings-research-knowledge-intelligence-hf-briaai-rmbg-3-0-.md",
       "repository": "hf-briaai-rmbg-3.0-learnings",
-      "content_hash": "e3cc155e0d6cdc914bc40db2b737c83b91ed162fc64978857bb05cde0b3264bf",
-      "created_at": "2026-12-17T14:33:29.822Z"
+      "content_hash": "9bfd9744d89ba753331e70469462c1ca5620145afe577082336e65c64c27335d",
+      "created_at": "2026-12-23T14:10:33.196Z"
     },
     "DOM-L-902F756C": {
       "record_id": "DOM-L-902F756C",
@@ -73473,8 +73473,8 @@
       "title": "Architecture Intelligence: beautifulrem/tdl-next Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-beautifulrem-tdl-next-architecture-intelligence-beautifulrem-tdl-next-core-invar.md",
       "repository": "beautifulrem/tdl-next",
-      "content_hash": "6ae5866e2e7c5897756ee0eacbe92ac50dc5ef698e028527758daabeac25b9ca",
-      "created_at": "2026-12-16T20:31:40.245Z"
+      "content_hash": "5efd32fd9a655ce70dc48a0b51c6b30aaebbcd35c734c7da98a02c3d2c9702f1",
+      "created_at": "2026-12-23T14:10:21.780Z"
     },
     "domain_intelligence-architecture-intelligence-beautifulrem-tdl-next-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-beautifulrem-tdl-next-learnings-core-invariants",
@@ -73482,8 +73482,8 @@
       "title": "Architecture Intelligence: beautifulrem-tdl-next-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-beautifulrem-tdl-next-learnings-architecture-intelligence-beautifulrem-tdl-next-.md",
       "repository": "beautifulrem-tdl-next-learnings",
-      "content_hash": "523f32c358bea729369c246b2c016bc2568f20a46ece65b5f1b6cfe7d115b250",
-      "created_at": "2026-12-16T20:32:30.716Z"
+      "content_hash": "a3f3f5c798b09b5a6bf70b83400590410c25b195f6767780f95619338c33d69d",
+      "created_at": "2026-12-23T14:10:32.142Z"
     },
     "DOM-D-D8D55741": {
       "record_id": "DOM-D-D8D55741",

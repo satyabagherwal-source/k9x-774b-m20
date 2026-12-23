@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-23T13:05:53.957Z",
-    "lastVerified": "2026-12-23T13:05:53.957Z",
+    "lastChecked": "2026-12-23T14:10:30.357Z",
+    "lastVerified": "2026-12-23T14:10:30.357Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T13:55:57.736Z",
-    "lastVerified": "2026-12-23T13:55:57.736Z",
+    "lastChecked": "2026-12-23T14:10:30.367Z",
+    "lastVerified": "2026-12-23T14:10:30.367Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1198,9 +1198,9 @@
   "jaredpalmer-formik": {
     "name": "formik",
     "officialUrl": "https://github.com/jaredpalmer/formik",
-    "lastChecked": "2026-12-20T00:13:17.970Z",
+    "lastChecked": "2026-12-23T14:10:20.178Z",
     "revisionIdentifier": "91475adb",
-    "lastVerified": "2026-12-20T00:13:17.970Z"
+    "lastVerified": "2026-12-23T14:10:20.178Z"
   },
   "emberstack-kubernetes-reflector": {
     "name": "kubernetes-reflector",
@@ -1593,9 +1593,9 @@
   "valeriansaliou-sonic": {
     "name": "sonic",
     "officialUrl": "https://github.com/valeriansaliou/sonic",
-    "lastChecked": "2026-12-22T04:34:19.313Z",
+    "lastChecked": "2026-12-23T14:10:27.871Z",
     "revisionIdentifier": "45c3cffb",
-    "lastVerified": "2026-12-22T04:34:19.313Z"
+    "lastVerified": "2026-12-23T14:10:27.871Z"
   },
   "watchexec-watchexec": {
     "name": "watchexec",
@@ -2527,9 +2527,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-23T05:20:54.717Z",
+    "lastChecked": "2026-12-23T14:10:25.518Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-23T05:20:54.717Z"
+    "lastVerified": "2026-12-23T14:10:25.518Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -7607,9 +7607,9 @@
   "aquasecurity-trivy-operator": {
     "name": "trivy-operator",
     "officialUrl": "https://github.com/aquasecurity/trivy-operator",
-    "lastChecked": "2026-12-22T07:06:22.820Z",
+    "lastChecked": "2026-12-23T14:10:23.169Z",
     "revisionIdentifier": "afd392c9",
-    "lastVerified": "2026-12-22T07:06:22.820Z"
+    "lastVerified": "2026-12-23T14:10:23.169Z"
   },
   "open-source-legal-opencontracts": {
     "name": "Open-Source-Legal/OpenContracts",
@@ -10422,22 +10422,21 @@
     "lastVerified": "2026-12-22T00:56:14.332Z"
   },
   "beautifulrem-tdl-next": {
-    "name": "tdl-next",
+    "name": "beautifulrem/tdl-next",
     "officialUrl": "https://github.com/beautifulrem/tdl-next",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T19:57:52.159Z",
-    "lastVerified": "2026-12-21T19:57:52.159Z",
+    "lastChecked": "2026-12-23T14:10:19.756Z",
+    "lastVerified": "2026-12-23T14:10:19.756Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-beautifulrem-tdl-next",
-    "contentHash": "e9a8ba066344e5bf9c7113679bae35fb101791ccba1b9f602cd600dfdde1cb18",
+    "contentHash": "a67c6d190fa81d78a2f78b07258f1866a97076587e5d9795b7888fde198f21d4",
     "promotedRulesCount": 0,
-    "recentFixesCount": 18,
+    "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "fdd37d1f"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "tmolavi-siteprobe": {
     "name": "tmolavi/siteprobe",
@@ -15274,12 +15273,12 @@
     "officialUrl": "https://huggingface.co/briaai/RMBG-3.0",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-17T14:33:12.640Z",
-    "lastVerified": "2026-12-17T14:33:12.640Z",
+    "lastChecked": "2026-12-23T14:10:18.002Z",
+    "lastVerified": "2026-12-23T14:10:18.002Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-briaai-rmbg-3-0",
-    "contentHash": "06cdd81fa214c8e857864c7bed31358c8ab1ebc0598e00f416b3bff1d7ecd690",
+    "contentHash": "7470129a609fb484ed96b200960c5584a705b23bf756267b3554b3be8cbb0089",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T13:55:54.364Z",
-  "total_cycles_completed": 20012,
-  "total_learnings_persisted": 20012,
+  "last_updated": "2026-12-23T14:10:22.116Z",
+  "total_cycles_completed": 20014,
+  "total_learnings_persisted": 20014,
   "total_rules_promoted": 16901,
   "history": [
-    {
-      "timestamp": "2026-12-22T21:12:22.508Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T21:12:24.907Z",
-      "repository": "sfu-db/connector-x",
-      "learningId": "learn-github-sfu-db-connector-x",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T21:25:01.581Z",
       "repository": "moonshotai/Kimi-K3.1-Pro",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-23T13:55:54.364Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T14:10:21.006Z",
+      "repository": "beautifulrem/tdl-next",
+      "learningId": "learn-github-beautifulrem-tdl-next",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T14:10:22.116Z",
+      "repository": "briaai/RMBG-3.0",
+      "learningId": "learn-huggingface-briaai-rmbg-3-0",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

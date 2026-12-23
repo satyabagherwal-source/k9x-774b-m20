@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-33MX",
-    "timestamp": "2026-12-21T16:11:49.161Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "027a507cab7d54d19e0e412701576380078a0c3da5f02e69ebb46f990541c04e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-36JN",
-    "timestamp": "2026-12-21T16:11:52.931Z",
-    "repository": "apache/zookeeper",
-    "learningId": "learn-github-apache-zookeeper",
-    "contentHash": "4ae2873762f379e0cc1397539bf3931344c313e80cca7260792745ef8f62ae2c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-38Y9",
     "timestamp": "2026-12-21T16:11:56.049Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "00b62a427cb741f93abaac5524c8f03ab80a2a989aace04047d4fa8599b3e9c7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-MLAU",
+    "timestamp": "2026-12-23T14:10:20.886Z",
+    "repository": "beautifulrem/tdl-next",
+    "learningId": "learn-github-beautifulrem-tdl-next",
+    "contentHash": "a67c6d190fa81d78a2f78b07258f1866a97076587e5d9795b7888fde198f21d4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-MM8M",
+    "timestamp": "2026-12-23T14:10:22.102Z",
+    "repository": "briaai/RMBG-3.0",
+    "learningId": "learn-huggingface-briaai-rmbg-3-0",
+    "contentHash": "7470129a609fb484ed96b200960c5584a705b23bf756267b3554b3be8cbb0089",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

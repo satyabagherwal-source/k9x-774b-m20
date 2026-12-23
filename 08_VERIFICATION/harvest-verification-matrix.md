@@ -21322,3 +21322,5 @@
 | `CYCLE-20261223-3UWG` | `2026-12-23T13:55:46.864Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15630` | Yes (`7be0735f...`) |
 | `CYCLE-20261223-3ZKQ` | `2026-12-23T13:55:52.922Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15631` | Yes (`51586d6d...`) |
 | `CYCLE-20261223-40OI` | `2026-12-23T13:55:54.354Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`00b62a42...`) |
+| `CYCLE-20261223-MLAU` | `2026-12-23T14:10:20.886Z` | `beautifulrem/tdl-next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md` | Yes (`a67c6d19...`) |
+| `CYCLE-20261223-MM8M` | `2026-12-23T14:10:22.102Z` | `briaai/RMBG-3.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-briaai-rmbg-3.0-learnings.md` | Yes (`7470129a...`) |

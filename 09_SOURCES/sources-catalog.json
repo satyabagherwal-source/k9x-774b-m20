@@ -12895,8 +12895,8 @@
     "sourceUrl": "https://huggingface.co/briaai/RMBG-3.0",
     "sourceVersion": "hf-briaai-rmbg-3.0",
     "license": "Open-Source",
-    "contentHash": "06cdd81fa214c8e857864c7bed31358c8ab1ebc0598e00f416b3bff1d7ecd690",
-    "lastHarvestedAt": "2026-12-17T14:33:13.508Z",
+    "contentHash": "7470129a609fb484ed96b200960c5584a705b23bf756267b3554b3be8cbb0089",
+    "lastHarvestedAt": "2026-12-23T14:10:22.108Z",
     "learningId": "learn-huggingface-briaai-rmbg-3-0"
   },
   "hf-huggingfacetb-smolvlm2-256m-video-instruct": {
@@ -14883,10 +14883,10 @@
     "repository": "beautifulrem/tdl-next",
     "platform": "github",
     "sourceUrl": "https://github.com/beautifulrem/tdl-next",
-    "sourceVersion": "fdd37d1f",
+    "sourceVersion": "168d9048",
     "license": "AGPL-3.0",
-    "contentHash": "e9a8ba066344e5bf9c7113679bae35fb101791ccba1b9f602cd600dfdde1cb18",
-    "lastHarvestedAt": "2026-12-16T20:31:39.720Z",
+    "contentHash": "a67c6d190fa81d78a2f78b07258f1866a97076587e5d9795b7888fde198f21d4",
+    "lastHarvestedAt": "2026-12-23T14:10:20.893Z",
     "learningId": "learn-github-beautifulrem-tdl-next"
   },
   "walidboulanouar-freefall": {

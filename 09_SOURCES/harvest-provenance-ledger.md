@@ -21355,3 +21355,5 @@ Every entry in this ledger must capture:
 | `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `8f10ad6f` | Multi-dimensional audit evidence | 2026-12-23T13:55:46.869Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `f72df0ab` | Multi-dimensional audit evidence | 2026-12-23T13:55:52.926Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `05650013` | Multi-dimensional audit evidence | 2026-12-23T13:55:54.358Z |
+| `learn-github-beautifulrem-tdl-next` | `https://github.com/beautifulrem/tdl-next` | `168d9048` | Multi-dimensional audit evidence | 2026-12-23T14:10:20.893Z |
+| `learn-huggingface-briaai-rmbg-3-0` | `https://huggingface.co/briaai/RMBG-3.0` | `hf-briaai-` | Multi-dimensional audit evidence | 2026-12-23T14:10:22.108Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T13:55:54.367Z",
+  "last_updated": "2026-12-23T14:10:22.120Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -19431,14 +19431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-briaai-rmbg-3-0",
-      "content_hash": "06cdd81fa214c8e857864c7bed31358c8ab1ebc0598e00f416b3bff1d7ecd690",
-      "verified_at": "2026-12-17T14:33:13.525Z",
+      "content_hash": "7470129a609fb484ed96b200960c5584a705b23bf756267b3554b3be8cbb0089",
+      "verified_at": "2026-12-23T14:10:22.119Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T14:33:13.525Z"
+      "last_updated": "2026-12-23T14:10:22.119Z"
     },
     "HuggingFaceTB/SmolVLM2-256M-Video-Instruct": {
       "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
@@ -22536,14 +22536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-beautifulrem-tdl-next",
-      "content_hash": "e9a8ba066344e5bf9c7113679bae35fb101791ccba1b9f602cd600dfdde1cb18",
-      "verified_at": "2026-12-16T20:31:39.732Z",
+      "content_hash": "a67c6d190fa81d78a2f78b07258f1866a97076587e5d9795b7888fde198f21d4",
+      "verified_at": "2026-12-23T14:10:21.009Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T20:31:39.732Z"
+      "last_updated": "2026-12-23T14:10:21.009Z"
     },
     "walidboulanouar/freefall": {
       "repository": "walidboulanouar/freefall",
