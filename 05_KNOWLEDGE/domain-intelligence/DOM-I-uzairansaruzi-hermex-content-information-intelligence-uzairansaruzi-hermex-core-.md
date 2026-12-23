@@ -4,24 +4,24 @@
 {
   "source_repository": "uzairansaruzi/hermex",
   "source_url": "https://github.com/uzairansaruzi/hermex",
-  "source_version": "bfd694d8",
+  "source_version": "952c807f",
   "license": "MIT",
-  "timestamp": "2026-12-08T06:18:55.999Z",
+  "timestamp": "2026-12-23T07:42:29.671Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-uzairansaruzi-hermex",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [uzairansaruzi/hermex](https://github.com/uzairansaruzi/hermex) (Revision: `bfd694d8`).  
-> **License**: MIT | **Timestamp**: `2026-12-08T06:18:55.999Z`  
+> **Provenance**: Harvested from [uzairansaruzi/hermex](https://github.com/uzairansaruzi/hermex) (Revision: `952c807f`).  
+> **License**: MIT | **Timestamp**: `2026-12-23T07:42:29.671Z`  
 > **Learning ID**: `learn-github-uzairansaruzi-hermex`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 77%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from uzairansaruzi/hermex:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/uzairansaruzi/hermex](https://github.com/uzairansaruzi/hermex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T06:18:54.014Z  
+> **Harvest Timestamp**: 2026-12-23T07:42:27.853Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Native iPhone app for your Hermes agent
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2109 stars
+- **Stars / Engagement**: 2324 stars
 
 ---
 
@@ -483,6 +483,7 @@ extension NSAttributedString.Key {
 
 struct ComposerChipMetrics: Equatable {
     let labelFont: UIFont
+    let baselineOffset: CGFloat
     let height: CGFloat
     let cornerRadius: CGFloat
     let iconSize: CGFloat
@@ -495,11 +496,17 @@ struct ComposerChipMetrics: Equatable {
         let scale = height / 24
 
         self.labelFont = labelFont
+        baselineOffset = floor((editorFont.capHeight - height) / 2)
         self.height = height
         cornerRadius = 7 * scale
         iconSize = round(14 * scale)
         iconGap = 5 * scale
-        horizontalPadding = 9 * scale
+        horizontalPadding = min(14, 9 * scale)
+    }
+
+    func inlineWidth(of label: String) -> CGFloat {
+        let size = (label as NSString).size(withAttributes: [.font: labelFont])
+        return ceil(2 * horizontalPadding + iconSize + iconGap + size.width)
     }
 }
 
@@ -600,8 +607,9 @@ struct ComposerChipMetrics: Equatable {
         maximumWidth: CGFloat?,
         usesAccentIcon: Bool
     ) -> UIImage {
-        let background = UIColor.appFillSecondary.resolvedColor(with: traits)
-        let border = UIColor.appSeparator.resolvedColor(with: traits)
+        let accent = UIColor.appAccent.resolvedColor(with: traits)
+        let background = usesAccentIcon ? accent.withAlphaComponent(0.12) : UIColor.appFillSecondary.resolvedColor(with: traits)
+        let border = usesAccentIcon ? accent.withAlphaComponent(0.30) : UIColor.appSeparator.resolvedColor(with: traits)
         let textColor = UIColor.appText.resolvedColor(with: traits)
 
         let icon = iconImage(
@@ -612,16 +620,19 @@ struct ComposerChipMetrics: Equatable {
         )
 
         let paragraphStyle = NSMutableParagraphStyle()
-        paragraphStyle.lineBreakMode = .byTruncatingTail
+        paragraphStyle.lineBreakMode = usesAccentIcon ? .byTruncatingTail : .byTruncatingMiddle
         let attributes: [NSAttributedString.Key: Any] = [
             .font: metrics.labelFont,
             .foregroundColor: textColor,
             .paragraphStyle: paragraphStyle
         ]
         let textSize = (label as NSString).size(withAttributes: attributes)
-        let iconWidth = icon == nil ? 0 : metrics.iconSize + metrics.iconGap
+        let roomForIcon = maximumWidth.map {
+            $0 >= metrics.horizontalPadding * 2 + metrics.iconSize + metrics.iconGap + 3 * metrics.labelFont.pointSize
+        } ?? true
+        let iconWidth = roomForIcon && icon != nil ? metrics.iconSize + metrics.iconGap : 0
         let naturalWidth = ceil(metrics.horizontalPadding * 2 + iconWidth + textSize.width)
-        let width = maximumWidth.map { min(naturalWidth, max(metrics.height * 2, $0)) } ?? naturalWidth
+        let width = maximumWidth.map { min(naturalWidth, max(1, $0)) } ?? naturalWidth
         let textWidth = max(0, width - metrics.horizontalPadding * 2 - iconWidth)
 
         let format = UIGraphicsImageRendererFormat(for: traits)
@@ -650,14 +661,14 @@ struct ComposerChipMetrics: Equatable {
                 ? metrics.horizontalPadding
                 : metrics.horizontalPadding + iconWidth
 
-            icon?.draw(
-                in: CGRect(
+            if iconWidth > 0 {
+                icon?.draw(in: CGRect(
                     x: iconX,
                     y: (metrics.height - metrics.iconSize) / 2,
                     width: metrics.iconSize,
                     height: metrics.iconSize
-                )
-            )
+                ))
+            }
 
             (label as NSString).draw(
                 in: CGRect(
@@ -696,31 +707,12 @@ struct ComposerChipTextStyle {
     }
 }
 
+struct ComposerFileAttribute: TextAttribute {
+    let path: String
+}
+
 enum ComposerChipTextLine {
-    static func validTokens(_ tokens: [ComposerChipToken], in text: String) -> [ComposerChipToken] {
-        let string = text as NSString
-        guard tokens.allSatisfy({
-            $0.range.upperBound <= string.length && string.substring(with: $0.range) == $0.source
-        }) else {
-            return []
-        }
-        return tokens
-    }
-
-    @MainActor static func text(
-        _ text: String,
-        tokens: [ComposerChipToken],
-        style: ComposerChipTextStyle
-    ) -> Text {
-        guard !tokens.isEmpty else { return Text(verbatim: text) }
-
-        let string = text as NSString
-        var line = Text(verbatim: "")
-        var cursor = 0
-
-        for token in tokens where token.range.location >= cursor {
-            if token.range.location > cursor {
-                let plain = string.substring(with: NSRange(location: cursor, length: token.range.location -
+    static func validTokens(_ tokens: [ComposerChipToken], in text: String) -> [Comp
 ```
 
 ### Core Architecture Module: `HermesMobile/Features/Chat/ComposerModelPickerSectionExpansionState.swift`
@@ -987,7 +979,7 @@ private struct ChatMarkdownView: View {
             .markdownTheme(MarkdownUI.Theme.chat(
                 colorScheme: colorScheme,
                 isStreaming: isStreaming,
-                bodySize: ChatTypography(dynamicTypeSize: dynamicTypeSize).bodySize
+                baseSize: ChatTypography(dynamicTypeSize: dynamicTypeSize).markdownBaseSize
             ))
             .markdownTextStyle {
                 ForegroundColor(Color(.appText))
@@ -1072,7 +1064,7 @@ private struct ChatCodeBlock: View {
                     UIPasteboard.general.string = content
                     ChatHaptics.copied(isEnabled: isHapticsEnabled)
                 }
-                .foregroundSt
+                .fore
 ```
 
 ### Core Architecture Module: `HermesMobile/Features/Kanban/KanbanCardDetailState.swift`
@@ -1101,6 +1093,8 @@ enum KanbanCommentSubmissionState: Equatable {
     var isInFlight: Bool {
         self == .submitting || self == .checkingResult
     }
+
+    var allowsSubmission: Bool { !isInFlight && self != .outcomeUncertain }
 }
 
 enum KanbanWorkerLogState: Equatable {
@@ -1150,7 +1144,7 @@ final class KanbanCardDetailState {
     }
 
     var canSubmitDraft: Bool {
-        !normalized(commentDraft).isEmpty && !commentSubmission.isInFlight
+        !normalized(commentDraft).isEmpty && commentSubmission.allowsSubmission
     }
 
     func load() async {
@@ -1174,7 +1168,7 @@ final class KanbanCardDetailState {
     }
 
     func submitComment(allowsMutation: Bool) async {
-        guard allowsMutation, !commentSubmission.isInFlight else { return }
+        guard allowsMutation, commentSubmission.allowsSubmission else { return }
         let body = normalized(commentDraft)
         guard !body.isEmpty else {
             commentSubmission = .validationFailed
@@ -1200,7 +1194,7 @@ final class KanbanCardDetailState {
                 return
             }
 
-            commentDraft = ""
+            if normalized(commentDraft) == attempt.body { commentDraft = "" }
             commentSubmission = .succeeded
             pendingAttempt = nil
             activeMutationID = nil
@@ -1294,7 +1288,7 @@ final class KanbanCardDetailState {
             loadState = .loaded
             onDetailLoaded(response)
             if attempt.appears(in: response.comments ?? []) {
-                commentDraft = ""
+                if normalized(commentDraft) == attempt.body { commentDraft = "" }
                 commentSubmission = .succeeded
             } else {
                 commentSubmission = .failed
@@ -1340,14 +1334,7 @@ final class KanbanCardDetailState {
         case .unauthorized, .invalidServerURL:
             return true
         case let .http(statusCode, _):
-            return (400..<500).contains(statusCode) && statusCode != 408
-        case .network, .decoding:
-            return false
-        }
-    }
-
-    private func isNotFound(_ error: Error) -> Bool {
-        if case BotFailure.reje
+            return (400..<500).contains(statusCode)
 ```
 
 ### Core Architecture Module: `HermesMobile/Features/Kanban/KanbanCardEditorState.swift`
@@ -1358,6 +1345,10 @@ import Observation
 enum KanbanCardEditorMode: Equatable, Sendable {
     case create
     case edit(cardID: String)
+}
+
+enum KanbanReviewField: Hashable {
+    case title, body, status, priority, assignee, tenant, model, thinking
 }
 
 enum KanbanCardEditorField: Equatable, Sendable {
@@ -1412,7 +1403,10 @@ final class KanbanCardEditorState: Identifiable {
     var skillsText = ""
     var maximumRuntimeText = ""
     var prerequisiteID = ""
+    var modelOverride: ModelCatalogOption?
+    var thinking: String?
 
+    private(set) var modelGroups: [ModelCatalogGroup]?
     private(set) var submission: KanbanCardEditorSubmission = .idle
     private(set) var remoteCard: KanbanCard?
     private(set) var failureMessage: String?
@@ -1482,16 +1476,57 @@ final class KanbanCardEditorState: Identifiable {
 
     var offersWorkspacePath: Bool { backend == .webui }
 
+    var offersModelOverrides: Bool { modelGroups != nil && originalStatus != "archived" }
+
+    var overridesApplyOnNextRun: Bool { isEditing && originalStatus == "running" }
+
+    var thinkingLevels: [String] {
+        let levels = HermesModelCatalog.effortLevels
+        guard let thinking, !levels.contains(thinking) else { return levels }
+        return levels + [thinking]
+    }
+
+    static func thinkingTitle(_ level: String) -> String {
+        level == "none" ? String(localized: "Off") : ReasoningEffortOption.title(for: level)
+    }
+
+    func loadModelOptions() async {
+        guard backend == .hermes, modelGroups == nil else { return }
+        let groups = try? await client.kanbanModelOptions()
+        guard !Task.isCancelled else { return }
+        modelGroups = groups
+    }
+
     var needsReadyUnassignedConfirmation: Bool {
         !isEditing && status == "ready" && normalized(assignee) == nil
     }
 
-    var canSubmit: Bool {
-        !submission.isInFlight && submission != .conflict
+    var needsRunningExitConfirmation: Bool {
+        guard isEditing, status != statusAtOpen else { return false }
+        return originalStatus == "running"
     }
 
-    var validationMessage: String? {
-        guard case let .validationFailed(field) = submission else { return nil }
+    var hasChanges: Bool {
+        if title != (baselineCard?.title ?? "") || body != (baselineCard?.body ?? "") ||
+            priorityText != String(baselineCard?.priority ?? 0) || status != statusAtOpen ||
+            assignee != normalized(baselineCard?.assignee) || tenant != (baselineCard?.tenant ?? "") ||
+            modelOverride?.favoriteKey != baselineCard.flatMap(Self.modelOverride)?.favoriteKey ||
+            thinking != normalized(baselineCard?.reasoningEffort) {
+            return true
+        }
+        return !isEditing && (workspaceKind != defaultWorkspaceKind || !workspacePath.isEmpty || !skillsText.isEmpty ||
+            !maximumRuntimeText.isEmpty || !prerequisiteID.isEmpty)
+    }
+
+    var canSubmit: Bool {
+        switch submission {
+        case .conflict, .checkingResult, .saving, .succeeded: false
+        default: true
+        }
+    }
+
+    func validationMessage(for field: KanbanCardEditorField) -> String? {
+        guard submission == .validationFailed(field), invalidField == field else { return nil }
         switch field {
         case .title:
             return String(localized: "Title is required.")
@@ -1508,8 +1543,8 @@ final class KanbanCardEditorState: Identifiable {
         }
     }
 
-    func save(allowsMutation: Bool, readyUnassignedConfirmed: Bool = false, overwriteConflict: Bool = false) async {
-        guard !submission.isInFlight else { return }
+    func save(allowsMutation: Bool, readyUnassignedConfirmed: Bool = false) async {
+        guard !Task.isCancelled, canSubmit else { return }
         guard allowsMutation else {
             submission = .failed
             return
@@ -1524,13 +1559,19 @@ final class KanbanCardEditorState: Identifiable {
         failureMessage = nil
         submission = .saving
 
-        if case let .edit(cardID) = mode, !overwriteConflict {
+        if case let .edit(cardID) = mode {
             do {
                 let detail = try await client.kanbanCardDetail(
                     KanbanCardDetailRequest(cardID: cardID, board: board)
                 )
                 try KanbanCardDetailValidator.validate(detail, requestedCardID: cardID)
                 guard isCurrent(attemptID), let latest = detail.card else { return }
+                guard detail.readOnly != true, latest.hasSupportedStatus else {
+                    failureMessage = latest.hasSupportedStatus ? String(localized: "Read-only") : String(localized: "Unknown Status")
+                    submission = .failed
+                    activeAttemptID = nil
+                    return
+                }
                 if hasRemoteChange(latest) {
                     remoteCard = latest
                     remotePrerequisiteID = detail.links?.prerequisites?.first
@@ -1583,71 +1624,7 @@ final class KanbanCardEditorState: Identifiable {
             complete(with: card, attemptID: attemptID)
         } catch {
             guard isCurrent(attemptID) else { return }
-            if KanbanEndpointCompatibility.isMissingCapability(error) {
-                onCapabilityUnavailable(isEditing ? .editCard : .createCard)
-            }
-            if isDefinitiveWriteFailure(error) {
-                failureMessage = KanbanWriteRefusal.message(for: error)
-                submission = .failed
-                activeAttemptID = nil
-            } else {
-                await reconcileAmbiguousOutcome(intent: intent, attemptID: attemptID)
-            }
-        }
-    }
-
-    func reloadServerVersion() {
-        guard let remoteCard else { return }
-        populate(from: remoteCard, prerequisiteID: remotePrerequisiteID)
-        baselineCard = remoteCard
-        self.remoteCard = nil
-        remotePrerequisiteID = nil
-        submission = .idle
-    }
-
-    func dismissError() {
-        guard !submission.isInFlight else { return }
-        submission = .idle
-    }
-
-    private var editedCardID: String? {
-        guard case let .edit(cardID) = mode else { return nil }
-        return cardID
-    }
-
-    private func validate() -> Bool {
-        if normalized(title) == nil {
-            submission = .validationFailed(.title)
-            return false
-        }
-        guard let priority = Int(priorityText), (-100...100).contains(priority) else {
-            submission = .validationFailed(.priority)
-            return false
-        }
-        guard createStatuses.contains(status) || (isEditing && status == statusAtOpen) else {
-            submission = .validationFailed(.status)
-            return false
-        }
-        if !isEditing {
-            guard Self.workspaceKinds.contains(workspaceKind) else {
-                submission = .validationFailed(.workspacePath)
-                return false
-            }
-            if offersWorkspacePath, workspaceKind != "scratch", normalized(workspacePath) == nil {
-                submission = .validationFailed(.workspacePath)
-                return false
-            }
-            if !maximumRuntimeText.isEmpty,
-               Int(maximumRuntimeText).map({ $0 > 0 }) != true {
-                submission = .validationFailed(.maximumRuntime)
-                return false
-            }
-            if prerequisiteID.count > 255 {
-                submission = .validationFailed(.prerequisite)
-                return false
-            }
-        }
-      
+            i
 ```
 
 ### Core Architecture Module: `HermesMobile/Features/Kanban/KanbanFeatureState.swift`
@@ -1655,6 +1632,17 @@ final class KanbanCardEditorState: Identifiable {
 import Foundation
 import Observation
 import SwiftUI
+
+extension KanbanCard {
+    @MainActor var hasSupportedStatus: Bool {
+        guard let status = status?.rawValue else { return false }
+        return KanbanFeatureState.liveStatuses.contains(status) || status == "archived"
+    }
+
+    func matchesSearch(_ query: String) -> Bool {
+        [cardID, title, body, assignee, tenant].contains { $0?.localizedStandardContains(query) == true }
+    }
+}
 
 enum KanbanCompatibilityState: Equatable {
     case idle
@@ -1979,18 +1967,7 @@ struct KanbanLiveUpdateTiming: Sendable {
 
 enum KanbanBoardPreference {
     static func key(for server: URL) -> String {
-        "kanban.selectedBoard|\(server.absoluteString)"
-    }
-
-    static func savedSlug(for server: URL, in defaults: UserDefaults) -> String? {
-        defaults.string(forKey: key(for: server))
-    }
-
-    static func save(_ slug: String?, for server: URL, in defaults: UserDefaults) {
-        if let slug {
-            defaults.set(slug, forKey: key(for: server))
-        } else {
-            defaults.removeObject(forKey:
+        "kanban.selectedBoard
 ```
 
 ### Core Architecture Module: `HermesMobile/Features/SessionList/SessionNavigationState.swift`
@@ -2199,11 +2176,11 @@ struct SessionUnreadStore {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1852** (2026-12-03): **Screen: keep the restart prompt after a hermex-screen update until Hermes restarts**
-  *Symptoms*: After **Update plugin…** on the Screen page, Hermex shows *Restart Hermes to finish*. If the user taps **Check Again** or leaves and comes back before restarting, the old plugin routes still answer with the old `plugin_version`, so Screen shows the desktop (or its blocker) and offers the same update again. A second tap reinstalls the same commit and brings the restart prompt back.  Nothing breaks, but the offer is stale. A fix would compare the installed version (`plugins.list`) with the loaded one when an offer stands, and keep showing the restart prompt while the installed version is newer.  Found in review of the hermex-screen update slice of #1842 (ADR 0128 documents the current behavior).
+- **Issue #2003** (2026-12-19): **A failed share import can delete attachments from other drafts**
+  *Symptoms*: **What the user gets:** Sharing files into a Hermes chat never removes attachments from their other drafts unless the share actually lands.  ## Problem  `ChatDraftStore.stageAttachment` evicts least-recently-used attachments from other drafts as soon as one file needs room in the 200 MB retained budget. It persists the trimmed drafts and deletes the evicted files at that point. `appendShare` stages files one at a time. If a later file is refused (for example because the rest of the budget is held by protected/leased copies), it throws and deletes only the copies it made for this import.  Result: the share reports that nothing was added, but an unrelated draft has already lost an attachment for good. Retrying or relaunching can't bring it back.  Example (from review on #2000): 160 MB of leased copies plus 20 MB in an inactive draft. Sharing three 20 MB PDFs into an empty Hermes draft: the first file fills the budget, the second evicts the inactive draft's copy, the third is refused. The import fails, and the inactive draft's attachment is gone.  This already happens at the old 50 MB message total with smaller batches. #2000 raises the total to 100 MB, which leaves more room for it.  ## Fix direction  Only evict for an import once the whole import has been admitted. Two options: work out the total eviction set before staging anything, or hold evictions as pending and commit them only when `appendShare` commits (and restore them if it rolls back).  ## Acceptance  - A share impor
 
-- **Issue #1834** (2026-12-02): **Reopening a Hermes chat mid-turn hides the tool that's still running**
-  *Symptoms*: **What the user gets:** reopening a Hermes chat while a tool is running shows that tool's card right away, still running, and the card finishes in place. **Why it matters:** found while fixing #1827. Today the running tool has no card until it finishes, so the chat looks idle or stuck mid-turn. **Cost:** Small. Needs a simulator pass against `scripts/local-hermes`, not the owner's phone.  ### Steps to reproduce  1. On a Hermes server, start a turn that runs a slow tool (for example a `terminal` call that sleeps for 30 seconds). 2. While the tool runs, leave the chat and reopen it so the attach rebuilds the transcript (`replayWasReset` / `needsRebuild`) instead of replaying frames.  **Expected:** the tool's card is visible and running. **Actual:** no card until the tool finishes. Then the card appears already complete.  ### Cause  The host saves the assistant row with its `tool_calls` before running the tools (`agent/turn_tool_round.py` at the pinned commit), but the tool row only after. `HermesTranscriptProjection` builds cards only from `tool` rows, so a call with no result yet has no card. The rebuild also clears `liveToolCalls`, and the `tool.start` frame was lost with the replay window.  ### Fix  When the rebuild finds the turn still running, show the turn's unanswered saved calls as running live cards, keyed by the call id. The later `tool.complete` frame carries the same id as `tool_id`, so it completes that card instead of adding a second one. 
+- **Issue #1996** (2026-12-20): **Home: Bots | Sessions switch missing from the bottom bar on iOS 27.3**
+  *Symptoms*: ### Steps to reproduce  1. Use Hermex 2.5 (build 1) on an iPhone 16 Pro Max running iOS 27.3. 2. Connect to a Hermes server (Hermes 1.0.7) over Tailscale. 3. Open the server home, which lands on the Bots list. 4. Look at the bottom bar.  ### Expected behavior  The bottom bar shows the filter button, the `Bots | Sessions` segmented control in the middle, and the new-chat button — per the 2.5 design.  ### Actual behavior  Only the filter button (bottom-left) and the new-chat button (bottom-right) render; the middle `Bots | Sessions` control is missing. Tapping bottom-right opens the New chat menu (New chat / New Group Chat / New Bot), so it's just the new-chat menu, not an overflow containing the switcher. There's no visible way to reach the Sessions list from the Bots home.  ### Impact  Major degradation — the sessions list can't be reached from the home screen.  ### App version / commit  2.5 (build 1)  ### iOS version and device  iOS 27.3, iPhone 16 Pro Max. (2.5 was built/tested with Xcode 27.1 / iOS 27.1 SDK, so 27.3 is newer than the tested SDK.)  ### Server kind and version  Hermes 1.0.7 (`hermes dashboard`; `/api/health` reports 1.0.7). Plugins on the host: `hermex-push` 0.8.2 and `hermes-mobile-app-connector` 2.0.4 — both match Hermex 2.5's requirements.  ### How the phone reaches the server  Tailscale (`tailscale serve`). 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2220,433 +2197,1149 @@ struct SessionUnreadStore {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ab6f640a` (2026-12-07)
-**Commit Message**: fix(usage-reports): send a week's report even when the next week had no launch (#1895)
+### Incident Patch 1: `6f1dd4a1` (2026-12-20)
+**Commit Message**: fix(bots): keep room drafts through shares, stale lists and moved replies (#2006)
 
 ## Linked issue
 
-Fixes #1891
+Fixes #1975
+
+Room drafts could still lose text or state in five edge cases left over
+from #1974: Share To text whose room closed before the reader took it, a
+stale room list stripping a parked reply and Retry, a moved reply
+address staying in the draft as plain text, a room list read that
+started before a create dropping the new room, and the caret going to
+the end after a room switch.
 
 ## What changed
 
-A week's usage report was sent only if the app was also opened the
-following week. Older tallies were thrown away unsent (the #1659 rule),
-so weeks before a gap and every churned user's last week never arrived,
-and hermex-stats effectively counted phones active two weeks in a row.
+- **Share To:** if the room closes before its reader takes the shared
+text (for example when the room driver goes missing), the inbox keeps
+the text with that room's draft.
+- **Stale list:** a room list that reports a lower authority epoch or
+sequence than the room the inbox already has never replaces it. Parked
+drafts are checked against the newer room, so the reply and Retry
+survive. The host advances both numbers monotonically, and room IDs are
+never reused.
+- **Reread:** a room list read that a create, removal or another list
+overtook is read again before it replaces the rooms.
+- **Moved address:** the reader follows the `@handle` that Reply
+inserted through edits that leave it in
 
-Now `UsageReports.rollOver` sets the stored tallies aside whenever they
-are for any earlier week, and the next foreground sends them under their
-own `week`. The existing rules stay: the attempt is recorded before the
-post, consent is checked again just before it, a failure is never
-retried, and nothing is sent after reports are turned off. The
-once-guard now sends only a week later than the last attempted one, so
-moving the clock back can't resend an old week. `first_report_of_month`
-still uses the last attempted week. No format change.
-
-`docs/agents/usage-reports.md` (Sending) is updated, and ADR 0169
-records the reversal of the #1659 discard rule (added as a section of
-the existing usage-report sending ADR, per the ADR README's
-one-file-per-subject rule).
-
-**Collector f
-
-**File**: `HermesMobile/Config/UsageReports.swift` (modified, +4/-7)
+**File**: `HermesMobile/Features/Bots/BotGroupRoom.swift` (modified, +3/-0)
 ```diff
-@@ -22,7 +22,7 @@ struct UsageCardTally: Codable, Equatable {
+@@ -53,6 +53,9 @@ struct BotGroupRoom: Hashable {
+         authority = value["authority_gateway_id"].text; epoch = value["authority_epoch"].integer
+         disbanded = value["disbanded_at"] != .null
      }
- }
- 
--struct UsageWeekID: Codable, Hashable {
-+struct UsageWeekID: Codable, Hashable, Comparable {
-     let monday: Date
- 
-     static let calendar: Calendar = {
-@@ -35,7 +35,7 @@ struct UsageWeekID: Codable, Hashable {
-         monday = Self.calendar.dateInterval(of: .weekOfYear, for: date)?.start ?? date
-     }
- 
--    var previous: UsageWeekID { UsageWeekID(containing: monday.addingTimeInterval(-24 * 60 * 60)) }
-+    static func < (lhs: UsageWeekID, rhs: UsageWeekID) -> Bool { lhs.monday < rhs.monday }
- 
-     var id: String {
-         let parts = Self.calendar.dateComponents([.yearForWeekOfYear, .weekOfYear], from: monday)
-@@ -356,10 +356,7 @@ final class UsageReports {
-         let week = UsageWeekID(containing: now)
-         if let stored: UsageTallies = load(Keys.week), stored.week != week {
-             defaults.removeObject(forKey: Keys.week)
--            if stored.week == week.previous { save(stored, forKey: Keys.endedWeek) }
--        }
--        if let ended: UsageTallies = load(Keys.endedWeek), ended.week != week.previous {
--            defaults.removeObject(forKey: Keys.endedWeek)
-+            if stored.week < week { save(stored, forKey: Keys.endedWeek) }
-         }
-         return load(Keys.week) ?? UsageTallies(week: week)
-     }
-@@ -376,7 +373,7 @@ final class UsageReports {
-         let device = await device()
-         guard let ended: UsageTallies = load(Keys.endedWeek) else { return }
-         defaults.removeObject(forKey: Keys.endedWeek)
--        guard lastAttemptedWeek != ended.week else { return }
-+        guard lastAttemptedWeek.map({ $0 < ended.week }) ?? true else { return }
-         let firstOfMonth = isFirstReport(ofMonthOf: ended.week)
-         defaults.set(ended.week.monday, forKey: Keys.lastAttemptedWeek)
-         guard buildSends, isRecording, let version = consent.acceptedVersion,
++    func isBehind(_ other: BotGroupRoom) -> Bool {
++        (epoch ?? 0, latestSeq) < (other.epoch ?? 0, other.latestSeq)
++    }
+     func isForeign(to authority: String?) -> Bool {
+         guard let authority, let owner = self.authority else { return false }
+         return owner != authority
 ```
 
-**File**: `HermesMobileTests/UsageReportsTests.swift` (modified, +6/-3)
+**File**: `HermesMobile/Features/Bots/BotInbox.swift` (modified, +28/-14)
 ```diff
-@@ -116,13 +116,16 @@ final class UsageReportsTests: XCTestCase {
-         XCTAssertEqual(UsageReportFixture.requests.count, 1)
+@@ -178,6 +178,11 @@ import UIKit
+                     reader.acceptSharedText(oldValue.roomDraft)
+                     roomDrafts[reader.key] = reader.retire()
+                     selectedRoomReader = nil
++                } else if let key = oldValue.room, !oldValue.roomDraft.isEmpty {
++                    let room = rooms.first { $0.id == key.roomID }
++                    var saved = roomDrafts[key] ?? BotRoomReader.SavedDraft(authority: room?.authority, epoch: room?.epoch)
++                    saved.pendingShare += (saved.pendingShare.isEmpty ? "" : "\n\n") + oldValue.roomDraft
++                    roomDrafts[key] = saved
+                 }
+             } else if selection.pick != oldValue.pick {
+                 selectedRoomReader?.initialSequence = nil
+@@ -186,6 +191,7 @@ import UIKit
      }
- 
--    func testTalliesTwoWeeksOldAreDiscarded() async throws {
-+    func testTalliesTwoWeeksOldAreSentUnderTheirOwnWeek() async throws {
-         let defaults = try makeDefaults()
-         let reports = makeReports(defaults: defaults)
-         reports.allow(now: now)
-         await reports.appBecameActive(now: now.addingTimeInterval(2 * week))
--        XCTAssertTrue(UsageReportFixture.requests.isEmpty)
--        XCTAssertEqual(reports.thisWeek?.week, UsageWeekID(containing: now.addingTimeInterval(2 * week)))
-+
-+        let body = try XCTUnwrap(UsageReportFixture.requests.first?.body)
-+        let sent = try XCTUnwrap(JSONSerialization.jsonObject(with: body) as? [String: Any])
-+        XCTAssertEqual(UsageReportFixture.requests.count, 1)
-+        XCTAssertEqual(sent["week"] as? String, "2026-W46")
+     @ObservationIgnored private(set) var selectedRoomReader: BotRoomReader?
+     private var roomDrafts: [BotRoomKey: BotRoomReader.SavedDraft] = [:]
++    private var roomMutations = 0
+     var roomExpiryToast: String?
+     private(set) var seen: [String: Double] = [:]
+     private(set) var liveStatuses: [String: BotLiveStatus] = [:]
+@@ -682,16 +688,19 @@ import UIKit
+     func updateRoom(_ room: BotGroupRoom, connectionID: UUID) {
+         guard connection?.id == connectionID else { return }
+         if let index = rooms.firstIndex(where: { $0.id == room.id }) { rooms[index] = room }
+-        else { rooms.insert(room, at: 0) }
++        else { rooms.insert(room, at: 0); roomMutations += 1 }
      }
- 
-     func testTurningOffWhileTheReportIsBuiltSendsNothingEvenIfTurnedBackOn() async throws {
-```
-
-**File**: `docs/adr/0169-usage-report-sending.md` (modified, +6/-0)
-```diff
-@@ -2,6 +2,12 @@
- 
- Area: usage-reports
- 
-+## Send an ended week whatever its age
-+
-+#1659 discarded tallies older than the week just ended, so a week was reported only when the app was also opened the next week. Weeks before a gap, and every churned user's last week, never arrived, and the collector counted phones active two weeks in a row (#1891). `UsageReports.rollOver` now sets aside any stored week before the current one, and `sendEndedWeek` sends it under its own `week`. A week is sent only when it is later than `lastAttemptedWeek`, so a clock moved back cannot send a week twice. Bringing back the discard would skew retention and churn again.
-+
-+Lives in: `HermesMobile/Config/UsageReports.swift`
-+
- ## Read the ended week's tallies only after the device await
- 
- `UsageReports.sendEndedWeek` awaits `device()` before it loads the ended week's tallies, so turning reports off during that await, even if they are turned on again, leaves nothing to send. From that read to the request nothing awaits, so the consent check (`isRecording`, `consent.acceptedVersion`) sits just before the post. Reading the tallies before the await would send a week the user withdrew consent for.
-```
-
-**File**: `docs/agents/usage-reports.md` (modified, +3/-2)
-```diff
-@@ -88,8 +88,9 @@ version and doesn't ask again for that one. Version 2 added `servers.versions[].
- ## Sending
- 
- On each foreground, `UsageReports.appBecameActive` counts the day, which first
--sets last week's tallies aside and discards anything older, then sends last
--week's tallies if no send was attempted for that week. They are read only after
-+sets the stored tallies aside when they are for an earlier week, however old,
-+then sends them under their own `week` if no send was attempted for that week or
-+a later one. They are read only after
- the send's last await before the request, so turning reports off meanwhile sends
- nothing. The attempt is recorded before the post, consent is checked again
- just before it, and a failure is never retried. Debug builds never send. The
-```
-
----
-
-### Incident Patch 2: `9bcc4766` (2026-12-07)
-**Commit Message**: fix(chat): show a staged local file instead of "No Preview" in Hermes sessions (#1889)
-
-## Linked issue
-
-Fixes #1575
-
-## What changed
-
-In a Hermes session, tapping an unsent `notes.txt` or PDF in the
-composer showed "No Preview · This attachment does not have a server
-file path." Hermes staged files have no server path until Send, but
-their local draft copy already exists.
-
-The preview now keeps the staged file's draft copy name and reads it
-from the draft attachment store: text opens as read-only text (with the
-existing "Preview truncated" label past 256 KB), PDFs and documents open
-through the existing Quick Look path. Pasted text still opens the #1456
-editor, sent attachments and legacy webui are unchanged.
-
-## How it was tested
-
-- `scripts/test-sim <udid> --only
-HermesMobileTests/ChatAttachmentPreviewViewModelTests --only
-HermesMobileTests/HermesChatAttachmentTests`: 49 passed (one new case: a
-staged text file with no server path previews its draft copy without a
-request).
-- `git diff --check`, `ci/check_comments.py` clean.
-- Signed Debug build on iPhone 17e against `scripts/local-hermes`:
-staged `notes.txt` shows its text; staged `report.pdf` opens in Quick
-Look; a long paste 
-
-**File**: `HermesMobile/Features/Chat/ChatAttachmentPreviewView.swift` (modified, +67/-4)
-```diff
-@@ -9,6 +9,7 @@ struct ChatAttachmentPreviewItem: Identifiable, Equatable {
-     let size: Int?
-     let isImage: Bool?
-     let localImageData: Data?
-+    let draftFileName: String?
- 
-     init(message attachment: MessageAttachment, localData: Data?) {
-         name = attachment.name
-@@ -17,6 +18,7 @@ struct ChatAttachmentPreviewItem: Identifiable, Equatable {
-         size = attachment.size
-         isImage = attachment.isImage
-         localImageData = localData
-+        draftFileName = nil
+     func removeRoom(_ key: BotRoomKey) {
+         guard key.server == server, key.connectionID == connection?.id else { return }
+         if selection.room == key { selection.room = nil }
+         roomDrafts.removeValue(forKey: key)
+         rooms.removeAll { $0.id == key.roomID }
++        roomMutations += 1
      }
- 
-     init(pending attachment: PendingAttachment) {
-@@ -26,6 +28,7 @@ struct ChatAttachmentPreviewItem: Identifiable, Equatable {
-         size = attachment.size
-         isImage = attachment.isImage
-         localImageData = attachment.thumbnailData
-+        draftFileName = attachment.draftFileName
-     }
- 
-     var displayName: String {
-@@ -87,11 +90,14 @@ struct ChatAttachmentPreviewView: View {
-         session: SessionSummary,
-         server: URL,
-         item: ChatAttachmentPreviewItem,
-+        draftAttachmentStore: any ChatDraftAttachmentStoring,
-         onAPIError: @escaping (Error) -> Void
-     ) {
-         self.item = item
-         self.onAPIError = onAPIError
--        _viewModel = State(initialValue: ChatAttachmentPreviewViewModel(session: session, server: server, item: item))
-+        _viewModel = State(initialValue: ChatAttachmentPreviewViewModel(
-+            session: session, server: server, item: item, draftAttachmentStore: draftAttachmentStore
-+        ))
-     }
- 
-     var body: some View {
-@@ -107,7 +113,7 @@ struct ChatAttachmentPreviewView: View {
-                         Text(errorMessage)
-                     } actions: {
-                         Button("Try Again") {
--                            Task { await loadAttachment() }
-+                            Task { await loadAttachment(force: true) }
-                         }
-                     }
-                 } else if let preview = viewModel.preview {
-@@ -233,6 +239,12 @@ struct ChatAttachmentPreviewView: View {
-                     .font(AppFont.footnote())
-                     .foregroundStyle(.appSecondary)
+-    func reconcileRooms(_ values: [BotGroupRoom], connectionID: UUID, isComplete: Bool = true) {
++    func reconcileRooms(_ listed: [BotGroupRoom], connectionID: UUID, isComplete: Bool = true) {
+         guard connection?.id == connectionID else { return }
++        roomMutations += 1
++        let values = listed.map { room in rooms.first { $0.id == room.id && room.isBehind($0) } ?? room }
+         if let key = selection.room, !values.contains(where: { $0.id == key.roomID }) { selection.room = nil }
+         if isComplete, !roomDrafts.isEmpty {
+             roomDrafts = roomDrafts.reduce(into: [:]) { kept, entry in
+@@ -799,19 +808,24 @@ import UIKit
+                 reconcileRooms([], connectionID: connectionID, isComplete: false); hasRoomList = true; return
              }
-+
-+            if case let .text(file) = viewModel.preview, file.isTruncated {
-+                Label("Preview truncated", systemImage: "scissors")
-+                    .font(AppFont.caption())
-+                    .foregroundStyle(.appSecondary)
-+            }
-         }
-     }
- 
-@@ -592,6 +604,7 @@ final class ChatAttachmentPreviewViewModel {
-     private let session: SessionSummary
-     private let item: ChatAttachmentPreviewItem
-     private let apiClient: APIClient
-+    private let draftAttachmentStore: any ChatDraftAttachmentStoring
-     private var didLoad = false
-     private var loadGeneration = 0
- 
-@@ -605,10 +618,17 @@ final class ChatAttachmentPreviewViewModel {
-     private(set) var errorMessage: String?
-     private(set) var lastError: Error?
- 
--    init(session: SessionSummary, server: URL, item: ChatAttachmentPreviewItem, apiClient: APIClient? = nil) {
-+    init(
-+        session: SessionSummary,
-+        server: URL,
-+        item: ChatAttachmentPreviewItem,
-+        apiClient: APIClient? = nil,
-+        draftAttachmentStore: any ChatDraftAttachmentStoring = ChatDraftAttachmentStore.shared
-+    ) {
-         self.session = session
-         self.item = item
-         self.apiClient = apiClient ?? APIClient(baseURL: server)
-+        self.draftAttachmentStore = draftAttachmentStore
-     }
- 
-     func load(force: Bool = false) async {
-@@ -626,7 +646,11 @@ final class ChatAttachmentPreviewViewModel {
- 
-         let trimmedPath = item.path?.trimmingCharacters(in: .whitespacesAndNewlines)
-         guard let path = trimmedPath, !path.isEmpty else {
--            preview = localFallbackPreview
-+            if !item.inferredIsImage, let draftFileName = item.draftFileName {
-+                await loadDraftCopy(named: draftFileName, generation: generation)
-+            } else {
-+                preview = localFallbackPreview
-+            }
-             return
-         }
- 
-@@ -678,6 +702,45 @@ final class ChatAttachmentPreviewViewModel {
-         }
-     }
- 
-+    private func loadDraftCopy(named fileName: String, generation: Int) async {
-+        isLoading = true
-+        errorMessage = nil
-+        lastError = nil
-+        let store = draftAttachmentStore
-+        do {
-+            let content: FilePreviewContent
-+            if item.inferredIsAudio {
-+                content = .audio(try await store.data(named: fileName))
-+            } else if item.binaryPreview == .quickLook {
-+                content = try await FilePreviewContent.loadQuickLook(name: item.displayName, knownSize: item.size) {
-+                    try await store.data(named: fileName)
-+                }.content
-+            } else if item.binaryPreview == .unavailable {
-+                content = .unavailable(String(localized: "Preview is not available for this file type."))
-+            } else {
-+                let data = try await stor
+             var found: [BotGroupRoom] = []
+-            var offset = 0
+             var isComplete = true
+-            while true {
+-                let page = try await client.call(.groupsList(offset: offset))
+-                guard wire === client, !Task.isCancelled else { return }
+-                guard let rows = page["rooms"].list else { throw BotFailure.unsupported }
+-                let decoded = rows.compactMap(BotGroupRoom.init)
+-                if decoded.count != rows.count { isComplete = false }
+-                found += decoded.filter { !$0.disbanded }
+-                guard page["next_offset"] != .null else { break }
+-                guard let next = page["next_offset"].integer, next > offset else { throw BotFailure.unsupported }
+-                offset = next
+-            }
++            var mutations: Int
++            repeat {
++                mutations = roomMutations
++                found = []; isComplete = true
++                var offset = 0
++                while true {
++                    let page = try await client.call(.groupsList(offset: offset))
++                    guard wire === client, !Task.isCancelled else { return }
++                    guard let rows = page["rooms"].list else { throw BotFailure.unsupported }
++                    let decoded = rows.compactMap(BotGroupRoom.init)
++                    if decoded.count != rows.count { isComplete = false }
++                    found += decoded.filter { !$0.disbanded }
++                    guard page["next_offset"] != .null else { break }
++                    guard let next = page["next_offset"].integer, next > offset else { throw BotFailure.unsupported }
++                    offset = next
++                }
++            } while mutations != roomMutations
+             var ids = Set<String>()
+             reconcileRooms(found.filter { ids.insert($0.id).inserted }, connectionID: connectionID, isComplete: isComplete)
+             hasRoomList = true
 ```
 
-**File**: `HermesMobile/Features/Chat/ChatView.swift` (modified, +1/-0)
+**File**: `HermesMobile/Features/Bots/BotRoomComposerView.swift` (modified, +6/-7)
 ```diff
-@@ -1199,6 +1199,7 @@ struct ChatView: View {
-                     session: session,
-                     server: server,
-                     item: item,
-+                    draftAttachmentStore: draftAttachmentStore,
-                     onAPIError: onAPIError
-                 )
-             }
-```
-
-**File**: `HermesMobileTests/ChatAttachmentPreviewViewModelTests.swift` (modified, +27/-0)
-```diff
-@@ -66,6 +66,33 @@ final class ChatAttachmentPreviewViewModelTests: APIClientTestCase {
-         }
+@@ -160,14 +160,13 @@ struct BotRoomComposerView: View {
      }
  
-+    func testStagedFileWithoutAServerPathPreviewsItsDraftCopy() async throws {
-+        let copies = BotAttachmentCopies()
-+        let notes = Data("first line\nsecond line\n".utf8)
-+        let draftFileName = await copies.save(data: notes, suggestedFilename: "notes.txt")
-+        let client = makeClient { request in
-+            XCTFail("A staged file must preview without a request: \(request.url?.path ?? "")")
-+            return apiTestJSONResponse("{}", for: request, status: 500)
+     private func cancelReply() {
+-        let length = reader.draft.utf16.count
+         let range = selection.range
+-        reader.cancelReply()
+-        let removed = length - reader.draft.utf16.count
+-        guard removed > 0 else { return }
+-        let start = max(0, range.location - removed)
+-        let end = max(start, range.upperBound - removed)
+-        selection = selection.moved(to: NSRange(location: start, length: end - start))
++        guard let removed = reader.cancelReply() else { return }
++        func shifted(_ offset: Int) -> Int {
++            offset <= removed.location ? offset : max(removed.location, offset - removed.length)
 +        }
-+        let viewModel = try ChatAttachmentPreviewViewModel(
-+            session: makeFilePreviewSession(),
-+            server: XCTUnwrap(URL(string: "https://example.test")),
-+            item: ChatAttachmentPreviewItem(pending: PendingAttachment(
-+                name: "notes.txt", path: "", mime: "text/plain", size: notes.count, isImage: false,
-+                draftFileName: draftFileName
-+            )),
-+            apiClient: client,
-+            draftAttachmentStore: copies
-+        )
++        let start = shifted(range.location)
++        selection = selection.moved(to: NSRange(location: start, length: shifted(range.upperBound) - start))
+     }
+ 
+     private var actionButton: some View {
+```
+
+**File**: `HermesMobile/Features/Bots/BotRoomReader.swift` (modified, +81/-30)
+```diff
+@@ -26,10 +26,10 @@ import Observation
+     private(set) var foreignAuthority = false
+     var draft = "" {
+         didSet {
+-            if let replyPrefix, !draft.hasPrefix(replyPrefix) { self.replyPrefix = nil }
++            if let replyMention { self.replyMention = replyMention.following(oldValue, to: draft) }
+         }
+     }
+-    @ObservationIgnored private var replyPrefix: String?
++    @ObservationIgnored private var replyMention: ReplyMention?
+     @ObservationIgnored private var pendingShare = ""
+     @ObservationIgnored private var visibleEditors: [UUID] = []
+     @ObservationIgnored private var editorPosition: ComposerEditorPosition?
+@@ -48,12 +48,58 @@ import Observation
+         let name: String
+         let quote: String
+     }
+-    struct SavedDraft {
++    struct ReplyMention: Equatable {
+         let text: String
+-        let reply: Reply?
+-        let replyPrefix: String?
+-        let pendingShare: String
+-        let uncertainSend: Send?
++        var offset: Int
 +
-+        await viewModel.load()
-+
-+        guard case let .text(file) = viewModel.preview else {
-+            return XCTFail("A staged text file shows its draft copy, got \(String(describing: viewModel.preview))")
++        func following(_ old: String, to new: String) -> ReplyMention? {
++            let before = Array(old.utf16), after = Array(new.utf16)
++            guard offset + text.utf16.count <= before.count,
++                  let moved = placement(from: before, to: after, prefixFirst: true),
++                  placement(from: before, to: after, prefixFirst: false) == moved else { return nil }
++            return ReplyMention(text: text, offset: moved)
 +        }
-+        XCTAssertEqual(file.content, "first line\nsecond line\n")
++
++        private func placement(from before: [UInt16], to after: [UInt16], prefixFirst: Bool) -> Int? {
++            let shortest = min(before.count, after.count)
++            func commonPrefix(limit: Int) -> Int {
++                var count = 0
++                while count < limit, before[count] == after[count] { count += 1 }
++                return count
++            }
++            func commonSuffix(limit: Int) -> Int {
++                var count = 0
++                while count < limit, before[before.count - 1 - count] == after[after.count - 1 - count] { count += 1 }
++                return count
++            }
++            let head: Int, tail: Int
++            if prefixFirst {
++                head = commonPrefix(limit: shortest); tail = commonSuffix(limit: shortest - head)
++            } else {
++                tail = commonSuffix(limit: shortest); head = commonPrefix(limit: shortest - tail)
++            }
++            if before.count - tail <= offset { return offset + after.count - before.count }
++            if head >= offset + text.utf16.count { return offset }
++            return nil
++        }
++
++        func removed(from draft: String) -> String {
++            let utf16 = draft.utf16
++            guard let start = utf16.index(utf16.startIndex, offsetBy: offset, limitedBy: utf16.endIndex),
++                  let end = utf16.index(start, offsetBy: text.utf16.count, limitedBy: utf16.endIndex),
++                  utf16[start..<end].elementsEqual(text.utf16) else { return draft }
++            var draft = draft
++            draft.removeSubrange(start..<end)
++            return draft
++        }
++    }
++    struct SavedDraft {
++        var text = ""
++        var reply: Reply?
++        var replyMention: ReplyMention?
++        var pendingShare = ""
++        var uncertainSend: Send?
++        var editorPosition: ComposerEditorPosition?
+         let authority: String?
+         let epoch: Int?
+ 
+@@ -67,11 +113,10 @@ import Observation
+         }
+ 
+         func textOnly(authority: String?, epoch: Int?) -> SavedDraft? {
+-            var text = text
+-            if let replyPrefix, text.hasPrefix(replyPrefix) { text.removeFirst(replyPrefix.count) }
++            let text = replyMention?.removed(from: text) ?? text
+             guard text.contains(where: { !$0.isWhitespace }) || !pendingShare.isEmpty else { return nil }
+-            return SavedDraft(text: text, reply: nil, replyPrefix: nil, pendingShare: pendingShare,
+-                              uncertainSend: nil, authority: authority, epoch: epoch)
++            return SavedDraft(text: text, pendingShare: pendingShare, editorPosition: editorPosition,
++                              authority: authority, epoch: epoch)
+         }
+     }
+     struct Send: Equatable {
+@@ -132,9 +177,10 @@ import Observation
+         if let saved = saved?.kept(in: room) {
+             draft = saved.text
+             reply = saved.reply
+-            replyPrefix = saved.replyPrefix
++            replyMention = saved.replyMention
+             pendingShare = saved.pendingShare
+             uncertainSend = saved.uncertainSend
++            editorPosition = saved.editorPosition
+             mergePendingShare()
+         }
+         if let recent = cache.recent.log(for: .init(key)) {
+@@ -174,8 +220,9 @@ import Observation
+         close()
+         guard !uncertainDisband,
+               reply != nil || uncertainSend != nil || draft.contains(where: { !$0.isWhitespace }) else { return nil }
+-        let saved = SavedDraft(text: draft, reply: reply, replyPre
+```
+
+**File**: `HermesMobileTests/BotRoomTests.swift` (modified, +103/-3)
+```diff
+@@ -609,6 +609,35 @@ import XCTest
+         subject.close()
+     }
+ 
++    func testReplyAddressFollowsTextTypedBeforeItUntilAnEditTouchesIt() async throws {
++        let wire = RoomWire(), subject = makeReader(wire)
++        wire.members = [.object(["member_id": .string("chief"), "handle": .string("chief")])]
++        await subject.open()
++        defer { subject.close() }
++        var answer = RoomFixture.event(1, kind: "message.member").fields!
++        answer["payload"] = .object(["text": .string("Deploy is green."), "thread_id": .string("ops")])
++        let event = try XCTUnwrap(BotRoomEvent(.object(answer)))
++        subject.reply(to: event)
++        subject.draft = "Hi @chief "
++        subject.draft = "Hi @chief ship it"
++        XCTAssertEqual(subject.cancelReply(), NSRange(location: 3, length: 7))
++        XCTAssertEqual(subject.draft, "Hi ship it")
++
++        subject.draft = ""
++        subject.reply(to: event)
++        subject.draft = "@chiefs "
++        subject.cancelReply()
++        XCTAssertEqual(subject.draft, "@chiefs ")
++
++        subject.draft = ""
++        subject.reply(to: event)
++        subject.draft = "Hi @chief "
++        subject.draft = "Hi @chief x@chief user"
++        subject.draft = "Hi @chief user"
++        subject.cancelReply()
++        XCTAssertEqual(subject.draft, "Hi @chief user", "An edit that could have removed the address leaves the rest to the user")
 +    }
 +
-     private func makeViewModel(name: String, size: Int? = nil, client: APIClient) throws -> ChatAttachmentPreviewViewModel {
-         try ChatAttachmentPreviewViewModel(
-             session: makeFilePreviewSession(),
+     func testReplyIsOfferedOnlyWhenItCanContinueAThreadOrAddressABot() async throws {
+         let wire = RoomWire(), subject = makeReader(wire)
+         wire.members = [.object(["member_id": .string("chief"), "handle": .string("chief")])]
+@@ -726,7 +755,7 @@ import XCTest
+         let original = try XCTUnwrap(BotGroupRoom(RoomFixture.room(latest: 0)))
+         let saved = BotRoomReader.SavedDraft(
+             text: "@guide Still mine", reply: .init(threadID: "discussion", name: "Guide", quote: "Question"),
+-            replyPrefix: "@guide ", pendingShare: "Shared later",
++            replyMention: .init(text: "@guide ", offset: 0), pendingShare: "Shared later",
+             uncertainSend: .init(text: "@guide Still mine", threadID: "discussion", room: original),
+             authority: "fixture-install", epoch: 1)
+         let reader = BotRoomReader(key: key(), connection: connection, room: original,
+@@ -761,9 +790,17 @@ import XCTest
+         inbox.selection.room = room
+         let first = try XCTUnwrap(inbox.roomReader(for: room))
+         first.draft = "For the next guide."
++        let editor = UUID()
++        _ = first.showEditor(editor)
++        let caret = ComposerEditorPosition(draft: first.draft, selection: NSRange(location: 4, length: 0),
++                                           focused: true, expanded: false, search: nil)
++        first.remember(caret, editor: editor)
+         let another = try XCTUnwrap(inbox.roomKey(second))
+         inbox.selection.room = another
+         XCTAssertTrue(try XCTUnwrap(inbox.roomReader(for: another)).draft.isEmpty)
++        inbox.selection.room = room
++        XCTAssertEqual(try XCTUnwrap(inbox.roomReader(for: room)).showEditor(UUID()), caret)
++        inbox.selection.room = another
+         inbox.selection.open(room: room, draft: "Use a larger map.")
+         let resumed = try XCTUnwrap(inbox.roomReader(for: room))
+         inbox.adoptRoomDraft(in: resumed)
+@@ -778,6 +815,67 @@ import XCTest
+         XCTAssertTrue(try XCTUnwrap(inbox.roomReader(for: room)).draft.isEmpty)
+     }
+ 
++    func testShareToTextWaitsWithTheRoomWhenItClosesBeforeItsReaderTakesIt() async throws {
++        let store = BotConnectionStore(keychain: InMemoryKeychainStore())
++        let room = key()
++        try store.save(connection, server: room.server)
++        let inbox = BotInbox(server: room.server, store: store, historyCache: BotHistoryCache(), makeWire: { _ in RoomWire() })
++        await inbox.open()
++        defer { inbox.close() }
++        inbox.selection.open(room: room, draft: "Shared text")
++        inbox.reconcileRooms([], connectionID: connection.id, isComplete: false)
++        XCTAssertNil(inbox.selection.room)
++        inbox.reconcileRooms([try XCTUnwrap(BotGroupRoom(RoomFixture.room(latest: 0)))], connectionID: connection.id)
++        inbox.selection.room = room
++        XCTAssertEqual(try XCTUnwrap(inbox.roomReader(for: room)).draft, "Shared text")
++    }
++
++    func testAStaleRoomListKeepsAParkedReplyAndRetryFromANewerEpoch() async throws {
++        let store = BotConnectionStore(keychain: InMemoryKeychainStore())
++        let roomKey = key()
++        try store.save(connection, server: roomKey.server)
++        let room = RoomWire(); room.epoch = 2
++        var clients = [RoomWire(), room]
++        let inbox = BotInbox(server: roomKey.server, store: store, historyCache: BotHistoryCache(),
++                             makeWire: { _ in clients.removeFirst() })
++        await inbox.open()
++        defer { inbox.close() }
++        inbox.selection.room = roomKey
++        let r
+```
+
+**File**: `docs/adr/0042-bot-room-transcript.md` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@ Lives in: `HermesMobile/ContentView.swift`, `HermesMobile/Features/Bots/BotInbox
+ 
+ ## Keep unsent room replies while switching conversations
+ 
+-Leaving a room closes the reader. The inbox keeps the draft text, reply target, any address inserted by Reply, and any unconfirmed send in memory. A new reader resumes the text for the same server, connection and room. The reply target, inserted address and unconfirmed send resume only for the same authority epoch. When the authority moves, whether the inbox sees it, a reopened reader does, or an open room's live state does, only the text is kept, without the address Reply inserted. Each send records the authority epoch it was written under, so a late uncertain outcome from an earlier epoch is dropped too. A room that another Hermes manages keeps the text the same way, so it is there if the room becomes writable again. Room drafts are pruned only after a complete room list. A partial list or an unavailable room driver leaves them in place. Removing the room or changing the connection identity drops this state. The inbox shows a Draft or Outcome Uncertain label and keeps the text private. Text shared during an unconfirmed send waits separately in memory. Retry resubmits only the original text. Confirmation makes the shared text available in the next draft.
++Leaving a room closes the reader. The inbox keeps the draft text, caret, focus, reply target, any address inserted by Reply, and any unconfirmed send in memory. A new reader resumes the text for the same server, connection and room, and the caret and focus while the text is unchanged. The reply target, inserted address and unconfirmed send resume only for the same authority epoch. When the authority moves, whether the inbox sees it, a reopened reader does, or an open room's live state does, only the text is kept, without the address Reply inserted. The reader follows that address by position through edits that leave it intact, so text typed before it does not turn it into the user's own. An edit that touches it, or that could have touched it because nearby text repeats it, hands it to the user. The host advances a room's authority epoch and sequence monotonically, so a room list that reports a lower epoch or sequence than the room the inbox already holds is stale for that room: the inbox keeps its newer room and judges saved drafts against it. A list read that a create or removal overtook is read again before it replaces the rooms. Each send records the authority epoch it was written under, so a late uncertain outcome from an earlier epoch is dropped too. A room that another Hermes manages keeps the text the same way, so it is there if the room becomes writable again. Room drafts are pruned only after a complete room list. A partial list or an unavailable room driver leaves them in place. Removing the room or changing the connection identity drops this state. The inbox shows a Draft or Outcome Uncertain label and keeps the text private. Text shared during an unconfirmed send waits separately in memory, and so does Share To text whose room closes before its reader takes it. Retry resubmits only the original text. Confirmation makes the shared text available in the next draft.
+ 
+ Closing a reader can interrupt a dispatched write. Capture the draft after closing so that a new reader can offer Retry with the original event and thread IDs. Opening the room only reads. An automatically inserted address by itself leaves Send disabled.
+ 
+```
+
+**File**: `docs/agents/bots.md` (modified, +5/-3)
+```diff
+@@ -1719,7 +1719,8 @@ session over the list, a Bot Chat through `pendingBotDestination` on the Bots ta
+ takes text only, since `groups.send` carries no files: its row is disabled for a share with files,
+ and a text share is consumed as the room opens, its text handed over in memory
+ (`BotInboxSelection.open(room:draft:)`). The reader consumes that handoff once and appends the text
+-to any existing draft. Text that arrives during an unresolved send waits in memory until the draft
++to any existing draft; if the room closes first (an unavailable room driver), the inbox keeps the text
++with the room's draft. Text that arrives during an unresolved send waits in memory until the draft
+ can be edited again. Rooms list from the inbox's room list, cached rows included; the sheet opens the inbox if it is idle and closes it on dismiss unless it handed a room to Bots; a Bot Chat pick closes it before the draft move, so the Bots tab opens its own inbox and dismissal can't close that one. The sheet lists what the extension skipped, since Bot Chat and rooms show no share notice. A share queued behind a room pick waits while that room stays open (`sharedRoom`), then turns to Sessions once the user leaves it. In compact layout this clears the Bots selection and parks the draft in the inbox. Cancel or swipe-down releases the share,
+ which is offered again on the next foreground. A share stays reserved while the sheet is open, and the extension skips
+ content already queued or reserved, so a reservation left by an earlier launch (the app quit or was
+@@ -2405,8 +2406,9 @@ is unresolved, and the reply chip cannot be cancelled. The room keeps one draft
+ Pending log suppression matches the exact server event identity, not the thread,
+ so earlier user messages in a continued thread remain visible.
+ Pending commands are invalidated before a room closes or backgrounds. While the
+-inbox is alive, leaving a room preserves its draft, reply and unconfirmed send in
+-memory. Reopening the same room can resume them under the same connection and
++inbox is alive, leaving a room preserves its draft, caret, reply and unconfirmed send in
++memory. A room list older than the room the inbox holds (lower authority epoch or sequence) never
++replaces it, and a list read overtaken by a create or removal is read again. Reopening the same room can resume them under the same connection and
+ authority epoch. Only Retry can resubmit an unconfirmed send. Removing a room or
+ changing the connection identity clears the corresponding drafts.
+ 
 ```
 
 ---
 
-### Incident Patch 3: `99bdaa50` (2026-12-07)
-**Commit Message**: docs(agents): merge maintainer PRs without waiting on the full CI suite (#1892)
+### Incident Patch 2: `c48f8988` (2026-12-19)
+**Commit Message**: fix(drafts): evict other drafts' attachments only after a stage commits (#2004)
 
 ## Linked issue
 
-None. Maintainer workflow change.
+Fixes #2003
 
 ## What changed
 
-Waiting 10–30 minutes for the full XCTest suite on GitHub blocks most of
-my merges, and I keep telling agents to skip CI by hand. This makes that
-the default for my own PRs.
+`ChatDraftStore.stageAttachment` evicted least-recently-used attachment
+copies from other drafts (persisting the removal and deleting the files)
+before the caller had kept the new file. If a share import was refused
+on a later file, or a composer stage was cancelled or failed, an
+unrelated draft lost its attachment for good, even though nothing was
+added.
 
-- `AGENTS.md`: once a merge is authorized, agents merge maintainer PRs
-with `--admin --match-head-commit` after `Tooling Tests` passes and the
-review bots are clean, without waiting for `Build and Test`. Outside
-contributions and risky changes (`.xcodeproj`, `Config/`, `ci/`,
-workflows, shared test infra, dependencies) still wait for full CI. The
-full suite that runs after each merge to `master` is the backstop: if it
-goes red, agents stop bypass merges and fix forward or revert.
-- `TESTFLIGHT.md`: a `master` commit no longer means CI passed, so a
-release now needs a passing `PR CI` push run on that exact commit before
-the `external-testflight` approval.
+Eviction now waits for a commit:
 
-Branch protection and the workflows are unchanged.
+- `stageAttachment` only checks that eviction *could* free enough room,
+then saves the copy under its lease. The file is recorded as
+uncommitted.
+- Callers call `commitStagedAttachments(_:)` once they keep the copy:
+the composer adopts the file (Hermes stage or webui upload), an edited
+paste is saved, or a share import lands. Only then does the trim reclaim
+older copies.
+- Uncommitted copies still count toward admission, so concurrent stages
+can't over-admit. They never count toward the trim, so one stage's
+commit can't evict for another stage that later rolls back.
+- The trim applies its removal to the current drafts, so text edits
+during its write are kept. If attachme
 
-## How it was tested
+**File**: `HermesMobile/Features/Chat/ChatAttachmentCoordinator.swift` (modified, +20/-4)
+```diff
+@@ -85,7 +85,15 @@ final class ChatAttachmentCoordinator {
+     @discardableResult
+     func uploadAttachment(data: Data, filename: String, previewData: Data? = nil,
+                           isClipboardPaste: Bool = false) async -> PendingAttachment? {
+-        if uploadsOnSend { return await stageForSend(data: data, filename: filename, isClipboardPaste: isClipboardPaste) }
++        let attachment = uploadsOnSend
++            ? await stageForSend(data: data, filename: filename, isClipboardPaste: isClipboardPaste)
++            : await uploadForWebui(data: data, filename: filename, previewData: previewData, isClipboardPaste: isClipboardPaste)
++        if let file = attachment?.draftFileName { await draftStore?.commitStagedAttachments([file]) }
++        return attachment
++    }
++
++    private func uploadForWebui(data: Data, filename: String, previewData: Data?,
++                                isClipboardPaste: Bool) async -> PendingAttachment? {
+         guard data.count <= PendingAttachment.maximumUploadBytes else {
+             uploadAttachmentErrorMessage = PendingAttachment.uploadTooLargeMessage(filename: filename)
+             return nil
+@@ -113,7 +121,7 @@ final class ChatAttachmentCoordinator {
+             draftAttachmentID: stagingID,
+             reportsErrors: true,
+             isClipboardPaste: isClipboardPaste
+-        ) else {
++        ), !Task.isCancelled else {
+             attachmentLease?.filesByAttachmentID[stagingID] = nil
+             await deleteUnreferencedCopy(draftFileName)
+             return nil
+@@ -162,6 +170,14 @@ final class ChatAttachmentCoordinator {
+     }
+ 
+     func replaceStagedPaste(_ attachment: PendingAttachment, with text: String) async -> String? {
++        let refusal = await replaceStagedPasteCopy(attachment, with: text)
++        if refusal == nil, let file = pendingAttachments.first(where: { $0.id == attachment.id })?.draftFileName {
++            await draftStore?.commitStagedAttachments([file])
++        }
++        return refusal
++    }
++
++    private func replaceStagedPasteCopy(_ attachment: PendingAttachment, with text: String) async -> String? {
+         let isCurrent = { (staged: PendingAttachment, file: String?) in staged.id == attachment.id && staged.draftFileName == file }
+         let notSaved = String(localized: "Your original text is unchanged. Try again shortly.")
+         let gone = String(localized: "This attachment is no longer in the message.")
+@@ -281,14 +297,14 @@ final class ChatAttachmentCoordinator {
+         defer { stagingBytes -= prepared.data.count }
+         guard let file = await saveDraftCopy(prepared.data, filename: prepared.name, attachmentID: stagingID,
+                                              maximumBytes: BotAttachmentUpload.maximumFileBytes) else { return nil }
++        let thumbnail = prepared.image ? await Self.thumbnail(of: prepared.data) : nil
+         guard !Task.isCancelled else {
+             await deleteDraftCopy(named: file, attachmentID: stagingID)
+             return nil
+         }
+         let attachment = PendingAttachment(
+             id: stagingID, name: prepared.name, path: "", mime: prepared.mime, size: prepared.data.count,
+-            isImage: prepared.image, thumbnailData: prepared.image ? await Self.thumbnail(of: prepared.data) : nil,
+-            draftFileName: file, isClipboardPaste: isClipboardPaste
++            isImage: prepared.image, thumbnailData: thumbnail, draftFileName: file, isClipboardPaste: isClipboardPaste
+         )
+         pendingAttachments.append(attachment)
+         refreshAttachmentSlots()
+```
 
-Docs only. Plan reviewed by GPT-6.2 Astra before writing.
+**File**: `HermesMobile/Persistence/ChatDraftStore.swift` (modified, +88/-48)
+```diff
+@@ -589,6 +589,7 @@ final class ChatDraftStore {
+     private let retainedByteLimit: Int
+     private var retentionLeases: [WeakDraftAttachmentLease] = []
+     private var retiringAttachmentFiles: Set<String> = []
++    private var uncommittedStagedFiles: Set<String> = []
+     private var storageBusy = false
+     private var storageWaiters: [CheckedContinuation<Void, Never>] = []
+ 
+@@ -791,9 +792,17 @@ final class ChatDraftStore {
+                 if draft.text == merged { draft.text = unsent }
+                 if origin != nil { draft.textOrigin = earlierOrigin }
+             }
+-            if (try? await flush()) != nil { await deleteCopies() }
++            if (try? await flush()) != nil {
++                await deleteCopies()
++            } else {
++                uncommittedStagedFiles.subtract(records.compactMap(\.file))
++            }
+             throw error
+         }
++        if !records.isEmpty {
++            await commitStagedAttachments(records.compactMap(\.file))
++            withExtendedLifetime(lease) {}
++        }
+     }
+ 
+     func setTextOrigin(_ origin: ImportedTextOrigin?, for key: ChatDraftKey) {
+@@ -1057,66 +1066,96 @@ final class ChatDraftStore {
+         let inventory = try await attachmentStore.retainedFileBytes()
+         let required = inventory.values.reduce(0, +) + data.count - retainedByteLimit
+         if required > 0 {
+-            let original = drafts
+-            let protected = protectedAttachmentFiles
+-            var recency: [String: Date] = [:]
+-            var position: [String: Int] = [:]
+-            for draft in drafts.values {
+-                for (index, attachment) in draft.attachments.enumerated() {
+-                    guard let file = attachment.file, !protected.contains(file) else { continue }
+-                    recency[file] = max(recency[file] ?? .distantPast, draft.lastUsedAt ?? .distantPast)
+-                    position[file] = min(position[file] ?? index, index)
+-                }
+-            }
+-            let referenced = Set(drafts.values.flatMap { $0.attachments.compactMap(\.file) })
+-            for file in inventory.keys where !referenced.contains(file) && !protected.contains(file) {
+-                recency[file] = .distantPast
+-                position[file] = -1
+-            }
+-            let ordered = recency.keys.sorted {
+-                if recency[$0] != recency[$1] { return recency[$0]! < recency[$1]! }
+-                if position[$0] != position[$1] { return position[$0]! < position[$1]! }
+-                return $0 < $1
+-            }
+-            var selected: Set<String> = []
+-            var reclaimed = 0
+-            for file in ordered where reclaimed < required {
+-                guard let bytes = inventory[file], bytes > 0 else { continue }
+-                selected.insert(file)
+-                reclaimed += bytes
++            guard evictionCandidates(freeing: required, from: inventory).bytes >= required else {
++                throw ChatDraftStorageError.unavailable
+             }
+-            guard reclaimed >= required else { throw ChatDraftStorageError.unavailable }
+-            var updated = drafts
+-            for key in updated.keys {
+-                updated[key]?.attachments.removeAll { $0.file.map(selected.contains) == true }
++        }
++        try Task.checkCancellation()
++        let file = try await attachmentStore.save(data: data, suggestedFilename: filename)
++        lease.files.insert(file)
++        uncommittedStagedFiles.insert(file)
++        didStage = true
++        return file
++    }
++
++    func commitStagedAttachments(_ files: some Sequence<String>) async {
++        uncommittedStagedFiles.subtract(files)
++        await trimRetainedAttachments()
++    }
++
++    private func trimRetainedAttachments() async {
++        await loadIfNeeded()
++        await lockStorage()
++        defer { unlockStorage() }
++        guard isLoaded, let attachmentStore else { return }
++        for _ in 0..<3 {
++            guard let inventory = try? await attachmentStore.retainedFileBytes() else { return }
++            let committed = inventory.filter { !uncommittedStagedFiles.contains($0.key) }
++            let required = committed.values.reduce(0, +) - retainedByteLimit
++            guard required > 0 else { return }
++            let selected = evictionCandidates(freeing: required, from: committed).files
++            guard !selected.isEmpty else { return }
++            let references = drafts.mapValues(\.attachments)
++            var trimmed = drafts
++            for key in trimmed.keys {
++                trimmed[key]?.attachments.removeAll { $0.file.map(selected.contains) == true }
+             }
+             do {
+-                try await persistence.write(updated)
++                try await persistence.write(trimmed)
+             } catch {
+                 try? await persistence.write(drafts)
+-                throw error
++                Self.logger.warning("Could not trim retained draft attachments: \(error.localizedDescripti
+```
+
+**File**: `HermesMobileTests/ChatAttachmentCoordinatorTests.swift` (modified, +1/-0)
+```diff
+@@ -625,6 +625,7 @@ final class ChatAttachmentCoordinatorTests: APIClientTestCase {
+         } catch {}
+         coordinator = nil
+         let staged = try await drafts.stageAttachment(data: Data([1]), filename: "inactive", lease: incoming)
++        await drafts.commitStagedAttachments([staged])
+         let inventory = try await files.retainedFileBytes()
+         XCTAssertEqual(inventory, [staged: 1], "An inactive draft becomes eligible when its live owner is gone")
+     }
+```
+
+**File**: `HermesMobileTests/ChatDraftStoreTests.swift` (modified, +69/-41)
+```diff
+@@ -1086,6 +1086,7 @@ final class ChatDraftStoreTests: XCTestCase {
+         let store = ChatDraftStore(persistence: persistence, attachmentStore: files, retainedByteLimit: 10)
+         let lease = store.makeAttachmentLease()
+         let staged = try await store.stageAttachment(data: Data(repeating: 3, count: 3), filename: "incoming", lease: lease)
++        await store.commitStagedAttachments([staged])
+         let remaining = try await files.retainedFileBytes()
+         XCTAssertEqual(remaining, [newerFile: 4, staged: 3], "Only the oldest physical copy is needed")
+         let relaunched = try await ChatDraftFilePersistence(directoryURL: directory).load()
+@@ -1126,14 +1127,16 @@ final class ChatDraftStoreTests: XCTestCase {
+         ])
+         let store = ChatDraftStore(persistence: persistence, attachmentStore: files, retainedByteLimit: 8)
+         let incoming = store.makeAttachmentLease()
+-        _ = try await store.stageAttachment(data: Data(repeating: 1, count: 4), filename: "one", lease: incoming)
++        let one = try await store.stageAttachment(data: Data(repeating: 1, count: 4), filename: "one", lease: incoming)
++        await store.commitStagedAttachments([one])
+         let firstDeletes = await files.deleted
+         XCTAssertEqual(firstDeletes, ["middle"], "A shared file takes the newest reference's recency")
+         let protected = store.makeAttachmentLease(key: a)
+         await assertRetentionThrows(try await store.stageAttachment(data: Data([1]), filename: "refused", lease: incoming))
+         withExtendedLifetime(protected) {}
+         protected.key = nil
+-        _ = try await store.stageAttachment(data: Data([1]), filename: "two", lease: incoming)
++        let two = try await store.stageAttachment(data: Data([1]), filename: "two", lease: incoming)
++        await store.commitStagedAttachments([two])
+         let final = await persistence.load()
+         XCTAssertEqual(final[a]?.attachments, [])
+         XCTAssertEqual(final[b]?.attachments, [])
+@@ -1161,7 +1164,8 @@ final class ChatDraftStoreTests: XCTestCase {
+         XCTAssertEqual(before?.lastUsedAt, Date(timeIntervalSince1970: 2))
+         XCTAssertEqual(after, before)
+         let lease = reopened.makeAttachmentLease()
+-        _ = try await reopened.stageAttachment(data: Data([1]), filename: "new", lease: lease)
++        let staged = try await reopened.stageAttachment(data: Data([1]), filename: "new", lease: lease)
++        await reopened.commitStagedAttachments([staged])
+         let result = try await persistence.load()
+         XCTAssertEqual(result[a]?.attachments.map(\.file), ["a"])
+         XCTAssertEqual(result[b]?.attachments, [])
+@@ -1178,7 +1182,8 @@ final class ChatDraftStoreTests: XCTestCase {
+         let files = RetentionTestFiles(bytes: ["a": 4, "b": 4])
+         let store = ChatDraftStore(persistence: persistence, attachmentStore: files, retainedByteLimit: 8)
+         let lease = store.makeAttachmentLease()
+-        _ = try await store.stageAttachment(data: Data([1]), filename: "new", lease: lease)
++        let staged = try await store.stageAttachment(data: Data([1]), filename: "new", lease: lease)
++        await store.commitStagedAttachments([staged])
+         let deletes = await files.deleted
+         XCTAssertEqual(deletes, ["a"])
+         let result = try await persistence.load()
+@@ -1189,19 +1194,18 @@ final class ChatDraftStoreTests: XCTestCase {
+         XCTAssertEqual(object["version"] as? Int, 4)
+     }
+ 
+-    func testPersistenceFailureDoesNotDeleteOrStageAndPreservesOriginalDraft() async throws {
++    func testTrimPersistenceFailureDeletesNothingAndPreservesOriginalDraft() async throws {
+         let key = ChatDraftKey(serverID: "a", context: .newChat)
+         let original = ChatDraft(text: "keep", attachments: [Self.sampleAttachment(file: "old")])
+         let persistence = RetentionTestPersistence(drafts: [key: original], failWrites: true)
+         let files = RetentionTestFiles(bytes: ["old": 4])
+         let store = ChatDraftStore(persistence: persistence, attachmentStore: files, retainedByteLimit: 4)
+         let lease = store.makeAttachmentLease()
+-        await assertRetentionThrows(try await store.stageAttachment(data: Data([1]), filename: "new", lease: lease))
++        let staged = try await store.stageAttachment(data: Data([1]), filename: "new", lease: lease)
++        await store.commitStagedAttachments([staged])
+         let deletes = await files.deleted
+-        let saves = await files.saveCount
+         let draft = await store.draft(for: key)
+         XCTAssertEqual(deletes, [])
+-        XCTAssertEqual(saves, 0)
+         XCTAssertEqual(draft, original)
+     }
+ 
+@@ -1215,6 +1219,7 @@ final class ChatDraftStoreTests: XCTestCase {
+         live.files.insert("live")
+         let incoming = store.makeAttachmentLease()
+         let staged = try await store.stageAttachment(data: Data([1, 2]), filename: "new", lease: incoming)
++        await store.commitStagedAttachments([staged])
+         let 
+```
+
+**File**: `docs/agents/bots.md` (modified, +1/-1)
+```diff
+@@ -691,7 +691,7 @@ audio and common document formats retain their original bytes.
+ These limits are Hermex's own: Hermes accepts 256 MB per `file.attach` file and 25 MB per
+ `/api/chat/image-upload` image, with no count or total cap. The total stays at half of
+ `ChatDraftStore`'s 200 MB retained budget so one message cannot evict every other draft's
+-attachments; a failed share import can still evict them (#2003). The composer banner names
++attachments, and eviction waits until the composer keeps a staged file or a share lands (#2003). The composer banner names
+ each skipped file with its reason (#1972). Skips from one pick accumulate until the next
+ pick, a send that includes attachments, or dismiss; a text-only send leaves the banner up
+ because those files still weren't sent.
+```
+
+**File**: `docs/agents/multi-server-state-isolation.md` (modified, +13/-6)
+```diff
+@@ -129,17 +129,24 @@ to `CacheStore`. Two consequences:
+ 
+ Draft content and settings remain keyed by server and context. Their app-owned
+ attachment copies share a 200 MB device-wide budget, measured from file lengths
+-on disk rather than optional server upload sizes. New staging reclaims only the
+-oldest inactive copies needed to fit. Unreferenced copies left by interrupted
+-saves or cleanup are reclaimed first, excluding live reservations. There is no
++on disk rather than optional server upload sizes. Staging only checks that the
++oldest inactive copies could make room, then saves the new copy under its lease.
++The caller calls `commitStagedAttachments(_:)` once it keeps the copy (the composer
++adopts the file, an edited paste replaces its text, or a share import lands), and
++only then are older copies reclaimed. Copies still awaiting commit count toward
++admission but never toward that trim, so a refused, failed or cancelled stage never
++costs another draft its attachment (#2003). Text edits during a trim are kept, and
++a trim that loses a race with attachment changes retries. Unreferenced
++copies left by interrupted saves or cleanup are reclaimed first, excluding live
++reservations. There is no
+ age expiry or cleanup UI.
+ Optional `lastUsedAt` metadata in the version-4 draft document records genuine
+ use; reading drafts for enumeration does not refresh it. Equal recency uses the
+ persisted attachment order, then filename, for a stable eviction order.
+ 
+-`ChatDraftStore` serializes admission with persistence and cleanup. It writes
+-removed references before deleting copies, rechecks live ownership after a
+-suspending write, and remeasures after deletion. A shared copy takes its newest
++`ChatDraftStore` serializes admission and trimming with persistence and cleanup.
++Trimming writes removed references before deleting copies and rechecks live
++ownership and edits after the suspending write. A shared copy takes its newest
+ reference's recency and survives while any reference is protected. Composer and
+ operation leases protect open windows, restores, uploads, queued and in-flight
+ sends. A protected-only budget refuses new staging through the attachment error
+```
 
 ---
 
-Created with Claude Opus 5.5 in Claude Code (T3 Code); reviewed by
-GPT-6.
+### Incident Patch 3: `7bedb0ba` (2026-12-22)
+**Commit Message**: fix(chat): show response speed on Hermes chats (#2018)
 
-**File**: `AGENTS.md` (modified, +1/-0)
+## Linked issue
+
+Fixes #2011
+
+## What changed
+
+The Response Speed setting did nothing on Hermes chats. Hermes sends the
+speed as `usage.avg_tps`, but Hermex ignored it.
+
+Now t/s shows while a reply streams and stays on the finished reply.
+Saved messages carry no speed, so Hermex keeps each one under the saved
+reply's row ID and puts it back whenever history is read or cached. If a
+long reply finishes in the background and its final event is gone, the
+speed comes from the reconnect snapshot.
+
+The number is the host's average over its last ten model calls, the same
+one Hermes Desktop shows. It isn't one reply's exact speed. Replies
+Hermex never followed show no speed. ADR 0184 has the details.
+
+| Before | After |
+| --- | --- |
+| ![Finished reply with no
+speed](https://github.com/user-attachments/assets/e585bdfc-a858-4630-add5-2e4c56095eb7)
+| ![Finished reply showing 39.5
+t/s](https://github.com/user-attachments/assets/4690039e-b8d6-4ccf-833d-457c6d79f2d2)
+|
+
+## How it was tested
+
+- `scripts/test-sim` with `HermesChatTurnTests`,
+`HermesOfflineCacheTests`, `HermesTranscriptPagingTests`,
+`ChatViewModelSendTests`, `ChatStreamCoordin
+
+**File**: `HermesMobile/Features/Chat/ChatViewModel.swift` (modified, +40/-31)
 ```diff
-@@ -53,6 +53,7 @@ Before finishing UI or behavior changes, check every surface that applies:
- - Add tests only for new or changed behavior not already covered (one representative case per behavior; skip new tests for pure UI/layout changes verified on simulator, deletions, or already-covered refactors). Assert only observable outcomes and server-needed fields — never whole request bodies, copy, constants, defaults, internal helper choreography, or decoding Swift already guarantees — using `URLProtocol` mocks, Keychain doubles, in-memory SwiftData, and scripted fixtures, never a live server, sleeps, or polling (`ci/check_test_waits.py`). Before finishing, prune any new test that duplicates existing coverage or would break on a contract-preserving refactor.
- - For UI or runtime changes, verify feasible paths yourself on a signed Debug build on your assigned simulator on the final head (subagents sharing the parent's simulator do not launch builds). On a login screen, run `scripts/sim-login <udid>`; on a hang, run `scripts/sim-doctor <udid>` and report its `FIX:` line. Report what you actually exercised and provide a short test plan for hardware-only checks (`DEVELOPMENT.md`).
- - **PRs:** never push, open, update, or merge without explicit ask. `master` is protected; keep one concern per PR with conventional-commit titles, and verify branch, head SHA, and changed files before and after opening. Follow `.github/PULL_REQUEST_TEMPLATE.md` and `CONTRIBUTING.md`; attach before/after images for UI changes and a short video for motion/timing (`gh --attach`, never committed). `CHANGELOG.md` is written at release time, not per PR. When merge isn't pre-authorized, report ready-to-merge once checks and reviews clear; a rate-limited review bot can be ignored.
-+- **Skip CI by default for maintainer PRs:** when a merge of a maintainer-authored PR is authorized, don't wait for `Build and Test`. Once `Tooling Tests` passes and review bots are clean on the head, merge with `gh pr merge <pr> --squash --admin --match-head-commit <sha>`; investigate any CI failure already reported first. Wait for full CI on outside contributions and on PRs touching `.xcodeproj`, `Config/`, `ci/`, `.github/workflows/`, shared test infra, or dependencies. Master CI is the backstop and tests the latest queued master: when it fails, stop bypass merges, find which merged PRs that run covered, and fix forward or revert.
+@@ -386,6 +386,8 @@ final class ChatViewModel: ChatAudioPlaybackOwner {
+     @ObservationIgnored private var hermesCompaction: HermesCompaction?
+     @ObservationIgnored private var hermesCache: ModelContext?
+     @ObservationIgnored private var hermesCacheRoot: String?
++    @ObservationIgnored private var hermesResponseSpeeds: [Int: Double] = [:]
++    @ObservationIgnored private var hasReadCachedResponseSpeeds = false
+     var followLatch = ChatScrollPolicy.FollowLatch()
+     var expandedTurnKeys: Set<String> = []
+     @ObservationIgnored var hermesBotChatRoot: String?
+@@ -7566,6 +7568,22 @@ final class ChatViewModel: ChatAudioPlaybackOwner {
+         return max(0, offset - index)
+     }
  
- ## Topic guides
++    private func hermesKeepingResponseSpeeds(in transcript: HermesChatTranscript) -> HermesChatTranscript {
++        if !hasReadCachedResponseSpeeds, let cache = hermesCacheScope() {
++            hasReadCachedResponseSpeeds = true
++            for scope in [cache.scope, cache.fallback].compactMap({ $0 }) {
++                let cached = try? CacheStore.cachedHermesResponseSpeeds(serverURL: cache.server, scope: scope, in: cache.context)
++                hermesResponseSpeeds.merge(cached ?? [:]) { known, _ in known }
++            }
++        }
++        guard !hermesResponseSpeeds.isEmpty else { return transcript }
++        var kept = transcript
++        for index in kept.messages.indices {
++            if let speed = kept.messages[index].rowID.flatMap({ hermesResponseSpeeds[$0] }) { kept.messages[index].turnTps = speed }
++        }
++        return kept
++    }
++
+     private static func hermesKeepingOwnRows(of shown: [ChatMessage], in rows: [ChatMessage]) -> [ChatMessage] {
+         var own: [(after: String?, row: ChatMessage)] = []
+         var previous: String?
+@@ -7858,41 +7876,24 @@ extension ChatViewModel: ChatStreamCoordinatorDelegate {
+            finalTokensPerSecond.isFinite,
+            finalTokensPerSecond > 0,
+            let currentStreamingAssistantID {
+-            let currentAssistantIndex = messages.firstIndex(where: { $0.messageId == currentStreamingAssistantID })
+-                ?? TranscriptTurnClassifier
+-                    .currentTurnAssistantAnchorIDs(in: messages, messageOffset: messagesOffset)
+-                    .last
+-                    .flatMap { currentAssistantAnchorID in
+-                        messages.indices.first { index in
+-                            TranscriptTurnClassifier.anchorID(
+-                                for: messages[index],
+-                                at: index,
+-                                messageOffset: messagesOffset
+-                            ) == currentAssistantAnchorID
+-                        }
+-                    }
+-            guard let index = currentAssistantIndex else {
+-                return hasCompletedTranscript
+-            }
+-            let message = messages[index]
+-            messages[index] = ChatMessage(
+-                role: message.role,
+-                content: message.content,
+-                timestamp: message.timestamp,
+-                messageId: message.messageId,
+-                name: message.name,
+-                toolCallId: message.toolCallId,
+-                toolUseId: message.toolUseId,
+-                toolCalls: message.toolCalls,
+-                contentParts: message.contentParts,
+-                reasoning: message.reasoning,
+-                attachments: message.attachments,
+-                turnTps: finalTokensPerSecond
+-            )
++            applyResponseSpeed(finalTokensPerSecond, toReply: currentStreamingAssistantID)
+         }
+         return hasCompletedTranscript
+     }
  
++    private func applyResponseSpeed(_ tokensPerSecond: Double, toReply id: String) {
++        let index = messages.firstIndex(where: { $0.messageId == id })
++            ?? TranscriptTurnClassifier
++                .currentTurnAssistantAnchorIDs(in: messages, messageOffset: messagesOffset)
++                .last
++                .flatMap { anchorID in
++                    messages.indices.first {
++                        TranscriptTurnClassifier.anchorID(for: messages[$0], at: $0, messageOffset: messagesOffset) == anchorID
++                    }
++                }
++        if let index { messages[index].turnTps = tokensPerSecond }
++    }
++
+     func streamCoordinatorApplyApprovalUpdate(_ update: ApprovalPendingResponse) {
+         guard let sessionID else { return }
+         applyApprovalUpdate(update, sessionID: sessionID)
+@@ -7982,6 +7983,7 @@ extension ChatViewModel: HermesChatTurnDelegate {
+         }
+         hermesCachedWorkAnchorIDs = []
+         resetPendingStreamingContentBuffers()
++        let transcript = hermesKeepingResponseSpeeds(in: transcript)
+         let next = Self.hermesKeepingOwnRows(of: messages, in: transcript.messages + transcript.live)
+             + (transcript.streamingReply.map { [$0] } ?? [])
+         if let streamingAssistantMessageID, let resumed = transcript.streamingReply?.messageId {
+@@ -8018,
 ```
 
-**File**: `TESTFLIGHT.md` (modified, +7/-5)
+**File**: `HermesMobile/Features/Chat/HermesChatTurnCoordinator.swift` (modified, +24/-6)
 ```diff
-@@ -116,9 +116,11 @@ the agent or use App Store Connect directly.
+@@ -23,6 +23,7 @@ struct HermesUnservedProfile: Equatable {
+     func hermesBotChatWasReplaced()
+     func hermesDidIdentify(root: String)
+     func hermesApplyUsage(_ usage: ContextWindowSnapshot)
++    func hermesApplyResponseSpeed(_ tokensPerSecond: Double, savedRowID: Int?)
+     func hermesApplyPromptCache(warmUntil: Date?)
+     func hermesApplyModel(_ model: String)
+     func hermesConnectionDidChange(failure: String?, unserved: HermesUnservedProfile?, mayRetry: Bool)
+@@ -136,6 +137,7 @@ struct HermesLostTurn: Equatable {
  
- Before a production upload, select a clean RC commit on `master`, run the local
- validation below, and obtain approval to push it. The upload workflow builds
--`origin/master`; confirm it points to that exact commit. Every `master` commit
--passed the required `CI Gate` on its PR, so CI is the full-suite gate. Record the
--commit, version, build number, and validation in the release's GitHub issue.
-+`origin/master`; confirm it points to that exact commit. Maintainer PRs may merge
-+before PR CI finishes, so confirm a successful `PR CI` push run on `master` for
-+that exact commit before any upload, manual or `external-testflight`; that run
-+is the full-suite gate. Record the commit, version, build number, and validation in
-+the release's GitHub issue.
+     private(set) var activeStreamID: String?
+     private(set) var activeRunStartedAt: Date?
++    private(set) var liveTokensPerSecond: Double?
+     private(set) var latestRunEnding: ChatRunEnding?
+     private(set) var successfulResponseCompletion: ChatStreamCoordinator.SuccessfulResponseCompletion?
+     @ObservationIgnored private(set) var completionArrivedLive = false
+@@ -1043,7 +1045,7 @@ struct HermesLostTurn: Equatable {
+         pendingBase = nil
+         latestRunEnding = nil; successfulResponseCompletion = nil
+         pendingEnding = nil; endSeenAt = nil; awaitingStart = false; stopRequested = false
+-        savedTurn = nil; completedFailed = false; turnToolIDs = []
++        savedTurn = nil; completedFailed = false; turnToolIDs = []; liveTokensPerSecond = nil
+         turnStartedAt = startedAt
+         activeRunStartedAt = Self.date(startedAt) ?? Date()
+         activeStreamID = "hermes:\(engine.storedKey ?? ""):\(startedAt.map { String($0) } ?? UUID().uuidString)"
+@@ -1088,6 +1090,10 @@ struct HermesLostTurn: Equatable {
+             successfulResponseCompletion = .init(streamID: streamID, needsTranscriptRefresh: false)
+             delegate?.streamCoordinatorApplyDone(DoneStreamEvent())
+         }
++        if ending == .completed, let liveTokensPerSecond {
++            delegate?.hermesApplyResponseSpeed(liveTokensPerSecond, savedRowID: savedTurn?.replyRowID)
++        }
++        liveTokensPerSecond = nil
+         activeStreamID = nil; activeRunStartedAt = nil
+         turnStartedAt = nil; pendingEnding = nil; endSeenAt = nil; awaitingStart = false; stopRequested = false
+         activity.turnDidEnd()
+@@ -1185,7 +1191,7 @@ struct HermesLostTurn: Equatable {
+             guard let title = payload["title"].text, !title.isEmpty else { return }
+             applyTitle(title)
+         case "session.usage":
+-            if let usage = Self.contextWindow(payload["usage"]) { delegate?.hermesApplyUsage(usage) }
++            applyUsage(payload["usage"])
+             applyPromptCache(payload)
+         case "session.info":
+             applyInfo(payload, live: live)
+@@ -1370,7 +1376,7 @@ struct HermesLostTurn: Equatable {
+         }
+         activity.turnDidComplete(payload)
+         completedFailed = ending == .failed
+-        if let usage = Self.contextWindow(payload["usage"]) { delegate?.hermesApplyUsage(usage) }
++        applyUsage(payload["usage"])
+         if savedTurn?.complete != true { savedTurn = SavedTurn(payload["persisted_turn"]) }
+         if ending == .cancelled {
+             if !isCanonical { queuedPrompts = [] }
+@@ -1421,8 +1427,12 @@ struct HermesLostTurn: Equatable {
+             }
+             let failed = HermesTurnOutcome(inflight: snapshot["inflight"]) != nil
+             completedFailed = false
+-            finish(pendingEnding ?? (failed ? .failed : stopRequested ? .cancelled : .completed),
+-                   seenAt: endTime(live: false))
++            let ending = pendingEnding ?? (failed ? .failed : stopRequested ? .cancelled : .completed)
++            finish(ending, seenAt: endTime(live: false))
++            if ending == .completed, !failed, !running, historyFailure == nil, let newest = restored?.messages.last,
++               newest.role == "assistant", let speed = Self.responseSpeed(snapshot["info"]["usage"]) {
++                delegate?.hermesApplyResponseSpeed(speed, savedRowID: newest.rowID)
++            }
+         }
+         let continuing = running && activeStreamID != nil
+         if restored != nil, !continuing || followedStart == nil || startedAt == nil { turnBase = nil }
+@@ -1864,6 +1874,15 @@ struct HermesLostTurn: Equatable {
+         )
+     }
  
- Before external distribution, all of these must hold:
++    private func applyUsage(_ usage: BotJSON) {
++        if let context = Self.contextWindow(usage) { delegate?.hermesApplyUsage(context) }
++        if activeStreamID != nil, let speed = Self.responseSpeed(usage), speed != liveTokensPerSecond { liveTokensPerSecond = speed }
++    }
++
++    private static func responseSpeed(_ usage: BotJSON) -> Double? {
++        usage["avg_tps"].number.flatMap { $0.isFinite && $0 > 0 ? $0 : nil }
++    }
++
+     private func applyPromptCache(_ frame: BotJSON) {
+         switch Self.promptCache(frame) {
+         case .warmUntil(let end): delegate?.hermesApplyPromptCache(warmUntil: end)
+@@ -1903,7 +1922,6 @@ extension HermesChatTurnCoordinator: ChatTurnCoordinating {
+         case .disconnected: return isNetworkAvailable() ? .reconnecting : .waitingForNetwork
+         }
+   
+```
+
+**File**: `HermesMobile/Models/ChatMessage.swift` (modified, +1/-1)
+```diff
+@@ -19,7 +19,7 @@ struct ChatMessage: Decodable, Equatable, Identifiable {
+     let attachmentSource: String?
+     let displayKind: String?
+     let displayMetadata: [String: JSONValue]?
+-    let turnTps: Double?
++    var turnTps: Double?
+     let turnDuration: Double?
+     let rowID: Int?
+     let isCompacted: Bool
+```
+
+**File**: `HermesMobile/Persistence/CacheStore+Hermes.swift` (modified, +11/-0)
+```diff
+@@ -135,6 +135,17 @@ extension CacheStore {
+         try cachedHermesTranscript(serverURL: serverURL, scope: scope, in: context, limit: limit, now: now).messages
+     }
  
-@@ -310,8 +312,8 @@ plutil -lint HermesMobile/Resources/Info.plist HermesMobile/Resources/PrivacyInf
- xcodebuild -project HermesMobile.xcodeproj -scheme HermesMobile -configuration Release -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
- ```
++    @MainActor
++    static func cachedHermesResponseSpeeds(serverURL: URL, scope: String, in context: ModelContext) throws -> [Int: Double] {
++        let serverURLString = serverURL.absoluteString
++        let rows = try context.fetch(FetchDescriptor<CachedMessage>(predicate: #Predicate {
++            $0.serverURLString == serverURLString && $0.sessionID == scope && $0.turnTps != nil
++        }))
++        return rows.reduce(into: [:]) { speeds, row in
++            if let rowID = row.rowID { speeds[rowID] = row.turnTps }
++        }
++    }
++
+     @MainActor
+     static func cachedHermesTranscript(
+         serverURL: URL,
+```
+
+**File**: `HermesMobileTests/HermesChatTurnTests.swift` (modified, +49/-0)
+```diff
+@@ -139,6 +139,55 @@ import SwiftUI
+         XCTAssertEqual(chat.model.messages.map(\.content), ["Earlier", "Hi", "From the desktop", "Sure."])
+     }
  
--The full XCTest suite already ran in PR CI before the merge; do not repeat it
--locally. The unsigned Release command is compile-only; use a signed Debug build
-+The full XCTest suite runs in the `PR CI` push run that the release gate
-+requires for the RC commit; do not repeat it locally. The unsigned Release command is compile-only; use a signed Debug build
- for simulator installation, as described in `AGENTS.md`.
++    func testTheHostsResponseSpeedShowsLiveAndStaysOnTheSavedReplies() async {
++        let earlier = [userRow("Earlier", id: 1), assistantRow("Hi", id: 2)]
++        let chat = await openChat(history: earlier)
++        chat.receive(event(1, "message.start", ["turn_id": .string("t1")]))
++        chat.receive(event(2, "message.delta", ["text": .string("Sure."), "turn_id": .string("t1")]))
++        chat.receive(event(3, "session.usage", ["usage": .object(["avg_tps": .number(41.5)])]))
++        XCTAssertEqual(chat.model.liveTokensPerSecond, 41.5, "a rate without context sizes still shows")
++        chat.receive(event(4, "message.complete", ["text": .string("Sure."), "status": .string("complete"),
++                                                    "usage": .object(["avg_tps": .number(50)]),
++                                                    "persisted_turn": Self.savedTurn(prompt: 3, reply: 4)]))
++        chat.receive(event(5, "session.info", ["running": .bool(false)]))
++        XCTAssertEqual(chat.model.messages.last?.turnTps, 50, "the settled reply keeps the final rate")
++
++        chat.receive(event(6, "message.start", ["turn_id": .string("t2")]))
++        XCTAssertNil(chat.model.liveTokensPerSecond, "the next reply doesn't start with the last one's rate")
++        serveHistory(earlier + [userRow("Go", id: 3, at: 1_790_000_100), assistantRow("Sure.", id: 4, at: 1_790_000_101),
++                                userRow("Next", id: 5, at: 1_790_000_102), assistantRow("Done.", id: 6, at: 1_790_000_103)])
++        chat.receive(event(7, "message.complete", ["text": .string("Done."), "status": .string("complete"),
++                                                    "usage": .object(["avg_tps": .number(30)]),
++                                                    "persisted_turn": Self.savedTurn(prompt: 5, reply: 6)]))
++        chat.receive(event(8, "session.info", ["running": .bool(false)]))
++        await waitUntil("the saved turns replace the live rows") { chat.model.messages.last?.rowID == 6 }
++        XCTAssertEqual(chat.model.messages.map(\.turnTps), [nil, nil, nil, 50, nil, 30],
++                       "a follow-up that starts before the first turn's rows are read doesn't cost its rate")
++    }
++
++    func testAFollowUpThatFinishedWhileAwayTakesItsSpeedFromTheSnapshot() async {
++        let chat = await openChat(runtime: "tip", snapshot: canonicalSnapshot(), canonical: true)
++        chat.receive(canonicalEvent(1, "session.info", ["running": .bool(true)], admission: "a1", generation: 1))
++        chat.receive(canonicalEvent(2, "message.start", admission: "a1", generation: 1))
++        chat.receive(canonicalEvent(3, "message.complete", ["text": .string("Sure."), "status": .string("complete"),
++                                                             "usage": .object(["avg_tps": .number(50)]),
++                                                             "persisted_turn": Self.savedTurn(prompt: 1, reply: 2)],
++                                    admission: "a1", generation: 1))
++        XCTAssertNotNil(chat.model.activeStreamID, "the host hasn't reported idle")
++        chat.model.suspendStreamForBackground()
++
++        serveHistory([userRow("Go", id: 1, at: 1_790_000_001), assistantRow("Sure.", id: 2, at: 1_790_000_002),
++                      userRow("Next", id: 3, at: 1_790_000_003), assistantRow("Done.", id: 4, at: 1_790_000_004)])
++        var snapshot = canonicalSnapshot(generation: 2, epoch: "epoch-2").fields ?? [:]
++        snapshot["info"] = .object(["profile_name": .string("default"), "usage": .object(["avg_tps": .number(37)])])
++        chat.host.always("session.resume", .init(result: .object(snapshot)))
++        await chat.model.reconnectStreamIfNeeded()
++
++        XCTAssertNil(chat.model.activeStreamID)
++        XCTAssertEqual(chat.model.messages.map(\.content), ["Go", "Sure.", "Next", "Done."])
++        XCTAssertEqual(chat.model.messages.map(\.turnTps), [nil, 50, nil, 37], "each reply keeps its own rate")
++    }
++
+     func testARelayedTurnTheHostNeverReportsRunningEndsAtItsCompletion() async {
+         let earlier = [userRow("Earlier", id: 1), assistantRow("Hi", id: 2)]
+         let chat = await openChat(history: earlier)
+```
+
+**File**: `HermesMobileTests/HermesOfflineCacheTests.swift` (modified, +19/-1)
+```diff
+@@ -366,6 +366,23 @@ import XCTest
+         XCTAssertFalse(wire.methods.contains("prompt.submit"))
+     }
  
- Live behavior is proven by the owner's pass on the uploaded RC
++    func testCachedSpeedsReturnWhenAReopenedChatLoadsEarlierReplies() async throws {
++        let context = try makeContext()
++        let wire = HermesOfflineWire(rows: (3...102).map { row($0, $0.isMultiple(of: 2) ? "assistant" : "user", "Row \($0)") })
++        wire.earlierRows = [row(1, "user", "Row 1"), row(2, "assistant", "Row 2")]
++        let visit = makeChat(wire)
++        await visit.model.loadMessages(modelContext: context)
++        visit.model.hermesApplyResponseSpeed(42, savedRowID: 2)
++        visit.model.hermesApplyResponseSpeed(50, savedRowID: 102)
++        _ = await visit.model.loadOlderMessages()
++
++        let reopened = makeChat(wire)
++        await reopened.model.loadMessages(modelContext: context)
++        XCTAssertEqual(reopened.model.messages.last?.turnTps, 50)
++        _ = await reopened.model.loadOlderMessages()
++        XCTAssertEqual(reopened.model.messages.first { $0.rowID == 2 }?.turnTps, 42)
++    }
++
+     func testASessionShowsItsCachedTranscriptBeforeItsAppearanceCompletes() async throws {
+         let context = try makeContext()
+         let visit = makeChat(HermesOfflineWire(rows: [row(1, "user", "Hi"), row(2, "assistant", "Hello.")]))
+@@ -1228,6 +1245,7 @@ private actor HookedDrafts: ChatDraftPersisting {
+     var onRead: (() -> Void)?
+     var running = false
+     var rows: [BotJSON]
++    var earlierRows: [BotJSON] = []
+     private(set) var methods: [String] = []
+     private(set) var prompts: [String] = []
+     var submitGate: Gate?
+@@ -1267,6 +1285,6 @@ private actor HookedDrafts: ChatDraftPersisting {
+         onRead?()
+         await messagesGate?.wait()
+         if let messagesFailure { throw messagesFailure }
+-        return offset == 0 ? rows : []
++        return offset == 0 ? rows : earlierRows
+     }
+ }
+```
+
+**File**: `docs/adr/0184-hermes-response-speed.md` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++# 0184. Response speed on Hermes chats
++
++Area: chat
++
++## Show the host's rolling rate
++
++Hermes reports `avg_tps` inside the nested `usage` of `session.usage` and `message.complete`. It is output tokens over latency across the last ten model calls, so on a short turn it includes calls from earlier replies. It is not a rate for one reply. Hermex shows it as Response Speed because Hermes Desktop and the TUI show the same number, and Hermes sends nothing narrower. Timing the deltas on the phone would count tool runs and network stalls. The host leaves the field out when a provider reports no latency, and Hermex then shows no speed.
++
++Checked at the `HERMES_AGENT_TESTED_SHA` pin (2e0157dd) in `tui_gateway/server.py` (`_get_usage`) and `gateway/session_usage.py`.
++
++## Keep the rate through history refreshes
++
++Saved session rows carry no rate, and a finished turn is replaced by its saved rows moments later. Hermex keeps each rate under the saved reply's row ID, which `persisted_turn.final_assistant_row_id` names in `message.complete`, and puts it back on every history read, older page and cache write. The first history read of an open chat also takes every rate the cache holds, because an older page would otherwise overwrite its cached rows without them. A queued follow-up can start before the finished turn's rows are read, so the rate can't depend on pairing the live row with the saved one.
++
++The host replays at most 512 events, so a long reply that finishes in the background often arrives without its `message.complete`. The rate then comes from the attach snapshot's `info.usage` and goes to the newest saved reply. It is a session-wide rolling rate, so it belongs to the newest reply whichever turn Hermex was following. Replies Hermex never followed have no rate.
++
++Lives in: `HermesMobile/Features/Chat/HermesChatTurnCoordinator.swift`, `HermesMobile/Features/Chat/ChatViewModel.swift`
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1897** (2026-12-07): fix(camera): focus up close, and add pinch zoom, flash and flip controls (@uzairansaruzi)
-- **PR #1896** (2026-12-07): fix(chat): drop the keyboard when the Photos picker opens (@uzairansaruzi)
-- **PR #1895** (2026-12-07): fix(usage-reports): send a week's report even when the next week had no launch (@uzairansaruzi)
-- **PR #1894** (2026-12-07): fix(usage-reports): count New Chat control taps as widget use (@uzairansaruzi)
-- **PR #1893** (2026-12-07): feat(onboarding): tell a new host's user to add a model provider (@uzairansaruzi)
-- **PR #1892** (2026-12-07): docs(agents): merge maintainer PRs without waiting on the full CI suite (@uzairansaruzi)
+- **PR #2019** (2026-12-22): docs(readme): refresh screenshots for Hermex 2.7 (@uzairansaruzi)
+- **PR #2018** (2026-12-22): fix(chat): show response speed on Hermes chats (@uzairansaruzi)
+- **PR #2017** (2026-12-22): fix(usage-reports): send a week's report again when it didn't arrive (@uzairansaruzi)
+- **PR #2015** (2026-12-22): chore(release): Hermex 2.7 changelog (@uzairansaruzi)
+- **PR #2013** (2026-12-22): chore(release): date Hermex 2.6 and bump to 2.7 (@uzairansaruzi)
+- **PR #2012** (2026-12-21): feat(push): show bot avatars in notifications (@uzairansaruzi)
 
 ---
 
@@ -2666,40 +3359,33 @@ GPT-6.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. usage-reports): send a week's report even when the next week had no launch
+## X. bots): keep room drafts through shares, stale lists and moved replies
 
 **RULE**:
-When implementing operations in `HermesMobile/Config/UsageReports.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in uzairansaruzi/hermex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `HermesMobile/Features/Bots/BotGroupRoom.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in uzairansaruzi/hermex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ab6f640a`: usage-reports): send a week's report even when the next week had no launch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6f1dd4a1`: bots): keep room drafts through shares, stale lists and moved replies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `HermesMobile/Config/UsageReports.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `HermesMobile/Features/Bots/BotGroupRoom.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-struct UsageWeekID: Codable, Hashable, Comparable {
-    static func < (lhs: UsageWeekID, rhs: UsageWeekID) -> Bool { lhs.monday < rhs.monday }
-            if stored.week < week { save(stored, forKey: Keys.endedWeek) }
-        guard lastAttemptedWeek.map({ $0 < ended.week }) ?? true else { return }
+    func isBehind(_ other: BotGroupRoom) -> Bool {
+        (epoch ?? 0, latestSeq) < (other.epoch ?? 0, other.latestSeq)
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-struct UsageWeekID: Codable, Hashable {
-    var previous: UsageWeekID { UsageWeekID(containing: monday.addingTimeInterval(-24 * 60 * 60)) }
-            if stored.week == week.previous { save(stored, forKey: Keys.endedWeek) }
-        }
-        if let ended: UsageTallies = load(Keys.endedWeek), ended.week != week.previous {
-            defaults.removeObject(forKey: Keys.endedWeek)
-        guard lastAttemptedWeek != ended.week else { return }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ab6f640a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6f1dd4a1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

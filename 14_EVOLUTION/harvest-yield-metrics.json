@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T07:31:30.826Z",
-  "total_cycles_completed": 19950,
-  "total_learnings_persisted": 19950,
-  "total_rules_promoted": 16852,
+  "last_updated": "2026-12-23T07:42:36.646Z",
+  "total_cycles_completed": 19953,
+  "total_learnings_persisted": 19953,
+  "total_rules_promoted": 16854,
   "history": [
-    {
-      "timestamp": "2026-12-22T16:01:45.010Z",
-      "repository": "iPlug2/iPlug2",
-      "learningId": "learn-github-iplug2-iplug2",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T16:01:47.311Z",
-      "repository": "chaos-mesh/chaos-mesh",
-      "learningId": "learn-github-chaos-mesh-chaos-mesh",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T16:01:52.196Z",
-      "repository": "pixeltable/pixeltable",
-      "learningId": "learn-github-pixeltable-pixeltable",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T16:25:35.811Z",
       "repository": "Comfy-Org/Wan-2.2",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-23T07:31:30.826Z",
       "repository": "rerun-io/rerun",
       "learningId": "learn-github-rerun-io-rerun",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T07:42:21.380Z",
+      "repository": "ConceptCountry/qwen-concept-27b",
+      "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T07:42:29.317Z",
+      "repository": "uzairansaruzi/hermex",
+      "learningId": "learn-github-uzairansaruzi-hermex",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T07:42:36.646Z",
+      "repository": "ShayanAbbas1/dbdelve",
+      "learningId": "learn-github-shayanabbas1-dbdelve",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

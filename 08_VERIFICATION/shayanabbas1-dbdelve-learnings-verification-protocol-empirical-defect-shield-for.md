@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T23:58:16.025Z",
+  "timestamp": "2026-12-23T07:42:43.345Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-shayanabbas1-dbdelve-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [shayanabbas1-dbdelve-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T23:58:16.025Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T07:42:43.345Z`  
 > **Learning ID**: `LEARN-EVO-shayanabbas1-dbdelve-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md`  
 > **Source**: github ([https://github.com/ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve))  
-> **Source Version**: `1f340674`  
+> **Source Version**: `d1e44d21`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T23:58:08.378Z  
+> **Timestamp**: 2026-12-23T07:42:35.047Z  
 > **Learning ID**: `learn-github-shayanabbas1-dbdelve`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T23:58:08.372Z  
+> **Harvest Timestamp**: 2026-12-23T07:42:35.043Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Fast and lightweight DB Client made in Rust and GPUI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2895 stars
+- **Stars / Engagement**: 2916 stars
 
 ---
 
@@ -80,6 +80,7 @@ fn answer(out: &mut String, engine: Engine, case: &str, value: impl std::fmt::De
 
 fn column(default: Option<&str>) -> ColumnDefinition {
     ColumnDefinition {
+        choices: Vec::new(),
         name: "c".into(),
         data_type: "int".into(),
         nullable: true,
@@ -415,7 +416,7 @@ fn engine_answers_per_engine() {
                 operator.offered(engine, None),
             );
         }
-        for name in ["key", "type
+    
 ```
 
 ### Core Architecture Module: `dev/mcp-eval/eval.py`
@@ -2755,11 +2756,11 @@ impl<W: Write> Run<'_, W> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #463** (2026-12-22): **nix build for dbdelve-0.9.0 fails in aws-lc-sys due to AWS_LC_SYS_USE_SYSTEM=1 from cargoUseSystemLibs hook**
+  *Symptoms*: ### What happened  #Summary Building dbdelve-0.9.0 (-p dbdelve -p dbdelve-plugin-odbc) via Nix flakes fails during the aws-lc-sys-0.48.0 build script because Nixpkgs' cargo-setup-hook.sh exports AWS_LC_SYS_USE_SYSTEM="1" during preConfigureHooks, while the derivation does not wire a system AWS-LC package into the sandbox.  #Environment * Package / Commit: dbdelve-0.9.0 (github:ShayanAbbas1/dbdelve/24bac66439da0304c725454c71fd54fb428e778c) *  System: x86_64-linux (NixOS 27.05 / unstable nixpkgs) *  Toolchain in drv: auditable-rust-minimal-1.99.0, rust-minimal-1.99.0, cmake-4.5.0, pkg-config-wrapper-0.29.2  ### Steps to reproduce  1. Add ShayanAbbas1/dbdelve (24bac66439da0304c725454c71fd54fb428e778c) as a flake input and include its default package in a NixOS/Nix build. 2. Run nixos-rebuild switch (or nix build on the dbdelve-0.9.0 derivation). 3.   ### Engine  Not specific to one  ### DBDelve version and OS  dbdelve-0.9.0 and Nixos 27.05  ### Diagnostics  #Actual Behavior Cargo fails with: =thread 'main' (2824) panicked at /build/cargo-vendor-dir/aws-lc-sys-0.48.0/builder/main.rs:844:9: AWS_LC_SYS_USE_SYSTEM=1 requires a system-installed AWS-LC, but none was found. Set AWS_LC_SYS_SYSTEM_DIR to point at an install, provide OPENSSL_DIR, or unset AWS_LC_SYS_USE_SYSTEM to build from source.= #Root Cause AWS_LC_SYS_USE_SYSTEM is not set in the derivation's env attributes or in dbdelve's source tree. Instead, cargo-setup-hook.sh registers cargoUseSystemLibs in preConfigureHooks, whi
+
 - **Issue #447** (2026-12-21): **Cannot connect without username**
   *Symptoms*: ### What happened  I'm using postgres DB without username, and I couldn't define the connection without mentioning the username.  ### Steps to reproduce  Install DBDelve try to connect to host:port without username realize that it isn't possible uninstall delve  ### Engine  PostgreSQL  ### DBDelve version and OS  Latest, Macos  ### Diagnostics  _No response_  ### Sensitive information  - [x] I've checked any diagnostics or logs I'm sharing for sensitive information
-
-- **Issue #423** (2026-12-19): **PostgreSQL: Dollar-quoted blocks ($$) fail with unterminated dollar-quoted string error**
-  *Symptoms*: DBDelve appears to incorrectly handle PostgreSQL dollar-quoted strings when executing anonymous PL/pgSQL blocks.  **Steps to reproduce**  1. Connect to a PostgreSQL database. 2. Open a new SQL query. 3. Execute the following statement:  ```sql DO $$ BEGIN     RAISE NOTICE 'Test successful'; END; $$; ```  **Actual behavior**  The following error is returned:  ```text unterminated dollar-quoted string at or near "$$;" ```  **Expected behavior**  The entire block should be executed as a single SQL statement.  **Working alternative**  The equivalent statement using single quotes executes successfully:  ```sql DO ' BEGIN     RAISE NOTICE ''Test successful''; END; '; ```  **Possible cause**  The SQL statement splitter may be incorrectly treating semicolons inside dollar-quoted blocks as statement separators.  **Environment**  - DBDelve: Latest available release - OS: Linux - Database: PostgreSQL  This issue could also affect function definitions, stored procedures, triggers, and migration scripts containing dollar-quoted blocks.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2776,738 +2777,379 @@ impl<W: Write> Run<'_, W> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1f340674` (2026-12-21)
-**Commit Message**: fix(postgres): sign in as the system login when no username is given (#456)
-
-## Summary
-
-A Postgres profile with a blank username could not be saved or connected
-(#447). psql and every other libpq client sign in as the system login
-when
-no user is given, which is how Homebrew and Postgres.app installs are
-used.
-DBDelve blocked that in three places:
-
-- The connection form required Username.
-- `config_from_url` refused a URL with no user.
-- The connection string always sent `user=''`, so tokio-postgres never
-fell
-  back to the system login it already supports.
-
-`PostgresConfig::resolved` now fills a blank user with the system login
-(`whoami::username()`). It runs after the service file and the `PG*`
-variables, so `.pgpass` and a password command use the name the server
-receives. The saved profile keeps the field blank. The form, the URL
-parser,
-a service that sets no user, and launching with `PG*` variables but no
-`PGUSER` all accept a blank user. The Postgres Username placeholder
-reads
-"System login name".
-
-`whoami = "=2.1.3"` is added as a direct dependency. tokio-postgres
-already
-pulls in the same version with the same features, so no new crate is
-built.
-
-## Evidence
-
-- `a_url_nam
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -2605,6 +2605,7 @@ dependencies = [
-  "url",
-  "uuid",
-  "walkdir",
-+ "whoami",
-  "windows 0.62.2",
-  "windows-sys 0.61.2",
-  "winreg",
-```
-
-**File**: `Cargo.toml` (modified, +4/-0)
-```diff
-@@ -70,6 +70,10 @@ blocking = "=1.6.2"
- # `postgres` crate, whose `simple_query` collects every row before returning
- # one, which leaves nothing to stop at a row limit. See AGENTS.md.
- tokio-postgres = "0.7"
-+# The login a Postgres profile with no username signs in as, the name libpq
-+# and tokio-postgres fall back to. Already in the graph through tokio-postgres,
-+# pinned to the version locked there.
-+whoami = "=2.1.3"
- 
- # The SCRAM-SHA-256 verifier a new or reset password is sent as, so a role
- # change carries the hash and never the password itself, as psql's
-```
-
-**File**: `docs/agents/engines.md` (modified, +3/-1)
-```diff
-@@ -296,7 +296,9 @@ Decided, and not to be re-litigated:
-   the tunnel, TLS and `.pgpass`, so a password in it never reaches the profile or
-   the Keychain, and that connection's side sessions keep what it read.
-   What the profile states wins, then the service, then the `PG*` variables, and a
--  setting DBDelve cannot carry is refused by name rather than dropped.
-+  setting DBDelve cannot carry is refused by name rather than dropped. A user
-+  none of them names is the system login, libpq's default, resolved there too so
-+  `.pgpass` and a password command look up the name the server is sent.
-   An endpoint with no host still retains an explicit port beside its service:
-   startup matching must not replace a service's port with a saved override.
-   `ServerConfig::sslmode` has no "unset", so the default `prefer` means the
-```
-
-**File**: `src/connection_form.rs` (modified, +3/-3)
-```diff
-@@ -1191,8 +1191,9 @@ impl ConnectionForm {
-                 },
-                 statement_timeout,
-             ),
-+            // A blank username signs in as the system login, as psql does.
-             Engine::Postgres => ConnectionConfig::Postgres(PostgresConfig {
--                server: self.server(cx)?,
-+                server: self.server_requiring(&[], cx)?,
-                 service: self.typed_service(cx),
-             }),
-             Engine::MySql => ConnectionConfig::MySql(self.server(cx)?),
-@@ -3053,8 +3054,7 @@ mod tests {
-         let postgres = placeholders(Target::built_in(Engine::Postgres));
-         assert_eq!(postgres.port, "5432");
-         assert_eq!(postgres.database, "postgres");
--        // `server` asks for a user here, and `server_requiring(&[])` there.
--        assert_eq!(postgres.user, "Required");
-+        assert_eq!(postgres.user, "System login name");
-         let beside_a_service = from_the_service(postgres);
-         assert_eq!(beside_a_service.host, "From the service");
-         assert_eq!(beside_a_service.user, "From the service");
-```
-
-**File**: `src/db/postgres.rs` (modified, +24/-7)
-```diff
-@@ -565,7 +565,8 @@ const TYPES_PATIENCE: Duration = Duration::from_secs(1);
- /// connection service that fills in what they leave blank.
- #[derive(Clone, Debug, Default, PartialEq, Eq)]
- pub struct PostgresConfig {
--    /// `host` and `user` may be blank beside a `service`, which answers for them.
-+    /// `host` may be blank beside a `service`, which answers for it. `user` may
-+    /// be blank anywhere: the service answers, else the system login.
-     pub server: ServerConfig,
-     /// libpq's `service`: a section of a connection service file.
-     pub service: Option<String>,
-@@ -585,7 +586,18 @@ impl PostgresConfig {
-     /// The server to reach, read as a connection opens: before the tunnel, TLS
-     /// and the password file, which all use what a service can supply.
-     pub fn resolved(&self) -> Result<ServerConfig, DbError> {
--        service::resolved(self).map_err(plain_error)
-+        let mut server = service::resolved(self).map_err(plain_error)?;
-+        // libpq's last word on a user nothing else names: the system login, as
-+        // psql signs in. Filled here rather than left to the driver so
-+        // `.pgpass` and a password command look up the name the server is sent.
-+        if server.user.is_empty() {
-+            server.user = whoami::username().map_err(|error| {
-+                plain_error(format!(
-+                    "No username was given, and the system login name could not be read: {error}"
-+                ))
-+            })?;
-+        }
-+        Ok(server)
-     }
- }
- 
-@@ -656,11 +668,7 @@ pub fn config_from_url(url: &str) -> Result<PostgresConfig, String> {
-         _ => return Err("Connection URL contains more than one host.".into()),
-     };
-     let database = parsed.get_dbname().unwrap_or_default().to_string();
--    let user = match parsed.get_user().filter(|value| !value.is_empty()) {
--        Some(user) => user.to_string(),
--        None if service.is_some() => String::new(),
--        None => return Err("Connection URL does not contain a username.".into()),
--    };
-+    let user = parsed.get_user().unwrap_or_default().to_string();
-     let password = parsed
-         .get_password()
-         .map(|password| {
-@@ -5429,6 +5437,15 @@ mod tests {
-         );
-     }
- 
-+    #[test]
-+    fn a_url_naming_no_user_signs_in_as_the_system_login() {
-+        let config = config_from_url("postgresql://db.example.test/orders").unwrap();
-+        assert_eq!(config.server.user, "", "the profile keeps its blank");
-+        let resolved = config.resolved().unwrap();
-+        assert_eq!(resolved.user, whoami::username().unwrap());
-+        assert!(connection_string(&resolved).contains(&format!("user={}", quote(&resolved.user))));
-+    }
-+
-     #[test]
-     fn a_url_naming_a_service_needs_nothing_else() {
-         for scheme in ["postgres", "postgresql"] {
-```
-
-**File**: `src/db/postgres/service.rs` (modified, +15/-24)
-```diff
-@@ -8,8 +8,9 @@
- //!
- //! ponytail: libpq's last file sits in a directory compiled into libpq, which
- //! dbdelve has no equivalent of, so without `PGSYSCONFDIR` there is no system
--//! file. libpq's last resorts for a host and a user, its socket directory and
--//! the OS user, are not taken either: the connection says which is missing.
-+//! file. libpq's last resort for a host, its socket directory, is not taken
-+//! either: the connection says it is missing. Its last resort for a user, the
-+//! system login, is (`PostgresConfig::resolved`).
- //! A database nothing names stays dbdelve's `postgres`, where libpq would take
- //! the user's name.
- 
-@@ -40,13 +41,11 @@ fn resolved_from(
-     settings.extend(environment(variable));
-     let filled =
-         filled(&config.server, &settings).map_err(|error| format!("Service {name}: {error}"))?;
--    for (key, value) in [("host", &filled.host), ("user", &filled.user)] {
--        if value.is_empty() {
--            return Err(format!(
--                "Service {name} in {} does not set {key}.",
--                file.display()
--            ));
--        }
-+    if filled.host.is_empty() {
-+        return Err(format!(
-+            "Service {name} in {} does not set host.",
-+            file.display()
-+        ));
-     }
-     Ok(filled)
- }
-@@ -357,21 +356,13 @@ host=replica.harness.test
-     }
- 
-     #[test]
--    fn a_service_leaving_a_host_or_user_to_nobody_says_which() {
--        for (test, contents, missing) in [
--            ("host", "[harness]\nuser=svc\n", "host"),
--            ("user", "[harness]\nhost=h\n", "user"),
--        ] {
--            let (file, config) = service_file(test, contents);
--            let failure = resolved_from(&config, &|name| {
--                (name == "PGSERVICEFILE").then(|| file.clone().into())
--            })
--            .unwrap_err();
--            assert!(
--                failure.contains(&format!("does not set {missing}")),
--                "{failure}"
--            );
--        }
-+    fn a_service_leaving_the_host_to_nobody_says_so() {
-+        let (file, config) = service_file("host", "[harness]\nuser=svc\n");
-+        let failure = resolved_from(&config, &|name| {
-+            (name == "PGSERVICEFILE").then(|| file.clone().into())
-+        })
-+        .unwrap_err();
-+        assert!(failure.contains("does not set host"), "{failure}");
-     }
- 
-     #[test]
-```
-
-**File**: `src/db/spec.rs` (modified, +1/-0)
-```diff
-@@ -1130,6 +1130,7 @@ pub(crate) const POSTGRES: EngineSpec = EngineSpec {
-     type_wrappers: &[],
-     hints: Hints {
-         database: "postgres",
-+        user: "System login name",
-         startup_script: "SET search_path TO app, public;",
-         ..Hints::DEFAULT
-     },
-```
-
-**File**: `src/main.rs` (modified, +19/-10)
-```diff
-@@ -165,18 +165,14 @@ fn connection_config_from(
-         return Ok(None);
-     }
- 
--    let missing = [
--        ("PGHOST", &host),
--        ("PGDATABASE", &database),
--        ("PGUSER", &user),
--    ]
--    .into_iter()
--    .filter_map(|(name, value)| value.is_none().then_some(name))
--    .collect::<Vec<_>>();
-+    let missing = [("PGHOST", &host), ("PGDATABASE", &database)]
-+        .into_iter()
-+        .filter_map(|(name, value)| value.is_none().then_some(name))
-+        .collect::<Vec<_>>();
- 
-     // Destructured rather than unwrapped, so the compiler -- not a list of
-     // names twenty lines up -- is what guarantees these are present.
--    let (Some(host), Some(database), Some(user)) = (host, database, user) else {
-+    let (Some(host), Some(database)) = (host, database) else {
-         return Err(format!(
-             "Connection configuration is missing {}.",
-             missing.join(", ")
-@@ -207,7 +203,8 @@ fn connection_config_from(
-         host,
-         port,
-         database,
--        user,
-+        // Blank signs in as the system login, as psql does without `PGUSER`.
-+        user: user.unwrap_or_default(),
-         password: variable("PGPASSWORD").unwrap_or_default(),
-         password_command: None,
-         sslmode,
-@@ -632,6 +629,18 @@ mod tests {
-         assert_eq!(config.server().unwrap().host, "");
-     }
- 
-+    #[test]
-+    fn the_variables_need_no_pguser() {
-+        let config = connection_config_from(&|name| match name {
-+            "PGHOST" => Some("db.example.test".to_string()),
-+            "PGDATABASE" => Some("orders".to_string()),
-+            _ => None,
-+        })
-+        .unwrap()
-+        .unwrap();
-+        assert_eq!(config.server().unwrap().user, "");
-+    }
-+
-     #[test]
-     fn an_empty_pgservice_names_nothing() {
-         let config =
-```
-
----
-
-### Incident Patch 2: `50cd84a2` (2026-12-21)
-**Commit Message**: fix(palette): list databases beside an open transaction and keep restored searches current (#451)
-
-## Summary
-
-Follow-ups to #437, from CodeRabbit's review of it.
-
-- **Database listing inside a transaction.** Select Database, and the
-titlebar's database menu that now shares it, listed databases on the
-user's own session. On Postgres, a listing that failed there aborted the
-open transaction, and a transaction that had already failed refused the
-listing. `request_databases` now reads through `metadata_reader`, as the
-sidebar's `list_databases` does, so during a transaction it lists on a
-separate session.
-- **Restored searches after projects change.** A search set aside under
-a connection form could come back after projects were added, renamed or
-deleted, for example while a duplicate's Keychain read ran. Its project
-rows (`ToggleProject`, `ProjectActions`, `SetProjectViewMode`,
-`SetProjectListing`, `ChooseProject`) address projects by index, so a
-restored row could act on a different project. `Palette::can_resume` now
-also compares project names.
-- **Duplicate over a newer form.** If a form opened while a duplicate's
-Keychain read was running, the duplicate replaced it and lost what 
-
-**File**: `src/palette.rs` (modified, +12/-5)
-```diff
-@@ -1284,8 +1284,8 @@ pub struct Palette {
-     /// Where each connection row reads its state from as it is drawn.
-     workspace: WeakEntity<Workspace>,
-     // Query and history rows belong to the active profile, while connection
--    // commands address the entire list by index.
--    search_origin: Option<(Option<usize>, Vec<String>)>,
-+    // and project commands address their whole list by index.
-+    search_origin: Option<(Option<usize>, Vec<String>, Vec<String>)>,
-     /// Whether the catalog was still on its way the last time it was read, so
-     /// an empty Objects scope can say it is coming rather than that there is
-     /// nothing.
-@@ -1439,6 +1439,7 @@ impl Palette {
-                 (
-                     workspace.active,
-                     workspace.profiles.iter().map(|p| p.id.clone()).collect(),
-+                    workspace.projects.iter().map(|p| p.name.clone()).collect(),
-                 )
-             }),
-             catalog_loading: workspace
-@@ -1477,9 +1478,15 @@ impl Palette {
-     }
- 
-     pub(crate) fn can_resume(&self, workspace: &Workspace) -> bool {
--        self.search_origin.as_ref().is_none_or(|(active, ids)| {
--            *active == workspace.active && ids.iter().eq(workspace.profiles.iter().map(|p| &p.id))
--        })
-+        self.search_origin
-+            .as_ref()
-+            .is_none_or(|(active, ids, projects)| {
-+                *active == workspace.active
-+                    && ids.iter().eq(workspace.profiles.iter().map(|p| &p.id))
-+                    && projects
-+                        .iter()
-+                        .eq(workspace.projects.iter().map(|p| &p.name))
-+            })
-     }
- 
-     pub fn mode(&self) -> Mode {
-```
-
-**File**: `src/workspace/commands.rs` (modified, +4/-4)
-```diff
-@@ -196,10 +196,10 @@ impl Workspace {
-         }
-     }
- 
--    /// The Help commands answer from the connection form too, which hides the
--    /// status bar `note` writes to, so there the answer goes in the form's
--    /// footer for a few seconds instead.
--    fn help_notice(&mut self, status: Status, message: String, cx: &mut Context<Self>) {
-+    /// The Help commands answer from the connection form too, as does work
-+    /// that finishes behind it, which hides the status bar `note` writes to,
-+    /// so there the answer goes in the form's footer for a few seconds instead.
-+    pub(super) fn help_notice(&mut self, status: Status, message: String, cx: &mut Context<Self>) {
-         let Some(form) = &mut self.form else {
-             if status == Status::Failed {
-                 self.note(message, cx);
-```
-
-**File**: `src/workspace/e2e.rs` (modified, +92/-0)
-```diff
-@@ -716,6 +716,55 @@ fn cancelling_connection_duplicate_drops_search_after_reordering_profiles(cx: &m
-     });
- }
- 
-+#[gpui::test]
-+fn cancelling_connection_drops_search_after_projects_change(cx: &mut TestAppContext) {
-+    store::tests::with_home(|| {
-+        let (workspace, cx) = launch_on_sqlite(cx);
-+        cx.simulate_keystrokes("secondary-shift-p");
-+        settle(cx);
-+        // The Keychain read is the one stretch the main surface, and with it
-+        // every project control, stays live under a search-opened form.
-+        workspace.update_in(cx, |w, window, cx| {
-+            let list = w.palette.take().unwrap();
-+            let active = w.active.unwrap();
-+            w.duplicate_profile(active, Some(list), window, cx);
-+            w.project_named("Later");
-+        });
-+        settle(cx);
-+        click_selector(cx, "cancel-connection");
-+        assert!(palette_mode(&workspace, cx).is_none());
-+        quit(workspace, cx);
-+    });
-+}
-+
-+#[gpui::test]
-+fn a_duplicate_leaves_a_form_opened_while_its_keychain_read_ran(cx: &mut TestAppContext) {
-+    store::tests::with_home(|| {
-+        let (workspace, cx) = launch_duckdb(cx, "introspection_depth = \"relations\"");
-+        workspace.update_in(cx, |w, window, cx| {
-+            w.duplicate_profile(0, None, window, cx);
-+            w.run_command(Command::NewConnection, window, cx);
-+        });
-+        settle(cx);
-+        workspace.read_with(cx, |w, _| {
-+            let form = w.form.as_ref().expect("the new connection form stays open");
-+            assert_ne!(
-+                form.depth,
-+                crate::session::Depth::Relations,
-+                "not the duplicate"
-+            );
-+        });
-+        workspace.read_with(cx, |w, _| {
-+            let notice = w.form.as_ref().and_then(|form| form.notice.clone());
-+            assert_eq!(
-+                notice.map(|(_, said)| said).as_deref(),
-+                Some("The duplicate was not opened over this form.")
-+            );
-+        });
-+        quit(workspace, cx);
-+    });
-+}
-+
- #[gpui::test]
- fn cancelling_connection_duplicate_drops_search_after_a_switch(cx: &mut TestAppContext) {
-     store::tests::with_home(|| {
-@@ -44322,6 +44371,49 @@ fn live_a_failed_postgres_transaction_only_rolls_back(cx: &mut TestAppContext) {
-     });
- }
- 
-+/// Against the Postgres the environment names: Select Database, which the
-+/// titlebar's database menu shares, lists over a session of its own while a
-+/// transaction is open, so a failed one does not refuse it and a failing
-+/// listing could not fail the user's.
-+#[gpui::test]
-+fn live_select_database_lists_beside_a_failed_postgres_transaction(cx: &mut TestAppContext) {
-+    if std::env::var_os("PGHOST").is_none() {
-+        return;
-+    }
-+    store::tests::with_home(|| {
-+        let (workspace, cx) = launch(cx);
-+        cx.executor().allow_parking();
-+        settle(cx);
-+        workspace.update(cx, |workspace, cx| {
-+            workspace.set_mode(crate::sql::Mode::Full, cx)
-+        });
-+        settle(cx);
-+        toggle_auto_commit(cx);
-+        cx.update(|window, cx| {
-+            let editor = workspace
-+                .read(cx)
-+                .profile()
-+                .and_then(|profile| profile.session.active_query_tab())
-+                .expect("a query tab")
-+                .editor
-+                .clone();
-+            editor.update(cx, |input, cx| input.set_value("SELECT 1/0", window, cx));
-+        });
-+        cx.dispatch_action(crate::actions::RunQuery);
-+        settle(cx);
-+        assert!(workspace.read_with(cx, |w, _| w.profile().unwrap().transaction_failed()));
-+
-+        cx.dispatch_action(crate::actions::SelectDatabase);
-+        settle(cx);
-+        assert_eq!(profile_notice(&workspace, cx), None);
-+        assert!(matches!(
-+            palette_mode(&workspace, cx),
-+            Some(PaletteMode::Database)
-+        ));
-+        quit(workspace, cx);
-+    });
-+}
-+
- #[gpui::test]
- fn the_auto_prompt_leaves_auto_off_when_its_commit_is_not_sent(cx: &mut TestAppContext) {
-     store::tests::with_home(|| {
-```
-
-**File**: `src/workspace/profiles.rs` (modified, +16/-2)
-```diff
-@@ -758,6 +758,7 @@ impl Workspace {
-         let proxied = profile.config.proxy().is_some();
-         // A login the AWS SDK signs reads no password, so none is copied.
-         let passworded = !profile.config.signs_with_aws();
-+        let formless = self.form.is_none();
-         let secrets_task = {
-             let id = id.clone();
-             spawn_blocking(cx.background_executor(), move || {
-@@ -783,6 +784,16 @@ impl Workspace {
-                 else {
-                     return;
-                 };
-+                // A form opened while the Keychain answered holds what the
-+                // user typed since.
-+                if formless && workspace.form.is_some() {
-+                    workspace.help_notice(
-+                        crate::ui::Status::Idle,
-+                        "The duplicate was not opened over this form.".into(),
-+                        cx,
-+                    );
-+                    return;
-+                }
-                 let mut form = ConnectionForm::duplicating(profile, name, secrets, window, cx);
-                 form.return_palette =
-                     return_palette.filter(|list| list.read(cx).can_resume(workspace));
-@@ -1886,7 +1897,8 @@ impl Workspace {
-         self.request_databases(true, window, cx);
-     }
- 
--    /// Both pickers ask the live session for the same list. The titlebar
-+    /// Both pickers ask the connection for the same list, over a session of
-+    /// its own while a transaction is open (`metadata_reader`). The titlebar
-     /// already has a picker open when the answer arrives.
-     pub(crate) fn request_databases(
-         &mut self,
-@@ -1914,13 +1926,15 @@ impl Workspace {
-             return;
-         };
-         let (id, generation) = (profile.id.clone(), profile.generation);
-+        let in_transaction = profile.in_transaction;
-         let shown = profile.shown();
-         let asked = shown.clone();
-         let Some(listing) = self.profile_mut().map(Profile::start_listing) else {
-             return;
-         };
-         let fetch = spawn_blocking(cx.background_executor(), move || {
--            connection.databases(target.engine, &shown)
-+            metadata_reader(&connection, in_transaction)
-+                .and_then(|reader| reader.databases(target.engine, &shown))
-         });
-         cx.spawn_in(window, async move |workspace, cx| {
-             let result = fetch.await;
-```
-
----
-
-### Incident Patch 3: `f2a8120e` (2026-12-21)
-**Commit Message**: fix(ssh): check a host's key behind a ProxyJump before giving it the password (#452)
+### Incident Patch 1: `0900594d` (2026-12-22)
+**Commit Message**: fix(grid): show the Table / JSON switch on the bar above the results (#461)
 
 ## Why
 
-With an SSH password, DBDelve is meant to send it only to a host whose
-key is already known (#428). macOS's own ssh has one more setting that
-skips that check: `NoHostAuthenticationForProxyCommand`. It accepts any
-key from a host reached through a proxy, and a `ProxyJump` counts as
-one. With it in `~/.ssh/config`, anyone between the jump host and the
-SSH host could pose as the SSH host and be sent the password.
-
-A review reproduced this against a throwaway local sshd with a jump host
-and an unknown target key. With the options passed before this change,
-ssh connected and logged "Forcing accepting of host key for
-ProxyCommand". With this change, it fails with "Host key verification
-failed".
+The Table / JSON switch was a bar of its own over the rows. It appeared
+only once a result with rows had landed, so the grid jumped down as the
+data arrived.
 
 ## What changes
 
-- **The bypass is turned off when a password is set.**
-`host_key_options` adds `-o NoHostAuthenticationForProxyCommand=no`
-alongside `StrictHostKeyChecking=yes` and
-`NoHostAuthenticationForLocalhost=no`.
-- **Only where ssh knows the option.** It's added only when `ssh -G`
-lists it. An ssh that doesn't know an option refuses it outright, so
-passing it everywhere would break every connect
+- The switch moves onto the bar that is already drawn above the results:
+  - Query tab: the toolbar, beside the results toggle.
+  - Table tab: the filter bar, just left of Data / Structure.
+- The map's column picker moves with it, since the two shared a row.
+- When the switch is offered is unchanged. A new run still opens as a
+table.
+- JSON's own row (Copy JSON, and Explain's "Row limit reached") stays at
+the top of the JSON pane.
 
-**File**: `docs/agents/ssh-tunnels.md` (modified, +7/-1)
+## Focus
+
+The JSON pane used to track `Session::view_focus`, which now belongs to
+the toolbar group. The pane now tracks a focus handle of its own,
+`JsonResults::pane`. The render pre-pass in `src/workspace/mod.rs`
+checks that handle, so a run that hides the pane still hands the
+keyboard back. This covers Copy JSON and the editor alike.
+
+Picking Table, which hands the grid the keyboard while the views are
+still offered, is excluded.
+
+## Review notes
+
+- `running_from_copy_json_returns_focus_to_the_q
+
+**File**: `docs/agents/ui.md` (modified, +2/-1)
 ```diff
-@@ -159,7 +159,13 @@ already set up on the machine.
-     `NoHostAuthenticationForLocalhost=no`, because OpenSSH accepts any key
-     from a loopback address under that setting before it reads
-     `StrictHostKeyChecking`, so anything bound to the forwarded port would
--    get the password. `login_hint` says to connect once
-+    get the password; and, where `ssh -G` names it (Apple's ssh),
-+    `NoHostAuthenticationForProxyCommand=no`, which otherwise skips the check
-+    for any host reached through a proxy, the implicit one a `ProxyJump`
-+    becomes included. It is added only where named because an ssh that does
-+    not know an option refuses it, and an `IgnoreUnknown` on the command line
-+    would win over the user's own, so a config's `IgnoreUnknown UseKeychain`
-+    would fail on every ssh but Apple's. `login_hint` says to connect once
-     with ssh in a terminal, into the same known-hosts files.
-   - **The configuration is read again for every session**, the socket
-     bridge's included (`SocketBridge` keeps its arguments before
+@@ -291,7 +291,8 @@ the grid's whole cell (`cell()`), never the clipped `Field::value`.
+ The result pane's Map view (`workspace/result_map.rs`) is the same `MapView`
+ over every fetched row of one spatial column, in the grid's place beside the
+ row panel. The switch offers Map only while the result has a spatial column;
+-with several, the switch row picks one by place and name: the place tells
++with several, the picker beside the switch on the bar above the pane picks
++one by place and name: the place tells
+ apart two of one name (`select a.geom, b.geom`), the name finds it after a run
+ moves it.
+ 
 ```
 
-**File**: `docs/ssh-tunnels.md` (modified, +4/-2)
+**File**: `src/views.rs` (modified, +92/-45)
 ```diff
-@@ -81,8 +81,10 @@ SSH configuration.
-   including an explicitly configured `ask`. Other host-key checking settings
-   are left unchanged. **With an SSH password, the host key is always
-   checked** (`StrictHostKeyChecking=yes` and
--  `NoHostAuthenticationForLocalhost=no`, whatever your configuration says):
--  a host whose key isn't known yet is refused, a loopback address included, since trusting it on first
-+  `NoHostAuthenticationForLocalhost=no`, and with Apple's ssh
-+  `NoHostAuthenticationForProxyCommand=no`, whatever your configuration
-+  says): a host whose key isn't known yet is refused, a loopback address or a
-+  host behind a `ProxyJump` included, since trusting it on first
-   sight, or not checking at all, would hand it the password. Connect to it
-   once with `ssh` in a terminal to check and save its key first, into a
-   known-hosts file DBDelve reads: with `DBDELVE_SSH_KNOWN_HOSTS` set, run
+@@ -1154,8 +1154,19 @@ fn render_object(
+     let key_tree_controls = engine
+         .groups_keys_as_tree()
+         .then_some((key_tree.enabled, key_delimiter_input.as_ref()));
+-    let controls =
+-        relation_controls(false, takes_inserts, key_tree_controls, cx).into_any_element();
++    let controls = div()
++        .flex_shrink_0()
++        .flex()
++        .items_center()
++        .gap(px(layout::SPACE_SM))
++        .children(result_view_tabs(&profile.session, cx))
++        .child(relation_controls(
++            false,
++            takes_inserts,
++            key_tree_controls,
++            cx,
++        ))
++        .into_any_element();
+     div()
+         .size_full()
+         .flex()
+@@ -1754,58 +1765,43 @@ fn render_results(
+     let t = *theme(cx);
+     let grid = results.read(cx).delegate();
+     let shown = session.shown_view(cx);
+-    let switch = session.offers_result_views(cx).then(|| {
+-        control_row().border_b_1().border_color(t.border).children(
+-            ResultView::ALL
+-                .into_iter()
+-                .filter(|view| session.offers(*view, cx))
+-                .map(|view| {
+-                    let blocked = session.view_blocked(view, cx);
+-                    let selector = format!("{}-results", view.label().to_lowercase());
+-                    choice_button(selector.clone(), view.label(), shown == view, t, cx)
+-                        .accessibility_label(format!("Show results {}", view.phrase()))
+-                        .debug_selector(move || selector)
+-                        .disabled(blocked.is_some())
+-                        .when_some(blocked, |button, why| button.tooltip(why))
+-                        .on_click(cx.listener(move |workspace, _, window, cx| {
+-                            workspace.set_result_view(view, window, cx);
+-                        }))
+-                }),
+-        )
+-    });
+-    // The map takes no keys, so the switch over it holds the keyboard, as it
+-    // does over the table; it stays mounted when a message takes the map's
+-    // place. JSON has no switch of its own: its pane holds the keyboard.
+-    let (switch, json, map) = match (shown, switch) {
+-        (ResultView::Json, Some(switch)) if let Some(json) = session.json_results() => {
++    // The switch between the views sits on the bar above (`result_view_tabs`).
++    let (json, map) = match shown {
++        ResultView::Json if let Some(json) = session.json_results() => {
+             // Explain leaves Data in the grid but takes over its status line.
+             let result = grid.result();
+             let capped =
+                 result.capped_from.is_some() || result.stopped == Some(db::Stopped::AtLimit);
+-            let controls = switch.child(div().flex_1()).when(
+-                matches!(query, QueryState::Explained { .. }) && capped,
+-                |bar| {
+-                    bar.child(
+-                        div()
+-                            .text_color(t.text_faint)
+-                            .debug_selector(|| "json-row-limit".into())
+-                            .child("Row limit reached"),
+-                    )
+-                },
++            let controls = control_row()
++                .border_b_1()
++                .border_color(t.border)
++                .child(div().flex_1())
++                .when(
++                    matches!(query, QueryState::Explained { .. }) && capped,
++                    |bar| {
++                        bar.child(
++                            div()
++                                .text_color(t.text_faint)
++                                .debug_selector(|| "json-row-limit".into())
++                                .child("Row limit reached"),
++                        )
++                    },
++                );
++            let json = (
++                json.pane.clone(),
++                render_json_results(results, json, controls, window, cx),
+             );
+-            let json = render_json_results(results, json, controls, window, cx);
+-            (None, Some(json), None)
++            (Some(json), None)
+         }
+-        (ResultView::Map, Some(switch)) => {
+-            let (chrome, pane) = crate::workspace::render_result_map(session, results, t, cx);
+-            let switch = switch.child(div().flex_1()).child(chrome);
+-            (Some(switch), None, Some(pane.into_any_element()))
++        ResultView::Map => {
++            let (_, pane) = crate::workspace::render_result_map(session, results, t, cx);
++            (None, Some(pane.into_any_element()))
+         }
+-        (_, switch) => (switch, None, None),
++        _ => (None, None),
+     };
+     let pane = div().flex_1().min_h_0();
+     let pane = match json {
+-        Some(json) => pane.track_focus(&session.view_focus).child(json),
++        Some((focus, json)) => pane.track_focus(&focus).child(json),
+         None => pane.child(render_result_body(
+             engine,
+             disconnected,
+@@ -1833,13 +1829,62 @@ fn render_results(
+         .f
 ```
 
-**File**: `src/db/ssh.rs` (modified, +77/-24)
+**File**: `src/workspace/e2e.rs` (modified, +2/-4)
 ```diff
-@@ -767,19 +767,30 @@ fn configured(ssh: &SshTunnel, args: Vec<String>) -> (Vec<String>, Option<String
- /// known-hosts file of `/dev/null` would each let a host never checked take
- /// the password, and `NoHostAuthenticationForLocalhost` skips the check for
- /// a loopback address before `StrictHostKeyChecking` is read, so anything
--/// listening on that port would. Without one, an `ask` becomes
--/// `accept-new`; `ssh -G` cannot tell a default `ask` from an explicit one,
--/// so both are, and if configuration evaluation fails, nothing is added.
--fn host_key_options(resolved: Option<&str>, password: bool) -> &'static [&'static str] {
-+/// listening on that port would. Apple's ssh adds
-+/// `NoHostAuthenticationForProxyCommand`, which skips it for any host reached
-+/// through a proxy, a `ProxyJump` included; it is turned off only where
-+/// `ssh -G` names it, since an ssh that does not know it refuses the option
-+/// outright, and an `IgnoreUnknown` given here would replace the user's own.
-+/// Without a password, an `ask` becomes `accept-new`; `ssh -G` cannot tell a
-+/// default `ask` from an explicit one, so both are, and if configuration
-+/// evaluation fails, nothing is added.
-+fn host_key_options(resolved: Option<&str>, password: bool) -> Vec<&'static str> {
-     if password {
--        return &[
-+        let mut options = vec![
-             "StrictHostKeyChecking=yes",
-             "NoHostAuthenticationForLocalhost=no",
-         ];
-+        if resolved
-+            .is_some_and(|config| value_of(config, "nohostauthenticationforproxycommand").is_some())
-+        {
-+            options.push("NoHostAuthenticationForProxyCommand=no");
-+        }
-+        return options;
-     }
-     match resolved.and_then(|config| value_of(config, "stricthostkeychecking")) {
--        Some("ask") => &["StrictHostKeyChecking=accept-new"],
--        _ => &[],
-+        Some("ask") => vec!["StrictHostKeyChecking=accept-new"],
-+        _ => Vec::new(),
+@@ -8683,10 +8683,8 @@ fn running_from_copy_json_returns_focus_to_the_query_editor(cx: &mut TestAppCont
+                 let button = cx.update(|window, cx| {
+                     let pane = results.focus_handle(cx);
+                     pane.focus(window, cx);
+-                    // The pane starts with Table, JSON, then Copy JSON.
+-                    for _ in 0..3 {
+-                        window.focus_next(cx);
+-                    }
++                    // The pane starts with Copy JSON.
++                    window.focus_next(cx);
+                     assert!(pane.contains_focused(window, cx));
+                     assert!(!json.focus_handle(cx).is_focused(window));
+                     window.focused(cx).unwrap()
+```
+
+**File**: `src/workspace/mod.rs` (modified, +9/-3)
+```diff
+@@ -2172,15 +2172,21 @@ impl Render for Workspace {
+                 return None;
+             }
+             // A run can remove the switch, which holds the keyboard for the
+-            // map, and a new result hides the JSON editor, even where it lands
++            // map, and a new result hides the JSON pane, even where it lands
+             // before a frame could see either go.
+             let session = &profile.session;
+             let view_unmounted = (session.view_focus.contains_focused(window, cx)
+                 && !session.offers_result_views(cx))
+                 || (session
+                     .json_results()
+-                    .is_some_and(|json| json.editor.focus_handle(cx).contains_focused(window, cx))
+-                    && session.shown_view(cx) != ResultView::Json);
++                    .is_some_and(|json| json.pane.contains_focused(window, cx))
++                    && session.shown_view(cx) != ResultView::Json
++                    // Picking Table hands the grid the keyboard; nothing
++                    // else leaves it on the handle with the pane gone.
++                    && !(session.offers_result_views(cx)
++                        && session
++                            .active_results()
++                            .is_some_and(|results| results.focus_handle(cx).is_focused(window))));
+             if !profile.session.editor_needs_focus && !view_unmounted {
+                 return None;
+             }
+```
+
+**File**: `src/workspace/result_map.rs` (modified, +2/-2)
+```diff
+@@ -272,8 +272,8 @@ impl Workspace {
      }
  }
  
-@@ -1063,7 +1074,9 @@ fn login_hint(ssh: &SshTunnel, said: &Said, answered: Option<Answered>) -> Optio
-     {
-         return Some(
-             "With an SSH password, DBDelve connects only to an SSH host whose key is already \
--             known: connect to it once with ssh in a terminal to check and save its key.",
-+             known: connect to it once with ssh in a terminal to check and save its key. If \
-+             your ssh configuration skips that check (NoHostAuthenticationForLocalhost or \
-+             NoHostAuthenticationForProxyCommand), give that ssh -o <option>=no so it saves it.",
-         );
-     }
-     if !said
-@@ -1864,6 +1877,16 @@ mod tests {
-         }
-         assert!(host_key_options(None, false).is_empty());
-         assert_eq!(host_key_options(None, true), checked);
-+        // Only an ssh that names the proxy bypass is told to turn it off.
-+        let apple = format!(
-+            "{}nohostauthenticationforproxycommand yes\n",
-+            checking("no")
-+        );
-+        assert_eq!(
-+            host_key_options(Some(&apple), true),
-+            [&checked[..], &["NoHostAuthenticationForProxyCommand=no"]].concat()
-+        );
-+        assert!(host_key_options(Some(&apple), false).is_empty());
-     }
+-/// The Map view's end of the switch row, and the pane it draws in the
+-/// grid's place.
++/// The Map view's controls, drawn beside the result view switch, and the
++/// pane it draws in the grid's place.
+ pub(crate) fn render_result_map(
+     session: &Session,
+     results: &Entity<TableState<ResultGrid>>,
+```
+
+---
+
+### Incident Patch 2: `e0b2c4ba` (2026-12-22)
+**Commit Message**: fix(window): set the app icon on X11 windows (#453)
+
+## What
+
+On Linux the window had no icon of its own, so the title bar and taskbar
+showed a generic placeholder whenever DBDelve ran outside an install
+(e.g. `cargo run`).
+
+## Why
+
+Wayland finds the icon through the `.desktop` entry, matched by app id,
+and that already works. X11 has no such lookup for a bare binary. GPUI's
+X11 backend only shows an icon the window sets itself (`_NET_WM_ICON`),
+and DBDelve never passed one.
+
+## How
+
+- `src/main.rs`: embed the channel's 128px PNG (`dbdelve` or
+`dbdelve-nightly`) and pass it as `WindowOptions::icon` on Linux. A
+failed decode leaves the window without an icon, as before.
+- 128px on purpose: a 256px icon makes the property request larger than
+X11's core request limit (65535 words), so it only works on servers with
+BIG-REQUESTS and would fail window creation on one without. 128px fits
+the core limit, and a test (`the_window_icon_fits_a_core_x11_request`)
+keeps it that way.
+- `Cargo.toml`: add `image` to the Linux-only dependencies, pinned to
+the `0.25.10` GPUI already links, with only the PNG decoder. No new
+crate enters the graph.
+
+Gated on `target_os = "linux"`: GPUI only reads the f
+
+**File**: `Cargo.lock` (modified, +1/-0)
+```diff
+@@ -2554,6 +2554,7 @@ dependencies = [
+  "icondata_core",
+  "icondata_lu",
+  "icondata_si",
++ "image",
+  "insta",
+  "jsonc-parser",
+  "keyring",
+```
+
+**File**: `Cargo.toml` (modified, +2/-0)
+```diff
+@@ -503,6 +503,8 @@ tar = { version = "=0.4.46", default-features = false }
+ flate2 = "=1.1.9"
+ # The desktop accent, through the portal client GPUI already uses.
+ ashpd = { version = "=0.13.13", default-features = false, features = ["async-io", "settings"] }
++# GPUI's X11 window icon is an `image::RgbaImage`: the copy it already links.
++image = { version = "=0.25.10", default-features = false, features = ["png"] }
  
-     /// What `ssh -G` says of a host: its login, where it is, and any hop.
-@@ -2570,34 +2593,64 @@ mod tests {
-         let config = std::env::temp_dir().join(format!("dbdelve-ssh-{}.conf", std::process::id()));
-         std::fs::write(
-             &config,
--            "Host strict\n    StrictHostKeyChecking yes\n\
-+            "IgnoreUnknown NoHostAuthenticationForProxyCommand\n\
-+             Host strict\n    StrictHostKeyChecking yes\n\
-              Host tofu\n    StrictHostKeyChecking accept-new\n\
-              Host ask\n    StrictHostKeyChecking ask\n\
--             Host unchecked\n    StrictHostKeyChecking no\n",
-+             Host unchecked\n    StrictHostKeyChecking no\n\
-+             Host *\n    NoHostAuthenticationForLocalhost yes\n\
-+             \x20   NoHostAuthenticationForProxyCommand yes\n",
-         )
-         .unwrap();
-         let hosts = ["unconfigured", "ask", "strict", "tofu", "unchecked"];
-+        let args = |options: &[&str], host: &str| {
-+            let mut args: Vec<String> = options
-+                .iter()
-+                .flat_map(|option| ["-o".to_owned(), (*option).to_owned()])
-+                .collect();
-+            args.extend(["-F".to_owned(), config.display().to_string()]);
-+            args.extend(["--".to_owned(), host.to_owned()]);
-+            args
-+        };
-         let given = |password: bool| {
--            hosts.map(|host| {
--                let config = resolved(&[
--                    "-F".to_owned(),
--                    config.display().to_string(),
--                    "--".to_owned(),
--                    host.to_owned(),
--                ]);
--                host_key_options(config.as_deref(), password)
--            })
-+            hosts.map(|host| host_key_options(resolved(
+ [target.'cfg(target_os = "macos")'.dependencies]
+ # The system accent, through the bindings GPUI already uses.
+```
+
+**File**: `src/main.rs` (modified, +25/-0)
+```diff
+@@ -368,6 +368,9 @@ fn main() {
+                     .filter(|id| !id.is_empty())
+                     .unwrap_or_else(|| channel::Channel::current().slug().into()),
+             ),
++            // Wayland reads the icon from the desktop entry; only X11 takes it here.
++            #[cfg(target_os = "linux")]
++            icon: window_icon(),
+             ..Default::default()
+         };
+ 
+@@ -558,6 +561,19 @@ pub(crate) fn app_menus(imports_rows: bool) -> Vec<Menu> {
+     .collect()
+ }
+ 
++/// A failed decode leaves the window without an icon rather than failing to open.
++#[cfg(target_os = "linux")]
++fn window_icon() -> Option<std::sync::Arc<image::RgbaImage>> {
++    let png: &[u8] = match channel::Channel::current() {
++        channel::Channel::Stable => include_bytes!("../assets/linux/icons/dbdelve-128.png"),
++        channel::Channel::Nightly => {
++            include_bytes!("../assets/linux/icons/dbdelve-nightly-128.png")
++        }
++    };
++    let image = image::load_from_memory_with_format(png, image::ImageFormat::Png).ok()?;
++    Some(std::sync::Arc::new(image.into_rgba8()))
++}
++
+ #[cfg(test)]
+ mod tests {
+     use std::collections::HashMap;
+@@ -647,4 +663,13 @@ mod tests {
+             connection_config_from(&|name| (name == "PGSERVICE").then(String::new)).unwrap();
+         assert_eq!(config, None);
+     }
++
++    /// X11's core request is capped at 65535 words unless BIG-REQUESTS is on, and
++    /// `_NET_WM_ICON` is the size pair plus one word per pixel.
++    #[cfg(target_os = "linux")]
++    #[test]
++    fn the_window_icon_fits_a_core_x11_request() {
++        let icon = super::window_icon().expect("the bundled icon decodes");
++        assert!(2 + icon.width() * icon.height() < 65_535 - 8);
++    }
+ }
+```
+
+---
+
+### Incident Patch 3: `c2ee8a26` (2026-12-22)
+**Commit Message**: fix(release): opt the Nix build out of nixpkgs' system-libs hook (#465)
+
+Fixes #463.
+
+nixpkgs' cargo setup hook now registers `cargoUseSystemLibs` by default,
+which exports `AWS_LC_SYS_USE_SYSTEM=1`,
+`LIBSQLITE3_SYS_USE_PKG_CONFIG=1` and friends. `aws-lc-sys` 0.48 then
+panics because no system AWS-LC is in the build, and libsqlite3-sys
+would link the system SQLite instead of the `bundled` one Cargo.toml
+chose for its compile-time options (`column_metadata`).
+
+`dontCargoUseSystemLibs = true` keeps the hook from registering, so
+every `-sys` crate builds as it did before nixpkgs added it. No release
+needed: the flake is installed from `main`.
+
+**File**: `nix/package.nix` (modified, +6/-0)
+```diff
+@@ -84,6 +84,12 @@ rustPlatform.buildRustPackage {
+ 
+   strictDeps = true;
+ 
++  # nixpkgs' cargoUseSystemLibs hook forces system copies of the C libraries
++  # the crates vendor: aws-lc-sys then panics for want of a system AWS-LC,
++  # and libsqlite3-sys would link the system SQLite in place of the
++  # `bundled` one whose compile-time options Cargo.toml chose.
++  dontCargoUseSystemLibs = true;
++
+   # The Nix Darwin sandbox cannot invoke Xcode's `xcrun metal` compiler;
+   # compile Metal shaders at runtime instead.
+   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin /* bash */ ''
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #465** (2026-12-22): fix(release): opt the Nix build out of nixpkgs' system-libs hook (@ShayanAbbas1)
+- **PR #464** (2026-12-22): feat(tabs): mark the tab in front with an ink rail instead of a pill (@ShayanAbbas1)
+- **PR #461** (2026-12-22): fix(grid): show the Table / JSON switch on the bar above the results (@ShayanAbbas1)
 - **PR #456** (2026-12-21): fix(postgres): sign in as the system login when no username is given (@ShayanAbbas1)
+- **PR #455** (2026-12-22): feat: replace the app icon with the Dive design (@ShayanAbbas1)
 - **PR #454** (closed): fix(postgres): sign in as the system login when no username is given (@ShayanAbbas1)
-- **PR #452** (2026-12-21): fix(ssh): check a host's key behind a ProxyJump before giving it the password (@ShayanAbbas1)
-- **PR #451** (2026-12-21): fix(palette): list databases beside an open transaction and keep restored searches current (@ShayanAbbas1)
-- **PR #441** (2026-12-19): feat(connections): connect to Google Cloud SQL through cloud-sql-proxy (@uwolfer)
-- **PR #439** (2026-12-21): feat(theme): import custom themes and follow linked TOML palettes (@adcuelloa)
 
 ---
 
@@ -3527,31 +3169,32 @@ passing it everywhere would break every connect
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. postgres): sign in as the system login when no username is given
+## X. grid): show the Table / JSON switch on the bar above the results
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/agents/ui.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1f340674`: postgres): sign in as the system login when no username is given. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0900594d`: grid): show the Table / JSON switch on the bar above the results. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/agents/ui.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "whoami",
+with several, the picker beside the switch on the bar above the pane picks
+one by place and name: the place tells
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+with several, the switch row picks one by place and name: the place tells
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1f340674` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0900594d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

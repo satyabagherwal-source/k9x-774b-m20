@@ -12595,8 +12595,8 @@
     "sourceUrl": "https://huggingface.co/ConceptCountry/qwen-concept-27b",
     "sourceVersion": "hf-conceptcountry-qwen-concept-27b",
     "license": "Open-Source",
-    "contentHash": "73d0208143c76ddd0e15636e683257ec2bbeb2023e3077221c0200e54cdf9675",
-    "lastHarvestedAt": "2026-12-17T08:33:09.522Z",
+    "contentHash": "027e30f7c3e3f1c25cbad9bafb101d187df13c6b690e38067489fc18feecf3dc",
+    "lastHarvestedAt": "2026-12-23T07:42:21.375Z",
     "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b"
   },
   "hf-abiray-minimax-h3-image-gguf": {
@@ -14223,10 +14223,10 @@
     "repository": "uzairansaruzi/hermex",
     "platform": "github",
     "sourceUrl": "https://github.com/uzairansaruzi/hermex",
-    "sourceVersion": "cadd8344",
+    "sourceVersion": "952c807f",
     "license": "MIT",
-    "contentHash": "feacc9f005e8f971543803583af83e0e185a6687bc6e4710125d6a4b412611dc",
-    "lastHarvestedAt": "2026-12-19T19:48:43.064Z",
+    "contentHash": "9668efb5751d75946fb58a7f135d9dfbe79db9b7617e4cb990a89d57db5e67e5",
+    "lastHarvestedAt": "2026-12-23T07:42:29.312Z",
     "learningId": "learn-github-uzairansaruzi-hermex"
   },
   "minglink-dsh-infinite-gen-5": {
@@ -14773,10 +14773,10 @@
     "repository": "ShayanAbbas1/dbdelve",
     "platform": "github",
     "sourceUrl": "https://github.com/ShayanAbbas1/dbdelve",
-    "sourceVersion": "1f340674",
+    "sourceVersion": "d1e44d21",
     "license": "GPL-3.0",
-    "contentHash": "f0ef15d32528e1ec8d7289efa08fb36104ab5d6ee413f3ceb382a0b91698c780",
-    "lastHarvestedAt": "2026-12-21T23:58:10.149Z",
+    "contentHash": "744a6a0f5f0f90bf0479898715493d61fc781c9b3532720556e43b570fbe3a83",
+    "lastHarvestedAt": "2026-12-23T07:42:36.641Z",
     "learningId": "learn-github-shayanabbas1-dbdelve"
   },
   "hf-steelmanlabs-dexter-1-0.8b": {

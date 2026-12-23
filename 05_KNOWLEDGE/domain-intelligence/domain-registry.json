@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T07:31:41.959Z",
+  "last_updated": "2026-12-23T07:42:43.798Z",
   "total_records": 4666,
   "domains": {
     "A": {
@@ -21112,8 +21112,8 @@
       "title": "Research & Knowledge Intelligence: ConceptCountry/qwen-concept-27b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conceptcountry-qwen-concept-27b-research-knowledge-intelligence-conceptcountr.md",
       "repository": "ConceptCountry/qwen-concept-27b",
-      "content_hash": "56ccacbe67d3d7747793a0e1bb21dc0d91219d035cdb1cbadbe313052b6e4868",
-      "created_at": "2026-12-09T03:46:01.865Z"
+      "content_hash": "9e810f9bb708ba23ebd8626ae71e0f7f467c3bf542c29afbd74acbedc58720a2",
+      "created_at": "2026-12-23T07:42:21.752Z"
     },
     "DOM-E-5B37AC18": {
       "record_id": "DOM-E-5B37AC18",
@@ -21169,8 +21169,8 @@
       "title": "Research & Knowledge Intelligence: hf-conceptcountry-qwen-concept-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conceptcountry-qwen-concept-27b-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-conceptcountry-qwen-concept-27b-learnings",
-      "content_hash": "eec78ab151656cff6890a9fec9adf7ab1a66726ec944fc07c4a13796ef7315ee",
-      "created_at": "2026-12-09T03:46:18.207Z"
+      "content_hash": "2450852b88049d449b1d5e1d9d982c01982a6d8ab0f3d417e7a742a3e021f6df",
+      "created_at": "2026-12-23T07:42:41.036Z"
     },
     "DOM-D-CE38AA18": {
       "record_id": "DOM-D-CE38AA18",
@@ -64122,8 +64122,8 @@
       "title": "Content & Information Intelligence: uzairansaruzi/hermex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-uzairansaruzi-hermex-content-information-intelligence-uzairansaruzi-hermex-core-.md",
       "repository": "uzairansaruzi/hermex",
-      "content_hash": "16a8fa3bdf81fc77231409c0087d9aabefa7ed49eedadb87ea700122ec855e9f",
-      "created_at": "2026-12-08T06:18:56.360Z"
+      "content_hash": "56b0aca04b6db1f39042c4813a979bdf2fb3da68b78535a77c96f2b7c8635fbb",
+      "created_at": "2026-12-23T07:42:30.086Z"
     },
     "domain_intelligence-content-information-intelligence-uzairansaruzi-hermex-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-uzairansaruzi-hermex-learnings-core-invariants",
@@ -64131,8 +64131,8 @@
       "title": "Content & Information Intelligence: uzairansaruzi-hermex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-uzairansaruzi-hermex-learnings-content-information-intelligence-uzairansaruzi-he.md",
       "repository": "uzairansaruzi-hermex-learnings",
-      "content_hash": "443771e047f76ff79cd3d371fcedad76f14b563c7582fdef392a285fd0133d72",
-      "created_at": "2026-12-08T06:19:09.086Z"
+      "content_hash": "951738a09ce4b25e015c76f3cb6c7fe2666d2f23429660a521e12c35482849ea",
+      "created_at": "2026-12-23T07:42:42.482Z"
     },
     "domain_intelligence-content-information-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings": {
       "record_id": "domain_intelligence-content-information-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings",
@@ -72246,8 +72246,8 @@
       "title": "Content & Information Intelligence: ShayanAbbas1/dbdelve Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-content-information-intelligence-shayanabbas1-dbdelve-core-.md",
       "repository": "ShayanAbbas1/dbdelve",
-      "content_hash": "82924162395741c7cbe5fa1ab9f4c8498096aa533ddedcf6811b6b568141d070",
-      "created_at": "2026-12-21T23:58:10.875Z"
+      "content_hash": "f7817216f11fbced7248cad845d0bd82ba6f892b2a50368206897d3097f7c934",
+      "created_at": "2026-12-23T07:42:37.340Z"
     },
     "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants",
@@ -72255,8 +72255,8 @@
       "title": "Content & Information Intelligence: shayanabbas1-dbdelve-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-learnings-content-information-intelligence-shayanabbas1-dbd.md",
       "repository": "shayanabbas1-dbdelve-learnings",
-      "content_hash": "f68c20389603c5d2f5f896033ca0bf79c09e42119138274809e6eeb4430cb91a",
-      "created_at": "2026-12-21T23:58:16.567Z"
+      "content_hash": "db69c52376fcd36e0ce5ac6727bf84a742a0bfd8eb509ba757b7bb55e81ee769",
+      "created_at": "2026-12-23T07:42:43.798Z"
     },
     "DOM-H-77E79456": {
       "record_id": "DOM-H-77E79456",

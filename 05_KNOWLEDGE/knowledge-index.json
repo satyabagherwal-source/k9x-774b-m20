@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T07:31:42.370Z",
+  "last_updated": "2026-12-23T07:42:44.108Z",
   "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40015,
+  "total_items": 40021,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -255714,7 +255714,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ConceptCountry/qwen-concept-27b",
       "source_version": "hf-conceptcountry-qwen-concept-27b",
-      "content_hash": "73d0208143c76ddd0e15636e683257ec2bbeb2023e3077221c0200e54cdf9675",
+      "content_hash": "027e30f7c3e3f1c25cbad9bafb101d187df13c6b690e38067489fc18feecf3dc",
       "dossier_path": "07_PROJECT_LEARNING/hf-conceptcountry-qwen-concept-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-conceptcountry-qwen-concept-27b-learnings.md",
       "promoted_rules": [
@@ -255734,7 +255734,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T08:33:09.017Z",
+      "verified_at": "2026-12-23T07:42:20.933Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255751,9 +255751,9 @@
       "title": "Research & Knowledge Intelligence: ConceptCountry/qwen-concept-27b Core Invariants",
       "repository": "ConceptCountry/qwen-concept-27b",
       "source_version": "hf-conceptcountry-qwen-concept-27b",
-      "content_hash": "56ccacbe67d3d7747793a0e1bb21dc0d91219d035cdb1cbadbe313052b6e4868",
+      "content_hash": "9e810f9bb708ba23ebd8626ae71e0f7f467c3bf542c29afbd74acbedc58720a2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T03:46:01.865Z"
+      "persisted_at": "2026-12-23T07:42:21.752Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-conceptcountry-qwen-concept-27b-learnings-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-conceptcountry-qwen-concept-27b-learnings-cor",
@@ -255763,9 +255763,9 @@
       "title": "Research & Knowledge Intelligence: hf-conceptcountry-qwen-concept-27b-learnings Core Invariants",
       "repository": "hf-conceptcountry-qwen-concept-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "eec78ab151656cff6890a9fec9adf7ab1a66726ec944fc07c4a13796ef7315ee",
+      "content_hash": "2450852b88049d449b1d5e1d9d982c01982a6d8ab0f3d417e7a742a3e021f6df",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T03:46:18.207Z"
+      "persisted_at": "2026-12-23T07:42:41.036Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-35b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-35b-learnings-core-invariants",
@@ -442079,8 +442079,8 @@
       "slug": "uzairansaruzi-hermex",
       "platform": "github",
       "source_url": "https://github.com/uzairansaruzi/hermex",
-      "source_version": "cadd8344",
-      "content_hash": "feacc9f005e8f971543803583af83e0e185a6687bc6e4710125d6a4b412611dc",
+      "source_version": "952c807f",
+      "content_hash": "9668efb5751d75946fb58a7f135d9dfbe79db9b7617e4cb990a89d57db5e67e5",
       "dossier_path": "07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md",
       "promoted_rules": [
@@ -442123,6 +442123,11 @@
           "number": 15032,
           "title": "stop the editor crashing when an icon is picked after saving",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15586,
+          "title": "keep room drafts through shares, stale lists and moved replies",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -442130,7 +442135,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T19:48:42.578Z",
+      "verified_at": "2026-12-23T07:42:28.993Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -442236,10 +442241,10 @@
       "relative_path": "08_VERIFICATION/uzairansaruzi-hermex-verification-protocol-empirical-defect-shield-for-uzairansa.md",
       "title": "Verification Protocol: Empirical Defect Shield for uzairansaruzi/hermex",
       "repository": "uzairansaruzi/hermex",
-      "source_version": "cadd8344",
-      "content_hash": "72e626ba03fd0adc40dd8222f5c1a7f6965a1210363e28ac3c21e51f42a191fd",
+      "source_version": "952c807f",
+      "content_hash": "6825ca178eec3875d79e9a24dcf3e52fb09f1013470d8dbba9f4775f948f29ae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T19:48:44.453Z"
+      "persisted_at": "2026-12-23T07:42:30.538Z"
     },
     "domain_intelligence-quality-verification-intelligence-uzairansaruzi-hermex-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-uzairansaruzi-hermex-learnings-core-invariants",
@@ -442261,9 +442266,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for uzairansaruzi-hermex-learnings",
       "repository": "uzairansaruzi-hermex-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc995a87408741def584b0f13c29e5f430e301d79da30da072cc7522e0f2b9d3",
+      "content_hash": "a1b67596c9cd5a977be0b8440233845c8038d4ac691fdadb8ab60c8857dfd1ed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T19:48:50.108Z"
+      "persisted_at": "2026-12-23T07:42:42.737Z"
     },
     "agent_contract-agent-contract-aws-aws-cdk-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-aws-aws-cdk-learnings-autonomous-specialist-persona",
@@ -462631,10 +462636,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-uzairansaruzi-hermex-content-information-intelligence-uzairansaruzi-hermex-core-.md",
       "title": "Content & Information Intelligence: uzairansaruzi/hermex Core Invariants",
       "repository": "uzairansaruzi/hermex",
-      "source_version": "bfd694d8",
-      "content_hash": "16a8fa3bdf81fc77231409c0087d9aabefa7ed49eedadb87ea700122ec855e9f",
+      "source_version": "952c807f",
+      "content_hash": "56b0aca04b6db1f39042c4813a979bdf2fb3da68b78535a77c96f2b7c8635fbb",
       "domain_letter": "I",
-      "persisted_at": "2026-12-08T06:18:56.360Z"
+      "persisted_at": "2026-12-23T07:42:30.086Z"
     },
     "rule-12901": {
       "learning_id": "rule-12901",
@@ -462682,9 +462687,9 @@
       "title": "Content & Information Intelligence: uzairansaruzi-hermex-learnings Core Invariants",
       "repository": "uzairansaruzi-hermex-learnings",
       "source_version": "HEAD",
-      "content_hash": "443771e047f76ff79cd3d371fcedad76f14b563c7582fdef392a285fd0133d72",
+      "content_hash": "951738a09ce4b25e015c76f3cb6c7fe2666d2f23429660a521e12c35482849ea",
       "domain_letter": "I",
-      "persisted_at": "2026-12-08T06:19:09.086Z"
+      "persisted_at": "2026-12-23T07:42:42.482Z"
     },
     "candidate_directive-tests-memory-purge-waits-for-the-connections-to-be-freed-the-defrag-check-foll": {
       "item_id": "candidate_directive-tests-memory-purge-waits-for-the-connections-to-be-freed-the-defrag-check-foll",
@@ -494044,8 +494049,8 @@
       "slug": "shayanabbas1-dbdelve",
       "platform": "github",
       "source_url": "https://github.com/ShayanAbbas1/dbdelve",
-      "source_version": "1f340674",
-      "content_hash": "f0ef15d32528e1ec8d7289efa08fb36104ab5d6ee413f3ceb382a0b91698c780",
+      "source_version": "d1e44d21",
+      "content_hash": "744a6a0f5f0f90bf0479898715493d61fc781c9b3532720556e43b570fbe3a83",
       "dossier_path": "07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md",
       "promoted_rules": [
@@ -494098,6 +494103,11 @@
           "number": 15360,
           "title": "sign in as the system login when no username is given",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15587,
+          "title": "show the Table / JSON switch on the bar above the results",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -494105,7 +494115,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T23:58:09.777Z",
+      "verified_at": "2026-12-23T07:42:36.181Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -494159,10 +494169,10 @@
       "relative_path": "08_VERIFICATION/shayanabbas1-dbdelve-verification-protocol-empirical-defect-shield-for-shayanabb.md",
       "title": "Verification Protocol: Empirical Defect Shield for ShayanAbbas1/dbdelve",
       "repository": "ShayanAbbas1/dbdelve",
-      "source_version": "1f340674",
-      "content_hash": "ad45f8ee1787b7656e2f760801ebaaf567f77e94a66db22c5e8bcd19b1091079",
+      "source_version": "d1e44d21",
+      "content_hash": "9a2be0232673c95dfffe4336cfcc252b4141872821c95b477b6be8803a1d0188",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T23:58:11.223Z"
+      "persisted_at": "2026-12-23T07:42:37.665Z"
     },
     "candidate_directive-release-start-on-windows-machines-with-a-pre-14-40-c-runtime": {
       "item_id": "candidate_directive-release-start-on-windows-machines-with-a-pre-14-40-c-runtime",
@@ -494196,9 +494206,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for shayanabbas1-dbdelve-learnings",
       "repository": "shayanabbas1-dbdelve-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee7b7cc08e0f0596e47888c1ba199f4da7c95eb22a3c911e847a652fc13e6f7f",
+      "content_hash": "0df53d867eeb4e0af6a5bc682a830ecbbb9f2ae03ce7f65e6e08e78014d20737",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T23:58:16.858Z"
+      "persisted_at": "2026-12-23T07:42:44.108Z"
     },
     "rule-13740": {
       "learning_id": "rule-13740",
@@ -502090,10 +502100,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-content-information-intelligence-shayanabbas1-dbdelve-core-.md",
       "title": "Content & Information Intelligence: ShayanAbbas1/dbdelve Core Invariants",
       "repository": "ShayanAbbas1/dbdelve",
-      "source_version": "1f340674",
-      "content_hash": "82924162395741c7cbe5fa1ab9f4c8498096aa533ddedcf6811b6b568141d070",
+      "source_version": "d1e44d21",
+      "content_hash": "f7817216f11fbced7248cad845d0bd82ba6f892b2a50368206897d3097f7c934",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T23:58:10.875Z"
+      "persisted_at": "2026-12-23T07:42:37.340Z"
     },
     "candidate_directive-grid-open-each-new-result-as-a-table-and-toggle-table-json-from-the-keyboar": {
       "item_id": "candidate_directive-grid-open-each-new-result-as-a-table-and-toggle-table-json-from-the-keyboar",
@@ -502115,9 +502125,9 @@
       "title": "Content & Information Intelligence: shayanabbas1-dbdelve-learnings Core Invariants",
       "repository": "shayanabbas1-dbdelve-learnings",
       "source_version": "HEAD",
-      "content_hash": "f68c20389603c5d2f5f896033ca0bf79c09e42119138274809e6eeb4430cb91a",
+      "content_hash": "db69c52376fcd36e0ce5ac6727bf84a742a0bfd8eb509ba757b7bb55e81ee769",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T23:58:16.567Z"
+      "persisted_at": "2026-12-23T07:42:43.798Z"
     },
     "rule-13935": {
       "learning_id": "rule-13935",
@@ -562767,6 +562777,82 @@
       "content_hash": "2b0175255aed263fa679b4929d17f334e4a70a4684adc32f1cbb2cacc2040c9e",
       "domain_letter": "D",
       "persisted_at": "2026-12-23T07:31:38.662Z"
+    },
+    "rule-15586": {
+      "learning_id": "rule-15586",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15586,
+      "title": "keep room drafts through shares, stale lists and moved replies",
+      "source_url": "https://github.com/uzairansaruzi/hermex",
+      "source_version": "952c807f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T07:42:28.993Z"
+    },
+    "candidate_directive-keep-room-drafts-through-shares-stale-lists-and-moved-replies": {
+      "item_id": "candidate_directive-keep-room-drafts-through-shares-stale-lists-and-moved-replies",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RT47-keep-room-drafts-through-shares-stale-lists-and-moved-replies.md",
+      "title": "keep room drafts through shares, stale lists and moved replies",
+      "repository": "uzairansaruzi/hermex",
+      "source_version": "952c807f",
+      "content_hash": "7525d1f7b80be2f670ea82a1bbb1bbb5d5d43610072ec0f7395c547675e4682c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-23T07:42:29.672Z"
+    },
+    "rule-15587": {
+      "learning_id": "rule-15587",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15587,
+      "title": "show the Table / JSON switch on the bar above the results",
+      "source_url": "https://github.com/ShayanAbbas1/dbdelve",
+      "source_version": "d1e44d21",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T07:42:36.181Z"
+    },
+    "candidate_directive-show-the-table-json-switch-on-the-bar-above-the-results": {
+      "item_id": "candidate_directive-show-the-table-json-switch-on-the-bar-above-the-results",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RYRO-show-the-table-json-switch-on-the-bar-above-the-results.md",
+      "title": "show the Table / JSON switch on the bar above the results",
+      "repository": "ShayanAbbas1/dbdelve",
+      "source_version": "d1e44d21",
+      "content_hash": "47cb330bc8b5fc1b146a98fb88dee74a1ba005dbd8574376e99c815d6b35b8ca",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-23T07:42:36.997Z"
+    },
+    "candidate_directive-bots-keep-room-drafts-through-shares-stale-lists-and-moved-replies": {
+      "item_id": "candidate_directive-bots-keep-room-drafts-through-shares-stale-lists-and-moved-replies",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S2RV-bots-keep-room-drafts-through-shares-stale-lists-and-moved-replies.md",
+      "title": "bots): keep room drafts through shares, stale lists and moved replies",
+      "repository": "uzairansaruzi-hermex-learnings",
+      "source_version": "HEAD",
+      "content_hash": "79e481ae44f0d4e98667e46913f94562ed9f665a1baba610aa3dba9cc18e022d",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-23T07:42:42.187Z"
+    },
+    "candidate_directive-grid-show-the-table-json-switch-on-the-bar-above-the-results": {
+      "item_id": "candidate_directive-grid-show-the-table-json-switch-on-the-bar-above-the-results",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S3RZ-grid-show-the-table-json-switch-on-the-bar-above-the-results.md",
+      "title": "grid): show the Table / JSON switch on the bar above the results",
+      "repository": "shayanabbas1-dbdelve-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b0b8a8158e0348b7e9e4a78d26e44d9494927c75e18c7041345b1c7e35472b68",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-23T07:42:43.514Z"
     }
   },
   "ai-builder-brain": {

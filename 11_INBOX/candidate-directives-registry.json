@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T07:31:41.488Z",
+  "last_updated": "2026-12-23T07:42:43.514Z",
   "directives": [
     {
       "id": "CD-001",
@@ -182536,6 +182536,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-FD442F-agent-give-the-darwin-x64-plugin-smoke-a.md",
       "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-RT47",
+      "directive_title": "keep room drafts through shares, stale lists and moved replies",
+      "source_repo": "uzairansaruzi/hermex",
+      "source_commit": "952c807f",
+      "staged_file": "11_INBOX/candidate-directives/CD-RT47-keep-room-drafts-through-shares-stale-lists-and-moved-replies.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-RYRO",
+      "directive_title": "show the Table / JSON switch on the bar above the results",
+      "source_repo": "ShayanAbbas1/dbdelve",
+      "source_commit": "d1e44d21",
+      "staged_file": "11_INBOX/candidate-directives/CD-RYRO-show-the-table-json-switch-on-the-bar-above-the-results.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-S2RV",
+      "directive_title": "bots): keep room drafts through shares, stale lists and moved replies",
+      "source_repo": "uzairansaruzi-hermex-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-S2RV-bots-keep-room-drafts-through-shares-stale-lists-and-moved-replies.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-S3RZ",
+      "directive_title": "grid): show the Table / JSON switch on the bar above the results",
+      "source_repo": "shayanabbas1-dbdelve-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-S3RZ-grid-show-the-table-json-switch-on-the-bar-above-the-results.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "I"
     }
   ]
 }

@@ -21285,3 +21285,6 @@ Every entry in this ledger must capture:
 | `learn-github-erkamyaman-unslop-anything` | `https://github.com/erkamyaman/unslop-anything` | `048f9c5c` | Multi-dimensional audit evidence | 2026-12-23T07:11:11.241Z |
 | `learn-huggingface-higurashi-ai-haru-4b` | `https://huggingface.co/higurashi-ai/Haru-4B` | `hf-higuras` | Multi-dimensional audit evidence | 2026-12-23T07:31:13.729Z |
 | `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `16d5c90a` | Multi-dimensional audit evidence | 2026-12-23T07:31:30.817Z |
+| `learn-huggingface-conceptcountry-qwen-concept-27b` | `https://huggingface.co/ConceptCountry/qwen-concept-27b` | `hf-concept` | Multi-dimensional audit evidence | 2026-12-23T07:42:21.375Z |
+| `learn-github-uzairansaruzi-hermex` | `https://github.com/uzairansaruzi/hermex` | `952c807f` | Multi-dimensional audit evidence | 2026-12-23T07:42:29.312Z |
+| `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `d1e44d21` | Multi-dimensional audit evidence | 2026-12-23T07:42:36.641Z |

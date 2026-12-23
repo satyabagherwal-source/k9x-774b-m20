@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T07:31:37.857Z",
+  "updated_at": "2026-12-23T07:42:41.746Z",
   "stats": {
-    "total_discovered": 21951,
-    "approved_pending_harvest": 20879,
+    "total_discovered": 21953,
+    "approved_pending_harvest": 20881,
     "harvested_count": 0,
     "rejected_count": 1072,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20827,
+      "COMMUNITY_AND_EXPERT": 20829,
       "OFFICIAL_DOCUMENTATION": 668,
       "STANDARDS_AND_SPECIFICATIONS": 254,
       "ENGINEERING_BLOGS": 12,
@@ -475450,6 +475450,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
         "fileName": "rerun-io-rerun-learnings.md"
+      }
+    },
+    "SRC-3284F4EF96B3": {
+      "id": "SRC-3284F4EF96B3",
+      "url": "https://github.com/user-attachments/assets/e585bdfc-a858-4630-add5-2e4c56095eb7",
+      "title": "https://github.com/user-attachments/assets/e585bdfc-a858-4630-add5-2e4c56095eb7",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T07:42:41.588Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md",
+        "fileName": "uzairansaruzi-hermex-learnings.md"
+      }
+    },
+    "SRC-62F8E70169E1": {
+      "id": "SRC-62F8E70169E1",
+      "url": "https://github.com/user-attachments/assets/4690039e-b8d6-4ccf-833d-457c6d79f2d2",
+      "title": "https://github.com/user-attachments/assets/4690039e-b8d6-4ccf-833d-457c6d79f2d2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T07:42:41.746Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md",
+        "fileName": "uzairansaruzi-hermex-learnings.md"
       }
     }
   }
