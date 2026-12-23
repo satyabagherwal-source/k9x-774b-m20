@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T23:41:14.181Z",
+  "last_updated": "2026-12-23T23:58:02.134Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -620,14 +620,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-inclusionai-ming-image-0-1-design",
-      "content_hash": "a0235b67b79146297770c0f873df547e6d8e4097db7d2dad799717160d1ed6f0",
-      "verified_at": "2026-12-19T02:17:53.206Z",
+      "content_hash": "4a1cc0260bce7ce20445c7c61120988c17305c0e35ae7b664b7c168b42ce9bb6",
+      "verified_at": "2026-12-23T23:57:43.068Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T02:17:53.206Z"
+      "last_updated": "2026-12-23T23:57:43.068Z"
     },
     "deepseek-ai/DeepSeek-V4.1-Flash": {
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "ade9647280e0045439c223364f203e80a02121d5170878606092df8b714b10a8",
-      "verified_at": "2026-12-23T21:49:30.163Z",
+      "content_hash": "253e45fafa623b4edbe1105be4d40f3f69e7b904b0d2bd651e20e697609bbb8e",
+      "verified_at": "2026-12-23T23:58:02.133Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T21:49:30.163Z"
+      "last_updated": "2026-12-23T23:58:02.133Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -3576,14 +3576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ontos-ai-knowhere",
-      "content_hash": "cedb57c169ef1461c28d80264c7fb09fdc130975f9aabfe1dcaf4c7363d6cb54",
-      "verified_at": "2026-12-22T08:06:22.369Z",
+      "content_hash": "6a3474c9b47c78d2db652b880f279473b50a8ebca984e38970c14fa10be27c29",
+      "verified_at": "2026-12-23T23:57:59.613Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T08:06:22.369Z"
+      "last_updated": "2026-12-23T23:57:59.613Z"
     },
     "Bitterbot-AI/bitterbot-desktop": {
       "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -4161,14 +4161,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-permify-permify",
-      "content_hash": "ec83b1abb126eb93bf0e372131aa819ab34e74037ea1e2ed673590198f6255ff",
-      "verified_at": "2026-12-09T01:18:31.250Z",
+      "content_hash": "de875caae6a2332659907998e4bf921d478e3f4241551f367dcdb06d7168ab98",
+      "verified_at": "2026-12-23T23:57:54.081Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T01:18:31.250Z"
+      "last_updated": "2026-12-23T23:57:54.081Z"
     },
     "rustls/rustls": {
       "repository": "rustls/rustls",

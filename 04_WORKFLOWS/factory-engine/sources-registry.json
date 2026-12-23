@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T23:41:18.026Z",
-    "lastVerified": "2026-12-23T23:41:18.026Z",
+    "lastChecked": "2026-12-23T23:58:06.846Z",
+    "lastVerified": "2026-12-23T23:58:06.846Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -236,9 +236,9 @@
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "lastChecked": "2026-12-23T16:33:46.692Z",
+    "lastChecked": "2026-12-23T23:57:49.368Z",
     "revisionIdentifier": "fff735d1",
-    "lastVerified": "2026-12-23T16:33:46.692Z"
+    "lastVerified": "2026-12-23T23:57:49.368Z"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -248,22 +248,21 @@
     "lastVerified": "2026-12-23T16:33:49.481Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T22:54:26.871Z",
-    "lastVerified": "2026-12-23T22:54:26.871Z",
+    "lastChecked": "2026-12-23T23:58:00.489Z",
+    "lastVerified": "2026-12-23T23:58:00.489Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "ade9647280e0045439c223364f203e80a02121d5170878606092df8b714b10a8",
+    "contentHash": "253e45fafa623b4edbe1105be4d40f3f69e7b904b0d2bd651e20e697609bbb8e",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "87fad7d5"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -2121,6 +2120,71 @@
     "contentHash": "9a78818d8995d1720d832a1e940b0253a04906edbbfe9e32b8b0b6def8127f5b",
     "promotedRulesCount": 1,
     "recentFixesCount": 8,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "zeronsh-zeron": {
+    "name": "zeron",
+    "officialUrl": "https://github.com/zeronsh/zeron",
+    "lastChecked": "2026-12-23T23:57:39.332Z",
+    "revisionIdentifier": "1b961e63",
+    "lastVerified": "2026-12-23T23:57:39.332Z"
+  },
+  "hf-inclusionai-ming-image-0.1-design": {
+    "name": "inclusionAI/Ming-Image-0.1-Design",
+    "officialUrl": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-23T23:57:41.845Z",
+    "lastVerified": "2026-12-23T23:57:41.845Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design",
+    "contentHash": "4a1cc0260bce7ce20445c7c61120988c17305c0e35ae7b664b7c168b42ce9bb6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "boardgameio-boardgame.io": {
+    "name": "boardgame.io",
+    "officialUrl": "https://github.com/boardgameio/boardgame.io",
+    "lastChecked": "2026-12-23T23:57:44.742Z",
+    "revisionIdentifier": "47adef2b",
+    "lastVerified": "2026-12-23T23:57:44.742Z"
+  },
+  "permify-permify": {
+    "name": "Permify/permify",
+    "officialUrl": "https://github.com/Permify/permify",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-23T23:57:51.711Z",
+    "lastVerified": "2026-12-23T23:57:51.711Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-permify-permify",
+    "contentHash": "de875caae6a2332659907998e4bf921d478e3f4241551f367dcdb06d7168ab98",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ontos-ai-knowhere": {
+    "name": "Ontos-AI/knowhere",
+    "officialUrl": "https://github.com/Ontos-AI/knowhere",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-23T23:57:57.266Z",
+    "lastVerified": "2026-12-23T23:57:57.266Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-ontos-ai-knowhere",
+    "contentHash": "6a3474c9b47c78d2db652b880f279473b50a8ebca984e38970c14fa10be27c29",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

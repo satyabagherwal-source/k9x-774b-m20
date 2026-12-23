@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T01:18:34.726Z",
+  "timestamp": "2026-12-23T23:58:09.005Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-permify-permify-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [permify-permify-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T01:18:34.726Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T23:58:09.005Z`  
 > **Learning ID**: `LEARN-EVO-permify-permify-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/permify-permify-learnings.md`  
 > **Source**: github ([https://github.com/Permify/permify](https://github.com/Permify/permify))  
-> **Source Version**: `27b5f792`  
+> **Source Version**: `b2615316`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T01:18:22.146Z  
+> **Timestamp**: 2026-12-23T23:57:51.718Z  
 > **Learning ID**: `learn-github-permify-permify`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/permify-permify-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Permify/permify](https://github.com/Permify/permify))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T01:18:22.139Z  
+> **Harvest Timestamp**: 2026-12-23T23:57:51.711Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1233,16 +1233,24 @@ type ExpandEngine struct {
 	schemaReader storage.SchemaReader
 	// relationshipReader is responsible for reading relationship information
 	dataReader storage.DataReader
+	// maxTreeSize is the maximum number of nodes plus leaf subjects in one response; 0 means no limit
+	maxTreeSize int
 }
 
 // NewExpandEngine - This function creates a new instance of ExpandEngine by taking a SchemaReader and a RelationshipReader as
 // parameters and returning a pointer to the created instance. The SchemaReader is used to read schema definitions, while the
 // RelationshipReader is used to read relationship definitions.
-func NewExpandEngine(sr storage.SchemaReader, rr storage.DataReader) *ExpandEngine {
-	return &ExpandEngine{
+func NewExpandEngine(sr storage.SchemaReader, rr storage.DataReader, opts ...ExpandOption) *ExpandEngine {
+	engine := &ExpandEngine{
 		schemaReader: sr,
 		dataReader:   rr,
 	}
+
+	for _, opt := range opts {
+		opt(engine)
+	}
+
+	return engine
 }
 
 // Expand - This is the Run function of the ExpandEngine type, which takes a context, a PermissionExpandRequest,
@@ -1255,7 +1263,7 @@ func NewExpandEngine(sr storage.SchemaReader, rr storage.DataReader) *ExpandEngi
 // and false value, and returns the resulting PermissionExpandResponse and error. If there is an error, the span records
 // the error and sets the status to indicate an error.
 func (engine *ExpandEngine) Expand(ctx context.Context, request *base.PermissionExpandRequest) (response *base.PermissionExpandResponse, err error) {
-	resp := engine.expand(ctx, request)
+	resp := engine.expand(withExpandSpawnSlots(ctx), request)
 	if resp.Err != nil {
 		return nil, resp.Err
 	}
@@ -1281,6 +1289,34 @@ type ExpandCombiner func(ctx context.Context, entity *base.Entity, permission st
 // 'expand' is a method of ExpandEngine which takes a context and a PermissionExpandRequest,
 // and returns an ExpandResponse. This function is the main entry point for expanding permissions.
 func (engine *ExpandEngine) expand(ctx context.Context, request *base.PermissionExpandRequest) ExpandResponse {
+	// Stop as soon as the request is cancelled so that no further levels are started.
+	if ctx.Err() != nil {
+		return expandFailResponse(errors.New(base.ErrorCode_ERROR_CODE_CANCELLED.String()))
+	}
+
+	// Depth and the cycle check don't bound a wide graph, so the whole request also has a limit on
+	// the size of its response tree. Count before the cycle check: a pruned visit still adds a leaf
+	// to the tree, so it has to use the budget too.
+	var withinLimit bool
+	ctx, withinLimit = consumeTraversalNode(ctx, expandTraversalCountKey, engine.maxTreeSize)
+	if !withinLimit {
+		return expandFailResponse(errors.New(base.ErrorCode_ERROR_CODE_MAX_EXPAND_TREE_SIZE_EXCEEDED.String()))
+	}
+
+	// If this entity#permission is already on the current path, the data is cyclic. Return an empty
+	// leaf instead of following the cycle again.
+	var onPath bool
+	ctx, onPath = enterRecursionPath(ctx, expandPathKey, request.GetEntity(), request.GetPermission())
+	if onPath {
+		return expandCycleResponse(request)
+	}
+
+	// Every level consumes one unit of depth, the same way Check does.
+	if request.GetMetadata().GetDepth() < 0 {
+		return expandFailResponse(errors.New(base.ErrorCode_ERROR_CODE_DEPTH_NOT_ENOUGH.String()))
+	}
+	request = withDecreasedExpandDepth(request)
+
 	var fn ExpandFunction // Declare an ExpandFunction variable.
 
 	// Read entity definition based on the entity type in the request.
@@ -1378,43 +1414,7 @@ func (engine *ExpandEngine) expandLeaf(
 	case *base.Leaf_ComputedAttribute:
 		return engine.expandComputedAttribute(request, op.ComputedAttribute)
 
-	// If the type of the leaf is Call, the method 'expandCall' is called.
-	case *base.Leaf_Call:
-		return engine.expandCall(request, op.Call)
-
-	// If the leaf type is none of the above, an error is returned.
-	default:
-		return expandFail(errors.New(base.ErrorCode_ERROR_CODE_UNDEFINED_CHILD_TYPE.String()))
-	}
-}
-
-// 'setChild' is a method of the ExpandEngine struct, which aims to create and set an ExpandFunction
-// for each child in the provided children array. These functions are derived from the type of child
-// (either a rewrite or a leaf) and are passed to a provided 'combiner' function.
-func (engine *ExpandEngine) setChild(
-	ctx context.Context,
-	request *base.PermissionExpandRequest,
-	children []*base.Child,
-	combiner ExpandCombiner,
-) ExpandFunction {
-	// Declare an array to hold ExpandFunctions.
-	var functions []ExpandFunction
-
-	// Iterate through each child in the provided array.
-	for _, child := range children {
-		// Based on the type of child, append the appropriate ExpandFunction to the functions array.
-		switch child.GetType().(type) {
-		// If the child is a 'rewrite' type, use the 'expandRewrite' function.
-		case *base.Child_Rewrite:
-			functions = append(functions, engine.expandRewrite(ctx, request, child.GetRewrite()))
-
-		// If the child is a 'leaf' type, use the 'expandLeaf' function.
-		case *base.Child_Leaf:
-			functions = append(functions, engine.expandLeaf(request, child.GetLeaf()))
-
-		// If the child type is not recognized, return an error.
-		default:
-			return expandFail(errors.New(base.ErrorCode_ERROR_CO
+	// If the type of the leaf is Call, the method 'expandCall' is cal
 ```
 
 ### Core Architecture Module: `internal/engines/lookup.go`
@@ -1447,6 +1447,8 @@ type LookupEngine struct {
 	schemaMap sync.Map
 	// concurrencyLimit is the maximum number of concurrent permission checks allowed
 	concurrencyLimit int
+	// maxTraversalNodes is the maximum number of nodes one LookupSubject request may visit; 0 means no limit
+	maxTraversalNodes int
 }
 
 func NewLookupEngine(
@@ -1647,7 +1649,12 @@ func (engine *LookupEngine) LookupSubject(ctx context.Context, request *base.Per
 	var ct string
 
 	// Use the schema-based subject filter to get the list of subjects with the requested permission.
-	ids, err = NewSubjectFilter(engine.schemaReader, engine.dataReader, SubjectFilterConcurrencyLimit(engine.concurrencyLimit)).SubjectFilter(ctx, request)
+	ids, err = NewSubjectFilter(
+		engine.schemaReader,
+		engine.dataReader,
+		SubjectFilterConcurrencyLimit(engine.concurrencyLimit),
+		SubjectFilterMaxTraversalNodes(engine.maxTraversalNodes),
+	).SubjectFilter(ctx, request)
 	if err != nil {
 		return nil, err
 	}
@@ -1716,11 +1723,158 @@ func (engine *LookupEngine) LookupSubject(ctx context.Context, request *base.Per
 // readSchema retrieves a SchemaDefinition for a given tenantID and schemaVersion.
 // It first checks a cache (schemaMap) for the schema, and if not found, reads it using the schemaReader.
 func (engine *LookupEngine) readSchema(ctx context.Context, tenantID, schemaVersion string) (*base.SchemaDefinition, error) {
-	// Create a unique cache key by combining the tenantID and schemaVersion.
-	// This ensures that different combinations of tenantID and schemaVersion get their own cache entries.
-	cacheKey := tenantID + "|" + schemaVersion
+	// Create a unique cache key by combining the tenantID and s
+```
 
-	// Attempt to retrieve the schema fr
+### Core Architecture Module: `internal/engines/recursion.go`
+```
+package engines
+
+import (
+	"context"
+	"sync/atomic"
+
+	base "github.com/Permify/permify/pkg/pb/base/v1"
+	"github.com/Permify/permify/pkg/tuple"
+)
+
+// recursionPathKey is the context key under which an engine keeps its per-request traversal state:
+// the nodes on the current path and how much of the request's budget is used. Each engine uses its
+// own keys so their state never mixes.
+type recursionPathKey string
+
+const (
+	expandPathKey        recursionPathKey = "expand-path"
+	subjectFilterPathKey recursionPathKey = "subject-filter-path"
+
+	expandTraversalCountKey        recursionPathKey = "expand-traversal-count"
+	subjectFilterTraversalCountKey recursionPathKey = "subject-filter-traversal-count"
+)
+
+// recursionPath is an immutable linked list of the nodes (entity#permission) from the root of a
+// traversal down to the current node. Every branch extends its parent's list, so sibling branches
+// don't see each other's nodes. Only a node revisited on its own path is a cycle; a subtree shared
+// by two branches is still expanded under both.
+type recursionPath struct {
+	node   string
+	parent *recursionPath
+}
+
+// enterRecursionPath reports whether entity#permission is already on the traversal path stored in
+// ctx under key. If it is, the caller has found a cycle and ctx is returned unchanged. Otherwise
+// the returned context carries the path extended with this node.
+func enterRecursionPath(ctx context.Context, key recursionPathKey, entity *base.Entity, permission string) (context.Context, bool) {
+	node := tuple.EntityAndRelationToString(entity, permission)
+	parent, _ := ctx.Value(key).(*recursionPath)
+	for p := parent; p != nil; p = p.parent {
+		if p.node == node {
+			return ctx, true
+		}
+	}
+	return context.WithValue(ctx, key, &recursionPath{node: node, parent: parent}), false
+}
+
+// cycleIsErrorKey marks a branch whose result an exclusion subtracts (the right side of a "not"): a
+// cycle there must fail rather than prune to empty, which would under-subtract and leak excluded subjects.
+type cycleIsErrorKey struct{}
+
+// withCycleIsError marks ctx so a cycle on this branch returns an error instead of an empty result.
+// It only ever sets the flag, so a branch already under an exclusion stays marked as it recurses.
+func withCycleIsError(ctx context.Context) context.Context {
+	return context.WithValue(ctx, cycleIsErrorKey{}, true)
+}
+
+// cycleIsError reports whether a cycle on the current branch must be treated as an error.
+func cycleIsError(ctx context.Context) bool {
+	v, _ := ctx.Value(cycleIsErrorKey{}).(bool)
+	return v
+}
+
+// expandGoroutineLimit caps how many goroutines one Expand request runs at once. Every node of the
+// tree used to get its own goroutine, and a parent's goroutine stays alive until its whole subtree is
+// done, so a large tree held tens of thousands of goroutine stacks at once.
+const expandGoroutineLimit = 128
+
+// expandSpawnKey is the context key for the request's goroutine slots.
+type expandSpawnKey struct{}
+
+// withExpandSpawnSlots stores a fresh set of goroutine slots for one Expand request in ctx.
+func withExpandSpawnSlots(ctx context.Context) context.Context {
+	return context.WithValue(ctx, expandSpawnKey{}, make(chan struct{}, expandGoroutineLimit))
+}
+
+// spawnExpand runs fn in a new goroutine if the request has a free slot, and otherwise runs it in the
+// caller's goroutine. It never waits for a slot, so a parent that holds one can always run its
+// children and the tree can't deadlock. fn must not block on out; out has a buffer of one.
+func spawnExpand(ctx context.Context, fn ExpandFunction, out chan ExpandResponse) {
+	slots, ok := ctx.Value(expandSpawnKey{}).(chan struct{})
+	if !ok {
+		go fn(ctx, out)
+		return
+	}
+	select {
+	case slots <- struct{}{}:
+		go func() {
+			defer func() { <-slots }()
+			fn(ctx, out)
+		}()
+	default:
+		fn(ctx, out)
+	}
+}
+
+// traversalBudget is a request's limit and how many units of it have been used. A unit is one
+// visited node; Expand also spends one for every subject it lists in a leaf.
+type traversalBudget struct {
+	used  atomic.Int64
+	limit int64
+}
+
+// consumeTraversalNode counts one unit for a visited node against the request's limit and reports
+// whether the limit still holds. The first call of a request stores a budget in the returned
+// context; every branch below it, including parallel ones, shares that budget. A limit of 0 or
+// less turns the check off.
+func consumeTraversalNode(ctx context.Context, key recursionPathKey, limit int) (context.Context, bool) {
+	if limit <= 0 {
+		return ctx, true
+	}
+	budget, ok := ctx.Value(key).(*traversalBudget)
+	if !ok {
+		budget = &traversalBudget{limit: int64(limit)}
+		ctx = context.WithValue(ctx, key, budget)
+	}
+	return ctx, budget.used.Add(1) <= budget.limit
+}
+
+// traversalBudgetSpent reports whether the request's limit is used up, so no further unit can be
+// spent and no further node visited. A caller can check it before creating work that would only
+// fail on its first visit.
+func traversalBudgetSpent(ctx context.Context, key recursionPathKey) bool {
+	budget, ok := ctx.Value(key).(*traversalBudget)
+	return ok && budget.used.Load() >= budget.limit
+}
+
+// spendTraversalUnit counts one more unit against the request's budget, which the request's first
+// node visit already stored in ctx, and reports whether the limit still holds. Expand calls it for
+// every subject it puts in a leaf: a node's memory grows with its subjects, so counting nodes alone
+// lets a few nodes with many subjects each fill the heap. Without a budget it always reports true.
+func spendTraversalUnit(ctx context.Context, key recursionPathKey) bool {
+	budget, ok := ctx.Value(key).(*traversalBudget)
+	return !ok || budget.used.Add(1) <= budget.limit
+}
+
+// traversalReadLimit returns a row limit for a read whose every row will cost at least one unit of
+// the request's budget: one more row than the budget has left, so a read that would overrun it
+// still returns enough rows to show that, but never more. It returns 0, meaning no limit, when the
+// request has no budget.
+func traversalReadLimit(ctx context.Context, key recursionPathKey) uint32 {
+	budget, ok := ctx.Value(key).(*traversalBudget)
+	if !ok {
+		return 0
+	}
+	return uint32(min(max(budget.limit-budget.used.Load(), 0)+1, int64(^uint32(0))))
+}
+
 ```
 
 ### Core Architecture Module: `internal/engines/subject_filter.go`
@@ -1755,6 +1909,8 @@ type SubjectFilter struct {
 	dataReader storage.DataReader
 	// concurrencyLimit is the maximum number of concurrent permission checks allowed
 	concurrencyLimit int
+	// maxTraversalNodes is the maximum number of nodes one request may visit; 0 means no limit
+	maxTraversalNodes int
 }
 
 func NewSubjectFilter(schemaReader storage.SchemaReader, dataReader storage.DataReader, opts ...SubjectFilterOption) *SubjectFilter {
@@ -1786,6 +1942,38 @@ type SubjectFilterCombiner func(ctx context.Context, functions []SubjectFilterFu
 // It takes a context and a pointer to a PermissionSubjectFilterRequest
 // and returns a pointer to a PermissionSubjectFilterResponse and an error.
 func (engine *SubjectFilter) SubjectFilter(ctx context.Context, request *base.PermissionLookupSubjectRequest) (response []string, err error) {
+	// Stop as soon as the request is cancelled so that no further levels are started.
+	if ctx.Err() != nil {
+		return subjectFilterEmpty(), errors.New(base.ErrorCode_ERROR_CODE_CANCELLED.String())
+	}
+
+	// This entity#permission is already on the path, so the data is cyclic. On a positive branch the
+	// cycle can only re-find subjects already being collected, so prune to empty. On a branch an
+	// exclusion subtracts, pruning to empty would under-subtract and leak excluded subjects, so fail
+	// with DEPTH_NOT_ENOUGH instead (the error Check also returns on cyclic data).
+	var onPath bool
+	ctx, onPath = enterRecursionPath(ctx, subjectFilterPathKey, request.GetEntity(), request.GetPermission())
+	if onPath {
+		if cycleIsError(ctx) {
+			return subjectFilterEmpty(), errors.New(base.ErrorCode_ERROR_CODE_DEPTH_NOT_ENOUGH.String())
+		}
+		return subjectFilterEmpty(), nil
+	}
+
+	// Every level consumes one unit of depth, the same way Check does.
+	if request.GetMetadata().GetDepth() < 0 {
+		return subjectFilterEmpty(), errors.New(base.ErrorCode_ERROR_CODE_DEPTH_NOT_ENOUGH.String())
+	}
+	request = withDecreasedLookupSubjectDepth(request)
+
+	// Depth and the cycle check don't bound a wide graph, so the whole request also has a limit on
+	// how many nodes it may visit.
+	var withinLimit bool
+	ctx, withinLimit = consumeTraversalNode(ctx, subjectFilterTraversalCountKey, engine.maxTraversalNodes)
+	if !withinLimit {
+		return subjectFilterEmpty(), errors.New(base.ErrorCode_ERROR_CODE_MAX_TRAVERSAL_NODES_EXCEEDED.String())
+	}
+
 	// ReadEntityDefinition method of the SchemaReader interface is used to retrieve the entity's schema definition.
 	// GetTenantId, GetType and GetSchemaVersion methods are used to provide necessary arguments to ReadEntityDefinition.
 	var en *base.EntityDefinition
@@ -1914,208 +2102,7 @@ func (engine *SubjectFilter) subjectFilterLeaf(
 		return engine.subjectFilterCall(request, op.Call)
 	// If the leaf type is not recognized, we return a function that always fails with an error indicating undefined child type.
 	default:
-		return subjectFilterFail(errors.New(base.ErrorCode_ERROR_CODE_UNDEFINED_CHILD_TYPE.String()))
-	}
-}
-
-// checkComputedAttribute constructs a CheckFunction that checks if a computed attribute
-// permission check request is allowed or denied.
-func (engine *SubjectFilter) subjectfFlterComputedAttribute(
-	request *base.PermissionLookupSubjectRequest,
-	ca *base.ComputedAttribute,
-) SubjectFilterFunction {
-	// This function creates a new SubjectFilterFunction. This function is defined to call SubjectFilter on the engine,
-	// with a new PermissionSubjectFilterRequest based on the current request and the ComputedUserSet.
-	return func(ctx context.Context) ([]string, error) {
-		return engine.SubjectFilter(ctx, &base.PermissionLookupSubjectRequest{
-			// The tenant ID is preserved from the original request.
-			TenantId: request.GetTenantId(),
-
-			// The entity type and ID are preserved from the original request.
-			Entity: &base.Entity{
-				Type: request.GetEntity().GetType(),
-				Id:   request.GetEntity().GetId(),
-			},
-
-			// The permission field is replaced with the relation from the ComputedUserSet.
-			Permission: ca.GetName(),
-
-			// The subject reference is preserved from the original request.
-			SubjectReference: request.GetSubjectReference(),
-
-			// The metadata is preserved from the original request.
-			Metadata: request.GetMetadata(),
-
-			// The contextual tuples are preserved from the original request.
-			Context: request.GetContext(),
-
-			ContinuousToken: request.GetContinuousToken(),
-		})
-	}
-}
-
-func (engine *SubjectFilter) subjectFilterDirectAttribute(
-	request *base.PermissionLookupSubjectRequest,
-) SubjectFilterFunc
-```
-
-### Core Architecture Module: `internal/engines/subject_permission.go`
-```
-package engines
-
-import (
-	"context"
-	"errors"
-	"slices" // Slice utilities
-	"sync"
-
-	"github.com/Permify/permify/internal/invoke"
-	"github.com/Permify/permify/internal/storage"
-	base "github.com/Permify/permify/pkg/pb/base/v1"
-)
-
-type SubjectPermissionEngine struct {
-	// checkEngine is responsible for performing permission checks
-	checker invoke.Check
-	// schemaReader is responsible for reading schema information
-	schemaReader storage.SchemaReader
-	// concurrencyLimit is the maximum number of concurrent permission checks allowed
-	concurrencyLimit int
-}
-
-func NewSubjectPermission(checker invoke.Check, sr storage.SchemaReader, opts ...SubjectPermissionOption) *SubjectPermissionEngine {
-	// Initialize a CheckEngine with default concurrency limit and provided parameters
-	engine := &SubjectPermissionEngine{
-		checker:          checker,
-		schemaReader:     sr,
-		concurrencyLimit: _defaultConcurrencyLimit,
-	}
-
-	// Apply provided options to configure the CheckEngine
-	for _, opt := range opts {
-		opt(engine)
-	}
-
-	return engine
-}
-
-// SubjectPermission is a method on the SubjectPermissionEngine struct.
-// It checks permissions for a given subject based on the supplied request and context.
-func (engine *SubjectPermissionEngine) SubjectPermission(ctx context.Context, request *base.PermissionSubjectPermissionRequest) (*base.PermissionSubjectPermissionResponse, error) {
-	// emptyResp is a default, empty response that we will return in case of an error or when the context is cancelled.
-	emptyResp := &base.PermissionSubjectPermissionResponse{
-		Results: map[string]base.CheckResult{},
-	}
-
-	// The schema definition for the entity is read from the engine's schemaReader.
-	// The tenant ID, entity type, and schema version are all taken from the request.
-	en, _, err := engine.schemaReader.ReadEntityDefinition(ctx, request.GetTenantId(), request.GetEntity().GetType(), request.GetMetadata().GetSchemaVersion())
-	if err != nil {
-		// If there's an error reading the schema definition, we wrap it and return.
-		return emptyResp, err
-	}
-
-	// Initialize a response object with an empty map for the Results.
-	res := &base.PermissionSubjectPermissionResponse{
-		Results: map[string]base.CheckResult{},
-	}
-
-	// Initialize a reference types with permission
-	rtyps := []base.EntityDefinition_Reference{
-		base.EntityDefinition_REFERENCE_PERMISSION,
-	}
-
-	// If the request is not for only permissions, we add relation reference to the list of relational reference types.
-	if !request.GetMetadata().GetOnlyPermission() {
-		rtyps = append(rtyps, base.EntityDefinition_REFERENCE_RELATION)
-	}
-
-	// If allowed reference types contains reference. append to refs list
-	var refs []string
-	for ref, typ := range en.GetReferences() {
-		if slices.Contains(rtyps, typ) {
-			refs = append(refs, ref)
-		}
-	}
-
-	if len(refs) == 0 {
-		return emptyResp, nil
-	}
-
-	// Create a buffered channel for SubjectPermissionResponses.
-	// The buffer size is equal to the number of references in the entity.
-	resultChannel := make(chan SubjectPermissionResponse, len(refs))
-
-	// The WaitGroup and Mutex are used for synchronization.
-	var wg sync.WaitGroup
-	var mutex sync.Mutex
-
-	// Loop over each reference in the entity.
-	for _, p := range refs {
-		// For each reference, we add a count to the WaitGroup and start a new goroutine.
-		wg.Add(1)
-		go func(permission string) {
-			// When the goroutine completes, it calls Done on the WaitGroup.
-			defer wg.Done()
-
-			// The checkEngine's Check method is called with a new PermissionCheckRequest.
-			// The request is created using the data from the original request, and the permission from the current iteration.
-			cr, err := engine.checker.Check(ctx, &base.PermissionCheckRequest{
-				TenantId: request.GetTenantId(),
-				Metadata: &base.PermissionCheckRequestMetadata{
-					SchemaVersion: request.GetMetadata().GetSchemaVersion(),
-					SnapToken:     request.GetMetadata().GetSnapToken(),
-					Depth:         request.GetMetadata().GetDepth(),
-				},
-				Entity:     request.GetEntity(),
-				Permission: permission,
-				Subject:    request.GetSubject(),
-				Context:    request.GetContext(),
-			})
-			// If there's an error, it is sent over the resultChannel along with the permission and a "denied" result.
-			if err != nil {
-				resultChannel <- SubjectPermissionResponse{permission: permission, result: base.CheckResult_CHECK_RESULT_DENIED, err: err}
-				return
-			}
-
-			// If there's no error, the result of the check (along with the permission and a nil error) is sent over the resultChannel.
-			resultChannel <- SubjectPermissionResponse{permission: permission, result: cr.Can, err: nil}
-		}(p)
-	}
-
-	// Once the function returns, we wait for all goroutines to finish, then close the resultChannel.
-	defer func() {
-		wg.Wait()
-		close(resultChannel)
-	}()
-
-	// We read the responses from the resultChannel.
-	// We expect as many responses as there are references in the entity.
-	for i := 0; i < len(refs); i++ {
-		select {
-		// If we receive a response from the resultChannel, we check for errors.
-		case response := <-resultChannel:
-			// If there's an error, we return an empty
-			// response and the error.
-			if response.err != nil {
-				return emptyResp, response.err
-			}
-			// If there's no error, we add the result to our response's Results map.
-			// We use a mutex to safely update the map since multiple goroutines may be writing to it concurrently.
-			mutex.Lock()
-			res.Results[response.permission] = response.result
-			mutex.Unlock()
-
-		// If the context is done (i.e., canceled or deadline exceeded), we return an empty response and an error.
-		case <-ctx.Done():
-			return emptyResp, errors.New(base.ErrorCode_ERROR_CODE_CANCELLED.String())
-		}
-	}
-
-	// Once all results are processed, we return the response and a nil error.
-	return res, nil
-}
-
+		return
 ```
 
 
@@ -2127,8 +2114,8 @@ func (engine *SubjectPermissionEngine) SubjectPermission(ctx context.Context, re
 - **Issue #3295** (2026-11-17): **[BUG]Test bug report**
   *Symptoms*: **Describe the bug** this is a test  **To Reproduce** 1. 2. 3.   Here is a sample of my code and/or tests that demonstrate the issue in my app:  **Example Application** Here is a link to my Github repo containing a Go application which shows my problem:  **Expected behavior** A clear and concise description of what you expected to happen.  **Additional context** Add any other context about the problem here.  **Environment (please complete the following information, because it helps us investigate better):**  - OS: [e.g. macOS]  - Version [e.g. 22] 
 
-- **Issue #3216** (2026-10-02): **[BUG] Buf lint reports naming violations for existing RPC request and response types**
-  *Symptoms*: **Describe the bug** Running `buf lint` reports naming and request/response uniqueness violations for several existing RPC definitions in `proto/base/v1/service.proto`.  Fixing these violations by renaming the existing protobuf message types would introduce breaking changes to generated clients and public APIs. Localized `buf:lint:ignore` comments should therefore be added to the affected RPC definitions.  **To Reproduce** Steps to reproduce the behavior:  1. Clone the repository. 2. Change to the `proto` directory. 3. Run:  ```shell buf lint ```  4. Observe errors for the following rules:  - `RPC_REQUEST_RESPONSE_UNIQUE` - `RPC_REQUEST_STANDARD_NAME` - `RPC_RESPONSE_STANDARD_NAME`  Affected RPCs include `LookupEntity`, `LookupEntityStream`, `WriteRelationships`, `ReadRelationships`, `ReadAttributes`, `DeleteRelationships`, `RunBundle`, and the `Tenancy` service RPCs.  **Example Application** The issue can be reproduced directly in this repository:  https://github.com/Permify/permify  **Expected behavior** `buf lint` should pass without requiring breaking changes to existing protobuf message names or RPC signatures.  The existing API should remain backward compatible, with narrowly scoped lint-ignore comments documenting intentional exceptions.  **Additional context** A proposed fix is available in PR #3215:  https://github.com/Permify/permify/pull/3215  The PR adds only localized lint-ignore comments and does not modify RPC behavior or generated API signatures.  **Environmen
+- **Issue #3283** (2026-12-08): **[BUG] database.garbage_collection DELETE sql requests don't reuse DB connections**
+  *Symptoms*: **Describe the bug** database.garbage_collector doesn't reuse DB connections, tries to get new connections from the pool with the rate 25 000 / sec, and get 92% of errors  **To Reproduce** Steps to reproduce the behavior: 1. Create a lot of orgs in a database (100 000+) 2. Enable a database.garbage_collection 3. Check performance metrics ```       garbage_collection:         enabled: true         interval: "1200s"         window: "1200s"         timeout: "5m" ```    **Expected behavior** DELETE requests will reuse connections:  ```sql DELETE FROM attributes WHERE tenant_id = $1 AND expired_tx_id <> '9223372036854775807'::xid8 AND expired_tx_id < $3::xid8 ``` and ```sql DELETE FROM transactions WHERE tenant_id = $1 AND id < $2::xid8 ``` and ```sql DELETE FROM relation_tuples WHERE tenant_id = $1 AND expired_tx_id <> '9223372036854775807'::xid8 AND expired_tx_id < $3::xid8 ```  **Additional context**  error rate is 92%  <img width="978" height="1380" alt="image" src="https://github.com/user-attachments/assets/f0e67336-837d-4cae-a22c-9f632ab9ab4b" /> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2145,327 +2132,191 @@ func (engine *SubjectPermissionEngine) SubjectPermission(ctx context.Context, re
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `27b5f792` (2026-12-03)
-**Commit Message**: fix: preserve hierarchy seeds during lookup pagination (#3265)
+### Incident Patch 1: `b2615316` (2026-12-23)
+**Commit Message**: Merge pull request #3297 from Permify/fix/pgx-cancel-keep-conn
 
-* fix: preserve hierarchy seeds during lookup pagination
+fix: use pgx CancelRequestContextWatcherHandler
 
-Co-authored-by: Cursor <[REDACTED_EMAIL]>
-
-* fix: reject malformed lookup cursors
-
-Co-authored-by: Cursor <[REDACTED_EMAIL]>
-
-* fix(engines): return invalid continuous token error and cover path-chain lookup pagination
-
-Port two pieces from #3281 so both pagination fixes land together:
-
-- decodeCursorValue now returns ERROR_CODE_INVALID_CONTINUOUS_TOKEN, so a
-  malformed token maps to gRPC InvalidArgument instead of Internal.
-- Add the "Nested attribute lookup pagination" regression spec. It covers
-  LookupEntity repeating the same page and token forever when a permission
-  reads an attribute through a relation (member.active).
-
-Co-authored-by: Jack Whitehouse <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Cursor <[REDACTED_EMAIL]>
-Co-authored-by: Ufuk <[REDACTED_EMAIL]>
-Co-authored-by: Ufuk <[REDACTED_EMAIL]>
-Co-authored-by: Jack Whitehouse <[REDACTED_EMAIL]>
-
-**File**: `internal/engines/bulk.go` (modified, +7/-0)
+**File**: `internal/engines/check.go` (modified, +22/-11)
 ```diff
-@@ -481,6 +481,8 @@ type BulkEntityPublisher struct {
- 	bulkChecker *BulkChecker
- 	// request contains the base lookup request parameters
- 	request *base.PermissionLookupEntityRequest
-+	// cursor is the decoded continuous token
-+	cursor string
- }
+@@ -652,11 +652,15 @@ func checkUnion(ctx context.Context, functions []CheckFunction, limit int) (*bas
+ 	// Run the CheckFunctions concurrently
+ 	clean := checkRun(cancelCtx, functions, decisionChan, limit)
  
- // NewBulkEntityPublisher creates a new BulkEntityPublisher instance.
-@@ -494,9 +496,11 @@ type BulkEntityPublisher struct {
- // Returns:
- //   - *BulkEntityPublisher: The initialized publisher instance
- func NewBulkEntityPublisher(ctx context.Context, request *base.PermissionLookupEntityRequest, bulkChecker *BulkChecker) *BulkEntityPublisher {
-+	cursor, _ := decodeCursorValue(request.GetContinuousToken())
- 	return &BulkEntityPublisher{
- 		bulkChecker: bulkChecker,
- 		request:     request,
-+		cursor:      cursor,
- 	}
- }
+-	// When the function returns, ensure to cancel the context and clean up the resources
++	// When the function returns, cancel the remaining CheckFunctions and clean up in the background.
++	// Canceled siblings may still be waiting for pgx to finish canceling their query, so the decision
++	// is returned without waiting for them.
+ 	defer func() {
+ 		cancel()
+-		clean()
+-		close(decisionChan)
++		go func() {
++			clean()
++			close(decisionChan)
++		}()
+ 	}()
  
-@@ -511,6 +515,9 @@ func NewBulkEntityPublisher(ctx context.Context, request *base.PermissionLookupE
- //   - context: Additional context for the permission check
- //   - result: Optional pre-computed result
- func (p *BulkEntityPublisher) Publish(entity *base.Entity, metadata *base.PermissionCheckRequestMetadata, context *base.Context, result base.CheckResult) {
-+	if p.cursor != "" && entity.GetType() == p.request.GetEntityType() && entity.GetId() < p.cursor {
-+		return
-+	}
- 	select {
- 	case p.bulkChecker.requestChan <- BulkCheckerRequest{
- 		Request: &base.PermissionCheckRequest{
+ 	// Iterate over the results of the CheckFunctions
+@@ -703,11 +707,15 @@ func checkIntersection(ctx context.Context, functions []CheckFunction, limit int
+ 	// Run the CheckFunctions concurrently
+ 	clean := checkRun(cancelCtx, functions, decisionChan, limit)
+ 
+-	// When the function returns, ensure to cancel the context and clean up the resources
++	// When the function returns, cancel the remaining CheckFunctions and clean up in the background.
++	// Canceled siblings may still be waiting for pgx to finish canceling their query, so the decision
++	// is returned without waiting for them.
+ 	defer func() {
+ 		cancel()
+-		clean()
+-		close(decisionChan)
++		go func() {
++			clean()
++			close(decisionChan)
++		}()
+ 	}()
+ 
+ 	// Iterate over the results of the CheckFunctions
+@@ -767,13 +775,16 @@ func checkExclusion(ctx context.Context, functions []CheckFunction, limit int) (
+ 	// Run the remaining functions concurrently with a limit
+ 	clean := checkRun(cancelCtx, functions[1:], decisionChan, limit-1)
+ 
+-	// Ensure that all resources are properly cleaned up when the function exits
++	// When the function exits, cancel the remaining CheckFunctions and clean up in the background
++	// so the decision is not delayed by siblings that are still being canceled.
+ 	defer func() {
+ 		cancel()
+-		clean()
+-		close(decisionChan)
+-		wg.Wait()
+-		close(leftDecisionChan)
++		go func() {
++			clean()
++			close(decisionChan)
++			wg.Wait()
++			close(leftDecisionChan)
++		}()
+ 	}()
+ 
+ 	// Process the result from the first function
 ```
 
-**File**: `internal/engines/entity_filter.go` (modified, +12/-24)
+**File**: `internal/engines/check_cancel_test.go` (added, +51/-0)
 ```diff
-@@ -253,15 +253,15 @@ func (engine *EntityFilter) attributeEntrance(
- 
- // decodeCursorValue decodes a cursor token and returns its underlying value.
- // It returns an empty string when the cursor is empty.
--// If decoding fails, the error is returned.
-+// If decoding fails, ERROR_CODE_INVALID_CONTINUOUS_TOKEN is returned so the server maps it to InvalidArgument.
- // If the decoded token is not a ContinuousToken, it returns an empty string.
- func decodeCursorValue(cursor string) (string, error) {
- 	if cursor == "" {
- 		return "", nil
- 	}
- 	t, err := tokenutils.EncodedContinuousToken{Value: cursor}.Decode()
- 	if err != nil {
--		return "", err
-+		return "", errors.New(base.ErrorCode_ERROR_CODE_INVALID_CONTINUOUS_TOKEN.String())
- 	}
- 	decoded, ok := t.(tokenutils.ContinuousToken)
- 	if !ok {
-@@ -414,19 +414,13 @@ func (engine *EntityFilter) relationEntrance(
- 	}
- 
- 	var (
--		cti, rit   *database.TupleIterator
--		err        error
--		pagination database.CursorPagination
-+		cti, rit *database.TupleIterator
-+		err      error
- 	)
- 
--	// Determine the pagination settings based on the entity type in the request.
--	// If the entity type matches the target entrance, use cursor pagination with sorting by "entity_id".
--	// Otherwise, use the default pagination settings.
--	if request.GetEntrance().GetType() == entrance.TargetEntrance.GetType() {
--		pagination = database.NewCursorPagination(database.Cursor(request.GetCursor()), database.Sort("entity_id"))
--	} else {
--		pagination = database.NewCursorPagination()
--	}
-+	// A same-type tuple below the cursor can seed a hierarchy whose descendants
-+	// belong on this page. The publisher filters already-returned entities.
-+	pagination := database.NewCursorPagination()
- 
- 	// Query the relationships using the specified pagination settings.
- 	// The context tuples are filtered based on the provided filter.
-@@ -508,19 +502,13 @@ func (engine *EntityFilter) tupleToUserSetEntrance(
- 	}
- 
- 	var (
--		cti, rit   *database.TupleIterator
--		err        error
--		pagination database.CursorPagination
-+		cti, rit *database.TupleIterator
-+		err      error
- 	)
- 
--	// Determine the pagination settings based on the entity type in the request.
--	// If the entity type matches the target entrance, use cursor pagination with sorting by "entity_id".
--	// Otherwise, use the default pagination settings.
--	if request.GetEntrance().GetType() == entrance.TargetEntrance.GetType() {
--		pagination = database.NewCursorPagination(database.Cursor(request.GetCursor()), database.Sort("entity_id"))
--	} else {
--		pagination = database.NewCursorPagination()
--	}
-+	// A same-type tuple below the cursor can seed a hierarchy whose descendants
-+	// belong on this page. The publisher filters already-returned entities.
-+	pagination := database.NewCursorPagination()
- 
- 	// Query the relationships using the specified pagination settings.
- 	// The context tuples are filtered based on the provided filter.
-```
-
-**File**: `internal/engines/lookup.go` (modified, +8/-0)
-```diff
-@@ -53,6 +53,10 @@ func NewLookupEngine(
- // LookupEntity performs a permission check on a set of entities and returns a response
- // containing the IDs of the entities that have the requested permission.
- func (engine *LookupEngine) LookupEntity(ctx context.Context, request *base.PermissionLookupEntityRequest) (response *base.PermissionLookupEntityResponse, err error) {
-+	if _, err = decodeCursorValue(request.GetContinuousToken()); err != nil {
-+		return nil, err
+@@ -0,0 +1,51 @@
++package engines
++
++import (
++	"context"
++	"time"
++
++	. "github.com/onsi/ginkgo/v2"
++	. "github.com/onsi/gomega"
++
++	base "github.com/Permify/permify/pkg/pb/base/v1"
++)
++
++var _ = Describe("check-cancel", func() {
++	// slowSibling ignores cancellation for a while, like a query whose cancel is still in progress in pgx.
++	slowSibling := func(ctx context.Context) (*base.PermissionCheckResponse, error) {
++		time.Sleep(500 * time.Millisecond)
++		return denied(&base.PermissionCheckResponseMetadata{}), nil
++	}
++	allow := func(ctx context.Context) (*base.PermissionCheckResponse, error) {
++		return allowed(&base.PermissionCheckResponseMetadata{}), nil
++	}
++	deny := func(ctx context.Context) (*base.PermissionCheckResponse, error) {
++		return denied(&base.PermissionCheckResponseMetadata{}), nil
 +	}
 +
- 	// A mutex and slice are declared to safely store entity IDs from concurrent callbacks
- 	var mu sync.Mutex
- 	var entityIDs []string
-@@ -135,6 +139,10 @@ func (engine *LookupEngine) LookupEntity(ctx context.Context, request *base.Perm
- // LookupEntityStream performs a permission check on a set of entities and streams the results
- // containing the IDs of the entities that have the requested permission.
- func (engine *LookupEngine) LookupEntityStream(ctx context.Context, request *base.PermissionLookupEntityRequest, server base.Permission_LookupEntityStreamServer) (err error) {
-+	if _, err = decodeCursorValue(request.GetContinuousToken()); err != nil {
-+		return err
-+	}
-+
- 	size := request.GetPageSize()
- 	if size == 0 {
- 		size = 1000
-```
-
-**File**: `internal/engines/lookup_test.go` (modified, +251/-0)
-```diff
-@@ -3232,6 +3232,133 @@ entity ccc {
- 		})
- 	})
- 
-+	// A permission that reaches a boolean attribute through a relation (team -> member -> is_active)
-+	// is resolved by a path-chain entrance. That entrance reads the attribute without the lookup
-+	// cursor, so the candidates it publishes include teams that sort before the token.
-+	nestedAttributePaginationSchema := `
-+	entity user {}
-+
-+	entity member {
-+		relation user @user
-+		attribute is_active boolean
-+
-+		permission active = user and is_active
-+	}
-+
-+	entity team {
-+		relation admin @user
-+		relation member @member
-+
-+		permission active_admin = admin and member.active
-+	}
-+	`
-+
-+	Context("Nested attribute lookup pagination", func() {
-+		It("terminates when the last allowed entity is not the last candidate", func() {
-+			db, err := factories.DatabaseFactory(
-+				config.Database{
-+					Engine: "memory",
-+				},
-+			)
++	Context("Decided Checks", func() {
++		It("Union: should not wait for canceled siblings", func() {
++			start := time.Now()
++			resp, err := checkUnion(context.Background(), []CheckFunction{allow, slowSibling}, 2)
 +			Expect(err).ShouldNot(HaveOccurred())
++			Expect(resp.GetCan()).Should(Equal(base.CheckResult_CHECK_RESULT_ALLOWED))
++			Expect(time.Since(start)).Should(BeNumerically("<", 250*time.Millisecond))
++		})
 +
-+			conf, err := newSchema(nestedAttributePaginationSchema)
++		It("Intersection: should not wait for canceled siblings", func() {
++			start := time.Now()
++			resp, err := checkIntersection(context.Background(), []CheckFunction{deny, slowSibling}, 2)
 +			Expect(err).ShouldNot(HaveOccurred())
++			Expect(resp.GetCan()).Should(Equal(base.CheckResult_CHECK_RESULT_DENIED))
++			Expect(time.Since(start)).Should(BeNumerically("<", 250*time.Millisecond))
++		})
 +
-+			schemaWriter := factories.SchemaWriterFactory(db)
-+			err = schemaWriter.WriteSchema(context.Background(), conf)
++		It("Exclusion: should not wait for canceled siblings", func() {
++			start := time.Now()
++			resp, err := checkExclusion(context.Background(), []CheckFunction{deny, slowSibling}, 2)
 +			Expect(err).ShouldNot(HaveOccurred())
-+
-+			relationships := []string{
-+				// user:1 is an active admin of teams a and c.
-+				"team:a#admin@user:1",
-+				"team:a#member@member:a1",
-+				"member:a1#user@user:1",
-+				"team:c#admin@user:1",
-+				"team:c#member@member:c1",
-+				"member:c1#user@user:1",
-+				// Teams b and d belong to someone else, but they have active members, so the
-+				// path chain publishes them as candidates between and after a and c.
-+				"team:b#member@member:b1",
-+				"member:b1#user@user:9",
-+				"team:d#member@member:d1",
-+				"member:d1#user@user:9",
-+			}
-+			attributes := []string{
-+				"member:a1$is_active|boolean:true",
-+				"member:b1$is_active|boolean:true",
-+				"member:c1$is_active|boolean:true",
-+				"member:d1$is_active|boolean:true",
-+			}
-+
-+			schemaReader := factories.SchemaReaderFactory(db)
-+			dataReader := factories.DataReaderFactory(db)
-+			dataWriter := factories.DataWriterFactory(db)
-+
-+			checkEngine := NewCheckEngine(schemaReader, dataReader)
-+			lookupEngine := NewLookupEngine(checkEngine, schemaReader, dataReader)
-+			invoker := invoke.NewDirectInvoker(schemaReader, dataReader, checkEngine, nil, lookupEngine, nil)
-+			checkEngine.SetInvoker(invoker)
-+
-+			var tuples []*base.Tuple
-+			for _, relationship := range relationships {
-+				t, err := tuple.Tuple(relationship)
-+				Expect(err).ShouldNot(HaveOccurred())
-+				tuples = append(tuples, t)
-+			}
-+
-+			var attrs []*base.Attribute
-+			for _, attr := range attributes {
-+				a, err := attribute.Attribute(attr)
-+				Expect(err).ShouldNot(HaveOccurred())
-+				attrs = append(attrs, a)
-+			}
-+
-+			_, err = dataWriter.Write(context.Background(), "t1", database.NewTupleCollection(tuples...), database.NewAttributeCollection(attrs...))
-+			Expect(err).ShouldNot(HaveOccurred())
-+
-+			subject := &base.Subject{Type: "user", Id: "1"}
-+
-+			// Follow continuous tokens the way a caller does. A token that comes back equal to the
-+			// one just sent means the lookup is looping, so fail instead of spinning.
-+			collect := func(pageSize uint32) []string {
-+				ct := ""
-+				var ids []string
-+				for pages := 0; pages < 6; pages++ {
-+					response, err := invoker.LookupEntity(context.Background(), &base.PermissionLookupEntityRequest{
-+						TenantId:   "t1",
-+						EntityType: "team",
-+						Subject:    subject,
-+						Permission: "active_admin",
-+						Metadata: &base.PermissionLookupEntityRequestMetadata{
-+							SnapToken:     token.NewNoopToken().Encode().String(),
-+							SchemaVersion: "",
-+							Depth:         100,
-+						},
-+						PageSize:        pageSize,
-+						ContinuousToken: ct,
-+					})
-+					Expect(err).ShouldNot(HaveOccurred())
-+
-+					ids = append(ids, response.GetEntityIds()...)
-+					next := response.GetContinuousToken()
-+					if next == "" {
-+						return ids
-+					}
-+					Expect(next).ShouldNot(Equal(ct))
-+					ct = next
-+				}
-+				Fail("lookup did not terminate within 6 pages")
-+				return nil
-+			}
-+
-+			// Page size 1 has to walk past the unrelated candidates without dropping c or returning a again.
-+			Expect(collect(1)).Should(Equal([]string{"a", "c"}))
-+			// A page that fits every allowed team still has to stop, even though a higher-id candidate exists.
-+			Expect(collect(20)).Should(Equal([]string{"a", "c"}))
++			Expect(resp.GetCan()).Should(Equal(base.CheckResult_CHECK_RESULT_DENIED))
++			Expect(time.Since(start)).Should(BeNumerically("<", 250*time.Millisecond))
 +		})
 +	})
-+
- 	driveSchemaSubjectFilter := `
- 	entity user {}
- 	
-@@ -4927,6 +5054,18 @@ entity group_perms {
- 	})
++})
+```
+
+**File**: `pkg/database/postgres/postgres.go` (modified, +28/-0)
+```diff
+@@ -12,6 +12,8 @@ import (
+ 	"github.com/exaring/otelpgx"
  
- 	Context("Error Handling", func() {
-+		It("should reject invalid entity lookup cursors", func() {
-+			engine := NewLookupEngine(nil, nil, nil)
-+			request := &base.PermissionLookupEntityRequest{ContinuousToken: "not-a-valid-base64"}
-+			_, expectedErr := decodeCursorValue(request.GetContinuousToken())
+ 	"github.com/jackc/pgx/v5"
++	"github.com/jackc/pgx/v5/pgconn"
++	"github.com/jackc/pgx/v5/pgconn/ctxwatch"
+ 
+ 	"github.com/jackc/pgx/v5/pgxpool"
+ 
+@@ -157,6 +159,10 @@ func newDB(writerUri, readerUri string, opts ...Option) (*Postgres, error) {
+ 		readConfig.ConnConfig.ConnectTimeout = pg.connectTimeout
+ 	}
+ 
++	// Keep connections alive when a query's context is canceled (see setContextWatcherHandler).
++	setContextWatcherHandler(writeConfig.ConnConfig)
++	setContextWatcherHandler(readConfig.ConnConfig)
 +
-+			_, err := engine.LookupEntity(context.Background(), request)
-+			Expect(err).To(MatchError(expectedErr))
+ 	writeConfig.ConnConfig.Tracer = otelpgx.NewTracer()
+ 	readConfig.ConnConfig.Tracer = otelpgx.NewTracer()
+ 
+@@ -269,6 +275,28 @@ func setPlanCacheMode(config *pgx.ConnConfig) {
+ 	}
+ }
+ 
++const (
++	// _cancelRequestDelay is how long a canceled query may keep running before a cancel request is sent.
++	// Most queries finish well within it, so the connection is returned to the pool untouched.
++	_cancelRequestDelay = 20 * time.Millisecond
++	// _cancelDeadlineDelay is how long to wait for the server to honor the cancel before the connection is closed.
++	_cancelDeadlineDelay = 2 * time.Second
++)
 +
-+			err = engine.LookupEntity
++// setContextWatcherHandler replaces pgx's default handling of canceled contexts. The default sets an
++// immediate deadline on the socket, which closes the connection. The check engine cancels sibling
++// branches as soon as one of them resolves, so under load the pool would otherwise reconnect (TCP,
++// TLS, auth, new backend) for a large share of queries.
++func setContextWatcherHandler(config *pgx.ConnConfig) {
++	config.BuildContextWatcherHandler = func(conn *pgconn.PgConn) ctxwatch.Handler {
++		return &pgconn.CancelRequestContextWatcherHandler{
++			Conn:               conn,
++			CancelRequestDelay: _cancelRequestDelay,
++			DeadlineDelay:      _cancelDeadlineDelay,
++		}
++	}
++}
++
+ // createPools initializes read and write connection pools with appropriate configurations and error handling.
+ func createPools(ctx context.Context, wConfig, rConfig *pgxpool.Config) (*pgxpool.Pool, *pgxpool.Pool, error) {
+ 	// Context with timeout for creating the pools
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3310** (closed): build(deps): bump google.golang.org/grpc from 1.83.2 to 1.85.1 in /sdk/go/grpc (@dependabot[bot])
+- **PR #3307** (closed): build(deps): bump engine.io from 6.6.11 to 6.6.13 in /docs (@dependabot[bot])
+- **PR #3302** (2026-12-08): fix: bound recursion in Expand and LookupSubject (@ucatbas)
+- **PR #3297** (2026-12-23): fix: use pgx CancelRequestContextWatcherHandler (@omer-topal)
 - **PR #3294** (closed): Triage #2362: not-reproduced (@mooreds)
 - **PR #3291** (2026-11-15): updated to use released permify rather than from source (@mooreds)
-- **PR #3290** (closed): [WIP] Fix database.garbage_collection to reuse DB connections (@mooreds)
-- **PR #3289** (2026-11-15): added triage bot (@mooreds)
-- **PR #3282** (closed): build(deps): bump golang from `d200d2d` to `fa3d596` (@dependabot[bot])
-- **PR #3281** (closed): fix(engines): skip lookup candidates that sort before the continuous token (@jack-land-id)
 
 ---
 
@@ -2485,37 +2336,62 @@ Co-authored-by: Jack Whitehouse <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. preserve hierarchy seeds during lookup pagination
+## X. Empirical Invariant Guard in check.go
 
 **RULE**:
-When implementing operations in `internal/engines/bulk.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Permify/permify. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/engines/check.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Permify/permify. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `27b5f792`: preserve hierarchy seeds during lookup pagination. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b2615316`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/engines/bulk.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/engines/check.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// cursor is the decoded continuous token
-	cursor string
-	cursor, _ := decodeCursorValue(request.GetContinuousToken())
-		cursor:      cursor,
-	if p.cursor != "" && entity.GetType() == p.request.GetEntityType() && entity.GetId() < p.cursor {
-		return
-	}
+	// When the function returns, cancel the remaining CheckFunctions and clean up in the background.
+	// Canceled siblings may still be waiting for pgx to finish canceling their query, so the decision
+	// is returned without waiting for them.
+		go func() {
+			clean()
+			close(decisionChan)
+		}()
+	// When the function returns, cancel the remaining CheckFunctions and clean up in the background.
+	// Canceled siblings may still be waiting for pgx to finish canceling their query, so the decision
+	// is returned without waiting for them.
+		go func() {
+			clean()
+			close(decisionChan)
+		}()
+	// When the function exits, cancel the remaining CheckFunctions and clean up in the background
+	// so the decision is not delayed by siblings that are still being canceled.
+		go func() {
+			clean()
+			close(decisionChan)
+			wg.Wait()
+			close(leftDecisionChan)
+		}()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	// When the function returns, ensure to cancel the context and clean up the resources
+		clean()
+		close(decisionChan)
+	// When the function returns, ensure to cancel the context and clean up the resources
+		clean()
+		close(decisionChan)
+	// Ensure that all resources are properly cleaned up when the function exits
+		clean()
+		close(decisionChan)
+		wg.Wait()
+		close(leftDecisionChan)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `27b5f792` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b2615316` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -21472,3 +21472,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-23T23:40:59.806Z |
 | `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `bb784f6e` | Multi-dimensional audit evidence | 2026-12-23T23:41:00.810Z |
 | `learn-github-crate-crate` | `https://github.com/crate/crate` | `44a2af87` | Multi-dimensional audit evidence | 2026-12-23T23:41:14.171Z |
+| `learn-huggingface-inclusionai-ming-image-0-1-design` | `https://huggingface.co/inclusionAI/Ming-Image-0.1-Design` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-23T23:57:43.056Z |
+| `learn-github-permify-permify` | `https://github.com/Permify/permify` | `b2615316` | Multi-dimensional audit evidence | 2026-12-23T23:57:54.069Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `5fbf8f24` | Multi-dimensional audit evidence | 2026-12-23T23:57:59.601Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `e263ca71` | Multi-dimensional audit evidence | 2026-12-23T23:58:02.121Z |

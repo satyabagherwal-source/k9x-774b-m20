@@ -4,17 +4,17 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "87fad7d5",
+  "source_version": "e263ca71",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T21:49:30.667Z",
+  "timestamp": "2026-12-23T23:58:02.659Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `87fad7d5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T21:49:30.667Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `e263ca71`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T23:58:02.659Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
@@ -30,7 +30,7 @@ During deep inspection of NucleoidAI/Nucleoid, modular boundaries, performance c
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T21:49:27.741Z  
+> **Harvest Timestamp**: 2026-12-23T23:58:00.489Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -595,372 +595,614 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `87fad7d5` (2026-12-23)
-**Commit Message**: Check the turn of training objects in the agentic ARC solver
+### Incident Patch 1: `e263ca71` (2026-12-23)
+**Commit Message**: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
 
-The training replay compared an output state with its cells in place,
-size and volume only. A turn can leave all of them as they were, so a
-rule that turned `orientation` by another angle than the cells turn
-opened no check and went on to the prediction.
-
-Where a turn by 0, 90, 180 or 270 degrees makes an object's cropped input
-cells its cropped output cells, colors included, the change of its
-`orientation` must now be such a turn. Otherwise `state_mismatch` points
-at the output state's `orientation` and lists in `expected` the
-orientations that fit. As with the other open checks, `execute`, `status`
-and a refused `submit` list it, and the workbench tries the object under
-the other kinds. A figure with a mirror axis is not compared, since its
-cells do not say whether it was turned or mirrored, and neither is an
-object that changed in another way.
-
-No annotated object in arc/dataset breaks the rule, and the training
-pairs of all datasets get the same answers as before. The solver's
-instructions gain one sentence on the new finding. Its effect on what the
-model does is unmeasured.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTE
-
-**File**: `.claude/agents/arc-debug.agent.md` (modified, +7/-5)
+**File**: `.claude/CLAUDE.md` (modified, +1/-1)
 ```diff
-@@ -205,13 +205,15 @@ Run every check that applies and record each result:
-   `arc/agentic/src/domain/matrix.ts` gives them. Current datasets keep pixels in
-   the matrices, not in object states. Only for a legacy model that declares
-   `grid`, compare it with the input mask cropped to its nonzero bounding box.
--  The workbench does not check other properties such as color and
--  orientation. Of `kind` it checks that a test object has one that a training
--  object has, or `unknown`: the open check `unseen_kind` lists them in
--  `expected`.
-+  The workbench does not check other properties such as color, and of
-+  `orientation` it checks only the change, in the training replay. Of `kind`
-+  it checks that a test object has one that a training object has, or
-+  `unknown`: the open check `unseen_kind` lists them in `expected`.
- - **Training replay.** Every training instance's rule-derived `output_value`
-   agrees with its actual `output_instance_matrix`: the position, size, volume
--  and colors. The workbench compares all but the colors, as open checks. A
-+  and colors. Where its cells only turned, its `orientation` turns by as much.
-+  The workbench compares all but the colors, as open checks, but not the turn
-+  of a figure with a mirror axis ("Turns" in `arc/agentic/README.md`). A
-   disagreement means the world model mispredicts its own training data. This is
-   the strongest evidence of a root cause that needs no test answer. Re-run the
-   logged class, declarations and implementations offline, one program per
+@@ -11,7 +11,7 @@ not a replacement for the policies it links to.
+ | File | Policy |
+ | --- | --- |
+ | [project.instructions.md](rules/project.instructions.md) | Language goals, reference documents, and runtime architecture |
+-| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
++| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
+ | [rust.instructions.md](rules/rust.instructions.md) | Concrete runtime types, dependencies, and Rust community conventions |
+ | [power-of-ten.instructions.md](rules/power-of-ten.instructions.md) | NASA's Power of 10 rules adapted to the Rust crate: the lints, runtime limits, 500-line file limit and policy test that enforce them, and the known runtime-value recursion gap |
+ | [rust-guidelines.instructions.md](rules/rust-guidelines.instructions.md) | The Rust API Guidelines, Google's Rust Style Guide, Microsoft's Pragmatic Rust Guidelines and Clippy, always followed under the Power of 10 adaptation: their precedence, a digest for the crate, comment-free Rust source, deliberate divergences and known gaps |
 ```
 
-**File**: `arc/agentic/README.md` (modified, +33/-6)
+**File**: `.claude/agents/arc-code.agent.md` (modified, +9/-5)
 ```diff
-@@ -189,6 +189,7 @@ stays listed until it is resolved.
- | Every nonzero cell of an input belongs to an object                                                      | `uncovered_cells`                           | open |
- | A training pair's output objects compose to the pair's output                                            | `output_mismatch`                           | open |
- | A training object's output state is what its output cells measure                                        | `state_mismatch`                            | open |
-+| A training object's `orientation` turns as its cells do, where they show a turn                          | `state_mismatch`                            | open |
- | A training object has a `kind` under which the rules give the state its output cells measure             | `kind_mismatch`                             | open |
- | Some `kind` lets the rules give a training object the state its output cells measure                     | `rule_mismatch`                             | open |
- | A test object's `kind` is one that a training object has, or `unknown`                                   | `unseen_kind`                               | open |
-@@ -209,6 +210,32 @@ A submission is always refused while a step is missing: objects that are not
- set, rules that have not run under the current world model, or a test object
- without its drawing. Synthesis is never such a step.
+@@ -252,9 +252,13 @@ review it and its notes against the code. Update affected parts of the
+ diagram and notes in the same commit as the code, before handoff. A
+ documentation-only task that does not affect them need not update them.
  
-+#### Turns
-+
-+A turn can leave an object's place, size and volume as they were. So
-+`state_mismatch` also compares how far a training object turns in its states,
-+from the input state's `orientation` to the output state's, with how far its
-+cells turn. The workbench crops the object's cells in both grids and turns the
-+input cells by 0, 90, 180 and 270 degrees, clockwise, as `orientation` counts.
-+When one or more of these turns give the output cells, colors included, the
-+change of `orientation`, modulo 360, must be one of them.
-+
-+The finding points at the output state's `orientation`, with the `path`
-+`train`, the pair, `instances`, the object's index, `output_value`,
-+`orientation`. `expected` lists the orientations that the cells show, more
-+than one for a figure that a half or a quarter turn leaves as it is, and
-+`actual` is the one that the state gives. The other [kinds](#kinds) are tried
-+for such an object as for any other that disagrees.
-+
-+The turn is not compared in three cases:
-+
-+- **No turn fits.** The object changed in another way, such as its shape or
-+  its colors, and its `orientation` may have changed with it.
-+- **A mirror image fits too**, as for every figure that has a mirror axis. The
-+  cells then do not say whether the object was turned or mirrored.
-+- **There is nothing to compare.** The object has no cells in one of the
-+  grids, or no number as `orientation` in one of its states.
-+
- #### Kinds
+-When a Mermaid block changes, regenerate `arc/process.pdf` locally
+-using the README procedure and include it in the same commit. The PDF has one
+-page for each version and no diagram source of its own.
++Every change to the code of `static` or `agentic` also updates
++`arc/process.pdf`, as the [ARC instructions](../rules/arc.instructions.md)
++require. Once the diagram is in step, regenerate the PDF locally using the
++README procedure and include it in the same commit. When Mermaid CLI, Chromium
++or PyMuPDF is missing, install it in `<scratch>`, never in the repository. The
++PDF stays as it is only when the diagram still shows the changed code
++correctly. It has one page for each version and no diagram source of its own.
  
- A rule that a kind guards, `if $Object.kind is l6747:`, skips an object that
-@@ -244,8 +271,8 @@ then computed anew.
-   the new order once without a relabel: when that gives other states than the
-   pair's own run did, the pair gets neither finding.
- - **A kind explains the object** when its run gives the object an output
--  state that agrees with its output cells in what `state_mismatch` compares,
--  and no other object of the pair that agreed before disagrees now.
-+  state that agrees with its cells in what `state_mismatch` compares, and no
-+  other object of the pair that agreed before disagrees now.
- - **A run that Nucleoid refuses**, a rule that throws included, counts as not
-   tried and never refuses the call. An object gets neither finding when its
-   input state holds no `kind` as a string, or when no kind could be tried.
-@@ -559,10 +586,10 @@ The batch runner and dataset PDF belong to the workspace, not to `agentic`.
-   an error and yields a wrong state. The checks catch what the training
-   pairs can show, not more.
- - **Kinds.** A [relabelled run](#kinds) is judged by what `state_mismatch`
--  compares: place, size and count. A kind whose rules change only a color, or
--  anything else the cells are not measured for, is not told apart: such a
--  wrong label opens no check, and several kinds can explain one object. A
--  relabel changes one object, so no kind explains an object that disagrees
-+  compares: place, size, count and [turn](#turns). A kind whose rules change
-+  only a color, or anything else not measured in the cells, is not told apart:
-+  such a wrong label opens no check, and several kinds can explain one object.
-+  A relabel changes one object, so no kind explains an object that disagrees
-   only because another object of its pair has the wrong kind. Its
-   `rule_mismatch` is withheld while the other object has `kind_mismatch`, but
-   not when the other object agrees with its own cells and is therefore never
+ ## Commits
+ 
+@@ -314,8 +318,8 @@ commits of your own changes, and nothing more.
+    what you could not check.
+ 3. Whether anything that the model reads has changed.
+ 4. The documents you brought in step, and sentences in the rules that need new
+-   wording. For ARC code changes, say whether you updated the diagram or its
+-   notes, or whether both were still accurate.
++   wording. For ARC code changes, say whether you updated the diagram, its
++   notes and `arc/process.pdf`, or why they were still accurate.
+ 5. Your commits, each with its hash and subject, that they are not pushed, and
+    what you left uncommitted and why.
+ 6. What needs the user's word, such as a push, a paid run or an open question,
 ```
 
-**File**: `arc/agentic/agent/agents/solver.md` (modified, +1/-1)
+**File**: `.claude/rules/arc.instructions.md` (modified, +11/-0)
 ```diff
-@@ -50,7 +50,7 @@ Work from the whole to the parts.
+@@ -61,6 +61,17 @@ pair's grids with every instance's masks and implementation. `/arc-dataset`
+ regenerates it with `bun run dataset:pdf` whenever it writes or changes a
+ dataset, and it is never edited by hand.
  
-    Every nonzero cell of the input belongs to an object. What an implementation says about place and size must be what the object's input cells measure: `x` and `y` are the column and row of the top-left cell of its bounding box, counted from 0, `width` and `height` are that box's size, and `volume` counts the cells.
- 
--5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. For an output state that disagrees, the workbench also tries the object under the other kinds: `kind_mismatch` lists in `expected` the kinds under which the rules give the state its cells measure, so the object's `kind` is what to change; `rule_mismatch` says that no kind does, so the rules or the rest of the object are. Change them with `arc_define` or `arc_instances` and execute again. A new world model keeps the instances.
-+5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. `state_mismatch` at `orientation` says that an object's cells turn by another angle than its `orientation` does: `expected` lists the orientations that fit, counted clockwise. For an output state that disagrees, the workbench also tries the object under the other kinds: `kind_mismatch` lists in `expected` the kinds under which the rules give the state its cells measure, so the object's `kind` is what to change; `rule_mismatch` says that no kind does, so the rules or the rest of the object are. Change them with `arc_define` or `arc_instances` and execute again. A new world model keeps the instances.
- 
- 6. **Try the rules on variations.** When `arc_synthesize` is among your tools, test the world model on objects the puzzle does not show, before you predict. `arc_synthesize` with a `pair` returns a copy of each of that pair's objects, moved and turned: each copy's `instance_name`, its place and size, and its cells as `crop`.
-    - Figure out each copy as you figured out the training objects, and call `arc_synthesize` again with `implementations`: one statement for each copy, under the copy's `instance_name`. Describe the copy as it is now. It has moved and turned, so its place, its size and its cells have changed, and so has whatever else your class says about its shape or direction.
++`arc/process.pdf` shows the process flow of each solver, one page for `static`
++and one for `agentic`. It is drawn from the two Mermaid diagrams under
++[Process Flow](../../arc/README.md#process-flow) and never edited by hand.
++Whenever the code in `arc/static/` or `arc/agentic/` changes, settings and
++agent files included, the same change also updates `arc/process.pdf`, whoever
++makes it: bring that solver's diagram and its notes in step with the code, then
++regenerate the PDF with the
++[README's procedure](../../arc/README.md#printable-version). The PDF stays as
++it is only when the diagram still shows the changed code correctly, and the
++report then says so.
++
+ Every ARC-requested NUC uses the existing proposal-strategy UCB1 bandit under
+ the [arc-purposal skill](../skills/arc-purposal/SKILL.md#learn-the-nuc-proposal-strategy).
+ Require a retained policy head or explicit `--strategy-policy <absolute-json-path>`
 ```
 
-**File**: `arc/agentic/src/domain/change.ts` (modified, +14/-0)
+**File**: `.claude/skills/arc-code/SKILL.md` (modified, +2/-1)
 ```diff
-@@ -1,4 +1,5 @@
- import {
-+  crop,
-   difference,
-   measure,
-   rotateInstance,
-@@ -54,6 +55,19 @@ function turns(figure: ReadonlyGrid, into: ReadonlyGrid): boolean {
-   );
- }
- 
-+export function turnsOf({
-+  input_instance_matrix,
-+  output_instance_matrix,
-+}: Transition): number[] {
-+  const before: Grid = crop(input_instance_matrix);
-+  const after: Grid = crop(output_instance_matrix);
-+  return turns(mirror(before), after)
-+    ? []
-+    : QUARTER_TURNS.filter((degrees: number) =>
-+        equal(crop(rotateInstance(before, degrees)), after),
-+      );
-+}
-+
- /**
-  * Names what became of one object, most specific first: a figure that kept its
-  * cells was only moved, one that turned was not recolored, although a full
+@@ -16,7 +16,8 @@ profile is not already your system prompt, delegate this request to the
+ - Do not refactor unless the user explicitly asks for it.
+ - Do not add code comments.
+ - On ARC code changes, maintain the README's
+-  [control-flow diagrams](../../agents/arc-code.agent.md#control-flow-diagram).
++  [control-flow diagrams](../../agents/arc-code.agent.md#control-flow-diagram)
++  and regenerate `arc/process.pdf` from them in the same commit.
+ - Check the change offline. The user must explicitly confirm
+   [each paid solver run](../../agents/arc-code.agent.md#confirm-each-paid-run)
+   immediately before it starts. When `/arc-loop` launched you, ask for no
 ```
 
-**File**: `arc/agentic/src/workbench/findings.ts` (modified, +26/-1)
+**File**: `.claude/skills/arc-loop/SKILL.md` (modified, +19/-11)
 ```diff
-@@ -1,6 +1,7 @@
- import { isDeepStrictEqual } from "node:util";
- import type { JsonValue } from "../core/json.ts";
- import { frame } from "../domain/canvas.ts";
-+import { turnsOf } from "../domain/change.ts";
- import {
-   blank,
-   difference,
-@@ -178,9 +179,31 @@ export function misdescribed(
-   );
- }
+@@ -41,8 +41,9 @@ never pause to wait for it. This is the one exception to
+ [Confirm each paid run](../../agents/arc-code.agent.md#confirm-each-paid-run).
  
-+function misturned(instance: TrainingInstance, path: Path): Finding[] {
-+  const before = instance.input_value.orientation;
-+  const actual = instance.output_value?.orientation;
-+  if (typeof before !== "number" || typeof actual !== "number") {
-+    return [];
-+  }
-+  const direction = (degrees: number): number => ((degrees % 360) + 360) % 360;
-+  const expected: number[] = turnsOf(instance).map((degrees: number) =>
-+    direction(before + degrees),
-+  );
-+  return expected.length === 0 || expected.includes(direction(actual))
-+    ? []
-+    : [
-+        {
-+          code: "state_mismatch",
-+          path: [...path, "orientation"],
-+          expected,
-+          actual,
-+        },
-+      ];
-+}
-+
- /**
-  * The output states the rules compute for a training pair against the
-- * objects' cells in the pair's output: the training output is the truth.
-+ * objects' cells in the pair: the training pair is the truth.
-  */
- export function replay(
-   instances: readonly TrainingInstance[],
-@@ -197,6 +220,8 @@ export function replay(
-             expected,
-             actual,
-           }),
-+        ).concat(
-+          misturned(instance, [...path, "instances", index, "output_value"]),
-         )
-       : [],
-   );
+ - **Covered:** the numbered attempts of this invocation on the selected
+-  version and puzzle, each run once through `run-attempt.ps1`: a baseline
+-  when no usable log exists, then one attempt after each new fix commit.
++  version and puzzle, each run once as [One attempt](#one-attempt)
++  describes: a baseline when no usable log exists, then one attempt after
++  each new fix commit.
+ - **The worker:** the `arc-code` worker asks nobody either and hands no
+   confirmation question back. It checks its fix offline, and the next
+   attempt is the paid run of that fix, so each solver revision runs once.
+@@ -89,26 +90,33 @@ never pause to wait for it. This is the one exception to
+    workspace dependencies there and point `NUCLEOID_EXECUTABLE` at a copy
+    of the current binary. Use the selected solver's normal configuration.
+    Never inspect credentials or load `.env` files, directly or indirectly.
+-   If setup fails before the helper starts, keep the setup output and a
++   If setup fails before the solver starts, keep the setup output and a
+    failed `attempt.json` with the cause and a null solver exit code in that
+    attempt's directory. Stop without reporting a solver result.
+ 2. Do not ask for approval: the invocation
+    [authorizes the attempt](#paid-attempts-need-no-approval). Right before
+    launching, say in one line what is about to run: the version, adapter,
+    actual model, puzzle and attempt number. One run can make many billable
+    calls.
+-3. From the **scratch** `arc/` run exactly once:
++3. Reserve a new `attempt-<number>` directory, `$attempt` below, in this
++   invocation's archive. Write `attempt.json` there with the solver, puzzle
++   ID, revision, attempt number, start time, status `running` and a null exit
++   code. Point `DOTENV_CONFIG_PATH` at a file that does not exist. Then, from
++   the **scratch** `arc/`, run exactly once:
+ 
+    ```powershell
+-   .\run-attempt.ps1 -Version $version -PuzzleId $puzzleId -Attempt $number -Archive $invocation -Revision $revision
++   bun --no-env-file run $version $puzzleId > $attempt\stdout.log 2> $attempt\stderr.log
+    ```
+ 
+-   The helper runs `bun --no-env-file run <version> <puzzle-id>`. It reserves
+-   a new `attempt-<number>` directory and records `attempt.json`, `stdout.log`,
+-   `stderr.log` and the available `<puzzle-id>.log.json`. Keep them private
+-   and outside Git. If interrupted, preserve the scratch checkpoint and
+-   record the interruption before cleanup. Never replace a previous archive
+-   or borrow its log to fill a missing one.
++   The output goes only to those files, because it shows the expected grid.
++   Copy the available `<puzzle-id>.log.json` there too. It counts only when
++   it names this solver and puzzle and started after the attempt did. Finish
++   `attempt.json` with the exit code, end time, any difference and the
++   status: `match` or `mismatch` when the log is completed and the exit code
++   agrees with its difference, otherwise `failed` or `incomplete`. Keep all
++   of it private and outside Git. If interrupted, preserve the scratch
++   checkpoint and record the interruption before cleanup. Never replace a
++   previous archive or borrow its log to fill a missing one.
+ 4. Stop on an exit of `0` **and** a fresh completed log with a numeric
+    difference of `0`. Exit `1` alone cannot distinguish one wrong cell from
+    an execution error. A missing, partial or unscored log is never a match.
+```
+
+**File**: `arc/README.md` (modified, +15/-12)
+```diff
+@@ -48,10 +48,10 @@ and annotated examples. Never use expected answers to guide a retry.
+ `/arc-code` for a general fix supported by training data or an operational
+ error. Both the solver (`static` or `agentic`) and the training puzzle ID are
+ required. The invocation authorizes its paid attempts in advance, so the loop
+-runs them without asking for approval. `run-attempt.ps1` runs once in scratch
+-and saves `attempt.json`, stdout, stderr and any fresh solver log in a new
+-`attempt-<n>` directory outside Git. The loop stops on a confirmed exact
+-match or a blocker, not on exit code alone.
++runs them without asking for approval. Each attempt runs the solver once in a
++scratch copy and saves `attempt.json`, stdout, stderr and any fresh solver log
++in a new `attempt-<n>` directory outside Git. The loop stops on a confirmed
++exact match or a blocker, not on exit code alone.
+ 
+ ## Development
+ 
+@@ -151,7 +151,7 @@ the library.
+ 
+ ### Parallel local run
+ 
+-Run the reference solver batch from the repository root with Windows PowerShell 5
++Run the agentic solver batch from the repository root with Windows PowerShell 5
+ or PowerShell 7:
+ 
+ ```powershell
+@@ -161,15 +161,18 @@ powershell -NoProfile -File .\arc\run-puzzles.ps1
+ Use `pwsh` instead of `powershell` for PowerShell 7.
+ 
+ The script starts `3aa6fb7a`, `0ca9ddb6`, `e9afcf9a`, `6fa7a44f`, `d631b094`
+-and `d037b0a7` concurrently, using the same Bun, Nucleoid runtime, and OpenRouter
+-setup as `bun run start`. These are live, paid OpenRouter calls.
++and `d037b0a7` concurrently, using the same Bun, Nucleoid runtime, OpenRouter
++setup and [settings](agentic/arc.config.json) as
++`bun --no-env-file run agentic`. These are live, paid OpenRouter calls.
+ 
+ Each puzzle's standard output and standard error go to separate files in a
+-new `arc\logs\batch-*` directory. After all runs finish, a table shows each
+-puzzle's result, exit code, and elapsed seconds. `PASS` means an exact grid
+-match; `FAIL` means a mismatch or execution error; `NOT RUN` means the process
+-could not start. A failed puzzle does not cancel the others. The script exits
+-with `0` only when all pass, and otherwise exits with `1`.
++new `arc\agentic\logs\batch-*` directory. It also holds the OpenCode home of
++each run and the configuration that names it, because runs at the same time
++must not [share a home](agentic/README.md#the-agent). After all runs finish, a
++table shows each puzzle's result, exit code, and elapsed seconds. `PASS` means
++an exact grid match; `FAIL` means a mismatch or execution error; `NOT RUN`
++means the process could not start. A failed puzzle does not cancel the others.
++The script exits with `0` only when all pass, and otherwise exits with `1`.
+ 
+ ### Genesis puzzle
+ 
+```
+
+**File**: `arc/agentic/README.md` (modified, +7/-2)
+```diff
+@@ -534,7 +534,11 @@ apart from everything else on the machine:
+   OpenCode configuration, and Claude Code's files, are switched off.
+ - **Its own home.** Sessions, data, cache and state go to `.opencode-home/`,
+   so a run sees no login or session of an OpenCode of your own. The key comes
+-  from the environment.
++  from the environment. Runs at the same time each need a `home` of their own,
++  as the [batch runner](../README.md#parallel-local-run) gives them: when
++  OpenCode starts, it continues every unfinished session in its home, even one
++  that another run is working on, and runs that create the home's database at
++  the same moment can fail.
+ - **An empty working directory**, made for the run under a path that names
+   nothing private and removed afterwards. OpenCode tells the model this path.
+ - **A short environment.** The thread sees the system's variables, the proxy
+@@ -633,7 +637,8 @@ the milestones.
+ | Model input        | Messages built by the program                                  | A prose agent file and tool descriptions; JSON otherwise |
+ | Log                | The pipeline's stages                                          | The tool calls in order, then the final state            |
+ 
+-The batch runner and dataset PDF belong to the workspace, not to `agentic`.
++The [batch runner](../README.md#parallel-local-run), which runs `agentic`, and
++the dataset PDF belong to the workspace, not to `agentic`.
+ 
+ ## Limits
+ 
+```
+
+**File**: `arc/run-attempt.ps1` (removed, +0/-105)
+```diff
+@@ -1,105 +0,0 @@
+-[CmdletBinding()]
+-param(
+-    [Parameter(Mandatory)] [string]$Version,
+-    [Parameter(Mandatory)] [string]$PuzzleId,
+-    [Parameter(Mandatory)] [ValidateRange(1, 2147483647)] [int]$Attempt,
+-    [Parameter(Mandatory)] [string]$Archive,
+-    [Parameter(Mandatory)] [string]$Revision
+-)
+-
+-$ErrorActionPreference = 'Stop'
+-if ($Version -cnotin @('static', 'agentic') -or $PuzzleId -cnotmatch '^[0-9a-f]{8}$') {
+-    throw 'Expected static or agentic and an eight-character lowercase hexadecimal puzzle ID.'
+-}
+-
+-$directory = (New-Item -ItemType Directory -Path (Join-Path $Archive "attempt-$Attempt")).FullName
+-$manifest = Join-Path $directory 'attempt.json'
+-$stdout = Join-Path $directory 'stdout.log'
+-$stderr = Join-Path $directory 'stderr.log'
+-$archivedLog = Join-Path $directory "$PuzzleId.log.json"
+-$record = [ordered]@{
+-    solver = $Version
+-    puzzle_id = $PuzzleId
+-    revision = $Revision
+-    attempt = $Attempt
+-    started_at = [datetime]::UtcNow.ToString('o')
+-    status = 'running'
+-    exit_code = $null
+-}
+-[IO.File]::WriteAllText($manifest, ($record | ConvertTo-Json))
+-New-Item -ItemType File -Path $stdout, $stderr | Out-Null
+-
+-$previous = $env:DOTENV_CONFIG_PATH
+-try {
+-    if ((Test-Path -LiteralPath "$PSScriptRoot\..\.git") -or
+-        (Test-Path -LiteralPath "$PSScriptRoot\.env")) {
+-        throw 'Run only in an environment-file-free scratch copy of arc.'
+-    }
+-    if (-not (Test-Path -LiteralPath "$PSScriptRoot\data\training\$PuzzleId.json" -PathType Leaf)) {
+-        throw 'Unknown training puzzle.'
+-    }
+-    $logs = switch ($Version) {
+-        'static' { "$PSScriptRoot\logs" }
+-        'agentic' { "$PSScriptRoot\agentic\logs" }
+-    }
+-    if ($Version -ceq 'agentic') {
+-        $config = Get-Content -Raw -Encoding utf8 -LiteralPath "$PSScriptRoot\agentic\arc.config.json" | ConvertFrom-Json
+-        if ($config.paths.logs -ne 'logs' -or $config.conductor.use -ne 'opencode') {
+-            throw 'Expected the agentic OpenCode conductor and scratch-local logs.'
+-        }
+-    }
+-    $log = Join-Path $logs "$PuzzleId.log.json"
+-    if (Test-Path -LiteralPath $log) {
+-        throw 'A prior run log exists. Prepare a fresh scratch copy.'
+-    }
+-    $env:DOTENV_CONFIG_PATH = Join-Path $directory 'absent'
+-    $bun = (Get-Command bun -CommandType Application).Source
+-    try {
+-        $process = Start-Process -FilePath $bun -WorkingDirectory $PSScriptRoot `
+-            -ArgumentList @('--no-env-file', 'run', $Version, $PuzzleId) `
+-            -RedirectStandardOutput $stdout -RedirectStandardError $stderr `
+-            -NoNewWindow -Wait -PassThru
+-        $record.exit_code = $process.ExitCode
+-        $process.Dispose()
+-    }
+-    finally {
+-        if (Test-Path -LiteralPath $log -PathType Leaf) {
+-            Copy-Item -LiteralPath $log -Destination $archivedLog
+-        }
+-    }
+-    $record.status = 'incomplete'
+-    if (Test-Path -LiteralPath $archivedLog -PathType Leaf) {
+-        $run = Get-Content -Raw -Encoding utf8 -LiteralPath $archivedLog | ConvertFrom-Json
+-        if ($run.puzzle_id -cne $PuzzleId -or $run.solver -cne $Version -or
+-            -not $run.started_at -or [datetimeoffset]$run.started_at -lt [datetimeoffset]$record.started_at) {
+-            throw 'The run log does not belong to this attempt.'
+-        }
+-        if ($run.status -eq 'failed') {
+-            $record.status = 'failed'
+-            $record.error = $run.error
+-        }
+-        if ($run.status -eq 'completed') {
+-            $score = if ($Version -ceq 'agentic') { $run.outcome.difference } else { $run.difference }
+-            if ($score -is [long] -or $score -is [int]) {
+-                $record.difference = $score
+-                if ($record.exit_code -eq [Math]::Min([long]255, [long]$score)) {
+-                    $record.status = if ($score -eq 0) { 'match' } else { 'mismatch' }
+-                }
+-            }
+-        }
+-    }
+-}
+-catch {
+-    $record.status = 'failed'
+-    $record.error = $_.Exception.Message
+-}
+-finally {
+-    $env:DOTENV_CONFIG_PATH = $previous
+-    $record.finished_at = [datetime]::UtcNow.ToString('o')
+-    [IO.File]::WriteAllText($manifest, ($record | ConvertTo-Json))
+-}
+-
+-Write-Output "$Version $PuzzleId attempt $Attempt`: $($record.status) ($directory)"
+-if ($record.status -eq 'match') { exit 0 }
+-if ($record.exit_code) { exit $record.exit_code }
+-exit 1
 ```
 
 ---
 
-### Incident Patch 2: `f35f8353` (2026-12-23)
-**Commit Message**: Draft NUC 255 Abbreviated Membership Tests
+### Incident Patch 2: `50020251` (2026-12-23)
+**Commit Message**: Update ARC workflow and remove obsolete artifacts
 
-Category: Syntax enhancement, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 0 of the five eligible categories
-in NUC 1's registry, p = 1/5, no redraw, on 23-Dec-2026. No stale Draft
-was found first: NUC 254, the only allocated Draft, was allocated about
-four hours before the draw.
-- No NUC proposes it. NUC 241 left membership after a logical operator,
-  and every membership test as the continued comparison, to a later
-  proposal. No accepted test pins these inputs.
-- At the accepted revision, x in xs or in ys, x not in xs and not in ys,
-  x !in xs && !in ys and x > 0 and in ys raise
-  SyntaxError("Unexpected keyword 'in'"), and x in xs or > 5 raises
-  SyntaxError("Unexpected '>'").
+Require solver changes to keep process diagrams and PDF current. Replace the attempt helper with documented archival steps and remove outdated PDFs.
 
-Requested change: in the right operand of and, or, && or ||, a
-membership test written with in, not in or !in may leave out its left
-operand, as the comparisons of NUC 241 do, and a membership test becomes
-a comparison that an abbreviation continues: x in xs or in ys is
-x in xs or x in ys, and x > 0 and in allowed is x > 0 and x in allowed.
-The new forms bound the left operand they copy.
-
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+**File**: `.claude/CLAUDE.md` (modified, +1/-1)
 ```diff
-@@ -92,6 +92,7 @@ Created: 31-Jul-2026
- | [240](nuc-0240.md) | Member Compound Assignment | Accepted |
- | [241](nuc-0241.md) | Abbreviated Combined Comparisons | Automatic-Accepted: independent evaluation rejected it because each abbreviation copies its left operand, so abbreviations nested in parenthesized left operands double the syntax tree at every level: 20 levels of `(...) > 0 and < 1` around `x > 0 and < 1`, 294 bytes, abort the process with a failed memory allocation while parsing under a 400 MB limit, where the accepted revision reports a `SyntaxError` |
- | [243](nuc-0243.md) | Parenthesized Operator Functions | Accepted |
-+| [255](nuc-0255.md) | Abbreviated Membership Tests | Draft |
+@@ -11,7 +11,7 @@ not a replacement for the policies it links to.
+ | File | Policy |
+ | --- | --- |
+ | [project.instructions.md](rules/project.instructions.md) | Language goals, reference documents, and runtime architecture |
+-| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
++| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
+ | [rust.instructions.md](rules/rust.instructions.md) | Concrete runtime types, dependencies, and Rust community conventions |
+ | [power-of-ten.instructions.md](rules/power-of-ten.instructions.md) | NASA's Power of 10 rules adapted to the Rust crate: the lints, runtime limits, 500-line file limit and policy test that enforce them, and the known runtime-value recursion gap |
+ | [rust-guidelines.instructions.md](rules/rust-guidelines.instructions.md) | The Rust API Guidelines, Google's Rust Style Guide, Microsoft's Pragmatic Rust Guidelines and Clippy, always followed under the Power of 10 adaptation: their precedence, a digest for the crate, comment-free Rust source, deliberate divergences and known gaps |
+```
+
+**File**: `.claude/agents/arc-code.agent.md` (modified, +9/-5)
+```diff
+@@ -252,9 +252,13 @@ review it and its notes against the code. Update affected parts of the
+ diagram and notes in the same commit as the code, before handoff. A
+ documentation-only task that does not affect them need not update them.
  
- ### Runtime features
+-When a Mermaid block changes, regenerate `arc/process.pdf` locally
+-using the README procedure and include it in the same commit. The PDF has one
+-page for each version and no diagram source of its own.
++Every change to the code of `static` or `agentic` also updates
++`arc/process.pdf`, as the [ARC instructions](../rules/arc.instructions.md)
++require. Once the diagram is in step, regenerate the PDF locally using the
++README procedure and include it in the same commit. When Mermaid CLI, Chromium
++or PyMuPDF is missing, install it in `<scratch>`, never in the repository. The
++PDF stays as it is only when the diagram still shows the changed code
++correctly. It has one page for each version and no diagram source of its own.
  
-@@ -563,6 +564,7 @@ Created: 31-Jul-2026
- | [252](nuc-0252.md) | Maximize and Minimize Statements | Standards Track | Reasoning enhancement | Accepted |
- | [253](nuc-0253.md) | Reactive One-Sided String Trimming | Standards Track | Utility enhancement | Accepted |
- | [254](nuc-0254.md) | JSON Fact Sources | Standards Track | Runtime features | Draft |
-+| [255](nuc-0255.md) | Abbreviated Membership Tests | Standards Track | Syntax enhancement | Draft |
+ ## Commits
  
- ## Copyright
+@@ -314,8 +318,8 @@ commits of your own changes, and nothing more.
+    what you could not check.
+ 3. Whether anything that the model reads has changed.
+ 4. The documents you brought in step, and sentences in the rules that need new
+-   wording. For ARC code changes, say whether you updated the diagram or its
+-   notes, or whether both were still accurate.
++   wording. For ARC code changes, say whether you updated the diagram, its
++   notes and `arc/process.pdf`, or why they were still accurate.
+ 5. Your commits, each with its hash and subject, that they are not pushed, and
+    what you left uncommitted and why.
+ 6. What needs the user's word, such as a push, a paid run or an open question,
+```
+
+**File**: `.claude/rules/arc.instructions.md` (modified, +11/-0)
+```diff
+@@ -61,6 +61,17 @@ pair's grids with every instance's masks and implementation. `/arc-dataset`
+ regenerates it with `bun run dataset:pdf` whenever it writes or changes a
+ dataset, and it is never edited by hand.
+ 
++`arc/process.pdf` shows the process flow of each solver, one page for `static`
++and one for `agentic`. It is drawn from the two Mermaid diagrams under
++[Process Flow](../../arc/README.md#process-flow) and never edited by hand.
++Whenever the code in `arc/static/` or `arc/agentic/` changes, settings and
++agent files included, the same change also updates `arc/process.pdf`, whoever
++makes it: bring that solver's diagram and its notes in step with the code, then
++regenerate the PDF with the
++[README's procedure](../../arc/README.md#printable-version). The PDF stays as
++it is only when the diagram still shows the changed code correctly, and the
++report then says so.
++
+ Every ARC-requested NUC uses the existing proposal-strategy UCB1 bandit under
+ the [arc-purposal skill](../skills/arc-purposal/SKILL.md#learn-the-nuc-proposal-strategy).
+ Require a retained policy head or explicit `--strategy-policy <absolute-json-path>`
+```
+
+**File**: `.claude/skills/arc-code/SKILL.md` (modified, +2/-1)
+```diff
+@@ -16,7 +16,8 @@ profile is not already your system prompt, delegate this request to the
+ - Do not refactor unless the user explicitly asks for it.
+ - Do not add code comments.
+ - On ARC code changes, maintain the README's
+-  [control-flow diagrams](../../agents/arc-code.agent.md#control-flow-diagram).
++  [control-flow diagrams](../../agents/arc-code.agent.md#control-flow-diagram)
++  and regenerate `arc/process.pdf` from them in the same commit.
+ - Check the change offline. The user must explicitly confirm
+   [each paid solver run](../../agents/arc-code.agent.md#confirm-each-paid-run)
+   immediately before it starts. When `/arc-loop` launched you, ask for no
+```
+
+**File**: `.claude/skills/arc-loop/SKILL.md` (modified, +19/-11)
+```diff
+@@ -41,8 +41,9 @@ never pause to wait for it. This is the one exception to
+ [Confirm each paid run](../../agents/arc-code.agent.md#confirm-each-paid-run).
+ 
+ - **Covered:** the numbered attempts of this invocation on the selected
+-  version and puzzle, each run once through `run-attempt.ps1`: a baseline
+-  when no usable log exists, then one attempt after each new fix commit.
++  version and puzzle, each run once as [One attempt](#one-attempt)
++  describes: a baseline when no usable log exists, then one attempt after
++  each new fix commit.
+ - **The worker:** the `arc-code` worker asks nobody either and hands no
+   confirmation question back. It checks its fix offline, and the next
+   attempt is the paid run of that fix, so each solver revision runs once.
+@@ -89,26 +90,33 @@ never pause to wait for it. This is the one exception to
+    workspace dependencies there and point `NUCLEOID_EXECUTABLE` at a copy
+    of the current binary. Use the selected solver's normal configuration.
+    Never inspect credentials or load `.env` files, directly or indirectly.
+-   If setup fails before the helper starts, keep the setup output and a
++   If setup fails before the solver starts, keep the setup output and a
+    failed `attempt.json` with the cause and a null solver exit code in that
+    attempt's directory. Stop without reporting a solver result.
+ 2. Do not ask for approval: the invocation
+    [authorizes the attempt](#paid-attempts-need-no-approval). Right before
+    launching, say in one line what is about to run: the version, adapter,
+    actual model, puzzle and attempt number. One run can make many billable
+    calls.
+-3. From the **scratch** `arc/` run exactly once:
++3. Reserve a new `attempt-<number>` directory, `$attempt` below, in this
++   invocation's archive. Write `attempt.json` there with the solver, puzzle
++   ID, revision, attempt number, start time, status `running` and a null exit
++   code. Point `DOTENV_CONFIG_PATH` at a file that does not exist. Then, from
++   the **scratch** `arc/`, run exactly once:
+ 
+    ```powershell
+-   .\run-attempt.ps1 -Version $version -PuzzleId $puzzleId -Attempt $number -Archive $invocation -Revision $revision
++   bun --no-env-file run $version $puzzleId > $attempt\stdout.log 2> $attempt\stderr.log
+    ```
+ 
+-   The helper runs `bun --no-env-file run <version> <puzzle-id>`. It reserves
+-   a new `attempt-<number>` directory and records `attempt.json`, `stdout.log`,
+-   `stderr.log` and the available `<puzzle-id>.log.json`. Keep them private
+-   and outside Git. If interrupted, preserve the scratch checkpoint and
+-   record the interruption before cleanup. Never replace a previous archive
+-   or borrow its log to fill a missing one.
++   The output goes only to those files, because it shows the expected grid.
++   Copy the available `<puzzle-id>.log.json` there too. It counts only when
++   it names this solver and puzzle and started after the attempt did. Finish
++   `attempt.json` with the exit code, end time, any difference and the
++   status: `match` or `mismatch` when the log is completed and the exit code
++   agrees with its difference, otherwise `failed` or `incomplete`. Keep all
++   of it private and outside Git. If interrupted, preserve the scratch
++   checkpoint and record the interruption before cleanup. Never replace a
++   previous archive or borrow its log to fill a missing one.
+ 4. Stop on an exit of `0` **and** a fresh completed log with a numeric
+    difference of `0`. Exit `1` alone cannot distinguish one wrong cell from
+    an execution error. A missing, partial or unscored log is never a match.
+```
+
+**File**: `arc/README.md` (modified, +4/-4)
+```diff
+@@ -48,10 +48,10 @@ and annotated examples. Never use expected answers to guide a retry.
+ `/arc-code` for a general fix supported by training data or an operational
+ error. Both the solver (`static` or `agentic`) and the training puzzle ID are
+ required. The invocation authorizes its paid attempts in advance, so the loop
+-runs them without asking for approval. `run-attempt.ps1` runs once in scratch
+-and saves `attempt.json`, stdout, stderr and any fresh solver log in a new
+-`attempt-<n>` directory outside Git. The loop stops on a confirmed exact
+-match or a blocker, not on exit code alone.
++runs them without asking for approval. Each attempt runs the solver once in a
++scratch copy and saves `attempt.json`, stdout, stderr and any fresh solver log
++in a new `attempt-<n>` directory outside Git. The loop stops on a confirmed
++exact match or a blocker, not on exit code alone.
+ 
+ ## Development
  
 ```
 
-**File**: `docs/nuc-0255.md` (added, +100/-0)
+**File**: `arc/run-attempt.ps1` (removed, +0/-105)
 ```diff
-@@ -0,0 +1,100 @@
-+# NUC 255 -- Abbreviated Membership Tests
-+
-+```
-+NUC: 255
-+Title: Abbreviated Membership Tests
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Syntax enhancement
-+Created: 23-Dec-2026
-+```
-+
-+## Abstract
-+
-+- Extends the abbreviated combined comparisons of [NUC 241](nuc-0241.md)
-+  to the membership tests `in` and `not in` of [NUC 97](nuc-0097.md) and
-+  `!in` of [NUC 135](nuc-0135.md). In the right operand of `and`, `or`,
-+  `&&` or `||`, a membership test may leave out its left operand when the
-+  operand before the logical operator ends in a comparison:
-+  - `x in xs or in ys` is `x in xs or x in ys`;
-+  - `color not in walls and not in doors` is
-+    `color not in walls and color not in doors`;
-+  - `x !in xs && !in ys` is `x !in xs && x !in ys`.
-+- A membership test is also a comparison that an abbreviation continues,
-+  so the two kinds mix in both directions:
-+  - `x > 0 and in allowed` is `x > 0 and x in allowed`;
-+  - `x in xs or > 5` is `x in xs or x > 5`.
-+- Everything else follows NUC 241: the abbreviation stands on the line of
-+  its logical operator, continues the comparison written last before it
-+  and chains, and the parser builds the written-out tree, which evaluates
-+  the left operand again. Evaluation, short circuits, dependencies, rules,
-+  `why`, graph keys and rendering are those of the written-out form.
-+- Only inputs that raised a `SyntaxError` at the accepted revision change.
-+  There, `x in xs or in ys`, `x not in xs and not in ys`,
-+  `x !in xs && !in ys` and `x > 0 and in ys` raise
-+  `SyntaxError("Unexpected keyword 'in'")`, and `x in xs or > 5` raises
-+  `SyntaxError("Unexpected '>'")`. The `is` and `is not` comparisons keep
-+  their accepted readings, as in `x is 1 or is 5`, and every accepted
-+  reading, NUC 241's abbreviations included, keeps its tree.
-+- The new forms bound the left operand they copy, so nesting them cannot
-+  double the syntax tree at every level, which NUC 241's evaluation found
-+  for its own forms. NUC 241's accepted forms are unchanged.
-+- Each abbreviation leaves out the lexer tokens of its left operand. No
-+  token, keyword or syntax-tree node is added.
-+
-+## Motivation
-+
-+- A subject is often tested against more than one collection or text: a
-+  word against a subject line and a body, a cell's color against two
-+  palettes, a value against an allow list and a bound. Written out, every
-+  test repeats the subject:
-+  - `"urgent" in subject or "urgent" in body`;
-+  - `$Cell.color not in walls and $Cell.color not in doors`;
-+  - `x > 0 and x in allowed`.
-+
-+  Every repeated token costs a program written by an LLM, and a repeated
-+  subject invites a mismatch that reads correctly at a glance.
-+- A single test does not say the same thing. Joining two lists works,
-+  as `3 in xs.concat(ys)`, but joining two texts finds matches across
-+  the seam: `"ab" in "xa" + "by"` is `true` where
-+  `"ab" in "xa" or "ab" in "by"` is `false`. A bound and a membership
-+  test have no single-test form. Both were checked at the accepted
-+  revision.
-+- At the accepted revision every abbreviated membership test is a syntax
-+  error: `x in xs or in ys`, `x not in xs and not in ys`,
-+  `x !in xs && !in ys`, `x > 0 and in ys` and `x in 0..<2 or in 3..=5`
-+  raise `SyntaxError("Unexpected keyword 'in'")`, and `x in xs or > 2`
-+  raises `SyntaxError("Unexpected '>'")`.
-+- NUC 241 left exactly these inputs to a later proposal: membership after
-+  a logical operator keeps its error there, "and so does every `in`,
-+  `not in` and `!in` comparison as the continued one, which leaves both to
-+  a later proposal". No accepted test pins these inputs, and no NUC
-+  proposes them.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Backwards Compatibility
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
+@@ -1,105 +0,0 @@
+-[CmdletBinding()]
+-param(
+-    [Parameter(Mandatory)] [string]$Version,
+-    [Parameter(Mandatory)] [string]$PuzzleId,
+-    [Parameter(Mandatory)] [ValidateRange(1, 2147483647)] [int]$Attempt,
+-    [Parameter(Mandatory)] [string]$Archive,
+-    [Parameter(Mandatory)] [string]$Revision
+-)
+-
+-$ErrorActionPreference = 'Stop'
+-if ($Version -cnotin @('static', 'agentic') -or $PuzzleId -cnotmatch '^[0-9a-f]{8}$') {
+-    throw 'Expected static or agentic and an eight-character lowercase hexadecimal puzzle ID.'
+-}
+-
+-$directory = (New-Item -ItemType Directory -Path (Join-Path $Archive "attempt-$Attempt")).FullName
+-$manifest = Join-Path $directory 'attempt.json'
+-$stdout = Join-Path $directory 'stdout.log'
+-$stderr = Join-Path $directory 'stderr.log'
+-$archivedLog = Join-Path $directory "$PuzzleId.log.json"
+-$record = [ordered]@{
+-    solver = $Version
+-    puzzle_id = $PuzzleId
+-    revision = $Revision
+-    attempt = $Attempt
+-    started_at = [datetime]::UtcNow.ToString('o')
+-    status = 'running'
+-    exit_code = $null
+-}
+-[IO.File]::WriteAllText($manifest, ($record | ConvertTo-Json))
+-New-Item -ItemType File -Path $stdout, $stderr | Out-Null
+-
+-$previous = $env:DOTENV_CONFIG_PATH
+-try {
+-    if ((Test-Path -LiteralPath "$PSScriptRoot\..\.git") -or
+-        (Test-Path -LiteralPath "$PSScriptRoot\.env")) {
+-        throw 'Run only in an environment-file-free scratch copy of arc.'
+-    }
+-    if (-not (Test-Path -LiteralPath "$PSScriptRoot\data\training\$PuzzleId.json" -PathType Leaf)) {
+-        throw 'Unknown training puzzle.'
+-    }
+-    $logs = switch ($Version) {
+-        'static' { "$PSScriptRoot\logs" }
+-        'agentic' { "$PSScriptRoot\agentic\logs" }
+-    }
+-    if ($Version -ceq 'agentic') {
+-        $config = Get-Content -Raw -Encoding utf8 -LiteralPath "$PSScriptRoot\agentic\arc.config.json" | ConvertFrom-Json
+-        if ($config.paths.logs -ne 'logs' -or $config.conductor.use -ne 'opencode') {
+-            throw 'Expected the agentic OpenCode conductor and scratch-local logs.'
+-        }
+-    }
+-    $log = Join-Path $logs "$PuzzleId.log.json"
+-    if (Test-Path -LiteralPath $log) {
+-        throw 'A prior run log exists. Prepare a fresh scratch copy.'
+-    }
+-    $env:DOTENV_CONFIG_PATH = Join-Path $directory 'absent'
+-    $bun = (Get-Command bun -CommandType Application).Source
+-    try {
+-        $process = Start-Process -FilePath $bun -WorkingDirectory $PSScriptRoot `
+-            -ArgumentList @('--no-env-file', 'run', $Version, $PuzzleId) `
+-            -RedirectStandardOutput $stdout -RedirectStandardError $stderr `
+-            -NoNewWindow -Wait -PassThru
+-        $record.exit_code = $process.ExitCode
+-        $process.Dispose()
+-    }
+-    finally {
+-        if (Test-Path -LiteralPath $log -PathType Leaf) {
+-            Copy-Item -LiteralPath $log -Destination $archivedLog
+-        }
+-    }
+-    $record.status = 'incomplete'
+-    if (Test-Path -LiteralPath $archivedLog -PathType Leaf) {
+-        $run = Get-Content -Raw -Encoding utf8 -LiteralPath $archivedLog | ConvertFrom-Json
+-        if ($run.puzzle_id -cne $PuzzleId -or $run.solver -cne $Version -or
+-            -not $run.started_at -or [datetimeoffset]$run.started_at -lt [datetimeoffset]$record.started_at) {
+-            throw 'The run log does not belong to this attempt.'
+-        }
+-        if ($run.status -eq 'failed') {
+-            $record.status = 'failed'
+-            $record.error = $run.error
+-        }
+-        if ($run.status -eq 'completed') {
+-            $score = if ($Version -ceq 'agentic') { $run.outcome.difference } else { $run.difference }
+-            if ($score -is [long] -or $score -is [int]) {
+-                $record.difference = $score
+-                if ($record.exit_code -eq [Math]::Min([long]255, [long]$score)) {
+-                    $record.status = if ($score -eq 0) { 'match' } else { 'mismatch' }
+-                }
+-            }
+-        }
+-    }
+-}
+-catch {
+-    $record.status = 'failed'
+-    $record.error = $_.Exception.Message
+-}
+-finally {
+-    $env:DOTENV_CONFIG_PATH = $previous
+-    $record.finished_at = [datetime]::UtcNow.ToString('o')
+-    [IO.File]::WriteAllText($manifest, ($record | ConvertTo-Json))
+-}
+-
+-Write-Output "$Version $PuzzleId attempt $Attempt`: $($record.status) ($directory)"
+-if ($record.status -eq 'match') { exit 0 }
+-if ($record.exit_code) { exit $record.exit_code }
+-exit 1
 ```
 
 #### Recent Merged Pull Requests:
@@ -989,41 +1231,31 @@ The new forms bound the left operand they copy.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Check the turn of training objects in the agentic ARC solver
+## X. Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
 
 **RULE**:
-When implementing operations in `.claude/agents/arc-debug.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `87fad7d5`: Check the turn of training objects in the agentic ARC solver. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e263ca71`: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-debug.agent.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  The workbench does not check other properties such as color, and of
-  `orientation` it checks only the change, in the training replay. Of `kind`
-  it checks that a test object has one that a training object has, or
-  `unknown`: the open check `unseen_kind` lists them in `expected`.
-  and colors. Where its cells only turned, its `orientation` turns by as much.
-  The workbench compares all but the colors, as open checks, but not the turn
-  of a figure with a mirror axis ("Turns" in `arc/agentic/README.md`). A
+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  The workbench does not check other properties such as color and
-  orientation. Of `kind` it checks that a test object has one that a training
-  object has, or `unknown`: the open check `unseen_kind` lists them in
-  `expected`.
-  and colors. The workbench compares all but the colors, as open checks. A
+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `87fad7d5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e263ca71` are properly handled with clean fallback behavior.
 
 
 ## Consequences

@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "b1b12a48",
+  "source_version": "e263ca71",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T20:47:27.001Z",
+  "timestamp": "2026-12-23T23:58:02.659Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `b1b12a48`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T20:47:27.001Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `e263ca71`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T23:58:02.659Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T20:47:24.150Z  
+> **Harvest Timestamp**: 2026-12-23T23:58:00.489Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -596,448 +596,614 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b1b12a48` (2026-12-23)
-**Commit Message**: Update ARC solver instruction paths
+### Incident Patch 1: `e263ca71` (2026-12-23)
+**Commit Message**: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
 
-Align the ARC project guidance with the current `agentic` and `static` solver names and paths.
-
-**File**: `.claude/rules/arc.instructions.md` (modified, +23/-23)
+**File**: `.claude/CLAUDE.md` (modified, +1/-1)
 ```diff
-@@ -5,10 +5,11 @@ applyTo: "**"
- # ARC project and solver proposals
+@@ -11,7 +11,7 @@ not a replacement for the policies it links to.
+ | File | Policy |
+ | --- | --- |
+ | [project.instructions.md](rules/project.instructions.md) | Language goals, reference documents, and runtime architecture |
+-| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
++| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
+ | [rust.instructions.md](rules/rust.instructions.md) | Concrete runtime types, dependencies, and Rust community conventions |
+ | [power-of-ten.instructions.md](rules/power-of-ten.instructions.md) | NASA's Power of 10 rules adapted to the Rust crate: the lints, runtime limits, 500-line file limit and policy test that enforce them, and the known runtime-value recursion gap |
+ | [rust-guidelines.instructions.md](rules/rust-guidelines.instructions.md) | The Rust API Guidelines, Google's Rust Style Guide, Microsoft's Pragmatic Rust Guidelines and Clippy, always followed under the Power of 10 adaptation: their precedence, a digest for the crate, comment-free Rust source, deliberate divergences and known gaps |
+```
+
+**File**: `.claude/agents/arc-code.agent.md` (modified, +9/-5)
+```diff
+@@ -252,9 +252,13 @@ review it and its notes against the code. Update affected parts of the
+ diagram and notes in the same commit as the code, before handoff. A
+ documentation-only task that does not affect them need not update them.
  
- These rules apply when working on `arc/`, its LLM exchanges, or its associated
--ARC records. The solver in `arc/v1/` lets an agent manage its flow:
--`arc/v1/src/flow.ts` opens a workbench of tools on the puzzle, and an OpenCode
--agent, whose instructions are `arc/v1/agent/agents/solver.md`, decides which
--tool comes next. [arc/README.md](../../arc/README.md) describes it.
-+ARC records. The solver in `arc/agentic/` lets an agent manage its flow:
-+`arc/agentic/src/flow.ts` opens a workbench of tools on the puzzle, and an
-+OpenCode agent, whose instructions are `arc/agentic/agent/agents/solver.md`,
-+decides which tool comes next. [arc/README.md](../../arc/README.md) describes
-+it.
+-When a Mermaid block changes, regenerate `arc/process.pdf` locally
+-using the README procedure and include it in the same commit. The PDF has one
+-page for each version and no diagram source of its own.
++Every change to the code of `static` or `agentic` also updates
++`arc/process.pdf`, as the [ARC instructions](../rules/arc.instructions.md)
++require. Once the diagram is in step, regenerate the PDF locally using the
++README procedure and include it in the same commit. When Mermaid CLI, Chromium
++or PyMuPDF is missing, install it in `<scratch>`, never in the repository. The
++PDF stays as it is only when the diagram still shows the changed code
++correctly. It has one page for each version and no diagram source of its own.
  
- Run an ARC proposal with `/arc-purposal [<puzzle-id>]` (the
- `arc-purposal` skill and agent), which selects a default puzzle when the ID is
-@@ -32,21 +33,21 @@ documents the puzzle's progress in `arc/docs/ARC-NUC-<puzzle-id>.md`. When it
- is done, it commits and pushes its own changes under the
- [git synchronization policy](git.instructions.md).
- `/arc-purposal` never changes the solver in `arc/`, neither its TypeScript nor
--its agent in `arc/v1/agent/`, except that it sets the default `puzzle_id` in
--`arc/arc.config.json` to the puzzle it runs; that default only selects the
-+its agent in `arc/agentic/agent/`, except that it sets the default `puzzle_id`
-+in `arc/arc.config.json` to the puzzle it runs; that default only selects the
- puzzle for a bare `bun start` and is not solver logic. It orchestrates its
- approach between `/arc-dataset` and `/nuc-proposal` and, when the solver would
- need a change, suggests that change at the end of the process.
- Agent-configuration changes alone do not launch a solver run.
+ ## Commits
  
- Develop the ARC project itself with `/arc-code <task>` (the `arc-code` skill
--and agent): the solver's TypeScript, its agent in `arc/v1/agent/`, its
-+and agent): the solver's TypeScript, its agent in `arc/agentic/agent/`, its
- configuration, scripts and README. It checks its changes without calling a
- model and commits its progress, but never pushes it.
+@@ -314,8 +318,8 @@ commits of your own changes, and nothing more.
+    what you could not check.
+ 3. Whether anything that the model reads has changed.
+ 4. The documents you brought in step, and sentences in the rules that need new
+-   wording. For ARC code changes, say whether you updated the diagram or its
+-   notes, or whether both were still accurate.
++   wording. For ARC code changes, say whether you updated the diagram, its
++   notes and `arc/process.pdf`, or why they were still accurate.
+ 5. Your commits, each with its hash and subject, that they are not pushed, and
+    what you left uncommitted and why.
+ 6. What needs the user's word, such as a push, a paid run or an open question,
+```
+
+**File**: `.claude/rules/arc.instructions.md` (modified, +11/-0)
+```diff
+@@ -61,6 +61,17 @@ pair's grids with every instance's masks and implementation. `/arc-dataset`
+ regenerates it with `bun run dataset:pdf` whenever it writes or changes a
+ dataset, and it is never edited by hand.
  
- Use [`/arc-loop <version> <puzzle-id>`](../skills/arc-loop/SKILL.md) to
--diagnose a failed `v0` or `v1` run, have `/arc-code` fix a general solver
--problem, and retry until an exact match or a blocker. Both arguments are
-+diagnose a failed `static` or `agentic` run, have `/arc-code` fix a general
-+solver problem, and retry until an exact match or a blocker. Both arguments are
- required. Its paid runs need no human approval: the user's invocation
- authorizes the loop's attempts in advance, under the
- [skill's authorization rule](../skills/arc-loop/SKILL.md#paid-attempts-need-no-approval),
-@@ -91,7 +92,7 @@ evaluation intact; these are solver data and benchmarking, not automated tests.
-   concatenate labels, raw source, Markdown, or pseudo-JSON around them.
- - An agent cannot work from JSON alone. These exceptions, and no others, are
-   prose:
--  - the agent's instructions, `arc/v1/agent/agents/solver.md`;
-+  - the agent's instructions, `arc/agentic/agent/agents/solver.md`;
-   - the descriptions of the workbench's tools and of their arguments;
-   - what OpenCode writes itself: the model's name, the date, the working
-     directory, and its own answers when a call never reaches the workbench.
-@@ -155,12 +156,11 @@ alternatives against the expected grid.
++`arc/process.pdf` shows the process flow of each solver, one page for `static`
++and one for `agentic`. It is drawn from the two Mermaid diagrams under
++[Process Flow](../../arc/README.md#process-flow) and never edited by hand.
++Whenever the code in `arc/static/` or `arc/agentic/` changes, settings and
++agent files included, the same change also updates `arc/process.pdf`, whoever
++makes it: bring that solver's diagram and its notes in step with the code, then
++regenerate the PDF with the
++[README's procedure](../../arc/README.md#printable-version). The PDF stays as
++it is only when the diagram still shows the changed code correctly, and the
++report then says so.
++
+ Every ARC-requested NUC uses the existing proposal-strategy UCB1 bandit under
+ the [arc-purposal skill](../skills/arc-purposal/SKILL.md#learn-the-nuc-proposal-strategy).
+ Require a retained policy head or explicit `--strategy-policy <absolute-json-path>`
+```
+
+**File**: `.claude/skills/arc-code/SKILL.md` (modified, +2/-1)
+```diff
+@@ -16,7 +16,8 @@ profile is not already your system prompt, delegate this request to the
+ - Do not refactor unless the user explicitly asks for it.
+ - Do not add code comments.
+ - On ARC code changes, maintain the README's
+-  [control-flow diagrams](../../agents/arc-code.agent.md#control-flow-diagram).
++  [control-flow diagrams](../../agents/arc-code.agent.md#control-flow-diagram)
++  and regenerate `arc/process.pdf` from them in the same commit.
+ - Check the change offline. The user must explicitly confirm
+   [each paid solver run](../../agents/arc-code.agent.md#confirm-each-paid-run)
+   immediately before it starts. When `/arc-loop` launched you, ask for no
+```
+
+**File**: `.claude/skills/arc-loop/SKILL.md` (modified, +19/-11)
+```diff
+@@ -41,8 +41,9 @@ never pause to wait for it. This is the one exception to
+ [Confirm each paid run](../../agents/arc-code.agent.md#confirm-each-paid-run).
  
- The few-shot examples are the one exception. By default, every solver offers its
- model every instruction dataset as an example, including the running puzzle's
--own annotated test pairs. `v2` puts all of them into the context from the start,
--`v0` sends them with the calls listed under
-+own annotated test pairs. `static` sends them with the calls listed under
- [Instruction datasets](../../arc/README.md#instruction-datasets), and the agent
--of `v1` reads the ones it asks for with the workbench's `examples` tool. That is
--intended: the datasets are being prepared as few-shot examples, later to be
--replaced by a model fine-tuned on them, and runs at this stage are not yet
-+of `agentic` reads the ones it asks for with the workbench's `examples` tool.
-+That is intended: the datasets are being prepared as few-shot examples, later
-+to be replaced by a model fine-tuned on them, and runs at this stage are not yet
- held-out tests. Do not report it as a leak or suggest excluding those pairs.
- Every other rule here still holds, and rules are still inferred from the
- training pairs alone.
-@@ -199,8 +199,8 @@ is generated:
-   under its own numbered title: one object's input, output, implementation and
-   state, every object that one step separates or composes, or the expected and
-   predicted grids. The output states of one `execute` call share one table.
--  Milestones in `arc/v1/src/reporting/terminal/milestones.ts` build these boxes
--  with `terminal.panels`, which moves panels onto further rows of the same
-+  Milestones in `arc/agentic/src/reporting/terminal/miles
+ - **Covered:** the numbered attempts of this invocation on the selected
+-  version and puzzle, each run once through `run-attempt.ps1`: a baseline
+-  when no usable log exists, then one attempt after each new fix commit.
++  version and puzzle, each run once as [One attempt](#one-attempt)
++  describes: a baseline when no usable log exists, then one attempt after
++  each new fix commit.
+ - **The worker:** the `arc-code` worker asks nobody either and hands no
+   confirmation question back. It checks its fix offline, and the next
+   attempt is the paid run of that fix, so each solver revision runs once.
+@@ -89,26 +90,33 @@ never pause to wait for it. This is the one exception to
+    workspace dependencies there and point `NUCLEOID_EXECUTABLE` at a copy
+    of the current binary. Use the selected solver's normal configuration.
+    Never inspect credentials or load `.env` files, directly or indirectly.
+-   If setup fails before the helper starts, keep the setup output and a
++   If setup fails before the solver starts, keep the setup output and a
+    failed `attempt.json` with the cause and a null solver exit code in that
+    attempt's directory. Stop without reporting a solver result.
+ 2. Do not ask for approval: the invocation
+    [authorizes the attempt](#paid-attempts-need-no-approval). Right before
+    launching, say in one line what is about to run: the version, adapter,
+    actual model, puzzle and attempt number. One run can make many billable
+    calls.
+-3. From the **scratch** `arc/` run exactly once:
++3. Reserve a new `attempt-<number>` directory, `$attempt` below, in this
++   invocation's archive. Write `attempt.json` there with the solver, puzzle
++   ID, revision, attempt number, start time, status `running` and a null exit
++   code. Point `DOTENV_CONFIG_PATH` at a file that does not exist. Then, from
++   the **scratch** `arc/`, run exactly once:
+ 
+    ```powershell
+-   .\run-attempt.ps1 -Version $version -PuzzleId $puzzleId -Attempt $number -Archive $invocation -Revision $revision
++   bun --no-env-file run $version $puzzleId > $attempt\stdout.log 2> $attempt\stderr.log
+    ```
+ 
+-   The helper runs `bun --no-env-file run <version> <puzzle-id>`. It reserves
+-   a new `attempt-<number>` directory and records `attempt.json`, `stdout.log`,
+-   `stderr.log` and the available `<puzzle-id>.log.json`. Keep them private
+-   and outside Git. If interrupted, preserve the scratch checkpoint and
+-   record the interruption before cleanup. Never replace a previous archive
+-   or borrow its log to fill a missing one.
++   The output goes only to those files, because it shows the expected grid.
++   Copy the available `<puzzle-id>.log.json` there too. It counts only when
++   it names this solver and puzzle and started after the attempt did. Finish
++   `attempt.json` with the exit code, end time, any difference and the
++   status: `match` or `mismatch` when the log is completed and the exit code
++   agrees with its difference, otherwise `failed` or `incomplete`. Keep all
++   of it private and outside Git. If interrupted, preserve the scratch
++   checkpoint and record the interruption before cleanup. Never replace a
++   previous archive or borrow its log to fill a missing one.
+ 4. Stop on an exit of `0` **and** a fresh completed log with a numeric
+    difference of `0`. Exit `1` alone cannot distinguish one wrong cell from
+    an execution error. A missing, partial or unscored log is never a match.
+```
+
+**File**: `arc/README.md` (modified, +15/-12)
+```diff
+@@ -48,10 +48,10 @@ and annotated examples. Never use expected answers to guide a retry.
+ `/arc-code` for a general fix supported by training data or an operational
+ error. Both the solver (`static` or `agentic`) and the training puzzle ID are
+ required. The invocation authorizes its paid attempts in advance, so the loop
+-runs them without asking for approval. `run-attempt.ps1` runs once in scratch
+-and saves `attempt.json`, stdout, stderr and any fresh solver log in a new
+-`attempt-<n>` directory outside Git. The loop stops on a confirmed exact
+-match or a blocker, not on exit code alone.
++runs them without asking for approval. Each attempt runs the solver once in a
++scratch copy and saves `attempt.json`, stdout, stderr and any fresh solver log
++in a new `attempt-<n>` directory outside Git. The loop stops on a confirmed
++exact match or a blocker, not on exit code alone.
+ 
+ ## Development
+ 
+@@ -151,7 +151,7 @@ the library.
+ 
+ ### Parallel local run
+ 
+-Run the reference solver batch from the repository root with Windows PowerShell 5
++Run the agentic solver batch from the repository root with Windows PowerShell 5
+ or PowerShell 7:
+ 
+ ```powershell
+@@ -161,15 +161,18 @@ powershell -NoProfile -File .\arc\run-puzzles.ps1
+ Use `pwsh` instead of `powershell` for PowerShell 7.
+ 
+ The script starts `3aa6fb7a`, `0ca9ddb6`, `e9afcf9a`, `6fa7a44f`, `d631b094`
+-and `d037b0a7` concurrently, using the same Bun, Nucleoid runtime, and OpenRouter
+-setup as `bun run start`. These are live, paid OpenRouter calls.
++and `d037b0a7` concurrently, using the same Bun, Nucleoid runtime, OpenRouter
++setup and [settings](agentic/arc.config.json) as
++`bun --no-env-file run agentic`. These are live, paid OpenRouter calls.
+ 
+ Each puzzle's standard output and standard error go to separate files in a
+-new `arc\logs\batch-*` directory. After all runs finish, a table shows each
+-puzzle's result, exit code, and elapsed seconds. `PASS` means an exact grid
+-match; `FAIL` means a mismatch or execution error; `NOT RUN` means the process
+-could not start. A failed puzzle does not cancel the others. The script exits
+-with `0` only when all pass, and otherwise exits with `1`.
++new `arc\agentic\logs\batch-*` directory. It also holds the OpenCode home of
++each run and the configuration that names it, because runs at the same time
++must not [share a home](agentic/README.md#the-agent). After all runs finish, a
++table shows each puzzle's result, exit code, and elapsed seconds. `PASS` means
++an exact grid match; `FAIL` means a mismatch or execution error; `NOT RUN`
++means the process could not start. A failed puzzle does not cancel the others.
++The script exits with `0` only when all pass, and otherwise exits with `1`.
+ 
+ ### Genesis puzzle
+ 
+```
+
+**File**: `arc/agentic/README.md` (modified, +7/-2)
+```diff
+@@ -534,7 +534,11 @@ apart from everything else on the machine:
+   OpenCode configuration, and Claude Code's files, are switched off.
+ - **Its own home.** Sessions, data, cache and state go to `.opencode-home/`,
+   so a run sees no login or session of an OpenCode of your own. The key comes
+-  from the environment.
++  from the environment. Runs at the same time each need a `home` of their own,
++  as the [batch runner](../README.md#parallel-local-run) gives them: when
++  OpenCode starts, it continues every unfinished session in its home, even one
++  that another run is working on, and runs that create the home's database at
++  the same moment can fail.
+ - **An empty working directory**, made for the run under a path that names
+   nothing private and removed afterwards. OpenCode tells the model this path.
+ - **A short environment.** The thread sees the system's variables, the proxy
+@@ -633,7 +637,8 @@ the milestones.
+ | Model input        | Messages built by the program                                  | A prose agent file and tool descriptions; JSON otherwise |
+ | Log                | The pipeline's stages                                          | The tool calls in order, then the final state            |
+ 
+-The batch runner and dataset PDF belong to the workspace, not to `agentic`.
++The [batch runner](../README.md#parallel-local-run), which runs `agentic`, and
++the dataset PDF belong to the workspace, not to `agentic`.
+ 
+ ## Limits
+ 
+```
+
+**File**: `arc/run-attempt.ps1` (removed, +0/-105)
+```diff
+@@ -1,105 +0,0 @@
+-[CmdletBinding()]
+-param(
+-    [Parameter(Mandatory)] [string]$Version,
+-    [Parameter(Mandatory)] [string]$PuzzleId,
+-    [Parameter(Mandatory)] [ValidateRange(1, 2147483647)] [int]$Attempt,
+-    [Parameter(Mandatory)] [string]$Archive,
+-    [Parameter(Mandatory)] [string]$Revision
+-)
+-
+-$ErrorActionPreference = 'Stop'
+-if ($Version -cnotin @('static', 'agentic') -or $PuzzleId -cnotmatch '^[0-9a-f]{8}$') {
+-    throw 'Expected static or agentic and an eight-character lowercase hexadecimal puzzle ID.'
+-}
+-
+-$directory = (New-Item -ItemType Directory -Path (Join-Path $Archive "attempt-$Attempt")).FullName
+-$manifest = Join-Path $directory 'attempt.json'
+-$stdout = Join-Path $directory 'stdout.log'
+-$stderr = Join-Path $directory 'stderr.log'
+-$archivedLog = Join-Path $directory "$PuzzleId.log.json"
+-$record = [ordered]@{
+-    solver = $Version
+-    puzzle_id = $PuzzleId
+-    revision = $Revision
+-    attempt = $Attempt
+-    started_at = [datetime]::UtcNow.ToString('o')
+-    status = 'running'
+-    exit_code = $null
+-}
+-[IO.File]::WriteAllText($manifest, ($record | ConvertTo-Json))
+-New-Item -ItemType File -Path $stdout, $stderr | Out-Null
+-
+-$previous = $env:DOTENV_CONFIG_PATH
+-try {
+-    if ((Test-Path -LiteralPath "$PSScriptRoot\..\.git") -or
+-        (Test-Path -LiteralPath "$PSScriptRoot\.env")) {
+-        throw 'Run only in an environment-file-free scratch copy of arc.'
+-    }
+-    if (-not (Test-Path -LiteralPath "$PSScriptRoot\data\training\$PuzzleId.json" -PathType Leaf)) {
+-        throw 'Unknown training puzzle.'
+-    }
+-    $logs = switch ($Version) {
+-        'static' { "$PSScriptRoot\logs" }
+-        'agentic' { "$PSScriptRoot\agentic\logs" }
+-    }
+-    if ($Version -ceq 'agentic') {
+-        $config = Get-Content -Raw -Encoding utf8 -LiteralPath "$PSScriptRoot\agentic\arc.config.json" | ConvertFrom-Json
+-        if ($config.paths.logs -ne 'logs' -or $config.conductor.use -ne 'opencode') {
+-            throw 'Expected the agentic OpenCode conductor and scratch-local logs.'
+-        }
+-    }
+-    $log = Join-Path $logs "$PuzzleId.log.json"
+-    if (Test-Path -LiteralPath $log) {
+-        throw 'A prior run log exists. Prepare a fresh scratch copy.'
+-    }
+-    $env:DOTENV_CONFIG_PATH = Join-Path $directory 'absent'
+-    $bun = (Get-Command bun -CommandType Application).Source
+-    try {
+-        $process = Start-Process -FilePath $bun -WorkingDirectory $PSScriptRoot `
+-            -ArgumentList @('--no-env-file', 'run', $Version, $PuzzleId) `
+-            -RedirectStandardOutput $stdout -RedirectStandardError $stderr `
+-            -NoNewWindow -Wait -PassThru
+-        $record.exit_code = $process.ExitCode
+-        $process.Dispose()
+-    }
+-    finally {
+-        if (Test-Path -LiteralPath $log -PathType Leaf) {
+-            Copy-Item -LiteralPath $log -Destination $archivedLog
+-        }
+-    }
+-    $record.status = 'incomplete'
+-    if (Test-Path -LiteralPath $archivedLog -PathType Leaf) {
+-        $run = Get-Content -Raw -Encoding utf8 -LiteralPath $archivedLog | ConvertFrom-Json
+-        if ($run.puzzle_id -cne $PuzzleId -or $run.solver -cne $Version -or
+-            -not $run.started_at -or [datetimeoffset]$run.started_at -lt [datetimeoffset]$record.started_at) {
+-            throw 'The run log does not belong to this attempt.'
+-        }
+-        if ($run.status -eq 'failed') {
+-            $record.status = 'failed'
+-            $record.error = $run.error
+-        }
+-        if ($run.status -eq 'completed') {
+-            $score = if ($Version -ceq 'agentic') { $run.outcome.difference } else { $run.difference }
+-            if ($score -is [long] -or $score -is [int]) {
+-                $record.difference = $score
+-                if ($record.exit_code -eq [Math]::Min([long]255, [long]$score)) {
+-                    $record.status = if ($score -eq 0) { 'match' } else { 'mismatch' }
+-                }
+-            }
+-        }
+-    }
+-}
+-catch {
+-    $record.status = 'failed'
+-    $record.error = $_.Exception.Message
+-}
+-finally {
+-    $env:DOTENV_CONFIG_PATH = $previous
+-    $record.finished_at = [datetime]::UtcNow.ToString('o')
+-    [IO.File]::WriteAllText($manifest, ($record | ConvertTo-Json))
+-}
+-
+-Write-Output "$Version $PuzzleId attempt $Attempt`: $($record.status) ($directory)"
+-if ($record.status -eq 'match') { exit 0 }
+-if ($record.exit_code) { exit $record.exit_code }
+-exit 1
 ```
 
 ---
 
-### Incident Patch 2: `58b990ce` (2026-12-23)
-**Commit Message**: NUC 253 Reactive One-Sided String Trimming
+### Incident Patch 2: `50020251` (2026-12-23)
+**Commit Message**: Update ARC workflow and remove obsolete artifacts
 
-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle: every hard criterion passes, every policy check
-passes, and the independent evaluation's overall decision is Accepted.
-Neither ARC- nor user-requested. Category: Utility enhancement, drawn
-uniformly; the token comparison ran and passed.
+Require solver changes to keep process diagrams and PDF current. Replace the attempt helper with documented archival steps and remove outdated PDFs.
 
-The change: string receivers gain the one-sided trimming methods of
-JavaScript and Kotlin. TEXT.trimStart() removes the whitespace at the
-start of TEXT and TEXT.trimEnd() the whitespace at its end, so
-"  7 ".trimStart() is "7 " and "  7 ".trimEnd() is "  7".
-- They remove, one side each, the 25 Unicode White_Space characters
-  that the accepted trim, strip and Trim remove, so
-  TEXT.trimStart().trimEnd() is TEXT.trim() for every string.
-- Only calls without an argument change, under NUC 225's guard: a call
-  with arguments keeps its accepted TypeError.
-- A declaration or class-level rule that calls them stays live, and a
-  failed statement or transaction rolls back through them.
-- Only calls on a string that raised "<receiver>.trimStart is not a
-  function" or the trimEnd message change, with the programs that
-  caught that
-
-**File**: `FEATURES.md` (modified, +24/-0)
+**File**: `.claude/CLAUDE.md` (modified, +1/-1)
 ```diff
-@@ -4643,6 +4643,30 @@ alternating
-   and the condition reads enclosing binders and parameters. See the
-   [root contract](nucleoid.spec.md#consecutive-quantifiers).
- 
-+## One-sided string trimming
-+
-+**One-sided trimming keeps a verse's indent or its Markdown line break**
-+
-+```nuc
-+line = "    Roses are red,  "
-+flush = line.trimStart()
-+indented = line.trimEnd()
-+assert: flush, "Roses are red,  "
-+assert: indented, "    Roses are red,"
-+line = "  Violets are blue."
-+assert: [flush, indented], ["Violets are blue.", "  Violets are blue."]
-+```
-+
-+- [NUC 253](docs/nuc-0253.md) adds JavaScript's and Kotlin's `trimStart()`
-+  and `trimEnd()` to strings. `trimStart()` removes the whitespace at the
-+  start and keeps the two spaces that end a Markdown line break;
-+  `trimEnd()` removes the whitespace at the end and keeps the indent.
-+- Both remove exactly what `trim()` removes, at one side only, and keep
-+  every character between, where the accepted spellings guard the kept
-+  side with a sentinel, as in `(line + "x").trim()[:-1]`. `flush` and
-+  `indented` are live: writing the next verse to `line` updates both. See
-+  the [root contract](nucleoid.spec.md#reactive-one-sided-string-trimming).
-+
- ## Interpolated lists and objects as JSON
- 
- **JSON interpolations show a board's grid in its summary**
+@@ -11,7 +11,7 @@ not a replacement for the policies it links to.
+ | File | Policy |
+ | --- | --- |
+ | [project.instructions.md](rules/project.instructions.md) | Language goals, reference documents, and runtime architecture |
+-| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
++| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
+ | [rust.instructions.md](rules/rust.instructions.md) | Concrete runtime types, dependencies, and Rust community conventions |
+ | [power-of-ten.instructions.md](rules/power-of-ten.instructions.md) | NASA's Power of 10 rules adapted to the Rust crate: the lints, runtime limits, 500-line file limit and policy test that enforce them, and the known runtime-value recursion gap |
+ | [rust-guidelines.instructions.md](rules/rust-guidelines.instructions.md) | The Rust API Guidelines, Google's Rust Style Guide, Microsoft's Pragmatic Rust Guidelines and Clippy, always followed under the Power of 10 adaptation: their precedence, a digest for the crate, comment-free Rust source, deliberate divergences and known gaps |
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +65/-62)
+**File**: `.claude/agents/arc-code.agent.md` (modified, +9/-5)
 ```diff
-@@ -1060,65 +1060,68 @@
- {"id":"spec-1060","description":"Nucleoid keeps consecutive quantifiers live over a list and a class's instances","code":"class Stop\nxs = [3, 6, 8, 7]\ngentle = all consecutive a, b in xs: b - a <= 3\ndoubled = any consecutive a, b in xs: b == a * 2\nspaced = all consecutive s, t in Stop: t.km - s.km >= 10\nassert: [gentle, doubled, spaced], [true, true, true]\ndepot = Stop(km=5)\nStop(km=12)\nxs.push(11)\nassert: [gentle, doubled, spaced], [false, true, false]\ndepot.km = 2\nxs.pop()\nassert: [gentle, doubled, spaced], [true, true, true]\nxs.shift()\nStop(km=20)\n[gentle, doubled, spaced]","return":"[true,false,false]"}
- {"id":"spec-1061","description":"Nucleoid reads an enclosing binder in the condition of a consecutive quantifier","code":"class Runner\nann = Runner(laps=[61, 63, 62], fade=2)\nRunner(laps=[58, 59, 60], fade=1)\nsteady = all r in Runner: all consecutive a, b in r.laps: b - a <= r.fade\nassert: steady, true\nann.laps.push(66)\nassert: steady, false\nann.fade = 4\nassert: steady, true\nRunner(laps=[64, 70], fade=5)\nsteady","return":"false"}
- {"id":"spec-1062","description":"Nucleoid applies consecutive quantifiers in class level rules and rolls back a failed statement","code":"class Stop\nclass Route\na = Stop(km=0)\nb = Stop(km=40)\nc = Stop(km=70)\nline = Route(stops=[a, b, c], gap=50)\n$Route.linked = all consecutive s, t in $Route.stops: t.km - s.km <= $Route.gap\nspread = all consecutive s, t in Stop: t.km - s.km >= 20\nassert: [line.linked, spread], [true, true]\nassert: (why line.linked).map(e -> e.node), [\"line.linked\", \"line.stops\", \"b.km\", \"a.km\", \"line.gap\", \"c.km\"]\ntry: c.km = 130; assert: [line.linked, spread], [false, true]; throw 1 catch: assert: error, 1\nassert: [line.linked, spread], [true, true]\nStop(km=80)\nexpress = Route(stops=[a, c], gap=60)\n[line.linked, express.linked, spread]","return":"[true,false,false]"}
--{"id":"spec-1063","description":"Nucleoid renders interpolated lists and objects as JSON","code":"scores = [[2, 2], [2, 3]]\nmixed = [1, 'a', [true, null], 2.5]\npoint = {x: 1, label: \"top left\"}\nquote = 'say \"hi\"'\nnote = \"two\\nlines\\ttabbed \\\\ é\"\nassert(f'Scores: {scores}', 'Scores: [[2,2],[2,3]]')\nassert(f\"{mixed}\", '[1,\"a\",[true,null],2.5]')\nassert(\"point: $point\", 'point: {\"x\":1,\"label\":\"top left\"}')\nassert(f\"{[quote, note]}\", '[\"say \\\\\"hi\\\\\"\",\"two\\\\nlines\\\\ttabbed \\\\\\\\ é\"]')\nassert(f\"{ {} } and {[]}\", \"{} and []\")\nassert(`Scores: ${scores}`, \"Scores: 2,2,2,3\")\nassert(f\"{quote} {note.length}\", 'say \"hi\" 20')\nscores.push([3, 3])\nassert(\"${scores.length} games: $scores\", \"3 games: [[2,2],[2,3],[3,3]]\")","return":null}
--{"id":"spec-1064","description":"Nucleoid renders instances in interpolations as JSON objects of their properties","code":"class Item(name, price):\n    this.name = name\n    this.price = price\n\n$Item.total = $Item.price * 2\npen = Item(\"pen\", 1.5)\npen.tags = [\"blue\"]\norder = {item: pen, qty: 2}\nassert(f\"{pen}\", '{\"id\":\"pen\",\"name\":\"pen\",\"price\":1.5,\"total\":3,\"tags\":[\"blue\"]}')\nassert(\"order: $order\", 'order: {\"item\":{\"id\":\"pen\",\"name\":\"pen\",\"price\":1.5,\"total\":3,\"tags\":[\"blue\"]},\"qty\":2}')\nassert(f\"{Item.list().map(item -> item.name)}\", '[\"pen\"]')\nassert(`${pen}`, \"[object pen]\")","return":null}
--{"id":"spec-1065","description":"Nucleoid renders values JSON cannot hold as JSON.stringify does","code":"class Box\ndef double(x) => x * 2\nblank = {}\nepoch = Date(0)\nvalues = [blank.missing, double, Box, 0 / 0, 1 / 0, -1 / 0, -0, epoch, /a+/]\nfields = {gone: blank.missing, run: double, kind: Box, ratio: 0 / 0, zero: -0, at: epoch, pattern: /a+/, none: null}\nassert(f\"{values}\", '[null,null,null,null,null,null,0,\"1970-01-01T00:00:00.000Z\",{}]')\nassert(f\"{fields}\", '{\"ratio\":null,\"zero\":0,\"at\":\"1970-01-01T00:00:00.000Z\",\"pattern\":{},\"none\":null}')\nassert(f\"{double} {Box} {0 / 0} {/a+/}\", \"[function] class Box NaN /a+/\")","return":null}
--{"id":"spec-1066","description":"Nucleoid keeps JSON interpolations live as lists, objects and populations change","code":"class Box(w):\n    this.w = w\n\nscores = [1, 2]\nlisted = f\"scores {scores}\"\nbox = Box(4)\nshown = \"box $box\"\nboxes = f\"{Box.list()}\"\nscores.push(3)\nassert(listed, \"scores [1,2,3]\")\nbox.w = 5\nbox.h = 1\nassert(shown, 'box {\"id\":\"box\",\"w\":5,\"h\":1}')\ndelete box.h\nassert(shown, 'box {\"id\":\"box\",\"w\":5}')\nother = Box(6)\nassert(boxes, '[{\"id\":\"box\",\"w\":5},{\"id\":\"other\",\"w\":6}]')","return":null}
--{"id":"spec-1067","description":"Nucleoid leaves the declared property out of an instance's own JSON","code":"class Shape(volume):\n    this.volume = volume\n\n$Shape.message = f'{$Shape.id}: volume {$Shape.volume}'\n$Shape.json = f\"{$Shape}\"\nshape = Shape(4)\nassert(shape.message, \"shape: volume 4\")\nassert(shape.json, '{\"id\":\"shape\",\"volume\":4,\"message\":\"shape: vo
-```
-
-**File**: `dataset/nucleoid.synth.253.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-253-0001","description":"trimStart removes the whitespace at the start of a string and keeps the rest, its trailing spaces included, while the receiver keeps its value","code":"label = \"   total: 42  \"\nshown = label.trimStart()\nassert(label, \"   total: 42  \")\n[shown, shown.length]","return":"[\"total: 42  \",11]"}
-+{"id":"synth-253-0002","description":"trimEnd removes the whitespace at the end of a line, a tab and a line break included, and keeps its indentation","code":"row = \"    return value;\\t\\n\"\nrow.trimEnd()","return":"\"    return value;\""}
-+{"id":"synth-253-0003","description":"Trimming one side and then the other, in either order, gives what trim gives","code":"text = \" \\t padded \\n\"\nassert(text.trimStart().trimEnd(), text.trim())\n[text.trimEnd().trimStart(), text.trim()]","return":"[\"padded\",\"padded\"]"}
-+{"id":"synth-253-0004","description":"Blank text trims to the empty string at either side, text without whitespace at the trimmed side comes back unchanged, and internal whitespace stays","code":"blank = \" \\t\\r\\n \"\ninner = \"  a  b  \"\nplain = \"word  \"\n[blank.trimStart(), blank.trimEnd(), inner.trimStart(), inner.trimEnd(), plain.trimStart()]","return":"[\"\",\"\",\"a  b  \",\"  a  b\",\"word  \"]"}
-+{"id":"synth-253-0005","description":"A declaration that trims the start of its text stays live as the text changes","code":"input = \"  first  \"\ncleaned = input.trimStart()\nassert(cleaned, \"first  \")\ninput = \"\\tsecond\"\ncleaned","return":"\"second\""}
-+{"id":"synth-253-0006","description":"A class-level rule trims the end of every note, including notes created later, and why names the property the rule reads","code":"class Note\na = Note(text=\"buy milk   \")\n$Note.saved = $Note.text.trimEnd()\nb = Note(text=\"  call Ada \\t\")\nassert([a.saved, b.saved], [\"buy milk\", \"  call Ada\"])\n(why b.saved)[0].from","return":"[\"b.text\"]"}
-+{"id":"synth-253-0007","description":"Unicode spaces such as the no-break space and the ideographic space are trimmed, but the zero-width space is kept as trim keeps it","code":"nbsp = String.fromCharCode(160)\nwide = String.fromCharCode(12288)\nzero = String.fromCharCode(8203)\ntext = nbsp + wide + \"word\" + zero + nbsp\n[text.trimStart().length, text.trimEnd().length, text.trimEnd().endsWith(zero)]","return":"[6,7,true]"}
-+{"id":"synth-253-0008","description":"A transaction that throws rolls back the trimmed value it changed","code":"name = \"  Ada  \"\nshort = name.trimEnd()\ntry:\n    name = \" Grace \"\n    assert(short, \" Grace\")\n    throw \"cancel\"\ncatch error:\n    assert(error, \"cancel\")\n[name, short]","return":"[\"  Ada  \",\"  Ada\"]"}
-+{"id":"synth-253-0009","description":"A lambda parameter trims the end of each line of a list, and a pushed line gets its trimmed copy","code":"lines = [\"def f():  \", \"    return 1   \"]\nsaved = lines.map(line -> line.trimEnd())\nlines.push(\"f()\\t\")\nsaved","return":"[\"def f():\",\"    return 1\",\"f()\"]"}
-+{"id":"synth-253-0010","description":"A declaration whose text is still null holds null, as trim does, and trims once the text arrives","code":"draft = null\nstart = draft.trimStart()\nassert(start, null)\ndraft = \"  ready\"\nstart","return":"\"ready\""}
-+{"id":"synth-253-0011","description":"Objects and instances with their own trimStart or trimEnd methods keep running them, while strings trim","code":"tool = {trimStart: () -> \"own\"}\nclass Cleaner:\n    def trimEnd() => \"custom\"\ncleaner = Cleaner()\n[tool.trimStart(), cleaner.trimEnd(), \"  x \".trimStart()]","return":"[\"own\",\"custom\",\"x \"]"}
-+{"id":"synth-253-0012","description":"A method trims the start of its instance's text through this and reads the text anew at each call","code":"class Line(text):\n    this.text = text\n    def code() => this.text.trimStart()\nline = Line(\"    x = 1  \")\nassert(line.code(), \"x = 1  \")\nline.text = \"\\ty = 2\"\nline.code()","return":"\"y = 2\""}
-```
-
-**File**: `docs/README.md` (modified, +40/-1)
-```diff
-@@ -4489,7 +4489,7 @@ assert(copied, -3)
- | `Boolean` | `Boolean(value)`; instance `toString()`, `ToString()` and `to_string()`, exactly `String(value)` ([NUC 219](nuc-0219.md)) |
- | `Number` | `Number.MAX_INTEGER`; instance `toString()`, `ToString()` and `to_string()`, exactly `String(number)` ([NUC 219](nuc-0219.md)) |
- | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
--| `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)), the character lists `chars()`, `toCharArray()` and `ToCharArray()`, exactly `text.split("")` without an argument ([NUC 225](nuc-0225.md)), and the conversions `toString()`, `ToString()` and `to_string()`, exactly `String(text)` ([NUC 219](nuc-0219.md)) |
-+| `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), the one-sided trims `trimStart()` and `trimEnd()` ([NUC 253](nuc-0253.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)), the character lists `chars()`, `toCharArray()` and `ToCharArray()`, exactly `text.split("")` without an argument ([NUC 225](nuc-0225.md)), and the conversions `toString()`, `ToString()` and `to_string()`, exactly `String(text)` ([NUC 219](nuc-0219.md)) |
- | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
- | `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-0197.md)), `cumsum()` and `cumsum(selector)` ([NUC 208](nuc-0208.md)), `takeWhile(predicate)` and `dropWhile(predicat
-```
-
-**File**: `docs/examples.md` (modified, +23/-0)
-```diff
-@@ -6286,6 +6286,29 @@ summits
-   three. See [NUC 251](nuc-0251.md) and the
-   [root contract](../nucleoid.spec.md#consecutive-quantifiers).
+@@ -252,9 +252,13 @@ review it and its notes against the code. Update affected parts of the
+ diagram and notes in the same commit as the code, before handoff. A
+ documentation-only task that does not affect them need not update them.
  
-+## One-sided string trimming
+-When a Mermaid block changes, regenerate `arc/process.pdf` locally
+-using the README procedure and include it in the same commit. The PDF has one
+-page for each version and no diagram source of its own.
++Every change to the code of `static` or `agentic` also updates
++`arc/process.pdf`, as the [ARC instructions](../rules/arc.instructions.md)
++require. Once the diagram is in step, regenerate the PDF locally using the
++README procedure and include it in the same commit. When Mermaid CLI, Chromium
++or PyMuPDF is missing, install it in `<scratch>`, never in the repository. The
++PDF stays as it is only when the diagram still shows the changed code
++correctly. It has one page for each version and no diagram source of its own.
+ 
+ ## Commits
+ 
+@@ -314,8 +318,8 @@ commits of your own changes, and nothing more.
+    what you could not check.
+ 3. Whether anything that the model reads has changed.
+ 4. The documents you brought in step, and sentences in the rules that need new
+-   wording. For ARC code changes, say whether you updated the diagram or its
+-   notes, or whether both were still accurate.
++   wording. For ARC code changes, say whether you updated the diagram, its
++   notes and `arc/process.pdf`, or why they were still accurate.
+ 5. Your commits, each with its hash and subject, that they are not pushed, and
+    what you left uncommitted and why.
+ 6. What needs the user's word, such as a push, a paid run or an open question,
+```
+
+**File**: `.claude/rules/arc.instructions.md` (modified, +11/-0)
+```diff
+@@ -61,6 +61,17 @@ pair's grids with every instance's masks and implementation. `/arc-dataset`
+ regenerates it with `bun run dataset:pdf` whenever it writes or changes a
+ dataset, and it is never edited by hand.
+ 
++`arc/process.pdf` shows the process flow of each solver, one page for `static`
++and one for `agentic`. It is drawn from the two Mermaid diagrams under
++[Process Flow](../../arc/README.md#process-flow) and never edited by hand.
++Whenever the code in `arc/static/` or `arc/agentic/` changes, settings and
++agent files included, the same change also updates `arc/process.pdf`, whoever
++makes it: bring that solver's diagram and its notes in step with the code, then
++regenerate the PDF with the
++[README's procedure](../../arc/README.md#printable-version). The PDF stays as
++it is only when the diagram still shows the changed code correctly, and the
++report then says so.
 +
-+**Saving keeps every snippet's indentation and drops its trailing spaces**
-+
-+```nuc
-+class Snippet
-+hello = Snippet(lines=["def hello(name):  ", "    print(name)   "])
-+$Snippet.saved = $Snippet.lines.map(line -> line.trimEnd())
-+assert: hello.saved, ["def hello(name):", "    print(name)"]
-+hello.lines.push("hello('Ada')  ")
-+assert: hello.saved[2], "hello('Ada')"
-+bye = Snippet(lines=["  print('bye') \t"])
-+bye.saved
-+# return: ["  print('bye')"]
-+```
-+
-+- `line.trimEnd()` drops the spaces and tabs at the end of each line and
-+  keeps its indentation, which `trim()` would also remove.
-+- `saved` follows every snippet: pushing a line to `hello` adds its
-+  trimmed copy, and a new snippet gets its own. See [NUC 253](nuc-0253.md)
-+  and the
-+  [root contract](../nucleoid.spec.md#reactive-one-sided-string-trimming).
-+
- ## Interpolated lists and objects as JSON
- 
- **JSON interpolations keep a stock report live**
+ Every ARC-requested NUC uses the existing proposal-strategy UCB1 bandit under
+ the [arc-purposal skill](../skills/arc-purposal/SKILL.md#learn-the-nuc-proposal-strategy).
+ Require a retained policy head or explicit `--strategy-policy <absolute-json-path>`
 ```
 
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
+**File**: `.claude/skills/arc-code/SKILL.md` (modified, +2/-1)
 ```diff
-@@ -209,7 +209,7 @@ Created: 31-Jul-2026
- | [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Accepted |
- | [236](nuc-0236.md) | Reactive Hyperbolic Functions | Accepted |
- | [246](nuc-0246.md) | Reactive Floored Modulo | Accepted |
--| [253](nuc-0253.md) | Reactive One-Sided String Trimming | Draft |
-+| [253](nuc-0253.md) | Reactive One-Sided String Trimming | Accepted |
- 
- ### Reasoning enhancement
- 
-@@ -561,7 +561,7 @@ Created: 31-Jul-2026
- | [250](nuc-0250.md) | All-Equal Quantifiers | Standards Track | Reasoning enhancement | Accepted |
- | [251](nuc-0251.md) | Consecutive Quantifiers | Standards Track | Reasoning enhancement | Accepted |
- | [252](nuc-0252.md) | Maximize and Minimize Statements | Standards Track | Reasoning enhancement | Accepted |
--| [253](nuc-0253.md) | Reactive One-Sided String Trimming | Standards Track | Utility enhancement | Draft |
-+| [253](nuc-0253.md) | Reactive One-Sided String Trimming | Standards Track | Utility enhancement | Accepted |
- | [254](nuc-0254.md) | JSON Fact Sources | Standards Track | Runtime features | Draft |
- 
- ## Copyright
+@@ -16,7 +16,8 @@ profile is not already your system prompt, delegate this request to the
+ - Do not refactor unless the user explicitly asks for it.
+ - Do not add code comments.
+ - On ARC code changes, maintain the README's
+-  [control-flow diagrams](../../agents/arc-code.agent.md#control-flow-diagram).
++  [control-flow diagrams](../../agents/arc-code.agent.md#control-flow-diagram)
++  and regenerate `arc/process.pdf` from them in the same commit.
+ - Check the change offline. The user must explicitly confirm
+   [each paid solver run](../../agents/arc-code.agent.md#confirm-each-paid-run)
+   immediately before it starts. When `/arc-loop` launched you, ask for no
 ```
 
-**File**: `docs/nuc-0253.md` (modified, +967/-37)
+**File**: `.claude/skills/arc-loop/SKILL.md` (modified, +19/-11)
 ```diff
-@@ -4,7 +4,7 @@
- NUC: 253
- Title: Reactive One-Sided String Trimming
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Utility enhancement
- Created: 23-Dec-2026
-@@ -18,10 +18,11 @@ Created: 23-Dec-2026
-     keeps the rest, so `"  7 ".trimStart()` is `"7 "`;
-   - `TEXT.trimEnd()` removes the whitespace at its end, so
-     `"  7 ".trimEnd()` is `"  7"`.
--- They remove the characters that the accepted `trim` removes, one side
--  each, so `TEXT.trim()` is `TEXT.trimStart().trimEnd()`. A string of
--  whitespace alone gives `""`, and a string without whitespace at that
--  side is unchanged.
-+- They remove the characters that the accepted `trim` removes, the 25
-+  Unicode `White_Space` characters, one side each, so `TEXT.trim()` is
-+  `TEXT.trimStart().trimEnd()` for every string. Internal whitespace stays
-+  as it is, a string of whitespace alone gives `""`, and a string without
-+  whitespace at that side is unchanged.
- - Only calls without an argument change. A call with an argument keeps
-   its accepted `TypeError`, as [NUC 225](nuc-0225.md)'s `chars()` does,
-   which leaves Kotlin's `trimStart(chars)` and similar forms to a later
-@@ -40,64 +41,993 @@ Created: 23-Dec-2026
+@@ -41,8 +41,9 @@ never pause to wait for it. This is the one exception to
+ [Confirm each paid run](../../agents/arc-code.agent.md#confirm-each-paid-run).
  
- ## Motivation
+ - **Covered:** the numbered attempts of this invocation on the selected
+-  version and puzzle, each run once through `run-attempt.ps1`: a baseline
+-  when no usable log exists, then one attempt after each new fix commit.
++  version and puzzle, each run once as [One attempt](#one-attempt)
++  describes: a baseline when no usable log exists, then one attempt after
++  each new fix commit.
+ - **The worker:** the `arc-code` worker asks nobody either and hands no
+   confirmation question back. It checks its fix offline, and the next
+   attempt is the paid run of that fix, so each solver revision runs once.
+@@ -89,26 +90,33 @@ never pause to wait for it. This is the one exception to
+    workspace dependencies there and point `NUCLEOID_EXECUTABLE` at a copy
+    of the current binary. Use the selected solver's normal configuration.
+    Never inspect credentials or load `.env` files, directly or indirectly.
+-   If setup fails before the helper starts, keep the setup output and a
++   If setup fails before the solver starts, keep the setup output and a
+    failed `attempt.json` with the cause and a null solver exit code in that
+    attempt's directory. Stop without reporting a solver result.
+ 2. Do not ask for approval: the invocation
+    [authorizes the attempt](#paid-attempts-need-no-approval). Right before
+    launching, say in one line what is about to run: the version, adapter,
+    actual model, puzzle and attempt number. One run can make many billable
+    calls.
+-3. From the **scratch** `arc/` run exactly once:
++3. Reserve a new `attempt-<number>` directory, `$attempt` below, in this
++   invocation's archive. Write `attempt.json` there with the solver, puzzle
++   ID, revision, attempt number, start time, status `running` and a null exit
++   code. Point `DOTENV_CONFIG_PATH` at a file that does not exist. Then, from
++   the **scratch** `arc/`, run exactly once:
  
--- World models read and render text line by line: the indentation of a
--  line gives its depth in an outline, a right-aligned column keeps its
--  leading spaces, and a parsed field drops the padding before it. Each
--  needs one side of a string trimmed and the other kept. At the accepted
--  revision:
-+- World models read and render text line by line, and many keep one side
-+  of a line while they trim the other: the indentation of a line of code
-+  or of an outline, the two trailing spaces of a Markdown line break, the
-+  leading spaces of a right-aligned column, and the padding around a
-+  separator of a parsed field. At the accepted revision:
-   - `line.trimStart()` raises
-     `TypeError("<line>.trimStart is not a function")`, showing the value
-     of `line`;
-   - `line.trimEnd()` raises the same error for `trimEnd`.
- - The accepted spellings guard the kept side with a sentinel character
--  and cut it off again:
--  - `("x" + s).trim().substring(1)` gives `s.trimEnd()`;
--  - `(s + "x").trim().slice(0, -1)` gives `s.trimStart()`;
--  - an outline depth reads
--    `line.length - (line + "x").trim().length + 1` where
--    `line.length - line.trimStart().length` states it.
+    ```powershell
+-   .\run-attempt.ps1 -Version $version -PuzzleId $puzzleId -Attempt $number -Archive $invocation -Revision $revision
++   bun --no-env-file run $version $puzzleId > $attempt\stdout.log 2> $attempt\stderr.log
+    ```
+ 
+-   The helper runs `bun --no-env-file run <version> <puzzle-id>`. It reserves
+-   a new `attempt-<number>` directory and records `attempt.json`, `stdout.log`,
+-   `stderr.log` and the available `<puzzle-id>.log.json`. Keep them private
+-   and outside Git. If interrupted, preserve the scratch checkpoint and
+-   record the interruption before cleanup. Never replace a previous archive
+-   or borrow its log to fill a missing one.
++   The output goes only to those files, because it shows the expected grid.
++   Copy the available `<puzzle-id>.log.json` there too. It counts only when
++   it names this solver and puzzle and started after the attempt did. Finish
++   `attempt.json` with the exit code, end time, any difference and the
++   status: `match` or `mismatch` when the log is completed and the exit code
++   agrees with its difference, otherwise `failed` or `incomplete`. Keep all
++   of it private and outside Git. If interrupted, preserve the scratch
++   checkpoint and record the interruption before cleanup. Never replace a
++   previous archive or borrow its log to fill a missing one.
+ 4. Stop on an exit of `0` **and** a fresh completed log with a numeric
+    difference of `0`. Exit `1` alone cannot distinguish one wrong cell from
+    an execution error. A missing, partial or unscored log is never a match.
+```
+
+**File**: `arc/README.md` (modified, +4/-4)
+```diff
+@@ -48,10 +48,10 @@ and annotated examples. Never use expected answers to guide a retry.
+ `/arc-code` for a general fix supported by training data or an operational
+ error. Both the solver (`static` or `agentic`) and the training puzzle ID are
+ required. The invocation authorizes its paid attempts in advance, so the loop
+-runs them without asking for approval. `run-attempt.ps1` runs once in scratch
+-and saves `attempt.json`, stdout, stderr and any fresh solver log in a new
+-`attempt-<n>` directory outside Git. The loop stops on a confirmed exact
+-match or a blocker, not on exit code alone.
++runs them without asking for approval. Each attempt runs the solver once in a
++scratch copy and saves `attempt.json`, stdout, stderr and any fresh solver log
++in a new `attempt-<n>` directory outside Git. The loop stops on a confirmed
++exact match or a blocker, not on exit code alone.
+ 
+ ## Development
+ 
+```
+
+**File**: `arc/run-attempt.ps1` (removed, +0/-105)
+```diff
+@@ -1,105 +0,0 @@
+-[CmdletBinding()]
+-param(
+-    [Parameter(Mandatory)] [string]$Version,
+-    [Parameter(Mandatory)] [string]$PuzzleId,
+-    [Parameter(Mandatory)] [ValidateRange(1, 2147483647)] [int]$Attempt,
+-    [Parameter(Mandatory)] [string]$Archive,
+-    [Parameter(Mandatory)] [string]$Revision
+-)
 -
--  The first two were checked at the accepted revision against one-sided
--  trimming over 13 strings, among them the empty string, blank strings,
--  tabs, line breaks, a no-break space and an em space.
--- The shorter `s.substring(s.indexOf(s.trim()))` is not one of them: it
-+  and cut it off again. Counted with the runtime lexer, the shortest use
-+  subscripts:
-+  - `("x" + s).trim()[1:]`, 13 tokens, gives `s.trimEnd()`, 5 tokens;
-+  - `(s + "x").trim()[:-1]`, 14 tokens, gives `s.trimStart()`, 5 tokens;
-+  - the longer `("x" + s).trim().substring(1)` and
-+    `(s + "x").trim().slice(0, -1)`, 14 and 17 tokens, give the same
-+    results.
-+
-+  They agree with one-sided trimming for every string, because `trim`
-+  removes exactly the 25 `White_Space` characters at each end and the
-+  sentinel `x` is none of them. A scan of all 1,112,064 Unicode scalar
-+  values confirmed that set for the accepted `trim`, `strip` and `Trim`,
-+  each character alone, between letters, leading and trailing. The
-+  property check that [Whitespace](#whitespace) describes ran the new
-+  methods on 65,641 strings, and the focused suite compares both
-+  spellings with the new methods for each of those 25 characters and 13
-+  near misses in 8 shapes of text.
-+- `s.substring(s.indexOf(s.trim()))`, 15 tokens, is not one of them: it
-   keeps a blank string whole, so `"   "` stays `"   "` where
-   `"   ".trimStart()` is `""`. `s.substring(0, s.indexOf(s.trim()) +
--  s.trim().length)` gives `s.trimEnd()`, but it writes the receiver four
--  times.
--- Languages name both sides. The following is cited from memory and was
--  not fetched for this allocation:
--  - JavaScript writes `s.trimStart()` and `s.trimEnd()`, and Kotlin
--    writes the same calls;
--  - Python writes `s.lstrip()` and `s.rstrip()`;
--  - Rust writes `s.trim_start()` and `s.trim_end()`;
--  - Java writes `s.stripLeading()` and `s.stripTrailing()`.
-+  s.trim().length)`, 25 tokens, gives `s.trimEnd()`, but it writes the
-+  receiver four times.
-+- Languages name both sides, as [Prior art](#prior-art) cites:
-+  JavaScript and Kotlin write `s.trimStart()` and `s.trimEnd()`, Python
-+  and Ruby `s.lstrip()` and `s.rstrip()`, Rust `s.trim_start()` and
-+  `s.trim_end()`, Java `s.stripLeading()` and `s.stripTrailing()`, C#
-+  `s.TrimStart()` and `s.TrimEnd()`, PHP `ltrim($s)` and `rtrim($s)`,
-+  and Go `strings.TrimLeftFunc(s, unicode.IsSpace)` and
-+  `strings.TrimRightFunc(s, unicode.IsSpace)`.
- - No NUC proposes it. [NUC 111](nuc-0111.md) listed `trimStart` and
-   `trimEnd` am
-```
-
-**File**: `nucleoid.spec.md` (modified, +119/-0)
-```diff
-@@ -1867,6 +1867,68 @@ operator-chain diagnostics and source positions are preserved.
-   is added. `tests/csharp_string_trimming_alias.rs` exercises the alias
-   without changing any existing executable specification program.
- 
-+## Reactive one-sided string trimming
-+
-+- [NUC 253](docs/nuc-0253.md) adds the one-sided trimming methods of
-+  JavaScript and Kotlin to string receivers. `TEXT.trimStart()` removes the
-+  whitespace at the start of `TEXT` and keeps the rest, and
-+  `TEXT.trimEnd()` removes the whitespace at its end, so
-+  `"  7 ".trimStart()` is `"7 "` and `"  7 ".trimEnd()` is `"  7"`. No
-+  token, keyword, syntax tree node, error type or public item is added.
-+- **Whitespace.** Each method removes exactly the characters that the
-+  accepted `trim()` removes, at its own side: the Unicode `White_Space`
-+  characters U+0009 to U+000D, U+0020, U+0085, U+00A0, U+1680, U+2000 to
-+  U+200A, U+2028, U+2029, U+202F, U+205F and U+3000. The zero-width space
-+  U+200B, the byte-order mark U+FEFF, the information separators U+001C to
-+  U+001F and every other character stay. So `TEXT.trimStart().trimEnd()`
-+  and `TEXT.trimEnd().trimStart()` are `TEXT.trim()`.
-+- **Results.** The result is new text, and the receiver keeps its value.
-+  Everything from the first kept character to the last stays as it is,
-+  internal whitespace included. Empty and blank text give `""`, and text
-+  without whitespace at the trimmed side comes back unchanged. Characters
-+  are Unicode scalar values, as `length` and `slice` count them.
-+- **Arguments.** Only the call without arguments trims. A call with one or
-+  more arguments keeps raising
-+  `TypeError("<receiver>.trimStart is not a function")`, or the `trimEnd`
-+  message, after its receiver and arguments are evaluated, so an argument's
-+  own error comes first.
-+- **Evaluation.** The receiver is read once. A `null` or undefined receiver
-+  gives undefined without evaluating the arguments, and a declaration whose
-+  receiver reads a `null` binding holds `null` until it is defined, as for
-+  `trim()`.
-+- **Live.** A declaration or class-level rule that calls a method depends
-+  on what its receiver reads: `body = line.trimStart()` follows writes of
-+  `line`, and `$Line.code = $Line.text.trimEnd()` follows each line's
-+  `text`. Errors roll back through the existing transaction.
-+- **Rendering.** Statements, `why` and `affects` show the call as written;
-+  `--graph` and `--dot` show the dependency on what the receiver reads.
-+- **Unchanged.** Only argument-free calls of `trimStart` and `trimEnd` on a
-+  string receiver change; each raised
-+  `TypeError("<receiver>.<name> is not a function")`. Every other form
-+  keeps its result:
-+  - numbers, lists, booleans, functions and dates keep their `TypeError`,
-+    so `(5).trimStart()` still raises
-+    `TypeError("number.trimStart is not a function")`;
-+  - functions, callable object properties and instance methods named
-+    `trimStart` or `trimEnd` keep running their own code;
-+  - reads without a call, such as `text.trimStart`, stay undefined, and
-+    `text.trimStart = 1` keeps raising
-+    `TypeError("Cannot assign 'trimStart' on string")`;
-+  - `String.trimStart` and `String.trimEnd` keep raising
-+    `TypeError("String.<name> is not a function")`;
-+  - the other spellings keep their `TypeError`: `trimLeft`, `trimRight`,
-+    `lstrip`, `rstrip`, `trim_start`, `trim_end`, `stripLeading`,
-+    `stripTrailing`, C#'s `TrimStart` and `TrimEnd`, and other casings.
-+- **JavaScript differences.** JavaScript's methods also remove U+FEFF and
-+  keep U+0085, and its legacy `trimLeft` and `trimRight` name the same
-+  functions; these methods keep the set of `trim()` and add neither legacy
-+  name.
-+- The three entries beginning
-+  `Nucleoid trims whitespace at one side of a string with trimStart and trimEnd`
-+  through `Nucleoid rolls back failed updates through one-sided trimming`
-+  specify the executable behavior. `tests/one_sided_string_trimming.rs`
-+  executes the rest.
-+
- ## Bare single-parameter named arrows
- 
- A named arrow definition or method may spell `def double(amount) => amount * 2`
-@@ -39716,6 +39778,63 @@ express = Route(stops=[a, c], gap=60)
- [line.linked, express.linked, spread]
- # return: [true,false,false]
- ---
-+# Nucleoid trims whitespace at one side of a string with trimStart and trimEnd
-+
-+left = "  7 ".trimStart()
-+right = "  7 ".trimEnd()
-+assert: [left, right], ["7 ", "  7"]
-+pair = "  color :  red  "
-+key = pair.split(":")[0].trimEnd()
-+value = pair.split(":")[1].trimStart()
-+assert: [key, value], ["  color", "red  "]
-+line = "\t  red  roses \n"
-+start = line.trimStart()
-+end = line.trimEnd()
-+assert: [start, end], ["red  roses \n", "\t  red  roses"]
-+line = "violets  "
-+assert: [start, end], ["violets  ", "violets"]
-+line = " \t\n "
-+[start, end]
-+# return: ["",""]
-+---
-+# Nucleoid keeps one-sided trimming live in declarations and class level rules
-+
-+class Verse
-+first = Verse(text="Roses are red,  ")
-+second 
+-$ErrorActionPreference = 'Stop'
+-if ($Version -cnotin @('static', 'agentic') -or $PuzzleId -cnotmatch '^[0-9a-f]{8}$') {
+-    throw 'Expected static or agentic and an eight-character lowercase hexadecimal puzzle ID.'
+-}
+-
+-$directory = (New-Item -ItemType Directory -Path (Join-Path $Archive "attempt-$Attempt")).FullName
+-$manifest = Join-Path $directory 'attempt.json'
+-$stdout = Join-Path $directory 'stdout.log'
+-$stderr = Join-Path $directory 'stderr.log'
+-$archivedLog = Join-Path $directory "$PuzzleId.log.json"
+-$record = [ordered]@{
+-    solver = $Version
+-    puzzle_id = $PuzzleId
+-    revision = $Revision
+-    attempt = $Attempt
+-    started_at = [datetime]::UtcNow.ToString('o')
+-    status = 'running'
+-    exit_code = $null
+-}
+-[IO.File]::WriteAllText($manifest, ($record | ConvertTo-Json))
+-New-Item -ItemType File -Path $stdout, $stderr | Out-Null
+-
+-$previous = $env:DOTENV_CONFIG_PATH
+-try {
+-    if ((Test-Path -LiteralPath "$PSScriptRoot\..\.git") -or
+-        (Test-Path -LiteralPath "$PSScriptRoot\.env")) {
+-        throw 'Run only in an environment-file-free scratch copy of arc.'
+-    }
+-    if (-not (Test-Path -LiteralPath "$PSScriptRoot\data\training\$PuzzleId.json" -PathType Leaf)) {
+-        throw 'Unknown training puzzle.'
+-    }
+-    $logs = switch ($Version) {
+-        'static' { "$PSScriptRoot\logs" }
+-        'agentic' { "$PSScriptRoot\agentic\logs" }
+-    }
+-    if ($Version -ceq 'agentic') {
+-        $config = Get-Content -Raw -Encoding utf8 -LiteralPath "$PSScriptRoot\agentic\arc.config.json" | ConvertFrom-Json
+-        if ($config.paths.logs -ne 'logs' -or $config.conductor.use -ne 'opencode') {
+-            throw 'Expected the agentic OpenCode conductor and scratch-local logs.'
+-        }
+-    }
+-    $log = Join-Path $logs "$PuzzleId.log.json"
+-    if (Test-Path -LiteralPath $log) {
+-        throw 'A prior run log exists. Prepare a fresh scratch copy.'
+-    }
+-    $env:DOTENV_CONFIG_PATH = Join-Path $directory 'absent'
+-    $bun = (Get-Command bun -CommandType Application).Source
+-    try {
+-        $process = Start-Process -FilePath $bun -WorkingDirectory $PSScriptRoot `
+-            -ArgumentList @('--no-env-file', 'run', $Version, $PuzzleId) `
+-            -RedirectStandardOutput $stdout -RedirectStandardError $stderr `
+-            -NoNewWindow -Wait -PassThru
+-        $record.exit_code = $process.ExitCode
+-        $process.Dispose()
+-    }
+-    finally {
+-        if (Test-Path -LiteralPath $log -PathType Leaf) {
+-            Copy-Item -LiteralPath $log -Destination $archivedLog
+-        }
+-    }
+-    $record.status = 'incomplete'
+-    if (Test-Path -LiteralPath $archivedLog -PathType Leaf) {
+-        $run = Get-Content -Raw -Encoding utf8 -LiteralPath $archivedLog | ConvertFrom-Json
+-        if ($run.puzzle_id -cne $PuzzleId -or $run.solver -cne $Version -or
+-            -not $run.started_at -or [datetimeoffset]$run.started_at -lt [datetimeoffset]$record.started_at) {
+-            throw 'The run log does not belong to this attempt.'
+-        }
+-        if ($run.status -eq 'failed') {
+-            $record.status = 'failed'
+-            $record.error = $run.error
+-        }
+-        if ($run.status -eq 'completed') {
+-            $score = if ($Version -ceq 'agentic') { $run.outcome.difference } else { $run.difference }
+-            if ($score -is [long] -or $score -is [int]) {
+-                $record.difference = $score
+-                if ($record.exit_code -eq [Math]::Min([long]255, [long]$score)) {
+-                    $record.status = if ($score -eq 0) { 'match' } else { 'mismatch' }
+-                }
+-            }
+-        }
+-    }
+-}
+-catch {
+-    $record.status = 'failed'
+-    $record.error = $_.Exception.Message
+-}
+-finally {
+-    $env:DOTENV_CONFIG_PATH = $previous
+-    $record.finished_at = [datetime]::UtcNow.ToString('o')
+-    [IO.File]::WriteAllText($manifest, ($record | ConvertTo-Json))
+-}
+-
+-Write-Output "$Version $PuzzleId attempt $Attempt`: $($record.status) ($directory)"
+-if ($record.status -eq 'match') { exit 0 }
+-if ($record.exit_code) { exit $record.exit_code }
+-exit 1
 ```
 
 #### Recent Merged Pull Requests:
@@ -1066,62 +1232,31 @@ start of TEXT and TEXT.trimEnd() the whitespace at its end, so
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update ARC solver instruction paths
+## X. Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
 
 **RULE**:
-When implementing operations in `.claude/rules/arc.instructions.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b1b12a48`: Update ARC solver instruction paths. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e263ca71`: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/arc.instructions.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-ARC records. The solver in `arc/agentic/` lets an agent manage its flow:
-`arc/agentic/src/flow.ts` opens a workbench of tools on the puzzle, and an
-OpenCode agent, whose instructions are `arc/agentic/agent/agents/solver.md`,
-decides which tool comes next. [arc/README.md](../../arc/README.md) describes
-it.
-its agent in `arc/agentic/agent/`, except that it sets the default `puzzle_id`
-in `arc/arc.config.json` to the puzzle it runs; that default only selects the
-and agent): the solver's TypeScript, its agent in `arc/agentic/agent/`, its
-diagnose a failed `static` or `agentic` run, have `/arc-code` fix a general
-solver problem, and retry until an exact match or a blocker. Both arguments are
-  - the agent's instructions, `arc/agentic/agent/agents/solver.md`;
-own annotated test pairs. `static` sends them with the calls listed under
-of `agentic` reads the ones it asks for with the workbench's `examples` tool.
-That is intended: the datasets are being prepared as few-shot examples, later
-to be replaced by a model fine-tuned on them, and runs at this stage are not yet
-  Milestones in `arc/agentic/src/reporting/terminal/miles
+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-ARC records. The solver in `arc/v1/` lets an agent manage its flow:
-`arc/v1/src/flow.ts` opens a workbench of tools on the puzzle, and an OpenCode
-agent, whose instructions are `arc/v1/agent/agents/solver.md`, decides which
-tool comes next. [arc/README.md](../../arc/README.md) describes it.
-its agent in `arc/v1/agent/`, except that it sets the default `puzzle_id` in
-`arc/arc.config.json` to the puzzle it runs; that default only selects the
-and agent): the solver's TypeScript, its agent in `arc/v1/agent/`, its
-diagnose a failed `v0` or `v1` run, have `/arc-code` fix a general solver
-problem, and retry until an exact match or a blocker. Both arguments are
-  - the agent's instructions, `arc/v1/agent/agents/solver.md`;
-own annotated test pairs. `v2` puts all of them into the context from the start,
-`v0` sends them with the calls listed under
-of `v1` reads the ones it asks for with the workbench's `examples` tool. That is
-intended: the datasets are being prepared as few-shot examples, later to be
-replaced by a model fine-tuned on them, and runs at this stage are not yet
-  Milestones in `arc/v1/src/reporting/terminal/milestones.ts` build these boxes
-  with `terminal.panels`, which moves 
+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b1b12a48` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e263ca71` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

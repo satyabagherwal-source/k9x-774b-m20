@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T23:41:25.277Z",
+  "last_updated": "2026-12-23T23:58:11.910Z",
   "total_records": 4707,
   "domains": {
     "A": {
@@ -11545,8 +11545,8 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ming-Image-0.1-Design Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ming-image-0-1-design-research-knowledge-intelligence-inclusionai.md",
       "repository": "inclusionAI/Ming-Image-0.1-Design",
-      "content_hash": "edac6a1c11d331692da9493e19eb7a188f0cf40194da6a34ab645a4d17ed66a8",
-      "created_at": "2026-12-19T02:17:53.751Z"
+      "content_hash": "2d9bc694bb8e82c2a1a6cc1aef492b6add74ba250e64608fe865b391b207d915",
+      "created_at": "2026-12-23T23:57:43.607Z"
     },
     "domain_intelligence-product-intelligence-pimalaya-himalaya-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-pimalaya-himalaya-core-invariants",
@@ -11629,8 +11629,8 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ming-image-0.1-design-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ming-image-0-1-design-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-inclusionai-ming-image-0.1-design-learnings",
-      "content_hash": "6a339ff0b18a173ce2dd13af8b0138a3b6b520335e892139b92e8c7d9590a510",
-      "created_at": "2026-12-19T02:18:17.361Z"
+      "content_hash": "09697a91bb89865ecf0fa2d2d4e62dc194a49a90f5b17e584bc9b5d471fc8baf",
+      "created_at": "2026-12-23T23:58:07.798Z"
     },
     "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-core-invariants",
@@ -14221,8 +14221,8 @@
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "repository": "Ontos-AI/knowhere",
-      "content_hash": "107c0b54aa66b1e35984cf9f26a1a33c5ab79cfc1b5c146ff8f0528bf448d919",
-      "created_at": "2026-12-22T08:06:24.012Z"
+      "content_hash": "3cf5d18f8ab918224193e05977b11129e4c4e4ae5556ae201d3a85f784bcd9f7",
+      "created_at": "2026-12-23T23:58:00.598Z"
     },
     "DOM-J-44A35728": {
       "record_id": "DOM-J-44A35728",
@@ -14287,8 +14287,8 @@
       "title": "Architecture Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-learnings-architecture-intelligence-ontos-ai-knowhere-learning.md",
       "repository": "ontos-ai-knowhere-learnings",
-      "content_hash": "356db1beda0ffe63773ada8be4a561ba18497986958950a08cbd59890d254f75",
-      "created_at": "2026-12-22T08:06:30.131Z"
+      "content_hash": "09ddedeefd658bc953827f503481de881510f410a8cedb9afe3441f84deaf5a0",
+      "created_at": "2026-12-23T23:58:11.910Z"
     },
     "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants",
@@ -18470,8 +18470,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "ca21f070f46f0bf5baf3f9f033acab57ac138a26b842b3b1bb77d634c9552d81",
-      "created_at": "2026-12-23T20:47:27.471Z"
+      "content_hash": "ecbc304dfd837445ffc0b7504d904abb55f9e7963ddb272120ac3330d9aabd86",
+      "created_at": "2026-12-23T23:58:03.113Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -27736,8 +27736,8 @@
       "title": "Content & Information Intelligence: Permify/permify Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-permify-permify-content-information-intelligence-permify-permify-core-invariants.md",
       "repository": "Permify/permify",
-      "content_hash": "f1b32909daecce1e59bd2a9fb87df6d9ddcf49cee7c12cc1254f8fc109d93ad7",
-      "created_at": "2026-12-09T01:18:31.875Z"
+      "content_hash": "5e6b6a2162e122bd787bce077cd8e9483066c89aea09c57ad279c607b9b63513",
+      "created_at": "2026-12-23T23:57:55.074Z"
     },
     "DOM-D-C8024830": {
       "record_id": "DOM-D-C8024830",
@@ -27805,8 +27805,8 @@
       "title": "Content & Information Intelligence: permify-permify-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-permify-permify-learnings-content-information-intelligence-permify-permify-learn.md",
       "repository": "permify-permify-learnings",
-      "content_hash": "c73ff29a5920d2101a80d971c382d4cf91c94a0e6cbfc9e76c3bdfbef3e82273",
-      "created_at": "2026-12-04T01:18:35.130Z"
+      "content_hash": "961cef16cad056e56a2a23a71f2fd2b0a8d1f0e7c540daabb6843948d52bc9a4",
+      "created_at": "2026-12-23T23:58:09.694Z"
     },
     "domain_intelligence-content-information-intelligence-karmada-io-karmada-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-karmada-io-karmada-core-invariants",

@@ -505,8 +505,8 @@
     "sourceUrl": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design",
     "sourceVersion": "hf-inclusionai-ming-image-0.1-design",
     "license": "Open-Source",
-    "contentHash": "a0235b67b79146297770c0f873df547e6d8e4097db7d2dad799717160d1ed6f0",
-    "lastHarvestedAt": "2026-12-19T02:17:53.182Z",
+    "contentHash": "4a1cc0260bce7ce20445c7c61120988c17305c0e35ae7b664b7c168b42ce9bb6",
+    "lastHarvestedAt": "2026-12-23T23:57:43.056Z",
     "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "87fad7d5",
+    "sourceVersion": "e263ca71",
     "license": "Apache-2.0",
-    "contentHash": "ade9647280e0045439c223364f203e80a02121d5170878606092df8b714b10a8",
-    "lastHarvestedAt": "2026-12-23T21:49:30.151Z",
+    "contentHash": "253e45fafa623b4edbe1105be4d40f3f69e7b904b0d2bd651e20e697609bbb8e",
+    "lastHarvestedAt": "2026-12-23T23:58:02.121Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2293,10 +2293,10 @@
     "repository": "Ontos-AI/knowhere",
     "platform": "github",
     "sourceUrl": "https://github.com/Ontos-AI/knowhere",
-    "sourceVersion": "323e132d",
+    "sourceVersion": "5fbf8f24",
     "license": "Apache-2.0",
-    "contentHash": "cedb57c169ef1461c28d80264c7fb09fdc130975f9aabfe1dcaf4c7363d6cb54",
-    "lastHarvestedAt": "2026-12-22T08:06:22.361Z",
+    "contentHash": "6a3474c9b47c78d2db652b880f279473b50a8ebca984e38970c14fa10be27c29",
+    "lastHarvestedAt": "2026-12-23T23:57:59.601Z",
     "learningId": "learn-github-ontos-ai-knowhere"
   },
   "bitterbot-ai-bitterbot-desktop": {
@@ -2683,10 +2683,10 @@
     "repository": "Permify/permify",
     "platform": "github",
     "sourceUrl": "https://github.com/Permify/permify",
-    "sourceVersion": "19612685",
+    "sourceVersion": "b2615316",
     "license": "AGPL-3.0",
-    "contentHash": "ec83b1abb126eb93bf0e372131aa819ab34e74037ea1e2ed673590198f6255ff",
-    "lastHarvestedAt": "2026-12-09T01:18:31.241Z",
+    "contentHash": "de875caae6a2332659907998e4bf921d478e3f4241551f367dcdb06d7168ab98",
+    "lastHarvestedAt": "2026-12-23T23:57:54.069Z",
     "learningId": "learn-github-permify-permify"
   },
   "rustls-rustls": {

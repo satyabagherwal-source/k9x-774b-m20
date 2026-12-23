@@ -21439,3 +21439,7 @@
 | `CYCLE-20261223-0G7S` | `2026-12-23T23:40:59.800Z` | `XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md` | Yes (`1e8b73ee...`) |
 | `CYCLE-20261223-0GZO` | `2026-12-23T23:41:00.804Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md` | Yes (`ae377861...`) |
 | `CYCLE-20261223-0RAT` | `2026-12-23T23:41:14.165Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15688` | Yes (`9a78818d...`) |
+| `CYCLE-20261223-LYBT` | `2026-12-23T23:57:43.049Z` | `inclusionAI/Ming-Image-0.1-Design` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md` | Yes (`4a1cc026...`) |
+| `CYCLE-20261223-M6TR` | `2026-12-23T23:57:54.063Z` | `Permify/permify` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15689` | Yes (`de875caa...`) |
+| `CYCLE-20261223-MB3F` | `2026-12-23T23:57:59.595Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15690` | Yes (`6a3474c9...`) |
+| `CYCLE-20261223-MD1E` | `2026-12-23T23:58:02.114Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3556` | Yes (`253e45fa...`) |

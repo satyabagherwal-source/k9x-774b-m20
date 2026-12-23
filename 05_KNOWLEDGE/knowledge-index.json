@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T23:41:25.594Z",
+  "last_updated": "2026-12-23T23:58:12.324Z",
   "total_verified_learnings": 9397,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40287,
+  "total_items": 40291,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -60103,13 +60103,13 @@
       "rule_number": 3556,
       "title": "Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "f7384233",
+      "source_version": "e263ca71",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-23T17:45:51.095Z"
+      "verified_at": "2026-12-23T23:58:01.629Z"
     },
     "rule-3557": {
       "learning_id": "rule-3557",
@@ -113919,9 +113919,9 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ming-Image-0.1-Design Core Invariants",
       "repository": "inclusionAI/Ming-Image-0.1-Design",
       "source_version": "hf-inclusionai-ming-image-0.1-design",
-      "content_hash": "edac6a1c11d331692da9493e19eb7a188f0cf40194da6a34ab645a4d17ed66a8",
+      "content_hash": "2d9bc694bb8e82c2a1a6cc1aef492b6add74ba250e64608fe865b391b207d915",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T02:17:53.751Z"
+      "persisted_at": "2026-12-23T23:57:43.607Z"
     },
     "candidate_directive-fix-fix-what-the-local-stores-campaign-found-in-maildir-and-mbox": {
       "item_id": "candidate_directive-fix-fix-what-the-local-stores-campaign-found-in-maildir-and-mbox",
@@ -114027,9 +114027,9 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ming-image-0.1-design-learnings Core Invariants",
       "repository": "hf-inclusionai-ming-image-0.1-design-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a339ff0b18a173ce2dd13af8b0138a3b6b520335e892139b92e8c7d9590a510",
+      "content_hash": "09697a91bb89865ecf0fa2d2d4e62dc194a49a90f5b17e584bc9b5d471fc8baf",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T02:18:17.361Z"
+      "persisted_at": "2026-12-23T23:58:07.798Z"
     },
     "candidate_directive-record-the-board-signature-after-autoroute-import_ses-and-refill_zones": {
       "item_id": "candidate_directive-record-the-board-signature-after-autoroute-import_ses-and-refill_zones",
@@ -223849,8 +223849,8 @@
       "slug": "ontos-ai-knowhere",
       "platform": "github",
       "source_url": "https://github.com/Ontos-AI/knowhere",
-      "source_version": "323e132d",
-      "content_hash": "cedb57c169ef1461c28d80264c7fb09fdc130975f9aabfe1dcaf4c7363d6cb54",
+      "source_version": "5fbf8f24",
+      "content_hash": "6a3474c9b47c78d2db652b880f279473b50a8ebca984e38970c14fa10be27c29",
       "dossier_path": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "promoted_rules": [
@@ -223983,6 +223983,11 @@
           "number": 15413,
           "title": "Non-Buffering ASGI Scope Mutation for Correlation Tracing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15690,
+          "title": "Empirical Invariant Guard in transcriber.py",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223990,7 +223995,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T08:06:21.939Z",
+      "verified_at": "2026-12-23T23:57:59.038Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224032,10 +224037,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "323e132d",
-      "content_hash": "107c0b54aa66b1e35984cf9f26a1a33c5ab79cfc1b5c146ff8f0528bf448d919",
+      "source_version": "5fbf8f24",
+      "content_hash": "3cf5d18f8ab918224193e05977b11129e4c4e4ae5556ae201d3a85f784bcd9f7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T08:06:24.012Z"
+      "persisted_at": "2026-12-23T23:58:00.598Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere",
@@ -224044,10 +224049,10 @@
       "relative_path": "08_VERIFICATION/ontos-ai-knowhere-verification-protocol-empirical-defect-shield-for-ontos-ai-kno.md",
       "title": "Verification Protocol: Empirical Defect Shield for Ontos-AI/knowhere",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "323e132d",
-      "content_hash": "2569d6ef64f9a3a7a2b54d1ee9ff2daa1710a8e4b44f8c3295ae5a2e706846b4",
+      "source_version": "5fbf8f24",
+      "content_hash": "2553bc9c6d6eaa7c27463c6f5d88303bc443f955c977971a76b6d5c5ce64d8d1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T08:06:24.653Z"
+      "persisted_at": "2026-12-23T23:58:01.049Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv",
@@ -224069,9 +224074,9 @@
       "title": "Architecture Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "356db1beda0ffe63773ada8be4a561ba18497986958950a08cbd59890d254f75",
+      "content_hash": "09ddedeefd658bc953827f503481de881510f410a8cedb9afe3441f84deaf5a0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T08:06:30.131Z"
+      "persisted_at": "2026-12-23T23:58:11.910Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere-learnings",
@@ -224081,9 +224086,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ontos-ai-knowhere-learnings",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "08376cd2edb211659b210ac9699a0de95b127bf4ce0b48b6563c173e7398cf6b",
+      "content_hash": "ff3f06b5136506268f7c16318f2b01c781336d83944992bb857fc99eeb688eb0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T08:06:30.648Z"
+      "persisted_at": "2026-12-23T23:58:12.324Z"
     },
     "learn-github-gardener-gardener": {
       "learning_id": "learn-github-gardener-gardener",
@@ -239156,8 +239161,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "87fad7d5",
-      "content_hash": "ade9647280e0045439c223364f203e80a02121d5170878606092df8b714b10a8",
+      "source_version": "e263ca71",
+      "content_hash": "253e45fafa623b4edbe1105be4d40f3f69e7b904b0d2bd651e20e697609bbb8e",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -240042,7 +240047,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T21:49:29.589Z",
+      "verified_at": "2026-12-23T23:58:01.629Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240096,10 +240101,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "87fad7d5",
-      "content_hash": "0aecb61c3a1e1486260abae1f347ab7f5a14e594c89269503211ff1ee52a96ad",
+      "source_version": "e263ca71",
+      "content_hash": "00c9448887452f81a3948bfb46038651a857308d97905113b108663ae9be7ed7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T21:49:32.006Z"
+      "persisted_at": "2026-12-23T23:58:03.889Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -241699,13 +241704,13 @@
       "item_id": "candidate_directive-merge-branch-main-of-https-github-com-nucleoidai-nucleoid",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BR48-merge-branch-main-of-https-github-com-nucleoidai-nucleoid.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MDGJ-merge-branch-main-of-https-github-com-nucleoidai-nucleoid.md",
       "title": "Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "f7384233",
-      "content_hash": "3a8912012164d87e975ffa490714c22bd3672fb2ad13f37b6a6e0b51a2212a42",
+      "source_version": "e263ca71",
+      "content_hash": "cded2c61e887651b4c4b75ccb8eb0fa7537602f807fd5877f880898e2ab068b9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T17:45:52.138Z"
+      "persisted_at": "2026-12-23T23:58:02.660Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-argmaxinc-whisperkit-coreml-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-argmaxinc-whisperkit-coreml-learnings-core-in",
@@ -242315,10 +242320,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b1b12a48",
-      "content_hash": "ca21f070f46f0bf5baf3f9f033acab57ac138a26b842b3b1bb77d634c9552d81",
+      "source_version": "e263ca71",
+      "content_hash": "ecbc304dfd837445ffc0b7504d904abb55f9e7963ddb272120ac3330d9aabd86",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T20:47:27.471Z"
+      "persisted_at": "2026-12-23T23:58:03.113Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -286914,8 +286919,8 @@
       "slug": "permify-permify",
       "platform": "github",
       "source_url": "https://github.com/Permify/permify",
-      "source_version": "19612685",
-      "content_hash": "ec83b1abb126eb93bf0e372131aa819ab34e74037ea1e2ed673590198f6255ff",
+      "source_version": "b2615316",
+      "content_hash": "de875caae6a2332659907998e4bf921d478e3f4241551f367dcdb06d7168ab98",
       "dossier_path": "07_PROJECT_LEARNING/permify-permify-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/permify-permify-learnings.md",
       "promoted_rules": [
@@ -286938,6 +286943,11 @@
           "number": 13019,
           "title": "bound recursion in Expand and LookupSubject",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15689,
+          "title": "Empirical Invariant Guard in check.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -286945,7 +286955,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T01:18:30.895Z",
+      "verified_at": "2026-12-23T23:57:53.555Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286987,10 +286997,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-permify-permify-content-information-intelligence-permify-permify-core-invariants.md",
       "title": "Content & Information Intelligence: Permify/permify Core Invariants",
       "repository": "Permify/permify",
-      "source_version": "19612685",
-      "content_hash": "f1b32909daecce1e59bd2a9fb87df6d9ddcf49cee7c12cc1254f8fc109d93ad7",
+      "source_version": "b2615316",
+      "content_hash": "5e6b6a2162e122bd787bce077cd8e9483066c89aea09c57ad279c607b9b63513",
       "domain_letter": "I",
-      "persisted_at": "2026-12-09T01:18:31.875Z"
+      "persisted_at": "2026-12-23T23:57:55.074Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-permify-permify": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-permify-permify",
@@ -286999,10 +287009,10 @@
       "relative_path": "08_VERIFICATION/permify-permify-verification-protocol-empirical-defect-shield-for-permify-permif.md",
       "title": "Verification Protocol: Empirical Defect Shield for Permify/permify",
       "repository": "Permify/permify",
-      "source_version": "19612685",
-      "content_hash": "888dd3cede25aa4b19c02fc2a31d1b3854c1c07b72016be6031a2997b02b04d9",
+      "source_version": "b2615316",
+      "content_hash": "e335df5446761f8f4e9a505e98202cb61e6d0485a745b02e1d384dd576872121",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T01:18:32.135Z"
+      "persisted_at": "2026-12-23T23:57:55.495Z"
     },
     "domain_intelligence-technical-construction-intelligence-1jehuang-jcode-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-1jehuang-jcode-learnings-core-invariants",
@@ -287060,9 +287070,9 @@
       "title": "Content & Information Intelligence: permify-permify-learnings Core Invariants",
       "repository": "permify-permify-learnings",
       "source_version": "HEAD",
-      "content_hash": "c73ff29a5920d2101a80d971c382d4cf91c94a0e6cbfc9e76c3bdfbef3e82273",
+      "content_hash": "961cef16cad056e56a2a23a71f2fd2b0a8d1f0e7c540daabb6843948d52bc9a4",
       "domain_letter": "I",
-      "persisted_at": "2026-12-04T01:18:35.130Z"
+      "persisted_at": "2026-12-23T23:58:09.694Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-permify-permify-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-permify-permify-learnings",
@@ -287072,9 +287082,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for permify-permify-learnings",
       "repository": "permify-permify-learnings",
       "source_version": "HEAD",
-      "content_hash": "bfb022cbca0b65037f29c0711faf5ad97d99370c4547bff5d3ac02f7e2d870c0",
+      "content_hash": "6a99bac553672993b9c7cd4ac4ec8d972e97b508b4912d01cd818e7f04653671",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T01:18:35.380Z"
+      "persisted_at": "2026-12-23T23:58:10.101Z"
     },
     "rule-8829": {
       "learning_id": "rule-8829",
@@ -309318,7 +309328,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design",
       "source_version": "hf-inclusionai-ming-image-0.1-design",
-      "content_hash": "a0235b67b79146297770c0f873df547e6d8e4097db7d2dad799717160d1ed6f0",
+      "content_hash": "4a1cc0260bce7ce20445c7c61120988c17305c0e35ae7b664b7c168b42ce9bb6",
       "dossier_path": "07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md",
       "promoted_rules": [],
@@ -309327,7 +309337,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T02:17:52.688Z",
+      "verified_at": "2026-12-23T23:57:42.560Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -374587,10 +374597,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "87fad7d5",
-      "content_hash": "ef138f26741714bf24c0b3941130e362152e3d050a1da6d50a90aa2a30afc2d5",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-23T21:49:31.587Z"
+      "source_version": "e263ca71",
+      "content_hash": "20892ab52b59b6c2dcb06c24d940ae619aa52f7128a88d19a59125b966fb5531",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T23:58:03.522Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -566839,6 +566849,58 @@
       "content_hash": "d03ed129dfcf909b65be96c9a5d9f2d07935cf5e3ac234960023a2ca22487748",
       "domain_letter": "G",
       "persisted_at": "2026-12-23T23:41:24.919Z"
+    },
+    "rule-15689": {
+      "learning_id": "rule-15689",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15689,
+      "title": "Empirical Invariant Guard in check.go",
+      "source_url": "https://github.com/Permify/permify",
+      "source_version": "b2615316",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T23:57:53.555Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-check-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-check-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MIJD-empirical-invariant-guard-in-check-go.md",
+      "title": "Empirical Invariant Guard in check.go",
+      "repository": "permify-permify-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d5fa548950a69716a27310bb62277cfbf789602d8db2147197ddd1360bbf028f",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-23T23:58:09.242Z"
+    },
+    "rule-15690": {
+      "learning_id": "rule-15690",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15690,
+      "title": "Empirical Invariant Guard in transcriber.py",
+      "source_url": "https://github.com/Ontos-AI/knowhere",
+      "source_version": "5fbf8f24",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T23:57:59.038Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-transcriber-py": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-transcriber-py",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MK8S-empirical-invariant-guard-in-transcriber-py.md",
+      "title": "Empirical Invariant Guard in transcriber.py",
+      "repository": "ontos-ai-knowhere-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c27ff013e197aa7eb31a09265792bcfc719f2d1602394b91800a838297adca35",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-23T23:58:11.453Z"
     }
   },
   "ai-builder-brain": {

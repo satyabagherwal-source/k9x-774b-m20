@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T23:41:24.919Z",
+  "last_updated": "2026-12-23T23:58:11.453Z",
   "directives": [
     {
       "id": "CD-001",
@@ -12474,11 +12474,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-BR48",
+      "id": "CD-MDGJ",
       "directive_title": "Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid",
       "source_repo": "NucleoidAI/Nucleoid",
-      "source_commit": "f7384233",
-      "staged_file": "11_INBOX/candidate-directives/CD-BR48-merge-branch-main-of-https-github-com-nucleoidai-nucleoid.md",
+      "source_commit": "e263ca71",
+      "staged_file": "11_INBOX/candidate-directives/CD-MDGJ-merge-branch-main-of-https-github-com-nucleoidai-nucleoid.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
       "date_staged": "2026-12-23",
@@ -184715,6 +184715,46 @@
       "source_repo": "crate-crate",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5F4D57-limitdistinct-on-object-sub-column-of-a-.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-MIJD",
+      "directive_title": "Empirical Invariant Guard in check.go",
+      "source_repo": "permify-permify-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MIJD-empirical-invariant-guard-in-check-go.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-MK8S",
+      "directive_title": "Empirical Invariant Guard in transcriber.py",
+      "source_repo": "ontos-ai-knowhere-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MK8S-empirical-invariant-guard-in-transcriber-py.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-839829",
+      "directive_title": "Empirical Invariant Guard in check.go",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "permify-permify",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-839829-empirical-invariant-guard-in-check-go.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-REV-ACAC5A",
+      "directive_title": "Empirical Invariant Guard in transcriber.py",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ontos-ai-knowhere",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-ACAC5A-empirical-invariant-guard-in-transcriber.md",
       "staged_date": "2026-12-23"
     }
   ]

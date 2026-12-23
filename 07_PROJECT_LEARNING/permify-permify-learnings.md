@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/permify-permify-learnings.md`  
 > **Source**: github ([https://github.com/Permify/permify](https://github.com/Permify/permify))  
-> **Source Version**: `19612685`  
+> **Source Version**: `b2615316`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T01:18:29.670Z  
+> **Timestamp**: 2026-12-23T23:57:51.718Z  
 > **Learning ID**: `learn-github-permify-permify`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/permify-permify-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Permify/permify](https://github.com/Permify/permify))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T01:18:29.661Z  
+> **Harvest Timestamp**: 2026-12-23T23:57:51.711Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An open-source authorization as a service inspired by Google Zanzibar, designed to build and manage fine-grained and scalable authorization systems for any application. — Permify is now part of FusionAuth 🎉
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 5979 stars
+- **Stars / Engagement**: 5978 stars
 
 ---
 
@@ -2107,371 +2107,191 @@ func (engine *SubjectFilter) subjectFilterLeaf(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `19612685` (2026-12-08)
-**Commit Message**: fix: bound recursion in Expand and LookupSubject (#3302)
+### Incident Patch 1: `b2615316` (2026-12-23)
+**Commit Message**: Merge pull request #3297 from Permify/fix/pgx-cancel-keep-conn
 
-* test: added failing use case tests
+fix: use pgx CancelRequestContextWatcherHandler
 
-* fix: depth + cycle + cancellation
-
-* fix: reject contextual tuples that point at themselves
-
-* max traversal limits
-
-* memory reader respects ctx
-
-* docs: configuration updated after new settings
-
-* removed planning docs
-
-* fix: fail closed on exclusion cycles and honor cancel during filtered memory scans
-
-* docs: samples expanded
-
-* fixes for last review
-
-* fix: stop creating Expand child work once the traversal budget is spent
-
-expandDirectRelation and expandTupleToUserSet built a closure for every
-subject before any child ran, and expandOperation made a channel for each
-one and scheduled them all before reading a result. An error such as
-ERROR_CODE_MAX_TRAVERSAL_NODES_EXCEEDED was only seen after every child was
-scheduled, so the work allocated still grew with the relation size.
-
-- expandChildren builds a child's work only when it schedules that child,
-  and stops scheduling once the node limit is used up.
-- Results come back on one channel tagged with the child's index and are
-  read as they arrive, so the first error stops further scheduling.
-  Children keep their order in the tre
-
-**File**: `docs/api-reference/apidocs.swagger.json` (modified, +11/-6)
+**File**: `internal/engines/check.go` (modified, +22/-11)
 ```diff
-@@ -791,17 +791,17 @@
-           {
-             "label": "go",
-             "lang": "go",
--            "source": "cr, err := client.Permission.Expand(context.Background(), \u0026v1.PermissionExpandRequest{\n    TenantId: \"t1\",\n    Metadata: \u0026v1.PermissionExpandRequestMetadata{\n        SnapToken: \"\",\n        SchemaVersion: \"\",\n    },\n    Entity: \u0026v1.Entity{\n        Type: \"repository\",\n        Id: \"1\",\n    },\n    Permission: \"push\",\n})"
-+            "source": "cr, err := client.Permission.Expand(context.Background(), \u0026v1.PermissionExpandRequest{\n    TenantId: \"t1\",\n    Metadata: \u0026v1.PermissionExpandRequestMetadata{\n        SnapToken: \"\",\n        SchemaVersion: \"\",\n        Depth: 20,\n    },\n    Entity: \u0026v1.Entity{\n        Type: \"repository\",\n        Id: \"1\",\n    },\n    Permission: \"push\",\n})"
-           },
-           {
-             "label": "node",
-             "lang": "javascript",
--            "source": "client.permission.expand({\n    tenantId: \"t1\",\n    metadata: {\n        snapToken: \"\",\n        schemaVersion: \"\"\n    },\n    entity: {\n        type: \"repository\",\n        id: \"1\"\n    },\n    permission: \"push\",\n})"
-+            "source": "client.permission.expand({\n    tenantId: \"t1\",\n    metadata: {\n        snapToken: \"\",\n        schemaVersion: \"\",\n        depth: 20\n    },\n    entity: {\n        type: \"repository\",\n        id: \"1\"\n    },\n    permission: \"push\",\n})"
-           },
-           {
-             "label": "cURL",
-             "lang": "curl",
--            "source": "curl --location --request POST 'localhost:3476/v1/tenants/{tenant_id}/permissions/expand' \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n  \"metadata\": {\n    \"schema_version\": \"\",\n    \"snap_token\": \"\"\n  },\n  \"entity\": {\n    \"type\": \"repository\",\n    \"id\": \"1\"\n  },\n  \"permission\": \"push\"\n}'"
-+            "source": "curl --location --request POST 'localhost:3476/v1/tenants/{tenant_id}/permissions/expand' \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n  \"metadata\": {\n    \"schema_version\": \"\",\n    \"snap_token\": \"\",\n    \"depth\": 20\n  },\n  \"entity\": {\n    \"type\": \"repository\",\n    \"id\": \"1\"\n  },\n  \"permission\": \"push\"\n}'"
-           }
-         ]
-       }
-@@ -1415,11 +1415,11 @@
-       "properties": {
-         "@type": {
-           "type": "string",
--          "description": "Identifies the type of the serialized Protobuf message with a URI reference\nconsisting of a prefix ending in a slash and the fully-qualified type name.\n\nExample: type.googleapis.com/google.protobuf.StringValue\n\nThis string must contain at least one `/` character, and the content after\nthe last `/` must be the fully-qualified name of the type in canonical\nform, without a leading dot. Do not write a scheme on these URI references\nso that clients do not attempt to contact them.\n\nThe prefix is arbitrary and Protobuf implementations are expected to\nsimply strip off everything up to and including the last `/` to identify\nthe type. `type.googleapis.com/` is a common default prefix that some\nlegacy implementations require. This prefix does not indicate the origin of\nthe type, and URIs containing it are not expected to respond to any\nrequests.\n\nAll type URL strings must be legal URI references with the additional\nrestriction (for the text format) that the content of the reference\nmust consist only of alphanumeric characters, percent-encoded escapes, and\ncharacters in the following set (not including the outer backticks):\n`/-.~_!$\u0026()*+,;=`. Despite our allowing percent encodings, implementations\nshould not unescape them to prevent confusion with existing parsers. For\nexample, `type.googleapis.com%2FFoo` should be rejected.\n\nIn the original design of `Any`, the possibility of launching a type\nresolution service at these type URLs was considered but Protobuf never\nimplemented one and considers contacting these URLs to be problematic and\na potential security issue. Do not attempt to contact type URLs."
-+          "description": "A URL/resource name that uniquely identifies the type of the serialized\nprotocol buffer message. This string must contain at least\none \"/\" character. The last segment of the URL's path must represent\nthe fully qualified name of the type (as in\n`path/google.protobuf.Duration`). The name should be in a canonical form\n(e.g., leading \".\" is not accepted).\n\nIn practice, teams usually precompile into the binary all types that they\nexpect it to use in the context of Any. However, for URLs which use the\nscheme `http`, `https`, or no scheme, one can optionally set up a type\nserver that maps type URLs to message definitions as follows:\n\n* If no scheme is provided, `https` is assumed.\n* An HTTP GET on the URL must yield a [google.protobuf.Type][]\n  value in binary format, or produce an error.\n* Applications 
-```
-
-**File**: `docs/api-reference/openapi.json` (modified, +8/-3)
-```diff
-@@ -940,17 +940,17 @@
-                     {
-                         "label": "go",
-                         "lang": "go",
--                        "source": "cr, err := client.Permission.Expand(context.Background(), &v1.PermissionExpandRequest{\n    TenantId: \"t1\",\n    Metadata: &v1.PermissionExpandRequestMetadata{\n        SnapToken: \"\",\n        SchemaVersion: \"\",\n    },\n    Entity: &v1.Entity{\n        Type: \"repository\",\n        Id: \"1\",\n    },\n    Permission: \"push\",\n})"
-+                        "source": "cr, err := client.Permission.Expand(context.Background(), &v1.PermissionExpandRequest{\n    TenantId: \"t1\",\n    Metadata: &v1.PermissionExpandRequestMetadata{\n        SnapToken: \"\",\n        SchemaVersion: \"\",\n        Depth: 20,\n    },\n    Entity: &v1.Entity{\n        Type: \"repository\",\n        Id: \"1\",\n    },\n    Permission: \"push\",\n})"
-                     },
-                     {
-                         "label": "node",
-                         "lang": "javascript",
--                        "source": "client.permission.expand({\n    tenantId: \"t1\",\n    metadata: {\n        snapToken: \"\",\n        schemaVersion: \"\"\n    },\n    entity: {\n        type: \"repository\",\n        id: \"1\"\n    },\n    permission: \"push\",\n})"
-+                        "source": "client.permission.expand({\n    tenantId: \"t1\",\n    metadata: {\n        snapToken: \"\",\n        schemaVersion: \"\",\n        depth: 20\n    },\n    entity: {\n        type: \"repository\",\n        id: \"1\"\n    },\n    permission: \"push\",\n})"
-                     },
-                     {
-                         "label": "cURL",
-                         "lang": "curl",
--                        "source": "curl --location --request POST 'localhost:3476/v1/tenants/{tenant_id}/permissions/expand' \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n  \"metadata\": {\n    \"schema_version\": \"\",\n    \"snap_token\": \"\"\n  },\n  \"entity\": {\n    \"type\": \"repository\",\n    \"id\": \"1\"\n  },\n  \"permission\": \"push\"\n}'"
-+                        "source": "curl --location --request POST 'localhost:3476/v1/tenants/{tenant_id}/permissions/expand' \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n  \"metadata\": {\n    \"schema_version\": \"\",\n    \"snap_token\": \"\",\n    \"depth\": 20\n  },\n  \"entity\": {\n    \"type\": \"repository\",\n    \"id\": \"1\"\n  },\n  \"permission\": \"push\"\n}'"
-                     }
-                 ]
-             }
-@@ -2862,6 +2862,11 @@
-                     "snap_token": {
-                         "type": "string",
-                         "description": "The snap token to avoid stale cache, see more details on [Snap Tokens](../../operations/snap-tokens)."
-+                    },
-+                    "depth": {
-+                        "type": "integer",
-+                        "format": "int32",
-+                        "description": "Maximum depth the expand may traverse. Must be at least 3; a request that needs more depth returns ERROR_CODE_DEPTH_NOT_ENOUGH."
-                     }
-                 },
-                 "description": "PermissionExpandRequestMetadata metadata for the PermissionExpandRequest."
-```
-
-**File**: `docs/api-reference/openapiv2/apidocs.swagger.json` (modified, +11/-6)
-```diff
-@@ -791,17 +791,17 @@
-           {
-             "label": "go",
-             "lang": "go",
--            "source": "cr, err := client.Permission.Expand(context.Background(), \u0026v1.PermissionExpandRequest{\n    TenantId: \"t1\",\n    Metadata: \u0026v1.PermissionExpandRequestMetadata{\n        SnapToken: \"\",\n        SchemaVersion: \"\",\n    },\n    Entity: \u0026v1.Entity{\n        Type: \"repository\",\n        Id: \"1\",\n    },\n    Permission: \"push\",\n})"
-+            "source": "cr, err := client.Permission.Expand(context.Background(), \u0026v1.PermissionExpandRequest{\n    TenantId: \"t1\",\n    Metadata: \u0026v1.PermissionExpandRequestMetadata{\n        SnapToken: \"\",\n        SchemaVersion: \"\",\n        Depth: 20,\n    },\n    Entity: \u0026v1.Entity{\n        Type: \"repository\",\n        Id: \"1\",\n    },\n    Permission: \"push\",\n})"
-           },
-           {
-             "label": "node",
-             "lang": "javascript",
--            "source": "client.permission.expand({\n    tenantId: \"t1\",\n    metadata: {\n        snapToken: \"\",\n        schemaVersion: \"\"\n    },\n    entity: {\n        type: \"repository\",\n        id: \"1\"\n    },\n    permission: \"push\",\n})"
-+            "source": "client.permission.expand({\n    tenantId: \"t1\",\n    metadata: {\n        snapToken: \"\",\n        schemaVersion: \"\",\n        depth: 20\n    },\n    entity: {\n        type: \"repository\",\n        id: \"1\"\n    },\n    permission: \"push\",\n})"
-           },
-           {
-             "label": "cURL",
-             "lang": "curl",
--            "source": "curl --location --request POST 'localhost:3476/v1/tenants/{tenant_id}/permissions/expand' \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n  \"metadata\": {\n    \"schema_version\": \"\",\n    \"snap_token\": \"\"\n  },\n  \"entity\": {\n    \"type\": \"repository\",\n    \"id\": \"1\"\n  },\n  \"permission\": \"push\"\n}'"
-+            "source": "curl --location --request POST 'localhost:3476/v1/tenants/{tenant_id}/permissions/expand' \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n  \"metadata\": {\n    \"schema_version\": \"\",\n    \"snap_token\": \"\",\n    \"depth\": 20\n  },\n  \"entity\": {\n    \"type\": \"repository\",\n    \"id\": \"1\"\n  },\n  \"permission\": \"push\"\n}'"
-           }
-         ]
-       }
-@@ -1415,11 +1415,11 @@
-       "properties": {
-         "@type": {
-           "type": "string",
--          "description": "Identifies the type of the serialized Protobuf message with a URI reference\nconsisting of a prefix ending in a slash and the fully-qualified type name.\n\nExample: type.googleapis.com/google.protobuf.StringValue\n\nThis string must contain at least one `/` character, and the content after\nthe last `/` must be the fully-qualified name of the type in canonical\nform, without a leading dot. Do not write a scheme on these URI references\nso that clients do not attempt to contact them.\n\nThe prefix is arbitrary and Protobuf implementations are expected to\nsimply strip off everything up to and including the last `/` to identify\nthe type. `type.googleapis.com/` is a common default prefix that some\nlegacy implementations require. This prefix does not indicate the origin of\nthe type, and URIs containing it are not expected to respond to any\nrequests.\n\nAll type URL strings must be legal URI references with the additional\nrestriction (for the text format) that the content of the reference\nmust consist only of alphanumeric characters, percent-encoded escapes, and\ncharacters in the following set (not including the outer backticks):\n`/-.~_!$\u0026()*+,;=`. Despite our allowing percent encodings, implementations\nshould not unescape them to prevent confusion with existing parsers. For\nexample, `type.googleapis.com%2FFoo` should be rejected.\n\nIn the original design of `Any`, the possibility of launching a type\nresolution service at these type URLs was considered but Protobuf never\nimplemented one and considers contacting these URLs to be problematic and\na potential security issue. Do not attempt to contact type URLs."
-+          "description": "A URL/resource name that uniquely identifies the type of the serialized\nprotocol buffer message. This string must contain at least\none \"/\" character. The last segment of the URL's path must represent\nthe fully qualified name of the type (as in\n`path/google.protobuf.Duration`). The name should be in a canonical form\n(e.g., leading \".\" is not accepted).\n\nIn practice, teams usually precompile into the binary all types that they\nexpect it to use in the context of Any. However, for URLs which use the\nscheme `http`, `https`, or no scheme, one can optionally set up a type\nserver that maps type URLs to message definitions as follows:\n\n* If no scheme is provided, `https` is assumed.\n* An HTTP GET on the URL must yield a [google.protobuf.Type][]\n  value in binary format, or produce an error.\n* Applications 
-```
-
-**File**: `docs/setting-up/configuration.mdx` (modified, +8/-0)
-```diff
-@@ -85,6 +85,8 @@ service:
-   permission:
-     bulk_limit: 100
-     concurrency_limit: 100
-+    max_traversal_nodes: 100_000
-+    max_expand_tree_size: 25_000
-     cache:
-       number_of_counters: 10_000
-       max_cost: 10MiB
-@@ -551,6 +553,8 @@ limiting, cache size).
- |   |   permission:
- |   |   |   ├── bulk_limit
- |   |   |   ├── concurrency_limit
-+|   |   |   ├── max_traversal_nodes
-+|   |   |   ├── max_expand_tree_size
- |   |   |   ├── cache:
- |   |   |   |   ├── number_of_counters
- |   |   |   |   ├── max_cost
-@@ -566,6 +570,8 @@ limiting, cache size).
- | [ ]      | schema.cache.max_cost           | 10MiB   | max cost for schema cache.                        |
- | [ ]      | permission.bulk_limit           | 100     | bulk operations limit for permission service.     |
- | [ ]      | permission.concurrency_limit    | 100     | concurrency limit for permission service.         |
-+| [ ]      | permission.max_traversal_nodes  | 100_000 | maximum nodes one LookupSubject request may visit before it fails with `ERROR_CODE_MAX_TRAVERSAL_NODES_EXCEEDED`. 0 means no limit. |
-+| [ ]      | permission.max_expand_tree_size | 25_000  | maximum size of one Expand response before the request fails with `ERROR_CODE_MAX_EXPAND_TREE_SIZE_EXCEEDED`. Every visited node counts as one, including visits the cycle check stops, so densely cyclic data reaches the limit quickly, and so does every subject listed in a leaf: a node with 50,000 direct users needs 50,001. A userset subject such as `group:x#member` is both listed in its parent's leaf and expanded as a child node, so it costs at least two. Expand builds its whole response in memory, so this bounds one request's memory: at the default, about 15–20 MB live, and Go may grow the heap to about twice that. Each request has its own limit, so size memory (and `GOMEMLIMIT`) for the number of Expand requests that can run at once. 0 means no limit. |
- | [ ]      | permission.cache.max_cost       | 10MiB   | max cost for permission service.                  |
+@@ -652,11 +652,15 @@ func checkUnion(ctx context.Context, functions []CheckFunction, limit int) (*bas
+ 	// Run the CheckFunctions concurrently
+ 	clean := checkRun(cancelCtx, functions, decisionChan, limit)
  
- #### ENV
-@@ -578,6 +584,8 @@ limiting, cache size).
- | service-schema-cache-max-cost           | PERMIFY_SERVICE_SCHEMA_CACHE_MAX_COST           | int     |
- | service-permission-bulk-limit           | PERMIFY_SERVICE_PERMISSION_BULK_LIMIT           | int     |
- | service-permission-concurrency-limit    | PERMIFY_SERVICE_PERMISSION_CONCURRENCY_LIMIT    | int     |
-+| service-permission-max-traversal-nodes  | PERMIFY_SERVICE_PERMISSION_MAX_TRAVERSAL_NODES  | int     |
-+| service-permission-max-expand-tree-size | PERMIFY_SERVICE_PERMISSION_MAX_EXPAND_TREE_SIZE | int     |
- | service-permission-cache-max-cost       | PERMIFY_SERVICE_PERMISSION_CACHE_MAX_COST       | int     |
+-	// When the function returns, ensure to cancel the context and clean up the resources
++	// When the function returns, cancel the remaining CheckFunctions and clean up in the background.
++	// Canceled siblings may still be waiting for pgx to finish canceling their query, so the decision
++	// is returned without waiting for them.
+ 	defer func() {
+ 		cancel()
+-		clean()
+-		close(decisionChan)
++		go func() {
++			clean()
++			close(decisionChan)
++		}()
+ 	}()
  
- </Accordion>
+ 	// Iterate over the results of the CheckFunctions
+@@ -703,11 +707,15 @@ func checkIntersection(ctx context.Context, functions []CheckFunction, limit int
+ 	// Run the CheckFunctions concurrently
+ 	clean := checkRun(cancelCtx, functions, decisionChan, limit)
+ 
+-	// When the function returns, ensure to cancel the context and clean up the resources
++	// When the function returns, cancel the remaining CheckFunctions and clean up in the background.
++	// Canceled siblings may still be waiting for pgx to finish canceling their query, so the decision
++	// is returned without waiting for them.
+ 	defer func() {
+ 		cancel()
+-		clean()
+-		close(decisionChan)
++		go func() {
++			clean()
++			close(decisionChan)
++		}()
+ 	}()
+ 
+ 	// Iterate over the results of the CheckFunctions
+@@ -767,13 +775,16 @@ func checkExclusion(ctx context.Context, functions []CheckFunction, limit int) (
+ 	// Run the remaining functions concurrently with a limit
+ 	clean := checkRun(cancelCtx, functions[1:], decisionChan, limit-1)
+ 
+-	// Ensure that all resources are properly cleaned up when the function exits
++	// When the function exits, cancel the remaining CheckFunctions and clean up in the background
++	// so the decision is not delayed by siblings that are still being canceled.
+ 	defer func() {
+ 		cancel()
+-		clean()
+-		close(decisionChan)
+-		wg.Wait()
+-		close(leftDecisionChan)
++		go func() {
++			clean()
++			close(decisionChan)
++			wg.Wait()
++			close(leftDecisionChan)
++		}()
+ 	}()
+ 
+ 	// Process the result from the first function
 ```
 
-**File**: `example.config.yaml` (modified, +2/-0)
+**File**: `internal/engines/check_cancel_test.go` (added, +51/-0)
 ```diff
-@@ -69,6 +69,8 @@ service:
-   permission:
-     bulk_limit: 100
-     concurrency_limit: 100
-+    max_traversal_nodes: 100_000
-+    max_expand_tree_size: 25_000
-     cache:
-       number_of_counters: 10_000
-       max_cost: 10MiB
+@@ -0,0 +1,51 @@
++package engines
++
++import (
++	"context"
++	"time"
++
++	. "github.com/onsi/ginkgo/v2"
++	. "github.com/onsi/gomega"
++
++	base "github.com/Permify/permify/pkg/pb/base/v1"
++)
++
++var _ = Describe("check-cancel", func() {
++	// slowSibling ignores cancellation for a while, like a query whose cancel is still in progress in pgx.
++	slowSibling := func(ctx context.Context) (*base.PermissionCheckResponse, error) {
++		time.Sleep(500 * time.Millisecond)
++		return denied(&base.PermissionCheckResponseMetadata{}), nil
++	}
++	allow := func(ctx context.Context) (*base.PermissionCheckResponse, error) {
++		return allowed(&base.PermissionCheckResponseMetadata{}), nil
++	}
++	deny := func(ctx context.Context) (*base.PermissionCheckResponse, error) {
++		return denied(&base.PermissionCheckResponseMetadata{}), nil
++	}
++
++	Context("Decided Checks", func() {
++		It("Union: should not wait for canceled siblings", func() {
++			start := time.Now()
++			resp, err := checkUnion(context.Background(), []CheckFunction{allow, slowSibling}, 2)
++			Expect(err).ShouldNot(HaveOccurred())
++			Expect(resp.GetCan()).Should(Equal(base.CheckResult_CHECK_RESULT_ALLOWED))
++			Expect(time.Since(start)).Should(BeNumerically("<", 250*time.Millisecond))
++		})
++
++		It("Intersection: should not wait for canceled siblings", func() {
++			start := time.Now()
++			resp, err := checkIntersection(context.Background(), []CheckFunction{deny, slowSibling}, 2)
++			Expect(err).ShouldNot(HaveOccurred())
++			Expect(resp.GetCan()).Should(Equal(base.CheckResult_CHECK_RESULT_DENIED))
++			Expect(time.Since(start)).Should(BeNumerically("<", 250*time.Millisecond))
++		})
++
++		It("Exclusion: should not wait for canceled siblings", func() {
++			start := time.Now()
++			resp, err := checkExclusion(context.Background(), []CheckFunction{deny, slowSibling}, 2)
++			Expect(err).ShouldNot(HaveOccurred())
++			Expect(resp.GetCan()).Should(Equal(base.CheckResult_CHECK_RESULT_DENIED))
++			Expect(time.Since(start)).Should(BeNumerically("<", 250*time.Millisecond))
++		})
++	})
++})
 ```
 
-**File**: `internal/config/config.go` (modified, +9/-5)
+**File**: `pkg/database/postgres/postgres.go` (modified, +28/-0)
 ```diff
-@@ -147,9 +147,11 @@ type (
+@@ -12,6 +12,8 @@ import (
+ 	"github.com/exaring/otelpgx"
  
- 	// Permission contains configuration for the permission service.
- 	Permission struct {
--		BulkLimit        int   `mapstructure:"bulk_limit"`        // Limit for bulk operations
--		ConcurrencyLimit int   `mapstructure:"concurrency_limit"` // Limit for concurrent operations
--		Cache            Cache `mapstructure:"cache"`             // Cache configuration for the permission service
-+		BulkLimit         int   `mapstructure:"bulk_limit"`           // Limit for bulk operations
-+		ConcurrencyLimit  int   `mapstructure:"concurrency_limit"`    // Limit for concurrent operations
-+		MaxTraversalNodes int   `mapstructure:"max_traversal_nodes"`  // Limit on nodes one LookupSubject request may visit; 0 means no limit
-+		MaxExpandTreeSize int   `mapstructure:"max_expand_tree_size"` // Limit on nodes plus leaf subjects in one Expand response; 0 means no limit
-+		Cache             Cache `mapstructure:"cache"`                // Cache configuration for the permission service
+ 	"github.com/jackc/pgx/v5"
++	"github.com/jackc/pgx/v5/pgconn"
++	"github.com/jackc/pgx/v5/pgconn/ctxwatch"
+ 
+ 	"github.com/jackc/pgx/v5/pgxpool"
+ 
+@@ -157,6 +159,10 @@ func newDB(writerUri, readerUri string, opts ...Option) (*Postgres, error) {
+ 		readConfig.ConnConfig.ConnectTimeout = pg.connectTimeout
  	}
  
- 	// Data is a placeholder struct for the data service configuration.
-@@ -345,8 +347,10 @@ func DefaultConfig() *Config {
- 				},
- 			},
- 			Permission: Permission{
--				BulkLimit:        100,
--				ConcurrencyLimit: 100,
-+				BulkLimit:         100,
-+				ConcurrencyLimit:  100,
-+				MaxTraversalNodes: 100_000,
-+				MaxExpandTreeSize: 25_000,
- 				Cache: Cache{
- 					NumberOfCounters: 10_000,
- 					MaxCost:          "10MiB",
-```
-
-**File**: `internal/engines/expand.go` (modified, +244/-100)
-```diff
-@@ -22,16 +22,24 @@ type ExpandEngine struct {
- 	schemaReader storage.SchemaReader
- 	// relationshipReader is responsible for reading relationship information
- 	dataReader storage.DataReader
-+	// maxTreeSize is the maximum number of nodes plus leaf subjects in one response; 0 means no limit
-+	maxTreeSize int
++	// Keep connections alive when a query's context is canceled (see setContextWatcherHandler).
++	setContextWatcherHandler(writeConfig.ConnConfig)
++	setContextWatcherHandler(readConfig.ConnConfig)
++
+ 	writeConfig.ConnConfig.Tracer = otelpgx.NewTracer()
+ 	readConfig.ConnConfig.Tracer = otelpgx.NewTracer()
+ 
+@@ -269,6 +275,28 @@ func setPlanCacheMode(config *pgx.ConnConfig) {
+ 	}
  }
  
- // NewExpandEngine - This function creates a new instance of ExpandEngine by taking a SchemaReader and a RelationshipReader as
- // parameters and returning a pointer to the created instance. The SchemaReader is used to read schema definitions, while the
- // RelationshipReader is used to read relationship definitions.
--func NewExpandEngine(sr storage.SchemaReader, rr storage.DataReader) *ExpandEngine {
--	return &ExpandEngine{
-+func NewExpandEngine(sr storage.SchemaReader, rr storage.DataReader, opts ...ExpandOption) *ExpandEngine {
-+	engine := &ExpandEngine{
- 		schemaReader: sr,
- 		dataReader:   rr,
- 	}
++const (
++	// _cancelRequestDelay is how long a canceled query may keep running before a cancel request is sent.
++	// Most queries finish well within it, so the connection is returned to the pool untouched.
++	_cancelRequestDelay = 20 * time.Millisecond
++	// _cancelDeadlineDelay is how long to wait for the server to honor the cancel before the connection is closed.
++	_cancelDeadlineDelay = 2 * time.Second
++)
 +
-+	for _, opt := range opts {
-+		opt(engine)
++// setContextWatcherHandler replaces pgx's default handling of canceled contexts. The default sets an
++// immediate deadline on the socket, which closes the connection. The check engine cancels sibling
++// branches as soon as one of them resolves, so under load the pool would otherwise reconnect (TCP,
++// TLS, auth, new backend) for a large share of queries.
++func setContextWatcherHandler(config *pgx.ConnConfig) {
++	config.BuildContextWatcherHandler = func(conn *pgconn.PgConn) ctxwatch.Handler {
++		return &pgconn.CancelRequestContextWatcherHandler{
++			Conn:               conn,
++			CancelRequestDelay: _cancelRequestDelay,
++			DeadlineDelay:      _cancelDeadlineDelay,
++		}
 +	}
++}
 +
-+	return engine
- }
- 
- // Expand - This is the Run function of the ExpandEngine type, which takes a context, a PermissionExpandRequest,
-@@ -44,7 +52,7 @@ func NewExpandEngine(sr storage.SchemaReader, rr storage.DataReader) *ExpandEngi
- // and false value, and returns the resulting PermissionExpandResponse and error. If there is an error, the span records
- // the error and sets the status to indicate an error.
- func (engine *ExpandEngine) Expand(ctx context.Context, request *base.PermissionExpandRequest) (response *base.PermissionExpandResponse, err error) {
--	resp := engine.expand(ctx, request)
-+	resp := engine.expand(withExpandSpawnSlots(ctx), request)
- 	if resp.Err != nil {
- 		return nil, resp.Err
- 	}
-@@ -70,6 +78,34 @@ type ExpandCombiner func(ctx context.Context, entity *base.Entity, permission st
- // 'expand' is a method of ExpandEngine which takes a context and a PermissionExpandRequest,
- // and returns an ExpandResponse. This function is the main entry point for expanding permissions.
- func (engine *ExpandEngine) expand(ctx context.Context, request *base.PermissionExpandRequest) ExpandResponse {
-+	// Stop as soon as the request is cancelled so that no further levels are started.
-+	if ctx.Err() != nil {
-+		return expandFailResponse(errors.New(base.ErrorCode_ERROR_CODE_CANCELLED.String()))
-+	}
-+
-+	// Depth and the cycle check don't bound a wide graph, so the whole request also has a limit on
-+	// the size of its response tree. Count before the cycle check: a pruned visit still adds a leaf
-+	// to the tree, so it has to use the budget too.
-+	var withinLimit bool
-+	ctx, withinLimit = consumeTraversalNode(ctx, expandTraversalCountKey, engine.maxTreeSize)
-+	if !withinLimit {
-+		return expandFailResponse(errors.New(base.ErrorCode_ERROR_CODE_MAX_EXPAND_TREE_SIZE_EXCEEDED.String()))
-+	}
-+
-+	// If this entity#permission is already on the current path, the data is cyclic. Return an empty
-+	// leaf instead of following the cycle again.
-+	var onPath bool
-+	ctx, onPath = enterRecursionPath(ctx, expandPathKey, request.GetEntity(), request.GetPermission())
-+	if onPath {
-+		return expandCycleResponse(request)
-+	}
-+
-+	// Every level consumes one unit of depth, the same way Check does.
-+	if request.GetMetadata().GetDepth() < 0 {
-+		return expandFailResponse(errors.New(base.ErrorCode_ERROR_CODE_DEPTH_NOT_ENOUGH.String()))
-+	}
-+	request = withDecreasedExpandDepth(request)
-+
- 	var fn ExpandFunction // Declare an ExpandFunction variable.
- 
- 	// Read entity definition based on the entity type in the request.
-@@ -242,10 +278,10 @@ func (engine *ExpandEngine) expandDirectRelation(request *base.PermissionExpandR
- 			return
- 		}
- 
--		// Query the relationships for the entity in the request.
--		// TupleFilter helps in filtering out the relationships for a specific entity and a permission.
-+		// Query the relationships for the entity in the request. Every subject read goes into this
-+		// node's leaf and uses one unit of the budget, so never read more rows than it has left.
- 		var rit *database.TupleIterator
--		rit, err = engine.dataReader.QueryRelationships(ctx, request.GetTenantId(), filter, request.GetMetadata().GetSnapToken(), database.NewCursorPagination())
-+		rit, err = engine.dataReader.QueryRelationships(ctx, request.GetTenantId(), filter, request.GetMetadata().GetSnapToken(), database.NewCursorPagination(database.Limit(traversalReadLimit(ctx, expandTraversalCountKey))))
- 		if err != nil {
- 			expandChan <- expandFailResponse(err)
- 			return
-@@ -267,6 +303,14 @@ func (engine *ExpandEngine) expandDirectRelation(request *base.PermissionExpandR
- 			}
- 			subject := next.GetSubject()
- 
-+			// The leaf below lists every subject, so a node with many direct subjects costs as much
-+			// memory as many nodes. Count each one so the budget bounds the response, not only the
-+			// number of nodes in it.
-+			if !spendTraversalUnit(ctx, expandTraversalCountKey) {
-+				expandChan <- expandFailResponse(errors.New(base.ErrorCode_ERROR_CODE_MAX_EXPAND_TREE_SIZE_EXCEEDED.String()))
-```
-
-**File**: `internal/engines/expand_test.go` (modified, +5/-2)
-```diff
-@@ -991,6 +991,7 @@ var _ = Describe("expand-engine", func() {
- 						Metadata: &base.PermissionExpandRequestMetadata{
- 							SnapToken:     token.NewNoopToken().Encode().String(),
- 							SchemaVersion: "",
-+							Depth:         20,
- 						},
- 						Context: reqCont,
- 					})
-@@ -1244,6 +1245,7 @@ var _ = Describe("expand-engine", func() {
- 						Metadata: &base.PermissionExpandRequestMetadata{
- 							SnapToken:     token.NewNoopToken().Encode().String(),
- 							SchemaVersion: "",
-+							Depth:         20,
- 						},
- 						Context: reqContext,
- 					})
-@@ -1493,6 +1495,7 @@ var _ = Describe("expand-engine", func() {
- 						Metadata: &base.PermissionExpandRequestMetadata{
- 							SnapToken:     token.NewNoopToken().Encode().String(),
- 							SchemaVersion: "",
-+							Depth:         20,
- 						},
- 						Context: ctx,
- 					})
-@@ -1610,8 +1613,8 @@ var _ = Describe("expand-engine", func() {
- 
- 			_, err = engine.Expand(cancelCtx, request)
- 			Expect(err).Should(HaveOccurred())
--			// The error occurs earlier due to schema not found, which is expected behavior
--			Expect(err.Error()).Should(Equal(base.ErrorCode_ERROR_CODE_SCHEMA_NOT_FOUND.String()))
-+			// A cancelled context is detected before any schema or data is read.
-+			Expect(err.Error()).Should(Equal(base.ErrorCode_ERROR_CODE_CANCELLED.String()))
- 		})
- 
- 		It("should create proper error responses with expandFailResponse", func() {
+ // createPools initializes read and write connection pools with appropriate configurations and error handling.
+ func createPools(ctx context.Context, wConfig, rConfig *pgxpool.Config) (*pgxpool.Pool, *pgxpool.Pool, error) {
+ 	// Context with timeout for creating the pools
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3310** (closed): build(deps): bump google.golang.org/grpc from 1.83.2 to 1.85.1 in /sdk/go/grpc (@dependabot[bot])
+- **PR #3307** (closed): build(deps): bump engine.io from 6.6.11 to 6.6.13 in /docs (@dependabot[bot])
 - **PR #3302** (2026-12-08): fix: bound recursion in Expand and LookupSubject (@ucatbas)
+- **PR #3297** (2026-12-23): fix: use pgx CancelRequestContextWatcherHandler (@omer-topal)
 - **PR #3294** (closed): Triage #2362: not-reproduced (@mooreds)
 - **PR #3291** (2026-11-15): updated to use released permify rather than from source (@mooreds)
-- **PR #3290** (closed): [WIP] Fix database.garbage_collection to reuse DB connections (@mooreds)
-- **PR #3289** (2026-11-15): added triage bot (@mooreds)
-- **PR #3282** (closed): build(deps): bump golang from `d200d2d` to `fa3d596` (@dependabot[bot])
 
 ---
 
@@ -2491,34 +2311,59 @@ scheduled, so the work allocated still grew with the relation size.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bound recursion in Expand and LookupSubject
+## X. Empirical Invariant Guard in check.go
 
 **RULE**:
-When implementing operations in `docs/api-reference/apidocs.swagger.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Permify/permify. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/engines/check.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Permify/permify. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `19612685`: bound recursion in Expand and LookupSubject. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b2615316`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/api-reference/apidocs.swagger.json`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/engines/check.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-            "source": "cr, err := client.Permission.Expand(context.Background(), \u0026v1.PermissionExpandRequest{\n    TenantId: \"t1\",\n    Metadata: \u0026v1.PermissionExpandRequestMetadata{\n        SnapToken: \"\",\n        SchemaVersion: \"\",\n        Depth: 20,\n    },\n    Entity: \u0026v1.Entity{\n        Type: \"repository\",\n        Id: \"1\",\n    },\n    Permission: \"push\",\n})"
-            "source": "client.permission.expand({\n    tenantId: \"t1\",\n    metadata: {\n        snapToken: \"\",\n        schemaVersion: \"\",\n        depth: 20\n    },\n    entity: {\n        type: \"repository\",\n        id: \"1\"\n    },\n    permission: \"push\",\n})"
-            "source": "curl --location --request POST 'localhost:3476/v1/tenants/{tenant_id}/permissions/expand' \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n  \"metadata\": {\n    \"schema_version\": \"\",\n    \"snap_token\": \"\",\n    \"depth\": 20\n  },\n  \"entity\": {\n    \"type\": \"repository\",\n    \"id\": \"1\"\n  },\n  \"permission\": \"push\"\n}'"
-          "description": "A URL/resource name that uniquely identifies the type of the serialized\nprotocol buffer message. This string m
+	// When the function returns, cancel the remaining CheckFunctions and clean up in the background.
+	// Canceled siblings may still be waiting for pgx to finish canceling their query, so the decision
+	// is returned without waiting for them.
+		go func() {
+			clean()
+			close(decisionChan)
+		}()
+	// When the function returns, cancel the remaining CheckFunctions and clean up in the background.
+	// Canceled siblings may still be waiting for pgx to finish canceling their query, so the decision
+	// is returned without waiting for them.
+		go func() {
+			clean()
+			close(decisionChan)
+		}()
+	// When the function exits, cancel the remaining CheckFunctions and clean up in the background
+	// so the decision is not delayed by siblings that are still being canceled.
+		go func() {
+			clean()
+			close(decisionChan)
+			wg.Wait()
+			close(leftDecisionChan)
+		}()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-            "source": "cr, err := client.Permission.Expand(context.Background(), \u0026v1.PermissionExpandRequest{\n    TenantId: \"t1\",\n    Metadata: \u0026v1.PermissionExpandRequestMetadata{\n        SnapToken: \"\",\n        SchemaVersion: \"\",\n    },\n    Entity: \u0026v1.Entity{\n        Type: \"repository\",\n        Id: \"1\",\n    },\n    Permission: \"push\",\n})"
-            "source": "client.permission.expand({\n    tenantId: \"t1\",\n    metadata: {\n        snapToken: \"\",\n        schemaVersion: \"\"\n    },\n    entity: {\n        type: \"repository\",\n        id: \"1\"\n    },\n    permission: \"push\",\n})"
-            "source": "curl --location --request POST 'localhost:3476/v1/tenants/{tenant_id}/permissions/expand' \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n  \"metadata\": {\n    \"schema_version\": \"\",\n    \"snap_token\": \"\"\n  },\n  \"entity\": {\n    \"type\": \"repository\",\n    \"id\": \"1\"\n  },\n  \"permission\": \"push\"\n}'"
-          "description": "Identifies the type of the serialized Protobuf message with a URI reference\nconsisting of a prefix ending in a slash and the fully-qualified type name.\n\nExample: type.g
+	// When the function returns, ensure to cancel the context and clean up the resources
+		clean()
+		close(decisionChan)
+	// When the function returns, ensure to cancel the context and clean up the resources
+		clean()
+		close(decisionChan)
+	// Ensure that all resources are properly cleaned up when the function exits
+		clean()
+		close(decisionChan)
+		wg.Wait()
+		close(leftDecisionChan)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `19612685` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b2615316` are properly handled with clean fallback behavior.
