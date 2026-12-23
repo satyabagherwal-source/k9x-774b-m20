@@ -4,23 +4,23 @@
 {
   "source_repository": "StarRocks/starrocks",
   "source_url": "https://github.com/StarRocks/starrocks",
-  "source_version": "a2c6cb2d",
+  "source_version": "d9dfd79d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T00:11:48.952Z",
+  "timestamp": "2026-12-23T07:56:57.804Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-starrocks-starrocks",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `a2c6cb2d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T00:11:48.952Z`  
+> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `d9dfd79d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T07:56:57.804Z`  
 > **Learning ID**: `learn-github-starrocks-starrocks`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T00:11:46.697Z  
+> **Harvest Timestamp**: 2026-12-23T07:56:55.172Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12361 stars
+- **Stars / Engagement**: 12370 stars
 
 ---
 
@@ -1828,115 +1828,113 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `55773614` (2026-12-21)
-**Commit Message**: [BugFix] Avoid a deadlock when reading BE compaction status (#87203)
+### Incident Patch 1: `5e35741e` (2026-12-23)
+**Commit Message**: [UT] Size GeoCoverage rectangle fixtures for grid overflow and long chords (#87858)
 
-Signed-off-by: gengjun-git <[REDACTED_EMAIL]>
+Signed-off-by: alvin-phoenix-ai <[REDACTED_EMAIL]>
 
-**File**: `be/src/storage/compaction_manager.cpp` (modified, +2/-2)
+**File**: `be/test/geo/geo_coverage_simplify_test.cpp` (modified, +27/-8)
 ```diff
-@@ -521,7 +521,6 @@ void CompactionManager::get_running_status(std::string* json_result) {
-     int64_t base_task_num;
-     int64_t cumulative_task_num;
-     int64_t running_task_num;
--    int64_t candidate_num;
-     std::unordered_map<std::string, uint16_t> data_dir_to_base_task_num;
-     std::unordered_map<std::string, uint16_t> data_dir_to_cumulative_task_num;
-     vector<int64_t> running_tablet_ids;
-@@ -542,8 +541,9 @@ void CompactionManager::get_running_status(std::string* json_result) {
-         for (auto it : _data_dir_to_cumulative_task_num_map) {
-             data_dir_to_cumulative_task_num[it.first->path()] = it.second;
-         }
--        candidate_num = candidates_size();
-     }
-+    // pick_candidate() takes _candidates_mutex before _tasks_mutex. Avoid nesting the locks here.
-+    const int64_t candidate_num = candidates_size();
- 
-     rapidjson::Document root;
-     root.SetObject();
-```
-
-**File**: `be/test/storage/compaction_manager_test.cpp` (modified, +31/-0)
-```diff
-@@ -18,7 +18,10 @@
+@@ -17,6 +17,7 @@
  #include <gtest/gtest.h>
  
- #include <algorithm>
-+#include <chrono>
- #include <condition_variable>
-+#include <cstdint>
-+#include <future>
- #include <memory>
- #include <mutex>
- #include <random>
-@@ -39,6 +42,34 @@
+ #include <cmath>
++#include <cstdlib>
+ #include <limits>
+ #include <thread>
  
- namespace starrocks {
+@@ -724,10 +725,21 @@ TEST(GeoCoverageTest, DensePointCellRetainsNodeInsideRemovalTriangle) {
+     }
+ }
  
-+TEST(CompactionManagerStatusTest, releases_task_lock_before_counting_candidates) {
-+    using namespace std::chrono_literals;
-+    CompactionManager manager;
-+    std::string status;
-+    std::promise<void> started;
-+
-+    // Release the candidate lock before either future is destroyed, even on early exit.
-+    std::future<void> request;
-+    std::future<uint16_t> count;
-+    {
-+        // Simulate pick_candidate() holding the candidate lock while the HTTP request reads the status.
-+        std::lock_guard candidates_lock(manager._candidates_mutex);
-+        request = std::async(std::launch::async, [&] {
-+            started.set_value();
-+            manager.get_running_status(&status);
-+        });
-+        started.get_future().wait();
-+        EXPECT_EQ(std::future_status::timeout, request.wait_for(100ms));
-+
-+        // A task count lookup must still make progress.
-+        count = std::async(std::launch::async, [&] { return manager.running_tasks_num(); });
-+        EXPECT_EQ(std::future_status::ready, count.wait_for(5s));
-+    }
-+    EXPECT_EQ(0, count.get());
-+    request.get();
-+    EXPECT_NE(std::string::npos, status.find("\"candidate_num\": 0"));
++// Set STARROCKS_GEO_COVERAGE_STRESS=1 to replay both original large partitions.
++bool full_coverage_stress() {
++    const char* value = std::getenv("STARROCKS_GEO_COVERAGE_STRESS");
++    return value != nullptr && value[0] == '1' && value[1] == '\0';
 +}
 +
- class CompactionManagerTest : public testing::Test {
- public:
-     ~CompactionManagerTest() override {
+ TEST(GeoCoverageTest, LongChordsAfterSubdivisionKeepBytes) {
+     // Initially short edges fit the grid. Removing collinear vertices creates
+     // chords spanning more than 64 cells and repeatedly replaces overflow edges.
+-    constexpr size_t count = 64, segments = 16 * count, vertical = 8;
++    // Keep the 1/16 and 1/4 subdivisions. With 10400 edges in a 41 by 29 box,
++    // Grid::layout starts with short edges but a 32-unit chord crosses over 64 cells.
++    const bool full = full_coverage_stress();
++    const size_t count = full ? 64 : 10;
++    const size_t width = full ? 64 : 32;
++    const size_t segments = 16 * width, vertical = 8;
+     std::vector<std::string> inputs, expected;
+     WkbGeometry polygon;
+     polygon.type = WkbGeometryType::POLYGON;
+@@ -736,14 +748,14 @@ TEST(GeoCoverageTest, LongChordsAfterSubdivisionKeepBytes) {
+         std::vector<WkbCoordinate> ring{{x, y}};
+         ring.reserve(2 * segments + 2 * vertical + 1);
+         for (size_t j = 1; j <= vertical; ++j) ring.push_back({x, y + 2.0 * j / vertical});
+-        for (size_t j = 1; j <= segments; ++j) ring.push_back({x + double(count) * j / segments, y + 2});
+-        for (size_t j = 1; j <= vertical; ++j) ring.push_back({x + count, y + 2 - 2.0 * j / vertical});
+-        for (size_t j = 1; j <= segments; ++j) ring.push_back({x + count - double(count) * j / segments, y});
++        for (size_t j = 1; j <= segments; ++j) ring.push_back({x + double(width) * j / segments, y + 2});
++        for (size_t j = 1; j <= vertical; ++j) ring.push_back({x + width, y + 2 - 2.0 * j / vertical});
++        for (size_t j = 1; j <= segments; ++j) ring.push_back({x + width - double(width) * j / segments, y});
+         polygon.rings = {std::move(ring)};
+         std::string bytes;
+         ASSERT_TRUE(WkbCodec::to_wkb(polygon, &bytes, kCartesian).ok());
+         inputs.push_back(std::move(bytes));
+-        polygon.rings = {{{x, y}, {x, y + 2}, {x + count, y + 2}, {x + count, y}, {x, y}}};
++        polygon.rings = {{{x, y}, {x, y + 2}, {x + width, y + 2}, {x + width, y}, {x, y}}};
+         ASSERT_TRUE(WkbCodec::to_wkb(polygon, &bytes, kCartesian).ok());
+         expected.push_back(std::move(bytes));
+     }
+@@ -760,15 +772,22 @@ TEST(GeoCoverageTest, LongChordsAfterSubdivisionKeepBytes) {
+ TEST(GeoCoverageTest, SparseWideRectanglesKeepBytes) {
+     // Disjoint staggered rectangles with split vertical sides: long-edge
+     // queries cross many sparsely occupied short-edge cells (Copilot case).
+-    constexpr size_t count = 64000, step = 39553; // floor(0.61803 * count).
++    // Keep the 64000-unit span. With 6144 edges and a maximum extent of 72184,
++    // each horizontal edge spans at least 70 cells. The 2048 long edges exceed the
++    // 16-entry overflow limit. The odd stride permutes all 1024 starting positions.
++    const bool full = full_coverage_stress();
++    constexpr size_t width = 64000;
++    const size_t count = full ? 64000 : 1024;
++    const size_t step = full ? 39553 : 633;
++    const size_t dx = full ? 1 : 8, dy = full ? 3 : 64;
+     std::vector<std::string> inputs;
+     inputs.reserve(count);
+     WkbGeometry polygon;
+     polygon.type = WkbGeometryType::POLYGON;
+     for (size_t i = 0; i < count; ++i) {
+-        const double x = (step * i) % count, y = 3 * i;
++        const double x = dx * ((step * i) % count), y = dy * i;
+         polygon.rings = {
+-                {{x, y}, {x, y + 1}, {x, y + 2}, {x + count, y + 2}, {x + count, y + 1}, {x + count, y}, {x, y}}};
++                {{x, y}, {x, y + 1}, {x, y + 2}, {x + width, y + 2}, {x + width, y + 1}, {x + width, y}, {x, y}}};
+         std::string bytes;
+         ASSERT_TRUE(WkbCodec::to_wkb(polygon, &bytes, kCartesian).ok());
+         inputs.push_back(std::move(bytes));
 ```
 
 ---
 
-### Incident Patch 2: `f7dd3081` (2026-12-21)
-**Commit Message**: [BugFix] Reject a window function as a PIVOT measure instead of a ClassCastException (#87563)
+### Incident Patch 2: `7dc9b600` (2026-12-23)
+**Commit Message**: [BugFix] Prevent a crash when CRoaring run allocation fails during deserialization (#87699)
 
-Co-authored-by: stdpain <[REDACTED_EMAIL]>
-Co-authored-by: Hyper-FF <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: cccaarr <[REDACTED_EMAIL]>
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/parser/AstBuilder.java` (modified, +7/-1)
+**File**: `be/test/runtime/CMakeLists.txt` (modified, +1/-0)
 ```diff
-@@ -9347,7 +9347,13 @@ public ParseNode visitPivotAggregationExpression(
-         } else if (ctx.string() != null) {
-             alias = ((StringLiteral) visit(ctx.string())).getStringValue();
-         }
--        FunctionCallExpr functionCallExpr = (FunctionCallExpr) visit(ctx.functionCall());
-+        // functionCall also covers window functions (OVER), which are an AnalyticExpr, not a
-+        // FunctionCallExpr; a window function is not an aggregate measure
-+        ParseNode measure = visit(ctx.functionCall());
-+        if (!(measure instanceof FunctionCallExpr functionCallExpr)) {
-+            throw new ParsingException("Measure expression in PIVOT must use aggregate function",
-+                    createPos(ctx.functionCall()));
-+        }
-         return new PivotAggregation(functionCallExpr, alias, createPos(ctx));
-     }
- 
+@@ -52,6 +52,7 @@ set(RUNTIME_TEST_FILES
+     memory/system_allocator_test.cpp
+     memory/memory_resource_test.cpp
+     memory/counting_allocator_test.cpp
++    memory/roaring_hook_test.cpp
+     memory/memory_allocator_test.cpp
+     memory/memory_lock_test.cpp
+     memory/jemalloc_conf_updater_test.cpp
 ```
 
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/analyzer/PivotNonAggregateMeasureTest.java` (added, +54/-0)
+**File**: `be/test/runtime/memory/roaring_hook_test.cpp` (added, +58/-0)
 ```diff
-@@ -0,0 +1,54 @@
+@@ -0,0 +1,58 @@
 +// Copyright 2021-present StarRocks, Inc. All rights reserved.
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -1951,366 +1949,131 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+package com.starrocks.sql.analyzer;
++#include "runtime/memory/roaring_hook.h"
 +
-+import com.starrocks.utframe.UtFrameUtils;
-+import org.junit.jupiter.api.BeforeAll;
-+import org.junit.jupiter.params.ParameterizedTest;
-+import org.junit.jupiter.params.provider.ValueSource;
++#include <gtest/gtest.h>
 +
-+import static com.starrocks.sql.analyzer.AnalyzeTestUtil.analyzeFail;
-+import static com.starrocks.sql.analyzer.AnalyzeTestUtil.analyzeSuccess;
++#include <cstdlib>
++#include <roaring/roaring.hh>
++#include <vector>
 +
-+/**
-+ * The PIVOT measure is parsed with the generic functionCall rule, which also yields window functions and special
-+ * forms that are not a FunctionCallExpr. They used to fail with a ClassCastException in the parser.
-+ */
-+public class PivotNonAggregateMeasureTest {
++#include "common/memory/mem_hook_allocator.h"
 +
-+    @BeforeAll
-+    public static void beforeClass() throws Exception {
-+        UtFrameUtils.createMinStarRocksCluster();
-+        AnalyzeTestUtil.init();
-+    }
++namespace starrocks {
 +
-+    @ParameterizedTest
-+    @ValueSource(strings = {
-+            "sum(v1) over ()",
-+            "row_number() over (order by v1)",
-+            "sum(v1) over (partition by v3 order by v1 rows between current row and unbounded following)",
-+            "abs(v1)",
-+    })
-+    public void testNonAggregateMeasureIsRejected(String measure) {
-+        analyzeFail("select * from t0 pivot (" + measure + " for v2 in (1, 2, 3))",
-+                "Measure expression in PIVOT must use aggregate function");
-+    }
++TEST(RoaringHookTest, RunPayloadAllocationFailure) {
++    roaring::Roaring source;
++    source.addRange(0, 1024);
++    ASSERT_TRUE(source.runOptimize());
++    std::vector<char> data(source.getSizeInBytes());
++    source.write(data.data());
++    ASSERT_EQ(source, roaring::Roaring::readSafe(data.data(), data.size()));
 +
-+    @ParameterizedTest
-+    @ValueSource(strings = {"sum(v1)", "count(*)", "max(v1) as m"})
-+    public void testAggregateMeasureStillWorks(String measure) {
-+        analyzeSuccess("select * from t0 pivot (" + measure + " for v2 in (1, 2, 3))");
-+    }
++    struct FailRunPayload : MemHookAllocator {
++        bool failed = false;
++        void* alloc(size_t size) override {
++            if (size == sizeof(roaring::internal::rle16_t)) {
++                failed = true;
++                return nullptr;
++            }
++            return MemHookAllocator::alloc(size);
++        }
++    };
++
++    // CRoaring's hook is process-wide. Install it only in the child.
++    ASSERT_EXIT(
++            {
++                init_roaring_hook();
++                FailRunPayload allocator;
++                ThreadLocalRoaringAllocatorSetter scoped(&allocator);
++                auto* result = roaring::api::roaring_bitmap_portable_deserialize_safe(data.data(), data.size());
++                std::_Exit(allocator.failed && result == nullptr ? EXIT_SUCCESS : EXIT_FAILURE);
++            },
++            ::testing::ExitedWithCode(EXIT_SUCCESS), "");
 +}
++
++} // namespace starrocks
 ```
 
-**File**: `test/sql/test_pivot/R/test_pivot_window_measure` (added, +32/-0)
+**File**: `thirdparty/download-thirdparty.sh` (modified, +10/-0)
 ```diff
-@@ -0,0 +1,32 @@
-+-- name: test_pivot_window_measure
-+CREATE TABLE t_pivot_win (
-+  id INT NOT NULL,
-+  k INT NULL,
-+  v INT NULL
-+) DUPLICATE KEY(id) DISTRIBUTED BY HASH(id) BUCKETS 1 PROPERTIES ("replication_num" = "1");
-+-- result:
-+-- !result
-+INSERT INTO t_pivot_win VALUES (1, 1, 10), (2, 1, 20), (3, 2, 30);
-+-- result:
-+-- !result
-+SELECT * FROM t_pivot_win PIVOT (sum(v) OVER () FOR k IN (1, 2));
-+-- result:
-+E: (1064, 'Getting syntax error from line 1, column 33 to line 1, column 46. Detail message: Measure expression in PIVOT must use aggregate function.')
-+-- !result
-+SELECT * FROM t_pivot_win PIVOT (row_number() OVER (ORDER BY id) FOR k IN (1, 2));
-+-- result:
-+E: (1064, 'Getting syntax error from line 1, column 33 to line 1, column 63. Detail message: Measure expression in PIVOT must use aggregate function.')
-+-- !result
-+SELECT * FROM t_pivot_win PIVOT (abs(v) FOR k IN (1, 2));
-+-- result:
-+E: (1064, 'Getting analyzing error. Detail message: Measure expression in PIVOT must use aggregate function.')
-+-- !result
-+SELECT * FROM t_pivot_win PIVOT (sum(v) FOR k IN (1, 2)) ORDER BY id;
-+-- result:
-+1	10	None
-+2	20	None
-+3	None	30
-+-- !result
-+DROP TABLE t_pivot_win;
-+-- result:
-+-- !result
-\ No newline at end of file
+@@ -658,6 +658,16 @@ if [[ -d $TP_SOURCE_DIR/$JEMALLOC_SOURCE ]] ; then
+     echo "Finished patching $JEMALLOC_SOURCE"
+ fi
+ 
++# patch CRoaring
++if [[ $CROARINGBITMAP_SOURCE == "CRoaring-4.2.1" && -d "$TP_SOURCE_DIR/$CROARINGBITMAP_SOURCE" ]]; then
++    cd "$TP_SOURCE_DIR/$CROARINGBITMAP_SOURCE"
++    if [[ ! -f $PATCHED_MARK.run_decode ]]; then
++        apply_patch -p1 "$TP_PATCH_DIR/roaring-bitmap-patch-v4.2.1.patch"
++        touch "$PATCHED_MARK.run_decode"
++    fi
++    cd -
++fi
++
+ # patch streamvbyte
+ if [[ -d $TP_SOURCE_DIR/$STREAMVBYTE_SOURCE ]] ; then
+     cd $TP_SOURCE_DIR/$STREAMVBYTE_SOURCE
 ```
 
-**File**: `test/sql/test_pivot/T/test_pivot_window_measure` (added, +17/-0)
+**File**: `thirdparty/patches/roaring-bitmap-patch-v4.2.1.patch` (added, +14/-0)
 ```diff
-@@ -0,0 +1,17 @@
-+-- name: test_pivot_window_measure
-+CREATE TABLE t_pivot_win (
-+  id INT NOT NULL,
-+  k INT NULL,
-+  v INT NULL
-+) DUPLICATE KEY(id) DISTRIBUTED BY HASH(id) BUCKETS 1 PROPERTIES ("replication_num" = "1");
-+INSERT INTO t_pivot_win VALUES (1, 1, 10), (2, 1, 20), (3, 2, 30);
-+
-+-- a window function is not an aggregate measure
-+SELECT * FROM t_pivot_win PIVOT (sum(v) OVER () FOR k IN (1, 2));
-+SELECT * FROM t_pivot_win PIVOT (row_number() OVER (ORDER BY id) FOR k IN (1, 2));
-+SELECT * FROM t_pivot_win PIVOT (abs(v) FOR k IN (1, 2));
-+
-+-- an aggregate measure still works
-+SELECT * FROM t_pivot_win PIVOT (sum(v) FOR k IN (1, 2)) ORDER BY id;
-+
-+DROP TABLE t_pivot_win;
+@@ -0,0 +1,14 @@
++--- a/src/roaring_array.c
+++++ b/src/roaring_array.c
++@@ -841,8 +841,9 @@
++                 return false;
++             }
++             // it is now safe to read
++-
++-            run_container_t *c = run_container_create();
+++
+++            // run_container_read cannot report a failed allocation while growing.
+++            run_container_t *c = run_container_create_given_capacity(n_runs);
++             if (c == NULL) {  // memory allocation failure
++                 // Failed to allocate memory for a run container.
++                 ra_clear(answer);  // we need to clear the containers already
 ```
 
 ---
 
-### Incident Patch 3: `7301834c` (2026-12-21)
-**Commit Message**: [BugFix] Scope first-load row count refresh to changed partitions (#85448)
+### Incident Patch 3: `66bed36a` (2026-12-23)
+**Commit Message**: [BugFix] Fix predicate teardown lifetime in Parquet Bloom filter test (#87614)
 
-Signed-off-by: Drake Wang <[REDACTED_EMAIL]>
+Signed-off-by: James Lamb <[REDACTED_EMAIL]>
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/persist/EditLog.java` (modified, +12/-1)
+**File**: `be/test/formats/parquet/file_reader_test.cpp` (modified, +9/-4)
 ```diff
-@@ -934,13 +934,14 @@ public void loadJournal(GlobalStateMgr globalStateMgr, JournalEntity journal)
-                 }
-                 case OperationType.OP_ADD_BASIC_STATS_META: {
-                     BasicStatsMeta basicStatsMeta = (BasicStatsMeta) journal.data();
-+                    List<Long> partitions = basicStatsMeta.takeRowCountRefreshPartitions();
-                     globalStateMgr.getAnalyzeMgr().replayAddBasicStatsMeta(basicStatsMeta);
-                     // The follower replays the stats meta log, indicating that the master has re-completed
-                     // statistic, and the follower's should refresh cache here.
-                     // We don't need to refresh statistics when checkpointing
-                     if (!GlobalStateMgr.isCheckpointThread()) {
-                         globalStateMgr.getAnalyzeMgr().refreshBasicStatisticsCache(basicStatsMeta.getDbId(),
--                                basicStatsMeta.getTableId(), basicStatsMeta.getColumns(), true);
-+                                basicStatsMeta.getTableId(), basicStatsMeta.getColumns(), true, partitions);
-                     }
-                     break;
-                 }
-@@ -2234,6 +2235,16 @@ public void logAddBasicStatsMeta(BasicStatsMeta meta, WALApplier walApplier) {
-         logJsonObject(OperationType.OP_ADD_BASIC_STATS_META, meta, walApplier);
-     }
+@@ -3302,11 +3302,16 @@ TEST_F(FileReaderTest, StructSubfieldStringBloomFilter) {
+     Utils::SlotDesc slot_descs[] = {{"c0", TYPE_INT_DESC}, {"c_struct", type_struct}, {""}};
  
-+    public void logAddBasicStatsMeta(BasicStatsMeta meta, List<Long> partitions, WALApplier applier) {
-+        if (partitions == null) {
-+            logAddBasicStatsMeta(meta, applier);
-+            return;
-+        }
-+        // Keep the same opcode and WAL gate. The applier sees the original metadata, not the JSON event.
-+        logJsonObject(OperationType.OP_ADD_BASIC_STATS_META, meta.toRowCountRefreshJournal(partitions),
-+                applier == null ? null : ignored -> applier.apply(meta));
-+    }
-+
-     public void logRemoveBasicStatsMeta(BasicStatsMeta meta, WALApplier walApplier) {
-         logJsonObject(OperationType.OP_REMOVE_BASIC_STATS_META, meta, walApplier);
-     }
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/statistics/CachedStatisticStorage.java` (modified, +24/-0)
-```diff
-@@ -24,6 +24,7 @@
- import com.google.common.collect.ImmutableMap;
- import com.google.common.collect.Lists;
- import com.google.common.collect.Maps;
-+import com.starrocks.catalog.OlapTable;
- import com.starrocks.catalog.Partition;
- import com.starrocks.catalog.Table;
- import com.starrocks.common.Config;
-@@ -179,6 +180,29 @@ public void refreshTableStatistic(Table table, boolean isSync) {
-             statsCacheKeyList.add(new TableStatsCacheKey(table.getId(), partition.getId()));
-         }
+     auto scan = [&](const std::string& value, size_t* total_rows, int* bloom_filtered_row_groups) {
+-        auto* ctx = _create_scan_context(slot_descs, file_path);
+-        auto& conjunct_ctxs = ctx->format_scan_context.conjunct_ctxs_by_slot[1];
+-        _create_struct_subfield_predicate_conjunct_ctxs(TExprOpcode::EQ, 1, type_struct, {"c1"}, value, &conjunct_ctxs);
++        // ObjectPool destroys objects in reverse insertion order, so register the TupleDescriptor and expression
++        // tree in _pool before ctx to ensure they outlive ColumnExprPredicate teardown (including on early ASSERT_*
++        // exits and across both scan() calls).
+         TupleDescriptor* tuple_desc = Utils::create_tuple_descriptor(_runtime_state, &_pool, slot_descs);
+-        ParquetUTBase::setup_conjuncts_manager(conjunct_ctxs, nullptr, tuple_desc, _runtime_state, ctx);
++        std::vector<ExprContext*> conjunct_ctxs;
++        _create_struct_subfield_predicate_conjunct_ctxs(TExprOpcode::EQ, 1, type_struct, {"c1"}, value, &conjunct_ctxs);
++        auto* ctx = _create_scan_context(slot_descs, file_path);
++        ctx->format_scan_context.conjunct_ctxs_by_slot[1] = std::move(conjunct_ctxs);
++        ParquetUTBase::setup_conjuncts_manager(ctx->format_scan_context.conjunct_ctxs_by_slot[1], nullptr, tuple_desc,
++                                               _runtime_state, ctx);
+         FormatScannerStats stats;
+         ctx->format_scan_context.stats = &stats;
  
-+        refreshTableStatisticKeys(statsCacheKeyList, isSync);
-+    }
-+
-+    @Override
-+    public void refreshTableStatistic(Table table, List<Long> partitions, boolean isSync) {
-+        if (partitions == null) {
-+            refreshTableStatistic(table, isSync);
-+            return;
-+        }
-+        List<TableStatsCacheKey> keys = new ArrayList<>(partitions.size());
-+        for (Long id : partitions) {
-+            if (id != null && table.getPartition(id) != null &&
-+                    !(table instanceof OlapTable olap && olap.isTempPartition(id))) {
-+                keys.add(new TableStatsCacheKey(table.getId(), id));
-+            }
-+        }
-+        refreshTableStatisticKeys(keys, isSync);
-+    }
-+
-+    private void refreshTableStatisticKeys(List<TableStatsCacheKey> statsCacheKeyList, boolean isSync) {
-+        if (statsCacheKeyList.isEmpty()) {
-+            return;
-+        }
-         try {
-             TableStatsCacheLoader loader = new TableStatsCacheLoader();
-             CompletableFuture<Map<TableStatsCacheKey, Optional<Long>>> future = loader.asyncLoadAll(statsCacheKeyList,
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/statistics/StatisticStorage.java` (modified, +4/-0)
-```diff
-@@ -35,6 +35,10 @@ default Map<Long, Optional<Long>> getTableStatistics(Long tableId, Collection<Pa
-     default void refreshTableStatistic(Table table, boolean isSync) {
-     }
- 
-+    default void refreshTableStatistic(Table table, List<Long> partitions, boolean isSync) {
-+        refreshTableStatistic(table, isSync);
-+    }
-+
-     default void refreshColumnStatistics(Table table, List<String> columns, boolean isSync) {
-     }
- 
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/statistics/TableStatsCacheLoader.java` (modified, +5/-3)
-```diff
-@@ -69,9 +69,11 @@ public class TableStatsCacheLoader implements AsyncCacheLoader<TableStatsCacheKe
-                         pids.clear();
-                     }
-                 }
--                List<TStatisticData> statisticData = statisticExecutor.queryTableStats(connectContext, tableId, pids);
--                for (TStatisticData data : statisticData) {
--                    result.put(new TableStatsCacheKey(tableId, data.partitionId), Optional.of(data.rowCount));
-+                if (!pids.isEmpty()) {
-+                    List<TStatisticData> statisticData = statisticExecutor.queryTableStats(connectContext, tableId, pids);
-+                    for (TStatisticData data : statisticData) {
-+                        result.put(new TableStatsCacheKey(tableId, data.partitionId), Optional.of(data.rowCount));
-+                    }
-                 }
-                 for (TableStatsCacheKey key : cacheKey) {
-                     if (!result.containsKey(key)) {
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/statistic/AnalyzeMgr.java` (modified, +19/-5)
-```diff
-@@ -280,6 +280,15 @@ public void addBasicStatsMeta(BasicStatsMeta basicStatsMeta) {
-                 basicStatsMeta, wal -> basicStatsMetaMap.put(basicStatsMeta.getTableId(), basicStatsMeta));
-     }
- 
-+    void addBasicStatsMeta(BasicStatsMeta meta, List<Long> partitions) {
-+        if (partitions == null) {
-+            addBasicStatsMeta(meta);
-+            return;
-+        }
-+        GlobalStateMgr.getCurrentState().getEditLog().logAddBasicStatsMeta(
-+                meta, partitions, wal -> basicStatsMetaMap.put(meta.getTableId(), meta));
-+    }
-+
-     public void replayAddBasicStatsMeta(BasicStatsMeta basicStatsMeta) {
-         basicStatsMetaMap.put(basicStatsMeta.getTableId(), basicStatsMeta);
-     }
-@@ -370,18 +379,23 @@ public Map<MultiColumnStatsKey, MultiColumnStatsMeta> getMultiColumnStatsMetaMap
-     }
- 
-     public void refreshBasicStatisticsCache(Long dbId, Long tableId, List<String> columns, boolean async) {
-+        refreshBasicStatisticsCache(dbId, tableId, columns, async, null);
-+    }
-+
-+    public void refreshBasicStatisticsCache(Long dbId, Long tableId, List<String> columns, boolean async,
-+                                            List<Long> partitions) {
-         Table table = GlobalStateMgr.getCurrentState().getLocalMetastore().getTable(dbId, tableId);
-         if (table == null) {
-             return;
-         }
- 
--        if (async) {
--            GlobalStateMgr.getCurrentState().getStatisticStorage().refreshTableStatistic(table, false);
--            GlobalStateMgr.getCurrentState().getStatisticStorage().refreshColumnStatistics(table, columns, false);
-+        var storage = GlobalStateMgr.getCurrentState().getStatisticStorage();
-+        if (partitions == null) {
-+            storage.refreshTableStatistic(table, !async);
-         } else {
--            GlobalStateMgr.getCurrentState().getStatisticStorage().refreshTableStatistic(table, true);
--            GlobalStateMgr.getCurrentState().getStatisticStorage().refreshColumnStatistics(table, columns, true);
-+            storage.refreshTableStatistic(table, partitions, !async);
-         }
-+        storage.refreshColumnStatistics(table, columns, !async);
-     }
- 
-     public void expireTableAndColumnStatistics(Long dbId, Long tableId, List<String> columns) {
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/statistic/BasicStatsMeta.java` (modified, +32/-0)
-```diff
-@@ -16,6 +16,7 @@
- 
- import com.google.common.collect.Lists;
- import com.google.common.collect.Maps;
-+import com.google.gson.JsonObject;
- import com.google.gson.annotations.SerializedName;
- import com.starrocks.catalog.Database;
- import com.starrocks.catalog.OlapTable;
-@@ -49,6 +50,37 @@ public class BasicStatsMeta implements Writable {
-             SAMPLE_ONCE_TIMES, SAMPLE_SCHEDULE_TIMES, FULL_ONCE_TIMES, FULL_SCHEDULE_TIMES
-     );
- 
-+    // Bounded event payload, not the table's statistics coverage. Old records have no scope.
-+    private static final int MAX_ROW_COUNT_REFRESH_PARTITIONS = 64;
-+    private static final String ROW_COUNT_SCOPE = "rowCountRefreshPartitionIds";
-+    @SerializedName(ROW_COUNT_SCOPE)
-+    private List<Long> journalRowCountPartitions;
-+
-+    static List<Long> boundedRefreshPartitions(List<Long> ids) {
-+        if (ids == null || ids.size() > MAX_ROW_COUNT_REFRESH_PARTITIONS || ids.stream().anyMatch(id -> id == null || id <= 0)) {
-+            return null;
-+        }
-+        return List.copyOf(ids);
-+    }
-+
-+    // Serialize a detached event; the Leader's live metadata and checkpoint must never retain the scope.
-+    public JsonObject toRowCountRefreshJournal(List<Long> ids) {
-+        JsonObject result = GsonUtils.GSON.toJsonTree(this).getAsJsonObject();
-+        List<Long> scope = boundedRefreshPartitions(ids);
-+        if (scope != null) {
-+            result.add(ROW_COUNT_SCOPE, GsonUtils.GSON.toJsonTree(scope));
-+        } else {
-+            result.remove(ROW_COUNT_SCOPE);
-+        }
-+        return result;
-+    }
-+
-+    public List<Long> takeRowCountRefreshPartitions() {
-+        List<Long> ids = journalRowCountPartitions;
-+        journalRowCountPartitions = null;
-+        return boundedRefreshPartitions(ids);
-+    }
-+
-     @SerializedName("dbId")
-     private long dbId;
- 
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/statistic/FullStatisticsCollectJob.java` (modified, +5/-0)
-```diff
-@@ -117,6 +117,11 @@ public FullStatisticsCollectJob(Database db, Table table, List<Long> partitionId
-         this.partitionIdList = partitionIdList;
-     }
- 
-+    @Override
-+    List<Long> getCollectedPartitionIds() {
-+        return partitionIdList;
-+    }
-+
-     @Override
-     public void collect(ConnectContext context, AnalyzeStatus analyzeStatus) throws Exception {
-         int parallelism = Math.max(1, context.getSessionVariable().getStatisticCollectParallelism());
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/statistic/HyperStatisticsCollectJob.java` (modified, +5/-0)
-```diff
-@@ -81,6 +81,11 @@ public HyperStatisticsCollectJob(Database db, Table table, List<Long> partitionI
-         this.isManualJob = isManualJob;
-     }
- 
-+    @Override
-+    List<Long> getCollectedPartitionIds() {
-+        return isMultiColumnStatsJob() ? null : partitionIdList;
-+    }
-+
-     @Override
-     public void collect(ConnectContext context, AnalyzeStatus analyzeStatus) throws Exception {
-         if (table.isTemporaryTable()) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #87714** (2026-12-22): [UT] Mock never-loaded sub-partitions as loaded in VarbinaryTabletPruneTest (@starrocks-bot[bot])
-- **PR #87701** (2026-12-21): [Doc] Fix DISTRUBTE_BUCKET typo in Japanese tables_config docs (backport #76866) (@mergify[bot])
-- **PR #87698** (2026-12-21): [BugFix] Charge a partition summary build for the values of each partition key (backport #87691) (@mergify[bot])
-- **PR #87696** (2026-12-21): [Enhancement] Let FE TLS listeners refuse weak key exchange (backport #87692) (@mergify[bot])
-- **PR #87694** (2026-12-21): [Tool] Set fe version to 4.1.10 (@huailiu1122)
-- **PR #87692** (2026-12-21): [Enhancement] Let FE TLS listeners refuse weak key exchange (@starrocks-bot[bot])
+- **PR #87937** (2026-12-23): [BugFix] Stop http_request() requests when the query is cancelled (backport #86743) (@mergify[bot])
+- **PR #87932** (2026-12-23): [BugFix] Scan rows for COUNT on a range distribution table (backport #87915) (@mergify[bot])
+- **PR #87930** (2026-12-23): [BugFix] Fix external statistics edge cases: long column names, Delta null counts, report keys, evolved Iceberg pruning (backport #87860) (@mergify[bot])
+- **PR #87928** (2026-12-23): [BugFix] Return NULL from replace with an empty pattern when the replacement is NULL (backport #87753) (@mergify[bot])
+- **PR #87926** (2026-12-23): [UT] Cover native GEO compaction in local and Lake storage (backport #87829) (@mergify[bot])
+- **PR #87923** (2026-12-23): [BugFix] Keep value types when merging a float VARIANT path with another number type (backport #83726) (@mergify[bot])
 
 ---
 
@@ -2330,33 +2093,57 @@ Signed-off-by: Drake Wang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BugFix] Avoid a deadlock when reading BE compaction status
+## X. [UT] Size GeoCoverage rectangle fixtures for grid overflow and long chords
 
 **RULE**:
-When implementing operations in `be/src/storage/compaction_manager.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `be/test/geo/geo_coverage_simplify_test.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `55773614`: [BugFix] Avoid a deadlock when reading BE compaction status. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5e35741e`: [UT] Size GeoCoverage rectangle fixtures for grid overflow and long chords. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `be/src/storage/compaction_manager.cpp`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `be/test/geo/geo_coverage_simplify_test.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    // pick_candidate() takes _candidates_mutex before _tasks_mutex. Avoid nesting the locks here.
-    const int64_t candidate_num = candidates_size();
+#include <cstdlib>
+// Set STARROCKS_GEO_COVERAGE_STRESS=1 to replay both original large partitions.
+bool full_coverage_stress() {
+    const char* value = std::getenv("STARROCKS_GEO_COVERAGE_STRESS");
+    return value != nullptr && value[0] == '1' && value[1] == '\0';
+}
+
+    // Keep the 1/16 and 1/4 subdivisions. With 10400 edges in a 41 by 29 box,
+    // Grid::layout starts with short edges but a 32-unit chord crosses over 64 cells.
+    const bool full = full_coverage_stress();
+    const size_t count = full ? 64 : 10;
+    const size_t width = full ? 64 : 32;
+    const size_t segments = 16 * width, vertical = 8;
+        for (size_t j = 1; j <= segments; ++j) ring.push_back({x + double(width) * j / segments, y + 2});
+        for (size_t j = 1; j <= vertical; ++j) ring.push_back({x + width, y + 2 - 2.0 * j / vertical});
+        for (size_t j = 1; j <= segments; ++j) ring.push_back({x + width - double(width) * j / segments, y});
+        polygon.rings = {{{x, y}, {x, y + 2}, {x + width, y + 2}, {x + width, y}, {x, y}}};
+    // Keep the 64000-unit span. With 6144 edges and a maximum extent of 72184,
+    // each horizontal edge spans at least 70 cells. The 2048 long edges exceed the
+    /
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    int64_t candidate_num;
-        candidate_num = candidates_size();
+    constexpr size_t count = 64, segments = 16 * count, vertical = 8;
+        for (size_t j = 1; j <= segments; ++j) ring.push_back({x + double(count) * j / segments, y + 2});
+        for (size_t j = 1; j <= vertical; ++j) ring.push_back({x + count, y + 2 - 2.0 * j / vertical});
+        for (size_t j = 1; j <= segments; ++j) ring.push_back({x + count - double(count) * j / segments, y});
+        polygon.rings = {{{x, y}, {x, y + 2}, {x + count, y + 2}, {x + count, y}, {x, y}}};
+    constexpr size_t count = 64000, step = 39553; // floor(0.61803 * count).
+        const double x = (step * i) % count, y = 3 * i;
+                {{x, y}, {x, y + 1}, {x, y + 2}, {x + count, y + 2}, {x + count, y + 1}, {x + count, y}, {x, y}}};
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `55773614` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5e35741e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T07:42:44.108Z",
-  "total_verified_learnings": 9390,
+  "last_updated": "2026-12-23T07:57:46.362Z",
+  "total_verified_learnings": 9391,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40021,
+  "total_items": 40032,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -245762,8 +245762,8 @@
       "slug": "starrocks-starrocks",
       "platform": "github",
       "source_url": "https://github.com/StarRocks/starrocks",
-      "source_version": "a2c6cb2d",
-      "content_hash": "ed86ecbfbdc523a1b5fba041cea89c9d3cf50682b2cc0e4b46646042ae7f0b54",
+      "source_version": "d9dfd79d",
+      "content_hash": "5041c377bd994c94fb4dd09adf6efe88fdae56bd1c004c77047ae678b74de50b",
       "dossier_path": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "promoted_rules": [
@@ -245961,6 +245961,11 @@
           "number": 15363,
           "title": "[BugFix] Avoid a deadlock when reading BE compaction status",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15591,
+          "title": "[UT] Size GeoCoverage rectangle fixtures for grid overflow and long chords",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245968,7 +245973,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T00:11:48.156Z",
+      "verified_at": "2026-12-23T07:56:56.753Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246010,10 +246015,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "repository": "StarRocks/starrocks",
-      "source_version": "a2c6cb2d",
-      "content_hash": "900c048d3338f7e52d63f65bd8f63102e5a787a28d67a270c9badaf54869410e",
+      "source_version": "d9dfd79d",
+      "content_hash": "e2b955985453decb5ebc8c68c3815cd2a6277c768884cde1f7b8d0bff2e1c183",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T00:11:49.312Z"
+      "persisted_at": "2026-12-23T07:56:58.304Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks",
@@ -246022,10 +246027,10 @@
       "relative_path": "08_VERIFICATION/starrocks-starrocks-verification-protocol-empirical-defect-shield-for-starrocks-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarRocks/starrocks",
       "repository": "StarRocks/starrocks",
-      "source_version": "a2c6cb2d",
-      "content_hash": "94c21e070bf3da7447efa53842b0af174fea321fba2399e7deb12438512b2c43",
+      "source_version": "d9dfd79d",
+      "content_hash": "be3aab8cb960c3b006e600b388e754bc0d597d9f01f1b1884639991c3ddf86f4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T00:11:49.675Z"
+      "persisted_at": "2026-12-23T07:56:58.762Z"
     },
     "learn-huggingface-autotrust-jev-27b-vl": {
       "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
@@ -264955,7 +264960,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Abiray/MiniMax-H3-Image-GGUF",
       "source_version": "hf-abiray-minimax-h3-image-gguf",
-      "content_hash": "8bfa32eb68d39a3e9cead216b1161a8fda10836671cdd3d26561d01745820671",
+      "content_hash": "3e3c77d385936f5fe116a49f9394877db1fe21ee25c2c938742df1e70ea99d88",
       "dossier_path": "07_PROJECT_LEARNING/hf-abiray-minimax-h3-image-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-abiray-minimax-h3-image-gguf-learnings.md",
       "promoted_rules": [],
@@ -264964,7 +264969,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T08:46:46.665Z",
+      "verified_at": "2026-12-23T07:56:39.250Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264981,9 +264986,9 @@
       "title": "Research & Knowledge Intelligence: Abiray/MiniMax-H3-Image-GGUF Core Invariants",
       "repository": "Abiray/MiniMax-H3-Image-GGUF",
       "source_version": "hf-abiray-minimax-h3-image-gguf",
-      "content_hash": "7a4d35ae6c6733307d6cff1997922fc8964d3d21b8a470587877d4f07f7de4d9",
+      "content_hash": "aec01227891ecbf82bb06c46acd6842f1c7eae25e7df021381c38687fc5bea97",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T08:46:47.371Z"
+      "persisted_at": "2026-12-23T07:56:40.431Z"
     },
     "learn-huggingface-xiaomi-research-xiaomi-ocr-0": {
       "learning_id": "learn-huggingface-xiaomi-research-xiaomi-ocr-0",
@@ -265181,9 +265186,9 @@
       "title": "Research & Knowledge Intelligence: hf-abiray-minimax-h3-image-gguf-learnings Core Invariants",
       "repository": "hf-abiray-minimax-h3-image-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a7e904aa4b90e28b93a39cfa4146ad5260c366ee29728efd0e6a9885ba378db",
+      "content_hash": "e6ff95c5d360c36ca5a1efad03857545a36298853d1e083162ca5f58df6928b3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T08:52:43.540Z"
+      "persisted_at": "2026-12-23T07:57:41.639Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xiaomi-research-xiaomi-ocr-0-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xiaomi-research-xiaomi-ocr-0-learnings-core-i",
@@ -451567,8 +451572,8 @@
       "slug": "anymorph-ai-morph-code",
       "platform": "github",
       "source_url": "https://github.com/anymorph-ai/morph-code",
-      "source_version": "d7fefc57",
-      "content_hash": "4f1eca4ad1bff1ff33010c659accfaf84bb95d6160a34a8b9a95858f9a0efa3c",
+      "source_version": "14a99762",
+      "content_hash": "007c2139ae3c8c6ea65009f4306f0df83e82c0e8580d07931a2cd482f1f6ae64",
       "dossier_path": "07_PROJECT_LEARNING/anymorph-ai-morph-code-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/anymorph-ai-morph-code-learnings.md",
       "promoted_rules": [
@@ -451596,6 +451601,11 @@
           "number": 14358,
           "title": "Operating-System Native Notification Delegation for Hardware & Context Compliance",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15588,
+          "title": "backport macOS UI, inspector tabs, offline math/mermaid, preview pool &",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -451603,7 +451613,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T08:34:14.615Z",
+      "verified_at": "2026-12-23T07:56:48.855Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -451645,10 +451655,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-anymorph-ai-morph-code-technical-construction-intelligence-anymorph-ai-morph-cod.md",
       "title": "Technical Construction Intelligence: anymorph-ai/morph-code Core Invariants",
       "repository": "anymorph-ai/morph-code",
-      "source_version": "52acd590",
-      "content_hash": "d73af8d734a2abb572456f039f75cdc4b47a1a97f18329e7b3998faf754d7afe",
+      "source_version": "14a99762",
+      "content_hash": "b4cec4f574cf0a09212dccc9736e7d860bbcc0789341fc8b5ec5364555d02889",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T13:40:28.157Z"
+      "persisted_at": "2026-12-23T07:56:51.190Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-anymorph-ai-morph-code": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-anymorph-ai-morph-code",
@@ -451669,10 +451679,10 @@
       "relative_path": "08_VERIFICATION/anymorph-ai-morph-code-verification-protocol-empirical-defect-shield-for-anymorp.md",
       "title": "Verification Protocol: Empirical Defect Shield for anymorph-ai/morph-code",
       "repository": "anymorph-ai/morph-code",
-      "source_version": "744c3756",
-      "content_hash": "9492b493c3857413eecbeb9312d333490db179f56165737218405f6ef9a627ab",
+      "source_version": "14a99762",
+      "content_hash": "225d54d736edaf7d1064b03e05601271a89790bca898fe8346197183e721f080",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T14:09:42.498Z"
+      "persisted_at": "2026-12-23T07:56:51.940Z"
     },
     "rule-12629": {
       "learning_id": "rule-12629",
@@ -451746,9 +451756,9 @@
       "title": "Technical Construction Intelligence: anymorph-ai-morph-code-learnings Core Invariants",
       "repository": "anymorph-ai-morph-code-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd177968c72ce16633125093d26e282b4de5b1c1afbbdb29dc47331a94178532",
+      "content_hash": "82ec42bb648293c0097ab3cdfc72867fce0c924dbc2f7b0b7fea8b8719cc5967",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T13:40:39.072Z"
+      "persisted_at": "2026-12-23T07:57:45.843Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-anymorph-ai-morph-code-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-anymorph-ai-morph-code-learnings",
@@ -451770,9 +451780,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for anymorph-ai-morph-code-learnings",
       "repository": "anymorph-ai-morph-code-learnings",
       "source_version": "HEAD",
-      "content_hash": "212c0d810983db203fea2919a5e7c32f293e11758c743f55e4f5daf73f22f519",
+      "content_hash": "d575cd480f367fa0656f24d0e42b12ec99b84aa49e72e29cf5733af4543b27cf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T08:35:47.769Z"
+      "persisted_at": "2026-12-23T07:57:46.362Z"
     },
     "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf": {
       "learning_id": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf",
@@ -553228,10 +553238,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "repository": "bee-san/Ciphey",
-      "source_version": "bc05ce9d",
-      "content_hash": "c8aa353156fe9352d9beb6e334eaf4bdedc382a37c9c014c8289aa50ab5dd387",
+      "source_version": "071a8075",
+      "content_hash": "f6b279d59194879c5f58fbffc4edc8c2d3f817d8e9e0d5715e82af9ac17416c8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T01:05:58.800Z"
+      "persisted_at": "2026-12-23T07:56:54.625Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey",
@@ -553240,10 +553250,10 @@
       "relative_path": "08_VERIFICATION/bee-san-ciphey-verification-protocol-empirical-defect-shield-for-bee-san-ciphey.md",
       "title": "Verification Protocol: Empirical Defect Shield for bee-san/Ciphey",
       "repository": "bee-san/Ciphey",
-      "source_version": "bc05ce9d",
-      "content_hash": "0c5185e934bf40a1731536bec317f11bb399e22dd35d6db50e1251970cb4a120",
+      "source_version": "071a8075",
+      "content_hash": "a5d113fb9f34c49ad724da2ba7b397f6b3a16835fb12f053f791a6140c7fa319",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T01:05:59.293Z"
+      "persisted_at": "2026-12-23T07:56:55.081Z"
     },
     "rule-15318": {
       "learning_id": "rule-15318",
@@ -562853,6 +562863,157 @@
       "content_hash": "b0b8a8158e0348b7e9e4a78d26e44d9494927c75e18c7041345b1c7e35472b68",
       "domain_letter": "I",
       "persisted_at": "2026-12-23T07:42:43.514Z"
+    },
+    "learn-huggingface-meta-models-muse-glimmer-1-5-30b-nvfp4": {
+      "learning_id": "learn-huggingface-meta-models-muse-glimmer-1-5-30b-nvfp4",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+      "repository": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+      "slug": "hf-meta-models-muse-glimmer-1.5-30b-nvfp4",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+      "source_version": "hf-meta-models-muse-glimmer-1.5-30b-nvfp4",
+      "content_hash": "1aac3c1332db2a4e4ed3371a79b316f46912177a73aea3fca8dbf2b248559fc3",
+      "dossier_path": "07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-nvfp4-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-nvfp4-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-23T07:56:36.603Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-meta-models-muse-glimmer-1-5-30b-nvfp4-core-inva": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-meta-models-muse-glimmer-1-5-30b-nvfp4-core-inva",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-glimmer-1-5-30b-nvfp4-research-knowledge-intelligence-meta-m.md",
+      "title": "Research & Knowledge Intelligence: meta-models/Muse-Glimmer-1.5-30B-NVFP4 Core Invariants",
+      "repository": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+      "source_version": "hf-meta-models-muse-glimmer-1.5-30b-nvfp4",
+      "content_hash": "23687674bdca47a7a5b86e67425ad0872dc22604a15eb1ed00c1bc467d7efe85",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-23T07:56:37.691Z"
+    },
+    "rule-15588": {
+      "learning_id": "rule-15588",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15588,
+      "title": "backport macOS UI, inspector tabs, offline math/mermaid, preview pool &",
+      "source_url": "https://github.com/anymorph-ai/morph-code",
+      "source_version": "14a99762",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T07:56:48.855Z"
+    },
+    "candidate_directive-backport-macos-ui-inspector-tabs-offline-math-mermaid-preview-pool": {
+      "item_id": "candidate_directive-backport-macos-ui-inspector-tabs-offline-math-mermaid-preview-pool",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A8XQ-backport-macos-ui-inspector-tabs-offline-math-mermaid-preview-pool.md",
+      "title": "backport macOS UI, inspector tabs, offline math/mermaid, preview pool &",
+      "repository": "anymorph-ai/morph-code",
+      "source_version": "14a99762",
+      "content_hash": "e3b22ed1567dfa7ff0ee6799f395073e7c2d87308314fd06ee6608b1a9840e56",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T07:56:49.983Z"
+    },
+    "domain_intelligence-content-information-intelligence-pytest-dev-pytest-testinfra-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-pytest-dev-pytest-testinfra-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pytest-dev-pytest-testinfra-content-information-intelligence-pytest-dev-pytest-t.md",
+      "title": "Content & Information Intelligence: pytest-dev/pytest-testinfra Core Invariants",
+      "repository": "pytest-dev/pytest-testinfra",
+      "source_version": "9f940906",
+      "content_hash": "c2e8ec138b9384818dfdd6b5bc168f8975a2965990e5faeed2edf1ae7c20f9c8",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-23T07:56:52.486Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-pytest-dev-pytest-testinfra": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pytest-dev-pytest-testinfra",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/pytest-dev-pytest-testinfra-verification-protocol-empirical-defect-shield-for-py.md",
+      "title": "Verification Protocol: Empirical Defect Shield for pytest-dev/pytest-testinfra",
+      "repository": "pytest-dev/pytest-testinfra",
+      "source_version": "9f940906",
+      "content_hash": "f1745793421d4b3984672bf41e1dc82de528deef3b1b635024eb840d2317eec6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-23T07:56:52.973Z"
+    },
+    "candidate_directive-add-nihilist-substitution-cracker": {
+      "item_id": "candidate_directive-add-nihilist-substitution-cracker",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AC4M-add-nihilist-substitution-cracker.md",
+      "title": "add Nihilist substitution cracker",
+      "repository": "bee-san/Ciphey",
+      "source_version": "071a8075",
+      "content_hash": "39be8015c9df45384c8ecde94b9151751922bd423b2aaa1e5709b229a6c61342",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T07:56:54.120Z"
+    },
+    "rule-15591": {
+      "learning_id": "rule-15591",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15591,
+      "title": "[UT] Size GeoCoverage rectangle fixtures for grid overflow and long chords",
+      "source_url": "https://github.com/StarRocks/starrocks",
+      "source_version": "d9dfd79d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T07:56:56.753Z"
+    },
+    "candidate_directive-ut-size-geocoverage-rectangle-fixtures-for-grid-overflow-and-long-chords": {
+      "item_id": "candidate_directive-ut-size-geocoverage-rectangle-fixtures-for-grid-overflow-and-long-chords",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AEZ0-ut-size-geocoverage-rectangle-fixtures-for-grid-overflow-and-long-chords.md",
+      "title": "[UT] Size GeoCoverage rectangle fixtures for grid overflow and long chords",
+      "repository": "StarRocks/starrocks",
+      "source_version": "d9dfd79d",
+      "content_hash": "7739cf1a3954fed34b86435ffdabf53542d29c872bcd50f9274d3b37abaaac29",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T07:56:57.805Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-glimmer-1-5-30b-nvfp4-learni": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-glimmer-1-5-30b-nvfp4-learni",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-glimmer-1-5-30b-nvfp4-learnings-research-knowledge-intellige.md",
+      "title": "Research & Knowledge Intelligence: hf-meta-models-muse-glimmer-1.5-30b-nvfp4-learnings Core Invariants",
+      "repository": "hf-meta-models-muse-glimmer-1.5-30b-nvfp4-learnings",
+      "source_version": "HEAD",
+      "content_hash": "be6755e4484d127f0dccfbdd42c659176e2e098a57cefab40efb7034688da48a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-23T07:57:40.472Z"
+    },
+    "candidate_directive-apple-backport-macos-ui-inspector-tabs-offline-math-mermaid-preview-pool": {
+      "item_id": "candidate_directive-apple-backport-macos-ui-inspector-tabs-offline-math-mermaid-preview-pool",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BFNH-apple-backport-macos-ui-inspector-tabs-offline-math-mermaid-preview-pool.md",
+      "title": "apple): backport macOS UI, inspector tabs, offline math/mermaid, preview pool &",
+      "repository": "anymorph-ai-morph-code-learnings",
+      "source_version": "HEAD",
+      "content_hash": "88454fc6d42cc995bdaea187b7db464836608ca6c21e4759d482fd09fb4cc491",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T07:57:45.342Z"
     }
   },
   "ai-builder-brain": {

@@ -21288,3 +21288,10 @@ Every entry in this ledger must capture:
 | `learn-huggingface-conceptcountry-qwen-concept-27b` | `https://huggingface.co/ConceptCountry/qwen-concept-27b` | `hf-concept` | Multi-dimensional audit evidence | 2026-12-23T07:42:21.375Z |
 | `learn-github-uzairansaruzi-hermex` | `https://github.com/uzairansaruzi/hermex` | `952c807f` | Multi-dimensional audit evidence | 2026-12-23T07:42:29.312Z |
 | `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `d1e44d21` | Multi-dimensional audit evidence | 2026-12-23T07:42:36.641Z |
+| `learn-huggingface-meta-models-muse-glimmer-1-5-30b-nvfp4` | `https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-23T07:56:37.180Z |
+| `learn-huggingface-abiray-minimax-h3-image-gguf` | `https://huggingface.co/Abiray/MiniMax-H3-Image-GGUF` | `hf-abiray-` | Multi-dimensional audit evidence | 2026-12-23T07:56:39.823Z |
+| `learn-github-anymorph-ai-morph-code` | `https://github.com/anymorph-ai/morph-code` | `14a99762` | Multi-dimensional audit evidence | 2026-12-23T07:56:49.457Z |
+| `learn-github-pytest-dev-pytest-testinfra` | `https://github.com/pytest-dev/pytest-testinfra` | `9f940906` | Multi-dimensional audit evidence | 2026-12-23T07:56:51.269Z |
+| `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `071a8075` | Multi-dimensional audit evidence | 2026-12-23T07:56:53.628Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `d9dfd79d` | Multi-dimensional audit evidence | 2026-12-23T07:56:57.326Z |
+| `learn-dom-j-41e38f3b` | `project://hf-meta-models-muse-glimmer-1.5-30b-nvfp4` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-nvfp4-learnings.md` | 2026-12-23T07:57:39.628Z |

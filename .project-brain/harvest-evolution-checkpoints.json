@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T07:42:44.451Z",
+  "last_updated": "2026-12-23T07:57:46.801Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-22T00:56:30.101Z",
@@ -2958,7 +2958,7 @@
       "staged_for_review": 1
     },
     "hf-abiray-minimax-h3-image-gguf-learnings.md": {
-      "processed_at": "2026-12-17T08:52:43.020Z",
+      "processed_at": "2026-12-23T07:57:41.007Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4483,8 +4483,8 @@
       "staged_for_review": 1
     },
     "anymorph-ai-morph-code-learnings.md": {
-      "processed_at": "2026-12-16T08:35:44.261Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-23T07:57:42.608Z",
+      "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings.md": {
@@ -5226,9 +5226,14 @@
       "processed_at": "2026-12-22T22:57:55.511Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "hf-meta-models-muse-glimmer-1.5-30b-nvfp4-learnings.md": {
+      "processed_at": "2026-12-23T07:57:39.629Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 13146,
-  "total_canonical_promoted": 1166,
-  "total_staged_for_review": 9734
+  "total_dossiers_evaluated": 13149,
+  "total_canonical_promoted": 1167,
+  "total_staged_for_review": 9735
 }

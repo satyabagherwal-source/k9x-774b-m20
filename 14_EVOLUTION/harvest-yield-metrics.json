@@ -1,52 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T07:42:36.646Z",
-  "total_cycles_completed": 19953,
-  "total_learnings_persisted": 19953,
-  "total_rules_promoted": 16854,
+  "last_updated": "2026-12-23T07:56:57.334Z",
+  "total_cycles_completed": 19959,
+  "total_learnings_persisted": 19959,
+  "total_rules_promoted": 16858,
   "history": [
-    {
-      "timestamp": "2026-12-22T16:25:35.811Z",
-      "repository": "Comfy-Org/Wan-2.2",
-      "learningId": "learn-huggingface-comfy-org-wan-2-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T16:25:38.115Z",
-      "repository": "atanunq/viu",
-      "learningId": "learn-github-atanunq-viu",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T16:25:51.995Z",
-      "repository": "risingwavelabs/risingwave",
-      "learningId": "learn-github-risingwavelabs-risingwave",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T16:25:53.642Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T16:40:30.407Z",
-      "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
-      "learningId": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T16:55:40.657Z",
-      "repository": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
-      "learningId": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T16:55:42.858Z",
       "repository": "Veirt/weathr",
@@ -1402,6 +1360,48 @@
       "timestamp": "2026-12-23T07:42:36.646Z",
       "repository": "ShayanAbbas1/dbdelve",
       "learningId": "learn-github-shayanabbas1-dbdelve",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T07:56:37.188Z",
+      "repository": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+      "learningId": "learn-huggingface-meta-models-muse-glimmer-1-5-30b-nvfp4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T07:56:39.831Z",
+      "repository": "Abiray/MiniMax-H3-Image-GGUF",
+      "learningId": "learn-huggingface-abiray-minimax-h3-image-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T07:56:49.465Z",
+      "repository": "anymorph-ai/morph-code",
+      "learningId": "learn-github-anymorph-ai-morph-code",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T07:56:51.279Z",
+      "repository": "pytest-dev/pytest-testinfra",
+      "learningId": "learn-github-pytest-dev-pytest-testinfra",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T07:56:53.636Z",
+      "repository": "bee-san/Ciphey",
+      "learningId": "learn-github-bee-san-ciphey",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T07:56:57.334Z",
+      "repository": "StarRocks/starrocks",
+      "learningId": "learn-github-starrocks-starrocks",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T07:42:36.650Z",
+  "last_updated": "2026-12-23T07:56:57.338Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4086,14 +4086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bee-san-ciphey",
-      "content_hash": "eadde12dccb9021caa6f3ce9894040b069316c00571bb26eb640b724a379e894",
-      "verified_at": "2026-12-23T01:05:57.841Z",
+      "content_hash": "66b6ff62e25d39563a1f98121c29d1ba499b306b7800d8b674b5ee738f5b9cc5",
+      "verified_at": "2026-12-23T07:56:53.640Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T01:05:57.841Z"
+      "last_updated": "2026-12-23T07:56:53.640Z"
     },
     "pingcap/autoflow": {
       "repository": "pingcap/autoflow",
@@ -7956,14 +7956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-starrocks-starrocks",
-      "content_hash": "ed86ecbfbdc523a1b5fba041cea89c9d3cf50682b2cc0e4b46646042ae7f0b54",
-      "verified_at": "2026-12-22T00:11:48.579Z",
+      "content_hash": "5041c377bd994c94fb4dd09adf6efe88fdae56bd1c004c77047ae678b74de50b",
+      "verified_at": "2026-12-23T07:56:57.337Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T00:11:48.579Z"
+      "last_updated": "2026-12-23T07:56:57.337Z"
     },
     "lobehub/lobe-ui": {
       "repository": "lobehub/lobe-ui",
@@ -8601,14 +8601,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pytest-dev-pytest-testinfra",
-      "content_hash": "b9fdf644a5362581e98376c418b38bedb69104711705be6fe5121ee7ce311570",
-      "verified_at": "2026-10-19T04:13:19.394Z",
+      "content_hash": "26074e63b394b08276de633c35a1523fe61c6be43f171128c86f60ccd8710d8c",
+      "verified_at": "2026-12-23T07:56:51.285Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T04:13:19.394Z"
+      "last_updated": "2026-12-23T07:56:51.285Z"
     },
     "lingodotdev/lingo.dev": {
       "repository": "lingodotdev/lingo.dev",
@@ -19011,14 +19011,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-abiray-minimax-h3-image-gguf",
-      "content_hash": "8bfa32eb68d39a3e9cead216b1161a8fda10836671cdd3d26561d01745820671",
-      "verified_at": "2026-12-17T08:46:47.048Z",
+      "content_hash": "3e3c77d385936f5fe116a49f9394877db1fe21ee25c2c938742df1e70ea99d88",
+      "verified_at": "2026-12-23T07:56:39.836Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T08:46:47.048Z"
+      "last_updated": "2026-12-23T07:56:39.836Z"
     },
     "Tencent/LoopForge": {
       "repository": "Tencent/LoopForge",
@@ -21636,14 +21636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-anymorph-ai-morph-code",
-      "content_hash": "4f1eca4ad1bff1ff33010c659accfaf84bb95d6160a34a8b9a95858f9a0efa3c",
-      "verified_at": "2026-12-16T08:34:15.048Z",
+      "content_hash": "007c2139ae3c8c6ea65009f4306f0df83e82c0e8580d07931a2cd482f1f6ae64",
+      "verified_at": "2026-12-23T07:56:49.469Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T08:34:15.048Z"
+      "last_updated": "2026-12-23T07:56:49.469Z"
     },
     "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF": {
       "repository": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
@@ -23234,6 +23234,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-22T22:57:01.865Z"
+    },
+    "meta-models/Muse-Glimmer-1.5-30B-NVFP4": {
+      "repository": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-meta-models-muse-glimmer-1-5-30b-nvfp4",
+      "content_hash": "1aac3c1332db2a4e4ed3371a79b316f46912177a73aea3fca8dbf2b248559fc3",
+      "verified_at": "2026-12-23T07:56:37.192Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-23T07:56:37.192Z"
     }
   },
   "repos": {

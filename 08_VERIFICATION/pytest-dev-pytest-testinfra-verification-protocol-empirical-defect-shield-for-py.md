@@ -1,48 +1,34 @@
-# Verification Protocol: Verification Protocol: Empirical Defect Shield for pytest/dev/pytest/testinfra
+# Verification Protocol: Verification Protocol: Empirical Defect Shield for pytest-dev/pytest-testinfra
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "pytest/dev/pytest/testinfra",
-  "source_url": "https://github.com/pytest/dev/pytest/testinfra",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_repository": "pytest-dev/pytest-testinfra",
+  "source_url": "https://github.com/pytest-dev/pytest-testinfra",
+  "source_version": "9f940906",
+  "license": "Apache-2.0",
+  "timestamp": "2026-12-23T07:56:51.857Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-github-pytest-dev-pytest-testinfra",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pytest/dev/pytest/testinfra](https://github.com/pytest/dev/pytest/testinfra) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [pytest-dev/pytest-testinfra](https://github.com/pytest-dev/pytest-testinfra) (Revision: `9f940906`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T07:56:51.857Z`  
+> **Learning ID**: `learn-github-pytest-dev-pytest-testinfra`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `pytest/dev/pytest/testinfra` (Commit: `historical`)
+- **Target Repository**: `pytest-dev/pytest-testinfra` (Commit: `9f940906`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pytest-dev-pytest-testinfra-learnings.md`  
-> **Source**: github ([https://github.com/pytest-dev/pytest-testinfra](https://github.com/pytest-dev/pytest-testinfra))  
-> **Source Version**: `04cccc39`  
-> **License**: Apache-2.0  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-19T04:13:19.233Z  
-> **Learning ID**: `learn-github-pytest-dev-pytest-testinfra`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
-
----
-
 # Forensic Learning Record (Deep Inspection): pytest-dev/pytest-testinfra
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pytest-dev-pytest-testinfra-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pytest-dev/pytest-testinfra](https://github.com/pytest-dev/pytest-testinfra))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-19T04:13:19.229Z  
+> **Harvest Timestamp**: 2026-12-23T07:56:47.986Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Testinfra test your infrastructures
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 2478 stars
+- **Stars / Engagement**: 2482 stars
 
 ---
 
@@ -390,373 +376,224 @@ texinfo_documents = [
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a9b8504e` (2026-06-01)
-**Commit Message**: fix: handle ansible encoding errors and update rocky9 package assertion
+### Incident Patch 1: `e91f04ec` (2025-04-04)
+**Commit Message**: Prevent use before assigment in host fixture
 
-- ansible.py: handle ansible error responses containing only 'msg' key
-  (no stdout/stderr) to avoid KeyError when commands fail at transport
-  layer due to encoding issues
-- test_backends.py: update encoding test to accept both old-style ansible
-  error messages and new surrogate-rejection errors from newer ansible
-- test_modules.py: update rocky linux 9 openssh-server version prefix
-  from 8. to 9. (new image ships openssh-server 9.9p1)
+The hostname variable will not set for all connections/backends. Currently
+the test does not fail as not all backends are tested.
 
-**File**: `test/test_backends.py` (modified, +2/-1)
+**File**: `test/conftest.py` (modified, +5/-4)
 ```diff
-@@ -87,7 +87,8 @@ def test_encoding(host):
-     elif host.backend.get_connection_type() == "ansible" and host.backend.force_ansible:
-         # XXX: this encoding issue comes directly from ansible
-         # not sure how to handle this...
--        assert (
-+        assert cmd.failed
-+        assert "surrogates not allowed" in cmd.stderr or (
-             cmd.stderr
-             == "ls: impossible d'acc\udce9der \udce0 '/é': Aucun fichier ou dossier de ce type"
-         )
+@@ -146,6 +146,7 @@ def host(request, tmpdir_factory):
+     fname = f"_docker_container_{spec.name}_{scope}"
+     docker_id, docker_host, port = request.getfixturevalue(fname)
+ 
++    hostname = None
+     if kw["connection"] == "docker":
+         hostname = docker_id
+     elif kw["connection"] in ("ansible", "ssh", "paramiko", "safe-ssh"):
+@@ -154,7 +155,7 @@ def host(request, tmpdir_factory):
+         key = tmpdir.join("ssh_key")
+         with open(os.path.join(BASETESTDIR, "ssh_key")) as f:
+             key.write(f.read())
+-        key.chmod(384)  # octal 600
++        key.chmod(0o600)
+         if kw["connection"] == "ansible":
+             setup_ansible_config(
+                 tmpdir, hostname, docker_host, spec.user or "root", port, str(key)
+@@ -184,10 +185,10 @@ def host(request, tmpdir_factory):
+         while not service(service_name).is_running:
+             time.sleep(0.5)
+ 
+-    if kw["connection"] != "ansible":
+-        hostspec = (spec.user or "root") + "@" + hostname
+-    else:
++    if kw["connection"] == "ansible":
+         hostspec = spec.name
++    else:
++        hostspec = f"{spec.user or 'root'}@{hostname or spec.name}"
+ 
+     b = testinfra.host.get_host(hostspec, **kw)
+     b.backend.get_hostname = lambda: image
 ```
 
-**File**: `test/test_modules.py` (modified, +1/-1)
+---
+
+### Incident Patch 2: `9f29dc00` (2025-04-16)
+**Commit Message**: Fix test for SystemdService.is_masked
+
+**File**: `test/test_modules.py` (modified, +6/-4)
 ```diff
-@@ -39,7 +39,7 @@ def test_package(host, docker_image):
+@@ -124,12 +124,14 @@ def test_ssh_service(host, docker_image):
+     assert ssh.is_enabled
+ 
+ 
+-def test_service_systemd_mask(host):
+-    ssh = host.service("ssh")
++@all_images
++def test_service_systemd_mask(host, docker_image):
++    name = "sshd" if docker_image == "rockylinux9" else "ssh"
++    ssh = host.service(name)
+     assert not ssh.is_masked
+-    host.run("systemctl mask ssh")
++    host.run(f"systemctl mask -- {name}")
+     assert ssh.is_masked
+-    host.run("systemctl unmask ssh")
++    host.run(f"systemctl unmask -- {name}")
+     assert not ssh.is_masked
+ 
+ 
+```
+
+---
+
+### Incident Patch 3: `d58247de` (2026-12-22)
+**Commit Message**: Update test image to rockylinux10
+
+**File**: `images/rockylinux10/Dockerfile` (renamed, +3/-3)
+```diff
+@@ -1,6 +1,6 @@
+-FROM rockylinux:9
++FROM rockylinux:10
+ 
+-RUN dnf -y install openssh-server procps python311 iputils && dnf clean all &&\
++RUN dnf -y install openssh-server procps python3 iputils && dnf clean all &&\
+     (cd /lib/systemd/system/sysinit.target.wants/; for i in *; do if ! test $i = systemd-tmpfiles-setup.service; then rm -f $i; fi; done) && \
+     rm -f /lib/systemd/system/multi-user.target.wants/* && \
+     rm -f /etc/systemd/system/*.wants/* && \
+@@ -10,7 +10,7 @@ RUN dnf -y install openssh-server procps python311 iputils && dnf clean all &&\
+     rm -f /lib/systemd/system/basic.target.wants/* && \
+     rm -f /lib/systemd/system/anaconda.target.wants/* && \
+     rm -f /etc/ssh/ssh_host_ecdsa_key /etc/ssh/ssh_host_rsa_key && \
+-    ssh-keygen -q -N "" -t dsa -f /etc/ssh/ssh_host_ecdsa_key && \
++    ssh-keygen -q -N "" -t ecdsa -f /etc/ssh/ssh_host_ecdsa_key && \
+     ssh-keygen -q -N "" -t rsa -f /etc/ssh/ssh_host_rsa_key && \
+     sed -i "s/#UsePrivilegeSeparation.*/UsePrivilegeSeparation no/g" /etc/ssh/sshd_config && \
+     systemctl enable sshd.service && \
+```
+
+**File**: `test/conftest.py` (modified, +2/-2)
+```diff
+@@ -54,7 +54,7 @@ def has_docker():
+ """
+ 
+ DOCKER_IMAGES = [
+-    "rockylinux9",
++    "rockylinux10",
+     "debian_trixie",
+ ]
+ 
+@@ -179,7 +179,7 @@ def host(request, tmpdir_factory):
+         # Wait ssh to be up
+         service = testinfra.get_host(docker_id, connection="docker").service
+ 
+-        service_name = "sshd" if image == "rockylinux9" else "ssh"
++        service_name = "sshd" if image == "rockylinux10" else "ssh"
+ 
+         while not service(service_name).is_running:
+             time.sleep(0.5)
+```
+
+**File**: `test/test_backends.py` (modified, +2/-2)
+```diff
+@@ -484,12 +484,12 @@ def test_backend_importables():
+         assert obj.get_connection_type() == connection_type
+ 
+ 
+-@pytest.mark.testinfra_hosts("docker://rockylinux9", "ssh://rockylinux9")
++@pytest.mark.testinfra_hosts("docker://rockylinux10", "ssh://rockylinux10")
+ def test_docker_encoding(host):
+     encoding = host.check_output(
+         "python3 -c 'import locale;print(locale.getpreferredencoding())'"
+     )
+-    assert encoding == "UTF-8"
++    assert encoding.upper() == "UTF-8"
+     string = "ťēꞩƫìṇḟřặ ṧꝕèȃǩ ửƫᵮ8"
+     assert host.check_output("echo %s | tee /tmp/s.txt", string) == string
+     assert host.file("/tmp/s.txt").content_string.strip() == string
+```
+
+**File**: `test/test_modules.py` (modified, +8/-8)
+```diff
+@@ -27,7 +27,7 @@
+     *[
+         f"docker://{image}"
+         for image in (
+-            "rockylinux9",
++            "rockylinux10",
+             "debian_trixie",
+         )
+     ]
+@@ -39,13 +39,13 @@ def test_package(host, docker_image):
      assert not host.package("zsh").is_installed
      ssh = host.package("openssh-server")
      version = {
--        "rockylinux9": "8.",
-+        "rockylinux9": "9.",
-         "debian_bookworm": "1:9.2",
+-        "rockylinux9": "9.",
++        "rockylinux10": "9.",
+         "debian_trixie": "1:10.0",
      }[docker_image]
      assert ssh.is_installed
-```
-
-**File**: `testinfra/backend/ansible.py` (modified, +7/-2)
-```diff
-@@ -61,11 +61,16 @@ def run(self, command: str, *args: str, **kwargs: Any) -> base.CommandResult:
-             data = json.loads(out["module_stdout"])
-             stdout = data["stdout"]
-             stderr = data["stderr"]
--        else:
-+        elif "stdout" in out:
-             # bw compat
-             stdout = out["stdout"]
-             stderr = out["stderr"]
--        return self.result(out["rc"], self.encode(command), stdout, stderr)
-+        else:
-+            # Ansible command failed (e.g. encoding error) with only a msg
-+            stdout = ""
-+            stderr = out.get("msg", "")
-+        rc = out.get("rc", 1)
-+        return self.result(rc, self.encode(command), stdout, stderr)
- 
-     def run_ansible(
-         self, module_name: str, module_args: Optional[str] = None, **kwargs: Any
-```
-
----
-
-### Incident Patch 2: `04cccc39` (2026-06-03)
-**Commit Message**: chore: bump ruff target-version to py310 and apply pyupgrade fixes
-
-- ruff.toml: target-version py39 -> py310
-- Modernize type annotations: Optional[X] -> X | None, Union[X, Y] -> X | Y
-- Remove unused typing imports (Optional, Union)
-- Migrate typing.Callable -> collections.abc.Callable
-
-**File**: `ruff.toml` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--target-version = "py39"
-+target-version = "py310"
- 
- [lint]
- select = [
-```
-
-**File**: `testinfra/backend/ansible.py` (modified, +5/-5)
-```diff
-@@ -13,7 +13,7 @@
- import json
- import logging
- import pprint
--from typing import Any, Optional
-+from typing import Any
- 
- from testinfra.backend import base
- from testinfra.utils.ansible_runner import AnsibleRunner
-@@ -28,9 +28,9 @@ class AnsibleBackend(base.BaseBackend):
-     def __init__(
-         self,
-         host: str,
--        ansible_inventory: Optional[str] = None,
--        ssh_config: Optional[str] = None,
--        ssh_identity_file: Optional[str] = None,
-+        ansible_inventory: str | None = None,
-+        ssh_config: str | None = None,
-+        ssh_identity_file: str | None = None,
-         force_ansible: bool = False,
-         *args: Any,
-         **kwargs: Any,
-@@ -73,7 +73,7 @@ def run(self, command: str, *args: str, **kwargs: Any) -> base.CommandResult:
-         return self.result(rc, self.encode(command), stdout, stderr)
- 
-     def run_ansible(
--        self, module_name: str, module_args: Optional[str] = None, **kwargs: Any
-+        self, module_name: str, module_args: str | None = None, **kwargs: Any
-     ) -> Any:
-         def get_encoding() -> str:
-             return self.encoding
-```
-
-**File**: `testinfra/backend/base.py` (modified, +12/-12)
-```diff
-@@ -17,7 +17,7 @@
- import shlex
- import subprocess
- import urllib.parse
--from typing import TYPE_CHECKING, Any, Optional, Union
-+from typing import TYPE_CHECKING, Any
- 
- if TYPE_CHECKING:
-     import testinfra.host
-@@ -28,9 +28,9 @@
- @dataclasses.dataclass
- class HostSpec:
-     name: str
--    port: Optional[str]
--    user: Optional[str]
--    password: Optional[str]
-+    port: str | None
-+    user: str | None
-+    password: str | None
+     assert ssh.version.startswith(version)
+     release = {
+-        "rockylinux9": ".el9",
++        "rockylinux10": ".el10",
+         "debian_trixie": None,
+     }[docker_image]
+     if release is None:
+@@ -62,7 +62,7 @@ def test_held_package(host):
  
  
- @dataclasses.dataclass
-@@ -55,8 +55,8 @@ class CommandResult:
-     backend: "BaseBackend"
-     exit_status: int
-     command: bytes
--    _stdout: Union[str, bytes]
--    _stderr: Union[str, bytes]
-+    _stdout: str | bytes
-+    _stderr: str | bytes
+ @pytest.mark.destructive
+-@pytest.mark.testinfra_hosts("docker://rockylinux9")
++@pytest.mark.testinfra_hosts("docker://rockylinux10")
+ def test_rpmdb_corrupted(host):
+     host.check_output("dd if=/dev/zero of=/var/lib/rpm/rpmdb.sqlite bs=1024 count=1")
+     with pytest.raises(RuntimeError) as excinfo:
+@@ -72,7 +72,7 @@ def test_rpmdb_corrupted(host):
+     ) in str(excinfo.value)
  
-     @property
-     def succeeded(self) -> bool:
-@@ -141,12 +141,12 @@ def __init__(
-         self,
-         hostname: str,
-         sudo: bool = False,
--        sudo_user: Optional[str] = None,
-+        sudo_user: str | None = None,
-         *args: Any,
-         **kwargs: Any,
-     ):
--        self._encoding: Optional[str] = None
--        self._host: Optional[testinfra.host.Host] = None
-+        self._encoding: str | None = None
-+        self._host: testinfra.host.Host | None = None
-         self.hostname = hostname
-         self.sudo = sudo
-         self.sudo_user = sudo_user
-@@ -207,7 +207,7 @@ def quote(command: str, *args: str) -> str:
-             return command % tuple(shlex.quote(a) for a in args)
-         return command
  
--    def get_sudo_command(self, command: str, sudo_user: Optional[str]) -> str:
-+    def get_sudo_command(self, command: str, sudo_user: str | None) -> str:
-         if sudo_user is None:
-             return self.quote("sudo /bin/sh -c %s", command)
-         return self.quote("sudo -u %s /bin/sh -c %s", sudo_user, command)
-@@ -265,7 +265,7 @@ def parse_hostspec(hostspec: str) -> HostSpec:
-         return HostSpec(name, port, user, password)
+-@pytest.mark.testinfra_hosts("docker://rockylinux9")
++@pytest.mark.testinfra_hosts("docker://rockylinux10")
+ def test_non_default_package_tool(host):
+     # Make non-default pkg tool binary present
+     host.run("install -m a+rx /bin/true /usr/bin/dpkg-query")
+@@ -100,7 +100,7 @@ def test_systeminfo(host, docker_image):
+     assert host.system_info.type == "linux"
  
-     @staticmethod
--    def parse_containerspec(containerspec: str) -> tuple[str, Optional[str]]:
-+    def parse_containerspec(containerspec: str) -> tuple[str, str | None]:
-         name = containerspec
-         user = None
-         if "@" in name:
-@@ -311,7 +311,7 @@ def encode(self, data: str) -> bytes:
-             return data.encode(self.encoding)
+     release, distribution, codename, arch = {
+-        "rockylinux9": (r"^9.\d+$", "rocky", None, "x86_64"),
++        "rockylinux10": (r"^10.\d+$", "rocky", None, "x86_64"),
+         "debian_trixie": (r"^13", "debian", "trixie", "x86_64"),
+     }[docker_image]
  
-     def result(
--        self, rc: int, cmd: bytes, stdout: Union[str, bytes], stderr: Union[str, bytes]
-+        self, rc: int, cmd: bytes, stdout: str | bytes, stderr: str | bytes
-     ) -> CommandResult:
-         result = CommandResult(
-             backend=self,
-```
-
-**File**: `testinfra/backend/paramiko.py` (modified, +3/-3)
-```diff
-@@ -21,7 +21,7 @@
-     ) from None
+@@ -111,7 +111,7 @@ def test_systeminfo(host, docker_image):
  
- import functools
--from typing import Any, Optional
-+from typing import Any
+ @all_images
+ def test_ssh_service(host, docker_image):
+-    name = "sshd" if docker_image == "rockylinux9" else "ssh"
++    name = "sshd" if docker_image == "rockylinux10" else "ssh"
+     ssh = host.service(name)
+     # wait at max 10 seconds for ssh is running
+     for _ in range(10):
+@@ -205,7 +205,7 @@ def test_process(host, docker_image):
+     assert init.user == "root"
  
- import paramiko.pkey
- import paramiko.ssh_exception
-@@ -44,8 +44,8 @@ class ParamikoBackend(base.BaseBackend):
-     def __init__(
-         self,
-         hostspec: str,
--        ssh_config: Optional[str] = None,
--        ssh_identity_file: Optional[str] = None,
-+        ssh_config: str | None = None,
-+        ssh_identity_file: str | None = None,
-         timeout: int = 10,
-         *args: Any,
-         **kwargs: Any,
-```
-
-**File**: `testinfra/backend/salt.py` (modified, +2/-2)
-```diff
-@@ -17,7 +17,7 @@
-         "You must install salt package to use the salt backend"
-     ) from None
- 
--from typing import Any, Optional
-+from typing import Any
- 
- from testinfra.backend import base
- 
-@@ -28,7 +28,7 @@ class SaltBackend(base.BaseBackend):
- 
-     def __init__(self, host: str, *args: Any, **kwargs: Any):
-         self.host = host
--        self._client: Optional[salt.client.LocalClient] = None
-+        self._client: salt.client.LocalClient | None = None
-         super().__init__(self.host, *args, **kwargs)
- 
-     @property
-```
-
-**File**: `testinfra/backend/ssh.py` (modified, +5/-5)
-```diff
-@@ -11,7 +11,7 @@
- # limitations under the License.
- 
- import base64
--from typing import Any, Optional
-+from typing import Any
- 
- from testinfra.backend import base
- 
-@@ -24,12 +24,12 @@ class SshBackend(base.BaseBackend):
-     def __init__(
-         self,
-         hostspec: str,
--        ssh_config: Optional[str] = None,
--        ssh_identity_file: Optional[str] = None,
-+        ssh_config: str | None = None,
-+        ssh_identity_file: str | None = None,
-         timeout: int = 10,
--        controlpath: Optional[str] = None,
-+        controlpath: str | None = None,
-         controlpersist: int = 60,
--        ssh_extra_args: Optional[str] = None,
-+        ssh_extra_args: str | None = None,
-         *args: Any,
-         **kwargs: Any,
-     ):
-```
-
-**File**: `testinfra/backend/winrm.py` (modified, +3/-3)
-```diff
-@@ -11,7 +11,7 @@
- # limitations under the License.
- 
- import re
--from typing import Any, Optional
-+from typing import Any
- 
- from testinfra.backend import base
- 
-@@ -52,8 +52,8 @@ def __init__(
-         hostspec: str,
-         no_ssl: bool = False,
-         no_verify_ssl: bool = False,
--        read_timeout_sec: Optional[int] = None,
--        operation_timeout_sec: Optional[int] = None,
-+        read_timeout_sec: int | None = None,
-+        operation_timeout_sec: int | None = None,
-         *args: Any,
-         **kwargs: Any,
-     ):
-```
-
-**File**: `testinfra/modules/socket.py` (modified, +2/-3)
-```diff
-@@ -12,7 +12,6 @@
- 
- import functools
- import socket
--from typing import Optional
- 
- from testinfra.modules.base import Module
- 
-@@ -121,7 +120,7 @@ def is_listening(self):
-         )
- 
-     @property
--    def clients(self) -> list[Optional[tuple[str, int]]]:
-+    def clients(self) -> list[tuple[str, int] | None]:
-         """Return a list of clients connected to a listening socket
- 
-         For tcp and udp sockets a list of pair (address, port) is returned.
-@@ -134,7 +133,7 @@ def clients(self) -> list[Optional[tuple[str, int]]]:
-         [None, None, None]
- 
-         """
--        sockets: list[Optional[tuple[str, int]]] = []
-+        sockets: list[tuple[str, int] | None] = []
-         for sock in self._iter_sockets(False):
-             if sock[0] != self.protocol:
-                 continue
-```
-
----
-
-### Incident Patch 3: `5c2da6e1` (2025-03-30)
-**Commit Message**: Include files required to run tests in sdist
-
-Followup cac040d
-
-Closes #798
-
-**File**: `hatch.toml` (modified, +13/-2)
-```diff
-@@ -2,7 +2,18 @@
- source = "vcs"
- 
- [build.targets.sdist]
--packages = ["testinfra"]
-+include = [
-+  "testinfra",
-+  "test",
-+  "ansible.cfg",
-+  "tox.ini",
-+  "images",
-+  "mypy.ini",
-+  "CONTRIBUTING.rst",
-+  "doc",
-+  "Makefile",
-+  ".pre-commit-config.yaml",
-+]
- 
- [build.targets.wheel]
--packages = ["testinfra"]
-+only-include = ["testinfra"]
+     args, comm = {
+-        "rockylinux9": ("/usr/sbin/init", "systemd"),
++        "rockylinux10": ("/usr/sbin/init", "systemd"),
+         "debian_trixie": ("/sbin/init", "systemd"),
+     }[docker_image]
+     assert init.args == args
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #821** (2026-06-04): chore: drop Python 3.9, add 3.12/3.13/3.14 classifiers and CI support (@shenxianpeng)
-- **PR #820** (2026-06-02): fix: handle ansible encoding errors and update rocky9 package assertion (@shenxianpeng)
-- **PR #819** (2026-06-01): Show GitHub stars in docs (@Herrtian)
-- **PR #818** (2026-06-01): Add release dates to changelog (@Herrtian)
-- **PR #817** (2026-06-01): Preserve explicit Paramiko username (@Herrtian)
-- **PR #814** (2026-06-02): Bump actions/checkout from 5 to 6 (@dependabot[bot])
+- **PR #836** (2026-12-22): Update changelog for v11.0.0 (@philpep)
+- **PR #835** (2026-12-22): Upgrade tests (@philpep)
+- **PR #834** (2026-12-22): Fix tests (@philpep)
+- **PR #833** (2026-12-22): Use get_plugin instead of the getplugin alias (@RonnyPfannschmidt)
+- **PR #832** (2026-12-22): Skip Paramiko proxy creation for ProxyCommand none (@akshaytheflash)
+- **PR #830** (2026-12-22): Raise a clear error when an Ansible host is unreachable (@Manoj7ar)
 
 ---
 
@@ -776,32 +613,38 @@ Closes #798
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. handle ansible encoding errors and update rocky9 package assertion
+## X. Prevent use before assigment in host fixture
 
 **RULE**:
-When implementing operations in `test/test_backends.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pytest-dev/pytest-testinfra. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/conftest.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pytest-dev/pytest-testinfra. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a9b8504e`: handle ansible encoding errors and update rocky9 package assertion. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e91f04ec`: Prevent use before assigment in host fixture. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/test_backends.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/conftest.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-        assert cmd.failed
-        assert "surrogates not allowed" in cmd.stderr or (
+    hostname = None
+        key.chmod(0o600)
+    if kw["connection"] == "ansible":
+    else:
+        hostspec = f"{spec.user or 'root'}@{hostname or spec.name}"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-// Anti-pattern to NEVER write (induced failure mode):
-        assert (
+// Induced defect failure mode:
+        key.chmod(384)  # octal 600
+    if kw["connection"] != "ansible":
+        hostspec = (spec.user or "root") + "@" + hostname
+    else:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a9b8504e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e91f04ec` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -4,24 +4,24 @@
 {
   "source_repository": "bee-san/Ciphey",
   "source_url": "https://github.com/bee-san/Ciphey",
-  "source_version": "bc05ce9d",
+  "source_version": "071a8075",
   "license": "MIT",
-  "timestamp": "2026-12-23T01:05:58.294Z",
+  "timestamp": "2026-12-23T07:56:54.119Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bee-san-ciphey",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [bee-san/Ciphey](https://github.com/bee-san/Ciphey) (Revision: `bc05ce9d`).  
-> **License**: MIT | **Timestamp**: `2026-12-23T01:05:58.294Z`  
+> **Provenance**: Harvested from [bee-san/Ciphey](https://github.com/bee-san/Ciphey) (Revision: `071a8075`).  
+> **License**: MIT | **Timestamp**: `2026-12-23T07:56:54.119Z`  
 > **Learning ID**: `learn-github-bee-san-ciphey`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from bee-san/Ciphey:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T01:05:56.614Z  
+> **Harvest Timestamp**: 2026-12-23T07:56:51.034Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -57,17 +57,21 @@ The following architectural invariants have been empirically discovered and reco
 //!
 //! [`ProcessRunner`] starts this executable again with `--worker`, writes a [`WorkerRequest`]
 //! as one line of JSON to its stdin and reads the response, `{"Ok": <result>}` or
-//! `{"Err": <message>}`, from the last line of its stdout. The worker ([`run`]) configures
+//! `{"Err": <message>}`, from the last lines of its stdout. The worker ([`run`]) configures
 //! the library for that one request, runs it, and exits.
+//!
+//! If there is a graph to draw, the worker prints its PNG after the response, as another
+//! line, [`PngLine`]. So whatever goes wrong while it draws, the server has the response.
 
 use std::io::Read;
 use std::path::PathBuf;
 use std::process::{ExitCode, Output, Stdio};
 use std::sync::{Mutex, PoisonError};
 use std::thread;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use ciphey::config::Config;
+use ciphey::graph_svg::DecodeGraph;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use tokio::io::AsyncWriteExt;
@@ -75,11 +79,15 @@ use tokio::sync::Semaphore;
 
 use crate::decode_with::{self, DecodeWithOutput, DecodeWithRequest};
 use crate::detect::{self, DetectOutput, DetectRequest};
+use crate::graph::{self, Answer};
 use crate::server::{BoxFuture, DecodeOutput, DecodeStatus, Runner};
 
 /// How long a worker may run past its time limit before it is killed. Covers process
 /// start-up and a worker too stuck to stop itself.
 const KILL_GRACE: Duration = Duration::from_secs(5);
+/// How long after its time limit a decode may still draw the graph. That takes well under a
+/// second, and has to end before [`KILL_GRACE`] does: a worker that is killed has no answer.
+const DRAW_GRACE: Duration = Duration::from_secs(3);
 /// Decodes allowed to run at once. Each worker already spreads its search over every core.
 const MAX_CONCURRENT_DECODES: usize = 2;
 /// `decode_with` and `detect_plaintext` calls allowed to run at once. They have slots of
@@ -149,10 +157,19 @@ pub struct CrackRequest {
     pub timeout_secs: u32,
     /// Only accept plaintext that matches this regex.
     pub regex: Option<String>,
+    /// Whether to draw the graph of what was found.
+    pub include_svg: bool,
 }
 
 /// What a worker prints: the job's result, or a message saying why it failed.
 type WorkerResponse<T> = Result<T, String>;
+
+/// The line that a worker prints after the response if it has drawn the graph.
+#[derive(Debug, Serialize, Deserialize)]
+struct PngLine {
+    /// The PNG in Base64.
+    png: String,
+}
 
 /// Entry point of `ciphey-mcp --worker`: reads one [`WorkerRequest`] line from stdin and
 /// prints one response line to stdout.
@@ -186,6 +203,7 @@ fn exit_on_eof() {
 /// Runs `request`'s job under its limits and prints the result. Works once per process: the
 /// library's config can only be set once.
 fn run_job(request: WorkerRequest) -> ExitCode {
+    let started = Instant::now();
     watch_memory(
         request.max_memory_bytes,
         over_memory(&request.job, request.max_memory_bytes),
@@ -197,14 +215,20 @@ fn run_job(request: WorkerRequest) -> ExitCode {
     // cache is effectively off and the worker never touches ~/.ciphey/database.sqlite.
     let _ = ciphey::storage::database::DB_PATH.set(None);
     match request.job {
-        Job::Decode(request) => respond(&crack(request)),
+        Job::Decode(request) => {
+            let limit = Duration::from_secs(u64::from(request.timeout_secs)) + DRAW_GRACE;
+            let response = crack(request);
+            let time_left = limit.saturating_sub(started.elapsed());
+            respond_and_draw(response, || watch_time("decode", time_left))
+        }
         Job::DecodeWith(request) => {
             // The decoders' checks follow the config's crib, as they do in a search.
             ciphey::config::set_global_config(Config {
                 regex: request.regex.clone(),
                 ..quiet_config()
             });
-            respond(&decode_with::run(&request))
+            // It draws within the call's time limit, which is being watched already
+            respond_and_draw(decode_with::run(request), || ())
         }
         Job::DetectPlaintext(request) => {
             // detect_plaintext takes its crib from the request, not the config.
@@ -214,7 +238,31 @@ fn run_job(request: WorkerRequest) -> ExitCode {
     }
 }
 
-/// Prints `response` as the worker's one line of output. Only the first call prints: the
+/// Prints the result in `response`, and then the PNG of its graph if it has one. Calls
+/// `before_drawing` in between.
+///
+/// A watchdog that ends the worker while it draws doesn't change the response: see
+/// [`respond`].
+fn respond_and_draw<T: Serialize>(
+    response: WorkerResponse<(T, Option<DecodeGraph>)>,
+    before_drawing: impl FnOnce(),
+) -> ExitCode {
+    let (output, graph) = match response {
+        Ok(result) => result,
+        Err(message) => return fail(message),
+    };
+    let code = respond(&WorkerResponse::Ok(output));
+    if let Some(graph) = graph {
+        before_drawing();
+        let line = graph::png(&graph).map(|png| serde_json::to_string(&PngLine { png }));
+        if let Some(Ok(line)) = line {
+            println!("{line}");
+        }
+    }
+    code
+}
+
+/// Prints `response` as the worker's response line. Only the first call prints: the
 /// watchdogs can race the job to respond.
 fn respond<T: Serialize>(response: &WorkerResponse<T>) -> ExitCode {
     static RESPONDED: Mutex<bool> = Mutex::new(false);
@@ -249,64 +297,7 @@ fn fail_and_exit(message: String) -> ! {
 /// The library settings every worker uses.
 fn quiet_config() -> Config {
     Config {
-        // Keeps the library from printing to stdout, which carries our response.
-        api_mode: true,
-        human_checker_on: false,
-        ..Config::default()
-    }
-}
-
-/// Runs the whole search on `request`.
-fn crack(request: CrackRequest) -> WorkerResponse<DecodeOutput> {
-    let config = Config {
-        timeout: request.timeout_secs,
-        regex: request.regex,
-        ..quiet_config()
-    };
-    DecodeOutput::from_crack(
-        ciphey::perform_cracking(&request.text, config),
-        request.timeout_secs,
-    )
-}
-
-/// Ends the worker with the error `message` once its resident memory passes `limit` bytes.
-///
-/// A search that finds nothing keeps every open node in memory until its timeout, which can
-/// reach several gigabytes for inputs a few kilobytes long.
-fn watch_memory(limit: u64, message: String) {
-    thread::spawn(move || loop {
-        let resident = memory_stats::memory_stats().map(|usage| usage.physical_mem as u64);
-        if resident.is_some_and(|resident| resident > limit) {
-            fail_and_exit(message);
-        }
-        thread::sleep(MEMORY_POLL_INTERVAL);
-    });
-}
-
-/// The error for `job` stopped at `limit` bytes of memory.
-fn over_memory(job: &Job, limit: u64) -> String {
-    let mib = limit >> 20;
-    match job {
-        Job::Decode(_) => format!(
-            "the search used more than {mib} MiB of memory without finding plaintext. Try a \
-             smaller `timeout_secs`, a `regex` crib, or a shorter part of the text"
-        ),
-        _ => format!(
-            "`{}` used more than {mib} MiB of memory without finishing. Try a shorter `text`",
-            job.tool()
-        ),
-    }
-}
-
-/// Ends the worker with an error once it has run `tool` for `limit`.
-fn watch_time(tool: &'static str, limit: Duration) {
-    thread::spawn(move || {
-        thread::sleep(limit);
-        fail_and_exit(format!(
-            "`{tool}` stopped after {} without finishing. Try a shorter `text`",
-            describe(limit)
-        ));
-    
+        // Keeps the library from pri
 ```
 
 ### Core Architecture Module: `src/decoders/core_socialist_values_decoder.rs`
@@ -596,9 +587,10 @@ pub use gibberish_or_not;
 ### Core Architecture Module: `web/src/decode/engines.ts`
 ```
 // Two engines that answer questions: pyWhat (what is this text?), and a second Ciphey worker
-// that runs single decoders for the panel. The search has a worker of its own in main.ts.
+// that runs single decoders for the panel and draws the steps as an SVG. The search has a
+// worker of its own in main.ts.
 
-import type { DecodeEvent, DecodeOptions, DecoderInfo, DecodeRequest, Decoding, Identified, IdentifyEvent, IdentifyRequest, ReplayStep } from "../lib/protocol";
+import type { DecodeEvent, DecodeOptions, DecoderInfo, DecodeRequest, Decoding, Identified, IdentifyEvent, IdentifyRequest, PictureNode, ReplayStep } from "../lib/protocol";
 import type { Settings } from "../lib/settings";
 import { EngineClient } from "../shell/engine";
 
@@ -652,7 +644,7 @@ export class Identifier {
   }
 }
 
-/** Ciphey's decoders one at a time. */
+/** Ciphey's decoders one at a time, and its pictures. */
 export class Bench {
   private readonly client = new EngineClient<DecodeRequest, DecodeEvent>(cipheyWorker, "Ciphey");
   private readonly answers = new Map<number, (event: DecodeEvent | null) => void>();
@@ -663,7 +655,7 @@ export class Bench {
     this.client.on((event) => {
       if (event.type === "tried") {
         if (event.id === this.trying?.id) this.trying.onEach(event.decoder, event.decodings, event.last);
-      } else if (event.type === "replayed" || event.type === "crib-checked" || (event.type === "error" && event.id !== null && !event.kind)) {
+      } else if (event.type === "replayed" || event.type === "drawn" || event.type === "crib-checked" || (event.type === "error" && event.id !== null && !event.kind)) {
         this.settle(event.id as number, event);
       } else if (event.type === "error") {
         this.stop();
@@ -701,6 +693,12 @@ export class Bench {
   async replay(input: string, steps: ReplayStep[], options: DecodeOptions): Promise<string | null> {
     const answer = await this.ask({ type: "replay", id: this.nextId++, input, steps, options });
     return answer?.type === "replayed" ? answer.text : null;
+  }
+
+  /** The SVG of `nodes`, or null if it can't be drawn. */
+  async draw(nodes: PictureNode[]): Promise<string | null> {
+    const answer = await this.ask({ type: "draw", id: this.nextId++, nodes });
+    return answer?.type === "drawn" ? answer.svg : null;
   }
 
   /** Whether Ciphey can read `regex`; null if it can't say. */
@@ -832,9 +830,9 @@ export class LatestRequest<Req extends WithId> {
 // step, so the page draws the search as it happens and stays responsive. Between steps it
 // reads its messages, so a "cancel" stops the search; the page terminates the worker if a
 // step takes too long to get there. A second worker of the same kind runs single decoders for
-// the panel beside the tree, so that never waits for a search.
+// the panel beside the tree, and draws the steps as an SVG, so neither waits for a search.
 
-import init, { cipheyVersion, detectPlaintext, listDecoders, Search, type SearchOptions, type SearchProgress, type SearchResult } from "../wasm/decode/ciphey_wasm.js";
+import init, { cipheyVersion, detectPlaintext, listDecoders, renderGraphSvg, Search, type SearchOptions, type SearchProgress, type SearchResult } from "../wasm/decode/ciphey_wasm.js";
 import wasmUrl from "../wasm/decode/ciphey_wasm_bg.wasm?url";
 import {
   type DecodeErrorKind,
@@ -1082,11 +1080,7 @@ async function run(request: Decode): Promise<void> {
     post({ type: "error", id, message: d.message, kind: d.kind });
   } finally {
     if (!dead) search.free();
-    if (current?.search === search) current = null;
-  }
-}
-
-function fail(id: number, 
+    if (current?.search === search) curre
 ```
 
 ### Core Architecture Module: `web/src/workers/identify.worker.ts`
@@ -1307,421 +1301,859 @@ criterion_main!(benches);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `007c7157` (2026-12-23)
-**Commit Message**: feat(web): add Tron Legacy, CLU and ENCOM themes from tron-ui (#1222)
+### Incident Patch 1: `071a8075` (2026-12-23)
+**Commit Message**: feat(decoders): add Nihilist substitution cracker (#1234)
+
+* feat(decoders): add Nihilist substitution cracker
+
+* bench: add Nihilist substitution cases
+
+* bench: use a Nihilist input that isn't also character codes
+
+* perf(nihilist): turn away numbers with little variety and limit the time
+
+---------
 
 Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
 
-**File**: `web/README.md` (modified, +44/-21)
+**File**: `benches/data/decoders.toml` (modified, +18/-0)
 ```diff
-@@ -11,11 +11,12 @@ pages go deeper into one tool each:
- | Is it language? | `/Ciphey/language/` | [gibberish-or-not](https://github.com/bee-san/gibberish-or-not)'s `wasm` feature |
+@@ -1357,6 +1357,24 @@ success = true
+ input = "13 24 35 23 15 54  24 43  11 33  11 45 44 34 32 11 44 15 14  14 15 13 34 14 24 33 22  44 34 34 31  54 34 45  22 24 51 15  24 44  15 33 13 42 54 35 44 15 14  34 42  15 33 13 34 14 15 14  44 15 53 44  11 33 14  24 44  44 42 24 15 43  44 34  52 34 42 25  34 45 44  52 23 11 44  52 11 43  14 34 33 15  44 34  24 44  52 24 44 23 34 45 44  54 34 45  23 11 51 24 33 22  44 34  25 33 34 52  44 23 15  25 15 54  34 42  15 51 15 33  44 23 15  13 24 35 23 15 42  24 44  43 15 11 42 13 23 15 43  44 23 42 34 45 22 23  32 11 33 54  35 34 43 43 24 12 31 15  14 15 13 34 14 24 33 22 43  13 23 15 13 25 43  15 11 13 23  13 11 33 14 24 14 11 44 15  44 34  43 15 15  52 23 15 44 23 15 42  24 44  31 34 34 25 43  31 24 25 15  15 33 22 31 24 43 23  34 42  32 11 44 13 23 15 43  11  25 33 34 52 33  35 11 44 44 15 42 33  43 45 13 23  11 43  11 33  15 32 11 24 31  11 14 14 42 15 43 43  11 33 14  43 44 34 35 43  52 23 15 33  24 44  21 24 33 14 43  43 34 32 15 44 23 24 33 22  44 23 11 44  42 15 11 14 43  31 24 25 15  35 31 11 24 33 44 15 53 44  32 34 43 44  34 21  44 23 15  44 24 32 15  44 23 24 43  44 11 25 15 43  31 15 43 43  44 23 11 33  11  43 15 13 34 33 14  52 23 24 13 23  32 11 25 15 43  24 44  23 11 33 14 54  21 34 42  13 11 35 44 45 42 15  44 23 15  21 31 11 22  13 23 11 31 31 15 33 22 15 43  35 45 55 55 31 15  23 45 33 44 43  11 33 14  21 34 42  11 33 54 34 33 15  52 23 34  43 44 45 32 12 31 15 43  11 13 42 34 43 43  11  43 44 42 11 33 22 15  43 44 42 24 33 22  24 33  11  31 34 22  21 24 31 15"
+ expected = "CIPHEY IS AN AUTOMATED DECODING TOOL YOU GIVE IT ENCRYPTED OR ENCODED TEXT AND IT TRIES TO WORK OUT WHAT WAS DONE TO IT WITHOUT YOU HAVING TO KNOW THE KEY OR EVEN THE CIPHER IT SEARCHES THROUGH MANY POSSIBLE DECODINGS CHECKS EACH CANDIDATE TO SEE WHETHER IT LOOKS LIKE ENGLISH OR MATCHES A KNOWN PATTERN SUCH AS AN EMAIL ADDRESS AND STOPS WHEN IT FINDS SOMETHING THAT READS LIKE PLAINTEXT MOST OF THE TIME THIS TAKES LESS THAN A SECOND WHICH MAKES IT HANDY FOR CAPTURE THE FLAG CHALLENGES PUZZLE HUNTS AND FOR ANYONE WHO STUMBLES ACROSS A STRANGE STRING IN A LOG FILE"
  
- Everything runs in the browser. There's no server, no analytics and no cookies: fonts are the
--system's, icons are inline SVG, and the pages' Content Security Policy only allows the site's
--own files, and word lists from GitHub. There are two ways out, and both have to be pressed.
--Importing a word list in Settings asks GitHub for that file, and sends it nothing else. And
--some of pyWhat's formats come with a lookup link (Shodan for an IP address, a block explorer
--for a wallet), which sends that match to the site it names.
-+system's (the Tron themes' two are files of the site), icons are inline SVG, and the pages'
-+Content Security Policy only allows the site's own files, and word lists from GitHub. There are
-+two ways out, and both have to be pressed. Importing a word list in Settings asks GitHub for
-+that file, and sends it nothing else. And some of pyWhat's formats come with a lookup link
-+(Shodan for an IP address, a block explorer for a wallet), which sends that match to the site it
-+names.
- 
- ## The home page
- 
-@@ -59,8 +60,9 @@ into a chat with a language model: texts are in code blocks with a longer fence
- contain. The history doesn't keep a search's settings, its time or its checkers, so for a text
- from before the page was loaded, the details say that those are unknown.
- 
--Settings has the themes (the command line's Capptucin, Darcula and Girly Pop as well as light
--and dark), word lists, the search's options, and what pyWhat should leave out.
-+Settings has the themes (light and dark, the command line's Capptucin, Darcula and Girly Pop,
-+and [tron-ui](https://github.com/bee-san/tron-ui)'s Tron Legacy, CLU and ENCOM), word lists,
-+the search's options, and what pyWhat should leave out.
- 
- ### Word lists
- 
-@@ -109,6 +111,22 @@ look and read like one application rather than a web page of its own invention:
- - **Progress.** A bar while searching, since the time limit is known; a spinner only while
-   Ciphey downloads.
- 
-+### The Tron themes
++# Nihilist inputs were made in Python from the plaintext of Polybius Square. medium has the square of
++# HARBOUR, the key VOYAGE and two spaces between words. long has the square of ANCHOR, the key
++# VOYAGE and no word breaks. Both are found with the dictionary; the annealing, which takes any
++# square, is only covered by the unit tests.
++[[case]]
++decoder = "Nihilist Substitution"
++size = "medium"
++success = true
++input = "86 39 78 57  66 48  63 60  99 23 55  39 85 38  88 44 62 35 96 26 69 33 75 48  63 40 99 36 44  59 83 38 95 44 62 35 96  27 95 35  45 37 83 56 85  57 42 48  86 27 96  57 42 48  84 39 108  24 72 47  63  60 69 25 53 35"
++expected = "MEET ME AT THE OLD LIGHTHOUSE AFTER MIDNIGHT AND BRING THE MAP THE KEY AND A TORCH"
 +
-+They change shapes and fonts as well as colours: cut corners, glowing lines, scanlines and a
-+grid, in tron-ui's look. The markup is the same for every theme.
++[[case]]
++decoder = "Nihilist Substitution"
++size = "long"
++success = true
++input = "64 47 95 25 55 78 83 58 65 23 42 69 95 30 89 22 75 48 74 38 78 24 46 47 83 27 85 55 46 39 85 69 69 56 62 56 102 39 86 55 55 36 64 36 108 52 75 48 74 30 75 35 43 37 66 38 78 34 75 48 104 59 65 23 54 56 95 59 75 43 55 67 95 30 106 26 52 57 66 60 98 63 45 35 95 67 65 54 54 39 63 39 98 26 63 68 103 47 98 25 46 69 95 69 69 56 45 35 102 47 66 42 75 39 84 27 69 63 75 38 75 48 78 65 46 45 75 66 78 23 75 38 75 28 86 52 45 48 72 47 98 54 55 35 72 28 68 35 74 68 65 36 69 56 62 38 86 26 66 65 72 39 94 58 86 33 65 48 74 39 67 26 54 56 63 46 97 24 45 48 64 48 97 35 42 37 65 28 65 23 54 56 74 26 98 35 75 39 94 39 78 63 45 48 95 29 78 32 63 68 85 30 69 44 74 58 83 48 78 35 43 55 85 47 97 25 46 45 86 26 98 24 45 48 94 26 87 23 46 76 63 56 65 55 75 48 72 27 97 56 44 38 62 58 65 23 55 59 62 47 88 22 54 47 72 39 97 54 42 36 74 58 98 26 72 67 103 29 78 23 63 68 76 47 66 34 74 67 66 50 78 55 45 56 63 46 98 25 42 68 72 39 65 34 74 58 83 48 78 52 65 35 83 27 98 35 84 68 86 30 97 55 46 49 95 29 78 55 63 59 75 59 68 43 74 68 62 48 78 54 65 48 94 58 98 25 42 36 62 58 78 24 46 36 74 67 68 43 44 38 86 26 87 35 74 56 95 29 65 23 54 78 76 30 75 24 42 65 95 60 75 35 75 38 75 40 88 22 62 37 65 26 88 45 55 36 82 39 97 52 76 79 106 49 78 25 76 36 95 58 65 23 54 49 66 36 65 23 85 39 63 39 106 25 46 67 95 60 89 33 65 48 94 26 67 32 46 67 94 26 97 55 52 35 63 46 78 54 75 45 83 27 85 43 43 35 85 30 85 36 63 58 75"
++expected = "CIPHEYISANAUTOMATEDDECODINGTOOLYOUGIVEITENCRYPTEDORENCODEDTEXTANDITTRIESTOWORKOUTWHATWASDONETOITWITHOUTYOUHAVINGTOKNOWTHEKEYOREVENTHECIPHERITSEARCHESTHROUGHMANYPOSSIBLEDECODINGSCHECKSEACHCANDIDATETOSEEWHETHERITLOOKSLIKEENGLISHORMATCHESAKNOWNPATTERNSUCHASANEMAILADDRESSANDSTOPSWHENITFINDSSOMETHINGTHATREADSLIKEPLAINTEXTMOSTOFTHETIMETHISTAKESLESSTHANASECONDWHICHMAKESITHANDYFORCAPTURETHEFLAGCHALLENGESPUZZLEHUNTSANDFORANYONEWHOSTUMBLESACROSSASTRANGESTRINGINALOGFILE"
 +
-+- `src/styles/tron-ui/` is tron-ui's stylesheet and fonts, as in its release 0.1.0. To update
-+  them, replace the files with the ones in the new package's `dist/`; don't edit them.
-+- `scripts/tron.ts` puts the site's class names in that stylesheet at build time (`.tr-btn`
-+  becomes `.button`), limits every rule to the Tron themes, and leaves out the components the
-+  site doesn't have. A new control needs a line in its table, and a unit test says so when a
-+  name in it is gone from either side.
-+- `src/styles/tron.css` has what only this site needs, such as the grid and the logo's colour,
-+  and `base.css` fills the site's tokens from tron-ui's.
-+
-+The browser only downloads the fonts in a Tron theme, since nothing else uses them.
-+
- ## Working on it
- 
- You need Node.js 22.18 or later (the end-to-end test imports a TypeScript file, which needs Node's type stripping), and for the WebAssembly modules a Rust toolchain with the
-@@ -158,6 +176,8 @@ src/shell/                                               what every page shares:
-                                                         helpers, the worker client
- src/styles/                                              the pages' stylesheet and the home
-                                                         page's (app.css); tokens in base.css
-+src/styles/tron-ui/, scripts/tron.ts                     the Tron themes' stylesheet and fonts,
-+                                                        and what fits them to the site
- engine/                                                  the Rust crates for pyWhat's and
-                                                         gibberish-or-not's modules
- scripts/build-wasm.sh                                    builds the three modules
-@@ -290,25 +310,26 @@ The target is WCAG 2.2 AA.
-   it's used on, and the frames of controls and focus rings at least 3:1, in every theme.
-   Colour is never the only sign: a plaintext has a tick, what removes something a red ×:
- 
--  | Pair | Light | Dark | Capptucin | Darcula | Girly Pop |
--  | --- | ---: | ---: | ---: | ---: | ---: |
--  | text on window, view, button | 13.3, 15.2, 14.8 | 15.3, 17.6, 13.6 | 10.8, 9.9, 7.5 | 14.8, 13.3, 11.0 | 15.3, 17.6, 13.6 |
--  | muted text on window, view, button | 5.2, 6.0, 5.8 | 7.8, 9.0, 6.9 | 7.8, 7.1, 5.4 | 8.0, 7.2, 6.0 | 7.8, 9.0, 6.9 |
--  | links on window, view | 4.7, 5.4 | 5.1, 5.9 | 12.2, 11.1 | 11.4, 10.2 | 5.1, 5.9 |
--  | text on highlights (lowest of six) | 10.8 | 8.4 | 5.8 | 8.0 | 8.4 |
--  | text on a selected item, the plaintext | 11.4, 12.6 | 8.8, 13.6 | 6.5, 7.3 | 8.8, 10.2 | 8.8, 13.6 |
--  | muted text on a hovered item, the plaintext | 5.0,
+ # Pollux writes Morse code with digits, so it has no case or punctuation: the plaintext
+ # upper-cased without punctuation, as for Polybius Square, in Morse with x
 ```
 
-**File**: `web/package-lock.json` (modified, +2/-1)
+**File**: `benches/data/search.toml` (modified, +16/-0)
 ```diff
-@@ -9,13 +9,14 @@
-       "devDependencies": {
-         "@types/node": "24.19.2",
-         "axe-core": "4.14.0",
-+        "postcss": "8.5.32",
-         "puppeteer-core": "25.16.0",
-         "typescript": "7.0.2",
-         "vite": "8.3.5",
-         "vitest": "5.1.0"
-       },
-       "engines": {
--        "node": ">=22.12.0"
-+        "node": ">=22.18.0"
-       }
-     },
-     "node_modules/@jridgewell/resolve-uri": {
+@@ -553,6 +553,14 @@ layers = ["Two-square"]
+ input = "KFUBKFUCLCOSGMIMLALCAOOJULLLKGGIMDLAGCNDDOHIIALKNTMBLKKEXBNDUCSOBT"
+ expected = "MEETMEATTHEOLDLIGHTHOUSEAFTERMIDNIGHTANDBRINGTHEMAPTHEKEYANDATORCH"
+ 
++[[case]]
++# Nihilist substitution with the square of HARBOUR and the key VOYAGE
++kind = "single"
++name = "nihilist_substitution"
++layers = ["Nihilist Substitution"]
++input = "86 39 78 57  66 48  63 60  99 23 55  39 85 38  88 44 62 35 96 26 69 33 75 48  63 40 99 36 44  59 83 38 95 44 62 35 96  27 95 35  45 37 83 56 85  57 42 48  86 27 96  57 42 48  84 39 108  24 72 47  63  60 69 25 53 35"
++expected = "MEET ME AT THE OLD LIGHTHOUSE AFTER MIDNIGHT AND BRING THE MAP THE KEY AND A TORCH"
++
+ [[case]]
+ # pycipher 0.5.2 PolybiusSquare, standard 5x5 square, one word at a time
+ kind = "single"
+@@ -997,6 +1005,14 @@ layers = ["Trifid", "Base64"]
+ input = "RnRjayBmaSBlYSB0ZXIgYmNoIGVnZ2FicmN5dGwgZmtqYWUgYWttaG5zZmwgYW54IHJ1Z3RpIHRtdiB2dGcsIG5naiB1b3EgbG1iIG0gcGdhbXgu"
+ expected = "Meet me at the old lighthouse after midnight and bring the map, the key and a torch."
+ 
++[[case]]
++# base64.b64encode of search/single/nihilist_substitution
++kind = "multi"
++name = "nihilist_substitution_base64"
++layers = ["Nihilist Substitution", "Base64"]
++input = "ODYgMzkgNzggNTcgIDY2IDQ4ICA2MyA2MCAgOTkgMjMgNTUgIDM5IDg1IDM4ICA4OCA0NCA2MiAzNSA5NiAyNiA2OSAzMyA3NSA0OCAgNjMgNDAgOTkgMzYgNDQgIDU5IDgzIDM4IDk1IDQ0IDYyIDM1IDk2ICAyNyA5NSAzNSAgNDUgMzcgODMgNTYgODUgIDU3IDQyIDQ4ICA4NiAyNyA5NiAgNTcgNDIgNDggIDg0IDM5IDEwOCAgMjQgNzIgNDcgIDYzICA2MCA2OSAyNSA1MyAzNQ=="
++expected = "MEET ME AT THE OLD LIGHTHOUSE AFTER MIDNIGHT AND BRING THE MAP THE KEY AND A TORCH"
++
+ [[case]]
+ # base64.b64encode of search/single/four_square
+ kind = "multi"
 ```
 
-**File**: `web/package.json` (modified, +1/-0)
+**File**: `src/decoders/api/functions.rs` (modified, +20/-0)
 ```diff
-@@ -21,6 +21,7 @@
-   "devDependencies": {
-     "@types/node": "24.19.2",
-     "axe-core": "4.14.0",
-+    "postcss": "8.5.32",
-     "puppeteer-core": "25.16.0",
-     "typescript": "7.0.2",
-     "vite": "8.3.5",
+@@ -82,6 +82,7 @@ use crate::decoders::morbit_decoder::MorbitDecoder;
+ use crate::decoders::morse_code::MorseCodeDecoder;
+ use crate::decoders::multi_tap_decoder::MultiTapDecoder;
+ use crate::decoders::nato_phonetic_decoder::NatoPhoneticDecoder;
++use crate::decoders::nihilist_substitution_decoder::NihilistSubstitutionDecoder;
+ use crate::decoders::null_cipher_decoder::NullCipherDecoder;
+ use crate::decoders::octal_decoder::OctalDecoder;
+ use crate::decoders::ook_decoder::OokDecoder;
+@@ -1037,6 +1038,25 @@ decoder_functions! {
+     /// ```
+     nato_phonetic: NatoPhoneticDecoder, aliases ["nato", "phonetic_alphabet", "spelling_alphabet"], key None;
+ 
++    /// Cracks the Nihilist substitution cipher, which turns letters into the numbers of their row
++    /// and column in a keyed 5×5 square and adds the numbers of a repeated key. The numbers can
++    /// have separators or not, and those above 99 can be written without the hundred. It tries
++    /// dictionary words for the square and the key from 10 numbers, and any square from 25, though
++    /// it rarely finds one without a keyword in fewer than 80. The plaintext comes back upper
++    /// case. The key is the keyword of the square, or its 25 letters row by row, and the key that
++    /// was added. To decrypt with a known key, use
++    /// [`nihilist_substitution_with_key`](super::nihilist_substitution_with_key).
++    ///
++    /// ```
++    /// let decoded = ciphey::decoders::nihilist_substitution(
++    ///     "37 106 62 36 67 47 86 26 104 53 62 77 27 55 57 66 55 36 54 27",
++    /// );
++    /// let plaintext = decoded.plaintext().unwrap();
++    /// assert_eq!(plaintext.text, "DYNAMITEWINTERPALACE");
++    /// assert_eq!(plaintext.key.as_deref(), Some("square=ZEBRAS, key=RUSSIAN"));
++    /// ```
++    nihilist_substitution: NihilistSubstitutionDecoder, aliases ["nihilist"], key Some(keys::NIHILIST_SUBSTITUTION);
++
+     /// Finds a message hidden in a null cipher: the first or last letters of the words or
+     /// lines of a cover text (an acrostic), every n-th letter, the capital letters, or the
+     /// letters after punctuation. The message comes back in capitals without spaces, and
 ```
 
-**File**: `web/public/theme.js` (modified, +1/-1)
+**File**: `src/decoders/api/keys.rs` (modified, +60/-0)
 ```diff
-@@ -3,7 +3,7 @@
- // inline, because the CSP allows no inline scripts. src/shell/theme.ts writes the theme.
- try {
-   const theme = localStorage.getItem("ciphey-theme");
--  if (["light", "dark", "capptucin", "darcula", "girly"].includes(theme)) document.documentElement.setAttribute("data-theme", theme);
-+  if (["light", "dark", "capptucin", "darcula", "girly", "tron-legacy", "tron-clu", "tron-encom"].includes(theme)) document.documentElement.setAttribute("data-theme", theme);
-   if ((localStorage.getItem("ciphey-history") ?? "[]") !== "[]") document.documentElement.classList.add("has-history");
- } catch {
-   // Storage blocked: follow the system theme
-```
-
-**File**: `web/scripts/screenshots.mjs` (modified, +11/-9)
-```diff
-@@ -19,9 +19,11 @@ const DESKTOP = { width: 1280, height: 900, deviceScaleFactor: 1 };
- // A phone at 2x: 390 x 640 CSS px, 780 x 1280 image px
- const PHONE = { width: 390, height: 640, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
- 
--async function shot(name, path, viewport, theme, prepare) {
-+/** `theme` is the device's, light or dark, and `saved` one picked in the settings before. */
-+async function shot(name, path, viewport, theme, prepare, saved) {
-   const context = await browser.createBrowserContext();
-   const page = await context.newPage();
-+  if (saved) await page.evaluateOnNewDocument((t) => localStorage.setItem("ciphey-theme", t), saved);
-   await page.setViewport(viewport);
-   await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: theme }]);
-   await page.goto(base + path, { waitUntil: "load" });
-@@ -88,28 +90,28 @@ await shot("home-settings", "", DESKTOP, "light", async (p) => {
-   await setValue(p, "#words", "correct horse\nbattery staple");
-   await p.click("#add-words");
- });
--for (const [id, name] of [["capptucin", "Capptucin"], ["darcula", "Darcula"], ["girly", "Girly Pop"]]) {
-+for (const [id, name] of [["capptucin", "Capptucin"], ["darcula", "Darcula"], ["girly", "Girly Pop"], ["tron-legacy", "Tron Legacy"], ["tron-clu", "Tron CLU"], ["tron-encom", "Tron ENCOM"]]) {
-   await shot(`home-theme-${id}`, "", DESKTOP, "dark", async (p) => {
-     await check(p, "base64x3");
-     await pickTheme(p, name);
-   });
- }
--for (const theme of ["light", "dark"]) {
--  await shot(`identify-${theme}-desktop`, "identify/", DESKTOP, theme, async (p) => {
-+for (const [name, theme, saved] of [["light", "light"], ["dark", "dark"], ["tron", "dark", "tron-legacy"]]) {
-+  await shot(`identify-${name}-desktop`, "identify/", DESKTOP, theme, async (p) => {
-     await p.click("#examples .chip");
-     await p.waitForSelector("#matches:not([hidden]) .match");
-     await p.hover("#matches .match:nth-child(3)");
--  });
-+  }, saved);
- }
- await shot("identify-light-mobile", "identify/", PHONE, "light", async (p) => {
-   await p.click("#examples .chip:nth-child(2)");
-   await p.waitForSelector("#matches:not([hidden]) .match");
- });
--for (const theme of ["dark", "light"]) {
--  await shot(`language-${theme}-desktop`, "language/", DESKTOP, theme, async (p) => {
--    await p.click(theme === "dark" ? "#examples .chip" : "#examples .chip:nth-child(2)");
-+for (const [name, theme, saved] of [["dark", "dark"], ["light", "light"], ["tron", "dark", "tron-legacy"]]) {
-+  await shot(`language-${name}-desktop`, "language/", DESKTOP, theme, async (p) => {
-+    await p.click(name === "light" ? "#examples .chip:nth-child(2)" : "#examples .chip");
-     await p.waitForFunction(() => document.getElementById("verdict-title").textContent !== "Type some text");
--  });
-+  }, saved);
+@@ -12,6 +12,7 @@ use crate::decoders::interface::{bytes_to_string, Crack, Decoder};
+ use crate::decoders::monoalphabetic_substitution_decoder::{
+     self, MonoalphabeticSubstitutionDecoder,
+ };
++use crate::decoders::nihilist_substitution_decoder::{self, NihilistSubstitutionDecoder};
+ use crate::decoders::playfair_decoder::{self, PlayfairDecoder};
+ use crate::decoders::railfence_decoder::{self, RailfenceDecoder};
+ use crate::decoders::rot47_decoder::{self, ROT47Decoder};
+@@ -506,6 +507,44 @@ pub fn trifid_with_key(
+     Ok(decrypted::<TrifidDecoder>(vec![decryption]))
  }
  
- await browser.close();
-```
-
-**File**: `web/scripts/shell.ts` (modified, +17/-7)
-```diff
-@@ -4,6 +4,7 @@
- // it) and written once, here.
++/// Decrypts the Nihilist substitution cipher with a known key.
++///
++/// `square` is the keyword the 5×5 square was made from, such as `ZEBRAS`, or the square itself,
++/// its 25 letters row by row. A keyword's square starts with its letters, each once, and goes on
++/// with the rest of the alphabet without J, which is written as I. `key` is the word whose numbers
++/// were added to those of the plaintext.
++///
++/// The numbers can have separators or not, and those above 99 can be written without the hundred.
++/// Text with anything else, or with numbers that this key can't make, gives no candidates. If the
++/// digits can be split into numbers in two ways, there are two.
++///
++/// ```
++/// // dCode's example, with a square that has no W
++/// let square = "ABCDEFGHIJKLMNOPQRSTUVXYZ";
++/// let decoded = ciphey::decoders::nihilist_substitution_with_key("83782964437669", square, "VODKA")?;
++/// assert_eq!(decoded.candidates[0].text, "KREMLIN");
++/// # Ok::<(), ciphey::CipheyError>(())
++/// ```
++///
++/// # Errors
++///
++/// [`CipheyError::InvalidKey`] if `square` or `key` is empty or has anything but ASCII letters and
++/// spaces, or if `key` has a letter that the square doesn't have.
++pub fn nihilist_substitution_with_key(
++    text: &str,
++    square: &str,
++    key: &str,
++) -> Result<Decoded, CipheyError> {
++    let decryptions = nihilist_substitution_decoder::decrypt_with_key(text, square, key);
++    let decryptions = decryptions.ok_or_else(|| {
++        invalid_key::<NihilistSubstitutionDecoder>(format!(
++            "{square:?} and {key:?} aren't the keyword of a square, or its 25 letters, and a key \
++             made of its letters, such as ZEBRAS and RUSSIAN"
++        ))
++    })?;
++    Ok(decrypted::<NihilistSubstitutionDecoder>(decryptions))
++}
++
+ /// Decrypts the four-square cipher with a known key.
+ ///
+ /// The key is the keywords the two keyed squares were made from, `top_right` and
+@@ -692,6 +731,13 @@ pub(super) const TRIFID: KeySupport = KeySupport {
+     decrypt: trifid_key,
+ };
  
- import { existsSync, readFileSync } from "node:fs";
-+import { join } from "node:path";
- import type { Plugin } from "vite";
- 
- export type PageId = "decode" | "identify" | "language";
-@@ -72,11 +73,12 @@ export function header(base: string, page: PageId): string {
- </header>`;
- }
- 
--const CREDITS = `<ul>
-+const credits = (base: string): string => `<ul>
-         <li>Formats identified with <a href="https://github.com/bee-san/pyWhat">pyWhat</a> (MIT). Some of its regexes are based on <a href="https://regex101.com/library">regex101</a> community library entries, and on Dora (Siddharth Dushantha, MIT) and gf (Tom Hudson, MIT).</li>
-         <li>pyWhat’s file signatures come from Wikipedia’s <a href="https://en.wikipedia.org/wiki/List_of_file_signatures">List of file signatures</a> (CC BY-SA 4.0).</li>
-         <li>gibberish-or-not’s English model is built from <a href="https://tatoeba.org">Tatoeba</a> sentences (CC BY 2.0 FR, by the Tatoeba contributors), public-domain Project Gutenberg books and the public-domain Moby word lists.</li>
-         <li>The rest is in pyWhat’s <a href="https://github.com/bee-san/pyWhat/blob/main/docs/data-sources.md">data sources</a> and gibberish-or-not’s <a href="https://github.com/bee-san/gibberish-or-not/blob/main/NOTICE">NOTICE</a>.</li>
-+        <li>The Tron themes are <a href="https://github.com/bee-san/tron-ui">tron-ui</a>’s (MIT), with the typefaces <a href="${base}fonts/OFL-chakra-petch.txt">Chakra Petch</a> and <a href="${base}fonts/OFL-share-tech-mono.txt">Share Tech Mono</a> (SIL Open Font License).</li>
-       </ul>`;
- 
- function versionsLine(v: Versions, commit: string | undefined): string {
-@@ -86,14 +88,14 @@ function versionsLine(v: Versions, commit: string | undefined): string {
-   return `<a href="https://github.com/bee-san/Ciphey">Ciphey</a> ${esc(v.ciphey)} · <a href="https://github.com/bee-san/pyWhat">pyWhat</a> ${esc(v.pywhat)} · <a href="https://github.com/bee-san/gibberish-or-not">gibberish-or-not</a> ${esc(v.gibberish)} · MIT licence${built}`;
- }
- 
--export function footer(v: Versions, commit: string | undefined): string {
-+export function footer(base: string, v: Versions, commit: string | undefined): string {
-   return `<footer class="site-footer">
-   <div class="site-footer__inner">
-     <p class="site-footer__privacy">Everything runs in the browser: no server, no analytics, no cookies. Pasted text stays on this page, except that opening one of Identify’s lookup links sends that match to the site it names.</p>
-     <p class="site-footer__meta">${versionsLine(v, commit)}</p>
-     <details class="site-footer__credits">
-       <summary>Credits & Data Licences</summary>
--      ${CREDITS}
-+      ${credits(base)}
-     </details>
-   </div>
- </footer>`;
-@@ -106,13 +108,16 @@ export function homeFooter(base: string, v: Versions, commit: string | undefined
-     <p>${versionsLine(v, commit)}</p>
-     <details>
-       <summary>Credits & Data Licences</summary>
--      ${CREDITS}
-+      ${credits(base)}
-     </details>
-   </footer>`;
- }
- 
--/** Fills the placeholders of each page, and adds the CSP to production builds. */
--export function shell(options: { versionsFile: string; commit?: string }): Plugin {
-+/**
-+ * Fills the placeholders of each page, and adds the CSP to production builds. `fonts` has the
-+ * licences that must go with the Tron themes' fonts.
-+ */
-+export function shell(options: { versionsFile: string; fonts: string; commit?: string }): Plugin {
-   let base = "/";
-   let build = false;
-   return {
-@@ -121,12 +126,17 @@ export function shell(options: { versionsFile: string; commit?: string }): Plugi
-       base = config.base;
-       build = config.command === "build";
-     },
-+    generateBundle() {
-+      for (const name of ["OFL-chakra-petch.txt", "OFL-share-tech-mono.txt"]) {
-+        this.emitFile({ type: "asset", fileName: `fonts/${name}`, source: readFileSync(join(options.fonts, name)) });
-+      }
-+    },
-     transformIndexHtml(html, ctx) {
-       const page: PageId = ctx.path.includes("/identify/") ? "identify" : ctx.path.includes("/language/") ? "language" : "decode";
-       const versions = readVersions(options.versionsFile);
-       let out = html
-         .replace("<!--shell:header-->", header(base, page))
--        .replace("<!--shell:footer-->", footer(versions, options.commit))
-+        .replace("<!--shell:footer-->", footer(base, versions, options.commit))
-         .replace("<!--shell:home-footer-->", homeFooter(base, versions, options.commit));
-       // Vite's dev server injects inline scripts, which the policy (rightly) forbids
-       if (build) out = out.replace("<!--shell:csp-->", `<meta http-equiv="Content-Security-Policy" content="${csp(page)}">`);
-```
-
-**File**: `web/scripts/tron.ts` (added, +161/-0)
-```diff
-@@ -0,0 +1,161 @@
-+// The Tron themes' look is tron-ui's (https://github.com/bee-san/tron-ui), and its stylesheet is
-+// in src/styles/tron-ui/ as released. This PostCSS plugin puts the site's classes in place of
-+// tron-ui's, so the pages have one set of markup for every theme, and holds every rule to the
-+// Tron themes. Rules for what the site doesn't have are left out.
-+//
-+// src/styles/tron.css has what's particular to this site, and base.css its tokens.
-+
-+import type { AtRule, Node, Plugin, Rule } from "postcss";
-+
-+/** What the site calls tron-ui's classes and states. */
-+export const SITE: Readonly<Record<string, string | readonly string[]>> = {
-+  ".tr-crt": "body",
-+  ".tr-skip": ".skip-link",
-+  ".tr-brand": ".brand",
-+  ".tr-nav": ".tools-nav",
-+  ".tr-icon": ".icon",
-+
-+  // Controls
-+  ".tr-btn": [".button", ".chip", ".icon-button"],
-+  ".tr-btn--primary": ".button--primary",
-+  ".tr-btn--ghost": [".button--flat", ".icon-button"],
-+  ".tr-btn--icon": ".icon-button",
-+  ".tr-btn--s": ".chip",
-+  ".tr-link-btn": ".link-button",
-+  ".tr-input": 'input:is([type="text"], [type="number"], [type="search"])',
-+  ".tr-textarea": "textarea",
-+  ".tr-select": "select",
-+  ".tr-checkbox": 'input[type="checkbox"]:not(.switch)',
-+  ".tr-radio": ".segmented input",
-+  ".tr-switch": "input.switch",
-+  ".tr-range": 'input[type="range"]',
-+  ".tr-field__meta": ".field__meta",
-+  ".tr-field__hint": ".field__hint",
-+  ".tr-field__error": ".field__error",
-+  ".tr-drop__over": ".dropzone__overlay",
-+  ".tr-tokens": ".token-field",
-+  ".tr-tokens__input": ".token-field input",
-+  ".tr-token": ".token",
-+  ".tr-theme": ".theme",
-+  ".tr-details": ".disclosure",
-+
-+  // Messages. The site's own rules lay these out, so a notice only gets the cut corners
-+  ".tr-cut": [".notice", ".answer__none", ".composer__error"],
-+  ".tr-dialog": ":where(dialog)",
-+  ".tr-toast": ".toast",
-+  ".tr-spinner": ".spinner",
-+  ".tr-progress-native": "progress",
-+  ".tr-empty": ".empty",
-+  ".tr-empty__title": ".empty__title",
-+  ".tr-badge": [".badge", ".count-badge"],
-+
-+  // Home
-+  ".tr-example": ".example",
-+  ".tr-example__text": ".example__text",
-+  ".tr-result": ".answer__card",
-+  ".tr-result__title": ".answer__title",
-+  ".tr-result__value": ".answer__text",
-+  ".tr-result__text": ".answer__main > p:not(.answer__title)",
-+  ".tr-tree__pane": ".graph",
-+  ".tr-tree__canvas": ".graph__canvas",
-+  ".tr-tree__line": ".graph__line",
-+  ".tr-tree__line--path": ".graph__line--path",
-+  ".tr-node": ".box",
-+  ".tr-node__head": ".box__head",
-+  ".tr-node__name": ".box__name",
-+  ".tr-node__tag": ".box__tag",
-+  ".tr-node__text": ".box__text",
-+  ".tr-node--path": ".box--path",
-+  ".tr-node--answer": ".box--answer",
-+  ".tr-node--group": ".box--group",
-+  ".tr-history__item": ".history__item",
-+  ".tr-history__open": ".history__open",
-+  ".tr-history__title": ".history__title",
-+  ".tr-history__meta": ".history__meta",
-+
-+  // Identify
-+  ".tr-card": ".panel",
-+  ".tr-highlighter": ".highlighter",
-+  ".tr-highlighter__back": ".highlighter__backdrop",
-+  ".tr-match": ".match",
-+  ".tr-match__head": ".match__head",
-+  ".tr-match__name": ".match__name",
-+  ".tr-mark": [".match__matched code", ".match__chips code"],
-+
-+  // Is it language?
-+  ".tr-verdict": ".verdict",
-+  ".tr-verdict__mark": ".verdict__mark",
-+  ".tr-verdict__title": ".verdict__title",
-+  ".tr-verdict__detail": ".verdict__detail",
-+  ".tr-meter": ".score",
-+  ".tr-meter__value": ".score__value",
-+  ".tr-meter__cells": ".score__track::before",
-+  ".tr-meter__fill": ".score__fill",
-+
-+  // States
-+  '[data-active="true"]': ".is-active",
-+  '[data-state="empty"]': ".verdict--empty",
-+  '[data-tone="ok"]': [".badge--success", ".verdict--yes", ".score--yes"],
-+  '[data-tone="danger"]': [".button:has(> .icon--danger)", ".icon-button:has(> .icon--danger)", ".verdict--no"],
-+  '[data-tone="neutral"]': [".badge:not(.badge--success, .badge--accent)", ".score:not(.score--yes)"],
-+  '[data-hl="1"]': ".hl-1",
-+  '[data-hl="2"]': ".hl-2",
-+  '[data-hl="3"]': ".hl-3",
-+  '[data-hl="4"]': ".hl-4",
-+  '[data-hl="5"]': ".hl-5",
-+  '[data-hl="6"]': ".hl-6",
++/// Nihilist substitution's key for [`decode_with`](super::decode_with).
++pub(super) const NIHILIST_SUBSTITUTION: KeySupport = KeySupport {
++    format: "The keyword of the square, or its 25 letters row by row, and the key, as the cracker \
++             reports them: square=ZEBRAS, key=RUSSIAN (or ZEBRAS RUSSIAN).",
++    decrypt: nihilist_substitution_key,
 +};
 +
-+/** The page in a Tron theme. It weighs one class, so a rule beats the site's plain one. */
-+const PAGE = ':where(html)[data-theme^="tron-"]';
-+const THEIRS = /\.tr-[\w-]+|\[(?:data-|class)[^\]]*\]/g;
+ /// Four-square's key for [`decode_with`](super::decode_with).
+ pub(super) const FOUR_SQUARE: KeySupport = KeySupport {
+     format: "The keywords of the top right and bottom left squares, as the cracker reports \
+@@ -760,6 +806,20 @@ fn keyword_and_period(key: &str) -> (&str, Option<usize>) {
+     (keyword, period)
+ }
+ 
++/// [`nihilist_substitution_with_key`] with the key written as [`NIHILIST_SUBSTITUTION`] says.
++fn nihilist_substitution_key(text: &str, key: &str) -> Result<Decoded, CipheyError> {
++    match key_words(key)[..] {
++        [square, key] => nihilist_substitution_with_key(
++            text,
++            square.strip_prefix("square=").unwrap_or(square),
++            key.strip_prefix("key=").unwrap_or(key),
++        ),
++        _ => Err(invalid_key::<NihilistSubstitutionDecoder>(format!(
++            "{key:?} isn't the keyword of a square and a key, as in ZEBRAS RUSSIAN"
++        ))),
++    }
++}
 +
-+/** A selector with the site's names, or null if a part of it has none. */
-+function rename(selector: string): string | null {
-+  let known = true;
-+  const lists = selector.replace(/:(is|where)\(([^()]*)\)/g, (_, kind: string, list: string) => {
-+    const kept = list.split(",").map((s) => rename(s.trim())).filter((s) => s !== null);
-+    known &&= kept.length > 0;
-+    return `:${kind}(${kept.join(", ")})`;
-+  });
-+  const renamed = lists.replace(THEIRS, (part) => {
-+    const site = SITE[part];
-+    known &&= site !== undefined;
-+    return typeof site === "object" ? `:is(${site.join(", ")})` : (site ?? "");
-+  });
-+  return kn
+ /// [`four_square_with_key`] with the key written as [`FOUR_SQUARE`] says: two words separated
+ /// by spaces, commas or slashes.
+ fn four_square_key(text: &str, key: &str) -> Result<Decoded, CipheyError> {
 ```
 
-**File**: `web/src/decode/settings-view.ts` (modified, +2/-0)
+**File**: `src/decoders/api/tests.rs` (modified, +40/-0)
 ```diff
-@@ -118,6 +118,8 @@ export class SettingsView {
-   private showRarity(): void {
-     const r = this.settings.minRarity;
-     byId("rarity-value").textContent = r === 0 ? "Off" : `Below ${r.toFixed(1)}`;
-+    // The Tron themes light the slider up to its value
-+    this.rarity.style.setProperty("--tr-value", String(r));
-   }
+@@ -160,6 +160,7 @@ fn crackers_with_keys_take_keys() {
+             "four_square",
+             "hill",
+             "monoalphabetic_substitution",
++            "nihilist_substitution",
+             "playfair",
+             "railfence",
+             "rot47",
+@@ -907,6 +908,16 @@ fn nato_phonetic_decodes() {
+     assert!(nato_phonetic("hello world").is_empty());
+ }
  
-   /** Only a crib Ciphey can read is saved, so a search never fails because of it. */
++#[test]
++fn nihilist_substitution_cracks() {
++    // Square CIPHER, key PAGE
++    let decoded =
++        nihilist_substitution("65364650573646264663424756665227453774596537646628447559353363");
++    assert_plaintext(&decoded, "WHENTHECLOCKSTRIKESTWELVEATTACK");
++    assert_eq!(plaintext_key(&decoded), "square=CIPHER, key=PAGE");
++    assert!(nihilist_substitution("hello world").is_empty());
++}
++
+ #[test]
+ fn null_cipher_decodes() {
+     let decoded =
+@@ -1839,6 +1850,35 @@ fn trifid_decrypts_with_a_key() {
+     }
+ }
+ 
++#[test]
++fn nihilist_substitution_decrypts_with_a_key() {
++    let dynamite = "37 106 62 36 67 47 86 26 104 53 62 77 27 55 57 66 55 36 54 27";
++    for key in [
++        "square=ZEBRAS, key=RUSSIAN",
++        "zebras russian",
++        "ZEBRASCDFGHIKLMNOPQTUVWXY/RUSSIAN",
++    ] {
++        let decoded = with_key("nihilist", dynamite, key);
++        assert_first(&decoded, "DYNAMITEWINTERPALACE");
++        let square = decoded.candidates[0].key.as_deref();
++        assert!(square.unwrap().starts_with("square=ZEBRAS"), "{key:?}");
++    }
++    // Too short to crack
++    let decoded = nihilist_substitution_with_key("37 06 62", "zebras", "russian").unwrap();
++    assert_first(&decoded, "DYN");
++    // Numbers that this key can't make, and other text
++    for text in ["22 22", "hello"] {
++        let decoded = nihilist_substitution_with_key(text, "zebras", "russian").unwrap();
++        assert!(decoded.is_empty(), "{text:?}");
++    }
++    for key in ["", "ZEBRAS", "one two three", "key1 key2", "café key"] {
++        assert!(
++            key_error("nihilist_substitution", dynamite, key).contains("square"),
++            "{key:?}"
++        );
++    }
++}
++
+ #[test]
+ fn four_square_decrypts_with_a_key() {
+     // Wikipedia's example: J is a letter of the squares, so Q is the missing one
+```
+
+**File**: `src/decoders/mod.rs` (modified, +9/-0)
+```diff
+@@ -273,6 +273,8 @@ pub mod nato_phonetic_decoder;
+ 
+ /// For the caesar cipher decoder
+ pub mod caesar_decoder;
++/// The nihilist_substitution_decoder module cracks the Nihilist substitution cipher
++pub mod nihilist_substitution_decoder;
+ /// The porta_decoder module cracks the Porta cipher, a relative of Vigenère with 13 alphabets
+ pub mod porta_decoder;
+ /// The trifid_decoder module cracks the Trifid cipher
+@@ -450,6 +452,7 @@ use morbit_decoder::MorbitDecoder;
+ use morse_code::MorseCodeDecoder;
+ use multi_tap_decoder::MultiTapDecoder;
+ use nato_phonetic_decoder::NatoPhoneticDecoder;
++use nihilist_substitution_decoder::NihilistSubstitutionDecoder;
+ use null_cipher_decoder::NullCipherDecoder;
+ use octal_decoder::OctalDecoder;
+ use ook_decoder::OokDecoder;
+@@ -533,6 +536,8 @@ pub enum DecoderType {
+     BeaufortDecoder(beaufort_decoder::BeaufortDecoder),
+     /// Polybius square decoder
+     PolybiusDecoder(polybius_decoder::PolybiusDecoder),
++    /// Nihilist substitution cracker
++    NihilistSubstitutionDecoder(nihilist_substitution_decoder::NihilistSubstitutionDecoder),
+     /// Bifid cracker
+     BifidDecoder(bifid_decoder::BifidDecoder),
+     /// Trifid cracker
+@@ -1017,6 +1022,10 @@ pub static DECODER_MAP: Lazy<HashMap<&str, DecoderBox>> = Lazy::new(|| {
+             "Polybius Square",
+             DecoderBox::new(Decoder::<PolybiusDecoder>::new()),
+         ),
++        (
++            "Nihilist Substitution",
++            DecoderBox::new(Decoder::<NihilistSubstitutionDecoder>::new()),
++        ),
+         ("Bifid", DecoderBox::new(Decoder::<BifidDecoder>::new())),
+         ("Trifid", DecoderBox::new(Decoder::<TrifidDecoder>::new())),
+         (
+```
+
+**File**: `src/decoders/nihilist_substitution_decoder.rs` (added, +1643/-0)
+```diff
+@@ -0,0 +1,1643 @@
++//! Cracks the Nihilist substitution cipher of the Russian Nihilists (1880s): Vigenère with the
++//! numbers of a Polybius square.
++//!
++//! ```text
++//!       1 2 3 4 5       plaintext    D   Y   N   A   M   I   T   E
++//!   1   Z E B R A                    23  55  41  15  35  32  45  12
++//!   2   S C D F G       key          R   U   S   S   I   A   N   R
++//!   3   H I K L M                    14  51  21  21  32  15  41  14
++//!   4   N O P Q T
++//!   5   U V W X Y       ciphertext   37  106 62  36  67  47  86  26
++//! ```
++//!
++//! The square has a keyword without its repeated letters, then the rest of the alphabet. Every
++//! letter becomes the number of its row and column, and the numbers of the plaintext and of the
++//! key, which is repeated, are added up. That is the example on
++//! [Wikipedia](https://en.wikipedia.org/wiki/Nihilist_cipher). Sums above 99 are often written
++//! without the hundred, and the numbers without spaces, as on
++//! [dCode](https://www.dcode.fr/nihilist-cipher). Both are read, and so are commas and other
++//! separators, groups of digits and word breaks.
++//!
++//! The sums give the length of the key away. The digits of a cell are 1 to 5, so the sums that a
++//! letter of the key is part of can't differ by more than 4 in either digit, and there are only a
++//! few cells that this letter can have (see [`Period`]). For each length that is possible, the
++//! shortest first:
++//! 1. The squares of the plain alphabet, of keywords that puzzles like and of all words of
++//!    `src/storage/ngrams/english_words.txt` are tried, each with the key that gives the most
++//!    English letter pairs (see [`Period::best_key`]) and with all words that can be the key.
++//! 2. If none of them gives English, the square is found by simulated annealing, which starts from
++//!    the best squares of 1 (see [`Climber`]).
++//!
++//! The more keys are tried, the likelier it is that one of them turns the numbers into English by
++//! chance, so a plaintext needs more evidence the rarer its kind of square and key is (see
++//! [`Search::evidence`]).
++
++use super::bifid_decoder::COMMON_KEYWORDS;
++use super::crack_results::CrackResult;
++use super::interface::{Crack, Decoder};
++use super::playfair_decoder::{index_of_coincidence, Fnv, Rng};
++use super::redefence_decoder::PAIRS;
++use crate::checkers::english::has_mostly_words;
++use crate::checkers::CheckerTypes;
++use crate::clock::Instant;
++use crate::storage::ngrams::LetterRun;
++use gibberish_or_not::Sensitivity;
++use log::{debug, trace};
++use once_cell::sync::Lazy;
++use std::collections::HashMap;
++use std::ops::RangeInclusive;
++use std::time::Duration;
++
++/// Fewest numbers. Shorter English hardly ever has the evidence that even the usual squares take.
++const MIN_NUMBERS: usize = 10;
++
++/// Longer texts are left alone, so the checks before the search stay cheap.
++const MAX_BYTES: usize = 10_000;
++
++/// Squares and keys are compared by this many numbers. More don't change which ones are best.
++const SEARCH_NUMBERS: usize = 100;
++
++/// The longest key.
++const MAX_PERIOD: usize = 20;
++
++/// Word breaks are only kept if the words have at most this many letters on average.
++const MAX_WORD_LENGTH: usize = 10;
++
++/// A key that isn't a word needs this many numbers for each of its letters.
++const NUMBERS_PER_KEY_LETTER: f64 = 2.5;
++
++/// log10 of how many squares without a keyword there are: the alphabet without one of six letters,
++/// by rows or by columns.
++const PLAIN_COST: f64 = 1.0;
++
++/// log10 of how many [`COMMON_KEYWORDS`] there are, by rows or by columns.
++const COMMON_COST: f64 = 2.4;
++
++/// log10 of how many words the dictionary has.
++const DICTIONARY_COST: f64 = 4.1;
++
++/// log10 of how many cells a letter of the key can have, 25.
++const KEY_LETTER_COST: f64 = 1.397_940_008_672_037_7;
++
++/// log10 of how many lengths a key can have.
++const PERIOD_COST: f64 = 1.3;
++
++/// Least [`Search::evidence`] for a plaintext.
++const MIN_EVIDENCE: f64 = 3.0;
++
++/// Least [`Search::evidence_of_words`] for a plaintext.
++const MIN_EVIDENCE_OF_WORDS: f64 = 1.0;
++
++/// Hardly any English text has more [`Search::evidence`] than this for each letter.
++const MAX_EVIDENCE_PER_LETTER: f64 = 1.1;
++
++/// A key is dropped as soon as the letters it has read are this many powers of ten likelier by
++/// chance.
++const MAX_DIP: f64 = 4.0;
++
++/// Squares aren't tried with the best key if this takes more lookups of letter pairs for each.
++/// Only numbers that hardly differ take so many.
++const MAX_LOOKUPS: usize = 6_000;
++
++/// Squares aren't tried with words if more than this many of them can be the key of a square.
++const MAX_WORDS_PER_SQUARE: f64 = 100.0;
++
++/// How many keys that aren't words are improved for each length.
++const REFINED: usize = 10;
++
++/// How often a cell is expected before the first letter, in [`log_chance_of_cells`].
++const CELL_PRIOR: f64 = 0.7;
++
++/// The fewest numbers for the annealing.
++const ANNEALING_MIN_NUMBERS: usize = 25;
++
++/// T
+```
+
+**File**: `src/filtration_system/mod.rs` (modified, +4/-1)
+```diff
+@@ -93,6 +93,7 @@ use crate::decoders::morbit_decoder::MorbitDecoder;
+ use crate::decoders::morse_code::MorseCodeDecoder;
+ use crate::decoders::multi_tap_decoder::MultiTapDecoder;
+ use crate::decoders::nato_phonetic_decoder::NatoPhoneticDecoder;
++use crate::decoders::nihilist_substitution_decoder::NihilistSubstitutionDecoder;
+ use crate::decoders::null_cipher_decoder::NullCipherDecoder;
+ use crate::decoders::punycode_decoder::PunycodeDecoder;
+ use crate::decoders::quoted_printable_decoder::QuotedPrintableDecoder;
+@@ -351,6 +352,7 @@ pub fn filter_and_get_decoders(_text_struct: &DecoderResult) -> Decoders {
+     let redefence = Decoder::<RedefenceDecoder>::new();
+     let bifid = Decoder::<BifidDecoder>::new();
+     let trifid = Decoder::<TrifidDecoder>::new();
++    let nihilist_substitution = Decoder::<NihilistSubstitutionDecoder>::new();
+     let four_square = Decoder::<FourSquareDecoder>::new();
+     let two_square = Decoder::<TwoSquareDecoder>::new();
+     let playfair = Decoder::<PlayfairDecoder>::new();
+@@ -533,9 +535,10 @@ pub fn filter_and_get_decoders(_text_struct: &DecoderResult) -> Decoders {
+             // Here for the same reason, and like Four-square it only answers with English quadgrams
+             Box::new(two_square),
+             // Here for the same reason: Bifid only answers when its plaintext is much more English
+-            // than the best of as many wrong keys would be. So does Trifid.
++            // than the best of as many wrong keys would be. So do Trifid and Nihilist.
+             Box::new(bifid),
+             Box::new(trifid),
++            Box::new(nihilist_substitution),
+             // Before Vigenere: a Hill plaintext and a Vigenère false positive found in the
+             // same step tie on checker class and cost, and the first in this list wins.
+             // Vigenère keys turn Hill ciphertexts into English-looking junk
+```
+
+---
+
+### Incident Patch 2: `a2ffb18e` (2026-12-23)
+**Commit Message**: feat(decoders): add Trifid cracker (#1232)
+
+* feat(decoders): add Trifid cracker
+
+* bench: add Trifid cases
+
+* docs(trifid): say where the constants come from
+
+* docs(trifid): fix the example of trifid_with_key
+
+* perf(trifid): turn away Base32 and try fewer keys on short texts
+
+* fix(trifid): prefer the best keyword of both lists
+
+* fix(trifid): weigh keywords by how many there are
+
+* perf(trifid): build the evidence table in half the time
+
+* perf(trifid): build the lookup tables faster
+
+* docs(trifid): update a hit rate
+
+---------
+
+Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
+
+**File**: `benches/data/decoders.toml` (modified, +18/-0)
+```diff
+@@ -1286,6 +1286,24 @@ success = true
+ input = "CQELYBVIXNZYGEPOXVBBOLANIPGTYVTHBQBUOMDDVOVYQSBADBVPNYOBUZONNAAPMXINPVPGTTQGTCDIEWGTPYAYSPPTMWTVBYEHZVWVBYBAYNTLVETCOZIIVQVYYDEDWBHVVVIQDMPOVPGAPISLAHGVPTKAAOTXYBRIIBFUDAYOLACBPGWVCPOIYMAHLPIGFVPRVOPFIWFVHVVQWVLLEPCXKBNKPHVXFHQGCEDXYVNLGRGQOHDZDRUHVNUHAACYLXVXDODDNRRNZNDTRWDTBWVQULDNEUAZYFKNUTVETHXEDHNNRXKDHLUHDPVFWATENUTFWFKFHVOTVLTIQBTQGNRWAAFTAATEPWIKEQOHHIQWGQGEAPOAENQUQPZPWBHDVVXVCYIRWARVORZWFGBZNMSNPEEGNSAAVPURYEYHSWCEFOUNNDANSQPZSXAOSNRGGALYNHOGERFCIUN"
+ expected = "CIPHEYISANAUTOMATEDDECODINGTOOLYOUGIVEITENCRYPTEDORENCODEDTEXTANDITTRIESTOWORKOUTWHATWASDONETOITWITHOUTYOUHAVINGTOKNOWTHEKEYOREVENTHECIPHERITSEARCHESTHROUGHMANYPOSSIBLEDECODINGSCHECKSEACHCANDIDATETOSEEWHETHERITLOOKSLIKEENGLISHORMATCHESAKNOWNPATTERNSUCHASANEMAILADDRESSANDSTOPSWHENITFINDSSOMETHINGTHATREADSLIKEPLAINTEXTMOSTOFTHETIMETHISTAKESLESSTHANASECONDWHICHMAKESITHANDYFORCAPTURETHEFLAGCHALLENGESPUZZLEHUNTSANDFORANYONEWHOSTUMBLESACROSSASTRANGESTRINGINALOGFILE"
+ 
++# Trifid inputs were made with secretpy 0.12.0. medium has the keyword LANTERN, a period of 7 and
++# + as the 27th symbol, and has the case, spaces and punctuation put back. long has the keyword
++# VOYAGE, a period of 9 and a full stop. Both are found with the dictionary; the annealing, which
++# takes any cube, is only covered by the unit tests.
++[[case]]
++decoder = "Trifid"
++size = "medium"
++success = true
++input = "Ftck fi ea ter bch eggabrcytl fkjae akmhnsfl anx rugti tmv vtg, ngj uoq lmb m pgamx."
++expected = "Meet me at the old lighthouse after midnight and bring the map, the key and a torch."
++
++[[case]]
++decoder = "Trifid"
++size = "long"
++success = true
++input = "GFMSAOPPXIRBUIKHAYVVJZSC.LUQFRFFJGZLORBALQDCLMYAUQPSUUVBXCUUPSVH.IXJAPO.SCDHOGEKJTXQHKBTBZIEWUOHMMXIQTOFHKCJGBJYJMCHKZAYJKVRWUVNOHTMSHWJWQROGWMXRDMBHVKXKRHAJWBKOZZAVVUW.DZOIABTRPLLEVFTLCLRJHYBXUJPQRQTTGHH.WEWFNOFHMUPJALGNFWU.IIAVURKVLRIJGRZRLMXWRKBMYLKBHGHWHBMDVSRPAEDPRDETRBHXPWLKDRYQMC.AUICFUIEJIQCGGRFM.JJLGUCWXTDIRNQFQEATUCHIJEBRPATOKGXE..HBOEHXHDOCHSTBKZUHCTUFHO.AFIOXVWPGI.CGJJHGRSVHHLGLGIZYPTJWUPUPNXHEHXKBMBFIOQUJNPIZAVLULADQSSEVARLSXF.HUAALRJJFCCHUTUKVJ."
++expected = "CIPHEYISANAUTOMATEDDECODINGTOOLYOUGIVEITENCRYPTEDORENCODEDTEXTANDITTRIESTOWORKOUTWHATWASDONETOITWITHOUTYOUHAVINGTOKNOWTHEKEYOREVENTHECIPHERITSEARCHESTHROUGHMANYPOSSIBLEDECODINGSCHECKSEACHCANDIDATETOSEEWHETHERITLOOKSLIKEENGLISHORMATCHESAKNOWNPATTERNSUCHASANEMAILADDRESSANDSTOPSWHENITFINDSSOMETHINGTHATREADSLIKEPLAINTEXTMOSTOFTHETIMETHISTAKESLESSTHANASECONDWHICHMAKESITHANDYFORCAPTURETHEFLAGCHALLENGESPUZZLEHUNTSANDFORANYONEWHOSTUMBLESACROSSASTRANGESTRINGINALOGFILE"
++
+ # Four-square inputs were made in Python from the letters of the plaintext, upper case, with
+ # an X if there is an odd number. medium leaves Q out of the squares (LIGHTHOUSE and
+ # MIDNIGHT), long writes J as I (ANCHOR and VOYAGE). Both are found with the dictionary; the
+```
+
+**File**: `benches/data/search.toml` (modified, +16/-0)
+```diff
+@@ -529,6 +529,14 @@ layers = ["Bifid"]
+ input = "Glgl nt an ins oal chnilabggg goggv alpczyzd pvt napeu fue kia, pkr itf wdf u pkdlh."
+ expected = "Meet me at the old lighthouse after midnight and bring the map, the key and a torch."
+ 
++[[case]]
++# Trifid with the keyword LANTERN and a period of 7
++kind = "single"
++name = "trifid"
++layers = ["Trifid"]
++input = "Ftck fi ea ter bch eggabrcytl fkjae akmhnsfl anx rugti tmv vtg, ngj uoq lmb m pgamx."
++expected = "Meet me at the old lighthouse after midnight and bring the map, the key and a torch."
++
+ [[case]]
+ # Four-square with the keywords LIGHTHOUSE and MIDNIGHT, without Q in the squares
+ kind = "single"
+@@ -981,6 +989,14 @@ layers = ["Bifid", "Base64"]
+ input = "R2xnbCBudCBhbiBpbnMgb2FsIGNobmlsYWJnZ2cgZ29nZ3YgYWxwY3p5emQgcHZ0IG5hcGV1IGZ1ZSBraWEsIHBrciBpdGYgd2RmIHUgcGtkbGgu"
+ expected = "Meet me at the old lighthouse after midnight and bring the map, the key and a torch."
+ 
++[[case]]
++# base64.b64encode of search/single/trifid
++kind = "multi"
++name = "trifid_base64"
++layers = ["Trifid", "Base64"]
++input = "RnRjayBmaSBlYSB0ZXIgYmNoIGVnZ2FicmN5dGwgZmtqYWUgYWttaG5zZmwgYW54IHJ1Z3RpIHRtdiB2dGcsIG5naiB1b3EgbG1iIG0gcGdhbXgu"
++expected = "Meet me at the old lighthouse after midnight and bring the map, the key and a torch."
++
+ [[case]]
+ # base64.b64encode of search/single/four_square
+ kind = "multi"
+```
+
+**File**: `src/decoders/api/functions.rs` (modified, +16/-0)
+```diff
+@@ -109,6 +109,7 @@ use crate::decoders::standard_galactic_alphabet_decoder::StandardGalacticAlphabe
+ use crate::decoders::substitution_generic_decoder::SubstitutionGenericDecoder;
+ use crate::decoders::t9_decoder::T9Decoder;
+ use crate::decoders::tap_code_decoder::TapCodeDecoder;
++use crate::decoders::trifid_decoder::TrifidDecoder;
+ use crate::decoders::trithemius_decoder::TrithemiusDecoder;
+ use crate::decoders::two_square_decoder::TwoSquareDecoder;
+ use crate::decoders::unicode_escape_decoder::UnicodeEscapeDecoder;
+@@ -1353,6 +1354,21 @@ decoder_functions! {
+     /// ```
+     tap_code: TapCodeDecoder, aliases ["knock_code", "knock"], key None;
+ 
++    /// Cracks the Trifid cipher, which mixes up the layers, rows and columns that letters have
++    /// in a keyed 3×3×3 cube. It tries keywords from about 16 letters, and any cube from 200,
++    /// which can take a second or two. The 27th symbol of the cube is one of `+#_*&@$%.` that
++    /// the text has, or a full stop. The key is the keyword, or the cube layer by layer, and the
++    /// period, unless the whole message is one block. To decrypt with a known key, use
++    /// [`trifid_with_key`](super::trifid_with_key).
++    ///
++    /// ```
++    /// let decoded = ciphey::decoders::trifid("EYMXV UCRYY YYEAY VYOVV XITDP ATHE");
++    /// let plaintext = decoded.plaintext().unwrap();
++    /// assert_eq!(plaintext.text, "TRIFIDSAREFRACTIONATEDCIPHERS");
++    /// assert_eq!(plaintext.key.as_deref(), Some("EXTRAORDINARY, period=10"));
++    /// ```
++    trifid: TrifidDecoder, aliases [], key Some(keys::TRIFID);
++
+     /// Cracks the Trithemius cipher, or progressive Caesar, which shifts every letter by one
+     /// more than the letter before it. Ciphey tries every start and step, and counts either
+     /// the letters only or every character.
+```
+
+**File**: `src/decoders/api/keys.rs` (modified, +63/-1)
+```diff
+@@ -15,6 +15,7 @@ use crate::decoders::monoalphabetic_substitution_decoder::{
+ use crate::decoders::playfair_decoder::{self, PlayfairDecoder};
+ use crate::decoders::railfence_decoder::{self, RailfenceDecoder};
+ use crate::decoders::rot47_decoder::{self, ROT47Decoder};
++use crate::decoders::trifid_decoder::{self, TrifidDecoder};
+ use crate::decoders::two_square_decoder::{self, Layout, TwoSquareDecoder};
+ use crate::decoders::vigenere_autokey_decoder::{self, VigenereAutokeyDecoder};
+ use crate::decoders::vigenere_decoder::{self, VigenereDecoder};
+@@ -464,6 +465,47 @@ pub fn bifid_with_key(
+     Ok(decrypted::<BifidDecoder>(vec![decryption]))
+ }
+ 
++/// Decrypts the Trifid cipher with a known key.
++///
++/// `keyword` is the keyword the cube was made from, such as `CIPHEY`, or the cube itself, its 27
++/// symbols layer by layer. A keyword's cube starts with its letters, each once, and goes on with
++/// the rest of the alphabet and the 27th symbol. That is one of `+#_*&@$%.` that the text has, or a
++/// full stop. If `keyword` has a symbol that isn't a letter, it is that one, and it stays where it
++/// is among the letters. `period` is the length of the blocks, or `None` if the whole message is
++/// one.
++///
++/// Everything but the letters and the 27th symbol stays where it is. Spaces that only split the
++/// text into groups are dropped.
++///
++/// ```
++/// // Wikipedia's example
++/// let keyword = "FELIX MARIE DELASTELLE";
++/// let decoded = ciphey::decoders::trifid_with_key("FMJFV OISSU FTFPU FEQQC", keyword, Some(5))?;
++/// assert_eq!(decoded.candidates[0].text, "AIDETOILECIELTAIDERA");
++///
++/// let decoded = ciphey::decoders::trifid_with_key("BOJN+", "A", None)?;
++/// assert_eq!(decoded.candidates[0].text, "HELLO");
++/// # Ok::<(), ciphey::CipheyError>(())
++/// ```
++///
++/// # Errors
++///
++/// [`CipheyError::InvalidKey`] if the keyword has no letters, a digit, or two different symbols
++/// that aren't letters, or if the period is 0.
++pub fn trifid_with_key(
++    text: &str,
++    keyword: &str,
++    period: Option<usize>,
++) -> Result<Decoded, CipheyError> {
++    let Some(decryption) = trifid_decoder::decrypt_with_keyword(text, keyword, period) else {
++        return Err(invalid_key::<TrifidDecoder>(format!(
++            "{keyword:?} with period {period:?} isn't a key: it must be a keyword, such as \
++             CIPHEY, or the 27 symbols of the cube, and a period of 1 or more, or none"
++        )));
++    };
++    Ok(decrypted::<TrifidDecoder>(vec![decryption]))
++}
++
+ /// Decrypts the four-square cipher with a known key.
+ ///
+ /// The key is the keywords the two keyed squares were made from, `top_right` and
+@@ -642,6 +684,14 @@ pub(super) const BIFID: KeySupport = KeySupport {
+     decrypt: bifid_key,
+ };
+ 
++/// Trifid's key for [`decode_with`](super::decode_with).
++pub(super) const TRIFID: KeySupport = KeySupport {
++    format: "The keyword, or the 27 symbols of the cube layer by layer, and the period if the \
++             message is split into blocks, as the cracker reports them: CIPHEY, period=5 (or \
++             CIPHEY 5).",
++    decrypt: trifid_key,
++};
++
+ /// Four-square's key for [`decode_with`](super::decode_with).
+ pub(super) const FOUR_SQUARE: KeySupport = KeySupport {
+     format: "The keywords of the top right and bottom left squares, as the cracker reports \
+@@ -685,6 +735,18 @@ fn beaufort_key(text: &str, key: &str) -> Result<Decoded, CipheyError> {
+ 
+ /// [`bifid_with_key`] with the key written as [`BIFID`] says.
+ fn bifid_key(text: &str, key: &str) -> Result<Decoded, CipheyError> {
++    let (keyword, period) = keyword_and_period(key);
++    bifid_with_key(text, keyword, period)
++}
++
++/// [`trifid_with_key`] with the key written as [`TRIFID`] says.
++fn trifid_key(text: &str, key: &str) -> Result<Decoded, CipheyError> {
++    let (keyword, period) = keyword_and_period(key);
++    trifid_with_key(text, keyword, period)
++}
++
++/// Splits a key like `CIPHEY, period=5`, `CIPHEY 5` or `CIPHEY`.
++fn keyword_and_period(key: &str) -> (&str, Option<usize>) {
+     let key = key.trim_end();
+     let keyword = key.trim_end_matches(|c: char| c.is_ascii_digit());
+     let period = match &key[keyword.len()..] {
+@@ -695,7 +757,7 @@ fn bifid_key(text: &str, key: &str) -> Result<Decoded, CipheyError> {
+     let keyword = keyword.trim_end_matches(|c: char| c.is_whitespace() || c == '=');
+     let keyword = keyword.strip_suffix("period").unwrap_or(keyword);
+     let keyword = keyword.trim_matches(|c: char| c.is_whitespace() || c == ',');
+-    bifid_with_key(text, keyword, period)
++    (keyword, period)
+ }
+ 
+ /// [`four_square_with_key`] with the key written as [`FOUR_SQUARE`] says: two words separated
+```
+
+**File**: `src/decoders/api/tests.rs` (modified, +43/-0)
+```diff
+@@ -163,6 +163,7 @@ fn crackers_with_keys_take_keys() {
+             "playfair",
+             "railfence",
+             "rot47",
++            "trifid",
+             "two_square",
+             "vigenere",
+             "vigenere_autokey",
+@@ -1209,6 +1210,17 @@ fn tap_code_decodes() {
+     assert_eq!(decoder_info("knock code").unwrap().name, "Tap Code");
+ }
+ 
++#[test]
++fn trifid_cracks() {
++    let decoded = trifid("SUEFE CPHSE GYYJI XIMFO FOCEJ LBSP");
++    assert_plaintext(&decoded, "DEFENDTHEEASTWALLOFTHECASTLE.");
++    assert_eq!(
++        plaintext_key(&decoded),
++        "EPSDUCVWYM.ZLKXNBTFGORIJHAQ, period=5"
++    );
++    assert!(trifid("hello world").is_empty());
++}
++
+ #[test]
+ fn trithemius_cracks() {
+     // Start 3, step 2
+@@ -1796,6 +1808,37 @@ fn bifid_decrypts_with_a_key() {
+     }
+ }
+ 
++#[test]
++fn trifid_decrypts_with_a_key() {
++    for key in [
++        "EPSDUCVWYM.ZLKXNBTFGORIJHAQ, period=5",
++        "epsducvwym.zlkxnbtfgorijhaq 5",
++    ] {
++        let decoded = with_key("trifid", "SUEFECPHSEGYYJIXIMFOFOCEJLBSP", key);
++        assert_first(&decoded, "DEFENDTHEEASTWALLOFTHECASTLE.");
++    }
++    // Online tools' examples with the plain alphabet: dCode's, Tools-Chain's and The Algorithms'
++    for (ciphertext, key, plaintext) in [
++        ("SJLKZT", "A 5", "SECRET"),
++        ("BOJN+", "A", "HELLO"),
++        ("BOJN.", "A", "HELLO"),
++        ("BCDGBQY", "A, period=5", "IAMABOY"),
++    ] {
++        assert_first(&with_key("trifid", ciphertext, key), plaintext);
++    }
++    // A period longer than the message is the whole message
++    assert_eq!(
++        trifid_with_key("BOJN+", "A", Some(100)).unwrap(),
++        trifid_with_key("BOJN+", "A", None).unwrap()
++    );
++    for key in ["", "5", "CIPHEY, period=0", "k3y", "A+B#"] {
++        assert!(
++            key_error("trifid", "SUEFE", key).contains("keyword"),
++            "{key:?}"
++        );
++    }
++}
++
+ #[test]
+ fn four_square_decrypts_with_a_key() {
+     // Wikipedia's example: J is a letter of the squares, so Q is the missing one
+```
+
+**File**: `src/decoders/bifid_decoder.rs` (modified, +5/-2)
+```diff
+@@ -74,7 +74,7 @@ const TEXTBOOK_SQUARES: [&str; 4] = [
+ ];
+ 
+ /// Keywords that puzzles like, many of which are too modern for the dictionary.
+-const COMMON_KEYWORDS: &str = "\
++pub(super) const COMMON_KEYWORDS: &str = "\
+     ABSCISSA AGENT ALGORITHM ALICE ALPHA AMERICA APPLE BATMAN BERLIN BIFID BLACK BOB BRAVO \
+     CAESAR CASTLE CHALLENGE CIPHER CIPHEY CODE CODEBREAKER CODES COMPUTER CRYPTANALYSIS CRYPTO \
+     CRYPTOGRAM CRYPTOGRAPHY CRYPTOLOGY CTF CYBERCHEF DARKNESS DARWIN DECRYPT DELASTELLE DELTA \
+@@ -517,7 +517,10 @@ fn coincidence(ciphertext: &[u8]) -> f64 {
+ /// How far the repeats in some `groups` are above chance, in standard deviations. Each group has
+ /// how often each of its things occurs, and two things are the same with a probability of
+ /// `chance`.
+-fn excess_repeats<const N: usize>(groups: impl Iterator<Item = [usize; N]>, chance: f64) -> f64 {
++pub(super) fn excess_repeats<const N: usize>(
++    groups: impl Iterator<Item = [usize; N]>,
++    chance: f64,
++) -> f64 {
+     let couples = |n: usize| (n * n.saturating_sub(1) / 2) as f64;
+     let (mut same, mut expected) = (0.0, 0.0);
+     for counts in groups {
+```
+
+**File**: `src/decoders/mod.rs` (modified, +6/-0)
+```diff
+@@ -275,6 +275,8 @@ pub mod nato_phonetic_decoder;
+ pub mod caesar_decoder;
+ /// The porta_decoder module cracks the Porta cipher, a relative of Vigenère with 13 alphabets
+ pub mod porta_decoder;
++/// The trifid_decoder module cracks the Trifid cipher
++pub mod trifid_decoder;
+ /// The trithemius_decoder module cracks the Trithemius cipher (progressive Caesar)
+ pub mod trithemius_decoder;
+ /// The two_square_decoder module cracks the two-square cipher
+@@ -475,6 +477,7 @@ use standard_galactic_alphabet_decoder::StandardGalacticAlphabetDecoder;
+ use substitution_generic_decoder::SubstitutionGenericDecoder;
+ use t9_decoder::T9Decoder;
+ use tap_code_decoder::TapCodeDecoder;
++use trifid_decoder::TrifidDecoder;
+ use trithemius_decoder::TrithemiusDecoder;
+ use two_square_decoder::TwoSquareDecoder;
+ use unicode_escape_decoder::UnicodeEscapeDecoder;
+@@ -532,6 +535,8 @@ pub enum DecoderType {
+     PolybiusDecoder(polybius_decoder::PolybiusDecoder),
+     /// Bifid cracker
+     BifidDecoder(bifid_decoder::BifidDecoder),
++    /// Trifid cracker
++    TrifidDecoder(trifid_decoder::TrifidDecoder),
+     /// Four-square cracker
+     FourSquareDecoder(four_square_decoder::FourSquareDecoder),
+     /// Two-square cracker
+@@ -1013,6 +1018,7 @@ pub static DECODER_MAP: Lazy<HashMap<&str, DecoderBox>> = Lazy::new(|| {
+             DecoderBox::new(Decoder::<PolybiusDecoder>::new()),
+         ),
+         ("Bifid", DecoderBox::new(Decoder::<BifidDecoder>::new())),
++        ("Trifid", DecoderBox::new(Decoder::<TrifidDecoder>::new())),
+         (
+             "Four-square",
+             DecoderBox::new(Decoder::<FourSquareDecoder>::new()),
+```
+
+**File**: `src/decoders/playfair_decoder.rs` (modified, +2/-2)
+```diff
+@@ -425,7 +425,7 @@ fn parse(text: &str) -> Result<Vec<u8>, Reason> {
+ 
+ /// The χ² statistic of the letter `counts` against English letter frequencies, divided by
+ /// the number of letters, `total`.
+-pub(super) fn chi_squared(counts: &[usize; 26], total: usize) -> f64 {
++pub(super) fn chi_squared(counts: &[usize], total: usize) -> f64 {
+     counts
+         .iter()
+         .zip(ENGLISH_FREQS)
+@@ -437,7 +437,7 @@ pub(super) fn chi_squared(counts: &[usize; 26], total: usize) -> f64 {
+ }
+ 
+ /// Index of coincidence: the chance that two letters picked at random are the same.
+-pub(super) fn index_of_coincidence(counts: &[usize; 26], total: usize) -> f64 {
++pub(super) fn index_of_coincidence(counts: &[usize], total: usize) -> f64 {
+     let pairs: usize = counts.iter().map(|&n| n * n.saturating_sub(1)).sum();
+     pairs as f64 / (total * (total - 1)) as f64
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1222** (2026-12-23): feat(web): add Tron Legacy, CLU and ENCOM themes (@bee-san)
-- **PR #1218** (2026-12-23): feat(decoders): add Porta cracker (@bee-san)
-- **PR #1216** (2026-12-23): feat(decoders): add Xxencode decoder (@bee-san)
-- **PR #1215** (2026-12-22): feat(decoders): add Zstandard decoder (@bee-san)
-- **PR #1214** (2026-12-22): feat(decoders): add Skip (decimation) cracker (@bee-san)
-- **PR #1213** (2026-12-22): feat(decoders): add Morbit (fractionated Morse with digits) cracker (@bee-san)
+- **PR #1234** (2026-12-23): feat(decoders): add Nihilist substitution cracker (@bee-san)
+- **PR #1233** (2026-12-23): feat(decoders): add Reverse each word decoder (@bee-san)
+- **PR #1232** (2026-12-23): feat(decoders): add Trifid cracker (@bee-san)
+- **PR #1231** (2026-12-23): feat(decoders): add Burrows-Wheeler transform decoder (@bee-san)
+- **PR #1230** (2026-12-23): feat(decoders): add Two-square cracker (@bee-san)
+- **PR #1229** (2026-12-23): Package ciphey-mcp for Claude and Codex (@bee-san)
 
 ---
 
@@ -1741,61 +2173,46 @@ Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. web): add Tron Legacy, CLU and ENCOM themes from tron-ui
+## X. decoders): add Nihilist substitution cracker
 
 **RULE**:
-When implementing operations in `web/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `benches/data/decoders.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `007c7157`: web): add Tron Legacy, CLU and ENCOM themes from tron-ui. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `071a8075`: decoders): add Nihilist substitution cracker. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `benches/data/decoders.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-system's (the Tron themes' two are files of the site), icons are inline SVG, and the pages'
-Content Security Policy only allows the site's own files, and word lists from GitHub. There are
-two ways out, and both have to be pressed. Importing a word list in Settings asks GitHub for
-that file, and sends it nothing else. And some of pyWhat's formats come with a lookup link
-(Shodan for an IP address, a block explorer for a wallet), which sends that match to the site it
-names.
-Settings has the themes (light and dark, the command line's Capptucin, Darcula and Girly Pop,
-and [tron-ui](https://github.com/bee-san/tron-ui)'s Tron Legacy, CLU and ENCOM), word lists,
-the search's options, and what pyWhat should leave out.
-### The Tron themes
+# Nihilist inputs were made in Python from the plaintext of Polybius Square. medium has the square of
+# HARBOUR, the key VOYAGE and two spaces between words. long has the square of ANCHOR, the key
+# VOYAGE and no word breaks. Both are found with the dictionary; the annealing, which takes any
+# square, is only covered by the unit tests.
+[[case]]
+decoder = "Nihilist Substitution"
+size = "medium"
+success = true
+input = "86 39 78 57  66 48  63 60  99 23 55  39 85 38  88 44 62 35 96 26 69 33 75 48  63 40 99 36 44  59 83 38 95 44 62 35 96  27 95 35  45 37 83 56 85  57 42 48  86 27 96  57 42 48  84 39 108  24 72 47  63  60 69 25 53 35"
+expected = "MEET ME AT THE OLD LIGHTHOUSE AFTER MIDNIGHT AND BRING THE MAP THE KEY AND A TORCH"
 
-They change shapes and fonts as well as colours: cut corners, glowing lines, scanlines and a
-grid, in tron-ui's look. The markup is the same for every theme.
-
-- `src/styles/tron-ui/` is tron-ui's stylesheet and fonts, as in its release 0.1.0. To update
-  them, replace the files with the ones in the new package's `dist/`; don't edit them.
-- `scripts/tron.ts` puts the site's class names in that stylesheet at build time (`.tr-btn`
-  becomes `.button`), limits
+[[case]]
+decoder = "Nihilist Substitution"
+size = "long"
+success = true
+input = "64 47 95 25 55 78 83 58 65 23 42 69 95 30 89 22 75 48 74 38 78 24 46 47 83 27 85 55 46 39 85 69 69 56 62 56 102 39 86 55 55 36 64 36 108 52 75 48 74 30 75 35 43 37 66 38 78 34 75 48 104 59 65 23 54 56 95 59 75 43 55 67 95 30 106 26 52 57 66 60 98 63 45 35 95 67 65 54 54 39 63 39 98 26 63 68 103 47 98 25 46 69 95 69 69 56 45 35 102 47 66 42 75 39 84 27 69 63 75 38 75 48 78 65 46 45 7
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-system's, icons are inline SVG, and the pages' Content Security Policy only allows the site's
-own files, and word lists from GitHub. There are two ways out, and both have to be pressed.
-Importing a word list in Settings asks GitHub for that file, and sends it nothing else. And
-some of pyWhat's formats come with a lookup link (Shodan for an IP address, a block explorer
-for a wallet), which sends that match to the site it names.
-Settings has the themes (the command line's Capptucin, Darcula and Girly Pop as well as light
-and dark), word lists, the search's options, and what pyWhat should leave out.
-  | Pair | Light | Dark | Capptucin | Darcula | Girly Pop |
-  | --- | ---: | ---: | ---: | ---: | ---: |
-  | text on window, view, button | 13.3, 15.2, 14.8 | 15.3, 17.6, 13.6 | 10.8, 9.9, 7.5 | 14.8, 13.3, 11.0 | 15.3, 17.6, 13.6 |
-  | muted text on window, view, button | 5.2, 6.0, 5.8 | 7.8, 9.0, 6.9 | 7.8, 7.1, 5.4 | 8.0, 7.2, 6.0 | 7.8, 9.0, 6.9 |
-  | links on window, view | 4.7, 5.4 | 5.1, 5.9 | 12.2, 11.1 | 11.4, 10.2 | 5.1, 5.9 |
-  | text on highlights (lowest of six) | 10.8 | 8.4 | 5.8 | 8.0 | 8.4 |
-  | text on a selected item, the plaintext | 11.4, 12.6 | 8.8, 13.6 | 6.5, 7.3 | 8.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `007c7157` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `071a8075` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

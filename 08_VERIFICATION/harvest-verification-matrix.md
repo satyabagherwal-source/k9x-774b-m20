@@ -21255,3 +21255,10 @@
 | `CYCLE-20261223-RMPN` | `2026-12-23T07:42:21.371Z` | `ConceptCountry/qwen-concept-27b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conceptcountry-qwen-concept-27b-learnings.md` | Yes (`027e30f7...`) |
 | `CYCLE-20261223-RSU4` | `2026-12-23T07:42:29.308Z` | `uzairansaruzi/hermex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15586` | Yes (`9668efb5...`) |
 | `CYCLE-20261223-RYHO` | `2026-12-23T07:42:36.636Z` | `ShayanAbbas1/dbdelve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15587` | Yes (`744a6a0f...`) |
+| `CYCLE-20261223-9Z1Y` | `2026-12-23T07:56:37.174Z` | `meta-models/Muse-Glimmer-1.5-30B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-nvfp4-learnings.md` | Yes (`1aac3c13...`) |
+| `CYCLE-20261223-A13C` | `2026-12-23T07:56:39.816Z` | `Abiray/MiniMax-H3-Image-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abiray-minimax-h3-image-gguf-learnings.md` | Yes (`3e3c77d3...`) |
+| `CYCLE-20261223-A8IY` | `2026-12-23T07:56:49.450Z` | `anymorph-ai/morph-code` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15588` | Yes (`007c2139...`) |
+| `CYCLE-20261223-A9X9` | `2026-12-23T07:56:51.261Z` | `pytest-dev/pytest-testinfra` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15589` | Yes (`26074e63...`) |
+| `CYCLE-20261223-ABQU` | `2026-12-23T07:56:53.622Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15590` | Yes (`66b6ff62...`) |
+| `CYCLE-20261223-AELK` | `2026-12-23T07:56:57.320Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15591` | Yes (`5041c377...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T07:57:39.628Z` | `hf-meta-models-muse-glimmer-1.5-30b-nvfp4` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-41E38F3B` [Domain J] | Yes (`686e755a...`) |
