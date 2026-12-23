@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T19:43:06.110Z",
+  "last_updated": "2026-12-23T20:02:17.360Z",
   "directives": [
     {
       "id": "CD-001",
@@ -184153,6 +184153,57 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-23",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-73B0",
+      "directive_title": "webhooks/github: Add option to omit repository name from topics.",
+      "source_repo": "zulip-zulip-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-73B0-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-76VK",
+      "directive_title": "test(robot): retry checking replication executions count",
+      "source_repo": "goharbor-harbor-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-76VK-test-robot-retry-checking-replication-executions-count.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-6Y31",
+      "directive_title": "diagnose missing columns in joins and IF blocks",
+      "source_repo": "t8y2/dbx",
+      "source_commit": "89ad4b76",
+      "staged_file": "11_INBOX/candidate-directives/CD-6Y31-diagnose-missing-columns-in-joins-and-if-blocks.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-4D1D8F",
+      "directive_title": "webhooks/github: Add option to omit repository name from topics.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4D1D8F-webhooks-github-add-option-to-omit-repos.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-REV-2A8038",
+      "directive_title": "test(robot): retry checking replication executions count",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "goharbor-harbor",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2A8038-test-robot-retry-checking-replication-ex.md",
+      "staged_date": "2026-12-23"
     }
   ]
 }

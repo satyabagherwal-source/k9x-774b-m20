@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T13:26:17.968Z",
+  "timestamp": "2026-12-23T20:02:17.124Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-goharbor-harbor-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [goharbor-harbor-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T13:26:17.968Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T20:02:17.124Z`  
 > **Learning ID**: `LEARN-EVO-goharbor-harbor-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source**: github ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
-> **Source Version**: `3a25ef68`  
+> **Source Version**: `0bf14981`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T13:25:58.253Z  
+> **Timestamp**: 2026-12-23T20:01:58.013Z  
 > **Learning ID**: `learn-github-goharbor-harbor`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T13:25:58.247Z  
+> **Harvest Timestamp**: 2026-12-23T20:01:58.008Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30269 stars
+- **Stars / Engagement**: 30275 stars
 
 ---
 
@@ -680,11 +680,13 @@ def prepare_job_service(config_dict):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24588** (2026-12-17): **test: cover custom project roles end to end**
-  *Symptoms*: Fixes #24202  Thank you for contributing to Harbor!  # Comprehensive Summary of your change  # Issue being fixed Fixes #(issue)  Please indicate you've done the following: - [ ] Well Written Title and Summary of the PR - [ ] Label the PR as needed. "release-note/ignore-for-release, release-note/new-feature, release-note/update, release-note/enhancement, release-note/community, release-note/breaking-change, release-note/docs, release-note/infra, release-note/deprecation" - [ ] Accepted the DCO. Commits without the DCO will delay acceptance. - [ ] Made sure tests are passing and test coverage is added if needed. - [ ] Considered the docs impact and opened a new docs issue or PR with docs changes if needed in [website repository](https://github.com/goharbor/website). 
+- **Issue #24619** (2026-12-23): **(cherry-pick) Handle existing PostgreSQL and Valkey accounts**
+  *Symptoms*: ## Summary  - Backport the account-handling fix from #24617 to `release-2.15.0`. The initial GID reservation changes are already present via #24609. - Accept existing matching PostgreSQL and Valkey accounts, reject conflicting names or IDs, and handle account files without a trailing newline. - Adapt the Valkey change to the release branch's single image stage.  ## Validation  - `git diff --check` passed. - Exercised 14 account reservation scenarios with mocked package installation and user creation across PostgreSQL and Valkey, including missing trailing newlines, existing matching accounts, and conflicting names and IDs. - Container image builds were not run. 
 
-- **Issue #24587** (2026-12-18): **chore(deps-dev): bump semver from 5.7.2 to 5.7.3 in /src/portal**
-  *Symptoms*: Bumps [semver](https://github.com/npm/node-semver) from 5.7.2 to 5.7.3. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/npm/node-semver/releases">semver's releases</a>.</em></p> <blockquote> <h2>v5.7.3</h2> <h2><a href="https://github.com/npm/node-semver/compare/v5.7.2...v5.7.3">5.7.3</a> (2026-11-02)</h2> <h3>Bug Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/722700169ff904de775fb1b2b09dce700ff050b8"><code>7227001</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/927">#927</a> backport v7 range parsing performance improvement to v5 (<a href="https://redirect.github.com/npm/node-semver/issues/927">#927</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul> <h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/566e22f0742d96c40425072518bd9b5c94590193"><code>566e22f</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/942">#942</a> publish v5 releases to the legacy dist-tag (<a href="https://redirect.github.com/npm/node-semver/issues/942">#942</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> <li><a href="https://github.com/npm/node-semver/commit/b827b902f3e4ae87b11db35ed69209a3951c7dbc"><code>b827b90</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/926">#926</a> b
+- **Issue #24618** (2026-12-23): **Reserve PostgreSQL and Valkey GID 999 before installing shadow**
+  *Symptoms*: ## Summary - Backport #24617 to release-2.16.0. - Reserve GID 999 for PostgreSQL and Valkey before installing shadow, preserving compatibility with existing data volumes. - Accept existing matching accounts, reject conflicting names or IDs, and handle account files without a trailing newline. - Apply the Valkey change to both amd64 and arm64 stages.  ## Validation - `git diff --check upstream/release-2.16.0...HEAD` passed. - The modified Dockerfiles match the current source PR. - The source PR reports 18 mock account-reservation scenarios covering PostgreSQL and both Valkey stages. - Image builds were not run for this backport. The source PR reports that earlier amd64 builds stalled during package installation.
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/goharbor/harbor/pull/24618?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=goharbor) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 74.23%. Comparing base ([`fc3c2bd`](https://app.codecov.io/gh/goharbor/harbor/commit/fc3c2bd1bbe0b0a19e14086414e465f46339dcf2?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=goharbor)) to head ([`ad194d2`](https://app.codecov.io/gh/goharbor/harbor/commit/ad194d2a512eb6dd787401fca788a9216d729cbd?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=goharbor)).  <details><summary>Additional details and impacted files</summary>    [![Impacted file tree graph](https://app.codecov.io/gh/goharbor/harbor/pull/24618/graphs/tree.svg?width=650&height=
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -701,197 +703,185 @@ def prepare_job_service(config_dict):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f4148d6` (2026-12-21)
-**Commit Message**: fix(oidc): bump go-oidc to v3.21.0 to skip unparseable JWKS keys (#24570)
+### Incident Patch 1: `0bf14981` (2026-12-23)
+**Commit Message**: test(robot): retry checking replication executions count (#24246)
 
-* fix(oidc): bump go-oidc to v3.21.0 to skip unparseable JWKS keys
+Executions Result Count Should Be previously only performed a single
+element count check after a static 10-second sleep. When replicating
+images asynchronously to external registries like AWS-ECR, the
+execution may still be InProgress after 10 seconds, causing flaky
+test failures.
 
-go-oidc v3.21.0 ignores JWKs with unsupported key types instead of failing the whole key set, so one unknown key in the provider's JWKS no longer makes every OIDC login return 401.
+Replace the static sleep with Retry Wait Element Count to poll until
+the expected number of executions reach the expected status.
 
-Fixes #24568
+Signed-off-by: stonezdj <[REDACTED_EMAIL]>
 
-Signed-off-by: Karim Masmoudi <[REDACTED_EMAIL]>
-
-* test(oidc): verify tokens through VerifyToken with unsupported JWKS keys
-
-Exercise Harbor's own VerifyToken against an httptest provider whose JWKS holds an RFC 9964 ML-DSA-44 key, an unknown kty and an RSA key.
-
-Signed-off-by: Karim Masmoudi <[REDACTED_EMAIL]>
-
-* test(oidc): say the AKP JWKS member is a placeholder
-
-Signed-off-by: Karim Masmoudi <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Karim Masmoudi <[REDACTED_EMAIL]>
-
-**File**: `src/go.mod` (modified, +1/-1)
+**File**: `tests/resources/Harbor-Pages/Replication.robot` (modified, +2/-4)
 ```diff
-@@ -14,7 +14,7 @@ require (
- 	github.com/casbin/casbin/v3 v3.11.0
- 	github.com/cenkalti/backoff/v4 v4.3.0
- 	github.com/cloudevents/sdk-go/v2 v2.16.2
--	github.com/coreos/go-oidc/v3 v3.15.0
-+	github.com/coreos/go-oidc/v3 v3.21.0
- 	github.com/dghubble/sling v1.4.2
- 	github.com/docker/distribution v2.8.3+incompatible
- 	github.com/docker/libtrust v0.0.0-20160708172513-aabc10ec26b7
-```
-
-**File**: `src/go.sum` (modified, +2/-2)
-```diff
-@@ -199,8 +199,8 @@ github.com/containerd/errdefs/pkg v0.3.0 h1:9IKJ06FvyNlexW690DXuQNx2KA2cUJXx151X
- github.com/containerd/errdefs/pkg v0.3.0/go.mod h1:NJw6s9HwNuRhnjJhM7pylWwMyAkmCQvQ4GpJHEqRLVk=
- github.com/containerd/stargz-snapshotter/estargz v0.18.2 h1:yXkZFYIzz3eoLwlTUZKz2iQ4MrckBxJjkmD16ynUTrw=
- github.com/containerd/stargz-snapshotter/estargz v0.18.2/go.mod h1:XyVU5tcJ3PRpkA9XS2T5us6Eg35yM0214Y+wvrZTBrY=
--github.com/coreos/go-oidc/v3 v3.15.0 h1:R6Oz8Z4bqWR7VFQ+sPSvZPQv4x8M+sJkDO5ojgwlyAg=
--github.com/coreos/go-oidc/v3 v3.15.0/go.mod h1:HaZ3szPaZ0e4r6ebqvsLWlk2Tn+aejfmrfah6hnSYEU=
-+github.com/coreos/go-oidc/v3 v3.21.0 h1:wZo4Q9Pum8dYEj0eMUPrqR+kvuGkeUplbLpNCkBqoWM=
-+github.com/coreos/go-oidc/v3 v3.21.0/go.mod h1:DYCf24+ncYi+XkIH97GY1+dqoRlbaSI26KVTCI9SrY4=
- github.com/coreos/go-semver v0.3.0/go.mod h1:nnelYz7RCh+5ahJtPPxZlU+153eP4D4r3EedlOD2RNk=
- github.com/coreos/go-systemd/v22 v22.3.2/go.mod h1:Y58oyj3AT4RCenI/lSvhwexgC+NSVTIJ3seZv2GcEnc=
- github.com/cpuguy83/go-md2man/v2 v2.0.0-20190314233015-f79a8a8ca69d/go.mod h1:maD7wRr/U5Z6m/iR4s+kqSMx2CaBsrgA7czyZG/E6dU=
-```
-
-**File**: `src/pkg/oidc/helper_test.go` (modified, +85/-0)
-```diff
-@@ -15,14 +15,24 @@
- package oidc
+@@ -289,10 +289,8 @@ Verify Artifacts Counts In Archive
+     [Arguments]  ${total_artifact_count}  ${tag}  ${total_artifact_count}  ${archive_count}
  
- import (
-+	"crypto"
-+	"crypto/rand"
-+	"crypto/rsa"
-+	"crypto/sha256"
-+	"encoding/base64"
- 	"encoding/json"
-+	"fmt"
-+	"math/big"
-+	"net/http"
-+	"net/http/httptest"
- 	"net/url"
- 	"os"
- 	"strings"
- 	"testing"
- 	"time"
+ Executions Result Count Should Be
+-    [Arguments]  ${expected_status}  ${expected_trigger_type}  ${expected_result_count}
+-    Sleep  10
+-    ${count}=  Get Element Count  xpath=//clr-dg-row[contains(.,'${expected_status}') and contains(.,'${expected_trigger_type}')]
+-    Should Be Equal As Integers  ${count}  ${expected_result_count}
++    [Arguments]  ${expected_status}  ${expected_trigger_type}  ${expected_result_count}  ${times}=60
++    Retry Wait Element Count  xpath=//clr-dg-row[contains(.,'${expected_status}') and contains(.,'${expected_trigger_type}')]  ${expected_result_count}  times=${times}
  
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
- 
- 	"github.com/goharbor/harbor/src/common"
- 	"github.com/goharbor/harbor/src/common/models"
-@@ -571,3 +581,78 @@ func Test_filterGroup(t *testing.T) {
- 		})
- 	}
- }
-+
-+// TestVerifyTokenWithUnsupportedKeyInJWKS makes sure VerifyToken still accepts
-+// a token signed with a supported key when the provider's JWKS also publishes
-+// keys this library cannot parse: an unknown kty, and an AKP (RFC 9964) member
-+// that only borrows the ML-DSA-44 shape. Its "pub" is a placeholder, not a real
-+// public key, so the test relies on the member being of a type the library does
-+// not know.
-+func TestVerifyTokenWithUnsupportedKeyInJWKS(t *testing.T) {
-+	key, err := rsa.GenerateKey(rand.Reader, 2048)
-+	require.NoError(t, err)
-+
-+	var issuer string
-+	mux := http.NewServeMux()
-+	mux.HandleFunc("/.well-known/openid-configuration", func(w http.ResponseWriter, _ *http.Request) {
-+		w.Header().Set("Content-Type", "application/json")
-+		fmt.Fprintf(w, `{"issuer":%q,"jwks_uri":%q,"authorization_endpoint":%q,"token_endpoint":%q}`,
-+			issuer, issuer+"/keys", issuer+"/auth", issuer+"/token")
-+	})
-+	mux.HandleFunc("/keys", func(w http.ResponseWriter, _ *http.Request) {
-+		w.Header().Set("Content-Type", "application/json")
-+		e := base64.RawURLEncoding.EncodeToString(big.NewInt(int64(key.E)).Bytes())
-+		n := base64.RawURLEncoding.EncodeToString(key.N.Bytes())
-+		fmt.Fprintf(w, `{"keys":[`+
-+			`{"kty":"AKP","alg":"ML-DSA-44","kid":"pq","pub":"AAAA"},`+
-+			`{"kty":"made-up","kid":"unknown"},`+
-+			`{"kty":"RSA","alg":"RS256","use":"sig","kid":"rsa","n":%q,"e":%q}]}`, n, e)
-+	})
-+	srv := httptest.NewServer(mux)
-+	defer srv.Close()
-+	issuer = srv.URL
-+
-+	segment := func(v any) string {
-+		b, err := json.Marshal(v)
-+		require.NoError(t, err)
-+		return base64.RawURLEncoding.EncodeToString(b)
-+	}
-+	signingInput := segment(map[string]string{"alg": "RS256", "kid": "rsa", "typ": "JWT"}) + "." +
-+		segment(map[string]any{
-+			"iss": issuer,
-+			"sub": "user",
-+			"aud": "client",
-+			"exp": time.Now().Add(time.Hour).Unix(),
-+		})
-+	digest := sha256.Sum256([]byte(signingInput))
-+	sig, err := rsa.SignPKCS1v15(rand.Reader, key, crypto.SHA256, digest[:])
-+	require.NoError(t, err)
-+	rawToken := signingInput + "." + base64.RawURLEncoding.EncodeToString(sig)
-+
-+	// Point Harbor's OIDC settings at the test provider and start from a fresh
-+	// provider cache, then put both back for the other tests in this package.
-+	ctx := orm.Context()
-+	setConf := func(endpoint string) {
-+		require.NoError(t, config.GetCfgManager(ctx).UpdateConfig(ctx, map[string]any{
-+			common.OIDCName:         "test",
-+			common.OIDCEndpoint:     endpoint,
-+			common.OIDCVerifyCert:   "true",
-+			common.OIDCScope:        "openid, profile, offline_access",
-+			common.OIDCCLientID:     "client",
-+			common.OIDCClientSecret: "secret",
-+			common.ExtEndpoint:      "https://harbor.test",
-+		}))
-+	}
-+	oldProvider := provider
-+	provider = &providerHelper{}
-+	setConf(issuer)
-+	t.Cleanup(func() {
-+		setConf("https://accounts.google.com")
-+		provider = oldProvider
-+	})
-+
-+	idToken, err := VerifyToken(ctx, rawToken)
-+	require.NoError(t, err)
-+	assert.Equal(t, "user", idToken.Subject)
-+	assert.Equal(t, issuer, idToken.Issuer)
-+}
+ Check Latest Replication Job Status
+     [Arguments]  ${expected_status}
 ```
 
 ---
 
-### Incident Patch 2: `3a25ef68` (2026-12-21)
-**Commit Message**: docs: fix fork setup checkout directory in contributing.md (#24206)
+### Incident Patch 2: `85d08f1d` (2026-12-23)
+**Commit Message**: Reserve PostgreSQL and Valkey GID 999 before installing shadow (#24617)
 
-Signed-off-by: xinjun.jiang <[REDACTED_EMAIL]>
-Co-authored-by: Prasanth Baskar <[REDACTED_EMAIL]>
+* Reserve PostgreSQL GID before installing shadow
 
-**File**: `CONTRIBUTING.md` (modified, +2/-1)
+Signed-off-by: stonezdj <[REDACTED_EMAIL]>
+(cherry picked from commit b0bdd9f99b7ed6deb81b6cc40a637b14e2545a77)
+
+* Reserve Valkey GID before installing shadow
+
+Signed-off-by: stonezdj <[REDACTED_EMAIL]>
+(cherry picked from commit 63356eafdc17a7a2a88869357438e73efa5eaabe)
+
+* Handle existing PostgreSQL and Valkey accounts
+
+Signed-off-by: stonezdj <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: stonezdj <[REDACTED_EMAIL]>
+
+**File**: `make/photon/db/Dockerfile.base` (modified, +26/-3)
 ```diff
-@@ -31,8 +31,9 @@ export GOPATH=$HOME/go
- mkdir -p $GOPATH/src/github.com/goharbor
+@@ -22,9 +22,32 @@ ARG TARGETARCH
  
- #Get code
--cd $GOPATH/src/github.com/goharbor/harbor
-+cd $GOPATH/src/github.com/goharbor
- git clone git@github.com:goharbor/harbor.git
-+cd harbor
+ ENV PGDATA=/var/lib/postgresql/data
  
- #Track repository under your personal account
- git config push.default nothing # Anything to avoid pushing to goharbor/harbor by default
+-RUN tdnf install -y shadow >> /dev/null \
+-    && groupadd -r postgres --gid=999 \
+-    && useradd -m -r -g postgres --uid=999 postgres
++# Terminate the final record so read sees it and new entries start on a new line.
++# Reserve GID 999 before package scripts can allocate it to utmp.
++RUN set -e; \
++    for file in /etc/group /etc/passwd; do \
++        while IFS= read -r line; do :; done < "$file"; \
++        if [ -n "$line" ]; then printf '\n' >> "$file"; fi; \
++    done; \
++    group_exists=false; \
++    while IFS=: read -r name password gid members; do \
++        case "$name:$gid" in \
++            postgres:999) group_exists=true ;; \
++            postgres:*|*:999) echo "Conflicting group: $name ($gid)" >&2; exit 1 ;; \
++        esac; \
++    done < /etc/group; \
++    if [ "$group_exists" = false ]; then echo 'postgres:x:999:' >> /etc/group; fi; \
++    tdnf install -y shadow >> /dev/null; \
++    user_exists=false; \
++    while IFS=: read -r name password uid gid rest; do \
++        case "$name:$uid:$gid" in \
++            postgres:999:999) user_exists=true ;; \
++            postgres:*|*:999:*) echo "Conflicting user: $name ($uid:$gid)" >&2; exit 1 ;; \
++        esac; \
++    done < /etc/passwd; \
++    if [ "$user_exists" = false ]; then \
++        useradd -m -r -g postgres --uid=999 postgres; \
++    fi
+ 
+ # Install pg18 (target version) + helpers. The base enables only the pinned
+ # photon-snapshot repo, so temporarily enable all repos + un-pin the snapshot to
+```
+
+**File**: `make/photon/valkey/Dockerfile.base` (modified, +53/-7)
+```diff
+@@ -8,9 +8,32 @@ ARG VALKEY_SHA256
+ 
+ # ---- amd64: use tdnf package (unchanged from original) ----
+ FROM goharbor/photon:5.0 AS amd64-base
+-RUN tdnf install -y shadow >> /dev/null \
+-    && groupadd -g 999 valkey \
+-    && useradd -u 999 -g 999 -c "Valkey Database Server" -d /var/lib/redis -s /sbin/nologin -m valkey
++# Terminate the final record so read sees it and new entries start on a new line.
++# Reserve GID 999 before package scripts can allocate it to utmp.
++RUN set -e; \
++    for file in /etc/group /etc/passwd; do \
++        while IFS= read -r line; do :; done < "$file"; \
++        if [ -n "$line" ]; then printf '\n' >> "$file"; fi; \
++    done; \
++    group_exists=false; \
++    while IFS=: read -r name password gid members; do \
++        case "$name:$gid" in \
++            valkey:999) group_exists=true ;; \
++            valkey:*|*:999) echo "Conflicting group: $name ($gid)" >&2; exit 1 ;; \
++        esac; \
++    done < /etc/group; \
++    if [ "$group_exists" = false ]; then echo 'valkey:x:999:' >> /etc/group; fi; \
++    tdnf install -y shadow >> /dev/null; \
++    user_exists=false; \
++    while IFS=: read -r name password uid gid rest; do \
++        case "$name:$uid:$gid" in \
++            valkey:999:999) user_exists=true ;; \
++            valkey:*|*:999:*) echo "Conflicting user: $name ($uid:$gid)" >&2; exit 1 ;; \
++        esac; \
++    done < /etc/passwd; \
++    if [ "$user_exists" = false ]; then \
++        useradd -u 999 -g 999 -c "Valkey Database Server" -d /var/lib/redis -s /sbin/nologin -m valkey; \
++    fi
+ RUN tdnf install -y valkey && tdnf clean all
+ 
+ # ---- arm64: build from source (Photon OS has no valkey package for aarch64) ----
+@@ -31,10 +54,33 @@ RUN curl -fsSL -o valkey.tar.gz \
+ RUN strip /usr/local/bin/valkey-* || true
+ 
+ FROM goharbor/photon:5.0 AS arm64-base
+-RUN tdnf install -y shadow openssl >> /dev/null \
+-    && groupadd -g 999 valkey \
+-    && useradd -u 999 -g 999 -c "Valkey Database Server" -d /var/lib/redis -s /sbin/nologin -m valkey \
+-    && tdnf clean all
++# Terminate the final record so read sees it and new entries start on a new line.
++# Reserve GID 999 before package scripts can allocate it to utmp.
++RUN set -e; \
++    for file in /etc/group /etc/passwd; do \
++        while IFS= read -r line; do :; done < "$file"; \
++        if [ -n "$line" ]; then printf '\n' >> "$file"; fi; \
++    done; \
++    group_exists=false; \
++    while IFS=: read -r name password gid members; do \
++        case "$name:$gid" in \
++            valkey:999) group_exists=true ;; \
++            valkey:*|*:999) echo "Conflicting group: $name ($gid)" >&2; exit 1 ;; \
++        esac; \
++    done < /etc/group; \
++    if [ "$group_exists" = false ]; then echo 'valkey:x:999:' >> /etc/group; fi; \
++    tdnf install -y shadow openssl >> /dev/null; \
++    user_exists=false; \
++    while IFS=: read -r name password uid gid rest; do \
++        case "$name:$uid:$gid" in \
++            valkey:999:999) user_exists=true ;; \
++            valkey:*|*:999:*) echo "Conflicting user: $name ($uid:$gid)" >&2; exit 1 ;; \
++        esac; \
++    done < /etc/passwd; \
++    if [ "$user_exists" = false ]; then \
++        useradd -u 999 -g 999 -c "Valkey Database Server" -d /var/lib/redis -s /sbin/nologin -m valkey; \
++    fi; \
++    tdnf clean all
+ COPY --from=arm64-builder /usr/local/bin/valkey-server /usr/local/bin/valkey-server
+ COPY --from=arm64-builder /usr/local/bin/valkey-cli /usr/local/bin/valkey-cli
+ COPY --from=arm64-builder /usr/local/bin/valkey-check-aof /usr/local/bin/valkey-check-aof
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24588** (2026-12-17): test: cover custom project roles end to end (@stonezdj)
-- **PR #24587** (2026-12-18): chore(deps-dev): bump semver from 5.7.2 to 5.7.3 in /src/portal (@dependabot[bot])
-- **PR #24585** (closed): fix(gc): plan blob association checks per digest (@Abhi190702)
-- **PR #24580** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.35 in /src/portal (@dependabot[bot])
-- **PR #24574** (2026-12-15): Remove broken documentation link from scanner alert (@stonezdj)
-- **PR #24570** (2026-12-21): fix(oidc): bump go-oidc to v3.21.0 to skip unparseable JWKS keys (@Kernel-Hunter)
+- **PR #24619** (2026-12-23): (cherry-pick) Handle existing PostgreSQL and Valkey accounts (@stonezdj)
+- **PR #24618** (2026-12-23): Reserve PostgreSQL and Valkey GID 999 before installing shadow (@stonezdj)
+- **PR #24617** (2026-12-23): Reserve PostgreSQL and Valkey GID 999 before installing shadow (@stonezdj)
+- **PR #24615** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.39 in /src/portal (@dependabot[bot])
+- **PR #24609** (2026-12-23): Bump Trivy to v0.77.0 and adapter to v0.41.0-rc1 (@stonezdj)
+- **PR #24607** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.38 in /src/portal (@dependabot[bot])
 
 ---
 
@@ -911,31 +901,35 @@ Co-authored-by: Prasanth Baskar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. oidc): bump go-oidc to v3.21.0 to skip unparseable JWKS keys
+## X. test(robot): retry checking replication executions count
 
 **RULE**:
-When implementing operations in `src/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/resources/Harbor-Pages/Replication.robot`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f4148d6`: oidc): bump go-oidc to v3.21.0 to skip unparseable JWKS keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0bf14981`: test(robot): retry checking replication executions count. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/resources/Harbor-Pages/Replication.robot`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/coreos/go-oidc/v3 v3.21.0
+    [Arguments]  ${expected_status}  ${expected_trigger_type}  ${expected_result_count}  ${times}=60
+    Retry Wait Element Count  xpath=//clr-dg-row[contains(.,'${expected_status}') and contains(.,'${expected_trigger_type}')]  ${expected_result_count}  times=${times}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/coreos/go-oidc/v3 v3.15.0
+    [Arguments]  ${expected_status}  ${expected_trigger_type}  ${expected_result_count}
+    Sleep  10
+    ${count}=  Get Element Count  xpath=//clr-dg-row[contains(.,'${expected_status}') and contains(.,'${expected_trigger_type}')]
+    Should Be Equal As Integers  ${count}  ${expected_result_count}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f4148d6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0bf14981` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

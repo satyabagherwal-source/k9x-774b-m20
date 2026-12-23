@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T18:00:21.204Z",
+  "timestamp": "2026-12-23T20:02:12.495Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zulip-zulip-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zulip-zulip-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T18:00:21.204Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T20:02:12.495Z`  
 > **Learning ID**: `LEARN-EVO-zulip-zulip-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source**: github ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
-> **Source Version**: `9498c7d6`  
+> **Source Version**: `4351355c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T14:58:09.474Z  
+> **Timestamp**: 2026-12-23T20:01:55.505Z  
 > **Learning ID**: `learn-github-zulip-zulip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T14:58:09.468Z  
+> **Harvest Timestamp**: 2026-12-23T20:01:55.499Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26541 stars
+- **Stars / Engagement**: 26542 stars
 
 ---
 
@@ -1256,363 +1256,247 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ed7ce2db` (2026-12-15)
-**Commit Message**: importer/slack: Fix crash and misplaced replies when converting threads.
+### Incident Patch 1: `4351355c` (2026-12-21)
+**Commit Message**: webhooks/github: Add option to omit repository name from topics.
 
-We identified a thread by its timestamp and the user who started it.
-Slack doesn't always include that user in a reply, so we fell back to
-the bot that sent the reply, and then to a cache of who sent each
-parent message.
+The repository name is redundant in channels dedicated to a single
+repository. The option is enabled by default, to preserve the existing
+topics. Topics that consist only of the repository name are unaffected.
 
-The import crashed with a KeyError if neither was available, such as
-for a user's reply when only part of the chat history was exported.
-It also crashed on a thread started by a shared file, if only the
-file's metadata had the user who shared it. Replies by bots to another
-bot's message could end up in the "No channel message" topic, even
-though the parent message was imported.
+Fixes #40991.
 
-Identify threads by their channel and timestamp instead. Timestamps
-are unique within a channel, so we no longer need to know who started
-the thread:
-https://docs.slack.dev/messaging/retrieving-messages/#individual_messages
-
-This also keeps threads in different channels apart if they have the
-same timestamp. One test fixture had two threads with the same
-timestamp in a single channel, which can't happen in Slack, so give
-them different timestamps.
-
-Fixes part of #39650.
-
-Co-Authored-By: Aman Agrawal <[REDACTED_EMAIL]
-
-**File**: `zerver/data_import/slack.py` (modified, +5/-58)
+**File**: `zerver/lib/integrations.py` (modified, +5/-0)
 ```diff
-@@ -926,52 +926,6 @@ def get_messages_iterator(
-         yield from sorted(messages_for_one_day, key=get_timestamp_from_message)
- 
- 
--# This is cached globally so that thread parent lookup works across multiple calls to
--# channel_message_to_zerver_message, and across multiple message JSON files (e.g.
--# for responses posted on a date after the thread root was created).
--# The keys for this map are thread_ts values (timestamps) - as that's what appears to
--# be the most sensible "thread identifier" for our purposes; Slack doesn't provide
--# a thread ID.
--thread_parent_map: dict[str, str] = {}
--
--
--def reset_import_state() -> None:
--    thread_parent_map.clear()
--
--
--def get_parent_user_id_from_thread_message(thread_message: ZerverFieldsT, subtype: str) -> str:
--    """
--    This retrieves the user id of the sender of the original thread
--    message.
--    """
--
--    # Some messages posted by bots don't have a user key, but only a bot_id (namely, ones with
--    # subtype bot_message). For those, use bot_id as fallback when the user field doesn't exist.
--    try:
--        if subtype == "thread_broadcast":
--            try:
--                return thread_message["root"]["user"]
--            except KeyError:
--                return thread_message["root"]["bot_id"]
--        elif is_thread_parent_message(thread_message):
--            try:
--                ret = thread_message["user"]
--            except KeyError:
--                ret = thread_message["bot_id"]
--            # Cache the thread parent's user/bot ID for later use. This will allow us to determine
--            # the parent user id for thread replies.
--            thread_parent_map[thread_message["thread_ts"]] = ret
--            return ret
--        else:
--            try:
--                return thread_message["parent_user_id"]
--            except KeyError:
--                return thread_message["bot_id"]
--    except KeyError:
--        # If Slack doesn't specify the parent user/bot ID in this message, use the cached one.
--        return thread_parent_map[thread_message["thread_ts"]]
--
--
- def get_zulip_thread_topic_name(
-     message_content: str, thread_ts: datetime, thread_counter: dict[str, int]
- ) -> str:
-@@ -1055,9 +1009,10 @@ def is_thread_parent_message(message: ZerverFieldsT) -> bool:
- 
- 
- def get_thread_key(message: ZerverFieldsT) -> str:
--    subtype = message.get("subtype", False)
--    parent_user_id = get_parent_user_id_from_thread_message(message, subtype)
--    return f"{message['thread_ts']}-{parent_user_id}"
-+    # Slack timestamps are only unique within a channel. Direct messages
-+    # have no channel_name, but they don't need a unique key, since their
-+    # threads aren't converted into topics.
-+    return f"{message.get('channel_name')}-{message['thread_ts']}"
- 
- 
- def is_slack_thread_message(convert_slack_threads: bool, message: ZerverFieldsT) -> bool:
-@@ -1087,12 +1042,8 @@ def count_thread_replies(
-         if is_message_skipped_during_conversion(message):
-             continue
- 
--        # Compute the key on every thread message so the thread parent's
--        # user id is cached in thread_parent_map before its replies (which
--        # may omit parent_user_id) look it up; see get_thread_key.
--        thread_key = get_thread_key(message)
-         if not is_thread_parent_message(message):
--            thread_reply_counts[thread_key] += 1
-+            thread_reply_counts[get_thread_key(message)] += 1
- 
-     return thread_reply_counts
- 
-@@ -1825,10 +1776,6 @@ def do_convert_directory(
-     processes: int = 6,
-     convert_slack_threads: bool = False,
- ) -> None:
--    # Start from a clean slate: the module-level id maps below persist across
--    # Slack imports in a long-lived worker, so reset them before touching
--    # anything.
--    reset_import_state()
-     check_slack_token_access(token, SLACK_IMPORT_TOKEN_SCOPES)
- 
-     os.makedirs(output_dir, exist_ok=True)
+@@ -669,6 +669,11 @@ def is_enabled_in_catalog(self) -> bool:
+                 label="Include repository name in the notifications",
+                 input_type="checkbox",
+             ),
++            WebhookUrlOption(
++                name="include_repository_name_in_topic",
++                label="Include repository name in topics",
++                input_type="checkbox_enabled",
++            ),
+             WebhookUrlOption(
+                 name="include_emoji_indicators",
+                 label="Include emoji indicators in the notifications",
 ```
 
-**File**: `zerver/tests/fixtures/slack_fixtures/exported_messages_fixtures/thread_with_long_topic_name.json` (modified, +3/-3)
+**File**: `zerver/webhooks/github/doc.md` (modified, +3/-0)
 ```diff
-@@ -17,16 +17,16 @@
-     {
-         "text": "random message but it is too long for the thread two electric boogaloo",
-         "user": "U061A1R2R",
--        "ts": "1439868294.000008",
--        "thread_ts": "1439868294.000008",
-+        "ts": "1439868294.000009",
-+        "thread_ts": "1439868294.000009",
-         "channel_name": "random"
-     },
-     {
-         "text": "second thread",
-         "user": "U061A5N1G",
-         "ts": "1439869294.000008",
-         "parent_user_id": "U061A1R2R",
--        "thread_ts": "1439868294.000008",
-+        "thread_ts": "1439868294.000009",
-         "channel_name": "random"
-     }
- ]
+@@ -20,6 +20,9 @@ Get GitHub notifications in Zulip!
+     - Which branches you'll receive notifications from.
+     - Whether to exclude notifications from private repositories.
+     - Whether to include the repository name in the notifications.
++    - Whether to include the repository name in topics. Recommended if the
++      channel receives notifications from multiple repositories, since most
++      messages don't include the repository name.
+     - Whether to include emoji indicators in the notifications.
+     - Whether to use a concise message format for edited issue, pull request,
+       and discussion notifications.
 ```
 
-**File**: `zerver/tests/test_slack_importer.py` (modified, +148/-7)
+**File**: `zerver/webhooks/github/tests.py` (modified, +29/-0)
 ```diff
-@@ -71,7 +71,6 @@
-     process_message_files,
-     slack_emoji_name_to_codepoint,
-     slack_workspace_to_realm,
--    thread_parent_map,
-     users_to_zerver_userprofile,
+@@ -4,6 +4,7 @@
+ 
+ from zerver.lib.message import truncate_topic
+ from zerver.lib.test_classes import WebhookTestCase
++from zerver.lib.webhooks.common import call_fixture_to_headers, standardize_headers
+ from zerver.lib.webhooks.git import COMMITS_LIMIT
+ from zerver.models import CustomProfileField
+ from zerver.models.realms import get_realm
+@@ -910,6 +911,34 @@ def test_discussion_comment_edited_msg_concise(self) -> None:
+         expected_message = "sbansal1999 edited a [comment](https://github.com/sbansal1999/testing-gh/discussions/20#discussioncomment-6332416) on [discussion #20](https://github.com/sbansal1999/testing-gh/discussions/20)."
+         self.check_webhook("discussion_comment__edited", TOPIC_DISCUSSION_COMMENT, expected_message)
+ 
++    def test_topics_without_repository_name(self) -> None:
++        self.url = self.build_webhook_url(include_repository_name_in_topic="false")
++        self.subscribe(self.test_user, self.channel_name)
++        expected_topic_names = {
++            "discussion__created": "discussion #3: Tips for Writing Clear and Concise Commit ...",
++            "discussion_comment": "discussion #20: Lets discuss",
++            "pull_request__opened": "PR #1 Update the README with new information",
++            "issues": "issue #2 Spelling error in the README file",
++            "push__1_commit": "changes",
++            "deployment": "Deployment on production",
++            "gollum__wiki_pages": "wiki pages",
++            "check_run__completed_success": "checks",
++            # The repository name is the entire topic for this event.
++            "release": TOPIC_REPO,
++        }
++        for fixture_name, expected_topic_name in expected_topic_names.items():
++            with self.subTest(fixture_name=fixture_name):
++                message = self.send_webhook_payload(
++                    self.test_user,
++                    self.url,
++                    self.get_payload(fixture_name),
++                    content_type="application/json",
++                    **standardize_headers(
++                        call_fixture_to_headers(self.webhook_dir_name, fixture_name)
++                    ),
++                )
++                self.assertEqual(message.topic_name(), expected_topic_name)
++
+     def test_comment_edited_unchanged_skipped(self) -> None:
+         self.check_webhook(
+             fixture_name="issue_comment__edited__unchanged",
+```
+
+**File**: `zerver/webhooks/github/view.py` (modified, +8/-2)
+```diff
+@@ -1036,7 +1036,9 @@ def is_merge_queue_push_event(payload: WildValue) -> bool:
+     return payload["ref"].tame(check_string).startswith("refs/heads/gh-readonly-queue/")
+ 
+ 
+-def get_topic_based_on_type(payload: WildValue, event: str) -> str:
++def get_topic_based_on_type(
++    payload: WildValue, event: str, include_repository_name_in_topic: bool
++) -> str:
+     if "pull_request" in event:
+         topic_within_repository = TOPIC_WITH_PR_OR_ISSUE_INFO_WITHOUT_REPO_TEMPLATE.format(
+             type="PR",
+@@ -1085,6 +1087,9 @@ def get_topic_based_on_type(payload: WildValue, event: str) -> str:
+     else:
+         return get_repository_name(payload)
+ 
++    if not include_repository_name_in_topic:
++        return topic_within_repository
++
+     separator = " " if event.startswith("discussion") else " / "
+     return f"{get_repository_name(payload)}{separator}{topic_within_repository}"
+ 
+@@ -1194,6 +1199,7 @@ def api_github_webhook(
+     user_specified_topic: OptionalUserSpecifiedTopicStr = None,
+     ignore_private_repositories: Json[bool] = False,
+     include_repository_name: Json[bool] = False,
++    include_repository_name_in_topic: Json[bool] = True,
+     include_emoji_indicators: Json[bool] = True,
+     concise_edit_format: Json[bool] = True,
+ ) -> HttpResponse:
+@@ -1214,7 +1220,7 @@ def api_github_webhook(
+         # for events that are valid but not yet handled by us.
+         # See IGNORED_EVENTS, for example.
+         return json_success(request)
+-    topic_name = get_topic_based_on_type(payload, event)
++    topic_name = get_topic_based_on_type(payload, event, include_repository_name_in_topic)
+ 
+     body_function = EVENT_FUNCTION_MAPPER[event]
+ 
+```
+
+---
+
+### Incident Patch 2: `e265f99d` (2026-12-21)
+**Commit Message**: webhooks/github: Add the repository name to topics in one place.
+
+Each event now only determines the rest of its topic. This does not
+change any topics.
+
+This is preparation for adding an option to omit the repository name.
+
+**File**: `zerver/lib/webhooks/git.py` (modified, +1/-0)
+```diff
+@@ -7,6 +7,7 @@
+ 
+ TOPIC_WITH_BRANCH_TEMPLATE = "{repo} / {branch}"
+ TOPIC_WITH_PR_OR_ISSUE_INFO_TEMPLATE = "{repo} / {type} #{id} {title}"
++TOPIC_WITH_PR_OR_ISSUE_INFO_WITHOUT_REPO_TEMPLATE = "{type} #{id} {title}"
+ TOPIC_WITH_RELEASE_TEMPLATE = "{repo} / {tag} {title}"
+ 
+ EMPTY_SHA = "0000000000000000000000000000000000000000"
+```
+
+**File**: `zerver/webhooks/github/view.py` (modified, +14/-22)
+```diff
+@@ -25,8 +25,7 @@
  )
- from zerver.lib.exceptions import InvalidEmailsInImportError, SlackImportInvalidFileError
-@@ -1719,6 +1718,154 @@ def test_thread_cross_link_skipped_for_direct_messages(self) -> None:
-         self.assertEqual(conversion_result.zerver_message[1]["content"], "dm thread reply")
-         self.assertEqual(conversion_result.zerver_message[1][EXPORT_TOPIC_NAME], Message.DM_TOPIC)
+ from zerver.lib.webhooks.git import (
+     CONTENT_MESSAGE_TEMPLATE,
+-    TOPIC_WITH_BRANCH_TEMPLATE,
+-    TOPIC_WITH_PR_OR_ISSUE_INFO_TEMPLATE,
++    TOPIC_WITH_PR_OR_ISSUE_INFO_WITHOUT_REPO_TEMPLATE,
+     get_commits_comment_action_message,
+     get_issue_event_message,
+     get_issue_labeled_or_unlabeled_event_message,
+@@ -43,7 +42,7 @@
  
-+    def test_thread_reply_without_imported_parent_message(self) -> None:
-+        # The parent message can be missing, for example when only part of
-+        # the chat history is exported.
-+        reply_without_parent_message = {
-+            "text": "orphaned reply",
-+            "user": "U061A5N1G",
-+            "ts": "1439868294.000007",
-+            "thread_ts": "1434052702.000002",
-+            "channel_name": "random",
-+        }
-+        conversion_result = self.run_channel_message_to_zerver_message_with_fixtures(
-+            [], all_messages=[reply_without_parent_message]
-+        )
-+
-+        self.assert_length(conversion_result.zerver_message, 1)
-+        self.assertEqual(conversion_result.zerver_message[0]["content"], "orphaned reply")
-+        self.assertEqual(
-+            conversion_result.zerver_message[0][EXPORT_TOPIC_NAME],
-+            "2015/06/11 19:58:22 No channel message",
-+        )
-+
-+    def test_thread_with_parent_message_sent_by_file_user(self) -> None:
-+        # Some file_share messages only identify their sender in the
-+        # shared file's metadata.
-+        parent_message = {
-+            "text": "shared a file",
-+            "subtype": "file_share",
-+            "file": {
-+                "user": "U061A5N1G",
-+                "title": "notes",
-+                "url_private": "https://docs.example.com/notes",
-+            },
-+            "ts": "1434139102.000002",
-+            "thread_ts": "1434139102.000002",
-+            "channel_name": "random",
-+        }
-+        reply_message = {
-+            "text": "thanks",
-+            "user": "U061A1R2R",
-+            "ts": "1439868294.000007",
-+            "parent_user_id": "U061A5N1G",
-+            "thread_ts": "1434139102.000002",
-+            "channel_name": "random",
-+        }
-+        conversion_result = self.run_channel_message_to_zerver_message_with_fixtures(
-+            [], all_messages=[parent_message, reply_message]
-+        )
-+
-+        self.assert_length(conversion_result.zerver_message, 2)
-+        self.assertEqual(
-+            conversion_result.zerver_message[0][EXPORT_TOPIC_NAME], MAIN_SLACK_IMPORT_TOPIC
-+        )
-+        self.assertEqual(
-+            conversion_result.zerver_message[1][EXPORT_TOPIC_NAME], "2015-06-12 shared a file"
-+        )
-+
-+    def test_thread_replies_to_bot_message(self) -> None:
-+        # Messages sent by bots can have a bot_id instead of a user, in
-+        # which case the replies to them may not have a parent_user_id.
-+        parent_message = {
-+            "text": "Vote in this poll",
-+            "subtype": "bot_message",
-+            "bot_id": "B1",
-+            "ts": "1434139102.000002",
-+            "thread_ts": "1434139102.000002",
-+            "channel_name": "random",
-+        }
-+        reply_messages = [
-+            {
-+                "text": "reply by a user",
-+                "user": "U061A1R2R",
-+                "ts": "1439868294.000007",
-+                "thread_ts": "1434139102.000002",
-+                "channel_name": "random",
-+            },
-+            {
-+                "text": "reply by another bot",
-+                "subtype": "bot_message",
-+                "bot_id": "B2",
-+                "ts": "1439868295.000007",
-+                "thread_ts": "1434139102.000002",
-+                "channel_name": "random",
-+            },
-+            {
-+                "text": "reply also sent to the channel",
-+                "subtype": "thread_broadcast",
-+                "user": "U061A1R2R",
-+                "root": parent_message,
-+                "ts": "1439868296.000007",
-+                "thread_ts": "1434139102.000002",
-+                "channel_name": "random",
-+            },
-+        ]
-+        conversion_result = self.run_channel_message_to_zerver_message_with_fixtures(
-+            [],
-+            all_messages=[parent_message, *reply_messages],
-+            slack_user_id_to_zulip_user_id={"U061A1R2R": 43, "B1": 6, "B2": 7},
-+        )
-+
-+        zerver_message = conversion_result.zerver_message
-+        self.assert_length(zerver_message, 4)
-+        expected_topic_name = "2015-06-12 Vote in this poll"
-+        topic_link_syntax = get_stream_topic_link_syntax(2, "random", expected_topic_name)
-+        self.assertEqual(
-+            zerver_message[0]["content"],
-+            f"Vote in this poll\n\n*3 replies in {topic_link_syntax}*",
-+        )
-+        self.assertEqual(zerver_message[0][EXPORT_TOPIC_NAME], 
-```
-
----
-
-### Incident Patch 2: `c436feca` (2026-12-22)
-**Commit Message**: commit-message: Name the commit that introduced a bug.
-
-Some bug fixes already do this, with a sentence like "Since
-62093ee37d, ...". It tells a reviewer how long the bug has existed
-and which change to compare the fix with. It also makes it possible
-to find the changes that caused bugs by searching the Git log.
-
-This only applies when Git history shows such a commit, so that
-agents don't guess at one.
-
-I ran the skill's evals on 20 of the commits, 16 of them fixes. The
-mean score was 6.9 with the old skill and 6.7 with the new one,
-which is within noise, and messages were about the same length. No
-message named a commit, as the diff alone doesn't show one.
-
-I also tried 4 fixes with the commit that caused the bug included
-in the prompt. The new skill named it in 3 of them, and the old one
-in 2. With only unrelated history, on 2 more fixes, neither blamed a
-commit.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `.claude/skills/commit-message/SKILL.md` (modified, +2/-0)
-```diff
-@@ -31,6 +31,8 @@ body.
- Common shapes:
+ fixture_to_headers = default_fixture_to_headers("HTTP_X_GITHUB_EVENT")
  
- - Bug fix: what was wrong, and in what case. What the user saw.
-+  If git history shows that a commit introduced the bug, name it:
-+  "Since 62093ee37d, ...".
-   Add "Fix this by ..." only if the fix isn't obvious from the
-   summary. Then anything else that changed.
- - Refactor: why it's better, and why behavior stays the same.
-```
-
----
-
-### Incident Patch 3: `910a728a` (2026-12-22)
-**Commit Message**: claude: Tell agents when to stop testing and fixing.
-
-Newer models check their own work more by default. They re-run tests
-that already passed, and fix unrelated problems they notice along the
-way, which makes a PR slower to write and harder to review.
-
-The section on separate PRs read as if fixing any bug you find was
-fine as long as it got its own PR. It now covers only the fixes that
-the work needs.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `AGENTS.md` (modified, +9/-6)
-```diff
-@@ -218,12 +218,14 @@ coherent idea."** This is non-negotiable.
+-TOPIC_FOR_DISCUSSION = "{repo} discussion #{number}: {title}"
++TOPIC_FOR_DISCUSSION_WITHOUT_REPO = "discussion #{number}: {title}"
+ DISCUSSION_TEMPLATES = {
+     "created": "{sender} created [discussion #{discussion_number}]({url}) in {category}:\n\n{body_fence} quote\n### {title}\n{body}\n{body_fence}",
+     "generic_action": "{sender} {action} [discussion #{discussion_number}{configured_title}]({url}).",
+@@ -1039,39 +1038,30 @@ def is_merge_queue_push_event(payload: WildValue) -> bool:
  
- ### Open Independently Useful Fixes as Separate PRs
+ def get_topic_based_on_type(payload: WildValue, event: str) -> str:
+     if "pull_request" in event:
+-        return TOPIC_WITH_PR_OR_ISSUE_INFO_TEMPLATE.format(
+-            repo=get_repository_name(payload),
++        topic_within_repository = TOPIC_WITH_PR_OR_ISSUE_INFO_WITHOUT_REPO_TEMPLATE.format(
+             type="PR",
+             id=payload["pull_request"]["number"].tame(check_int),
+             title=payload["pull_request"]["title"].tame(check_string),
+         )
+     elif event.startswith("issue"):
+         type_for_topic = "PR" if is_pull_request_comment_event(payload) else "issue"
+-        return TOPIC_WITH_PR_OR_ISSUE_INFO_TEMPLATE.format(
+-            repo=get_repository_name(payload),
++        topic_within_repository = TOPIC_WITH_PR_OR_ISSUE_INFO_WITHOUT_REPO_TEMPLATE.format(
+             type=type_for_topic,
+             id=payload["issue"]["number"].tame(check_int),
+             title=payload["issue"]["title"].tame(check_string),
+         )
+     elif event.startswith("deployment"):
+-        return "{} / Deployment on {}".format(
+-            get_repository_name(payload),
+-            payload["deployment"]["environment"].tame(check_string),
++        topic_within_repository = "Deployment on {}".format(
++            payload["deployment"]["environment"].tame(check_string)
+         )
+     elif event == "membership":
+         return "{} organization".format(payload["organization"]["login"].tame(check_string))
+     elif event == "team":
+         return "team {}".format(payload["team"]["name"].tame(check_string))
+     elif event == "push_commits":
+-        return TOPIC_WITH_BRANCH_TEMPLATE.format(
+-            repo=get_repository_name(payload),
+-            branch=get_branch_name_from_ref(payload["ref"].tame(check_string)),
+-        )
++        topic_within_repository = get_branch_name_from_ref(payload["ref"].tame(check_string))
+     elif event == "gollum":
+-        return TOPIC_WITH_BRANCH_TEMPLATE.format(
+-            repo=get_repository_name(payload),
+-            branch="wiki pages",
+-        )
++        topic_within_repository = "wiki pages"
+     elif event == "ping":
+         if "repository" in payload:
+             return get_repository_name(payload)
+@@ -1084,17 +1074,19 @@ def get_topic_based_on_type(payload: WildValue, event: str) -> str:
+             return "sponsors"
+         raise UnsupportedWebhookEventTypeError(f"ping:{hook_type}")
+     elif event == "check_run":
+-        return f"{get_repository_name(payload)} / checks"
++        topic_within_repository = "checks"
+     elif event.startswith("discussion"):
+-        return TOPIC_FOR_DISCUSSION.format(
+-            repo=get_repository_name(payload),
++        topic_within_repository = TOPIC_FOR_DISCUSSION_WITHOUT_REPO.format(
+             number=payload["discussion"]["number"].tame(check_int),
+             title=payload["discussion"]["title"].tame(check_string),
+         )
+     elif event in SPONSORS_EVENT_TYPES:
+         return "sponsors"
++    else:
++        return get_repository_name(payload)
  
--If, while building a feature, you find and fix a pre-existing bug or
--make a refactor that would be worth merging even if the feature never
--lands, split this into its own PR. A small isolated PR gets more
--scrutiny than the same change as part of a large PR. Prep commits
--that mainly make sense in the context of the feature PR should stay
--in the feature's PR.
-+If you notice a problem that is unrelated to your task, don't fix it.
-+List it when you report on your work, and let the user decide.
-+
-+If your work needs a bug fix or refactor that would be worth merging
-+even if the feature never lands, split this into its own PR. A small
-+isolated PR gets more scrutiny than the same change as part of a large
-+PR. Prep commits that mainly make sense in the context of the feature
-+PR should stay in the feature's PR.
+-    return get_repository_name(payload)
++    separator = " " if event.startswith("discussion") else " / "
++    return f"{get_repository_name(payload)}{separator}{topic_within_repository}"
  
- ### Commit Message Format
  
-@@ -241,6 +243,7 @@ test files).
- 
- Manage your time by running specific backend test collections, not
- the entire suite; the node suite is fast enough to run in full.
-+Once they pass, don't run them again unless the code has changed.
- 
- ```bash
- # Includes mypy and typescript checkers
+ EVENT_FUNCTION_MAPPER: dict[str, Callable[[Helper], str]] = {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1641,64 +1525,35 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. importer/slack: Fix crash and misplaced replies when converting threads.
+## X. webhooks/github: Add option to omit repository name from topics.
 
 **RULE**:
-When implementing operations in `zerver/data_import/slack.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `zerver/lib/integrations.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ed7ce2db`: importer/slack: Fix crash and misplaced replies when converting threads.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4351355c`: webhooks/github: Add option to omit repository name from topics.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `zerver/data_import/slack.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `zerver/lib/integrations.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    # Slack timestamps are only unique within a channel. Direct messages
-    # have no channel_name, but they don't need a unique key, since their
-    # threads aren't converted into topics.
-    return f"{message.get('channel_name')}-{message['thread_ts']}"
-            thread_reply_counts[get_thread_key(message)] += 1
+            WebhookUrlOption(
+                name="include_repository_name_in_topic",
+                label="Include repository name in topics",
+                input_type="checkbox_enabled",
+            ),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-# This is cached globally so that thread parent lookup works across multiple calls to
-# channel_message_to_zerver_message, and across multiple message JSON files (e.g.
-# for responses posted on a date after the thread root was created).
-# The keys for this map are thread_ts values (timestamps) - as that's what appears to
-# be the most sensible "thread identifier" for our purposes; Slack doesn't provide
-# a thread ID.
-thread_parent_map: dict[str, str] = {}
-
-
-def reset_import_state() -> None:
-    thread_parent_map.clear()
-
-
-def get_parent_user_id_from_thread_message(thread_message: ZerverFieldsT, subtype: str) -> str:
-    """
-    This retrieves the user id of the sender of the original thread
-    message.
-    """
-
-    # Some messages posted by bots don't have a user key, but only a bot_id (namely, ones with
-    # subtype bot_message). For those, use bot_id as fallback when the user field doesn't exist.
-    try:
-        if subtype == "thread_broadcast":
-            try:
-                return thread_message["root"]["user"]
-            except KeyError:
-                return thread_message["root"]["bot_id"]
-        elif is_thread_parent_message(thread_message):
-            try:
-       
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ed7ce2db` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4351355c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

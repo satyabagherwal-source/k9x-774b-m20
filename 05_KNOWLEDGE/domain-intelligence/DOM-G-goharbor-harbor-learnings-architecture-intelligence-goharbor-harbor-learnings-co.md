@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T13:50:39.824Z",
+  "timestamp": "2026-12-23T20:02:17.124Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-goharbor-harbor-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [goharbor-harbor-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T13:50:39.824Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T20:02:17.124Z`  
 > **Learning ID**: `LEARN-EVO-goharbor-harbor-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from goharbor-harbor-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source**: github ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
-> **Source Version**: `854dbca6`  
+> **Source Version**: `0bf14981`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T13:50:26.778Z  
+> **Timestamp**: 2026-12-23T20:01:58.013Z  
 > **Learning ID**: `learn-github-goharbor-harbor`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T13:50:26.635Z  
+> **Harvest Timestamp**: 2026-12-23T20:01:58.008Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30198 stars
+- **Stars / Engagement**: 30275 stars
 
 ---
 
@@ -683,11 +683,13 @@ def prepare_job_service(config_dict):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24574** (2026-12-15): **Remove broken documentation link from scanner alert**
-  *Symptoms*: Fixes goharbor/harbor#24573  Thank you for contributing to Harbor!  # Comprehensive Summary of your change  # Issue being fixed Fixes #(issue)  Please indicate you've done the following: - [ ] Well Written Title and Summary of the PR - [ ] Label the PR as needed. "release-note/ignore-for-release, release-note/new-feature, release-note/update, release-note/enhancement, release-note/community, release-note/breaking-change, release-note/docs, release-note/infra, release-note/deprecation" - [ ] Accepted the DCO. Commits without the DCO will delay acceptance. - [ ] Made sure tests are passing and test coverage is added if needed. - [ ] Considered the docs impact and opened a new docs issue or PR with docs changes if needed in [website repository](https://github.com/goharbor/website). 
+- **Issue #24619** (2026-12-23): **(cherry-pick) Handle existing PostgreSQL and Valkey accounts**
+  *Symptoms*: ## Summary  - Backport the account-handling fix from #24617 to `release-2.15.0`. The initial GID reservation changes are already present via #24609. - Accept existing matching PostgreSQL and Valkey accounts, reject conflicting names or IDs, and handle account files without a trailing newline. - Adapt the Valkey change to the release branch's single image stage.  ## Validation  - `git diff --check` passed. - Exercised 14 account reservation scenarios with mocked package installation and user creation across PostgreSQL and Valkey, including missing trailing newlines, existing matching accounts, and conflicting names and IDs. - Container image builds were not run. 
 
-- **Issue #24573** (2026-12-15): **Link to the "To install other scanners refer to the Documentation" is always link to the Harbor itself**
-  *Symptoms*: The prompt message with document link is incorrect. the previous link is link to a outdated blog page, and it should be removed.  <img width="1556" height="403" alt="Screenshot 2026-12-15 at 3 47 15 PM" src="https://github.com/user-attachments/assets/66be4185-9758-4448-ab06-a3d1b34848ce" />
+- **Issue #24618** (2026-12-23): **Reserve PostgreSQL and Valkey GID 999 before installing shadow**
+  *Symptoms*: ## Summary - Backport #24617 to release-2.16.0. - Reserve GID 999 for PostgreSQL and Valkey before installing shadow, preserving compatibility with existing data volumes. - Accept existing matching accounts, reject conflicting names or IDs, and handle account files without a trailing newline. - Apply the Valkey change to both amd64 and arm64 stages.  ## Validation - `git diff --check upstream/release-2.16.0...HEAD` passed. - The modified Dockerfiles match the current source PR. - The source PR reports 18 mock account-reservation scenarios covering PostgreSQL and both Valkey stages. - Image builds were not run for this backport. The source PR reports that earlier amd64 builds stalled during package installation.
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/goharbor/harbor/pull/24618?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=goharbor) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 74.23%. Comparing base ([`fc3c2bd`](https://app.codecov.io/gh/goharbor/harbor/commit/fc3c2bd1bbe0b0a19e14086414e465f46339dcf2?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=goharbor)) to head ([`ad194d2`](https://app.codecov.io/gh/goharbor/harbor/commit/ad194d2a512eb6dd787401fca788a9216d729cbd?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=goharbor)).  <details><summary>Additional details and impacted files</summary>    [![Impacted file tree graph](https://app.codecov.io/gh/goharbor/harbor/pull/24618/graphs/tree.svg?width=650&height=
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -704,140 +706,185 @@ def prepare_job_service(config_dict):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `854dbca6` (2026-12-15)
-**Commit Message**: Remove broken documentation link from scanner alert (#24574)
+### Incident Patch 1: `0bf14981` (2026-12-23)
+**Commit Message**: test(robot): retry checking replication executions count (#24246)
 
-Fixes goharbor/harbor#24573
+Executions Result Count Should Be previously only performed a single
+element count check after a static 10-second sleep. When replicating
+images asynchronously to external registries like AWS-ECR, the
+execution may still be InProgress after 10 seconds, causing flaky
+test failures.
+
+Replace the static sleep with Retry Wait Element Count to poll until
+the expected number of executions reach the expected status.
 
 Signed-off-by: stonezdj <[REDACTED_EMAIL]>
 
-**File**: `src/portal/src/app/shared/components/app-level-alerts/app-level-alerts.component.html` (modified, +2/-9)
+**File**: `tests/resources/Harbor-Pages/Replication.robot` (modified, +2/-4)
 ```diff
-@@ -70,15 +70,8 @@
-         (clrAlertClosedChange)="closeInfo()">
-         <clr-alert-item>
-             <span class="alert-text">
--                {{ 'SCANNER.HELP_INFO_1' | translate }}
--                <a
--                    class="alert-action"
--                    rel="noopener noreferrer"
--                    target="_blank"
--                    href="{{ scannerDocUrl }}"
--                    >{{ 'SCANNER.HELP_INFO_2' | translate }}</a
--                ></span
--            >
-+                {{ 'SCANNER.DEFAULT_SCANNER_INSTALLED' | translate }}
-+            </span>
-             <div class="alert-actions last">
-                 <a
-                     class="alert-action"
+@@ -289,10 +289,8 @@ Verify Artifacts Counts In Archive
+     [Arguments]  ${total_artifact_count}  ${tag}  ${total_artifact_count}  ${archive_count}
+ 
+ Executions Result Count Should Be
+-    [Arguments]  ${expected_status}  ${expected_trigger_type}  ${expected_result_count}
+-    Sleep  10
+-    ${count}=  Get Element Count  xpath=//clr-dg-row[contains(.,'${expected_status}') and contains(.,'${expected_trigger_type}')]
+-    Should Be Equal As Integers  ${count}  ${expected_result_count}
++    [Arguments]  ${expected_status}  ${expected_trigger_type}  ${expected_result_count}  ${times}=60
++    Retry Wait Element Count  xpath=//clr-dg-row[contains(.,'${expected_status}') and contains(.,'${expected_trigger_type}')]  ${expected_result_count}  times=${times}
+ 
+ Check Latest Replication Job Status
+     [Arguments]  ${expected_status}
 ```
 
-**File**: `src/portal/src/i18n/lang/de-de-lang.json` (modified, +1/-2)
+---
+
+### Incident Patch 2: `85d08f1d` (2026-12-23)
+**Commit Message**: Reserve PostgreSQL and Valkey GID 999 before installing shadow (#24617)
+
+* Reserve PostgreSQL GID before installing shadow
+
+Signed-off-by: stonezdj <[REDACTED_EMAIL]>
+(cherry picked from commit b0bdd9f99b7ed6deb81b6cc40a637b14e2545a77)
+
+* Reserve Valkey GID before installing shadow
+
+Signed-off-by: stonezdj <[REDACTED_EMAIL]>
+(cherry picked from commit 63356eafdc17a7a2a88869357438e73efa5eaabe)
+
+* Handle existing PostgreSQL and Valkey accounts
+
+Signed-off-by: stonezdj <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: stonezdj <[REDACTED_EMAIL]>
+
+**File**: `make/photon/db/Dockerfile.base` (modified, +26/-3)
 ```diff
-@@ -1476,8 +1476,7 @@
-         "SCANNED_BY": "Gescannt von:",
-         "IMAGE_SCANNERS": "Image Scanner",
-         "ALL_SCANNERS": "Alle Scanner",
--        "HELP_INFO_1": "Der Standardscanner wurde installiert. Um andere Scanner zu installieren, siehe ",
--        "HELP_INFO_2": "Dokumentation.",
-+        "DEFAULT_SCANNER_INSTALLED": "Der Standardscanner wurde installiert.",
-         "NO_DEFAULT_SCANNER": "Kein Standardscanner"
-     },
-     "DISTRIBUTION": {
+@@ -22,9 +22,32 @@ ARG TARGETARCH
+ 
+ ENV PGDATA=/var/lib/postgresql/data
+ 
+-RUN tdnf install -y shadow >> /dev/null \
+-    && groupadd -r postgres --gid=999 \
+-    && useradd -m -r -g postgres --uid=999 postgres
++# Terminate the final record so read sees it and new entries start on a new line.
++# Reserve GID 999 before package scripts can allocate it to utmp.
++RUN set -e; \
++    for file in /etc/group /etc/passwd; do \
++        while IFS= read -r line; do :; done < "$file"; \
++        if [ -n "$line" ]; then printf '\n' >> "$file"; fi; \
++    done; \
++    group_exists=false; \
++    while IFS=: read -r name password gid members; do \
++        case "$name:$gid" in \
++            postgres:999) group_exists=true ;; \
++            postgres:*|*:999) echo "Conflicting group: $name ($gid)" >&2; exit 1 ;; \
++        esac; \
++    done < /etc/group; \
++    if [ "$group_exists" = false ]; then echo 'postgres:x:999:' >> /etc/group; fi; \
++    tdnf install -y shadow >> /dev/null; \
++    user_exists=false; \
++    while IFS=: read -r name password uid gid rest; do \
++        case "$name:$uid:$gid" in \
++            postgres:999:999) user_exists=true ;; \
++            postgres:*|*:999:*) echo "Conflicting user: $name ($uid:$gid)" >&2; exit 1 ;; \
++        esac; \
++    done < /etc/passwd; \
++    if [ "$user_exists" = false ]; then \
++        useradd -m -r -g postgres --uid=999 postgres; \
++    fi
+ 
+ # Install pg18 (target version) + helpers. The base enables only the pinned
+ # photon-snapshot repo, so temporarily enable all repos + un-pin the snapshot to
 ```
 
-**File**: `src/portal/src/i18n/lang/en-us-lang.json` (modified, +1/-2)
+**File**: `make/photon/valkey/Dockerfile.base` (modified, +53/-7)
 ```diff
-@@ -1475,8 +1475,7 @@
-         "SCANNED_BY": "Scanned by:",
-         "IMAGE_SCANNERS": "Image Scanners",
-         "ALL_SCANNERS": "All scanners",
--        "HELP_INFO_1": "The default scanner has been installed. To install other scanners refer to the ",
--        "HELP_INFO_2": "documentation.",
-+        "DEFAULT_SCANNER_INSTALLED": "The default scanner has been installed.",
-         "NO_DEFAULT_SCANNER": "No default scanner"
-     },
-     "DISTRIBUTION": {
-```
-
-**File**: `src/portal/src/i18n/lang/es-es-lang.json` (modified, +1/-2)
-```diff
-@@ -1480,8 +1480,7 @@
-         "SCANNED_BY": "Escaneado por:",
-         "IMAGE_SCANNERS": "Imágenes Escaners",
-         "ALL_SCANNERS": "Todos los escaners",
--        "HELP_INFO_1": "El default escaner ha sido instalado. Para instalar otros escaners refierase a la ",
--        "HELP_INFO_2": "documentación.",
-+        "DEFAULT_SCANNER_INSTALLED": "El default escaner ha sido instalado.",
-         "NO_DEFAULT_SCANNER": "No default escaner"
-     },
-     "DISTRIBUTION": {
-```
-
-**File**: `src/portal/src/i18n/lang/fr-fr-lang.json` (modified, +1/-2)
-```diff
-@@ -1478,8 +1478,7 @@
-         "SCANNED_BY": "Scanné par :",
-         "IMAGE_SCANNERS": "Scanneurs d'images",
-         "ALL_SCANNERS": "Tous les scanneurs",
--        "HELP_INFO_1": "Le scanneur par défaut a été installé. Pour installer d'autres scanneurs,",
--        "HELP_INFO_2": "référez-vous à la documentation.",
-+        "DEFAULT_SCANNER_INSTALLED": "Le scanneur par défaut a été installé.",
-         "NO_DEFAULT_SCANNER": "Pas de scanneur par défaut"
-     },
-     "DISTRIBUTION": {
-```
-
-**File**: `src/portal/src/i18n/lang/ko-kr-lang.json` (modified, +1/-2)
-```diff
-@@ -1476,8 +1476,7 @@
-         "SCANNED_BY": "스캔한 사람:",
-         "IMAGE_SCANNERS": "이미지 스캐너",
-         "ALL_SCANNERS": "모든 스캐너",
--        "HELP_INFO_1": "기본 스캐너가 설치되었습니다. 다른 스캐너를 설치하려면 다음을 참조하십시오",
--        "HELP_INFO_2": "문서.",
-+        "DEFAULT_SCANNER_INSTALLED": "기본 스캐너가 설치되었습니다.",
-         "NO_DEFAULT_SCANNER": "기본 스캐너 없음"
-     },
-     "DISTRIBUTION": {
-```
-
-**File**: `src/portal/src/i18n/lang/pt-br-lang.json` (modified, +1/-2)
-```diff
-@@ -1485,8 +1485,7 @@
-         "SCANNED_BY": "Analisado por:",
-         "IMAGE_SCANNERS": "Examinadores de Imagens",
-         "ALL_SCANNERS": "Todos os examinadores",
--        "HELP_INFO_1": "O examinador padrão foi instalado. Para incluir outros, confira a ",
--        "HELP_INFO_2": "documentação.",
-+        "DEFAULT_SCANNER_INSTALLED": "O examinador padrão foi instalado.",
-         "NO_DEFAULT_SCANNER": "Nenhum examinador padrão definido"
-     },
-     "DISTRIBUTION": {
-```
-
-**File**: `src/portal/src/i18n/lang/ru-ru-lang.json` (modified, +1/-2)
-```diff
-@@ -2717,8 +2717,7 @@
-     "SCANNED_BY": "Сканирован:",
-     "IMAGE_SCANNERS": "Сканеры образов",
-     "ALL_SCANNERS": "Все сканеры",
--    "HELP_INFO_1": "Установлен сканер по умолчанию. Для установки других сканеров обратитесь к ",
--    "HELP_INFO_2": "документации.",
-+    "DEFAULT_SCANNER_INSTALLED": "Установлен сканер по умолчанию.",
-     "NO_DEFAULT_SCANNER": "Нет сканера по умолчанию"
-   },
-   "DISTRIBUTION": {
+@@ -8,9 +8,32 @@ ARG VALKEY_SHA256
+ 
+ # ---- amd64: use tdnf package (unchanged from original) ----
+ FROM goharbor/photon:5.0 AS amd64-base
+-RUN tdnf install -y shadow >> /dev/null \
+-    && groupadd -g 999 valkey \
+-    && useradd -u 999 -g 999 -c "Valkey Database Server" -d /var/lib/redis -s /sbin/nologin -m valkey
++# Terminate the final record so read sees it and new entries start on a new line.
++# Reserve GID 999 before package scripts can allocate it to utmp.
++RUN set -e; \
++    for file in /etc/group /etc/passwd; do \
++        while IFS= read -r line; do :; done < "$file"; \
++        if [ -n "$line" ]; then printf '\n' >> "$file"; fi; \
++    done; \
++    group_exists=false; \
++    while IFS=: read -r name password gid members; do \
++        case "$name:$gid" in \
++            valkey:999) group_exists=true ;; \
++            valkey:*|*:999) echo "Conflicting group: $name ($gid)" >&2; exit 1 ;; \
++        esac; \
++    done < /etc/group; \
++    if [ "$group_exists" = false ]; then echo 'valkey:x:999:' >> /etc/group; fi; \
++    tdnf install -y shadow >> /dev/null; \
++    user_exists=false; \
++    while IFS=: read -r name password uid gid rest; do \
++        case "$name:$uid:$gid" in \
++            valkey:999:999) user_exists=true ;; \
++            valkey:*|*:999:*) echo "Conflicting user: $name ($uid:$gid)" >&2; exit 1 ;; \
++        esac; \
++    done < /etc/passwd; \
++    if [ "$user_exists" = false ]; then \
++        useradd -u 999 -g 999 -c "Valkey Database Server" -d /var/lib/redis -s /sbin/nologin -m valkey; \
++    fi
+ RUN tdnf install -y valkey && tdnf clean all
+ 
+ # ---- arm64: build from source (Photon OS has no valkey package for aarch64) ----
+@@ -31,10 +54,33 @@ RUN curl -fsSL -o valkey.tar.gz \
+ RUN strip /usr/local/bin/valkey-* || true
+ 
+ FROM goharbor/photon:5.0 AS arm64-base
+-RUN tdnf install -y shadow openssl >> /dev/null \
+-    && groupadd -g 999 valkey \
+-    && useradd -u 999 -g 999 -c "Valkey Database Server" -d /var/lib/redis -s /sbin/nologin -m valkey \
+-    && tdnf clean all
++# Terminate the final record so read sees it and new entries start on a new line.
++# Reserve GID 999 before package scripts can allocate it to utmp.
++RUN set -e; \
++    for file in /etc/group /etc/passwd; do \
++        while IFS= read -r line; do :; done < "$file"; \
++        if [ -n "$line" ]; then printf '\n' >> "$file"; fi; \
++    done; \
++    group_exists=false; \
++    while IFS=: read -r name password gid members; do \
++        case "$name:$gid" in \
++            valkey:999) group_exists=true ;; \
++            valkey:*|*:999) echo "Conflicting group: $name ($gid)" >&2; exit 1 ;; \
++        esac; \
++    done < /etc/group; \
++    if [ "$group_exists" = false ]; then echo 'valkey:x:999:' >> /etc/group; fi; \
++    tdnf install -y shadow openssl >> /dev/null; \
++    user_exists=false; \
++    while IFS=: read -r name password uid gid rest; do \
++        case "$name:$uid:$gid" in \
++            valkey:999:999) user_exists=true ;; \
++            valkey:*|*:999:*) echo "Conflicting user: $name ($uid:$gid)" >&2; exit 1 ;; \
++        esac; \
++    done < /etc/passwd; \
++    if [ "$user_exists" = false ]; then \
++        useradd -u 999 -g 999 -c "Valkey Database Server" -d /var/lib/redis -s /sbin/nologin -m valkey; \
++    fi; \
++    tdnf clean all
+ COPY --from=arm64-builder /usr/local/bin/valkey-server /usr/local/bin/valkey-server
+ COPY --from=arm64-builder /usr/local/bin/valkey-cli /usr/local/bin/valkey-cli
+ COPY --from=arm64-builder /usr/local/bin/valkey-check-aof /usr/local/bin/valkey-check-aof
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24574** (2026-12-15): Remove broken documentation link from scanner alert (@stonezdj)
-- **PR #24551** (2026-12-09): Bump Harbor to v2.15.6 and refresh the base image (@stonezdj)
-- **PR #24536** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.32 in /src/portal (@dependabot[bot])
-- **PR #24528** (closed): fix: do not treat cosign v3 attestations as signatures (@pingxin403)
-- **PR #24522** (2026-12-07): [cherry-pick] Preserve private dockerd options on restart (@fiona-xie)
-- **PR #24521** (2026-12-07): Fix log level restoration in Robot Framework helpers (@stonezdj)
+- **PR #24619** (2026-12-23): (cherry-pick) Handle existing PostgreSQL and Valkey accounts (@stonezdj)
+- **PR #24618** (2026-12-23): Reserve PostgreSQL and Valkey GID 999 before installing shadow (@stonezdj)
+- **PR #24617** (2026-12-23): Reserve PostgreSQL and Valkey GID 999 before installing shadow (@stonezdj)
+- **PR #24615** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.39 in /src/portal (@dependabot[bot])
+- **PR #24609** (2026-12-23): Bump Trivy to v0.77.0 and adapter to v0.41.0-rc1 (@stonezdj)
+- **PR #24607** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.38 in /src/portal (@dependabot[bot])
 
 ---
 
@@ -857,40 +904,35 @@ Signed-off-by: stonezdj <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Remove broken documentation link from scanner alert
+## X. test(robot): retry checking replication executions count
 
 **RULE**:
-When implementing operations in `src/portal/src/app/shared/components/app-level-alerts/app-level-alerts.component.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/resources/Harbor-Pages/Replication.robot`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `854dbca6`: Remove broken documentation link from scanner alert. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0bf14981`: test(robot): retry checking replication executions count. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/portal/src/app/shared/components/app-level-alerts/app-level-alerts.component.html`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/resources/Harbor-Pages/Replication.robot`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-                {{ 'SCANNER.DEFAULT_SCANNER_INSTALLED' | translate }}
-            </span>
+    [Arguments]  ${expected_status}  ${expected_trigger_type}  ${expected_result_count}  ${times}=60
+    Retry Wait Element Count  xpath=//clr-dg-row[contains(.,'${expected_status}') and contains(.,'${expected_trigger_type}')]  ${expected_result_count}  times=${times}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-                {{ 'SCANNER.HELP_INFO_1' | translate }}
-                <a
-                    class="alert-action"
-                    rel="noopener noreferrer"
-                    target="_blank"
-                    href="{{ scannerDocUrl }}"
-                    >{{ 'SCANNER.HELP_INFO_2' | translate }}</a
-                ></span
-            >
+    [Arguments]  ${expected_status}  ${expected_trigger_type}  ${expected_result_count}
+    Sleep  10
+    ${count}=  Get Element Count  xpath=//clr-dg-row[contains(.,'${expected_status}') and contains(.,'${expected_trigger_type}')]
+    Should Be Equal As Integers  ${count}  ${expected_result_count}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `854dbca6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0bf14981` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

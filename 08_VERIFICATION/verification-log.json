@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-AVWL",
-    "timestamp": "2026-12-21T22:21:47.397Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "876cf1ada1315c23f2e04868383dabd3386aaedc6d061a5442dd22fc2aa458ba",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-AY13",
-    "timestamp": "2026-12-21T22:21:50.151Z",
-    "repository": "volcengine/OpenViking",
-    "learningId": "learn-github-volcengine-openviking",
-    "contentHash": "d5c11c39818be8d5788e2e0ee9af08face7904796dca1b0d7580dfa2e199615e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-U8ZE",
-    "timestamp": "2026-12-21T22:36:50.810Z",
-    "repository": "rainbow-me/rainbow",
-    "learningId": "learn-github-rainbow-me-rainbow",
-    "contentHash": "ea262ba9ace49e51c906721a47cda74a054cac0a15d029fa33b516dcb6e88f4b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-UER1",
-    "timestamp": "2026-12-21T22:36:58.285Z",
-    "repository": "apache/pinot",
-    "learningId": "learn-github-apache-pinot",
-    "contentHash": "4011ab135120226b3b2fd0c8a7b0f5a8b921da55bf6c21cbe7abcaf25e234326",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-ARG3",
     "timestamp": "2026-12-21T22:49:41.235Z",
     "repository": "stencil-hq/tern",
@@ -7490,6 +7430,66 @@
     "repository": "zeromicro/go-zero",
     "learningId": "learn-github-zeromicro-go-zero",
     "contentHash": "2e5a5bc815b708a3444edfc50e125a421c6764cecbaaf5c5b18cef3faf61df49",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-6LJT",
+    "timestamp": "2026-12-23T20:01:49.721Z",
+    "repository": "nvidia/Nemotron-3-Diarization",
+    "learningId": "learn-huggingface-nvidia-nemotron-3-diarization",
+    "contentHash": "1a16313e2fd9b7cadb5dc5a3c6e7b7eed850b234688e968d6f57c8e42eeaa79c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-6RUQ",
+    "timestamp": "2026-12-23T20:01:57.890Z",
+    "repository": "zulip/zulip",
+    "learningId": "learn-github-zulip-zulip",
+    "contentHash": "6dca490363cb7c2eb366862c4438264f9c0d6f30f440b180a8fe55f892ce3b2f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-6U1Z",
+    "timestamp": "2026-12-23T20:02:00.743Z",
+    "repository": "goharbor/harbor",
+    "learningId": "learn-github-goharbor-harbor",
+    "contentHash": "1e205507c7f4430b9c040564c82afef0d3598bddc2e61899b0320850aff83329",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-6XP6",
+    "timestamp": "2026-12-23T20:02:05.466Z",
+    "repository": "t8y2/dbx",
+    "learningId": "learn-github-t8y2-dbx",
+    "contentHash": "48489523429a0d0b915f9e475559bd5d82c0b3e191389f26d7623e32a1645b6f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

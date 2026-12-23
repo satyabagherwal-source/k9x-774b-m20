@@ -335,8 +335,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
     "sourceVersion": "hf-nvidia-nemotron-3-diarization",
     "license": "Open-Source",
-    "contentHash": "4bc34cd55e6e1cc569293598876ba3b5901ede9077de74341e83eade4cc96206",
-    "lastHarvestedAt": "2026-12-18T22:44:18.750Z",
+    "contentHash": "1a16313e2fd9b7cadb5dc5a3c6e7b7eed850b234688e968d6f57c8e42eeaa79c",
+    "lastHarvestedAt": "2026-12-23T20:01:49.729Z",
     "learningId": "learn-huggingface-nvidia-nemotron-3-diarization"
   },
   "hf-lightricks-ltx-2.5": {
@@ -2613,10 +2613,10 @@
     "repository": "zulip/zulip",
     "platform": "github",
     "sourceUrl": "https://github.com/zulip/zulip",
-    "sourceVersion": "9498c7d6",
+    "sourceVersion": "4351355c",
     "license": "Apache-2.0",
-    "contentHash": "1729d24497dd281a0e25af7869883f0668803d42380a15637ec2811a10cf68e1",
-    "lastHarvestedAt": "2026-12-23T14:58:11.600Z",
+    "contentHash": "6dca490363cb7c2eb366862c4438264f9c0d6f30f440b180a8fe55f892ce3b2f",
+    "lastHarvestedAt": "2026-12-23T20:01:57.898Z",
     "learningId": "learn-github-zulip-zulip"
   },
   "goodrain-rainbond": {
@@ -7163,10 +7163,10 @@
     "repository": "t8y2/dbx",
     "platform": "github",
     "sourceUrl": "https://github.com/t8y2/dbx",
-    "sourceVersion": "f72df0ab",
+    "sourceVersion": "89ad4b76",
     "license": "Apache-2.0",
-    "contentHash": "51586d6ddde56e2ce51bfc6220a6e4fac16605c9e2cae987dcaa9901928f9611",
-    "lastHarvestedAt": "2026-12-23T13:55:52.926Z",
+    "contentHash": "48489523429a0d0b915f9e475559bd5d82c0b3e191389f26d7623e32a1645b6f",
+    "lastHarvestedAt": "2026-12-23T20:02:05.473Z",
     "learningId": "learn-github-t8y2-dbx"
   },
   "ouch-org-ouch": {
@@ -7183,10 +7183,10 @@
     "repository": "goharbor/harbor",
     "platform": "github",
     "sourceUrl": "https://github.com/goharbor/harbor",
-    "sourceVersion": "3a25ef68",
+    "sourceVersion": "0bf14981",
     "license": "Apache-2.0",
-    "contentHash": "5bc95d6f55565ac3f511b089ce8c3dda3567ec22c53e2d1defc582ccede3d32a",
-    "lastHarvestedAt": "2026-12-22T13:26:00.530Z",
+    "contentHash": "1e205507c7f4430b9c040564c82afef0d3598bddc2e61899b0320850aff83329",
+    "lastHarvestedAt": "2026-12-23T20:02:01.107Z",
     "learningId": "learn-github-goharbor-harbor"
   },
   "joreilly-peopleinspace": {

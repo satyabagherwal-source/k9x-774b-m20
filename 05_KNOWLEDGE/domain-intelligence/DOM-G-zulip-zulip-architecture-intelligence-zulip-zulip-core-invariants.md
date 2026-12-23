@@ -4,24 +4,24 @@
 {
   "source_repository": "zulip/zulip",
   "source_url": "https://github.com/zulip/zulip",
-  "source_version": "195f9789",
+  "source_version": "4351355c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-20T00:52:21.352Z",
+  "timestamp": "2026-12-23T20:01:58.611Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zulip-zulip",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zulip/zulip](https://github.com/zulip/zulip) (Revision: `195f9789`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T00:52:21.352Z`  
+> **Provenance**: Harvested from [zulip/zulip](https://github.com/zulip/zulip) (Revision: `4351355c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T20:01:58.611Z`  
 > **Learning ID**: `learn-github-zulip-zulip`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zulip/zulip:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T00:52:19.382Z  
+> **Harvest Timestamp**: 2026-12-23T20:01:55.499Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26471 stars
+- **Stars / Engagement**: 26542 stars
 
 ---
 
@@ -1224,11 +1224,11 @@ def check_rabbitmq_queues() -> None:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41056** (2026-12-19): **channel folders: Case-only rename fails and unarchiving causes 500 error / stale UI**
-  *Symptoms*: I ran into a bug when trying to change the capitalization of an existing channel folder (for example, renaming `Engineering` to `engineering` in **Organization settings -> Channel folders**). Instead of letting you rename it like channels do, it fails with `"Channel folder name already in use"`:  <img width="1165" height="911" alt="Zulip-01" src="https://github.com/user-attachments/assets/09efd9c9-681b-4b86-bf67-47a68a6c0777" />  <img width="1239" height="935" alt="zulip-02" src="https://github.com/user-attachments/assets/3acbefb6-ce5c-47d1-898d-e4f503aae1f0" />  While checking `PATCH /api/v1/channel_folders/<id>` for this, I also noticed two related issues when unarchiving a folder (`is_archived=false`): - If you archive a folder, create a new folder with the same name, and then try to unarchive the old one, it crashes with a `500 Internal Server Error` instead of returning a `400` error.  <img width="1919" height="613" alt="zulip-03" src="https://github.com/user-attachments/assets/e429bcfa-8b3a-4234-aa91-4a4022cfa2dc" />  - When unarchiving succeeds, the folder doesn't reappear in **Organization settings -> Channel folders** without refreshing the page (and the client doesn't add it back to active folders).  <img width="1243" height="948" alt="zulip-04" src="https://github.com/user-attachments/assets/e5a20bc1-dd2f-420f-b46e-747a6199a622" />  <img width="1229" height="936" alt="zulip-05" src="https://github.com/user-attachments/assets/63f599c0-b586-40e8-8783-6179a94c2087" />
+- **Issue #41104** (2026-12-22): **puppeteer: Avoid requiring DNS for zulipdev.com during tests.**
+  *Symptoms*: This allows the Puppeteer test runner and Chromium tests to resolve `zulipdev.com` and its subdomains locally when running without internet access, without needing to modify `/etc/hosts` or run setup scripts as root.  - Connects directly to `127.0.0.1:9981` with explicit `Host` headers in `server_is_up()` (`tools/lib/test_server.py`) and the `/flush_caches` request (`tools/test-js-with-puppeteer`) so startup and cache resets no longer block on public DNS. - Passes `--host-resolver-rules=MAP zulipdev.com 127.0.0.1,MAP *.zulipdev.com 127.0.0.1` to Chromium in `ensure_browser()` (`web/e2e-tests/lib/common.ts`), guarded by `!is_firefox`.  Difference from the earlier discussion on the issue: instead of adding a root-only script to edit `/etc/hosts` in Vagrant/Droplets, this keeps DNS resolution self-contained inside the test runner and Chromium, so it works in any environment (including developer laptops offline).  Note: Firefox still uses system DNS resolution because `--host-resolver-rules` is Chromium-specific.  Fixes: #12599  **How changes were tested:**  - Ran `python -m py_compile tools/lib/test_server.py tools/test-js-with-puppeteer` (exit code 0). - Full Puppeteer/TypeScript E2E suite was not run locally in this environment; relying on CI to verify the full Puppeteer run.  **Screenshots and screen captures:**  Not applicable (test runner tooling only).  <details> <summary>Self-review checklist</summary>  - [x] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contribu
 
-- **Issue #40988** (2026-12-14): **Messages show as a code block at first when the default code block language is math, quote or spoiler**
-  *Symptoms*: With the default code block language set to `math`, untagged code blocks first show as a plain code block and only change to the formula a few seconds later.  **Steps to reproduce**  1. In organization settings set "Default language for code blocks" to `math`. 2. In a channel send:         ```        \frac{9}{10}        ```  **Expected:**  The formula 9/10 is shown as soon as the message is sent.  **Actual:**  The message first shows a grey code block with `\frac{9}{10}`. A few seconds later it changes to 9/10.  The same happens with `quote` and `spoiler` and with the channel-level default. It also happens when editing a message and in the compose preview. In the Drafts list the draft stays as a code block and never shows the formula.  The server applies the default language to untagged code blocks, but the web app's own markdown renderer (`web/src/fenced_code.ts`) which shows the message before the server's version arrives, doesn't.  Right after sending:  <img width="814" height="158" alt="image" src="https://github.com/user-attachments/assets/0d772646-920e-4f39-8129-c4934132700a" />  15 seconds later:  <img width="814" height="168" alt="image" src="https://github.com/user-attachments/assets/d3ab2b14-01a6-4433-9c46-29af5d9d1c13" />  I'd like to work on this.   **Zulip Server and web app version:**  - [ ] Zulip Cloud (`*.zulipchat.com`) - [ ] Zulip Server 13.x - [ ] Zulip Server 12.x - [ ] Zulip Server 11.x - [ ] Zulip Server 10.x or older - [x] Other or not sure  Development
+- **Issue #41098** (2026-12-20): **[ai] markdown: Don't autolink invalid email-like strings.**
+  *Symptoms*: Fixes: #14518  The bare-email autolinker accepted any final dot-separated component, so strings like `core-js@2.6.11` and `test@1.0` rendered as `mailto:` links. An explicit `mailto:` prefix was also left as plain text in front of the linked address.  Require the email domain to end in a valid TLD, matching how bare domain URLs are autolinked, and include an optional `mailto:` prefix in the link.  **How changes were tested:**  - [x] `./tools/test-backend zerver.tests.test_markdown` (182 tests passed) - [x] `ruff check` and `ruff format --check` on the changed file  <details> <summary>Self-review checklist</summary>  - [x] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code) the changes for clarity and maintainability       (variable names, code reuse, readability, etc.). - [x] Followed the [AI use policy](https://zulip.readthedocs.io/en/latest/contributing/contributing.html#ai-use-policy-and-guidelines).  Communicate decisions, questions, and potential concerns.  - [x] Explains differences from previous plans (e.g., issue description). - [x] Highlights technical choices and bugs encountered. - [x] Calls out remaining decisions and concerns. - [x] Automated tests verify logic where appropriate.  Individual commits are ready for review (see [commit discipline](https://zulip.readthedocs.io/en/latest/contributing/commit-discipline.html)).  - [x] Each commit is a coherent idea. - [x] Commit message(s) explain reasoning and mot
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1245,203 +1245,256 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `08237228` (2026-12-17)
-**Commit Message**: zilencer: Fix 500 for test notifications with invalid base_payload.
+### Incident Patch 1: `4351355c` (2026-12-21)
+**Commit Message**: webhooks/github: Add option to omit repository name from topics.
 
-The bouncer accepted any dict as a test notification's
-`base_payload`, then read the realm's name and URL from it. A remote
-server that sent `{}` got a 500 error.
+The repository name is redundant in channels dedicated to a single
+repository. The option is enabled by default, to preserve the existing
+topics. Topics that consist only of the repository name are unaffected.
 
-Validate those fields with a Pydantic model, so a missing or
-non-string value gets a 400 error. Other fields still pass through
-to the device unchanged.
+Fixes #40991.
 
-Signed-off-by: Prakhar Pratyush <[REDACTED_EMAIL]>
-
-**File**: `zerver/tests/test_push_notifications.py` (modified, +50/-0)
+**File**: `zerver/lib/integrations.py` (modified, +5/-0)
 ```diff
-@@ -192,6 +192,56 @@ def test_send_test_push_notification_bouncer_without_legacy_fields(self) -> None
-             "This is a test notification from Zulip Dev (http://zulip.testserver).",
-         )
+@@ -669,6 +669,11 @@ def is_enabled_in_catalog(self) -> bool:
+                 label="Include repository name in the notifications",
+                 input_type="checkbox",
+             ),
++            WebhookUrlOption(
++                name="include_repository_name_in_topic",
++                label="Include repository name in topics",
++                input_type="checkbox_enabled",
++            ),
+             WebhookUrlOption(
+                 name="include_emoji_indicators",
+                 label="Include emoji indicators in the notifications",
+```
+
+**File**: `zerver/webhooks/github/doc.md` (modified, +3/-0)
+```diff
+@@ -20,6 +20,9 @@ Get GitHub notifications in Zulip!
+     - Which branches you'll receive notifications from.
+     - Whether to exclude notifications from private repositories.
+     - Whether to include the repository name in the notifications.
++    - Whether to include the repository name in topics. Recommended if the
++      channel receives notifications from multiple repositories, since most
++      messages don't include the repository name.
+     - Whether to include emoji indicators in the notifications.
+     - Whether to use a concise message format for edited issue, pull request,
+       and discussion notifications.
+```
+
+**File**: `zerver/webhooks/github/tests.py` (modified, +29/-0)
+```diff
+@@ -4,6 +4,7 @@
  
-+    def test_send_test_push_notification_bouncer_invalid_base_payload(self) -> None:
-+        user = self.example_user("cordelia")
-+        remote_device = RemotePushDeviceToken.objects.create(
-+            server=self.server,
-+            user_uuid=str(user.uuid),
-+            token="abcd",
-+            kind=RemotePushDeviceToken.APNS,
-+            ios_app_id="org.zulip.Zulip",
-+        )
-+        payload = {
-+            "realm_uuid": str(user.realm.uuid),
-+            "user_uuid": str(user.uuid),
-+            "user_id": user.id,
-+            "token": remote_device.token,
-+            "token_kind": remote_device.kind,
+ from zerver.lib.message import truncate_topic
+ from zerver.lib.test_classes import WebhookTestCase
++from zerver.lib.webhooks.common import call_fixture_to_headers, standardize_headers
+ from zerver.lib.webhooks.git import COMMITS_LIMIT
+ from zerver.models import CustomProfileField
+ from zerver.models.realms import get_realm
+@@ -910,6 +911,34 @@ def test_discussion_comment_edited_msg_concise(self) -> None:
+         expected_message = "sbansal1999 edited a [comment](https://github.com/sbansal1999/testing-gh/discussions/20#discussioncomment-6332416) on [discussion #20](https://github.com/sbansal1999/testing-gh/discussions/20)."
+         self.check_webhook("discussion_comment__edited", TOPIC_DISCUSSION_COMMENT, expected_message)
+ 
++    def test_topics_without_repository_name(self) -> None:
++        self.url = self.build_webhook_url(include_repository_name_in_topic="false")
++        self.subscribe(self.test_user, self.channel_name)
++        expected_topic_names = {
++            "discussion__created": "discussion #3: Tips for Writing Clear and Concise Commit ...",
++            "discussion_comment": "discussion #20: Lets discuss",
++            "pull_request__opened": "PR #1 Update the README with new information",
++            "issues": "issue #2 Spelling error in the README file",
++            "push__1_commit": "changes",
++            "deployment": "Deployment on production",
++            "gollum__wiki_pages": "wiki pages",
++            "check_run__completed_success": "checks",
++            # The repository name is the entire topic for this event.
++            "release": TOPIC_REPO,
 +        }
-+        base_payload = get_base_payload(user)
-+        invalid_base_payloads_and_errors = [
-+            ({}, 'request["base_payload"]["realm_name"] field is missing: Field required'),
-+            (
-+                {**base_payload, "realm_name": None},
-+                'request["base_payload"]["realm_name"] is not a string',
-+            ),
-+            (
-+                {**base_payload, "realm_url": 1},
-+                'request["base_payload"]["realm_url"] is not a string',
-+            ),
-+            (
-+                {
-+                    key: value
-+                    for key, value in base_payload.items()
-+                    if key not in ["realm_url", "realm_uri"]
-+                },
-+                'Invalid request["base_payload"]: Value error, Missing realm_url',
-+            ),
-+        ]
-+        with mock.patch(
-+            "zerver.lib.push_notifications.send_apple_push_notification"
-+        ) as mock_send_apple_push_notification:
-+            for invalid_base_payload, expected_error in invalid_base_payloads_and_errors:
-+                result = self.uuid_post(
-+                    self.server_uuid,
-+                    "/api/v1/remotes/push/test_notification",
-+                    {**payload, "base_payload": invalid_base_payload},
-+                    subdomain="",
++        for fixture_name, expected_topic_name in expected_topic_names.items():
++            with self.subTest(fixture_name=fixture_name):
++                message = self.send_webhook_payload(
++                    self.test_user,
++                    self.url,
++                    self.get_payload(fixture_name),
 +                    content_type="application/json",
++                    **standardize_headers(
++                        call_fixture_to_headers(self.webhook_dir_name, fixture_name)
++                    ),
 +                )
-+                self.assert_json_error(result, expected_error)
-+        mock_send_apple_push_notification.assert_not_called()
++                self.assertEqual(message.topic_name(), expected_topic_name)
 +
-     def test_send_test_push_notification_api_no_bouncer_config(self) -> None:
-         """
-         Tests the endpoint on a server that doesn't use the bouncer, due to having its
+     def test_comment_edited_unchanged_skipped(self) -> None:
+         self.check_webhook(
+             fixture_name="issue_comment__edited__unchanged",
 ```
 
-**File**: `zilencer/views.py` (modified, +18/-2)
+**File**: `zerver/webhooks/github/view.py` (modified, +8/-2)
 ```diff
-@@ -800,13 +800,29 @@ def delete_duplicate_registrations(
-     return deduplicated_registrations_to_return
+@@ -1036,7 +1036,9 @@ def is_merge_queue_push_event(payload: WildValue) -> bool:
+     return payload["ref"].tame(check_string).startswith("refs/heads/gh-readonly-queue/")
  
  
-+class TestNotificationBasePayload(BaseModel):
-+    realm_name: str
-+    realm_url: str | None = None
-+    # TODO/compatibility: Servers older than 9.0 send only realm_uri, not realm_url.
-+    realm_uri: str | None = None
+-def get_topic_based_on_type(payload: WildValue, event: str) -> str:
++def get_topic_based_on_type(
++    payload: WildValue, event: str, include_repository_name_in_topic: bool
++) -> str:
+     if "pull_request" in event:
+         topic_within_repository = TOPIC_WITH_PR_OR_ISSUE_INFO_WITHOUT_REPO_TEMPLATE.format(
+             type="PR",
+@@ -1085,6 +1087,9 @@ def get_topic_based_on_type(payload: WildValue, event: str) -> str:
+     else:
+         return get_repository_name(payload)
+ 
++    if not include_repository_name_in_topic:
++        return topic_within_repository
 +
-+    # The bouncer sends the whole base payload on to the device.
-+    model_config = ConfigDict(extra="allow")
-+
-+    @model_validator(mode="after")
-+    def validate_terms(self) -> "TestNotificationBasePayload":
-+        if self.realm_url is None and self.realm_uri is None:
-+            raise ValueError("Missing realm_url")
-+        return self
-+
-+
- class TestNotificationPayload(BaseModel):
-     token: str
-     token_kind: int
-     user_id: int
-     user_uuid: str
-     realm_uuid: str | None = None
--    base_payload: dict[str, Any]
-+    base_payload: TestNotificationBasePayload
+     separator = " " if event.startswith("discussion") else " / "
+     return f"{get_repository_name(payload)}{separator}{topic_within_repository}"
  
-     model_config = ConfigDict(extra="forbid")
+@@ -1194,6 +1199,7 @@ def api_github_webhook(
+     user_specified_topic: OptionalUserSpecifiedTopicStr = None,
+     ignore_private_repositories: Json[bool] = False,
+     include_repository_name: Json[bool] = False,
++    include_repository_name_in_topic: Json[bool] = True,
+     include_emoji_indicators: Json[bool] = True,
+     concise_edit_format: Json[bool] = True,
+ ) -> HttpResponse:
+@@ -1214,7 +1220,7 @@ def api_github_webhook(
+         # for events that are valid but not yet handled by us.
+         # See IGNORED_EVENTS, for example.
+         return json_success(request)
+-    topic_name = get_topic_based_on_type(payload, event)
++    topic_name = get_topic_based_on_type(payload, event, include_repository_name_in_topic)
  
-@@ -829,7 +845,7 @@ def remote_server_send_test_notification(
-     # and the actual format of the test notification is defined on the bouncer, as that
-     # gives us the flexibility to modify it freely, without relying on other servers
-     # upgrading.
--    base_payload = payload.base_payload
-+    base_payload = payload.base_payload.model_dump(exclude_unset=True)
+     body_function = EVENT_FUNCTION_MAPPER[event]
  
-     # This is a new endpoint, so it can assume it will only be used by newer
-     # servers that will send user both UUID and ID.
 ```
 
 ---
 
-### Incident Patch 2: `bfb1cd17` (2026-12-03)
-**Commit Message**: event_types: Remove unused rendered_description from RealmUpdateEvent.
+### Incident Patch 2: `e265f99d` (2026-12-21)
+**Commit Message**: webhooks/github: Add the repository name to topics in one place.
 
-Nothing sets this field. The realm/update event stopped carrying
-rendered_description at feature level 464; a description change is
-sent as a realm/update_dict event.
+Each event now only determines the rest of its topic. This does not
+change any topics.
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+This is preparation for adding an option to omit the repository name.
 
-**File**: `zerver/lib/event_types.py` (modified, +0/-1)
+**File**: `zerver/lib/webhooks/git.py` (modified, +1/-0)
 ```diff
-@@ -645,7 +645,6 @@ class RealmUpdateEvent(BaseEvent):
-     op: Literal["update"] = "update"
-     property: str
-     value: bool | int | str | None
--    rendered_description: str | None = None
+@@ -7,6 +7,7 @@
  
+ TOPIC_WITH_BRANCH_TEMPLATE = "{repo} / {branch}"
+ TOPIC_WITH_PR_OR_ISSUE_INFO_TEMPLATE = "{repo} / {type} #{id} {title}"
++TOPIC_WITH_PR_OR_ISSUE_INFO_WITHOUT_REPO_TEMPLATE = "{type} #{id} {title}"
+ TOPIC_WITH_RELEASE_TEMPLATE = "{repo} / {tag} {title}"
  
- class RealmUserCore(BaseEventModel):
+ EMPTY_SHA = "0000000000000000000000000000000000000000"
 ```
 
----
-
-### Incident Patch 3: `52a266c1` (2026-12-03)
-**Commit Message**: api-docs: Document that orig_rendered_content can be null.
-
-A message's rendered content is null in the database if a data
-import failed to render it. Editing such a message sends that null
-as orig_rendered_content in the update_message event, and stores it
-as prev_rendered_content in the message's edit_history.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `zerver/openapi/zulip.yaml` (modified, +8/-0)
+**File**: `zerver/webhooks/github/view.py` (modified, +14/-22)
 ```diff
-@@ -3070,12 +3070,16 @@ paths:
-                                     immediately prior to this edit, in the original [Zulip-flavored Markdown](/help/format-your-message-using-markdown) format.
-                                 orig_rendered_content:
-                                   type: string
-+                                  nullable: true
-                                   description: |
-                                     Only present if this event changed the message content.
+@@ -25,8 +25,7 @@
+ )
+ from zerver.lib.webhooks.git import (
+     CONTENT_MESSAGE_TEMPLATE,
+-    TOPIC_WITH_BRANCH_TEMPLATE,
+-    TOPIC_WITH_PR_OR_ISSUE_INFO_TEMPLATE,
++    TOPIC_WITH_PR_OR_ISSUE_INFO_WITHOUT_REPO_TEMPLATE,
+     get_commits_comment_action_message,
+     get_issue_event_message,
+     get_issue_labeled_or_unlabeled_event_message,
+@@ -43,7 +42,7 @@
  
-                                     The original content of the message with ID `message_id`
-                                     immediately prior to this edit, rendered as HTML.
+ fixture_to_headers = default_fixture_to_headers("HTTP_X_GITHUB_EVENT")
  
-+                                    Will be `null` if the server had not rendered that content,
-+                                    which is possible for messages from a data import.
-+
-                                     See [Markdown message formatting](/api/message-formatting) for details on Zulip's HTML format.
-                                 content:
-                                   type: string
-@@ -29905,11 +29909,15 @@ components:
-                   edit event.
-               prev_rendered_content:
-                 type: string
-+                nullable: true
-                 description: |
-                   Only present if message's content was edited.
+-TOPIC_FOR_DISCUSSION = "{repo} discussion #{number}: {title}"
++TOPIC_FOR_DISCUSSION_WITHOUT_REPO = "discussion #{number}: {title}"
+ DISCUSSION_TEMPLATES = {
+     "created": "{sender} created [discussion #{discussion_number}]({url}) in {category}:\n\n{body_fence} quote\n### {title}\n{body}\n{body_fence}",
+     "generic_action": "{sender} {action} [discussion #{discussion_number}{configured_title}]({url}).",
+@@ -1039,39 +1038,30 @@ def is_merge_queue_push_event(payload: WildValue) -> bool:
  
-                   The rendered HTML representation of `prev_content`.
+ def get_topic_based_on_type(payload: WildValue, event: str) -> str:
+     if "pull_request" in event:
+-        return TOPIC_WITH_PR_OR_ISSUE_INFO_TEMPLATE.format(
+-            repo=get_repository_name(payload),
++        topic_within_repository = TOPIC_WITH_PR_OR_ISSUE_INFO_WITHOUT_REPO_TEMPLATE.format(
+             type="PR",
+             id=payload["pull_request"]["number"].tame(check_int),
+             title=payload["pull_request"]["title"].tame(check_string),
+         )
+     elif event.startswith("issue"):
+         type_for_topic = "PR" if is_pull_request_comment_event(payload) else "issue"
+-        return TOPIC_WITH_PR_OR_ISSUE_INFO_TEMPLATE.format(
+-            repo=get_repository_name(payload),
++        topic_within_repository = TOPIC_WITH_PR_OR_ISSUE_INFO_WITHOUT_REPO_TEMPLATE.format(
+             type=type_for_topic,
+             id=payload["issue"]["number"].tame(check_int),
+             title=payload["issue"]["title"].tame(check_string),
+         )
+     elif event.startswith("deployment"):
+-        return "{} / Deployment on {}".format(
+-            get_repository_name(payload),
+-            payload["deployment"]["environment"].tame(check_string),
++        topic_within_repository = "Deployment on {}".format(
++            payload["deployment"]["environment"].tame(check_string)
+         )
+     elif event == "membership":
+         return "{} organization".format(payload["organization"]["login"].tame(check_string))
+     elif event == "team":
+         return "team {}".format(payload["team"]["name"].tame(check_string))
+     elif event == "push_commits":
+-        return TOPIC_WITH_BRANCH_TEMPLATE.format(
+-            repo=get_repository_name(payload),
+-            branch=get_branch_name_from_ref(payload["ref"].tame(check_string)),
+-        )
++        topic_within_repository = get_branch_name_from_ref(payload["ref"].tame(check_string))
+     elif event == "gollum":
+-        return TOPIC_WITH_BRANCH_TEMPLATE.format(
+-            repo=get_repository_name(payload),
+-            branch="wiki pages",
+-        )
++        topic_within_repository = "wiki pages"
+     elif event == "ping":
+         if "repository" in payload:
+             return get_repository_name(payload)
+@@ -1084,17 +1074,19 @@ def get_topic_based_on_type(payload: WildValue, event: str) -> str:
+             return "sponsors"
+         raise UnsupportedWebhookEventTypeError(f"ping:{hook_type}")
+     elif event == "check_run":
+-        return f"{get_repository_name(payload)} / checks"
++        topic_within_repository = "checks"
+     elif event.startswith("discussion"):
+-        return TOPIC_FOR_DISCUSSION.format(
+-            repo=get_repository_name(payload),
++        topic_within_repository = TOPIC_FOR_DISCUSSION_WITHOUT_REPO.format(
+             number=payload["discussion"]["number"].tame(check_int),
+             title=payload["discussion"]["title"].tame(check_string),
+         )
+     elif event in SPONSORS_EVENT_TYPES:
+         return "sponsors"
++    else:
++        return get_repository_name(payload)
  
-+                  Will be `null` if the server had not rendered that content,
-+                  which is possible for messages from a data import.
-+
-                   See [Markdown message formatting](/api/message-formatting) for details on Zulip's HTML format.
-               prev_stream:
-                 type: integer
+-    return get_repository_name(payload)
++    separator = " " if event.startswith("discussion") else " / "
++    return f"{get_repository_name(payload)}{separator}{topic_within_repository}"
+ 
+ 
+ EVENT_FUNCTION_MAPPER: dict[str, Callable[[Helper], str]] = {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41097** (closed): data_import: Handle deleted users' messages from Rocket.Chat. (@dharmeshsgupta)
-- **PR #41089** (closed): Optimize attachment list updates (@naynkalita)
-- **PR #41063** (closed): [ai] reminders: Fix text messages starting with /poll treated as polls. (@Rushikumar-06)
-- **PR #41061** (closed): github: Add option to omit repository name from discussion topics (@nirbhay67)
-- **PR #41060** (2026-12-17): docs: Add notes with link to blog post for GSoC 2027 participation. (@laurynmm)
-- **PR #41057** (closed): Channel folders rename unarchive (@0xshellghost)
+- **PR #41127** (2026-12-23): [ai] self-review: Add eval results for Opus 5.6. (@amanagr)
+- **PR #41124** (2026-12-23): [ai] claude: Tell agents when to stop testing and fixing. (@amanagr)
+- **PR #41121** (2026-12-23): topic: Avoid querying UserProfile to fetch topic participants. (@prakhar1144)
+- **PR #41118** (2026-12-22): [ai] Add guidance and a check for reviewing outside PRs with AI agents. (@amanagr)
+- **PR #41117** (2026-12-22): [ai] commit-message: Name the commit that introduced a bug. (@amanagr)
+- **PR #41113** (2026-12-22): docs: Fix PostgreSQL upgrade instructions for Docker. (@maltokyo)
 
 ---
 
@@ -1461,51 +1514,25 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. zilencer: Fix 500 for test notifications with invalid base_payload.
+## X. webhooks/github: Add option to omit repository name from topics.
 
 **RULE**:
-When implementing operations in `zerver/tests/test_push_notifications.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `zerver/lib/integrations.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `08237228`: zilencer: Fix 500 for test notifications with invalid base_payload.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4351355c`: webhooks/github: Add option to omit repository name from topics.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `zerver/tests/test_push_notifications.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `zerver/lib/integrations.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    def test_send_test_push_notification_bouncer_invalid_base_payload(self) -> None:
-        user = self.example_user("cordelia")
-        remote_device = RemotePushDeviceToken.objects.create(
-            server=self.server,
-            user_uuid=str(user.uuid),
-            token="abcd",
-            kind=RemotePushDeviceToken.APNS,
-            ios_app_id="org.zulip.Zulip",
-        )
-        payload = {
-            "realm_uuid": str(user.realm.uuid),
-            "user_uuid": str(user.uuid),
-            "user_id": user.id,
-            "token": remote_device.token,
-            "token_kind": remote_device.kind,
-        }
-        base_payload = get_base_payload(user)
-        invalid_base_payloads_and_errors = [
-            ({}, 'request["base_payload"]["realm_name"] field is missing: Field required'),
-            (
-                {**base_payload, "realm_name": None},
-                'request["base_payload"]["realm_name"] is not a string',
+            WebhookUrlOption(
+                name="include_repository_name_in_topic",
+                label="Include repository name in topics",
+                input_type="checkbox_enabled",
             ),
-            (
-                {**base_payload, "realm_url": 1},
-                'request["base_payload"]["realm_url"] is not a string',
-            ),
-            (
-                {
-                    key: value
-                    for
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1515,7 +1542,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `08237228` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4351355c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

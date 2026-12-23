@@ -21394,3 +21394,7 @@
 | `CYCLE-20261223-I2UP` | `2026-12-23T19:42:45.745Z` | `Contrastive-LM/CLM-v0.1-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md` | Yes (`f164fbe6...`) |
 | `CYCLE-20261223-I5H4` | `2026-12-23T19:42:49.144Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15664` | Yes (`953ac5fd...`) |
 | `CYCLE-20261223-IB28` | `2026-12-23T19:42:56.384Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15665` | Yes (`2e5a5bc8...`) |
+| `CYCLE-20261223-6LJT` | `2026-12-23T20:01:49.721Z` | `nvidia/Nemotron-3-Diarization` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md` | Yes (`1a16313e...`) |
+| `CYCLE-20261223-6RUQ` | `2026-12-23T20:01:57.890Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15666` | Yes (`6dca4903...`) |
+| `CYCLE-20261223-6U1Z` | `2026-12-23T20:02:00.743Z` | `goharbor/harbor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15667` | Yes (`1e205507...`) |
+| `CYCLE-20261223-6XP6` | `2026-12-23T20:02:05.466Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15668` | Yes (`48489523...`) |

@@ -4,24 +4,24 @@
 {
   "source_repository": "t8y2/dbx",
   "source_url": "https://github.com/t8y2/dbx",
-  "source_version": "f72df0ab",
+  "source_version": "89ad4b76",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T13:55:53.278Z",
+  "timestamp": "2026-12-23T20:02:05.965Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-t8y2-dbx",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `f72df0ab`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T13:55:53.278Z`  
+> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `89ad4b76`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T20:02:05.965Z`  
 > **Learning ID**: `learn-github-t8y2-dbx`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from t8y2/dbx:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T13:55:51.332Z  
+> **Harvest Timestamp**: 2026-12-23T20:02:03.196Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 34400 stars
+- **Stars / Engagement**: 34409 stars
 
 ---
 
@@ -2039,14 +2039,14 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17674** (2026-12-22): **[Bug] JDBC Plugin: Saving DATE or TIMESTAMP fails with CHAR type mismatch**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  SQL/MX - JDBC Type 4 Driver  ### 问题描述 / Problem description  Saving a date or datetime value fails because SQL/MX receives the value as CHAR instead of a compatible date or timestamp type.  Steps to reproduce: 1.  Connect to HP NonStop SQL/MX through dbx-jdbc-plugin. 2. Edit a DATE or TIMESTAMP column. 3. Enter a value such as 2026-12-25 00:00:00.0. 4. Save the change.  **Expected**: The value saves successfully as a compatible date or timestamp. **Actual**: Saving fails. For a TIMESTAMP(0) column, DBX displays:  *** ERROR[4039] Column DATETIME_CREATE is of type TIMESTAMP(0), incompatible with the value's type, CHAR(21). [2026-12-22 11:02:59] Statement 1 failed; previous 0 statement(s) may have been committed. SQL text omitted from user-facing error; enable debug SQL diagnostics to inspect the original statement. The same issue occurs with both date and datetime values.  ### 支持信息 / Support information  - DBX Version: v0.6.84 - Runtime: Desktop - Operating System: Windows 11 - Architecture: x86_64 - Database Types: jdbc  ### 优先级（是否紧急） / Priority (urgency)  🟡 P2 普通 · 按排期处理 / Normal · Schedule as appropriate  ### 补充信息 / Additional information  Insert sql statmeents work as expected, using the graphical interface does not.
+- **Issue #17713** (2026-12-23): **[Bug] TDengine 新库进行语句创建数据库提示请先选择数据库**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  TDengine 3.3.8.4  ### 问题描述 / Problem description  连接新数据库后，数据库没有表，新建查询建表，提示先选择数据库 因为右键创建数据库不支持设置TDengine的DURATION、KEEP等参数，只能新建查询进行建表  ### 支持信息 / Support information  DBX 版本: v0.6.84 (0.6.84-beta.20261221.2) 运行环境: 桌面端 操作系统: Windows 11 (10.0.26200.9711) 系统架构: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0 数据库类型: mongodb, mongodb/mongodb-legacy, mq/rabbitmq, mysql, nacos, redis, sqlite, tdengine 本地驱动版本: mongodb 0.1.104, rabbitmq 0.1.23, tdengine 0.1.60 AI 供应商: DeepSeek  ### 优先级（是否紧急） / Priority (urgency)  🟠 P1 重要 · 尽快处理 / Important · Fix soon  ### 补充信息 / Additional information  <img width="2191" height="1357" alt="image" src="https://github.com/user-attachments/assets/e9af50f2-14fe-47e4-924d-a2b42f8c4d0f" />  <img width="1622" height="955" alt="image" src="https://github.com/user-attachments/assets/cfa047c3-6562-416c-8c99-b3488d943eae" />  <img width="356" height="83" alt="image" src="https://github.com/user-attachments/assets/c6cc629d-f614-4e65-bc96-6c4b0b6ed5e0" />
 
-- **Issue #17651** (2026-12-22): **[Bug] UOS20上依赖关系不足无法使用**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  none  ### 问题描述 / Problem description  UOS20 (Debian 10) 系统上deb包安装时报错依赖关系不足：libwebkit2gtk-4.1.0  <img width="956" height="758" alt="uos" src="https://github.com/user-attachments/assets/43fc1c67-bef6-46c0-a176-7890abb05349" />  ### 支持信息 / Support information  DBX版本：DBX v0.6.84 运行环境：Desktop 操作系统：UOS20 系统架构：AMD64  ### 优先级（是否紧急） / Priority (urgency)  🟡 P2 普通 · 按排期处理 / Normal · Schedule as appropriate  ### 补充信息 / Additional information  _No response_
+- **Issue #17706** (2026-12-23): **[Compatibility] H2 Oracle 模式下双击表查询使用 LIMIT 导致报错**
+  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：罗博/mg  ### 数据库类型和版本 Oracle  ### AI 摘要 用户将 H2 文件数据库设置为 Oracle 兼容模式后，在界面中双击表查看数据时出现错误。日志显示生成的 SQL 使用了 LIMIT 子句，没有按照 Oracle 方言处理。  ### 原始描述 H2 文件模式设成 Oracle 模式后，双击表取数据报错，日志显示 SQL 用了 limit 没按方言处理
   **Post-Mortem & Fix Analysis**:
-  > 感谢反馈！截图里的 `dbx` 是标准 Linux 版，需要 `libwebkit2gtk-4.1-0`。您这台 UOS 20 是 AMD64 架构，建议先试一下 [DBX 0.6.84 信创版（AMD64）](https://github.com/t8y2/dbx/releases/download/v0.6.84/dbx-kylin_0.6.84_amd64.deb)。文件名以 `dbx-kylin_` 开头，这个包使用 WebKitGTK 4.0。  如果信创版仍提示依赖不满足，麻烦贴一下新的报错截图和下面两条命令的输出，方便我们确认系统已安装的版本和软件源可提供的版本。  ```bash getconf GNU_LIBC_VERSION apt-cache policy libgtk-3-0 libwebkit2gtk-4.0-37 ``` 
-  > > 感谢反馈！截图里的 `dbx` 是标准 Linux 版，需要 `libwebkit2gtk-4.1-0`。您这台 UOS 20 是 AMD64 架构，建议先试一下 [DBX 0.6.84 信创版（AMD64）](https://github.com/t8y2/dbx/releases/download/v0.6.84/dbx-kylin_0.6.84_amd64.deb)。文件名以 `dbx-kylin_` 开头，这个包使用 WebKitGTK 4.0。 >  > 如果信创版仍提示依赖不满足，麻烦贴一下新的报错截图和下面两条命令的输出，方便我们确认系统已安装的版本和软件源可提供的版本。 >  > getconf GNU_LIBC_VERSION > apt-cache policy libgtk-3-0 libwebkit2gtk-4.0-37  嗯，这个版本运行正常，非常感谢！
+  > /claim
+  > ✅ @abdelrahmanwesamgad 已认领 #17706，开始处理吧！
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2063,684 +2063,1254 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `abbd9f5c` (2026-12-22)
-**Commit Message**: fix(mysql): 支持 TCP 转发场景下独立指定 TLS 服务端域名 (#17694)
+### Incident Patch 1: `06336277` (2026-12-23)
+**Commit Message**: fix(sqlserver): diagnose missing columns in joins and IF blocks
 
-* fix(mysql): verify the TLS server name independently of the forwarding address
-
-* fix(ci): sync DuckDB lockfiles for the MySQL rustls dependency
-
-**File**: `agents/drivers/duckdb-2/Cargo.lock` (modified, +1/-0)
+**File**: `apps/desktop/src/lib/__tests__/sql/semantic/diagnostics.spec.ts` (modified, +28/-0)
 ```diff
-@@ -1404,6 +1404,7 @@ dependencies = [
-  "mysql_async",
-  "percent-encoding",
-  "rust_decimal",
-+ "rustls 0.23.42",
-  "serde_json",
-  "sqlparser",
-  "tokio",
-```
-
-**File**: `agents/drivers/duckdb/Cargo.lock` (modified, +1/-0)
-```diff
-@@ -1413,6 +1413,7 @@ dependencies = [
-  "mysql_async",
-  "percent-encoding",
-  "rust_decimal",
-+ "rustls 0.23.42",
-  "serde_json",
-  "sqlparser",
-  "tokio",
-```
-
-**File**: `apps/desktop/src/components/connection/ConnectionDialog.vue` (modified, +5/-3)
-```diff
-@@ -156,7 +156,7 @@ import { appendConnectionErrorHints, isJdbcMissingRuntimeDependencyError, isMysq
- import { isSameConnectionPasswordTarget } from "@/lib/connection/connectionPassword";
- import { transportLayerDefaultName as sharedTransportLayerDefaultName, transportRouteSegments } from "@/lib/connection/transportRoute";
- import { buildCassandraExternalConfig, cassandraTlsConfigFromExternalConfig, type CassandraTlsConfig } from "@/lib/connection/cassandraTlsOptions";
--import { savedMysqlTlsFormFields, supportsMysqlTlsOptions as mysqlTlsOptionsSupported, supportsMysqlTlsTab } from "@/lib/connection/mysqlTlsCapabilities";
-+import { mysqlTlsServerName, savedMysqlTlsFormFields, supportsMysqlTlsOptions as mysqlTlsOptionsSupported, supportsMysqlTlsTab } from "@/lib/connection/mysqlTlsCapabilities";
- import { copyDialogPasswordFieldValue, preventDialogDocumentSelectAll } from "@/lib/connection/dialogTextSelection";
- import { postgresLegacyTlsEnabled, postgresTlsModeForForm, setPostgresLegacyTlsEnabled } from "@/lib/connection/postgresTlsMode";
- import { buildMqKafkaConnectionExtra, mqKafkaConnectionTarget, resolveMqKafkaConnectionSource, type MqKafkaConnectionSource } from "@/lib/connection/mqKafkaConnection";
-@@ -4315,8 +4315,9 @@ const damengSslProtocol = computed({
-     form.value.url_params = applyDamengSslUrlParams(form.value.url_params, true, current.sslFilesPath, current.sslKeystorePassword, value);
-   },
+@@ -571,3 +571,31 @@ describe("buildSqlSemanticDiagnostics Caché/IRIS arrow property references (#15
+     ]);
+   });
  });
-+const mysqlServerName = computed(() => mysqlTlsServerName(form.value.url_params));
- const mysqlTlsMode = computed({
--  get: () => mysqlTlsModeFromParams(form.value.url_params, form.value.ssl),
-+  get: () => (mysqlServerName.value ? "verify_identity" : mysqlTlsModeFromParams(form.value.url_params, form.value.ssl)),
-   set: (value: string) => {
-     form.value.ssl = value !== "preferred" && value !== "disabled";
-     form.value.url_params = applyMysqlTlsMode(form.value.url_params, value);
-@@ -11013,7 +11014,7 @@ function openExternalUrl(url: string) {
- 
-                   <div class="grid grid-cols-4 items-center gap-4">
-                     <Label :class="connectionLabelSmallClass">{{ t("connection.mysqlTlsMode") }}</Label>
--                    <Select v-model="mysqlTlsMode">
-+                    <Select v-model="mysqlTlsMode" :disabled="!!mysqlServerName">
-                       <SelectTrigger class="col-span-3 h-9">
-                         <SelectValue />
-                       </SelectTrigger>
-@@ -11025,6 +11026,7 @@ function openExternalUrl(url: string) {
-                         <SelectItem value="verify_identity">{{ t("connection.mysqlTlsModeVerifyIdentity") }}</SelectItem>
-                       </SelectContent>
-                     </Select>
-+                    <p v-if="mysqlServerName" class="col-span-3 col-start-2 break-all font-mono text-xs text-muted-foreground">tlsServerName={{ mysqlServerName }}</p>
-                   </div>
- 
-                   <div class="grid grid-cols-4 items-start gap-4">
-```
-
-**File**: `apps/desktop/src/lib/connection/__tests__/connectionErrorHints.spec.ts` (modified, +1/-1)
-```diff
-@@ -76,7 +76,7 @@ describe("appendConnectionErrorHints", () => {
-     expect(appendConnectionErrorHints(config, error.replace("1045", "1044"), t)).not.toContain("Login username:");
-   });
- 
--  it.each(["ssl-mode=preferred", "sslMode=REQUIRED", "ssl-mode=verify_ca", "ssl-mode=verify_identity"])("explains unsupported TLS versions without recommending disabling TLS (%s)", (params) => {
-+  it.each(["ssl-mode=preferred", "sslMode=REQUIRED", "ssl-mode=verify_ca", "ssl-mode=verify_identity", "ssl-mode=disabled&tlsServerName=db.example.com"])("explains unsupported TLS versions without recommending disabling TLS (%s)", (params) => {
-     const message = appendConnectionErrorHints(mysqlConfig(params), legacyTlsError, t);
- 
-     expect(message).toContain(legacyTlsError);
-```
-
-**File**: `apps/desktop/src/lib/connection/connectionErrorHints.ts` (modified, +2/-0)
-```diff
-@@ -1,5 +1,6 @@
- import type { ConnectionConfig } from "@/types/database";
- import { connectionTransportRouteHint } from "@/lib/connection/transportRoute";
-+import { mysqlTlsServerName } from "@/lib/connection/mysqlTlsCapabilities";
- 
- type Translate = {
-   (key: string): string;
-@@ -41,6 +42,7 @@ function hasJdbcUrlParam(params: URLSearchParams, key: string): boolean {
- }
- 
- function mysqlTlsMode(config: ConnectionConfig): string {
-+  if (mysqlTlsServerName(config.url_params)) return "verify_identity";
-   const parsed = normalizeUrlParams(config.url_params);
-   // MySQL clients use ssl-mode, sslmode and sslMode spellings; keep hint behavior aligned with backend parsing.
-   const mode = urlParamValue(parsed, "ssl-mode").trim().toLowerCase().replace("-", "_");
-```
-
-**File**: `apps/desktop/src/lib/connection/connectionParameterCatalog.spec.ts` (modified, +4/-0)
-```diff
-@@ -17,6 +17,10 @@ describe("transport-specific connection parameter catalog", () => {
-     expect(supported).toContain("sessionVariables");
-   });
-   it("limits TLS and catalog overrides to the compatible profiles that implement them", () => {
-+    expect(names("mysql")).toContain("tlsServerName");
-+    expect(names("mysql", "tidb")).toContain("tlsServerName");
-+    expect(names("mysql", "oceanbase")).not.toContain("tlsServerName");
-+    expect(names("jdbc")).not.toContain("tlsServerName");
-     expect(names("mysql", "oceanbase")).not.toContain("ssl-mode");
-     expect(names("mysql", "selectdb")).not.toContain("ssl-cert");
-     expect(names("mysql", "selectdb")).toContain("catalog");
-```
-
-**File**: `apps/desktop/src/lib/connection/connectionParameterCatalog.ts` (modified, +7/-0)
-```diff
-@@ -44,6 +44,13 @@ const MYSQL_PARAMETERS = [
-   param("localInfilePath", "file", "Explicitly allow a file for LOAD DATA LOCAL INFILE. Repeat for multiple files.", "明确授权 LOAD DATA LOCAL INFILE 可读取的文件；多个文件可重复添加。", { repeatable: true, descriptionKey: "connection.localInfilePathHint" }),
-   param("connect_timeout", "integer", "Connection timeout in seconds.", "连接超时时间，单位为秒。", { min: 1, max: 300, aliases: ["connectTimeout"] }),
-   param("ssl-mode", "enum", "TLS mode, shared with the TLS/SSL tab.", "TLS 连接模式，与 TLS/SSL 页共用配置。", { aliases: ["sslmode"], choices: ["disabled", "preferred", "required", "verify_ca", "verify_identity"], managedBy: "tls" }),
-+  param(
-+    "tlsServerName",
-+    "string",
-+    "For TCP forwarding, enter the database DNS name for SNI and certificate verification. This forces Verify Identity and keeps the configured host and port.",
-+    "使用 TCP 转发时，填写数据库的真实域名，用于 SNI 和证书校验。填写后强制验证 CA 和域名，连接地址和端口保持不变。",
-+    { managedBy: "tls" },
-+  ),
-   param("ssl-cert", "file", "Client certificate path on the machine running DBX.", "运行 DBX 的主机上的客户端证书路径。", { aliases: ["sslcert"], managedBy: "tls" }),
-   param("ssl-key", "file", "Client private key path on the machine running DBX.", "运行 DBX 的主机上的客户端私钥路径。", { aliases: ["sslkey"], managedBy: "tls", secret: true }),
-   param("enable_cleartext_plugin", "boolean", "Allow the cleartext authentication plugin.", "允许明文密码认证插件。", { aliases: ["allowCleartextPasswords"] }),
-```
-
-**File**: `apps/desktop/src/lib/connection/connectionUrl.ts` (modified, +2/-0)
-```diff
-@@ -4,6 +4,7 @@ import { damengSslFormConfig } from "@/lib/database/damengSslOptions";
- import { normalizeRedisDatabaseValue } from "@/lib/redis/redisDatabaseIndex";
- import { parseJdbcProperties } from "@/lib/connection/jdbcProperties";
- import { serializeGaussdbHosts } from "@/lib/connection/gaussdbHosts";
-+import { mysqlTlsServerName } from "@/lib/connection/mysqlTlsCapabilities";
- 
- export interface ParsedConnectionUrl {
-   name?: string;
-@@ -422,6 +423,7 @@ function urlParamsRequireTls(dbType: DatabaseType, params: string): boolean {
-   }
- 
-   if (dbType === "mysql") {
-+    if (mysqlTlsServerName(params)) return true;
-     const requireSsl = queryParamLastValue(params, "require_ssl")?.toLowerCase();
-     if (requireSsl === "true" || requireSsl === "1" || requireSsl === "yes") return true;
-     const sslMode = (queryParamLastValue(params, "ssl-mode") || queryParamLastValue(params, "sslmode") || "").toLowerCase().replace("-", "_");
-```
-
----
-
-### Incident Patch 2: `030554dc` (2026-12-23)
-**Commit Message**: fix(mcp): apply rustfmt to metadata notification changes
-
-**File**: `crates/dbx-mcp/tests/schema_cache.rs` (modified, +7/-13)
-```diff
-@@ -56,7 +56,6 @@ async fn ddl_schema_cache_mcp_query_and_automatic_batch_dispatch() {
-     server_task.await.unwrap().unwrap().cancel().await.unwrap();
- }
- 
--
- #[tokio::test]
- async fn ddl_notifies_desktop_bridge_but_read_only_sql_does_not() {
-     use std::sync::Mutex;
-@@ -105,7 +104,9 @@ async fn ddl_notifies_desktop_bridge_but_read_only_sql_does_not() {
-                             .lines()
-                             .find_map(|line| {
-                                 let (name, value) = line.split_once(':')?;
--                                name.trim().eq_ignore_ascii_case("content-length").then(|| value.trim().parse::<usize>().ok())?
-+                                name.trim()
-+                                    .eq_ignore_ascii_case("content-length")
-+                                    .then(|| value.trim().parse::<usize>().ok())?
-                             })
-                             .unwrap_or(0);
-                         if request.len() >= head_end + 4 + length {
-@@ -119,9 +120,7 @@ async fn ddl_notifies_desktop_bridge_but_read_only_sql_does_not() {
-                 if let Ok(payload) = serde_json::from_str(body) {
-                     received.lock().unwrap().push(payload);
-                 }
--                let _ = stream
--                    .write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok")
--                    .await;
-+                let _ = stream.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok").await;
-             });
-         }
-     });
-@@ -135,14 +134,9 @@ async fn ddl_notifies_desktop_bridge_but_read_only_sql_does_not() {
-     let call = |tool: &'static str, sql: &'static str| {
-         let peer = client.peer().clone();
-         async move {
--            peer.call_tool(
--                CallToolRequestParams::new(tool).with_arguments(
--                    json!({ "connection_id": "notify-mcp", "database": "main", "sql": sql })
--                        .as_object()
--                        .unwrap()
--                        .clone(),
--                ),
--            )
-+            peer.call_tool(CallToolRequestParams::new(tool).with_arguments(
-+                json!({ "connection_id": "notify-mcp", "database": "main", "sql": sql }).as_object().unwrap().clone(),
-+            ))
-             .await
-             .unwrap()
-         }
-```
-
-**File**: `src-tauri/src/commands/mcp_bridge.rs` (modified, +7/-6)
-```diff
-@@ -2455,11 +2455,7 @@ async fn handle_metadata_changed(app: &AppHandle, body: &str, stream: &mut tokio
-     };
-     let _ = app.emit(
-         "mcp-metadata-changed",
--        &McpMetadataChangedEvent {
--            connection_id: req.connection_id,
--            database: req.database,
--            sql: req.sql,
--        },
-+        &McpMetadataChangedEvent { connection_id: req.connection_id, database: req.database, sql: req.sql },
-     );
-     respond(stream, "200 OK", "ok").await;
- }
-@@ -3022,7 +3018,12 @@ async fn handle_redis_execute_command_data(state: &Arc<AppState>, body: &str, st
-     }
- }
- 
--async fn handle_execute_query_data(app: &AppHandle, state: &Arc<AppState>, body: &str, stream: &mut tokio::net::TcpStream) {
-+async fn handle_execute_query_data(
-+    app: &AppHandle,
-+    state: &Arc<AppState>,
-+    body: &str,
-+    stream: &mut tokio::net::TcpStream,
-+) {
-     let req: ExecuteQueryRequest = match serde_json::from_str(body) {
-         Ok(r) => r,
-         Err(_) => {
-```
-
----
-
-### Incident Patch 3: `deb4cba2` (2026-12-23)
-**Commit Message**: fix(metadata): refresh DDL caches after MCP schema changes
-
-**File**: `apps/desktop/src/components/structure/TableStructureEditor.vue` (modified, +28/-17)
-```diff
-@@ -136,7 +136,7 @@ import { queryTimeoutSecsForConcurrentIndex, queryTimeoutSecsForConnection } fro
- import { isMacOS } from "@/lib/backend/platform";
- import { safeLocalStorageGet, safeLocalStorageSet } from "@/lib/backend/safeStorage";
- import { isTauriRuntime } from "@/lib/backend/tauriRuntime";
--import { invalidateObjectDdl, invalidateObjectDdlCache, loadObjectDdl } from "@/lib/metadata/objectDdlCache";
-+import { invalidateObjectDdlCache, loadObjectDdl } from "@/lib/metadata/objectDdlCache";
- import { invalidateObjectMetadataCache, loadObjectMetadataFacet, type ObjectMetadataFacet } from "@/lib/metadata/objectMetadataCache";
- import { invalidateObjectBrowserRowsCache } from "@/lib/table/objectBrowserRowsCache";
- import { formatObjectBrowserBytes, formatObjectBrowserCount } from "@/lib/table/objectBrowserRows";
-@@ -646,6 +646,17 @@ function ddlRequest(): StructureDdlRequest {
-   };
- }
- 
-+/** Table-scoped invalidation covers every DDL key variant (catalog, object type,
-+ * Oracle separate indexes/owner, exact identity) and the table's metadata facets. */
-+function invalidateStructureDdlCaches() {
-+  return invalidateObjectDdlCache({
-+    connectionId: props.connectionId,
-+    database: props.database,
-+    schema: metadataSchema.value,
-+    tableName: props.tableName,
-+  });
-+}
 +
- function getStructureColumns(request: StructureDdlRequest) {
-   return request.exactIdentity ? api.getColumns(request.connectionId, request.database, request.schema, request.tableName, request.catalog, undefined, undefined, true) : api.getColumns(request.connectionId, request.database, request.schema, request.tableName, request.catalog);
- }
-@@ -4425,13 +4436,19 @@ async function reloadStructureFromDatabase() {
-   const preserveOracleIndexDraft = oracleIndexRefreshGuard.value?.target === oracleIndexTargetIdentity(oracleConstraintTarget());
-   const metadataMatch = { connectionId: props.connectionId, database: props.database, schema: metadataSchema.value, tableName: props.tableName };
-   invalidateTableMetadataCache(metadataMatch);
--  await invalidateObjectDdl(ddlRequest());
-+  await invalidateStructureDdlCaches();
-   loadedMetadataFacets.clear();
-   // Reloading from the database discards drafts (triggers/constraints above do
--  // the same), so an edited DDL script must not survive as a stale overlay.
-+  // the same), so an edited DDL script must not survive as a stale overlay. The
-+  // cached DDL baseline is stale on every tab, not just while the DDL tab is
-+  // active; otherwise switching to DDL later reuses rawDdlContent.
-+  ddlLoadRequestId++;
-   ddlDraft.value = null;
-+  ddlFetched.value = false;
-+  ddlLoading.value = false;
-+  ddlLoadError.value = "";
-+  rawDdlContent.value = "";
-   if (refreshDdl) {
--    ddlFetched.value = false;
-     await Promise.all([fetchDdl(true), loadVisibleTableComment(true), loadTableOwner(true), loadTableOwnerRoles(), loadMysqlTableEngine(true)]);
-     markDraftHydratedAndSync();
-   } else if (refreshLayout) {
-@@ -7158,8 +7175,7 @@ async function applyExistingPrimaryKey(): Promise<boolean> {
-     if (connectionCurrent()) {
-       try {
-         invalidateTableMetadataCache(plan.target);
--        await invalidateObjectMetadataCache(plan.target);
--        await invalidateObjectDdl(plan.target);
-+        await invalidateObjectDdlCache(plan.target);
-       } catch (error) {
-         result.readbackError = [result.readbackError, primaryKeyError(error)].filter(Boolean).join("\n");
-       }
-@@ -7279,9 +7295,8 @@ async function applyOracleForeignKeyPlan(): Promise<boolean> {
-         }
-         for (const object of affected.values()) {
-           invalidateTableMetadataCache(object);
--          await invalidateObjectMetadataCache(object);
-           if (!sameTarget() || !connectionCurrent()) return false;
--          await invalidateObjectDdl(object);
-+          await invalidateObjectDdlCache(object);
-           if (!sameTarget() || !connectionCurrent()) return false;
-         }
-       } catch (error) {
-@@ -7384,9 +7399,8 @@ async function applyOracleConstraintPlan(): Promise<boolean> {
-     if (!sameTarget() || !connectionCurrent()) return false;
-     if (result.steps.some((step) => step.state !== "notExecuted")) {
-       invalidateTableMetadataCache(plan.target);
--      await invalidateObjectMetadataCache(plan.target);
-       if (!sameTarget() || !connectionCurrent()) return false;
--      await invalidateObjectDdl(plan.target);
-+      await invalidateObjectDdlCache(plan.target);
-       if (!sameTarget() || !connectionCurrent()) return false;
-       loadedMetadataFacets.clear();
-     }
-@@ -7715,8 +7729,7 @@ async function applyOracleForeignKeyCreatePlan(): Promise<boolean> {
-       const createdName = foldCreatedTableName(plan.target.tableName, plan.target.databaseType);
-       for (const object of [{ ...plan.target, tableName: createdName }, ...plan.changes.map((change) => ({ ...plan.target, schema: change.target!.refSchema, tableName: change.target!.refTable }))]) {
-         invalidateTableMetadataC
-```
-
-**File**: `apps/desktop/src/composables/useSqlExecution.ts` (modified, +3/-20)
-```diff
-@@ -16,8 +16,7 @@ import { isTauriRuntime } from "@/lib/backend/tauriRuntime";
- import { agentProtocolQueryResultMaxRows, effectiveQueryResultMaxRows } from "@/lib/dataGrid/queryResultRowLimit";
- import { supportsConnectionLevelSqlExecution } from "@/lib/connection/connectionLevelDatabaseBootstrap";
- import { classifySqlActivityKind } from "@/lib/history/historyActivityKind";
--import { sqlMetadataRefreshTarget } from "@/lib/sql/sqlMetadataRefresh";
--import { invalidateObjectMetadataCache } from "@/lib/metadata/objectMetadataCache";
-+import { refreshMetadataAfterSqlExecution } from "@/lib/metadata/sqlExecutionMetadataRefresh";
- import { defaultViewForResult, statementRunsWithoutResultGrid } from "@/lib/query/queryResultDefaultView";
- import { isQueryExecutionErrorResult } from "@/lib/query/queryResultError";
- import { classifyRedisCommandSafety } from "@/lib/redis/redisCommandSafety";
-@@ -828,15 +827,7 @@ export function useSqlExecution(deps: {
-       affected_rows: success ? currentTab.result?.affected_rows : undefined,
-     });
-     if (success) {
--      const refreshTarget = sqlMetadataRefreshTarget(sql, currentTab.schema);
--      if (refreshTarget.scope === "connection") {
--        connectionStore.invalidateMetadataCache(currentTab.connectionId);
--        await invalidateObjectMetadataCache({ connectionId: currentTab.connectionId });
--        await connectionStore.loadDatabases(currentTab.connectionId, { force: true });
--      } else if (refreshTarget.scope === "database") {
--        await invalidateObjectMetadataCache({ connectionId: currentTab.connectionId, database: currentTab.database, schema: refreshTarget.schema });
--        await connectionStore.refreshObjectListTreeNode(currentTab.connectionId, currentTab.database, refreshTarget.schema);
--      }
-+      await refreshMetadataAfterSqlExecution(connectionStore, currentTab.connectionId, currentTab.database, sql, currentTab.schema);
-     }
-     return {
-       status: "started",
-@@ -1130,15 +1121,7 @@ export function useSqlExecution(deps: {
-           affected_rows: success ? latest.result?.affected_rows : undefined,
-         });
-         if (success) {
--          const refreshTarget = sqlMetadataRefreshTarget(sql, executionTab.schema);
--          if (refreshTarget.scope === "connection") {
--            connectionStore.invalidateMetadataCache(executionTab.connectionId);
--            await invalidateObjectMetadataCache({ connectionId: executionTab.connectionId });
--            await connectionStore.loadDatabases(executionTab.connectionId, { force: true });
--          } else if (refreshTarget.scope === "database") {
--            await invalidateObjectMetadataCache({ connectionId: executionTab.connectionId, database: executionTab.database, schema: refreshTarget.schema });
--            await connectionStore.refreshObjectListTreeNode(executionTab.connectionId, executionTab.database, refreshTarget.schema);
--          }
-+          await refreshMetadataAfterSqlExecution(connectionStore, executionTab.connectionId, executionTab.database, sql, executionTab.schema);
-         }
-       };
-       if (input.manualTransaction && success) {
-```
-
-**File**: `apps/desktop/src/composables/useTauriEvents.ts` (modified, +19/-0)
-```diff
-@@ -1,5 +1,6 @@
- import { useConnectionStore } from "@/stores/connectionStore";
- import { useQueryStore } from "@/stores/queryStore";
-+import { refreshMetadataAfterSqlExecution } from "@/lib/metadata/sqlExecutionMetadataRefresh";
- import type { NavigationTarget } from "@/composables/useNavigationTargets";
- import type { QueryResult } from "@/types/database";
- 
-@@ -124,12 +125,30 @@ export function useTauriEvents(deps: {
-               connectionStore.activeConnectionId = connection_id;
-               queryStore.showExecutedQueryResults(connection_id, database, sql, results);
-               focusCurrentWindow();
-+              await refreshMetadataAfterSqlExecution(connectionStore, connection_id, database, sql, undefined, {
-+                refreshTree: connectionStore.connectedIds.has(connection_id),
-+              });
-             } catch (e) {
-               console.error("[DBX] mcp-execute-query error:", e);
-             }
-           }),
-         );
- 
-+        track(
-+          listen<{ connection_id: string; database: string; sql: string }>("mcp-metadata-changed", async (event) => {
-+            try {
-+              const { connection_id, database, sql } = event.payload;
-+              if (!connectionStore.connections.length) await connectionStore.initFromDisk();
-+              if (!connectionStore.getConfig(connection_id)) return;
-+              await refreshMetadataAfterSqlExecution(connectionStore, connection_id, database, sql, undefined, {
-+                refreshTree: connectionStore.connectedIds.has(connection_id),
-+              });
-+            } catch (e) {
-+              console.error("[DBX] mcp-metadata-changed error:", e);
-+            }
-+          }),
-+        );
++describe("SQL Server unqualified join columns", () => {
++  const analysis: SqlReferenceAnalysis = {
++    scopes: [{ id: 0, direct_table_sources_only: true }],
++    tables: [
++      { name: "a", scope_id: 0, span: span(21, 21) },
++      { name: "b", scope_id: 0, span: span(28, 28) },
++    ],
++    columns: [{ name: "missing", scope_id: 0, span: span(8, 14) }],
++  };
 +
-         track(
-           listen<string[]>("dbx-open-sql-files", async (event) => {
-             try {
-```
-
-**File**: `apps/desktop/src/lib/metadata/__tests__/sqlExecutionMetadataRefresh.spec.ts` (added, +105/-0)
-```diff
-@@ -0,0 +1,105 @@
-+import { beforeEach, describe, expect, it, vi } from "vitest";
-+
-+const mocks = vi.hoisted(() => ({
-+  loadSchemaCache: vi.fn(),
-+  saveSchemaCache: vi.fn(),
-+  deleteSchemaCachePrefix: vi.fn(),
-+  getTableDisplayDdl: vi.fn(),
-+  persisted: new Map<string, unknown>(),
-+}));
-+
-+vi.mock("@/lib/backend/api", () => mocks);
-+
-+import { loadObjectDdl } from "@/lib/metadata/objectDdlCache";
-+import { loadObjectMetadataFacet } from "@/lib/metadata/objectMetadataCache";
-+import { refreshMetadataAfterSqlExecution, type SqlMetadataRefreshStore } from "@/lib/metadata/sqlExecutionMetadataRefresh";
-+import { clearMetadataRuntimeCache } from "@/lib/metadata/metadataRuntimeCache";
-+
-+const request = { connectionId: "conn%1", database: "app", schema: "public", tableName: "users", catalog: "analytics" } as const;
-+
-+function makeStore() {
-+  return {
-+    invalidateMetadataCache: vi.fn(),
-+    loadDatabases: vi.fn(async () => undefined),
-+    refreshObjectListTreeNode: vi.fn(async () => undefined),
-+  } satisfies SqlMetadataRefreshStore;
-+}
-+
-+describe("refreshMetadataAfterSqlExecution", () => {
-+  beforeEach(() => {
-+    clearMetadataRuntimeCache();
-+    vi.clearAllMocks();
-+    mocks.persisted.clear();
-+    mocks.loadSchemaCache.mockImplementation(async (cacheKey: string) => mocks.persisted.get(cacheKey) ?? null);
-+    mocks.saveSchemaCache.mockImplementation(async (cacheKey: string, payload: unknown) => {
-+      mocks.persisted.set(cacheKey, payload);
-+    });
-+    mocks.deleteSchemaCachePrefix.mockImplementation(async (prefix: string) => {
-+      for (const cacheKey of mocks.persisted.keys()) {
-+        if (cacheKey === prefix || cacheKey.startsWith(prefix)) mocks.persisted.delete(cacheKey);
-+      }
-+    });
-+  });
-+
-+  it("drops memory and persisted DDL/metadata for the changed schema, including DDL variants", async () => {
-+    const store = makeStore();
-+    const separate = { ...request, separateIndexes: true, explicitOwner: "app" };
-+    mocks.getTableDisplayDdl.mockResolvedValueOnce("old ddl").mockResolvedValueOnce("old separate ddl");
-+    await expect(loadObjectDdl(request)).resolves.toMatchObject({ ddl: "old ddl", cacheStatus: "remote" });
-+    await expect(loadObjectDdl(separate)).resolves.toMatchObject({ ddl: "old separate ddl", cacheStatus: "remote" });
-+
-+    const oldColumns = await loadObjectMetadataFacet(request, "columns", async () => ["old-column"]);
-+    expect(oldColumns).toEqual({ value: ["old-column"], cacheStatus: "remote" });
-+    expect(mocks.persisted.size).toBeGreaterThan(0);
-+
-+    await refreshMetadataAfterSqlExecution(store, request.connectionId, request.database, "ALTER TABLE public.users ADD COLUMN email TEXT");
-+
-+    expect(store.invalidateMetadataCache).toHaveBeenCalledWith(request.connectionId, request.database, "public");
-+    expect(store.refreshObjectListTreeNode).toHaveBeenCalledWith(request.connectionId, request.database, "public");
-+    expect(mocks.persisted.size).toBe(0);
-+
-+    mocks.getTableDisplayDdl.mockResolvedValueOnce("new ddl").mockResolvedValueOnce("new separate ddl");
-+    await expect(loadObjectDdl(request)).resolves.toMatchObject({ ddl: "new ddl", cacheStatus: "remote" });
-+    await expect(loadObjectDdl(separate)).resolves.toMatchObject({ ddl: "new separate ddl", cacheStatus: "remote" });
-+    await expect(loadObjectMetadataFacet(request, "columns", async () => ["new-column"])).resolves.toEqual({ value: ["new-column"], cacheStatus: "remote" });
-+  });
-+
-+  it("uses the supplied schema for unqualified DDL and skips tree refresh when disconnected", async () => {
-+    const store = makeStore();
-+    mocks.getTableDisplayDdl.mockResolvedValueOnce("old ddl");
-+    await loadObjectDdl(request);
-+    await loadObjectMetadataFacet(request, "columns", async () => ["old-column"]);
-+
-+    await refreshMetadataAfterSqlExecution(store, request.connectionId, request.database, "ALTER TABLE users ADD COLUMN email TEXT", "public", { refreshTree: false });
-+
-+    expect(store.invalidateMetadataCache).toHaveBeenCalledWith(request.connectionId, request.database, "public");
-+    expect(store.refreshObjectListTreeNode).not.toHaveBeenCalled();
-+    mocks.getTableDisplayDdl.mockResolvedValueOnce("new ddl");
-+    await expect(loadObjectDdl(request)).resolves.toMatchObject({ ddl: "new ddl", cacheStatus: "remote" });
-+    await expect(loadObjectMetadataFacet(request, "columns", async () => ["new-column"])).resolves.toMatchObject({ cacheStatus: "remote" });
-+  });
-+
-+  it("invalidates the whole connection for database DDL and refreshes databases", async () => {
-+    const store = makeStore();
-+    await refreshMetadataAfterSqlExecution(store, request.connectionId, request.database, "DROP DATABASE legacy", "public");
-+
-+    expect(store.invalidateMetadataCache).toHaveBeenCalledWith(request.connectionId);
-+    expect(store.loadDatabases).toHaveBeenCalledWith(request.connectionId, { force: true });
-+    expect(store.refreshObjectListTreeNode).not.toHaveBeenCalled();
-+    expe
-```
-
-**File**: `apps/desktop/src/lib/metadata/sqlExecutionMetadataRefresh.ts` (added, +37/-0)
-```diff
-@@ -0,0 +1,37 @@
-+import { invalidateObjectDdlCache } from "@/lib/metadata/objectDdlCache";
-+import { invalidateObjectMetadataCache } from "@/lib/metadata/objectMetadataCache";
-+import { sqlMetadataRefreshTarget } from "@/lib/sql/sqlMetadataRefresh";
-+
-+export interface SqlMetadataRefreshStore {
-+  invalidateMetadataCache(connectionId: string, database?: string, schema?: string, tableName?: string): void;
-+  loadDatabases(connectionId: string, options?: { force?: boolean }): Promise<unknown>;
-+  refreshObjectListTreeNode(connectionId: string, database: string, schema?: string, catalog?: string, schemaOnly?: boolean): Promise<unknown>;
-+}
-+
-+/**
-+ * Drop in-memory and persisted object metadata/DDL caches after SQL that can
-+ * change a schema. Shared by in-app execution and external (MCP) execution so
-+ * both surfaces invalidate the same cache namespaces and tree state.
-+ */
-+export async function refreshMetadataAfterSqlExecution(
-+  store: SqlMetadataRefreshStore,
-+  connectionId: string,
-+  database: string,
-+  sql: string,
-+  schema?: string,
-+  options?: { refreshTree?: boolean },
-+): Promise<void> {
-+  const target = sqlMetadataRefreshTarget(sql, schema);
-+  if (target.scope === "none") return;
-+  const refreshTree = options?.refreshTree !== false;
-+  if (target.scope === "connection") {
-+    store.invalidateMetadataCache(connectionId);
-+    await Promise.all([invalidateObjectMetadataCache({ connectionId }), invalidateObjectDdlCache({ connectionId })]);
-+    if (refreshTree) await store.loadDatabases(connectionId, { force: true });
-+    return;
++  function diagnose(source: SqlReferenceAnalysis, secondColumn?: string) {
++    const columnsByTable = new Map([["a", [{ name: "id", table: "a" }]]]);
++    if (secondColumn) columnsByTable.set("b", [{ name: secondColumn, table: "b" }]);
++    return buildSqlSemanticDiagnostics(source, { databaseType: "sqlserver", tables: [], columnsByTable }).map((item) => item.message);
 +  }
-+  const match = { connectionId, database, ...(target.schema ? { schema: target.schema } : {}) };
-+  store.invalidateMetadataCache(connectionId, database, target.schema);
-+  await Promise.all([invalidateObjectMetadataCache(match), invalidateObjectDdlCache(match)]);
-+  if (refreshTree) await store.refreshObjectListTreeNode(connectionId, database, target.schema);
++
++  it("requires complete metadata and checks every source", () => {
++    expect(diagnose(analysis, "id")).toEqual(["Unknown column missing"]);
++    expect(diagnose(analysis)).toEqual([]);
++    expect(diagnose(analysis, "missing")).toEqual([]);
++  });
++
++  it("does not infer a missing column across derived tables or correlated scopes", () => {
++    expect(diagnose({ ...analysis, scopes: [{ id: 0, direct_table_sources_only: false }] }, "id")).toEqual([]);
++    expect(diagnose({ ...analysis, scopes: [{ id: 0, direct_table_sources_only: true, parent_id: 1 }] }, "id")).toEqual([]);
++  });
++});
+```
+
+**File**: `apps/desktop/src/lib/sql/semantic/diagnostics.ts` (modified, +32/-14)
+```diff
+@@ -343,21 +343,25 @@ export function buildSqlSemanticDiagnostics(analysis: SqlReferenceAnalysis, sche
+ 
+   for (const column of analysis.columns) {
+     if (isUnquotedOracleBuiltinReference(column, schema)) continue;
++    const scope = column.scope_id == null ? undefined : scopesById.get(column.scope_id);
++    if (schema.databaseType === "sqlserver" && !column.qualifier && scope?.direct_table_sources_only === false) continue;
+     const table = resolveColumnTable(column, tables, knownTables, schema.sql, scopesById);
+-    if (!table) continue;
+-    if (schema.missingTables?.has(tableReferenceKey(table))) continue;
+-
+-    const columns = columnsForTable(table, schema);
+-    if (!columns) continue;
+-
+-    const columnNames = new Set(columns.map((item) => normalizeName(item.name)));
+-    if (columnNames.has(normalizeName(column.name))) continue;
+-    // Caché/IRIS arrow syntax refers to another table. The base-table
+-    // columns cannot establish whether that property exists.
+-    if (sql && arrowPropertyOffsets?.size && isIrisArrowPropertyOffset(sql, column.span, arrowPropertyOffsets)) continue;
+-    if (schema.databaseType === "tdengine" && normalizeName(column.name) === DBX_TDENGINE_TBNAME_COLUMN) {
+-      tdengineStableTables ??= tdengineStableTableKeys(schema.tables);
+-      if (tdengineStableTables.has(tableReferenceKey(table))) continue;
++    if (!table) {
++      if (!isMissingSqlServerJoinColumn(column, tables, schema, scope)) continue;
++    } else {
++      if (schema.missingTables?.has(tableReferenceKey(table)) || (schema.databaseType === "sqlserver" && isSqlVirtualTableReference(table, schema.databaseType))) continue;
++      const columns = columnsForTable(table, schema);
++      if (!columns) continue;
++
++      const columnNames = new Set(columns.map((item) => normalizeName(item.name)));
++      if (columnNames.has(normalizeName(column.name))) continue;
++      // Caché/IRIS arrow syntax refers to another table. The base-table
++      // columns cannot establish whether that property exists.
++      if (sql && arrowPropertyOffsets?.size && isIrisArrowPropertyOffset(sql, column.span, arrowPropertyOffsets)) continue;
++      if (schema.databaseType === "tdengine" && normalizeName(column.name) === DBX_TDENGINE_TBNAME_COLUMN) {
++        tdengineStableTables ??= tdengineStableTableKeys(schema.tables);
++        if (tdengineStableTables.has(tableReferenceKey(table))) continue;
++      }
+     }
+ 
+     // SQL engines allow SELECT projection aliases in ORDER BY/GROUP BY (and,
+@@ -424,9 +428,23 @@ function isUnquotedOracleBuiltinReference(column: SqlColumnReference, schema: Sq
+ }
+ 
+ export function isSqlVirtualTableReference(table: { name: string; schema?: string | null }, databaseType?: DatabaseType): boolean {
++  if (databaseType === "sqlserver") return /^[#@]/.test(table.name);
+   return databaseType === "mysql" && !table.schema && normalizeName(table.name) === "dual";
+ }
+ 
++function isMissingSqlServerJoinColumn(column: SqlColumnReference, tables: SqlTableReference[], schema: SqlSemanticDiagnosticSchema, scope?: SqlReferenceScope): boolean {
++  if (schema.databaseType !== "sqlserver" || column.qualifier || !scope?.direct_table_sources_only || scope.parent_id != null) return false;
++  const sources = tables.filter((table) => table.scope_id === scope.id);
++  if (sources.length < 2) return false;
++  const name = normalizeName(column.name);
++  return sources.every((table) => {
++    if (isSqlVirtualTableReference(table, schema.databaseType) || schema.missingTables?.has(tableReferenceKey(table))) return false;
++    const key = displayTableName(table);
++    const columns = schema.columnsByTable.get(key) ?? schema.columnsByTable.get(normalizeName(key));
++    return !!columns?.length && columns.every((item) => normalizeName(item.name) !== name);
++  });
++}
++
+ function isVisibleProjectionAlias(sql: string, span: SqlTextSpan, name: string, databaseType?: DatabaseType): boolean {
+   const range = sqlTextSpanToOffsetRange(sql, span);
+   if (!range) return false;
+```
+
+**File**: `apps/desktop/src/types/database.ts` (modified, +1/-0)
+```diff
+@@ -2317,6 +2317,7 @@ export interface SqlUnknownQualifier {
+ export interface SqlReferenceScope {
+   id: number;
+   parent_id?: number | null;
++  direct_table_sources_only?: boolean;
+ }
+ 
+ export interface SqlReferenceAnalysis {
+```
+
+**File**: `crates/dbx-sql-core/src/sql_analysis.rs` (modified, +60/-3)
+```diff
+@@ -110,6 +110,10 @@ pub struct SqlUnknownQualifier {
+ pub struct SqlReferenceScope {
+     pub id: usize,
+     pub parent_id: Option<usize>,
++    /// SQL Server scopes can check bare joined columns only when every source
++    /// is represented by a directly resolvable table reference.
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub direct_table_sources_only: Option<bool>,
+ }
+ 
+ /// A two-part qualified column reference (`alias.column`) captured for the
+@@ -1572,6 +1576,19 @@ impl Analyzer {
+                     self.visit_query_in_new_scope(query, None);
+                 }
+             }
++            Statement::If(conditional) if self.is_sqlserver => {
++                for block in std::iter::once(&conditional.if_block)
++                    .chain(&conditional.elseif_blocks)
++                    .chain(&conditional.else_block)
++                {
++                    if let Some(condition) = &block.condition {
++                        self.visit_expr(condition);
++                    }
++                    for statement in block.statements() {
++                        self.visit_statement(statement);
++                    }
++                }
++            }
+             Statement::Declare { stmts } if self.is_sqlserver => {
+                 for declaration in stmts {
+                     if let Some(query) = &declaration.for_query {
+@@ -1586,7 +1603,11 @@ impl Analyzer {
+     fn visit_query_in_new_scope(&mut self, query: &Query, parent_id: Option<usize>) {
+         let scope_id = self.next_scope_id;
+         self.next_scope_id += 1;
+-        self.scopes.push(SqlReferenceScope { id: scope_id, parent_id });
++        self.scopes.push(SqlReferenceScope {
++            id: scope_id,
++            parent_id,
++            direct_table_sources_only: self.is_sqlserver.then_some(true),
++        });
+         self.scope_stack.push(scope_id);
+         self.cte_scope_stack.push(HashSet::new());
+         self.visit_query(query);
+@@ -1661,7 +1682,11 @@ impl Analyzer {
+     fn visit_set_expr_in_child_scope(&mut self, set_expr: &SetExpr) {
+         let scope_id = self.next_scope_id;
+         self.next_scope_id += 1;
+-        self.scopes.push(SqlReferenceScope { id: scope_id, parent_id: self.current_scope_id() });
++        self.scopes.push(SqlReferenceScope {
++            id: scope_id,
++            parent_id: self.current_scope_id(),
++            direct_table_sources_only: self.is_sqlserver.then_some(true),
++        });
+         self.scope_stack.push(scope_id);
+         self.visit_set_expr(set_expr);
+         self.scope_stack.pop();
+@@ -1877,6 +1902,15 @@ impl Analyzer {
+     }
+ 
+     fn visit_table_factor(&mut self, factor: &TableFactor) {
++        if self.is_sqlserver {
++            let direct_table = matches!(factor, TableFactor::Table { name, args: None, .. }
++                if name.0.len() <= 3 && name.0.iter().all(|part| part.as_ident().is_some()) && !self.is_visible_cte(name));
++            if !direct_table {
++                if let Some(scope_id) = self.current_scope_id() {
++                    self.scopes[scope_id].direct_table_sources_only = Some(false);
++                }
++            }
++        }
+         match factor {
+             TableFactor::Table { name, alias, args, .. } => {
+                 // Qualified names remain physical objects even when their final component matches a visible CTE.
+@@ -2073,9 +2107,13 @@ impl Analyzer {
+     fn visit_function_call_args(&mut self, name: &ObjectName, args: &FunctionArguments) {
+         let sqlserver_datepart_function = self.is_sqlserver.then(|| sqlserver_datepart_function_name(name)).flatten();
+         let mysql_timestamp_function = self.is_mysql && is_mysql_timestamp_function(name);
++        // The first argument of SQL Server's SELECT INTO IDENTITY function is a type.
++        let sqlserver_identity_function = self.is_sqlserver
++            && matches!(name.0.as_slice(), [part] if part.as_ident().is_some_and(|ident| ident.quote_style.is_none() && ident.value.eq_ignore_ascii_case("IDENTITY")));
+         self.visit_function_args_skipping(args, |index, arg| {
+             index == 0
+-                && ((mysql_timestamp_function && is_mysql_timestamp_unit(arg))
++                && (sqlserver_identity_function
++                    || (mysql_timestamp_function && is_mysql_timestamp_unit(arg))
+                     || sqlserver_datepart_function
+                         .is_some_and(|function_name| is_sqlserver_datepart_argument(function_name, arg)))
+         });
+@@ -2117,6 +2155,9 @@ impl Analyzer {
+     }
+ 
+     fn push_column(&mut self, qualifier: Option<String>, ident: &Ident) {
++        if self.is_sqlserver && qualifier.is_none() && ident.quote_style.is_none() && ident.value.starts_with('@') {
++            return;
++        }
+         let span: SqlTextSpan = ident.span.into();
+         if let Some(scope_id) = self.current_scope_id() {
+             self.columns.push(SqlColumnReference {
+@@ -2695,6 +2736,22 @@ mod table_reference_qualifier_tests {
+ 
+```
+
+---
+
+### Incident Patch 2: `89ad4b76` (2026-12-23)
+**Commit Message**: fix(release): verify agent publication before publishing daily betas
+
+**File**: `.github/scripts/agent-release-tags.mjs` (added, +15/-0)
+```diff
+@@ -0,0 +1,15 @@
++// Both the beta planner and the actual build must compare against the same
++// version, even for lightweight tags whose creator date is the commit date.
++import { execFileSync } from "node:child_process";
++
++export function agentReleaseTags() {
++  return execFileSync("git", ["tag", "--list", "agents-v*", "--sort=-version:refname"], { encoding: "utf8" })
++    .split("\n")
++    .filter((tag) => /^agents-v\d+\.\d+\.\d+$/.test(tag));
++}
++
++export function previousAgentTag(current) {
++  const [latest, previous] = agentReleaseTags();
++  if (latest !== current || !current) throw new Error(`Refusing to publish ${current}. Expected the newest agent tag ${latest}.`);
++  return previous ?? "";
 +}
 ```
 
-**File**: `apps/desktop/src/stores/connection/connectionLifecycle.ts` (modified, +8/-8)
+**File**: `.github/scripts/beta-retry-watchdog.mjs` (modified, +22/-3)
 ```diff
-@@ -16,8 +16,7 @@ import { connectionNeedsPasswordPrompt, pluginConnectionNeedsPasswordPrompt } fr
- import { isSavedCredential } from "@/lib/security/passwordViewer";
- import { createFrontendPluginRegistry } from "@/lib/plugins/frontendPlugin";
- import { connectionConfigFingerprint } from "@/lib/connection/connectionDatabaseInfo";
--import { cancelObjectDdlLoadsForConnection } from "@/lib/metadata/objectDdlCache";
--import { cancelObjectMetadataLoadsForConnection } from "@/lib/metadata/objectMetadataCache";
-+import { invalidateObjectDdlCache } from "@/lib/metadata/objectDdlCache";
- import { clearMetadataRuntimeCacheForConnection } from "@/lib/metadata/metadataRuntimeCache";
- import { invalidateObjectBrowserRowsCache } from "@/lib/table/objectBrowserRowsCache";
- import i18n, { currentLocale } from "@/i18n";
-@@ -761,8 +760,7 @@ export function createConnectionLifecycle({
-     clearConnectionPoolState(connectionId);
-     if (activeConnectionId.value === connectionId) activeConnectionId.value = null;
-     invalidateCompletionCache(connectionId);
--    cancelObjectDdlLoadsForConnection(connectionId);
--    cancelObjectMetadataLoadsForConnection(connectionId);
-+    await invalidateObjectDdlCache({ connectionId });
-     await disconnectRequest;
-     return true;
-   }
-@@ -966,8 +964,11 @@ export function createConnectionLifecycle({
-       node.children = [];
-     }
-     clearConnectionRootMetadataLoad(connectionId);
--    cancelObjectDdlLoadsForConnection(connectionId);
--    cancelObjectMetadataLoadsForConnection(connectionId);
-+    // A reconnect is a metadata freshness boundary: drop the persisted DDL /
-+    // object-metadata snapshots too, otherwise another session's DDL survives
-+    // until their 24h TTL. The tree snapshot below is kept only for rendering
-+    // names before the remote refresh.
-+    await invalidateObjectDdlCache({ connectionId });
-     clearMetadataRuntimeCacheForConnection(connectionId);
-     // Disconnecting only tears down the live session. Keep the schema snapshot so
-     // reconnecting can render databases and table names before the remote refresh.
-@@ -1077,8 +1078,7 @@ export function createConnectionLifecycle({
-         markConnectionHealthChecked(connectionId);
-       } else {
-         clearConnectionNodeLoading(connectionId);
--        cancelObjectDdlLoadsForConnection(connectionId);
--        cancelObjectMetadataLoadsForConnection(connectionId);
-+        await invalidateObjectDdlCache({ connectionId });
-         clearMetadataRuntimeCacheForConnection(connectionId);
-         connectedIds.value.delete(connectionId);
-         clearEtcdAccessCapabilities(connectionId);
-```
-
-**File**: `crates/dbx-core/src/query/object_cache.rs` (modified, +3/-1)
-```diff
-@@ -38,7 +38,9 @@ pub fn object_metadata_cache_prefix(connection_id: &str, database: &str) -> Stri
+@@ -9,7 +9,7 @@
+ //   - only runs that failed within the last 2 days
+ //   - only the newest qualifying run (older stranded drafts are superseded)
+ //   - the tag's GitHub release must still be a draft (published betas are done)
+-//   - no release may have been published after the run started (already superseded)
++//   - no app release may have been published after the run started (already superseded)
+ //   - run_attempt must be 1 (retry once; a second failure stays for a human)
  
- /// Conservative cache policy, separate from SQL authorization. A failed DDL
- /// attempt may already have committed, so callers apply this even on errors.
--pub(crate) fn sql_may_change_object_metadata(sql: &str, db_type: Option<DatabaseType>) -> bool {
-+/// Also used by MCP backends to decide when to notify a running desktop UI
-+/// that its in-memory metadata/DDL caches are stale.
-+pub fn sql_may_change_object_metadata(sql: &str, db_type: Option<DatabaseType>) -> bool {
-     let statements = match db_type {
-         Some(db_type) => crate::sql::split_sql_statements_for_database(sql, db_type),
-         None => crate::sql::split_sql_statements(sql),
-```
-
-**File**: `crates/dbx-mcp/src/backend.rs` (modified, +24/-0)
-```diff
-@@ -568,6 +568,12 @@ pub trait DbxBackend: Send + Sync {
-         let _ = (path, body);
-         Err(DBX_NOT_RUNNING_MESSAGE.to_string())
-     }
-+    /// Best-effort hint that schema-changing SQL executed, so a running
-+    /// desktop UI can drop its in-memory object metadata/DDL caches and
-+    /// refresh the visible tree. Headless and Web backends ignore it.
-+    async fn notify_metadata_changed(&self, connection_id: &str, database: &str, sql: &str) {
-+        let _ = (connection_id, database, sql);
-+    }
-     async fn approve_high_risk_sql(&self, connection_id: &str, database: &str, sql: &str) -> Result<String, String> {
-         let _ = (connection_id, database, sql);
-         Err("SQL_BLOCKED: Desktop approval is unavailable for this MCP backend.".to_string())
-@@ -2040,6 +2046,24 @@ impl DbxBackend for LocalBackend {
-             Err(response.text().await.unwrap_or_else(|_| "DBX bridge request failed.".to_string()))
-         }
-     }
-+
-+    async fn notify_metadata_changed(&self, connection_id: &str, database: &str, sql: &str) {
-+        // Persisted object caches were already invalidated by the core query
-+        // path; the desktop renderer still holds in-memory copies. Never delay
-+        // or fail the MCP result when no desktop bridge is listening.
-+        let _ = tokio::time::timeout(
-+            std::time::Duration::from_secs(2),
-+            self.bridge_request(
-+                "/metadata-changed",
-+                json!({
-+                    "connection_id": connection_id,
-+                    "database": database,
-+                    "sql": sql,
-+                }),
-+            ),
-+        )
-+        .await;
-+    }
+ import { execFileSync } from "node:child_process";
+@@ -27,7 +27,7 @@ const runs = ghJson([
+   "--workflow", "release.yml",
+   "--status", "failure",
+   "--limit", "30",
+-  "--json", "databaseId,headBranch,attempt,createdAt,event",
++  "--json", "databaseId,headBranch,headSha,attempt,createdAt,event",
+ ]);
+ 
+ const candidates = runs
+@@ -84,13 +84,32 @@ const published = ghJson([
+   "--json", "tagName,publishedAt",
+ ]);
+ const supersededBy = published.find(
+-  (rel) => rel.tagName !== tag && Date.parse(rel.publishedAt) > Date.parse(run.createdAt),
++  (rel) => /^v\d+\.\d+\.\d+(-beta\.\d{8}\.\d+)?$/.test(rel.tagName) && rel.tagName !== tag && Date.parse(rel.publishedAt) > Date.parse(run.createdAt),
+ );
+ if (supersededBy) {
+   console.log(`Skip: ${supersededBy.tagName} was published after this run started.`);
+   process.exit(0);
  }
  
- #[async_trait]
++// A retry of publish cannot repair a separate Agents Release. Preserve the
++// single automatic retry until the exact release that blocked this beta succeeds.
++const { jobs } = ghJson(["api", `repos/${repo}/actions/runs/${run.databaseId}/jobs?per_page=100`]);
++const gatePrefix = "Wait for the matching Agents Release ";
++const blocked = jobs.flatMap((job) => job.steps ?? [])
++  .find((step) => step.conclusion === "failure" && step.name.startsWith(gatePrefix));
++if (blocked) {
++  // Client-only betas depend on an earlier commit. Older gate names only
++  // included the tag and always referred to the beta commit itself.
++  const [blockedTag, agentSha = run.headSha] = blocked.name.slice(gatePrefix.length).split(" at ");
++  const { workflow_runs: builds } = ghJson(["api", `repos/${repo}/actions/workflows/agents-release.yml/runs?head_sha=${agentSha}`]);
++  const matching = builds.filter((build) => build.head_branch === blockedTag && build.head_sha === agentSha);
++  const release = matching.find((build) => build.event === "push") ?? matching.find((build) => build.conclusion === "success");
++  if (release?.conclusion !== "success") {
++    console.log(`Skip: waiting for ${blockedTag} to succeed before retrying publish.`);
++    process.exit(0);
++  }
++}
++
+ console.log(`Retrying failed jobs of run ${run.databaseId}.`);
+ execFileSync(
+   "gh",
+```
+
+**File**: `.github/scripts/daily-beta-release.test.mjs` (modified, +59/-1)
+```diff
+@@ -1,5 +1,5 @@
+ import assert from "node:assert/strict";
+-import { chmodSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
++import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+ import { tmpdir } from "node:os";
+ import { join } from "node:path";
+ import { spawnSync } from "node:child_process";
+@@ -64,6 +64,7 @@ process.exit(1);
+       PATH: `${root}:${process.env.PATH}`,
+       MOCK_GH_STATE: statePath,
+       GITHUB_REPOSITORY: "example/dbx",
++      GITHUB_REF: "refs/heads/main",
+       GITHUB_SHA: "a".repeat(40),
+       REQUESTED_BASE_VERSION: "0.6.60",
+       FORCE_BUILD: "",
+@@ -80,6 +81,13 @@ test("daily beta creates a real tag before creating the draft and dispatching it
+   assert.equal(result.status, 0, result.stderr);
+   assert.match(result.state.dispatched, /^v0\.6\.60-beta\.\d{8}\.1$/);
+   assert.equal(result.state.sha, "a".repeat(40));
++  assert.ok(result.state.calls.at(-1).includes("release_agents=true"));
++});
++
++test("manual beta from another branch cannot publish shared drivers", () => {
++  const result = runDaily({ GITHUB_REF: "refs/heads/feature" });
++  assert.equal(result.status, 0, result.stderr);
++  assert.ok(result.state.calls.at(-1).includes("release_agents=false"));
+ });
+ 
+ test("daily beta skips a tag left behind without a release", () => {
+@@ -95,3 +103,53 @@ test("daily beta refuses to create refs when the workflow dispatch token is abse
+   assert.equal(result.state.tag, undefined);
+   assert.equal(result.state.release, undefined);
+ });
++
++test("agent publication does not supersede a failed daily beta for the retry watchdog", (t) => {
++  const root = mkdtempSync(join(tmpdir(), "dbx-beta-watchdog-"));
++  t.after(() => rmSync(root, { recursive: true, force: true }));
++  const gh = join(root, "gh");
++  writeFileSync(
++    gh,
++    `#!/usr/bin/env node
++const args = process.argv.slice(2);
++if (args[1] === "list" && args[0] === "run") {
++  console.log(JSON.stringify(args.includes("failure") ? [{
++    databaseId: 42, headBranch: "v1.0.1-beta.20261222.1", headSha: "abc", attempt: 1,
++    createdAt: new Date(Date.now() - 60000).toISOString(),
++  }] : []));
++} else if (args[0] === "api" && args[1].includes("/runs/42/jobs")) {
++  const name = "Wait for the matching Agents Release agents-v0.2.176" + (process.env.AGENT_SHA ? " at " + process.env.AGENT_SHA : "");
++  const steps = process.env.AGENT_STATUS ? [{ name, conclusion: "failure" }] : [];
++  console.log(JSON.stringify({ jobs: [{ steps }] }));
++} else if (args[0] === "api" && args[1].endsWith("agents-release.yml/runs?head_sha=" + (process.env.AGENT_SHA || "abc"))) {
++  console.log(JSON.stringify({ workflow_runs: [
++    { head_branch: "agents-v0.2.175", head_sha: "abc", conclusion: "success" },
++    { head_branch: "agents-v0.2.176", head_sha: process.env.AGENT_SHA || "abc", event: "push", conclusion: process.env.AGENT_STATUS },
++    { head_branch: "agents-v0.2.176", head_sha: "abc", event: "workflow_dispatch", conclusion: "success" },
++  ] }));
++} else if (args[1] === "view") {
++  console.log('{"isDraft":true}');
++} else if (args[1] === "list") {
++  console.log(JSON.stringify([{ tagName: process.env.PUBLISHED_TAG, publishedAt: new Date().toISOString() }]));
++} else if (args[1] === "rerun") {
++  console.log(args.join(" "));
++} else process.exit(1);
++`,
++    { mode: 0o755 },
++  );
++  function run(tag, agentStatus = "", agentSha = "") {
++    const result = spawnSync(process.execPath, [join(import.meta.dirname, "beta-retry-watchdog.mjs")], {
++      env: { ...process.env, PATH: `${root}:${process.env.PATH}`, GITHUB_REPOSITORY: "example/dbx", PUBLISHED_TAG: tag, AGENT_STATUS: agentStatus, AGENT_SHA: agentSha },
++      encoding: "utf8",
++    });
++    assert.equal(result.status, 0, result.stderr);
++    return result.stdout;
++  }
++  assert.match(run("agents-v0.2.176"), /run rerun 42 --repo example\/dbx --failed/);
++  assert.match(run("agents-v0.2.176", "failure"), /Skip: waiting for agents-v0.2.176/);
++  assert.match(run("agents-v0.2.176", "success"), /run rerun 42 --repo example\/dbx --failed/);
++  assert.match(run("agents-v0.2.176", "failure", "def"), /Skip: waiting for agents-v0.2.176/);
++  assert.match(run("agents-v0.2.176", "success", "def"), /run rerun 42 --repo example\/dbx --failed/);
++  assert.match(run("v1.0.1-beta.20261222.2"), /Skip: v1.0.1-beta/);
++  assert.match(run("v1.0.1"), /Skip: v1.0.1 was published/);
++});
+```
+
+**File**: `.github/scripts/plan-beta-agents.mjs` (added, +51/-0)
+```diff
+@@ -0,0 +1,51 @@
++// Run in a full checkout of the daily beta tag. The agents-v* workflow reads
++// the same files at the same commit and owns version bumps and asset reuse.
++import { execFileSync } from "node:child_process";
++import { appendFileSync, readFileSync } from "node:fs";
++import { evaluateAgentVersionBump, parseLegacyStandaloneProjects, resolveAgentReleaseBaseline, shouldBuildAgentJre } from "./bump-agent-versions.mjs";
++import { agentReleaseTags } from "./agent-release-tags.mjs";
++
++function git(...args) {
++  return execFileSync("git", args, { encoding: "utf8" }).trim();
++}
++
++function plan() {
++  const { GITHUB_SHA: sha, GITHUB_REF_NAME: beta } = process.env;
++  if (!/^v\d+\.\d+\.\d+-beta\.\d{8}\.\d+$/.test(beta) || git("rev-parse", "HEAD") !== sha || git("merge-base", "origin/main", "HEAD") !== sha) {
++    throw new Error("Only a beta tag built from main can publish shared agents.");
++  }
++
++  const [previous] = agentReleaseTags();
++  if (!previous) throw new Error("Cannot determine the previous agents release.");
++  const previousSha = git("rev-parse", previous + "^{commit}");
++  // Reruns must wait for the original build, even if it failed after tagging.
++  if (previousSha === sha) return { tag: previous, sha, create: false };
++  if (git("merge-base", previous, "HEAD") !== previousSha) {
++    throw new Error(`Refusing to publish an older or divergent beta over ${previous}.`);
++  }
++  if (git("rev-parse", "refs/tags/agents-latest^{commit}") !== previousSha) {
++    throw new Error(`${previous} has not reached agents-latest. Finish or recover that release before publishing another beta.`);
++  }
++
++  const baseline = resolveAgentReleaseBaseline({ prevTag: previous });
++  const { changedModules } = evaluateAgentVersionBump({
++    versions: JSON.parse(readFileSync("agents/versions.json", "utf8")),
++    prevVersions: baseline.versions,
++    legacyStandaloneModules: parseLegacyStandaloneProjects(readFileSync("agents/build.gradle", "utf8")),
++    changedFiles: baseline.changedFiles,
++  });
++  const buildJre = shouldBuildAgentJre(baseline.changedFiles);
++  if (!changedModules.length && !buildJre) {
++    // agents-latest moves before the registry upload. Even a client-only beta
++    // must wait for the publication at the previous tag's commit to succeed.
++    console.log(`No driver or JRE changes since ${previous}. Verify its publication before releasing the beta.`);
++    return { tag: previous, sha: previousSha, create: false };
++  }
++  console.log(`Changed agents since ${previous}: ${changedModules.join(", ") || "none"}. Rebuild JRE: ${buildJre}`);
++  const tag = previous.replace(/\d+$/, (patch) => String(Number(patch) + 1));
++  return { tag, sha, create: true };
++}
++
++const { tag, sha, create } = plan();
++console.log(`${create ? "Create" : "Reuse"} ${tag} at ${sha}`);
++appendFileSync(process.env.GITHUB_OUTPUT, `tag=${tag}\nsha=${sha}\ncreate=${create}\n`);
+```
+
+**File**: `.github/scripts/plan-beta-agents.test.mjs` (added, +194/-0)
+```diff
+@@ -0,0 +1,194 @@
++import assert from "node:assert/strict";
++import { execFileSync, spawnSync } from "node:child_process";
++import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { dirname, join } from "node:path";
++import test from "node:test";
++import { fileURLToPath } from "node:url";
++
++const planner = fileURLToPath(new URL("./plan-beta-agents.mjs", import.meta.url));
++const workflow = readFileSync(new URL("../workflows/release.yml", import.meta.url), "utf8");
++
++function checkout(t) {
++  const cwd = mkdtempSync(join(tmpdir(), "dbx-beta-agents-"));
++  t.after(() => rmSync(cwd, { recursive: true, force: true }));
++  const git = (...args) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
++  git("init", "-q");
++  git("config", "user.name", "test");
++  git("config", "user.email", "test@example.com");
++  function commit(file, data, subject = "change") {
++    mkdirSync(dirname(join(cwd, file)), { recursive: true });
++    writeFileSync(join(cwd, file), data);
++    git("add", file);
++    git("-c", "commit.gpgsign=false", "commit", "-qm", subject);
++    git("update-ref", "refs/remotes/origin/main", "HEAD");
++  }
++  commit("agents/build.gradle", "");
++  commit("agents/drivers/kingbase-go/main.go", "package main");
++  commit("agents/versions.json", '{"kingbase":"0.1.77"}');
++  git("tag", "agents-v0.2.9");
++  git("tag", "agents-v0.2.10");
++  git("tag", "agents-latest");
++  function plan(extra = {}) {
++    const output = join(cwd, "outputs");
++    writeFileSync(output, "");
++    const result = spawnSync(process.execPath, [planner], {
++      cwd,
++      encoding: "utf8",
++      env: { ...process.env, GITHUB_OUTPUT: output, GITHUB_REF_NAME: "v0.6.85-beta.20261222.1", GITHUB_SHA: git("rev-parse", "HEAD"), ...extra },
++    });
++    return { ...result, output: readFileSync(output, "utf8") };
++  }
++  return { git, commit, plan };
++}
++
++function expectedPlan(git, tag, create) {
++  const sha = git("rev-parse", create ? "HEAD" : tag + "^{commit}");
++  return `tag=${tag}\nsha=${sha}\ncreate=${create}\n`;
++}
++
++test("beta uses the last driver tag, skips sync and tests, and reuses a tag on retry", (t) => {
++  const { git, commit, plan } = checkout(t);
++  commit("agents/versions.json", '{"kingbase":"0.1.78"}', "chore: bump module versions [skip ci]");
++  commit("agents/drivers/kingbase-go/auth_test.go", "package main");
++  commit("apps/desktop/client.ts", "client");
++  const skipped = plan();
++  assert.equal(skipped.status, 0, skipped.stderr);
++  assert.equal(skipped.output, expectedPlan(git, "agents-v0.2.10", false));
++  commit("agents/drivers/kingbase-go/third_party/gokb/conn.go", "package gokb");
++  git("tag", "v0.6.85-beta.20261221.1");
++  commit("apps/desktop/client.ts", "next client");
++  const changed = plan();
++  assert.equal(changed.status, 0, changed.stderr);
++  assert.match(changed.stdout, /kingbase/);
++  assert.equal(changed.output, expectedPlan(git, "agents-v0.2.11", true));
++  git("tag", "agents-v0.2.11");
++  assert.equal(plan().output, expectedPlan(git, "agents-v0.2.11", false));
++  commit("apps/desktop/client.ts", "later client");
++  assert.match(plan().stderr, /has not reached agents-latest/);
++});
++
++test("a client-only beta stays in draft after agents-latest moved but the registry upload failed", (t) => {
++  const { git, commit, plan } = checkout(t);
++  commit("agents/drivers/kingbase-go/main.go", "new");
++  const tag = "agents-v0.2.11";
++  const sha = git("rev-parse", "HEAD");
++  git("tag", tag);
++  git("tag", "-f", "agents-latest", tag);
++  commit("apps/desktop/client.ts", "later client");
++  const beta = git("rev-parse", "HEAD");
++  const result = plan();
++  assert.equal(result.status, 0, result.stderr);
++  assert.equal(result.output, expectedPlan(git, tag, false));
++
++  const run = { head_branch: tag, head_sha: sha, event: "push", status: "completed", conclusion: "success" };
++  const failed = checkGate([
++    { ...run, head_sha: beta },
++    { ...run, head_branch: "agents-v0.2.10" },
++    { ...run, conclusion: "failure" },
++  ], tag, sha, beta);
++  assert.notEqual(failed.status, 0);
++  assert.match(failed.stdout, /Recover agents-v0.2.11/);
++  const recovered = checkGate([{ ...run, run_attempt: 2 }], tag, sha, beta);
++  assert.equal(recovered.status, 0, recovered.stderr);
++});
++
++test("older, non-main and non-beta sources cannot replace shared drivers", (t) => {
++  const { git, commit, plan } = checkout(t);
++  commit("agents/drivers/kingbase-go/main.go", "new");
++  assert.match(plan({ GITHUB_REF_NAME: "v0.6.85" }).stderr, /Only a beta/);
++  git("update-ref", "refs/remotes/origin/main", "HEAD^");
++  assert.match(plan().stderr, /Only a beta/);
++  git("update-ref", "refs/remotes/origin/main", "HEAD");
++  git("tag", "agents-v0.2.11");
++  git("checkout", "-q", "--detach", "HEAD^");
++  assert.match(plan().stderr, /older or divergent/);
++});
++
++test("JRE-only changes use the same numeric predecessor for planning and recovery"
+```
+
+**File**: `.github/workflows/agents-release.yml` (modified, +26/-1)
+```diff
+@@ -3,6 +3,8 @@ name: Agents Release
+ on:
+   push:
+     tags: ["agents-v*"]
++  # Recover a tag whose push event did not start a run. Never retag a release.
++  workflow_dispatch:
+ 
+ permissions:
+   contents: write
+@@ -14,6 +16,9 @@ concurrency:
+ jobs:
+   bump-versions:
+     runs-on: ubuntu-latest
++    permissions:
++      contents: read
++      actions: read
+     outputs:
+       versions: ${{ steps.bump.outputs.versions }}
+       prev_versions: ${{ steps.bump.outputs.prev_versions }}
+@@ -26,6 +31,9 @@ jobs:
+       build_jre: ${{ steps.bump.outputs.build_jre }}
+       reuse_jre: ${{ steps.bump.outputs.reuse_jre }}
+     steps:
++      - name: Reject recovery outside upstream agent tags
++        if: github.event_name == 'workflow_dispatch' && (github.repository != 't8y2/dbx' || github.ref_type != 'tag' || !startsWith(github.ref_name, 'agents-v'))
++        run: exit 1
+       - uses: actions/checkout@v7
+         with:
+           fetch-depth: 0
+@@ -37,7 +45,24 @@ jobs:
+         run: |
+           LEGACY_REPO="https://github.com/t8y2/dbx-agents.git"
+           LEGACY_BASE_TAG="v0.2.33"
+-          PREV_TAG=$(git tag --sort=-creatordate | grep '^agents-v' | sed -n '2p')
++          PREV_TAG=$(node --input-type=module -e '
++            import { previousAgentTag } from "./.github/scripts/agent-release-tags.mjs";
++            console.log(previousAgentTag(process.env.GITHUB_REF_NAME));
++          ')
++          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
++            git merge-base --is-ancestor HEAD origin/main
++            if [[ "$(git rev-parse "refs/tags/$GITHUB_REF_NAME^{commit}")" != "$GITHUB_SHA" || -z "$PREV_TAG" ||
++                  "$(git rev-parse "refs/tags/$PREV_TAG^{commit}")" != "$(git rev-parse 'refs/tags/agents-latest^{commit}')" ]]; then
++              echo "::error::Recovery requires the original tag commit and its predecessor at agents-latest."
++              exit 1
++            fi
++            git merge-base --is-ancestor "$PREV_TAG" HEAD
++            runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/agents-release.yml/runs?head_sha=$GITHUB_SHA&event=push")
++            if [[ "$(jq -r --arg tag "$GITHUB_REF_NAME" 'any(.workflow_runs[]; .head_branch == $tag)' <<<"$runs")" != false ]]; then
++              echo "::error::A push run already exists for $GITHUB_REF_NAME. Retry that run instead."
++              exit 1
++            fi
++          fi
+           SKIP_BUMP=false
+           MIGRATED_FIRST_RELEASE=false
+           PREV_VERSIONS_FILE=""
+```
+
+**File**: `.github/workflows/daily-beta-release.yml` (modified, +8/-3)
+```diff
+@@ -134,13 +134,15 @@ jobs:
+           # Chinese, section-grouped notes like the stable releases. The script
+           # exits non-zero when the window has no user-visible changes or the
+           # model is unavailable, so the release still publishes either way.
+-          previous_tag="$(gh release list --repo "$GITHUB_REPOSITORY" --limit 20 --json tagName,isDraft \
+-            --jq '[.[] | select(.isDraft == false) | .tagName] | .[0] // empty')"
++          # Component releases may be newer than the last published app.
++          previous_tag="$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --exclude-drafts --json tagName \
++            --jq '[.[].tagName | select(test("^v[0-9]+[.][0-9]+[.][0-9]+(-beta[.][0-9]{8}[.][0-9]+)?$"))][0] // empty')"
+           notes_args=(--generate-notes)
+           if [[ -n "$previous_tag" ]] && notes="$(node .github/scripts/beta-release-notes.mjs --tag "$tag" --previous "$previous_tag" --ai)"; then
+             printf '%s\n' "$notes" > /tmp/beta-release-notes.md
+             notes_args=(--notes-file /tmp/beta-release-notes.md)
+           else
++            if [[ -n "$previous_tag" ]]; then notes_args+=(--notes-start-tag "$previous_tag"); fi
+             echo "::warning::Beta release notes fell back to GitHub's generated notes (previous=${previous_tag:-none})."
+           fi
+           gh release create "$tag" \
+@@ -149,8 +151,11 @@ jobs:
+             --draft \
+             --title "DBX ${base_version} Beta ${date_suffix}.${sequence}" \
+             "${notes_args[@]}"
++          # Only main may update the registry shared with stable clients.
++          release_agents=false
++          if [[ "$GITHUB_REF" == refs/heads/main ]]; then release_agents=true; fi
+           GH_TOKEN="$RELEASE_WORKFLOW_TOKEN" gh workflow run release.yml \
+             --repo "$GITHUB_REPOSITORY" \
+             --ref "$tag" \
+-            -f release_tag="$tag"
++            -f release_tag="$tag" -f release_agents="$release_agents"
+           echo "Created beta draft release ${tag} and dispatched the Release workflow explicitly."
+```
+
+**File**: `.github/workflows/release.yml` (modified, +79/-1)
+```diff
+@@ -10,6 +10,10 @@ on:
+         description: "Tag containing the draft release to build"
+         required: true
+         type: string
++      release_agents:
++        description: "Publish changed drivers from this main-branch beta to the shared registry"
++        type: boolean
++        default: false
+ 
+ permissions:
+   contents: write
+@@ -24,7 +28,16 @@ jobs:
+   release-ready:
+     name: Verify draft release
+     runs-on: ubuntu-latest
++    outputs:
++      agent_tag: ${{ steps.agents.outputs.tag }}
++      agent_sha: ${{ steps.agents.outputs.sha }}
+     steps:
++      - name: Validate requested agent release source
++        if: inputs.release_agents && (github.repository != 't8y2/dbx' || github.ref_type != 'tag' || github.ref_name != inputs.release_tag || !contains(inputs.release_tag, '-beta.'))
++        run: |
++          echo "::error::For driver publication, dispatch on the upstream beta tag matching release_tag."
++          exit 1
++
+       - name: Wait for the draft release
+         env:
+           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+@@ -46,6 +59,38 @@ jobs:
+           echo "Agent-created draft release was not ready for ${RELEASE_TAG}." >&2
+           exit 1
+ 
++      - name: Checkout daily beta with agent history
++        id: beta-source
++        if: inputs.release_agents
++        uses: actions/checkout@v7
++        with:
++          fetch-depth: 0
++          persist-credentials: false
++      - name: Detect unpublished driver changes
++        id: agents
++        if: steps.beta-source.outcome == 'success'
++        run: node .github/scripts/plan-beta-agents.mjs
++      # The default GITHUB_TOKEN would suppress the agents-v* push workflow.
++      - name: Create DBX bot tag token
++        id: agent-token
++        if: steps.agents.outputs.create == 'true'
++        uses: actions/create-github-app-token@v3
++        with:
++          app-id: ${{ vars.DBX_BOT_APP_ID }}
++          private-key: ${{ secrets.DBX_BOT_PRIVATE_KEY }}
++          owner: ${{ github.repository_owner }}
++          repositories: dbx
++          permission-contents: write
++          permission-workflows: write
++      - name: Trigger Agents Release at the beta commit
++        if: steps.agents.outputs.create == 'true'
++        env:
++          GH_TOKEN: ${{ steps.agent-token.outputs.token }}
++          AGENT_TAG: ${{ steps.agents.outputs.tag }}
++        run: |
++          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
++            -f "ref=refs/tags/$AGENT_TAG" -f "sha=$GITHUB_SHA"
++
+   kylin-beta:
+     # Upload to the same draft as the desktop matrix. Stable packages are
+     # rebuilt by Publish Packages, including for plain version tags.
+@@ -1152,12 +1197,45 @@ jobs:
+     # Keep the release as a draft until every release-blocking platform job passes.
+     # Nix packaging and the Windows 7 static-browser build are advisory and
+     # upload their release assets independently of publication.
+-    needs: [cleanup-release-signatures, docker-manifest, fnos-package, jdbc-plugin, static-browser]
++    needs: [release-ready, cleanup-release-signatures, docker-manifest, fnos-package, jdbc-plugin, static-browser]
+     runs-on: ubuntu-latest
+     permissions:
+       contents: write
+       actions: write
+     steps:
++      # Let the two builds run in parallel. A versioned GitHub release exists
++      # before asset upload and registry promotion, so check the workflow result.
++      - name: Wait for the matching Agents Release ${{ needs.release-ready.outputs.agent_tag }} at ${{ needs.release-ready.outputs.agent_sha }}
++        if: inputs.release_agents
++        timeout-minutes: 60
++        env:
++          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
++          AGENT_TAG: ${{ needs.release-ready.outputs.agent_tag }}
++          AGENT_SHA: ${{ needs.release-ready.outputs.agent_sha }}
++        shell: bash
++        run: |
++          set -euo pipefail
++          : "${AGENT_TAG:?Missing agent release tag}" "${AGENT_SHA:?Missing agent release commit}"
++          endpoint="repos/$GITHUB_REPOSITORY/actions/workflows/agents-release.yml/runs?head_sha=$AGENT_SHA"
++          for attempt in {1..120}; do
++            run="$(gh api "$endpoint" | jq -c --arg tag "$AGENT_TAG" --arg sha "$AGENT_SHA" \
++              '[.workflow_runs[] | select(.head_branch == $tag and .head_sha == $sha)] |
++               (map(select(.event == "push"))[0] // map(select(.conclusion == "success"))[0] // .[0])')"
++            if [[ "$run" == null && "$attempt" -ge 5 ]]; then
++              echo "::error::No Agents Release run found for $AGENT_TAG at $AGENT_SHA. Check the tag's publication before retrying publish."
++              exit 1
++            fi
++            if [[ "$(jq -r .status <<<"$run")" == completed ]]; then
++              echo "$AGENT_TAG: $(jq -r '.html_url, .conclusion' <<<"$run")"
++              if [[ "$(jq -r .conclusion <<<"$run")" == success ]]; then exit 0; fi
++              echo "::error::Recover $AGENT_TAG before retrying this beta."
++              exit 1
++            fi
++   
+```
+
+---
+
+### Incident Patch 3: `6ec6a018` (2026-12-23)
+**Commit Message**: fix(postgres): preserve virtual database aliases in catalog queries
+
+**File**: `crates/dbx-core/src/schema/mod.rs` (modified, +27/-3)
+```diff
+@@ -26,6 +26,8 @@ mod agent_pg_sequences;
+ mod external_table_filter_tests;
+ mod kingbase;
+ mod postgres_view_comments;
++#[cfg(test)]
++mod postgres_virtual_database_tests;
+ pub(crate) use postgres_view_comments::enrich_postgres_view_ddl_with_comments;
+ mod mongodb_columns;
+ mod oracle_ddl_indexes;
+@@ -279,7 +281,13 @@ async fn list_database_storage_once(
+         return Ok(Vec::new());
+     }
+ 
+-    match tokio::time::timeout(DATABASE_STORAGE_TIMEOUT, db::postgres::list_database_storage(&pool, &requested)).await {
++    let alias_mode = postgres_database_alias_mode(config.as_ref());
++    match tokio::time::timeout(
++        DATABASE_STORAGE_TIMEOUT,
++        db::postgres::list_database_storage_with_alias_mode(&pool, &requested, alias_mode),
++    )
++    .await
++    {
+         Ok(result) => result,
+         Err(_) => {
+             log::warn!(
+@@ -780,7 +788,9 @@ async fn list_databases_once(state: &AppState, connection_id: &str) -> Result<Ve
+         PoolKind::Postgres(p) if db_config.as_ref().is_some_and(|config| config.db_type == DatabaseType::OpenGauss) => {
+             db::postgres::list_opengauss_databases(p).await
+         }
+-        PoolKind::Postgres(p) => db::postgres::list_databases(p).await,
++        PoolKind::Postgres(p) => {
++            db::postgres::list_databases_with_alias_mode(p, postgres_database_alias_mode(db_config.as_ref())).await
++        }
+         PoolKind::Sqlite(p) => db::sqlite::list_databases(p).await,
+         PoolKind::Rqlite(client) => db::rqlite_driver::list_databases(client).await,
+         PoolKind::Turso(client) => db::turso_driver::list_databases(client).await,
+@@ -803,6 +813,19 @@ fn uses_shared_database_comments(config: &ConnectionConfig) -> bool {
+     }
+ }
+ 
++fn postgres_database_alias_mode(config: Option<&ConnectionConfig>) -> db::postgres::PostgresDatabaseAliasMode {
++    let Some(config) = config else {
++        return db::postgres::PostgresDatabaseAliasMode::Exact;
++    };
++    if is_questdb_config(config) {
++        db::postgres::PostgresDatabaseAliasMode::Disabled
++    } else if config.db_type == DatabaseType::Redshift || config.driver_profile.as_deref() == Some("redshift") {
++        db::postgres::PostgresDatabaseAliasMode::AsciiCaseInsensitive
++    } else {
++        db::postgres::PostgresDatabaseAliasMode::Exact
++    }
++}
++
+ async fn list_database_metadata_once(state: &AppState, connection_id: &str) -> Result<Vec<db::DatabaseInfo>, String> {
+     let config = connection_config(state, connection_id).await;
+     if config.as_ref().is_some_and(|config| {
+@@ -828,7 +851,8 @@ async fn list_database_metadata_once(state: &AppState, connection_id: &str) -> R
+     }
+     if let Some(pool) = extract_pool!(pool_handle.as_ref(), Postgres) {
+         let shared_comments = config.as_ref().is_some_and(uses_shared_database_comments);
+-        return db::postgres::list_database_metadata(&pool, shared_comments).await;
++        let alias_mode = postgres_database_alias_mode(config.as_ref());
++        return db::postgres::list_database_metadata_with_alias_mode(&pool, shared_comments, alias_mode).await;
+     }
+     list_databases_once(state, connection_id).await
+ }
+```
+
+**File**: `crates/dbx-core/src/schema/postgres_virtual_database_tests.rs` (added, +454/-0)
+```diff
+@@ -0,0 +1,454 @@
++use super::{
++    list_database_metadata_core, list_database_storage_core, list_databases_core, list_schemas_core,
++    postgres_database_alias_mode,
++};
++use crate::connection::AppState;
++use crate::db::postgres::PostgresDatabaseAliasMode;
++use crate::models::connection::{ConnectionConfig, DatabaseType};
++use std::collections::HashMap;
++use std::sync::{Arc, Mutex};
++use std::time::Duration;
++use tokio::io::{AsyncReadExt, AsyncWriteExt};
++use tokio::net::{TcpListener, TcpStream};
++
++fn pg_frame(tag: u8, payload: &[u8]) -> Vec<u8> {
++    let mut out = Vec::with_capacity(1 + 4 + payload.len());
++    out.push(tag);
++    out.extend_from_slice(&(u32::try_from(payload.len() + 4).unwrap()).to_be_bytes());
++    out.extend_from_slice(payload);
++    out
++}
++
++fn pg_error_frame(severity: &str, sqlstate: &str, message: &str) -> Vec<u8> {
++    let mut payload = Vec::new();
++    payload.push(b'S');
++    payload.extend_from_slice(severity.as_bytes());
++    payload.push(0);
++    payload.push(b'V');
++    payload.extend_from_slice(severity.as_bytes());
++    payload.push(0);
++    payload.push(b'C');
++    payload.extend_from_slice(sqlstate.as_bytes());
++    payload.push(0);
++    payload.push(b'M');
++    payload.extend_from_slice(message.as_bytes());
++    payload.push(0);
++    payload.push(0);
++    pg_frame(b'E', &payload)
++}
++
++fn pg_ready_for_query() -> Vec<u8> {
++    vec![b'Z', 0, 0, 0, 5, b'I']
++}
++
++fn read_cstr<'a>(buf: &'a [u8], pos: &mut usize) -> &'a str {
++    let start = *pos;
++    let rel_end = buf[start..].iter().position(|b| *b == 0).unwrap_or(buf.len() - start);
++    *pos = (start + rel_end + 1).min(buf.len());
++    std::str::from_utf8(&buf[start..start + rel_end]).unwrap_or("")
++}
++
++fn parse_startup_database(startup_body: &[u8]) -> Option<String> {
++    let mut pos = 0usize;
++    while pos < startup_body.len() {
++        let key = read_cstr(startup_body, &mut pos);
++        if key.is_empty() {
++            break;
++        }
++        let value = read_cstr(startup_body, &mut pos);
++        if key == "database" {
++            return Some(value.to_string());
++        }
++    }
++    None
++}
++
++enum Cell {
++    Null,
++    Text(&'static str),
++    Int8(i64),
++}
++
++struct QueryReply {
++    param_oids: Vec<u32>,
++    columns: Vec<(&'static str, u32)>,
++    rows: Vec<Vec<Cell>>,
++}
++
++fn mock_pgbouncer_reply(sql: &str) -> Result<QueryReply, (&'static str, String)> {
++    if sql.contains("pg_backend_pid()") {
++        return Ok(QueryReply {
++            param_oids: vec![],
++            columns: vec![("pid", 25), ("addr", 25), ("port", 25)],
++            rows: vec![vec![Cell::Text("1001"), Cell::Text("127.0.0.1"), Cell::Text("6432")]],
++        });
++    }
++    if sql.contains("FROM pg_database") && sql.contains("pg_encoding_to_char") && sql.contains("current_database()") {
++        return Ok(QueryReply {
++            param_oids: vec![],
++            columns: vec![
++                ("datname", 19),
++                ("size_bytes", 20),
++                ("comment", 25),
++                ("default_charset", 25),
++                ("current_database", 19),
++            ],
++            rows: vec![
++                vec![Cell::Text("postgres"), Cell::Int8(1024), Cell::Null, Cell::Text("UTF8"), Cell::Text("prod_2026")],
++                vec![
++                    Cell::Text("prod_2026"),
++                    Cell::Int8(4096),
++                    Cell::Text("Production 2026"),
++                    Cell::Text("UTF8"),
++                    Cell::Text("prod_2026"),
++                ],
++            ],
++        });
++    }
++    if sql.contains("FROM pg_database") && sql.contains("ANY($1::text[])") && sql.contains("current_database()") {
++        return Ok(QueryReply {
++            param_oids: vec![1009],
++            columns: vec![("datname", 19), ("size_bytes", 20), ("current_database", 19)],
++            rows: vec![vec![Cell::Text("prod_2026"), Cell::Int8(4096), Cell::Text("prod_2026")]],
++        });
++    }
++    if sql.contains("FROM pg_database") && sql.contains("current_database()") {
++        return Ok(QueryReply {
++            param_oids: vec![],
++            columns: vec![("datname", 19), ("current_database", 19)],
++            rows: vec![
++                vec![Cell::Text("postgres"), Cell::Text("prod_2026")],
++                vec![Cell::Text("prod_2026"), Cell::Text("prod_2026")],
++                vec![Cell::Text("template1"), Cell::Text("prod_2026")],
++            ],
++        });
++    }
++    if sql.contains("FROM pg_catalog.pg_namespace") {
++        return Ok(QueryReply {
++            param_oids: vec![],
++            columns: vec![("schema_name", 19), ("schema_comment", 25)],
++            rows: vec![vec![Cell::Text("public"), Cell::Null]],
++        });
++    }
++    Err(("42601", format!("unexpected PgBouncer test SQL: {sql}")))
++}
++
++fn encode_param_desc(param_oids: &[u32]) -> Vec<u8> {
++    let mut payload = Vec::with_capacity(2 + param_oids.len() * 4);
++    payload.extend_from_slice(&(u16::try_from(param_oids.
+```
+
+**File**: `crates/dbx-driver-postgres/src/postgres.rs` (modified, +401/-52)
+```diff
+@@ -3096,6 +3096,35 @@ fn postgres_client_keys() -> &'static Mutex<PostgresClientKeys> {
+     KEYS.get_or_init(|| Mutex::new(HashMap::new()))
+ }
+ 
++/// Startup database name requested for each physical connection, keyed by its
++/// `StatementCache` pointer (same lifecycle guard as `postgres_client_keys` and
++/// `text_encoding`). Used to detect database-remapping proxies like PgBouncer
++/// where `current_database()` returns the backend physical name instead of the
++/// exposed virtual pool alias.
++type PostgresConfiguredDatabases = HashMap<usize, (Weak<deadpool_postgres::StatementCache>, String)>;
++
++fn postgres_configured_databases() -> &'static Mutex<PostgresConfiguredDatabases> {
++    static DATABASES: OnceLock<Mutex<PostgresConfiguredDatabases>> = OnceLock::new();
++    DATABASES.get_or_init(|| Mutex::new(HashMap::new()))
++}
++
++fn register_postgres_configured_database(client: &deadpool_postgres::ClientWrapper, database: &str) {
++    let cache = &client.statement_cache;
++    let mut databases = postgres_configured_databases().lock().unwrap_or_else(|error| error.into_inner());
++    databases.retain(|_, (weak, _)| weak.strong_count() > 0);
++    databases.insert(Arc::as_ptr(cache) as usize, (Arc::downgrade(cache), database.to_string()));
++}
++
++fn postgres_configured_database_for_client(client: &deadpool_postgres::Client) -> Option<String> {
++    let cache = &client.statement_cache;
++    postgres_configured_databases()
++        .lock()
++        .unwrap_or_else(|error| error.into_inner())
++        .get(&(Arc::as_ptr(cache) as usize))
++        .filter(|(weak, _)| weak.ptr_eq(&Arc::downgrade(cache)))
++        .map(|(_, database)| database.clone())
++}
++
+ /// Establishes connections like deadpool's `ConfigConnectImpl`, but drives
+ /// each connection with a task that captures `NoticeResponse` messages
+ /// (`RAISE NOTICE`/`WARNING`, etc.) into a per-backend buffer instead of
+@@ -3568,9 +3597,11 @@ async fn connect_postgres_pool_attempt(
+                 mgr_config,
+             )
+         };
++        let configured_database = pg_config.get_dbname().filter(|name| !name.trim().is_empty()).map(str::to_string);
+         let text_encoding = postgres_url.text_encoding;
+         let pool = Pool::builder(mgr)
+             .post_create(deadpool_postgres::Hook::async_fn(move |client, _| {
++                let configured_database = configured_database.clone();
+                 Box::pin(async move {
+                     if let Some(encoding) = text_encoding {
+                         let row = client
+@@ -3598,6 +3629,9 @@ async fn connect_postgres_pool_attempt(
+                         }
+                         crate::text_encoding::register(client, encoding);
+                     }
++                    if let Some(database) = configured_database.as_deref() {
++                        register_postgres_configured_database(client, database);
++                    }
+                     Ok(())
+                 })
+             }))
+@@ -4340,24 +4374,169 @@ fn validate_postgres_ssl_paths(url: &str) -> Result<(), String> {
+     postgres_connection_url(url).map(|_| ())
+ }
+ 
++/// How PostgreSQL database enumeration compares the startup database name
++/// against backend `current_database()` to detect virtual pool aliases
++/// (such as PgBouncer `[databases]` mappings).
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum PostgresDatabaseAliasMode {
++    /// Exact match (standard PostgreSQL startup database semantics).
++    Exact,
++    /// ASCII case-insensitive match for engines that fold unquoted startup
++    /// database names to lowercase (Redshift).
++    AsciiCaseInsensitive,
++    /// Keep raw `pg_database` entries without collapsing to the startup name
++    /// (e.g. QuestDB, which ignores the startup database name).
++    Disabled,
++}
++
++fn postgres_database_names_match(left: &str, right: &str, alias_mode: PostgresDatabaseAliasMode) -> bool {
++    match alias_mode {
++        PostgresDatabaseAliasMode::Exact => left == right,
++        PostgresDatabaseAliasMode::AsciiCaseInsensitive => left.eq_ignore_ascii_case(right),
++        PostgresDatabaseAliasMode::Disabled => true,
++    }
++}
++
++fn configured_database_for_alias_mode(
++    client: &deadpool_postgres::Client,
++    alias_mode: PostgresDatabaseAliasMode,
++) -> Option<String> {
++    match alias_mode {
++        PostgresDatabaseAliasMode::Disabled => None,
++        PostgresDatabaseAliasMode::Exact | PostgresDatabaseAliasMode::AsciiCaseInsensitive => {
++            postgres_configured_database_for_client(client)
++        }
++    }
++}
++
++fn is_postgres_insufficient_privilege_error(error: &PgError) -> bool {
++    error.as_db_error().is_some_and(|db_error| db_error.code().code() == "42501")
++}
++
++// The legacy SQL omits current_database(). Retrying other server errors
++// can undo a cancellation and misattribute a physical database to an alias.
++fn is_missing_current_database_function(error: &PgError) -> bool {
++    error.as_db_error().is_some_and(|db_error| {
++        db_error.code(
+```
+
+**File**: `crates/dbx-driver-postgres/src/postgres_virtual_database_tests.rs` (added, +960/-0)
+```diff
+@@ -0,0 +1,960 @@
++use super::*;
++use std::collections::HashMap;
++use std::sync::{Arc, Mutex};
++use tokio::io::{AsyncReadExt, AsyncWriteExt};
++use tokio::net::{TcpListener, TcpStream};
++
++#[derive(Clone)]
++struct MockColumn {
++    name: &'static str,
++    oid: u32,
++}
++
++#[derive(Clone)]
++enum MockCell {
++    Null,
++    Text(String),
++    Int8(i64),
++}
++
++#[derive(Clone)]
++enum MockQueryReply {
++    Rows { param_oids: Vec<u32>, columns: Vec<MockColumn>, rows: Vec<Vec<MockCell>> },
++    Error { sqlstate: &'static str, message: String },
++}
++
++#[derive(Clone)]
++struct MockPgServerConfig {
++    allowed_databases: Vec<String>,
++    responder: Arc<dyn Fn(&str) -> MockQueryReply + Send + Sync>,
++}
++
++fn pg_frame(tag: u8, payload: &[u8]) -> Vec<u8> {
++    let mut out = Vec::with_capacity(1 + 4 + payload.len());
++    out.push(tag);
++    out.extend_from_slice(&(u32::try_from(payload.len() + 4).unwrap()).to_be_bytes());
++    out.extend_from_slice(payload);
++    out
++}
++
++fn pg_error_frame(severity: &str, sqlstate: &str, message: &str) -> Vec<u8> {
++    let mut payload = Vec::new();
++    payload.push(b'S');
++    payload.extend_from_slice(severity.as_bytes());
++    payload.push(0);
++    payload.push(b'V');
++    payload.extend_from_slice(severity.as_bytes());
++    payload.push(0);
++    payload.push(b'C');
++    payload.extend_from_slice(sqlstate.as_bytes());
++    payload.push(0);
++    payload.push(b'M');
++    payload.extend_from_slice(message.as_bytes());
++    payload.push(0);
++    payload.push(0);
++    pg_frame(b'E', &payload)
++}
++
++fn pg_ready_for_query() -> Vec<u8> {
++    vec![b'Z', 0, 0, 0, 5, b'I']
++}
++
++fn read_cstr<'a>(buf: &'a [u8], pos: &mut usize) -> &'a str {
++    let start = *pos;
++    let rel_end = buf[start..].iter().position(|b| *b == 0).unwrap_or(buf.len() - start);
++    *pos = (start + rel_end + 1).min(buf.len());
++    std::str::from_utf8(&buf[start..start + rel_end]).unwrap_or("")
++}
++
++fn parse_startup_database(startup_body: &[u8]) -> Option<String> {
++    let mut pos = 0usize;
++    while pos < startup_body.len() {
++        let key = read_cstr(startup_body, &mut pos);
++        if key.is_empty() {
++            break;
++        }
++        let value = read_cstr(startup_body, &mut pos);
++        if key == "database" {
++            return Some(value.to_string());
++        }
++    }
++    None
++}
++
++fn encode_parameter_description(param_oids: &[u32]) -> Vec<u8> {
++    let mut payload = Vec::with_capacity(2 + param_oids.len() * 4);
++    payload.extend_from_slice(&(u16::try_from(param_oids.len()).unwrap()).to_be_bytes());
++    for oid in param_oids {
++        payload.extend_from_slice(&oid.to_be_bytes());
++    }
++    pg_frame(b't', &payload)
++}
++
++fn encode_row_description(columns: &[MockColumn]) -> Vec<u8> {
++    let mut payload = Vec::new();
++    payload.extend_from_slice(&(u16::try_from(columns.len()).unwrap()).to_be_bytes());
++    for column in columns {
++        payload.extend_from_slice(column.name.as_bytes());
++        payload.push(0);
++        payload.extend_from_slice(&0_u32.to_be_bytes()); // table OID
++        payload.extend_from_slice(&0_i16.to_be_bytes()); // column attr
++        payload.extend_from_slice(&column.oid.to_be_bytes()); // type OID
++        let type_len: i16 = if column.oid == 20 { 8 } else { -1 };
++        payload.extend_from_slice(&type_len.to_be_bytes());
++        payload.extend_from_slice(&(-1_i32).to_be_bytes()); // type modifier
++        payload.extend_from_slice(&0_i16.to_be_bytes()); // format code (Describe)
++    }
++    pg_frame(b'T', &payload)
++}
++
++fn encode_data_row(row: &[MockCell], result_formats: &[i16]) -> Vec<u8> {
++    let mut payload = Vec::new();
++    payload.extend_from_slice(&(u16::try_from(row.len()).unwrap()).to_be_bytes());
++    for (idx, cell) in row.iter().enumerate() {
++        let format = match result_formats.len() {
++            0 => 0,
++            1 => result_formats[0],
++            _ => *result_formats.get(idx).unwrap_or(&0),
++        };
++        match cell {
++            MockCell::Null => payload.extend_from_slice(&(-1_i32).to_be_bytes()),
++            MockCell::Text(text) => {
++                let bytes = text.as_bytes();
++                payload.extend_from_slice(&(i32::try_from(bytes.len()).unwrap()).to_be_bytes());
++                payload.extend_from_slice(bytes);
++            }
++            MockCell::Int8(value) => {
++                if format == 1 {
++                    let bytes = value.to_be_bytes();
++                    payload.extend_from_slice(&(bytes.len() as i32).to_be_bytes());
++                    payload.extend_from_slice(&bytes);
++                } else {
++                    let text = value.to_string();
++                    let bytes = text.as_bytes();
++                    payload.extend_from_slice(&(i32::try_from(bytes.len()).unwrap()).to_be_bytes());
++                    payload.extend_from_slice(bytes);
++                }
++            }
++        }
++    }
++    pg_frame(b'D', &payload)
++}
++
++async fn handle_mock_pg_connection(
++   
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #17765** (2026-12-23): feat(export): 支持批量导出所选查询结果的全部行到 XLSX (@zipg)
 - **PR #17762** (2026-12-23): fix(ci): 缩小 Win7 完整打包触发范围 (@zipg)
+- **PR #17761** (2026-12-23): fix(query): 修复 Kingbase 等数据库补模式名时丢失连续单引号的问题 (@zipg)
 - **PR #17756** (2026-12-23): improve(sql-file): 加快 MySQL 远程执行大量单行 INSERT (@zipg)
+- **PR #17755** (2026-12-23): fix(oracle): keep query exports on one result cursor (@eryajf)
 - **PR #17754** (2026-12-23): fix(sqlserver): 避免多行 OPENQUERY 末尾注释截断分页和计数 SQL (@zipg)
-- **PR #17751** (2026-12-23): feat(mysql): 高级设置支持限制跨页签共享连接池的连接数 (@zipg)
-- **PR #17741** (2026-12-23): feat(sundb): 支持查看和编辑序列属性、预览 SQL 及重置下一次取值 (@zipg)
 
 ---
 
@@ -2760,21 +3330,46 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mysql): 支持 TCP 转发场景下独立指定 TLS 服务端域名
+## X. sqlserver): diagnose missing columns in joins and IF blocks
 
 **RULE**:
-When implementing operations in `agents/drivers/duckdb-2/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/lib/__tests__/sql/semantic/diagnostics.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `abbd9f5c`: mysql): 支持 TCP 转发场景下独立指定 TLS 服务端域名. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `06336277`: sqlserver): diagnose missing columns in joins and IF blocks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `agents/drivers/duckdb-2/Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/lib/__tests__/sql/semantic/diagnostics.spec.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "rustls 0.23.42",
+
+describe("SQL Server unqualified join columns", () => {
+  const analysis: SqlReferenceAnalysis = {
+    scopes: [{ id: 0, direct_table_sources_only: true }],
+    tables: [
+      { name: "a", scope_id: 0, span: span(21, 21) },
+      { name: "b", scope_id: 0, span: span(28, 28) },
+    ],
+    columns: [{ name: "missing", scope_id: 0, span: span(8, 14) }],
+  };
+
+  function diagnose(source: SqlReferenceAnalysis, secondColumn?: string) {
+    const columnsByTable = new Map([["a", [{ name: "id", table: "a" }]]]);
+    if (secondColumn) columnsByTable.set("b", [{ name: secondColumn, table: "b" }]);
+    return buildSqlSemanticDiagnostics(source, { databaseType: "sqlserver", tables: [], columnsByTable }).map((item) => item.message);
+  }
+
+  it("requires complete metadata and checks every source", () => {
+    expect(diagnose(analysis, "id")).toEqual(["Unknown column missing"]);
+    expect(diagnose(analysis)).toEqual([]);
+    expect(diagnose(analysis, "missing")).toEqual([]);
+  });
+
+  it("does not infer a missing column across derived tables or correlated scopes", () => {
+    expect(diagnose({ ...analysis, scopes: [{ id: 0, direct_table_sources_only: false }] }, "id")).toEqual([]);
+    expect(dia
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2784,7 +3379,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `abbd9f5c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `06336277` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

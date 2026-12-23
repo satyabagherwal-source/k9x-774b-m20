@@ -21427,3 +21427,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-contrastive-lm-clm-v0-1-8b` | `https://huggingface.co/Contrastive-LM/CLM-v0.1-8B` | `hf-contras` | Multi-dimensional audit evidence | 2026-12-23T19:42:45.751Z |
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `f057010a` | Multi-dimensional audit evidence | 2026-12-23T19:42:49.150Z |
 | `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `b79cfead` | Multi-dimensional audit evidence | 2026-12-23T19:42:56.390Z |
+| `learn-huggingface-nvidia-nemotron-3-diarization` | `https://huggingface.co/nvidia/Nemotron-3-Diarization` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-23T20:01:49.729Z |
+| `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `4351355c` | Multi-dimensional audit evidence | 2026-12-23T20:01:57.898Z |
+| `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `0bf14981` | Multi-dimensional audit evidence | 2026-12-23T20:02:01.107Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `89ad4b76` | Multi-dimensional audit evidence | 2026-12-23T20:02:05.473Z |

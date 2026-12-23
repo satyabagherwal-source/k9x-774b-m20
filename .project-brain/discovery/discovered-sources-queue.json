@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T19:02:54.695Z",
+  "updated_at": "2026-12-23T20:02:16.776Z",
   "stats": {
-    "total_discovered": 22212,
-    "approved_pending_harvest": 21132,
+    "total_discovered": 22217,
+    "approved_pending_harvest": 21137,
     "harvested_count": 0,
     "rejected_count": 1080,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21080,
+      "COMMUNITY_AND_EXPERT": 21085,
       "OFFICIAL_DOCUMENTATION": 673,
       "STANDARDS_AND_SPECIFICATIONS": 256,
       "ENGINEERING_BLOGS": 12,
@@ -481136,6 +481136,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md",
         "fileName": "flux-iac-tofu-controller-learnings.md"
+      }
+    },
+    "SRC-9A21A7EF0E8A": {
+      "id": "SRC-9A21A7EF0E8A",
+      "url": "https://github.com/sbansal1999/testing-gh/discussions/20",
+      "title": "https://github.com/sbansal1999/testing-gh/discussions/20",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T20:02:12.141Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
+        "fileName": "zulip-zulip-learnings.md"
+      }
+    },
+    "SRC-7AB75CE66913": {
+      "id": "SRC-7AB75CE66913",
+      "url": "https://app.codecov.io/gh/goharbor/harbor/pull/24618?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/goharbor/harbor/pull/24618?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T20:02:15.666Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
+        "fileName": "goharbor-harbor-learnings.md"
+      }
+    },
+    "SRC-C3EE91B044C5": {
+      "id": "SRC-C3EE91B044C5",
+      "url": "https://app.codecov.io/gh/goharbor/harbor/commit/fc3c2bd1bbe0b0a19e14086414e465f46339dcf2?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/goharbor/harbor/commit/fc3c2bd1bbe0b0a19e14086414e465f46339dcf2?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T20:02:16.291Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
+        "fileName": "goharbor-harbor-learnings.md"
+      }
+    },
+    "SRC-5E8718BBCDC1": {
+      "id": "SRC-5E8718BBCDC1",
+      "url": "https://app.codecov.io/gh/goharbor/harbor/commit/ad194d2a512eb6dd787401fca788a9216d729cbd?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/goharbor/harbor/commit/ad194d2a512eb6dd787401fca788a9216d729cbd?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T20:02:16.541Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
+        "fileName": "goharbor-harbor-learnings.md"
+      }
+    },
+    "SRC-124F80DD9F61": {
+      "id": "SRC-124F80DD9F61",
+      "url": "https://app.codecov.io/gh/goharbor/harbor/pull/24618/graphs/tree.svg?width=650&height=",
+      "title": "https://app.codecov.io/gh/goharbor/harbor/pull/24618/graphs/tree.svg?width=650&height=",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T20:02:16.776Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
+        "fileName": "goharbor-harbor-learnings.md"
       }
     }
   }
