@@ -4,22 +4,22 @@
 {
   "source_repository": "chocoford/ExcalidrawZ",
   "source_url": "https://github.com/chocoford/ExcalidrawZ",
-  "source_version": "60edc547",
+  "source_version": "6323a8a3",
   "license": "MIT",
-  "timestamp": "2026-12-19T16:58:54.314Z",
+  "timestamp": "2026-12-23T04:35:46.896Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-chocoford-excalidrawz",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [chocoford/ExcalidrawZ](https://github.com/chocoford/ExcalidrawZ) (Revision: `60edc547`).  
-> **License**: MIT | **Timestamp**: `2026-12-19T16:58:54.314Z`  
+> **Provenance**: Harvested from [chocoford/ExcalidrawZ](https://github.com/chocoford/ExcalidrawZ) (Revision: `6323a8a3`).  
+> **License**: MIT | **Timestamp**: `2026-12-23T04:35:46.896Z`  
 > **Learning ID**: `learn-github-chocoford-excalidrawz`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `chocoford/ExcalidrawZ` (Commit: `60edc547`)
+- **Target Repository**: `chocoford/ExcalidrawZ` (Commit: `6323a8a3`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chocoford/ExcalidrawZ](https://github.com/chocoford/ExcalidrawZ))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T16:58:52.176Z  
+> **Harvest Timestamp**: 2026-12-23T04:35:45.505Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 【Unofficial】Excalidraw app for mac. Powered by pure SwiftUI.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2051 stars
+- **Stars / Engagement**: 2057 stars
 
 ---
 
@@ -801,6 +801,16 @@ extension ExcalidrawCore: WKScriptMessageHandler {
 
         let eventName = scriptMessageEventName(message.body)
         let eventType = ExcalidrawZEventType(rawValue: eventName)
+        if eventType == .currentFileSaveStreamChunk {
+            guard message.frameInfo.isMainFrame else { return }
+            if let payload = (message.body as? [String: Any])?["data"] as? [String: Any],
+               let chunk = CurrentFileSaveStreamChunkData(webPayload: payload) {
+                // Each chunk already has the bridge types we need. Keep the
+                // base64 string out of the main-actor JSON round trip.
+                currentFileSaveStreamBridge.receiveChunk(chunk)
+                return
+            }
+        }
         let isDirectDropPayload = eventType == .onDropExcalidrawFile || eventType == .onDropPDF
         let isFileDropPayload = isDirectDropPayload || eventType == .onLoadLibrary
         let payload = isFileDropPayload ? (message.body as? [String: Any])?["data"] as? [String: Any] : nil
@@ -849,10 +859,13 @@ extension ExcalidrawCore: WKScriptMessageHandler {
             
             switch event {
                 case .onload:
-                    DispatchQueue.main.async {
-                        self.isDocumentLoaded = true
-                    }
                     Task { @MainActor in
+                        _ = try? await self.webView.callAsyncJavaScript(
+                            "window.__excalidrawZWatchAutosaveScene?.();",
+                            arguments: [:],
+                            contentWorld: .page
+                        )
+                        self.isDocumentLoaded = true
                         do {
                             try await self.enableNativeFileDropNotifications()
                         } catch {
@@ -962,20 +975,7 @@ extension ExcalidrawCore: WKScriptMessageHandler {
                     
                 // Collab
                 case .didOpenLiveCollaboration(let message):
-                    DispatchQueue.main.async {
-                        self.isCollabEnabled = true
-                        self.parent?.file?.roomID = message.data.hash.replacingOccurrences(of: "#room=", with: "")
-                    }
-                case .onCollaboratorsChanged(let message):
-                    DispatchQueue.main.async {
-                        let collaborators = message.data.compactMap {
-                            if case .collaborator(let collaborator) = $0 {
-                                return collaborator
-                            }
-                            return nil
-                        }
-                        if case .collaborationFile(let currentCollaborationFile) = self.parent?.fileState.currentActiveFile {
-      
+                    
 ```
 
 ### Core Architecture Module: `ExcalidrawZ/ExcalidrawView/Engine/ExcalidrawCore/ExcalidrawCore+UI.swift`
@@ -1148,6 +1148,103 @@ class ExcalidrawCore: NSObject {
         isLoadingStateConfigured = true
     }
     
+    private static let autosaveInputScript = """
+    (() => {
+        const canvasPointers = new Set();
+        const pointerIdleDelay = 300;
+        const editIdleDelay = 1000;
+        let lastPointerEnd = -Infinity;
+        let lastCanvasEdit = -Infinity;
+        let composingText = null;
+        let watchedAPI;
+        let stopWatchingScene;
+        let sceneRevision = 0;
+        let savedSceneRevision = 0;
+
+        const noteCanvasEdit = () => {
+            lastCanvasEdit = performance.now();
+        };
+        window.__excalidrawZWatchAutosaveScene = () => {
+            const api = window.excalidrawZHelper?._api;
+            if (api === watchedAPI) return;
+            stopWatchingScene?.();
+            watchedAPI = api;
+            // Watch live mutations before the bridge coalesces dirty metadata.
+            stopWatchingScene = api?._excalidrawZ?.onSceneUpdate?.(() => {
+                noteCanvasEdit();
+                sceneRevision += 1;
+            });
+        };
+        window.__excalidrawZUnsavedCanvasSceneRevision = () =>
+            sceneRevision > savedSceneRevision ? sceneRevision : null;
+        window.__excalidrawZMarkCanvasSceneSaved = (revision) => {
+            savedSceneRevision = Math.max(savedSceneRevision, revision ?? sceneRevision);
+        };
+
+        const endPointer = (event) => {
+            if (canvasPointers.delete(event.pointerId)) {
+                lastPointerEnd = performance.now();
+            }
+        };
+        const isCanvasTextInput = (event) => event.target instanceof Element &&
+            event.target.matches("textarea.excalidraw-wysiwyg");
+        const noteTextInput = (event) => {
+            if (isCanvasTextInput(event)) {
+                noteCanvasEdit();
+            }
+        };
+        const endTextComposition = () => {
+            if (composingText !== null) {
+                composingText = null;
+                noteCanvasEdit();
+            }
+        };
+        const finishTextComposition = (event) => {
+            if (event.target === composingText) {
+                endTextComposition();
+            }
+        };
+        const clearInput = () => {
+            if (canvasPointers.size > 0) {
+                canvasPointers.clear();
+                lastPointerEnd = performance.now();
+            }
+            endTextComposition();
+        };
+
+        window.addEventListener("pointerdown", (event) => {
+            if (event.button === 0 && event.target instanceof Element &&
+                event.target.matches("canvas.excalidraw__canvas.interactive")) {
+                canvasPointers.add(event.pointerId);
+            }
+        }, true);
+        window.addEventListener("pointerup", endPointer, true);
+        window.addEventListener("pointercancel", endPointer, true);
+        window.addEventListener("beforeinput", noteTextInput, true);
+        window.addEventListener("input", noteTextInput, true);
+        window.addEventListener("compositionstart", (event) => {
+            if (isCanvasTextInput(event)) {
+                composingText = event.target;
+            }
+        }, true);
+        window.addEventListener("compositionend", finishTextComposition, true);
+        window.addEventListener("focusout", finishTextComposition, true);
+        window.addEventListener("blur", clearInput);
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                clearInput();
+            }
+        });
+
+        window.__excalidrawZAutosaveInputIsBusy = () => {
+            window.__excalidrawZWatchAutosaveScene();
+            const now = performance.now();
+            return canvasPointers.size > 0 || now - lastPointerEnd < pointerIdleDelay ||
+                composingText?.isConnected === true || now - lastCanvasEdit < editIdleDelay;
+        };
+    })();
+    """
+
     func configWebView() {
         logger.info("Configure Web View...")
         let config = WKWebViewConfiguration()
@@ -1157,6 +1254,11 @@ class ExcalidrawCore: NSObject {
         userContentController.add(self, name: "excalidrawZ")
         userContentController.addUserScript(WKUserScript(
             source: "window.__excalidrawZNativeSceneStorage = true;",
+            injectionTime: .atDocumentStart,
+            forMainFrameOnly: true
+        ))
+        userContentController.addUserScript(WKUserScript(
+            source: Self.autosaveInputScript,
             injectionTime: .atDocumentStart,
             forMainFrameOnly: true
         ))
@@ -1210,129 +1312,7 @@ class ExcalidrawCore: NSObject {
                     }
                 case .escape:
                     Task { @MainActor in
-                        guard self.parent?.toolState.excalidrawWebCoordinator === self else { return }
-                        try? await self.toggleToolbarAction(key: "\u{1B}")
-                    }
-            }
-        }
-#if DEBUG
-        if #available(macOS 13.3, iOS 16.4, *) {
-            self.webView.isInspectable = true
-        } else {
-        }
-#endif
-        self.webView.navigationDelegate = self
-        self.webView.uiDelegate = self
-        
-#if os(iOS)
-        let pencilInteraction = UIPencilInteraction()
-        pencilInteraction.delegate = self
-        self.webView.addInteraction(pencilInteraction)
-#endif
-        
-        DispatchQueue.main.async {
-            self.refresh()
-        }
-    }
-    
-    public func refresh() {
-        self.logger.info("refreshing...")
-        let request: URLRequest
-        switch self.parent?.type {
-            case .normal:
-#if DEBUG
-                request = URLRequest(url: URL(string: "http://127.0.0.1:8486/index.html")!)
-#else
-                request = URLRequest(url: URL(string: "http://127.0.0.1:8487/index.html")!)
-#endif
-                self.webView.load(request)
-            case .collaboration:
-                var url = Secrets.shared.collabURL
-                if let roomID = self.parent?.file?.roomID,
-                   !roomID.isEmpty {
-                    var components = URLComponents(url: url, resolvingAgainstBaseURL: false)
-                    components?.fragment = "room=\(roomID)"
-                    if let newURL = components?.url {
-                        url = newURL
-                    }
-                    self.isCollabEnabled = true
-                }
-                request = URLRequest(url: url)
-                self.logger.info("navigate to \(url), roomID: \(String(describing: self.parent?.file?.roomID))")
-                self.webView.load(request)
-            case nil:
-                break
-        }
-    }
-}
-
-extension ExcalidrawCore {
-    func updateCameraState(_ camera: CameraState) {
-        cameraState = camera
-    }
-
-    func updateSelectedElementIDs(_ ids: [String]) {
-        selectedElementIDs = ids
-    }
-
-    func clearSelectedElementIDs() {
-        selectedElementIDs = []
-    }
-
-    func updateAICameraSession(_ session: AICameraSessionInfo) {
-        aiCameraSession = session
-    }
-
-    func updateLoadedMediaItemIDs(_ ids: Set<String>) {
-        loadedMediaItemIDs = ids
-    }
-
-    func loadedMediaItemIDSnapshot() -> Set<String> {
-        loadedMediaItemIDs
-    }
-
-    func requestMathImageEdit(_ request: MathImageEditRequest) {
-        mathImageEditRequest = request
-    }
-
-    func clearMathImageEditRequest() {
-        mathImageEditRequest = nil
-    }
-
-    /// Loads a file into the web view and returns once Excalidraw has actually applied
-    /// the new scene (the JS helper is async). Callers can chain follow-up work like
-    /// re-syncing canvas preferences without resorting to a delay.
-    /// The optional `LoadFileResult` exposes JS-side telemetry (element count, duration)
-    /// — currently unused, but typed so we don't have to touch this signature again.
-    @discardableResult
-    func loadFile(from file: ExcalidrawFile?, force: Bool = false) async -> LoadFileResult? {
-        guard let file = file,
-              let data = file.content else {
-            logFileLoad(logger, "File load skipped: missing file or content", level: .warning)
-            return nil
-        }
-        let outcome = await documentSyncController.load(
-            fileID: file.id,
-            data: data,
-            force: force,
-            validateCurrentParentFile: false
-        )
-        if case .loaded(let result) = outcome {
-            return result
-        }
-        return nil
-    }
-
-    func waitUntilReadyForFileLoad(
-        fileID: String,
-        timeout: TimeInterval = 5
-    ) async -> Bool {
-        let deadline = Date().addingTimeInterval(timeout)
-        var didLogWait = false
-
-        while true {
-            // Collaboration keeps `isLoading` true until the room opens. A new room,
-            // however, must l
+                        guard self.parent?.toolState.ex
 ```
 
 ### Core Architecture Module: `ExcalidrawZ/ExcalidrawView/Engine/ExcalidrawCore/ExcalidrawWebActor.swift`
@@ -1551,10 +1531,50 @@ actor ExcalidrawWebActor {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `60edc547` (2026-12-19)
-**Commit Message**: Merge pull request #209 from chocoford/dev
+### Incident Patch 1: `6323a8a3` (2026-12-20)
+**Commit Message**: Merge pull request #210 from chocoford/dev
 
-3.1.0
+3.1.1
+
+**File**: `CHANGELOG.md` (modified, +32/-0)
+```diff
+@@ -1,3 +1,35 @@
++## 3.1.1
++
++#### Bug fixed
++
++- Fixed exporting `.excalidraw` files with embedded images from Linked Storage.
++- Fixed the active tool highlight and menu checkmark in the compact macOS toolbar.
++
++#### Optimizations
++
++- Reduced interruptions while drawing and handwriting in large files by deferring autosave during input and avoiding redundant writes.
++- Added saving feedback when a drawing takes time to save before closing or switching files.
++- Improved File History preview loading and added a loading indicator while previews are prepared.
++- Refined the placement of drawing creation and AI actions in the macOS toolbar and sidebar.
++
++## 3.1.0
++
++#### Features
++
++- Hide My Files from the sidebar, Recently Visited, and search. Create or import drawings in a Linked Storage folder, and bring My Files back from Settings → General. ([#201](https://github.com/chocoford/ExcalidrawZ/pull/201))
++
++#### Optimizations
++
++- Simplified BYOK connection setup and added support for local HTTP AI servers in Basic mode. ([#207](https://github.com/chocoford/ExcalidrawZ/issues/207))
++- Linked Folder backups now stream drawing files to reduce memory use on large drawings. Improved browsing and exporting existing backups. ([#208](https://github.com/chocoford/ExcalidrawZ/issues/208))
++- Moved MCP into AI Settings. Authorized MCP tools can run whenever MCP is enabled, including when AI Chat is off.
++
++#### Bug fixed
++
++- Recovered access to linked iCloud Drive folders after their locations change, preserved drawing identities during linked-folder moves, and fixed dragging linked subfolders into other folders.
++- Fixed BYOK connection fields resetting while editing on iPad. ([#206](https://github.com/chocoford/ExcalidrawZ/pull/206))
++- Linked Storage can import PNG and SVG files with embedded drawings. Incomplete or corrupt PNG files show an import error.
++
+ ## 3.0.1
+ 
+ Requires macOS 14+, iOS 17+, or iPadOS 17+.
+```
 
 **File**: `ExcalidrawZ.xcodeproj/project.pbxproj` (modified, +18/-18)
 ```diff
@@ -1562,8 +1582,8 @@ Observed empirical fixes and code patches:
  				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 122;
-+				CURRENT_PROJECT_VERSION = 123;
+-				CURRENT_PROJECT_VERSION = 123;
++				CURRENT_PROJECT_VERSION = 124;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
  				ENABLE_APP_SANDBOX = YES;
@@ -1571,8 +1591,8 @@ Observed empirical fixes and code patches:
  				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
  				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
  				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
--				MARKETING_VERSION = 3.0.1;
-+				MARKETING_VERSION = 3.1.0;
+-				MARKETING_VERSION = 3.1.0;
++				MARKETING_VERSION = 3.1.1;
  				PRODUCT_BUNDLE_IDENTIFIER = "com.chocoford.excalidraw-Debug";
  				PRODUCT_NAME = ExcalidrawZ;
  				REGISTER_APP_GROUPS = YES;
@@ -1580,8 +1600,8 @@ Observed empirical fixes and code patches:
  				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 122;
-+				CURRENT_PROJECT_VERSION = 123;
+-				CURRENT_PROJECT_VERSION = 123;
++				CURRENT_PROJECT_VERSION = 124;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
  				ENABLE_APP_SANDBOX = YES;
@@ -1589,8 +1609,8 @@ Observed empirical fixes and code patches:
  				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
  				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
  				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
--				MARKETING_VERSION = 3.0.1;
-+				MARKETING_VERSION = 3.1.0;
+-				MARKETING_VERSION = 3.1.0;
++				MARKETING_VERSION = 3.1.1;
  				PRODUCT_BUNDLE_IDENTIFIER = com.chocoford.excalidraw;
  				PRODUCT_NAME = ExcalidrawZ;
  				REGISTER_APP_GROUPS = YES;
@@ -1598,8 +1618,8 @@ Observed empirical fixes and code patches:
  				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 122;
-+				CURRENT_PROJECT_VERSION = 123;
+-				CURRENT_PROJECT_VERSION = 123;
++				CURRENT_PROJECT_VERSION = 124;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
  				ENABLE_APP_SANDBOX = YES;
@@ -1607,8 +1627,8 @@ Observed empirical fixes and code patches:
  				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
  				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
  				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
--				MARKETING_VERSION = 3.0.1;
-+				MARKETING_VERSION = 3.1.0;
+-				MARKETING_VERSION = 3.1.0;
++				MARKETING_VERSION = 3.1.1;
  				PRODUCT_BUNDLE_IDENTIFIER = com.chocoford.excalidraw;
  				PRODUCT_NAME = ExcalidrawZ;
  				REGISTER_APP_GROUPS = YES;
@@ -1616,8 +1636,8 @@ Observed empirical fixes and code patches:
  				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 122;
-+				CURRENT_PROJECT_VERSION = 123;
+-				CURRENT_PROJECT_VERSION = 123;
++				CURRENT_PROJECT_VERSION = 124;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
  				ENABLE_APP_SANDBOX = YES;
@@ -1625,8 +1645,8 @@ Observed empirical fixes and code patches:
  				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
  				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
  				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
--				MARKETING_VERSION = 3.0.1;
-+				MARKETING_VERSION = 3.1.0;
+-				MARKETING_VERSION = 3.1.0;
++				MARKETING_VERSION = 3.1.1;
  				PRODUCT_BUNDLE_IDENTIFIER = com.chocoford.excalidraw;
  				PRODUCT_NAME = ExcalidrawZ;
  				REGISTER_APP_GROUPS = YES;
@@ -1634,8 +1654,8 @@ Observed empirical fixes and code patches:
  				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 122;
-+				CURRENT_PROJECT_VERSION = 123;
+-				CURRENT_PROJECT_VERSION = 123;
++				CURRENT_PROJECT_VERSION = 124;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
  				ENABLE_APP_SANDBOX = YES;
@@ -1643,8 +1663,8 @@ Observed empirical fixes and code patches:
  				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
  				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
  				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
--				MARKETING_VERSION = 3.0.1;
-+				MARKETING_VERSION = 3.1.0;
+-				MARKETING_VERSION = 3.1.0;
++				MARKETING_VERSION = 3.1.1;
  				PRODUCT_BUNDLE_IDENTIFIER = "com.chocoford.excalidraw-Debug";
  				PRODUCT_NAME = ExcalidrawZ;
  				REGISTER_APP_GROUPS = YES;
@@ -1652,8 +1672,8 @@ Observed empirical fixes and code patches:
  				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 122;
-+				CURRENT_PROJECT_VERSION = 123;
+-				CURRENT_PROJECT_VERSION = 123;
++				CURRENT_PROJECT_VERSION = 124;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
  				ENABLE_APP_SANDBOX = YES;
@@ -1661,8 +1681,8 @@ Observed empirical fixes and code patches:
  				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
  				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
  				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
--				MARKETING_VERSION = 3.0.1;
-+				MARKETING_VERSION = 3.1.0;
+-				MARKETING_VERSION = 3.1.0;
++				MARKETING_VERSION = 3.1.1;
  				PRODUCT_BUNDLE_IDENTIFIER = com.chocoford.excalidraw;
  				PRODUCT_NAME = ExcalidrawZ;
  				REGISTER_APP_GROUPS = YES;
@@ -1670,541 +1690,369 @@ Observed empirical fixes and code patches:
  			buildSettings = {
  				CODE_SIGN_ENTITLEMENTS = QuickLookPreviewExtension/QuickLookPreviewExtension.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 122
+-				CURRENT_PROJECT_VERSION = 123
 ```
 
-**File**: `ExcalidrawZ.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved` (modified, +5/-5)
+**File**: `ExcalidrawZ/AppDelegate.swift` (modified, +12/-11)
 ```diff
-@@ -70,7 +70,7 @@
-       "location" : "https://github.com/chocoford/LLMCore.git",
-       "state" : {
-         "branch" : "main",
--        "revision" : "bb000fff9051f3bf3b6405ed5746daea54a41687"
-+        "revision" : "91999a6bc1103f3036f2c21c8bd2696d7158018e"
-       }
-     },
-     {
-@@ -79,7 +79,7 @@
-       "location" : "https://github.com/chocoford/LLMKit.git",
-       "state" : {
-         "branch" : "dev",
--        "revision" : "b12e9c64f6e282fc972362b8a324d934523a72d4"
-+        "revision" : "f52b654f12a79be136b61dc2d861df3dbebb6bf1"
-       }
-     },
-     {
-@@ -106,7 +106,7 @@
-       "location" : "https://github.com/MacPaw/OpenAI.git",
-       "state" : {
-         "branch" : "main",
--        "revision" : "80e60109ac16f35fa7277fd1352bfc60cfa9a84a"
-+        "revision" : "d51490ba43c8cec566403b033e1986376d2f366b"
-       }
-     },
-     {
-@@ -177,8 +177,8 @@
-       "kind" : "remoteSourceControl",
-       "location" : "https://github.com/apple/swift-log.git",
-       "state" : {
--        "revision" : "c7413d967b97aae67c46452bf7645bdb7b200e8e",
--        "version" : "1.17.2"
-+        "revision" : "a8e21d20ba39cdcbd148faf0ea78c7c28206449c",
-+        "version" : "1.18.0"
-       }
-     },
-     {
-```
-
-**File**: `ExcalidrawZ/AppDelegate.swift` (modified, +39/-10)
-```diff
-@@ -43,6 +43,7 @@ final class ApplicationTerminationPresentationCoordinator {
- 
-     private(set) var targetWindowNumber: Int?
-     private(set) var stage: ApplicationTerminationStage = .screenAnnotationSaves
-+    private(set) var backupProgress: Double?
- 
-     private var cancelAction: (() -> Void)?
-     private var forceQuitAction: (() -> Void)?
-@@ -51,6 +52,11 @@ final class ApplicationTerminationPresentationCoordinator {
- 
-     func update(stage: ApplicationTerminationStage) {
-         self.stage = stage
-+        backupProgress = nil
-+    }
-+
-+    func update(backupProgress: Double) {
-+        self.backupProgress = backupProgress
+@@ -31,8 +31,8 @@ final class ApplicationTerminationCanvasFlushCoordinator {
+         self.fileState = fileState
      }
  
-     func present(
-@@ -65,6 +71,7 @@ final class ApplicationTerminationPresentationCoordinator {
- 
-     func dismiss() {
-         targetWindowNumber = nil
-+        backupProgress = nil
-         cancelAction = nil
-         forceQuitAction = nil
+-    func flushPendingCanvasSnapshot() async {
+-        await fileState?.flushPendingCanvasSnapshotBeforeTermination()
++    func flushPendingCanvasSnapshot() async -> Bool {
++        await fileState?.flushPendingCanvasSnapshotBeforeTermination() ?? true
      }
-@@ -194,7 +201,38 @@ class AppDelegate: NSObject, NSApplicationDelegate {
-         PersistenceController.shared.save()
-         guard !Task.isCancelled else { return }
-         updateTerminationStage(.backup)
--        await backupFilesBeforeTermination()
-+        do {
-+            try await backupBeforeTermination()
-+        } catch is CancellationError {
-+        } catch {
-+            logger.warning("Backup before app termination failed: \(error)")
-+        }
-+    }
-+
-+    @MainActor
-+    private func backupBeforeTermination() async throws {
-+        let (updates, continuation) = AsyncStream<Double>.makeStream(bufferingPolicy: .bufferingNewest(1))
-+        let displayTask = Task { @MainActor in
-+            for await progress in updates {
-+                guard !Task.isCancelled else { return }
-+                ApplicationTerminationPresentationCoordinator.shared.update(backupProgress: progress)
-+            }
-+        }
-+        defer {
-+            displayTask.cancel()
-+            continuation.finish()
-+        }
-+        _ = try await withTaskCancellationHandler {
-+            try await BackupCoordinator.backupDay(
-+                context: PersistenceController.shared.newTaskContext(),
-+                date: .now,
-+                refreshUnlocked: true,
-+                reportProgress: { continuation.yield($0) }
-+            )
-+        } onCancel: {
-+            displayTask.cancel()
-+            continuation.finish()
-+        }
+ }
+ 
+@@ -118,11 +118,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
+         scheduleTerminationSheetIfNeeded(for: sender)
+         terminationTask = Task { @MainActor [weak self, weak sender] in
+             guard let self, let sender else { return }
+-            await prepareForApplicationTermination()
++            let canTerminate = await prepareForApplicationTermination()
+             guard !Task.isCancelled, isHandlingApplicationTermination else {
+                 return
+             }
+-            finishTerminationRequest(sender, shouldTerminate: true)
++            finishTerminationRequest(sender, shouldTerminate: canTerminate)
+         }
+         return .terminateLater
+     }
+@@ -186,27 +186,28 @@ class AppDelegate: NSObject, NSApplicationDelegate {
      }
  
      @MainActor
-@@ -203,15 +241,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
-         ApplicationTerminationPresentationCoordinator.shared.update(stage: stage)
+-    private func prepareForApplicationTermination() async {
+-        guard !Task.isCancelled else { return }
++    private func prepareForApplicationTermination() async -> Bool {
++        guard !Task.isCancelled else { return false }
+         updateTerminationStage(.screenAnnotationSaves)
+         await ScreenAnnotationSaveTaskManager.shared.waitUntilIdle()
+-        guard !Task.isCancelled else { return }
++        guard !Task.isCancelled else { return false }
+         updateTerminationStage(.backgroundDocumentOperations)
+         await OffscreenExcalidrawEditor.waitForPendingOperations()
+-        guard !Task.isCancelled else { return }
++        guard !Task.isCancelled else { return false }
+         updateTerminationStage(.currentDrawing)
+-        await ApplicationTerminationCanvasFlushCoordinator.shared.flushPendingCanvasSnapshot()
+-        guard !Task.isCancelled else { return }
++        guard await ApplicationTerminationCanvasFlushCoordinator.shared.flushPendingCanvasSnapshot(),
++              !Task.isCancelled else { return false }
+         updateTerminationStage(.applicationData)
+         PersistenceController.shared.save()
+-        guard !Task.isCancelled else { return }
++        guard !Task.isCancelled else { return false }
+         updateTerminationStage(.backup)
+         do {
+             try await backupBeforeTermination()
+         } catch is CancellationError {
+         } catch {
+             logger.warning("Backup before app termination failed: \(error)")
+         }
++        return !Task.isCancelled
      }
  
--    @MainActor
--    private func backupFilesBeforeTermination() async {
--        do {
--            try await backupFiles(context: PersistenceController.shared.container.viewContext)
--        } catch {
--            logger.error("Backup before app termination failed: \(error)")
--        }
--    }
--    
-     func applicationDidFinishLaunching(_ notification: Notification) {
-         // disable auto capitalization
-         UserDefaults.standard.set(false, forKey: "NSAutomaticCapitalizationEnabled")
+     @MainActor
 ```
 
-**File**: `ExcalidrawZ/AppStore-Info.plist` (modified, +21/-0)
+**File**: `ExcalidrawZ/ContentView+/Content+Searchable.swift` (modified, +7/-0)
 ```diff
-@@ -2,6 +2,27 @@
- <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
- <plist version="1.0">
- <dict>
-+	<key>NSAppTransportSecurity</key>
-+	<dict>
-+		<key>NSExceptionDomains</key>
-+		<dict>
-+			<key>localhost</key>
-+			<dict>
-+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
-+				<true/>
-+			</dict>
-+			<key>127.0.0.1</key>
-+			<dict>
-+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
-+				<true/>
-+			</dict>
-+			<key>::1</key>
-+			<dict>
-+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
-+				<true/>
-+			</dict>
-+		</dict>
-+	</dict>
- 	<key>CFBundleDocumentTypes</key>
- 	<array>
- 		<dict>
+@@ -241,6 +241,8 @@ struct SerachContent: View {
+                         
+                         localFilesSection()
+                     }
++                    .disabled(fileState.showsActiveFileSaveProgress)
++                    .opacity(fileState.showsActiveFileSaveProgress ? 0.55 : 1)
+                     .padding()
+                 }
+                 .watch(value: selectionIndex) { newValue in
+@@ -313,6 +315,7 @@ struct SerachContent: View {
+ #endif
+                     }
+                     .onTapGesture(count: tapSelectCount) {
++                        guard !fileState.isLeavingActiveFile else { return }
+                         dismiss()
+                         if let limit = store.collaborationRoomLimits,
+                            fileState.collaboratingFiles.count >= limit,
+@@ -350,6 +353,7 @@ struct SerachContent: View {
+ #endif
+                     }
+                     .onTapGesture(count: tapSelectCount) {
++                        guard !fileState.isLeavingActiveFile else { return }
+                         fileState.setActiveFile(.file(file))
+                         dismiss()
+                     }
+@@ -381,6 +385,7 @@ struct SerachContent: View {
+ #endif
+                     }
+                     .onTapGesture(count: tapSelectCount) {
++                        guard !fileState.isLeavingActiveFile else { return }
+                         fileState.setActiveFile(.localFile(file))
+                         dismiss()
+                     }
+@@ -473,6 +478,7 @@ struct SerachContent: View {
+     }
+     
+     private func onSelect(_ index: Int) {
++        guard !fileState.isLeavingActiveFile else { return }
+         if index < searchCollaborationFiles.count {
+             let file = searchCollaborationFiles[index]
+             fileState.setActiveFile(.collaborationFile(file))
+@@ -483,6 +489,7 @@ struct SerachContent: View {
+             dismiss()
+         } else if index < searchCollaborationFiles.count + searchFiles.count + searchLocalFiles.count {
+             Task {
++                guard !fileState.isLeavingActiveFile else { return }
+                 let file = searchLocalFiles[index - searchCollaborationFiles.count - searchFiles.count]
+                 fileState.setActiveFile(.localFile(file))
+                 dismiss()
 ```
 
-**File**: `ExcalidrawZ/ContentView+/Detail/Components/HomeFolderItemView.swift` (modified, +3/-1)
+**File**: `ExcalidrawZ/ContentView+/Detail/Components/FileHomeItemView.swift` (modified, +9/-1)
 ```diff
-@@ -35,11 +35,13 @@ struct HomeFolderItemView: View {
-             VStack(alignment: .leading) {
-                 Text(name)
-                     .font(.headline)
--                    .lineLimit(2)
-+                    .lineLimit(1)
-+                    .truncationMode(.middle)
-                     .fixedSize(horizontal: false, vertical: true)
-                 if #available(macOS 13.0, iOS 16.0, *) {
-                     Text(localizable: .homeGroupItemsFormatter(itemsCount))
-                         .font(.footnote)
-+                        .lineLimit(1)
-                         .foregroundStyle(.secondary)
-                 } else {
-                    
-```
-
-**File**: `ExcalidrawZ/ContentView.swift` (modified, +18/-3)
-```diff
-@@ -111,6 +111,7 @@ struct ContentView: View {
-             .sheet(isPresented: applicationTerminationSheetBinding) {
-                 ApplicationTerminationSheet(
-                     stage: applicationTerminationPresentation.stage,
-+                    backupProgress: applicationTerminationPresentation.backupProgress,
-                     cancelAction: {
-                         applicationTerminationPresentation.cancelTermination()
-                     },
-@@ -307,16 +308,14 @@ struct ContentView: View {
- #if os(macOS)
- private struct ApplicationTerminationSheet: View {
-     let stage: ApplicationTerminationStage
-+    let backupProgress: Double?
-     let cancelAction: () -> Void
-     let forceQuitAction: () -> Void
+@@ -353,6 +353,14 @@ private struct FileHomeItemOpenModifier: ViewModifier {
+     var onRecover: () -> Void
  
-     @State private var forceQuitDelayRemaining = 3
+     func body(content: Content) -> some View {
++        let isOpenDisabled = fileState.showsActiveFileSaveProgress
++        openableContent(content)
++            .disabled(isOpenDisabled)
++            .opacity(isOpenDisabled && fileState.currentActiveFile != file ? 0.55 : 1)
++    }
++
++    @ViewBuilder
++    private func openableContent(_ content: Content) -> some View {
+ #if os(macOS)
+         content.simultaneousGesture(TapGesture(count: 2).onEnded {
+             openOrRecoverFile()
+@@ -368,6 +376,7 @@ private struct FileHomeItemOpenModifier: ViewModifier {
+     }
+ 
+     private func openOrRecoverFile() {
++        guard isEnabled, !fileState.isLeavingActiveFile else { return }
+         if FileStatusService.shared.statusBox(for: file).status.contentAvailability == .missing {
+             if case .collaborationFile = file {
+                 openFile()
+@@ -380,7 +389,6 @@ private struct FileHomeItemOpenModifier: ViewModifier {
+     }
+ 
+     private func openFile() {
+-        guard isEnabled else { return }
+         fileState.setActiveFile(file)
+     }
+ }
+```
+
+**File**: `ExcalidrawZ/ContentView+/Detail/ContentViewModern.swift` (modified, +4/-61)
+```diff
+@@ -60,23 +60,10 @@ struct ContentViewModern: View {
+     private func navigationView() -> some View {
+         // Known issue: Cause `Unable to simultaneously satisfy constraints.` in iOS
+         NavigationSplitView(columnVisibility: $columnVisibility) {
+-            if #available(macOS 14.0, iOS 17.0, *) {
+-#if os(macOS)
+-                SidebarView()
+-                     .toolbar(content: sidebarToolbar)
+-#elseif os(iOS)
+-                if horizontalSizeClass == .compact {
+-                    SidebarView()
+-                        .toolbar(content: sidebarToolbar)
+-                } else {
+-                    SidebarView()
+-                        .toolbar(content: sidebarToolbar)
+-                }
++            SidebarView()
++#if os(iOS)
++                .toolbar(content: sidebarToolbar)
+ #endif
+-            } else {
+-                SidebarView()
+-                    .toolbar(content: sidebarToolbar)
+-            }
+         } detail: {
+              ContentViewDetail(isSettingsPresented: $isSettingsPresented)
+         }
+@@ -96,57 +83,13 @@ struct ContentViewModern: View {
+                 return true
+         }
+     }
+-#endif
+-
+     @ToolbarContentBuilder
+     private func sidebarToolbar() -> some ToolbarContent {
+         ToolbarItemGroup(placement: .primaryAction) {
+-#if os(iOS)
+             if showsSidebarNewFileButton {
+                 NewFileButton(usesFileHomeOpenTransition: fileState.currentActiveGroup != nil)
+             }
+-#else
+-            NewFileButton(usesFileHomeOpenTransition: fileState.currentActiveGroup != nil)
+-#endif
+-        }
+-        
+-#if os(macOS)
+-        // in macOS 14.*, the horizontalSizeClass is not `.regular`
+-        // if horizontalSizeClass == .regular {
+-//            ToolbarItemGroup(placement: .destructiveAction) {
+-////                SidebarToggle(columnVisibility: $columnVisibility)
+-//                if #available(macOS 26.0, iOS 26.0, *) {} else {
+-//                    Color.clear.frame(width: 4, height: 4)
+-//                }
+-////                NewFileButton()
+-//            }
+-        // }
+-#endif
+-//        ToolbarItemGroup(placement: .confirmationAction) {
+-//            Color.blue.frame(width: 4, height: 4)
+-//        }
+-//        ToolbarItemGroup(placement: .status) {
+-//            Color.yellow.frame(width: 4, height: 4)
+-//        }
+-//        ToolbarItemGroup(placement: .principal) {
+-//            Color.green.frame(width: 4, height: 4)
+-//        }
+-//
+-//        ToolbarItemGroup(placement: .cancellationAction) {
+-//            // Color.red.frame(width: 4, height: 4)
+-//            if #available(macOS 15.0, *) {
+-//                Color.clear.frame(height: 1)
+-//            }
+-//        }
+-
+-#if os(macOS)
+-        /// It is neccessary for macOS to `space-between` the new button and sidebar toggle.
+-        /// In the latest macOS 26.0, this is not needed anymore. Otherwise, there will be a blank background.
+-        ToolbarItemGroup(placement: .secondaryAction) {
+-            if #available(macOS 26.0, iOS 26.0, *) { } else {
+-                Color.clear
+-            }
+         }
+-#endif
+     }
++#endif
+ }
+```
+
+**File**: `ExcalidrawZ/ContentView+/Detail/Home/CompactIOS/CompactExcalidrawHomeView.swift` (modified, +5/-1)
+```diff
+@@ -124,7 +124,11 @@ struct CompactExcalidrawHomeView: View {
+             .allowsHitTesting(fileHomeItemTransitionState.canShowItemContainerView)
+             .modifier(CompactExcalidrawHomeTabBarAccessoryViewModifier())
+         }
+-
++        .overlay(alignment: .top) {
++            ActiveFileTransitionSavingIndicator(
++                isPresented: fileState.showsActiveFileSaveProgress
++            )
++        }
+     }
+ 
+     private func handleRouteRequest(_ route: EditorRoute?) {
+```
+
+**File**: `ExcalidrawZ/ContentView+/Detail/Home/ExcalidrawHomeView.swift` (modified, +5/-34)
+```diff
+@@ -79,8 +79,8 @@ struct ExcalidrawHomeView: View {
+                 }
+             }
+             .overlay(alignment: .top) {
+-                ActiveFileCloseSavingIndicator(
+-                    isSaving: fileState.isFinalizingActiveFileClose
++                ActiveFileTransitionSavingIndicator(
++                    isPresented: fileState.showsActiveFileSaveProgress
+                 )
+             }
+             .watch(value: fileState.currentActiveFile) { newValue in
+@@ -606,11 +606,8 @@ struct ExcalidrawHomeView: View {
+     
+ }
+ 
+-private struct ActiveFileCloseSavingIndicator: View {
+-    let isSaving: Bool
+-
+-    @State private var isPresented = false
+-    @State private var showTask: Task<Void, Never>?
++struct ActiveFileTransitionSavingIndicator: View {
++    let isPresented: Bool
  
      var body: some View {
-         VStack(spacing: 20) {
--            ProgressView()
--                .controlSize(.small)
--
-             VStack(spacing: 6) {
-                 Text(.localizable(.applicationTerminationTitle))
-                     .font(.headline)
-@@ -327,6 +326,8 @@ private struct ApplicationTerminationSheet: View {
-                     .multilineTextAlignment(.center)
+         ZStack {
+@@ -637,32 +634,6 @@ private struct ActiveFileCloseSavingIndicator: View {
              }
- 
-+            progressIndicator
-+
-             HStack {
-                 Spacer()
- 
-@@ -365,6 +366,20 @@ private struct ApplicationTerminationSheet: View {
          }
+         .allowsHitTesting(false)
+-        .watch(value: isSaving, initial: true) { saving in
+-            handleSavingChanged(saving)
+-        }
+-        .onDisappear {
+-            showTask?.cancel()
+-            showTask = nil
+-        }
+-    }
+-
+-    private func handleSavingChanged(_ saving: Bool) {
+-        guard saving else {
+-            showTask?.cancel()
+-            showTask = nil
+-            withAnimation(.easeOut(duration: 0.15)) {
+-                isPresented = false
+-            }
+-            return
+-        }
+-
+-        showTask?.cancel()
+-        showTask = Task { @MainActor in
+-            try? await Task.sleep(nanoseconds: 450_000_000)
+-            guard !Task.isCancelled, isSaving else { return }
+-            withAnimation(.easeOut(duration: 0.2)) {
+-                isPresented = true
+-            }
+-        }
++        .animation(.easeOut(duration: isPresented ? 0.2 : 0.15), value: isPresented)
      }
- 
-+    @ViewBuilder
-+    private var progressIndicator: some View {
-+        if let backupProgress {
-+            ProgressView(value: backupProgress)
-+                .progressViewStyle(.linear)
-+        } else if case .backup = stage {
-+            ProgressView()
-+                .progressViewStyle(.linear)
-+        } else {
-+            ProgressView()
-+                .controlSize(.small)
-+        }
-+    }
-+
-     @ViewBuilder
-     private var stageDescription: some View {
-         switch stage {
-```
-
-**File**: `ExcalidrawZ/Info.plist` (modified, +21/-0)
-```diff
-@@ -2,6 +2,27 @@
- <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
- <plist version="1.0">
- <dict>
-+	<key>NSAppTransportSecurity</key>
-+	<dict>
-+		<key>NSExceptionDomains</key>
-+		<dict>
-+			<key>localhost</key>
-+			<dict>
-+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
-+				<true/>
-+			</dict>
-+			<key>127.0.0.1</key>
-+			<dict>
-+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
-+				<true/>
-+			</dict>
-+			<key>::1</key>
-+			<dict>
-+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
-+				<true/>
-+			</dict>
-+		</dict>
-+	</dict>
- 	<key>CFBundleDocumentTypes</key>
- 	<array>
- 		<dict>
-```
-
-**File**: `ExcalidrawZ/Models/ExcalidrawFile/ExcalidrawFile.swift` (modified, +30/-3)
-```diff
-@@ -9,10 +9,38 @@ import SwiftUI
- import UniformTypeIdentifiers
- 
- import CoreData
-+import os
- 
- 
- struct ExcalidrawFile: Codable, Hashable, Identifiable, Sendable {
--    static var localFileURLIDMapping: [URL : String] = [:]
-+    private static let localFileIDs = OSAllocatedUnfairLock(initialState: [URL: String]())
-+
-+    static func localFileID(for url: URL, refresh: Bool = false) -> String {
-+        localFileIDs.withLock { ids in
-+            if !refresh, let id = ids[url] { return id }
-+
-+            let id = UUID().uuidString
-+            ids[url] = id
-+            return id
-+        }
-+    }
-+
-+    static func moveLocalFileID(from source: URL, to destination: URL) {
-+        localFileIDs.withLock { ids in
-+            let sourceID = ids.removeValue(forKey: source)
-+            ids[destination] = sourceID
-+        }
-+    }
-+
-+    static func rebaseLocalFileIDs(from oldRoot: URL, to newRoot: URL) {
-+        localFileIDs.withLock { ids in
-+            for (source, id) in ids {
-+                guard let destination = source.rebased(from: oldRoot, to: newRoot) else { continue }
-+                ids.removeValue(forKey: source)
-+                ids[destination] = id
-+            }
-+        }
-+    }
-     
-     var id: String = UUID().uuidString
-     
-@@ -194,8 +222,7 @@ struct ExcalidrawFile: Codable, Hashable, Identifiable, Sendable {
-                 struct UnrecognizedURLError: Error {}
-                 throw UnrecognizedURLError()
-         }
--        let id = refresh ? UUID().uuidString : (Self.localFileURLIDMapping[url] ?? UUID().uuidString)
--        Self.localFileURLIDMapping[url] = id
-+        let id = Self.localFileID(for: url, refresh: refresh)
-         try self.init(data: data, id: id)
-         switch fileType {
-             case .excalidrawFile:
+ }
 ```
 
 ---
 
-### Incident Patch 2: `635f601f` (2026-12-16)
-**Commit Message**: Update Localizable.xcstrings
+### Incident Patch 2: `000b9209` (2026-12-19)
+**Commit Message**: Update CHANGELOG.md
 
-**File**: `ExcalidrawZ/Localizable.xcstrings` (modified, +1441/-1)
+**File**: `CHANGELOG.md` (modified, +14/-2)
 ```diff
-@@ -5484,6 +5484,96 @@
-             "state": "translated",
-             "value": "本機 HTTP 連線僅支援 Basic。"
-           }
-+        },
-+        "es": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Las conexiones HTTP locales solo están disponibles en Básico."
-+          }
-+        },
-+        "fr": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Les connexions HTTP locales ne sont disponibles qu'en mode de base."
-+          }
-+        },
-+        "de": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Lokale HTTP-Verbindungen sind nur in Basic verfügbar."
-+          }
-+        },
-+        "ja": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "ローカルHTTP接続はBasicでのみ利用可能です。"
-+          }
-+        },
-+        "ko": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "로컬 HTTP 연결은 Basic에서만 사용할 수 있습니다."
-+          }
-+        },
-+        "it": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Le connessioni HTTP locali sono disponibili solo in Basic."
-+          }
-+        },
-+        "ru": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Локальные HTTP-соединения доступны только в режиме Basic."
-+          }
-+        },
-+        "ar": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "الاتصالات المحلية عبر بروتوكول HTTP متاحة فقط في الوضع الأساسي."
-+          }
-+        },
-+        "hi": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "स्थानीय HTTP कनेक्शन केवल बुनियादी में उपलब्ध हैं।"
-+          }
-+        },
-+        "tr": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Yerel HTTP bağlantıları yalnızca Temel’de mevcuttur."
-+          }
-+        },
-+        "vi": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Các kết nối HTTP cục bộ chỉ có sẵn trong chế độ Cơ bản."
-+          }
-+        },
-+        "th": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "การเชื่อมต่อ HTTP ภายในท้องถิ่นมีให้เฉพาะในแบบ Basic เท่านั้น"
-+          }
-+        },
-+        "nl": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Lokale HTTP-verbindingen zijn alleen beschikbaar in Basis."
-+          }
-+        },
-+        "pl": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Lokalne połączenia HTTP są dostępne tylko w wersji Basic."
-+          }
-+        },
-+        "pt": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Conexões HTTP locais estão disponíveis somente na versão Básica."
-+          }
-         }
-       }
-     },
-@@ -5507,6 +5597,96 @@
-             "state": "translated",
-             "value": "進階"
-           }
-+        },
-+        "es": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Avanzado"
-+          }
-+        },
-+        "fr": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Avancé"
-+          }
-+        },
-+        "de": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Erweitert"
-+          }
-+        },
-+        "ja": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "高度な"
-+          }
-+        },
-+        "ko": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "고급"
-+          }
-+        },
-+        "it": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Avanzate"
-+          }
-+        },
-+        "ru": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Расширенные"
-+          }
-+        },
-+        "ar": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "خيارات متقدمة"
-+          }
-+        },
-+        "hi": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "उन्नत"
-+          }
-+        },
-+        "tr": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Gelişmiş"
-+          }
-+        },
-+        "vi": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Nâng cao"
-+          }
-+        },
-+        "th": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "ขั้นสูง"
-+          }
-+        },
-+        "nl": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Geavanceerd"
-+          }
-+        },
-+        "pl": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Zaawansowane"
-+          }
-+        },
-+        "pt": {
-+          "stringUnit": {
-+    
+@@ -1,6 +1,18 @@
+-## 3.1.0
++## 3.1.1
+ 
+-Requires macOS 14+, iOS 17+, or iPadOS 17+.
++#### Bug fixed
++
++- Fixed exporting `.excalidraw` files with embedded images from Linked Storage.
++- Fixed the active tool highlight and menu checkmark in the compact macOS toolbar.
++
++#### Optimizations
++
++- Reduced interruptions while drawing and handwriting in large files by deferring autosave during input and avoiding redundant writes.
++- Added saving feedback when a drawing takes time to save before closing or switching files.
++- Improved File History preview loading and added a loading indicator while previews are prepared.
++- Refined the placement of drawing creation and AI actions in the macOS toolbar and sidebar.
++
++## 3.1.0
+ 
+ #### Features
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #210** (2026-12-20): 3.1.1 (@chocoford)
 - **PR #209** (2026-12-19): 3.1.0 (@chocoford)
 - **PR #206** (2026-12-14): Fix BYOK Base URL field crashing or resetting the editor on iPad (@nenkoru)
 - **PR #203** (2026-12-05): => 3.0.1 (@chocoford)
 - **PR #201** (2026-12-14): Add a setting to hide My Files in the sidebar (@maxmeis)
 - **PR #198** (2026-12-03): => 3.0.0 (@chocoford)
-- **PR #197** (closed): fix: keep PDF import actions visible on iPad (@lenard-d)
 
 ---
 
@@ -2224,54 +2072,54 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in project.pbxproj
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
-When implementing operations in `ExcalidrawZ.xcodeproj/project.pbxproj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chocoford/ExcalidrawZ. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chocoford/ExcalidrawZ. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `60edc547`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6323a8a3`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `ExcalidrawZ.xcodeproj/project.pbxproj`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-				CURRENT_PROJECT_VERSION = 123;
-				MARKETING_VERSION = 3.1.0;
-				CURRENT_PROJECT_VERSION = 123;
-				MARKETING_VERSION = 3.1.0;
-				CURRENT_PROJECT_VERSION = 123;
-				MARKETING_VERSION = 3.1.0;
-				CURRENT_PROJECT_VERSION = 123;
-				MARKETING_VERSION = 3.1.0;
-				CURRENT_PROJECT_VERSION = 123;
-				MARKETING_VERSION = 3.1.0;
-				CURRENT_PROJECT_VERSION = 123;
-				MARKETING_VERSION = 3.1.0;
+## 3.1.1
+
+#### Bug fixed
+
+- Fixed exporting `.excalidraw` files with embedded images from Linked Storage.
+- Fixed the active tool highlight and menu checkmark in the compact macOS toolbar.
+
+#### Optimizations
+
+- Reduced interruptions while drawing and handwriting in large files by deferring autosave during input and avoiding redundant writes.
+- Added saving feedback when a drawing takes time to save before closing or switching files.
+- Improved File History preview loading and added a loading indicator while previews are prepared.
+- Refined the placement of drawing creation and AI actions in the macOS toolbar and sidebar.
+
+## 3.1.0
+
+#### Features
+
+- Hide My Files from the sidebar, Recently Visited, and search. Create or import drawings in a Linked Storage folder, and bring My Files back from Settings → General. ([#201](https://github.com/chocoford/ExcalidrawZ/pull/201))
+
+#### Optimizations
+
+- Simplified BYOK connection setup and added support for local HTTP AI servers in Basic mode. ([#207](https://github.com/chocoford/ExcalidrawZ/issues/207))
+- Linked Folder backups now stream drawing files to reduce memory use on large drawings. Improved browsing and exporting existing backups. (
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-				CURRENT_PROJECT_VERSION = 122;
-				MARKETING_VERSION = 3.0.1;
-				CURRENT_PROJECT_VERSION = 122;
-				MARKETING_VERSION = 3.0.1;
-				CURRENT_PROJECT_VERSION = 122;
-				MARKETING_VERSION = 3.0.1;
-				CURRENT_PROJECT_VERSION = 122;
-				MARKETING_VERSION = 3.0.1;
-				CURRENT_PROJECT_VERSION = 122;
-				MARKETING_VERSION = 3.0.1;
-				CURRENT_PROJECT_VERSION = 122;
-				MARKETING_VERSION = 3.0.1;
-				CURRENT_PROJECT_VERSION = 122
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `60edc547` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6323a8a3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

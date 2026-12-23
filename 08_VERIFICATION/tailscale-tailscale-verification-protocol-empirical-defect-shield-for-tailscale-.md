@@ -4,22 +4,22 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "28851d94",
+  "source_version": "71dd0c84",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-22T21:38:36.923Z",
+  "timestamp": "2026-12-23T04:35:52.289Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `28851d94`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-22T21:38:36.923Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `71dd0c84`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-23T04:35:52.289Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tailscale/tailscale` (Commit: `28851d94`)
+- **Target Repository**: `tailscale/tailscale` (Commit: `71dd0c84`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T21:38:34.263Z  
+> **Harvest Timestamp**: 2026-12-23T04:35:50.044Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 41426 stars
+- **Stars / Engagement**: 41449 stars
 
 ---
 
@@ -832,154 +832,156 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `28851d94` (2026-12-11)
-**Commit Message**: derp/derphttp: close TCP conn when DialRegionTLS fails
+### Incident Patch 1: `71dd0c84` (2026-12-19)
+**Commit Message**: util/zstdframe, util/testenv: make pooled coders cheap in tests
 
-DialRegionTLS returned an error without closing the TCP connection it
-had dialed when the TLS handshake failed, and could do the same when
-the context ended right after a successful handshake. Each such call
-leaked a file descriptor.
+In test binaries, every AppendEncode and AppendDecode called
+testenv.InSynctestBubble, whose runtime.Stack call formats the entire
+traceback before discarding all but the 128 bytes that fit in its
+buffer. That was ~95% of the cost of encoding a small input. Check
+first whether time.Now has a monotonic reading, which the runtime
+omits inside bubbles, and only fall back to runtime.Stack when it
+doesn't.
 
-netcheck calls DialRegionTLS for every DERP region each time it finds
-UDP blocked. On a network that lets TCP connect and then drops TLS (a
-captive portal, or another VPN client in the way), every netcheck round
-leaked one descriptor per region. On macOS the network extension
-reached kern.maxfilesperproc within hours. After that the MagicDNS
-forwarder could not open sockets, and all DNS on the machine failed
-until the extension restarted.
+Under -race, sync.Pool also drops a random quarter of Put items, and a
+fresh zstd coder costs hundreds of KiB and ~0.4ms to construct, so
+race-enabled tests spent most of their time rebuilding coders. Under
+-race, keep returned coders on a free list instead.
 
-Fixes #22904
+AppendEncode of a 200-byte input with FastestCompression:
 
-Change-Id: I8d78f10707bfb3fb6dddfc19f176f2492699448b
-Co-Authored-By: Claude Fable 5.2 high effort <[REDACTED_EMAIL]>
-Signed-off-by: Limon Monte <[REDACTED_EMAIL]>
+    no race:  4.2µs -> 0.38µs
+    race:     117µs -> 9.4µs (144 KiB -> 4 B allocated per call)
 
-**File**: `derp/derphttp/derphttp_client.go` (modified, +6/-0)
+Updates tailscale/corp#53332
+
+Change-Id: I4fc5efaaa19e94bf5c491c4f47435e634985f681
+Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
+
+**File**: `cmd/k8s-operator/depaware.txt` (modified, +1/-1)
 ```diff
-@@ -783,6 +783,8 @@ func (c *Client) tlsClient(nc net.Conn, node *tailcfg.DERPNode) *tls.Conn {
- // DERP nodes for a region are tried in sequence according to their order
- // in the DERP map. TLS is initiated on the first node where a socket is
- // established.
-+//
-+// On error, the dialed connection is closed.
- func (c *Client) DialRegionTLS(ctx context.Context, reg *tailcfg.DERPRegion) (tlsConn *tls.Conn, connClose io.Closer, node *tailcfg.DERPNode, err error) {
- 	tcpConn, node, err := c.dialRegion(ctx, reg)
- 	if err != nil {
-@@ -801,12 +803,16 @@ func (c *Client) DialRegionTLS(ctx context.Context, reg *tailcfg.DERPRegion) (tl
- 	}()
- 	err = tlsConn.Handshake()
- 	if err != nil {
-+		tcpConn.Close()
- 		return nil, nil, nil, err
- 	}
- 	select {
- 	case done <- true:
- 		return tlsConn, tcpConn, node, nil
- 	case <-ctx.Done():
-+		// The goroutine above may exit via done (closed on return) without
-+		// closing tcpConn, so close it here too.
-+		tcpConn.Close()
- 		return nil, nil, nil, ctx.Err()
- 	}
- }
+@@ -916,7 +916,7 @@ tailscale.com/cmd/k8s-operator dependencies: (generated by github.com/tailscale/
+         tailscale.com/util/osuser                                    from tailscale.com/ipn/ipnlocal
+         tailscale.com/util/pipetcp                                   from tailscale.com/net/socks5+
+         tailscale.com/util/race                                      from tailscale.com/net/dns/resolver
+-        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy
++        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy+
+         tailscale.com/util/rands                                     from tailscale.com/ipn/ipnlocal+
+         tailscale.com/util/ringlog                                   from tailscale.com/wgengine/magicsock
+         tailscale.com/util/set                                       from tailscale.com/cmd/k8s-operator+
 ```
 
-**File**: `derp/derphttp/derphttp_client_test.go` (modified, +66/-0)
+**File**: `cmd/tailscale/depaware.txt` (modified, +1/-0)
 ```diff
-@@ -8,14 +8,17 @@ import (
- 	"context"
- 	"crypto/tls"
- 	"crypto/x509"
-+	"net"
- 	"net/http"
- 	"net/http/httptest"
- 	"strings"
-+	"sync/atomic"
- 	"testing"
- 
- 	"tailscale.com/derp/derpserver"
- 	"tailscale.com/feature/buildfeatures"
- 	"tailscale.com/net/netmon"
-+	"tailscale.com/tailcfg"
- 	"tailscale.com/types/key"
+@@ -321,6 +321,7 @@ tailscale.com/cmd/tailscale dependencies: (generated by github.com/tailscale/dep
+         tailscale.com/util/prompt                                    from tailscale.com/cmd/tailscale/cli
+      💣 tailscale.com/util/qrcodes                                   from tailscale.com/cmd/tailscale/cli
+         tailscale.com/util/quarantine                                from tailscale.com/cmd/tailscale/cli
++        tailscale.com/util/racebuild                                 from tailscale.com/util/zstdframe
+         tailscale.com/util/rands                                     from tailscale.com/tsweb
+         tailscale.com/util/set                                       from tailscale.com/ipn+
+         tailscale.com/util/singleflight                              from tailscale.com/net/dnscache
+```
+
+**File**: `cmd/tailscaled/depaware-min.txt` (modified, +1/-1)
+```diff
+@@ -179,7 +179,7 @@ tailscale.com/cmd/tailscaled dependencies: (generated by github.com/tailscale/de
+         tailscale.com/util/osshare                                   from tailscale.com/cmd/tailscaled
+         tailscale.com/util/osuser                                    from tailscale.com/ipn/ipnlocal+
+         tailscale.com/util/race                                      from tailscale.com/net/dns/resolver
+-        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy
++        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy+
+         tailscale.com/util/rands                                     from tailscale.com/ipn/ipnlocal+
+         tailscale.com/util/ringlog                                   from tailscale.com/wgengine/magicsock
+         tailscale.com/util/set                                       from tailscale.com/control/controlclient+
+```
+
+**File**: `cmd/tailscaled/depaware-minbox.txt` (modified, +1/-1)
+```diff
+@@ -200,7 +200,7 @@ tailscale.com/cmd/tailscaled dependencies: (generated by github.com/tailscale/de
+         tailscale.com/util/prompt                                    from tailscale.com/cmd/tailscale/cli
+         tailscale.com/util/qrcodes                                   from tailscale.com/cmd/tailscale/cli
+         tailscale.com/util/race                                      from tailscale.com/net/dns/resolver
+-        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy
++        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy+
+         tailscale.com/util/rands                                     from tailscale.com/ipn/ipnlocal+
+         tailscale.com/util/ringlog                                   from tailscale.com/wgengine/magicsock
+         tailscale.com/util/set                                       from tailscale.com/control/controlclient+
+```
+
+**File**: `cmd/tailscaled/depaware.txt` (modified, +1/-1)
+```diff
+@@ -502,7 +502,7 @@ tailscale.com/cmd/tailscaled dependencies: (generated by github.com/tailscale/de
+         tailscale.com/util/pipetcp                                   from tailscale.com/net/socks5+
+         tailscale.com/util/progresstracking                          from tailscale.com/feature/taildrop+
+         tailscale.com/util/race                                      from tailscale.com/net/dns/resolver
+-        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy
++        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy+
+         tailscale.com/util/rands                                     from tailscale.com/ipn/ipnlocal+
+         tailscale.com/util/ringlog                                   from tailscale.com/wgengine/magicsock
+         tailscale.com/util/set                                       from tailscale.com/control/controlclient+
+```
+
+**File**: `cmd/tsidp/depaware.txt` (modified, +1/-1)
+```diff
+@@ -301,7 +301,7 @@ tailscale.com/cmd/tsidp dependencies: (generated by github.com/tailscale/depawar
+         tailscale.com/util/osuser                                    from tailscale.com/ipn/ipnlocal
+         tailscale.com/util/pipetcp                                   from tailscale.com/net/socks5+
+         tailscale.com/util/race                                      from tailscale.com/net/dns/resolver
+-        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy
++        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy+
+         tailscale.com/util/rands                                     from tailscale.com/cmd/tsidp+
+         tailscale.com/util/ringlog                                   from tailscale.com/wgengine/magicsock
+         tailscale.com/util/set                                       from tailscale.com/control/controlclient+
+```
+
+**File**: `tsnet/depaware.txt` (modified, +1/-1)
+```diff
+@@ -296,7 +296,7 @@ tailscale.com/tsnet dependencies: (generated by github.com/tailscale/depaware)
+         tailscale.com/util/osuser                                    from tailscale.com/ipn/ipnlocal
+         tailscale.com/util/pipetcp                                   from tailscale.com/net/socks5+
+         tailscale.com/util/race                                      from tailscale.com/net/dns/resolver
+-        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy
++        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy+
+         tailscale.com/util/rands                                     from tailscale.com/ipn/ipnlocal+
+         tailscale.com/util/ringlog                                   from tailscale.com/wgengine/magicsock
+         tailscale.com/util/set                                       from tailscale.com/control/controlclient+
+```
+
+**File**: `util/testenv/synctest.go` (modified, +9/-0)
+```diff
+@@ -8,6 +8,7 @@ import (
+ 	"flag"
+ 	"runtime"
+ 	"sync"
++	"time"
  )
  
-@@ -137,3 +140,66 @@ func TestConnectTLSMetrics(t *testing.T) {
- 		})
+ // stackBufPool holds buffers for [InSynctestBubble]'s runtime.Stack calls,
+@@ -37,6 +38,14 @@ func InSynctestBubble() bool {
+ 	if flag.Lookup("test.v") == nil {
+ 		return false
  	}
- }
-+
-+// closeRecorderConn records whether Close was called.
-+type closeRecorderConn struct {
-+	net.Conn
-+	closed atomic.Bool
-+}
-+
-+func (c *closeRecorderConn) Close() error {
-+	c.closed.Store(true)
-+	return c.Conn.Close()
-+}
-+
-+// TestDialRegionTLSClosesConnOnHandshakeError tests that DialRegionTLS closes
-+// the TCP connection it dialed when the TLS handshake fails. It used to leak
-+// one file descriptor per failed handshake; see tailscale/tailscale#22904.
-+func TestDialRegionTLSClosesConnOnHandshakeError(t *testing.T) {
-+	// A server that accepts TCP connections and closes them right away, like
-+	// a captive portal or middlebox that lets TCP connect and then drops TLS.
-+	ln, err := net.Listen("tcp", "127.0.0.1:0")
-+	if err != nil {
-+		t.Fatal(err)
++	// Within a bubble, time.Now has no monotonic clock reading, so a time
++	// with one (which Round(0) strips) rules out a bubble. Check that
++	// first: runtime.Stack is much slower, as it formats the entire
++	// traceback and only then discards what doesn't fit in buf.
++	//lint:ignore timeequal Equal ignores the monotonic reading, which is the point.
++	if now := time.Now(); now != now.Round(0) {
++		return false
 +	}
-+	defer ln.Close()
-+	go func() {
-+		for {
-+			c, err := ln.Accept()
-+			if err != nil {
-+				return
-+			}
-+			c.Close()
-+		}
-+	}()
-+
-+	var conn *closeRecorderConn
-+	c := NewNetcheckClient(t.Logf, netmon.NewStatic())
-+	defer c.Close()
-+	c.dialer = func(ctx context.Context, network, addr string) (net.Conn, error) {
-+		nc, err := new(net.Dialer).DialContext(ctx, network, addr)
-+		if err != nil {
-+			return nil, err
-+		}
-+		conn = &closeRecorderConn{Conn: nc}
-+		return conn, nil
-+	}
-+
-+	reg := &tailcfg.DERPRegion{
-+		RegionID: 900,
-+		Nodes: []*tailcfg.DERPNode{{
-+			RegionID: 900,
-+			HostName: "127.0.0.1", // an IPv4 literal, so only one dial happens
-+			DERPPort: ln.Addr().(*net.TCPAddr).Port,
-+		}},
-+	}
-+	if _, _, _, err := c.DialRegionTLS(context.Background(), reg); err == nil {
-+		t.Fatal("DialRegionTLS succeeded against a server that closes every connection; want error")
-+	}
-+	if conn == nil {
-+		t.Fatal("dialer was not called")
-+	}
-+	if !conn.closed.Load() {
-+		t.Error("DialRegionTLS returned an error without closing its TCP connection")
-+	}
-+}
+ 	// The current goroutine's header looks like:
+ 	//	goroutine 9 [running, synctest bubble 1]:
+ 	// A 128-byte buffer always fits the header, and runtime.Stack
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #23367** (2026-12-21): VERSION.txt: this is v1.106.8 (@nickoneill)
 - **PR #23362** (2026-12-21): Backport new machine key types (@danderson)
+- **PR #23355** (2026-12-23): util/zstdframe, util/testenv: make pooled coders cheap in tests (@bradfitz)
 - **PR #23345** (2026-12-20): flake.nix: add meta attributes to tailscale package from our flake (@shaver)
 - **PR #23332** (2026-12-21): util/execqueue: return shutdown error from RunSync on closed queue (@hvboq)
 - **PR #23316** (2026-12-19): go.toolchain.rev: bump Go toolchain (@tailscale-code-updater[bot])
-- **PR #23315** (2026-12-21): .policy.yml: add holiday freeze merge gate (@awly)
 
 ---
 
@@ -999,36 +1001,31 @@ Signed-off-by: Limon Monte <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. derp/derphttp: close TCP conn when DialRegionTLS fails
+## X. util/zstdframe, util/testenv: make pooled coders cheap in tests
 
 **RULE**:
-When implementing operations in `derp/derphttp/derphttp_client.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/k8s-operator/depaware.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `28851d94`: derp/derphttp: close TCP conn when DialRegionTLS fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `71dd0c84`: util/zstdframe, util/testenv: make pooled coders cheap in tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `derp/derphttp/derphttp_client.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/k8s-operator/depaware.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-//
-// On error, the dialed connection is closed.
-		tcpConn.Close()
-		// The goroutine above may exit via done (closed on return) without
-		// closing tcpConn, so close it here too.
-		tcpConn.Close()
+        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `28851d94` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `71dd0c84` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

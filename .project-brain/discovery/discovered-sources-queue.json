@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T04:22:09.542Z",
+  "updated_at": "2026-12-23T04:35:59.508Z",
   "stats": {
-    "total_discovered": 21896,
-    "approved_pending_harvest": 20824,
+    "total_discovered": 21902,
+    "approved_pending_harvest": 20830,
     "harvested_count": 0,
     "rejected_count": 1072,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20775,
+      "COMMUNITY_AND_EXPERT": 20781,
       "OFFICIAL_DOCUMENTATION": 665,
       "STANDARDS_AND_SPECIFICATIONS": 254,
       "ENGINEERING_BLOGS": 12,
@@ -474240,6 +474240,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
         "fileName": "clickhouse-clickhouse-learnings.md"
+      }
+    },
+    "SRC-B08129462A11": {
+      "id": "SRC-B08129462A11",
+      "url": "https://github.com/chocoford/ExcalidrawZ/pull/201",
+      "title": "https://github.com/chocoford/ExcalidrawZ/pull/201",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T04:35:56.968Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md",
+        "fileName": "chocoford-excalidrawz-learnings.md"
+      }
+    },
+    "SRC-57F2FD864C23": {
+      "id": "SRC-57F2FD864C23",
+      "url": "https://github.com/chocoford/ExcalidrawZ/issues/207",
+      "title": "https://github.com/chocoford/ExcalidrawZ/issues/207",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T04:35:57.139Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md",
+        "fileName": "chocoford-excalidrawz-learnings.md"
+      }
+    },
+    "SRC-CCC16D2B314D": {
+      "id": "SRC-CCC16D2B314D",
+      "url": "https://github.com/chocoford/ExcalidrawZ/issues/208",
+      "title": "https://github.com/chocoford/ExcalidrawZ/issues/208",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T04:35:57.322Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md",
+        "fileName": "chocoford-excalidrawz-learnings.md"
+      }
+    },
+    "SRC-F61AFAB9D236": {
+      "id": "SRC-F61AFAB9D236",
+      "url": "https://github.com/chocoford/ExcalidrawZ/pull/206",
+      "title": "https://github.com/chocoford/ExcalidrawZ/pull/206",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T04:35:57.498Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md",
+        "fileName": "chocoford-excalidrawz-learnings.md"
+      }
+    },
+    "SRC-0C0B64B56E8D": {
+      "id": "SRC-0C0B64B56E8D",
+      "url": "https://example.com/design.yaml",
+      "title": "https://example.com/design.yaml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T04:35:59.316Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
+        "fileName": "meshery-meshery-learnings.md"
+      }
+    },
+    "SRC-28DAA44F1670": {
+      "id": "SRC-28DAA44F1670",
+      "url": "https://example.com/filter.wasm",
+      "title": "https://example.com/filter.wasm",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T04:35:59.508Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
+        "fileName": "meshery-meshery-learnings.md"
       }
     }
   }

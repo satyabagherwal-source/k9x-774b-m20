@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T04:21:57.594Z",
+  "last_updated": "2026-12-23T04:35:51.918Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "b105d871f360da45bc32c9889faf4399a97472ebc8298eedf17343119eb1ca55",
-      "verified_at": "2026-12-22T21:38:36.485Z",
+      "content_hash": "26de0df1fbfa52b3b2d6a94ecf8a95f0ca667c03c9f409dbf5b356a4654cb649",
+      "verified_at": "2026-12-23T04:35:51.917Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T21:38:36.485Z"
+      "last_updated": "2026-12-23T04:35:51.917Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -7626,14 +7626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshery-meshery",
-      "content_hash": "0cc70562cbd74a8d3a18384152e6eb369d9ca13c4ad22471891ad74d6c0f2afb",
-      "verified_at": "2026-12-21T23:45:00.035Z",
+      "content_hash": "86687402f19951b25fd4bc018b2e912b30b6ecb596ab4f86bc7d66cdbacf3918",
+      "verified_at": "2026-12-23T04:35:50.680Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T23:45:00.035Z"
+      "last_updated": "2026-12-23T04:35:50.680Z"
     },
     "arangodb/arangodb": {
       "repository": "arangodb/arangodb",
@@ -18681,14 +18681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebook-sam-3d-body-dinov3",
-      "content_hash": "4143715070cc7d2bff7fa1735ada2528c64230992c19a53bf653f9e435f6034b",
-      "verified_at": "2026-12-17T05:55:11.366Z",
+      "content_hash": "56ce1bd8c52754dad15d15a871da02634d30938bfe436401fa44d19a1cc42300",
+      "verified_at": "2026-12-23T04:35:38.917Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T05:55:11.366Z"
+      "last_updated": "2026-12-23T04:35:38.917Z"
     },
     "agentes-chat/agentes-chat": {
       "repository": "agentes-chat/agentes-chat",
@@ -19056,14 +19056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chocoford-excalidrawz",
-      "content_hash": "99459d82620120529a0787e9eacb9fa50b6f14427c8dd4f52129c6ab4ff0608d",
-      "verified_at": "2026-12-19T16:58:53.803Z",
+      "content_hash": "b3ae8908103edd363706a68b964b13cdcfd92df46c702c17172782db7fa266f2",
+      "verified_at": "2026-12-23T04:35:46.533Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T16:58:53.803Z"
+      "last_updated": "2026-12-23T04:35:46.533Z"
     },
     "searchsolved/search-solved-public-seo": {
       "repository": "searchsolved/search-solved-public-seo",

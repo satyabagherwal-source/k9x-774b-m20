@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T04:22:10.654Z",
-  "total_records": 4661,
+  "last_updated": "2026-12-23T04:36:00.282Z",
+  "total_records": 4663,
   "domains": {
     "A": {
       "total": 58,
@@ -3863,7 +3863,7 @@
       ]
     },
     "I": {
-      "total": 276,
+      "total": 278,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4140,7 +4140,9 @@
         "domain_intelligence-content-information-intelligence-langchain4j-langchain4j-core-invariants",
         "domain_intelligence-content-information-intelligence-langchain4j-langchain4j-learnings-core-invarian",
         "domain_intelligence-content-information-intelligence-xingkongliang-skills-manager-core-invariants",
-        "domain_intelligence-content-information-intelligence-xingkongliang-skills-manager-learnings-core-inv"
+        "domain_intelligence-content-information-intelligence-xingkongliang-skills-manager-learnings-core-inv",
+        "domain_intelligence-content-information-intelligence-chocoford-excalidrawz-core-invariants",
+        "domain_intelligence-content-information-intelligence-chocoford-excalidrawz-learnings-core-invariants"
       ]
     },
     "J": {
@@ -28791,8 +28793,8 @@
       "title": "Research & Knowledge Intelligence: facebook/sam-3d-body-dinov3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-sam-3d-body-dinov3-research-knowledge-intelligence-facebook-sam-3d-b.md",
       "repository": "facebook/sam-3d-body-dinov3",
-      "content_hash": "adde942565940963265b5141b4385ec5fcd270dd825b962958a13cb802bd0020",
-      "created_at": "2026-12-17T05:55:11.694Z"
+      "content_hash": "6e3597086a2eae01d5be6bdd48e4365949c4ac5c9ef6b8c09916c67b8f79ae1a",
+      "created_at": "2026-12-23T04:35:39.282Z"
     },
     "domain_intelligence-architecture-intelligence-storybookjs-storybook-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-storybookjs-storybook-core-invariants",
@@ -28809,8 +28811,8 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-sam-3d-body-dinov3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-sam-3d-body-dinov3-learnings-research-knowledge-intelligence-hf-face.md",
       "repository": "hf-facebook-sam-3d-body-dinov3-learnings",
-      "content_hash": "7f4d8e91142f0a10f6c0bde3eda3ce38541ae36aaeeb43d1773948efc3188f17",
-      "created_at": "2026-12-17T05:55:28.249Z"
+      "content_hash": "b37eacc0bf24d1f956af377ec46d1bd49cef3a52930bfc2c1618cef53180cb8b",
+      "created_at": "2026-12-23T04:35:56.376Z"
     },
     "DOM-H-F8265FBB": {
       "record_id": "DOM-H-F8265FBB",
@@ -29603,8 +29605,8 @@
       "title": "Architecture Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-architecture-intelligence-meshery-meshery-core-invariants.md",
       "repository": "meshery/meshery",
-      "content_hash": "19dbe951f4843783383462f0860a1ad400f3ba8baa6da6da21b985eeee88813d",
-      "created_at": "2026-12-18T10:38:46.803Z"
+      "content_hash": "c1e7ad8d4dac2fcb20c0e77bc86d9fcadd5c6adfa52f0798180e0d975f01cdb3",
+      "created_at": "2026-12-23T04:35:51.396Z"
     },
     "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -29630,8 +29632,8 @@
       "title": "Architecture Intelligence: meshery-meshery-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-learnings-architecture-intelligence-meshery-meshery-learnings-co.md",
       "repository": "meshery-meshery-learnings",
-      "content_hash": "30bf406f9de710fe5d7f76647ad103dac41b2643d985576b0655f73a8f6b6eb3",
-      "created_at": "2026-12-18T10:39:35.973Z"
+      "content_hash": "07ab99094ec972797dc5f6b6fe1efc7afa967862760163ac6502c346e8ad08eb",
+      "created_at": "2026-12-23T04:36:00.282Z"
     },
     "domain_intelligence-human-need-intelligence-zulip-zulip-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-zulip-zulip-core-invariants",
@@ -34303,8 +34305,8 @@
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "540573f492dd94bc25f9c515f68c7653fbd86abaa049dd303d31b46f46cee882",
-      "created_at": "2026-12-20T23:03:34.674Z"
+      "content_hash": "35553366e08dd92c002388b8df916608f1911a1cd2902b87f1cc37db29f7ced4",
+      "created_at": "2026-12-23T04:35:52.616Z"
     },
     "DOM-D-714854BB": {
       "record_id": "DOM-D-714854BB",
@@ -84340,6 +84342,24 @@
       "repository": "hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings",
       "content_hash": "b613ba20220c348f66d490481fa5aa51abf8fde3818b9307226ccf851f6278b8",
       "created_at": "2026-12-23T04:22:05.632Z"
+    },
+    "domain_intelligence-content-information-intelligence-chocoford-excalidrawz-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-chocoford-excalidrawz-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: chocoford/ExcalidrawZ Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chocoford-excalidrawz-content-information-intelligence-chocoford-excalidrawz-cor.md",
+      "repository": "chocoford/ExcalidrawZ",
+      "content_hash": "7e7b7a15f49814e1edc22a52508befe476cd992be578e2145275f37460d40253",
+      "created_at": "2026-12-23T04:35:47.273Z"
+    },
+    "domain_intelligence-content-information-intelligence-chocoford-excalidrawz-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-chocoford-excalidrawz-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: chocoford-excalidrawz-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chocoford-excalidrawz-learnings-content-information-intelligence-chocoford-excal.md",
+      "repository": "chocoford-excalidrawz-learnings",
+      "content_hash": "4ee9979a7bf232863d953b0be7a628276f0ecc7485fca58ab4dd972da6aa571f",
+      "created_at": "2026-12-23T04:35:58.278Z"
     }
   }
 }

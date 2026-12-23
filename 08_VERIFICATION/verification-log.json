@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-0BI3",
-    "timestamp": "2026-12-21T02:37:50.523Z",
-    "repository": "tw93/Mole",
-    "learningId": "learn-github-tw93-mole",
-    "contentHash": "41fb345f9f985816aeccf98b8af0468e3755fa1047b5deea44562c44b8a6bcdf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-0DIX",
-    "timestamp": "2026-12-21T02:37:53.145Z",
-    "repository": "envoyproxy/envoy",
-    "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "805ee368ce67aa16087f98e2244dd0eba8008a99c233be45ae0e7aed57a79be9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-0ITW",
-    "timestamp": "2026-12-21T02:38:00.020Z",
-    "repository": "Bitterbot-AI/bitterbot-desktop",
-    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "7f74c71e53ebfabc742ee5096c70f8e60dfcedb1836809945867901eedf94a2c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-KBF5",
-    "timestamp": "2026-12-21T02:53:23.537Z",
-    "repository": "tw93/Pake",
-    "learningId": "learn-github-tw93-pake",
-    "contentHash": "c820a8026707a285e7839420cdb05d2ec8a5f1a7364b46a0d4805db0f814a16e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-3EQY",
     "timestamp": "2026-12-21T03:08:14.314Z",
     "repository": "scrapy/scrapy",
@@ -7492,6 +7432,66 @@
     "contentHash": "b5a54d8f2dc668cc4e43d126aaeaf470c96859f7c8fb6a50a9fd9f7ab9116006",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-3ITX",
+    "timestamp": "2026-12-23T04:35:38.901Z",
+    "repository": "facebook/sam-3d-body-dinov3",
+    "learningId": "learn-huggingface-facebook-sam-3d-body-dinov3",
+    "contentHash": "56ce1bd8c52754dad15d15a871da02634d30938bfe436401fa44d19a1cc42300",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-3OMS",
+    "timestamp": "2026-12-23T04:35:46.420Z",
+    "repository": "chocoford/ExcalidrawZ",
+    "learningId": "learn-github-chocoford-excalidrawz",
+    "contentHash": "b3ae8908103edd363706a68b964b13cdcfd92df46c702c17172782db7fa266f2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-3RWP",
+    "timestamp": "2026-12-23T04:35:50.665Z",
+    "repository": "meshery/meshery",
+    "learningId": "learn-github-meshery-meshery",
+    "contentHash": "86687402f19951b25fd4bc018b2e912b30b6ecb596ab4f86bc7d66cdbacf3918",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-3SV2",
+    "timestamp": "2026-12-23T04:35:51.902Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "26de0df1fbfa52b3b2d6a94ecf8a95f0ca667c03c9f409dbf5b356a4654cb649",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

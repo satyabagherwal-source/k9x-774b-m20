@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "28851d94",
+    "sourceVersion": "71dd0c84",
     "license": "BSD-3-Clause",
-    "contentHash": "b105d871f360da45bc32c9889faf4399a97472ebc8298eedf17343119eb1ca55",
-    "lastHarvestedAt": "2026-12-22T21:38:36.474Z",
+    "contentHash": "26de0df1fbfa52b3b2d6a94ecf8a95f0ca667c03c9f409dbf5b356a4654cb649",
+    "lastHarvestedAt": "2026-12-23T04:35:51.908Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "09593a73",
+    "sourceVersion": "665115bb",
     "license": "Apache-2.0",
-    "contentHash": "0cc70562cbd74a8d3a18384152e6eb369d9ca13c4ad22471891ad74d6c0f2afb",
-    "lastHarvestedAt": "2026-12-21T23:45:00.024Z",
+    "contentHash": "86687402f19951b25fd4bc018b2e912b30b6ecb596ab4f86bc7d66cdbacf3918",
+    "lastHarvestedAt": "2026-12-23T04:35:50.671Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {
@@ -12415,8 +12415,8 @@
     "sourceUrl": "https://huggingface.co/facebook/sam-3d-body-dinov3",
     "sourceVersion": "hf-facebook-sam-3d-body-dinov3",
     "license": "Open-Source",
-    "contentHash": "4143715070cc7d2bff7fa1735ada2528c64230992c19a53bf653f9e435f6034b",
-    "lastHarvestedAt": "2026-12-17T05:55:11.349Z",
+    "contentHash": "56ce1bd8c52754dad15d15a871da02634d30938bfe436401fa44d19a1cc42300",
+    "lastHarvestedAt": "2026-12-23T04:35:38.907Z",
     "learningId": "learn-huggingface-facebook-sam-3d-body-dinov3"
   },
   "agentes-chat-agentes-chat": {
@@ -12643,10 +12643,10 @@
     "repository": "chocoford/ExcalidrawZ",
     "platform": "github",
     "sourceUrl": "https://github.com/chocoford/ExcalidrawZ",
-    "sourceVersion": "60edc547",
+    "sourceVersion": "6323a8a3",
     "license": "MIT",
-    "contentHash": "99459d82620120529a0787e9eacb9fa50b6f14427c8dd4f52129c6ab4ff0608d",
-    "lastHarvestedAt": "2026-12-19T16:58:53.790Z",
+    "contentHash": "b3ae8908103edd363706a68b964b13cdcfd92df46c702c17172782db7fa266f2",
+    "lastHarvestedAt": "2026-12-23T04:35:46.426Z",
     "learningId": "learn-github-chocoford-excalidrawz"
   },
   "searchsolved-search-solved-public-seo": {

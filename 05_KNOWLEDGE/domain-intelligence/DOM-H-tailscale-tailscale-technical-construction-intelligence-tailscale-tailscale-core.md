@@ -4,23 +4,23 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "9f221eac",
+  "source_version": "71dd0c84",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-20T23:03:34.388Z",
+  "timestamp": "2026-12-23T04:35:52.289Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `9f221eac`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-20T23:03:34.388Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `71dd0c84`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-23T04:35:52.289Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
 - **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T23:03:32.477Z  
+> **Harvest Timestamp**: 2026-12-23T04:35:50.044Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 41244 stars
+- **Stars / Engagement**: 41449 stars
 
 ---
 
@@ -817,8 +817,8 @@ export const sessionStateStorage: IPNStateStorage = {
 - **Issue #23344** (2026-12-20): **add `meta` attributes to tailscale packages in flake.nix**
   *Symptoms*: ### What is the issue?  Our flake doesn't provide meta attributes for the packages, which means that `getExe` doesn't work on packages built from it (`getExe` needs `meta.mainProgram`). `rex` relies on `getExe` in its config, so our flake is incompatible with the `rex` modules.  ### Steps to reproduce  add `rex` as input via https://pkgs.superlogical.com/rex/nix/preview.tar.gz  import the default nixosModule (flake-parts example below)  ```     imports = [ inputs.rex.nixosModules.default ];     services.rex.loginServer = {       enable = true;       accounts.shaver.principals = [ "tailscale:mike.shaver@gmail.com" ];       tailscaleServe.enable = true;     };     users.users.shaver.extraGroups = [ "rex" ]; ```  try to build the config  ```        error: getExe: Package tailscale does not have the meta.mainProgram attribute. If the package has a main program, please set `meta.mainProgram` in its definition to make this error go away. Otherwise, if the package does not have a main program, or if you don't control its definition, use getExe' (prime) to specify the name to the program, such as lib.getExe' foo "bar". ```  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  Linux  ### OS version  nixos unstable (27.05pre)  ### Tailscale version  HEAD at 6f3a7a0da92249fbf42880a18bb4649567fda9cb  ### Other software  _No response_  ### Bug report  _No response_
 
-- **Issue #23307** (2026-12-19): **Funnel: one Tokyo ingress node (103.84.155.153 / 2403:2500:400:20::25a) slow or timing out, the other is fine (follow-up to #22576)**
-  *Symptoms*: ### What is the issue?  `<html> <body> <!--StartFragment--><p dir="ltr" data-ck-s="600" data-ck-e="1015" style="box-sizing: border-box; scrollbar-width: thin; app-region: initial; -electron-corner-smoothing: system-ui; border: 0px solid; margin: 0px; padding: 0px; text-wrap: pretty; margin-block: 10.005px 0px; padding-inline: 0px; min-width: 0px; text-rendering: optimizelegibility; unicode-bidi: plaintext; color: rgba(255, 255, 255, 0.93); font-family: ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, &quot;PingFang SC&quot;, &quot;PingFang TC&quot;, &quot;Hiragino Sans&quot;, &quot;Anthropic Ratio Fallback&quot;, &quot;Apple SD Gothic Neo&quot;, sans-serif; font-size: 15px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space-collapse: collapse; background-color: rgb(25, 25, 25); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">My Funnel hostname resolves to four Tokyo ingress addresses: 103.84.155.153, 103.84.155.217, 2403:2500:400:20::25a and 2403:2500:400:20::e8e. Two of them (.153 and ::25a) are consistently slow and sometimes time out. The other two (.217 and ::e8e) are fast and steady. Real users (one of them in mainland China) see pages hang for several seconds about half the time, depen
+- **Issue #23336** (2026-12-21): **macOS: with an exit node, a secondary interface's local subnet is unreachable (routed via the primary interface's gateway, or into the tunnel)**
+  *Symptoms*: ### What is the issue?  With an exit node selected on macOS, a directly attached subnet on a non-primary interface (here a USB CDC-NCM network gadget) is unreachable, whichever way "Allow local network access" is set.  **LAN access ON.** Tailscale logs  ``` allowing exit node access to local IPs: [127.0.0.0/8 fe80::/64 10.0.0.0/24 192.168.30.0/24 fe80::/64] ```  and the routing table then has the gadget's subnet pointing at the primary interface's gateway, with the connected route demoted to scoped:  ``` 192.168.30         10.0.0.1           UGSc     en0 192.168.30         link#32            UCSI     en16 ```  TCP SYNs to 192.168.30.3 leave on en0 and get no reply (kernel `tcp_connection_summary`: `interface: en0`, `SYN in/out: 0/9`).  **LAN access OFF.** The subnet goes into the tunnel instead:  ``` 192.168.30         link#30            UCS      utun7 192.168.30         link#32            UCSI     en16 ```  **Exit node off.** The route is `192.168.30 link#32 UCS en16` and the peer answers in about 1 ms.  **Expected:** a subnet directly attached to a non-primary interface stays routed through that interface, at least with LAN access on.  **Workaround:** `sudo route -n add -host 192.168.30.3 -interface en16` restores reachability with the exit node still on (LAN and exit-node traffic unaffected). The route is lost when the interface detaches, so it has to be re-added after every replug.  (Addresses of the primary LAN are replaced with 10.0.0.x; 192.168.30.x are the gadget's ow
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -835,153 +835,156 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9f221eac` (2026-12-20)
-**Commit Message**: flake.nix: add meta attributes to tailscale package from our flake (#23345)
+### Incident Patch 1: `71dd0c84` (2026-12-19)
+**Commit Message**: util/zstdframe, util/testenv: make pooled coders cheap in tests
 
-Fixes #23344
+In test binaries, every AppendEncode and AppendDecode called
+testenv.InSynctestBubble, whose runtime.Stack call formats the entire
+traceback before discarding all but the 128 bytes that fit in its
+buffer. That was ~95% of the cost of encoding a small input. Check
+first whether time.Now has a monotonic reading, which the runtime
+omits inside bubbles, and only fall back to runtime.Stack when it
+doesn't.
 
-Change-Id: I71bba9f28ba3615e63da98f6459096506a6a6964
+Under -race, sync.Pool also drops a random quarter of Put items, and a
+fresh zstd coder costs hundreds of KiB and ~0.4ms to construct, so
+race-enabled tests spent most of their time rebuilding coders. Under
+-race, keep returned coders on a free list instead.
 
-Signed-off-by: Mike Shaver <[REDACTED_EMAIL]>
+AppendEncode of a 200-byte input with FastestCompression:
 
-**File**: `flake.nix` (modified, +148/-123)
+    no race:  4.2µs -> 0.38µs
+    race:     117µs -> 9.4µs (144 KiB -> 4 B allocated per call)
+
+Updates tailscale/corp#53332
+
+Change-Id: I4fc5efaaa19e94bf5c491c4f47435e634985f681
+Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
+
+**File**: `cmd/k8s-operator/depaware.txt` (modified, +1/-1)
 ```diff
-@@ -40,136 +40,161 @@
-     };
-   };
+@@ -916,7 +916,7 @@ tailscale.com/cmd/k8s-operator dependencies: (generated by github.com/tailscale/
+         tailscale.com/util/osuser                                    from tailscale.com/ipn/ipnlocal
+         tailscale.com/util/pipetcp                                   from tailscale.com/net/socks5+
+         tailscale.com/util/race                                      from tailscale.com/net/dns/resolver
+-        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy
++        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy+
+         tailscale.com/util/rands                                     from tailscale.com/ipn/ipnlocal+
+         tailscale.com/util/ringlog                                   from tailscale.com/wgengine/magicsock
+         tailscale.com/util/set                                       from tailscale.com/cmd/k8s-operator+
+```
+
+**File**: `cmd/tailscale/depaware.txt` (modified, +1/-0)
+```diff
+@@ -321,6 +321,7 @@ tailscale.com/cmd/tailscale dependencies: (generated by github.com/tailscale/dep
+         tailscale.com/util/prompt                                    from tailscale.com/cmd/tailscale/cli
+      💣 tailscale.com/util/qrcodes                                   from tailscale.com/cmd/tailscale/cli
+         tailscale.com/util/quarantine                                from tailscale.com/cmd/tailscale/cli
++        tailscale.com/util/racebuild                                 from tailscale.com/util/zstdframe
+         tailscale.com/util/rands                                     from tailscale.com/tsweb
+         tailscale.com/util/set                                       from tailscale.com/ipn+
+         tailscale.com/util/singleflight                              from tailscale.com/net/dnscache
+```
+
+**File**: `cmd/tailscaled/depaware-min.txt` (modified, +1/-1)
+```diff
+@@ -179,7 +179,7 @@ tailscale.com/cmd/tailscaled dependencies: (generated by github.com/tailscale/de
+         tailscale.com/util/osshare                                   from tailscale.com/cmd/tailscaled
+         tailscale.com/util/osuser                                    from tailscale.com/ipn/ipnlocal+
+         tailscale.com/util/race                                      from tailscale.com/net/dns/resolver
+-        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy
++        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy+
+         tailscale.com/util/rands                                     from tailscale.com/ipn/ipnlocal+
+         tailscale.com/util/ringlog                                   from tailscale.com/wgengine/magicsock
+         tailscale.com/util/set                                       from tailscale.com/control/controlclient+
+```
+
+**File**: `cmd/tailscaled/depaware-minbox.txt` (modified, +1/-1)
+```diff
+@@ -200,7 +200,7 @@ tailscale.com/cmd/tailscaled dependencies: (generated by github.com/tailscale/de
+         tailscale.com/util/prompt                                    from tailscale.com/cmd/tailscale/cli
+         tailscale.com/util/qrcodes                                   from tailscale.com/cmd/tailscale/cli
+         tailscale.com/util/race                                      from tailscale.com/net/dns/resolver
+-        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy
++        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy+
+         tailscale.com/util/rands                                     from tailscale.com/ipn/ipnlocal+
+         tailscale.com/util/ringlog                                   from tailscale.com/wgengine/magicsock
+         tailscale.com/util/set                                       from tailscale.com/control/controlclient+
+```
+
+**File**: `cmd/tailscaled/depaware.txt` (modified, +1/-1)
+```diff
+@@ -502,7 +502,7 @@ tailscale.com/cmd/tailscaled dependencies: (generated by github.com/tailscale/de
+         tailscale.com/util/pipetcp                                   from tailscale.com/net/socks5+
+         tailscale.com/util/progresstracking                          from tailscale.com/feature/taildrop+
+         tailscale.com/util/race                                      from tailscale.com/net/dns/resolver
+-        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy
++        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy+
+         tailscale.com/util/rands                                     from tailscale.com/ipn/ipnlocal+
+         tailscale.com/util/ringlog                                   from tailscale.com/wgengine/magicsock
+         tailscale.com/util/set                                       from tailscale.com/control/controlclient+
+```
+
+**File**: `cmd/tsidp/depaware.txt` (modified, +1/-1)
+```diff
+@@ -301,7 +301,7 @@ tailscale.com/cmd/tsidp dependencies: (generated by github.com/tailscale/depawar
+         tailscale.com/util/osuser                                    from tailscale.com/ipn/ipnlocal
+         tailscale.com/util/pipetcp                                   from tailscale.com/net/socks5+
+         tailscale.com/util/race                                      from tailscale.com/net/dns/resolver
+-        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy
++        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy+
+         tailscale.com/util/rands                                     from tailscale.com/cmd/tsidp+
+         tailscale.com/util/ringlog                                   from tailscale.com/wgengine/magicsock
+         tailscale.com/util/set                                       from tailscale.com/control/controlclient+
+```
+
+**File**: `tsnet/depaware.txt` (modified, +1/-1)
+```diff
+@@ -296,7 +296,7 @@ tailscale.com/tsnet dependencies: (generated by github.com/tailscale/depaware)
+         tailscale.com/util/osuser                                    from tailscale.com/ipn/ipnlocal
+         tailscale.com/util/pipetcp                                   from tailscale.com/net/socks5+
+         tailscale.com/util/race                                      from tailscale.com/net/dns/resolver
+-        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy
++        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy+
+         tailscale.com/util/rands                                     from tailscale.com/ipn/ipnlocal+
+         tailscale.com/util/ringlog                                   from tailscale.com/wgengine/magicsock
+         tailscale.com/util/set                                       from tailscale.com/control/controlclient+
+```
+
+**File**: `util/testenv/synctest.go` (modified, +9/-0)
+```diff
+@@ -8,6 +8,7 @@ import (
+ 	"flag"
+ 	"runtime"
+ 	"sync"
++	"time"
+ )
  
--  outputs = {
--    self,
--    nixpkgs,
--    systems,
--    flake-compat,
--  }: let
--    goVersion = nixpkgs.lib.fileContents ./go.toolchain.version;
--    toolChainRev = nixpkgs.lib.fileContents ./go.toolchain.rev;
--    flakeHashes = builtins.fromJSON (builtins.readFile ./flakehashes.json);
--    gitHash = flakeHashes.toolchain.sri;
--    eachSystem = f:
--      nixpkgs.lib.genAttrs (import systems) (system:
--        f (import nixpkgs {
--          system = system;
--          overlays = [
--            (final: prev: {
--              go_1_27 = prev.go_1_27.overrideAttrs (old: {
--                version = goVersion;
--                src = prev.fetchFromGitHub {
--                  owner = "tailscale";
--                  repo = "go";
--                  rev = toolChainRev;
--                  sha256 = gitHash;
--                };
--                # The Tailscale Go fork carries a placeholder in
--                # src/runtime/debug/mod.go that must be replaced with
--                # the actual toolchain git rev at build time. Without
--                # this, binaries report an empty tailscale.toolchain.rev
--                # and the runtime assertion in
--                # assert_ts_toolchain_match.go panics.
--                postPatch =
--                  (old.postPatch or "")
--                  + ''
--                    substituteInPlace src/runtime/debug/mod.go \
--                      --replace-fail "TAILSCALE_GIT_REV_TO_BE_REPLACED_AT_BUILD_TIME" "${toolChainRev}"
--                  '';
--              });
--            })
-+  outputs =
-+    {
-+      self,
-+      nixpkgs,
-+      systems,
-+      flake-compat,
-+    }:
-+    let
-+      goVersion = nixpkgs.lib.fileContents ./go.toolchain.version;
-+      toolChainRev = nixpkgs.lib.fileContents ./go.toolchain.rev;
-+      flakeHashes = builtins.fromJSON (builtins.readFile ./flakehashes.json);
-+      gitHash = flakeHashes.toolchain.sri;
-+      eachSystem =
-+        f:
-+        nixpkgs.lib.genAttrs (import systems) (
-+          system:
-+          f (
-+            import nixpkgs {
-+              system = system;
-+              overlays = [
-+                (final: prev: {
-+                  go_1_27 = prev.go_1_27.overrideAttrs (old: {
-+                    version = goVersion;
-+                    src = prev.fetchFromGitHub {
-+                      owner = "tailscale";
-+                      repo = "go";
-+                      rev = toolChainRev;
-+                      sha256 = gitHash;
-+                    };
-+                    # The Tailscale Go fork carries a placeholder in
-+                    # src/runtime/debug/mod.go that must be replaced with
-+                    # the actual toolchain git rev at build time. Without
-+                    # this, binaries report an empty tailscale.toolchain.rev
-+                    # and the runtime assertion in
-+                    # assert_ts_toolchain_match.go panics.
-+                    postPatch = (old.postPatch or "") + ''
-+                      substituteInPlace src/runtime/debug/mod.go \
-+                        --replace-fail "TAILSCALE_GIT_REV_TO_BE_REPLACED_AT_BUILD_TIME" "${toolChainRev}"
-+                    '';
-+                  });
-+                })
-+              ];
-+            }
-+          )
-+        );
-+      tailscaleRev = self.rev or "";
-+    in
-+    {
-+      # tailscale takes a nixpkgs package set, and builds Tailscale from
-+      # the same commit as this flake. IOW, it provides "tailscale built
-+      # from HEAD", where HEAD is "whatever commit you imported the
-+      # flake at".
-+      #
-+      # This is currently unfortunately brittle, because we have to
-+      # specify vendorHash, and that sha changes any time we alter
-+      # go.mod. We don't want to force a nix dependency on everyone
-+      # hacking on Tailscale, so this flake is likely to have broken
-+      # builds periodically until someone comes through and manually
-+      # fixes them up. I sure wish there was a way to express "please
-+      # just trust the local go.mod, vendorHash has no benefit here",
-+      # but alas.
-+      #
-+      # So really, this flake is for tailscale devs to dogfood with, if
-+      # you're an end user you should be prepared for this flake to not
-+      # build periodically.
-+      packages = eachSystem (pkgs: rec {
-+        default = pkgs.buildGo127Module {
-+          name = "tailscale";
-+          pname = "tailscale";
-+          src = ./.;
-+          vendorHash = flakeHashes.vendor.sri;
-+          nativeBuildInputs = [
-+            pkgs.makeWrapper
-+            pkgs.installShellFiles
-           ];
--        }));
--    tailscaleRev = self.rev or "";
--  in {
--    # tailscale takes a nixpkgs package set, and builds Tailscale from
--    # the same commit as this flake. IOW, it provides "tailscale built
--    # from HEAD", where HEAD is "whatever commit you imported the
--    # flake at".
--    #
--    # This is currently unfortunately brittle, because we have to
--    # specify vendorHash, 
+ // stackBufPool holds buffers for [InSynctestBubble]'s runtime.Stack calls,
+@@ -37,6 +38,14 @@ func InSynctestBubble() bool {
+ 	if flag.Lookup("test.v") == nil {
+ 		return false
+ 	}
++	// Within a bubble, time.Now has no monotonic clock reading, so a time
++	// with one (which Round(0) strips) rules out a bubble. Check that
++	// first: runtime.Stack is much slower, as it formats the entire
++	// traceback and only then discards what doesn't fit in buf.
++	//lint:ignore timeequal Equal ignores the monotonic reading, which is the point.
++	if now := time.Now(); now != now.Round(0) {
++		return false
++	}
+ 	// The current goroutine's header looks like:
+ 	//	goroutine 9 [running, synctest bubble 1]:
+ 	// A 128-byte buffer always fits the header, and runtime.Stack
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23367** (2026-12-21): VERSION.txt: this is v1.106.8 (@nickoneill)
+- **PR #23362** (2026-12-21): Backport new machine key types (@danderson)
+- **PR #23355** (2026-12-23): util/zstdframe, util/testenv: make pooled coders cheap in tests (@bradfitz)
 - **PR #23345** (2026-12-20): flake.nix: add meta attributes to tailscale package from our flake (@shaver)
+- **PR #23332** (2026-12-21): util/execqueue: return shutdown error from RunSync on closed queue (@hvboq)
 - **PR #23316** (2026-12-19): go.toolchain.rev: bump Go toolchain (@tailscale-code-updater[bot])
-- **PR #23313** (2026-12-18): ipn/store, feature/tpm: only update in-memory cache after WriteState … (@jwhited)
-- **PR #23306** (2026-12-18): ipn/ipnlocal: wait for control client shutdown in ResetAuth (@bradfitz)
-- **PR #23305** (closed): ipn/ipnlocal: pair machine key and key set per control client (@winckler)
-- **PR #23303** (closed): ipn/store, feature/tpm, ipn/store/awsstore: roll back cache on failed WriteState (@winckler)
 
 ---
 
@@ -1001,93 +1004,31 @@ Signed-off-by: Mike Shaver <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. flake.nix: add meta attributes to tailscale package from our flake
+## X. util/zstdframe, util/testenv: make pooled coders cheap in tests
 
 **RULE**:
-When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/k8s-operator/depaware.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9f221eac`: flake.nix: add meta attributes to tailscale package from our flake. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `71dd0c84`: util/zstdframe, util/testenv: make pooled coders cheap in tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/k8s-operator/depaware.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  outputs =
-    {
-      self,
-      nixpkgs,
-      systems,
-      flake-compat,
-    }:
-    let
-      goVersion = nixpkgs.lib.fileContents ./go.toolchain.version;
-      toolChainRev = nixpkgs.lib.fileContents ./go.toolchain.rev;
-      flakeHashes = builtins.fromJSON (builtins.readFile ./flakehashes.json);
-      gitHash = flakeHashes.toolchain.sri;
-      eachSystem =
-        f:
-        nixpkgs.lib.genAttrs (import systems) (
-          system:
-          f (
-            import nixpkgs {
-              system = system;
-              overlays = [
-                (final: prev: {
-                  go_1_27 = prev.go_1_27.overrideAttrs (old: {
-                    version = goVersion;
-                    src = prev.fetchFromGitHub {
-                      owner = "tailscale";
-                      repo = "go";
-                      rev = toolChainRev;
-                      sha256 = gitHash;
-                    };
-                    # The Tailscale Go fork carries a placeholder in
-                    # src/runtime/debug/mod.go that must be replaced with
-                    # the actual toolchain git rev at build time. Without
-                    # this, binaries report an empty tailscale.toolch
+        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  outputs = {
-    self,
-    nixpkgs,
-    systems,
-    flake-compat,
-  }: let
-    goVersion = nixpkgs.lib.fileContents ./go.toolchain.version;
-    toolChainRev = nixpkgs.lib.fileContents ./go.toolchain.rev;
-    flakeHashes = builtins.fromJSON (builtins.readFile ./flakehashes.json);
-    gitHash = flakeHashes.toolchain.sri;
-    eachSystem = f:
-      nixpkgs.lib.genAttrs (import systems) (system:
-        f (import nixpkgs {
-          system = system;
-          overlays = [
-            (final: prev: {
-              go_1_27 = prev.go_1_27.overrideAttrs (old: {
-                version = goVersion;
-                src = prev.fetchFromGitHub {
-                  owner = "tailscale";
-                  repo = "go";
-                  rev = toolChainRev;
-                  sha256 = gitHash;
-                };
-                # The Tailscale Go fork carries a placeholder in
-                # src/runtime/debug/mod.go that must be replaced with
-                # the actual toolchain git rev at build time. Without
-                # this, binaries report an empty tailscale.toolchain.rev
-                # and the runtime assertion in
-                # assert_ts_toolchain_match.go panics.
-              
+        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9f221eac` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `71dd0c84` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

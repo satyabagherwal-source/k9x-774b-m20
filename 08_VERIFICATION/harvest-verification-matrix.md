@@ -21210,3 +21210,7 @@
 | `CYCLE-20261223-KLBZ` | `2026-12-23T04:20:55.679Z` | `jithin-sabu/purge-app` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15563` | Yes (`59b17ff3...`) |
 | `CYCLE-20261223-KTDV` | `2026-12-23T04:21:06.115Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15564` | Yes (`7f60c7d9...`) |
 | `CYCLE-20261223-LX39` | `2026-12-23T04:21:57.573Z` | `facebook/dinov3-vitl16-pretrain-lvd1689m` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15565, Rule 15566, Rule 15567` | Yes (`b5a54d8f...`) |
+| `CYCLE-20261223-3ITX` | `2026-12-23T04:35:38.901Z` | `facebook/sam-3d-body-dinov3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-sam-3d-body-dinov3-learnings.md` | Yes (`56ce1bd8...`) |
+| `CYCLE-20261223-3OMS` | `2026-12-23T04:35:46.420Z` | `chocoford/ExcalidrawZ` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md` | Yes (`b3ae8908...`) |
+| `CYCLE-20261223-3RWP` | `2026-12-23T04:35:50.665Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15568` | Yes (`86687402...`) |
+| `CYCLE-20261223-3SV2` | `2026-12-23T04:35:51.902Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15569` | Yes (`26de0df1...`) |
