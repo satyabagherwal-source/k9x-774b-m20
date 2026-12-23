@@ -21310,3 +21310,7 @@
 | `CYCLE-20261223-BOUN` | `2026-12-23T13:05:53.039Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15624` | Yes (`4326e0b8...`) |
 | `CYCLE-20261223-BPSE` | `2026-12-23T13:05:54.254Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md` | Yes (`af4d1932...`) |
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T13:06:35.765Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-9A2C4402` [Domain H] | Yes (`e1de4dcd...`) |
+| `CYCLE-20261223-19JJ` | `2026-12-23T13:25:46.255Z` | `apple/FastFrames-L` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-fastframes-l-learnings.md` | Yes (`a347a39d...`) |
+| `CYCLE-20261223-1GW4` | `2026-12-23T13:25:55.780Z` | `k3s-io/k3s` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15625` | Yes (`0dbd12b4...`) |
+| `CYCLE-20261223-1L8B` | `2026-12-23T13:26:01.403Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15626` | Yes (`142ea954...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T13:26:38.792Z` | `tursodatabase-turso` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-5E03E9DA` [Domain H] | Yes (`765b2ff2...`) |

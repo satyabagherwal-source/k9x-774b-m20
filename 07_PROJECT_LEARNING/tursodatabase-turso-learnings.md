@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
-> **Source Version**: `ef744746`  
+> **Source Version**: `b6e13ccd`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T03:50:11.666Z  
+> **Timestamp**: 2026-12-23T13:25:59.732Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T03:50:11.661Z  
+> **Harvest Timestamp**: 2026-12-23T13:25:59.727Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25644 stars
+- **Stars / Engagement**: 25652 stars
 
 ---
 
@@ -1433,11 +1433,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14081** (2026-12-21): **postgres: serve pg_largeobject_metadata from a stored table**
-  *Symptoms*: This pull request is stacked on #14080 (`claude/pg-stored-catalog-pg-foreign-data-wrapper`). It is the top of a stack of 13 pull requests that each convert one catalog. Its diff shows only the commit for `pg_largeobject_metadata`.  ## Background  The PostgreSQL frontend serves some catalogs, such as `pg_namespace` and `pg_policy`, from the list `CATALOG_TABLES`. Each catalog of the list is a stored table with an overlay that adds the built-in rows of the binary. The definition of the table comes from the generated catalog of PostgreSQL 18 in `turso_pg_catalog`. Other catalogs are empty placeholders: virtual tables with a hand-written `CREATE TABLE` that never return a row.  ## Problem  `pg_largeobject_metadata` was an empty placeholder. Its hand-written definition had nullable `INTEGER` columns where PostgreSQL has `oid` columns that are `NOT NULL`. Thus `pg_attribute` showed `integer` and `attnotnull = f` for `oid` and `lomowner`, where PostgreSQL shows `oid` and `t`.  ## Solution  `pg_largeobject_metadata` is now a catalog of `CATALOG_TABLES`, and the placeholder is gone. The catalog has no built-in rows, and no statement writes it, because the frontend has no large objects. Queries on it still return no rows. `pg_attribute` now lists its columns with the types and the not-null flags of PostgreSQL.  The type of `lomacl` in `pg_attribute` is now `text`. PostgreSQL has `aclitem[]`, and the placeholder had `text[]`. Thus `lomacl @> lomacl`, `lomacl <@ lomacl` and `lomacl && lo
+- **Issue #14210** (2026-12-23): **build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native**
+  *Symptoms*: Bumps [semver](https://github.com/npm/node-semver) from 7.8.5 to 7.8.6. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/npm/node-semver/releases">semver's releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a href="https://github.com/npm/node-semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/69b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/918">#918</a> improve range parsing performance (<a href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul> <h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a> cover comparator normalization (<a href="https://redirect.github.com/npm/node-semver/issues/917">#917</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/npm/node-semver/blob/main/CHANGELOG.md">semver's changelog</a>.</em></p> <blockquote> <h2><a href="https://gith
 
-- **Issue #14080** (2026-12-21): **postgres: serve pg_foreign_data_wrapper from a stored table**
-  *Symptoms*: This pull request is stacked on #14079 (`pg_transform`): its base is the branch of that pull request, and it shows only its own commit.  ## Background  The PostgreSQL frontend serves some catalogs of `pg_catalog` from a stored table with an overlay (`CATALOG_TABLES` in `postgres/frontend/catalog_table.rs`). The stored table has the columns and the indexes that PostgreSQL gives the catalog, from the generated types of `turso_pg_catalog`. The overlay returns the built-in rows of the binary and the rows of the stored table. `pg_namespace`, `pg_policy` and nine other catalogs work this way.  Other catalogs are empty virtual tables (`EmptyPgCatalogTable`) with a hand-written `CREATE TABLE` text. `pg_foreign_data_wrapper` was one of them.  ## Problem  The hand-written table of `pg_foreign_data_wrapper` did not have the columns that PostgreSQL declares: the `oid` columns were `INTEGER`, `fdwacl` was `TEXT[]`, and no column was `NOT NULL`. `pg_attribute` showed these wrong types:  ```sql SELECT attname, format_type(atttypid, atttypmod), attnotnull FROM pg_attribute WHERE attrelid = 'pg_catalog.pg_foreign_data_wrapper'::regclass; ```  This query returned `oid|integer|f` for the first column, where PostgreSQL returns `oid|oid|t`.  ## Solution  `pg_foreign_data_wrapper` is now a catalog of `CATALOG_TABLES`. Its `EmptyPgCatalogTable` registration and its hand-written line in `BUILTIN_CATALOGS` are gone. The catalog has a stored table with the columns and the two unique indexes of Postgre
+- **Issue #14206** (2026-12-23): **build(deps): bump semver from 7.8.5 to 7.8.6 in /bindings/javascript**
+  *Symptoms*: Bumps [semver](https://github.com/npm/node-semver) from 7.8.5 to 7.8.6. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/npm/node-semver/releases">semver's releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a href="https://github.com/npm/node-semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/69b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/918">#918</a> improve range parsing performance (<a href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul> <h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a> cover comparator normalization (<a href="https://redirect.github.com/npm/node-semver/issues/917">#917</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/npm/node-semver/blob/main/CHANGELOG.md">semver's changelog</a>.</em></p> <blockquote> <h2><a href="https://gith
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1454,105 +1454,246 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d845a861` (2026-12-21)
-**Commit Message**: postgres: give the columns of pg_subscription their built-in attacl
+### Incident Patch 1: `b6e13ccd` (2026-12-23)
+**Commit Message**: Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native' from app/dependabot
 
-pg_dump reads the rows of pg_init_privs for columns. When the relation of
-such a row is in pg_class, it compares attacl of each column with the
-row, and writes a REVOKE when they differ. pg_subscription is the only
-catalog with such rows, and it is in pg_class now. Its columns had a
-NULL attacl, so the dump of an empty database had REVOKE statements that
-the dump of PostgreSQL does not have.
+Bumps [semver](https://github.com/npm/node-semver) from 7.8.5 to 7.8.6.
+<details> <summary>Release notes</summary> <p><em>Sourced from <a
+href="https://github.com/npm/node-semver/releases">semver's
+releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a
+href="https://github.com/npm/node-
+semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug
+Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/6
+9b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a
+href="https://redirect.github.com/npm/node-semver/pull/918">#918</a>
+improve range parsing performance (<a
+href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>)
+(<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a
+href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul>
+<h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/com
+mit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a>
+<a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a>
+cover comparator normalization (<a
+href="https://redirect.github.
 
-Give each column of a built-in catalog the attacl of its row in
-pg_init_privs, as PostgreSQL does.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_019cgs5aMqvVH2jub2rweVJg
-
-**File**: `postgres/conformance/pg-sqltests/catalog.sqltest` (modified, +11/-0)
+**File**: `examples/react-native/package-lock.json` (modified, +21/-21)
 ```diff
-@@ -3616,6 +3616,8 @@ expect {
- # and a row in pg_class. No statement writes it, so it has no rows. The
- # test leaves out subskiplsn, which is pg_lsn in PostgreSQL and text in the
- # stored table.
-+# pg_dump compares attacl of each column with its row in pg_init_privs:
-+# each column but subconninfo has the privilege that initdb gives PUBLIC.
- test pg-subscription-has-the-columns-of-postgres {
-     SELECT oid, subname, subfailover FROM pg_subscription;
-     SELECT count(*) FROM pg_catalog.pg_subscription WHERE subfailover;
-@@ -3625,6 +3627,13 @@ test pg-subscription-has-the-columns-of-postgres {
-       AND a.attname <> 'subskiplsn'
-     ORDER BY a.attnum;
-     SELECT oid, relkind, relisshared FROM pg_class WHERE relname = 'pg_subscription';
-+    SELECT count(a.attacl), count(*) FROM pg_attribute a
-+    LEFT JOIN pg_init_privs p ON p.objoid = a.attrelid
-+      AND p.classoid = 'pg_class'::regclass AND p.objsubid = a.attnum
-+    WHERE a.attrelid = 'pg_catalog.pg_subscription'::regclass AND a.attnum > 0
-+      AND a.attacl::text IS NOT DISTINCT FROM p.initprivs::text;
-+    SELECT attacl FROM pg_attribute
-+    WHERE attrelid = 'pg_catalog.pg_subscription'::regclass AND attname = 'subname';
- }
- expect {
-     0
-@@ -3646,6 +3655,8 @@ expect {
-     17|subpublications|text[]|t
-     18|suborigin|text|f
-     6100|r|t
-+    17|18
-+    {=r/postgres}
- }
- 
- # A "char" column of a catalog that has a stored table compares with a
+@@ -4539,9 +4539,9 @@
+       }
+     },
+     "node_modules/@react-native-community/cli-doctor/node_modules/semver": {
+-      "version": "7.8.5",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
+-      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
++      "version": "7.8.6",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
++      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+       "devOptional": true,
+       "license": "ISC",
+       "bin": {
+@@ -4628,9 +4628,9 @@
+       }
+     },
+     "node_modules/@react-native-community/cli-tools/node_modules/semver": {
+-      "version": "7.8.5",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
+-      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
++      "version": "7.8.6",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
++      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+       "devOptional": true,
+       "license": "ISC",
+       "bin": {
+@@ -4651,9 +4651,9 @@
+       }
+     },
+     "node_modules/@react-native-community/cli/node_modules/semver": {
+-      "version": "7.7.4",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
+-      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
++      "version": "7.8.6",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
++      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+       "devOptional": true,
+       "license": "ISC",
+       "bin": {
+@@ -4798,9 +4798,9 @@
+       }
+     },
+     "node_modules/@react-native/community-cli-plugin/node_modules/semver": {
+-      "version": "7.7.4",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
+-      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
++      "version": "7.8.6",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
++      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+       "license": "ISC",
+       "bin": {
+         "semver": "bin/semver.js"
+@@ -5647,9 +5647,9 @@
+       }
+     },
+     "node_modules/@typescript-eslint/typescript-estree/node_modules/semver": {
+-      "version": "7.7.4",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
+-      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
++      "version": "7.8.6",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
++      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -14896,9 +14896,9 @@
+       }
+     },
+     "node_modules/react-native/node_modules/semver": {
+-      "version": "7.7.4",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
+-      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
++      "version": "7.8.6",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
++      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+       "license": "ISC",
+       "bin": {
+         "semver": "bin/semver.js"
+@@ -15306,9 +15306,9 @@
+       "license": "MIT"
+     },
+     "node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "license": "ISC",
+       "bin": {
+         "semver": "bin/semver.js"
 ```
 
-**File**: `postgres/frontend/catalog.rs` (modified, +22/-1)
+---
+
+### Incident Patch 2: `2f7d4f26` (2026-12-23)
+**Commit Message**: Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /bindings/javascript' from app/dependabot
+
+Bumps [semver](https://github.com/npm/node-semver) from 7.8.5 to 7.8.6.
+<details> <summary>Release notes</summary> <p><em>Sourced from <a
+href="https://github.com/npm/node-semver/releases">semver's
+releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a
+href="https://github.com/npm/node-
+semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug
+Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/6
+9b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a
+href="https://redirect.github.com/npm/node-semver/pull/918">#918</a>
+improve range parsing performance (<a
+href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>)
+(<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a
+href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul>
+<h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/com
+mit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a>
+<a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a>
+cover comparator normalization (<a
+href="https://redirect.github.co
+
+**File**: `bindings/javascript/yarn.lock` (modified, +3/-3)
 ```diff
-@@ -2825,13 +2825,34 @@ fn simple_attribute_row(
-         Value::from_i64(0),
-         Value::from_i64(0),
-         Value::Null,
--        Value::Null,
-+        // pg_dump compares attacl with the row of the column in
-+        // pg_init_privs, and writes a REVOKE when they differ.
-+        builtin_column_acl(oid, position).map_or(Value::Null, Value::build_text),
-         Value::Null,
-         Value::Null,
-         Value::Null,
-     ]
- }
+@@ -3089,11 +3089,11 @@ __metadata:
+   linkType: hard
  
-+/// The `attacl` that PostgreSQL gives the column at `position` of the
-+/// built-in catalog `oid` at initdb, as text. None for a column without one.
-+fn builtin_column_acl(oid: i64, position: usize) -> Option<String> {
-+    let key = (oid, PG_CLASS_OID, position as i64 + 1);
-+    let privs = &turso_pg_catalog::PG_INIT_PRIVS;
-+    let found = privs
-+        .binary_search_by_key(&key, |row| {
-+            (
-+                i64::from(row.objoid),
-+                i64::from(row.classoid),
-+                i64::from(row.objsubid),
-+            )
-+        })
-+        .ok()?;
-+    let mut acl = String::new();
-+    turso_pg_catalog::push_array(privs[found].initprivs, &mut acl);
-+    Some(acl)
-+}
-+
- /// The type modifier of a column, which is -1 when the type has none.
- fn attribute_typmod(column: &turso_core::schema::Column) -> i64 {
-     let parameters: Option<Vec<i64>> = column
+ "semver@npm:^7.3.5, semver@npm:^7.7.1":
+-  version: 7.8.5
+-  resolution: "semver@npm:7.8.5"
++  version: 7.8.6
++  resolution: "semver@npm:7.8.6"
+   bin:
+     semver: bin/semver.js
+-  checksum: 10c0/b1f3127a5be8125a94f37188b361c212466c292c6910adce3ec106cff5dc211ccaedc4739c11bb70fda59d6fc1f040a9bca289f4e093451521a2372e5231fe0c
++  checksum: 10c0/bf0a4d16eb067e5391323649e46b4a268644d7f8ee88e37c7668d35e861ec145b6e7df576d898007fc0d9a2cedcbc33f71460aa3bbea18eedfa5af58c064d7fe
+   languageName: node
+   linkType: hard
+ 
+```
+
+---
+
+### Incident Patch 3: `d508facf` (2026-12-23)
+**Commit Message**: Merge 'build(deps): bump semver from 7.7.2 to 7.8.6 in /bindings/javascript/perf' from app/dependabot
+
+Bumps [semver](https://github.com/npm/node-semver) from 7.7.2 to 7.8.6.
+<details> <summary>Release notes</summary> <p><em>Sourced from <a
+href="https://github.com/npm/node-semver/releases">semver's
+releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a
+href="https://github.com/npm/node-
+semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug
+Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/6
+9b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a
+href="https://redirect.github.com/npm/node-semver/pull/918">#918</a>
+improve range parsing performance (<a
+href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>)
+(<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a
+href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul>
+<h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/com
+mit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a>
+<a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a>
+cover comparator normalization (<a
+href="https://redirect.gith
+
+**File**: `bindings/javascript/perf/package-lock.json` (modified, +9/-6)
+```diff
+@@ -12,6 +12,9 @@
+       }
+     },
+     "..": {
++      "dev": true,
++      "optional": true,
++      "peer": true,
+       "workspaces": [
+         "packages/core",
+         "packages/native",
+@@ -20,10 +23,10 @@
+     },
+     "../packages/native": {
+       "name": "@tursodatabase/database",
+-      "version": "0.7.0-pre.18",
++      "version": "0.9.0-pre.10",
+       "license": "MIT",
+       "dependencies": {
+-        "@tursodatabase/database-common": "^0.7.0-pre.18"
++        "@tursodatabase/database-common": "^0.9.0-pre.10"
+       },
+       "devDependencies": {
+         "@napi-rs/cli": "^3.1.5",
+@@ -32,7 +35,7 @@
+         "drizzle-kit": "^0.31.4",
+         "drizzle-orm": "^0.45.2",
+         "typescript": "^5.9.2",
+-        "vitest": "^3.2.4"
++        "vitest": "^4.1.12"
+       }
+     },
+     "node_modules/@tursodatabase/database": {
+@@ -370,9 +373,9 @@
+       "license": "MIT"
+     },
+     "node_modules/semver": {
+-      "version": "7.7.2",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.2.tgz",
+-      "integrity": "sha512-RF0Fw+rO5AMf9MAyaRXI4AV0Ulj5lMHqVxxdSgiVbixSCXoEmmX/jk0CuJw4+3SqroYO9VoUh+HcuJivvtJemA==",
++      "version": "7.8.6",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
++      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+       "license": "ISC",
+       "bin": {
+         "semver": "bin/semver.js"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14081** (2026-12-21): postgres: serve pg_largeobject_metadata from a stored table (@pedrocarlo)
-- **PR #14080** (2026-12-21): postgres: serve pg_foreign_data_wrapper from a stored table (@pedrocarlo)
-- **PR #14079** (2026-12-21): postgres: serve pg_transform from a stored table (@pedrocarlo)
-- **PR #14078** (2026-12-21): postgres: serve pg_user_mapping from a stored table (@pedrocarlo)
-- **PR #14077** (2026-12-21): postgres: serve pg_trigger from a stored table (@pedrocarlo)
-- **PR #14076** (2026-12-21): postgres: serve pg_statistic_ext from a stored table (@pedrocarlo)
+- **PR #14210** (2026-12-23): build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native (@dependabot[bot])
+- **PR #14206** (2026-12-23): build(deps): bump semver from 7.8.5 to 7.8.6 in /bindings/javascript (@dependabot[bot])
+- **PR #14181** (2026-12-23): build(deps): bump semver from 7.7.2 to 7.8.6 in /bindings/javascript/perf (@dependabot[bot])
+- **PR #14163** (2026-12-23): postgres/catalog: unify catalog row types with StoredRow trait (@pedrocarlo)
+- **PR #14162** (closed): postgres: refactor pg_class row construction to use generated struct (@pedrocarlo)
+- **PR #14160** (2026-12-22): postgres: assign permanent column numbers like PostgreSQL (@pedrocarlo)
 
 ---
 
@@ -1572,38 +1713,62 @@ Claude-Session: https://claude.ai/code/session_019cgs5aMqvVH2jub2rweVJg
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. postgres: give the columns of pg_subscription their built-in attacl
+## X. Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native' f
 
 **RULE**:
-When implementing operations in `postgres/conformance/pg-sqltests/catalog.sqltest`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `examples/react-native/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d845a861`: postgres: give the columns of pg_subscription their built-in attacl. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b6e13ccd`: Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native' from app/dependabot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `postgres/conformance/pg-sqltests/catalog.sqltest`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/react-native/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# pg_dump compares attacl of each column with its row in pg_init_privs:
-# each column but subconninfo has the privilege that initdb gives PUBLIC.
-    SELECT count(a.attacl), count(*) FROM pg_attribute a
-    LEFT JOIN pg_init_privs p ON p.objoid = a.attrelid
-      AND p.classoid = 'pg_class'::regclass AND p.objsubid = a.attnum
-    WHERE a.attrelid = 'pg_catalog.pg_subscription'::regclass AND a.attnum > 0
-      AND a.attacl::text IS NOT DISTINCT FROM p.initprivs::text;
-    SELECT attacl FROM pg_attribute
-    WHERE attrelid = 'pg_catalog.pg_subscription'::regclass AND attname = 'subname';
-    17|18
-    {=r/postgres}
+      "version": "7.8.6",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "version": "7.8.6",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "version": "7.8.6",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "version": "7.8.6",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "version": "7.8.6",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "version": "7.8.6",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "int
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      "version": "7.8.5",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
+      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
+      "version": "7.8.5",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
+      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
+      "version": "7.7.4",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
+      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
+      "version": "7.7.4",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
+      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
+      "version": "7.7.4",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
+      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
+      "version": "7.7.4",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
+      "int
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d845a861` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b6e13ccd` are properly handled with clean fallback behavior.

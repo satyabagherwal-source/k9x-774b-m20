@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T13:06:38.575Z",
-  "total_records": 4678,
+  "last_updated": "2026-12-23T13:26:44.734Z",
+  "total_records": 4681,
   "domains": {
     "A": {
-      "total": 58,
+      "total": 60,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -64,7 +64,9 @@
         "domain_intelligence-human-need-intelligence-archivebox-archivebox-learnings-core-invariants",
         "domain_intelligence-human-need-intelligence-temporalio-temporal-core-invariants",
         "domain_intelligence-human-need-intelligence-temporalio-temporal-learnings-core-invariants",
-        "domain_intelligence-human-need-intelligence-jithin-sabu-purge-app-core-invariants"
+        "domain_intelligence-human-need-intelligence-jithin-sabu-purge-app-core-invariants",
+        "domain_intelligence-human-need-intelligence-k3s-io-k3s-core-invariants",
+        "domain_intelligence-human-need-intelligence-k3s-io-k3s-learnings-core-invariants"
       ]
     },
     "B": {
@@ -2596,7 +2598,7 @@
       ]
     },
     "H": {
-      "total": 1273,
+      "total": 1274,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3870,7 +3872,8 @@
         "DOM-H-B0E8C3F7",
         "DOM-H-83DF609C",
         "DOM-H-C010FC98",
-        "DOM-H-9A2C4402"
+        "DOM-H-9A2C4402",
+        "DOM-H-5E03E9DA"
       ]
     },
     "I": {
@@ -10887,10 +10890,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "fbb7678e0ae61180c4eb2a5fe57aae56280db5a8ed0264067ca52cab67f891bc",
-      "created_at": "2026-12-23T04:52:03.211Z"
+      "content_hash": "2b02e5ae2da8ca9d7e32725a162870839d32becea7c19f9d544ff22de7e72183",
+      "created_at": "2026-12-23T13:26:02.125Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -26840,8 +26843,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-turso-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-turso-learnings",
-      "content_hash": "d4f945961b6cb1a3c89f5ff94c9c5492b112124c473490cb5b0073a2686aca7b",
-      "created_at": "2026-12-20T20:48:14.988Z"
+      "content_hash": "69fb63c9faf78e3c573c059f8f2c4b5f1709364aa7a4e4ca96d69aa0328f676f",
+      "created_at": "2026-12-23T13:26:44.734Z"
     },
     "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants",
@@ -32288,8 +32291,8 @@
       "title": "Research & Knowledge Intelligence: apple/FastFrames-L Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-fastframes-l-research-knowledge-intelligence-apple-fastframes-l-core-in.md",
       "repository": "apple/FastFrames-L",
-      "content_hash": "c9fef5a0cfbf9ef1bfbc3ae2efc78b6f5321f4f9353399144e16fbe41a9731e9",
-      "created_at": "2026-12-17T13:34:13.304Z"
+      "content_hash": "ac4ffba20479f31eefcb0b300299be6a89ed8e4f6bdaf51b8ed0a2ee07f805fc",
+      "created_at": "2026-12-23T13:25:46.665Z"
     },
     "DOM-D-AD9F2297": {
       "record_id": "DOM-D-AD9F2297",
@@ -32339,8 +32342,8 @@
       "title": "Research & Knowledge Intelligence: hf-apple-fastframes-l-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-fastframes-l-learnings-research-knowledge-intelligence-hf-apple-fastfra.md",
       "repository": "hf-apple-fastframes-l-learnings",
-      "content_hash": "eaed98f9e197cde5b6c116dcd19a28fbf1ec9897a650e713c7b22cde681cc97e",
-      "created_at": "2026-12-17T13:34:26.518Z"
+      "content_hash": "88afccc4c524402560f904d470ecbe1e381350def9f1a4a8cac0fd604abc88e8",
+      "created_at": "2026-12-23T13:26:06.036Z"
     },
     "domain_intelligence-quality-verification-intelligence-kotest-kotest-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kotest-kotest-core-invariants",
@@ -84806,6 +84809,66 @@
       "confidence": 0.69,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-23T13:06:35.684Z"
+    },
+    "domain_intelligence-human-need-intelligence-k3s-io-k3s-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-k3s-io-k3s-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: k3s-io/k3s Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-k3s-io-k3s-human-need-intelligence-k3s-io-k3s-core-invariants.md",
+      "repository": "k3s-io/k3s",
+      "content_hash": "41f0924698a7f7d7a0c2d7cfaaf7c79676048af5db8d29182abd7e4221a090a1",
+      "created_at": "2026-12-23T13:25:56.465Z"
+    },
+    "domain_intelligence-human-need-intelligence-k3s-io-k3s-learnings-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-k3s-io-k3s-learnings-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: k3s-io-k3s-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-k3s-io-k3s-learnings-human-need-intelligence-k3s-io-k3s-learnings-core-invariant.md",
+      "repository": "k3s-io-k3s-learnings",
+      "content_hash": "4660984a54b3027fe53d89772d5b8a801eee03a2ad29e32799c6664890bf5184",
+      "created_at": "2026-12-23T13:26:07.802Z"
+    },
+    "DOM-H-5E03E9DA": {
+      "record_id": "DOM-H-5E03E9DA",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native' f",
+      "content": "When implementing operations in `examples/react-native/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "765b2ff2f65a6e05b6a4f97cd1a2016fdebbc1c3bb34141be4f57d324c2c9d0e",
+      "summary": "Prevents defects observed in production commit `b6e13ccd`: Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native' fr -> When implementing operations in `examples/react-native/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state t",
+      "provenance": {
+        "source_uri": "project://tursodatabase-turso/tursodatabase-turso-learnings.md",
+        "source_version": "b6e13ccd",
+        "observed_at": "2026-12-23T13:25:59.732Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tursodatabase-turso)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of tursodatabase-turso"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-23T13:26:38.734Z"
     }
   }
 }

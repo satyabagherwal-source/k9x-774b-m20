@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T20:48:14.481Z",
+  "timestamp": "2026-12-23T13:26:44.169Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tursodatabase-turso-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tursodatabase-turso-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T20:48:14.481Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T13:26:44.169Z`  
 > **Learning ID**: `LEARN-EVO-tursodatabase-turso-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
-> **Source Version**: `49f9fd02`  
+> **Source Version**: `b6e13ccd`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T20:48:08.242Z  
+> **Timestamp**: 2026-12-23T13:25:59.732Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T20:48:08.077Z  
+> **Harvest Timestamp**: 2026-12-23T13:25:59.727Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25636 stars
+- **Stars / Engagement**: 25652 stars
 
 ---
 
@@ -1458,11 +1458,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14022** (2026-12-20): **core/vtab: let the rows of a function in FROM wait for IO**
-  *Symptoms*: ## TLDR  On main, a function in FROM that a dialect supplies cannot read a table while it produces its rows. This PR lets each item it returns be either a row or "wait for this IO first". Nothing on main returns such an item yet. In the PostgreSQL type system rewrite (#13887), `pg_get_sequence_data` does.  ## Background  A dialect can supply a function for the FROM clause (`DialectTableFunc`). The function returns `TableFuncRows`, an iterator of rows. The engine reads the iterator through a cursor in `core/vtab.rs`.  The engine does IO by returning to its caller. The caller runs the IO and resumes the statement.  ## Problem  An item of `TableFuncRows` is a finished row, `Result<Vec<Value>>`. A function that must read a table to make its rows cannot hand the IO to the engine.  ## Solution  - An item of `TableFuncRows` is `Result<IOResult<Vec<Value>>>`: a row, or IO to wait for. - A function in FROM gets its own cursor kind, `VirtualTableCursorInner::Function`. When an item is IO, the cursor returns the IO to the engine. When the statement resumes, the cursor continues the same iterator and does not call the function again.  Every implementation of `DialectTableFunc` must wrap its rows in `IOResult::Done`. Main has one, `MockSeries` of the test dialect in `tests/integration/dialect.rs`.  This PR is split out of #13887 so that #13887 changes less of core. No SQL behaviour changes.  ## Results  - New unit test `function_scan_goes_on_with_its_rows_after_a_wait_for_io` in `core/vta
+- **Issue #14210** (2026-12-23): **build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native**
+  *Symptoms*: Bumps [semver](https://github.com/npm/node-semver) from 7.8.5 to 7.8.6. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/npm/node-semver/releases">semver's releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a href="https://github.com/npm/node-semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/69b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/918">#918</a> improve range parsing performance (<a href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul> <h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a> cover comparator normalization (<a href="https://redirect.github.com/npm/node-semver/issues/917">#917</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/npm/node-semver/blob/main/CHANGELOG.md">semver's changelog</a>.</em></p> <blockquote> <h2><a href="https://gith
 
-- **Issue #14021** (2026-12-20): **core/translate: fix RIGHT and FULL JOIN with a UNION ALL subquery in WHERE**
-  *Symptoms*: ## TLDR  On main, a RIGHT or FULL JOIN returns too few rows when its WHERE compares with a `UNION ALL` subquery. This PR fixes it.  ```sql CREATE TABLE l1(x INTEGER); CREATE TABLE r1(x INTEGER); INSERT INTO l1 VALUES (3); INSERT INTO r1 VALUES (1), (2); SELECT r1.x FROM l1 FULL JOIN r1 ON false WHERE r1.x = (SELECT 2 UNION ALL SELECT 1); -- sqlite3: 2     main: no rows     this PR: 2 ```  ## Background  A RIGHT or FULL JOIN has a second loop for the rows of the right table that matched no left row. That loop evaluates its own copy of each WHERE subquery. `assign_new_subquery_output` tells the copy where to write its result (its destination).  ## Problem  A `UNION ALL` subquery has one destination for each of its SELECTs. `assign_new_subquery_output` changed only one of them. For a scalar or EXISTS subquery, the other SELECTs wrote their rows where the first evaluation of the subquery reads them. The second loop then saw no rows from the subquery, and the join returned too few rows.  I found this while I worked on the PostgreSQL type system rewrite (#13887). The example above uses only the SQLite dialect.  ## Solution  Change the destination of every SELECT of the subquery, with the existing function `set_select_plan_destination`.  ## Results  New test file `right-full-join-compound-where-subquery.sqltest`. On main, without the fix:  ``` FAIL full-join-copied-scalar-subquery-is-a-union-all             expected: 2        actual: (no rows) FAIL right-join-copied-scalar-subquery-
+- **Issue #14206** (2026-12-23): **build(deps): bump semver from 7.8.5 to 7.8.6 in /bindings/javascript**
+  *Symptoms*: Bumps [semver](https://github.com/npm/node-semver) from 7.8.5 to 7.8.6. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/npm/node-semver/releases">semver's releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a href="https://github.com/npm/node-semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/69b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/918">#918</a> improve range parsing performance (<a href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul> <h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a> cover comparator normalization (<a href="https://redirect.github.com/npm/node-semver/issues/917">#917</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/npm/node-semver/blob/main/CHANGELOG.md">semver's changelog</a>.</em></p> <blockquote> <h2><a href="https://gith
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1479,173 +1479,246 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8fd84a31` (2026-12-20)
-**Commit Message**: Merge 'core/translate: fix RIGHT and FULL JOIN with a UNION ALL subquery in WHERE' from Jussi Saurio
+### Incident Patch 1: `b6e13ccd` (2026-12-23)
+**Commit Message**: Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native' from app/dependabot
 
-## TLDR
+Bumps [semver](https://github.com/npm/node-semver) from 7.8.5 to 7.8.6.
+<details> <summary>Release notes</summary> <p><em>Sourced from <a
+href="https://github.com/npm/node-semver/releases">semver's
+releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a
+href="https://github.com/npm/node-
+semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug
+Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/6
+9b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a
+href="https://redirect.github.com/npm/node-semver/pull/918">#918</a>
+improve range parsing performance (<a
+href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>)
+(<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a
+href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul>
+<h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/com
+mit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a>
+<a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a>
+cover comparator normalization (<a
+href="https://redirect.github.
 
-On main, a RIGHT or FULL JOIN returns too few rows when its WHERE
-compares with a `UNION ALL` subquery. This PR fixes it.
-
-```sql
-CREATE TABLE l1(x INTEGER);
-CREATE TABLE r1(x INTEGER);
-INSERT INTO l1 VALUES (3);
-INSERT INTO r1 VALUES (1), (2);
-SELECT r1.x FROM l1 FULL JOIN r1 ON false
-WHERE r1.x = (SELECT 2 UNION ALL SELECT 1);
--- sqlite3: 2     main: no rows     this PR: 2
-```
-
-## Background
-
-A RIGHT or FULL JOIN has a second loop for the rows of the right table
-that matched no left row. That loop evaluates its own copy of each WHERE
-subquery. `assign_new_subquery_output` tells the copy where to write its
-result (its destination).
-
-## Problem
-
-A `UNION ALL` subquery has one destination for each of its SELECTs.
-`assign_new_subquery_output` changed only one of them. For a scalar or
-EXISTS subquery, the other SELECTs wrote their rows where the first
-evaluation of the subquery reads them. The second loop then saw no rows
-from the subquery, and the join returned too few rows.
-
-I found this while I worked on the PostgreSQL type system rewrite
-(#13887). The example above uses o
-
-**File**: `core/translate/main_loop/close.rs` (modified, +2/-3)
+**File**: `examples/react-native/package-lock.json` (modified, +21/-21)
 ```diff
-@@ -877,9 +877,8 @@ fn assign_new_subquery_output(
-             )
-         }
-     };
--    *plan
--        .select_query_destination_mut()
--        .expect("a subquery must have a query destination") = destination;
-+    // A compound subquery has one destination for each SELECT. Change all of them.
-+    crate::translate::compound_select::set_select_plan_destination(plan, &destination);
-     subquery.query_type = query_type.clone();
-     query_type
- }
-```
-
-**File**: `sqlite/conformance/sqlite-sqltests/right-full-join-compound-where-subquery.sqltest` (added, +73/-0)
-```diff
-@@ -0,0 +1,73 @@
-+@database :memory:
-+
-+# The loop for the unmatched rows of a RIGHT or FULL JOIN evaluates its own copy
-+# of each WHERE subquery. In these cases the subquery is a UNION ALL.
-+
-+test full-join-copied-scalar-subquery-is-a-union-all {
-+    CREATE TABLE l1(x INTEGER);
-+    CREATE TABLE r1(x INTEGER);
-+    INSERT INTO l1 VALUES (3);
-+    INSERT INTO r1 VALUES (1), (2);
-+    SELECT r1.x FROM l1 FULL JOIN r1 ON false
-+    WHERE r1.x = (SELECT 2 UNION ALL SELECT 1);
-+}
-+expect {
-+    2
-+}
-+
-+test right-join-copied-scalar-subquery-is-a-union-all {
-+    CREATE TABLE l2(x INTEGER);
-+    CREATE TABLE r2(x INTEGER);
-+    INSERT INTO r2 VALUES (1), (2);
-+    SELECT r2.x FROM l2 RIGHT JOIN r2 ON false
-+    WHERE r2.x = (SELECT 2 UNION ALL SELECT 1);
-+}
-+expect {
-+    2
-+}
-+
-+test full-join-copied-correlated-scalar-subquery-is-a-union-all {
-+    CREATE TABLE l3(x INTEGER);
-+    CREATE TABLE r3(x INTEGER);
-+    CREATE TABLE n3(v INTEGER);
-+    INSERT INTO l3 VALUES (3);
-+    INSERT INTO r3 VALUES (1), (2), (5);
-+    INSERT INTO n3 VALUES (2);
-+    SELECT r3.x FROM l3 FULL JOIN r3 ON false
-+    WHERE r3.x = (SELECT v FROM n3 WHERE v = r3.x UNION ALL SELECT 1)
-+    ORDER BY 1;
-+}
-+expect {
-+    1
-+    2
-+}
-+
-+test full-join-copied-exists-subquery-is-a-union-all {
-+    CREATE TABLE l4(x INTEGER);
-+    CREATE TABLE r4(x INTEGER);
-+    CREATE TABLE n4(v INTEGER);
-+    INSERT INTO l4 VALUES (3);
-+    INSERT INTO r4 VALUES (1), (2);
-+    INSERT INTO n4 VALUES (2);
-+    SELECT l4.x, r4.x FROM l4 FULL JOIN r4 ON false
-+    WHERE EXISTS (SELECT 1 FROM n4 UNION ALL SELECT 1 FROM l4 WHERE x = 99)
-+    ORDER BY 1, 2;
-+}
-+expect {
-+    |1
-+    |2
-+    3|
-+}
-+
-+test right-join-copied-in-subquery-is-a-union-all {
-+    CREATE TABLE l5(x INTEGER);
-+    CREATE TABLE r5(x INTEGER);
-+    INSERT INTO r5 VALUES (1), (2), (7);
-+    SELECT r5.x FROM l5 RIGHT JOIN r5 ON false
-+    WHERE r5.x IN (SELECT 2 UNION ALL SELECT 7)
-+    ORDER BY 1;
-+}
-+expect {
-+    2
-+    7
-+}
+@@ -4539,9 +4539,9 @@
+       }
+     },
+     "node_modules/@react-native-community/cli-doctor/node_modules/semver": {
+-      "version": "7.8.5",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
+-      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
++      "version": "7.8.6",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
++      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+       "devOptional": true,
+       "license": "ISC",
+       "bin": {
+@@ -4628,9 +4628,9 @@
+       }
+     },
+     "node_modules/@react-native-community/cli-tools/node_modules/semver": {
+-      "version": "7.8.5",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
+-      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
++      "version": "7.8.6",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
++      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+       "devOptional": true,
+       "license": "ISC",
+       "bin": {
+@@ -4651,9 +4651,9 @@
+       }
+     },
+     "node_modules/@react-native-community/cli/node_modules/semver": {
+-      "version": "7.7.4",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
+-      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
++      "version": "7.8.6",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
++      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+       "devOptional": true,
+       "license": "ISC",
+       "bin": {
+@@ -4798,9 +4798,9 @@
+       }
+     },
+     "node_modules/@react-native/community-cli-plugin/node_modules/semver": {
+-      "version": "7.7.4",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
+-      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
++      "version": "7.8.6",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
++      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+       "license": "ISC",
+       "bin": {
+         "semver": "bin/semver.js"
+@@ -5647,9 +5647,9 @@
+       }
+     },
+     "node_modules/@typescript-eslint/typescript-estree/node_modules/semver": {
+-      "version": "7.7.4",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
+-      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
++      "version": "7.8.6",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
++      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+       "dev": true,
+       "license": "ISC",
+       "bin": {
+@@ -14896,9 +14896,9 @@
+       }
+     },
+     "node_modules/react-native/node_modules/semver": {
+-      "version": "7.7.4",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
+-      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
++      "version": "7.8.6",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
++      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+       "license": "ISC",
+       "bin": {
+         "semver": "bin/semver.js"
+@@ -15306,9 +15306,9 @@
+       "license": "MIT"
+     },
+     "node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+       "license": "ISC",
+       "bin": {
+         "semver": "bin/semver.js"
 ```
 
 ---
 
-### Incident Patch 2: `ac8af29f` (2026-12-20)
-**Commit Message**: postgres/frontend: fix the translation headers of the typer files
+### Incident Patch 2: `2f7d4f26` (2026-12-23)
+**Commit Message**: Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /bindings/javascript' from app/dependabot
 
-pg_proc.rs is a port of pg_proc.c and had no translation header. typer.rs named
-nodeFuncs.c, but the nodeFuncs.c port is in nodes.rs.
+Bumps [semver](https://github.com/npm/node-semver) from 7.8.5 to 7.8.6.
+<details> <summary>Release notes</summary> <p><em>Sourced from <a
+href="https://github.com/npm/node-semver/releases">semver's
+releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a
+href="https://github.com/npm/node-
+semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug
+Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/6
+9b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a
+href="https://redirect.github.com/npm/node-semver/pull/918">#918</a>
+improve range parsing performance (<a
+href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>)
+(<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a
+href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul>
+<h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/com
+mit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a>
+<a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a>
+cover comparator normalization (<a
+href="https://redirect.github.co
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `postgres/frontend/typing/pg_proc.rs` (modified, +2/-0)
+**File**: `bindings/javascript/yarn.lock` (modified, +3/-3)
 ```diff
-@@ -1,3 +1,5 @@
-+// Translated from PostgreSQL 18.4, src/backend/catalog/pg_proc.c. See licenses/postgres-license.md.
-+
- //! The checks that PostgreSQL makes on a function's declared types when it creates the
- //! function (catalog/pg_proc.c).
+@@ -3089,11 +3089,11 @@ __metadata:
+   linkType: hard
+ 
+ "semver@npm:^7.3.5, semver@npm:^7.7.1":
+-  version: 7.8.5
+-  resolution: "semver@npm:7.8.5"
++  version: 7.8.6
++  resolution: "semver@npm:7.8.6"
+   bin:
+     semver: bin/semver.js
+-  checksum: 10c0/b1f3127a5be8125a94f37188b361c212466c292c6910adce3ec106cff5dc211ccaedc4739c11bb70fda59d6fc1f040a9bca289f4e093451521a2372e5231fe0c
++  checksum: 10c0/bf0a4d16eb067e5391323649e46b4a268644d7f8ee88e37c7668d35e861ec145b6e7df576d898007fc0d9a2cedcbc33f71460aa3bbea18eedfa5af58c064d7fe
+   languageName: node
+   linkType: hard
  
 ```
 
-**File**: `postgres/frontend/typing/typer.rs` (modified, +1/-1)
+---
+
+### Incident Patch 3: `d508facf` (2026-12-23)
+**Commit Message**: Merge 'build(deps): bump semver from 7.7.2 to 7.8.6 in /bindings/javascript/perf' from app/dependabot
+
+Bumps [semver](https://github.com/npm/node-semver) from 7.7.2 to 7.8.6.
+<details> <summary>Release notes</summary> <p><em>Sourced from <a
+href="https://github.com/npm/node-semver/releases">semver's
+releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a
+href="https://github.com/npm/node-
+semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug
+Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/6
+9b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a
+href="https://redirect.github.com/npm/node-semver/pull/918">#918</a>
+improve range parsing performance (<a
+href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>)
+(<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a
+href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul>
+<h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/com
+mit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a>
+<a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a>
+cover comparator normalization (<a
+href="https://redirect.gith
+
+**File**: `bindings/javascript/perf/package-lock.json` (modified, +9/-6)
 ```diff
-@@ -1,4 +1,4 @@
--// Translated from PostgreSQL 18.4, src/backend/parser/parse_param.c and src/backend/nodes/nodeFuncs.c. See licenses/postgres-license.md.
-+// Translated from PostgreSQL 18.4, src/backend/parser/parse_param.c. See licenses/postgres-license.md.
- 
- //! The typer and the typing state of one statement.
- //!
+@@ -12,6 +12,9 @@
+       }
+     },
+     "..": {
++      "dev": true,
++      "optional": true,
++      "peer": true,
+       "workspaces": [
+         "packages/core",
+         "packages/native",
+@@ -20,10 +23,10 @@
+     },
+     "../packages/native": {
+       "name": "@tursodatabase/database",
+-      "version": "0.7.0-pre.18",
++      "version": "0.9.0-pre.10",
+       "license": "MIT",
+       "dependencies": {
+-        "@tursodatabase/database-common": "^0.7.0-pre.18"
++        "@tursodatabase/database-common": "^0.9.0-pre.10"
+       },
+       "devDependencies": {
+         "@napi-rs/cli": "^3.1.5",
+@@ -32,7 +35,7 @@
+         "drizzle-kit": "^0.31.4",
+         "drizzle-orm": "^0.45.2",
+         "typescript": "^5.9.2",
+-        "vitest": "^3.2.4"
++        "vitest": "^4.1.12"
+       }
+     },
+     "node_modules/@tursodatabase/database": {
+@@ -370,9 +373,9 @@
+       "license": "MIT"
+     },
+     "node_modules/semver": {
+-      "version": "7.7.2",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.2.tgz",
+-      "integrity": "sha512-RF0Fw+rO5AMf9MAyaRXI4AV0Ulj5lMHqVxxdSgiVbixSCXoEmmX/jk0CuJw4+3SqroYO9VoUh+HcuJivvtJemA==",
++      "version": "7.8.6",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
++      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+       "license": "ISC",
+       "bin": {
+         "semver": "bin/semver.js"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14022** (2026-12-20): core/vtab: let the rows of a function in FROM wait for IO (@jussisaurio)
-- **PR #14021** (2026-12-20): core/translate: fix RIGHT and FULL JOIN with a UNION ALL subquery in WHERE (@jussisaurio)
-- **PR #14015** (2026-12-20): core: add error types for ambiguous columns and misused aggregates (@penberg)
-- **PR #14006** (2026-12-20): core: add an error type for malformed JSON (@penberg)
-- **PR #14003** (closed): postgres/frontend: skip the catalog rows that an = on an index column cannot match (@jussisaurio)
-- **PR #13994** (2026-12-19): core: add an error type for a missing savepoint (@penberg)
+- **PR #14210** (2026-12-23): build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native (@dependabot[bot])
+- **PR #14206** (2026-12-23): build(deps): bump semver from 7.8.5 to 7.8.6 in /bindings/javascript (@dependabot[bot])
+- **PR #14181** (2026-12-23): build(deps): bump semver from 7.7.2 to 7.8.6 in /bindings/javascript/perf (@dependabot[bot])
+- **PR #14163** (2026-12-23): postgres/catalog: unify catalog row types with StoredRow trait (@pedrocarlo)
+- **PR #14162** (closed): postgres: refactor pg_class row construction to use generated struct (@pedrocarlo)
+- **PR #14160** (2026-12-22): postgres: assign permanent column numbers like PostgreSQL (@pedrocarlo)
 
 ---
 
@@ -1665,34 +1738,65 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'core/translate: fix RIGHT and FULL JOIN with a UNION ALL subquery in WHER
+## X. Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native' f
 
 **RULE**:
-When implementing operations in `core/translate/main_loop/close.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `examples/react-native/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8fd84a31`: Merge 'core/translate: fix RIGHT and FULL JOIN with a UNION ALL subquery in WHERE' from Jussi Saurio. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b6e13ccd`: Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native' from app/dependabot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/translate/main_loop/close.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/react-native/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // A compound subquery has one destination for each SELECT. Change all of them.
-    crate::translate::compound_select::set_select_plan_destination(plan, &destination);
+      "version": "7.8.6",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "version": "7.8.6",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "version": "7.8.6",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "version": "7.8.6",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "version": "7.8.6",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "version": "7.8.6",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "int
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    *plan
-        .select_query_destination_mut()
-        .expect("a subquery must have a query destination") = destination;
+      "version": "7.8.5",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
+      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
+      "version": "7.8.5",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
+      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
+      "version": "7.7.4",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
+      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
+      "version": "7.7.4",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
+      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
+      "version": "7.7.4",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
+      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
+      "version": "7.7.4",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
+      "int
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8fd84a31` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b6e13ccd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

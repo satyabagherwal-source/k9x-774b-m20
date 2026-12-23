@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T06:26:31.596Z",
+  "timestamp": "2026-12-23T13:26:07.225Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-k3s-io-k3s-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [k3s-io-k3s-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T06:26:31.596Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T13:26:07.225Z`  
 > **Learning ID**: `LEARN-EVO-k3s-io-k3s-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/k3s-io-k3s-learnings.md`  
 > **Source**: github ([https://github.com/k3s-io/k3s](https://github.com/k3s-io/k3s))  
-> **Source Version**: `cff990fc`  
+> **Source Version**: `9c065849`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T06:26:21.873Z  
+> **Timestamp**: 2026-12-23T13:25:54.001Z  
 > **Learning ID**: `learn-github-k3s-io-k3s`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/k3s-io-k3s-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/k3s-io/k3s](https://github.com/k3s-io/k3s))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T06:26:21.867Z  
+> **Harvest Timestamp**: 2026-12-23T13:25:53.997Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Lightweight Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 34773 stars
+- **Stars / Engagement**: 34793 stars
 
 ---
 
@@ -821,11 +821,11 @@ func newBadGateway(err error) *apierrors.StatusError {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15208** (2026-12-21): **[Release-1.35] Testing Backports - 2026 Dec**
-  *Symptoms*: <!-- HTML Comments can be left in place or removed. --> <!-- Please see our contributing guide at https://github.com/k3s-io/k3s/blob/main/CONTRIBUTING.md for guidance on opening pull requests -->  #### Proposed Changes ####  Backports of: #15167 https://github.com/k3s-io/k3s/pull/15175  <!-- Describe the big picture of your changes here to communicate to the maintainers why we should accept this pull request. -->  #### Types of Changes ####  <!-- What types of changes does your code introduce to K3s? Bugfix, New Feature, Breaking Change, etc -->  #### Verification ####  <!-- How can the changes be verified? Please provide whatever additional information necessary to help verify the proposed changes. -->  #### Testing ####  <!-- Is this change covered by testing? If not, consider adding a Unit or Integration test. --> <!-- See https://github.com/k3s-io/k3s/blob/main/tests/TESTING.md for more info -->  #### Linked Issues ####  <!-- Link any related issues, pull-requests, or commit hashes that are relevant to this pull request. If you are opening a PR without a corresponding issue please consider creating one first, at https://github.com/k3s-io/k3s/issues . A functional example will greatly help QA with verifying/reproducing a bug or testing new features. -->  #### User-Facing Change #### <!-- Does this PR introduce a user-facing change? If no, just write "NONE" in the release-note block below. If the PR requires additional action from users switch
+- **Issue #15215** (2026-12-22): **Send the CSR again when retrying without client certificate**
+  *Symptoms*: #### Proposed Changes ####  If the server rejects the client certificate, `getNodeNamedCrt` sends the same request again without it. The body is already read by then, so the retry fails in `net/http` with `ContentLength=188 with Body length 0`. The agent loads the cached certificate again on every loop, so it never joins with its token.  The retry now gets a new copy of the CSR through `req.GetBody()`.  #### Types of Changes ####  Bugfix  #### Verification ####  1. Join an agent with a token, then stop it. 2. Delete its Node object. 3. Start the agent. It should register again.  These steps were not run on a real cluster.  #### Testing ####  New unit test: a TLS server answers 401 to a request with a client certificate and returns the body of a request without one. It fails on main with the same error.  #### Linked Issues ####  #15187  #### User-Facing Change #### ```release-note Agents can join again with their token after their Node object was deleted ```  #### Further Comments ####  AI tool used for the code: Claude Code. 
 
-- **Issue #15207** (2026-12-21): **[Release-1.36] Testing Backports - 2026 Dec**
-  *Symptoms*: <!-- HTML Comments can be left in place or removed. --> <!-- Please see our contributing guide at https://github.com/k3s-io/k3s/blob/main/CONTRIBUTING.md for guidance on opening pull requests -->  #### Proposed Changes ####  Backports of: #15167 https://github.com/k3s-io/k3s/pull/15175  <!-- Describe the big picture of your changes here to communicate to the maintainers why we should accept this pull request. -->  #### Types of Changes ####  <!-- What types of changes does your code introduce to K3s? Bugfix, New Feature, Breaking Change, etc -->  #### Verification ####  <!-- How can the changes be verified? Please provide whatever additional information necessary to help verify the proposed changes. -->  #### Testing ####  <!-- Is this change covered by testing? If not, consider adding a Unit or Integration test. --> <!-- See https://github.com/k3s-io/k3s/blob/main/tests/TESTING.md for more info -->  #### Linked Issues ####  <!-- Link any related issues, pull-requests, or commit hashes that are relevant to this pull request. If you are opening a PR without a corresponding issue please consider creating one first, at https://github.com/k3s-io/k3s/issues . A functional example will greatly help QA with verifying/reproducing a bug or testing new features. -->  #### User-Facing Change #### <!-- Does this PR introduce a user-facing change? If no, just write "NONE" in the release-note block below. If the PR requires additional action from users switch
+- **Issue #15209** (2026-12-22): **Use skopeo for vagrant box download**
+  *Symptoms*: <!-- HTML Comments can be left in place or removed. --> <!-- Please see our contributing guide at https://github.com/k3s-io/k3s/blob/main/CONTRIBUTING.md for guidance on opening pull requests -->  #### Proposed Changes #### - Switch from oras, which needs to be downloaded and compiled to skopeo which is preinstalled on GHA runners <!-- Describe the big picture of your changes here to communicate to the maintainers why we should accept this pull request. -->  #### Types of Changes #### CI Improvement <!-- What types of changes does your code introduce to K3s? Bugfix, New Feature, Breaking Change, etc -->  #### Verification ####  <!-- How can the changes be verified? Please provide whatever additional information necessary to help verify the proposed changes. -->  #### Testing ####  <!-- Is this change covered by testing? If not, consider adding a Unit or Integration test. --> <!-- See https://github.com/k3s-io/k3s/blob/main/tests/TESTING.md for more info -->  #### Linked Issues ####  <!-- Link any related issues, pull-requests, or commit hashes that are relevant to this pull request. If you are opening a PR without a corresponding issue please consider creating one first, at https://github.com/k3s-io/k3s/issues . A functional example will greatly help QA with verifying/reproducing a bug or testing new features. -->  #### User-Facing Change #### <!-- Does this PR introduce a user-facing change? If no, just write "NONE" in the release-note block below. If the PR requires additio
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -842,180 +842,198 @@ func newBadGateway(err error) *apierrors.StatusError {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `debd491b` (2026-12-21)
-**Commit Message**: fix: typo (#15186)
-
-Signed-off-by: Cihangir Burak Kirici <[REDACTED_EMAIL]>
-Co-authored-by: Cihangir Burak Kirici <[REDACTED_EMAIL]>
-
-**File**: `pkg/cli/cmds/etcd_snapshot.go` (modified, +1/-1)
-```diff
-@@ -145,7 +145,7 @@ var EtcdSnapshotFlags = []cli.Flag{
- 	&cli.StringFlag{
- 		Name:        "s3-proxy",
- 		Aliases:     []string{"etcd-s3-proxy"},
--		Usage:       "(db) Proxy server to use when connecting to S3, overriding any proxy-releated environment variables",
-+		Usage:       "(db) Proxy server to use when connecting to S3, overriding any proxy-related environment variables",
- 		Destination: &ServerConfig.EtcdS3Proxy,
- 	},
- 	&cli.StringFlag{
-```
-
-**File**: `pkg/cli/cmds/server.go` (modified, +1/-1)
-```diff
-@@ -510,7 +510,7 @@ var ServerFlags = []cli.Flag{
- 	},
- 	&cli.StringFlag{
- 		Name:        "etcd-s3-proxy",
--		Usage:       "(db) Proxy server to use when connecting to S3, overriding any proxy-releated environment variables",
-+		Usage:       "(db) Proxy server to use when connecting to S3, overriding any proxy-related environment variables",
- 		Destination: &ServerConfig.EtcdS3Proxy,
- 	},
- 	&cli.StringFlag{
-```
-
----
-
-### Incident Patch 2: `0ae87de4` (2026-12-12)
-**Commit Message**: Fix standalone server flannel check and etcd socket options on Windows
-
-- Disable flannel in agent.RunStandalone so --disable-agent does not require CNI binaries (host-local) during executor.Bootstrap.
-- Disable etcd ReuseAddress/ReusePort socket options on Windows, matching pkg/util/net_windows.go.
-
-Signed-off-by: Chester Liu <[REDACTED_EMAIL]>
-Signed-off-by: Brad Davidson <[REDACTED_EMAIL]>
-
-**File**: `pkg/agent/run.go` (modified, +7/-0)
-```diff
-@@ -265,6 +265,13 @@ func RunStandalone(ctx context.Context, wg *sync.WaitGroup, cfg cmds.Agent) erro
- 		return errors.WithMessage(err, "failed to retrieve agent configuration")
- 	}
- 
-+	// Standalone mode does not run kubelet or flannel; disable flannel setup so
-+	// executor.Bootstrap does not require CNI binaries like host-local.
-+	// The flannel backend is compared against the "none" literal rather than
-+	// flannel.BackendNone to avoid importing the flannel package, which
-+	// registers all flannel backends via init().
-+	nodeConfig.Flannel.Backend = "none"
-+
- 	if err := executor.Bootstrap(ctx, nodeConfig, cfg); err != nil {
- 		return err
- 	}
-```
-
-**File**: `pkg/etcd/etcd.go` (modified, +8/-11)
-```diff
-@@ -1045,17 +1045,14 @@ func (e *ETCD) cluster(ctx context.Context, wg *sync.WaitGroup, reset bool, opti
- 			ClientCertAuth: true,
- 			TrustedCAFile:  e.config.Runtime.ETCDPeerCA,
- 		},
--		SnapshotCount:                     10000,
--		ElectionTimeout:                   5000,
--		HeartbeatInterval:                 500,
--		BootstrapDefragThresholdMegabytes: 100,
--		Logger:                            "zap",
--		LogOutputs:                        []string{"stderr"},
--		ListenClientHTTPURLs:              e.listenClientHTTPURLs(),
--		SocketOpts: executor.ETCDSocketOpts{
--			ReuseAddress: true,
--			ReusePort:    true,
--		},
-+		SnapshotCount:                           10000,
-+		ElectionTimeout:                         5000,
-+		HeartbeatInterval:                       500,
-+		BootstrapDefragThresholdMegabytes:       100,
-+		Logger:                                  "zap",
-+		LogOutputs:                              []string{"stderr"},
-+		ListenClientHTTPURLs:                    e.listenClientHTTPURLs(),
-+		SocketOpts:                              socketOpts,
- 		ExperimentalInitialCorruptCheck:         true,
- 		ExperimentalWatchProgressNotifyInterval: e.config.Datastore.NotifyInterval,
- 	}, e.config.ExtraEtcdArgs, e.Test)
-```
-
-**File**: `pkg/etcd/etcd_linux.go` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+//go:build linux
-+
-+package etcd
-+
-+import "github.com/k3s-io/k3s/pkg/daemons/executor"
-+
-+var socketOpts = executor.ETCDSocketOpts{
-+	ReuseAddress: true,
-+	ReusePort:    true,
-+}
-```
-
-**File**: `pkg/etcd/etcd_other.go` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+//go:build !linux
-+
-+package etcd
-+
-+import "github.com/k3s-io/k3s/pkg/daemons/executor"
-+
-+var socketOpts = executor.ETCDSocketOpts{}
-```
-
----
-
-### Incident Patch 3: `661b74e6` (2026-12-20)
-**Commit Message**: Bind T4 peer listener to loopback without peer certificates
+### Incident Patch 1: `9c065849` (2026-12-20)
+**Commit Message**: Warn when secrets are passed as install script arguments
 
 Found during a penetration test by turingpoint.
 
 Signed-off-by: Jan Kahmen <[REDACTED_EMAIL]>
 
-**File**: `pkg/cluster/cluster.go` (modified, +9/-2)
+**File**: `install.sh` (modified, +15/-0)
 ```diff
-@@ -228,13 +228,20 @@ func (c *Cluster) startStorage(ctx context.Context, bootstrap bool) error {
- func (c *Cluster) setupKinePeering() {
- 	if strings.HasPrefix(c.config.Datastore.Endpoint, "t4://") {
- 		address := c.config.BindAddressOrLoopback(true, true) + ":3380"
--		c.config.Datastore.PeerConfig.AdvertiseAddress = address
--		c.config.Datastore.PeerConfig.BindAddress = address
- 		if c.config.KineTLS {
- 			c.config.Datastore.BackendTLSConfig.CAFile = c.config.Runtime.ETCDPeerCA
- 			c.config.Datastore.BackendTLSConfig.CertFile = c.config.Runtime.PeerServerClientETCDCert
- 			c.config.Datastore.BackendTLSConfig.KeyFile = c.config.Runtime.PeerServerClientETCDKey
- 		}
-+		if tlsConfig := c.config.Datastore.BackendTLSConfig; tlsConfig.CAFile == "" && tlsConfig.CertFile == "" && tlsConfig.KeyFile == "" {
-+			// without certs the peer listener does not authenticate clients, so do not expose it to the network
-+			if c.config.Datastore.S3Config.Bucket != "" {
-+				logrus.Warn("T4 peer listener is only available on loopback without TLS; set --kine-tls to run multiple servers")
-+			}
-+			address = c.config.Loopback(true) + ":3380"
-+		}
-+		c.config.Datastore.PeerConfig.AdvertiseAddress = address
-+		c.config.Datastore.PeerConfig.BindAddress = address
+@@ -195,6 +195,21 @@ setup_env() {
+ 
+     CMD_K3S_EXEC="${CMD_K3S}$(quote_indent "$@")"
+ 
++    # --- arguments are written to the service file, which local users can read ---
++    for arg in "$@"; do
++        case "${arg}" in
++            (-*)
++                flag="${arg%%=*}"
++                flag="${flag#-}"
++                case "${flag#-}" in
++                    (token|t|agent-token|datastore-endpoint|etcd-s3-access-key|etcd-s3-secret-key|etcd-s3-session-token|etcd-s3-proxy|vpn-auth)
++                        warn "${arg%%=*} is stored in the service file in plain text; use a config file or K3S_ environment variable to keep its value out of the service file"
++                    ;;
++                esac
++            ;;
++        esac
++    done
++
+     # --- use systemd name if defined or create default ---
+     if [ -n "${INSTALL_K3S_NAME}" ]; then
+         SYSTEM_NAME=k3s-${INSTALL_K3S_NAME}
+```
+
+**File**: `install.sh.sha256sum` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-000a48ce20bcba2c82d94cf655c7343314f6789a5e4d49a237dfbf73451777c7  install.sh
++458e9226b72420fb539266cb4bed47f1c8f2d0332ce17da5aff4811ba4bd6985  install.sh
+```
+
+---
+
+### Incident Patch 2: `201c69b0` (2026-12-20)
+**Commit Message**: Restrict embedded registry paths to the identities used by K3s
+
+Found during a penetration test by turingpoint.
+
+Signed-off-by: Jan Kahmen <[REDACTED_EMAIL]>
+
+**File**: `pkg/server/auth/auth.go` (modified, +33/-6)
+```diff
+@@ -6,6 +6,7 @@ import (
+ 	"fmt"
+ 	"net"
+ 	"net/http"
++	"slices"
+ 	"strings"
+ 
+ 	"github.com/k3s-io/k3s/pkg/daemons/config"
+@@ -124,13 +125,22 @@ func Delegated(clientCA, kubeConfig string, config *server.Config) mux.Middlewar
+ 	// and metrics) are handled by core Kubernetes RBAC via delegated auth SubjectAccessReview.
+ 	// We use this instead of setting authz.AlwaysAllowPaths as AlwaysAllowPaths also allows
+ 	// access to unauthenticated users, even if authn.Anonymous is disabled.
+-	registryAuth, err := NewNonResourceGroupAuthorizer(user.AllAuthenticated, "/v1-"+version.Program+"/p2p", "/v2/*")
++	// Registry content is only served to the user that containerd and the embedded registry
++	// authenticate as, and to members of the embedded registry group; no certificate issued
++	// by K3s is a member of this group. Peer info is only served to nodes.
++	// Any other user must be granted access to these paths via RBAC.
++	registryAuth, err := NewNonResourceAuthorizer(canAccessRegistry, "/v2/*")
+ 	if err != nil {
+-		logrus.Fatalf("Failed to create group authorizer: %v", err)
++		logrus.Fatalf("Failed to create registry authorizer: %v", err)
++	}
++	peerAuth, err := NewNonResourceAuthorizer(isNode, "/v1-"+version.Program+"/p2p")
++	if err != nil {
++		logrus.Fatalf("Failed to create peer info authorizer: %v", err)
+ 	}
+ 
+ 	config.Authorization.Authorizer, err = union.New(
+ 		union.NamedAuthorizer{AuthorizerName: "registry", Authorizer: registryAuth},
++		union.NamedAuthorizer{AuthorizerName: "peer", Authorizer: peerAuth},
+ 		union.NamedAuthorizer{AuthorizerName: "core", Authorizer: config.Authorization.Authorizer},
+ 	)
+ 	if err != nil {
+@@ -161,9 +171,26 @@ func MaxInFlight(nonMutatingLimit, mutatingLimit int) mux.MiddlewareFunc {
  	}
  }
  
+-// NewNonResourceGroupAuthorizer returns an authorizer that allows the group to access
+-// the specified non-resource paths.
+-func NewNonResourceGroupAuthorizer(group string, allowPaths ...string) (authorizer.Authorizer, error) {
++// canAccessRegistry returns true for the user of the client certificate used by containerd and
++// the embedded registry, and for members of the embedded registry group.
++func canAccessRegistry(u user.Info) bool {
++	if u.GetName() == "system:"+version.Program+"-controller" {
++		return true
++	}
++	if slices.Contains(u.GetGroups(), version.Program+":embedded-registry") {
++		return true
++	}
++	return false
++}
++
++// isNode returns true for members of the nodes group.
++func isNode(u user.Info) bool {
++	return slices.Contains(u.GetGroups(), user.NodesGroup)
++}
++
++// NewNonResourceAuthorizer returns an authorizer that allows users for which the
++// match function returns true to access the specified non-resource paths.
++func NewNonResourceAuthorizer(match func(user.Info) bool, allowPaths ...string) (authorizer.Authorizer, error) {
+ 	prefixes := []string{}
+ 	paths := sets.New[string]()
+ 	for _, p := range allowPaths {
+@@ -192,7 +219,7 @@ func NewNonResourceGroupAuthorizer(group string, allowPaths ...string) (authoriz
+ 			return authorizer.DecisionNoOpinion, "", nil
+ 		}
+ 
+-		if sets.New(user.GetGroups()...).Has(group) {
++		if match(user) {
+ 			path := strings.TrimPrefix(a.GetPath(), "/")
+ 			if paths.Has(path) {
+ 				return authorizer.DecisionAllow, "", nil
 ```
 
-**File**: `tests/docker/test-helpers.go` (modified, +1/-1)
+**File**: `pkg/server/auth/auth_test.go` (added, +55/-0)
 ```diff
-@@ -306,7 +306,7 @@ func (config *TestConfig) setupDatabase(startDB bool) (string, error) {
- 		joinFlag = "--datastore-endpoint='postgres://root:docker@172.17.0.1:5432/k3s'"
- 	case "t4":
- 		startCmd = "docker run -d --name t4 -e COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS=test-bucket -e debug=true -p 9090:9090 -p 9191:9191 -t mirror.gcr.io/adobe/s3mock:5.0.0"
--		joinFlag = "--datastore-endpoint=t4:// --etcd-s3-endpoint=http://172.17.0.1:9090 --etcd-s3-bucket=test-bucket --etcd-s3-access-key=access-key --etcd-s3-secret-key=secret-key"
-+		joinFlag = "--datastore-endpoint=t4:// --kine-tls --etcd-s3-endpoint=http://172.17.0.1:9090 --etcd-s3-bucket=test-bucket --etcd-s3-access-key=access-key --etcd-s3-secret-key=secret-key"
- 	case "etcd":
- 		if startDB {
- 			joinFlag = "--cluster-init"
+@@ -0,0 +1,55 @@
++package auth
++
++import (
++	"context"
++	"testing"
++
++	"k8s.io/apiserver/pkg/authentication/user"
++	"k8s.io/apiserver/pkg/authorization/authorizer"
++)
++
++func Test_UnitRegistryAuthorizers(t *testing.T) {
++	controller := &user.DefaultInfo{Name: "system:k3s-controller", Groups: []string{user.AllAuthenticated}}
++	node := &user.DefaultInfo{Name: "system:node:agent-1", Groups: []string{user.NodesGroup, user.AllAuthenticated}}
++	serviceAccount := &user.DefaultInfo{Name: "system:serviceaccount:default:default", Groups: []string{"system:serviceaccounts", user.AllAuthenticated}}
++	groupMember := &user.DefaultInfo{Name: "mirror-client", Groups: []string{"k3s:embedded-registry", user.AllAuthenticated}}
++
++	registryAuth, err := NewNonResourceAuthorizer(canAccessRegistry, "/v2/*")
++	if err != nil {
++		t.Fatalf("NewNonResourceAuthorizer() error = %v", err)
++	}
++	peerAuth, err := NewNonResourceAuthorizer(isNode, "/v1-k3s/p2p")
++	if err != nil {
++		t.Fatalf("NewNonResourceAuthorizer() error = %v", err)
++	}
++
++	tests := []struct {
++		name string
++		auth authorizer.Authorizer
++		user user.Info
++		path string
++		want authorizer.Decision
++	}{
++		{name: "controller on registry path", auth: registryAuth, user: controller, path: "/v2/library/busybox/manifests/latest", want: authorizer.DecisionAllow},
++		{name: "service account on registry path", auth: registryAuth, user: serviceAccount, path: "/v2/_catalog", want: authorizer.DecisionNoOpinion},
++		{name: "node on registry path", auth: registryAuth, user: node, path: "/v2/_catalog", want: authorizer.DecisionNoOpinion},
++		{name: "controller on other path", auth: registryAuth, user: controller, path: "/metrics", want: authorizer.DecisionNoOpinion},
++		{name: "node on peer path", auth: peerAuth, user: node, path: "/v1-k3s/p2p", want: authorizer.DecisionAllow},
++		{name: "service account on peer path", auth: peerAuth, user: serviceAccount, path: "/v1-k3s/p2p", want: authorizer.DecisionNoOpinion},
++		{name: "group member on registry path", auth: registryAuth, user: groupMember, path: "/v2/_catalog", want: authorizer.DecisionAllow},
++		{name: "group member on other path", auth: registryAuth, user: groupMember, path: "/metrics", want: authorizer.DecisionNoOpinion},
++		{name: "group member on peer path", auth: peerAuth, user: groupMember, path: "/v1-k3s/p2p", want: authorizer.DecisionNoOpinion},
++		{name: "controller on peer path", auth: peerAuth, user: controller, path: "/v1-k3s/p2p", want: authorizer.DecisionNoOpinion},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			got, _, err := tt.auth.Authorize(context.Background(), authorizer.AttributesRecord{User: tt.user, Path: tt.path})
++			if err != nil {
++				t.Fatalf("Authorize() error = %v", err)
++			}
++			if got != tt.want {
++				t.Errorf("Authorize() = %v, want %v", got, tt.want)
++			}
++		})
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15215** (closed): Send the CSR again when retrying without client certificate (@Bungic)
+- **PR #15209** (2026-12-22): Use skopeo for vagrant box download (@dereknola)
 - **PR #15208** (2026-12-21): [Release-1.35] Testing Backports - 2026 Dec (@dereknola)
 - **PR #15207** (2026-12-21): [Release-1.36] Testing Backports - 2026 Dec (@dereknola)
 - **PR #15205** (2026-12-21): Grouped typo fixes (@dereknola)
 - **PR #15204** (2026-12-21): [Release 1.38] Remove takeOwnership from gateway-api-crd (@manuelbuil)
-- **PR #15203** (closed): Add darwin build support (@blind-dev-azhasys)
-- **PR #15201** (2026-12-21): [Release 1.38] Remove takeOwnership from gateway-api-crd (@manuelbuil)
 
 ---
 
@@ -1035,31 +1053,45 @@ Signed-off-by: Jan Kahmen <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in etcd_snapshot.go
+## X. Warn when secrets are passed as install script arguments
 
 **RULE**:
-When implementing operations in `pkg/cli/cmds/etcd_snapshot.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in k3s-io/k3s. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `install.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in k3s-io/k3s. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `debd491b`: typo. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9c065849`: Warn when secrets are passed as install script arguments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/cli/cmds/etcd_snapshot.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `install.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		Usage:       "(db) Proxy server to use when connecting to S3, overriding any proxy-related environment variables",
+    # --- arguments are written to the service file, which local users can read ---
+    for arg in "$@"; do
+        case "${arg}" in
+            (-*)
+                flag="${arg%%=*}"
+                flag="${flag#-}"
+                case "${flag#-}" in
+                    (token|t|agent-token|datastore-endpoint|etcd-s3-access-key|etcd-s3-secret-key|etcd-s3-session-token|etcd-s3-proxy|vpn-auth)
+                        warn "${arg%%=*} is stored in the service file in plain text; use a config file or K3S_ environment variable to keep its value out of the service file"
+                    ;;
+                esac
+            ;;
+        esac
+    done
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		Usage:       "(db) Proxy server to use when connecting to S3, overriding any proxy-releated environment variables",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `debd491b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9c065849` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -21343,3 +21343,7 @@ Every entry in this ledger must capture:
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `80fe25b1` | Multi-dimensional audit evidence | 2026-12-23T13:05:53.044Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `569617c8` | Multi-dimensional audit evidence | 2026-12-23T13:05:54.260Z |
 | `learn-dom-h-9a2c4402` | `project://react-hook-form-react-hook-form` | `2b16801d` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-23T13:06:35.765Z |
+| `learn-huggingface-apple-fastframes-l` | `https://huggingface.co/apple/FastFrames-L` | `hf-apple-f` | Multi-dimensional audit evidence | 2026-12-23T13:25:46.260Z |
+| `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `9c065849` | Multi-dimensional audit evidence | 2026-12-23T13:25:55.785Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `b6e13ccd` | Multi-dimensional audit evidence | 2026-12-23T13:26:01.408Z |
+| `learn-dom-h-5e03e9da` | `project://tursodatabase-turso` | `b6e13ccd` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-turso-learnings.md` | 2026-12-23T13:26:38.792Z |

@@ -6313,10 +6313,10 @@
     "repository": "k3s-io/k3s",
     "platform": "github",
     "sourceUrl": "https://github.com/k3s-io/k3s",
-    "sourceVersion": "cff990fc",
+    "sourceVersion": "9c065849",
     "license": "Apache-2.0",
-    "contentHash": "96c47e2fec548ae54355761a4e4e7ae628b9b4fd827746b64cb3d6d96ce25e1e",
-    "lastHarvestedAt": "2026-12-22T06:26:24.078Z",
+    "contentHash": "0dbd12b43becbe3a4d0c05c6340b549c0a05f0cd3bf5345b39fd516fa28f1f98",
+    "lastHarvestedAt": "2026-12-23T13:25:55.785Z",
     "learningId": "learn-github-k3s-io-k3s"
   },
   "open-source-legal-opencontracts": {
@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "ef744746",
+    "sourceVersion": "b6e13ccd",
     "license": "MIT",
-    "contentHash": "93faf56bb627a90ccd887c5f522bc3bd313ec86bc6e0cd0128c4f31be0bedad4",
-    "lastHarvestedAt": "2026-12-22T03:50:13.700Z",
+    "contentHash": "142ea954303a53da6315be72553e229efe5886939d7f7b6353fec4748b9d5c64",
+    "lastHarvestedAt": "2026-12-23T13:26:01.408Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -12835,8 +12835,8 @@
     "sourceUrl": "https://huggingface.co/apple/FastFrames-L",
     "sourceVersion": "hf-apple-fastframes-l",
     "license": "Open-Source",
-    "contentHash": "1f95ac72ebb69e581099c8c71e9cea6ae24d719d6fb5067b1c673c4a195107b1",
-    "lastHarvestedAt": "2026-12-17T13:34:12.948Z",
+    "contentHash": "a347a39d3bb24d5aefde510d958f204dfac05e566cad18d13ec5eb4942763a79",
+    "lastHarvestedAt": "2026-12-23T13:25:46.260Z",
     "learningId": "learn-huggingface-apple-fastframes-l"
   },
   "spartan-ng-spartan": {

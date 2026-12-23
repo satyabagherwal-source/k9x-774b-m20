@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-N2YS",
-    "timestamp": "2026-12-21T15:03:22.564Z",
-    "repository": "rqlite/rqlite",
-    "learningId": "learn-github-rqlite-rqlite",
-    "contentHash": "7faa66db59af66501405716dada8f4f942690e2cf13229c54606b9911da1047b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-N68N",
-    "timestamp": "2026-12-21T15:03:26.807Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "80550a596821740885371b89cddda2bd5f45827c3f69b8ac011b07dc5097c5e4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-8FOQ",
-    "timestamp": "2026-12-21T15:19:58.826Z",
-    "repository": "apple/foundationdb",
-    "learningId": "learn-github-apple-foundationdb",
-    "contentHash": "88a1127d0683f0509c93c4fb5f8022a19a612bca890c94be2d180d2b6a187a54",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-ZBD4",
     "timestamp": "2026-12-21T15:40:52.936Z",
     "repository": "arangodb/arangodb",
@@ -7492,6 +7447,51 @@
     "contentHash": "af4d1932710940274dd27141dd0d092f72271f55581199f504e8ea8124e9a637",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-19JJ",
+    "timestamp": "2026-12-23T13:25:46.255Z",
+    "repository": "apple/FastFrames-L",
+    "learningId": "learn-huggingface-apple-fastframes-l",
+    "contentHash": "a347a39d3bb24d5aefde510d958f204dfac05e566cad18d13ec5eb4942763a79",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-1GW4",
+    "timestamp": "2026-12-23T13:25:55.780Z",
+    "repository": "k3s-io/k3s",
+    "learningId": "learn-github-k3s-io-k3s",
+    "contentHash": "0dbd12b43becbe3a4d0c05c6340b549c0a05f0cd3bf5345b39fd516fa28f1f98",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-1L8B",
+    "timestamp": "2026-12-23T13:26:01.403Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "142ea954303a53da6315be72553e229efe5886939d7f7b6353fec4748b9d5c64",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
