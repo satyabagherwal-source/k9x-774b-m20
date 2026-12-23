@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T06:58:04.564Z",
+  "timestamp": "2026-12-23T23:41:22.211Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kuddev-pebrel-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kuddev-pebrel-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T06:58:04.564Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T23:41:22.211Z`  
 > **Learning ID**: `LEARN-EVO-kuddev-pebrel-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source**: github ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
-> **Source Version**: `d466fbc4`  
+> **Source Version**: `bb784f6e`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T06:57:51.226Z  
+> **Timestamp**: 2026-12-23T23:40:59.854Z  
 > **Learning ID**: `learn-github-kuddev-pebrel`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T06:57:51.219Z  
+> **Harvest Timestamp**: 2026-12-23T23:40:59.847Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1272,11 +1272,11 @@ public enum InputValidation {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1337** (2026-12-23): **[Bug] 更新2.7.0后无法通过快捷方式启动**
+  *Symptoms*: ### Operating system / 操作系统  Windows (WSL)  ### OS version and display / 系统版本与显示  windows11 24H2  ### Pebrel version / 版本号  2.7.0  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Startup crash / hang / cannot exit — 启动崩溃、卡死、无法退出  ### Did it work in a previous version? / 旧版本是否正常？  Yes, it worked before / 旧版本正常，新版本坏了  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1.安装最新版pebrel 2.通过开始菜单搜索pebrel并启动 3.报错  <img width="586" height="263" alt="image" src="https://github.com/user-attachments/assets/46678162-d303-4a38-896f-bb1a884aab1e" />  ### Expected behavior / 期望结果  希望通过开始菜单快捷方式也能成功启动 目前直接点击C:\Users\wu251460\AppData\Local\Programs\Pebrel\pebrel.exe可以正常启动  ### Actual behavior / 实际结果  <img width="586" height="263" alt="image" src="https://github.com/user-attachments/assets/4f56f538-742c-4464-9895-4445aadf6a63" />  ### Logs / screenshots / 日志或截图  <img width="586" height="263" alt="image" src="https://github.com/user-attachments/assets/febcd781-057e-40f2-b7e3-ab361cee54d9" />  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 -
+
 - **Issue #1290** (2026-12-17): **[Bug] WSL1 复制标签后，空闲的 /init 持续占满一个逻辑核**
   *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 10 Enterprise LTSC 2021 21H2 x64 (19044.1826) Debian GNU/Linux 13 (trixie)，WSL1，4.4.0-19041-Microsoft，Bash 5.2.37  ### Pebrel version / 版本号  2.6.81 (3e31a8d)  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  WSL (bash / zsh inside WSL)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  WSL  ### Affected area / 影响范围  Shell startup / PATH / start directory / context menu — Shell 启动、环境变量、起始目录、右键菜单, Tabs / splits / session restore / window size — 标签页、分屏、会话恢复、窗口尺寸, Performance / lag — 性能、卡顿  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1. 在 Windows 10 上用 wsl.exe -l -v 确认 Debian 的 VERSION 为 1。 2. 启动 Pebrel，在「设置 → 终端 → 启动」选择 WSL Debian，    将启动目录设为 Windows 盘符路径，例如 C:\Windows\System32。 3. 新建标签，等 Bash 提示符出现。执行 pwd 确认目录为    /mnt/c/Windows/System32。此时该会话的 /init 空闲。 4. 右键该标签，选择「复制标签」。等新标签出现 Bash 提示符后保持空闲。 5. 在另一个终端用 top 观察。复制出来的标签对应的 /init 持续占满一个逻辑核。  ### Expected behavior / 期望结果  复制标签后保留当前目录，空闲时 CPU 占用与新建标签一样接近 0%。  ### Actual behavior / 实际结果  目录继承正确，但每个受影响的标签都会持续占用一个逻辑核。 占用 CPU 的是 Bash 的父进程 /init，PID 1 保持空闲。 只需停在 Bash 提示符即可复现。曾同时出现 3 个这样的进程，持续近 8 小时。  ### Logs / screenshots / 日志或截图  在已运行的 Pebrel 实例中，从 Windows PowerShell 分别执行以下命令。 每次等新标签出现提示符后采样，再
-
-- **Issue #1284** (2026-12-17): **[Bug] SSH 一直出现 bash: HISTTIMEFORMAT: readonly variable**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows  ### Pebrel version / 版本号  2.6.81  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  Windows PowerShell 5.1  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  SSH via Pebrel host list / Pebrel 内 SSH 主机  ### Affected area / 影响范围  SSH / proxy / jump host — SSH、代理、跳板  ### Did it work in a previous version? / 旧版本是否正常？  Yes, it worked before / 旧版本正常，新版本坏了  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  SSH 一直出现 bash: HISTTIMEFORMAT: readonly variable, 复现步骤：连进SSH主机，每打一个commnad之後output都会出现 bash: HISTTIMEFORMAT: readonly variable. Version 1.9.0 没有这个问题  ### Expected behavior / 期望结果  没有 bash: HISTTIMEFORMAT: readonly variable  ### Actual behavior / 实际结果  bash: HISTTIMEFORMAT: readonly variable  ### Logs / screenshots / 日志或截图  bash: HISTTIMEFORMAT: readonly variable  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1293,554 +1293,435 @@ public enum InputValidation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ba65f970` (2026-12-22)
-**Commit Message**: Merge pull request #1324 from Kuddev/fix/windows-reuse-conpty-drain
+### Incident Patch 1: `bb784f6e` (2026-12-23)
+**Commit Message**: Merge pull request #1336 from Kuddev/docs/record-2.7.0-checksums
 
-fix(pty): reuse the ConPTY reader to drain output during shutdown
+Record Pebrel 2.7.0 and the verified release checksums
 
-**File**: `architecture/notes/pebrel_terminal/tty/windows/2026-12-22-conpty-reader-teardown.md` (added, +74/-0)
+**File**: `CHANGELOG.md` (modified, +118/-0)
 ```diff
-@@ -0,0 +1,74 @@
-+# Reuse the ConPTY reader during close
+@@ -5,6 +5,124 @@ Every release entry is provided in English and Simplified Chinese.
+ 每个版本条目均同时提供英文和简体中文说明。
+ 
+ 
++## 2.7.0 - 2026-12-23
 +
-+## Status
++```text
++ce64757f6276f3841fd84101030a4cbed3f3a7e3b9dbb765bd3014b2b87fc5a0  Pebrel-v2.7.0-android-universal-preview.apk
++b2bdfadd056cdb83bcba72513c955204a67a5e7c622c44c4f85d1e5d340a82fe  Pebrel-v2.7.0-linux-x64-preview.AppImage
++c76b5ca2c655b2050fabde1cdaefbe2aee94e4a60a1eef71ffb1c62c31e30dfc  Pebrel-v2.7.0-linux-x64-preview.deb
++dc4280fdce71bd844e16e5ea65ae6d1baaea0622717b4b8bc1f2d6f953aeea41  Pebrel-v2.7.0-linux-x64-preview.tar.gz
++75190ab1dc579d51c291d3a94c86f60b271c907220843a7845cc4a0f0ccdfcfa  Pebrel-v2.7.0-macos-arm64-preview.dmg
++d71b1379450ce3e6efccb0193590fc166fdeadd3850020462c5ef41ec21eee43  Pebrel-v2.7.0-macos-x64-preview.dmg
++e4c8c18e9b5cdd81859ee4ae5fe7901cceff7aa7d1ca5c0605d1030e13440bda  Pebrel-v2.7.0-relay-manual.tar.gz
++b98c7d9595fce5e127f4a45c369a6a5b83d3e076755b4bc95b6d9520f8a022bf  Pebrel-v2.7.0-windows-arm64-setup.exe
++8e8a2150dbe1978f096e50fd5c95a5cebd95f979c7bd8cc5015ee9b7d90ec405  Pebrel-v2.7.0-windows-arm64.zip
++bc0adc0d41a7f1e31284ead09ac08c15506b0cf687a95c820c031b535abc1f6f  Pebrel-v2.7.0-windows-x64-setup.exe
++ec3637430c39138c5a737d207b757611881d8eabfa1e194e101131297048caad  Pebrel-v2.7.0-windows-x64.zip
++```
 +
-+Implemented; Windows native verification outstanding.
++### English
 +
-+## Context
++macOS, Linux, and Android downloads are Preview builds.
 +
-+`ClosePseudoConsole` can wait for the host to flush output after the event loop
-+has stopped consuming it. If the bounded forwarding pipe fills, the native
-+reader parks and the host cannot flush. Both [PTY drop](../../../../../pebrel_terminal/src/tty/windows/mod.rs)
-+and [failed shell startup](../../../../../pebrel_terminal/src/tty/windows/conpty.rs)
-+need a consumer before backend destruction.
++#### Added
 +
-+## Evidence
++- Added optional SSH agent forwarding for trusted hosts in the built-in client. Set `ForwardAgent yes` for the host in the desktop app’s OpenSSH configuration. Forwarding is off by default. While the shell is open, the remote host can request signatures from your system agent.
++- Added support for TCP `RemoteForward` rules in SSH configuration and a proxy bypass list under Network settings.
++- Added an option to save a new SSH host and connect when the launcher finds no match for an address. Local tabs can also show the destination of an interactive `ssh` command until you return to the local shell.
++- Added in-place rename for SFTP files and folders. Press `F2` or choose Rename from the context menu.
++- Added `Ctrl+Alt+Shift+Arrow` to swap the focused pane with a neighbor. The session, scrollback and keyboard focus move together.
++- Added `inline_shell_tab` for Inline completion. Enable it to cycle filenames with the shell’s Tab and Shift+Tab keys while using Right Arrow to accept a history suggestion.
++- Added a switch to keep new command history in memory instead of saving it to disk. Suggestions stay available until you quit.
++- Added manual ordering for custom command groups and the commands inside them. Your order survives a restart.
 +
-+The old handoff created a second pipe and a drain thread. [spawn_named](../../../../../pebrel_terminal/src/thread.rs)
-+expects thread creation to succeed, so resource exhaustion could panic during
-+cleanup. This is a concrete failure path, not a diagnosis of #1198: the report
-+does not identify the failing call site.
++#### Fixed
 +
-+In [piper 0.2.4](https://docs.rs/crate/piper/0.2.4/source/src/lib.rs), `Reader::drop`
-+stores `closed` with SeqCst and wakes the writer. On a full pipe `fill_inner`
-+registers the waker and rechecks closure before returning Pending. An unpark
-+before park leaves a token. A native read already in progress is **not**
-+cancelled: it can finish on output or EOF. Its poll may still return a positive
-+count, but the next fill observes closure. A zero count alone does not identify
-+which side ended.
-+
-+## Decision
-+
-+[UnblockedReader](../../../../../pebrel_terminal/src/tty/windows/blocking.rs) publishes
-+explicit teardown before taking and dropping the consumer. On zero, the original
-+worker checks `Writer::is_closed` (acquiring the close store) and the teardown
-+flag. Only then does it release the forwarding buffer and copy native output to
-+`io::sink()` until EOF or a terminal error. `Read::chain(io::empty())` remembers
-+native EOF even if it arrived during close or after earlier bytes in one fill;
-+a zero-length destination at the ring boundary does not latch EOF. Interrupted
-+reads retry; Windows broken pipe ends normally.
-+
-+## Rejected alternatives
-+
-+- Ignoring thread creation failure can leave the host without a drain.
-+- Draining or joining synchronously can wait for EOF that requires the caller
-+  to enter console close first.
-+- Draining on every consumer drop would retain arbitrary sources unnecessarily.
-+
-+## Consequences
-+
-+One shared flag per reader at construction; no extra thread, replacement pipe,
-+join or native read in the teardown request. Normal reads still fill piper
-+in place. The existing native close may itself block; this does not add a
-+close timeout or change worker creation at PTY startup. Native EOF still
-+requires releasing the parent's copy of the host output writer.
-+
-+## Validation
-+
-+The controlled-source tests in `blocking.rs` cover full and idle pipes, worker
-+identity, interruption, EOF racing close, terminal errors, ordinary drop and
-+buffered delivery. A Linux arm64 rustc probe using the locked piper source and
-+an IOCP substitute counted one `spawn_named` at reader creation and zero at
-+teardown (previously one at teardown). With a 1 MiB pipe, 8 MiB + 13 bytes
-+matched byte-for-byte normally and were consumed through EOF on teardown.
-+This is not a Windows host test. The [native lifecycle test](../../../../../pebrel_terminal/tests/windows_pty_lifecycle.rs)
-+remains necessary for host shutdown and handle recovery.
-+
-+## Supersedes
-+
-+None.
-+
-+## Revisit when
-+
-+Recheck the wake, closure ordering and zero-count contracts on piper changes,
-+or remove this handoff if native output no longer uses a blocking reader.
++- Fixed a scroll gesture turning into a large font zoom when you press Ctrl while the wheel or trackpad is still coasting.
++- Fixed clicks on a tab’s Close command targeting another tab after the tab order changed. A pending window close also stops if new panes appear while Pebrel is saving the session.
++- Fixed stale mouse reports reaching the shell after a terminal program changed or stopped mouse tracking. Shell integration also resets mouse reporting after an unexpected program exit.
++- Fixed Escape getting stuck after an input method finished composing in a pane that had lost focus. A delayed paste confirmation no longer sends text after its original session ends.
++- Fixed cursor placement when wide characters wrap during a resize, when restoring the cursor after changing the scrolling region, and when a full line is followed by an explicit line feed.
++- Fixed status rows disappearing in full-screen terminal programs when a local or SSH pane was resized and returned to its original size before the program was notified.
++- Fixed a stalled synchronized screen update that could stay hidden even after the timeout if the terminal kept receiving other events.
++- Fixed repeated `HISTTIMEFORMAT: readonly variable` errors at remote Bash prompts. Addresses [#1284](https://github.com/Kuddev/nebula/issues/1284).
++- Fixed SSH authentication trying the same key more than once. The client respects the configured authentication methods and shows the correct stage even when a connection fails immediately.
++- Fixed SSH directory completion reconnecting by host name or reusing another pane’s listing. Shell-only gateways keep history suggestions without extra directory or command queries.
++- Fixed relative filename completion in SSH and WSL when the working directory is `/`.
++- Fixed Windows shells missing tools when a PATH entry referred to another environment variable loaded later. Fixed a WSL 1 launch path that could leave `/init` using a full CPU core after duplicating a tab.
++- Fixed an early Windows child exit being missed if the program ended before the terminal started watching for notifications.
++- Fixed exited AI sessions remaining eligible for automatic restore. On Linux and WSL, background Codex jobs no longer qualify as the foreground conversation merely because they still hold a session file open.
++-
 ```
 
-**File**: `pebrel_terminal/src/tty/windows/blocking.rs` (modified, +177/-65)
+**File**: `Cargo.lock` (modified, +7/-7)
 ```diff
-@@ -2,6 +2,7 @@
+@@ -6342,7 +6342,7 @@ dependencies = [
  
- use std::io::prelude::*;
- use std::marker::PhantomData;
-+use std::sync::atomic::{AtomicBool, Ordering};
- use std::sync::{Arc, Mutex};
- use std::task::{Context, Poll, Wake, Waker};
- use std::{io, thread};
-@@ -39,8 +40,11 @@ pub struct UnblockedReader<R> {
-     /// The event to send about completion.
-     interest: Arc<Registration>,
+ [[package]]
+ name = "pebrel"
+-version = "2.6.81"
++version = "2.7.0"
+ dependencies = [
+  "ab_glyph_rasterizer",
+  "aes-gcm",
+@@ -6444,7 +6444,7 @@ dependencies = [
  
--    /// The pipe that we are reading from.
--    pipe: Reader,
-+    /// Taken only when the terminal stops consuming output for good.
-+    pipe: Option<Reader>,
-+
-+    /// Only explicit ConPTY teardown needs reads to outlive the consumer.
-+    drain: Arc<AtomicBool>,
+ [[package]]
+ name = "pebrel-completions"
+-version = "2.6.81"
++version = "2.7.0"
+ dependencies = [
+  "lscolors",
+  "nu-ansi-term",
+@@ -6500,15 +6500,15 @@ dependencies = [
  
-     /// Is this the first time registering?
-     first_register: bool,
-@@ -51,9 +55,10 @@ pub struct UnblockedReader<R> {
+ [[package]]
+ name = "pebrel-settings"
+-version = "2.6.81"
++version = "2.7.0"
  
- impl<R: Read + Send + 'static> UnblockedReader<R> {
-     /// Spawn a new unblocked reader.
--    pub fn new(mut source: R, pipe_capacity: usize) -> Self {
--        // Create a new pipe.
-+    pub fn new(source: R, pipe_capacity: usize) -> Self {
-         let (reader, mut writer) = pipe(pipe_capacity);
-+        let drain = Arc::new(AtomicBool::new(false));
-+        let drain_requested = drain.clone();
-         let interest = Arc::new(Registration {
-             interest: Mutex::<Option<Interest>>::new(None),
-             end: PipeEnd::Reader,
-@@ -64,57 +69,51 @@ impl<R: Read + Send + 'static> UnblockedReader<R> {
-             let waker = Waker::from(Arc::new(ThreadWaker(thread::current())));
-             let mut context = Context::from_waker(&waker);
+ [[package]]
+ name = "pebrel-split"
+-version = "2.6.81"
++version = "2.7.0"
  
--            loop {
--                // Read from the reader into the pipe.
-+            // poll_fill can report a byte count even when its last read hit EOF.
-+            // Fuse native EOF across polls and a concurrent switch to draining.
-+            let mut source = source.chain(io::empty());
-+            let result = loop {
-                 match writer.poll_fill(&mut context, &mut source) {
-                     Poll::Ready(Ok(0)) => {
--                        // Either the pipe is closed or the reader is at its EOF.
--                        // In any case, we are done.
--                        crate::pty_trace("conout reader thread: EOF");
--                        return;
--                    },
--
--                    Poll::Ready(Ok(_)) => {
--                        // Keep reading.
--                        continue;
--                    },
--
--                    Poll::Ready(Err(e)) if e.kind() == io::ErrorKind::Interrupted => {
--                        // We were interrupted; continue.
--                        continue;
--                    },
--
--                    // Windows reports normal anonymous-pipe EOF this way.
--                    Poll::Ready(Err(e)) if e.kind() == io::ErrorKind::BrokenPipe => {
--                        crate::pty_trace("conout reader thread: broken pipe");
--                        return;
--                    },
--
--                    Poll::Ready(Err(e)) => {
--                        log::error!("error writing to pipe: {}", e);
--                        crate::pty_trace("conout reader thread: read error");
--                        return;
--                    },
--
--                    Poll::Pending => {
--                        // We are now waiting on the other end to advance. Park the
--                        // thread until they do.
--                        thread::park();
-+                        // poll_fill also returns zero on consumer close. is_closed
-+                        // acquires piper's close before we check the teardown flag.
-+                        if writer.is_closed() && drain_requested.load(Ordering::Acquire) {
-+                            drop(writer);
-+                            break io::copy(&mut source, &mut io::sink()).map(|_| ());
-+                        }
-+                        break Ok(());
-                     },
-+                    Poll::Ready(Ok(_)) => continue,
-+                    Poll::Ready(Err(e)) if e.kind() == io::ErrorKind::Interrupted => continue,
-+                    Poll::Ready(Err(e)) => break Err(e),
-+                    Poll::Pending => thread::park(),
-                 }
-+            };
-+
-+            match result {
-+                Ok(()) => crate::pty_trace("conout reader thread: EOF"),
-+                // Windows reports normal anonymous-pipe EOF this way.
-+                Err(e) if e.kind() == io::ErrorKind::BrokenPipe => {
-+                    crate::pty_trace("conout reader thread: broken pipe");
-+                },
-+                Err(e) => {
-+                    log::error!("error reading conout: {}", e);
-+                    crate::pty_trace("conout reader thread: read error");
-+                },
-             }
-         });
+ [[package]]
+ name = "pebrel_config"
+-version = "2.6.81"
++version = "2.7.0"
+ dependencies = [
+  "log",
+  "pebrel_config_derive",
+@@ -6518,7 +6518,7 @@ dependencies = [
  
--        Self { interest, pipe: reader, first_register: true, _reader: PhantomData }
-+        Self { interest, pipe: Some(reader), drain, first_register: true, _reader: PhantomData }
-     }
+ [[package]]
+ name = "pebrel_config_derive"
+-version = "2.6.81"
++version = "2.7.0"
+ dependencies = [
+  "log",
+  "pebrel_config",
+@@ -6535,7 +6535,7 @@ version = "0.6.0"
  
-     /// Register interest in the reader.
-     pub fn register(&mut self, poller: &Arc<Poller>, event: Event, mode: 
+ [[package]]
+ name = "pebrel_terminal"
+-version = "2.6.81"
++version = "2.7.0"
+ dependencies = [
+  "base64 0.22.1",
+  "bitflags 2.13.0",
 ```
 
-**File**: `pebrel_terminal/src/tty/windows/conpty.rs` (modified, +2/-2)
+**File**: `docs/release-notes/v2.7.0.md` (added, +119/-0)
 ```diff
-@@ -266,7 +266,7 @@ pub fn new(config: &Options, window_size: WindowSize) -> Result<Pty> {
- 
-     // ConPTY duplicates these handles; it does not take ownership of ours.
-     // Retaining our output writer prevents EOF even after the host exits,
--    // stranding both the reader/drain threads and their bounded pipe buffer.
-+    // stranding the native reader thread.
-     drop(conin_pty_handle);
-     drop(conout_pty_handle);
- 
-@@ -281,7 +281,7 @@ pub fn new(config: &Options, window_size: WindowSize) -> Result<Pty> {
-     let child_watcher = match spawn_shell(config, &shell, &conpty) {
-         Ok(watcher) => watcher,
-         Err(error) => {
--            conout.drain_detached();
-+            conout.drain_on_teardown();
-             return Err(error);
-         },
-     };
+@@ -0,0 +1,119 @@
++# Pebrel 2.7.0
++
++## English
++
++macOS, Linux, and Android downloads are Preview builds.
++
++### Added
++
++- Added optional SSH agent forwarding for trusted hosts in the built-in client. Set `ForwardAgent yes` for the host in the desktop app’s OpenSSH configuration. Forwarding is off by default. While the shell is open, the remote host can request signatures from your system agent.
++- Added support for TCP `RemoteForward` rules in SSH configuration and a proxy bypass list under Network settings.
++- Added an option to save a new SSH host and connect when the launcher finds no match for an address. Local tabs can also show the destination of an interactive `ssh` command until you return to the local shell.
++- Added in-place rename for SFTP files and folders. Press `F2` or choose Rename from the context menu.
++- Added `Ctrl+Alt+Shift+Arrow` to swap the focused pane with a neighbor. The session, scrollback and keyboard focus move together.
++- Added `inline_shell_tab` for Inline completion. Enable it to cycle filenames with the shell’s Tab and Shift+Tab keys while using Right Arrow to accept a history suggestion.
++- Added a switch to keep new command history in memory instead of saving it to disk. Suggestions stay available until you quit.
++- Added manual ordering for custom command groups and the commands inside them. Your order survives a restart.
++
++### Fixed
++
++- Fixed a scroll gesture turning into a large font zoom when you press Ctrl while the wheel or trackpad is still coasting.
++- Fixed clicks on a tab’s Close command targeting another tab after the tab order changed. A pending window close also stops if new panes appear while Pebrel is saving the session.
++- Fixed stale mouse reports reaching the shell after a terminal program changed or stopped mouse tracking. Shell integration also resets mouse reporting after an unexpected program exit.
++- Fixed Escape getting stuck after an input method finished composing in a pane that had lost focus. A delayed paste confirmation no longer sends text after its original session ends.
++- Fixed cursor placement when wide characters wrap during a resize, when restoring the cursor after changing the scrolling region, and when a full line is followed by an explicit line feed.
++- Fixed status rows disappearing in full-screen terminal programs when a local or SSH pane was resized and returned to its original size before the program was notified.
++- Fixed a stalled synchronized screen update that could stay hidden even after the timeout if the terminal kept receiving other events.
++- Fixed repeated `HISTTIMEFORMAT: readonly variable` errors at remote Bash prompts. Addresses [#1284](https://github.com/Kuddev/nebula/issues/1284).
++- Fixed SSH authentication trying the same key more than once. The client respects the configured authentication methods and shows the correct stage even when a connection fails immediately.
++- Fixed SSH directory completion reconnecting by host name or reusing another pane’s listing. Shell-only gateways keep history suggestions without extra directory or command queries.
++- Fixed relative filename completion in SSH and WSL when the working directory is `/`.
++- Fixed Windows shells missing tools when a PATH entry referred to another environment variable loaded later. Fixed a WSL 1 launch path that could leave `/init` using a full CPU core after duplicating a tab.
++- Fixed an early Windows child exit being missed if the program ended before the terminal started watching for notifications.
++- Fixed exited AI sessions remaining eligible for automatic restore. On Linux and WSL, background Codex jobs no longer qualify as the foreground conversation merely because they still hold a session file open.
++- Fixed automatic Codex hook checks rewriting an already configured file just to change its line endings.
++- Fixed the Android command bar covering the bottom of the terminal. The last line now stays above the bar.
++
++### Improved
++
++- Improved SSH splits by opening the new pane on the same host and inheriting the remote directory when available. Multiple tabs distribute shell connections and limit concurrent status checks to avoid exhausting server channels.
++- Improved direct SSH connections by honoring `AddressFamily` when an alias requires IPv4 or IPv6.
++- Improved input responsiveness during continuous terminal output and when editing long commands. Searching compressed scrollback no longer keeps every scanned line expanded.
++- Improved memory use by releasing expired command output in hidden tabs without waiting for a redraw. Windows terminals also reuse the existing output reader during shutdown instead of starting another thread.
++- Improved selection contrast in terminal themes, and corrected the layering of backup cards and close confirmations.
++
++## 中文
++
++macOS、Linux 和 Android 下载为预览版。
++
++### 新增
++
++- 新增内置 SSH 客户端的可选代理转发。在桌面应用读取的 OpenSSH 配置中，为信任的主机设置 `ForwardAgent yes` 即可启用。默认关闭。启用后，远端主机可在 Shell 打开期间向本机系统代理请求签名。
++- 新增 SSH 配置中的 TCP `R
 ```
 
-**File**: `pebrel_terminal/src/tty/windows/mod.rs` (modified, +3/-4)
+**File**: `mobile/android/app/build.gradle.kts` (modified, +2/-2)
 ```diff
-@@ -77,10 +77,9 @@ impl Drop for Pty {
-         // `backend` drops right after this body, and its ClosePseudoConsole
-         // blocks until the host has flushed conout. Nothing polls the
-         // terminal anymore at that point: a full pipe would park the reader
--        // thread forever and deadlock the close — the "window closed but
--        // nebula.exe lingers in task manager" failure. Hand conout to a
--        // detached drain thread so the flush always has a consumer.
--        self.conout.drain_detached();
-+        // thread forever and deadlock the close. Switch the existing native
-+        // reader to discard mode before the backend starts closing.
-+        self.conout.drain_on_teardown();
-     }
- }
- 
+@@ -13,8 +13,8 @@ android {
+         applicationId = "io.github.kuddev.pebrel.mobile"
+         minSdk = 26
+         targetSdk = 35
+-        versionCode = 51
+-        versionName = "2.6.81-preview"
++        versionCode = 53
++        versionName = "2.7.0-preview"
+         providers.gradleProperty("pebrelVersionCode").orNull?.let { versionCode = it.toInt() }
+         providers.gradleProperty("pebrelVersionName").orNull?.let { versionName = it }
+         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 ```
 
----
-
-### Incident Patch 2: `57773a00` (2026-12-22)
-**Commit Message**: fix(pty): reuse the ConPTY reader to drain output during shutdown
-
-Refs #1198
-
-**File**: `architecture/notes/pebrel_terminal/tty/windows/2026-12-22-conpty-reader-teardown.md` (added, +74/-0)
+**File**: `packaging/release-batch.json` (modified, +62/-77)
 ```diff
-@@ -0,0 +1,74 @@
-+# Reuse the ConPTY reader during close
-+
-+## Status
-+
-+Implemented; Windows native verification outstanding.
-+
-+## Context
-+
-+`ClosePseudoConsole` can wait for the host to flush output after the event loop
-+has stopped consuming it. If the bounded forwarding pipe fills, the native
-+reader parks and the host cannot flush. Both [PTY drop](../../../../../pebrel_terminal/src/tty/windows/mod.rs)
-+and [failed shell startup](../../../../../pebrel_terminal/src/tty/windows/conpty.rs)
-+need a consumer before backend destruction.
-+
-+## Evidence
-+
-+The old handoff created a second pipe and a drain thread. [spawn_named](../../../../../pebrel_terminal/src/thread.rs)
-+expects thread creation to succeed, so resource exhaustion could panic during
-+cleanup. This is a concrete failure path, not a diagnosis of #1198: the report
-+does not identify the failing call site.
-+
-+In [piper 0.2.4](https://docs.rs/crate/piper/0.2.4/source/src/lib.rs), `Reader::drop`
-+stores `closed` with SeqCst and wakes the writer. On a full pipe `fill_inner`
-+registers the waker and rechecks closure before returning Pending. An unpark
-+before park leaves a token. A native read already in progress is **not**
-+cancelled: it can finish on output or EOF. Its poll may still return a positive
-+count, but the next fill observes closure. A zero count alone does not identify
-+which side ended.
-+
-+## Decision
-+
-+[UnblockedReader](../../../../../pebrel_terminal/src/tty/windows/blocking.rs) publishes
-+explicit teardown before taking and dropping the consumer. On zero, the original
-+worker checks `Writer::is_closed` (acquiring the close store) and the teardown
-+flag. Only then does it release the forwarding buffer and copy native output to
-+`io::sink()` until EOF or a terminal error. `Read::chain(io::empty())` remembers
-+native EOF even if it arrived during close or after earlier bytes in one fill;
-+a zero-length destination at the ring boundary does not latch EOF. Interrupted
-+reads retry; Windows broken pipe ends normally.
-+
-+## Rejected alternatives
-+
-+- Ignoring thread creation failure can leave the host without a drain.
-+- Draining or joining synchronously can wait for EOF that requires the caller
-+  to enter console close first.
-+- Draining on every consumer drop would retain arbitrary sources unnecessarily.
-+
-+## Consequences
-+
-+One shared flag per reader at construction; no extra thread, replacement pipe,
-+join or native read in the teardown request. Normal reads still fill piper
-+in place. The existing native close may itself block; this does not add a
-+close timeout or change worker creation at PTY startup. Native EOF still
-+requires releasing the parent's copy of the host output writer.
-+
-+## Validation
-+
-+The controlled-source tests in `blocking.rs` cover full and idle pipes, worker
-+identity, interruption, EOF racing close, terminal errors, ordinary drop and
-+buffered delivery. A Linux arm64 rustc probe using the locked piper source and
-+an IOCP substitute counted one `spawn_named` at reader creation and zero at
-+teardown (previously one at teardown). With a 1 MiB pipe, 8 MiB + 13 bytes
-+matched byte-for-byte normally and were consumed through EOF on teardown.
-+This is not a Windows host test. The [native lifecycle test](../../../../../pebrel_terminal/tests/windows_pty_lifecycle.rs)
-+remains necessary for host shutdown and handle recovery.
-+
-+## Supersedes
-+
-+None.
-+
-+## Revisit when
-+
-+Recheck the wake, closure ordering and zero-count contracts on piper changes,
-+or remove this handoff if native output no longer uses a blocking reader.
+@@ -1,121 +1,106 @@
+ {
+-  "base": "v2.6.7",
+-  "main": "b0f2e132413f2e656262aeca8fea2d1a28b62efb",
++  "base": "v2.6.81",
++  "main": "d466fbc490aa5324f1dbb6294089cd7aa4f695a7",
+   "fixes": [
+     {
+-      "id": "powershell51-git-branch-utf8",
+-      "commit": "51f6217c7a390d92824561b98b7323b4c4e0a549",
+-      "verification": "UTF-8 branch names under code page 936. PR #1235 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/48920199078"
++      "id": "mouse-report-tracking-transition",
++      "commit": "949db6c2fe2c2f8700ad8a3df2e4f79b88801c15",
++      "verification": "Stale mouse motion is discarded on mode changes, while the next valid move remains available. PR #1302 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/50806967364"
+     },
+     {
+-      "id": "windows-low-integrity-hook",
+-      "commit": "51f6217c7a390d92824561b98b7323b4c4e0a549",
+-      "verification": "Same-user hook delivery from a low-integrity process. PR #1235 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/48920199078"
++      "id": "scroll-gesture-ctrl-transition",
++      "commit": "96acb4468ebacb024ea2b5ba74a7da967cb0f4c2",
++      "verification": "Scroll momentum does not switch to zoom after Ctrl is pressed. PR #1303 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/50803273188"
+     },
+     {
+-      "id": "omp-package-launch",
+-      "commit": "bd2d8c503ae3b5ecd718c79d3163e3ffbb8617c1",
+-      "verification": "Scoped package launches and unrelated package commands. PR #1239 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/48930692918"
++      "id": "codex-current-config-line-endings",
++      "commit": "892bd3e052e4ef37039f080b2515e0c7d29aa1d2",
++      "verification": "An already configured hook preserves CRLF and the absence of a final newline. PR #1305 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/50930884271"
+     },
+     {
+-      "id": "claude-superseded-prompt",
+-      "commit": "fdfc45596760cc301e476947883a77c2bd625ec4",
+-      "verification": "Delayed events from an earlier prompt. PR #1240 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/48935877239"
++      "id": "vertical-motion-scroll-margins",
++      "commit": "a20e643a5796dbe3c1eca4a438fc82d4f2eaaeea",
++      "verification": "Vertical cursor motion respects scrolling margins and explicit line feeds clear pending wrap. PR #1306 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/50934526630"
+     },
+     {
+-      "id": "delegation-worker-exit",
+-      "commit": "bac6fff02cdf32b62b0c9d9ac89b131a200ae4a5",
+-      "verification": "Interrupted workers and the original caller. PR #1241 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/48937844711"
++      "id": "ime-end-after-focus-loss",
++      "commit": "b3148c3b16cf42c27259f30410ceb81560007560",
++      "verification": "Composition ending after focus loss clears stale input without writing to the old pane. PR #1309 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/50942999839"
+     },
+     {
+-      "id": "ssh-concurrent-host-confirmation",
+-      "commit": "0abc3dc33be5ac4c716e93e5b79958217803f083",
+-      "verification": "Concurrent changes to host keys during confirmation. PR #1242 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/48941688728"
++      "id": "approved-close-target-identity",
++      "commit": "b7319bac638e53d6142befc3a64ad2b53c6b1789",
++      "verification": "A pending close does not acquire a different tab or newly created panes. PR #1311 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/50950619513"
+     },
+     {
+-      "id": "completion-invalidated-request",
+-      "commit": "1dbe44b4ece75d88ca10ebb9e38e4411422fbfaa",
+-      "verification": "Discarding cancelled completions. PR #1243 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/48948473176"
++      "id": "ssh-alt-screen-preview-geometry",
++      "commit": "adacfaed36ebe04a55039b316f76f786cae12325",
++      "verification": "Uncommitted SSH size previews preserve fixed rows and the remote scroll region. PR #1312 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/50954222531"
+     },
+     {
+-      "id": "ssh-canonical-hashed-host",
+-      "commit": "395d553e06ac8be5a07c38b3f56c4d95bcbc8626",
+-      "verification": "OpenSSH hashed names and port boundaries. PR #1246 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/48954576690"
++      "id": "foreground-job-rollout-detection",
++      "commit": "1585bf1dea39db9f62f15d4ba0335806663dc44c",
++      "verification": "Linux and WSL session detection rejects background jobs holding a rollout open. PR #1313 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/50956188180"
+     },
+     {
+-      "id": "scroll-region-viewport",
+-      "commit": "e1267bc8c14fe2ec66a84a5d2bc8c04acd504317",
+-      "verification": "Reading position during lower-region scroll
 ```
 
-**File**: `pebrel_terminal/src/tty/windows/blocking.rs` (modified, +177/-65)
+**File**: `pebrel-completions/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -2,6 +2,7 @@
+@@ -1,6 +1,6 @@
+ [package]
+ name = "pebrel-completions"
+-version = "2.6.81"
++version = "2.7.0"
+ edition.workspace = true
  
- use std::io::prelude::*;
- use std::marker::PhantomData;
-+use std::sync::atomic::{AtomicBool, Ordering};
- use std::sync::{Arc, Mutex};
- use std::task::{Context, Poll, Wake, Waker};
- use std::{io, thread};
-@@ -39,8 +40,11 @@ pub struct UnblockedReader<R> {
-     /// The event to send about completion.
-     interest: Arc<Registration>,
- 
--    /// The pipe that we are reading from.
--    pipe: Reader,
-+    /// Taken only when the terminal stops consuming output for good.
-+    pipe: Option<Reader>,
-+
-+    /// Only explicit ConPTY teardown needs reads to outlive the consumer.
-+    drain: Arc<AtomicBool>,
- 
-     /// Is this the first time registering?
-     first_register: bool,
-@@ -51,9 +55,10 @@ pub struct UnblockedReader<R> {
- 
- impl<R: Read + Send + 'static> UnblockedReader<R> {
-     /// Spawn a new unblocked reader.
--    pub fn new(mut source: R, pipe_capacity: usize) -> Self {
--        // Create a new pipe.
-+    pub fn new(source: R, pipe_capacity: usize) -> Self {
-         let (reader, mut writer) = pipe(pipe_capacity);
-+        let drain = Arc::new(AtomicBool::new(false));
-+        let drain_requested = drain.clone();
-         let interest = Arc::new(Registration {
-             interest: Mutex::<Option<Interest>>::new(None),
-             end: PipeEnd::Reader,
-@@ -64,57 +69,51 @@ impl<R: Read + Send + 'static> UnblockedReader<R> {
-             let waker = Waker::from(Arc::new(ThreadWaker(thread::current())));
-             let mut context = Context::from_waker(&waker);
- 
--            loop {
--                // Read from the reader into the pipe.
-+            // poll_fill can report a byte count even when its last read hit EOF.
-+            // Fuse native EOF across polls and a concurrent switch to draining.
-+            let mut source = source.chain(io::empty());
-+            let result = loop {
-                 match writer.poll_fill(&mut context, &mut source) {
-                     Poll::Ready(Ok(0)) => {
--                        // Either the pipe is closed or the reader is at its EOF.
--                        // In any case, we are done.
--                        crate::pty_trace("conout reader thread: EOF");
--                        return;
--                    },
--
--                    Poll::Ready(Ok(_)) => {
--                        // Keep reading.
--                        continue;
--                    },
--
--                    Poll::Ready(Err(e)) if e.kind() == io::ErrorKind::Interrupted => {
--                        // We were interrupted; continue.
--                        continue;
--                    },
--
--                    // Windows reports normal anonymous-pipe EOF this way.
--                    Poll::Ready(Err(e)) if e.kind() == io::ErrorKind::BrokenPipe => {
--                        crate::pty_trace("conout reader thread: broken pipe");
--                        return;
--                    },
--
--                    Poll::Ready(Err(e)) => {
--                        log::error!("error writing to pipe: {}", e);
--                        crate::pty_trace("conout reader thread: read error");
--                        return;
--                    },
--
--                    Poll::Pending => {
--                        // We are now waiting on the other end to advance. Park the
--                        // thread until they do.
--                        thread::park();
-+                        // poll_fill also returns zero on consumer close. is_closed
-+                        // acquires piper's close before we check the teardown flag.
-+                        if writer.is_closed() && drain_requested.load(Ordering::Acquire) {
-+                            drop(writer);
-+                            break io::copy(&mut source, &mut io::sink()).map(|_| ());
-+                        }
-+                        break Ok(());
-                     },
-+                    Poll::Ready(Ok(_)) => continue,
-+                    Poll::Ready(Err(e)) if e.kind() == io::ErrorKind::Interrupted => continue,
-+                    Poll::Ready(Err(e)) => break Err(e),
-+                    Poll::Pending => thread::park(),
-                 }
-+            };
-+
-+            match result {
-+                Ok(()) => crate::pty_trace("conout reader thread: EOF"),
-+                // Windows reports normal anonymous-pipe EOF this way.
-+                Err(e) if e.kind() == io::ErrorKind::BrokenPipe => {
-+                    crate::pty_trace("conout reader thread: broken pipe");
-+                },
-+                Err(e) => {
-+                    log::error!("error reading conout: {}", e);
-+                    crate::pty_trace("conout reader thread: read error");
-+                },
-             }
-         });
- 
--        Self { interest, pipe: reader, first_register: true, _reader: PhantomData }
-+        Self { interest, pipe: Some(reader), drain, first_register: true, _reader: PhantomData }
-     }
- 
-     /// Register interest in the reader.
-     pub fn register(&mut self, poller: &Arc<Poller>, event: Event, mode: 
+ [features]
 ```
 
-**File**: `pebrel_terminal/src/tty/windows/conpty.rs` (modified, +2/-2)
+**File**: `pebrel_app/Cargo.toml` (modified, +6/-6)
 ```diff
-@@ -266,7 +266,7 @@ pub fn new(config: &Options, window_size: WindowSize) -> Result<Pty> {
+@@ -1,7 +1,7 @@
+ [package]
+ name = "pebrel"
+ default-run = "pebrel"
+-version = "2.6.81"
++version = "2.7.0"
+ license = "GPL-3.0-or-later"
+ description = "Pebrel — a GPU-accelerated terminal emulator"
+ readme = "README.md"
+@@ -22,15 +22,15 @@ bench = false
  
-     // ConPTY duplicates these handles; it does not take ownership of ours.
-     // Retaining our output writer prevents EOF even after the host exits,
--    // stranding both the reader/drain threads and their bounded pipe buffer.
-+    // stranding the native reader thread.
-     drop(conin_pty_handle);
-     drop(conout_pty_handle);
+ [dependencies.pebrel_terminal]
+ path = "../pebrel_terminal"
+-version = "2.6.81"
++version = "2.7.0"
  
-@@ -281,7 +281,7 @@ pub fn new(config: &Options, window_size: WindowSize) -> Result<Pty> {
-     let child_watcher = match spawn_shell(config, &shell, &conpty) {
-         Ok(watcher) => watcher,
-         Err(error) => {
--            conout.drain_detached();
-+            conout.drain_on_teardown();
-             return Err(error);
-         },
-     };
+ [dependencies.pebrel_config_derive]
+ path = "../pebrel_config_derive"
+-version = "2.6.81"
++version = "2.7.0"
+ 
+ [dependencies.pebrel_config]
+ path = "../pebrel_config"
+-version = "2.6.81"
++version = "2.7.0"
+ 
+ # 可选：GPUI UI 层（feature = "gpui-shell"，模块 src/gpui_shell/）。
+ # GPUI/component 的版本和 Git 来源由根 Cargo.toml 统一精确固定。
+@@ -79,7 +79,7 @@ optional = true
+ 
+ [dependencies.pebrel-completions]
+ path = "../pebrel-completions"
+-version = "2.6.81"
++version = "2.7.0"
+ 
+ [dependencies]
+ anyhow = { version = "=1.0.104", optional = true }
+@@ -175,7 +175,7 @@ version = "0.8.9"
+ optional = true
+ 
+ [build-dependencies]
+-pebrel-settings = { path = "../pebrel_settings", version = "2.6.81" }
++pebrel-settings = { path = "../pebrel_settings", version = "2.7.0" }
+ gl_generator = { version = "0.14.0", optional = true }
+ serde = "1"
+ serde_json = "1"
 ```
 
-**File**: `pebrel_terminal/src/tty/windows/mod.rs` (modified, +3/-4)
+**File**: `pebrel_app/windows/nebula.rc` (modified, +4/-4)
 ```diff
-@@ -77,10 +77,9 @@ impl Drop for Pty {
-         // `backend` drops right after this body, and its ClosePseudoConsole
-         // blocks until the host has flushed conout. Nothing polls the
-         // terminal anymore at that point: a full pipe would park the reader
--        // thread forever and deadlock the close — the "window closed but
--        // nebula.exe lingers in task manager" failure. Hand conout to a
--        // detached drain thread so the flush always has a consumer.
--        self.conout.drain_detached();
-+        // thread forever and deadlock the close. Switch the existing native
-+        // reader to discard mode before the backend starts closing.
-+        self.conout.drain_on_teardown();
-     }
- }
+@@ -10,8 +10,8 @@ APP_MANIFEST RT_MANIFEST nebula.manifest
+ #endif
  
+ 1 VERSIONINFO
+-FILEVERSION 2,6,81,0
+-PRODUCTVERSION 2,6,81,0
++FILEVERSION 2,7,0,0
++PRODUCTVERSION 2,7,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x40004L
+@@ -24,11 +24,11 @@ BEGIN
+         BEGIN
+             VALUE "CompanyName", "Kuddev"
+             VALUE "FileDescription", "Pebrel"
+-            VALUE "FileVersion", "2.6.81"
++            VALUE "FileVersion", "2.7.0"
+             VALUE "InternalName", "nebula"
+             VALUE "OriginalFilename", "pebrel.exe"
+             VALUE "ProductName", "Pebrel"
+-            VALUE "ProductVersion", "2.6.81"
++            VALUE "ProductVersion", "2.7.0"
+         END
+     END
+     BLOCK "VarFileInfo"
 ```
 
 ---
 
-### Incident Patch 3: `d466fbc4` (2026-12-22)
-**Commit Message**: Merge pull request #1333 from Kuddev/fix/guest-path-completion-at-root
+### Incident Patch 2: `1669c163` (2026-12-23)
+**Commit Message**: Record the verified Pebrel 2.7.0 public package checksums
 
-fix(completion): resolve relative SSH and WSL paths from the root directory
-
-**File**: `pebrel_app/src/remote_dirs.rs` (modified, +23/-0)
+**File**: `CHANGELOG.md` (modified, +11/-11)
 ```diff
-@@ -173,6 +173,8 @@ pub fn path_request(token: &str, cwd: &str) -> Option<PathRequest> {
-         // 绝对路径：`/usr/` → `/usr`，`/` → `/`。
-         let trimmed = dir_part.trim_end_matches('/');
-         if trimmed.is_empty() { "/".to_owned() } else { trimmed.to_owned() }
-+    } else if cwd == "/" {
-+        format!("/{}", dir_part.trim_end_matches('/'))
-     } else {
-         let cwd = cwd.trim_end_matches('/');
-         if cwd.is_empty() || !cwd.starts_with('/') {
-@@ -239,6 +241,22 @@ mod tests {
-         assert_eq!(request.dir_part, "src/", "拼回候选时要带上已打的路径段");
-     }
+@@ -8,17 +8,17 @@ Every release entry is provided in English and Simplified Chinese.
+ ## 2.7.0 - 2026-12-23
  
-+    #[test]
-+    fn a_bare_token_at_root_asks_the_root_directory() {
-+        let request = path_request("us", "/").unwrap();
-+        assert_eq!(request.dir, "/");
-+        assert_eq!(request.prefix, "us");
-+        assert_eq!(request.dir_part, "");
-+    }
-+
-+    #[test]
-+    fn a_relative_path_at_root_uses_one_leading_slash() {
-+        let request = path_request("usr/lo", "/").unwrap();
-+        assert_eq!(request.dir, "/usr");
-+        assert_eq!(request.prefix, "lo");
-+        assert_eq!(request.dir_part, "usr/");
-+    }
-+
-     #[test]
-     fn an_absolute_token_ignores_the_working_directory() {
-         let request = path_request("/us", "/home/kud").unwrap();
-@@ -256,8 +274,13 @@ mod tests {
-     fn a_windows_working_directory_yields_no_request() {
-         assert_eq!(path_request("ma", "D:\\temp_build"), None);
-         assert_eq!(path_request("ma", ""), None);
-+        assert_eq!(path_request("usr/lo", "D:\\temp_build"), None);
-+        assert_eq!(path_request("usr/lo", ""), None);
-         // 绝对 token 不依赖 cwd，照样成立。
-         assert!(path_request("/us", "D:\\temp_build").is_some());
-+        let request = path_request("/usr/lo", "").unwrap();
-+        assert_eq!(request.dir, "/usr");
-+        assert_eq!(request.dir_part, "/usr/");
-     }
+ ```text
+-PENDING FINAL BUILD  Pebrel-v2.7.0-android-universal-preview.apk
+-PENDING FINAL BUILD  Pebrel-v2.7.0-linux-x64-preview.AppImage
+-PENDING FINAL BUILD  Pebrel-v2.7.0-linux-x64-preview.deb
+-PENDING FINAL BUILD  Pebrel-v2.7.0-linux-x64-preview.tar.gz
+-PENDING FINAL BUILD  Pebrel-v2.7.0-macos-arm64-preview.dmg
+-PENDING FINAL BUILD  Pebrel-v2.7.0-macos-x64-preview.dmg
+-PENDING FINAL BUILD  Pebrel-v2.7.0-relay-manual.tar.gz
+-PENDING FINAL BUILD  Pebrel-v2.7.0-windows-arm64-setup.exe
+-PENDING FINAL BUILD  Pebrel-v2.7.0-windows-arm64.zip
+-PENDING FINAL BUILD  Pebrel-v2.7.0-windows-x64-setup.exe
+-PENDING FINAL BUILD  Pebrel-v2.7.0-windows-x64.zip
++ce64757f6276f3841fd84101030a4cbed3f3a7e3b9dbb765bd3014b2b87fc5a0  Pebrel-v2.7.0-android-universal-preview.apk
++b2bdfadd056cdb83bcba72513c955204a67a5e7c622c44c4f85d1e5d340a82fe  Pebrel-v2.7.0-linux-x64-preview.AppImage
++c76b5ca2c655b2050fabde1cdaefbe2aee94e4a60a1eef71ffb1c62c31e30dfc  Pebrel-v2.7.0-linux-x64-preview.deb
++dc4280fdce71bd844e16e5ea65ae6d1baaea0622717b4b8bc1f2d6f953aeea41  Pebrel-v2.7.0-linux-x64-preview.tar.gz
++75190ab1dc579d51c291d3a94c86f60b271c907220843a7845cc4a0f0ccdfcfa  Pebrel-v2.7.0-macos-arm64-preview.dmg
++d71b1379450ce3e6efccb0193590fc166fdeadd3850020462c5ef41ec21eee43  Pebrel-v2.7.0-macos-x64-preview.dmg
++e4c8c18e9b5cdd81859ee4ae5fe7901cceff7aa7d1ca5c0605d1030e13440bda  Pebrel-v2.7.0-relay-manual.tar.gz
++b98c7d9595fce5e127f4a45c369a6a5b83d3e076755b4bc95b6d9520f8a022bf  Pebrel-v2.7.0-windows-arm64-setup.exe
++8e8a2150dbe1978f096e50fd5c95a5cebd95f979c7bd8cc5015ee9b7d90ec405  Pebrel-v2.7.0-windows-arm64.zip
++bc0adc0d41a7f1e31284ead09ac08c15506b0cf687a95c820c031b535abc1f6f  Pebrel-v2.7.0-windows-x64-setup.exe
++ec3637430c39138c5a737d207b757611881d8eabfa1e194e101131297048caad  Pebrel-v2.7.0-windows-x64.zip
+ ```
  
-     /// `~` 只有来宾自己知道展开成什么。
+ ### English
+```
+
+**File**: `docs/release-notes/v2.7.0.md` (modified, +13/-1)
+```diff
+@@ -104,4 +104,16 @@ macOS、Linux 和 Android 下载为预览版。
+ 
+ ## SHA256
+ 
+-<!-- STABLE_SHA256 -->
++```text
++ce64757f6276f3841fd84101030a4cbed3f3a7e3b9dbb765bd3014b2b87fc5a0  Pebrel-v2.7.0-android-universal-preview.apk
++b2bdfadd056cdb83bcba72513c955204a67a5e7c622c44c4f85d1e5d340a82fe  Pebrel-v2.7.0-linux-x64-preview.AppImage
++c76b5ca2c655b2050fabde1cdaefbe2aee94e4a60a1eef71ffb1c62c31e30dfc  Pebrel-v2.7.0-linux-x64-preview.deb
++dc4280fdce71bd844e16e5ea65ae6d1baaea0622717b4b8bc1f2d6f953aeea41  Pebrel-v2.7.0-linux-x64-preview.tar.gz
++75190ab1dc579d51c291d3a94c86f60b271c907220843a7845cc4a0f0ccdfcfa  Pebrel-v2.7.0-macos-arm64-preview.dmg
++d71b1379450ce3e6efccb0193590fc166fdeadd3850020462c5ef41ec21eee43  Pebrel-v2.7.0-macos-x64-preview.dmg
++e4c8c18e9b5cdd81859ee4ae5fe7901cceff7aa7d1ca5c0605d1030e13440bda  Pebrel-v2.7.0-relay-manual.tar.gz
++b98c7d9595fce5e127f4a45c369a6a5b83d3e076755b4bc95b6d9520f8a022bf  Pebrel-v2.7.0-windows-arm64-setup.exe
++8e8a2150dbe1978f096e50fd5c95a5cebd95f979c7bd8cc5015ee9b7d90ec405  Pebrel-v2.7.0-windows-arm64.zip
++bc0adc0d41a7f1e31284ead09ac08c15506b0cf687a95c820c031b535abc1f6f  Pebrel-v2.7.0-windows-x64-setup.exe
++ec3637430c39138c5a737d207b757611881d8eabfa1e194e101131297048caad  Pebrel-v2.7.0-windows-x64.zip
++```
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1336** (2026-12-23): Record Pebrel 2.7.0 and the verified release checksums (@Kuddev)
 - **PR #1333** (2026-12-22): fix(completion): resolve relative SSH and WSL paths from the root directory (@Kuddev)
 - **PR #1331** (2026-12-22): fix(pty): wake the Windows poller when a child exits before registration (@Kuddev)
 - **PR #1330** (2026-12-22): fix(terminal): release expired command results in hidden panes without repainting (@Kuddev)
 - **PR #1329** (2026-12-22): Bind SSH completion to the active pane instead of reconnecting by alias (@Kuddev)
 - **PR #1328** (2026-12-22): feat(ssh): scope opt-in ForwardAgent requests to dedicated interactive shells (@Kuddev)
-- **PR #1327** (2026-12-22): feat(completion): let Inline leave Tab to the shell and accept history with Right (@Kuddev)
 
 ---
 
@@ -1860,46 +1741,39 @@ fix(completion): resolve relative SSH and WSL paths from the root directory
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in 2026-12-22-conpty-reader-teardown.md
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
-When implementing operations in `architecture/notes/pebrel_terminal/tty/windows/2026-12-22-conpty-reader-teardown.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ba65f970`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bb784f6e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `architecture/notes/pebrel_terminal/tty/windows/2026-12-22-conpty-reader-teardown.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Reuse the ConPTY reader during close
+## 2.7.0 - 2026-12-23
 
-## Status
+```text
+ce64757f6276f3841fd84101030a4cbed3f3a7e3b9dbb765bd3014b2b87fc5a0  Pebrel-v2.7.0-android-universal-preview.apk
+b2bdfadd056cdb83bcba72513c955204a67a5e7c622c44c4f85d1e5d340a82fe  Pebrel-v2.7.0-linux-x64-preview.AppImage
+c76b5ca2c655b2050fabde1cdaefbe2aee94e4a60a1eef71ffb1c62c31e30dfc  Pebrel-v2.7.0-linux-x64-preview.deb
+dc4280fdce71bd844e16e5ea65ae6d1baaea0622717b4b8bc1f2d6f953aeea41  Pebrel-v2.7.0-linux-x64-preview.tar.gz
+75190ab1dc579d51c291d3a94c86f60b271c907220843a7845cc4a0f0ccdfcfa  Pebrel-v2.7.0-macos-arm64-preview.dmg
+d71b1379450ce3e6efccb0193590fc166fdeadd3850020462c5ef41ec21eee43  Pebrel-v2.7.0-macos-x64-preview.dmg
+e4c8c18e9b5cdd81859ee4ae5fe7901cceff7aa7d1ca5c0605d1030e13440bda  Pebrel-v2.7.0-relay-manual.tar.gz
+b98c7d9595fce5e127f4a45c369a6a5b83d3e076755b4bc95b6d9520f8a022bf  Pebrel-v2.7.0-windows-arm64-setup.exe
+8e8a2150dbe1978f096e50fd5c95a5cebd95f979c7bd8cc5015ee9b7d90ec405  Pebrel-v2.7.0-windows-arm64.zip
+bc0adc0d41a7f1e31284ead09ac08c15506b0cf687a95c820c031b535abc1f6f  Pebrel-v2.7.0-windows-x64-setup.exe
+ec3637430c39138c5a737d207b757611881d8eabfa1e194e101131297048caad  Pebrel-v2.7.0-windows-x64.zip
+```
 
-Implemented; Windows native verification outstanding.
+### English
 
-## Context
-
-`ClosePseudoConsole` can wait for the host to flush output after the event loop
-has stopped consuming it. If the bounded forwarding pipe fills, the native
-reader parks and the host cannot flush. Both [PTY drop](../../../../../pebrel_terminal/src/tty/windows/mod.rs)
-and [failed shell startup](../../../../../pebrel_terminal/src/tty/windows/conpty.rs)
-need a consumer before backend destruction.
-
-## Evidence
-
-The old handoff created a second pipe and a drain thread. [spawn_named](../../../../../pebrel_terminal/src/thread.rs)
-expects thread creation to succeed, so resource exhaustion could panic during
-cleanup. This is a concrete failure path, not a diagnosis of #1198: the report
-does not identify the failing call site.
-
-In [piper 0.2.4](https://docs.rs/crate/piper/0.2.4/source/src/lib.rs), `Reader::drop`
-stores `closed` with SeqCst and wakes the writer. On a full pipe `fill_inner`
-registers the waker and rechecks closure before returning Pending. An unpark
-before park leaves a token. A native read already in progress is **not**
-cancelled: it can finish on output or EOF.
+macOS, Linux, and And
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1909,7 +1783,7 @@ cancelled: it can finish on output or EOF.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ba65f970` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bb784f6e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

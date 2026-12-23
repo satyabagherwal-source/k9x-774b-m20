@@ -21436,3 +21436,6 @@
 | `CYCLE-20261223-FFE0` | `2026-12-23T23:24:38.952Z` | `nats-io/nats.go` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15684` | Yes (`04a5afde...`) |
 | `CYCLE-20261223-FJ5P` | `2026-12-23T23:24:43.837Z` | `CaviraOSS/LongMemory` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15685` | Yes (`0bb37c76...`) |
 | `CYCLE-20261223-GPGV` | `2026-12-23T23:25:38.671Z` | `akhilaaa3/Jev-Omni` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15686, Rule 15687` | Yes (`6368a79b...`) |
+| `CYCLE-20261223-0G7S` | `2026-12-23T23:40:59.800Z` | `XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md` | Yes (`1e8b73ee...`) |
+| `CYCLE-20261223-0GZO` | `2026-12-23T23:41:00.804Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md` | Yes (`ae377861...`) |
+| `CYCLE-20261223-0RAT` | `2026-12-23T23:41:14.165Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15688` | Yes (`9a78818d...`) |

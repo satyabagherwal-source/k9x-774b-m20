@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-VJBX",
-    "timestamp": "2026-12-22T01:25:48.573Z",
-    "repository": "milvus-io/milvus",
-    "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "9f7a43bc88bae9908b1634dddde17ea5ecc75e69af9aeafe2a17257beffb6f10",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-F6CE",
-    "timestamp": "2026-12-22T01:41:04.862Z",
-    "repository": "Comfy-Org/MOSS-Image",
-    "learningId": "learn-huggingface-comfy-org-moss-image",
-    "contentHash": "d1760a232ff4c9a41723241998d0c8d30743675918dff6e045e2a4a8110d8f03",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-FEPZ",
-    "timestamp": "2026-12-22T01:41:15.719Z",
-    "repository": "DNSControl/dnscontrol",
-    "learningId": "learn-github-dnscontrol-dnscontrol",
-    "contentHash": "52e42eaf9d584a139196061dde9cca21844d0aad7549fcb4fb5572142affab11",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-Z5XS",
     "timestamp": "2026-12-22T01:56:37.456Z",
     "repository": "Comfy-Org/Z-Image-Turbo",
@@ -7492,6 +7447,51 @@
     "contentHash": "6368a79b74f63062b8614dd392aa778d84d7089c7a23336f1ac41f55661a47bf",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-0G7S",
+    "timestamp": "2026-12-23T23:40:59.800Z",
+    "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+    "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
+    "contentHash": "1e8b73ee4cce525d8723bccdc95496857bad24aa415d2313c5e8732f46b5c3f6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-0GZO",
+    "timestamp": "2026-12-23T23:41:00.804Z",
+    "repository": "Kuddev/pebrel",
+    "learningId": "learn-github-kuddev-pebrel",
+    "contentHash": "ae377861fa1cf6f95679107f41dbcd592bdd2ffd37d9ba80eea9e090ddb0da8f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-0RAT",
+    "timestamp": "2026-12-23T23:41:14.165Z",
+    "repository": "crate/crate",
+    "learningId": "learn-github-crate-crate",
+    "contentHash": "9a78818d8995d1720d832a1e940b0253a04906edbbfe9e32b8b0b6def8127f5b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

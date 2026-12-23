@@ -21469,3 +21469,6 @@ Every entry in this ledger must capture:
 | `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `bb9a25c9` | Multi-dimensional audit evidence | 2026-12-23T23:24:38.961Z |
 | `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `7355fc10` | Multi-dimensional audit evidence | 2026-12-23T23:24:43.844Z |
 | `learn-huggingface-akhilaaa3-jev-omni` | `https://huggingface.co/akhilaaa3/Jev-Omni` | `hf-akhilaa` | Multi-dimensional audit evidence | 2026-12-23T23:25:38.678Z |
+| `learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-23T23:40:59.806Z |
+| `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `bb784f6e` | Multi-dimensional audit evidence | 2026-12-23T23:41:00.810Z |
+| `learn-github-crate-crate` | `https://github.com/crate/crate` | `44a2af87` | Multi-dimensional audit evidence | 2026-12-23T23:41:14.171Z |

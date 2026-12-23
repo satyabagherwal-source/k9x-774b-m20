@@ -495,8 +495,8 @@
     "sourceUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
     "sourceVersion": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
     "license": "Open-Source",
-    "contentHash": "f0d21a19cbe955723d088203a6c97d91126d4cca9e73a1bcac13d883a6b70a2e",
-    "lastHarvestedAt": "2026-12-19T02:03:25.961Z",
+    "contentHash": "1e8b73ee4cce525d8723bccdc95496857bad24aa415d2313c5e8732f46b5c3f6",
+    "lastHarvestedAt": "2026-12-23T23:40:59.806Z",
     "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b"
   },
   "hf-inclusionai-ming-image-0.1-design": {
@@ -2223,10 +2223,10 @@
     "repository": "crate/crate",
     "platform": "github",
     "sourceUrl": "https://github.com/crate/crate",
-    "sourceVersion": "e4c21e25",
+    "sourceVersion": "44a2af87",
     "license": "Apache-2.0",
-    "contentHash": "570b463a9fcf2f99c8238bad6b37988e42e5fa9113496c6d1627fcc523094038",
-    "lastHarvestedAt": "2026-12-22T07:52:37.961Z",
+    "contentHash": "9a78818d8995d1720d832a1e940b0253a04906edbbfe9e32b8b0b6def8127f5b",
+    "lastHarvestedAt": "2026-12-23T23:41:14.171Z",
     "learningId": "learn-github-crate-crate"
   },
   "nucleoidai-nucleoid": {
@@ -3373,10 +3373,10 @@
     "repository": "Kuddev/pebrel",
     "platform": "github",
     "sourceUrl": "https://github.com/Kuddev/pebrel",
-    "sourceVersion": "d466fbc4",
+    "sourceVersion": "bb784f6e",
     "license": "GPL-3.0",
-    "contentHash": "8d68c90c56b53954a88a88cf7ebe3e6873d606ab89719d6687a55596e95b571e",
-    "lastHarvestedAt": "2026-12-23T06:57:52.487Z",
+    "contentHash": "ae377861fa1cf6f95679107f41dbcd592bdd2ffd37d9ba80eea9e090ddb0da8f",
+    "lastHarvestedAt": "2026-12-23T23:41:00.810Z",
     "learningId": "learn-github-kuddev-pebrel"
   },
   "alibaba-formily": {

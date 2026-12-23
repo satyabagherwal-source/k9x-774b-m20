@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T23:25:53.994Z",
+  "last_updated": "2026-12-23T23:41:25.594Z",
   "total_verified_learnings": 9397,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40285,
+  "total_items": 40287,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113847,9 +113847,9 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings Core Invariants",
       "repository": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b043249ce1c7ee518da2a6447e016b3bf10f7f645cc34ba8328d309c738111f",
+      "content_hash": "a139b563a380f090bb005f461f9386b0ec960f960a75a05ebe6a66e8c1644141",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T02:03:50.727Z"
+      "persisted_at": "2026-12-23T23:41:23.867Z"
     },
     "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants",
@@ -223514,8 +223514,8 @@
       "slug": "crate-crate",
       "platform": "github",
       "source_url": "https://github.com/crate/crate",
-      "source_version": "e4c21e25",
-      "content_hash": "570b463a9fcf2f99c8238bad6b37988e42e5fa9113496c6d1627fcc523094038",
+      "source_version": "44a2af87",
+      "content_hash": "9a78818d8995d1720d832a1e940b0253a04906edbbfe9e32b8b0b6def8127f5b",
       "dossier_path": "07_PROJECT_LEARNING/crate-crate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crate-crate-learnings.md",
       "promoted_rules": [
@@ -223643,6 +223643,11 @@
           "number": 15410,
           "title": "count on objects containing object arrays with NOT NULL children",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15688,
+          "title": "LimitDistinct on object sub-column of a sub-relation",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223650,7 +223655,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T07:52:37.536Z",
+      "verified_at": "2026-12-23T23:41:13.780Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223692,10 +223697,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crate-crate-architecture-intelligence-crate-crate-core-invariants.md",
       "title": "Architecture Intelligence: crate/crate Core Invariants",
       "repository": "crate/crate",
-      "source_version": "e4c21e25",
-      "content_hash": "52e3610dab13afce636b6fa61dc95e6843eaca8a273df81cb9187cdd74b7ad96",
+      "source_version": "44a2af87",
+      "content_hash": "a45565a0ca5b77846a497492b5a8c34400c3ecbd2e30bea87ce53419e591187f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T07:52:38.643Z"
+      "persisted_at": "2026-12-23T23:41:14.887Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crate-crate": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crate-crate",
@@ -223704,10 +223709,10 @@
       "relative_path": "08_VERIFICATION/crate-crate-verification-protocol-empirical-defect-shield-for-crate-crate.md",
       "title": "Verification Protocol: Empirical Defect Shield for crate/crate",
       "repository": "crate/crate",
-      "source_version": "e4c21e25",
-      "content_hash": "73ab9b61ef63c0746985d1e7f4a2576df63fde67c5087d311b81d4df6e6c5f92",
+      "source_version": "44a2af87",
+      "content_hash": "5d00de1d743024cfd2a51c2bd824d71b6a1b78c0934d3b1085ff507f1f8c889f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T07:52:38.937Z"
+      "persisted_at": "2026-12-23T23:41:15.234Z"
     },
     "candidate_directive-ci-add-risc-v-64-kernel-and-ovmf-binaries-docker-push-action": {
       "item_id": "candidate_directive-ci-add-risc-v-64-kernel-and-ovmf-binaries-docker-push-action",
@@ -225415,13 +225420,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JF5W-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-0XNW-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "sharkdp-bat-learnings",
+      "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "37a641f9fe249263bb58698130ff2b4f45ef608e794eac09d8006932e7f598b6",
+      "content_hash": "cee5a3554ffe972807213fdeb1f935d57eafb0857c4d35264f764cb16b918dea",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T19:15:48.741Z"
+      "persisted_at": "2026-12-23T23:41:22.413Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -260351,8 +260356,8 @@
       "slug": "kuddev-pebrel",
       "platform": "github",
       "source_url": "https://github.com/Kuddev/pebrel",
-      "source_version": "d466fbc4",
-      "content_hash": "8d68c90c56b53954a88a88cf7ebe3e6873d606ab89719d6687a55596e95b571e",
+      "source_version": "bb784f6e",
+      "content_hash": "ae377861fa1cf6f95679107f41dbcd592bdd2ffd37d9ba80eea9e090ddb0da8f",
       "dossier_path": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "promoted_rules": [
@@ -260447,7 +260452,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T06:57:51.787Z",
+      "verified_at": "2026-12-23T23:41:00.422Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260475,10 +260480,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-architecture-intelligence-kuddev-pebrel-core-invariants.md",
       "title": "Architecture Intelligence: Kuddev/pebrel Core Invariants",
       "repository": "Kuddev/pebrel",
-      "source_version": "d466fbc4",
-      "content_hash": "dcaedae990b6dde281bd14cfb54560b8175c3f5f0a375cc40d763e2cc3dec196",
+      "source_version": "bb784f6e",
+      "content_hash": "c635ca92092f965e244be06b2c39a90d809b14bffc2c2309061d3a1fcef5a4e7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T06:57:54.136Z"
+      "persisted_at": "2026-12-23T23:41:01.678Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel",
@@ -260487,10 +260492,10 @@
       "relative_path": "08_VERIFICATION/kuddev-pebrel-verification-protocol-empirical-defect-shield-for-kuddev-pebrel.md",
       "title": "Verification Protocol: Empirical Defect Shield for Kuddev/pebrel",
       "repository": "Kuddev/pebrel",
-      "source_version": "d466fbc4",
-      "content_hash": "fb4f5732da85a3a5237078eb10eff122bf54b7b0944d2d4a69f9d6dd4ec856c3",
+      "source_version": "bb784f6e",
+      "content_hash": "b7ab14610fe13763a2e2a444c7b5b1a8664ebd9e96d7f0df09ab5187dec3f5d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T06:57:54.525Z"
+      "persisted_at": "2026-12-23T23:41:01.989Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -260500,9 +260505,9 @@
       "title": "Architecture Intelligence: kuddev-pebrel-learnings Core Invariants",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ee8a2d85ab34aa28a9fa054faef78298a2dd2bab59e6fac5cfe8c310b6b3b23",
+      "content_hash": "9f072bdbaaec7fada8efa080e292d661cdb8ef3b6fa37d6692aa19b43e59bc10",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T06:58:05.229Z"
+      "persisted_at": "2026-12-23T23:41:22.772Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel-learnings",
@@ -260512,9 +260517,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kuddev-pebrel-learnings",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4326639c2f52c449e5b99d1469569ccced3a8f10c90d99ef4095241284a233a",
+      "content_hash": "f7d9d66d68efc0efe636c3867c7f3fe3d6445d7ae48f6ac3903817756ecb6807",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T06:58:05.658Z"
+      "persisted_at": "2026-12-23T23:41:23.084Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le",
@@ -309244,7 +309249,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
       "source_version": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
-      "content_hash": "f0d21a19cbe955723d088203a6c97d91126d4cca9e73a1bcac13d883a6b70a2e",
+      "content_hash": "1e8b73ee4cce525d8723bccdc95496857bad24aa415d2313c5e8732f46b5c3f6",
       "dossier_path": "07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md",
       "promoted_rules": [
@@ -309269,7 +309274,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T02:03:25.528Z",
+      "verified_at": "2026-12-23T23:40:59.406Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -315479,9 +315484,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crate-crate-learnings",
       "repository": "crate-crate-learnings",
       "source_version": "HEAD",
-      "content_hash": "aae864ca042676993e56cf86a3f12b5e60734703b2d09a794730cd98b069956c",
+      "content_hash": "997a591067109213184d3079bb0aaec5aa013e12759df7ec4e333d5d9b52293e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T07:52:43.993Z"
+      "persisted_at": "2026-12-23T23:41:25.594Z"
     },
     "rule-9245": {
       "learning_id": "rule-9245",
@@ -323964,9 +323969,9 @@
       "title": "Architecture Intelligence: crate-crate-learnings Core Invariants",
       "repository": "crate-crate-learnings",
       "source_version": "HEAD",
-      "content_hash": "b05be839143f9772e704f0786e459304fd600805429b458a2cc1d0c11d61ee11",
+      "content_hash": "8bbe4d5f24618a1042e4db726d57c62b031005d4578dda578358e9dc946cae36",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T07:52:43.696Z"
+      "persisted_at": "2026-12-23T23:41:25.277Z"
     },
     "rule-9429": {
       "learning_id": "rule-9429",
@@ -566808,6 +566813,32 @@
       "content_hash": "8a4f842678e6fa66033bb9a2928b587bf43234d5d14564d232ad5f365256ac7e",
       "domain_letter": "H",
       "persisted_at": "2026-12-23T23:25:53.027Z"
+    },
+    "rule-15688": {
+      "learning_id": "rule-15688",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15688,
+      "title": "LimitDistinct on object sub-column of a sub-relation",
+      "source_url": "https://github.com/crate/crate",
+      "source_version": "44a2af87",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T23:41:13.780Z"
+    },
+    "candidate_directive-limitdistinct-on-object-sub-column-of-a-sub-relation": {
+      "item_id": "candidate_directive-limitdistinct-on-object-sub-column-of-a-sub-relation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0ZLI-limitdistinct-on-object-sub-column-of-a-sub-relation.md",
+      "title": "LimitDistinct on object sub-column of a sub-relation",
+      "repository": "crate-crate-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d03ed129dfcf909b65be96c9a5d9f2d07935cf5e3ac234960023a2ca22487748",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T23:41:24.919Z"
     }
   },
   "ai-builder-brain": {

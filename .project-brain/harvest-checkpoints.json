@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T23:25:38.690Z",
+  "last_updated": "2026-12-23T23:41:14.181Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -605,14 +605,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
-      "content_hash": "f0d21a19cbe955723d088203a6c97d91126d4cca9e73a1bcac13d883a6b70a2e",
-      "verified_at": "2026-12-19T02:03:25.978Z",
+      "content_hash": "1e8b73ee4cce525d8723bccdc95496857bad24aa415d2313c5e8732f46b5c3f6",
+      "verified_at": "2026-12-23T23:40:59.815Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T02:03:25.978Z"
+      "last_updated": "2026-12-23T23:40:59.815Z"
     },
     "inclusionAI/Ming-Image-0.1-Design": {
       "repository": "inclusionAI/Ming-Image-0.1-Design",
@@ -3471,14 +3471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crate-crate",
-      "content_hash": "570b463a9fcf2f99c8238bad6b37988e42e5fa9113496c6d1627fcc523094038",
-      "verified_at": "2026-12-22T07:52:37.970Z",
+      "content_hash": "9a78818d8995d1720d832a1e940b0253a04906edbbfe9e32b8b0b6def8127f5b",
+      "verified_at": "2026-12-23T23:41:14.180Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T07:52:37.970Z"
+      "last_updated": "2026-12-23T23:41:14.180Z"
     },
     "NucleoidAI/Nucleoid": {
       "repository": "NucleoidAI/Nucleoid",
@@ -5181,14 +5181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kuddev-pebrel",
-      "content_hash": "8d68c90c56b53954a88a88cf7ebe3e6873d606ab89719d6687a55596e95b571e",
-      "verified_at": "2026-12-23T06:57:52.675Z",
+      "content_hash": "ae377861fa1cf6f95679107f41dbcd592bdd2ffd37d9ba80eea9e090ddb0da8f",
+      "verified_at": "2026-12-23T23:41:00.919Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T06:57:52.675Z"
+      "last_updated": "2026-12-23T23:41:00.919Z"
     },
     "alibaba/formily": {
       "repository": "alibaba/formily",

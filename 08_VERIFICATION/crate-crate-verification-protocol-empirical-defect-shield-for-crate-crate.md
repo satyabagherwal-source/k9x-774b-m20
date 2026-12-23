@@ -4,22 +4,22 @@
 {
   "source_repository": "crate/crate",
   "source_url": "https://github.com/crate/crate",
-  "source_version": "e4c21e25",
+  "source_version": "44a2af87",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T07:52:38.318Z",
+  "timestamp": "2026-12-23T23:41:14.540Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crate-crate",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [crate/crate](https://github.com/crate/crate) (Revision: `e4c21e25`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T07:52:38.318Z`  
+> **Provenance**: Harvested from [crate/crate](https://github.com/crate/crate) (Revision: `44a2af87`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T23:41:14.540Z`  
 > **Learning ID**: `learn-github-crate-crate`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `crate/crate` (Commit: `e4c21e25`)
+- **Target Repository**: `crate/crate` (Commit: `44a2af87`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crate/crate](https://github.com/crate/crate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T07:52:36.184Z  
+> **Harvest Timestamp**: 2026-12-23T23:41:12.357Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -545,11 +545,11 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #20924** (2026-12-22): **`_doc['p']` of an `INTEGER` partition column returns text, and `_doc['p'] + 1` raises ClassCastException**
+  *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT, upstream master commit `e4c21e25bf30a4a98f0f927edcc09dd65bce918e`.  ### CrateDB setup information  Single-node cluster.  ### Problem description and reproduction steps  The table is partitioned by the `INTEGER` column `p`. `SELECT p` returns `5`, but `_doc['p']` returns the text `"5"`, and `_doc['p'] + 1` fails with a `ClassCastException`. On the same table without `PARTITIONED BY`, `_doc['p']` returns `5` and `_doc['p'] + 1` returns `6`.  ### Steps to Reproduce  ```sql CREATE TABLE t (id INTEGER, p INTEGER) PARTITIONED BY (p); INSERT INTO t (id, p) VALUES (1, 5); REFRESH TABLE t; SELECT id, p, _doc['p'] AS d FROM t; SELECT id, _doc['p'] + 1 AS d1 FROM t; CREATE TABLE u (id INTEGER, p INTEGER); INSERT INTO u (id, p) VALUES (1, 5); REFRESH TABLE u; SELECT id, p, _doc['p'] AS d FROM u; SELECT id, _doc['p'] + 1 AS d1 FROM u; ```  ### Actual Result  Partitioned table `t`:  | id | p | d | | --- | --- | --- | | 1 | 5 | "5" |  ```text ClassCastException[class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')] 	at io.crate.expression.scalar.BinaryScalar.evaluate(BinaryScalar.java:58) 	at io.crate.expression.FunctionExpression.value(FunctionExpression.java:50) 	at io.crate.expression.InputRow.get(InputRow.java:45) ```  Table `u` without partitioning:  | id | p | d | | --- | --- | --- | | 1 | 5 | 5 |  | id | d1 | | --- | --- | | 1 | 6 |  ### Expected Resu
+
 - **Issue #20917** (2026-12-22): **`count(o)` undercounts objects that have a `NOT NULL` child in an object array**
   *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT, upstream master commit `02a7eea36c455c5b9fa41e7788acc950978d4c40`. CrateDB 6.5.3 gives the same result.  ### CrateDB setup information  Single-node cluster.  ### Problem description and reproduction steps  All three rows have a non-NULL object `o`, whose object array `arr` has the `NOT NULL` child `k`. `count(o)` alone returns 1. Computed together with `count(*)`, `count(o)` returns 3.  ### Steps to Reproduce  ```sql CREATE TABLE cj104 (id INTEGER, o OBJECT AS (arr ARRAY(OBJECT AS (k INTEGER NOT NULL)))); INSERT INTO cj104 (id, o) VALUES (1, '{"arr": [{"k": 1}]}'), (2, '{"arr": [{"k": 2}, {"k": 3}]}'), (3, '{"arr": []}'); REFRESH TABLE cj104; SELECT count(o) AS cnt_o FROM cj104; SELECT count(o) AS cnt_o, count(*) AS cnt_all FROM cj104; ```  ### Actual Result  | cnt_o | | --- | | 1 |  | cnt_o | cnt_all | | --- | --- | | 3 | 3 |  ### Expected Result  No row has a NULL `o`, so both queries return 3 for `cnt_o`:  | cnt_o | | --- | | 3 |  | cnt_o | cnt_all | | --- | --- | | 3 | 3 |
-
-- **Issue #20903** (2026-12-18): **Comma join of a derived table on an `OBJECT` child raises NullPointerException**
-  *Symptoms*: ### CrateDB version  CrateDB 6.6.0-SNAPSHOT, current `master` (commit `970ce8f3b4744f062fb89203e73b318f187dee2d`, 2026-12-18).  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  `cj161_t1.o` holds JSON objects. A comma join of `cj161_t1` with two tables, joined by `a.o['k'] = t2.k` in `WHERE`, returns one row. The same query with `cj161_t1` wrapped in `(SELECT * FROM cj161_t1) a` fails during planning with a `NullPointerException`. Selecting the child in the derived table (`o['k'] AS k`), or an explicit `JOIN ... ON`, works.  ### Steps to Reproduce  ```sql CREATE TABLE cj161_t1 (id INTEGER, o OBJECT AS (k INTEGER)) WITH (number_of_replicas = 0); CREATE TABLE cj161_t2 (id INTEGER, k INTEGER) WITH (number_of_replicas = 0); CREATE TABLE cj161_t3 (id INTEGER) WITH (number_of_replicas = 0); INSERT INTO cj161_t1 (id, o) VALUES (1, '{"k": 1}'); INSERT INTO cj161_t2 (id, k) VALUES (10, 1); INSERT INTO cj161_t3 (id) VALUES (10); REFRESH TABLE cj161_t1, cj161_t2, cj161_t3; SELECT a.id, t2.id, t3.id FROM cj161_t1 a, cj161_t2 t2, cj161_t3 t3 WHERE a.o['k'] = t2.k AND t2.id = t3.id; SELECT a.id, t2.id, t3.id FROM (SELECT * FROM cj161_t1) a, cj161_t2 t2, cj161_t3 t3 WHERE a.o['k'] = t2.k AND t2.id = t3.id; ```  ### Actual Result  The query on the table:  | id | id | id | | --- | --- | --- | | 1 | 10 | 10 |  The query on the derived table:  ```text ERROR:  NullPointerException in jav
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -566,117 +566,340 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e4c21e25` (2026-12-21)
-**Commit Message**: Fix count on objects containing object arrays with NOT NULL children
+### Incident Patch 1: `19cde172` (2026-12-22)
+**Commit Message**: Fix LimitDistinct on object sub-column of a sub-relation
 
-**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +4/-0)
+`SELECT DISTINCT o['a'] FROM (SELECT o FROM tbl) s LIMIT 10` failed
+with a `ClassCastException`. The source of the `LimitDistinct` only
+provides `o`, so an `EvalProjection` is added to get `o['a']` out of it.
+That `EvalProjection` had the default CLUSTER granularity. The
+`LimitDistinctProjection` after that runs on SHARD level when the source
+prefers shard projections. Shard projections run before node
+projections, so the shard-level `LimitDistinctProjection` got the whole
+object instead of the child value.
+
+Use the same granularity on `EvalProjection` as in
+`LimitDistinctProjection`.
+
+Fixes #20912
+
+**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +7/-0)
 ```diff
-@@ -46,6 +46,10 @@ series.
- Fixes
- =====
- 
-+- Fixed an issue that caused ``count(object_column)`` to return an incorrect
-+  result if the object contained an array of objects with a ``NOT NULL``
-+  sub-column.
+@@ -226,3 +226,10 @@ Fixes
+ - Fixed ``TEXT`` and ``CHARACTER`` comparisons involving supplementary Unicode
+   characters to use Unicode code-point order, consistent with Lucene's UTF-8
+   ordering.
 +
- - Fixed an issue that caused a partition column to return ``NULL`` after it was
-   renamed if it had been queried before the rename.
++- Fixed an issue that caused a ``SELECT DISTINCT`` with a ``LIMIT`` on a
++  sub-column of an object column selected from a sub-query to fail with a
++  ``ClassCastException``. e.g::
++
++    SELECT DISTINCT o['a'] FROM (SELECT o FROM tbl) t LIMIT 10;
++
+```
+
+**File**: `server/src/main/java/io/crate/planner/operators/LimitDistinct.java` (modified, +4/-2)
+```diff
+@@ -103,9 +103,11 @@ public ExecutionPlan build(DependencyCarrier executor,
+         if (executionPlan.resultDescription().hasRemainingLimitOrOffset()) {
+             executionPlan = Merge.ensureOnHandler(executionPlan, plannerContext);
+         }
++        RowGranularity granularity = source.preferShardProjections() ? RowGranularity.SHARD : RowGranularity.CLUSTER;
+         if (!source.outputs().equals(outputs)) {
+             EvalProjection evalProjection = new EvalProjection(
+-                InputColumns.create(outputs, new InputColumns.SourceSymbols(source.outputs()))
++                InputColumns.create(outputs, new InputColumns.SourceSymbols(source.outputs())),
++                granularity
+             );
+             executionPlan.addProjection(evalProjection);
+         }
+@@ -132,7 +134,7 @@ public ExecutionPlan build(DependencyCarrier executor,
+             new LimitDistinctProjection(
+                 limit + offset,
+                 inputColOutputs,
+-                source.preferShardProjections() ? RowGranularity.SHARD : RowGranularity.CLUSTER
++                granularity
+             )
+         );
+         boolean onHandler = ExecutionPhases.executesOnHandler(
+```
+
+**File**: `server/src/test/java/io/crate/planner/SelectPlannerTest.java` (modified, +32/-1)
+```diff
+@@ -24,7 +24,6 @@
+ import static io.crate.testing.Asserts.assertThat;
+ import static io.crate.testing.Asserts.isReference;
+ import static java.util.Collections.singletonList;
+-import static org.assertj.core.api.Assertions.assertThat;
+ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  
-```
-
-**File**: `server/src/main/java/io/crate/execution/engine/aggregation/impl/CountAggregation.java` (modified, +6/-0)
-```diff
-@@ -53,6 +53,7 @@
- import io.crate.metadata.functions.Signature;
- import io.crate.metadata.functions.Signature.Feature;
- import io.crate.metadata.functions.TypeVariableConstraint;
-+import io.crate.types.ArrayType;
- import io.crate.types.BitStringType;
- import io.crate.types.ByteType;
- import io.crate.types.DataType;
-@@ -302,6 +303,11 @@ public DocValueAggregator<?> getDocValueAggregator(LuceneReferenceResolver refer
-             for (var notNullCol : table.notNullColumns()) {
-                 // the first seen not-null sub-column will be used
-                 if (notNullCol.isChildOf(reference.column())) {
-+                    var objectType = (ObjectType) reference.valueType();
-+                    var relativePath = notNullCol.getRelativePath(reference.column());
-+                    if (objectType.innerType(relativePath) instanceof ArrayType<?>) {
-+                        continue;
-+                    }
-                     var notNullColRef = table.getReference(notNullCol);
-                     if (notNullColRef == null) {
-                         continue;
-```
-
-**File**: `server/src/test/java/io/crate/execution/engine/aggregation/impl/CountAggregationTest.java` (modified, +44/-0)
-```diff
-@@ -53,6 +53,7 @@
- import io.crate.operation.aggregation.AggregationTestCase;
- import io.crate.sql.tree.BitString;
- import io.crate.sql.tree.ColumnPolicy;
-+import io.crate.types.ArrayType;
- import io.crate.types.BitStringType;
- import io.crate.types.DataType;
- import io.crate.types.DataTypes;
-@@ -219,6 +220,49 @@ public void test_count_on_object_with_deeper_not_null_subcolumn_uses_DocValueAgg
-         verify(sourceTable, times(1)).getReference(notNullGrandChild.column());
+ import java.util.Collection;
+@@ -1193,6 +1192,38 @@ public void test_group_by_on_subscript_on_obj_output_of_sub_relation() throws Ex
+         );
      }
  
 +    @Test
-+    public void test_count_on_object_with_not_null_subcolumn_below_array_does_not_use_DocValueAggregator() {
-+        SimpleReference notNullArrayChild = new SimpleReference(
-+            null,
-+            ColumnIdent.of("top_level_object", List.of("objects", "not_null_subcol")),
-+            RowGranularity.DOC,
-+            DataTypes.INTEGER,
-+            IndexType.PLAIN,
-+            false,
-+            true,
-+            0,
-+            111,
-+            false,
-+            null
-+        );
-+        var objectArrayType = new ArrayType<>(
-+            ObjectType.of(ColumnPolicy.DYNAMIC)
-+                .setInnerType(notNullArrayChild.column().leafName(), notNullArrayChild.valueType())
-+                .build()
-+        );
-+        SimpleReference countedObject = new SimpleReference(
-+            null,
-+            ColumnIdent.of("top_level_object"),
-+            RowGranularity.DOC,
-+            ObjectType.of(ColumnPolicy.DYNAMIC)
-+                .setInnerType("objects", objectArrayType)
-+                .build(),
-+            IndexType.PLAIN,
-+            true,
-+            true,
-+            0,
-+            112,
-+            false,
-+            null
-+        );
-+        DocTableInfo sourceTable = mock(DocTableInfo.class);
-+        when(sourceTable.notNullColumns()).thenReturn(List.of(notNullArrayChild.column()));
++    public void test_limit_distinct_on_subscript_on_obj_output_of_sub_relation() throws Exception {
++        SQLExecutor e = SQLExecutor.builder(clusterService)
++            .setNumNodes(2)
++            .build()
++            .addTable(TableDefinitions.USER_TABLE_DEFINITION);
++        e.updateTableStats(Map.of(new RelationName("doc", "users"), new Stats(20, 20, Map.of())));
 +
-+        assertHasDocValueAggregator(List.of(countedObject), sourceTable, null);
-+        verify(sourceTable, times(1)).notNullColumns();
-+        verify(sourceTable, times(0)).getReference(notNullArrayChild.column());
++        String stmt = "SELECT DISTINCT address['postcode'] FROM (SELECT address FROM users) AS u LIMIT 10";
++        LogicalPlan plan = e.logicalPlan(stmt);
++        assertThat(plan).isEqualTo(
++            """
++            LimitDistinct[10;0 | [address['postcode']]]
++              └ Rename[address] AS u
++                └ Collect[doc.users | [address] | true]
++            """
++        );
++        Merge merge = e.plan(stmt);
++        Collect collect = (Collect) merge.subPlan();
++        // The EvalProjection must run on shard level, before the shard level LimitDistinctProjection
++        assertThat(collect.collectPhase().projections()).satisfiesExactly(
++            p -> {
++                assertThat(p).isExactlyInstanceOf(EvalProjection.class);
++                assertThat(p.requiredGranularity()).isEqualTo(RowGranularity.SHARD);
++            },
++            p -> {
++                assertThat(p).isExactlyInstanceOf(LimitDistinctProjection.class);
++                assertThat(p.requiredGranularity()).isEqualTo(RowGranularity.SHARD);
++            }
++        );
 +    }
 +
      @Test
-     public void test_count_on_object_with_not_null_sibling_not_use_DocValueAggregator() {
-         SimpleReference notNullSibling = new SimpleReference(
+     public void test_order_by_on_subscript_on_obj_output_of_sub_relation() throws Exception {
+         SQLExecutor e = SQLExecutor.builder(clusterService)
+```
+
+---
+
+### Incident Patch 2: `69fed774` (2026-12-22)
+**Commit Message**: Fix NPE when dropping parent of column used in generated col or index
+
+Dropping an OBJECT column whose sub-column is referenced by a generated
+column or a fulltext index wasn't rejected, and could fail with a
+`NullPointerException`. The check now also catches sub-columns of the
+dropped column.
+
+Fixes #20913
+
+**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +5/-0)
+```diff
+@@ -218,3 +218,8 @@ Fixes
+ 
+       EXPLAIN SELECT {"" = id} FROM tbl
+ 
++- Fixed an issue that caused ``ALTER TABLE ... DROP COLUMN`` of an ``OBJECT``
++  column to not be rejected with a proper error message if one of its
++  sub-columns was used in a generated column or a fulltext index. Instead, it
++  could fail with a ``NullPointerException``.
++
+```
+
+**File**: `server/src/main/java/io/crate/metadata/DocTableInfo.java` (modified, +7/-3)
+```diff
+@@ -759,19 +759,23 @@ public UnaryOperator<String> lookupNameBySourceKey() {
+     }
+ 
+ 
++    private static boolean isSameOrChildOf(ColumnIdent column, ColumnIdent parent) {
++        return column.equals(parent) || column.isChildOf(parent);
++    }
++
+     private void validateDropColumns(List<DropColumn> dropColumns) {
+         var leftOverCols = rootColumns().stream().map(Reference::column).collect(Collectors.toSet());
+         for (int i = 0 ; i < dropColumns.size(); i++) {
+             var refToDrop = dropColumns.get(i).ref();
+             var colToDrop = refToDrop.column();
+             for (var indexRef : indexColumns()) {
+-                if (indexRef.columns().contains(refToDrop)) {
++                if (indexRef.columns().stream().anyMatch(r -> isSameOrChildOf(r.column(), colToDrop))) {
+                     throw new UnsupportedOperationException("Dropping column: " + colToDrop.sqlFqn() + " which " +
+                                                             "is part of INDEX: " + indexRef + " is not allowed");
+                 }
+             }
+             for (var genRef : generatedColumns()) {
+-                if (genRef.referencedReferences().contains(refToDrop)) {
++                if (genRef.referencedReferences().stream().anyMatch(r -> isSameOrChildOf(r.column(), colToDrop))) {
+                     throw new UnsupportedOperationException(String.format(
+                         Locale.ENGLISH,
+                         "Cannot drop column `%s`. It's used in generated column `%s`: %s",
+@@ -1405,7 +1409,7 @@ public List<Reference> allReferences() {
+ 
+     /**
+      * Returns the persisted table OID.
+-     *
++     * <p>
+      * Tables created before 6.3 are assigned OID_UNASSIGNED. Use RelationLookup#getDisplayRelationOid when exposing
+      * relation OIDs to users.
+      */
+```
+
+**File**: `server/src/test/java/io/crate/analyze/AlterTableDropColumnAnalyzerTest.java` (modified, +23/-2)
+```diff
+@@ -23,7 +23,6 @@
+ 
+ import static io.crate.testing.Asserts.assertThat;
+ import static java.util.Collections.singletonList;
+-import static org.assertj.core.api.Assertions.assertThat;
+ import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ 
+ import java.io.IOException;
+@@ -317,13 +316,22 @@ public void test_drop_column_used_in_a_generated_col_is_not_allowed() throws Exc
+         assertThatThrownBy(() -> e.analyze("ALTER TABLE t1 DROP o['oo']['ooa']"))
+             .isExactlyInstanceOf(UnsupportedOperationException.class)
+             .hasMessage("Cannot drop column `o['oo']['ooa']`. It's used in generated column `b`: (o['oo']['ooa'] + 1)");
++
++        assertThatThrownBy(() -> e.analyze("ALTER TABLE t1 DROP o['oo']"))
++            .isExactlyInstanceOf(UnsupportedOperationException.class)
++            .hasMessage("Cannot drop column `o['oo']`. It's used in generated column `b`: (o['oo']['ooa'] + 1)");
++
++        assertThatThrownBy(() -> e.analyze("ALTER TABLE t1 DROP o"))
++            .isExactlyInstanceOf(UnsupportedOperationException.class)
++            .hasMessage("Cannot drop column `o`. It's used in generated column `b`: (o['oo']['ooa'] + 1)");
+     }
+ 
+     @Test
+     public void test_drop_column_used_in_a_named_index() throws Exception {
+         e = SQLExecutor.of(clusterService)
+             .addTable("CREATE TABLE t1(a text, b text, INDEX ft USING fulltext(a, b))")
+-            .addTable("CREATE TABLE t2(a text, b text, INDEX ft USING fulltext(b))");
++            .addTable("CREATE TABLE t2(a text, b text, INDEX ft USING fulltext(b))")
++            .addTable("CREATE TABLE t3(a text, o object AS (oo object AS (b text)), INDEX ft USING fulltext(o['oo']['b']))");
+ 
+         assertThatThrownBy(() -> e.analyze("ALTER TABLE t1 DROP b"))
+             .isExactlyInstanceOf(UnsupportedOperationException.class)
+@@ -332,6 +340,18 @@ public void test_drop_column_used_in_a_named_index() throws Exception {
+         assertThatThrownBy(() -> e.analyze("ALTER TABLE t2 DROP b"))
+             .isExactlyInstanceOf(UnsupportedOperationException.class)
+             .hasMessage("Dropping column: b which is part of INDEX: ft is not allowed");
++
++        assertThatThrownBy(() -> e.analyze("ALTER TABLE t3 DROP o['oo']['b']"))
++            .isExactlyInstanceOf(UnsupportedOperationException.class)
++            .hasMessage("Dropping column: o['oo']['b'] which is part of INDEX: ft is not allowed");
++
++        assertThatThrownBy(() -> e.analyze("ALTER TABLE t3 DROP o['oo']"))
++            .isExactlyInstanceOf(UnsupportedOperationException.class)
++            .hasMessage("Dropping column: o['oo'] which is part of INDEX: ft is not allowed");
++
++        assertThatThrownBy(() -> e.analyze("ALTER TABLE t3 DROP o"))
++            .isExactlyInstanceOf(UnsupportedOperationException.class)
++            .hasMessage("Dropping column: o which is part of INDEX: ft is not allowed");
+     }
+ 
+     @Test
+@@ -360,6 +380,7 @@ public void add_multiple_columns_adding_same_name_primitive_throws_an_exception(
+             .hasMessageContaining("Column \"o['oo']['ooa']\" specified more than once");
+     }
+ 
++    @SuppressWarnings("unchecked")
+     @Test
+     public void test_drop_column_from_old_table_is_not_allowed() throws Exception {
+         e = SQLExecutor.of(clusterService)
+```
+
+---
+
+### Incident Patch 3: `6dcc6622` (2026-12-22)
+**Commit Message**: Fix EXPLAIN failing on object constructor with empty key
+
+Printing an object constructor such as `{"" = id}` called
+`Identifiers.quoteIfNeeded("")`. That assumed identifiers are never
+empty and threw a `StringIndexOutOfBoundsException`. Empty object keys
+are valid, so an empty identifier now counts as needing quotes and is
+printed as `""`.
+
+Fixes #20914
+
+**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +7/-0)
+```diff
+@@ -211,3 +211,10 @@ Fixes
+   be returned as ``TEXT`` instead of the column's type, e.g. ``_doc['p'] + 1``
+   failed with a ``ClassCastException`` for a partition column ``p`` of type
+   ``INTEGER``.
++
++- Fixed an issue that caused ``EXPLAIN`` to fail with a
++  ``StringIndexOutOfBoundsException`` if the query contained an object
++  with an empty key and a non-literal value, e.g.::
++
++      EXPLAIN SELECT {"" = id} FROM tbl
++
+```
+
+**File**: `libs/sql-parser/src/main/java/io/crate/sql/Identifiers.java` (modified, +5/-2)
+```diff
+@@ -117,10 +117,13 @@ public static boolean isKeyWord(String identifier) {
+      * Quotes are not required only if:
+      *   1) the first char is a lower case or '_' and
+      *   2) the remaining chars are lower cases, digits, or '_'.
++     * An empty identifier (e.g. an empty object key) always requires quotes.
+      */
+     private static boolean quotesNotRequired(String identifier) {
+-        assert identifier != null && !identifier.isEmpty() : "null or empty idents should not be possible";
+-
++        assert identifier != null : "null idents should not be possible";
++        if (identifier.isEmpty()) {
++            return false;
++        }
+         char c = identifier.charAt(0);
+         if (c != '_' && !isLowerCase(c)) {
+             return false;
+```
+
+**File**: `libs/sql-parser/src/test/java/io/crate/sql/IdentifiersTest.java` (modified, +1/-0)
+```diff
+@@ -68,6 +68,7 @@ public void testQuoteIfNeeded() {
+         assertThat(Identifiers.quoteIfNeeded("1column")).isEqualTo("\"1column\"");
+         assertThat(Identifiers.quoteIfNeeded("column name")).isEqualTo("\"column name\"");
+         assertThat(Identifiers.quoteIfNeeded("col1a")).isEqualTo("col1a");
++        assertThat(Identifiers.quoteIfNeeded("")).isEqualTo("\"\"");
+         assertThat(Identifiers.quoteIfNeeded("_col")).isEqualTo("_col");
+         assertThat(Identifiers.quoteIfNeeded("col_1")).isEqualTo("col_1");
+         assertThat(Identifiers.quoteIfNeeded("col['a']")).isEqualTo("\"col['a']\"");
+```
+
+**File**: `server/src/test/java/io/crate/expression/scalar/arithmetic/MapFunctionTest.java` (modified, +8/-0)
+```diff
+@@ -21,6 +21,7 @@
+ 
+ package io.crate.expression.scalar.arithmetic;
+ 
++import static org.assertj.core.api.Assertions.assertThat;
+ import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ 
+ import java.util.Collections;
+@@ -31,6 +32,7 @@
+ 
+ import io.crate.exceptions.UnsupportedFunctionException;
+ import io.crate.expression.scalar.ScalarTestCase;
++import io.crate.expression.symbol.Symbol;
+ 
+ public class MapFunctionTest extends ScalarTestCase {
+ 
+@@ -58,4 +60,10 @@ public void testEvaluation() {
+         m.put("bar", "some");
+         assertEvaluate("_map('foo', 10, 'bar', 'some')", m);
+     }
++
++    @Test
++    public void test_print_map_with_empty_key() {
++        Symbol symbol = sqlExpressions.asSymbol("{\"\" = id}");
++        assertThat(symbol.toString()).isEqualTo("{\"\" = id}");
++    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20920** (2026-12-22): Fix count on objects containing object arrays with NOT NULL children (@jeeminso)
-- **PR #20919** (2026-12-21): Handle logical replication executor rejection during node shutdown (backport #20910) (@mergify[bot])
-- **PR #20911** (2026-12-18):  Fix null_or_empty mismatch when used in SELECT vs WHERE (backport #20788) (@mergify[bot])
-- **PR #20910** (2026-12-21): Handle logical replication executor rejection during node shutdown (@jeeminso)
-- **PR #20909** (2026-12-18): Fix: missing rows for CLUSTERED BY on GEO_SHAPE (backport #20906) (@mergify[bot])
-- **PR #20908** (2026-12-18): Fix NPE on cross join with object child of aliased table (backport #20904) (@mergify[bot])
+- **PR #20953** (2026-12-23): Fix UPDATE of nested key failing generated OBJECT child check (backport #20951) (@mergify[bot])
+- **PR #20952** (2026-12-23): Change tarball name based on Maven profile (included extensions) (@hariso)
+- **PR #20951** (2026-12-23): Fix UPDATE of nested key failing generated OBJECT child check (@matriv)
+- **PR #20950** (2026-12-23): Reflect release 6.5.4 (@BaurzhanSakhariev)
+- **PR #20949** (2026-12-23): Bump version to 6.5.5-SNAPSHOT (@BaurzhanSakhariev)
+- **PR #20948** (2026-12-23): Release 6.5.4 (@BaurzhanSakhariev)
 
 ---
 
@@ -696,13 +919,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. count on objects containing object arrays with NOT NULL children
+## X. LimitDistinct on object sub-column of a sub-relation
 
 **RULE**:
 When implementing operations in `docs/appendices/release-notes/6.5.4.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e4c21e25`: count on objects containing object arrays with NOT NULL children. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `19cde172`: LimitDistinct on object sub-column of a sub-relation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.4.rst`.
@@ -710,9 +933,12 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-- Fixed an issue that caused ``count(object_column)`` to return an incorrect
-  result if the object contained an array of objects with a ``NOT NULL``
-  sub-column.
+
+- Fixed an issue that caused a ``SELECT DISTINCT`` with a ``LIMIT`` on a
+  sub-column of an object column selected from a sub-query to fail with a
+  ``ClassCastException``. e.g::
+
+    SELECT DISTINCT o['a'] FROM (SELECT o FROM tbl) t LIMIT 10;
 
 ```
 
@@ -723,7 +949,7 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e4c21e25` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `19cde172` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
