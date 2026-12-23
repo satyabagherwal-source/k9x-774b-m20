@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T02:59:34.491Z",
+  "updated_at": "2026-12-23T03:11:10.535Z",
   "stats": {
-    "total_discovered": 21875,
-    "approved_pending_harvest": 20803,
+    "total_discovered": 21879,
+    "approved_pending_harvest": 20807,
     "harvested_count": 0,
     "rejected_count": 1072,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20754,
+      "COMMUNITY_AND_EXPERT": 20758,
       "OFFICIAL_DOCUMENTATION": 665,
       "STANDARDS_AND_SPECIFICATIONS": 254,
       "ENGINEERING_BLOGS": 12,
@@ -473778,6 +473778,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
         "fileName": "aquasecurity-trivy-learnings.md"
+      }
+    },
+    "SRC-64E535931409": {
+      "id": "SRC-64E535931409",
+      "url": "https://github.com/sharkdp/bat/issues/4291",
+      "title": "https://github.com/sharkdp/bat/issues/4291",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T03:11:06.776Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
+        "fileName": "sharkdp-bat-learnings.md"
+      }
+    },
+    "SRC-89E14EEE9157": {
+      "id": "SRC-89E14EEE9157",
+      "url": "https://github.com/pulumi/pulumi/pull/26313",
+      "title": "https://github.com/pulumi/pulumi/pull/26313",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T03:11:09.705Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
+        "fileName": "pulumi-pulumi-learnings.md"
+      }
+    },
+    "SRC-F32E3181C7E7": {
+      "id": "SRC-F32E3181C7E7",
+      "url": "https://github.com/pulumi/pulumi/actions/runs/51205040299",
+      "title": "https://github.com/pulumi/pulumi/actions/runs/51205040299",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T03:11:10.028Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
+        "fileName": "pulumi-pulumi-learnings.md"
+      }
+    },
+    "SRC-4B295D88D237": {
+      "id": "SRC-4B295D88D237",
+      "url": "https://github.com/pulumi/pulumi/actions/runs/50809942804/job/156808974666",
+      "title": "https://github.com/pulumi/pulumi/actions/runs/50809942804/job/156808974666",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T03:11:10.535Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
+        "fileName": "pulumi-pulumi-learnings.md"
       }
     }
   }

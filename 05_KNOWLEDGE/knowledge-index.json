@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T02:59:35.141Z",
+  "last_updated": "2026-12-23T03:11:11.776Z",
   "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39920,
+  "total_items": 39925,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -250171,8 +250171,8 @@
       "slug": "pulumi-pulumi",
       "platform": "github",
       "source_url": "https://github.com/pulumi/pulumi",
-      "source_version": "02dcfb37",
-      "content_hash": "4c0251a1e7d52ec1c41dd0cc2ae0530d0e9836a4d8255c0a93f3f0be25fc0d98",
+      "source_version": "86a5f473",
+      "content_hash": "b8a39da462c1eb07297866698c97428c8ac5beed17f54ad067d2c6e60973adf5",
       "dossier_path": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "promoted_rules": [
@@ -250325,6 +250325,11 @@
           "number": 15343,
           "title": "a panic in the PCL binder when a union discriminator is not a string",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15550,
+          "title": "race in replace with tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250332,7 +250337,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T22:21:46.301Z",
+      "verified_at": "2026-12-23T03:11:01.994Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250386,10 +250391,10 @@
       "relative_path": "08_VERIFICATION/pulumi-pulumi-verification-protocol-empirical-defect-shield-for-pulumi-pulumi.md",
       "title": "Verification Protocol: Empirical Defect Shield for pulumi/pulumi",
       "repository": "pulumi/pulumi",
-      "source_version": "c3965b3f",
-      "content_hash": "0310b6e5e36710eea03e8862086d7c87c0b371bcfc22b36e4cd88a658d3732a9",
+      "source_version": "86a5f473",
+      "content_hash": "94c7b6feb0b3ea25dcd40f4ef028c75adccd33066c63d4705d46410903fb7d6e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T18:00:11.104Z"
+      "persisted_at": "2026-12-23T03:11:03.377Z"
     },
     "learn-github-ytsaurus-ytsaurus": {
       "learning_id": "learn-github-ytsaurus-ytsaurus",
@@ -250676,9 +250681,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pulumi-pulumi-learnings",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "1fe08cd68a8d522c8fafcd747dc1392fa4dd3b503b0cc4406d6e3ea612e78d1e",
+      "content_hash": "f2b9828bc464ced64bd7d19c09ba2b4c6008d92ce46935aa2eb93079c2107305",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T22:22:02.134Z"
+      "persisted_at": "2026-12-23T03:11:11.776Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -269862,7 +269867,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
       "source_version": "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
-      "content_hash": "ac3aa5c01e24da08cbab6f3455ea7e743112e94978a93ef7a6661527f8770e59",
+      "content_hash": "b7820d7e3966d92ae22939e04983b98c7ec4df9439c71c4002d225f1c36aafe9",
       "dossier_path": "07_PROJECT_LEARNING/hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings.md",
       "promoted_rules": [],
@@ -269871,7 +269876,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T04:33:16.886Z",
+      "verified_at": "2026-12-23T03:10:49.682Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269888,9 +269893,9 @@
       "title": "Research & Knowledge Intelligence: mradermacher/gemma-4-31B-it-ARA-heretic-GGUF Core Invariants",
       "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
       "source_version": "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
-      "content_hash": "77fa847cbb857df65ab4f50e2ce7bfbea0933ce8fecc45a5581535aa910de9a8",
+      "content_hash": "ab2cc74e0c130decdf8c93886b38583fe1a3a7565cc9570df3e1fee347b42f3b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T04:33:17.569Z"
+      "persisted_at": "2026-12-23T03:10:50.519Z"
     },
     "rule-8656": {
       "learning_id": "rule-8656",
@@ -270026,9 +270031,9 @@
       "title": "Research & Knowledge Intelligence: hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings Core Invariants",
       "repository": "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "d0d6582c8be10ffc20e64cce0fc2b48541114d4c0a11904550b6154d207e8d8c",
+      "content_hash": "6a0c8b60e4da022279b2451c55750177b075a4117b38f8d07db9aed7d64fb4fb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T04:33:38.339Z"
+      "persisted_at": "2026-12-23T03:11:08.705Z"
     },
     "learn-huggingface-conwayresearch-underdog-woof": {
       "learning_id": "learn-huggingface-conwayresearch-underdog-woof",
@@ -282728,8 +282733,8 @@
       "slug": "sharkdp-bat",
       "platform": "github",
       "source_url": "https://github.com/sharkdp/bat",
-      "source_version": "486090bd",
-      "content_hash": "f0fe54b1b9b1476308d2dec5b05ea80bb5b113a2e3825c7802fff578f7597570",
+      "source_version": "4e78c0ab",
+      "content_hash": "820cb7419db20d36be71a0558f7d791fe7ef81f659182879ab3d18ed1dbbd321",
       "dossier_path": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "promoted_rules": [
@@ -282782,6 +282787,11 @@
           "number": 15019,
           "title": "Preserve field-specific errors on context range overflow",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15549,
+          "title": "bound tab expansion by the terminal width",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -282789,7 +282799,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T09:54:20.173Z",
+      "verified_at": "2026-12-23T03:10:52.411Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282831,10 +282841,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-design-intelligence-sharkdp-bat-core-invariants.md",
       "title": "Design Intelligence: sharkdp/bat Core Invariants",
       "repository": "sharkdp/bat",
-      "source_version": "eb800cb0",
-      "content_hash": "72ee7fe65c071bc8998ce5a35b53fdda5562f73365d787b9816ccd96b3d9fd43",
+      "source_version": "4e78c0ab",
+      "content_hash": "9fbea63123be3a047f7a30200dc766725500a9c7b9b7fef47dcce2aa78402a63",
       "domain_letter": "F",
-      "persisted_at": "2026-12-19T18:09:29.745Z"
+      "persisted_at": "2026-12-23T03:10:53.516Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat",
@@ -282843,10 +282853,10 @@
       "relative_path": "08_VERIFICATION/sharkdp-bat-verification-protocol-empirical-defect-shield-for-sharkdp-bat.md",
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp/bat",
       "repository": "sharkdp/bat",
-      "source_version": "eb800cb0",
-      "content_hash": "36472278cf9655b7737ad139f910fcb84a6f2ade3083caf5542cdc5c309992e8",
+      "source_version": "4e78c0ab",
+      "content_hash": "f8af60a36a2ed006bd97d8b09d3694a0859ad99ad611040d29ed9e63e51e5daa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T18:09:30.226Z"
+      "persisted_at": "2026-12-23T03:10:53.847Z"
     },
     "candidate_directive-release-0-17-0": {
       "item_id": "candidate_directive-release-0-17-0",
@@ -283016,9 +283026,9 @@
       "title": "Design Intelligence: sharkdp-bat-learnings Core Invariants",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "32964ee3f64e643d5bb40e9edb3f67d7b6f1ea703ad42014711392cc2cc9fc05",
+      "content_hash": "1be29c3ef5df4b3cc3cb57ae074d704312a7bac3df7e95c451396ac802d2b740",
       "domain_letter": "F",
-      "persisted_at": "2026-12-19T18:09:46.155Z"
+      "persisted_at": "2026-12-23T03:11:07.703Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat-learnings",
@@ -283028,9 +283038,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp-bat-learnings",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "c16372ba3f07aca9100e662ef25a0f67738fb260212e1fd0502a8bdc64a8b903",
+      "content_hash": "c46d773aa5a78c650be389c38e873f8d682e3b0d6df925536a540f8294ce520a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T09:54:29.972Z"
+      "persisted_at": "2026-12-23T03:11:07.976Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "item_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",
@@ -295382,9 +295392,9 @@
       "title": "Architecture Intelligence: pulumi-pulumi-learnings Core Invariants",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d58f07c129e993c75cd734e2b3072fc9ca85e25ff3d18807d73fe5a11bedc15",
+      "content_hash": "bd475cf349d89672f41c6feed89323e94711190e4676514439d968cd90d8777f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T18:00:22.118Z"
+      "persisted_at": "2026-12-23T03:11:11.497Z"
     },
     "candidate_directive-release-1-2-1": {
       "item_id": "candidate_directive-release-1-2-1",
@@ -317370,10 +317380,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pulumi-pulumi-architecture-intelligence-pulumi-pulumi-core-invariants.md",
       "title": "Architecture Intelligence: pulumi/pulumi Core Invariants",
       "repository": "pulumi/pulumi",
-      "source_version": "c3965b3f",
-      "content_hash": "fcc37dd45197eeafb008bd660aba9e082b1116a7779a08b1d502a67896145053",
+      "source_version": "86a5f473",
+      "content_hash": "4eae919bc5266939c466e47bf9f35069a0e14f28ac4962f88c612fc6975cb0e6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T18:00:10.672Z"
+      "persisted_at": "2026-12-23T03:11:03.093Z"
     },
     "candidate_directive-grpc-make-workdata-a-struct-instead-of-a-boxed-trait-object": {
       "item_id": "candidate_directive-grpc-make-workdata-a-struct-instead-of-a-boxed-trait-object",
@@ -561378,6 +561388,70 @@
       "content_hash": "be08949dfac3cf0740b8212fa749733a874c84449b44eab488f0688785b963d2",
       "domain_letter": "I",
       "persisted_at": "2026-12-23T02:58:56.285Z"
+    },
+    "rule-15549": {
+      "learning_id": "rule-15549",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15549,
+      "title": "bound tab expansion by the terminal width",
+      "source_url": "https://github.com/sharkdp/bat",
+      "source_version": "4e78c0ab",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T03:10:52.411Z"
+    },
+    "candidate_directive-bound-tab-expansion-by-the-terminal-width": {
+      "item_id": "candidate_directive-bound-tab-expansion-by-the-terminal-width",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2IOM-bound-tab-expansion-by-the-terminal-width.md",
+      "title": "bound tab expansion by the terminal width",
+      "repository": "sharkdp/bat",
+      "source_version": "4e78c0ab",
+      "content_hash": "d78f389411d3e6e8ed0721a2f47c6d8ca1b8ddb64b5960b2e465486de7d5b53f",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-23T03:10:53.207Z"
+    },
+    "rule-15550": {
+      "learning_id": "rule-15550",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15550,
+      "title": "race in replace with tests",
+      "source_url": "https://github.com/pulumi/pulumi",
+      "source_version": "86a5f473",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T03:11:01.994Z"
+    },
+    "candidate_directive-race-in-replace-with-tests": {
+      "item_id": "candidate_directive-race-in-replace-with-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2WIH-race-in-replace-with-tests.md",
+      "title": "race in replace with tests",
+      "repository": "pulumi-pulumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d4479e42d97b88809f68accff61e4af8fdb1cc1bfa62ee4bbefa1f8cd08f2341",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T03:11:11.130Z"
+    },
+    "candidate_directive-preprocessor-bound-tab-expansion-by-the-terminal-width": {
+      "item_id": "candidate_directive-preprocessor-bound-tab-expansion-by-the-terminal-width",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2TK6-preprocessor-bound-tab-expansion-by-the-terminal-width.md",
+      "title": "preprocessor): bound tab expansion by the terminal width",
+      "repository": "sharkdp-bat-learnings",
+      "source_version": "HEAD",
+      "content_hash": "087c3244bb0f78dc2a534a78279ba34ef7817e3fbfcaf639efa391e57cf2ba28",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-23T03:11:07.303Z"
     }
   },
   "ai-builder-brain": {

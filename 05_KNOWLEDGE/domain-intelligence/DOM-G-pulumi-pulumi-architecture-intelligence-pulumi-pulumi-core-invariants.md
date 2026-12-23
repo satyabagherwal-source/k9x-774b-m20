@@ -4,24 +4,24 @@
 {
   "source_repository": "pulumi/pulumi",
   "source_url": "https://github.com/pulumi/pulumi",
-  "source_version": "c3965b3f",
+  "source_version": "86a5f473",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-20T18:00:10.247Z",
+  "timestamp": "2026-12-23T03:11:02.723Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pulumi-pulumi",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pulumi/pulumi](https://github.com/pulumi/pulumi) (Revision: `c3965b3f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T18:00:10.247Z`  
+> **Provenance**: Harvested from [pulumi/pulumi](https://github.com/pulumi/pulumi) (Revision: `86a5f473`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T03:11:02.723Z`  
 > **Learning ID**: `learn-github-pulumi-pulumi`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pulumi/pulumi:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T18:00:08.496Z  
+> **Harvest Timestamp**: 2026-12-23T03:11:00.796Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Pulumi - Infrastructure as Code in any programming language 🚀
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 26017 stars
+- **Stars / Engagement**: 26053 stars
 
 ---
 
@@ -896,9 +896,11 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log/slog"
 	"maps"
 	"net/http"
 	"runtime"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -922,6 +924,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/httputil"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/logging"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/version"
+	"github.com/pulumi/pulumi/sdk/v3/go/common/workspace"
 )
 
 const (
@@ -1131,10 +1134,7 @@ func (t *refreshableAPIAccessToken) Get(_ context.Context) (string, error) {
 	return t.accessToken, nil
 }
 
-func (t *refreshableAPIAccessToken) Refresh(ctx context.Context, prevAccessToken string) error {
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	// If a
+func (t *refreshableAPIAccessToken) Refresh(ctx context.Contex
 ```
 
 ### Core Architecture Module: `pkg/backend/httpstate/client/api_endpoints.go`
@@ -1353,6 +1353,7 @@ import (
 	"go.opentelemetry.io/otel"
 
 	"github.com/pulumi/pulumi/pkg/v3/auth/credentialhelper"
+	"github.com/pulumi/pulumi/pkg/v3/backend/backenderr"
 	"github.com/pulumi/pulumi/pkg/v3/engine"
 	"github.com/pulumi/pulumi/pkg/v3/registry"
 	"github.com/pulumi/pulumi/pkg/v3/resource/plugin"
@@ -1541,9 +1542,7 @@ type PublishTemplateVersionCompleteRequest struct {
 // PublishTemplateVersionCompleteResponse is the response from completing a template publish operation.
 type PublishTemplateVersionCompleteResponse struct{}
 
-// Client provides a slim wrapper around the Pulumi HTTP/REST API.
-type Client struct {
-	userInfoMu sync.Mut
+// Client provides a slim wrapper around the Pulumi HT
 ```
 
 ### Core Architecture Module: `pkg/backend/httpstate/client/console.go`
@@ -1702,15 +1701,15 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #26235** (2026-12-18): **Workflow failure: On Push at publish frozen release**
-  *Symptoms*: ## Workflow Failure  [On Push](<https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml>) has failed. See the list of failures below:  * [2026-12-18T19:05:10.000Z](<https://github.com/pulumi/pulumi/actions/runs/50361846439>)   * ❌ [publish frozen release](<https://github.com/pulumi/pulumi/actions/runs/50361846439/job/155375036119>): Test templates (failure)   * [2026-12-18T20:20:48.000Z](<https://github.com/pulumi/pulumi/actions/runs/50361846439>)   * ❌ [publish frozen release](<https://github.com/pulumi/pulumi/actions/runs/50361846439/job/155399145774>): Test templates (failure)
+- **Issue #26314** (2026-12-23): **Workflow failure: Pull Request on #26313**
+  *Symptoms*: ## Workflow Failure  Triggered by PR: https://github.com/pulumi/pulumi/pull/26313  [Pull Request](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-pr.yml) has failed. See the list of failures below:  - [2026-12-23T01:12:28.000Z](https://github.com/pulumi/pulumi/actions/runs/51205040299)
   **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-18T23:37:00.000Z](https://github.com/pulumi/pulumi/actions/runs/50409721520)
+  > This issue has been automatically closed because the associated PR #26313 was merged.  PR: https://github.com/pulumi/pulumi/pull/26313
 
-- **Issue #26224** (2026-12-18): **Workflow failure: On Push at dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64 (+5 more)**
-  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-17T22:58:04.000Z](https://github.com/pulumi/pulumi/actions/runs/50176435782)   - ❌ [dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062296): Package (cancelled)   - ❌ [dev-release / build-release (darwin, amd64, ubuntu-latest) / darwin-amd64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062309): Package (cancelled)   - ❌ [dev-release / build-release (windows, amd64, ubuntu-latest) / windows-amd64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062368): Package (failure)   - ❌ [dev-release / build-release (linux, amd64, ubuntu-latest) / linux-amd64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062390): Package (cancelled)   - ❌ [dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062404): Package (cancelled)   - ❌ [dev-release / build-release (linux, arm64, ubuntu-latest) / linux-arm64](https://github.com/pulumi/pulumi/actions/runs/50176435782/job/154742062455): Package (cancelled)
+- **Issue #26285** (2026-12-21): **Workflow failure: On Push at update-dev-version**
+  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-21T18:25:37.000Z](https://github.com/pulumi/pulumi/actions/runs/50866180265)   - ❌ [update-dev-version](https://github.com/pulumi/pulumi/actions/runs/50866180265/job/157010057494): Dispatch event to docs repo (failure)
   **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-18T09:48:21.000Z](https://github.com/pulumi/pulumi/actions/runs/50176435782)
+  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-21T20:31:10.000Z](https://github.com/pulumi/pulumi/actions/runs/50889305582)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1727,306 +1726,780 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c3965b3f` (2026-12-20)
-**Commit Message**: Changelog for v3.282.0 (#26243)
+### Incident Patch 1: `e4541b90` (2026-12-22)
+**Commit Message**: fix race in replace with tests (#26292)
 
-Co-authored-by: github-actions <[REDACTED_EMAIL]>
+This test is currently racy, because the engine can run steps in
+parallel, see also
+https://github.com/pulumi/pulumi/actions/runs/50809942804/job/156808974666.
 
-**File**: `CHANGELOG.md` (modified, +37/-0)
+Fix that by adding the appropriate locks.
+
+**File**: `pkg/engine/lifecycletest/replace_with_test.go` (modified, +16/-0)
 ```diff
-@@ -1,5 +1,42 @@
- # Changelog
+@@ -17,6 +17,7 @@ package lifecycletest
+ import (
+ 	"context"
+ 	"fmt"
++	"sync"
+ 	"testing"
  
-+## 3.282.0 (2026-12-20)
-+
-+### Features
-+
-+- [auto] Add `logout` to the generated automation APIs for NodeJS, Python and Go [#25037](https://github.com/pulumi/pulumi/pull/25037)
-+- [auto] Return JSON by default from most generated automation API commands that support it [#25661](https://github.com/pulumi/pulumi/pull/25661)
-+- [auto] Add `plugin` commands to the generated automation APIs [#26143](https://github.com/pulumi/pulumi/pull/26143)
-+- [auto] Add `policy` commands to the generated automation APIs [#26144](https://github.com/pulumi/pulumi/pull/26144)
-+- [auto] Add `package` commands to the generated automation APIs [#26145](https://github.com/pulumi/pulumi/pull/26145)
-+- [auto] Add `stack` commands to the generated automation APIs [#26146](https://github.com/pulumi/pulumi/pull/26146)
-+
-+### Bug Fixes
-+
-+- [cli/state] Fix `pulumi state rename` duplicating the `replaceWith` entries of other resources [#26225](https://github.com/pulumi/pulumi/pull/26225)
-+- [cli/new] Prompt before running local plugin executables declared in a template's Pulumi.yaml [#26158](https://github.com/pulumi/pulumi/pull/26158)
-+- [programgen/go] Fix invalid Go object literals for plain object properties [#26163](https://github.com/pulumi/pulumi/pull/26163)
-+- [engine] Read provider plugin checksums from saved stack state [#26187](https://github.com/pulumi/pulumi/pull/26187)
-+- [engine] Verify checksums when downloading providers on demand [#26199](https://github.com/pulumi/pulumi/pull/26199)
-+- [cli/display] Fix diffs revealing the names of properties nested inside secrets [#26193](https://github.com/pulumi/pulumi/pull/26193)
-+- [cli] Fix loading provider checksums from Pulumi.yaml project files [#26204](https://github.com/pulumi/pulumi/pull/26204)
-+- [cli/plugin] Record the last use of cached plugins that run through package installation, for example in `pulumi install`, `pulumi package` and `pulumi do` [#26216](https://github.com/pulumi/pulumi/pull/26216)
-+- [cli/env] Send the command and the detected AI agent in the User-Agent of `pulumi env` requests [#26214](https://github.com/pulumi/pulumi/pull/26214)
-+- [cli] Fix Pulumi Cloud requests failing when `AI_AGENT` contains control characters [#26215](https://github.com/pulumi/pulumi/pull/26215)
-+
-+### Improvements
-+
-+- [engine] Improve the performance of unmarshaling deeply nested property values [#26222](https://github.com/pulumi/pulumi/pull/26222)
-+- [sdk/python] Support ty as a Python project type checker [#25998](https://github.com/pulumi/pulumi/pull/25998)
-+- [cli/display] Include error messages in the `--output json` summary of failed `up`, `preview`, `refresh`, `destroy` and `import` operations [#26181](https://github.com/pulumi/pulumi/pull/26181)
-+- [backend/diy] Reduce the time to save and load checkpoints [#26185](https://github.com/pulumi/pulumi/pull/26185)
-+- [cli/engine] Improve the error message when an update plan file cannot be read [#26206](https://github.com/pulumi/pulumi/pull/26206)
-+- [cli/policy] Show `pulumi policy exception` in the `pulumi policy` command list [#26229](https://github.com/pulumi/pulumi/pull/26229)
-+
-+### Miscellaneous
-+
-+- [cli] Remove `PULUMI_NEO_SUMMARY_MODEL`. Pulumi Cloud ignores the model the CLI sends for Neo error summaries and chooses its own [#25923](https://github.com/pulumi/pulumi/pull/25923)
-+- [sdk/go] Redact secrets inside computed values in plaintext logs [#26198](https://github.com/pulumi/pulumi/pull/26198)
- ## 3.281.0 (2026-12-16)
+ 	"github.com/blang/semver"
+@@ -32,6 +33,7 @@ import (
+ func TestReplaceWith(t *testing.T) {
+ 	t.Parallel()
  
- ### Features
-```
-
-**File**: `changelog/3.282.0.md` (added, +37/-0)
-```diff
-@@ -0,0 +1,37 @@
-+## 3.282.0 (2026-12-20)
-+
-+### Features
-+
-+- [auto] Add `logout` to the generated automation APIs for NodeJS, Python and Go [#25037](https://github.com/pulumi/pulumi/pull/25037)
-+- [auto] Return JSON by default from most generated automation API commands that support it [#25661](https://github.com/pulumi/pulumi/pull/25661)
-+- [auto] Add `plugin` commands to the generated automation APIs [#26143](https://github.com/pulumi/pulumi/pull/26143)
-+- [auto] Add `policy` commands to the generated automation APIs [#26144](https://github.com/pulumi/pulumi/pull/26144)
-+- [auto] Add `package` commands to the generated automation APIs [#26145](https://github.com/pulumi/pulumi/pull/26145)
-+- [auto] Add `stack` commands to the generated automation APIs [#26146](https://github.com/pulumi/pulumi/pull/26146)
-+
-+### Bug Fixes
-+
-+- [cli/state] Fix `pulumi state rename` duplicating the `replaceWith` entries of other resources [#26225](https://github.com/pulumi/pulumi/pull/26225)
-+- [cli/new] Prompt before running local plugin executables declared in a template's Pulumi.yaml [#26158](https://github.com/pulumi/pulumi/pull/26158)
-+- [programgen/go] Fix invalid Go object literals for plain object properties [#26163](https://github.com/pulumi/pulumi/pull/26163)
-+- [engine] Read provider plugin checksums from saved stack state [#26187](https://github.com/pulumi/pulumi/pull/26187)
-+- [engine] Verify checksums when downloading providers on demand [#26199](https://github.com/pulumi/pulumi/pull/26199)
-+- [cli/display] Fix diffs revealing the names of properties nested inside secrets [#26193](https://github.com/pulumi/pulumi/pull/26193)
-+- [cli] Fix loading provider checksums from Pulumi.yaml project files [#26204](https://github.com/pulumi/pulumi/pull/26204)
-+- [cli/plugin] Record the last use of cached plugins that run through package installation, for example in `pulumi install`, `pulumi package` and `pulumi do` [#26216](https://github.com/pulumi/pulumi/pull/26216)
-+- [cli/env] Send the command and the detected AI agent in the User-Agent of `pulumi env` requests [#26214](https://github.com/pulumi/pulumi/pull/26214)
-+- [cli] Fix Pulumi Cloud requests failing when `AI_AGENT` contains control characters [#26215](https://github.com/pulumi/pulumi/pull/26215)
-+
-+### Improvements
-+
-+- [engine] Improve the performance of unmarshaling deeply nested property values [#26222](https://github.com/pulumi/pulumi/pull/26222)
-+- [sdk/python] Support ty as a Python project type checker [#25998](https://github.com/pulumi/pulumi/pull/25998)
-+- [cli/display] Include error messages in the `--output json` summary of failed `up`, `preview`, `refresh`, `destroy` and `import` operations [#26181](https://github.com/pulumi/pulumi/pull/26181)
-+- [backend/diy] Reduce the time to save and load checkpoints [#26185](https://github.com/pulumi/pulumi/pull/26185)
-+- [cli/engine] Improve the error message when an update plan file cannot be read [#26206](https://github.com/pulumi/pulumi/pull/26206)
-+- [cli/policy] Show `pulumi policy exception` in the `pulumi policy` command list [#26229](https://github.com/pulumi/pulumi/pull/26229)
-+
-+### Miscellaneous
-+
-+- [cli] Remove `PULUMI_NEO_SUMMARY_MODEL`. Pulumi Cloud ignores the model the CLI sends for Neo error summaries and chooses its own [#25923](https://github.com/pulumi/pulumi/pull/25923)
-+- [sdk/go] Redact secrets inside computed values in plaintext logs [#26198](https://github.com/pulumi/pulumi/pull/26198)
-```
-
-**File**: `changelog/pending/20261130--cli--remove-neo-summary-model.yaml` (removed, +0/-3)
-```diff
-@@ -1,3 +0,0 @@
--component: cli
--kind: chore
--body: Remove `PULUMI_NEO_SUMMARY_MODEL`. Pulumi Cloud ignores the model the CLI sends for Neo error summaries and chooses its own
-```
-
-**File**: `changelog/pending/20261217--engine--unmarshal-nested-properties.yaml` (removed, +0/-3)
-```diff
-@@ -1,3 +0,0 @@
--component: engine
--kind: improvement
--body: Improve the performance of unmarshaling deeply nested property values
-```
-
-**File**: `changelog/pending/20261218--cli-state--rename-duplicate-replace-with.yaml` (removed, +0/-4)
-```diff
-@@ -1,4 +0,0 @@
--component: cli/state
--kind: fix
--body: Fix `pulumi state rename` duplicating the `replaceWith` entries of other resources
--time: 2026-12-04T08:56:39.000000000+00:00
-```
-
-**File**: `changelog/pending/auto-feat-20261005-163543.yaml` (removed, +0/-4)
-```diff
-@@ -1,4 +0,0 @@
--component: auto
--kind: feat
--body: Add `logout` to the generated automation APIs for NodeJS, Python and Go
--time: 2026-10-05T16:35:43.819701+02:00
-```
-
-**File**: `changelog/pending/auto-feat-20261110-152500.yaml` (removed, +0/-4)
-```diff
-@@ -1,4 +0,0 @@
--component: auto
--kind: feat
--body: Return JSON by default from most generated automation API commands that support it
--time: 2026-11-10T15:25:00.015311+01:00
-```
-
-**File**: `changelog/pending/auto-feat-20261214-225623.yaml` (removed, +0/-4)
-```diff
-@@ -1,4 +0,0 @@
--component: auto
--kind: feat
--body: Add `plugin` commands to the generated automation APIs
--time: 2026-12-14T22:56:23.050563+01:00
++	var mu sync.Mutex
+ 	created := []resource.URN{}
+ 	deleted := []resource.URN{}
+ 
+@@ -49,6 +51,8 @@ func TestReplaceWith(t *testing.T) {
+ 				},
+ 
+ 				CreateF: func(_ context.Context, req plugin.CreateRequest) (plugin.CreateResponse, error) {
++					mu.Lock()
++					defer mu.Unlock()
+ 					created = append(created, req.URN)
+ 					resourceID := resource.ID(fmt.Sprintf("created-id-%d", len(created)))
+ 					return plugin.CreateResponse{
+@@ -58,6 +62,8 @@ func TestReplaceWith(t *testing.T) {
+ 					}, nil
+ 				},
+ 				DeleteF: func(_ context.Context, req plugin.DeleteRequest) (plugin.DeleteResponse, error) {
++					mu.Lock()
++					defer mu.Unlock()
+ 					deleted = append(deleted, req.URN)
+ 					return plugin.DeleteResponse{}, nil
+ 				},
+@@ -132,6 +138,7 @@ func TestReplaceWith(t *testing.T) {
+ func TestReplaceWithAndDeletedWith(t *testing.T) {
+ 	t.Parallel()
+ 
++	var mu sync.Mutex
+ 	created := []resource.URN{}
+ 	deleted := []resource.URN{}
+ 
+@@ -149,6 +156,8 @@ func TestReplaceWithAndDeletedWith(t *testing.T) {
+ 				},
+ 
+ 				CreateF: func(_ context.Context, req plugin.CreateRequest) (plugin.CreateResponse, error) {
++					mu.Lock()
++					defer mu.Unlock()
+ 					created = append(created, req.URN)
+ 					resourceID := resource.ID(fmt.Sprintf("created-id-%d", len(created)))
+ 					return plugin.CreateResponse{
+@@ -159,6 +168,8 @@ func TestReplaceWithAndDeletedWith(t *testing.T) {
+ 				},
+ 
+ 				DeleteF: func(_ context.Context, req plugin.DeleteRequest) (plugin.DeleteResponse, error) {
++					mu.Lock()
++					defer mu.Unlock()
+ 					deleted = append(deleted, req.URN)
+ 					return plugin.DeleteResponse{}, nil
+ 				},
+@@ -250,6 +261,7 @@ func TestReplaceWithAndDeletedWith(t *testing.T) {
+ func TestReplaceWithDeleteBeforeReplace(t *testing.T) {
+ 	t.Parallel()
+ 
++	var mu sync.Mutex
+ 	created := []resource.URN{}
+ 	deleted := []resource.URN{}
+ 
+@@ -268,6 +280,8 @@ func TestReplaceWithDeleteBeforeReplace(t *testing.T) {
+ 				},
+ 
+ 				CreateF: func(_ context.Context, req plugin.CreateRequest) (plugin.CreateResponse, error) {
++					mu.Lock()
++					defer mu.Unlock()
+ 					created = append(created, req.URN)
+ 					resourceID := resource.ID(fmt.Sprintf("created-id-%d", len(created)))
+ 					return plugin.CreateResponse{
+@@ -277,6 +291,8 @@ func TestReplaceWithDeleteBeforeReplace(t *testing.T) {
+ 					}, nil
+ 				},
+ 				DeleteF: func(_ context.Context, req plugin.DeleteRequest) (plugin.DeleteResponse, error) {
++					mu.Lock()
++					defer mu.Unlock()
+ 					deleted = append(deleted, req.URN)
+ 					return plugin.DeleteResponse{}, nil
+ 				},
 ```
 
 ---
 
-### Incident Patch 2: `d1cfbd12` (2026-12-20)
-**Commit Message**: Improve the performance of registering resources and calling invokes (#26221)
+### Incident Patch 2: `4034e61e` (2026-12-22)
+**Commit Message**: Fix relative local template paths in pulumi new (#26310)
 
-## Summary
-`getStackTrace` runs on every resource registration, read and invoke.
-For each frame of the stack, it symbolized the program counter, matched
-the frame's package against every module in the build info
-(`stackFrameIdentity`), and built the file URI
-(`getSourcePositionForFrame`). This change converts the frames of each
-Go program counter once, keeps them in a process-wide map, and copies
-them into each trace. `runtime.Callers` still captures the whole stack,
-and the trace holds the same frames as before.
+Resolve local project template paths against the invocation directory
+even when `--dir` changes the working directory. Pass that directory
+through template discovery and local-path classification, building on
+the absolute template repository paths in #26309 to support relative
+paths with and without `--dir`.
 
-The frames of a Go program counter depend only on the binary.
-`runtime.Callers` returns a program counter for each inlined frame, so
-`runtime.CallersFrames` gives the same frame for a program counter alone
-as for the same program counter in the full list. The module list and
-the main module are already read once per process. Each trace gets its
-own copies, because mocks pass the request that holds the trace to user
-code. Program counters in C code are converted on every capture, as
-before, because a cgo symbolizer may report other frames for them later.
+Fixes #25705
+Closes #25707
+Closes #25706
 
-My agent found this while profiling the 
-
-**File**: `changelog/pending/20261217--sdk-go--stack-trace-frames.yaml` (added, +3/-0)
+**File**: `changelog/pending/cli-fix-20261222-150051.yaml` (added, +4/-0)
 ```diff
-@@ -0,0 +1,3 @@
-+component: sdk/go
-+kind: improvement
-+body: Improve the performance of registering resources and calling invokes
+@@ -0,0 +1,4 @@
++component: cli
++kind: fix
++body: Fix `pulumi new` resolving relative local template paths with `--dir`
++time: 2026-12-22T15:00:51.23892+01:00
 ```
 
-**File**: `sdk/go/pulumi/stack_trace.go` (modified, +32/-5)
+**File**: `pkg/cmd/pulumi/operations/up.go` (modified, +1/-1)
 ```diff
-@@ -24,7 +24,9 @@ import (
- 	"strings"
- 	"sync"
+@@ -334,7 +334,7 @@ func NewUpCmd(hm *hints.Manager) *cobra.Command {
+ 	) error {
+ 		// Retrieve the template repo.
+ 		templateSource := cmdTemplates.New(ctx,
+-			templateNameOrURL, cmdTemplates.ScopeAll,
++			templateNameOrURL, ".", cmdTemplates.ScopeAll,
+ 			cmdTemplates.TemplateKindPulumiProject, env.Global())
+ 		defer contract.IgnoreClose(templateSource)
  
-+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi-internal/gsync"
- 	pulumirpc "github.com/pulumi/pulumi/sdk/v3/proto/go"
-+	"google.golang.org/protobuf/proto"
- )
+```
+
+**File**: `pkg/cmd/pulumi/project/newcmd/new.go` (modified, +2/-2)
+```diff
+@@ -206,7 +206,7 @@ func runNew(ctx context.Context, args newArgs) (err error) {
+ 		scope = cmdTemplates.ScopeLocal
+ 	}
+ 	templateSource := cmdTemplates.New(ctx,
+-		args.templateNameOrURL, scope, cmdTemplates.TemplateKindPulumiProject, env.Global())
++		args.templateNameOrURL, originalCwd, scope, cmdTemplates.TemplateKindPulumiProject, env.Global())
+ 	defer contract.IgnoreClose(templateSource)
  
- const pulumiSDKModule = "github.com/pulumi/pulumi/sdk/v3"
-@@ -118,19 +120,44 @@ func (ctx *Context) getStackTrace(skip int) *pulumirpc.StackTrace {
- 		pcs = make([]uintptr, len(pcs)*2)
- 	}
- 	trace := &pulumirpc.StackTrace{}
--	if count == 0 {
--		return trace
-+	for _, pc := range pcs[:count] {
-+		frames, ok := stackTraceFrames.Load(pc)
-+		if !ok {
-+			frames = ctx.getStackFrames(pc)
-+			if runtime.FuncForPC(pc) != nil {
-+				frames, _ = stackTraceFrames.LoadOrStore(pc, frames)
-+			}
-+		}
-+		for _, frame := range frames {
-+			trace.Frames = append(trace.Frames, proto.CloneOf(frame))
-+		}
- 	}
--	frames := runtime.CallersFrames(pcs[:count])
-+	return trace
-+}
-+
-+// stackTraceFrames holds the frames of each Go program counter that getStackTrace has captured. They depend on the
-+// program counter alone, so getStackTrace converts them on the first capture. Each trace gets its own copies, because
-+// mocks hand the request that holds the trace to user code. A program counter in C code is not kept: a cgo symbolizer
-+// may report other frames for it later.
-+var stackTraceFrames gsync.Map[uintptr, []*pulumirpc.StackFrame]
-+
-+// getStackFrames converts the frames of one program counter from runtime.Callers. A Go program counter has one frame;
-+// one in C code has the frames that a cgo symbolizer reports, or none without a symbolizer.
-+func (ctx *Context) getStackFrames(pc uintptr) []*pulumirpc.StackFrame {
-+	var result []*pulumirpc.StackFrame
-+	frames := runtime.CallersFrames([]uintptr{pc})
- 	for {
- 		frame, more := frames.Next()
-+		if frame.PC == 0 {
-+			break
-+		}
- 		module, origin := stackFrameIdentity(frame, stackTraceModules())
--		trace.Frames = append(trace.Frames, &pulumirpc.StackFrame{
-+		result = append(result, &pulumirpc.StackFrame{
- 			Pc: ctx.getSourcePositionForFrame(frame), Module: module, Origin: origin,
- 		})
- 		if !more {
- 			break
+ 	cmdTemplate, err := resolveTemplate(templateSource, args, opts, args.selectOne)
+@@ -601,7 +601,7 @@ func NewNewCmd(hm *hints.Manager) *cobra.Command {
+ 			scope = cmdTemplates.ScopeLocal
  		}
+ 		// Attempt to retrieve available templates.
+-		s := cmdTemplates.New(ctx, "", scope, cmdTemplates.TemplateKindPulumiProject, env.Global())
++		s := cmdTemplates.New(ctx, "", ".", scope, cmdTemplates.TemplateKindPulumiProject, env.Global())
+ 		t, err := s.Templates()
+ 		return t, s, err
  	}
--	return trace
-+	return result
- }
 ```
 
-**File**: `sdk/go/pulumi/stack_trace_test.go` (modified, +34/-0)
+**File**: `pkg/cmd/pulumi/project/newcmd/new_test.go` (modified, +39/-0)
 ```diff
-@@ -15,6 +15,7 @@
- package pulumi
- 
- import (
-+	"fmt"
- 	"path/filepath"
- 	"runtime"
- 	"testing"
-@@ -77,3 +78,36 @@ func TestStackTraceRetainsDeepFramesAndMetadata(t *testing.T) {
- 	assert.Equal(t, "runtime", trace.Frames[len(trace.Frames)-1].Module)
- 	assert.Equal(t, "runtime", trace.Frames[len(trace.Frames)-1].Origin)
+@@ -335,6 +335,45 @@ func TestGeneratingProjectWithExistingArgsSpecifiedNameSucceeds(t *testing.T) {
+ 	assert.Equal(t, projectName, proj.Name.String())
  }
-+
-+func TestStackTracesDoNotShareFrames(t *testing.T) {
-+	t.Parallel()
-+	ctx := &Context{}
-+	lines := make([]int32, 0, 2)
-+	for range 2 {
-+		trace := ctx.getStackTrace(0)
-+		require.NotNil(t, trace.Frames[0].Pc)
-+		lines = append(lines, trace.Frames[0].Pc.Line)
-+		trace.Frames[0].Pc.Line = 0
-+	}
-+	assert.Equal(t, lines[0], lines[1])
-+}
-+
-+// BenchmarkGetStackTrace captures stacks of growing depths, as a program does for each resource that it registers.
-+func BenchmarkGetStackTrace(b *testing.B) {
-+	ctx := &Context{}
-+	var capture func(int) *pulumirpc.StackTrace
-+	capture = func(depth int) *pulumirpc.StackTrace {
-+		if depth == 0 {
-+			return ctx.getStackTrace(0)
-+		}
-+		return capture(depth - 1)
-+	}
-+	for _, depth := range []int{10, 50, 100} {
-+		b.Run(fmt.Sprintf("depth-%d", depth), func(b *testing.B) {
-+			b.ReportAllocs()
-+			for b.Loop() {
-+				capture(depth)
+ 
++//nolint:paralleltest // changes directory for process
++func TestGeneratingProjectFromRelativeLocalTemplate(t *testing.T) {
++	for _, tt := range []struct {
++		name     string
++		template string
++		dir      string
++	}{
++		{name: "without-dir", template: "../template"},
++		{name: "dot-path-with-dir", template: "./template", dir: "out"},
++		{name: "bare-path-with-dir", template: "template", dir: "out"},
++		{name: "parent-path-with-dir", template: "../template", dir: "out"},
++	} {
++		t.Run(tt.name, func(t *testing.T) {
++			base := t.TempDir()
++			writeLocalTemplate(t, base, "template", localTemplateYAML)
++			cwd := base
++			if tt.template == "../template" {
++				cwd = filepath.Join(base, "work")
++				require.NoError(t, os.Mkdir(cwd, 0o700))
 +			}
++			t.Chdir(cwd)
++			err := runNew(t.Context(), newArgs{
++				generateOnly:      true,
++				yes:               true,
++				offline:           true,
++				name:              projectName,
++				prompt:            ui.PromptForValue,
++				secretsProvider:   "default",
++				templateNameOrURL: tt.template,
++				dir:               tt.dir,
++				languageTemplate:  languageTemplateMock,
++			})
++			require.NoError(t, err)
++			proj := loadProject(t, filepath.Join(cwd, tt.dir))
++			assert.Equal(t, projectName, proj.Name.String())
 +		})
 +	}
 +}
++
+ //nolint:paralleltest // changes directory for process, mocks login manager
+ func TestGeneratingProjectWithExistingPromptedNameSucceeds(t *testing.T) {
+ 	tempdir := tempProjectDir(t)
+```
+
+**File**: `pkg/cmd/pulumi/templates/templates.go` (modified, +17/-9)
+```diff
+@@ -25,6 +25,7 @@ import (
+ 	"io/fs"
+ 	"log/slog"
+ 	"os"
++	"path/filepath"
+ 	"slices"
+ 	"strings"
+ 	"sync"
+@@ -246,12 +247,12 @@ var (
+ 
+ // Create a new [Template] [Source] associated with a given [SearchScope].
+ func New(
+-	ctx context.Context, templateNamePathOrURL string, scope SearchScope,
++	ctx context.Context, templateNamePathOrURL string, cwd string, scope SearchScope,
+ 	templateKind TemplateKind, e env.Env,
+ ) *Source {
+ 	return newImpl(
+ 		ctx, pkgWorkspace.Instance, cmdBackend.DefaultLoginManager,
+-		templateNamePathOrURL, scope,
++		templateNamePathOrURL, cwd, scope,
+ 		templateKind,
+ 		RetrieveTemplates,
+ 		e,
+@@ -264,7 +265,7 @@ func New(
+ // getProjectTemplates.
+ func newImpl(
+ 	ctx context.Context, ws pkgWorkspace.Context, lm cmdBackend.LoginManager,
+-	templateNamePathOrURL string, scope SearchScope,
++	templateNamePathOrURL string, cwd string, scope SearchScope,
+ 	templateKind TemplateKind,
+ 	getProjectTemplates getProjectTemplateFunc,
+ 	e env.Env,
+@@ -276,12 +277,12 @@ func newImpl(
+ 	if scope == ScopeAll || scope == ScopeLocal {
+ 		source.project.wg.Go(func() {
+ 			source.project.listProjectTemplates(
+-				ctx, templateNamePathOrURL, scope, templateKind, getProjectTemplates, &source.cleanup,
++				ctx, templateNamePathOrURL, cwd, scope, templateKind, getProjectTemplates, &source.cleanup,
+ 			)
+ 		})
+ 	}
+ 
+-	if scope == ScopeAll && templateKind == TemplateKindPulumiProject && isTemplateName(templateNamePathOrURL) {
++	if scope == ScopeAll && templateKind == TemplateKindPulumiProject && isTemplateName(cwd, templateNamePathOrURL) {
+ 		switch {
+ 		case e.GetBool(env.DisableRegistryResolve):
+ 			// TODO[pulumi/pulumi#24250]: remove the org templates API once we're confident in
+@@ -315,13 +316,20 @@ func newImpl(
+ 	return &source
+ }
+ 
+-func isTemplateName(templateNamePathOrURL string) bool {
++func isTemplateName(cwd, templateNamePathOrURL string) bool {
+ 	return !IsGitRepoTemplateURL(templateNamePathOrURL) &&
+-		!isTemplatePath(templateNamePathOrURL)
++		!isTemplatePath(cwd, templateNamePathOrURL)
+ }
+ 
+-func isTemplatePath(query string) bool {
+-	_, err := os.Stat(query)
++func isTemplatePath(cwd, query string) bool {
++	if query == "" {
++		return false
++	}
++	path := query
++	if !filepath.IsAbs(path) {
++		path = filepath.Join(cwd, path)
++	}
++	_, err := os.Stat(path)
+ 	if errors.Is(err, fs.ErrNotExist) {
+ 		if looksLikePath(query) {
+ 			const msg = "%q looks like a file path, but no file exists. Assuming to be a template name"
+```
+
+**File**: `pkg/cmd/pulumi/templates/templates_test.go` (modified, +37/-14)
+```diff
+@@ -78,7 +78,7 @@ func TestFilterOnName(t *testing.T) {
+ 		ctx := testContext(t)
+ 
+ 		source := newImpl(ctx, &pkgWorkspace.MockContext{}, lm, "name1",
+-			ScopeAll, TemplateKindPulumiProject,
++			".", ScopeAll, TemplateKindPulumiProject,
+ 			templateRepository(TemplateRepository{}, TemplateNotFoundError{}),
+ 			env.NewEnv(mapStore),
+ 		)
+@@ -210,7 +210,7 @@ description: An ASP.NET application running a simple container in a EKS Cluster
+ 	}, nil)
+ 
+ 	source := newImpl(ctx, &pkgWorkspace.MockContext{}, lm, "",
+-		ScopeAll, TemplateKindPulumiProject,
++		".", ScopeAll, TemplateKindPulumiProject,
+ 		repoTemplates, env.NewEnv(env.MapStore{
+ 			"PULUMI_DISABLE_REGISTRY_RESOLVE": "true",
+ 		}),
+@@ -253,7 +253,7 @@ func TestSurfaceListTemplateErrors_OrgTemplates(t *testing.T) {
+ 	lm := mockLoginManager(mockBackend)
+ 
+ 	source := newImpl(ctx, &pkgWorkspace.MockContext{}, lm, "name1",
+-		ScopeAll, TemplateKindPulumiProject,
++		".", ScopeAll, TemplateKindPulumiProject,
+ 		templateRepository(TemplateRepository{}, TemplateNotFoundError{}),
+ 		env.NewEnv(env.MapStore{"PULUMI_DISABLE_REGISTRY_RESOLVE": "true"}),
+ 	)
+@@ -288,7 +288,7 @@ func TestSurfaceListTemplateErrors_RegistryTemplates(t *testing.T) {
+ 	lm := mockLoginManager(mockBackend)
+ 
+ 	source := newImpl(ctx, &pkgWorkspace.MockContext{}, lm, "name1",
+-		ScopeAll, TemplateKindPulumiProject,
++		".", ScopeAll, TemplateKindPulumiProject,
+ 		templateRepository(TemplateRepository{}, TemplateNotFoundError{}),
+ 		env.NewEnv(env.MapStore{
+ 			"PULUMI_DISABLE_REGISTRY_RESOLVE": "false",
+@@ -319,7 +319,7 @@ func TestSurfaceOnEmptyError_OrgTemplates(t *testing.T) {
+ 	lm := mockLoginManager(mockBackend)
+ 
+ 	source := newImpl(ctx, &pkgWorkspace.MockContext{}, lm, "name1",
+-		ScopeAll, TemplateKindPulumiProject,
++		".", ScopeAll, TemplateKindPulumiProject,
+ 		templateRepository(TemplateRepository{}, TemplateNotFoundError{}),
+ 		env.NewEnv(env.MapStore{
+ 			"PULUMI_DISABLE_REGISTRY_RESOLVE": "true",
+@@ -354,7 +354,7 @@ func TestSurfaceOnEmptyError_RegistryTemplates(t *testing.T) {
+ 	lm := mockLoginManager(mockBackend)
+ 
+ 	source := newImpl(ctx, &pkgWorkspace.MockContext{}, lm, "name1",
+-		ScopeAll, TemplateKindPulumiProject,
++		".", ScopeAll, TemplateKindPulumiProject,
+ 		templateRepository(TemplateRepository{}, TemplateNotFoundError{}),
+ 		env.NewEnv(env.MapStore{
+ 			"PULUMI_DISABLE_REGISTRY_RESOLVE": "false",
+@@ -414,7 +414,7 @@ description: An ASP.NET application running a simple container in a EKS Cluster
+ 	lm := mockLoginManager(mockBackend)
+ 
+ 	source := newImpl(ctx, &pkgWorkspace.MockContext{}, lm, "name1",
+-		ScopeAll, TemplateKindPulumiProject,
++		".", ScopeAll, TemplateKindPulumiProject,
+ 		templateRepository(TemplateRepository{}, TemplateNotFoundError{}),
+ 		env.NewEnv(env.MapStore{
+ 			"PULUMI_DISABLE_REGISTRY_RESOLVE": "true",
+@@ -504,7 +504,7 @@ func createMockRegistrySource(
+ 	}
+ 
+ 	return newImpl(ctx, &pkgWorkspace.MockContext{}, mockLoginManager(mockBackend), "name1",
+-		ScopeAll, TemplateKindPulumiProject,
++		".", ScopeAll, TemplateKindPulumiProject,
+ 		templateRepository(TemplateRepository{}, TemplateNotFoundError{}),
+ 		env.NewEnv(env.MapStore{
+ 			"PULUMI_DISABLE_REGISTRY_RESOLVE": "false",
+@@ -611,7 +611,7 @@ func TestVCSBasedTemplateNames(t *testing.T) {
+ 	}
+ 	lm := mockLoginManager(mockBackend)
+ 
+-	source := newImpl(ctx, &pkgWorkspace.MockContext{}, lm, "", ScopeAll, TemplateKindPulumiProject,
++	source := newImpl(ctx, &pkgWorkspace.MockContext{}, lm, "", ".", ScopeAll, TemplateKindPulumiProject,
+ 		templateRepository(TemplateRepository{}, TemplateNotFoundError{}),
+ 		env.NewEnv(env.MapStore{
+ 			"PULUMI_DISABLE_REGISTRY_RESOLVE": "false",
+@@ -641,7 +641,7 @@ func mockRegistrySource(
+ 		},
+ 	}
+ 	return newImpl(testContext(t), &pkgWorkspace.MockContext{}, mockLoginManager(mockBackend),
+-		"", ScopeAll, TemplateKindPulumiProject,
++		"", ".", ScopeAll, TemplateKindPulumiProject,
+ 		templateRepository(TemplateRepository{}, TemplateNotFoundError{}),
+ 		env.NewEnv(env.MapStore{"PULUMI_DISABLE_REGISTRY_RESOLVE": "false"}))
+ }
+@@ -721,7 +721,7 @@ func TestVCSBasedTemplateNameFilter(t *testing.T) {
+ 	}
+ 	lm := mockLoginManager(mockBackend)
+ 
+-	source := newImpl(ctx, &pkgWorkspace.MockContext{}, lm, "target", ScopeAll, TemplateKindPulumiProject,
++	source := newImpl(ctx, &pkgWorkspace.MockContext{}, lm, "target", ".", ScopeAll, TemplateKindPulumiProject,
+ 		templateRepository(TemplateRepository{}, TemplateNotFoundError{}),
+ 		env.NewEnv(env.MapStore{
+ 			"PULUMI_DISABLE_REGISTRY_RESOLVE": "false",
+@@ -740,6 +740,29 @@ func TestVCSBasedTemplateNameFilter(t *testing.T) {
+ 	assert.Equal(t, "This is from the registry", templates[1].Description())
+ }
+ 
++func TestLocalTemplateFromDirectory(t *testing.T) {
++	t.Parallel()
++
++	cwd := t.TempDir()
++	templateDir := filepath.Join(cwd, "template")
++	require.NoError(t, os.Mkdir(templateDir, 0o700))
++	require.NoError(t, os.WriteFile(filepath.Join(templateDir, "Pulumi.yaml"),
++		[]byte("name: test\nruntime: yaml\n"), 0o600))
++
++	asser
+```
+
+**File**: `pkg/cmd/pulumi/templates/workspace.go` (modified, +2/-2)
+```diff
+@@ -29,10 +29,10 @@ type getProjectTemplateFunc = func(ctx context.Context, templateNamePathOrURL st
+ ) (TemplateRepository, error)
+ 
+ func (f *fetch) listProjectTemplates(
+-	ctx context.Context, templateNamePathOrURL string, scope SearchScope,
++	ctx context.Context, templateNamePathOrURL string, cwd string, scope SearchScope,
+ 	templateKind TemplateKind, get getProjectTemplateFunc, c *cleanup,
+ ) {
+-	repo, err := get(ctx, templateNamePathOrURL, ".", scope == ScopeLocal, templateKind)
++	repo, err := get(ctx, templateNamePathOrURL, cwd, scope == ScopeLocal, templateKind)
+ 	if err != nil {
+ 		if notFound, ok := errors.AsType[TemplateNotFoundError](err); ok {
+ 			f.addErrorOnEmpty(notFound)
+```
+
+---
+
+### Incident Patch 3: `1fb17c36` (2026-12-22)
+**Commit Message**: Fix relative local template paths in pulumi policy new (#26309)
+
+Resolve local policy template paths against the invocation directory,
+independently of `--dir`, and keep template repository paths absolute.
+Generate policy packs in the destination directory without changing the
+process working directory.
+
+Fixes #18784
+Closes #26047
+
+**File**: `changelog/pending/cli-fix-20261222-145737.yaml` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++component: cli
++kind: fix
++body: Fix `pulumi policy new` resolving relative local template paths with `--dir`
++time: 2026-12-22T14:57:37.513539+01:00
+```
+
+**File**: `pkg/cmd/pulumi/packagecmd/package_new.go` (modified, +1/-1)
+```diff
+@@ -177,7 +177,7 @@ func runNewPackage(ctx context.Context, out io.Writer, args newPackageArgs) erro
+ 	}
+ 
+ 	repo, err := cmdTemplates.RetrieveTemplates(
+-		ctx, args.templateNameOrURL, args.offline, cmdTemplates.TemplateKindPackage)
++		ctx, args.templateNameOrURL, cwd, args.offline, cmdTemplates.TemplateKindPackage)
+ 	if err != nil {
+ 		return err
+ 	}
+```
+
+**File**: `pkg/cmd/pulumi/policy/policy_new.go` (modified, +13/-9)
+```diff
+@@ -20,6 +20,7 @@ import (
+ 	"fmt"
+ 	"io"
+ 	"os"
++	"path/filepath"
+ 	"sort"
+ 	"strings"
+ 
+@@ -122,25 +123,28 @@ func runNewPolicyPack(ctx context.Context, args newPolicyArgs) error {
+ 		return fmt.Errorf("getting the working directory: %w", err)
+ 	}
+ 
+-	// If dir was specified, ensure it exists and use it as the
+-	// current working directory.
++	// If dir was specified, ensure it exists and use it as the destination.
++	dstDir := cwd
+ 	if args.dir != "" {
+-		cwd, err = newcmd.UseSpecifiedDir(args.dir)
++		dstDir, err = filepath.Abs(args.dir)
+ 		if err != nil {
+-			return err
++			return fmt.Errorf("resolving the destination directory: %w", err)
++		}
++		if err := os.MkdirAll(dstDir, os.ModePerm); err != nil {
++			return fmt.Errorf("creating the directory: %w", err)
+ 		}
+ 	}
+ 
+ 	// Return an error if the directory isn't empty.
+ 	if !args.force {
+-		if err = newcmd.ErrorIfNotEmptyDirectory(cwd); err != nil {
++		if err = newcmd.ErrorIfNotEmptyDirectory(dstDir); err != nil {
+ 			return err
+ 		}
+ 	}
+ 
+ 	// Retrieve the templates-policy repo.
+ 	repo, err := cmdTemplates.RetrieveTemplates(
+-		ctx, args.templateNameOrURL, args.offline, cmdTemplates.TemplateKindPolicyPack,
++		ctx, args.templateNameOrURL, cwd, args.offline, cmdTemplates.TemplateKindPolicyPack,
+ 	)
+ 	if err != nil {
+ 		return err
+@@ -175,7 +179,7 @@ func runNewPolicyPack(ctx context.Context, args newPolicyArgs) error {
+ 
+ 	// Do a dry run, if we're not forcing files to be overwritten.
+ 	if !args.force {
+-		if err = cmdTemplates.CopyTemplateFilesDryRun(template.Dir, cwd, ""); err != nil {
++		if err = cmdTemplates.CopyTemplateFilesDryRun(template.Dir, dstDir, ""); err != nil {
+ 			if os.IsNotExist(err) {
+ 				return fmt.Errorf("template '%s' not found: %w", args.templateNameOrURL, err)
+ 			}
+@@ -184,7 +188,7 @@ func runNewPolicyPack(ctx context.Context, args newPolicyArgs) error {
+ 	}
+ 
+ 	// Actually copy the files.
+-	if err = cmdTemplates.CopyTemplateFiles(template.Dir, cwd, args.force, "", ""); err != nil {
++	if err = cmdTemplates.CopyTemplateFiles(template.Dir, dstDir, args.force, "", ""); err != nil {
+ 		if os.IsNotExist(err) {
+ 			return fmt.Errorf("template '%s' not found: %w", args.templateNameOrURL, err)
+ 		}
+@@ -193,7 +197,7 @@ func runNewPolicyPack(ctx context.Context, args newPolicyArgs) error {
+ 
+ 	fmt.Fprintln(args.stdout, "Created Policy Pack!")
+ 
+-	proj, projPath, root, err := ReadPolicyProject(cwd)
++	proj, projPath, root, err := ReadPolicyProject(dstDir)
+ 	if err != nil {
+ 		return err
+ 	}
+```
+
+**File**: `pkg/cmd/pulumi/policy/policy_new_test.go` (modified, +43/-0)
+```diff
+@@ -70,6 +70,49 @@ version: 0.0.1
+ 	assert.Equal(t, ".venv", proj.Runtime.Options()["virtualenv"])
+ }
+ 
++//nolint:paralleltest // changes directory for process
++func TestPolicyNewSpecifiedDir(t *testing.T) {
++	base := t.TempDir()
++	t.Chdir(base)
++	cwd, err := os.Getwd()
++	require.NoError(t, err)
++
++	templateDir := filepath.Join(cwd, "template")
++	require.NoError(t, os.Mkdir(templateDir, 0o700))
++	require.NoError(t, os.WriteFile(filepath.Join(templateDir, "PulumiPolicy.yaml"),
++		[]byte("runtime: nodejs\nversion: 0.0.1\n"), 0o600))
++
++	for _, tt := range []struct {
++		name        string
++		template    string
++		absoluteDir bool
++	}{
++		{name: "bare-relative-dir", template: "template"},
++		{name: "dot-relative-dir", template: "./template"},
++		{name: "bare-absolute-dir", template: "template", absoluteDir: true},
++		{name: "dot-absolute-dir", template: "./template", absoluteDir: true},
++		{name: "absolute-template", template: templateDir},
++	} {
++		t.Run(tt.name, func(t *testing.T) {
++			dir := filepath.Join(tt.name, "policy")
++			if tt.absoluteDir {
++				dir = filepath.Join(cwd, dir)
++			}
++			err := runNewPolicyPack(t.Context(), newPolicyArgs{
++				dir:               dir,
++				templateNameOrURL: tt.template,
++				generateOnly:      true,
++				offline:           true,
++			})
++			require.NoError(t, err)
++			actualCwd, err := os.Getwd()
++			require.NoError(t, err)
++			assert.Equal(t, cwd, actualCwd)
++			assert.FileExists(t, filepath.Join(cwd, tt.name, "policy", "PulumiPolicy.yaml"))
++		})
++	}
++}
++
+ //nolint:paralleltest // changes directory for process
+ func TestInvalidPolicyPackTemplateName(t *testing.T) {
+ 	if testing.Short() {
+```
+
+**File**: `pkg/cmd/pulumi/templates/project_templates.go` (modified, +19/-5)
+```diff
+@@ -331,13 +331,19 @@ func IsGitRepoTemplateURL(templateNamePathOrURL string) bool {
+ }
+ 
+ // isTemplateFileOrDirectory returns true if templateNamePathOrURL is the name of a valid file or directory.
+-func isTemplateFileOrDirectory(templateNamePathOrURL string) bool {
++func isTemplateFileOrDirectory(cwd, templateNamePathOrURL string) bool {
++	if templateNamePathOrURL == "" {
++		return false
++	}
++	if !filepath.IsAbs(templateNamePathOrURL) {
++		templateNamePathOrURL = filepath.Join(cwd, templateNamePathOrURL)
++	}
+ 	_, err := os.Stat(templateNamePathOrURL)
+ 	return err == nil
+ }
+ 
+ // RetrieveTemplates retrieves a "template repository" based on the specified name, path, or URL.
+-func RetrieveTemplates(ctx context.Context, templateNamePathOrURL string, offline bool,
++func RetrieveTemplates(ctx context.Context, templateNamePathOrURL string, cwd string, offline bool,
+ 	templateKind TemplateKind,
+ ) (TemplateRepository, error) {
+ 	if isZIPTemplateURL(templateNamePathOrURL) {
+@@ -346,8 +352,8 @@ func RetrieveTemplates(ctx context.Context, templateNamePathOrURL string, offlin
+ 	if IsGitRepoTemplateURL(templateNamePathOrURL) {
+ 		return retrieveURLTemplates(ctx, templateNamePathOrURL, offline)
+ 	}
+-	if isTemplateFileOrDirectory(templateNamePathOrURL) {
+-		return retrieveFileTemplates(templateNamePathOrURL)
++	if isTemplateFileOrDirectory(cwd, templateNamePathOrURL) {
++		return retrieveFileTemplates(cwd, templateNamePathOrURL)
+ 	}
+ 
+ 	// We now assume that templateNamePathOrURL is a template name that points to the
+@@ -391,7 +397,15 @@ func retrieveURLTemplates(
+ }
+ 
+ // retrieveFileTemplates points to the "template repository" at the specified location in the file system.
+-func retrieveFileTemplates(path string) (TemplateRepository, error) {
++func retrieveFileTemplates(cwd, path string) (TemplateRepository, error) {
++	if !filepath.IsAbs(path) {
++		p := filepath.Join(cwd, path)
++		pAbs, err := filepath.Abs(p)
++		if err != nil {
++			return TemplateRepository{}, fmt.Errorf("absolute path of %q: %w", p, err)
++		}
++		path = pAbs
++	}
+ 	return TemplateRepository{
+ 		Root:         path,
+ 		SubDirectory: path,
+```
+
+**File**: `pkg/cmd/pulumi/templates/project_templates_test.go` (modified, +37/-8)
+```diff
+@@ -248,7 +248,7 @@ func TestRetrieveNonExistingTemplate(t *testing.T) {
+ 		t.Run(tt.testName, func(t *testing.T) {
+ 			t.Parallel()
+ 
+-			_, err := RetrieveTemplates(t.Context(), templateName, false, tt.templateKind)
++			_, err := RetrieveTemplates(t.Context(), templateName, ".", false, tt.templateKind)
+ 			assert.ErrorAs(t, err, &TemplateNotFoundError{})
+ 			assert.EqualError(t, err, fmt.Sprintf("template '%s' not found", templateName))
+ 		})
+@@ -282,7 +282,7 @@ Did you mean this?
+ 
+ 	for _, tt := range tests {
+ 		t.Run(tt.templateName, func(t *testing.T) {
+-			_, err := RetrieveTemplates(t.Context(), tt.templateName, false, TemplateKindPulumiProject)
++			_, err := RetrieveTemplates(t.Context(), tt.templateName, ".", false, TemplateKindPulumiProject)
+ 			assert.ErrorAs(t, err, &TemplateNotFoundError{})
+ 			assert.EqualError(t, err, tt.expected)
+ 		})
+@@ -310,7 +310,7 @@ func TestRetrieveStandardTemplate(t *testing.T) {
+ 
+ 	for _, tt := range tests {
+ 		t.Run(tt.testName, func(t *testing.T) {
+-			repository, err := RetrieveTemplates(t.Context(), tt.templateName, false, tt.templateKind)
++			repository, err := RetrieveTemplates(t.Context(), tt.templateName, ".", false, tt.templateKind)
+ 			require.NoError(t, err)
+ 			assert.Equal(t, false, repository.ShouldDelete)
+ 
+@@ -353,7 +353,7 @@ func TestRetrieveHttpsTemplate(t *testing.T) {
+ 
+ 	for _, tt := range tests {
+ 		t.Run(tt.testName, func(t *testing.T) {
+-			repository, err := RetrieveTemplates(t.Context(), tt.templateURL, false, tt.templateKind)
++			repository, err := RetrieveTemplates(t.Context(), tt.templateURL, ".", false, tt.templateKind)
+ 			require.NoError(t, err)
+ 			assert.Equal(t, true, repository.ShouldDelete)
+ 
+@@ -404,7 +404,7 @@ func TestRetrieveHttpsTemplateOffline(t *testing.T) {
+ 		t.Run(tt.testName, func(t *testing.T) {
+ 			t.Parallel()
+ 
+-			_, err := RetrieveTemplates(t.Context(), tt.templateURL, true, tt.templateKind)
++			_, err := RetrieveTemplates(t.Context(), tt.templateURL, ".", true, tt.templateKind)
+ 			assert.EqualError(t, err, fmt.Sprintf("cannot use %s offline", tt.templateURL))
+ 		})
+ 	}
+@@ -428,15 +428,44 @@ func TestRetrieveFileTemplate(t *testing.T) {
+ 
+ 	for _, tt := range tests {
+ 		t.Run(tt.testName, func(t *testing.T) {
+-			repository, err := RetrieveTemplates(t.Context(), ".", false, tt.templateKind)
++			repository, err := RetrieveTemplates(t.Context(), ".", ".", false, tt.templateKind)
+ 			require.NoError(t, err)
+ 			assert.Equal(t, false, repository.ShouldDelete)
+ 
+ 			// Both Root and SubDirectory just point to the (existing) specified folder
+-			assert.Equal(t, ".", repository.Root)
+-			assert.Equal(t, ".", repository.SubDirectory)
++			cwd, err := os.Getwd()
++			require.NoError(t, err)
++			assert.Equal(t, cwd, repository.Root)
++			assert.Equal(t, cwd, repository.SubDirectory)
++		})
++	}
++}
++
++func TestRetrieveFileTemplateFromDirectory(t *testing.T) {
++	t.Parallel()
++
++	cwd := t.TempDir()
++	templateDir := filepath.Join(cwd, "template")
++	require.NoError(t, os.Mkdir(templateDir, 0o700))
++	require.NoError(t, os.WriteFile(filepath.Join(templateDir, "Pulumi.yaml"),
++		[]byte("name: test\nruntime: nodejs\n"), 0o600))
++
++	for _, path := range []string{"template", templateDir} {
++		t.Run(path, func(t *testing.T) {
++			t.Parallel()
++			repo, err := RetrieveTemplates(t.Context(), path, cwd, true, TemplateKindPulumiProject)
++			require.NoError(t, err)
++			assert.Equal(t, templateDir, repo.Root)
++			assert.Equal(t, templateDir, repo.SubDirectory)
++			assert.False(t, repo.ShouldDelete)
++			templates, err := repo.Templates()
++			require.NoError(t, err)
++			require.Len(t, templates, 1)
++			assert.Equal(t, templateDir, templates[0].Dir)
+ 		})
+ 	}
++
++	assert.False(t, isTemplateFileOrDirectory(cwd, ""))
+ }
+ 
+ func TestRetrievePulumiTemplatesConcurrently(t *testing.T) {
+```
+
+**File**: `pkg/cmd/pulumi/templates/templates_test.go` (modified, +1/-1)
+```diff
+@@ -741,7 +741,7 @@ func TestVCSBasedTemplateNameFilter(t *testing.T) {
+ }
+ 
+ func templateRepository(repo TemplateRepository, err error) getProjectTemplateFunc {
+-	return func(ctx context.Context, templateNamePathOrURL string, offline bool,
++	return func(ctx context.Context, templateNamePathOrURL string, cwd string, offline bool,
+ 		templateKind TemplateKind,
+ 	) (TemplateRepository, error) {
+ 		return repo, err
+```
+
+**File**: `pkg/cmd/pulumi/templates/workspace.go` (modified, +2/-2)
+```diff
+@@ -24,15 +24,15 @@ import (
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/workspace"
+ )
+ 
+-type getProjectTemplateFunc = func(ctx context.Context, templateNamePathOrURL string, offline bool,
++type getProjectTemplateFunc = func(ctx context.Context, templateNamePathOrURL string, cwd string, offline bool,
+ 	templateKind TemplateKind,
+ ) (TemplateRepository, error)
+ 
+ func (f *fetch) listProjectTemplates(
+ 	ctx context.Context, templateNamePathOrURL string, scope SearchScope,
+ 	templateKind TemplateKind, get getProjectTemplateFunc, c *cleanup,
+ ) {
+-	repo, err := get(ctx, templateNamePathOrURL, scope == ScopeLocal, templateKind)
++	repo, err := get(ctx, templateNamePathOrURL, ".", scope == ScopeLocal, templateKind)
+ 	if err != nil {
+ 		if notFound, ok := errors.AsType[TemplateNotFoundError](err); ok {
+ 			f.addErrorOnEmpty(notFound)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #26243** (2026-12-20): Changelog for v3.282.0 (@pulumi-bot)
-- **PR #26234** (2026-12-18): Freeze v3.282.0 (@pulumi-bot)
-- **PR #26232** (2026-12-18): Mark Python automation stack outputs with nested secrets as secret (@i-am-tom)
-- **PR #26231** (2026-12-18): Mark NodeJS automation stack outputs with nested secrets as secret (@i-am-tom)
-- **PR #26229** (2026-12-18): Show `pulumi policy exception` in `pulumi policy` help (@aacotroneo)
-- **PR #26226** (closed): Update CONTRIBUTING.md (@eviltgummerer)
+- **PR #26313** (2026-12-23): Freeze v3.283.0 (@pulumi-bot)
+- **PR #26310** (2026-12-22): Fix relative local template paths in pulumi new (@iwahbe)
+- **PR #26309** (2026-12-22): Fix relative local template paths in pulumi policy new (@iwahbe)
+- **PR #26307** (2026-12-22): teach agents to use slog (@tgummerer)
+- **PR #26306** (closed): [sdkgen/python] Accept nested outputs in invokes while preserving plain argument types (@iwahbe)
+- **PR #26305** (2026-12-22): [sdkgen/python] Accept nested outputs by widening shared invoke argument types (@iwahbe)
 
 ---
 
@@ -2046,36 +2519,36 @@ My agent found this while profiling the
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Changelog for v3.282.0
+## X. race in replace with tests
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/engine/lifecycletest/replace_with_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c3965b3f`: Changelog for v3.282.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e4541b90`: race in replace with tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/engine/lifecycletest/replace_with_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-## 3.282.0 (2026-12-20)
-
-### Features
-
-- [auto] Add `logout` to the generated automation APIs for NodeJS, Python and Go [#25037](https://github.com/pulumi/pulumi/pull/25037)
-- [auto] Return JSON by default from most generated automation API commands that support it [#25661](https://github.com/pulumi/pulumi/pull/25661)
-- [auto] Add `plugin` commands to the generated automation APIs [#26143](https://github.com/pulumi/pulumi/pull/26143)
-- [auto] Add `policy` commands to the generated automation APIs [#26144](https://github.com/pulumi/pulumi/pull/26144)
-- [auto] Add `package` commands to the generated automation APIs [#26145](https://github.com/pulumi/pulumi/pull/26145)
-- [auto] Add `stack` commands to the generated automation APIs [#26146](https://github.com/pulumi/pulumi/pull/26146)
-
-### Bug Fixes
-
-- [cli/state] Fix `pulumi state rename` duplicating the `replaceWith` entries of other resources [#26225](https://github.com/pulumi/pulumi/pull/26225)
-- [cli/new] Prompt before running local plugin executables declared in a template's Pulumi.yaml [#26158](https://github.com/pulumi/pulumi/pull/26158)
-- [programgen/go] Fix invalid Go object literals for plain object properties [#26163](https
+	"sync"
+	var mu sync.Mutex
+					mu.Lock()
+					defer mu.Unlock()
+					mu.Lock()
+					defer mu.Unlock()
+	var mu sync.Mutex
+					mu.Lock()
+					defer mu.Unlock()
+					mu.Lock()
+					defer mu.Unlock()
+	var mu sync.Mutex
+					mu.Lock()
+					defer mu.Unlock()
+					mu.Lock()
+					defer mu.Unlock()
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2085,7 +2558,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c3965b3f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e4541b90` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

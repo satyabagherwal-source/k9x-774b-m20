@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T02:59:35.141Z",
+  "last_updated": "2026-12-23T03:11:11.497Z",
   "total_records": 4656,
   "domains": {
     "A": {
@@ -24871,8 +24871,8 @@
       "title": "Research & Knowledge Intelligence: mradermacher/gemma-4-31B-it-ARA-heretic-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-research-knowledge-intelligence-.md",
       "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
-      "content_hash": "77fa847cbb857df65ab4f50e2ce7bfbea0933ce8fecc45a5581535aa910de9a8",
-      "created_at": "2026-12-17T04:33:17.569Z"
+      "content_hash": "ab2cc74e0c130decdf8c93886b38583fe1a3a7565cc9570df3e1fee347b42f3b",
+      "created_at": "2026-12-23T03:10:50.519Z"
     },
     "domain_intelligence-technical-construction-intelligence-vercel-labs-agent-desktop-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vercel-labs-agent-desktop-core-invariants",
@@ -24982,8 +24982,8 @@
       "title": "Research & Knowledge Intelligence: hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings-research-knowledge-int.md",
       "repository": "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings",
-      "content_hash": "d0d6582c8be10ffc20e64cce0fc2b48541114d4c0a11904550b6154d207e8d8c",
-      "created_at": "2026-12-17T04:33:38.339Z"
+      "content_hash": "6a0c8b60e4da022279b2451c55750177b075a4117b38f8d07db9aed7d64fb4fb",
+      "created_at": "2026-12-23T03:11:08.705Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-woof-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-woof-core-invariants",
@@ -27190,8 +27190,8 @@
       "title": "Design Intelligence: sharkdp/bat Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-design-intelligence-sharkdp-bat-core-invariants.md",
       "repository": "sharkdp/bat",
-      "content_hash": "72ee7fe65c071bc8998ce5a35b53fdda5562f73365d787b9816ccd96b3d9fd43",
-      "created_at": "2026-12-19T18:09:29.745Z"
+      "content_hash": "9fbea63123be3a047f7a30200dc766725500a9c7b9b7fef47dcce2aa78402a63",
+      "created_at": "2026-12-23T03:10:53.516Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants",
@@ -27208,8 +27208,8 @@
       "title": "Design Intelligence: sharkdp-bat-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-learnings-design-intelligence-sharkdp-bat-learnings-core-invariants.md",
       "repository": "sharkdp-bat-learnings",
-      "content_hash": "32964ee3f64e643d5bb40e9edb3f67d7b6f1ea703ad42014711392cc2cc9fc05",
-      "created_at": "2026-12-19T18:09:46.155Z"
+      "content_hash": "1be29c3ef5df4b3cc3cb57ae074d704312a7bac3df7e95c451396ac802d2b740",
+      "created_at": "2026-12-23T03:11:07.703Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",
@@ -29441,8 +29441,8 @@
       "title": "Architecture Intelligence: pulumi-pulumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pulumi-pulumi-learnings-architecture-intelligence-pulumi-pulumi-learnings-core-i.md",
       "repository": "pulumi-pulumi-learnings",
-      "content_hash": "5d58f07c129e993c75cd734e2b3072fc9ca85e25ff3d18807d73fe5a11bedc15",
-      "created_at": "2026-12-20T18:00:22.118Z"
+      "content_hash": "bd475cf349d89672f41c6feed89323e94711190e4676514439d968cd90d8777f",
+      "created_at": "2026-12-23T03:11:11.497Z"
     },
     "domain_intelligence-architecture-intelligence-faker-js-faker-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-faker-js-faker-core-invariants",
@@ -34748,8 +34748,8 @@
       "title": "Architecture Intelligence: pulumi/pulumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pulumi-pulumi-architecture-intelligence-pulumi-pulumi-core-invariants.md",
       "repository": "pulumi/pulumi",
-      "content_hash": "fcc37dd45197eeafb008bd660aba9e082b1116a7779a08b1d502a67896145053",
-      "created_at": "2026-12-20T18:00:10.672Z"
+      "content_hash": "4eae919bc5266939c466e47bf9f35069a0e14f28ac4962f88c612fc6975cb0e6",
+      "created_at": "2026-12-23T03:11:03.093Z"
     },
     "domain_intelligence-content-information-intelligence-gluesql-gluesql-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-gluesql-gluesql-core-invariants",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T18:09:45.510Z",
+  "timestamp": "2026-12-23T03:11:07.150Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sharkdp-bat-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sharkdp-bat-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T18:09:45.510Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T03:11:07.150Z`  
 > **Learning ID**: `LEARN-EVO-sharkdp-bat-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sharkdp-bat-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source**: github ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
-> **Source Version**: `eb800cb0`  
+> **Source Version**: `4e78c0ab`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T18:09:26.961Z  
+> **Timestamp**: 2026-12-23T03:10:51.209Z  
 > **Learning ID**: `learn-github-sharkdp-bat`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T18:09:26.956Z  
+> **Harvest Timestamp**: 2026-12-23T03:10:51.205Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cat(1) clone with wings.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 61871 stars
+- **Stars / Engagement**: 61949 stars
 
 ---
 
@@ -640,319 +640,130 @@ impl AssetsMetadata {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `03965616` (2026-12-18)
-**Commit Message**: Preserve field-specific errors on context range overflow
+### Incident Patch 1: `ac697c32` (2026-12-21)
+**Commit Message**: fix(preprocessor): bound tab expansion by the terminal width
 
-**File**: `src/line_range.rs` (modified, +18/-1)
-```diff
-@@ -103,7 +103,7 @@ impl LineRange {
-                 // decimal bounds; usize::parse would also accept a leading '+'.
-                 let parse_bound = |value: &str, message: &'static str| -> Result<usize> {
-                     if !value.is_empty() && value.bytes().all(|b| b.is_ascii_digit()) {
--                        Ok(value.parse()?)
-+                        value.parse().map_err(|_| message.into())
-                     } else {
-                         Err(message.into())
-                     }
-@@ -358,6 +358,23 @@ fn test_parse_context_rejects_relative_bounds() {
-     assert!(LineRange::from("30::+2").is_err());
- }
- 
-+#[test]
-+fn test_parse_context_overflow_reports_invalid_bound() {
-+    let overflow = format!("{}0", usize::MAX);
-+    for (input, expected) in [
-+        (
-+            format!("{overflow}::2"),
-+            "Invalid line number in N::C format",
-+        ),
-+        (
-+            format!("1:2:{overflow}"),
-+            "Invalid context number in N:M:C format",
-+        ),
-+    ] {
-+        assert_eq!(LineRange::from(&input).unwrap_err().to_string(), expected);
-+    }
-+}
-+
- #[test]
- fn test_parse_context_fail() {
-     let range = LineRange::from("40::z");
-```
-
----
-
-### Incident Patch 2: `efcb8c7e` (2026-12-18)
-**Commit Message**: fix(preprocessor): bound the tab placeholder by the terminal width
-
-`bat -A` built the tab placeholder as wide as the whole `--tabs` value, so a
-large value such as `--tabs=4000000000` reserved gigabytes for a single tab
-and the process was killed by the OOM killer.
-
-Cap the placeholder at the terminal width, which it can never exceed, and
-never let a terminal width of zero produce an empty placeholder.
-
-Assisted-by: Instinct (AI coding assistant)
-
-**File**: `src/preprocessor.rs` (modified, +40/-1)
-```diff
-@@ -105,12 +105,17 @@ fn try_parse_utf8_char(input: &[u8]) -> Option<(char, usize)> {
- pub fn replace_nonprintable(
-     input: &[u8],
-     tab_width: usize,
-+    terminal_width: usize,
-     nonprintable_notation: NonprintableNotation,
- ) -> String {
-     const HEX: &[u8; 16] = b"0123456789ABCDEF";
-     let mut output = String::with_capacity(input.len() + input.len() / 8);
- 
-     let tab_width = if tab_width == 0 { 4 } else { tab_width };
-+    // A tab placeholder can never be wider than the terminal, so a huge `--tabs`
-+    // value must not allocate a placeholder of that width. Without this bound,
-+    // `--tabs=4000000000` made bat reserve gigabytes for a single tab.
-+    let max_placeholder_width = terminal_width.max(1);
-     let mut line_idx = 0;
- 
-     for chunk in input.utf8_chunks() {
-@@ -139,7 +144,8 @@ pub fn replace_nonprintable(
-                 match b {
-                     b' ' => output.push('·'),
-                     b'\t' => {
--                        let tab_stop = tab_width - ((line_idx - 1) % tab_width);
-+                        let tab_stop = (tab_width - ((line_idx - 1) % tab_width))
-+                            .min(max_placeholder_width);
-                         line_idx = 0;
-                         if tab_stop == 1 {
-                             output.push('↹');
-@@ -630,3 +636,36 @@ fn test_sanitize_for_terminal_idempotent_on_sanitized() {
-     assert!(!clean.contains('\x1b'));
-     assert!(!clean.contains('\x07'));
- }
-+
-+#[test]
-+fn test_replace_nonprintable_tab_placeholder() {
-+    // The placeholder fills the columns up to the next tab stop.
-+    assert_eq!(
-+        replace_nonprintable(b"a\tb", 4, 80, NonprintableNotation::Unicode),
-+        "a\u{251c}\u{2500}\u{2524}b"
-+    );
-+    // A tab stop that is one column wide has its own symbol.
-+    assert_eq!(
-+        replace_nonprintable(b"a\tb", 2, 80, NonprintableNotation::Unicode),
-+        "a\u{21b9}b"
-+    );
-+    // A tab at a column that is a multiple of the tab width spans the full width.
-+    assert_eq!(
-+        replace_nonprintable(b"abcd\te", 4, 80, NonprintableNotation::Unicode),
-+        "abcd\u{251c}\u{2500}\u{2500}\u{2524}e"
-+    );
-+}
-+
-+#[test]
-+fn test_replace_nonprintable_tab_placeholder_is_bounded_by_terminal_width() {
-+    // `--tabs` accepts a u32, so a placeholder must not be able to reserve
-+    // gigabytes for a single tab. It can never be wider than the terminal.
-+    let output = replace_nonprintable(b"a\tb", 4_000_000_000, 80, NonprintableNotation::Unicode);
-+    assert_eq!(output.chars().count(), 1 + 80 + 1);
-+    assert!(output.starts_with("a\u{251c}"), "unexpected: {output:?}");
-+    assert!(output.ends_with("\u{2524}b"), "unexpected: {output:?}");
-+
-+    // A terminal width of zero must not turn into an empty placeholder either.
-+    let output = replace_nonprintable(b"a\tb", 4, 0, NonprintableNotation::Unicode);
-+    assert_eq!(output, "a\u{21b9}b");
-+}
-```
-
-**File**: `src/printer.rs` (modified, +2/-0)
-```diff
-@@ -196,6 +196,7 @@ impl Printer for SimplePrinter<'_> {
-                 let line = replace_nonprintable(
-                     line_buffer,
-                     self.config.tab_width,
-+                    self.config.term_width,
-                     self.config.nonprintable_notation,
-                 );
-                 write!(handle, "{line}")?;
-@@ -785,6 +786,7 @@ impl Printer for InteractivePrinter<'_> {
-             replace_nonprintable(
-                 line_buffer,
-                 self.config.tab_width,
-+                self.config.term_width,
-                 self.config.nonprintable_notation,
-             )
-             .into()
-```
-
-**File**: `tests/integration_tests.rs` (modified, +37/-0)
-```diff
-@@ -6771,3 +6771,40 @@ fn ignored_suffix_enables_first_line_detection() {
-     // ...while the default (extension wins) stays plain and differs.
-     assert_ne!(default, forced_bash);
- }
-+
-+#[test]
-+fn show_all_tab_placeholder_is_bounded_by_the_terminal_width() {
-+    // `--tabs` accepts a u32. Expanding a tab used to reserve a placeholder of
-+    // that many columns, so a large value made bat abort with an allocation
-+    // failure (OOM) for a single tab.
-+    let output = bat()
-+        .arg("-A")
-+        .arg("--tabs=4000000000")
-+        .arg("--terminal-width=80")
-+        .arg("--paging=never")
-+        .write_stdin("a\tb\n")
-+        .assert()
-+        .success()
-+        .get_output()
-+        .stdout
-+        .clone();
-+
-+    let text = from_utf8(&output).expect("valid UTF-8");
-+    assert!(text.starts_with("a\u{251c}"), "unexpected output: {text:?}");
-+    assert!(text.ends_with("\u{2524}b\u{240a}\n"), "unexpected output: {text:?}");
-+    // The placeholder fills the terminal width and nothing more: 'a', the
-+    // placeholder, 'b' and the visible line feed ('-A' shows it as U+240A).
-+    assert_eq!(text.trim_end_matches('\n').chars().count(), 1 + 80 + 1 + 1);
-+}
-+
-+#[test]
-+fn show_all_tab_placeholder_respects_tabs_option() {
-+    bat()
-+        .arg("-A")
-+        .arg("--tabs=4")
-+        .arg("--paging=never")
-+        .write_stdin("a\tb\n")
-+        .assert()
-+        .success()
-+        .stdout("a\u{251c}\u{2500}\u{2524}b\u{240a}\n");
-+}
-```
-
----
-
-### Incident Patch 3: `eb800cb0` (2026-12-19)
-**Commit Message**: Merge pull request #4252 from xerxes0001/fix/bounded-tab-placeholder
-
-fix(preprocessor): bound the tab placeholder by the terminal width
+Without `--show-all`, a large `--tabs` value still made `expand_tabs` push that many spaces per tab, so a single tab could allocate gigabytes and get bat OOM-killed. Cap the expanded tab at the terminal width, like the `-A` placeholder bound in #4252.
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -31,6 +31,7 @@
- - Apply the config file, `BAT_OPTS` and the option variables such as `BAT_STYLE` when the first argument is a file named `cache`, see #4247 (@ynaamane)
- - Reject relative bounds in the three-part `--line-range`/`--highlight-line` context syntax instead of parsing an inverted range, see #4229 (@passionworkeer)
- - Do not invoke the pager for `-h`/`--help` when stdout is not a terminal, and honor `--paging=always` and `-pp`, see #4253 (@hvboq)
-+- Bound the `-A` tab placeholder by the terminal width, so a huge `--tabs` value no longer reserves gigabytes for a single tab and gets the process OOM-killed, see #4252 (@xerxes0001)
+@@ -12,6 +12,7 @@
  
- ## Other
+ ## Bugfixes
  
++- Bound tab expansion by the terminal width, so a huge `--tabs` value no longer reserves gigabytes for a single tab and gets the process OOM-killed without `-A`, see #4269 (@BlueX888)
+ - Make `--help`, `-h`, `--diagnostic` and the info flags (`--config-file`, `--config-dir`, `--cache-dir`, `--acknowledgements`, `--completion`, `--generate-config-file`) work when `BAT_STYLE`, `BAT_TABS`, `BAT_WIDTH` or `BAT_PAGING` is invalid, and make the info flags work when the config file or `BAT_OPTS` is invalid, see #4274 (@BlueX888)
+ - Preserve leading indentation and avoid a blank first line when `--wrap=word` wraps a first word wider than the terminal, see #4270 (@BlueX888)
+ - Avoid printing a body separator or orphan grid footer for empty files when `--show-all` or `--binary=as-text` is used, see #4254 (@peakoshi)
 ```
 
-**File**: `src/preprocessor.rs` (modified, +40/-1)
+**File**: `src/preprocessor.rs` (modified, +34/-4)
 ```diff
-@@ -105,12 +105,17 @@ fn try_parse_utf8_char(input: &[u8]) -> Option<(char, usize)> {
- pub fn replace_nonprintable(
-     input: &[u8],
-     tab_width: usize,
-+    terminal_width: usize,
-     nonprintable_notation: NonprintableNotation,
- ) -> String {
-     const HEX: &[u8; 16] = b"0123456789ABCDEF";
-     let mut output = String::with_capacity(input.len() + input.len() / 8);
+@@ -27,8 +27,14 @@ fn push_repeated_dashes(buf: &mut String, mut count: usize) {
+     }
+ }
  
-     let tab_width = if tab_width == 0 { 4 } else { tab_width };
-+    // A tab placeholder can never be wider than the terminal, so a huge `--tabs`
-+    // value must not allocate a placeholder of that width. Without this bound,
-+    // `--tabs=4000000000` made bat reserve gigabytes for a single tab.
-+    let max_placeholder_width = terminal_width.max(1);
-     let mut line_idx = 0;
+-/// Expand tabs like an ANSI-enabled expand(1).
+-pub(crate) fn expand_tabs<'a>(line: &'a str, width: usize, cursor: &mut usize) -> Cow<'a, str> {
++/// Expand tabs like an ANSI-enabled expand(1), emitting at most `max_spaces`
++/// spaces per tab so a huge `--tabs` value cannot allocate unbounded output.
++pub(crate) fn expand_tabs<'a>(
++    line: &'a str,
++    width: usize,
++    max_spaces: usize,
++    cursor: &mut usize,
++) -> Cow<'a, str> {
+     if !has_ansi_introducer(line) {
+         if !line.as_bytes().contains(&b'\t') {
+             *cursor += line.len();
+@@ -42,7 +48,7 @@ pub(crate) fn expand_tabs<'a>(line: &'a str, width: usize, cursor: &mut usize) -
+                 *cursor += index;
+                 buffer.push_str(&rest[..index]);
+             }
+-            let spaces = width - (*cursor % width);
++            let spaces = (width - (*cursor % width)).min(max_spaces);
+             *cursor += spaces;
+             push_repeated_spaces(&mut buffer, spaces);
+             rest = &rest[index + 1..];
+@@ -66,7 +72,7 @@ pub(crate) fn expand_tabs<'a>(line: &'a str, width: usize, cursor: &mut usize) -
+                     }
  
-     for chunk in input.utf8_chunks() {
-@@ -139,7 +144,8 @@ pub fn replace_nonprintable(
-                 match b {
-                     b' ' => output.push('·'),
-                     b'\t' => {
--                        let tab_stop = tab_width - ((line_idx - 1) % tab_width);
-+                        let tab_stop =
-+                            (tab_width - ((line_idx - 1) % tab_width)).min(max_placeholder_width);
-                         line_idx = 0;
-                         if tab_stop == 1 {
-                             output.push('↹');
-@@ -630,3 +636,36 @@ fn test_sanitize_for_terminal_idempotent_on_sanitized() {
-     assert!(!clean.contains('\x1b'));
-     assert!(!clean.contains('\x07'));
+                     // Add tab.
+-                    let spaces = width - (*cursor % width);
++                    let spaces = (width - (*cursor % width)).min(max_spaces);
+                     *cursor += spaces;
+                     push_repeated_spaces(&mut buffer, spaces);
+ 
+@@ -669,3 +675,27 @@ fn test_replace_nonprintable_tab_placeholder_is_bounded_by_terminal_width() {
+     let output = replace_nonprintable(b"a\tb", 4, 0, NonprintableNotation::Unicode);
+     assert_eq!(output, "a\u{21b9}b");
  }
 +
 +#[test]
-+fn test_replace_nonprintable_tab_placeholder() {
-+    // The placeholder fills the columns up to the next tab stop.
-+    assert_eq!(
-+        replace_nonprintable(b"a\tb", 4, 80, NonprintableNotation::Unicode),
-+        "a\u{251c}\u{2500}\u{2524}b"
-+    );
-+    // A tab stop that is one column wide has its own symbol.
-+    assert_eq!(
-+        replace_nonprintable(b"a\tb", 2, 80, NonprintableNotation::Unicode),
-+        "a\u{21b9}b"
-+    );
-+    // A tab at a column that is a multiple of the tab width spans the full width.
-+    assert_eq!(
-+        replace_nonprintable(b"abcd\te", 4, 80, NonprintableNotation::Unicode),
-+        "abcd\u{251c}\u{2500}\u{2500}\u{2524}e"
-+    );
-+}
++fn test_expand_tabs_is_bounded_by_max_spaces() {
++    // Tab stops are unchanged when the tab width is below the bound.
++    let mut cursor = 0;
++    assert_eq!(expand_tabs("a\tb", 4, 80, &mut cursor), "a   b");
++    assert_eq!(cursor, 5);
 +
-+#[test]
-+fn test_replace_nonprintable_tab_placeholder_is_bounded_by_terminal_width() {
-+    // `--tabs` accepts a u32, so a placeholder must not be able to reserve
-+    // gigabytes for a single tab. It can never be wider than the terminal.
-+    let output = replace_nonprintable(b"a\tb", 4_000_000_000, 80, NonprintableNotation::Unicode);
-+    assert_eq!(output.chars().count(), 1 + 80 + 1);
-+    assert!(output.starts_with("a\u{251c}"), "unexpected: {output:?}");
-+    assert!(output.ends_with("\u{2524}b"), "unexpected: {output:?}");
++    // A huge tab width must not expand a single tab beyond `max_spaces`,
++    // in both the plain and the ANSI-aware path.
++    let mut cursor = 0;
++    assert_eq!(
++        expand_tabs("a\tb", 4_000_000_000, 80, &mut cursor),
++        format!("a{}b", " ".repeat(80))
++    );
++    assert_eq!(cursor, 82);
 +
-+    // A terminal width of zero must not turn into an empty placeholder either.
-+    let output = replace_nonprintable(b"a\tb", 4, 0, NonprintableNotation::Unicode);
-+    assert_eq!(output, "a\u{21b9}b");
++    let mut cursor = 0;
++    assert_eq!(
++        expand_tabs("\x1b[31ma\tb\x1b[0m", 4_000_000_000, 80, &mut cursor),
++        format!("\x1b[31ma{}b\x1b[0m", " ".repeat(80))
++    );
++    assert_eq!(cursor, 82);
 +}
 ```
 
-**File**: `src/printer.rs` (modified, +2/-0)
+**File**: `src/printer.rs` (modified, +6/-1)
 ```diff
-@@ -196,6 +196,7 @@ impl Printer for SimplePrinter<'_> {
-                 let line = replace_nonprintable(
-                     line_buffer,
-                     self.config.tab_width,
-+                    self.config.term_width,
-                     self.config.nonprintable_notation,
-                 );
-                 write!(handle, "{line}")?;
-@@ -786,6 +787,7 @@ impl Printer for InteractivePrinter<'_> {
-             replace_nonprintable(
-                 line_buffer,
-                 self.config.tab_width,
-+                self.config.term_width,
-                 self.config.nonprintable_notation,
-             )
-             .into()
+@@ -504,7 +504,12 @@ impl<'a> InteractivePrinter<'a> {
+ 
+     fn preprocess<'b>(&self, text: &'b str, cursor: &mut usize) -> Cow<'b, str> {
+         if self.config.tab_width > 0 {
+-            return expand_tabs(text, self.config.tab_width, cursor);
++            return expand_tabs(
++                text,
++                self.config.tab_width,
++                self.config.term_width.max(1),
++                cursor,
++            );
+         }
+ 
+         *cursor += text.len();
 ```
 
-**File**: `tests/integration_tests.rs` (modified, +40/-0)
+**File**: `tests/integration_tests.rs` (modified, +32/-0)
 ```diff
-@@ -6833,3 +6833,43 @@ fn ignored_suffix_enables_first_line_detection() {
-     // ...while the default (extension wins) stays plain and differs.
-     assert_ne!(default, forced_bash);
+@@ -7117,3 +7117,35 @@ fn show_all_tab_placeholder_respects_tabs_option() {
+         .success()
+         .stdout("a\u{251c}\u{2500}\u{2524}b\u{240a}\n");
  }
 +
 +#[test]
-+fn show_all_tab_placeholder_is_bounded_by_the_terminal_width() {
-+    // `--tabs` accepts a u32. Expanding a tab used to reserve a placeholder of
-+    // that many columns, so a large value made bat abort with an allocation
-+    // failure (OOM) for a single tab.
++fn tabs_expansion_is_bounded_by_the_terminal_width() {
++    // `--tabs` accepts a u32. Without `-A`, a tab was expanded to the full
++    // value, so a large `--tabs` value made bat allocate gigabytes for a
++    // single tab and get OOM-killed.
 +    let output = bat()
-+        .arg("-A")
-+        .arg("--tabs=4000000000")
-+        .arg("--terminal-width=80")
-+        .arg("--paging=never")
++        .args([
++            "--tabs=10000000",
++            "--terminal-width=80",
++            "--style=plain",
++            "--decorations=always",
++            "--color=never",
++            "--wrap=never",
++            "--paging=never",
++        ])
 +        .write_stdin("a\tb\n")
 +        .assert()
 +        .success()
@@ -960,37 +771,184 @@ fix(preprocessor): bound the tab placeholder by the terminal width
 +        .stdout
 +        .clone();
 +
-+    let text = from_utf8(&output).expect("valid UTF-8");
-+    assert!(text.starts_with("a\u{251c}"), "unexpected output: {text:?}");
 +    assert!(
-+        text.ends_with("\u{2524}b\u{240a}\n"),
-+        "unexpected output: {text:?}"
++        output.len() < 1000,
++        "a single tab expanded to {} bytes",
++        output.len()
 +    );
-+    // The placeholder fills the terminal width and nothing more: 'a', the
-+    // placeholder, 'b' and the visible line feed ('-A' shows it as U+240A).
-+    assert_eq!(text.trim_end_matches('\n').chars().count(), 1 + 80 + 1 + 1);
-+}
-+
-+#[test]
-+fn show_all_tab_placeholder_respects_tabs_option() {
-+    bat()
-+        .arg("-A")
-+        .arg("--tabs=4")
-+        .arg("--paging=never")
-+        .write_stdin("a\tb\n")
-+        .assert()
-+        .success()
-+        .stdout("a\u{251c}\u{2500}\u{2524}b\u{240a}\n");
++    // The tab is capped at the terminal width: 'a', 80 spaces, 'b'.
++    let text = from_utf8(&output).expect("valid UTF-8");
++    assert_eq!(text, format!("a{}b\n", " ".repeat(80)));
 +}
 ```
 
+---
+
+### Incident Patch 2: `e81fe33a` (2026-12-21)
+**Commit Message**: fix: ignore empty option environment variables
+
+An exported BAT_STYLE, BAT_TABS, BAT_WIDTH or BAT_PAGING with an empty value was turned into an empty --option= argument on the command line. Clap rejects it, so every bat invocation failed until the variable was unset, even when the command line supplied a valid style.
+
+Skip empty values for these four variables while leaving BAT_PAGER empty intact, since an empty pager intentionally disables paging. Add integration coverage for each variable and for a command-line style override.
+
+Fixes https://github.com/sharkdp/bat/issues/4291
+
+Signed-off-by: Prince Eleje <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -12,6 +12,7 @@
+ 
+ ## Bugfixes
+ 
++- Treat an empty `BAT_STYLE`, `BAT_TABS`, `BAT_WIDTH` or `BAT_PAGING` as unset instead of passing an empty option value that makes `bat` exit with an error, see #4291 (@lejeprince)
+ - Avoid an empty leading line when a character wider than the terminal line (e.g. a double-width character at `--terminal-width=1`) wraps with `--wrap=character` or `--wrap=word`, see #4272 (@BlueX888)
+ - Bound tab expansion by the terminal width, so a huge `--tabs` value no longer reserves gigabytes for a single tab and gets the process OOM-killed without `-A`, see #4269 (@BlueX888)
+ - Make `--help`, `-h`, `--diagnostic` and the info flags (`--config-file`, `--config-dir`, `--cache-dir`, `--acknowledgements`, `--completion`, `--generate-config-file`) work when `BAT_STYLE`, `BAT_TABS`, `BAT_WIDTH` or `BAT_PAGING` is invalid, and make the info flags work when the config file or `BAT_OPTS` is invalid, see #4274 (@BlueX888)
+```
+
+**File**: `src/bin/bat/config.rs` (modified, +8/-3)
+```diff
+@@ -183,9 +183,14 @@ pub fn get_args_from_env_vars() -> Vec<OsString> {
+     ]
+     .iter()
+     .filter_map(|(flag, key)| {
+-        env::var(key)
+-            .ok()
+-            .map(|var| [flag.to_string(), var].join("="))
++        let value = env::var(key).ok()?;
++        // An empty value for these options is rejected by the argument parser, so treat it as unset.
++        // BAT_PAGER="" deliberately disables paging and is kept.
++        if value.is_empty() && matches!(*key, "BAT_TABS" | "BAT_WIDTH" | "BAT_PAGING" | "BAT_STYLE")
++        {
++            return None;
++        }
++        Some([flag.to_string(), value].join("="))
+     })
+     .map(|a| a.into())
+     .collect()
+```
+
+**File**: `tests/integration_tests.rs` (modified, +25/-0)
+```diff
+@@ -2568,6 +2568,31 @@ fn env_var_bat_paging() {
+     });
+ }
+ 
++#[test]
++fn empty_selection_env_vars_are_ignored() {
++    for key in ["BAT_STYLE", "BAT_TABS", "BAT_WIDTH", "BAT_PAGING"] {
++        bat()
++            .env(key, "")
++            .arg("test.txt")
++            .assert()
++            .success()
++            .stdout("hello world\n")
++            .stderr("");
++    }
++}
++
++#[test]
++fn empty_bat_style_does_not_override_command_line_style() {
++    bat()
++        .env("BAT_STYLE", "")
++        .arg("--style=plain")
++        .arg("test.txt")
++        .assert()
++        .success()
++        .stdout("hello world\n")
++        .stderr("");
++}
++
+ #[test]
+ fn basic_set_terminal_title() {
+     bat()
+```
+
+---
+
+### Incident Patch 3: `4e78c0ab` (2026-12-22)
+**Commit Message**: Merge pull request #4295 from lejeprince/fix/empty-option-env-vars
+
+fix: ignore empty option environment variables
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -12,6 +12,7 @@
+ 
+ ## Bugfixes
+ 
++- Treat an empty `BAT_STYLE`, `BAT_TABS`, `BAT_WIDTH` or `BAT_PAGING` as unset instead of passing an empty option value that makes `bat` exit with an error, see #4295 (@lejeprince)
+ - Ignore `#` comments after an option in the config file and `BAT_OPTS` on Windows, so the words of the comment are not read as file names, see #4300 (@sevenv1)
+ - Avoid an empty leading line when a character wider than the terminal line (e.g. a double-width character at `--terminal-width=1`) wraps with `--wrap=character` or `--wrap=word`, see #4272 (@BlueX888)
+ - Bound tab expansion by the terminal width, so a huge `--tabs` value no longer reserves gigabytes for a single tab and gets the process OOM-killed without `-A`, see #4269 (@BlueX888)
+```
+
+**File**: `src/bin/bat/config.rs` (modified, +8/-3)
+```diff
+@@ -183,9 +183,14 @@ pub fn get_args_from_env_vars() -> Vec<OsString> {
+     ]
+     .iter()
+     .filter_map(|(flag, key)| {
+-        env::var(key)
+-            .ok()
+-            .map(|var| [flag.to_string(), var].join("="))
++        let value = env::var(key).ok()?;
++        // An empty value for these options is rejected by the argument parser, so treat it as unset.
++        // BAT_PAGER="" deliberately disables paging and is kept.
++        if value.is_empty() && matches!(*key, "BAT_TABS" | "BAT_WIDTH" | "BAT_PAGING" | "BAT_STYLE")
++        {
++            return None;
++        }
++        Some([flag.to_string(), value].join("="))
+     })
+     .map(|a| a.into())
+     .collect()
+```
+
+**File**: `tests/integration_tests.rs` (modified, +25/-0)
+```diff
+@@ -2568,6 +2568,31 @@ fn env_var_bat_paging() {
+     });
+ }
+ 
++#[test]
++fn empty_selection_env_vars_are_ignored() {
++    for key in ["BAT_STYLE", "BAT_TABS", "BAT_WIDTH", "BAT_PAGING"] {
++        bat()
++            .env(key, "")
++            .arg("test.txt")
++            .assert()
++            .success()
++            .stdout("hello world\n")
++            .stderr("");
++    }
++}
++
++#[test]
++fn empty_bat_style_does_not_override_command_line_style() {
++    bat()
++        .env("BAT_STYLE", "")
++        .arg("--style=plain")
++        .arg("test.txt")
++        .assert()
++        .success()
++        .stdout("hello world\n")
++        .stderr("");
++}
++
+ #[test]
+ fn basic_set_terminal_title() {
+     bat()
+```
+
 #### Recent Merged Pull Requests:
-- **PR #4254** (2026-12-18): Fix grid border on empty files with --show-all or --binary=as-text (@peakoshi)
-- **PR #4253** (2026-12-18): Do not invoke the pager for -h/--help when stdout is not a terminal (@hvboq)
-- **PR #4252** (2026-12-19): fix(preprocessor): bound the tab placeholder by the terminal width (@xerxes0001)
-- **PR #4249** (2026-12-18): ci: cache Rust dependencies in CICD workflow (@JaviCKP)
-- **PR #4248** (2026-12-18): Fix --wrap=word leaving trailing whitespace at line breaks (@BlueX888)
-- **PR #4247** (2026-12-16): Keep the configuration active when printing a file named cache (@ynaamane)
+- **PR #4300** (2026-12-22): Ignore inline comments in the config file on Windows (@sevenv1)
+- **PR #4295** (2026-12-22): fix: ignore empty option environment variables (@lejeprince)
+- **PR #4274** (2026-12-21): Keep help and info flags working with an invalid config or BAT_* option variables (@BlueX888)
+- **PR #4272** (2026-12-21): Avoid an empty leading line when a grapheme wider than the line wraps (@BlueX888)
+- **PR #4270** (2026-12-21): Fix --wrap=word dropping leading indentation before a wide first word (@BlueX888)
+- **PR #4269** (2026-12-21): Fix unbounded tab expansion for huge --tabs values (@BlueX888)
 
 ---
 
@@ -1010,48 +968,31 @@ fix(preprocessor): bound the tab placeholder by the terminal width
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Preserve field-specific errors on context range overflow
+## X. preprocessor): bound tab expansion by the terminal width
 
 **RULE**:
-When implementing operations in `src/line_range.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `03965616`: Preserve field-specific errors on context range overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ac697c32`: preprocessor): bound tab expansion by the terminal width. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/line_range.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                        value.parse().map_err(|_| message.into())
-#[test]
-fn test_parse_context_overflow_reports_invalid_bound() {
-    let overflow = format!("{}0", usize::MAX);
-    for (input, expected) in [
-        (
-            format!("{overflow}::2"),
-            "Invalid line number in N::C format",
-        ),
-        (
-            format!("1:2:{overflow}"),
-            "Invalid context number in N:M:C format",
-        ),
-    ] {
-        assert_eq!(LineRange::from(&input).unwrap_err().to_string(), expected);
-    }
-}
-
+- Bound tab expansion by the terminal width, so a huge `--tabs` value no longer reserves gigabytes for a single tab and gets the process OOM-killed without `-A`, see #4269 (@BlueX888)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                        Ok(value.parse()?)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `03965616` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ac697c32` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

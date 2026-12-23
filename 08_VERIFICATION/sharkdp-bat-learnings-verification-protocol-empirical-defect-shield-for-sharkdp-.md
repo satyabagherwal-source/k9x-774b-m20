@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T09:54:29.064Z",
+  "timestamp": "2026-12-23T03:11:07.150Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sharkdp-bat-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sharkdp-bat-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T09:54:29.064Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T03:11:07.150Z`  
 > **Learning ID**: `LEARN-EVO-sharkdp-bat-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source**: github ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
-> **Source Version**: `486090bd`  
+> **Source Version**: `4e78c0ab`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T09:54:19.430Z  
+> **Timestamp**: 2026-12-23T03:10:51.209Z  
 > **Learning ID**: `learn-github-sharkdp-bat`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T09:54:19.242Z  
+> **Harvest Timestamp**: 2026-12-23T03:10:51.205Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A cat(1) clone with wings.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 61909 stars
+- **Stars / Engagement**: 61949 stars
 
 ---
 
@@ -637,486 +637,315 @@ impl AssetsMetadata {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `486090bd` (2026-12-19)
-**Commit Message**: Merge pull request #4256 from Majkey25/syntax/msbuild-project-files
+### Incident Patch 1: `ac697c32` (2026-12-21)
+**Commit Message**: fix(preprocessor): bound tab expansion by the terminal width
 
-Highlight F# and Visual C++ project files as XML
+Without `--show-all`, a large `--tabs` value still made `expand_tabs` push that many spaces per tab, so a single tab could allocate gigabytes and get bat OOM-killed. Cap the expanded tab at the terminal width, like the `-A` placeholder bound in #4252.
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -2,6 +2,7 @@
+@@ -12,6 +12,7 @@
  
- ## Features
+ ## Bugfixes
  
-+- Map F# and Visual C++ project files (`.fsproj`, `.vcxproj`, `.vcxproj.filters`) to XML syntax highlighting, see #4256 (@Majkey25)
- - Map `.flake8`, `.pypirc` and `pip.conf` to INI syntax highlighting, see #4169 (@Harp404)
- - Map `.ignore` (read by ripgrep and fd) to Git Ignore syntax highlighting, see #4168 (@Harp404)
- - Map `composer.lock` and `deno.lock` to JSON syntax highlighting, see #4179 (@shreyanshj10)
++- Bound tab expansion by the terminal width, so a huge `--tabs` value no longer reserves gigabytes for a single tab and gets the process OOM-killed without `-A`, see #4269 (@BlueX888)
+ - Make `--help`, `-h`, `--diagnostic` and the info flags (`--config-file`, `--config-dir`, `--cache-dir`, `--acknowledgements`, `--completion`, `--generate-config-file`) work when `BAT_STYLE`, `BAT_TABS`, `BAT_WIDTH` or `BAT_PAGING` is invalid, and make the info flags work when the config file or `BAT_OPTS` is invalid, see #4274 (@BlueX888)
+ - Preserve leading indentation and avoid a blank first line when `--wrap=word` wraps a first word wider than the terminal, see #4270 (@BlueX888)
+ - Avoid printing a body separator or orphan grid footer for empty files when `--show-all` or `--binary=as-text` is used, see #4254 (@peakoshi)
 ```
 
-**File**: `src/syntax_mapping.rs` (modified, +19/-0)
+**File**: `src/preprocessor.rs` (modified, +34/-4)
 ```diff
-@@ -389,6 +389,25 @@ mod tests {
-         }
+@@ -27,8 +27,14 @@ fn push_repeated_dashes(buf: &mut String, mut count: usize) {
      }
+ }
  
-+    #[test]
-+    fn builtin_mappings_map_msbuild_projects_to_xml() {
-+        let map = SyntaxMapping::new();
-+
-+        for path in [
-+            "/path/to/app.fsproj",
-+            "/path/to/app.vcxproj",
-+            "/path/to/app.vcxproj.filters",
-+        ] {
-+            assert_eq!(
-+                map.get_syntax_for(path),
-+                Some(MappingTarget::MapTo("XML")),
-+                "{path} should map to XML"
-+            );
-+        }
-+        assert_eq!(map.get_syntax_for("/path/to/app.filters"), None);
-+        assert_eq!(map.get_syntax_for("/path/to/app.vcxproj.other"), None);
-+    }
-+
-     #[test]
-     fn builtin_mappings_map_lazarus_programs_to_pascal() {
-         let map = SyntaxMapping::new();
-```
-
-**File**: `src/syntax_mapping/builtins/common/50-dotnet-xml.toml` (modified, +10/-1)
-```diff
-@@ -1,2 +1,11 @@
- [mappings]
--"XML" = ["*.csproj", "*.vbproj", "*.props", "*.targets", "*.slnx"]
-+"XML" = [
-+    "*.csproj",
-+    "*.fsproj",
-+    "*.vbproj",
-+    "*.vcxproj",
-+    "*.vcxproj.filters",
-+    "*.props",
-+    "*.targets",
-+    "*.slnx",
-+]
-```
-
----
-
-### Incident Patch 2: `38305c34` (2026-12-19)
-**Commit Message**: Merge branch 'master' into syntax/msbuild-project-files
-
-**File**: `CHANGELOG.md` (modified, +5/-0)
-```diff
-@@ -25,14 +25,17 @@
- - Only use 24-bit colors in `--help` when `COLORTERM` is `truecolor` or `24bit`, like regular file output, see #4190 (@AresWei)
- - Highlight the right lines for `--highlight-line` ranges that count from the end of the file (`-N:`, `:-N`), see #4199 (@konaito)
- - Only color the `[bat error]` and `[bat warning]` prefixes when stderr is a terminal. Closes #4194, see #4195 (@konaito)
-+- Make a `--style` made only of `+`/`-` modifiers (e.g. `--style=-grid`) build on the default style when the output is not a terminal, instead of on `plain`, see #4232 (@alex00010)
- - Detect the syntax from the first line of UTF-16 input, such as a shebang or an XML declaration, see #4238 (@ynaamane)
-+- Don't print a `--style=rule` separator before the first file when an empty file comes first, see #4240 (@kiingxo)
- - Exit quietly instead of panicking when the output of `bat cache` without arguments is closed early, like the other auxiliary outputs, see #4241 (@ynaamane)
- - Read a config file saved as UTF-16 with a byte order mark (what `>` and `Out-File` write in Windows PowerShell 5.1) instead of silently ignoring it, see #4226 (@Zacharon)
- - Fix `--sanitize` passing through the zero-width format characters U+2060..U+2064 (word joiner, invisible operators) and U+206A..U+206F, see #4246 (@ynaamane)
- - Apply the config file, `BAT_OPTS` and the option variables such as `BAT_STYLE` when the first argument is a file named `cache`, see #4247 (@ynaamane)
- - Reject relative bounds in the three-part `--line-range`/`--highlight-line` context syntax instead of parsing an inverted range, see #4229 (@passionworkeer)
- - Do not invoke the pager for `-h`/`--help` when stdout is not a terminal, and honor `--paging=always` and `-pp`, see #4253 (@hvboq)
- - Bound the `-A` tab placeholder by the terminal width, so a huge `--tabs` value no longer reserves gigabytes for a single tab and gets the process OOM-killed, see #4252 (@xerxes0001)
-+- Keep apostrophes in pager paths on Windows, so a pager under `C:\Users\O'Neil\` is found instead of failing with "Could not parse pager command", see #4236 (@YuranStephan)
- 
- ## Other
- 
-@@ -49,6 +52,8 @@
- 
- ## Syntaxes
- 
-+- Map `C:\ProgramData\ssh\administrators_authorized_keys`, the OpenSSH for Windows key file for administrators, to Authorized Keys, see #4235 (@YuranStephan)
-+
- ## Themes
- 
- ## `bat` as a library
-```
-
-**File**: `src/controller.rs` (modified, +3/-2)
-```diff
-@@ -215,8 +215,9 @@ impl Controller<'_> {
-             )?)
-         };
- 
--        // `--quiet-empty` prints nothing at all for an empty input.
--        let skipped = self.config.quiet_empty && opened_input.reader.content_type.is_none();
-+        // An empty input prints nothing at all with `--quiet-empty`, or when there is no header.
-+        let skipped = opened_input.reader.content_type.is_none()
-+            && (self.config.quiet_empty || !self.config.style_components.header());
- 
-         self.print_file(
-             &mut *printer,
-```
-
-**File**: `src/pager.rs` (modified, +29/-3)
-```diff
-@@ -148,18 +148,21 @@ pub(crate) fn split_command(cmd: &str) -> Result<Vec<String>, ParseError> {
- 
- /// Like `shell_words::split`, but `\` is not an escape character, since it is
- /// the path separator on Windows: `C:\tools\less.exe` must not become
--/// `C:toolsless.exe`. Single and double quotes still group words.
-+/// `C:toolsless.exe`. Single and double quotes still group words, but a `'`
-+/// between two letters or digits is an apostrophe, as in
-+/// `C:\Users\O'Neil\less.exe`, not the start of a quote.
- fn split_command_windows(cmd: &str) -> Result<Vec<String>, ParseError> {
-     let mut words = Vec::new();
-     let mut word = String::new();
-     let mut in_word = false;
-     let mut quote = None;
- 
--    for c in cmd.chars() {
-+    let chars: Vec<char> = cmd.chars().collect();
-+    for (i, &c) in chars.iter().enumerate() {
-         match quote {
-             Some(q) if c == q => quote = None,
-             Some(_) => word.push(c),
--            None if c == '"' || c == '\'' => {
-+            None if c == '"' || (c == '\'' && !is_apostrophe(&chars, i)) => {
-                 quote = Some(c);
-                 in_word = true;
+-/// Expand tabs like an ANSI-enabled expand(1).
+-pub(crate) fn expand_tabs<'a>(line: &'a str, width: usize, cursor: &mut usize) -> Cow<'a, str> {
++/// Expand tabs like an ANSI-enabled expand(1), emitting at most `max_spaces`
++/// spaces per tab so a huge `--tabs` value cannot allocate unbounded output.
++pub(crate) fn expand_tabs<'a>(
++    line: &'a str,
++    width: usize,
++    max_spaces: usize,
++    cursor: &mut usize,
++) -> Cow<'a, str> {
+     if !has_ansi_introducer(line) {
+         if !line.as_bytes().contains(&b'\t') {
+             *cursor += line.len();
+@@ -42,7 +48,7 @@ pub(crate) fn expand_tabs<'a>(line: &'a str, width: usize, cursor: &mut usize) -
+                 *cursor += index;
+                 buffer.push_str(&rest[..index]);
              }
-@@ -185,6 +188,14 @@ fn split_command_windows(cmd: &str) -> Result<Vec<String>, ParseError> {
-     Ok(words)
- }
+-            let spaces = width - (*cursor % width);
++            let spaces = (width - (*cursor % width)).min(max_spaces);
+             *cursor += spaces;
+             push_repeated_spaces(&mut buffer, spaces);
+             rest = &rest[index + 1..];
+@@ -66,7 +72,7 @@ pub(crate) fn expand_tabs<'a>(line: &'a str, width: usize, cursor: &mut usize) -
+                     }
  
-+fn is_apostrophe(chars: &[char], i: usize) -> bool {
-+    let alnum = |j: Option<usize>| {
-+        j.and_then(|j| chars.get(j))
-+            .is_some_and(|c| c.is_alphanumeric())
-+    };
-+    alnum(i.checked_sub(1)) && alnum(Some(i + 1))
-+}
-+
- #[cfg(test)]
- mod tests {
-     use super::split_command_windows;
-@@ -204,6 +215,20 @@ mod tests {
-             ),
-             (r#"less --prompt="a b" """#, &["less", "--prompt=a b", ""]),
-             ("  less   -R  ", &["less", "-R"]),
-+            (r"C:\Users\O'Neil\less.exe", &[r"C:\Users\O'Neil\less.exe"]),
-+            (
-+                r"C:\Users\O'Neil\less.exe -R",
-+                &[r"C:\Users\O'Neil\less.exe", "-R"],
-+            ),
-+            (
-+                r#""C:\Users\O'Neil\less.exe" -R"#,
-+                &[r"C:\Users\O'Neil\less.exe", "-R"],
-+            ),
-+            (r"less --prompt='a b'", &["less", "--prompt=a b"]),
-+            (
-+                r"C:\Users\Dell's\O'Neil\less.exe",
-+                &[r"C:\Users\Dell's\O'Neil\less.exe"],
-+            ),
-             ("", &[]),
-         ];
-         for (cmd, expected) in cases {
-@@ -214,5 +239,6 @@ mod tests {
-     #[test]
-     fn split_command_windows_rejects_unclosed_quote() {
-         assert!(split_command_windows(r#""C:\tools\less.exe"#).is_err());
-+        assert!(split_command_windows(r#""C:\Users\O'Neil\less.exe"#).is_err());
-     }
+                     // Add tab.
+-                    let spaces = width - (*cursor % width);
++                    let spaces = (width - (*cursor % width)).min(max_spaces);
+                     *cursor += spaces;
+                     push_repeated_spaces(&mut buffer, spaces);
+ 
+@@ -669,3 +675,27 @@ fn test_replace_nonprintable_tab_placeholder_is_bounded_by_terminal_width() {
+     let output = replace_nonprintable(b"a\tb", 4, 0, NonprintableNotation::Unicode);
+     assert_eq!(output, "a\u{21b9}b");
  }
++
++#[test]
++fn test_expand_tabs_is_bounded_by_max_spaces() {
++    // Tab stops are unchanged when the tab width is below the bound.
++    let mut cursor = 0;
++    assert_eq!(expand_tabs("a\tb", 4, 80, &mut cursor), "a   b");
++    assert_eq!(cursor, 5);
++
++    // A huge tab width must not expand a single tab beyond `max_spaces`,
++    // in both the plain and the ANSI-aware path.
++    let mut cursor = 0;
++    assert_eq!(
++        expand_tabs("a\tb", 4_000_000_000, 80, &mut cursor),
++        format!("a{}b", " ".repeat(80))
++    );
++    assert_eq!(cursor, 82);
++
++    let mut cursor = 0;
++    assert_eq!(
++        expand_tabs("\x1b[31ma\tb\x1b[0m", 4_000_000_000, 80, &mut cursor),
++        format!("\x1b[31ma{}b\x1b[0m", " ".repeat(80))
++    );
++    assert_eq!(cursor, 82);
++}
 ```
 
-**File**: `src/style.rs` (modified, +19/-17)
+**File**: `src/printer.rs` (modified, +6/-1)
 ```diff
-@@ -191,15 +191,15 @@ impl StyleComponentList {
-     /// ```
-     ///
-     /// ## Parameters
--    ///  - `with_default`: If true, the styles lists will build upon the StyleComponent::Auto style.
-+    ///  - `with_default`: If true, the styles lists will build upon the StyleComponent::Default style.
-     pub fn to_components(
-         lists: impl IntoIterator<Item = StyleComponentList>,
-         interactive_terminal: bool,
-         with_default: bool,
-     ) -> StyleComponents {
-         let mut components: HashSet<StyleComponent> = HashSet::new();
-         if with_default {
--            components.extend(StyleComponent::Auto.components(interactive_terminal))
-+            components.extend(StyleComponent::Default.components(interactive_terminal))
+@@ -504,7 +504,12 @@ impl<'a> InteractivePrinter<'a> {
+ 
+     fn preprocess<'b>(&self, text: &'b str, cursor: &mut usize) -> Cow<'b, str> {
+         if self.config.tab_width > 0 {
+-            return expand_tabs(text, self.config.tab_width, cursor);
++            return expand_tabs(
++                text,
++                self.config.tab_width,
++                self.config.term_width.max(1),
++                cursor,
++            );
          }
  
-         StyleComponents(lists.into_iter().fold(components, |mut components, list| {
-@@ -345,20 +345,22 @@ mod test {
-     }
- 
-     #[test]
--    pub fn style_component_list_default_builds_on_auto() {
--        assert_eq!(
--            StyleComponentList::to_components(
--                vec![StyleComponentList::from_str("-numbers").expect("no error"),],
--                true,
--                true
--            )
--            .0,
--            {
--                let mut expected: HashSet<StyleComponent> = HashSet::new();
--                expected.extend(Auto.components(true));
--                expected.remove(&LineNumbers);
--                expected
--            }
--        );
-+    pub fn style_component_list_default_builds_on_default() {
-+        for interactive_terminal in [true, false] {
-+            assert_eq!(
-+                StyleComponentList::to_components(
-+                    vec![StyleComponentList::from_str("-numbers").expect("no error"),],
-+                    interactive_terminal,
-+                    true
-+                )
-+                .0,
-+                {
-+                    let mut expected: HashSet<StyleComponent> = HashSet::new();
-+                    expected.extend(Default.components(true));
-+                    expected.remove(&LineNumbers);
-+                    expected
-+                }
-+            );
-+        }
-     }
- }
+         *cursor += text.len();
 ```
 
-**File**: `src/syntax_mapping.rs` (modified, +26/-0)
+**File**: `tests/integration_tests.rs` (modified, +32/-0)
 ```diff
-@@ -434,6 +434,32 @@ mod tests {
-         assert_eq!(map.get_syntax_for("/tmp/grub"), None);
-     }
- 
-+    #[cfg(windows)]
-+    #[test]
-+    fn builtin_mapping_for_openssh_administrators_authorized_keys() {
-+        let map = SyntaxMapping::new();
-+
-+        for path in [
-+            r"C:\ProgramData\ssh\administrators_authorized_keys",
-+            r"c:\programdata\SSH\Administrators_Authorized_Keys",
-+            r"\\?\C:\ProgramData\ssh\administrators_authorized_keys",
-+        ] {
-+            assert_eq!(
-+                map.get_syntax_for(path),
-+                Some(MappingTarget::MapTo("Authorized Keys")),
-+                "{path}"
-+            );
-+        }
-+        assert_eq!(
-+            map.get_syntax_for(r"D:\ProgramData\ssh\administrators_authorized_keys"),
-+            None
-+        );
-+        assert_eq!(
-+            map.get_syntax_for(r"C:\Users\me\administrators_authorized_keys"),
-+            None
-+        );
-+    }
-+
-     #[test]
-     fn builtin_mappings_map_python_tool_configs_to_ini() {
-         let map = SyntaxMapping::new();
-```
-
-**File**: `src/syntax_mapping/builtins/windows/50-openssh.toml` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+[mappings]
-+# OpenSSH for Windows reads the public keys of administrators from this file
-+# instead of ~/.ssh/authorized_keys
-+"Authorized Keys" = ["C:/ProgramData/ssh/administrators_authorized_keys"]
-```
-
-**File**: `tests/integration_tests.rs` (modified, +73/-0)
-```diff
-@@ -2110,6 +2110,30 @@ fn pager_windows_absolute_path() {
-         .stdout(predicate::str::contains("pager-output\n").normalize());
+@@ -7117,3 +7117,35 @@ fn show_all_tab_placeholder_respects_tabs_option() {
+         .success()
+         .stdout("a\u{251c}\u{2500}\u{2524}b\u{240a}\n");
  }
- 
-+#[cfg(windows)]
-+#[test]
-+fn pager_windows_path_with_apostrophe() {
-+    let tmp_dir = tempdir().expect("can create temporary directory");
-+    let pager_dir = tmp_dir.path().join("O'Neil");
-+    std::fs::create_dir(&pager_dir).expect("can create pager directory");
-+    let pager = pager_dir.join("echo.bat");
-+    std::fs::copy(
-+        Path::new(env!("CARGO_MANIFEST_DIR"))
-+            .join("tests")
-+            .join("mocked-pagers")
-+            .join("echo.bat"),
-+        &pager,
-+    )
-+    .expect("can copy mocked pager");
-+    bat()
-+        .env("BAT_PAGER", format!("{} pager-output", pager.display()))
-+        .arg("--paging=always")
-+        .arg("test.txt")
-+        .assert()
-+        .success()
-+        .stdout(predicate::str::contains("pager-output\n").normalize());
-+}
-+
- #[test]
- fn pager_disable() {
-     bat()
-@@ -6212,6 +6236,20 @@ fn style_components_will_merge_with_env_var() {
-         .stderr("");
- }
- 
-+// Tests that a style made only of modifiers builds on the default style, even when not writing to a terminal.
-+#[test]
-+fn style_modifiers_build_on_default_style_when_piped() {
-+    bat()
-+        .arg("--style=-grid")
-+        .arg("--decorations=always")
-+        .arg("--color=never")
-+        .write_stdin("test")
-+        .assert()
-+        .success()
-+        .stdout("     STDIN\n   1 test\n")
-+        .stderr("");
-+}
-+
- // Test for https://github.com/sharkdp/bat/issues/3526
- #[test]
- fn plain_with_sized_terminal_width() {
-@@ -6300,6 +6338,41 @@ fn quiet_empty_keeps_padding_between_printed_files() {
-         .stderr("");
- }
- 
-+#[test]
-+fn no_rule_before_first_printed_file_after_empty_file() {
-+    bat()
-+        .arg("--decorations=always")
-+        .arg("--style=rule")
-+        .arg("--terminal-width=80")
-+        .arg("empty.txt")
-+        .arg("single-line.txt")
-+        .assert()
-+        .success()
-+        .stdout("Single Line\n")
-+        .stderr("");
-+}
 +
 +#[test]
-+fn rule_between_printed_files_around_empty_file() {
-+    bat()
-+        .arg("--decorations=always")
-+        .arg("--style=rule")
-+        .arg("--terminal-width=80")
-+        .arg("test.txt")
-+        .arg("empty.txt")
-+        .arg("single-line.txt")
++fn tabs_expansion_is_bounded_by_the_terminal_width() {
++    // `--tabs` accepts a u32. Without `-A`, a tab was expanded to the full
++    // value, so a large `--tabs` value made bat allocate gigabytes for a
++    // single tab and get OOM-killed.
++    let output = bat()
++        .args([
++            "--tabs=10000000",
++            "--terminal-width=80",
++            "--style=plain",
++            "--decorations=always",
++            "--color=never",
++            "--wrap=never",
++            "--paging=never",
++        ])
++        .write_stdin("a\tb\n")
 +        .assert()
 +        .success()
-+        .stdout(
-+            "\
-+hello world
-+────────────────────────────────────────────────────────────────────────────────
-+Single Line
-+",
-+        )
-+        .stderr("");
-+}
++        .get_output()
++        .stdout
++        .clone();
 +
- #[test]
- fn cache_help_shows_help_message() {
-     // Test that `bat cache --help` works (fixes #3560)
++    assert!(
++        output.len() < 1000,
++        "a single tab expanded to {} bytes",
++        output.len()
++    );
++    // The tab is capped at the terminal width: 'a', 80 spaces, 'b'.
++    let text = from_utf8(&output).expect("valid UTF-8");
++    assert_eq!(text, format!("a{}b\n", " ".repeat(80)));
++}
 ```
 
 ---
 
-### Incident Patch 3: `72b05914` (2026-12-19)
-**Commit Message**: Merge pull request #4240 from kiingxo/fix/empty-input-rule
+### Incident Patch 2: `e81fe33a` (2026-12-21)
+**Commit Message**: fix: ignore empty option environment variables
 
-Don't print a rule before the first file when an empty file comes first
+An exported BAT_STYLE, BAT_TABS, BAT_WIDTH or BAT_PAGING with an empty value was turned into an empty --option= argument on the command line. Clap rejects it, so every bat invocation failed until the variable was unset, even when the command line supplied a valid style.
+
+Skip empty values for these four variables while leaving BAT_PAGER empty intact, since an empty pager intentionally disables paging. Add integration coverage for each variable and for a command-line style override.
+
+Fixes https://github.com/sharkdp/bat/issues/4291
+
+Signed-off-by: Prince Eleje <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -26,6 +26,7 @@
- - Only color the `[bat error]` and `[bat warning]` prefixes when stderr is a terminal. Closes #4194, see #4195 (@konaito)
- - Make a `--style` made only of `+`/`-` modifiers (e.g. `--style=-grid`) build on the default style when the output is not a terminal, instead of on `plain`, see #4232 (@alex00010)
- - Detect the syntax from the first line of UTF-16 input, such as a shebang or an XML declaration, see #4238 (@ynaamane)
-+- Don't print a `--style=rule` separator before the first file when an empty file comes first, see #4240 (@kiingxo)
- - Exit quietly instead of panicking when the output of `bat cache` without arguments is closed early, like the other auxiliary outputs, see #4241 (@ynaamane)
- - Read a config file saved as UTF-16 with a byte order mark (what `>` and `Out-File` write in Windows PowerShell 5.1) instead of silently ignoring it, see #4226 (@Zacharon)
- - Fix `--sanitize` passing through the zero-width format characters U+2060..U+2064 (word joiner, invisible operators) and U+206A..U+206F, see #4246 (@ynaamane)
+@@ -12,6 +12,7 @@
+ 
+ ## Bugfixes
+ 
++- Treat an empty `BAT_STYLE`, `BAT_TABS`, `BAT_WIDTH` or `BAT_PAGING` as unset instead of passing an empty option value that makes `bat` exit with an error, see #4291 (@lejeprince)
+ - Avoid an empty leading line when a character wider than the terminal line (e.g. a double-width character at `--terminal-width=1`) wraps with `--wrap=character` or `--wrap=word`, see #4272 (@BlueX888)
+ - Bound tab expansion by the terminal width, so a huge `--tabs` value no longer reserves gigabytes for a single tab and gets the process OOM-killed without `-A`, see #4269 (@BlueX888)
+ - Make `--help`, `-h`, `--diagnostic` and the info flags (`--config-file`, `--config-dir`, `--cache-dir`, `--acknowledgements`, `--completion`, `--generate-config-file`) work when `BAT_STYLE`, `BAT_TABS`, `BAT_WIDTH` or `BAT_PAGING` is invalid, and make the info flags work when the config file or `BAT_OPTS` is invalid, see #4274 (@BlueX888)
 ```
 
-**File**: `src/controller.rs` (modified, +3/-2)
+**File**: `src/bin/bat/config.rs` (modified, +8/-3)
 ```diff
-@@ -215,8 +215,9 @@ impl Controller<'_> {
-             )?)
-         };
- 
--        // `--quiet-empty` prints nothing at all for an empty input.
--        let skipped = self.config.quiet_empty && opened_input.reader.content_type.is_none();
-+        // An empty input prints nothing at all with `--quiet-empty`, or when there is no header.
-+        let skipped = opened_input.reader.content_type.is_none()
-+            && (self.config.quiet_empty || !self.config.style_components.header());
- 
-         self.print_file(
-             &mut *printer,
+@@ -183,9 +183,14 @@ pub fn get_args_from_env_vars() -> Vec<OsString> {
+     ]
+     .iter()
+     .filter_map(|(flag, key)| {
+-        env::var(key)
+-            .ok()
+-            .map(|var| [flag.to_string(), var].join("="))
++        let value = env::var(key).ok()?;
++        // An empty value for these options is rejected by the argument parser, so treat it as unset.
++        // BAT_PAGER="" deliberately disables paging and is kept.
++        if value.is_empty() && matches!(*key, "BAT_TABS" | "BAT_WIDTH" | "BAT_PAGING" | "BAT_STYLE")
++        {
++            return None;
++        }
++        Some([flag.to_string(), value].join("="))
+     })
+     .map(|a| a.into())
+     .collect()
 ```
 
-**File**: `tests/integration_tests.rs` (modified, +35/-0)
+**File**: `tests/integration_tests.rs` (modified, +25/-0)
 ```diff
-@@ -6338,6 +6338,41 @@ fn quiet_empty_keeps_padding_between_printed_files() {
-         .stderr("");
+@@ -2568,6 +2568,31 @@ fn env_var_bat_paging() {
+     });
  }
  
 +#[test]
-+fn no_rule_before_first_printed_file_after_empty_file() {
-+    bat()
-+        .arg("--decorations=always")
-+        .arg("--style=rule")
-+        .arg("--terminal-width=80")
-+        .arg("empty.txt")
-+        .arg("single-line.txt")
-+        .assert()
-+        .success()
-+        .stdout("Single Line\n")
-+        .stderr("");
++fn empty_selection_env_vars_are_ignored() {
++    for key in ["BAT_STYLE", "BAT_TABS", "BAT_WIDTH", "BAT_PAGING"] {
++        bat()
++            .env(key, "")
++            .arg("test.txt")
++            .assert()
++            .success()
++            .stdout("hello world\n")
++            .stderr("");
++    }
 +}
 +
 +#[test]
-+fn rule_between_printed_files_around_empty_file() {
++fn empty_bat_style_does_not_override_command_line_style() {
 +    bat()
-+        .arg("--decorations=always")
-+        .arg("--style=rule")
-+        .arg("--terminal-width=80")
++        .env("BAT_STYLE", "")
++        .arg("--style=plain")
 +        .arg("test.txt")
-+        .arg("empty.txt")
-+        .arg("single-line.txt")
 +        .assert()
 +        .success()
-+        .stdout(
-+            "\
-+hello world
-+────────────────────────────────────────────────────────────────────────────────
-+Single Line
-+",
-+        )
++        .stdout("hello world\n")
 +        .stderr("");
 +}
 +
  #[test]
- fn cache_help_shows_help_message() {
-     // Test that `bat cache --help` works (fixes #3560)
+ fn basic_set_terminal_title() {
+     bat()
+```
+
+---
+
+### Incident Patch 3: `4e78c0ab` (2026-12-22)
+**Commit Message**: Merge pull request #4295 from lejeprince/fix/empty-option-env-vars
+
+fix: ignore empty option environment variables
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -12,6 +12,7 @@
+ 
+ ## Bugfixes
+ 
++- Treat an empty `BAT_STYLE`, `BAT_TABS`, `BAT_WIDTH` or `BAT_PAGING` as unset instead of passing an empty option value that makes `bat` exit with an error, see #4295 (@lejeprince)
+ - Ignore `#` comments after an option in the config file and `BAT_OPTS` on Windows, so the words of the comment are not read as file names, see #4300 (@sevenv1)
+ - Avoid an empty leading line when a character wider than the terminal line (e.g. a double-width character at `--terminal-width=1`) wraps with `--wrap=character` or `--wrap=word`, see #4272 (@BlueX888)
+ - Bound tab expansion by the terminal width, so a huge `--tabs` value no longer reserves gigabytes for a single tab and gets the process OOM-killed without `-A`, see #4269 (@BlueX888)
+```
+
+**File**: `src/bin/bat/config.rs` (modified, +8/-3)
+```diff
+@@ -183,9 +183,14 @@ pub fn get_args_from_env_vars() -> Vec<OsString> {
+     ]
+     .iter()
+     .filter_map(|(flag, key)| {
+-        env::var(key)
+-            .ok()
+-            .map(|var| [flag.to_string(), var].join("="))
++        let value = env::var(key).ok()?;
++        // An empty value for these options is rejected by the argument parser, so treat it as unset.
++        // BAT_PAGER="" deliberately disables paging and is kept.
++        if value.is_empty() && matches!(*key, "BAT_TABS" | "BAT_WIDTH" | "BAT_PAGING" | "BAT_STYLE")
++        {
++            return None;
++        }
++        Some([flag.to_string(), value].join("="))
+     })
+     .map(|a| a.into())
+     .collect()
+```
+
+**File**: `tests/integration_tests.rs` (modified, +25/-0)
+```diff
+@@ -2568,6 +2568,31 @@ fn env_var_bat_paging() {
+     });
+ }
+ 
++#[test]
++fn empty_selection_env_vars_are_ignored() {
++    for key in ["BAT_STYLE", "BAT_TABS", "BAT_WIDTH", "BAT_PAGING"] {
++        bat()
++            .env(key, "")
++            .arg("test.txt")
++            .assert()
++            .success()
++            .stdout("hello world\n")
++            .stderr("");
++    }
++}
++
++#[test]
++fn empty_bat_style_does_not_override_command_line_style() {
++    bat()
++        .env("BAT_STYLE", "")
++        .arg("--style=plain")
++        .arg("test.txt")
++        .assert()
++        .success()
++        .stdout("hello world\n")
++        .stderr("");
++}
++
+ #[test]
+ fn basic_set_terminal_title() {
+     bat()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4256** (2026-12-19): Highlight F# and Visual C++ project files as XML (@Majkey25)
-- **PR #4254** (2026-12-18): Fix grid border on empty files with --show-all or --binary=as-text (@peakoshi)
-- **PR #4253** (2026-12-18): Do not invoke the pager for -h/--help when stdout is not a terminal (@hvboq)
-- **PR #4252** (2026-12-19): fix(preprocessor): bound the tab placeholder by the terminal width (@xerxes0001)
-- **PR #4249** (2026-12-18): ci: cache Rust dependencies in CICD workflow (@JaviCKP)
-- **PR #4248** (2026-12-18): Fix --wrap=word leaving trailing whitespace at line breaks (@BlueX888)
+- **PR #4300** (2026-12-22): Ignore inline comments in the config file on Windows (@sevenv1)
+- **PR #4295** (2026-12-22): fix: ignore empty option environment variables (@lejeprince)
+- **PR #4274** (2026-12-21): Keep help and info flags working with an invalid config or BAT_* option variables (@BlueX888)
+- **PR #4272** (2026-12-21): Avoid an empty leading line when a grapheme wider than the line wraps (@BlueX888)
+- **PR #4270** (2026-12-21): Fix --wrap=word dropping leading indentation before a wide first word (@BlueX888)
+- **PR #4269** (2026-12-21): Fix unbounded tab expansion for huge --tabs values (@BlueX888)
 
 ---
 
@@ -1136,13 +965,13 @@ Don't print a rule before the first file when an empty file comes first
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. preprocessor): bound tab expansion by the terminal width
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `486090bd`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ac697c32`: preprocessor): bound tab expansion by the terminal width. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1150,7 +979,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Map F# and Visual C++ project files (`.fsproj`, `.vcxproj`, `.vcxproj.filters`) to XML syntax highlighting, see #4256 (@Majkey25)
+- Bound tab expansion by the terminal width, so a huge `--tabs` value no longer reserves gigabytes for a single tab and gets the process OOM-killed without `-A`, see #4269 (@BlueX888)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1160,7 +989,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `486090bd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ac697c32` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

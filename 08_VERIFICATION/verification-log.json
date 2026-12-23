@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261220-CA07",
-    "timestamp": "2026-12-20T22:35:11.911Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "9dac0651260534b27caa3cd810fc2973f6638afa409c87b4f257c2839e14f36a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-YAUK",
-    "timestamp": "2026-12-20T22:52:19.436Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "c5d2e59b75130c514d388a88be85fb6a16c5c6e12e57abe75488a627d7186ea3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-YKA4",
-    "timestamp": "2026-12-20T22:52:31.660Z",
-    "repository": "lancedb/lancedb",
-    "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "957975a80d4e501fdbc98a914d582a58ddcfe1879653ffe45056baef2ffed2c8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261220-CL2N",
     "timestamp": "2026-12-20T23:03:25.871Z",
     "repository": "biomejs/biome",
@@ -7490,6 +7445,51 @@
     "repository": "vespa-engine/vespa",
     "learningId": "learn-github-vespa-engine-vespa",
     "contentHash": "dd4375a1f2c6732331882a7b067fd2cfb979a27ee25293dad92b1b8ea3c72642",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-2GB6",
+    "timestamp": "2026-12-23T03:10:50.130Z",
+    "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
+    "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
+    "contentHash": "b7820d7e3966d92ae22939e04983b98c7ec4df9439c71c4002d225f1c36aafe9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-2IE9",
+    "timestamp": "2026-12-23T03:10:52.833Z",
+    "repository": "sharkdp/bat",
+    "learningId": "learn-github-sharkdp-bat",
+    "contentHash": "820cb7419db20d36be71a0558f7d791fe7ef81f659182879ab3d18ed1dbbd321",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-2PQA",
+    "timestamp": "2026-12-23T03:11:02.338Z",
+    "repository": "pulumi/pulumi",
+    "learningId": "learn-github-pulumi-pulumi",
+    "contentHash": "b8a39da462c1eb07297866698c97428c8ac5beed17f54ad067d2c6e60973adf5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

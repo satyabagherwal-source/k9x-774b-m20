@@ -21187,3 +21187,6 @@
 | `CYCLE-20261223-MTZS` | `2026-12-23T02:58:41.368Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md` | Yes (`3529f8b3...`) |
 | `CYCLE-20261223-MZDV` | `2026-12-23T02:58:48.355Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8529` | Yes (`dd4375a1...`) |
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T02:59:33.513Z` | `aquasecurity-trivy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-81F1136A` [Domain D] | Yes (`13102452...`) |
+| `CYCLE-20261223-2GB6` | `2026-12-23T03:10:50.130Z` | `mradermacher/gemma-4-31B-it-ARA-heretic-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings.md` | Yes (`b7820d7e...`) |
+| `CYCLE-20261223-2IE9` | `2026-12-23T03:10:52.833Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15549` | Yes (`820cb741...`) |
+| `CYCLE-20261223-2PQA` | `2026-12-23T03:11:02.338Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15550` | Yes (`b8a39da4...`) |

@@ -2483,10 +2483,10 @@
     "repository": "sharkdp/bat",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/bat",
-    "sourceVersion": "486090bd",
+    "sourceVersion": "4e78c0ab",
     "license": "Apache-2.0",
-    "contentHash": "f0fe54b1b9b1476308d2dec5b05ea80bb5b113a2e3825c7802fff578f7597570",
-    "lastHarvestedAt": "2026-12-21T09:54:20.588Z",
+    "contentHash": "820cb7419db20d36be71a0558f7d791fe7ef81f659182879ab3d18ed1dbbd321",
+    "lastHarvestedAt": "2026-12-23T03:10:52.837Z",
     "learningId": "learn-github-sharkdp-bat"
   },
   "karakeep-app-karakeep": {
@@ -4713,10 +4713,10 @@
     "repository": "pulumi/pulumi",
     "platform": "github",
     "sourceUrl": "https://github.com/pulumi/pulumi",
-    "sourceVersion": "02dcfb37",
+    "sourceVersion": "86a5f473",
     "license": "Apache-2.0",
-    "contentHash": "4c0251a1e7d52ec1c41dd0cc2ae0530d0e9836a4d8255c0a93f3f0be25fc0d98",
-    "lastHarvestedAt": "2026-12-21T22:21:46.828Z",
+    "contentHash": "b8a39da462c1eb07297866698c97428c8ac5beed17f54ad067d2c6e60973adf5",
+    "lastHarvestedAt": "2026-12-23T03:11:02.342Z",
     "learningId": "learn-github-pulumi-pulumi"
   },
   "sqlpage-sqlpage": {
@@ -12295,8 +12295,8 @@
     "sourceUrl": "https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
     "sourceVersion": "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
     "license": "Open-Source",
-    "contentHash": "ac3aa5c01e24da08cbab6f3455ea7e743112e94978a93ef7a6661527f8770e59",
-    "lastHarvestedAt": "2026-12-17T04:33:17.222Z",
+    "contentHash": "b7820d7e3966d92ae22939e04983b98c7ec4df9439c71c4002d225f1c36aafe9",
+    "lastHarvestedAt": "2026-12-23T03:10:50.134Z",
     "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf"
   },
   "yyjeqhc-webcodex": {

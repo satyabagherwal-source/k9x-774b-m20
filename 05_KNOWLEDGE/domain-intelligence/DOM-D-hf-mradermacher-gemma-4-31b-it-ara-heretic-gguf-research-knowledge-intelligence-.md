@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
   "source_version": "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T04:33:17.569Z",
+  "timestamp": "2026-12-23T03:10:50.518Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mradermacher/gemma-4-31B-it-ARA-heretic-GGUF](https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF) (Revision: `hf-mraderm`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T04:33:17.569Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T03:10:50.518Z`  
 > **Learning ID**: `learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF](https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T04:33:16.263Z  
+> **Harvest Timestamp**: 2026-12-23T03:10:49.107Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 257753 downloads | 276 likes
+- **Stars / Engagement**: 227310 downloads | 280 likes
 
 ---
 
