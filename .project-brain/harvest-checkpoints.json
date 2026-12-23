@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T12:22:57.680Z",
+  "last_updated": "2026-12-23T12:47:57.614Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3291,14 +3291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dkhamsing-open-source-ios-apps",
-      "content_hash": "a4a40e370891361ee58594f0da3646a3aa101bd4abe5eb3ed8e018d5d1c0b00b",
-      "verified_at": "2026-12-19T22:58:10.805Z",
+      "content_hash": "740e06d1b14f32805712451a8d4e5b128ec08b46fb7f7ac3239d55957609f98b",
+      "verified_at": "2026-12-23T12:47:53.716Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T22:58:10.805Z"
+      "last_updated": "2026-12-23T12:47:53.716Z"
     },
     "moby/buildkit": {
       "repository": "moby/buildkit",
@@ -9786,14 +9786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-temporalio-temporal",
-      "content_hash": "2b33414f40382eb4f744854e321895c1ccdb42bc8a03633682cee859af4abcde",
-      "verified_at": "2026-12-22T05:54:18.653Z",
+      "content_hash": "68c5a7f15d99ee779be02b6a8984508fc3be7e0d90791099039ca24ef18cf1b7",
+      "verified_at": "2026-12-23T12:47:57.613Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T05:54:18.653Z"
+      "last_updated": "2026-12-23T12:47:57.613Z"
     },
     "Mintplex-Labs/anything-llm": {
       "repository": "Mintplex-Labs/anything-llm",
@@ -19311,14 +19311,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored",
-      "content_hash": "d330af433fe29870234b5d206ed3168d360120ddc4ea6baed957f4289fc86f2f",
-      "verified_at": "2026-12-17T12:52:40.611Z",
+      "content_hash": "c39e4d79732e7b027a7e00efcabb478024b41dc010cf59e0623e60c1ce6d493a",
+      "verified_at": "2026-12-23T12:47:47.596Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T12:52:40.611Z"
+      "last_updated": "2026-12-23T12:47:47.596Z"
     },
     "harness-hub/Qwen3.8-27B-pi-adapted": {
       "repository": "harness-hub/Qwen3.8-27B-pi-adapted",

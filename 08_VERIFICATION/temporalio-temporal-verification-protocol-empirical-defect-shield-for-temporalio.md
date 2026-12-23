@@ -4,22 +4,22 @@
 {
   "source_repository": "temporalio/temporal",
   "source_url": "https://github.com/temporalio/temporal",
-  "source_version": "bfe4c247",
+  "source_version": "6f1263af",
   "license": "MIT",
-  "timestamp": "2026-12-22T05:54:19.115Z",
+  "timestamp": "2026-12-23T12:47:58.167Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-temporalio-temporal",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [temporalio/temporal](https://github.com/temporalio/temporal) (Revision: `bfe4c247`).  
-> **License**: MIT | **Timestamp**: `2026-12-22T05:54:19.115Z`  
+> **Provenance**: Harvested from [temporalio/temporal](https://github.com/temporalio/temporal) (Revision: `6f1263af`).  
+> **License**: MIT | **Timestamp**: `2026-12-23T12:47:58.167Z`  
 > **Learning ID**: `learn-github-temporalio-temporal`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `temporalio/temporal` (Commit: `bfe4c247`)
+- **Target Repository**: `temporalio/temporal` (Commit: `6f1263af`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T05:54:16.698Z  
+> **Harvest Timestamp**: 2026-12-23T12:47:55.219Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Temporal service
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 25204 stars
+- **Stars / Engagement**: 25234 stars
 
 ---
 
@@ -2112,410 +2112,297 @@ func (x *WorkflowMutableStateMutation) ProtoReflect() protoreflect.Message {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bfe4c247` (2026-12-21)
-**Commit Message**: Apply pending Worker Deployment signals before Continue-As-New (#13750)
+### Incident Patch 1: `e227462a` (2026-12-22)
+**Commit Message**: Require lowercase failpoint key names (#14034)
 
-Handle pending signals in the coroutine that decides when to continue as new so the next run includes their effects. Preserve the previous scheduling when replaying older histories. Cover both single and multiple completion signals arriving with the final update.
+Failpoint key names become lowercase, dot-separated, and snake_case
+inside a segment, for example `matching.lb.force_read_partition`. A
+declaration that breaks the rule panics at package initialization.
 
-Fixes #11842.
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-**File**: `service/worker/workerdeployment/workflow.go` (modified, +53/-33)
+**File**: `common/persistence/faultinjection/errors.go` (modified, +5/-5)
 ```diff
-@@ -142,7 +142,7 @@ func shouldUseVersionDemotionSignal(
- 	return enabled, nil
- }
+@@ -10,26 +10,26 @@ import (
+ const injectedBy = "fault injection error injected by a failpoint rule: "
  
--func (d *WorkflowRunner) listenToSignals(ctx workflow.Context) {
-+func (d *WorkflowRunner) registerSignalHandlers(ctx workflow.Context) {
- 	forceCANSignalChannel := workflow.GetSignalChannel(ctx, ForceCANSignalName)
- 	syncVersionSummaryChannel := workflow.GetSignalChannel(ctx, SyncVersionSummarySignal)
- 	propagationCompleteChannel := workflow.GetSignalChannel(ctx, PropagationCompleteSignal)
-@@ -176,11 +176,6 @@ func (d *WorkflowRunner) listenToSignals(ctx workflow.Context) {
- 		d.handlePropagationComplete(completion)
- 		d.setStateChanged()
- 	})
--
--	// Keep waiting for signals, when it's time to CaN the main goroutine will exit.
--	for {
--		d.signalHandler.signalSelector.Select(ctx)
--	}
- }
- 
- // syncVersionSummary ensures the version summary in the deployment workflow stays consistent
-@@ -432,36 +427,21 @@ func (d *WorkflowRunner) run(ctx workflow.Context) error {
- 		return err
- 	}
- 
--	// Listen to signals in a different goroutine to make business logic clearer
--	workflow.Go(ctx, d.listenToSignals)
--
--	// Wait until we can continue as new or are cancelled. The workflow will continue-as-new iff
--	// there are no pending updates/signals and the state has changed.
--	err = workflow.Await(ctx, func() bool {
--		canContinue := d.deleteDeployment || // deployment is deleted -> it's ok to drop all signals and updates.
--			// There is no pending signal or update, but the state is dirty or forceCaN is requested:
--			(!d.signalHandler.signalSelector.HasPending() && d.signalHandler.processingSignals == 0 && workflow.AllHandlersFinished(ctx) &&
--				(d.forceCAN || d.stateChanged || workflow.GetInfo(ctx).GetContinueAsNewSuggested()))
--
--		// TODO(carlydf): remove verbose logging
--		if canContinue {
--			d.logger.Info("Workflow can continue as new",
--				"workflow_id", workflow.GetInfo(ctx).WorkflowExecution.ID,
--				"run_id", workflow.GetInfo(ctx).WorkflowExecution.RunID,
--				"delete_deployment", d.deleteDeployment,
--				"has_pending_signals", d.signalHandler.signalSelector.HasPending(),
--				"processing_signals", d.signalHandler.processingSignals,
--				"all_handlers_finished", workflow.AllHandlersFinished(ctx),
--				"force_can", d.forceCAN,
--				"state_changed", d.stateChanged,
--				"routing_config", d.State.GetRoutingConfig())
--		}
--		return canContinue
--	})
--	if err != nil {
-+	if err := d.waitForSignalsAndUpdates(ctx); err != nil {
- 		return err
- 	}
- 
-+	d.logger.Info("Workflow can continue as new",
-+		"workflow_id", workflow.GetInfo(ctx).WorkflowExecution.ID,
-+		"run_id", workflow.GetInfo(ctx).WorkflowExecution.RunID,
-+		"delete_deployment", d.deleteDeployment,
-+		"has_pending_signals", d.signalHandler.signalSelector.HasPending(),
-+		"processing_signals", d.signalHandler.processingSignals,
-+		"all_handlers_finished", workflow.AllHandlersFinished(ctx),
-+		"force_can", d.forceCAN,
-+		"state_changed", d.stateChanged,
-+		"routing_config", d.State.GetRoutingConfig())
-+
- 	if d.deleteDeployment {
- 		return nil
- 	}
-@@ -492,6 +472,46 @@ func (d *WorkflowRunner) run(ctx workflow.Context) error {
- 	return workflow.NewContinueAsNewError(ctx, WorkerDeploymentWorkflowType, d.WorkerDeploymentWorkflowArgs)
- }
- 
-+func (d *WorkflowRunner) waitForSignalsAndUpdates(ctx workflow.Context) error {
-+	selector := d.signalHandler.signalSelector
-+	shouldContinueAsNew := func() bool {
-+		if !workflow.AllHandlersFinished(ctx) {
-+			return false
-+		}
-+		return d.forceCAN || d.stateChanged || workflow.GetInfo(ctx).GetContinueAsNewSuggested()
-+	}
-+
-+	if workflow.GetVersion(ctx, "deployment-inline-signals", workflow.DefaultVersion, 0) == workflow.DefaultVersion {
-+		// Preserve signal scheduling for histories recorded before the change.
-+		workflow.Go(ctx, func(ctx workflow.Context) {
-+			d.registerSignalHandlers(ctx)
-+			for {
-+				selector.Select(ctx)
-+			}
-+		})
-+		return workflow.Await(ctx, func() bool {
-+			signalsDrained := !selector.HasPending() && d.signalHandler.processingSignals == 0
-+			return d.deleteDeployment || (signalsDrained && shouldContinueAsNew())
-+		})
-+	}
-+
-+	// A blocked Select in another coroutine can reserve a signal before its handler runs.
-+	// Apply each signal here before deciding whether to snapshot the next run's state.
-+	d.registerSignalHandlers(ctx)
-+	for {
-+		err := workflow.Await(ctx, func() bool {
-+			return d.deleteDeployment || selector.HasPending() || shouldContinueAsNew()
-+		})
-+		if err != nil {
-+			return err
-+		}
-+		if d.deleteDeployment || !selector.HasPending() {
-+			return nil
-+		}
-+		selector.Select(ctx)
-+	}
-+}
-+
- func (d *WorkflowRunner) preUpdateChecks(ctx workflow.Context) error {
- 	err := d.ensureNotDeleted()
- 	if err != nil {
+ // The errors that a failpoint rule can name, declared once for the process. The names start with
+-// the owner, as in persistence.Timeout, so that other packages can declare their own.
++// the owner, as in persistence.timeout, so that other packages can declare their own.
+ var (
+ 	ErrRuleShardOwnershipLost = failpoint.DeclareError(
+-		"persistence.ShardOwnershipLost",
++		"persistence.shard_ownership_lost",
+ 		&persistence.ShardOwnershipLostError{Msg: injectedBy + "persistence.ShardOwnershipLostError"},
+ 	)
+ 	_ = failpoint.DeclareError(
+-		"persistence.Timeout",
++		"persistence.timeout",
+ 		&persistence.TimeoutError{Msg: injectedBy + "persistence.TimeoutError"},
+ 	)
+ 	_ = failpoint.DeclareError(
+-		"persistence.ResourceExhausted",
++		"persistence.resource_exhausted",
+ 		&serviceerror.ResourceExhausted{
+ 			Cause:   enumspb.RESOURCE_EXHAUSTED_CAUSE_SYSTEM_OVERLOADED,
+ 			Scope:   enumspb.RESOURCE_EXHAUSTED_SCOPE_SYSTEM,
+ 			Message: injectedBy + "serviceerror.ResourceExhausted",
+ 		},
+ 	)
+ 	_ = failpoint.DeclareError(
+-		"persistence.Unavailable",
++		"persistence.unavailable",
+ 		serviceerror.NewUnavailable(injectedBy+"serviceerror.Unavailable"),
+ 	)
+ )
 ```
 
-**File**: `service/worker/workerdeployment/workflow_test.go` (modified, +75/-0)
+**File**: `common/persistence/faultinjection/failpoints.go` (modified, +6/-1)
 ```diff
-@@ -1134,6 +1134,81 @@ func (s *WorkerDeploymentSuite) Test_HandlePropagationComplete() {
- 	s.NotContains(state.State.PropagatingRevisions[buildID].RevisionNumbers, revisionNumber)
- 	s.Contains(state.State.PropagatingRevisions[buildID].RevisionNumbers, int64(3))
- 	s.Contains(state.State.PropagatingRevisions[buildID].RevisionNumbers, int64(7))
-+
-+	s.Equal([]int64{3, 7}, s.nextRunState().GetPropagatingRevisions()[buildID].GetRevisionNumbers())
-+}
-+
-+func (s *WorkerDeploymentSuite) Test_PropagationCompleteWithFinalUpdate() {
-+	// The old listener could reserve the only signal before applying it.
-+	// The next run must carry only revision 99, even when the update finishes in the same task.
-+	s.checkPropagationWithFinalUpdate([]int64{98}, 99)
-+}
-+
-+func (s *WorkerDeploymentSuite) Test_MultiplePropagationCompletionsWithFinalUpdate() {
-+	// Both completions must be applied in the same workflow task. Only revision 100 stays pending.
-+	s.checkPropagationWithFinalUpdate([]int64{98, 99}, 100)
-+}
-+
-+func (s *WorkerDeploymentSuite) checkPropagationWithFinalUpdate(completed []int64, pending int64) {
-+	s.T().Helper()
-+	s.skipBeforeVersion(AsyncSetCurrentAndRamping)
-+	s.env.OnUpsertMemo(mock.Anything).Return(nil)
-+	tv := testvars.New(s.T())
-+	currentVersion := tv.DeploymentVersionString()
-+	const previousBuild = "previous"
-+
-+	// Queue the signals without starting a workflow task. Completing this activity
-+	// delivers them in the same task that finishes SetCurrentVersion.
-+	var a *Activities
-+	s.env.OnActivity(a.IsVersionMissingTaskQueues, mock.Anything, mock.Anything).Run(func(mock.Arguments) {
-+		for _, revision := range completed {
-+			s.env.SignalWorkflowSkippingWorkflowTask(PropagationCompleteSignal, &deploymentspb.PropagationCompletionInfo{
-+				BuildId:        previousBuild,
-+				RevisionNumber: revision,
-+			})
+@@ -5,6 +5,7 @@ import (
+ 	"fmt"
+ 	"strconv"
+ 
++	"github.com/iancoleman/strcase"
+ 	"go.temporal.io/server/common/config"
+ 	"go.temporal.io/server/common/namespace"
+ 	"go.temporal.io/server/common/persistence"
+@@ -29,11 +30,15 @@ var failpointWrappers = declareFailpointWrappers()
+ func declareFailpointWrappers() map[config.DataStoreName]map[string]failpoint.Wrapper {
+ 	wrappers := make(map[config.DataStoreName]map[string]failpoint.Wrapper, len(failpointStoreMethods))
+ 	for store, methods := range failpointStoreMethods {
++		storeName := strcase.ToSnake(string(store))
++		if store == config.QueueV2Name {
++			storeName = "queue_v2"
 +		}
-+	}).Return(&deploymentspb.IsVersionMissingTaskQueuesResult{}, nil).Once()
-+
-+	// Start the update after the workflow has installed its signal listener.
-+	updateCompleted := false
-+	s.env.RegisterDelayedCallback(func() {
-+		s.env.UpdateWorkflow(SetCurrentVersion, "set-current", &testsuite.TestUpdateCallback{
-+			OnReject: func(err error) { s.Fail("update rejected", "%v", err) },
-+			OnComplete: func(_ any, err error) {
-+				s.NoError(err)
-+				updateCompleted = err == nil
-+			},
-+		}, &deploymentspb.SetCurrentVersionArgs{Version: currentVersion, Identity: tv.ClientIdentity()})
-+	}, time.Millisecond)
-+	s.env.ExecuteWorkflow(WorkerDeploymentWorkflowType, &deploymentspb.WorkerDeploymentWorkflowArgs{
-+		NamespaceName:  tv.NamespaceName().String(),
-+		NamespaceId:    tv.NamespaceID().String(),
-+		DeploymentName: tv.DeploymentSeries(),
-+		State: &deploymentspb.WorkerDeploymentLocalState{
-+			RoutingConfig: &deploymentpb.RoutingConfig{
-+				CurrentVersion: currentVersion, //nolint:staticcheck // The deployment workflow reads this persisted field.
-+				RevisionNumber: 100,
-+			},
-+			Versions: map[string]*deploymentspb.WorkerDeploymentVersionSummary{
-+				currentVersion: {Version: currentVersion},
-+			},
-+			PropagatingRevisions: map[string]*deploymentspb.PropagatingRevisions{
-+				previousBuild: {RevisionNumbers: append(completed, pending)},
-+			},
+ 		wrappers[store] = make(map[string]failpoint.Wrapper, len(methods))
+ 		for _, method := range methods {
+ 			//nolint:failpointlint // runs once, from the package-level initializer of failpointWrappers
+ 			wrappers[store][method] = failpoint.NewWrapper(
+-				fmt.Sprintf("persistence.%s.%s", store, method),
++				fmt.Sprintf("persistence.%s.%s", storeName, strcase.ToSnake(method)),
+ 				fmt.Sprintf("the %s method of the %s persistence store", method, store),
+ 			)
+ 		}
+```
+
+**File**: `common/persistence/faultinjection/failpoints_test.go` (modified, +1/-1)
+```diff
+@@ -195,7 +195,7 @@ func (s *injectorSuite) TestAfterHookPreservesOrReplacesStoreResult() {
+ func (s *injectorSuite) TestGetMetadataBeforeRuleAndNilHookArgument() {
+ 	registry := failpoint.NewRegistry()
+ 	errInjected := errors.New("injected")
+-	s.NoError(registry.SetRules(errorRules("persistence.MetadataStore.GetMetadata.before", failpoint.AnyScope, errInjected)))
++	s.NoError(registry.SetRules(errorRules("persistence.metadata_store.get_metadata.before", failpoint.AnyScope, errInjected)))
+ 	factory, baseFactory, ctrl := s.newFactory(registry)
+ 	baseFactory.EXPECT().NewMetadataStore().Return(mock.NewMockMetadataStore(ctrl), nil)
+ 	store, err := factory.NewMetadataStore()
+```
+
+**File**: `common/rpc/grpcfaults/interceptor_test.go` (modified, +3/-3)
+```diff
+@@ -122,7 +122,7 @@ func (s *requestStream) RecvMsg(message any) error {
+ }
+ 
+ func (s *interceptorSuite) TestRuleScopedByNamespaceIDAndMethod() {
+-	injectedErr, err := failpoint.ResolveError("persistence.Unavailable")
++	injectedErr, err := failpoint.ResolveError("persistence.unavailable")
+ 	s.NoError(err)
+ 	key := grpcfaults.UnaryCall.Before()
+ 	registry := failpoint.NewRegistry()
+@@ -131,7 +131,7 @@ func (s *interceptorSuite) TestRuleScopedByNamespaceIDAndMethod() {
+ 		ActivationProbability: new(1.0),
+ 		Scope:                 map[string]string{failpointscope.NamespaceIDName: "target-id", failpointscope.EndpointName: "/test.Service/Start"},
+ 		FireProbability:       new(1.0),
+-		Errors:                map[string]*float64{"persistence.Unavailable": new(1.0)},
++		Errors:                map[string]*float64{"persistence.unavailable": new(1.0)},
+ 	}}}
+ 	rules, err := spec.Resolve(failpointscope.RuleDimensions, 0)
+ 	s.NoError(err)
+@@ -209,7 +209,7 @@ func (s *interceptorSuite) registryWithRule(key, method string) *failpoint.Regis
+ 		ActivationProbability: new(1.0),
+ 		Scope:                 map[string]string{failpointscope.EndpointName: method},
+ 		FireProbability:       new(1.0),
+-		Errors:                map[string]*float64{"persistence.Unavailable": new(1.0)},
++		Errors:                map[string]*float64{"persistence.unavailable": new(1.0)},
+ 	}}}
+ 	rules, err := spec.Resolve(failpointscope.RuleDimensions, 0)
+ 	s.NoError(err)
+```
+
+**File**: `common/testx/failpoint/doc.go` (modified, +8/-5)
+```diff
+@@ -5,6 +5,9 @@
+ // overhead). Tests create a registry, pass it to the code under test, and configure which failpoints
+ // should fire.
+ //
++// Declare key, wrapper, and error names in lowercase, using dot-separated segments of letters,
++// digits, and underscores. Follow the area.component.snake_case convention.
++//
+ // # Registry selection
+ //
+ // Pass a registry directly to execute against it. Pass nil to disable failpoints.
+@@ -22,7 +25,7 @@
+ // behind a nil guard:
+ //
+ //	var BeforeLoad = failpoint.NewFaultKey(
+-//		"billing.beforeLoad",
++//		"billing.before_load",
+ //		"Fires before Load reads from storage.",
+ //	)
+ //
+@@ -122,7 +125,7 @@
+ // of a fault key:
+ //
+ //	var SkipCache = failpoint.NewSwitch(
+-//		"billing.skipCache",
++//		"billing.skip_cache",
+ //		"Fires before Load checks the cache, forcing an uncached read.",
+ //	)
+ //
+@@ -145,7 +148,7 @@
+ // To inject faults either before a call (skipping it) or after it (replacing its result), declare a
+ // [Wrapper] instead of two separate fault keys:
+ //
+-//	var StoreGet = failpoint.NewWrapper("billing.storeGet", "store.Get")
++//	var StoreGet = failpoint.NewWrapper("billing.store_get", "store.Get")
+ //
+ //	func (s *Service) Load(ctx context.Context, id string) (*Account, error) {
+ //		return StoreGet.Wrap(ctx, s.failpoints, id, func() (*Account, error) {
+@@ -217,12 +220,12 @@
+ //
+ //	seed: 42
+ //	rules:
+-//	  - key: billing.beforeLoad
++//	  - key: billing.before_load
+ //	    activationProbability: 1
+ //	    fireProbability: 0.2
+ //	    scope: {tenant: acme}
+ //	    errors: {billing.busy: 3, billing.timeout: 1}
+-//	  - key: billing.storeGet.after
++//	  - key: billing.store_get.after
+ //	    activationProbability: 0.5
+ //	    fireProbability: 0.1
+ //	    delay: {min: 50ms, max: 2s}
+```
+
+**File**: `common/testx/failpoint/error_catalog.go` (modified, +6/-2)
+```diff
+@@ -17,8 +17,8 @@ var (
+ 
+ // DeclareError makes err nameable by the rules of the data form and returns it unchanged. Declare
+ // an error at package level, next to the code that owns it, with a name that starts with the owner,
+-// such as "persistence.Timeout". It panics on an empty name, a name with "*", a name that is
+-// already declared, and an error that no Rule accepts.
++// such as "persistence.timeout". It panics on an invalid name, a name that is already declared,
++// and an error that no Rule accepts.
+ func DeclareError(name string, err error) error {
+ 	if name == "" {
+ 		//nolint:forbidigo // an empty error name is a programming error
+@@ -28,6 +28,10 @@ func DeclareError(name string, err error) error {
+ 		//nolint:forbidigo // a name with a wildcard is a programming error
+ 		panic(fmt.Sprintf("failpoint: error name %q contains \"*\"", name))
+ 	}
++	if !validDeclaredName.MatchString(name) {
++		//nolint:forbidigo // an invalid error name is a programming error
++		panic(fmt.Sprintf("failpoint: error name %q must be lowercase and dot-separated (%s)", name, declaredNamePattern))
++	}
+ 	if problem := errorValueProblem(err); problem != "" {
+ 		//nolint:forbidigo // an error that no rule accepts is a programming error
+ 		panic(fmt.Sprintf("failpoint: error %q %s", name, problem))
+```
+
+**File**: `common/testx/failpoint/error_catalog_test.go` (modified, +6/-0)
+```diff
+@@ -51,6 +51,12 @@ func (s *catalogSuite) TestDeclareError() {
+ 			err:   errors.New("e"),
+ 			want:  `failpoint: duplicate error "errcatalog.declared"`,
+ 		},
++		{
++			name:  "uppercase in the name",
++			given: "errcatalog.Upper",
++			err:   errors.New("e"),
++			want:  `failpoint: error name "errcatalog.Upper" must be lowercase and dot-separated (^[a-z0-9_]+(\.[a-z0-9_]+)*$)`,
 +		},
-+	})
-+
-+	s.Require().True(updateCompleted)
-+	s.Equal([]int64{pending}, s.nextRunState().GetPropagatingRevisions()[previousBuild].GetRevisionNumbers())
-+}
-+
-+func (s *WorkerDeploymentSuite) nextRunState() *deploymentspb.WorkerDeploymentLocalState {
-+	s.T().Helper()
-+	var canErr *workflow.ContinueAsNewError
-+	s.Require().ErrorAs(s.env.GetWorkflowError(), &canErr)
-+	var nextArgs deploymentspb.WorkerDeploymentWorkflowArgs
-+	s.Require().NoError(sdk.PreferProtoDataConverter.FromPayloads(canErr.Input, &nextArgs))
-+	return nextArgs.GetState()
- }
- 
- // Test_HandlePropagationComplete_RemovesEmptyBuildId tests that the deployment workflow
+ 		{
+ 			name:  "nil error",
+ 			given: "errcatalog.nil",
 ```
 
----
-
-### Incident Patch 2: `8e93fea2` (2026-12-21)
-**Commit Message**: let shared cluster logging in tests run concurrently (#14068)
-
-## What changed?
-`sharedClusterT` guards its active tests with a `sync.RWMutex` instead
-of a `sync.Mutex`. `Log`, `Logf`, `Errorf` and `Fail` take it for
-reading, so many goroutines can log at once. `addTest`, `removeTest` and
-the cleanup list still take it for writing.
-
-## Why?
-In [this `main`
-run](https://github.com/temporalio/temporal/actions/runs/50373680785),
-`Functional test (postgres12, shard3)` hit the 35 minute `go test`
-timeout. The goroutine dump shows 615 goroutines waiting on the
-`sharedClusterT` mutex, all inside `Logf`, which held the lock while it
-forwarded each line to the active tests.
-
-Server goroutines log constantly, and in CI each line goes to every
-active test, so logging serialized the shard. The dump shows progress,
-not a deadlock, but I could not prove from the log alone that this was
-the first slow step, so this may not be the whole story.
-
-`removeTest` keeps the exclusive lock so that a test cannot finish while
-a line is being sent to it. Releasing the lock before calling `t.Logf`
-would have been faster but would allow a log call on a finished test.
-
----------
-
-Co-authored-by: Claude Sonnet 5
-
-**File**: `tests/testcore/shared_cluster_t.go` (modified, +13/-10)
+**File**: `common/testx/failpoint/key_catalog.go` (modified, +20/-8)
 ```diff
-@@ -19,7 +19,10 @@ type sharedClusterT struct {
- 	// In CI, fanout Log/Logf to every active t
- 	logFanout bool
+@@ -3,14 +3,18 @@ package failpoint
+ import (
+ 	"fmt"
+ 	"maps"
++	"regexp"
+ 	"slices"
+ 	"strings"
+ 	"sync"
+ )
  
--	mu          sync.Mutex
-+	// mu guards activeTests and cleanups. Logging takes it for reading, so many
-+	// goroutines can log at once, while addTest and removeTest take it for writing and
-+	// so wait for lines in flight: a test never finishes while a line is sent to it.
-+	mu          sync.RWMutex
- 	activeTests []testlogger.CleanupCapableT
- 	cleanups    []func()
++const declaredNamePattern = `^[a-z0-9_]+(\.[a-z0-9_]+)*$`
++
+ var (
+-	keysMu       sync.Mutex
+-	declaredKeys = map[string]keyInfo{}
++	validDeclaredName = regexp.MustCompile(declaredNamePattern)
++	keysMu            sync.Mutex
++	declaredKeys      = map[string]keyInfo{}
+ )
  
-@@ -46,7 +49,7 @@ func (s *sharedClusterT) removeTest(t testlogger.CleanupCapableT) (wasLast bool)
- 
- // logTargets returns the tests that should receive Log/Logf, or nil when no
- // test target applies and the caller should write to stderr. The caller must
--// hold s.mu while using the returned slice.
-+// hold s.mu, for reading at least, while using the returned slice.
- func (s *sharedClusterT) logTargets() []testlogger.CleanupCapableT {
- 	if s.logFanout {
- 		if len(s.activeTests) > 0 {
-@@ -61,8 +64,8 @@ func (s *sharedClusterT) logTargets() []testlogger.CleanupCapableT {
- }
- 
- func (s *sharedClusterT) Logf(format string, args ...any) {
--	s.mu.Lock()
--	defer s.mu.Unlock()
-+	s.mu.RLock()
-+	defer s.mu.RUnlock()
- 	targets := s.logTargets()
- 	if targets == nil {
- 		fmt.Fprintf(os.Stderr, format+"\n", args...)
-@@ -74,8 +77,8 @@ func (s *sharedClusterT) Logf(format string, args ...any) {
- }
- 
- func (s *sharedClusterT) Log(args ...any) {
--	s.mu.Lock()
--	defer s.mu.Unlock()
-+	s.mu.RLock()
-+	defer s.mu.RUnlock()
- 	targets := s.logTargets()
- 	if targets == nil {
- 		fmt.Fprintln(os.Stderr, args...)
-@@ -87,16 +90,16 @@ func (s *sharedClusterT) Log(args ...any) {
- }
- 
- func (s *sharedClusterT) Errorf(format string, args ...any) {
--	s.mu.Lock()
--	defer s.mu.Unlock()
-+	s.mu.RLock()
-+	defer s.mu.RUnlock()
- 	for _, t := range s.activeTests {
- 		t.Errorf(format, args...)
+ type keyKind uint8
+@@ -139,6 +143,10 @@ func validateKeyLocked(name, description string, kind keyKind, pending map[strin
+ 		//nolint:forbidigo // a name with a wildcard cannot be named exactly by a rule
+ 		panic(fmt.Sprintf("failpoint: key %q contains \"*\", which a rule reads as a pattern", name))
  	}
++	if !validDeclaredName.MatchString(name) {
++		//nolint:forbidigo // an invalid key name is a programming error
++		panic(fmt.Sprintf("failpoint: key %q must be lowercase and dot-separated (%s)", name, declaredNamePattern))
++	}
+ 	if description == "" {
+ 		//nolint:forbidigo // an undocumented key is a programming error
+ 		panic(fmt.Sprintf("failpoint: key %q has no description", name))
+@@ -174,20 +182,24 @@ func newKeyInfo(description string, kind keyKind, opts []KeyOption) keyInfo {
  }
  
- func (s *sharedClusterT) Fail() {
--	s.mu.Lock()
--	defer s.mu.Unlock()
-+	s.mu.RLock()
-+	defer s.mu.RUnlock()
- 	for _, t := range s.activeTests {
- 		t.Fail()
+ // lookupKey returns the declaration that name names, which is a wrapper's if name is a wrapper's name,
+-// or, if there is none, the sorted names of the declared keys.
+-func lookupKey(name string) (keyInfo, bool, []string) {
++// or, if there is none, the sorted names of the declared keys and any case-insensitive match.
++func lookupKey(name string) (keyInfo, bool, []string, string) {
+ 	keysMu.Lock()
+ 	defer keysMu.Unlock()
+ 	// A value key exists in the process only, so to a rule it does not exist.
+ 	if info, ok := declaredKeys[name]; ok && info.kind != kindValue {
+-		return info, true, nil
++		return info, true, nil, ""
  	}
-```
-
-**File**: `tests/testcore/shared_cluster_t_test.go` (added, +78/-0)
-```diff
-@@ -0,0 +1,78 @@
-+package testcore
-+
-+import (
-+	"sync"
-+	"testing"
-+	"time"
-+
-+	"go.temporal.io/server/common/testing/parallelsuite"
-+	"go.temporal.io/server/common/testing/testlogger"
-+)
-+
-+// heldLogT is an active test whose Logf reports when it is entered and then waits.
-+type heldLogT struct {
-+	testlogger.CleanupCapableT
-+	entered chan struct{}
-+	release chan struct{}
-+	// releaseAll lets every waiting Logf return; it is safe to call more than once.
-+	releaseAll func()
-+}
-+
-+func newHeldLogT(buffer int) *heldLogT {
-+	held := &heldLogT{entered: make(chan struct{}, buffer), release: make(chan struct{})}
-+	held.releaseAll = sync.OnceFunc(func() { close(held.release) })
-+	return held
-+}
-+
-+func (h *heldLogT) Logf(string, ...any) {
-+	h.entered <- struct{}{}
-+	<-h.release
-+}
-+
-+type SharedClusterTSuite struct {
-+	parallelsuite.Suite[*SharedClusterTSuite]
-+}
-+
-+func TestSharedClusterTSuite(t *testing.T) {
-+	parallelsuite.Run(t, &SharedClusterTSuite{})
-+}
-+
-+func (s *SharedClusterTSuite) TestLogsConcurrently() {
-+	active := newHeldLogT(2)
-+	s.T().Cleanup(active.releaseAll)
-+	cluster := &sharedClusterT{}
-+	cluster.addTest(active)
-+
-+	var wg sync.WaitGroup
-+	for range 2 {
-+		wg.Go(func() { cluster.Logf("line") })
-+	}
-+	// Both calls must be inside Logf at once: a second call must not wait for the first.
-+	s.Rcv(active.entered)
-+	s.Rcv(active.entered)
-+	active.releaseAll()
-+	s.Join(&wg)
-+}
-+
-+func (s *SharedClusterTSuite) TestRemoveTestWaitsForLinesInFlight() {
-+	active := newHeldLogT(1)
-+	s.T().Cleanup(active.releaseAll)
-+	cluster := &sharedClusterT{}
-+	cluster.addTest(active)
-+
-+	var wg sync.WaitGroup
-+	wg.Go(func() { cluster.Logf("line") })
-+	s.Rcv(active.entered)
-+
-+	removed := make(chan bool, 1)
-+	wg.Go(func() { removed <- cluster.removeTest(active) })
-+	select {
-+	case <-removed:
-+		s.FailNow("removeTest returned while a line was still being sent to the test")
-+	case <-time.After(50 * time.Millisecond):
-+	}
-+
-+	active.releaseAll()
-+	s.True(s.Rcv(removed))
-+	s.Join(&wg)
-+}
+ 	var names []string
+-	for name, info := range declaredKeys {
++	var caseMatch string
++	for candidate, info := range declaredKeys {
++		if info.kind != kindValue && strings.EqualFold(name, candidate) {
++			caseMatch = candidate
++		}
+ 		if info.kind != kindWrapper && info.kind != kindValue {
+-			names = append(names, name)
++			names = append(names, candidate)
+ 		}
+ 	}
+ 	slices.Sort(names)
+-	return keyInfo{}, false, names
++	return keyInfo{}, false, names, caseMatch
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14103** (2026-12-23): Update test shard salt (@temporal-cicd[bot])
+- **PR #14097** (2026-12-22): Log corrupt history tasks and allow skipping via dynamic config (@yycptt)
+- **PR #14082** (2026-12-22): Fix heartbeat metadata and pause rules for CHASM-backed workflow activities (@fretz12)
+- **PR #14079** (2026-12-23): Skip matching when no pollers are waiting (@rkannan82)
+- **PR #14077** (closed): Route ForceRescheduleActivities batches by shard (@veeral-patel)
 - **PR #14073** (closed): Resume a session worker queue drain after the queue reloads (@Shivs11)
-- **PR #14068** (2026-12-21): tests: let shared cluster logging run concurrently (@stephanos)
-- **PR #14058** (2026-12-18): Remove all guards from carryTaskStatus in chasm applyUpdates (@awln-temporal)
-- **PR #14049** (2026-12-18): Preserve pending Updates when an in-flight limit is reached (@prathyushpv)
-- **PR #14048** (2026-12-18): Bump Go SDK to v1.51.0 and Fix Tests (@feiyang3cat)
-- **PR #14037** (closed): update dependency (@feiyang3cat)
 
 ---
 
@@ -2535,78 +2422,39 @@ Co-authored-by: Claude Sonnet 5
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Apply pending Worker Deployment signals before Continue-As-New
+## X. Require lowercase failpoint key names
 
 **RULE**:
-When implementing operations in `service/worker/workerdeployment/workflow.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `common/persistence/faultinjection/errors.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bfe4c247`: Apply pending Worker Deployment signals before Continue-As-New. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e227462a`: Require lowercase failpoint key names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `service/worker/workerdeployment/workflow.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `common/persistence/faultinjection/errors.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-func (d *WorkflowRunner) registerSignalHandlers(ctx workflow.Context) {
-	if err := d.waitForSignalsAndUpdates(ctx); err != nil {
-	d.logger.Info("Workflow can continue as new",
-		"workflow_id", workflow.GetInfo(ctx).WorkflowExecution.ID,
-		"run_id", workflow.GetInfo(ctx).WorkflowExecution.RunID,
-		"delete_deployment", d.deleteDeployment,
-		"has_pending_signals", d.signalHandler.signalSelector.HasPending(),
-		"processing_signals", d.signalHandler.processingSignals,
-		"all_handlers_finished", workflow.AllHandlersFinished(ctx),
-		"force_can", d.forceCAN,
-		"state_changed", d.stateChanged,
-		"routing_config", d.State.GetRoutingConfig())
-
-func (d *WorkflowRunner) waitForSignalsAndUpdates(ctx workflow.Context) error {
-	selector := d.signalHandler.signalSelector
-	shouldContinueAsNew := func() bool {
-		if !workflow.AllHandlersFinished(ctx) {
-			return false
-		}
-		return d.forceCAN || d.stateChanged || workflow.GetInfo(ctx).GetContinueAsNewSuggested()
-	}
-
-	if workflow.GetVersion(ctx, "deployment-inline-signals", workflow.DefaultVersion, 0) == workflow.DefaultVersion {
-		// Preserve signal scheduling for histories recorded before the change.
-		workflow.Go(ctx, func(ctx workflow.Context) {
-			
+// the owner, as in persistence.timeout, so that other packages can declare their own.
+		"persistence.shard_ownership_lost",
+		"persistence.timeout",
+		"persistence.resource_exhausted",
+		"persistence.unavailable",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-func (d *WorkflowRunner) listenToSignals(ctx workflow.Context) {
-
-	// Keep waiting for signals, when it's time to CaN the main goroutine will exit.
-	for {
-		d.signalHandler.signalSelector.Select(ctx)
-	}
-	// Listen to signals in a different goroutine to make business logic clearer
-	workflow.Go(ctx, d.listenToSignals)
-
-	// Wait until we can continue as new or are cancelled. The workflow will continue-as-new iff
-	// there are no pending updates/signals and the state has changed.
-	err = workflow.Await(ctx, func() bool {
-		canContinue := d.deleteDeployment || // deployment is deleted -> it's ok to drop all signals and updates.
-			// There is no pending signal or update, but the state is dirty or forceCaN is requested:
-			(!d.signalHandler.signalSelector.HasPending() && d.signalHandler.processingSignals == 0 && workflow.AllHandlersFinished(ctx) &&
-				(d.forceCAN || d.stateChanged || workflow.GetInfo(ctx).GetContinueAsNewSuggested()))
-
-		// TODO(carlydf): remove verbose logging
-		if canContinue {
-			d.logger.Info("Workflow can continue as new",
-				"workflow_id", workflow.GetInfo(ctx).WorkflowExecution.ID,
-				"run_id", workflow.GetInfo(ctx).WorkflowExecution.RunID,
-				"delete_deploymen
+// the owner, as in persistence.Timeout, so that other packages can declare their own.
+		"persistence.ShardOwnershipLost",
+		"persistence.Timeout",
+		"persistence.ResourceExhausted",
+		"persistence.Unavailable",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bfe4c247` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e227462a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

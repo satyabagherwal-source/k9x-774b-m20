@@ -2103,10 +2103,10 @@
     "repository": "dkhamsing/open-source-ios-apps",
     "platform": "github",
     "sourceUrl": "https://github.com/dkhamsing/open-source-ios-apps",
-    "sourceVersion": "b8cc3800",
+    "sourceVersion": "93939b03",
     "license": "CC0-1.0",
-    "contentHash": "a4a40e370891361ee58594f0da3646a3aa101bd4abe5eb3ed8e018d5d1c0b00b",
-    "lastHarvestedAt": "2026-12-19T22:58:10.795Z",
+    "contentHash": "740e06d1b14f32805712451a8d4e5b128ec08b46fb7f7ac3239d55957609f98b",
+    "lastHarvestedAt": "2026-12-23T12:47:53.704Z",
     "learningId": "learn-github-dkhamsing-open-source-ios-apps"
   },
   "moby-buildkit": {
@@ -6463,10 +6463,10 @@
     "repository": "temporalio/temporal",
     "platform": "github",
     "sourceUrl": "https://github.com/temporalio/temporal",
-    "sourceVersion": "bfe4c247",
+    "sourceVersion": "6f1263af",
     "license": "MIT",
-    "contentHash": "2b33414f40382eb4f744854e321895c1ccdb42bc8a03633682cee859af4abcde",
-    "lastHarvestedAt": "2026-12-22T05:54:18.641Z",
+    "contentHash": "68c5a7f15d99ee779be02b6a8984508fc3be7e0d90791099039ca24ef18cf1b7",
+    "lastHarvestedAt": "2026-12-23T12:47:57.600Z",
     "learningId": "learn-github-temporalio-temporal"
   },
   "mintplex-labs-anything-llm": {
@@ -12815,8 +12815,8 @@
     "sourceUrl": "https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
     "sourceVersion": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored",
     "license": "Open-Source",
-    "contentHash": "d330af433fe29870234b5d206ed3168d360120ddc4ea6baed957f4289fc86f2f",
-    "lastHarvestedAt": "2026-12-17T12:52:40.590Z",
+    "contentHash": "c39e4d79732e7b027a7e00efcabb478024b41dc010cf59e0623e60c1ce6d493a",
+    "lastHarvestedAt": "2026-12-23T12:47:47.584Z",
     "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored"
   },
   "hf-harness-hub-qwen3.8-27b-pi-adapted": {

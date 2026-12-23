@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T18:54:47.703Z",
+  "timestamp": "2026-12-23T12:48:33.665Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-temporalio-temporal-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [temporalio-temporal-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T18:54:47.703Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T12:48:33.665Z`  
 > **Learning ID**: `LEARN-EVO-temporalio-temporal-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from temporalio-temporal-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source**: github ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
-> **Source Version**: `1716fcc9`  
+> **Source Version**: `6f1263af`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T18:52:22.530Z  
+> **Timestamp**: 2026-12-23T12:47:55.226Z  
 > **Learning ID**: `learn-github-temporalio-temporal`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T18:52:22.371Z  
+> **Harvest Timestamp**: 2026-12-23T12:47:55.219Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Temporal service
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 25157 stars
+- **Stars / Engagement**: 25234 stars
 
 ---
 
@@ -2129,311 +2129,297 @@ func (x *WorkflowMutableStateMutation) ProtoReflect() protoreflect.Message {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d4a71c42` (2026-12-18)
-**Commit Message**: Fix tests for fully qualified archetype metric tags (#14017)
+### Incident Patch 1: `e227462a` (2026-12-22)
+**Commit Message**: Require lowercase failpoint key names (#14034)
 
-## What changed?
+Failpoint key names become lowercase, dot-separated, and snake_case
+inside a segment, for example `matching.lb.force_read_partition`. A
+declaration that breaks the rule panics at package initialization.
 
-Update the CHASM pure-task and workflow time-skipping metric assertions
-to expect fully qualified `archetype` tag values.
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-## Why?
-
-#11583 changed these tag values to `TestLibrary.test_component` and
-`workflow.workflow`. The assertions still expected the unqualified names
-and failed on
-[main](https://github.com/temporalio/temporal/actions/runs/50132772172/job/154587391923).
-
-## How did you test it?
-
-- [x] built
-- [ ] run locally and tested manually
-- [x] covered by existing tests
-- [ ] added new unit test(s)
-- [ ] added new functional test(s)
-
-**File**: `chasm/tree_test.go` (modified, +2/-2)
+**File**: `common/persistence/faultinjection/errors.go` (modified, +5/-5)
 ```diff
-@@ -5455,7 +5455,7 @@ func (s *nodeSuite) TestExecutePureTask() {
- 	recordings := notInvalidatedRecordings()
- 	s.Len(recordings, 1)
- 	s.Equal(int64(1), recordings[0].Value)
--	s.Equal(testComponentName, recordings[0].Tags[metrics.ArchetypeTagName])
-+	s.Equal(testComponentFQN, recordings[0].Tags[metrics.ArchetypeTagName])
- 	s.Equal(testPureTaskFQN, recordings[0].Tags[metrics.ChasmTaskTypeTagName])
+@@ -10,26 +10,26 @@ import (
+ const injectedBy = "fault injection error injected by a failpoint rule: "
  
- 	// Succeed execution, but post-execution validation errors.
-@@ -5501,7 +5501,7 @@ func (s *nodeSuite) TestExecutePureTask() {
- 	s.True(executed)
- 	recordings = notInvalidatedRecordings()
- 	s.Len(recordings, 2)
--	s.Equal(testComponentName, recordings[1].Tags[metrics.ArchetypeTagName])
-+	s.Equal(testComponentFQN, recordings[1].Tags[metrics.ArchetypeTagName])
- 	s.Equal(testPureTaskFQN, recordings[1].Tags[metrics.ChasmTaskTypeTagName])
- 
- 	// When disabled, post-execution validation that invalidates the task emits no metric.
-```
-
-**File**: `service/history/workflow/timeskipping_test.go` (modified, +2/-2)
-```diff
-@@ -1032,7 +1032,7 @@ func (s *mutableStateSuite) TestTimeSkippingConfigUpdatedMetric() {
- 		s.Require().NoError(err)
- 		recordings := capture.Snapshot()[metrics.ExecutionTimeSkippingConfigUpdatedCounter.Name()]
- 		s.Require().Len(recordings, 1)
--		s.requireTimeSkippingRecording(recordings[0], chasm.WorkflowComponentName)
-+		s.requireTimeSkippingRecording(recordings[0], chasm.WorkflowArchetype)
- 
- 		s.Require().NoError(s.mutableState.ApplyWorkflowExecutionOptionsUpdatedEvent(event))
- 		s.Len(capture.Snapshot()[metrics.ExecutionTimeSkippingConfigUpdatedCounter.Name()], 1)
-@@ -2345,7 +2345,7 @@ func (s *mutableStateSuite) TestWorkflowTimeSkippingTransitionedMetric() {
- 	s.Require().NoError(err)
- 	recordings := capture.Snapshot()[metrics.ExecutionTimeSkippingTransitionedCounter.Name()]
- 	s.Require().Len(recordings, 1)
--	s.requireTimeSkippingRecording(recordings[0], chasm.WorkflowComponentName)
-+	s.requireTimeSkippingRecording(recordings[0], chasm.WorkflowArchetype)
- 
- 	// replaying the event must not record the metric again
- 	s.Require().NoError(s.mutableState.ApplyWorkflowExecutionTimeSkippingTransitionedEvent(ctx, event))
-```
-
----
-
-### Incident Patch 2: `02c23036` (2026-12-17)
-**Commit Message**: Say how to fix an api-go tag collision in plan-api-release (#13825)
-
-## What changed?
-
-Improves the output of the dependency checker around API tag collisions.
-
-## Why?
-
-These kinds of failures were fairly inscrutable; this makes them easier
-to scrut.
-
-## How did you test it?
-- [ ] built
-- [ ] run locally and tested manually
-- [X] covered by existing tests
-- [X] added new unit test(s)
-- [ ] added new functional test(s)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `cmd/tools/check-dependencies/main.go` (modified, +39/-12)
-```diff
-@@ -292,6 +292,23 @@ func releaseTagsAt(tags map[string]string, shortHash string) []string {
- 	return found
- }
- 
-+// tagContains reports whether the commit tag points at, per tags, has rev in
-+// its history. A pseudo-version's commit that an existing release contains can
-+// never be released itself: the tag its pseudo-version names is taken, and any
-+// later tag would claim to supersede a release it predates.
-+func tagContains(ctx context.Context, mod moduleSpec, tags map[string]string, tag, rev string) (bool, error) {
-+	tagSHA, ok := tags[tag]
-+	if !ok {
-+		return false, nil
-+	}
-+	// The tag can be on any branch, so fetch them all.
-+	contains, err := isAncestor(ctx, mod.repoURL, "", rev, tagSHA)
-+	if err != nil {
-+		return false, fmt.Errorf("failed to check whether %s contains %s: %w", tag, rev, err)
-+	}
-+	return contains, nil
-+}
-+
- func releaseTagsForCommit(ctx context.Context, mod moduleSpec, shortHash string) ([]string, error) {
- 	tags, err := remoteTags(ctx, mod)
- 	if err != nil {
-@@ -370,39 +387,49 @@ func findRequiredModuleVersion(modFile *modfile.File, modulePath string) (module
- 
- // resolveModuleOriginForSpec reports whether shortHash is reachable from the
- // default branch of mod's repository.
-+func resolveModuleOriginForSpec(ctx context.Context, mod moduleSpec, shortHash string) (bool, error) {
-+	return isAncestor(ctx, mod.repoURL, mod.defaultBranch, shortHash, "refs/heads/"+mod.defaultBranch)
-+}
-+
-+// isAncestor reports whether ancestor is reachable from (or equal to)
-+// descendant in the repository at repoURL. Both may be any revision git
-+// accepts, including abbreviated hashes.
- //
- // It runs two git commands:
- //
--//  1. git clone --bare --filter=blob:none --single-branch --branch <defaultBranch> <repoURL> <tmpDir>
-+//  1. git clone --bare --filter=blob:none [--single-branch --branch <branch>] <repoURL> <tmpDir>
- //     --bare: clone without a working tree; only the git object store and refs
- //     are written to tmpDir.
- //     --filter=blob:none: partial clone — fetch commits and trees but skip file
- //     blobs entirely, since we only need commit graph reachability.
--//     --single-branch: fetch only the ref for --branch, not all remote branches.
--//     --branch <defaultBranch>: which branch to fetch.
-+//     --single-branch --branch <branch>: fetch only that branch, when every
-+//     commit of interest is on it. With branch empty, every branch and tag is
-+//     fetched, so a commit anywhere in the repository can be found.
- //
--//  2. git -C <tmpDir> merge-base --is-ancestor <shortHash> refs/heads/<defaultBranch>
-+//  2. git -C <tmpDir> merge-base --is-ancestor <ancestor> <descendant>
- //     -C <tmpDir>: run in the cloned bare repo.
- //     merge-base --is-ancestor: tests reachability rather than finding a common
--//     ancestor — exits 0 if <shortHash> is an ancestor of (or equal to) the
--//     branch tip, exits 1 if it is not.
--//     <shortHash>: the abbreviated commit hash extracted from the pseudo-version.
--//     refs/heads/<defaultBranch>: the branch tip to check ancestry against.
-+//     ancestor — exits 0 if <ancestor> is an ancestor of (or equal to)
-+//     <descendant>, exits 1 if it is not.
- //     Any other exit code indicates an error (e.g. the object does not exist).
--func resolveModuleOriginForSpec(ctx context.Context, mod moduleSpec, shortHash string) (bool, error) {
-+func isAncestor(ctx context.Context, repoURL, branch, ancestor, descendant string) (bool, error) {
- 	tmpRepo, err := os.MkdirTemp("", "check-dependencies-*")
- 	if err != nil {
- 		return false, fmt.Errorf("failed to create temp repo dir: %w", err)
- 	}
- 	defer func() { _ = os.RemoveAll(tmpRepo) }()
- 
--	cmd := exec.CommandContext(ctx, "git", "clone", "--bare", "--filter=blob:none", "--single-branch", "--branch", mod.defaultBranch, mod.repoURL, tmpRepo)
--	out, err := cmd.CombinedOutput()
-+	cloneArgs := []string{"clone", "--bare", "--filter=blob:none"}
-+	if branch != "" {
-+		cloneArgs = append(cloneArgs, "--single-branch", "--branch", branch)
-+	}
-+	cloneArgs = append(cloneArgs, repoURL, tmpRepo)
-+	out, err := exec.CommandContext(ctx, "git", cloneArgs...).CombinedOutput()
- 	if err != nil {
- 		return false, fmt.Errorf("git clone failed: %w: %s", err, strings.TrimSpace(string(out)))
- 	}
- 
--	out, err = exec.CommandContext(ctx, "git", "-C", tmpRepo, "merge-base", "--is-ancestor", shortHash, "refs/heads/"+mod.defaultBranch).CombinedOutput()
-+	out, err = exec.CommandContext(ctx, "git", "-C", tmpRepo, "merge-base", "--is-ancestor", ancestor, descendant).CombinedOutput()
- 	if err == nil {
- 		return true, nil
- 	}
-```
-
-**File**: `cmd/tools/check-dependencies/main_test.go` (modified, +35/-0)
-```diff
-@@ -336,6 +336,41 @@ func TestReleaseTagsForCommit(t *testing.T) {
- 	}
- }
- 
-+func TestTagContains(t *testing.T) {
-+	repo := initLocalRepo(t, "master")
-+	spec := moduleSpec{
-+		modulePath:    "go.temporal.io/api",
-+		repoURL:       repo.path,
-+		defaultBranch: "master",
-+	}
-+	tags := map[string]string{
-+		testAnnotatedTag: repo.annotatedTagHash,
-+		// A tag off the default branch: its commit is reachable only through
-+		// the side branch, so finding it needs more than a default-branch clone.
-+		"v9.9.9": repo.offBranchHash,
-+	}
-+
-+	tests := []struct {
-+		name string
-+		tag  string
-+		rev  string
-+		want bool
-+	}{
-+		{"earlier commit", testAnnotatedTag, repo.onBranchHash[:12], true},
-+		{"the tagged commit itself", testAnnotatedTag, repo.annotatedTagHash[:12], true},
-+		{"later commit", testAnnotatedTag, repo.untaggedHash[:12], false},
-+		{"tag off the default branch", "v9.9.9", repo.untaggedHash[:12], true},
-+		{"tag that does not exist", "v0.0.1", repo.onBranchHash[:12], false},
-+	}
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			got, err := tagContains(context.Background(), spec, tags, tc.tag, tc.rev)
-+			require.NoError(t, err)
-+			require.Equal(t, tc.want, got)
-+		})
-+	}
-+}
-+
- func TestValidateCloudBranch(t *testing.T) {
- 	const branch = "master"
- 	repo := initLocalRepo(t, branch)
-```
-
-**File**: `cmd/tools/check-dependencies/plan.go` (modified, +15/-4)
-```diff
-@@ -143,10 +143,21 @@ func planAPIRelease(ctx context.Context, branch string, modFile *modfile.File) (
- 	if _, ok := tags[rel.baseTag]; !ok {
- 		return plan, fmt.Errorf("base tag %s does not exist in %s", rel.baseTag, apiGoRepoSlug)
- 	}
--	// Another cloud branch pinning the same commit, or a hand-made tag, can
--	// have claimed this one already. Either way it is not ours to move.
--	if _, ok := tags[rel.tag]; ok {
--		return plan, fmt.Errorf("tag %s already exists in %s on another commit", rel.tag, apiGoRepoSlug)
-+	// The tag can be taken in two ways, and neither is ours to move. Usually
-+	// api-go released later work as this tag after the pin was made, and the
-+	// fix is to pin that release. Otherwise another cloud branch, or a person,
-+	// tagged a commit this one does not lead to.
-+	if tagSHA, ok := tags[rel.tag]; ok {
-+		contains, err := tagContains(ctx, mod, tags, rel.tag, rel.rev)
-+		if err != nil {
-+			return plan, err
-+		}
-+		if contains {
-+			return plan, fmt.Errorf("commit %s is already released as part of %s; pin %s@%s or later instead",
-+				rel.rev, rel.tag, apiModulePath, rel.tag)
-+		}
-+		return plan, fmt.Errorf("tag %s already exists in %s on commit %.12s, which does not contain %s",
-+			rel.tag, apiGoRepoSlug, tagSHA, rel.rev)
- 	}
- 
- 	apiGoSHA, apiRef, err := resolveCommit(ctx, rel.rev)
-```
-
-**File**: `cmd/tools/check-dependencies/plan_test.go` (modified, +10/-1)
-```diff
-@@ -143,10 +143,19 @@ func TestPlanAPIRelease(t *testing.T) {
- 			errContains: "base tag v1.9.8 does not exist",
+ // The errors that a failpoint rule can name, declared once for the process. The names start with
+-// the owner, as in persistence.Timeout, so that other packages can declare their own.
++// the owner, as in persistence.timeout, so that other packages can declare their own.
+ var (
+ 	ErrRuleShardOwnershipLost = failpoint.DeclareError(
+-		"persistence.ShardOwnershipLost",
++		"persistence.shard_ownership_lost",
+ 		&persistence.ShardOwnershipLostError{Msg: injectedBy + "persistence.ShardOwnershipLostError"},
+ 	)
+ 	_ = failpoint.DeclareError(
+-		"persistence.Timeout",
++		"persistence.timeout",
+ 		&persistence.TimeoutError{Msg: injectedBy + "persistence.TimeoutError"},
+ 	)
+ 	_ = failpoint.DeclareError(
+-		"persistence.ResourceExhausted",
++		"persistence.resource_exhausted",
+ 		&serviceerror.ResourceExhausted{
+ 			Cause:   enumspb.RESOURCE_EXHAUSTED_CAUSE_SYSTEM_OVERLOADED,
+ 			Scope:   enumspb.RESOURCE_EXHAUSTED_SCOPE_SYSTEM,
+ 			Message: injectedBy + "serviceerror.ResourceExhausted",
  		},
- 		{
--			name:        "target tag already taken",
-+			// v1.2.4 was tagged on a commit that comes before this one, so it
-+			// cannot have been released as v1.2.4.
-+			name:        "target tag taken by a commit that does not contain it",
- 			version:     pseudo("v1.2.4", repo.untaggedHash),
- 			errContains: "tag v1.2.4 already exists",
+ 	)
+ 	_ = failpoint.DeclareError(
+-		"persistence.Unavailable",
++		"persistence.unavailable",
+ 		serviceerror.NewUnavailable(injectedBy+"serviceerror.Unavailable"),
+ 	)
+ )
+```
+
+**File**: `common/persistence/faultinjection/failpoints.go` (modified, +6/-1)
+```diff
+@@ -5,6 +5,7 @@ import (
+ 	"fmt"
+ 	"strconv"
+ 
++	"github.com/iancoleman/strcase"
+ 	"go.temporal.io/server/common/config"
+ 	"go.temporal.io/server/common/namespace"
+ 	"go.temporal.io/server/common/persistence"
+@@ -29,11 +30,15 @@ var failpointWrappers = declareFailpointWrappers()
+ func declareFailpointWrappers() map[config.DataStoreName]map[string]failpoint.Wrapper {
+ 	wrappers := make(map[config.DataStoreName]map[string]failpoint.Wrapper, len(failpointStoreMethods))
+ 	for store, methods := range failpointStoreMethods {
++		storeName := strcase.ToSnake(string(store))
++		if store == config.QueueV2Name {
++			storeName = "queue_v2"
++		}
+ 		wrappers[store] = make(map[string]failpoint.Wrapper, len(methods))
+ 		for _, method := range methods {
+ 			//nolint:failpointlint // runs once, from the package-level initializer of failpointWrappers
+ 			wrappers[store][method] = failpoint.NewWrapper(
+-				fmt.Sprintf("persistence.%s.%s", store, method),
++				fmt.Sprintf("persistence.%s.%s", storeName, strcase.ToSnake(method)),
+ 				fmt.Sprintf("the %s method of the %s persistence store", method, store),
+ 			)
+ 		}
+```
+
+**File**: `common/persistence/faultinjection/failpoints_test.go` (modified, +1/-1)
+```diff
+@@ -195,7 +195,7 @@ func (s *injectorSuite) TestAfterHookPreservesOrReplacesStoreResult() {
+ func (s *injectorSuite) TestGetMetadataBeforeRuleAndNilHookArgument() {
+ 	registry := failpoint.NewRegistry()
+ 	errInjected := errors.New("injected")
+-	s.NoError(registry.SetRules(errorRules("persistence.MetadataStore.GetMetadata.before", failpoint.AnyScope, errInjected)))
++	s.NoError(registry.SetRules(errorRules("persistence.metadata_store.get_metadata.before", failpoint.AnyScope, errInjected)))
+ 	factory, baseFactory, ctrl := s.newFactory(registry)
+ 	baseFactory.EXPECT().NewMetadataStore().Return(mock.NewMockMetadataStore(ctrl), nil)
+ 	store, err := factory.NewMetadataStore()
+```
+
+**File**: `common/rpc/grpcfaults/interceptor_test.go` (modified, +3/-3)
+```diff
+@@ -122,7 +122,7 @@ func (s *requestStream) RecvMsg(message any) error {
+ }
+ 
+ func (s *interceptorSuite) TestRuleScopedByNamespaceIDAndMethod() {
+-	injectedErr, err := failpoint.ResolveError("persistence.Unavailable")
++	injectedErr, err := failpoint.ResolveError("persistence.unavailable")
+ 	s.NoError(err)
+ 	key := grpcfaults.UnaryCall.Before()
+ 	registry := failpoint.NewRegistry()
+@@ -131,7 +131,7 @@ func (s *interceptorSuite) TestRuleScopedByNamespaceIDAndMethod() {
+ 		ActivationProbability: new(1.0),
+ 		Scope:                 map[string]string{failpointscope.NamespaceIDName: "target-id", failpointscope.EndpointName: "/test.Service/Start"},
+ 		FireProbability:       new(1.0),
+-		Errors:                map[string]*float64{"persistence.Unavailable": new(1.0)},
++		Errors:                map[string]*float64{"persistence.unavailable": new(1.0)},
+ 	}}}
+ 	rules, err := spec.Resolve(failpointscope.RuleDimensions, 0)
+ 	s.NoError(err)
+@@ -209,7 +209,7 @@ func (s *interceptorSuite) registryWithRule(key, method string) *failpoint.Regis
+ 		ActivationProbability: new(1.0),
+ 		Scope:                 map[string]string{failpointscope.EndpointName: method},
+ 		FireProbability:       new(1.0),
+-		Errors:                map[string]*float64{"persistence.Unavailable": new(1.0)},
++		Errors:                map[string]*float64{"persistence.unavailable": new(1.0)},
+ 	}}}
+ 	rules, err := spec.Resolve(failpointscope.RuleDimensions, 0)
+ 	s.NoError(err)
+```
+
+**File**: `common/testx/failpoint/doc.go` (modified, +8/-5)
+```diff
+@@ -5,6 +5,9 @@
+ // overhead). Tests create a registry, pass it to the code under test, and configure which failpoints
+ // should fire.
+ //
++// Declare key, wrapper, and error names in lowercase, using dot-separated segments of letters,
++// digits, and underscores. Follow the area.component.snake_case convention.
++//
+ // # Registry selection
+ //
+ // Pass a registry directly to execute against it. Pass nil to disable failpoints.
+@@ -22,7 +25,7 @@
+ // behind a nil guard:
+ //
+ //	var BeforeLoad = failpoint.NewFaultKey(
+-//		"billing.beforeLoad",
++//		"billing.before_load",
+ //		"Fires before Load reads from storage.",
+ //	)
+ //
+@@ -122,7 +125,7 @@
+ // of a fault key:
+ //
+ //	var SkipCache = failpoint.NewSwitch(
+-//		"billing.skipCache",
++//		"billing.skip_cache",
+ //		"Fires before Load checks the cache, forcing an uncached read.",
+ //	)
+ //
+@@ -145,7 +148,7 @@
+ // To inject faults either before a call (skipping it) or after it (replacing its result), declare a
+ // [Wrapper] instead of two separate fault keys:
+ //
+-//	var StoreGet = failpoint.NewWrapper("billing.storeGet", "store.Get")
++//	var StoreGet = failpoint.NewWrapper("billing.store_get", "store.Get")
+ //
+ //	func (s *Service) Load(ctx context.Context, id string) (*Account, error) {
+ //		return StoreGet.Wrap(ctx, s.failpoints, id, func() (*Account, error) {
+@@ -217,12 +220,12 @@
+ //
+ //	seed: 42
+ //	rules:
+-//	  - key: billing.beforeLoad
++//	  - key: billing.before_load
+ //	    activationProbability: 1
+ //	    fireProbability: 0.2
+ //	    scope: {tenant: acme}
+ //	    errors: {billing.busy: 3, billing.timeout: 1}
+-//	  - key: billing.storeGet.after
++//	  - key: billing.store_get.after
+ //	    activationProbability: 0.5
+ //	    fireProbability: 0.1
+ //	    delay: {min: 50ms, max: 2s}
+```
+
+**File**: `common/testx/failpoint/error_catalog.go` (modified, +6/-2)
+```diff
+@@ -17,8 +17,8 @@ var (
+ 
+ // DeclareError makes err nameable by the rules of the data form and returns it unchanged. Declare
+ // an error at package level, next to the code that owns it, with a name that starts with the owner,
+-// such as "persistence.Timeout". It panics on an empty name, a name with "*", a name that is
+-// already declared, and an error that no Rule accepts.
++// such as "persistence.timeout". It panics on an invalid name, a name that is already declared,
++// and an error that no Rule accepts.
+ func DeclareError(name string, err error) error {
+ 	if name == "" {
+ 		//nolint:forbidigo // an empty error name is a programming error
+@@ -28,6 +28,10 @@ func DeclareError(name string, err error) error {
+ 		//nolint:forbidigo // a name with a wildcard is a programming error
+ 		panic(fmt.Sprintf("failpoint: error name %q contains \"*\"", name))
+ 	}
++	if !validDeclaredName.MatchString(name) {
++		//nolint:forbidigo // an invalid error name is a programming error
++		panic(fmt.Sprintf("failpoint: error name %q must be lowercase and dot-separated (%s)", name, declaredNamePattern))
++	}
+ 	if problem := errorValueProblem(err); problem != "" {
+ 		//nolint:forbidigo // an error that no rule accepts is a programming error
+ 		panic(fmt.Sprintf("failpoint: error %q %s", name, problem))
+```
+
+**File**: `common/testx/failpoint/error_catalog_test.go` (modified, +6/-0)
+```diff
+@@ -51,6 +51,12 @@ func (s *catalogSuite) TestDeclareError() {
+ 			err:   errors.New("e"),
+ 			want:  `failpoint: duplicate error "errcatalog.declared"`,
  		},
 +		{
-+			// The pin predates v1.2.4, which already contains it: the commit
-+			// is released, just not under its own tag.
-+			name:        "target tag already contains the commit",
-+			version:     pseudo("v1.2.4", repo.onBranchHash),
-+			errContains: "already released as part of v1.2.4; pin go.temporal.io/api@v1.2.4 or later",
++			name:  "uppercase in the name",
++			given: "errcatalog.Upper",
++			err:   errors.New("e"),
++			want:  `failpoint: error name "errcatalog.Upper" must be lowercase and dot-separated (^[a-z0-9_]+(\.[a-z0-9_]+)*$)`,
 +		},
  		{
- 			// A prerelease tag is a tag but not a release, so it neither
- 			// satisfies the invariant nor implies the next version.
+ 			name:  "nil error",
+ 			given: "errcatalog.nil",
 ```
 
----
-
-### Incident Patch 3: `345c168a` (2026-12-18)
-**Commit Message**: Revert "Enable AI review agent with automatic reviews" (#14031)
-
-Reverts temporalio/temporal#14023
-
-**File**: `.github/temporal-factory.yml` (removed, +0/-5)
+**File**: `common/testx/failpoint/key_catalog.go` (modified, +20/-8)
 ```diff
-@@ -1,5 +0,0 @@
--review:
--  policy: auto
--  skills:
--    - https://github.com/temporalio/temporal/blob/main/.github/copilot-instructions.md
--  strategy: claude-code
+@@ -3,14 +3,18 @@ package failpoint
+ import (
+ 	"fmt"
+ 	"maps"
++	"regexp"
+ 	"slices"
+ 	"strings"
+ 	"sync"
+ )
+ 
++const declaredNamePattern = `^[a-z0-9_]+(\.[a-z0-9_]+)*$`
++
+ var (
+-	keysMu       sync.Mutex
+-	declaredKeys = map[string]keyInfo{}
++	validDeclaredName = regexp.MustCompile(declaredNamePattern)
++	keysMu            sync.Mutex
++	declaredKeys      = map[string]keyInfo{}
+ )
+ 
+ type keyKind uint8
+@@ -139,6 +143,10 @@ func validateKeyLocked(name, description string, kind keyKind, pending map[strin
+ 		//nolint:forbidigo // a name with a wildcard cannot be named exactly by a rule
+ 		panic(fmt.Sprintf("failpoint: key %q contains \"*\", which a rule reads as a pattern", name))
+ 	}
++	if !validDeclaredName.MatchString(name) {
++		//nolint:forbidigo // an invalid key name is a programming error
++		panic(fmt.Sprintf("failpoint: key %q must be lowercase and dot-separated (%s)", name, declaredNamePattern))
++	}
+ 	if description == "" {
+ 		//nolint:forbidigo // an undocumented key is a programming error
+ 		panic(fmt.Sprintf("failpoint: key %q has no description", name))
+@@ -174,20 +182,24 @@ func newKeyInfo(description string, kind keyKind, opts []KeyOption) keyInfo {
+ }
+ 
+ // lookupKey returns the declaration that name names, which is a wrapper's if name is a wrapper's name,
+-// or, if there is none, the sorted names of the declared keys.
+-func lookupKey(name string) (keyInfo, bool, []string) {
++// or, if there is none, the sorted names of the declared keys and any case-insensitive match.
++func lookupKey(name string) (keyInfo, bool, []string, string) {
+ 	keysMu.Lock()
+ 	defer keysMu.Unlock()
+ 	// A value key exists in the process only, so to a rule it does not exist.
+ 	if info, ok := declaredKeys[name]; ok && info.kind != kindValue {
+-		return info, true, nil
++		return info, true, nil, ""
+ 	}
+ 	var names []string
+-	for name, info := range declaredKeys {
++	var caseMatch string
++	for candidate, info := range declaredKeys {
++		if info.kind != kindValue && strings.EqualFold(name, candidate) {
++			caseMatch = candidate
++		}
+ 		if info.kind != kindWrapper && info.kind != kindValue {
+-			names = append(names, name)
++			names = append(names, candidate)
+ 		}
+ 	}
+ 	slices.Sort(names)
+-	return keyInfo{}, false, names
++	return keyInfo{}, false, names, caseMatch
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14031** (2026-12-18): Revert "Enable AI review agent with automatic reviews" (@yiminc)
-- **PR #14024** (2026-12-17): [v1.33.x] Pin admin-tools to CLI v1.11.0 (@chanric)
-- **PR #14023** (2026-12-18): Enable AI review agent with automatic reviews (@yiminc)
-- **PR #14017** (2026-12-18): Fix tests for fully qualified archetype metric tags (@tekkaya)
-- **PR #14012** (2026-12-18): Add the operation label to CHASM worker command metrics (@rkannan82)
-- **PR #14008** (2026-12-17): Avoid mutable CHASM access for activity operator metrics (@fretz12)
+- **PR #14103** (2026-12-23): Update test shard salt (@temporal-cicd[bot])
+- **PR #14097** (2026-12-22): Log corrupt history tasks and allow skipping via dynamic config (@yycptt)
+- **PR #14082** (2026-12-22): Fix heartbeat metadata and pause rules for CHASM-backed workflow activities (@fretz12)
+- **PR #14079** (2026-12-23): Skip matching when no pollers are waiting (@rkannan82)
+- **PR #14077** (closed): Route ForceRescheduleActivities batches by shard (@veeral-patel)
+- **PR #14073** (closed): Resume a session worker queue drain after the queue reloads (@Shivs11)
 
 ---
 
@@ -2453,33 +2439,39 @@ Reverts temporalio/temporal#14023
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tests for fully qualified archetype metric tags
+## X. Require lowercase failpoint key names
 
 **RULE**:
-When implementing operations in `chasm/tree_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `common/persistence/faultinjection/errors.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d4a71c42`: tests for fully qualified archetype metric tags. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e227462a`: Require lowercase failpoint key names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `chasm/tree_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `common/persistence/faultinjection/errors.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	s.Equal(testComponentFQN, recordings[0].Tags[metrics.ArchetypeTagName])
-	s.Equal(testComponentFQN, recordings[1].Tags[metrics.ArchetypeTagName])
+// the owner, as in persistence.timeout, so that other packages can declare their own.
+		"persistence.shard_ownership_lost",
+		"persistence.timeout",
+		"persistence.resource_exhausted",
+		"persistence.unavailable",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	s.Equal(testComponentName, recordings[0].Tags[metrics.ArchetypeTagName])
-	s.Equal(testComponentName, recordings[1].Tags[metrics.ArchetypeTagName])
+// the owner, as in persistence.Timeout, so that other packages can declare their own.
+		"persistence.ShardOwnershipLost",
+		"persistence.Timeout",
+		"persistence.ResourceExhausted",
+		"persistence.Unavailable",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d4a71c42` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e227462a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -21334,3 +21334,6 @@ Every entry in this ledger must capture:
 | `learn-github-expo-expo` | `https://github.com/expo/expo` | `6c77f163` | Multi-dimensional audit evidence | 2026-12-23T12:22:53.231Z |
 | `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `4a6a490e` | Multi-dimensional audit evidence | 2026-12-23T12:22:53.549Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `633123f1` | Multi-dimensional audit evidence | 2026-12-23T12:22:57.668Z |
+| `learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored` | `https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | `hf-moonmat` | Multi-dimensional audit evidence | 2026-12-23T12:47:47.584Z |
+| `learn-github-dkhamsing-open-source-ios-apps` | `https://github.com/dkhamsing/open-source-ios-apps` | `93939b03` | Multi-dimensional audit evidence | 2026-12-23T12:47:53.704Z |
+| `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `6f1263af` | Multi-dimensional audit evidence | 2026-12-23T12:47:57.600Z |

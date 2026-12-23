@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T12:23:08.042Z",
+  "last_updated": "2026-12-23T12:48:34.384Z",
   "total_records": 4677,
   "domains": {
     "A": {
@@ -13066,8 +13066,8 @@
       "title": "Content & Information Intelligence: temporalio/temporal Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-temporalio-temporal-content-information-intelligence-temporalio-temporal-core-in.md",
       "repository": "temporalio/temporal",
-      "content_hash": "d5397da9c25142e7bbe6b1089f4d501928c70900334856465ff967c11f7a3101",
-      "created_at": "2026-12-18T18:52:24.993Z"
+      "content_hash": "c9dc2af3b0a044590a4d27451cf819e67c8bf8673a4b005f664dcc05edc0715c",
+      "created_at": "2026-12-23T12:47:58.676Z"
     },
     "domain_intelligence-content-information-intelligence-alibaba-zvec-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-alibaba-zvec-core-invariants",
@@ -13093,8 +13093,8 @@
       "title": "Content & Information Intelligence: temporalio-temporal-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-temporalio-temporal-learnings-content-information-intelligence-temporalio-tempor.md",
       "repository": "temporalio-temporal-learnings",
-      "content_hash": "89376bef76d59f892e00826d6ab514762518ddc866aec8d87642a8258d20b40a",
-      "created_at": "2026-12-18T18:54:48.266Z"
+      "content_hash": "cc2d0b8342975cfec28589bba9c159d0ba547fa0a23747f246e9909018e57598",
+      "created_at": "2026-12-23T12:48:34.384Z"
     },
     "domain_intelligence-content-information-intelligence-alibaba-zvec-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-alibaba-zvec-learnings-core-invariants",
@@ -29036,8 +29036,8 @@
       "title": "Content & Information Intelligence: dkhamsing/open-source-ios-apps Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dkhamsing-open-source-ios-apps-content-information-intelligence-dkhamsing-open-s.md",
       "repository": "dkhamsing/open-source-ios-apps",
-      "content_hash": "4ffcfe46b53086465508e14820f69b6066e10ca8985080cac779a13d6be3ab27",
-      "created_at": "2026-12-13T08:11:13.638Z"
+      "content_hash": "80e01d2eff231f54b749aef054fd3000ad5c19787beaa4f47fcf695da136298d",
+      "created_at": "2026-12-23T12:47:54.730Z"
     },
     "DOM-K-8B2A4B0A": {
       "record_id": "DOM-K-8B2A4B0A",
@@ -29122,8 +29122,8 @@
       "title": "Content & Information Intelligence: dkhamsing-open-source-ios-apps-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dkhamsing-open-source-ios-apps-learnings-content-information-intelligence-dkhams.md",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
-      "content_hash": "9366eac894d8fe2be18a06f5ef71fcf5fffe9e22ef68a8b270f7b65f496b9f50",
-      "created_at": "2026-12-13T08:11:44.502Z"
+      "content_hash": "7185f0d0cf24cb84bc48d6a1eee8019e90ac39c3805826cf9820b012bcd0ef15",
+      "created_at": "2026-12-23T12:48:31.956Z"
     },
     "DOM-K-93409B61": {
       "record_id": "DOM-K-93409B61",
@@ -31023,8 +31023,8 @@
       "title": "Research & Knowledge Intelligence: MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonmath-ai-deepseek-v4-1-flash-1017-uncensored-research-knowledge-intelligen.md",
       "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
-      "content_hash": "91f7105cefd52712c10d863772158953d5b3f9c99cd36c3bc710938c18c26e48",
-      "created_at": "2026-12-17T12:52:41.088Z"
+      "content_hash": "7b1a9a7f526617571e345d0ab89082620f410cf4c42027a066a317f568a30185",
+      "created_at": "2026-12-23T12:47:48.160Z"
     },
     "domain_intelligence-research-knowledge-intelligence-huggingfacebio-carbon-x-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-huggingfacebio-carbon-x-core-invariants",
@@ -31050,8 +31050,8 @@
       "title": "Research & Knowledge Intelligence: hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonmath-ai-deepseek-v4-1-flash-1017-uncensored-learnings-research-knowledge-.md",
       "repository": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings",
-      "content_hash": "79a24642ef77a13e301bfc704f4b79d3bf9a83d9125c4a2a54c39afcf3873da2",
-      "created_at": "2026-12-17T12:52:57.960Z"
+      "content_hash": "ecf86c31db076c7a81ec87ca119a026a9ecd9a252d7cdbf6a18b19e39e3f3252",
+      "created_at": "2026-12-23T12:48:03.090Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invari",

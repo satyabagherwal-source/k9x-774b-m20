@@ -21301,3 +21301,6 @@
 | `CYCLE-20261223-SE93` | `2026-12-23T12:22:53.223Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15618` | Yes (`385c5dbc...`) |
 | `CYCLE-20261223-SEHA` | `2026-12-23T12:22:53.518Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15619` | Yes (`e600edcc...`) |
 | `CYCLE-20261223-SHOC` | `2026-12-23T12:22:57.660Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15620` | Yes (`4e431431...`) |
+| `CYCLE-20261223-OFAY` | `2026-12-23T12:47:47.578Z` | `MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md` | Yes (`c39e4d79...`) |
+| `CYCLE-20261223-OK0Y` | `2026-12-23T12:47:53.698Z` | `dkhamsing/open-source-ios-apps` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3068` | Yes (`740e06d1...`) |
+| `CYCLE-20261223-ON15` | `2026-12-23T12:47:57.593Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15621` | Yes (`68c5a7f1...`) |
