@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T22:24:58.693Z",
-  "total_records": 4700,
+  "last_updated": "2026-12-23T22:38:46.122Z",
+  "total_records": 4701,
   "domains": {
     "A": {
       "total": 60,
@@ -2609,7 +2609,7 @@
       ]
     },
     "H": {
-      "total": 1278,
+      "total": 1279,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3888,7 +3888,8 @@
         "DOM-H-21156534",
         "DOM-H-C0D6C6DD",
         "DOM-H-977D3638",
-        "DOM-H-BA8FB429"
+        "DOM-H-BA8FB429",
+        "DOM-H-7B740D2C"
       ]
     },
     "I": {
@@ -11103,8 +11104,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-27b-research-knowledge-intelligence-orcarouter-orcasaq-2.md",
       "repository": "orcarouter/OrcaSAQ-2-27B",
-      "content_hash": "05a50ac9b631fbb4e87916982752f6fe92785113cf82e21d0b172b7c4ac291f1",
-      "created_at": "2026-12-19T01:09:51.940Z"
+      "content_hash": "6a78fcc63ceabe83f1f65a46db91f9a434483a35619ef693e44238173778379d",
+      "created_at": "2026-12-23T22:37:46.829Z"
     },
     "DOM-D-1FD73085": {
       "record_id": "DOM-D-1FD73085",
@@ -11154,8 +11155,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-27b-learnings-research-knowledge-intelligence-hf-orcarou.md",
       "repository": "hf-orcarouter-orcasaq-2-27b-learnings",
-      "content_hash": "c1816180bd031890dcc54cbc33ccf3010d8521198b1c0e235c09e1fe27f74ca6",
-      "created_at": "2026-12-19T01:10:14.216Z"
+      "content_hash": "a2fe34e5cb73edf86945dbba0b446dc5ad7de300e97a87d9366e3daf4bf70387",
+      "created_at": "2026-12-23T22:38:42.704Z"
     },
     "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants",
@@ -23516,8 +23517,8 @@
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "repository": "paradedb/paradedb",
-      "content_hash": "8bbfb8aad7c76218df329cfd380fe7f1075d8af88dcc95532e0cc7186c0a06df",
-      "created_at": "2026-12-22T06:52:59.672Z"
+      "content_hash": "bd0f2b541b48918292ef7beaee84145527f510c5aaf746aaceb6413e880f8768",
+      "created_at": "2026-12-23T22:38:02.475Z"
     },
     "DOM-D-53AB726C": {
       "record_id": "DOM-D-53AB726C",
@@ -27288,8 +27289,8 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-learnings-architecture-intelligence-paradedb-paradedb-learning.md",
       "repository": "paradedb-paradedb-learnings",
-      "content_hash": "7c3699c3f9e984b8935418f39fa3700e8965bbce38d3d949e2da41c362addaec",
-      "created_at": "2026-12-21T00:13:01.092Z"
+      "content_hash": "a4ccc3da51e4fc0671e8b0b2ac9c1bf40f06ea86bafb6b4d5a68c2523464d59c",
+      "created_at": "2026-12-23T22:38:46.122Z"
     },
     "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants",
@@ -27432,8 +27433,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "repository": "fallow-rs/fallow",
-      "content_hash": "ef4134ffcc9276731e697bbdad8fe6f359b4f59eaeda259327924eb703b98909",
-      "created_at": "2026-12-23T05:47:43.968Z"
+      "content_hash": "d013f0f9204e9e2e6dc7da247e92371cd739140b48708c34d2fbb28d94a8a506",
+      "created_at": "2026-12-23T22:37:50.928Z"
     },
     "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants",
@@ -27450,8 +27451,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-learnings-quality-verification-intelligence-fallow-rs-fallow-le.md",
       "repository": "fallow-rs-fallow-learnings",
-      "content_hash": "f6992fe97eb4cf77c1737e57d5df92afc7358145f473ba4fabb73f7bbc2c6429",
-      "created_at": "2026-12-23T05:48:41.779Z"
+      "content_hash": "6b01315452e709a49188ccd4d45af8594b17c0e436d573356a38eb76ca167165",
+      "created_at": "2026-12-23T22:38:41.016Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -85362,6 +85363,40 @@
       "repository": "hf-sabicap-sabi-noema-1.5-learnings",
       "content_hash": "e78fcf6826582084ed6e8b44f840c8422820407afc3e7ffd0c30bf2a8be0c1de",
       "created_at": "2026-12-23T22:06:14.172Z"
+    },
+    "DOM-H-7B740D2C": {
+      "record_id": "DOM-H-7B740D2C",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "-: Exclude these rules or groups comma-separated repeatable Use a report rule c",
+      "content": "Exclude these rules or groups (comma-separated, repeatable). Use a report rule code or a group. Valid names: suppressions, code-duplication, stale-suppression, invalid-suppression-marker.",
+      "content_hash": "17ca5b282493776ea0a35788af7c136f872e81b740cd70d50c656fc9731cd822",
+      "summary": "Exclude these rules or groups (comma-separated, repeatable). Use a report rule code or a group. Valid names: suppressions, code-duplication, -> Exclude these rules or groups (comma-separated, repeatable). Use a report rule code or a group. Valid names: suppressions, code-duplication,",
+      "provenance": {
+        "source_uri": "project://fallow-rs-fallow/fallow-rs-fallow-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`--skip-rules`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (fallow-rs-fallow)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of fallow-rs-fallow"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-23T22:38:39.697Z"
     }
   }
 }

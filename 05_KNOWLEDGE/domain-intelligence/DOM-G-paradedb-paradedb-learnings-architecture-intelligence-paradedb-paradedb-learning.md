@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T00:13:00.403Z",
+  "timestamp": "2026-12-23T22:38:45.498Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-paradedb-paradedb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [paradedb-paradedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T00:13:00.403Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T22:38:45.498Z`  
 > **Learning ID**: `LEARN-EVO-paradedb-paradedb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from paradedb-paradedb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source**: github ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
-> **Source Version**: `8701b90d`  
+> **Source Version**: `619a62fd`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T00:12:49.217Z  
+> **Timestamp**: 2026-12-23T22:37:59.855Z  
 > **Learning ID**: `learn-github-paradedb-paradedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T00:12:49.209Z  
+> **Harvest Timestamp**: 2026-12-23T22:37:59.849Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9623 stars
+- **Stars / Engagement**: 9632 stars
 
 ---
 
@@ -1366,6 +1366,12 @@ impl DeferredScorer {
         })
     }
 
+    fn is_exhausted(&self) -> bool {
+        self.scorer
+            .get()
+            .is_some_and(|scorer| scorer.doc() == tantivy::TERMINATED)
+    }
+
     fn set_threshold(&mut self, threshold: Score) {
         if let Some(scorer) = self.scorer.get_mut() {
             scorer.set_threshold(threshold);
@@ -1437,6 +1443,11 @@ impl ScorerIter {
 
     pub fn set_threshold(&mut self, threshold: Score) {
         self.deferred.set_threshold(threshold);
+    }
+
+    /// Whether every doc has been yielded. Never opens the scorer.
+    pub fn is_exhausted(&self) -> bool {
+        self.deferred.is_exhausted()
     }
 
     /// Returns an upper bound on the number of documents this iterator can yield starting from
@@ -1530,14 +1541,7 @@ mod tests {
         fn probe_cost(&self) -> ProbeCost {
             ProbeCost::per_doc(5)
         }
-    }
-
-    #[test]
-    fn deferred_scorer_applies_threshold_before_opening() {
-        let mut schema_builder = Schema::builder();
-        let title = schema_builder.add_text_field("title", TEXT);
-        let key = schema_builder.add_text_field("key", STRING | FAST);
-        let schema = schema_builder.build()
+    
 ```
 
 ### Core Architecture Module: `index_read/src/query/score.rs`
@@ -2387,11 +2391,11 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8162** (2026-12-22): **`PhysicalExtensionCodec` is not implemented on `RankLookupPhysicalExpr`**
+  *Symptoms*: ### What happens?  See the failing qgen proptest from [this CI run](https://github.com/paradedb/paradedb/actions/runs/50869966455/job/157013937345?pr=7370).  The query failed with: `Case failed: error returned from database: DataFusion execution failed: Internal error: Unsupported physical expr and extension codec failed with [This feature is not implemented: PhysicalExtensionCodec is not provided]. Expr: RankLookupPhysicalExpr...`   At the end of execution, the coordinator node in DataFusion Distributed collects the final version of all dynamic filters from the other workers. There is a moment where, when the RankJoin code is finished polling the random-access side, before it resets the filter to `lit(true)`, that the `RankLookupPhysicalExpr` still exists. If the task is killed then, this is final state of the filter, which must then be encoded to cross the process boundary back to the coordinator.  ### To Reproduce  This showed up as a time race, so it's necessary to introduce a delay to reliably repro it:  **Delay patch**: ``` --- a/scan/src/scan/rank_join_exec.rs +++ b/scan/src/scan/rank_join_exec.rs @@ -2843,6 +2843,10 @@ impl RankJoinStream {          );          update_lookup_filter(&lookup_filter, lookup_expr)?;  +        // REPRO ONLY: widen the window in which the published lookup sits in the +        // child's dynamic filter before the child takes it. +        tokio::time::sleep(std::time::Duration::from_millis(30)).await; +          let next_res = self.cursor_mut
+
 - **Issue #7994** (2026-12-16): **SanityCheckPlan failure: deferred fetch/decode loses join-key tie-breaker ordering after ProjectionPushdown**
   *Symptoms*: ### What happens?  A three-way join that is ordered by a vector distance with a primary-key tie-breaker fails at planning time instead of running:  ``` ERROR:  Failed to create execution plan: Context("SanityCheckPlan: order and distribution requirements stopped holding after physical optimizer rule 'ProjectionPushdown'", ... does not satisfy order requirements: [pdb.vector_score(users)@2 DESC NULLS LAST, id@1 ASC NULLS LAST]. Child-0 order: [[pdb.vector_score(users)@2 DESC NULLS LAST]] ```  The plan's output really is in the required order. The probe-side scan is sorted by `(vector_score DESC, users.id ASC)` and both hash joins keep that order, but the planner loses track of the `users.id` tie-breaker. This came up as a qgen proptest failure (`generated_rank_join`). It is in the baseline HashJoin path, not RankJoin: it fails with `paradedb.enable_rank_join = off` as well.  ### To Reproduce  ```sql CREATE EXTENSION IF NOT EXISTS vector; CREATE EXTENSION IF NOT EXISTS pg_search;  DROP TABLE IF EXISTS users, products, orders; CREATE TABLE users    (id BIGINT PRIMARY KEY, name TEXT, age INT, embedding vector(3)); CREATE TABLE products (id BIGINT PRIMARY KEY, age INT); CREATE TABLE orders   (id BIGINT PRIMARY KEY);  INSERT INTO users    SELECT i, 'bob', i, format('[1,1,%s]', i)::vector FROM generate_series(1, 10) i; INSERT INTO products SELECT i, i + 1 FROM generate_series(1, 10) i; INSERT INTO orders   SELECT i FROM generate_series(1, 10) i;  CREATE INDEX ON users    USING parad
-
-- **Issue #7976** (2026-12-19): **Push down vector Top K ordering with an uncorrelated scalar subquery**
-  *Symptoms*: ### What happens?  `ORDER BY emb <=> (SELECT emb FROM docs WHERE id = 1) LIMIT 5` falls back to computing distances and sorting outside the ParadeDB scan. PostgreSQL plans the uncorrelated scalar subquery as an `InitPlan`, so the query vector is computed once. The same vector supplied as a literal or a prepared parameter uses indexed Top K, including with a forced generic plan.  Adding `WHERE id @@@ pdb.all()` uses the ParadeDB index for filtering but still sorts separately. The planner warning says “Ensure ORDER BY columns are included in the ParadeDB index” even though `emb` is already indexed.  ### To reproduce  Verified on `paradedb/paradedb:0.28.0-pg18` with PostgreSQL 18.7 on Linux arm64.  ```sql CREATE EXTENSION IF NOT EXISTS pg_search; SET search_path TO public, pdb; SET paradedb.planner_warnings = 'Warning';  CREATE TABLE docs (id int PRIMARY KEY, emb pdb.vector(3)); INSERT INTO docs SELECT i, ARRAY[1, i % 541 + 0.1, i / 541 + 0.2]::real[]::pdb.vector FROM generate_series(1, 10000) AS g(i); CREATE INDEX docs_search ON docs USING paradedb (id, emb pdb.vector_cosine_ops); ANALYZE docs;  -- InitPlan, sequential scan of 10,000 rows, top-N sort, no warning EXPLAIN (ANALYZE, COSTS OFF) SELECT id FROM docs ORDER BY emb <=> (SELECT emb FROM docs WHERE id = 1) LIMIT 5;  -- NormalScanExecState, separate sort, misleading warning EXPLAIN (COSTS OFF) SELECT id FROM docs WHERE id @@@ pdb.all() ORDER BY emb <=> (SELECT emb FROM docs WHERE id = 1) LIMIT 5;  -- TopKScanExecState usin
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2408,644 +2412,1207 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e598dc81` (2026-12-19)
-**Commit Message**: fix(vector): warn with a hint when a vector ORDER BY falls back to a Postgres sort (#8015)
+### Incident Patch 1: `10287bb8` (2026-12-23)
+**Commit Message**: fix: Join Scan declines subqueries the enclosing query does not bound (#8161)
 
 # Ticket(s) Closed
 
-- N/A
+- Closes #8160
 
 ## What
 
-When a vector `ORDER BY ... LIMIT` on the indexed vector column falls
-back to a PostgreSQL sort, the planner raises one warning. Base Scan and
-Join Scan produce the same text:
+Join Scan no longer engages in a subquery, CTE or `UNION` branch that
+has no `LIMIT` of its own when the enclosing query can read all of its
+rows. This is not a memory limit: a Join Scan under a `LIMIT` can still
+exceed `work_mem`, because its hash join loads the build side first.
 
-```
-WARNING:  ORDER BY on "vec" does not use the ParadeDB index because the distance is sorted DESC, so PostgreSQL sorts every matching row (table: vsw)
-HINT:  Remove DESC: ORDER BY vec <=> <query vector> returns the nearest rows first. Farthest-first search is not supported yet. To request support for this feature, open a GitHub issue with your SQL and index definition at https://github.com/paradedb/paradedb/issues/new?template=feature_request.yml
-```
+## Why
 
-The message holds the cause and the cost. The HINT holds the fix or, for
-a shape that is not supported yet, the query that works today and the
-feature-request link the V1 warnings use (#7628). Nothing in the message
-repeats the HINT.
+The `LIMIT` requirement exempted every subquery. A parent that consumes
+all rows (a `UNION` leg under `COUNT(*)`, a FROM-subquery under an
+aggregate) provides no bound, so the join ran in full inside the
+`work_mem` pool and failed with `Resources exhausted`, even with
+`spill_to_disk` on.
 
-| Cause (after "because") | HINT |
-| --- | --- |
-| `vec <=> <query vector>` is not its first key | Use `ORDER BY vec <=>
-<query vector>`, followed by sortable index columns as tiebreakers. |
-| the dista
+## How
 
-**File**: `basescan/src/postgres/customscan/basescan/mod.rs` (modified, +94/-84)
-```diff
-@@ -91,6 +91,7 @@ use crate::postgres::customscan::qual_inspect::{
-     optimize_quals_with_heap_expr,
- };
- use crate::postgres::customscan::solve_expr::SolvePostgresExpressions;
-+use crate::postgres::customscan::vector_sort::{VectorSortDecline, VectorSortReason};
- use crate::postgres::customscan::{
-     self, CustomScan, CustomScanState, RelPathlistHookArgs, range_table,
- };
-@@ -948,27 +949,25 @@ impl CustomScan for BaseScan {
-                 });
-             let has_vector_orderby = raw_limit_offset.is_some() && ascending_vector_field.is_some();
- 
-+            #[cfg(feature = "pg15")]
-+            let baserels = (*builder.args().root).all_baserels;
-+            #[cfg(not(feature = "pg15"))]
-+            let baserels = (*builder.args().root).all_query_rels;
-+
-+            let vector_decline = match &topk_pathkey_info {
-+                PathKeyInfo::Unusable(UnusableReason::Vector(decline))
-+                    if raw_limit_offset.is_some() =>
-+                {
-+                    Some(decline)
-+                }
-+                _ => None,
-+            };
-             if matches!(ri_type, RestrictInfoType::None)
-                 && !has_window_aggs
-                 && !whole_where_folded_away
-                 && !has_vector_orderby
-+                && vector_decline.is_none()
-             {
--                if let (
--                    Some(limit_offset),
--                    PathKeyInfo::Unusable(UnusableReason::VectorMetricMismatch {
--                        field_metric,
--                        op_metric,
--                    }),
--                ) = (&raw_limit_offset, &topk_pathkey_info)
--                {
--                    warn_vector_metric_mismatch(
--                        limit_offset,
--                        *field_metric,
--                        *op_metric,
--                        "PostgreSQL",
--                        source_context.heaprel.name(),
--                    );
--                }
-                 return None;
-             }
- 
-@@ -1020,6 +1019,7 @@ impl CustomScan for BaseScan {
-             };
-             let extract_scan_quals =
-                 |builder: &mut CustomPathBuilder<BaseScan>,
-+                 has_vector_orderby: bool,
-                  provisional_null_tests: &[*mut pg_sys::Node],
-                  deferred_plan_quals: &mut Vec<String>| {
-                     Self::extract_all_possible_quals(
-@@ -1036,7 +1036,12 @@ impl CustomScan for BaseScan {
-                         deferred_plan_quals,
-                     )
-                 };
--            let quals = extract_scan_quals(&mut builder, &ann_null_tests, &mut deferred_plan_quals);
-+            let quals = extract_scan_quals(
-+                &mut builder,
-+                has_vector_orderby,
-+                &ann_null_tests,
-+                &mut deferred_plan_quals,
-+            );
-             // Computed after extraction, which may defer clauses of its own.
-             let has_deferred_quals = !deferred_plan_quals.is_empty();
- 
-@@ -1049,40 +1054,32 @@ impl CustomScan for BaseScan {
-                 pgrx::error!("Cannot execute window aggregate: {}", reason.message);
-             }
- 
-+            if missing_partial_index_predicate(paradedb_index.rd_indpred, &restrict_info) {
-+                return None;
-+            }
-+
-             // Resolve quals for the custom scan path:
-             // - `Some(q)`: Use extracted pushdown or HeapExpr quals.
-             // - `None` with `has_window_aggs`: No quals were extracted (e.g., no WHERE clause),
-             //   but pdb.agg() window functions require ParadeDB custom scan execution, so default to Qual::All.
-             // - `None` without `has_window_aggs`: Neither quals nor window aggs exist; decline custom path.
--            let mut quals = match quals {
--                Some(q) => q,
--                None if has_window_aggs => Qual::All,
-+            let (mut quals, warn_only) = match quals {
-+                Some(q) => (q, None),
-+                None if has_window_aggs => (Qual::All, None),
-                 None if whole_where_folded_away => {
-                     warn_search_operator_simplified_away(builder.args().rte());
--                    Qual::All
-+                    (Qual::All, None)
-+                }
-+                None => {
-+                    let decline = vector_decline?;
-+                    // A supported vector order enables plain SQL filters even without @@@.
-+                    // Recheck those filters only to decide whether to warn.
-+                    let candidate =
-+                        extract_scan_quals(&mut builder, true, &[], &mut deferred_plan_quals)?;
-+                    (candidate, Some(decline))
-                 }
--                None => return None,
-             };
- 
--            if missing_partial_index_predicate(paradedb_index.rd_indpred, &restrict_info) {
--                return None;
--            }
--
--            //
--            // ===================
--            // If we make it this far, we're going to
-```
+In the activation gate in `joinscan/mod.rs`, a subquery without a LIMIT
+is accepted only when `root->tuple_fraction >= 1`. PostgreSQL passes 1
+or more only for a row count that it knows: a constant outer LIMIT, or
+`EXISTS`. A value below 1 is either 0 (all rows are read) or a cost
+hint, such as a cursor (`cursor_tuple_fraction`) or `IN (<subquery>)`
+(0.5), where the parent can still read all rows. Otherwise Join Scan
+declines with a new reason. The top-level decline message is uncha
 
-**File**: `common/src/postgres/planner_warnings.rs` (modified, +87/-21)
-```diff
-@@ -27,6 +27,35 @@ use crate::api::HashMap;
- pub const JOIN_SCAN_NAME: &std::ffi::CStr = c"ParadeDB Join Scan";
- pub const AGGREGATE_SCAN_NAME: &std::ffi::CStr = c"ParadeDB Aggregate Scan";
- 
-+/// A planner warning's primary message and HINT.
-+#[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
-+pub struct WarningText {
-+    pub message: String,
-+    pub hint: Option<String>,
-+}
-+
-+impl From<String> for WarningText {
-+    fn from(message: String) -> Self {
-+        Self {
-+            message,
-+            hint: None,
-+        }
-+    }
-+}
-+
-+impl From<&str> for WarningText {
-+    fn from(message: &str) -> Self {
-+        Self::from(message.to_string())
-+    }
-+}
-+
-+/// The sentence that asks for a feature ParadeDB does not support, ending a HINT.
-+pub fn feature_request(features: &str) -> String {
-+    format!(
-+        "To request support for {features}, open a GitHub issue with your SQL and index definition at https://github.com/paradedb/paradedb/issues/new?template=feature_request.yml"
-+    )
-+}
-+
- #[derive(Default)]
- pub struct WarningData {
-     pub contexts: BTreeSet<String>,
-@@ -36,8 +65,8 @@ pub struct WarningData {
- 
- #[derive(Default)]
- struct PlannerWarningState {
--    /// Maps Category -> Generic warning message -> WarningData
--    warnings: HashMap<String, HashMap<String, WarningData>>,
-+    /// Maps Category -> Generic warning text -> WarningData
-+    warnings: HashMap<String, HashMap<WarningText, WarningData>>,
-     /// Contexts (e.g., table aliases) that have successfully been planned in the current query planning phase.
-     /// If a context is in this set, we suppress any future warnings for it across all categories.
-     successful_contexts: BTreeSet<String>,
-@@ -93,15 +122,16 @@ impl ToWarningContexts for Vec<String> {
- ///
- /// # Arguments
- /// * `category` - The category of the warning (e.g., Join, Top K)
--/// * `message` - The generic warning message (e.g., "JoinScan not used: query must have a LIMIT clause")
-+/// * `message` - The generic warning message (e.g., "JoinScan not used: query must have a LIMIT clause"),
-+///   with an optional HINT
- /// * `contexts` - Contexts (e.g., table aliases) to associate with this warning.
- ///   Supported types:
- ///   - `()`: No context (global warning)
- ///   - `&str`: Single context
- ///   - `&Vec<String>`: List of contexts
--pub fn add_planner_warning<S1: Into<String>, S2: Into<String>, C: ToWarningContexts>(
-+pub fn add_planner_warning<S1: Into<String>, C: ToWarningContexts>(
-     category: S1,
--    message: S2,
-+    message: impl Into<WarningText>,
-     contexts: C,
- ) {
-     add_detailed_planner_warning(category, message, contexts, Vec::<String>::new())
-@@ -111,23 +141,23 @@ pub fn add_planner_warning<S1: Into<String>, S2: Into<String>, C: ToWarningConte
- ///
- /// # Arguments
- /// * `category` - The category of the warning (e.g., Join, Top K)
--/// * `message` - The generic warning message (e.g., "JoinScan not used: query must have a LIMIT clause")
-+/// * `message` - The generic warning message (e.g., "JoinScan not used: query must have a LIMIT clause"),
-+///   with an optional HINT
- /// * `contexts` - Contexts (e.g., table aliases) to associate with this warning.
- /// * `details` - Additional details (e.g. types) to union for this warning.
- pub fn add_detailed_planner_warning<
-     S1: Into<String>,
--    S2: Into<String>,
-     C: ToWarningContexts,
-     D: IntoIterator<Item = String>,
- >(
-     category: S1,
--    message: S2,
-+    message: impl Into<WarningText>,
-     contexts: C,
-     details: D,
- ) {
-     let ctxs = contexts.to_warning_contexts();
-     let category_str = category.into();
--    let message_str = message.into();
-+    let message_text = message.into();
-     let had_contexts = !ctxs.is_empty();
- 
-     let details_vec: Vec<String> = details.into_iter().collect();
-@@ -148,7 +178,7 @@ pub fn add_detailed_planner_warning<
-         }
- 
-         let category_entry = state.warnings.entry(category_str).or_default();
--        let entry = category_entry.entry(message_str).or_default();
-+        let entry = category_entry.entry(message_text).or_default();
-         if !filtered_ctxs.is_empty() {
-             entry.has_contexts = true;
-         }
-@@ -390,8 +420,8 @@ pub fn emit_planner_warnings() {
- 
-         // Flatten the map to iterate over all messages regardless of category
-         for category_warnings in state.warnings.values() {
--            for (message, warning_data) in category_warnings.iter() {
--                let mut output = message.clone();
-+            for (text, warning_data) in category_warnings.iter() {
-+                let mut output = text.message.clone();
- 
-                 if !warning_data.details.is_empty() {
-                     let details_label = if warning_data.details.len() > 1 {
-@@ -408,9 +438,7 @@ pub fn emit_planner_warnings() {
-                     output = format!("{output} ({details_label}: {details_str})");
-                 }
- 
--                if warning_data.contexts.is_empty() {
--            
-```
-
-**File**: `common/src/vector/metric.rs` (modified, +20/-6)
-```diff
-@@ -76,6 +76,25 @@ impl VectorMetric {
-         }
-     }
- 
-+    /// The metric of a distance operator symbol. Inverse of [`Self::operator`].
-+    pub fn from_operator_name(name: &str) -> Option<Self> {
-+        match name {
-+            "<->" => Some(Self::L2),
-+            "<=>" => Some(Self::Cosine),
-+            "<#>" => Some(Self::InnerProduct),
-+            _ => None,
-+        }
-+    }
-+
-+    /// What the distance operator computes, as said in planner warnings.
-+    pub fn description(self) -> &'static str {
-+        match self {
-+            VectorMetric::L2 => "L2 distance",
-+            VectorMetric::Cosine => "cosine distance",
-+            VectorMetric::InnerProduct => "negative inner product",
-+        }
-+    }
-+
-     /// The pgvector distance a tantivy similarity score stands for, as `float8`.
-     ///
-     /// Each mapping is strictly decreasing in the score, so the highest score is the nearest row.
-@@ -122,12 +141,7 @@ impl VectorMetric {
-             {
-                 return None;
-             }
--            match pgrx::name_data_to_str(&operator.oprname) {
--                "<->" => Some(Self::L2),
--                "<=>" => Some(Self::Cosine),
--                "<#>" => Some(Self::InnerProduct),
--                _ => None,
--            }
-+            Self::from_operator_name(pgrx::name_data_to_str(&operator.oprname))
-         }
-     }
- 
-```
-
-**File**: `docs/project/changelog/unreleased/8015.bugfix.mdx` (added, +5/-0)
+**File**: `docs/project/changelog/unreleased/8161.bugfix.mdx` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +header: stability
 +---
 +
-+- A vector `ORDER BY ... LIMIT` that falls back to a PostgreSQL sort raises one warning that names the cause, with a HINT that gives the fix, in both single-table queries and joins. For a shape that is not supported yet, the HINT gives the query that works today and links to a feature request. Two shapes that returned wrong results now fall back to a PostgreSQL sort: `pdb.score()` selected beside a vector `ORDER BY`, which returned the vector similarity as the BM25 score, and `NULLS FIRST` on the distance in a join, which dropped the rows with a `NULL` vector.
++- Join Scan no longer runs in a subquery, CTE or `UNION` branch that has no `LIMIT` of its own when the enclosing query can read all of its rows, such as a `UNION` under `COUNT(*)`, a `MATERIALIZED` CTE or a cursor over a `UNION`. PostgreSQL's own join runs instead. These joins could fail with `Resources exhausted`. This is not a memory limit: a Join Scan under a `LIMIT` can still exceed `work_mem`, because its hash join loads the build side first.
 ```
 
-**File**: `docs/reference/vector/querying.mdx` (modified, +20/-11)
+**File**: `docs/reference/joins/overview.mdx` (modified, +1/-1)
 ```diff
-@@ -355,7 +355,7 @@ ORDER BY m.embedding <=> '[1, 2, 3, 4, 5, 6, 7, 8]', m.id
+@@ -37,7 +37,7 @@ Join pushdown is automatically used when a query meets the following conditions
+ | Search predicate | The query must contain a ParadeDB operator such as `&&&`, `===`, or a vector distance `ORDER BY` (`<->`, `<=>`, `<#>`).                                                                                                                                                                                      |
+ | Indexed fields   | All join conditions, filters, `SELECT DISTINCT`, and `ORDER BY` columns must be present in the ParadeDB index. Text and JSON fields must be [columnar](/reference/indexing/field-types/scalar).                                                                                                              |
+ | Ordering         | Optional `ORDER BY` on indexed columns or [expressions](/reference/indexing/field-types/expressions), [`pdb.score(...)`](/reference/full-text/score#joined-scores) (including positive `+` and `*` combinations; see [Score-Ordered Joins](#score-ordered-joins)), or vector distance (`<->`, `<=>`, `<#>`). |
+-| LIMIT clause     | Row-returning joins must include a `LIMIT` ([aggregate joins](/reference/aggregates/limitations#join-support) do not require a `LIMIT`).                                                                                                                                                                     |
++| LIMIT clause     | Row-returning joins must include a `LIMIT` ([aggregate joins](/reference/aggregates/limitations#join-support) do not require a `LIMIT`). A subquery, CTE, or `UNION` branch needs its own `LIMIT`, unless it is an `EXISTS` subquery or a constant outer `LIMIT` applies directly to its rows.               |
+ 
+ If any checks fail (including unsupported `ORDER BY` shapes), ParadeDB emits a `WARNING` controlled by `paradedb.planner_warnings` explaining why and falls back to Postgres' native join execution. Vector distance `ORDER BY` currently requires ascending order on `INNER` or `SEMI` joins and excludes rows with a `NULL` vector (matching Base Scan behavior).
+ 
+```
+
+**File**: `joinscan/src/postgres/customscan/joinscan/mod.rs` (modified, +23/-4)
+```diff
+@@ -49,6 +49,9 @@
+ //!    - This ensures we only pay the cost of "late materialization" (random heap access)
+ //!      for a small number of rows. Without LIMIT, scanning the entire index and fetching
+ //!      all rows from the heap is often slower than PostgreSQL's native execution.
++//!    - A subquery, CTE or `UNION` branch needs its own LIMIT. The exceptions are an
++//!      `EXISTS` subquery, and a subquery that PostgreSQL plans for the row count of a
++//!      constant outer LIMIT.
+ //!    - Future work will allow no-limit joins when both sides have search predicates.
+ //!
+ //! 4. **Search predicate**: At least one side must have:
+@@ -614,17 +617,33 @@ impl JoinScan {
+         }
+ 
+         // Require LIMIT for top-level queries (without it, JoinScan's TopK
+-        // optimization has no bound). Subqueries are exempt because the parent
+-        // plan provides the cardinality constraint. Either a static or
+-        // parameterized LIMIT is sufficient — the latter is resolved at
+-        // execution time from EState::es_param_list_info.
++        // optimization has no bound). Either a static or parameterized LIMIT
++        // is sufficient — the latter is resolved at execution time from
++        // EState::es_param_list_info. A subquery without its own LIMIT is
++        // exempt only when PostgreSQL plans it for a known number of rows
++        // (`tuple_fraction >= 1`): a constant outer LIMIT, or EXISTS.
++        //
++        // Below 1, the enclosing query can read every row. 0 means that it
++        // does (a UNION branch or a FROM-subquery under an aggregate, a
++        // MATERIALIZED CTE). A fraction is only a cost hint: a cursor
++        // (`cursor_tuple_fraction`), `IN (<subquery>)` (0.5), or an outer LIMIT
++        // that is unknown at planning time (0.1).
++        //
++        // This is not a memory limit. A LIMIT bounds the rows read from the
++        // join, not the hash join's build side, which is loaded in full first,
++        // so a bounded Join Scan can still exceed `work_mem`.
+         let limit_offset = LimitOffset::from_root(root);
+         let is_subquery = !(*root).parent_root.is_null();
+         if limit_offset.is_none() && !is_subquery {
+             return Err(JoinDeclineReason::new(
+                 "JoinScan not used: LIMIT is required for top-level queries",
+             ));
+         }
++        if limit_offset.is_none() && (*root).tuple_fraction < 1.0 {
++            return Err(JoinDeclineReason::new(
++                "JoinScan not used: a subquery, CTE or UNION branch needs its own LIMIT",
++            ));
++        }
+ 
+         if has_distinct && (*(*root).parse).hasDistinctOn {
+             return Err(JoinDeclineReason::new(
+```
+
+**File**: `pg_search/tests/pg_regress/expected/aggregate_join_semi_anti.out` (modified, +3/-0)
+```diff
+@@ -672,6 +672,7 @@ WHERE a.id NOT IN (
+     )
+   AND a.body ||| 'outermatch'
+   AND b.val > a.threshold;
++WARNING:  JoinScan not used: a subquery, CTE or UNION branch needs its own LIMIT (tables: x, y)
+                                                                                                                        QUERY PLAN                                                                                                                        
+ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Custom Scan (ParadeDB Aggregate Scan)
+@@ -703,6 +704,7 @@ WHERE a.id NOT IN (
+     )
+   AND a.body ||| 'outermatch'
+   AND b.val > a.threshold;
++WARNING:  JoinScan not used: a subquery, CTE or UNION branch needs its own LIMIT (tables: x, y)
+  count | sum 
+ -------+-----
+      1 |  60
+@@ -717,6 +719,7 @@ WHERE a.id NOT IN (
+     )
+   AND a.body ||| 'outermatch'
+   AND b.val > a.threshold;
++WARNING:  JoinScan not used: a subquery, CTE or UNION branch needs its own LIMIT (tables: x, y)
+  count | sum 
+ -------+-----
+      1 |  60
+```
+
+**File**: `pg_search/tests/pg_regress/expected/join_unbounded_subquery.out` (added, +271/-0)
+```diff
+@@ -0,0 +1,271 @@
++-- When Join Scan runs in a subquery, a CTE or a UNION branch.
++--
++-- Each needs its own LIMIT. The exception is a subquery that PostgreSQL plans for
++-- a known number of rows, such as EXISTS.
++CREATE EXTENSION IF NOT EXISTS pg_search;
++SET max_parallel_workers_per_gather = 0;
++SET paradedb.enable_join_custom_scan = on;
++DROP TABLE IF EXISTS jus_pages CASCADE;
++DROP TABLE IF EXISTS jus_heads CASCADE;
++DROP TABLE IF EXISTS jus_files CASCADE;
++CREATE TABLE jus_files (id INTEGER PRIMARY KEY, group_id INTEGER, name TEXT);
++CREATE TABLE jus_heads (id INTEGER PRIMARY KEY, file_id INTEGER, title TEXT);
++CREATE TABLE jus_pages (id INTEGER PRIMARY KEY, file_id INTEGER, body TEXT);
++INSERT INTO jus_files SELECT i, 1, 'doc ' || i FROM generate_series(1, 2000) i;
++INSERT INTO jus_heads SELECT i, i, 'ledger ' || i FROM generate_series(1, 2000) i;
++INSERT INTO jus_pages SELECT i, (i % 2000) + 1, 'ledger page ' || i FROM generate_series(1, 20000) i;
++CREATE INDEX jus_files_bm25 ON jus_files USING paradedb (id, group_id, name);
++CREATE INDEX jus_heads_bm25 ON jus_heads USING paradedb (id, file_id, title);
++CREATE INDEX jus_pages_bm25 ON jus_pages USING paradedb (id, file_id, body);
++ANALYZE jus_files, jus_heads, jus_pages;
++-- =============================================================================
++-- COUNT(*) reads every row of the UNION, so neither branch uses Join Scan.
++-- =============================================================================
++EXPLAIN (COSTS OFF)
++SELECT count(*) FROM (
++    SELECT h.file_id FROM jus_heads h JOIN jus_files f ON h.file_id = f.id
++    WHERE h.title @@@ 'ledger' AND f.group_id @@@ '1'
++    UNION
++    SELECT p.file_id FROM jus_pages p JOIN jus_files f ON p.file_id = f.id
++    WHERE p.body @@@ 'ledger' AND f.group_id @@@ '1'
++) s;
++WARNING:  JoinScan not used: a subquery, CTE or UNION branch needs its own LIMIT (tables: f, h, p)
++                                                                                 QUERY PLAN                                                                                  
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
++ Aggregate
++   ->  HashAggregate
++         Group Key: h.file_id
++         ->  Append
++               ->  Hash Join
++                     Hash Cond: (h.file_id = f.id)
++                     ->  Custom Scan (ParadeDB Base Scan) on jus_heads h
++                           Table: jus_heads
++                           Index: jus_heads_bm25
++                           Exec Method: ColumnarExecState
++                           Columnar: file_id
++                           Scores: false
++                           Tantivy Query: {"with_index":{"query":{"parse_with_field":{"field":"title","query_string":"ledger","lenient":null,"conjunction_mode":null}}}}
++                     ->  Hash
++                           ->  Custom Scan (ParadeDB Base Scan) on jus_files f
++                                 Table: jus_files
++                                 Index: jus_files_bm25
++                                 Exec Method: ColumnarExecState
++                                 Columnar: id
++                                 Scores: false
++                                 Tantivy Query: {"with_index":{"query":{"parse_with_field":{"field":"group_id","query_string":"1","lenient":null,"conjunction_mode":null}}}}
++               ->  Hash Join
++                     Hash Cond: (p.file_id = f_1.id)
++                     ->  Custom Scan (ParadeDB Base Scan) on jus_pages p
++                           Table: jus_pages
++                           Index: jus_pages_bm25
++                           Exec Method: ColumnarExecState
++                           Columnar: file_id
++                           Scores: false
++                           Tantivy Query: {"with_index":{"query":{"parse_with_field":{"field":"body","query_string":"ledger","lenient":null,"conjunction_mode":null}}}}
++                     ->  Hash
++                           ->  Custom Scan (ParadeDB Base Scan) on jus_files f_1
++                                 Table: jus_files
++                                 Index: jus_files_bm25
++                                 Exec Method: ColumnarExecState
++                                 Columnar: id
++                                 Scores: false
++                                 Tantivy Query: {"with_index":{"query":{"parse_with_field":{"field":"group_id","query_string":"1","lenient":null,"conjunction_mode":null}}}}
++(38 rows)
++
++-- The query completes with a small work_mem.
++SET work_mem = '64kB';
++SELECT count(*) FROM (
++    SELECT h.file_id FROM jus_heads h JOIN jus_files f ON h.file_id = f.id
++    WHERE h.title @@@ 'ledger' AND f.group_id @@@ '1'
++    UNION
++    SELECT p.file_id FROM jus_pages p JOIN jus_files f ON p.file_id = f.id
++    WHERE p.body @@@ 'ledger' AND f.group_id @@@ '1'
++) s;
++WARNING:  JoinScan not
+```
+
+**File**: `pg_search/tests/pg_regress/expected/mpp_aggregate.out` (modified, +2/-0)
+```diff
+@@ -162,6 +162,7 @@ SELECT COUNT(*) FROM (
+     FROM mpp_files f JOIN mpp_pages p ON f.id = p.file_id
+     WHERE f.content ||| 'Section'
+ ) t;
++WARNING:  JoinScan not used: a subquery, CTE or UNION branch needs its own LIMIT (tables: f, p)
+  count 
+ -------
+    200
+@@ -423,6 +424,7 @@ SELECT COUNT(*) FROM (
+     FROM mpp_files f JOIN mpp_pages p ON f.id = p.file_id
+     WHERE f.content ||| 'Section'
+ ) t;
++WARNING:  JoinScan not used: a subquery, CTE or UNION branch needs its own LIMIT (tables: f, p)
+  count 
+ -------
+    200
+```
+
+**File**: `pg_search/tests/pg_regress/expected/topk-agg-facet.out` (modified, +80/-20)
+```diff
+@@ -2621,8 +2621,9 @@ LIMIT 2;
+   3 |          2
+ (2 rows)
+ 
+--- A filtered window aggregate in a subquery without a LIMIT: no Top-K
+--- aggregate, so JoinScan computes it in a DataFusion window node.
++-- A filtered window aggregate in a subquery without a LIMIT. The outer ORDER BY
++-- reads every row of the subquery, so JoinScan declines and PostgreSQL's
++-- WindowAgg computes the value.
+ EXPLAIN (COSTS OFF, VERBOSE, TIMING OFF)
+ SELECT * FROM (
+     SELECT
+@@ -2635,27 +2636,35 @@ SELECT * FROM (
+ ) s
+ ORDER BY score DESC
  LIMIT 5;
- ```
+-                                                                                                                       QUERY PLAN                                                                                                                       
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
++WARNING:  JoinScan not used: a subquery, CTE or UNION branch needs its own LIMIT (tables: p, r)
++                                                                                                            QUERY PLAN                                                                                                            
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Limit
+-   Output: p.id, r.score, (pdb.window_agg('count(*) FILTER (WHERE (r.score > 80)) OVER ()'::text))
++   Output: p.id, r.score, (count(*) FILTER (WHERE (r.score > 80)) OVER w1)
+    ->  Sort
+-         Output: p.id, r.score, (pdb.window_agg('count(*) FILTER (WHERE (r.score > 80)) OVER ()'::text))
++         Output: p.id, r.score, (count(*) FILTER (WHERE (r.score > 80)) OVER w1)
+          Sort Key: r.score DESC
+-         ->  Custom Scan (ParadeDB Join Scan)
+-               Output: p.id, r.score, (pdb.window_agg('count(*) FILTER (WHERE (r.score > 80)) OVER ()'::text))
+-               Relation Tree: p INNER r
+-               Join Cond: p.id = r.product_id
+-               DataFusion Physical Plan: 
+-                 : ProjectionExec: expr=[id@1 as col_1, score@3 as col_2, window_agg_1@4 as col_3, ctid_0@0 as ctid_0, ctid_1@2 as ctid_1]
+-                 :   WindowAggExec: wdw=[window_agg_1: Ok(Field { name: "window_agg_1", data_type: Int64 }), frame: WindowFrame { units: Rows, start_bound: Preceding(UInt64(NULL)), end_bound: Following(UInt64(NULL)), is_causal: false }]
+-                 :     VisibilityFilterExec: tables=[p, r]
+-                 :       HashJoinExec: mode=CollectLeft, join_type=Inner, on=[(id@1, product_id@1)], projection=[ctid_0@0, id@1, ctid_1@2, score@4]
+-                 :         CooperativeExec
+-                 :           PgSearchScan: table=p, segments=1, query={"with_index":{"query":{"match":{"field":"description","value":"laptop","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":false}}}}
+-                 :         CooperativeExec
+-                 :           PgSearchScan: table=r, segments=1, dynamic_filters=1, query="all"
+-(18 rows)
++         ->  WindowAgg
++               Output: p.id, r.score, count(*) FILTER (WHERE (r.score > 80)) OVER w1
++               Window: w1 AS ()
++               ->  Hash Join
++                     Output: p.id, r.score
++                     Inner Unique: true
++                     Hash Cond: (r.product_id = p.id)
++                     ->  Seq Scan on public.product_reviews r
++                           Output: r.id, r.product_id, r.content, r.score
++                     ->  Hash
++                           Output: p.id
++                           ->  Custom Scan (ParadeDB Base Scan) on public.products p
++                                 Output: p.id
++                                 Table: products
++                                 Index: products_idx
++                                 Worker Selection: Cost model
++                                 Exec Method: ColumnarExecState
++                                 Columnar: id
++                                 Scores: false
++                                 Tantivy Query: {"with_index":{"query":{"match":{"field":"description","value":"laptop","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":false}}}}
++(25 rows)
  
--Tiebreakers must come from the same table as the vector column. When a join cannot be pushed down, ParadeDB raises a warning beginning with `JoinScan not used:` that states the reason.
-+Tiebreakers must come from the same table as the vector column. When the vector index cannot serve the join's `ORDER BY`, ParadeDB raises the same [warning](/reference/vector/troubleshooting#a-query-does-not-use-the-vector-index) as for a single table, naming every table in the join. A join that cannot be pushed down for another reason raises a warning beginning with `JoinScan not used:` that states the reason.
+ SELECT * FROM (
+     SELECT
+@@ -2668,6 +2677,7 @@ SELECT * FROM (
+ ) s
+ ORDER BY score DESC
+ LIMIT 5;
++WARNING:  JoinScan not used: a subquery, CTE or UNION branch needs its own LIMIT (tables: p, r)
+  id | score | high_count 
+ ----+-------+------------
+   1 |    95 |          2
+@@ -2676,6 +2686,56 @@ LIMIT 5;
+   5 |    65 |          2
+ (4 rows)
  
- ## Exact Search
- 
-@@ -379,9 +379,10 @@ COMMIT;
- A query uses the vector index when all of these hold. Otherwise it returns correct results, but Postgres sorts the rows itself.
- 
- - The query has a `LIMIT`.
--- The distance is the first `ORDER BY` key, ascending, on the indexed column itself.
-+- The distance is the first `ORDER BY` key, ascending with `NULLS LAST`, on the indexed column itself.
- - The distance operator [matches the index](#distance-operators).
--- The [query vector](#the-query-vector) is a literal or a parameter.
-+- The query does not compute `pdb.score()` of the table ordered by distance.
-+- The [query vector](#the-query-vector) is a literal, a parameter, or a scalar subquery that does not reference the outer query. In a join, it is a literal or a parameter.
- 
- <Warning>
-   A query with no `LIMIT` raises no warning. Check new queries with
-@@ -396,14 +397,22 @@ Click a highlighted part of the query to see how changing it affects the `EXPLAI
- 
- ### Unsupported Query Shapes
- 
--These shapes are not supported together with a ParadeDB search operator:
--
--| Query shape                                                                   | What happens                                          |
--| ----------------------------------------------------------------------------- | ----------------------------------------------------- |
--| Descending distance, as in `ORDER BY embedding <=> '...' DESC`                | The query returns the nearest rows, not the farthest. |
--| Distance after another sort key, as in `ORDER BY rating, embedding <=> '...'` | The query fails with an error.                        |
--| `pdb.score()` in the `SELECT` list                                            | The value is not a text relevance score.              |
--| `pdb.score()` as a tiebreaker                                                 | The query fails with an error.                        |
-+These shapes don't use the vector index: PostgreSQL computes the distance for every matching row and sorts them, and the planner raises a [warning](/reference/vector/troubleshooting#a-query-does-not-use-the-vector-index) that names the reason:
-+
-+| Shape                                            | Example                                                                      |
-+| ------------------------------------------------ | ---------------------------------------------------------------------------- |
-+| Descending distance                              | `ORDER BY embedding <=> '...' DESC`                                          |
-+| `NULLS FIRST`                                    | `ORDER BY embedding <=> '...' NULLS FIRST`                                   |
-+| Distance after another sort key                  | `ORDER BY rating, embedding <=> '...'`                                       |
-+| A tiebreaker that is not a sortable index column | `ORDER BY embedding <=> '...', description`                                  |
-+| More than four tiebreakers                       | `ORDER BY embedding <=> '...', a, b, c, d, e`                                |
-+| `pdb.score()` as a tiebreaker                    | `ORDER BY embedding <=> '...', pdb.score(id)`                                |
-+| `pdb.score()` in the `SELECT` list               | `SELECT id, pdb.score(id) ... ORDER BY embedding <=> '...'`                  |
-+| A similarity expression                          | `ORDER BY 1 - (embedding <=> '...') DESC`                                    |
-+| Distance on a cast or a function of the column   | `ORDER BY embedding::halfvec(8) <=> '...'::halfvec(8)`                       |
-+| A query vector from each outer row               | `CROSS JOIN LATERAL (... ORDER BY embedding <=> o.embedding LIMIT 5)`        |
-+| A volatile query vector                          | `ORDER BY embedding <=> embed('running shoes')`, where `embed` is `VOLATILE` |
-+| A subquery query vector in a join                | `ORDER BY m.embedding <=> (SELECT embedding FROM mock_items WHERE id = 3)`   |
- 
- To rank by both text relevance and vector distance, see [Hybrid Search](/reference/hybrid/overview).
- 
++-- Without the outer ORDER BY, the outer LIMIT bounds the subquery. There is no
++-- Top-K aggre
 ```
 
-**File**: `docs/reference/vector/troubleshooting.mdx` (modified, +24/-16)
+**File**: `pg_search/tests/pg_regress/sql/join_unbounded_subquery.sql` (added, +119/-0)
 ```diff
-@@ -9,18 +9,32 @@ If a vector query is slow or returns unexpected rows, start with `EXPLAIN`.
- 
- ## A Query Does Not Use the Vector Index
- 
--Look for `Exec Method: TopKScanExecState` and check whether the plan has a `Sort` node. Use the table below to diagnose queries that fall back to a sort.
-+Look for `Exec Method: TopKScanExecState` and check whether the plan has a `Sort` node. When the index cannot serve a vector `ORDER BY ... LIMIT`, Postgres sorts the rows and ParadeDB raises a warning that names the vector column and the cause. Its `HINT` gives the fix or, for a shape that is not supported yet, the query that works today and a link to request the shape:
- 
--| What you see                                                                                                    | Cause                                                                                                                        | Fix                                                                                                                             |
--| --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
--| `Sort`, no warning.                                                                                             | The query has no `LIMIT`.                                                                                                    | Add a `LIMIT`.                                                                                                                  |
--| `ORDER BY uses the <=> (Cosine) operator but the index attribute was built with the vector_l2_ops opclass (L2)` | The distance operator does not match the index's metric.                                                                     | Use the operator for the index's metric, or drop the index and create it with the operator class you want.                      |
--| `ORDER BY columns cannot be pushed down to the index`                                                           | The query vector depends on the row, the distance uses a computed expression, or its sort specifies `DESC` or `NULLS FIRST`. | Use the indexed vector with a [supported query vector](/reference/vector/querying#the-query-vector) and `ASC NULLS LAST`.       |
--| `only partial prefix of ORDER BY can be pushed down`                                                            | A tiebreaker column is not in the index or is not sortable.                                                                  | Add the column to the index. Text tiebreakers need the [literal tokenizer](/reference/tokenizers/available-tokenizers/literal). |
--| `ORDER BY has 6 columns but Top K supports maximum 5`                                                           | Too many `ORDER BY` keys.                                                                                                    | Use the distance plus at most four tiebreakers.                                                                                 |
--| `JoinScan not used: ...`                                                                                        | A join ordered by vector distance could not be pushed down.                                                                  | The warning states the reason.                                                                                                  |
-+```csv
-+WARNING:  ORDER BY on "embedding" does not use the ParadeDB index because the distance is sorted DESC, so PostgreSQL sorts every matching row (table: mock_items)
-+HINT:  Remove DESC: ORDER BY embedding <=> <query vector> returns the nearest rows first. Farthest-first search is not supported yet. To request support for this feature, open a GitHub issue with your SQL and index definition at https://github.com/paradedb/paradedb/issues/new?template=feature_request.yml
-+```
- 
--The warnings arrive inside a longer message that starts with `Query has LIMIT N but is not using Top K scan`.
-+If your client shows only the `WARNING` line, run `\set VERBOSITY default` in `psql` to see the `HINT`.
+@@ -0,0 +1,119 @@
++-- When Join Scan runs in a subquery, a CTE or a UNION branch.
++--
++-- Each needs its own LIMIT. The exception is a subquery that PostgreSQL plans for
++-- a known number of rows, such as EXISTS.
 +
-+| Cause in the warning                                                 | What to do                                                                                                                                                                                                                       |
-+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-+| `embedding <=> <query vector>
++CREATE EXTENSION IF NOT EXISTS pg_search;
++
++SET max_parallel_workers_per_gather = 0;
++SET paradedb.enable_join_custom_scan = on;
++
++DROP TABLE IF EXISTS jus_pages CASCADE;
++DROP TABLE IF EXISTS jus_heads CASCADE;
++DROP TABLE IF EXISTS jus_files CASCADE;
++
++CREATE TABLE jus_files (id INTEGER PRIMARY KEY, group_id INTEGER, name TEXT);
++CREATE TABLE jus_heads (id INTEGER PRIMARY KEY, file_id INTEGER, title TEXT);
++CREATE TABLE jus_pages (id INTEGER PRIMARY KEY, file_id INTEGER, body TEXT);
++
++INSERT INTO jus_files SELECT i, 1, 'doc ' || i FROM generate_series(1, 2000) i;
++INSERT INTO jus_heads SELECT i, i, 'ledger ' || i FROM generate_series(1, 2000) i;
++INSERT INTO jus_pages SELECT i, (i % 2000) + 1, 'ledger page ' || i FROM generate_series(1, 20000) i;
++
++CREATE INDEX jus_files_bm25 ON jus_files USING paradedb (id, group_id, name);
++CREATE INDEX jus_heads_bm25 ON jus_heads USING paradedb (id, file_id, title);
++CREATE INDEX jus_pages_bm25 ON jus_pages USING paradedb (id, file_id, body);
++
++ANALYZE jus_files, jus_heads, jus_pages;
++
++-- =============================================================================
++-- COUNT(*) reads every row of the UNION, so neither branch uses Join Scan.
++-- =============================================================================
++EXPLAIN (COSTS OFF)
++SELECT count(*) FROM (
++    SELECT h.file_id FROM jus_heads h JOIN jus_files f ON h.file_id = f.id
++    WHERE h.title @@@ 'ledger' AND f.group_id @@@ '1'
++    UNION
++    SELECT p.file_id FROM jus_pages p JOIN jus_files f ON p.file_id = f.id
++    WHERE p.body @@@ 'ledger' AND f.group_id @@@ '1'
++) s;
++
++-- The query completes with a small work_mem.
++SET work_mem = '64kB';
++SELECT count(*) FROM (
++    SELECT h.file_id FROM jus_heads h JOIN jus_files f ON h.file_id = f.id
++    WHERE h.title @@@ 'ledger' AND f.group_id @@@ '1'
++    UNION
++    SELECT p.file_id FROM jus_pages p JOIN jus_files f ON p.file_id = f.id
++    WHERE p.body @@@ 'ledger' AND f.group_id @@@ '1'
++) s;
++RESET work_mem;
++
++-- =============================================================================
++-- PostgreSQL plans a MATERIALIZED CTE to return every row, so it doesn't use
++-- Join Scan.
++-- =============================================================================
++EXPLAIN (COSTS OFF)
++WITH j AS MATERIALIZED (
++    SELECT p.file_id FROM jus_pages p JOIN jus_files f ON p.file_id = f.id
++    WHERE p.body @@@ 'ledger' AND f.group_id @@@ '1'
++)
++SELECT count(*) FROM j;
++
++WITH j AS MATERIALIZED (
++    SELECT p.file_id FROM jus_pages p JOIN jus_files f ON p.file_id = f.id
++    WHERE p.body @@@ 'ledger' AND f.group_id @@@ '1'
++)
++SELECT count(*) FROM j;
++
++-- =============================================================================
++-- A cursor can read every row. PostgreSQL plans it for a fraction of the rows
++-- (cursor_tuple_fraction), which is only a cost hint, so neither branch uses Join
++-- Scan.
++-- =============================================================================
++EXPLAIN (COSTS OFF)
++DECLARE jus_cursor CURSOR FOR
++SELECT h.file_id FROM jus_heads h JOIN jus_files f ON h.file_id = f.id
++WHERE h.title @@@ 'ledger' AND f.group_id @@@ '1'
++UNION ALL
++SELECT p.file_id FROM jus_pages p JOIN jus_files f ON p.file_id = f.id
++WHERE p.body @@@ 'ledger' AND f.group_id @@@ '1';
++
++-- =============================================================================
++-- A subquery with its own LIMIT uses Join Scan.
++-- =============================================================================
++EXPLAIN (COSTS OFF)
++SELECT count(*) FROM (
++    SELECT p.id FROM jus_pages p JOIN jus_files f ON p.file_id = f.id
++    WHERE p.body @@@ 'ledger' AND f.group_id @@@ '1'
++    ORDER BY p.id LIMIT 10
++) s;
++
++SELECT count(*) FROM (
++    SELECT p.id FROM jus_pages p JOIN jus_files f ON p.file_id = f.id
++    WHERE p.body @@@ 'ledger' AND f.group_id @@@ '1'
++    ORDER BY p.id LIMIT 10
++) s;
++
++-- =============================================================================
++-- EXISTS needs only the first row, so its subquery uses Join Scan without a LIMIT.
++-- =============================================================================
++EXPLAIN (COSTS OFF)
++SELECT count(*) FROM jus_files
++WHERE EXISTS (
++    SELECT 1 FROM jus_pages p JOIN jus_heads h ON p.file_id = h.file_id
++    WHERE p.body @@@ 'ledger' AND h.title @@@ 'ledger'
++);
++
++SELECT count(*) FROM jus_files
++WHERE EXISTS (
++    SELECT 1 FROM jus_pages p JOIN jus_heads h ON p.file_id = h.file_id
++    WHERE p.body @@@ 'ledger' AND h.title @@@ 'ledger'
++);
++
++DROP TABLE jus_pages;
++DROP TABLE jus_heads;
++DROP TABLE jus_files;
++
++RESET paradedb.enable_join_custom_scan;
++RESET max_parallel_workers_per_gather;
 ```
 
-**File**: `docs/snippets/vector-query-shape.jsx` (modified, +8/-1)
+---
+
+### Incident Patch 2: `cff2ca73` (2026-12-23)
+**Commit Message**: perf: store `uuid` columns as 16 bytes in the index (#7993)
+
+This PR stores a `uuid` column in the index as its 16 bytes, instead of
+its 36-character text. It is the layout that #1967 suggested.
+
+A scan parsed the text of every `uuid` join key it read, even after
+#7933. With this PR a scan copies the 16 bytes, and the pushed-down join
+filter hashes 16 bytes per term.
+
+`SearchFieldType::UuidBytes` is a Tantivy bytes field with 16-byte
+terms, modeled on `NumericBytes`. An existing index keeps the text
+layout and behaves as before, until a `REINDEX`. A `uuid` column with a
+tokenizer cast, such as `(id::pdb.literal)`, stays text. There is no
+Tantivy fork change.
+
+## Numbers
+
+CI at `20m`, mean ms, `main` at `7a4202061` against this PR, on the
+`uuid` join queries.
+
+| Query | `main` | This PR |
+| --- | --- | --- |
+| permissioned search, low selectivity, `hash_partitioned` | 156.2 |
+112.4 |
+| permissioned search, medium, `hash_partitioned` | 97.6 | 53.9 |
+| permissioned search, high, `hash_partitioned` | 77.9 | 50.3 |
+| permissioned search, medium, `rank_join` | 266.1 | 112.0 |
+| topk count, low selectivity | 501.3 | 373.3 |
+| topk count, medium | 461.1 | 330.4 |
+| `users_idx` index size |
+
+**File**: `.github/actions/test-pg_search-upgrade/kitchen_sink/queries.sql` (modified, +11/-0)
 ```diff
-@@ -42,7 +42,8 @@ export const VectorQueryShape = () => {
-       verdict: "Postgres sort",
-       line: "The index was built for cosine distance. This operator asks for L2.",
-       warning:
--        "ORDER BY uses the <-> (L2) operator but the index attribute was built with the vector_cosine_ops opclass (Cosine)",
-+        'ORDER BY on "embedding" does not use the ParadeDB index because it uses <-> (L2 distance) and the index stores "embedding" with vector_cosine_ops (cosine distance), so PostgreSQL sorts every matching row',
-+      hint: "Use ORDER BY embedding <=> <query vector>, or rebuild the index with embedding vector_l2_ops in its column list.",
-       plan: ["Limit", "  ->  *Sort", "        ->  Seq Scan on mock_items"],
+@@ -6,6 +6,17 @@ BEGIN
+ END;
+ $$;
+ 
++-- The config of a `uuid` field has to match the layout that the index stores.
++DO $$
++BEGIN
++    IF (pdb.index_fields('search_idx') -> 'external_id' ? 'Text') IS DISTINCT FROM
++        (SELECT field_type = 'Str' FROM pdb.schema('search_idx') WHERE name = 'external_id')
++    THEN
++        RAISE EXCEPTION 'the config of external_id does not match its stored layout';
++    END IF;
++END;
++$$;
++
+ SELECT id, description, pdb.score(id), pdb.snippet(description)
+ FROM mock_items
+ WHERE description ||| 'running shoes'
+```
+
+**File**: `Cargo.lock` (modified, +1/-0)
+```diff
+@@ -1786,6 +1786,7 @@ dependencies = [
+  "datafusion-expr-common",
+  "datafusion-functions",
+  "datafusion-functions-aggregate",
++ "datafusion-functions-nested",
+  "datafusion-functions-table",
+  "datafusion-functions-window",
+  "datafusion-optimizer",
+```
+
+**File**: `basescan/src/postgres/customscan/basescan/exec_methods/top_k.rs` (modified, +7/-12)
+```diff
+@@ -30,6 +30,7 @@ use crate::gucs::WorkMem;
+ use crate::index::fast_fields_helper::{FFHelper, WhichFastField, build_arrow_schema};
+ use crate::index::reader::index::TopKAuxiliaryCollector;
+ use crate::postgres::customscan::aggregatescan::exec::AggregationResults;
++use crate::postgres::customscan::aggregatescan::filterquery::rewrite_uuid_filters;
+ use crate::postgres::customscan::aggregatescan::{AggIndexInfo, AggregateType};
+ use crate::postgres::customscan::basescan::exec_methods::{
+     ExecMethod, ExecState, shared_task_context,
+@@ -144,18 +145,12 @@ impl TopKScanExecState {
+         // Convert aggregates to Tantivy Aggregations
+         let mut aggregations: tantivy::aggregation::agg_req::Aggregations = Default::default();
+         for (idx, agg_type) in combined_agg_types.iter().enumerate() {
+-            let mut agg = if let AggregateType::Custom { agg_json, .. } = agg_type {
+-                // For Custom aggregates, Tantivy's deserializer handles nested "aggs" automatically
+-                serde_json::from_value(agg_json.clone())
+-                    .unwrap_or_else(|e| panic!("Failed to deserialize custom aggregate: {}", e))
+-            } else {
+-                // For standard aggregates, convert to variant and wrap with empty sub_aggregation
+-                let agg_variant = agg_type.clone().into();
+-                tantivy::aggregation::agg_req::Aggregation {
+-                    agg: agg_variant,
+-                    sub_aggregation: Default::default(),
+-                }
+-            };
++            let mut request = agg_type.clone();
++            if let AggregateType::Custom { agg_json, .. } = &mut request {
++                rewrite_uuid_filters(agg_json, state.indexrel())
++                    .unwrap_or_else(|e| pgrx::error!("{e}"));
++            }
++            let mut agg = request.into();
+             if state
+                 .indexrel()
+                 .created_by_version()
+```
+
+**File**: `common/src/postgres/types.rs` (modified, +27/-7)
+```diff
+@@ -284,6 +284,22 @@ impl TantivyValue {
+         }
+     }
+ 
++    pub unsafe fn try_from_uuid_bytes(datum: Datum) -> Result<Self, TantivyValueError> {
++        let uuid =
++            pgrx::datum::Uuid::from_datum(datum, false).ok_or(TantivyValueError::DatumDeref)?;
++        Ok(TantivyValue(PdbOwnedValue::Bytes(uuid.as_bytes().to_vec())))
++    }
++
++    pub unsafe fn try_from_uuid_array_bytes(datum: Datum) -> Result<Vec<Self>, TantivyValueError> {
++        let array: pgrx::Array<Datum> =
++            pgrx::Array::from_datum(datum, false).ok_or(TantivyValueError::DatumDeref)?;
++        array
++            .iter()
++            .flatten()
++            .map(|element_datum| Self::try_from_uuid_bytes(element_datum))
++            .collect()
++    }
++
+     pub unsafe fn try_from_datum_array(
+         datum: Datum,
+         oid: PgOid,
+@@ -1266,14 +1282,18 @@ impl TryFrom<TantivyValue> for pgrx::Uuid {
+     type Error = TantivyValueError;
+ 
+     fn try_from(value: TantivyValue) -> Result<Self, Self::Error> {
+-        if let PdbOwnedValue::Str(val) = value.0 {
+-            let uuid = uuid::Uuid::parse_str(&val)?;
+-            Ok(pgrx::Uuid::from_slice(uuid.as_bytes())
+-                .map_err(TantivyValueError::UuidConversionError)?)
+-        } else {
+-            Err(TantivyValueError::UnsupportedIntoConversion(
++        match value.0 {
++            PdbOwnedValue::Str(val) => {
++                let uuid = uuid::Uuid::parse_str(&val)?;
++                Ok(pgrx::Uuid::from_slice(uuid.as_bytes())
++                    .map_err(TantivyValueError::UuidConversionError)?)
++            }
++            PdbOwnedValue::Bytes(val) => {
++                Ok(pgrx::Uuid::from_slice(&val).map_err(TantivyValueError::UuidConversionError)?)
++            }
++            _ => Err(TantivyValueError::UnsupportedIntoConversion(
+                 "uuid".to_string(),
+-            ))
++            )),
+         }
+     }
+ }
+```
+
+**File**: `common/src/postgres/utils.rs` (modified, +1/-0)
+```diff
+@@ -875,6 +875,7 @@ pub unsafe fn scalar_datum_to_tantivy_value(
+         SearchFieldType::NumericBytes(..) => {
+             TantivyValue::try_from_numeric_bytes(datum, created_by_version)
+         }
++        SearchFieldType::UuidBytes(_) => TantivyValue::try_from_uuid_bytes(datum),
+         SearchFieldType::Range(oid) if oid == pg_sys::NUMRANGEOID => {
+             TantivyValue::try_from_numrange(datum, created_by_version)
+         }
+```
+
+**File**: `common/src/query/numeric.rs` (modified, +35/-1)
+```diff
+@@ -30,7 +30,7 @@ use std::str::FromStr;
+ use crate::api::version::{Version, VersionInfo};
+ use crate::postgres::pdb_owned_value::PdbOwnedValue;
+ use crate::postgres::types::is_datetime_type;
+-use crate::schema::SearchFieldType;
++use crate::schema::{SearchFieldType, UUID_BYTE_WIDTH, uuid_term_to_bytes};
+ use anyhow::Result;
+ use decimal_bytes::{Decimal, Decimal64NoScale};
+ 
+@@ -461,6 +461,39 @@ pub fn numeric_bound_to_bytes(
+     })
+ }
+ 
++fn uuid_term(value: PdbOwnedValue) -> Option<PdbOwnedValue> {
++    match value {
++        PdbOwnedValue::Bytes(ref bytes) if bytes.len() == UUID_BYTE_WIDTH as usize => Some(value),
++        PdbOwnedValue::Str(text) => {
++            uuid_term_to_bytes(text.as_bytes()).map(|bytes| PdbOwnedValue::Bytes(bytes.to_vec()))
++        }
++        _ => None,
++    }
++}
++
++fn uuid_value_to_field_bytes(value: PdbOwnedValue) -> Result<PdbOwnedValue> {
++    uuid_term(value).ok_or_else(|| anyhow::anyhow!("expected a complete `uuid` value"))
++}
++
++// A term outside the field's domain cannot match. A range still needs a valid bound.
++pub fn convert_term_for_field(
++    value: PdbOwnedValue,
++    field_type: &SearchFieldType,
++    index_created_by_version: Option<Version>,
++) -> Result<Option<PdbOwnedValue>> {
++    if field_type.is_uuid_bytes() {
++        return Ok(uuid_term(value));
++    }
++    if is_outside_int_domain(&value, field_type) {
++        return Ok(None);
++    }
++    convert_value_for_field(value, field_type, index_created_by_version).map(Some)
++}
++
++pub fn uuid_bound_to_bytes(bound: Bound<PdbOwnedValue>) -> Result<Bound<PdbOwnedValue>> {
++    convert_bound(bound, uuid_value_to_field_bytes)
++}
++
+ // ============================================================================
+ // Range Field Conversion
+ // ============================================================================
+@@ -531,6 +564,7 @@ pub fn convert_value_for_field(
+         SearchFieldType::NumericBytes(..) => {
+             numeric_value_to_decimal_bytes(value, index_created_by_version)
+         }
++        SearchFieldType::UuidBytes(_) => uuid_value_to_field_bytes(value),
+         SearchFieldType::Json(_) => Ok(string_to_json_numeric(value)),
+         SearchFieldType::I64(oid) if is_datetime_type(*oid) => Ok(string_to_i64(value)),
+         SearchFieldType::I64(_) | SearchFieldType::U64(_) | SearchFieldType::Numeric64(..) => {
+```
+
+**File**: `common/src/schema/config.rs` (modified, +19/-2)
+```diff
+@@ -196,6 +196,13 @@ pub enum SearchFieldConfig {
+         #[serde(default = "default_as_true")]
+         fast: bool,
      },
-     vector: {
-@@ -150,6 +151,12 @@ export const VectorQueryShape = () => {
-           {shown.warning ? (
-             <p className="vf-warning">
-               <b>WARNING</b> {shown.warning}
-+              {shown.hint ? (
-+                <>
-+                  <br />
-+                  <b>HINT</b> {shown.hint}
-+                </>
-+              ) : null}
-             </p>
-           ) : null}
-           <p className="vf-note">
++    /// A `uuid` column that the index stores as 16 bytes.
++    Uuid {
++        #[serde(default = "default_as_true")]
++        indexed: bool,
++        #[serde(default = "default_as_true")]
++        fast: bool,
++    },
+     Facet,
+     /// A vector field.
+     Vector {
+@@ -469,6 +476,7 @@ impl SearchFieldConfig {
+         Self::from_json(json!({"Text": {}}))
+     }
+ 
++    /// Default config for a `uuid` column stored as text.
+     pub fn default_uuid() -> Self {
+         let mut config = Self::from_json(json!({"Text": {}}));
+         if let SearchFieldConfig::Text {
+@@ -487,6 +495,14 @@ impl SearchFieldConfig {
+         config
+     }
+ 
++    /// Default config for a `uuid` column stored as 16 bytes.
++    pub fn default_uuid_bytes() -> Self {
++        Self::Uuid {
++            indexed: true,
++            fast: true,
++        }
++    }
++
+     pub fn default_ltree() -> Self {
+         SearchFieldConfig::Facet
+     }
+@@ -820,7 +836,8 @@ impl From<SearchFieldConfig> for BytesOptions {
+                 indexed,
+                 fast,
+                 scale: _, // Scale is metadata for ParadeDB, not used by Tantivy's BytesOptions
+-            } => {
++            }
++            | SearchFieldConfig::Uuid { indexed, fast } => {
+                 if fast {
+                     bytes_options = bytes_options.set_fast();
+                 }
+@@ -830,7 +847,7 @@ impl From<SearchFieldConfig> for BytesOptions {
+             }
+             _ => {
+                 panic!(
+-                    "attempted to convert non-numeric search field config to tantivy bytes config"
++                    "attempted to convert a non-bytes search field config to tantivy bytes config"
+                 )
+             }
+         }
 ```
 
-**File**: `index_read/src/index/reader/index.rs` (modified, +5/-3)
+**File**: `common/src/schema/mod.rs` (modified, +19/-9)
 ```diff
-@@ -2816,8 +2816,8 @@ impl SearchIndexReader {
-                 ..
-             } => {
-                 if orderby_info[1..].iter().any(|o| o.is_score()) {
--                    panic!(
--                        "pdb.score() cannot tie-break a vector distance ORDER BY: no score is computed when ordering by a vector field"
-+                    unreachable!(
-+                        "the planner declines pdb.score() as a tiebreaker of a vector distance ORDER BY"
-                     );
+@@ -42,7 +42,9 @@ use tokenizers::SearchNormalizer;
+ pub enum SearchFieldType {
+     Text(pg_sys::Oid),
+     Tokenized(pg_sys::Oid, Typmod, pg_sys::Oid),
++    /// Explicit text tokenizers and existing text indexes need string terms.
+     Uuid(pg_sys::Oid),
++    UuidBytes(pg_sys::Oid),
+     Inet(pg_sys::Oid),
+     Ltree(pg_sys::Oid),
+     I64(pg_sys::Oid),
+@@ -64,8 +66,7 @@ pub enum SearchFieldType {
+     Vector(pg_sys::Oid, usize, VectorMetric),
+ }
+ 
+-/// The index stores a `uuid` as its 36-character text term. DataFusion reads it as
+-/// `FixedSizeBinary` of this width, so a key hashes and compares as 16 bytes.
++/// DataFusion needs the same join key type for both UUID layouts.
+ pub const UUID_BYTE_WIDTH: i32 = 16;
+ 
+ /// The 16 bytes of a `uuid` term, or `None` if the term is not a `uuid`.
+@@ -75,7 +76,7 @@ pub fn uuid_term_to_bytes(term: &[u8]) -> Option<uuid::Bytes> {
+         .map(uuid::Uuid::into_bytes)
+ }
+ 
+-/// The term the index stores for a `uuid`, or `None` if `bytes` is not 16 bytes long.
++/// The term a text `uuid` field stores, or `None` if `bytes` is not 16 bytes long.
+ pub fn uuid_bytes_to_term(bytes: &[u8]) -> Option<String> {
+     uuid::Uuid::from_slice(bytes)
+         .ok()
+@@ -110,6 +111,7 @@ impl SearchFieldType {
+                 panic!("CustomText fields do not have a default config")
+             }
+             SearchFieldType::Uuid(_) => SearchFieldConfig::default_uuid(),
++            SearchFieldType::UuidBytes(_) => SearchFieldConfig::default_uuid_bytes(),
+             SearchFieldType::Inet(_) => SearchFieldConfig::default_inet(),
+             SearchFieldType::Ltree(_) => SearchFieldConfig::default_ltree(),
+             SearchFieldType::I64(_) => SearchFieldConfig::default_numeric(),
+@@ -132,6 +134,7 @@ impl SearchFieldType {
+             SearchFieldType::Text(oid) => *oid,
+             SearchFieldType::Tokenized(oid, ..) => *oid,
+             SearchFieldType::Uuid(oid) => *oid,
++            SearchFieldType::UuidBytes(oid) => *oid,
+             SearchFieldType::Inet(oid) => *oid,
+             SearchFieldType::Ltree(oid) => *oid,
+             SearchFieldType::I64(oid) => *oid,
+@@ -183,19 +186,24 @@ impl SearchFieldType {
+         )
+     }
+ 
+-    /// A tokenizer cast of a `uuid` column, such as `(id::pdb.literal)`, stores the same text
+-    /// terms as the `uuid` column itself, so both read as 16 bytes and compare with each other.
++    /// A tokenizer cast preserves the PostgreSQL type of a UUID join key.
+     pub fn is_uuid(&self) -> bool {
+         match self {
+-            SearchFieldType::Uuid(_) => true,
++            SearchFieldType::Uuid(_) | SearchFieldType::UuidBytes(_) => true,
+             SearchFieldType::Tokenized(_, _, inner_typoid) => *inner_typoid == pg_sys::UUIDOID,
+             _ => false,
+         }
+     }
+ 
++    pub fn is_uuid_bytes(&self) -> bool {
++        matches!(self, SearchFieldType::UuidBytes(_))
++    }
++
+     pub fn arrow_data_type(&self) -> arrow_schema::DataType {
+         match self {
+-            SearchFieldType::Uuid(_) => arrow_schema::DataType::FixedSizeBinary(UUID_BYTE_WIDTH),
++            SearchFieldType::Uuid(_) | SearchFieldType::UuidBytes(_) => {
++                arrow_schema::DataType::FixedSizeBinary(UUID_BYTE_WIDTH)
++            }
+             SearchFieldType::Tokenized(..) if self.is_uuid() => {
+                 arrow_schema::DataType::FixedSizeBinary(UUID_BYTE_WIDTH)
+             }
+@@ -232,7 +240,9 @@ impl SearchFieldType {
+     pub fn is_bytes_storage(&self) -> bool {
+         matches!(
+             self,
+-            SearchFieldType::NumericBytes(..) | SearchFieldType::Vector(..)
++            SearchFieldType::NumericBytes(..)
++                | SearchFieldType::Vector(..)
++                | SearchFieldType::UuidBytes(_)
+         )
+     }
+ 
+@@ -282,7 +292,7 @@ impl SearchFieldType {
+                 PgBuiltInOids::TEXTOID | PgBuiltInOids::VARCHAROID => {
+                     Ok(SearchFieldType::Text((*builtin).into()))
                  }
-                 // Only the field ID is needed; constructing a SearchField loads PostgreSQL
-@@ -3874,7 +3874,9 @@ impl SearchIndexReader {
-                     feature: OrderByFeature::VectorDistance { .. },
-                     ..
-                 } => {
--                    unimplemented!("Vector distance ORDER BY can only be the primary sort key")
-+                    unreachable!(
-+                        "the planner declines a vector distance ORDER BY that is not the first key"
-+                    )
+-                PgBuiltInOids::UUIDOID => Ok(SearchFieldType::Uuid((*builtin).into())),
++                PgBuiltInOids::UUIDOID => Ok(SearchFieldType::UuidBytes((*builtin).into())),
+                 PgBuiltInOids::INETOID => Ok(SearchFieldType::Inet((*builtin).into())),
+                 PgBuiltInOids::INT2OID | PgBuiltInOids::INT4OID | PgBuiltInOids::INT8OID => {
+                     Ok(SearchFieldType::I64((*builtin).into()))
+```
+
+---
+
+### Incident Patch 3: `fd28b225` (2026-12-23)
+**Commit Message**: fix: show the remedy when a join or aggregate scan exceeds `work_mem` (#8163)
+
+# Ticket(s) Closed
+
+- Closes #6326
+- Part of #8160
+
+## What
+
+This PR puts the remedy in the error when a Join Scan or an Aggregate
+Scan needs more memory than `work_mem` allows. The error code is now
+`53000`, not `XX000`.
+
+```text
+ERROR:  Join Scan needs more memory than work_mem allows. Raise work_mem, or SET paradedb.spill_to_disk = on to let the scan use temporary files. To run the query without the Join Scan, SET paradedb.enable_join_custom_scan = off, unless the query calls pdb.agg().
+DETAIL:  DataFusion error: ...
+```
+
+## Why
+
+The old texts suggested `paradedb.spill_to_disk` when it was already on,
+or had no remedy at all.
+
+## How
+
+The three places that report a DataFusion execution error call
+`report_execution_error`, which does not return. It matches the text
+`Resources exhausted`, because an MPP worker sends its error as text.
+
+## Tests
+
+`join_execution_limits` and `spilling_buffile_serial` show the new
+messages. `join_execution_limits` also shows the `DETAIL` and the
+`53000` code. A unit test covers the text match.
+
+**File**: `docs/project/changelog/unreleased/8163.bugfix.mdx` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++header: stability
++---
++
++- When a Join Scan or an Aggregate Scan needs more memory than `work_mem` allows, the error now shows the settings that fix it, and its error code is `insufficient_resources`.
+```
+
+**File**: `joinscan/src/postgres/customscan/aggregatescan/mod.rs` (modified, +11/-4)
+```diff
+@@ -50,6 +50,7 @@ use crate::postgres::catalog::is_ltree_oid;
+ use crate::postgres::customscan::datafusion::explain::{
+     explain_physical_plan, get_plan_with_merged_metrics,
+ };
++use crate::postgres::customscan::datafusion::memory::report_execution_error;
+ use datafusion::physical_plan::ExecutionPlan;
+ 
+ use datafusion_distributed::DistributedTaskContext;
+@@ -2467,9 +2468,11 @@ impl AggregateScan {
+                     df_state.current_batch = Some(batch);
+                     df_state.batch_row_idx = 0;
+                 }
+-                Some(Err(e)) => {
+-                    pgrx::error!("DataFusion aggregate execution failed: {}", e);
+-                }
++                Some(Err(e)) => report_execution_error(
++                    "Aggregate Scan",
++                    "paradedb.enable_aggregate_custom_scan",
++                    &e,
++                ),
+                 None => {
+                     // Stream exhausted — no more results
+                     return std::ptr::null_mut();
+@@ -2531,7 +2534,11 @@ impl AggregateScan {
+             while let Some(next) = block_on_next(runtime, stream) {
+                 match next {
+                     Ok(batch) => batches.push(batch),
+-                    Err(e) => pgrx::error!("DataFusion aggregate execution failed: {}", e),
++                    Err(e) => report_execution_error(
++                        "Aggregate Scan",
++                        "paradedb.enable_aggregate_custom_scan",
++                        &e,
++                    ),
                  }
              }
          }
 ```
 
----
-
-### Incident Patch 2: `8701b90d` (2026-12-20)
-**Commit Message**: fix: Default the sample table to paradedb_test_table (#8152)
-
-## What
-
-Change the default table created by `CALL
-pdb.create_paradedb_test_table()` from `paradedb.bm25_test_table` to
-`paradedb.paradedb_test_table`. The deprecated `paradedb` procedure uses
-the same default.
-
-## Why
-
-The old default still used the V1 index name. Callers that query the old
-name can pass `table_name => 'bm25_test_table'` explicitly. Existing
-tables and the tutorial's explicit `public.mock_items` are unaffected.
-
-## How
-
-- Update both SQL defaults and the Rust fallback for explicit NULL.
-- Use `USING paradedb` in the semijoin test and update stale index
-terminology in the Citus guide and test comments.
-- Keep BM25 scoring terminology, V1 compatibility coverage and
-benchmarks that run against older releases.
-
-## Tests
-
-- Checked both no-argument calls on PostgreSQL 19 and verified that an
-existing table retained all 41 rows after applying the new procedure
-definitions.
-- Ran `cargo fmt --all -- --check` and `git diff --check`.
-- Built pg_search and ran SchemaBot against both procedure definitions.
-All five targeted PostgreSQL 19 regression tests passed.
-- Staged the fragment as a local extension update fr
-
-**File**: `benchmarks/src/main.rs` (modified, +2/-2)
+**File**: `joinscan/src/postgres/customscan/joinscan/mod.rs` (modified, +4/-1)
 ```diff
-@@ -443,7 +443,7 @@ enum IndexCreationResult {
-         index_size: i64,
-         segment_count: i64,
-     },
--    /// Non-bm25 access methods have no segments.
-+    /// Only ParadeDB indexes report segment counts.
-     Other {
-         duration_min_ms: f64,
-         index_name: String,
-@@ -475,7 +475,7 @@ impl IndexCreationResult {
+@@ -164,6 +164,7 @@ use self::window_func::{
+ use crate::postgres::customscan::datafusion::explain::{
+     explain_physical_plan, format_join_level_expr, get_plan_with_merged_metrics,
+ };
++use crate::postgres::customscan::datafusion::memory::report_execution_error;
+ use crate::postgres::node::NodeExt;
+ pub use ::scan::postgres::customscan::joinscan::{
+     CtidColumn, ScoreColumn, VectorScoreColumn, range_partitioning_rule, visibility_filter,
+@@ -2057,7 +2058,9 @@ impl CustomScan for JoinScan {
+                         state.custom_state_mut().current_batch = Some(batch);
+                         state.custom_state_mut().batch_index = 0;
+                     }
+-                    Some(Err(e)) => panic!("DataFusion execution failed: {}", e),
++                    Some(Err(e)) => {
++                        report_execution_error("Join Scan", "paradedb.enable_join_custom_scan", &e)
++                    }
+                     None => return std::ptr::null_mut(),
+                 }
+             }
+```
+
+**File**: `pg_search/tests/pg_regress/expected/join_execution_limits.out` (modified, +19/-2)
+```diff
+@@ -74,7 +74,21 @@ JOIN large_suppliers ls ON lo.supplier_id = ls.id
+ WHERE lo.description ||| 'wireless'
+ ORDER BY lo.id
+ LIMIT 10;
+-ERROR:  DataFusion execution failed: Resources exhausted: query exceeded the work_mem limit of 196608 bytes; raise work_mem or enable paradedb.spill_to_disk to run it
++ERROR:  Join Scan needs more memory than work_mem allows. Raise work_mem, or SET paradedb.spill_to_disk = on to let the scan use temporary files. To run the query without the Join Scan, SET paradedb.enable_join_custom_scan = off, unless the query calls pdb.agg().
++-- With paradedb.spill_to_disk on, the error does not suggest it. The DETAIL shows the
++-- DataFusion error.
++SET paradedb.spill_to_disk = on;
++\set VERBOSITY default
++SELECT lo.id, lo.description, ls.name AS supplier_name
++FROM large_orders lo
++JOIN large_suppliers ls ON lo.supplier_id = ls.id
++WHERE lo.description ||| 'wireless'
++ORDER BY lo.id
++LIMIT 10;
++ERROR:  Join Scan needs more memory than work_mem allows. Raise work_mem. paradedb.spill_to_disk is on, but a hash join cannot use temporary files, and a sort needs memory to merge its files. To run the query without the Join Scan, SET paradedb.enable_join_custom_scan = off, unless the query calls pdb.agg().
++DETAIL:  DataFusion error: Resources exhausted: query exceeded the work_mem limit of 196608 bytes; raise work_mem to run it
++\set VERBOSITY terse
++RESET paradedb.spill_to_disk;
+ -- Reset work_mem
+ RESET work_mem;
+ -- =============================================================================
+@@ -127,13 +141,16 @@ LIMIT 100;
+ (1 row)
+ 
+ -- Verify actual results are correct
++-- The error code is insufficient_resources (53000).
++\set VERBOSITY sqlstate
+ SELECT p.name, s.name AS supplier_name
+ FROM mem_test_products p
+ JOIN mem_test_suppliers s ON p.supplier_id = s.id
+ WHERE p.description ||| 'wireless'
+ ORDER BY p.id
+ LIMIT 5;
+-ERROR:  DataFusion execution failed: Resources exhausted: query exceeded the work_mem limit of 196608 bytes; raise work_mem or enable paradedb.spill_to_disk to run it
++ERROR:  53000
++\set VERBOSITY terse
+ RESET work_mem;
+ -- =============================================================================
+ -- TEST 3: Large result set (functional, not performance)
+```
+
+**File**: `pg_search/tests/pg_regress/expected/spilling_buffile_serial.out` (modified, +2/-8)
+```diff
+@@ -66,20 +66,14 @@ BEGIN
+     END LOOP;
+ END
+ $$ LANGUAGE plpgsql;
+--- GUC off (default): the overflow surfaces the disabled disk manager's own
+--- error ("temporary files are not enabled...") as the outer cause, with
+--- this pool's "raise work_mem" message chained underneath it via "caused
+--- by" -- not the pool's message alone, since try_grow() still runs and
+--- still fails; the disk manager just can't act on it by spilling.
++-- GUC off (default): the aggregate can't spill, so the query fails.
+ SET work_mem = '1.25MB';
+ SELECT p.file_id AS id, f.title, COUNT(*) AS cnt, SUM(p.size_bytes) AS total_size
+ FROM spill_small_files f
+ JOIN spill_small_pages p ON f.id = p.file_id
+ WHERE f.content @@@ 'Section'
+ GROUP BY p.file_id, f.title;
+-ERROR:  DataFusion aggregate execution failed: Single hash aggregate cannot spill because temporary files are not enabled in the DiskManager
+-caused by
+-Resources exhausted: query exceeded the work_mem limit of 2621440 bytes; raise work_mem or enable paradedb.spill_to_disk to run it
++ERROR:  Aggregate Scan needs more memory than work_mem allows. Raise work_mem, or SET paradedb.spill_to_disk = on to let the scan use temporary files. To run the query without the Aggregate Scan, SET paradedb.enable_aggregate_custom_scan = off, unless the query calls pdb.agg().
+ -- GUC on: the aggregate spills and completes.
+ SET paradedb.spill_to_disk TO on;
+ CREATE TEMP TABLE spill_explain_output AS
+```
+
+**File**: `pg_search/tests/pg_regress/sql/join_execution_limits.sql` (modified, +16/-0)
+```diff
+@@ -69,6 +69,19 @@ WHERE lo.description ||| 'wireless'
+ ORDER BY lo.id
+ LIMIT 10;
+ 
++-- With paradedb.spill_to_disk on, the error does not suggest it. The DETAIL shows the
++-- DataFusion error.
++SET paradedb.spill_to_disk = on;
++\set VERBOSITY default
++SELECT lo.id, lo.description, ls.name AS supplier_name
++FROM large_orders lo
++JOIN large_suppliers ls ON lo.supplier_id = ls.id
++WHERE lo.description ||| 'wireless'
++ORDER BY lo.id
++LIMIT 10;
++\set VERBOSITY terse
++RESET paradedb.spill_to_disk;
++
+ -- Reset work_mem
+ RESET work_mem;
+ 
+@@ -126,12 +139,15 @@ WHERE p.description ||| 'wireless'
+ LIMIT 100;
+ 
+ -- Verify actual results are correct
++-- The error code is insufficient_resources (53000).
++\set VERBOSITY sqlstate
+ SELECT p.name, s.name AS supplier_name
+ FROM mem_test_products p
+ JOIN mem_test_suppliers s ON p.supplier_id = s.id
+ WHERE p.description ||| 'wireless'
+ ORDER BY p.id
+ LIMIT 5;
++\set VERBOSITY terse
+ 
+ RESET work_mem;
+ 
+```
+
+**File**: `pg_search/tests/pg_regress/sql/spilling_buffile_serial.sql` (modified, +1/-5)
+```diff
+@@ -73,11 +73,7 @@ BEGIN
+ END
+ $$ LANGUAGE plpgsql;
+ 
+--- GUC off (default): the overflow surfaces the disabled disk manager's own
+--- error ("temporary files are not enabled...") as the outer cause, with
+--- this pool's "raise work_mem" message chained underneath it via "caused
+--- by" -- not the pool's message alone, since try_grow() still runs and
+--- still fails; the disk manager just can't act on it by spilling.
++-- GUC off (default): the aggregate can't spill, so the query fails.
+ SET work_mem = '1.25MB';
+ SELECT p.file_id AS id, f.title, COUNT(*) AS cnt, SUM(p.size_bytes) AS total_size
+ FROM spill_small_files f
+```
+
+**File**: `scan/src/postgres/customscan/datafusion/memory.rs` (modified, +78/-5)
+```diff
+@@ -27,6 +27,8 @@ use datafusion::physical_plan::joins::{HashJoinExec, SortMergeJoinExec};
+ use datafusion::physical_plan::sorts::sort::SortExec;
+ use datafusion::physical_plan::{ExecutionPlan, ExecutionPlanProperties};
+ use parking_lot::RwLock;
++use pgrx::pg_sys::panic::ErrorReport;
++use pgrx::{PgLogLevel, PgSqlErrorCode, function_name};
+ use std::sync::Arc;
+ use std::sync::atomic::{AtomicUsize, Ordering};
+ 
+@@ -128,11 +130,14 @@ impl MemoryPool for WorkMemMemoryPool {
+             return Ok(());
          }
+         let limit = self.limit.load(Ordering::Relaxed);
+-        self.pool.read().try_grow(reservation, additional).map_err(|_| {
+-            DataFusionError::ResourcesExhausted(format!(
+-                "query exceeded the work_mem limit of {limit} bytes; raise work_mem or enable paradedb.spill_to_disk to run it",
+-            ))
+-        })
++        self.pool
++            .read()
++            .try_grow(reservation, additional)
++            .map_err(|_| {
++                DataFusionError::ResourcesExhausted(format!(
++                    "query exceeded the work_mem limit of {limit} bytes; raise work_mem to run it",
++                ))
++            })
      }
  
--    /// Segment count, or `None` for access methods without segments (non-bm25).
-+    /// Segment count, or `None` for access methods without segments.
-     fn segment_count(&self) -> Option<i64> {
-         match self {
-             Self::Bm25 { segment_count, .. } => Some(*segment_count),
-```
-
-**File**: `docs/project/changelog/unreleased/8152.breaking.mdx` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+header: breaking
-+---
+     fn reserved(&self) -> usize {
+@@ -212,11 +217,79 @@ pub fn build_runtime_env(
+     )
+ }
+ 
++/// The text that every out-of-memory error of a plan contains. An MPP worker sends its error
++/// as text, so the leader cannot match on [`DataFusionError::ResourcesExhausted`].
++const RESOURCES_EXHAUSTED: &str = "Resources exhausted";
 +
-+Changed the default table name created by `pdb.create_paradedb_test_table()` from `bm25_test_table` to `paradedb_test_table`.
-```
-
-**File**: `docs/reference/sharding/citus.mdx` (modified, +1/-1)
-```diff
-@@ -190,7 +190,7 @@ Sort  (cost=12067.32..12317.32 rows=100000 width=64)
- Key indicators:
++/// Returns the message for a plan that needed more memory than its pool has, or `None` if
++/// `error` has another cause. The remedy is part of the message, not a `HINT`, because many
++/// clients and agents show only the primary message.
++fn work_mem_exceeded_message(
++    scan: &str,
++    disable_setting: &str,
++    spill_to_disk: bool,
++    error: &str,
++) -> Option<String> {
++    if !error.contains(RESOURCES_EXHAUSTED) {
++        return None;
++    }
++    let remedy = if spill_to_disk {
++        "Raise work_mem. paradedb.spill_to_disk is on, but a hash join cannot use temporary \
++         files, and a sort needs memory to merge its files."
++    } else {
++        "Raise work_mem, or SET paradedb.spill_to_disk = on to let the scan use temporary files."
++    };
++    Some(format!(
++        "{scan} needs more memory than work_mem allows. {remedy} To run the query without the \
++         {scan}, SET {disable_setting} = off, unless the query calls pdb.agg()."
++    ))
++}
++
++/// Raises `error` from the DataFusion plan of `scan`. If the plan needed more memory than its
++/// pool has, the error shows the remedy.
++pub fn report_execution_error(scan: &str, disable_setting: &str, error: &DataFusionError) -> ! {
++    let error = error.to_string();
++    let Some(message) =
++        work_mem_exceeded_message(scan, disable_setting, gucs::spill_to_disk(), &error)
++    else {
++        pgrx::error!("{scan} failed in DataFusion: {error}");
++    };
++    ErrorReport::new(
++        PgSqlErrorCode::ERRCODE_INSUFFICIENT_RESOURCES,
++        message,
++        function_name!(),
++    )
++    .set_detail(format!("DataFusion error: {error}"))
++    .report(PgLogLevel::ERROR);
++    unreachable!("an ERROR report does not return")
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+     use datafusion::execution::memory_pool::MemoryConsumer;
  
- - `Nested Loop` shows efficient JOIN execution on each shard
--- `Custom Scan (ParadeDB Base Scan)` on the outer side of the JOIN uses BM25 for filtering
-+- `Custom Scan (ParadeDB Base Scan)` on the outer side of the JOIN uses the ParadeDB index for filtering
- - `Index Scan` on authors table uses the primary key for lookups
- - JOINs execute **locally on each shard** for optimal performance
- 
-```
-
-**File**: `pg_search/sql/unreleased/8152.test_table_default.sql` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+CREATE OR REPLACE PROCEDURE pdb.create_paradedb_test_table(table_name VARCHAR DEFAULT 'paradedb_test_table', schema_name VARCHAR DEFAULT 'paradedb', table_type pdb.TestTable DEFAULT 'Items')
-+LANGUAGE c AS 'MODULE_PATHNAME', 'create_paradedb_test_table_wrapper';
-+CREATE OR REPLACE PROCEDURE paradedb.create_paradedb_test_table(table_name VARCHAR DEFAULT 'paradedb_test_table', schema_name VARCHAR DEFAULT 'paradedb', table_type pdb.TestTable DEFAULT 'Items')
-+LANGUAGE c AS 'MODULE_PATHNAME', 'create_paradedb_test_table_wrapper';
-```
-
-**File**: `pg_search/src/bootstrap/test_table.rs` (modified, +3/-3)
-```diff
-@@ -64,17 +64,17 @@ type MockDeliveryRow = (
- 
- // The V1 API has this procedure in the `paradedb` schema. The second statement keeps that name.
- #[pg_extern(sql = "
--CREATE OR REPLACE PROCEDURE pdb.create_paradedb_test_table(table_name VARCHAR DEFAULT 'bm25_test_table', schema_name VARCHAR DEFAULT 'paradedb', table_type pdb.TestTable DEFAULT 'Items')
-+CREATE OR REPLACE PROCEDURE pdb.create_paradedb_test_table(table_name VARCHAR DEFAULT 'paradedb_test_table', schema_name VARCHAR DEFAULT 'paradedb', table_type pdb.TestTable DEFAULT 'Items')
- LANGUAGE c AS 'MODULE_PATHNAME', '@FUNCTION_NAME@';
--CREATE OR REPLACE PROCEDURE paradedb.create_paradedb_test_table(table_name VARCHAR DEFAULT 'bm25_test_table', schema_name VARCHAR DEFAULT 'paradedb', table_type pdb.TestTable DEFAULT 'Items')
-+CREATE OR REPLACE PROCEDURE paradedb.create_paradedb_test_table(table_name VARCHAR DEFAULT 'paradedb_test_table', schema_name VARCHAR DEFAULT 'paradedb', table_type pdb.TestTable DEFAULT 'Items')
- LANGUAGE c AS 'MODULE_PATHNAME', '@FUNCTION_NAME@';
- ", requires = [ TestTable ])]
- fn create_paradedb_test_table(
-     table_name: Option<&str>,
-     schema_name: Option<&str>,
-     table_type: Option<TestTable>,
- ) -> Result<()> {
--    let table_name = table_name.unwrap_or("bm25_test_table");
-+    let table_name = table_name.unwrap_or("paradedb_test_table");
-     let schema_name = schema_name.unwrap_or("paradedb");
-     let table_type = table_type.unwrap_or(TestTable::Items);
-     let full_table_name = format!("{schema_name}.{table_name}");
-```
-
-**File**: `pg_search/tests/pg_regress/expected/create_paradedb_test_table.out` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+BEGIN;
-+SET LOCAL paradedb.planner_warnings = off;
-+\pset format unaligned
-+\pset tuples_only on
-+CALL pdb.create_paradedb_test_table();
-+SELECT count(*) > 0 FROM paradedb.paradedb_test_table;
-+t
-+DROP TABLE paradedb.paradedb_test_table;
-+CALL paradedb.create_paradedb_test_table();
-+SELECT count(*) > 0 FROM paradedb.paradedb_test_table;
-+t
-+ROLLBACK;
-```
-
-**File**: `pg_search/tests/pg_regress/expected/custom-agg.out` (modified, +2/-2)
-```diff
-@@ -2437,8 +2437,8 @@ SELECT 1 AS backend_still_alive;
- DEALLOCATE agg_param_g;
- RESET plan_cache_mode;
- DROP TABLE agg_param_test;
--\echo '--- pdb.agg inside CTE with outer GROUP BY on non-BM25 table ---'
----- pdb.agg inside CTE with outer GROUP BY on non-BM25 table ---
-+\echo '--- pdb.agg inside CTE with outer GROUP BY on table without a ParadeDB index ---'
-+--- pdb.agg inside CTE with outer GROUP BY on table without a ParadeDB index ---
- CREATE TABLE cte_bm25_logs (id INT, description TEXT, category TEXT);
- INSERT INTO cte_bm25_logs VALUES (1, 'error event', 'cat1'), (2, 'warning event', 'cat2');
- CREATE INDEX cte_bm25_logs_idx ON cte_bm25_logs USING paradedb (id, description, (category::pdb.unicode_words('columnar=true')));
-```
-
-**File**: `pg_search/tests/pg_regress/expected/limit_pushdown_basescan.out` (modified, +3/-3)
-```diff
-@@ -279,10 +279,10 @@ LIMIT 50;
- -- Test 6b: Non-preserved joins alongside LEFT JOIN LATERAL
- -- ============================================================
- -- Even when the query contains a LEFT JOIN LATERAL and top-level WHERE
---- quals only reference the BM25 table (for example after PG 18.7 strips
-+-- quals only reference the indexed table (for example after PG 18.7 strips
- -- redundant IS NULL quals on an anti-join, or via NOT EXISTS / INNER JOIN,
---- or when the BM25 table sits on the nullable RHS of a LEFT JOIN), BaseScan
---- must not push LIMIT into the non-preserved or inner BM25 scan.
-+-- or when the indexed table sits on the nullable RHS of a LEFT JOIN), BaseScan
-+-- must not push LIMIT into the non-preserved or inner ParadeDB scan.
- SELECT 'anti_is_null' AS shape, count(*) AS cnt FROM (
-     SELECT i.id
-     FROM lp_items i
++    #[test]
++    fn work_mem_exceeded_message_has_the_remedy() {
++        const SETTING: &str = "paradedb.enable_join_custom_scan";
++        let sort = DataFusionError::ResourcesExhausted("no memory".into()).context("external sort");
++        let message =
++            work_mem_exceeded_message("Join Scan", SETTING, false, &sort.to_string()).unwrap();
++        assert!(message.starts_with("Join Scan needs more memory than work_mem allows. "));
++        assert!(message.contains("SET paradedb.spill_to_disk = on"));
++        assert!(message.contains("SET paradedb.enable_join_custom_scan = off"));
++        assert!(!message.contains("no memory"));
++
++        let worker = "Execution error: remote task 1.0 failed: Resources exhausted: no memory";
++        let message = work_mem_exceeded_message("Join Scan", SETTING, true, worker).unwrap();
++        assert!(!message.contains("SET paradedb.spill_to_disk = on"));
++
++        let other = DataFusionError::Execution("division by zero".into());
++        assert!(
++            work_mem_exceeded_message("Join Scan", SETTING, false, &other.to_string()).is_none()
++        );
++    }
++
+     #[test]
+     fn try_grow_past_work_mem_errors_instead_of_panicking() {
+         let pool: Arc<dyn MemoryPool> = Arc::new(WorkMemMemoryPool::new(1024));
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8153** (2026-12-20): fix: Default the sample table to paradedb_test_table (@paradedb-github-bot[bot])
-- **PR #8152** (2026-12-20): fix: Default the sample table to paradedb_test_table (@philippemnoel)
-- **PR #8147** (2026-12-20): chore: Generate Dockerfiles for v0.28.3 (@paradedb-github-bot[bot])
-- **PR #8146** (2026-12-20): chore: Generate Dockerfiles for v0.28.3 (@paradedb-github-bot[bot])
-- **PR #8144** (2026-12-20): fix(vector): warn with a hint when a vector ORDER BY falls back to a Postgres sort (@paradedb-github-bot[bot])
-- **PR #8143** (2026-12-19): docs: update footer links and page actions (@philippemnoel)
+- **PR #8178** (2026-12-23): feat: add `pdb.json_dynamic` for typing JSON sub-fields by key name o… (@paradedb-github-bot[bot])
+- **PR #8174** (closed): feat: prune segments with dynamic filters (@paradedb-github-bot[bot])
+- **PR #8173** (2026-12-22): fix: Add a fallback encoding for `RankLookupPhysicalExpr` (@paradedb-github-bot[bot])
+- **PR #8170** (2026-12-22): fix: Use same join key validation in aggregate scan that join scan uses (@paradedb-github-bot[bot])
+- **PR #8166** (2026-12-22): fix: Add a fallback encoding for `RankLookupPhysicalExpr` (@barbarj)
+- **PR #8165** (2026-12-22): docs: List ORM version requirements in the setup guide (@philippemnoel)
 
 ---
 
@@ -3065,88 +3632,35 @@ All five targeted PostgreSQL 19 regression tests passed.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. vector): warn with a hint when a vector ORDER BY falls back to a Postgres sort
+## X. Join Scan declines subqueries the enclosing query does not bound
 
 **RULE**:
-When implementing operations in `basescan/src/postgres/customscan/basescan/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/project/changelog/unreleased/8161.bugfix.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e598dc81`: vector): warn with a hint when a vector ORDER BY falls back to a Postgres sort. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `10287bb8`: Join Scan declines subqueries the enclosing query does not bound. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `basescan/src/postgres/customscan/basescan/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/project/changelog/unreleased/8161.bugfix.mdx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use crate::postgres::customscan::vector_sort::{VectorSortDecline, VectorSortReason};
-            #[cfg(feature = "pg15")]
-            let baserels = (*builder.args().root).all_baserels;
-            #[cfg(not(feature = "pg15"))]
-            let baserels = (*builder.args().root).all_query_rels;
+---
+header: stability
+---
 
-            let vector_decline = match &topk_pathkey_info {
-                PathKeyInfo::Unusable(UnusableReason::Vector(decline))
-                    if raw_limit_offset.is_some() =>
-                {
-                    Some(decline)
-                }
-                _ => None,
-            };
-                && vector_decline.is_none()
-                 has_vector_orderby: bool,
-            let quals = extract_scan_quals(
-                &mut builder,
-                has_vector_orderby,
-                &ann_null_tests,
-                &mut deferred_plan_quals,
-            );
-            if missing_partial_index_predicate(paradedb_index.rd_indpred, &restrict_info) {
-                return None;
-            }
-
-            let (mut quals, warn_only) = match quals {
-                Some(q) => (q, None),
-                None if has_window_aggs => (Qual::All, None),
-                    (Qual::All,
+- Join Scan no longer runs in a subquery, CTE or `UNION` branch that has no `LIMIT` of its own when the enclosing query can read all of its rows, such as a `UNION` under `COUNT(*)`, a `MATERIALIZED` CTE or a cursor over a `UNION`. PostgreSQL's own join runs instead. These joins could fail with `Resources exhausted`. This is not a memory limit: a Join Scan under a `LIMIT` can still exceed `work_mem`, because its hash join loads the build side first.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                if let (
-                    Some(limit_offset),
-                    PathKeyInfo::Unusable(UnusableReason::VectorMetricMismatch {
-                        field_metric,
-                        op_metric,
-                    }),
-                ) = (&raw_limit_offset, &topk_pathkey_info)
-                {
-                    warn_vector_metric_mismatch(
-                        limit_offset,
-                        *field_metric,
-                        *op_metric,
-                        "PostgreSQL",
-                        source_context.heaprel.name(),
-                    );
-                }
-            let quals = extract_scan_quals(&mut builder, &ann_null_tests, &mut deferred_plan_quals);
-            let mut quals = match quals {
-                Some(q) => q,
-                None if has_window_aggs => Qual::All,
-                    Qual::All
-                None => return None,
-            if missing_partial_index_predicate(paradedb_index.rd_indpred, &restrict_info) {
-                return None;
-            }
-
-            //
-            // ===================
-            // If we make it this far, we're going to
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e598dc81` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `10287bb8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

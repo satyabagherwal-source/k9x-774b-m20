@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-23T22:06:13.275Z",
+  "updated_at": "2026-12-23T22:38:39.765Z",
   "statistics": {
-    "total_nodes": 1199,
+    "total_nodes": 1200,
     "total_edges": 419,
     "domain_distribution": {
       "D": 570,
       "M": 1,
-      "H": 323,
+      "H": 324,
       "J": 42,
       "K": 107,
       "L": 34,
@@ -26725,6 +26725,28 @@
       ],
       "created_at": "2026-12-23T22:06:13.275Z",
       "updated_at": "2026-12-23T22:06:13.275Z"
+    },
+    "DOM-H-7B740D2C": {
+      "id": "DOM-H-7B740D2C",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "-: Exclude these rules or groups comma-separated repeatable Use a report rule c",
+      "summary": "Exclude these rules or groups (comma-separated, repeatable). Use a report rule code or a group. Valid names: suppressions, code-duplication, -> Exclude these rules or groups (comma-separated, repeatable). Use a report rule code or a group. Valid names: suppressions, code-duplication,",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://fallow-rs-fallow/fallow-rs-fallow-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`--skip-rules`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (fallow-rs-fallow)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-23T22:38:39.764Z",
+      "updated_at": "2026-12-23T22:38:39.764Z"
     }
   },
   "edges": [

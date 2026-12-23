@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T05:48:41.057Z",
+  "timestamp": "2026-12-23T22:38:40.386Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fallow-rs-fallow-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fallow-rs-fallow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T05:48:41.057Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T22:38:40.386Z`  
 > **Learning ID**: `LEARN-EVO-fallow-rs-fallow-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), B (Product Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fallow-rs-fallow-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source**: github ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
-> **Source Version**: `a7ae0fee`  
+> **Source Version**: `d7131633`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T05:47:41.870Z  
+> **Timestamp**: 2026-12-23T22:37:48.274Z  
 > **Learning ID**: `learn-github-fallow-rs-fallow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T05:47:41.862Z  
+> **Harvest Timestamp**: 2026-12-23T22:37:48.268Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Keep TypeScript and JavaScript codebases clean without reading every line. Catches dead code, duplication, architecture rule violations, import cycles, complexity hotspots, styling drift, and weak tests. Gates PRs and guides coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5580 stars
+- **Stars / Engagement**: 5584 stars
 
 ---
 
@@ -1943,11 +1943,11 @@ struct CodexTargets {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7289** (2026-12-23): **False positive: unused-class-member on an instance from an async helper that wraps an imported factory**
-  *Symptoms*: v4 reports a class member as unused when the instance comes from an async helper, and that helper gets the instance from an imported async factory. 3.59.1 credits the member. `fallow dead-code` can thus exit 1 after the upgrade on unchanged code.  ### Reproduction  `package.json`  ```json { "name": "t", "version": "1.0.0", "type": "module", "main": "src/main.ts" } ```  `src/store.ts`  ```ts export class Store {   static async load(): Promise<Store> {     return new Store();   }   async open(id: string) {     return id;   } } ```  `src/factory.ts`  ```ts import { Store } from "./store.js"; export async function createStore(): Promise<Store> {   const store = await Store.load();   return store; } ```  `src/main.ts`  ```ts import { createStore } from "./factory.js"; async function setup() {   const store = await createStore();   return { store }; } const { store } = await setup(); await store.open("a"); ```  ### Result  | Version | Command | Unused members | | --- | --- | --- | | 3.59.1 | `fallow dead-code --unused-class-members` | none | | 4.0.0 (`main` at cd953f810) | `fallow dead-code --only-rules unused-class-member` | `Store.open` |  ### What changes the result  - An explicit return type on `setup` (`Promise<{ store: Store }>`) does not help. - `return store` in place of `return { store }` gives the same false positive. - v4 credits the member when `setup` calls `Store.load()` directly.  ### Expected  v4 credits `Store.open`, as 3.59.1 does.  A public project that uses this
+- **Issue #7478** (2026-12-23): **audit: a new finding is inherited after a change of only the code layout or a string escape**
+  *Symptoms*: `fallow audit` skips the analysis of the base when each changed JS/TS file has the same tokens and the same syntax tree at both sides. The findings of the current files then count as the findings of the base. Some rules read data that is not in the tokens or the tree. For these rules, the audit can report a new finding as inherited, and the `new-only` gate passes.  This was already so before #7473. That pull request adds the comparison of the syntax trees and does not alter these two cases.  ## Case 1: the layout changes the line count of a clone  1. Set `duplication.minTokens` to 20 and `duplication.minLines` to 3. 2. Put the same function on one line in `src/p/a.js` and in `src/q/a.js`. Commit. 3. Put each statement of the two functions on its own line. Commit. 4. Run `fallow audit --base HEAD~1 --format json --quiet`.  `fallow duplication` reports no clone at the base and one clone at the head. The audit reports `duplication_introduced: 0` and `duplication_inherited: 1`.  ## Case 2: an escape in an import source  1. Commit this `src/index.ts`:     ```ts    import { loadRemote } from '@module-federation/runtime';    loadRemote('checkout/Button');    import 'checkout/Widget';    ```  2. Replace the first `@` with `\x40`. Commit. 3. Run `fallow audit --base HEAD~1`.  The base has no finding. The head has one `unlisted-dependency` finding for `checkout`, because the check for module federation reads the raw source text. The audit reports the finding as inherited, and the verdi
 
-- **Issue #7191** (2026-12-22): **Review envelope reports `exit_code: 0` when the process exits 1**
-  *Symptoms*: `fallow --format review-github` prints a review envelope with `exit_code: 0` when an enforced gate fails and the process exits 1. The `json` format of the same run prints `exit_code: 1`.  ## Reproduction  1. Create a project with one unused export and one unused dependency. 2. Run `fallow dead-code --format review-github --quiet`. 3. Compare `exit_code` in the document with the exit status of the process.  | Command | Format | Process | `exit_code` | | --- | --- | --- | --- | | `fallow dead-code` | `json` | 1 | 1 | | `fallow dead-code` | `review-github` | 1 | 0 | | `fallow` | `json` | 1 | 1 | | `fallow` | `review-github` | 1 | 0 |  The body of the same envelope says `Gates: failed error-severity-findings`, and `meta.check_conclusion` is `failure`.  ## Cause  `into_report` in `crates/output/src/wire.rs` adds `exit_code` from `gate_outcomes`. The review envelope has no `gate_outcomes`, so the function uses 0.  ## Expected  `exit_code` in the review envelope is the exit status of the process, as in the other reports. The render paths for `review-gitlab`, `fallow audit`, `fallow report --from` and the other analysis commands need the same check.  ## Test  `validate_review_envelope` in `crates/cli/tests/integration/schema_conformance.rs` does not compare the exit code because of this defect. Add `assert_exit_code_matches` there with the fix.
+- **Issue #7462** (2026-12-23): **A Sass block resolves `@use` to a script when the stylesheet is missing**
+  *Symptoms*: ### Problem  A Sass block in a Vue or Svelte file can resolve `@use` to a script. The missing stylesheet then gives no `unresolved-import`, and the script counts as used.  ### Reproduction  Version: 4.0.0-rc.1. The project has no `src/theme.scss`.  - `package.json`: `{"name":"x","private":true,"main":"src/index.ts","dependencies":{"vue":"3","sass":"1"}}` - `tsconfig.json`: `{"compilerOptions":{"paths":{"@/*":["./src/*"]}}}` - `src/index.ts`: `import App from "./App.vue"; console.log(App)` - `src/App.vue`: `<template><p/></template><style lang="scss">@use "@/theme";</style>` - `src/theme.js`: `export const t=1`  Run `fallow dead-code --format json --quiet --no-cache --report-only`.  **Actual:** no finding for `@/theme`, and no finding for `src/theme.js`.  **Expected:** `unresolved-import` for `@/theme` in `src/App.vue`, and `unused-file` for `src/theme.js`.  ### Cause (from the source, not confirmed with a change)  `resolve_resolved_specifier` in `crates/graph/src/resolve/specifier.rs` rejects a script target only when the style kind is `StyleImport::None` in a `.scss` or `.sass` file. A Sass block has the kind `StyleImport::Sass`, so the check does not run.  A fix must keep `@use` of an installed package whose `main` is a script.  ## Decision: not planned  No project with this case is known. It needs a missing stylesheet and a script with the same name in the same directory. Open it again when a real project has this problem. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1964,1005 +1964,870 @@ struct CodexTargets {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cd953f81` (2026-12-22)
-**Commit Message**: fix: repair warm-run warnings, cache keys and linked roots (#7262)
+### Incident Patch 1: `2612b6f6` (2026-12-23)
+**Commit Message**: fix!: exit 2 for an unwritten report file, a minTokens of 0 and an invalid --since (#7426)
 
-* fix: repair warm-run warnings, cache keys and linked roots
+* fix(cli)!: exit 2 when the SARIF report file cannot be written
 
-- A graph cache hit prints the re-export cycle warnings and the warnings
-  about a tsconfig that does not load. The cache stores the tsconfig errors.
-  The cycle warnings come from the cached graph.
-- The run stores no graph cache when the resolver read a tsconfig that the
-  cache key does not cover. A stored entry would keep an old warning.
-- The graph cache keys keep a literal backslash on Unix. The keys of
-  findings do not change. GRAPH_CACHE_VERSION is 4013.
-- Each installed-read recording belongs to one worker pool, so overlapping
-  runs in one process do not share their records. A read with no known run
-  goes to each open recording.
-- The agent gate scans a command without child processes. A child that
-  fails can no longer hide a repository from the gate.
-- The resolved view and the regression recovery command print relative
-  paths when the root is behind a link.
+`--sarif-file` printed a warning and kept exit code 0 or 1 when the write
+failed, so code scanning got no alerts from a green job. The run now exits 2
+and the report on stdout is complete, with `exit_code: 2`.
 
-Closes #7052
-Closes #6993
-Closes #7037
-Closes #6976
-Closes #6836
-Closes #6995
+`fallow security` now uses the same writer, so it prints its report too. A
+pipe that the reader closes early does not change the exit code, also for
+`--output-file`. The Action shows the messages of Fallow for exit code 2.
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-* fix(graph): refuse the graph cache for a missing p
+* fix(duplication)!: refuse a minimum token count of 0
 
-**File**: `changelog.d/fix-v401-cache-warm-hooks-symlinks.md` (added, +24/-0)
+With `minTokens: 0` the detector found no clone, so the duplication gate
+passed on every project. The flag, the config key, the MCP tools and the Node
+bindings now refuse the value. The language server ignores it and keeps the
+value of the config.
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+* fix(health)!: exit 2 for an invalid --since value
+
+A value such as `abc` gave a warning, a report without hotspots and exit code
+0. The CLI, the MCP tool and the Node bindings now refuse a value t
+
+**File**: `.agents/skills/fallow/references/cli/duplication.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,24 @@
-+### Fixed
-+
-+- **A warm run repeats the warnings of a cold run.** A run that used the graph
-+  cache did not print the warnings about re-export cycles, re-export self-loops
-+  and a `tsconfig.json` that does not load. Each run now prints them.
-+  (Closes [#7052](https://github.com/fallow-rs/fallow/issues/7052),
-+  [#6993](https://github.com/fallow-rs/fallow/issues/6993))
-+- **The graph cache keeps `a\b.ts` and `a/b.ts` apart on macOS and Linux.** Both
-+  files had the same cache key, so a project with both files never used the
-+  cache. The first run after the update builds the graph cache again.
-+  (Closes [#6836](https://github.com/fallow-rs/fallow/issues/6836))
-+- **Security runs that overlap in one process use the correct cache entry.** Two
-+  runs in the MCP server or the Node API shared one record of the installed
-+  files that they read. Each run now has its own record.
-+  (Closes [#7037](https://github.com/fallow-rs/fallow/issues/7037))
-+- **The agent commit gate does not lose a repository when a child process
-+  fails.** The gate now finds the repositories of a `git commit` or `git push`
-+  command without child processes. Run `fallow setup hooks install --target agent`
-+  again to update an installed gate.
-+  (Closes [#6976](https://github.com/fallow-rs/fallow/issues/6976))
-+- **Fallow prints relative paths when the project root is behind a link.**
-+  `fallow config show --resolved` and the recovery command for a regression
-+  baseline printed absolute paths, for example in the macOS temp directory.
-+  (Closes [#6995](https://github.com/fallow-rs/fallow/issues/6995))
+@@ -16,7 +16,7 @@ By default, `fallow duplication` excludes two independent groups of files before
+ | `--skip-rules` | `string` | - | Exclude these rules or groups (comma-separated, repeatable). Use a report rule code or a group. Valid names: suppressions, code-duplication, stale-suppression, invalid-suppression-marker. |
+ | `--mode` | `exact\|structural\|loose` | - | Match exact tokens (default), local renames (structural) or all names and literals (loose) |
+ | `--near` | `bool` | `false` | Enable function-scoped near-miss clone detection |
+-| `--min-tokens` | `string` | - | Minimum token count for a clone group. Defaults to the config file value, or `50` if unset |
++| `--min-tokens` | `string` | - | Minimum token count for a clone group, 1 or more. Defaults to the config file value, or `50` if unset |
+ | `--min-lines` | `string` | - | Minimum line count for a clone group. Defaults to the config file value, or `5` if unset |
+ | `--min-occurrences` | `string` | - | Minimum number of instances before reporting a clone group. Raise this to skip pair-only clones and focus on wider duplication. Defaults to the config file value, or `2` if unset |
+ | `--skip-local` | `bool` | `false` | Report only the clone groups with instances in two or more directories |
 ```
 
-**File**: `crates/cli/src/regression/recovery.rs` (modified, +10/-3)
+**File**: `.claude/skills/fallow/references/cli/duplication.md` (modified, +1/-1)
 ```diff
-@@ -99,9 +99,7 @@ impl BaselineCommand<'_> {
-         // The loader resolves paths from the working directory. Migration uses the project root.
-         let absolute = self
-             .root_flag()
--            .filter(|root| {
--                path.is_relative() && std::env::current_dir().is_ok_and(|cwd| cwd != *root)
--            })
-+            .filter(|root| path.is_relative() && !is_current_dir(root))
-             .and_then(|_| std::path::absolute(path).ok());
-         append_path(
-             &mut command,
-@@ -125,6 +123,15 @@ impl BaselineCommand<'_> {
-     }
- }
- 
-+/// True when `root` is the working directory, also through a directory link.
-+fn is_current_dir(root: &Path) -> bool {
-+    std::env::current_dir().is_ok_and(|cwd| {
-+        cwd == root
-+            || dunce::canonicalize(root)
-+                .is_ok_and(|root| dunce::canonicalize(cwd).is_ok_and(|cwd| cwd == root))
-+    })
-+}
-+
- fn flags_command(retirement: Option<&RetirementArgs>) -> String {
-     let mut command = "fallow flags --retirement".to_owned();
-     if let Some(args) = retirement {
+@@ -16,7 +16,7 @@ By default, `fallow duplication` excludes two independent groups of files before
+ | `--skip-rules` | `string` | - | Exclude these rules or groups (comma-separated, repeatable). Use a report rule code or a group. Valid names: suppressions, code-duplication, stale-suppression, invalid-suppression-marker. |
+ | `--mode` | `exact\|structural\|loose` | - | Match exact tokens (default), local renames (structural) or all names and literals (loose) |
+ | `--near` | `bool` | `false` | Enable function-scoped near-miss clone detection |
+-| `--min-tokens` | `string` | - | Minimum token count for a clone group. Defaults to the config file value, or `50` if unset |
++| `--min-tokens` | `string` | - | Minimum token count for a clone group, 1 or more. Defaults to the config file value, or `50` if unset |
+ | `--min-lines` | `string` | - | Minimum line count for a clone group. Defaults to the config file value, or `5` if unset |
+ | `--min-occurrences` | `string` | - | Minimum number of instances before reporting a clone group. Raise this to skip pair-only clones and focus on wider duplication. Defaults to the config file value, or `2` if unset |
+ | `--skip-local` | `bool` | `false` | Report only the clone groups with instances in two or more directories |
 ```
 
-**File**: `crates/cli/src/setup_hooks/fallow-gate.sh` (modified, +26/-14)
+**File**: `action/scripts/analyze.sh` (modified, +5/-0)
 ```diff
-@@ -1252,35 +1252,38 @@ gate_unquote() {
-   printf '%s\n' "$word"
- }
+@@ -514,6 +514,11 @@ fi
+   if [ "$SARIF_WRITTEN" = true ] && [ -f "$SARIF_FILE" ]; then printf 'sarif=%s\n' "$SARIF_FILE"; fi
+ } >> "$GITHUB_OUTPUT"
  
--# Prints the parent directory of path $1, as dirname does for a path without
--# a trailing slash.
-+# Sets PARENT to the parent directory of path $1, as dirname does for a path
-+# without a trailing slash. The command scan calls this function and gate_join
-+# without `$(...)`. A child process that fails gives an empty path. The gate
-+# then misses a tree without a message (issue #6976).
- gate_parent() {
-   local p="$1"
-   if [ "$GATE_IS_WINDOWS" -eq 1 ]; then
-     case "$p" in
-       [ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz]:[\\/]*)
-         p="${p//\\//}"
-         case "$p" in
--          ?:/*/*) printf '%s\n' "${p%/*}" ;;
--          *) printf '%s/\n' "${p:0:2}" ;;
-+          ?:/*/*) PARENT="${p%/*}" ;;
-+          *) PARENT="${p:0:2}/" ;;
-         esac
-         return 0
-         ;;
-     esac
++# Exit code 2 means that the run did not do all that it was asked. No gate
++# states the reason, so show the messages of the CLI.
++if [ "$REPORT_EXIT" = 2 ]; then
++  replay_without_commands "$STDERR_FILE"
++fi
+ if [ "$REPORT_EXIT" != 0 ]; then
+   echo "::error::Fallow exited with code $REPORT_EXIT. Failed gates: ${GATE_FAILED_NAMES:-none}."
+ fi
+```
+
+**File**: `action/tests/run.sh` (modified, +5/-0)
+```diff
+@@ -632,6 +632,7 @@ case "$1" in
+     printf '%s\n' "$FALLOW_CI_BASELINE" > "$PWD/ci-baseline"
+     printf 'coverage=%s\ncoverage-root=%s\n' "$FALLOW_COVERAGE" "$FALLOW_COVERAGE_ROOT" > "$PWD/coverage-env"
+     cat "$MOCK_GATE_ENVELOPE"
++    if [ -n "${MOCK_STDERR:-}" ]; then printf '%s\n' "$MOCK_STDERR" >&2; fi
+     exit 1 ;;
+ esac
+ SH
+@@ -660,6 +661,7 @@ for code in 0 1 2 8 invalid; do
+     jq --argjson code "$code" '.exit_code = $code | .gate_outcomes = {"example":{"status":"fail","enforced":true}}' "$FIXTURES/duplication.json" > "$file"
    fi
-   case "$p" in
--    /*/*) printf '%s\n' "${p%/*}" ;;
--    /*) printf '/\n' ;;
--    */*) printf '%s\n' "${p%/*}" ;;
--    *) printf '.\n' ;;
-+    /*/*) PARENT="${p%/*}" ;;
-+    /*) PARENT=/ ;;
-+    */*) PARENT="${p%/*}" ;;
-+    *) PARENT=. ;;
-   esac
- }
- 
-+# Sets JOINED to path $2 as seen from directory $1.
- gate_join() {
-   if gate_is_abs_path "$2"; then
--    printf '%s\n' "$2"
-+    JOINED="$2"
-   else
--    printf '%s\n' "${1:+${1%/}/}$2"
-+    JOINED="${1:+${1%/}/}$2"
+   out=$(cd "$RUNNER_TMP" && PATH="$RUNNER_TMP/bin:$PATH" MOCK_GATE_ENVELOPE="$file" \
++    MOCK_STDERR="Error: failed to write SARIF file" \
+     INPUT_COMMAND=architecture INPUT_REPORT_ONLY=true INPUT_FAIL_ON_FINDINGS=true INPUT_ONLY_RULES="cycles, policy-violation" INPUT_ROOT=. GITHUB_ENV="$RUNNER_TMP/env" GITHUB_OUTPUT="$RUNNER_TMP/output" \
+     bash "$DIR/../scripts/analyze.sh" 2>&1)
+   status=$?
+@@ -670,6 +672,9 @@ for code in 0 1 2 8 invalid; do
    fi
- }
- 
-@@ -1430,7 +1433,8 @@ is_git_write_command() {
-               value="${value%/}"
-             fi
-             if [ "${value##*/}" = .git ]; then
--              GIT_WRITE_CANDIDATES+=("$cd_dir$GATE_REST_SEP$(gate_parent "$value")")
-+              gate_parent "$value"
-+              GIT_WRITE_CANDIDATES+=("$cd_dir$GATE_REST_SEP$PARENT")
-             fi
-             ;;
-         esac
-@@ -1482,16 +1486,24 @@ is_git_write_command() {
-             ;;
-         esac
-         case "$1" in
--          -C) dir="$(gate_join "$dir" "$value")" ;;
--          --work-tree) GIT_WRITE_CANDIDATES+=("$cd_dir$GATE_REST_SEP$(gate_join "$dir" "$value")") ;;
-+          -C)
-+            gate_join "$dir" "$value"
-+            dir="$JOINED"
-+            ;;
-+          --work-tree)
-+            gate_join "$dir" "$value"
-+            GIT_WRITE_CANDIDATES+=("$cd_dir$GATE_REST_SEP$JOINED")
-+            ;;
-           --git-dir)
-             value="${value%/}"
-             if [ "$GATE_IS_WINDOWS" -eq 1 ]; then
-               value="${value//\\//}"
-               value="${value%/}"
-             fi
-             if [ "${value##*/}" = .git ]; then
--              GIT_WRITE_CANDIDATES+=("$cd_dir$GATE_REST_SEP$(gate_join "$dir" "$(gate_parent "$value")")")
-+              gate_parent "$value"
-+              gate_join "$dir" "$PARENT"
-+              GIT_WRITE_CANDIDATES+=("$cd_dir$GATE_REST_SEP$JOINED")
-             fi
-             ;;
-         esac
+   assert_contains "$(cat "$RUNNER_TMP/argv")" "--fail-on-findings" "request warning promotion"
+   assert_contains "$(cat "$RUNNER_TMP/args")" "--report-only" "request report-only"
++  if [ "$code" = 2 ]; then
++    assert_contains "$out" "fallow: Error: failed to write SARIF file" "exit code 2 shows the reason: $(basename "$file")"
++  fi
+   if [ "$code" = 0 ]; then
+     assert_contains "$(cat "$RUNNER_TMP/argv")" "--only-rules=cycles, policy-violation" "pass --only-rules as one argument"
+     assert_contains "$(cat "$RUNNER_TMP/output")" "findings=$(jq .summary.total_findings "$file")" "report total"
 ```
 
-**File**: `crates/cli/src/setup_hooks_gate_tests.rs` (modified, +4/-1)
+**File**: `changelog.d/test-exit-code-contract-min-tokens.md` (added, +3/-0)
 ```diff
-@@ -2457,8 +2457,10 @@ fn gate_keeps_the_subshell_directory_rule_for_a_long_command() {
- /// Homebrew bash crashes at random when it restores the locale in a forked
- /// child, and the gate then skipped the audit without a message (issue #6949).
- /// So no function that sets `LC_ALL` runs in `$(...)`, `<(...)` or a pipeline.
-+/// The two path functions of the command scan have the same rule, because a
-+/// lost child hides a tree from the gate (issue #6976).
- #[test]
--fn gate_sets_the_locale_only_in_the_main_shell() {
-+fn gate_scans_the_command_in_the_main_shell() {
-     let script = rendered_gate_script();
-     let mut current = "";
-     let mut functions = Vec::new();
-@@ -2470,6 +2472,7 @@ fn gate_sets_the_locale_only_in_the_main_shell() {
-         }
-     }
-     assert!(functions.contains(&"gate_replace"), "{functions:?}");
-+    functions.extend(["gate_join", "gate_parent"]);
-     for name in functions {
-         for prefix in ["$(", "<(", "| "] {
-             let call = format!("{prefix}{name} ");
+@@ -0,0 +1,3 @@
++### Breaking
++
++- **A job that passed can now exit 2: `minTokens` is 0.** `duplication.minTokens: 0` and `fallow duplication --min-tokens 0` found no clone, so the duplication gate passed on every project. The smallest value is now 1. To turn duplication off, set the `code-duplication` rule to `off`.
 ```
 
-**File**: `crates/cli/tests/integration/config_resolved_tests.rs` (modified, +38/-21)
+**File**: `changelog.d/test-exit-code-contract-report-file.md` (added, +3/-0)
 ```diff
-@@ -46,15 +46,20 @@ fn project(files: &[(&str, &str)]) -> TempDir {
-     tmp
- }
- 
--/// The project root without links. The macOS temp directory is behind one, and
--/// the resolved view prints an absolute path below a linked root.
--fn resolved_root(tmp: &TempDir) -> PathBuf {
--    dunce::canonicalize(tmp.path()).unwrap()
-+/// The project root without links, and on Unix also through a link in `links`.
-+fn roots_with_link(tmp: &TempDir, links: &TempDir) -> Vec<PathBuf> {
-+    let real = dunce::canonicalize(tmp.path()).unwrap();
-+    let link = links.path().join("linked-root");
-+    #[cfg(unix)]
-+    std::os::unix::fs::symlink(&real, &link).unwrap();
-+    [real, link]
-+        .into_iter()
-+        .filter(|root| root.exists())
-+        .collect()
- }
- 
- fn config(tmp: &TempDir, args: &[&str], env: &[(&str, &str)]) -> CommandOutput {
--    let root = resolved_root(tmp);
--    let mut all = vec!["config", "show", "--root", root.to_str().unwrap()];
-+    let mut all = vec!["config", "show", "--root", tmp.path().to_str().unwrap()];
-     all.extend_from_slice(args);
-     run_fallow_raw_with_env(&all, env)
- }
-@@ -473,21 +478,33 @@ fn resolved_view_shows_the_winning_project_list_relative_to_the_root() {
-         ),
-         ("tsconfig.json", "{}"),
-     ]);
--    let path = resolved_root(&tmp).join("tsconfig.json");
--    let output = config(
--        &tmp,
--        &["--resolved", "--type-aware-project", path.to_str().unwrap()],
--        &[("FALLOW_TYPE_AWARE_PROJECTS", "other.json")],
--    );
--    assert_eq!(output.code, 0, "{}", output.stdout);
--    assert_eq!(
--        parse_json(&output)["settings"]["type_aware_projects"],
--        serde_json::json!({
--            "value": ["tsconfig.json"],
--            "scope": "global",
--            "source": {"kind": "given", "origin": {"kind": "flag", "name": "--type-aware-project"}}
--        })
--    );
-+    let links = TempDir::new().unwrap();
-+    for root in roots_with_link(&tmp, &links) {
-+        let path = root.join("tsconfig.json");
-+        let output = run_fallow_raw_with_env(
-+            &[
-+                "config",
-+                "show",
-+                "--root",
-+                root.to_str().unwrap(),
-+                "--resolved",
-+                "--type-aware-project",
-+                path.to_str().unwrap(),
-+            ],
-+            &[("FALLOW_TYPE_AWARE_PROJECTS", "other.json")],
-+        );
-+        assert_eq!(output.code, 0, "{}", output.stdout);
-+        assert_eq!(
-+            parse_json(&output)["settings"]["type_aware_projects"],
-+            serde_json::json!({
-+                "value": ["tsconfig.json"],
-+                "scope": "global",
-+                "source": {"kind": "given", "origin": {"kind": "flag", "name": "--type-aware-project"}}
-+            }),
-+            "root: {}",
-+            root.display()
-+        );
-+    }
- }
- 
- #[test]
+@@ -0,0 +1,3 @@
++### Breaking
++
++- **A job that passed can now exit 2: the file of `--sarif-file` could not be written.** Before, `fallow`, `fallow dead-code` and `fallow architecture` printed a warning and kept exit code 0 or 1. Code scanning then got no alerts from a green job. The run now exits 2, with or without findings and also with `--report-only`. The report on stdout is complete and has `exit_code: 2`. `fallow security` already exited 2, and it now prints its report too. A pipe that the reader closes early does not change the exit code, also for `--output-file`. The GitHub Action now shows the messages of Fallow for each exit code 2. Correct the path, or make the directory writable.
 ```
 
-**File**: `crates/cli/tests/integration/main.rs` (modified, +1/-0)
+**File**: `changelog.d/test-exit-code-contract-since.md` (added, +3/-0)
 ```diff
-@@ -323,6 +323,7 @@ mod trace_path_tests;
- mod trace_plugin_credit_tests;
- mod trace_sfc_default_tests;
- mod trace_tooling_credit_tests;
-+mod tsconfig_warning_tests;
- mod type_aware_backend_tests;
- mod type_aware_constant_parameter_tests;
- mod type_aware_coupling_tests;
+@@ -0,0 +1,3 @@
++### Breaking
++
++- **A job that passed can now exit 2: `fallow health --since` has an invalid value.** A value such as `abc` or `2025-13-45` gave a warning and a report without hotspots. Use a duration (`6m`, `90d`, `1y`, `2w`) or a date (`2025-06-01`). A valid window without commits is still a normal run.
 ```
 
-**File**: `crates/cli/tests/integration/regression_flag_scope_tests.rs` (modified, +12/-3)
+**File**: `crates/cli/src/audit.rs` (modified, +1/-1)
 ```diff
-@@ -14,8 +14,8 @@ use crate::common::{CommandOutput, parse_json, run_fallow_raw_in_dir};
- 
- /// A small project with one source file.
- ///
--/// The returned root has no links. The macOS temp directory is behind one, and
--/// the recovery message prints an absolute path below a linked root.
-+/// The returned root has no links, so a test can compare it with a path that
-+/// the process prints. The macOS temp directory is behind a link.
- fn write_project() -> (tempfile::TempDir, PathBuf) {
-     let dir = tempfile::tempdir().expect("create temp dir");
-     let root = dunce::canonicalize(dir.path()).unwrap().join("project");
-@@ -592,7 +592,16 @@ fn unused_deps_rejects_regression_counts_that_include_misplaced_packages() {
- #[test]
- fn legacy_regression_recovery_upgrades_the_saved_counts_at_their_original_path() {
-     let (_dir, root) = write_project();
--    for version in [1, 2] {
-+    // The printed command is the same when `--root` is a link to the project.
-+    #[cfg(unix)]
-+    let other_root = {
-+        let link = root.with_file_name("linked-project");
-+        std::os::unix::fs::symlink(&root, &link).unwrap();
-+        link
-+    };
-+    #[cfg(not(unix))]
-+    let other_root = root.clone();
-+    for (version, root) in [(1, root), (2, other_root)] {
-         let source = serde_json::json!({
-             "schema_version":version,
-             "timestamp":"2025-01-01T00:00:00Z",
-```
-
-**File**: `crates/cli/tests/integration/tsconfig_warning_tests.rs` (added, +322/-0)
-```diff
-@@ -0,0 +1,322 @@
-+//! A tsconfig file that does not load and a re-export cycle each give one
-+//! warning for each run, with a cold cache, with a warm cache and without a
-+//! cache.
-+//!
-+//! A production run starts a second analysis that looks for test files that
-+//! import an export. The warnings of that analysis do not reach stderr.
-+
-+#![allow(
-+    clippy::unwrap_used,
-+    clippy::expect_used,
-+    reason = "tests and benches use unwrap and expect to keep fixture setup concise"
-+)]
-+
-+use crate::common::fallow_command;
-+
-+const WARNING: &str = "tsconfig chain not fully loaded: ";
-+const GRAPH_HIT: &str = "Graph cache hit: skipping import resolution";
-+
-+struct Project {
-+    root: tempfile::TempDir,
-+    cache: tempfile::TempDir,
-+}
-+
-+/// The warnings of one run, and if the run used the stored graph.
-+struct Run {
-+    /// The error text of each tsconfig warning.
-+    warnings: Vec<String>,
-+    /// Each re-export cycle warning, from the word `Re-export`.
-+    cycles: Vec<String>,
-+    graph_hit: bool,
-+    /// The JSON report without the fields that differ between equal runs.
-+    report: serde_json::Value,
-+}
-+
-+impl Project {
-+    fn new(files: &[(&str, &str)]) -> Self {
-+        let project = Self {
-+            root: tempfile::tempdir().expect("temp project"),
-+            cache: tempfile::tempdir().expect("temp cache"),
-+        };
-+        project.write(
-+            "package.json",
-+            r#"{"name":"app","private":true,"main":"src/index.ts"}"#,
-+        );
-+        project.write("src/index.ts", "import { used } from './a';\nused();\n");
-+        project.write("src/a.ts", "export const used = () => 1;\n");
-+        for (path, content) in files {
-+            project.write(path, content);
-+        }
-+        project
-+    }
-+
-+    fn write(&self, path: &str, content: &str) {
-+        let path = self.root.path().join(path);
-+        std::fs::create_dir_all(path.parent().expect("parent")).expect("project dir");
-+        std::fs::write(path, content).expect("write project file");
-+    }
-+
-+    fn run(&self, args: &[&str]) -> Run {
-+        let output = fallow_command()
-+            .env("RUST_LOG", "debug")
-+            .env("NO_COLOR", "1")
-+            .env("FALLOW_CACHE_DIR", self.cache.path())
-+            .args(["dead-code", "--format", "json", "--root"])
-+            .arg(self.root.path())
-+            .args(args)
-+            .output()
-+            .expect("run fallow");
-+        let stderr = String::from_utf8_lossy(&output.stderr);
-+        let mut report: serde_json::Value =
-+            serde_json::from_slice(&output.stdout).expect("JSON report");
-+        let fields = report.as_object_mut().expect("JSON object");
-+        fields.remove("elapsed_ms");
-+        fields.remove("_meta");
-+        Run {
-+            warnings: stderr
-+                .lines()
-+                .filter_map(|line| line.split_once(WARNING))
-+                .filter_map(|(_, text)| text.split_once(". Falling back"))
-+                .map(|(error, _)| error.to_string())
-+                .collect(),
-+            cycles: stderr
-+                .lines()
-+                .filter(|line| line.contains("WARN"))
-+                .filter_map(|line| {
-+                    line.find("Re-export")
-+                        .map(|start| line[start..].to_string())
-+                })
-+                .collect(),
-+            graph_hit: stderr.contains(GRAPH_HIT),
-+            report,
-+        }
-+    }
-+}
-+
-+const BROKEN: &str = r#"{"extends":"./missing.json"}"#;
-+const BROKEN_ELSEWHERE: &str = r#"{"extends":"./different.json"}"#;
-+const VALID: &str = "{}";
-+
-+/// Change a tsconfig file that the cache key does not cover from `before` to
-+/// `after`. A run with the cache then prints the warnings of a run without
-+/// one, and they name the `expected` file.
-+///
-+/// The first project finds the file through the `main` field of a package. The
-+/// second one has the file at the end of a long `extends` chain.
-+fn assert_change_reaches_the_warning(before: &str, after: &str, expected: Option<&str>) {
-+    let main_field = Project::new(&[
-+        ("tsconfig.json", r#"{"extends":"shared"}"#),
-+        (
-+            "node_modules/shared/package.json",
-+            r#"{"name":"shared","version":"1.0.0","main":"./base.json"}"#,
-+        ),
-+    ]);
-+    let long_chain = Project::new(&[("tsconfig.json", r#"{"extends":"./b1.json"}"#)]);
-+    for level in 1..20 {
-+        long_chain.write(
-+            &format!("b{level}.json"),
-+            &format!(r#"{{"extends":"./b{}.json"}}"#, level + 1),
-+        );
-+    }
-+
-+    let mut failures = Vec::new();
-+    for (name, project, config) in [
-+        ("main field", main_field, "node_modules/shared/base.json"),
-+        ("long chain", long_chain, "b20.json"),
-+    ] {
-+        project.write(config, before);
-+        let cold = project.run(&[]).warnings;
-+        assert_eq!(project.run(&[]).warnings, cold, "{name}: unchanged project");
-+
-+        project.write(config, after);
-+        let 
+@@ -1798,7 +1798,7 @@ pub fn run_audit_with_type_aware(
+             notes::record_incomplete_comparison(opts, &result);
+             let report_exit = print_audit_command_result(opts, &mut result, opts.json_style);
+             notes::print_run_notes(opts, &result, head);
+-            if crate::requests::comparison_failed() {
++            if crate::requests::run_incomplete() {
+                 return exit_invalid_input();
+             }
+             if report_exit != ExitCode::SUCCESS {
 ```
 
 ---
 
-### Incident Patch 2: `69461c64` (2026-12-23)
-**Commit Message**: fix(locks): release file locks at once and make three tests independent of timing (#7291)
+### Incident Patch 2: `b292d8b4` (2026-12-23)
+**Commit Message**: fix(ci)!: reject an input that the command does not use (#7286)
 
-* fix(locks): release file locks when a child process holds a copy
+* fix(ci): reject health and coverage inputs that the Action command does not use
 
-The guards of the telemetry prompt, the telemetry upload and the coverage setup
-released their lock with a close of the file. A child that another thread forks
-holds a copy of the descriptor until it calls exec, so the lock stayed taken
-after the guard was gone. Each guard now unlocks the file when it drops.
+The GitHub Action ignored score, trend, save-snapshot, coverage and
+coverage-root when an explicit command did not use them. A step such as
+`command: dead-code` with `score: true` passed and gave no score and no
+message.
 
-The lock tests hold a copy of the descriptor, so they cover this without a
-race. The spool lock test no longer retries.
+The Action now exits 2 before the analysis and names the correct command, as
+the GitLab template does. The shared test helper checks each command with each
+input for both integrations.
 
-Closes #6742
+Closes #7199
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-* test: remove the timing dependence from two tests
+* fix(ci): check the Action inputs before mutation testing
 
-The test of the installed file record needed two writes with different change
-times, but the clock for file times is coarse. The record already uses the
-content hash for a new file. The test now checks that case, and the change
-time case with an edit that is repeated until the change time moves.
+The Action checked the command and its inputs in the analysis step, after the
+install and after mutation testing. A wrong input then used the full mutation
+run before the job failed. The GitLab template checks first.
 
-The shared worker test had a time budget of 20 seconds. A slow machine used the
-budget before the check started. The test now has no budget and compares the
-time of the check with the setup ti
+Move the checks to check-inputs.sh. The first step of the Action runs it, and
+analyze.sh sources it.
 
-**File**: `changelog.d/fix-lock-release-and-flaky-tests.md` (added, +3/-0)
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+* fix(ci)!: reject an input that the command does not use
+
+The Action and the GitLab template ignored inputs of another command, so a
+job passed a
+
+**File**: `.agents/skills/fallow/references/cli/ci-integration.md` (modified, +18/-0)
+```diff
+@@ -4,6 +4,24 @@
+ - **GitLab CI**. Include `ci/gitlab-ci.yml` and extend `.fallow`. The template supports Code Quality reports, inline annotations, merge request comments and code review comments. Use `--format codeclimate` or `--format gitlab-codequality` for Code Quality reports. If runners cannot reach `raw.githubusercontent.com`, run `fallow setup ci-template gitlab --vendor`. Commit the generated `ci/` files. Use a local include in GitLab. Set `FALLOW_COMMAND` to `health` before you enable scores, trends or snapshots.
+ - **Any CI**: `npx fallow --ci` - equivalent to `--format sarif --fail-on-findings --quiet`
+ 
++## Inputs for one command
++
++The Action and the GitLab template exit 2 when you set an input that the command does not use. Remove the input, or select a command that uses it. In GitLab, set the variable to `""` to drop a global value from one job.
++
++| Action input | GitLab variable | Commands |
++|--------------|-----------------|----------|
++| `fail-on-regression`, `tolerance`, `regression-baseline`, `save-regression-baseline` | `FALLOW_FAIL_ON_REGRESSION`, `FALLOW_TOLERANCE`, `FALLOW_REGRESSION_BASELINE`, `FALLOW_SAVE_REGRESSION_BASELINE` | combined run, `dead-code`, `architecture` |
++| `only-analyses`, `skip-analyses` | `FALLOW_ONLY_ANALYSES`, `FALLOW_SKIP_ANALYSES` | combined run, `audit` |
++| `gate`, `worsened` | `FALLOW_AUDIT_GATE`, `FALLOW_AUDIT_WORSENED` | `audit` |
++| `security-gate` | `FALLOW_SECURITY_GATE` | `security` |
++| `score`, `trend`, `save-snapshot`, `min-score`, `min-severity` | `FALLOW_SCORE`, `FALLOW_TREND`, `FALLOW_SAVE_SNAPSHOT`, `FALLOW_MIN_SCORE`, `FALLOW_MIN_SEVERITY` | `health` |
++| `coverage`, `coverage-root` | `FALLOW_COVERAGE`, `FALLOW_COVERAGE_ROOT` | combined run, `health`, `audit` |
++| `runtime-coverage` | `FALLOW_PRODUCTION_COVERAGE` | `health`, `audit`, `security` |
++| `production` | `FALLOW_PRODUCTION` | combined run and each command except `security` |
++| `fail-on-findings` | `FALLOW_FAIL_ON_FINDINGS` | combined run and each command except `fix` |
++| `baseline`, `fail-on-stale-baseline` | `FALLOW_BASELINE`, `FALLOW_FAIL_ON_STALE_BASELINE` | combined run and each command except `fix` and `security` |
++| `save-baseline` | `FALLOW_SAVE_BASELINE` | combined run, `dead-code`, `architecture`, `duplication`, `health` |
++
+ ## GitLab CI Variables
+ 
+ | Variable | Default | Description |
+```
+
+**File**: `.agents/skills/fallow/references/patterns.md` (modified, +3/-1)
+```diff
+@@ -137,11 +137,12 @@ GitLab equivalent: `FALLOW_COMMAND: "security"` with `FALLOW_SECURITY_GATE: "new
+ ```yaml
+ - uses: fallow-rs/fallow@v4
+   with:
++    command: health
+     score: true
+     changed-since: main
+ ```
+ 
+-Computes a health score (0-100 with letter grade) in combined mode and enables the health delta header in PR comments.
++Computes a health score (0-100 with letter grade) and enables the health delta header in PR comments. `score`, `trend` and `save-snapshot` need `command: health`. The Action exits 2 when an input is set that the command does not use.
+ 
+ ### GitHub Actions: Severity-Aware PR Quality Gate (Audit)
+ 
+@@ -291,6 +292,7 @@ include:
+ fallow:
+   extends: .fallow
+   variables:
++    FALLOW_COMMAND: "health"
+     FALLOW_SCORE: "true"
+     FALLOW_TREND: "true"
+     FALLOW_COMMENT: "true"
+```
+
+**File**: `.claude/skills/fallow/references/cli/ci-integration.md` (modified, +18/-0)
+```diff
+@@ -4,6 +4,24 @@
+ - **GitLab CI**. Include `ci/gitlab-ci.yml` and extend `.fallow`. The template supports Code Quality reports, inline annotations, merge request comments and code review comments. Use `--format codeclimate` or `--format gitlab-codequality` for Code Quality reports. If runners cannot reach `raw.githubusercontent.com`, run `fallow setup ci-template gitlab --vendor`. Commit the generated `ci/` files. Use a local include in GitLab. Set `FALLOW_COMMAND` to `health` before you enable scores, trends or snapshots.
+ - **Any CI**: `npx fallow --ci` - equivalent to `--format sarif --fail-on-findings --quiet`
+ 
++## Inputs for one command
++
++The Action and the GitLab template exit 2 when you set an input that the command does not use. Remove the input, or select a command that uses it. In GitLab, set the variable to `""` to drop a global value from one job.
++
++| Action input | GitLab variable | Commands |
++|--------------|-----------------|----------|
++| `fail-on-regression`, `tolerance`, `regression-baseline`, `save-regression-baseline` | `FALLOW_FAIL_ON_REGRESSION`, `FALLOW_TOLERANCE`, `FALLOW_REGRESSION_BASELINE`, `FALLOW_SAVE_REGRESSION_BASELINE` | combined run, `dead-code`, `architecture` |
++| `only-analyses`, `skip-analyses` | `FALLOW_ONLY_ANALYSES`, `FALLOW_SKIP_ANALYSES` | combined run, `audit` |
++| `gate`, `worsened` | `FALLOW_AUDIT_GATE`, `FALLOW_AUDIT_WORSENED` | `audit` |
++| `security-gate` | `FALLOW_SECURITY_GATE` | `security` |
++| `score`, `trend`, `save-snapshot`, `min-score`, `min-severity` | `FALLOW_SCORE`, `FALLOW_TREND`, `FALLOW_SAVE_SNAPSHOT`, `FALLOW_MIN_SCORE`, `FALLOW_MIN_SEVERITY` | `health` |
++| `coverage`, `coverage-root` | `FALLOW_COVERAGE`, `FALLOW_COVERAGE_ROOT` | combined run, `health`, `audit` |
++| `runtime-coverage` | `FALLOW_PRODUCTION_COVERAGE` | `health`, `audit`, `security` |
++| `production` | `FALLOW_PRODUCTION` | combined run and each command except `security` |
++| `fail-on-findings` | `FALLOW_FAIL_ON_FINDINGS` | combined run and each command except `fix` |
++| `baseline`, `fail-on-stale-baseline` | `FALLOW_BASELINE`, `FALLOW_FAIL_ON_STALE_BASELINE` | combined run and each command except `fix` and `security` |
++| `save-baseline` | `FALLOW_SAVE_BASELINE` | combined run, `dead-code`, `architecture`, `duplication`, `health` |
++
+ ## GitLab CI Variables
+ 
+ | Variable | Default | Description |
+```
+
+**File**: `.claude/skills/fallow/references/patterns.md` (modified, +3/-1)
+```diff
+@@ -137,11 +137,12 @@ GitLab equivalent: `FALLOW_COMMAND: "security"` with `FALLOW_SECURITY_GATE: "new
+ ```yaml
+ - uses: fallow-rs/fallow@v4
+   with:
++    command: health
+     score: true
+     changed-since: main
+ ```
+ 
+-Computes a health score (0-100 with letter grade) in combined mode and enables the health delta header in PR comments.
++Computes a health score (0-100 with letter grade) and enables the health delta header in PR comments. `score`, `trend` and `save-snapshot` need `command: health`. The Action exits 2 when an input is set that the command does not use.
+ 
+ ### GitHub Actions: Severity-Aware PR Quality Gate (Audit)
+ 
+@@ -291,6 +292,7 @@ include:
+ fallow:
+   extends: .fallow
+   variables:
++    FALLOW_COMMAND: "health"
+     FALLOW_SCORE: "true"
+     FALLOW_TREND: "true"
+     FALLOW_COMMENT: "true"
+```
+
+**File**: `action.yml` (modified, +42/-18)
+```diff
+@@ -54,7 +54,7 @@ inputs:
+     required: false
+     default: 'true'
+   fail-on-findings:
+-    description: 'Pass --fail-on-findings to promote warnings and fail on any clone group or security candidate. For audit, fail on counted warnings.'
++    description: 'Fix rejects true. Pass --fail-on-findings to promote warnings and fail on any clone group or security candidate. For audit, fail on counted warnings.'
+     required: false
+     default: 'false'
+   changed-since:
+@@ -65,13 +65,13 @@ inputs:
+     required: false
+     default: 'true'
+   baseline:
+-    description: 'Security rejects this input. Path to a v4 baseline container. The selected analyses read their sections.'
++    description: 'Security and fix reject this input. Path to a v4 baseline container. The selected analyses read their sections.'
+     required: false
+   save-baseline:
+     description: 'Save the current findings as a baseline file. The dead-code, architecture, duplication and health commands and the combined run use this input. On the combined run it saves the dead-code baseline only: save the others with `fallow health --save-baseline health-baseline.json` and `fallow duplication --save-baseline duplication-baseline.json`. The fix, audit and security commands reject it with exit 2.'
+     required: false
+   fail-on-stale-baseline:
+-    description: 'Security rejects true. Pass --fail-on-stale-baseline to the CLI. An incomplete required comparison fails the run.'
++    description: 'Security and fix reject true. Pass --fail-on-stale-baseline to the CLI. An incomplete required comparison fails the run.'
+     required: false
+     default: 'false'
+   version:
+@@ -223,13 +223,13 @@ inputs:
+     required: false
+     default: ''
+   coverage:
+-    description: 'Use command: health or command: audit. Specify the path to an Istanbul coverage-final.json file for CRAP scores.'
++    description: 'Use command: health, command: audit or no command. Specify the path to an Istanbul coverage-final.json file for CRAP scores.'
+     required: false
+   runtime-coverage:
+-    description: 'Path to paid runtime coverage input for the health command: a V8 coverage directory, V8 JSON file, or Istanbul coverage-final.json'
++    description: 'Use command: health, command: audit or command: security. Specify the path to runtime coverage input: a V8 coverage directory, V8 JSON file, or Istanbul coverage-final.json'
+     required: false
+   coverage-root:
+-    description: 'Use command: health or command: audit. Specify the absolute path prefix to remove from coverage or runtime coverage paths.'
++    description: 'Use command: health, command: audit or no command. Specify the absolute path prefix to remove from the paths in the coverage file.'
+     required: false
+   min-invocations-hot:
+     description: 'Fallow v4 removed min-invocations-hot. Use args --min-invocations-hot.'
+@@ -291,10 +291,10 @@ inputs:
+     required: false
+     default: 'false'
+   min-severity:
+-    description: 'Set the minimum severity for complexity findings with a rule set to error. Use moderate, high or critical. Include complexity findings in the report.'
++    description: 'Use command: health. Set the minimum severity for complexity findings with a rule set to error. Use moderate, high or critical. Include complexity findings in the report.'
+     required: false
+   min-score:
+-    description: 'Minimum health score from 0 to 100. Include complexity findings. If you also set min-severity, either gate can fail the job.'
++    description: 'Use command: health. Set the minimum health score from 0 to 100. Include complexity findings. If you also set min-severity, either gate can fail the job.'
+     required: false
+   fail-on-empty-analysis:
+     description: 'Fail the job when the run analyzed no source file at all, so every count it reports is zero because nothing was measured. Warns and passes by default, because a repository whose scope legitimately holds no source should keep passing.'
+@@ -353,13 +353,13 @@ inputs:
+     default: ''
+   # Audit-specific inputs
+   gate:
+-    description: 'Audit verdict gate: new-only (default) fails only introduced findings, all fails on every finding in changed files.'
++    description: 'Use command: audit. Verdict gate: new-only (default) fails only introduced findings, all fails on every finding in changed files.'
+     required: false
+   worsened:
+-    description: 'Audit effect of an inherited complexity finding that got worse under gate new-only: warn (default) gives at least a warn verdict, error counts it like an introduced finding, off reports only the growth of an exceeded metric as worsened.'
++    description: 'Use command: audit. Effect of an inherited complexity finding that got worse under gate new-only: warn (default) gives at least a warn verdict, error counts it like an introduced finding, off reports only the growth of an exceeded metric as worsened.'
+     required: false
+   security-gate:
+-    description: 'Security regression gate: new fails o
+```
+
+**File**: `action/README.md` (modified, +25/-0)
+```diff
+@@ -47,6 +47,31 @@ For `dead-code` or `architecture`, set only one of `only-rules` and
+ `only-rules: cycles,policy-violation` with `command: architecture`.
+ For a combined run or audit, use `only-analyses` or `skip-analyses`.
+ 
++### Inputs for one command
++
++The first step exits with code 2 when you set an input that the command does
++not use. The error names the input and the commands that use it. Remove the
++input, or select one of those commands. An input that you do not set never
++causes this error.
++
++| Input | Commands |
++|---|---|
++| `fail-on-regression`, `tolerance`, `regression-baseline`, `save-regression-baseline` | combined run, `dead-code`, `architecture` |
++| `only-analyses`, `skip-analyses` | combined run, `audit` |
++| `gate`, `worsened` | `audit` |
++| `security-gate` | `security` |
++| `score`, `trend`, `save-snapshot`, `min-score`, `min-severity` | `health` |
++| `coverage`, `coverage-root` | combined run, `health`, `audit` |
++| `runtime-coverage` | `health`, `audit`, `security` |
++| `save-baseline` | combined run, `dead-code`, `architecture`, `duplication`, `health` |
++| `production` | combined run and each command except `security` |
++| `fail-on-findings` | combined run and each command except `fix` |
++| `baseline`, `fail-on-stale-baseline` | combined run and each command except `fix` and `security` |
++
++The GitLab template has the same rule for the matching variables.
++
++### Fix previews
++
+ The `fix` command only previews changes. Keep `dry-run: true`. The Action
+ exits with code 2 if you set `dry-run: false` or request approval in `args`.
+ Save the JSON report from the `results` output. Review the edits, then run
+```
+
+**File**: `action/scripts/analyze.sh` (modified, +13/-40)
+```diff
+@@ -1,12 +1,8 @@
+ #!/usr/bin/env bash
+ set -eo pipefail
+ 
+-case "${INPUT_COMMAND:-}" in
+-  ""|dead-code|architecture|duplication|health|audit|security|fix) ;;
+-  check) echo "::error::Fallow v4 removed command: check. Use command: dead-code. For the CLI, use \`fallow dead-code\`."; exit 2 ;;
+-  dupes) echo "::error::Fallow v4 removed command: dupes. Use command: duplication. For the CLI, use \`fallow duplication\`."; exit 2 ;;
+-  *) echo "::error::Invalid Fallow command."; exit 2 ;;
+-esac
++# shellcheck source=check-inputs.sh
++source "$(dirname -- "${BASH_SOURCE[0]}")/check-inputs.sh"
+ 
+ # shellcheck source=artifacts.sh
+ source "$(dirname -- "${BASH_SOURCE[0]}")/artifacts.sh"
+@@ -151,39 +147,6 @@ refuse_fix_apply() {
+ if [ "${INPUT_COMMAND:-}" = fix ] && [ "${INPUT_DRY_RUN:-true}" != true ]; then
+   refuse_fix_apply
+ fi
+-if [ "$INPUT_COMMAND" = security ]; then
+-  if [ "${INPUT_PRODUCTION:-}" = true ]; then
+-    echo "::error::security does not accept production."
+-    exit 2
+-  fi
+-  if [ -n "${INPUT_BASELINE:-}" ]; then
+-    echo "::error::security does not accept baseline."
+-    exit 2
+-  fi
+-  if [ -n "${INPUT_SAVE_BASELINE:-}" ]; then
+-    echo "::error::security does not accept save-baseline."
+-    exit 2
+-  fi
+-  if [ "${INPUT_FAIL_ON_STALE_BASELINE:-}" = true ]; then
+-    echo "::error::security does not accept fail-on-stale-baseline."
+-    exit 2
+-  fi
+-fi
+-if [ "$INPUT_COMMAND" != health ] && [ -n "${INPUT_MIN_SCORE:-}${INPUT_MIN_SEVERITY:-}" ]; then
+-  echo "::error::Use min-score and min-severity with command: health."
+-  exit 2
+-fi
+-if [ -z "$INPUT_COMMAND" ]; then
+-  if [ "${INPUT_SCORE:-}" = true ] || [ "${INPUT_TREND:-}" = true ] || [ -n "${INPUT_SAVE_SNAPSHOT:-}" ]; then
+-    echo "::error::Use score, trend and save-snapshot with command: health."
+-    exit 2
+-  fi
+-  if [ -n "${INPUT_COVERAGE:-}${INPUT_COVERAGE_ROOT:-}" ]; then
+-    echo "::error::Use coverage and coverage-root with command: health or command: audit."
+-    exit 2
+-  fi
+-fi
+-
+ 
+ ARGS=()
+ [ -n "$INPUT_COMMAND" ] && ARGS+=("$INPUT_COMMAND")
+@@ -236,7 +199,6 @@ case "$INPUT_COMMAND" in
+   health)
+     [ -n "${INPUT_MIN_SCORE:-}" ] && ARGS+=(--min-score "$INPUT_MIN_SCORE")
+     [ -n "${INPUT_MIN_SEVERITY:-}" ] && ARGS+=(--min-severity "$INPUT_MIN_SEVERITY")
+-    [ -n "${INPUT_PRODUCTION_COVERAGE:-}" ] && ARGS+=(--runtime-coverage "$INPUT_PRODUCTION_COVERAGE")
+     [ "${INPUT_SCORE:-}" = true ] && ARGS+=(--score)
+     [ "${INPUT_TREND:-}" = true ] && ARGS+=(--trend)
+     case "${INPUT_SAVE_SNAPSHOT:-}" in
+@@ -262,6 +224,17 @@ case "$INPUT_COMMAND" in
+     [ -n "${INPUT_COVERAGE:-}" ] && ARGS+=(--coverage "$INPUT_COVERAGE")
+     [ -n "${INPUT_COVERAGE_ROOT:-}" ] && ARGS+=(--coverage-root "$INPUT_COVERAGE_ROOT")
+     ;;
++  "")
++    # The run without a command has no coverage flags. The CLI reads these
++    # variables instead.
++    if [ -n "${INPUT_COVERAGE:-}" ]; then export FALLOW_COVERAGE="$INPUT_COVERAGE"; fi
++    if [ -n "${INPUT_COVERAGE_ROOT:-}" ]; then export FALLOW_COVERAGE_ROOT="$INPUT_COVERAGE_ROOT"; fi
++    ;;
++esac
++case "$INPUT_COMMAND" in
++  health|audit|security)
++    [ -n "${INPUT_RUNTIME_COVERAGE:-}" ] && ARGS+=(--runtime-coverage "$INPUT_RUNTIME_COVERAGE")
++    ;;
+ esac
+ 
+ EXTRA_ARGS=()
+```
+
+**File**: `action/scripts/check-inputs.sh` (added, +14/-0)
+```diff
+@@ -0,0 +1,14 @@
++#!/usr/bin/env bash
++# Rejects an input that the selected command does not use. The first step of
++# the Action runs this file, so a wrong input stops the job before mutation
++# testing. analyze.sh sources it, so a direct call has the same checks.
++
++case "${INPUT_COMMAND:-}" in
++  ""|dead-code|architecture|duplication|health|audit|security|fix) ;;
++  check) echo "::error::Fallow v4 removed command: check. Use command: dead-code. For the CLI, use \`fallow dead-code\`."; exit 2 ;;
++  dupes) echo "::error::Fallow v4 removed command: dupes. Use command: duplication. For the CLI, use \`fallow duplication\`."; exit 2 ;;
++  *) echo "::error::Invalid Fallow command."; exit 2 ;;
++esac
++# shellcheck source=input-rules.sh
++source "$(dirname -- "${BASH_SOURCE[0]}")/input-rules.sh"
++check_input_rules action "${INPUT_COMMAND:-}"
+```
+
+---
+
+### Incident Patch 3: `1f8ffcbb` (2026-12-23)
+**Commit Message**: fix(security): read request input behind optional chaining (#7492)
+
+* fix(security): read request input behind optional chaining
+
+`fallow security` did not know `req.query?.cmd` as untrusted input. The
+default report of v4 shows this kind of sink only with a known source, so
+`exec(req.query?.cmd)` gave no candidate. Version 3.59.1 reported it without
+a source.
+
+A read with `?.` now gives the same facts as the read without it, when it
+reads `query`, `params` or `body` of a request or context object, or `url`,
+`originalUrl` or `headers` of a request. Other sources behind `?.` stay
+unknown: `event?.data` is often a query result.
+
+The extraction cache moves to 4009 and the security base snapshot to 4003,
+because older entries have no source for these reads.
+
+Refs #7334
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+* fix(security): match the plain read for `!` and mixed optional chains
+
+`logger.info(req.body?.id!)` gave a false `secret-pii-log` candidate, because
+the parser puts the `!` inside the chain. `event?.data[0].req.body` got the
+source `message-event-data`, although no path crosses a computed key or a
+call.
+
+Refs #7334
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+
+**File**: `changelog.d/fix-optional-chaining-request-sources.md` (added, +3/-0)
 ```diff
 @@ -0,0 +1,3 @@
 +### Fixed
 +
-+- **Fallow releases four file locks at once when it is done with them.** The locks of the coverage setup, the type-aware setup, the telemetry upload and the telemetry prompt could stay taken for a short time while the same process started a child process. Another run could then report that a setup was still active, or skip an upload. (Closes [#6742](https://github.com/fallow-rs/fallow/issues/6742))
++- **`fallow security` finds request input behind optional chaining.** A read such as `exec(req.query?.cmd)`, `const { cmd } = req?.body` or `(await context.params)?.id` gave no candidate in the default report of v4.0.0-rc.1. Version 3.59.1 reported the sink without a source. Such a read now gives the same source-backed candidate as the read without `?.`. This applies to `query`, `params` and `body` of a request or context object, and to `url`, `originalUrl` and `headers` of a request. Other sources behind `?.`, such as `event?.data`, still need `--candidates` or the `security.candidates` setting. The parse cache version changes, so the first run after the update is a cold run. (Refs [#7334](https://github.com/fallow-rs/fallow/issues/7334))
 ```
 
-**File**: `crates/connect/src/telemetry.rs` (modified, +18/-46)
+**File**: `crates/engine/src/programmatic/runtime/security.rs` (modified, +3/-1)
 ```diff
-@@ -1169,10 +1169,20 @@ fn parse_spool_line(line: &str) -> serde_json::Result<(serde_json::Value, Option
- /// drain or an over-cap trim does, so at most one process rewrites the spool at a
- /// time. The `.lock` sidecar is intentionally never deleted: an
- /// unlinked-but-flocked inode plus a racer's `open(O_CREAT)` would split the lock
--/// across two inodes. The kernel releases the lock when the file handle drops,
--/// including at process exit, so an abandoned drain never wedges the next run.
-+/// across two inodes. The kernel releases the lock when the last copy of the
-+/// descriptor closes, also at process exit, so an abandoned drain never wedges
-+/// the next run.
- struct SpoolLock {
--    _file: std::fs::File,
-+    file: std::fs::File,
-+}
-+
-+impl Drop for SpoolLock {
-+    /// Unlocks the file, because a close alone can keep the lock. A child that
-+    /// another thread forks holds a copy of the descriptor until it calls
-+    /// exec, and the lock stays until each copy is closed (issue #6742).
-+    fn drop(&mut self) {
-+        let _ = self.file.unlock();
-+    }
- }
+@@ -733,7 +733,9 @@ fn apply_security_gate(
+ /// Version 4002 covers the installed packages of the base run (#7016): the key
+ /// has the dependency context, and the entry has the installed files that the
+ /// run read.
+-const SECURITY_BASE_SNAPSHOT_CACHE_VERSION: u32 = 4002;
++/// Version 4003 adds the request reads behind `?.` (#7334). A snapshot of the
++/// default report can miss their candidates, so each one would count as new.
++const SECURITY_BASE_SNAPSHOT_CACHE_VERSION: u32 = 4003;
  
- /// Why [`SpoolLock::acquire`] did not hand back the lock.
-@@ -1209,7 +1219,7 @@ impl SpoolLock {
-             .open(lock_path)
-             .map_err(SpoolLockUnavailable::Unusable)?;
-         match file.try_lock() {
--            Ok(()) => Ok(Self { _file: file }),
-+            Ok(()) => Ok(Self { file }),
-             // Another process holds the lock; skip and let the next run retry.
-             Err(std::fs::TryLockError::WouldBlock) => Err(SpoolLockUnavailable::Contended),
-             Err(std::fs::TryLockError::Error(err)) => Err(SpoolLockUnavailable::Unusable(err)),
-@@ -2171,13 +2181,6 @@ mod tests {
-         );
-     }
- 
--    /// How many times the post-drop reacquire is retried before the test
--    /// calls the lock genuinely stuck. Generous on purpose: the failure this
--    /// guards against is a release that never becomes visible, not one that
--    /// takes a few milliseconds under load.
--    const RELEASE_VISIBILITY_ATTEMPTS: u32 = 50;
--    const RELEASE_VISIBILITY_BACKOFF: std::time::Duration = std::time::Duration::from_millis(20);
--
-     #[test]
-     fn spool_lock_excludes_concurrent_acquire() {
-         let dir = tempfile::tempdir().expect("tempdir");
-@@ -2197,43 +2200,12 @@ mod tests {
-                 panic!("second acquire should contend, not fail to open the lock file: {err}")
-             }
-         }
-+        // A child between fork and exec holds a copy of the descriptor too.
-+        let _forked = first.file.try_clone().expect("copy of the descriptor");
-         drop(first);
--        // Retry the post-drop reacquire instead of demanding it succeed on the
--        // first attempt. Dropping the holder closes the descriptor, but the
--        // kernel does not promise the release is visible to the next
--        // `flock` immediately, and under a loaded parallel test run it
--        // measurably is not (issue #2460: this assertion is the one that fires,
--        // and it fires as Contended, meaning the file opened fine and the lock
--        // was simply still held).
--        //
--        // Retrying is honest rather than a mask because production never needs
--        // an immediate release. Both callers of `try_acquire`
--        // (`trim_spool_if_oversized` and the drain) treat contention as "skip,
--        // the next run picks it up", so a release that becomes visible a
--        // moment later costs nothing. What still matters, and is still
--        // asserted, is that the lock DOES come free once its holder is gone.
--        let mut reacquired = None;
--        for _ in 0..RELEASE_VISIBILITY_ATTEMPTS {
--            match SpoolLock::acquire(&lock_path) {
--                Ok(lock) => {
--                    reacquired = Some(lock);
--                    break;
--                }
--                Err(SpoolLockUnavailable::Contended) => {
--                    std::thread::sleep(RELEASE_VISIBILITY_BACKOFF);
--                }
--                Err(SpoolLockUnavailable::Unusable(err)) => panic!(
--                    "lock file became unusable between acquires, which is an environment \
--                     failure rather than a locking failure: {err}"
--                ),
--            }
-+        if let Err(err) = SpoolLock::acquire(&lock_path) {
-+            panic!("the lock should be free after its holder dropped, got {err:?}");
-         }
--        assert!(
--            reacquired.is_some(),
--            "lock never came free after the holder dropped, across {RELEASE_VISIBILITY_ATTEMPTS} \
--             attempts over {:?}",
--            RELEASE_VISIBILITY_BACKOFF * RELEASE_VISIBILITY_ATTEMPTS,
--        );
-     }
- 
-     #[test]
+ #[derive(Debug, Clone, Default)]
+ struct SecurityKeySnapshot {
 ```
 
-**File**: `crates/connect/src/telemetry_prompt.rs` (modified, +17/-6)
+**File**: `crates/extract/src/cache/types.rs` (modified, +1/-1)
 ```diff
-@@ -150,12 +150,12 @@ fn now_secs() -> u64 {
+@@ -12,7 +12,7 @@ use crate::MemberKind;
+ /// extraction semantics change, and give the reason in the commit message and
+ /// the CHANGELOG. A stale version serves old extraction results from a warm
+ /// cache. The `assert_cached_type_size!` guards below catch shape changes.
+-pub(super) const CACHE_VERSION: u32 = 4008;
++pub(super) const CACHE_VERSION: u32 = 4009;
  
- /// An advisory OS lock on `telemetry-prompt.lock`, so that two servers that
- /// claim at the same time cannot both ask. The claim does not wait for the
--/// lock. The kernel releases the lock when the file handle closes, also when
--/// the process dies, so a lock file that a dead process left never blocks a
--/// claim. The lock file is never removed: a racer that opens the path after
--/// a removal would lock a different inode.
-+/// lock. The kernel releases the lock when the last copy of the descriptor
-+/// closes, also when the process dies, so a leftover lock file never blocks a
-+/// claim. The lock file is never removed: a racer that opens the path after a
-+/// removal would lock a different inode.
- struct PromptLock {
--    _file: std::fs::File,
-+    file: std::fs::File,
- }
- 
- impl PromptLock {
-@@ -167,7 +167,16 @@ impl PromptLock {
-             .open(path)
-             .ok()?;
-         file.try_lock().ok()?;
--        Some(Self { _file: file })
-+        Some(Self { file })
-+    }
-+}
-+
-+impl Drop for PromptLock {
-+    /// Unlocks the file, because a close alone can keep the lock. A child that
-+    /// another thread forks holds a copy of the descriptor until it calls
-+    /// exec, and the lock stays until each copy is closed (issue #6742).
-+    fn drop(&mut self) {
-+        let _ = self.file.unlock();
+ /// Duplication token cache version. Bump it when duplicate tokenization,
+ /// normalization, or the on-disk token cache schema changes, and give the
+```
+
+**File**: `crates/extract/src/tests/js_ts/security_sources.rs` (modified, +66/-0)
+```diff
+@@ -689,3 +689,69 @@ fn sink_flags_identifier_only_arguments() {
+         assert!(!flag(callee), "{callee} reads a non-identifier value");
      }
  }
- 
-@@ -216,6 +225,8 @@ mod tests {
-         let lock = dir.path().join(PROMPT_LOCK_NAME);
-         let held = PromptLock::acquire(&lock).expect("first lock");
-         assert!(PromptLock::acquire(&lock).is_none(), "the lock is held");
-+        // A child between fork and exec holds a copy of the descriptor too.
-+        let _forked = held.file.try_clone().expect("copy of the descriptor");
-         drop(held);
-         assert!(
-             PromptLock::acquire(&lock).is_some(),
-```
-
-**File**: `crates/connect/src/type_aware_setup/cleanup.rs` (modified, +18/-3)
-```diff
-@@ -113,8 +113,23 @@ pub fn cleanup_targets(store: &Path) -> CleanupPlan {
-     plan
- }
- 
--/// Hold the setup lock of `store` until the returned file drops.
--pub fn lock_store(store: &Path) -> Result<std::fs::File, String> {
-+/// The setup lock of a store. The lock is free again when this value drops.
-+#[derive(Debug)]
-+pub struct StoreLock {
-+    pub(super) file: std::fs::File,
-+}
 +
-+impl Drop for StoreLock {
-+    /// Unlocks the file, because a close alone can keep the lock. A child that
-+    /// another thread forks holds a copy of the descriptor until it calls
-+    /// exec, and the lock stays until each copy is closed (issue #6742).
-+    fn drop(&mut self) {
-+        let _ = self.file.unlock();
++/// Regression for #7334: `?.` hid each request source, so `fallow security`
++/// gave no source-backed candidate for `exec(req.query?.cmd)`.
++#[test]
++fn a_request_read_behind_optional_chaining_gives_the_facts_of_the_plain_read() {
++    let facts = |body: &str| {
++        let info = parse_ts(&format!(
++            "async function handle(req, res, context, key) {{ {body} }}"
++        ));
++        let sourced = !info.tainted_bindings().is_empty()
++            || info
++                .security_sinks()
++                .iter()
++                .any(|sink| !sink.arg_source_paths.is_empty());
++        let facts = format!("{:?} {:?}", info.security_sinks(), info.tainted_bindings());
++        (sourced, facts)
++    };
++    for body in [
++        "eval(req.query?.cmd);",
++        "eval(req?.query.cmd);",
++        "eval(req?.query?.cmd);",
++        "eval(`run ${req.body?.name}`);",
++        "eval(req.params?.[key]);",
++        "eval(req.query?.cmd.trim());",
++        "eval(req.headers?.get('x-cmd'));",
++        "eval((req.body as Body)?.cmd);",
++        "eval((await context.params)?.id);",
++        "eval(req.body?.cmd!);",
++        "log.info(req.body?.id);",
++        "log.info(req.body?.id!);",
++        "log.info({ id: req.body?.id, email: req.body?.email });",
++        "const cmd = req.query?.cmd; eval(cmd);",
++        "const cmd = req.query?.cmd!; eval(cmd);",
++        "const cmd = req?.originalUrl; eval(cmd);",
++        "const cmd = (await context.params)?.id; eval(cmd);",
++        "const { cmd } = req?.query; eval(cmd);",
++        "const { cmd } = req.body?.input; eval(cmd);",
++    ] {
++        // The plain form keeps the length, so the spans are equal too.
++        let plain = facts(&body.replace("?.[", "  [").replace("?.", " ."));
++        assert!(plain.0, "{body}");
++        assert_eq!(facts(body), plain, "{body}");
 +    }
 +}
 +
-+/// Hold the setup lock of `store` until the returned value drops.
-+pub fn lock_store(store: &Path) -> Result<StoreLock, String> {
-     let path = store.join(SETUP_LOCK);
-     let file = std::fs::OpenOptions::new()
-         .create(true)
-@@ -123,7 +138,7 @@ pub fn lock_store(store: &Path) -> Result<std::fs::File, String> {
-         .open(&path)
-         .map_err(|error| format!("cannot open {}: {error}", path.display()))?;
-     match try_lock_briefly(&file) {
--        Ok(true) => Ok(file),
-+        Ok(true) => Ok(StoreLock { file }),
-         Ok(false) => Err(format!(
-             "another `fallow setup type-aware setup` runs for {}; wait until it ends",
-             store.display()
-```
-
-**File**: `crates/connect/src/type_aware_setup/tests.rs` (modified, +2/-0)
-```diff
-@@ -494,6 +494,8 @@ fn a_second_setup_waits_for_the_lock_of_a_running_one() {
-         error.contains("another `fallow setup type-aware setup` runs"),
-         "{error}"
-     );
-+    // A child between fork and exec holds a copy of the descriptor too.
-+    let _forked = held.file.try_clone().expect("copy of the descriptor");
-     drop(held);
-     lock_store(store.path()).expect("the lock is free after the first setup");
- }
-```
-
-**File**: `crates/coverage-runner/src/coverage/mod.rs` (modified, +11/-2)
-```diff
-@@ -307,7 +307,16 @@ struct SetupRecipeState {
- 
- #[derive(Debug)]
- struct CoverageSetupLock {
--    _file: File,
-+    file: File,
-+}
-+
-+impl Drop for CoverageSetupLock {
-+    /// Unlocks the file, because a close alone can keep the lock. A child that
-+    /// another thread forks holds a copy of the descriptor until it calls
-+    /// exec, and the lock stays until each copy is closed (issue #6742).
-+    fn drop(&mut self) {
-+        let _ = self.file.unlock();
-+    }
- }
- 
- impl Default for CoverageSetupState {
-@@ -333,7 +342,7 @@ impl CoverageSetupLock {
-             .open(&lock_path)
-             .map_err(|err| format!("failed to open {}: {err}", lock_path.display()))?;
-         match file.try_lock() {
--            Ok(()) => Ok(Self { _file: file }),
-+            Ok(()) => Ok(Self { file }),
-             Err(std::fs::TryLockError::WouldBlock) => Err(format!(
-                 "another fallow coverage setup is already running for this project. \
-                  The advisory lock is at {}; retry after that process finishes.",
-```
-
-**File**: `crates/coverage-runner/src/coverage/mod_tests.rs` (modified, +6/-1)
-```diff
-@@ -712,14 +712,19 @@ fn setup_context_fingerprint_changes_when_recipe_inputs_change() {
- #[test]
- fn setup_lock_reports_contention() {
-     let dir = tempdir().expect("tempdir should be created");
--    let _first =
-+    let first =
-         super::CoverageSetupLock::try_acquire(dir.path()).expect("first lock should acquire");
- 
-     let err = super::CoverageSetupLock::try_acquire(dir.path())
-         .expect_err("second lock should report contention");
- 
-     assert!(err.contains("another fallow coverage setup is already running"));
-     assert!(err.replace('\\', "/").contains(".fallow/setup.lock"));
-+
-+    // A child between fork and exec holds a copy of the descriptor too.
-+    let _forked = first.file.try_clone().expect("copy of the descriptor");
-+    drop(first);
-+    super::CoverageSetupLock::try_acquire(dir.path()).expect("the lock is free after the drop");
- }
- 
- #[cfg(unix)]
-```
-
-**File**: `crates/engine/src/installed_reads.rs` (modified, +54/-13)
-```diff
-@@ -141,8 +141,22 @@ fn file_is_current(record: &InstalledFileRecord) -> bool {
- mod tests {
-     use super::*;
- 
-+    /// Writes `content` and restores the modification time.
-+    fn edit_and_restore_mtime(path: &Path, content: &str) {
-+        let modified = std::fs::metadata(path)
-+            .and_then(|metadata| metadata.modified())
-+            .expect("mtime");
-+        std::fs::write(path, content).expect("edit");
-+        std::fs::File::options()
-+            .write(true)
-+            .open(path)
-+            .and_then(|file| file.set_modified(modified))
-+            .expect("restore mtime");
-+    }
-+
-     /// An edit that keeps the length and restores the modification time still
--    /// makes the record stale.
-+    /// makes the record stale. The content hash shows the edit when the file
-+    /// was new at the read. The change time shows it when the file was old.
-     #[test]
-     fn a_record_is_current_until_the_content_changes() {
-         let dir = tempfile::tempdir().expect("temp dir");
-@@ -158,20 +172,47 @@ mod tests {
-         reads.files.retain(|path, _| *path == preset);
-         reads.lookups.clear();
-         reads.conflict = false;
--        let record = context_record(reads).expect("a record");
--        assert_eq!(record.files.len(), 1);
--        assert!(installed_context_is_current(&record));
--
--        let modified = std::fs::metadata(&preset)
-+        let read_at = |started: std::time::SystemTime| {
-+            let mut reads = reads.clone();
-+            for read in reads.files.values_mut() {
-+                read.started = started;
-+            }
-+            context_record(reads).expect("a record")
-+        };
-+        let written = std::fs::metadata(&preset)
-             .and_then(|metadata| metadata.modified())
-             .expect("mtime");
--        std::fs::write(&preset, r#"{"a":2}"#).expect("edit");
--        std::fs::File::options()
--            .write(true)
--            .open(&preset)
--            .and_then(|file| file.set_modified(modified))
--            .expect("restore mtime");
--        assert!(!installed_context_is_current(&record));
-+        let new_file = read_at(written);
-+        let old_file = read_at(written + std::time::Duration::from_mins(1));
-+        assert_eq!(new_file.files.len(), 1);
-+        assert_eq!(new_file.files[0].ctime_ns, 0, "the hash decides");
-+        assert!(installed_context_is_current(&new_file));
-+        assert!(installed_context_is_current(&old_file));
-+
-+        edit_and_restore_mtime(&preset, r#"{"a":2}"#);
-+        assert!(!installed_context_is_current(&new_file));
-+
-+        // The kernel clock for file times is coarse, so the edit can have the
-+        // change time of the first write. A real old file cannot: a record
-+        // keeps the change time only when it is seconds older than the read.
-+        #[cfg(unix)]
-+        {
-+            let stored = old_file.files[0].ctime_ns;
-+            assert_ne!(stored, 0, "the change time decides");
-+            let change_time = || {
-+                let metadata = std::fs::metadata(&preset).expect("metadata");
-+                SourceFingerprint::from_metadata(&metadata).ctime_ns
-+            };
-+            for _ in 0..1_000 {
-+                if change_time() != stored {
-+                    break;
-+                }
-+                std::thread::sleep(std::time::Duration::from_millis(5));
-+                edit_and_restore_mtime(&preset, r#"{"a":2}"#);
-+            }
-+            assert_ne!(change_time(), stored, "the change time does not move");
++#[test]
++fn optional_chaining_gives_a_source_only_for_a_request_read() {
++    for body in [
++        "eval(event?.data);",
++        "eval(event?.data.name);",
++        "eval(event?.data[0].req.body);",
++        "eval(cache?.get(key).req.query);",
++        "const name = event?.data; eval(name);",
++        "eval(db.query?.cmd);",
++        "eval(context?.url);",
++        "eval(req[key]?.cmd);",
++    ] {
++        let info = parse_ts(&format!(
++            "function handle(event, req, cache, key) {{ {body} }}"
++        ));
++        for sink in info.security_sinks() {
++            assert_eq!(sink.arg_source_paths, Vec::<String>::new(), "{body}");
 +        }
-+        assert!(!installed_context_is_current(&old_file));
++        assert!(info.tainted_bindings().is_empty(), "{body}");
++    }
++}
+```
+
+**File**: `crates/extract/src/visitor/visit_impl_security_classifiers.rs` (modified, +2/-0)
+```diff
+@@ -5,6 +5,7 @@ use oxc_ast::ast::{
+ 
+ use fallow_types::extract::{SecurityUrlShape, SinkArgKind, SinkLiteralValue, SinkObjectProperty};
+ 
++use super::visit_source_paths::is_request_call;
+ use super::{ModuleInfoExtractor, flatten_callee_path, unwrap_parens, unwrap_static_expr};
+ use crate::js_text::JsText;
+ 
+@@ -364,6 +365,7 @@ pub(super) fn classify_arg_kind(expr: &Expression<'_>) -> SinkArgKind {
+         }
+         Expression::ObjectExpression(_) => SinkArgKind::Object,
+         Expression::CallExpression(_) => SinkArgKind::Call,
++        Expression::ChainExpression(chain) if is_request_call(chain) => SinkArgKind::Call,
+         _ => SinkArgKind::Other,
      }
- 
-     /// A cache file can name any path. A path that leaves its directory, or
+ }
 ```
 
----
-
-### Incident Patch 3: `6386247b` (2026-12-23)
-**Commit Message**: fix!: use baselines.deadCode and reject v3 duplication modes (#7309)
-
-* fix(config): use baselines.deadCode and reject v3 duplication modes
-
-Keep baselines.deadCode in camelCase for the config key so 3.59.1 configs load without edits, while keeping dead_code in JSON reports, baseline files, and regression counts. Reject baselines.dead_code in v4 loading and migrate it to baselines.deadCode.
-
-Remove the deprecated v3 duplication.mode aliases (strict, mild, weak, semantic) and DetectionMode::Weak. Reject all four names with exact replacement errors across config, CLI, MCP, NAPI, VS Code, Action, and GitLab CI, map Cargo-only MCP modes to cargo-fallow flags, keep fallow migrate v4 upgrades and extends normalization preservation intact, and update corpus scripts, contracts, and docs.
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* refactor(cli,napi): extract duplication arg and parse error helpers
-
-Move duplication CLI argument rewrite helpers out of invocations.rs into duplication_args.rs. Move NAPI duplication mode parsing out of lib.rs into duplication_mode.rs. Extract removed-argument error handling out of handle_cli_parse_error in cli_startup.rs. Preserve runtime behavior w
-
-**File**: `.agents/skills/fallow-setup/references/ci-gate.md` (modified, +1/-1)
+**File**: `crates/extract/src/visitor/visit_impl_security_sinks.rs` (modified, +16/-19)
 ```diff
-@@ -60,4 +60,4 @@ fallow duplication --format json --quiet --report-only --save-baseline fallow-ba
+@@ -11,7 +11,9 @@ use fallow_types::security_sinks::{JSX_SPREAD_SINK_PROPS, node_binding_module};
+ use super::super::ModuleInfoExtractor;
+ use super::visit_security_controls::security_control_kind_for_callee;
+ use super::visit_sink_value_reads::{is_log_method_call, reads_only_identifier_values};
+-use super::visit_source_paths::join_member_path;
++use super::visit_source_paths::{
++    join_member_path, push_member_source_paths, request_chain_operands,
++};
+ use super::{
+     classify_arg_kind, classify_url_shape, flatten_member_path, is_non_literal_arg,
+     is_static_write_head_headers, is_token_like_security_name, object_key_metadata,
+@@ -591,24 +593,6 @@ fn push_ident(name: &str, out: &mut Vec<String>) {
+     }
+ }
  
- `--report-only` makes each baseline save exit 0 on an existing backlog. Omit `--report-only` on later `--baseline` runs so CI enforces new findings.
- 
--Commit the baseline files. Pass each file to the matching command with `--baseline <path>`. On bare `fallow`, `--baseline` holds the dead-code baseline only: set `baselines.health` and `baselines.duplication` in the config for the other two files. The GitHub Action takes one baseline file as the `baseline` input, and the GitLab template as `FALLOW_BASELINE`. `fallow audit` uses `--dead-code-baseline`, `--health-baseline`, and `--duplication-baseline` instead. `--fail-on-baseline-growth` makes a committed baseline shrink-only. After a fix, `fallow config baselines prune` removes entries that match no current finding and tightens downgraded health severity buckets, so `--fail-on-stale-baseline` stays green. Point `baselines.dead_code`, `baselines.health` and `baselines.duplication` in the config at the files. Then every command reads its baseline without a flag, and one `fallow config baselines prune` prunes all three. `--no-baseline` turns the config baselines off for one run. Tell the user how many findings the baseline contains, and suggest that the team removes them by category.
-+Commit the baseline files. Pass each file to the matching command with `--baseline <path>`. On bare `fallow`, `--baseline` holds the dead-code baseline only: set `baselines.health` and `baselines.duplication` in the config for the other two files. The GitHub Action takes one baseline file as the `baseline` input, and the GitLab template as `FALLOW_BASELINE`. `fallow audit` uses `--dead-code-baseline`, `--health-baseline`, and `--duplication-baseline` instead. `--fail-on-baseline-growth` makes a committed baseline shrink-only. After a fix, `fallow config baselines prune` removes entries that match no current finding and tightens downgraded health severity buckets, so `--fail-on-stale-baseline` stays green. Point `baselines.deadCode`, `baselines.health` and `baselines.duplication` in the config at the files. Then every command reads its baseline without a flag, and one `fallow config baselines prune` prunes all three. `--no-baseline` turns the config baselines off for one run. Tell the user how many findings the baseline contains, and suggest that the team removes them by category.
+-fn push_source_path(path: String, out: &mut Vec<String>) {
+-    if !out.iter().any(|existing| existing == &path) {
+-        out.push(path);
+-    }
+-}
+-
+-fn push_member_source_paths(path: &str, out: &mut Vec<String>) {
+-    // A public env var is build-inlined, not a secret source; record neither the
+-    // full path nor the `process.env` / `import.meta.env` object prefix (#890).
+-    if fallow_types::extract::is_public_env_path(path) {
+-        return;
+-    }
+-    push_source_path(path.to_string(), out);
+-    if let Some((object, _)) = path.rsplit_once('.') {
+-        push_source_path(object.to_string(), out);
+-    }
+-}
+-
+ /// Collect secret source paths from a `StaticMemberExpression`: flatten the
+ /// member path and push it (and its source prefixes), then recurse into the
+ /// object. #890: a public env read (`process.env.NEXT_PUBLIC_*`) contributes no
+@@ -662,6 +646,14 @@ fn collect_source_paths_into(expr: &Expression<'_>, out: &mut Vec<String>) {
+         Expression::CallExpression(call) => collect_call_source_paths(call, out),
+         Expression::ObjectExpression(obj) => collect_object_source_paths(obj, out),
+         Expression::ArrayExpression(array) => collect_array_source_paths(array, out),
++        Expression::ChainExpression(chain) => {
++            if let Some(path) = flatten_member_path(expr) {
++                push_member_source_paths(&path, out);
++            }
++            for operand in request_chain_operands(chain) {
++                collect_source_paths_into(operand, out);
++            }
++        }
+         _ => {}
+     }
+ }
+@@ -747,6 +739,11 @@ fn collect_idents_into(expr: &Expression<'_>, out: &mut Vec<String>) {
+         Expression::CallExpression(call) => collect_call_idents(call, out),
+         Expression::ObjectExpression(obj) => collect_object_idents(obj, out),
+         Expression::ArrayExpression(array) => collect_array_idents(array, out),
++        Expression::ChainExpression(chain) => {
++            for operand in request_chain_operands(chain) {
++                collect_idents_into(operand, out);
++            }
++        }
+         _ => {}
+     }
+ }
 ```
 
-**File**: `.agents/skills/fallow/references/cli/audit.md` (modified, +1/-1)
+**File**: `crates/extract/src/visitor/visit_impl_sink_value_reads.rs` (modified, +1/-1)
 ```diff
-@@ -145,7 +145,7 @@ fallow audit \
-   --dead-code-baseline fallow-baselines/dead-code.json \
-   --health-baseline    fallow-baselines/health.json \
-   --duplication-baseline     fallow-baselines/duplication.json
--# Set baselines.dead_code, baselines.health and baselines.duplication in the config to use these paths for each audit.
-+# Set baselines.deadCode, baselines.health and baselines.duplication in the config to use these paths for each audit.
- # Use the analysis flags above. The global --baseline and --save-baseline flags exit with code 2 on audit.
- ```
- 
+@@ -42,7 +42,7 @@ fn only_identifier_reads(expr: &Expression<'_>, reads: &mut usize) -> bool {
+             *reads += 1;
+             is_identifier_path(&ident.name)
+         }
+-        Expression::StaticMemberExpression(_) => {
++        Expression::StaticMemberExpression(_) | Expression::ChainExpression(_) => {
+             *reads += 1;
+             flatten_member_path(expr).is_some_and(|path| is_identifier_path(&path))
+         }
 ```
 
-**File**: `.agents/skills/fallow/references/cli/duplication.md` (modified, +2/-2)
+**File**: `crates/extract/src/visitor/visit_impl_source_paths.rs` (modified, +110/-1)
 ```diff
-@@ -14,7 +14,7 @@ By default, `fallow duplication` excludes two independent groups of files before
- |---|---|---|---|
- | `--only-rules` | `string` | - | Report only these rules or groups (comma-separated, repeatable). An empty list reports nothing. Use a report rule code or a group. Valid names: suppressions, code-duplication, stale-suppression, invalid-suppression-marker. |
- | `--skip-rules` | `string` | - | Exclude these rules or groups (comma-separated, repeatable). Use a report rule code or a group. Valid names: suppressions, code-duplication, stale-suppression, invalid-suppression-marker. |
--| `--mode` | `exact\|structural\|loose` | - | Match exact tokens (default), local renames (structural) or all names and literals (loose). The v3 aliases strict, mild, weak and semantic are deprecated |
-+| `--mode` | `exact\|structural\|loose` | - | Match exact tokens (default), local renames (structural) or all names and literals (loose) |
- | `--near` | `bool` | `false` | Enable function-scoped near-miss clone detection |
- | `--min-tokens` | `string` | - | Minimum token count for a clone group. Defaults to the config file value, or `50` if unset |
- | `--min-lines` | `string` | - | Minimum line count for a clone group. Defaults to the config file value, or `5` if unset |
-@@ -43,7 +43,7 @@ With `--group-by`, each clone group goes to its **largest owner** (the most inst
- | `structural` | Allow consistent local renames and strip annotations inside functions with bodies |
- | `loose` | Normalize all names and literal values |
+@@ -4,6 +4,8 @@ use oxc_ast::ast::*;
  
--The deprecated names `strict` and `mild` select `exact`. The name `weak` selects `exact` with `ignoreStringValues: true`. The name `semantic` selects `loose`.
-+V4 rejects the v3 mode names `strict`, `mild`, `weak`, and `semantic` with exact replacements (`exact`, `exact` with `ignoreStringValues: true`, and `loose` with `consistentIdentifiers: false` to keep v3 matches). Run `fallow migrate v4 --write` to upgrade v3 configs.
+ use rustc_hash::FxHashSet;
  
- Use `--near` for advisory Type-3 matches. Read `near_clone_groups` for their `similarity`. Only `code-duplication` findings count toward duplication statistics and gates. Omit the threshold to disable it. Zero permits no duplication.
++use super::unwrap_static_expr;
++
+ /// The most links a recorded receiver name holds (`a` plus 64 `.b`).
+ ///
+ /// No real receiver path is this deep, and factory credit reads only the start
+@@ -17,14 +19,16 @@ pub const MAX_RECORDED_CHAIN_LINKS: usize = 64;
+ /// Flatten an expression to a dotted member path, unwrapping `await` and parens.
+ /// Returns `None` for anything that is not an identifier-rooted static-member
+ /// chain (call results, computed members, etc. are not flattened: a conservative
+-/// miss, never a wrong source link).
++/// miss, never a wrong source link). A chain with `?.` has a path only when it
++/// reads a request (see `is_request_read`).
+ ///
+ /// The security-sink walk asks for this path at every link of a chain, so a
+ /// path longer than `MAX_RECORDED_CHAIN_LINKS` links is `None`. One call then
+ /// stays bounded, and the walk is linear in the chain length.
+ pub(super) fn flatten_member_path(expr: &Expression<'_>) -> Option<String> {
+     let mut properties = Vec::new();
+     let mut expr = expr;
++    let mut optional = false;
+     let root = loop {
+         crate::cost::walk_step();
+         if properties.len() > MAX_RECORDED_CHAIN_LINKS {
+@@ -43,12 +47,100 @@ pub(super) fn flatten_member_path(expr: &Expression<'_>) -> Option<String> {
+                 properties.push(member.property.name.as_str());
+                 expr = &member.object;
+             }
++            Expression::ChainExpression(chain) => {
++                optional = true;
++                expr = match &chain.expression {
++                    ChainElement::StaticMemberExpression(member) => {
++                        properties.push(member.property.name.as_str());
++                        &member.object
++                    }
++                    // The parser puts the `!` of `req.query?.cmd!` in the chain.
++                    ChainElement::TSNonNullExpression(non_null) => &non_null.expression,
++                    _ => return None,
++                };
++            }
+             _ => return None,
+         }
+     };
++    if optional && !is_request_read(root, &properties) {
++        return None;
++    }
+     Some(join_member_path(root, &properties))
+ }
  
-```
-
-**File**: `.agents/skills/fallow/references/gotchas.md` (modified, +1/-1)
-```diff
-@@ -212,7 +212,7 @@ fallow dead-code --format json --quiet --save-baseline fallow-baselines/dead-cod
- fallow dead-code --format json --quiet --baseline fallow-baselines/dead-code.json --fail-on-findings
- ```
- 
--Commit the baseline file to your repo. When a fix removes a finding or lowers a health finding severity, its entry stays in the file until you prune it. `fallow config baselines prune` removes entries that match no current finding, tightens downgraded health severity buckets (reported in `tightened[]`), and never adds an entry, so it is safe to run after each fix. It reads the paths in `baselines.dead_code`, `baselines.health` and `baselines.duplication`. A prune runs in one mode and refuses a file saved in another mode, because the run cannot see the findings of that file. For a file saved with `--production` or `--include-entry-exports`, pass the same flag to the prune. When other configured baselines use a different mode, pass `--only-analyses <dead-code|health|duplication>` to select only the matching kinds. The refusal exits 2 and prints the command to use. Do not save the file again to clear a refusal without a review of its findings.
-+Commit the baseline file to your repo. When a fix removes a finding or lowers a health finding severity, its entry stays in the file until you prune it. `fallow config baselines prune` removes entries that match no current finding, tightens downgraded health severity buckets (reported in `tightened[]`), and never adds an entry, so it is safe to run after each fix. It reads the paths in `baselines.deadCode`, `baselines.health` and `baselines.duplication`. A prune runs in one mode and refuses a file saved in another mode, because the run cannot see the findings of that file. For a file saved with `--production` or `--include-entry-exports`, pass the same flag to the prune. When other configured baselines use a different mode, pass `--only-analyses <dead-code|health|duplication>` to select only the matching kinds. The refusal exits 2 and prints the command to use. Do not save the file again to clear a refusal without a review of its findings.
- 
- ---
- 
-```
-
-**File**: `.agents/skills/fallow/references/patterns.md` (modified, +2/-2)
-```diff
-@@ -345,7 +345,7 @@ As you fix existing findings or lower the severity of baselined health findings,
- fallow config baselines prune --only-analyses dead-code --dead-code-baseline fallow-baselines/dead-code.json --format json --quiet
- ```
- 
--With `baselines.dead_code`, `baselines.health` and `baselines.duplication` in the config, every command reads its baseline without a flag, and `fallow config baselines prune` prunes all three files in one run. Pass `--only-analyses <dead-code|health|duplication>` to select specific baseline kinds when other configured baselines use a different mode. Pass `--production` or `--include-entry-exports` when the file was saved with that flag, or the prune refuses the file. Use `--save-baseline` only to record new findings on purpose. `fallow setup hooks install --target git --prune-baselines` runs the prune in the pre-commit hook and stages the pruned files.
-+With `baselines.deadCode`, `baselines.health` and `baselines.duplication` in the config, every command reads its baseline without a flag, and `fallow config baselines prune` prunes all three files in one run. Pass `--only-analyses <dead-code|health|duplication>` to select specific baseline kinds when other configured baselines use a different mode. Pass `--production` or `--include-entry-exports` when the file was saved with that flag, or the prune refuses the file. Use `--save-baseline` only to record new findings on purpose. `fallow setup hooks install --target git --prune-baselines` runs the prune in the pre-commit hook and stages the pruned files.
- 
- ### Duplication baseline
- 
-@@ -886,7 +886,7 @@ Caveat for root-only path aliases: in monorepos where TypeScript path aliases (e
- 
- Save counts to a separate file with `--save-regression-baseline counts.json`. Use `--regression-baseline counts.json` for the comparison.
- 
--The paths in `baselines.dead_code`, `baselines.health` and `baselines.duplication` can name one v4 file. Each save updates the selected analysis. Architecture shares the dead-code keys. Health compares function identities. If the analysis settings differ, the comparison exits with code 2. Run with the saved settings or save a new baseline after review.
-+The paths in `baselines.deadCode`, `baselines.health` and `baselines.duplication` can name one v4 file. Each save updates the selected analysis. Architecture shares the dead-code keys. Health compares function identities. If the analysis settings differ, the comparison exits with code 2. Run with the saved settings or save a new baseline after review.
- 
- Run `fallow migrate --from old.json` to print the converted baseline. Check the settings before you use it. If the old file lacks identities, save a new baseline from the original project revision.
- 
-```
-
-**File**: `.claude/skills/fallow-setup/references/ci-gate.md` (modified, +1/-1)
-```diff
-@@ -60,4 +60,4 @@ fallow duplication --format json --quiet --report-only --save-baseline fallow-ba
- 
- `--report-only` makes each baseline save exit 0 on an existing backlog. Omit `--report-only` on later `--baseline` runs so CI enforces new findings.
- 
--Commit the baseline files. Pass each file to the matching command with `--baseline <path>`. On bare `fallow`, `--baseline` holds the dead-code baseline only: set `baselines.health` and `baselines.duplication` in the config for the other two files. The GitHub Action takes one baseline file as the `baseline` input, and the GitLab template as `FALLOW_BASELINE`. `fallow audit` uses `--dead-code-baseline`, `--health-baseline`, and `--duplication-baseline` instead. `--fail-on-baseline-growth` makes a committed baseline shrink-only. After a fix, `fallow config baselines prune` removes entries that match no current finding and tightens downgraded health severity buckets, so `--fail-on-stale-baseline` stays green. Point `baselines.dead_code`, `baselines.health` and `baselines.duplication` in the config at the files. Then every command reads its baseline without a flag, and one `fallow config baselines prune` prunes all three. `--no-baseline` turns the config baselines off for one run. Tell the user how many findings the baseline contains, and suggest that the team removes them by category.
-+Commit the baseline files. Pass each file to the matching command with `--baseline <path>`. On bare `fallow`, `--baseline` holds the dead-code baseline only: set `baselines.health` and `baselines.duplication` in the config for the other two files. The GitHub Action takes one baseline file as the `baseline` input, and the GitLab template as `FALLOW_BASELINE`. `fallow audit` uses `--dead-code-baseline`, `--health-baseline`, and `--duplication-baseline` instead. `--fail-on-baseline-growth` makes a committed baseline shrink-only. After a fix, `fallow config baselines prune` removes entries that match no current finding and tightens downgraded health severity buckets, so `--fail-on-stale-baseline` stays green. Point `baselines.deadCode`, `baselines.health` and `baselines.duplication` in the config at the files. Then every command reads its baseline without a flag, and one `fallow config baselines prune` prunes all three. `--no-baseline` turns the config baselines off for one run. Tell the user how many findings the baseline contains, and suggest that the team removes them by category.
-```
-
-**File**: `.claude/skills/fallow/references/cli/audit.md` (modified, +1/-1)
-```diff
-@@ -145,7 +145,7 @@ fallow audit \
-   --dead-code-baseline fallow-baselines/dead-code.json \
-   --health-baseline    fallow-baselines/health.json \
-   --duplication-baseline     fallow-baselines/duplication.json
--# Set baselines.dead_code, baselines.health and baselines.duplication in the config to use these paths for each audit.
-+# Set baselines.deadCode, baselines.health and baselines.duplication in the config to use these paths for each audit.
- # Use the analysis flags above. The global --baseline and --save-baseline flags exit with code 2 on audit.
- ```
- 
-```
-
-**File**: `.claude/skills/fallow/references/cli/duplication.md` (modified, +2/-2)
-```diff
-@@ -14,7 +14,7 @@ By default, `fallow duplication` excludes two independent groups of files before
- |---|---|---|---|
- | `--only-rules` | `string` | - | Report only these rules or groups (comma-separated, repeatable). An empty list reports nothing. Use a report rule code or a group. Valid names: suppressions, code-duplication, stale-suppression, invalid-suppression-marker. |
- | `--skip-rules` | `string` | - | Exclude these rules or groups (comma-separated, repeatable). Use a report rule code or a group. Valid names: suppressions, code-duplication, stale-suppression, invalid-suppression-marker. |
--| `--mode` | `exact\|structural\|loose` | - | Match exact tokens (default), local renames (structural) or all names and literals (loose). The v3 aliases strict, mild, weak and semantic are deprecated |
-+| `--mode` | `exact\|structural\|loose` | - | Match exact tokens (default), local renames (structural) or all names and literals (loose) |
- | `--near` | `bool` | `false` | Enable function-scoped near-miss clone detection |
- | `--min-tokens` | `string` | - | Minimum token count for a clone group. Defaults to the config file value, or `50` if unset |
- | `--min-lines` | `string` | - | Minimum line count for a clone group. Defaults to the config file value, or `5` if unset |
-@@ -43,7 +43,7 @@ With `--group-by`, each clone group goes to its **largest owner** (the most inst
- | `structural` | Allow consistent local renames and strip annotations inside functions with bodies |
- | `loose` | Normalize all names and literal values |
- 
--The deprecated names `strict` and `mild` select `exact`. The name `weak` selects `exact` with `ignoreStringValues: true`. The name `semantic` selects `loose`.
-+V4 rejects the v3 mode names `strict`, `mild`, `weak`, and `semantic` with exact replacements (`exact`, `exact` with `ignoreStringValues: true`, and `loose` with `consistentIdentifiers: false` to keep v3 matches). Run `fallow migrate v4 --write` to upgrade v3 configs.
- 
- Use `--near` for advisory Type-3 matches. Read `near_clone_groups` for their `similarity`. Only `code-duplication` findings count toward duplication statistics and gates. Omit the threshold to disable it. Zero permits no duplication.
- 
++/// True when a member chain reads request input: `req.query`, `ctx.req.body`,
++/// `request.headers.host`. The names are those of the `http-request-input` rows
++/// with a `receiver_allowlist` in `security_matchers.toml`.
++///
++/// Only these reads count behind `?.`. The other sources match by weaker names:
++/// `event?.data` is often a query result, not the payload of a message.
++fn is_request_read(root: &str, properties_outermost_first: &[&str]) -> bool {
++    let receivers = properties_outermost_first.iter().skip(1).copied();
++    properties_outermost_first
++        .iter()
++        .zip(receivers.chain([root]))
++        .any(|(property, receiver)| match *property {
++            "query" | "params" | "body" => {
++                matches!(receiver, "req" | "request" | "ctx" | "context" | "event")
++            }
++            "url" | "originalUrl" | "headers" => matches!(receiver, "req" | "request"),
++            _ => false,
++        })
++}
++
++/// The operands of a chain with `?.` that reads a request, as the walk of the
++/// same chain without `?.` visits them. Each other chain gives none.
++pub(super) fn request_chain_operands<'b, 'a>(
++    chain: &'b ChainExpression<'a>,
++) -> Vec<&'b Expression<'a>> {
++    let operands = match &chain.expression {
++        ChainElement::StaticMemberExpression(member) => vec![&member.object],
++        ChainElement::ComputedMemberExpression(member) => vec![&member.object, &member.expression],
++        ChainElement::TSNonNullExpression(non_null) => vec![&non_null.expression],
++        ChainElement::CallExpression(call) => std::iter::once(&call.callee)
++            .chain(call.arguments.iter().filter_map(Argument::as_expression))
++            .collect(),
++        ChainElement::PrivateFieldExpression(_) => Vec::new(),
++    };
++    let mut properties = match &chain.expression {
++        ChainElement::StaticMemberExpression(member) => vec![member.property.name.as_str()],
++        _ => Vec::new(),
++    };
++    let Some(mut spine) = operands.first().copied() else {
++        return Vec::new();
++    };
++    // No path crosses a computed key or a call, so only the names between the
++    // root and the first of them decide.
++    loop {
++        crate::cost::walk_step();
++        spine = match unwrap_static_expr(spine) {
++            Expression::StaticMemberExpression(member) => {
++                properties.push(member.property.name.as_str());
++                &member.object
++            }
++            Expression::ComputedMemberExpression(member) => {
++                properties.clear();
++                &member.object
++            }
++            Expression::CallExpression(call) => {
++                properties.clear();
++                &call.callee
++            }
++        
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7331** (2026-12-23): fix(migrate): keep test files out after a migration with Fallow 3.59 (@BartWaardenburg)
-- **PR #7313** (2026-12-23): fix(migrate): convert the baselines that only a command option names (@BartWaardenburg)
-- **PR #7309** (2026-12-23): fix!: use baselines.deadCode and reject v3 duplication modes (@BartWaardenburg)
-- **PR #7308** (2026-12-23): perf(plugins): skip needless page globs and root lookups in cold runs (@BartWaardenburg)
-- **PR #7307** (2026-12-23): fix!: align v4 inspect-target kind, remove email hash alias and dead statusBar setting (@BartWaardenburg)
-- **PR #7297** (2026-12-23): fix(migrate): continue past clone keys and baseline entries without a match (@BartWaardenburg)
+- **PR #7494** (2026-12-23): chore: release v4.0.0 (@BartWaardenburg)
+- **PR #7492** (2026-12-23): fix(security): read request input behind optional chaining (@BartWaardenburg)
+- **PR #7491** (2026-12-23): fix(mutation): do not pass the CI job of a failed run (@BartWaardenburg)
+- **PR #7490** (closed): test: run the Action smoke jobs with the built CLI (@BartWaardenburg)
+- **PR #7487** (2026-12-23): fix(audit): keep the brief from showing exports of a file outside the project (@BartWaardenburg)
+- **PR #7480** (2026-12-23): fix(output)!: omit the section of an analysis that did not run (@BartWaardenburg)
 
 ---
 
@@ -2982,49 +2847,31 @@ Move duplication CLI argument rewrite helpers out of invocations.rs into duplica
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. repair warm-run warnings, cache keys and linked roots
+## X. fix!: exit 2 for an unwritten report file, a minTokens of 0 and an invalid --sin
 
 **RULE**:
-When implementing operations in `changelog.d/fix-v401-cache-warm-hooks-symlinks.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.agents/skills/fallow/references/cli/duplication.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cd953f81`: repair warm-run warnings, cache keys and linked roots. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2612b6f6`: fix!: exit 2 for an unwritten report file, a minTokens of 0 and an invalid --since. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/fix-v401-cache-warm-hooks-symlinks.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/fallow/references/cli/duplication.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### Fixed
-
-- **A warm run repeats the warnings of a cold run.** A run that used the graph
-  cache did not print the warnings about re-export cycles, re-export self-loops
-  and a `tsconfig.json` that does not load. Each run now prints them.
-  (Closes [#7052](https://github.com/fallow-rs/fallow/issues/7052),
-  [#6993](https://github.com/fallow-rs/fallow/issues/6993))
-- **The graph cache keeps `a\b.ts` and `a/b.ts` apart on macOS and Linux.** Both
-  files had the same cache key, so a project with both files never used the
-  cache. The first run after the update builds the graph cache again.
-  (Closes [#6836](https://github.com/fallow-rs/fallow/issues/6836))
-- **Security runs that overlap in one process use the correct cache entry.** Two
-  runs in the MCP server or the Node API shared one record of the installed
-  files that they read. Each run now has its own record.
-  (Closes [#7037](https://github.com/fallow-rs/fallow/issues/7037))
-- **The agent commit gate does not lose a repository when a child process
-  fails.** The gate now finds the repositories of a `git commit` or `git push`
-  command without child processes. Run `fallow setup hooks install --target agent`
-  again to update a
+| `--min-tokens` | `string` | - | Minimum token count for a clone group, 1 or more. Defaults to the config file value, or `50` if unset |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+| `--min-tokens` | `string` | - | Minimum token count for a clone group. Defaults to the config file value, or `50` if unset |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cd953f81` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2612b6f6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

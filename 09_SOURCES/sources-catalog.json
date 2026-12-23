@@ -445,8 +445,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/OrcaSAQ-2-27B",
     "sourceVersion": "hf-orcarouter-orcasaq-2-27b",
     "license": "Open-Source",
-    "contentHash": "6cfc8491bc4becf3bf8e7145c278aeceff14af73f9e9c587bc7ee2b1ae766eef",
-    "lastHarvestedAt": "2026-12-19T01:09:51.426Z",
+    "contentHash": "485bb1fcf1be7bbae5fe96301b09fbd5001a3165185f18694e20ec23703e111b",
+    "lastHarvestedAt": "2026-12-23T22:37:46.437Z",
     "learningId": "learn-huggingface-orcarouter-orcasaq-2-27b"
   },
   "hf-taichuai-zdtaichu5.0-9b": {
@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "a7ae0fee",
+    "sourceVersion": "d7131633",
     "license": "MIT",
-    "contentHash": "c31eaa4a8cb97dec6a5515fae8b12917663db382c75d8d5e6c59ce4b2f0190d3",
-    "lastHarvestedAt": "2026-12-23T05:47:42.923Z",
+    "contentHash": "ddaf2ab5a59f76aa03c2b95fd552b05679557ebeee0f168ae3b2a64cad89b0fa",
+    "lastHarvestedAt": "2026-12-23T22:37:50.175Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -7543,10 +7543,10 @@
     "repository": "paradedb/paradedb",
     "platform": "github",
     "sourceUrl": "https://github.com/paradedb/paradedb",
-    "sourceVersion": "66906666",
+    "sourceVersion": "619a62fd",
     "license": "AGPL-3.0",
-    "contentHash": "e56751593018d61e7fcf65201cbdc56f6ca5971ae628db7d7252d586b0fa7db2",
-    "lastHarvestedAt": "2026-12-22T06:52:58.799Z",
+    "contentHash": "e3c931e93c7f78667d773e754007bfdfbfbb8ac1bee502f86adcd861756a2354",
+    "lastHarvestedAt": "2026-12-23T22:38:01.712Z",
     "learningId": "learn-github-paradedb-paradedb"
   },
   "imsnif-diskonaut": {

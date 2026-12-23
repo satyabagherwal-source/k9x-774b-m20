@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T22:24:59.108Z",
+  "last_updated": "2026-12-23T22:38:46.479Z",
   "total_verified_learnings": 9397,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40257,
+  "total_items": 40261,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113319,9 +113319,9 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-27B Core Invariants",
       "repository": "orcarouter/OrcaSAQ-2-27B",
       "source_version": "hf-orcarouter-orcasaq-2-27b",
-      "content_hash": "05a50ac9b631fbb4e87916982752f6fe92785113cf82e21d0b172b7c4ac291f1",
+      "content_hash": "6a78fcc63ceabe83f1f65a46db91f9a434483a35619ef693e44238173778379d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T01:09:51.940Z"
+      "persisted_at": "2026-12-23T22:37:46.829Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-27b-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-27b-learnings-core-invar",
@@ -113331,9 +113331,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-27b-learnings Core Invariants",
       "repository": "hf-orcarouter-orcasaq-2-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "c1816180bd031890dcc54cbc33ccf3010d8521198b1c0e235c09e1fe27f74ca6",
+      "content_hash": "a2fe34e5cb73edf86945dbba0b446dc5ad7de300e97a87d9366e3daf4bf70387",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T01:10:14.216Z"
+      "persisted_at": "2026-12-23T22:38:42.704Z"
     },
     "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants",
@@ -221593,8 +221593,8 @@
       "slug": "paradedb-paradedb",
       "platform": "github",
       "source_url": "https://github.com/paradedb/paradedb",
-      "source_version": "66906666",
-      "content_hash": "e56751593018d61e7fcf65201cbdc56f6ca5971ae628db7d7252d586b0fa7db2",
+      "source_version": "619a62fd",
+      "content_hash": "e3c931e93c7f78667d773e754007bfdfbfbb8ac1bee502f86adcd861756a2354",
       "dossier_path": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "promoted_rules": [
@@ -221757,6 +221757,11 @@
           "number": 15406,
           "title": "Fix ORM index examples and simplify SQLAlchemy queries",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15679,
+          "title": "Join Scan declines subqueries the enclosing query does not bound",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221764,7 +221769,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T06:52:58.306Z",
+      "verified_at": "2026-12-23T22:38:01.316Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221818,10 +221823,10 @@
       "relative_path": "08_VERIFICATION/paradedb-paradedb-verification-protocol-empirical-defect-shield-for-paradedb-par.md",
       "title": "Verification Protocol: Empirical Defect Shield for paradedb/paradedb",
       "repository": "paradedb/paradedb",
-      "source_version": "66906666",
-      "content_hash": "c1ee4c3c596f3114a31b4615ffa986bc0158e6e89e9100683c0eab732b708ef1",
+      "source_version": "619a62fd",
+      "content_hash": "9a334ac1a95353fcbc4fd0d95e9f6d292a00a23e20012c113bae7ad890213624",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T06:53:00.084Z"
+      "persisted_at": "2026-12-23T22:38:02.838Z"
     },
     "learn-huggingface-amazon-chronos-2": {
       "learning_id": "learn-huggingface-amazon-chronos-2",
@@ -258782,8 +258787,8 @@
       "slug": "fallow-rs-fallow",
       "platform": "github",
       "source_url": "https://github.com/fallow-rs/fallow",
-      "source_version": "a7ae0fee",
-      "content_hash": "c31eaa4a8cb97dec6a5515fae8b12917663db382c75d8d5e6c59ce4b2f0190d3",
+      "source_version": "d7131633",
+      "content_hash": "ddaf2ab5a59f76aa03c2b95fd552b05679557ebeee0f168ae3b2a64cad89b0fa",
       "dossier_path": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "promoted_rules": [
@@ -258876,6 +258881,11 @@
           "number": 15038,
           "title": "compare the crossed links on a warm run",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15678,
+          "title": "fix!: exit 2 for an unwritten report file, a minTokens of 0 and an invalid --sin",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258883,7 +258893,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T05:47:42.453Z",
+      "verified_at": "2026-12-23T22:37:49.705Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258923,10 +258933,10 @@
       "relative_path": "08_VERIFICATION/fallow-rs-fallow-verification-protocol-empirical-defect-shield-for-fallow-rs-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs/fallow",
       "repository": "fallow-rs/fallow",
-      "source_version": "a7ae0fee",
-      "content_hash": "26e98bcafcbb7a4a4eac5cd92a247fd20cbe2286a07e20f477a350e1c8d1847c",
+      "source_version": "d7131633",
+      "content_hash": "2e6ebf11aaa869a39bffb046bd5ebdaef5c68dd41e6d4b5282a2f1dad14f6333",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T05:47:44.302Z"
+      "persisted_at": "2026-12-23T22:37:51.538Z"
     },
     "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf": {
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
@@ -259060,9 +259070,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs-fallow-learnings",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "355999cc12a76c2f3deb1ef903b5c0dc654510eb059e785ab132f6362b95a2d3",
+      "content_hash": "b55b1977cd7a98d5235f9e8ab578497dbd5590ea81a27d58f73d9f258b8ec226",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T05:48:42.170Z"
+      "persisted_at": "2026-12-23T22:38:41.705Z"
     },
     "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment": {
       "item_id": "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment",
@@ -265453,10 +265463,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "repository": "paradedb/paradedb",
-      "source_version": "66906666",
-      "content_hash": "8bbfb8aad7c76218df329cfd380fe7f1075d8af88dcc95532e0cc7186c0a06df",
+      "source_version": "619a62fd",
+      "content_hash": "bd0f2b541b48918292ef7beaee84145527f510c5aaf746aaceb6413e880f8768",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T06:52:59.672Z"
+      "persisted_at": "2026-12-23T22:38:02.475Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i",
@@ -283691,9 +283701,9 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c3699c3f9e984b8935418f39fa3700e8965bbce38d3d949e2da41c362addaec",
+      "content_hash": "a4ccc3da51e4fc0671e8b0b2ac9c1bf40f06ea86bafb6b4d5a68c2523464d59c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T00:13:01.092Z"
+      "persisted_at": "2026-12-23T22:38:46.122Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings",
@@ -283703,9 +283713,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for paradedb-paradedb-learnings",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "c7661a03e8064b15a8624c44482afd18cc0356ef5dc1b34f813de6d1172192a7",
+      "content_hash": "c42d6a487f973ca66a1261baf49989e8f77273945e303e3a6e6278e3200138ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T00:13:01.490Z"
+      "persisted_at": "2026-12-23T22:38:46.479Z"
     },
     "rule-8794": {
       "learning_id": "rule-8794",
@@ -284636,10 +284646,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "repository": "fallow-rs/fallow",
-      "source_version": "a7ae0fee",
-      "content_hash": "ef4134ffcc9276731e697bbdad8fe6f359b4f59eaeda259327924eb703b98909",
+      "source_version": "d7131633",
+      "content_hash": "d013f0f9204e9e2e6dc7da247e92371cd739140b48708c34d2fbb28d94a8a506",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T05:47:43.968Z"
+      "persisted_at": "2026-12-23T22:37:50.928Z"
     },
     "learn-github-sozercan-kaset": {
       "learning_id": "learn-github-sozercan-kaset",
@@ -284800,9 +284810,9 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "f6992fe97eb4cf77c1737e57d5df92afc7358145f473ba4fabb73f7bbc2c6429",
+      "content_hash": "6b01315452e709a49188ccd4d45af8594b17c0e436d573356a38eb76ca167165",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T05:48:41.779Z"
+      "persisted_at": "2026-12-23T22:38:41.016Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -308624,7 +308634,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/OrcaSAQ-2-27B",
       "source_version": "hf-orcarouter-orcasaq-2-27b",
-      "content_hash": "6cfc8491bc4becf3bf8e7145c278aeceff14af73f9e9c587bc7ee2b1ae766eef",
+      "content_hash": "485bb1fcf1be7bbae5fe96301b09fbd5001a3165185f18694e20ec23703e111b",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md",
       "promoted_rules": [],
@@ -308633,7 +308643,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T01:09:50.971Z",
+      "verified_at": "2026-12-23T22:37:46.009Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -410349,10 +410359,10 @@
       "relative_path": "12_DECISIONS/ADR-fallow-rs-fallow-adr-subsystem-boundary-modular-decoupling-in-fallow-rs-fallow.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in fallow-rs/fallow",
       "repository": "fallow-rs/fallow",
-      "source_version": "cf74c301",
-      "content_hash": "73d71424655be1bb7ca078a6700fef42534dc5618ef80a1476df5b035fabaab8",
+      "source_version": "d7131633",
+      "content_hash": "15da6340817776dd2bc52211bb430e5ab83923031ccd86e928fcdfc5800d34e6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T07:05:48.202Z"
+      "persisted_at": "2026-12-23T22:37:51.252Z"
     },
     "rule-11525": {
       "learning_id": "rule-11525",
@@ -410426,9 +410436,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in fallow-rs-fallow-learnings",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd7cf2235908ad02f46f675a3978991626760d907019b120a6b54740f323453a",
+      "content_hash": "9e7679dddcdaa5fc0abcb9aacb6a8ea26e27aebe22f7ec8ce0bdeddae5ee273c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T07:06:04.286Z"
+      "persisted_at": "2026-12-23T22:38:41.381Z"
     },
     "candidate_directive-java-resolve-repositories-from-pom-xml-parent-poms-and-imported-boms-as-maven": {
       "item_id": "candidate_directive-java-resolve-repositories-from-pom-xml-parent-poms-and-imported-boms-as-maven",
@@ -566409,6 +566419,58 @@
       "content_hash": "5e4f42e3ae8f7d36e5b854cbd0e83a1385e7f0052c125ad1df16c70d28a7c5e0",
       "domain_letter": "H",
       "persisted_at": "2026-12-23T22:24:58.225Z"
+    },
+    "rule-15678": {
+      "learning_id": "rule-15678",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15678,
+      "title": "fix!: exit 2 for an unwritten report file, a minTokens of 0 and an invalid --sin",
+      "source_url": "https://github.com/fallow-rs/fallow",
+      "source_version": "d7131633",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T22:37:49.705Z"
+    },
+    "candidate_directive-fix-exit-2-for-an-unwritten-report-file-a-mintokens-of-0-and-an-invalid-sin": {
+      "item_id": "candidate_directive-fix-exit-2-for-an-unwritten-report-file-a-mintokens-of-0-and-an-invalid-sin",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SB1B-fix-exit-2-for-an-unwritten-report-file-a-mintokens-of-0-and-an-invalid-sin.md",
+      "title": "fix!: exit 2 for an unwritten report file, a minTokens of 0 and an invalid --sin",
+      "repository": "fallow-rs-fallow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e25a70e33217431a33997640aeba4b6658161f8b22094a50f11df008652c92e5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-23T22:38:40.608Z"
+    },
+    "rule-15679": {
+      "learning_id": "rule-15679",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15679,
+      "title": "Join Scan declines subqueries the enclosing query does not bound",
+      "source_url": "https://github.com/paradedb/paradedb",
+      "source_version": "619a62fd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T22:38:01.316Z"
+    },
+    "candidate_directive-join-scan-declines-subqueries-the-enclosing-query-does-not-bound": {
+      "item_id": "candidate_directive-join-scan-declines-subqueries-the-enclosing-query-does-not-bound",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SEZ8-join-scan-declines-subqueries-the-enclosing-query-does-not-bound.md",
+      "title": "Join Scan declines subqueries the enclosing query does not bound",
+      "repository": "paradedb-paradedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7e8aa1362b720452b1a24d47f8e039c9ba1c4fbc795139e92a8ce3c7f2a2e0d1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T22:38:45.717Z"
     }
   },
   "ai-builder-brain": {

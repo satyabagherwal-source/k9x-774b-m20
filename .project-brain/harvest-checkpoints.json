@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T22:24:47.255Z",
+  "last_updated": "2026-12-23T22:38:01.722Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -545,14 +545,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-orcasaq-2-27b",
-      "content_hash": "6cfc8491bc4becf3bf8e7145c278aeceff14af73f9e9c587bc7ee2b1ae766eef",
-      "verified_at": "2026-12-19T01:09:51.447Z",
+      "content_hash": "485bb1fcf1be7bbae5fe96301b09fbd5001a3165185f18694e20ec23703e111b",
+      "verified_at": "2026-12-23T22:37:46.447Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T01:09:51.447Z"
+      "last_updated": "2026-12-23T22:37:46.447Z"
     },
     "TaichuAI/ZDTaichu5.0-9B": {
       "repository": "TaichuAI/ZDTaichu5.0-9B",
@@ -4896,14 +4896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fallow-rs-fallow",
-      "content_hash": "c31eaa4a8cb97dec6a5515fae8b12917663db382c75d8d5e6c59ce4b2f0190d3",
-      "verified_at": "2026-12-23T05:47:43.090Z",
+      "content_hash": "ddaf2ab5a59f76aa03c2b95fd552b05679557ebeee0f168ae3b2a64cad89b0fa",
+      "verified_at": "2026-12-23T22:37:50.185Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T05:47:43.090Z"
+      "last_updated": "2026-12-23T22:37:50.185Z"
     },
     "expo/create-react-native-app": {
       "repository": "expo/create-react-native-app",
@@ -11361,14 +11361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-paradedb-paradedb",
-      "content_hash": "e56751593018d61e7fcf65201cbdc56f6ca5971ae628db7d7252d586b0fa7db2",
-      "verified_at": "2026-12-22T06:52:58.810Z",
+      "content_hash": "e3c931e93c7f78667d773e754007bfdfbfbb8ac1bee502f86adcd861756a2354",
+      "verified_at": "2026-12-23T22:38:01.722Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T06:52:58.810Z"
+      "last_updated": "2026-12-23T22:38:01.722Z"
     },
     "imsnif/diskonaut": {
       "repository": "imsnif/diskonaut",

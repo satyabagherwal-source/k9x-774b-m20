@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-RZGM",
-    "timestamp": "2026-12-22T00:27:03.622Z",
-    "repository": "gocd/gocd",
-    "learningId": "learn-github-gocd-gocd",
-    "contentHash": "6bf771b2e0c6dd9c26dc2d5a319a750a454155465407559a167002e60cf48d34",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-S2WI",
-    "timestamp": "2026-12-22T00:27:08.082Z",
-    "repository": "Mintplex-Labs/anything-llm",
-    "learningId": "learn-github-mintplex-labs-anything-llm",
-    "contentHash": "b3e98610be6b18acd756a3094f5522bf1feb9df944393a41b0f351d9d295d276",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-A79A",
-    "timestamp": "2026-12-22T00:41:13.534Z",
-    "repository": "webrtc-rs/webrtc",
-    "learningId": "learn-github-webrtc-rs-webrtc",
-    "contentHash": "cf14960201babe436e95a4614f0289f262800769be0b93703e87431406ea9c53",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-AGJP",
     "timestamp": "2026-12-22T00:41:25.573Z",
     "repository": "meilisearch/meilisearch",
@@ -7490,6 +7445,51 @@
     "repository": "databendlabs/databend",
     "learningId": "learn-github-databendlabs-databend",
     "contentHash": "b7de17b4568f92edaf85fdfc9e4d6b491dfd9de9d78506646dd307207b27449d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-R58E",
+    "timestamp": "2026-12-23T22:37:46.430Z",
+    "repository": "orcarouter/OrcaSAQ-2-27B",
+    "learningId": "learn-huggingface-orcarouter-orcasaq-2-27b",
+    "contentHash": "485bb1fcf1be7bbae5fe96301b09fbd5001a3165185f18694e20ec23703e111b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-R848",
+    "timestamp": "2026-12-23T22:37:50.168Z",
+    "repository": "fallow-rs/fallow",
+    "learningId": "learn-github-fallow-rs-fallow",
+    "contentHash": "ddaf2ab5a59f76aa03c2b95fd552b05679557ebeee0f168ae3b2a64cad89b0fa",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-RH0P",
+    "timestamp": "2026-12-23T22:38:01.705Z",
+    "repository": "paradedb/paradedb",
+    "learningId": "learn-github-paradedb-paradedb",
+    "contentHash": "e3c931e93c7f78667d773e754007bfdfbfbb8ac1bee502f86adcd861756a2354",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

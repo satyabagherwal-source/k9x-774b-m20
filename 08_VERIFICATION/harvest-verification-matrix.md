@@ -21423,3 +21423,7 @@
 | `CYCLE-20261223-A2DR` | `2026-12-23T22:24:29.583Z` | `ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`afd96eea...`) |
 | `CYCLE-20261223-ABOA` | `2026-12-23T22:24:41.626Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15676` | Yes (`8ee18c86...`) |
 | `CYCLE-20261223-AG02` | `2026-12-23T22:24:47.234Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15677` | Yes (`b7de17b4...`) |
+| `CYCLE-20261223-R58E` | `2026-12-23T22:37:46.430Z` | `orcarouter/OrcaSAQ-2-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md` | Yes (`485bb1fc...`) |
+| `CYCLE-20261223-R848` | `2026-12-23T22:37:50.168Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15678` | Yes (`ddaf2ab5...`) |
+| `CYCLE-20261223-RH0P` | `2026-12-23T22:38:01.705Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15679` | Yes (`e3c931e9...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T22:38:39.770Z` | `fallow-rs-fallow` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-7B740D2C` [Domain H] | Yes (`17ca5b28...`) |

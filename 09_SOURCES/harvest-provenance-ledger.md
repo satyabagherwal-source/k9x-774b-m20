@@ -21456,3 +21456,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-23T22:24:29.590Z |
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `ae6d1148` | Multi-dimensional audit evidence | 2026-12-23T22:24:41.633Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `90e0df0b` | Multi-dimensional audit evidence | 2026-12-23T22:24:47.241Z |
+| `learn-huggingface-orcarouter-orcasaq-2-27b` | `https://huggingface.co/orcarouter/OrcaSAQ-2-27B` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-23T22:37:46.437Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `d7131633` | Multi-dimensional audit evidence | 2026-12-23T22:37:50.175Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `619a62fd` | Multi-dimensional audit evidence | 2026-12-23T22:38:01.712Z |
+| `learn-dom-h-7b740d2c` | `project://fallow-rs-fallow` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | 2026-12-23T22:38:39.770Z |

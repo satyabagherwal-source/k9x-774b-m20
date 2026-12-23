@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T22:24:59.462Z",
+  "last_updated": "2026-12-23T22:38:46.798Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-23T20:02:11.402Z",
@@ -448,7 +448,7 @@
       "staged_for_review": 1
     },
     "fallow-rs-fallow-learnings.md": {
-      "processed_at": "2026-12-23T05:48:38.770Z",
+      "processed_at": "2026-12-23T22:38:39.770Z",
       "promoted_canonical": 1,
       "staged_for_review": 1
     },
@@ -1298,7 +1298,7 @@
       "staged_for_review": 1
     },
     "paradedb-paradedb-learnings.md": {
-      "processed_at": "2026-12-21T00:12:59.048Z",
+      "processed_at": "2026-12-23T22:38:44.265Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1968,7 +1968,7 @@
       "staged_for_review": 1
     },
     "hf-orcarouter-orcasaq-2-27b-learnings.md": {
-      "processed_at": "2026-12-19T01:10:13.637Z",
+      "processed_at": "2026-12-23T22:38:42.054Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5258,7 +5258,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 13296,
-  "total_canonical_promoted": 1183,
-  "total_staged_for_review": 9824
+  "total_dossiers_evaluated": 13299,
+  "total_canonical_promoted": 1184,
+  "total_staged_for_review": 9826
 }
