@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-BD2W",
-    "timestamp": "2026-12-21T23:18:08.888Z",
-    "repository": "fastapi/fastapi",
-    "learningId": "learn-github-fastapi-fastapi",
-    "contentHash": "4ae15890abdd194caa278f26e40d1bef304dbc85ee6e0aba2e1179f8803a2791",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-BFED",
     "timestamp": "2026-12-21T23:18:11.893Z",
     "repository": "encoredev/encore",
@@ -7492,6 +7477,21 @@
     "contentHash": "30628b5a2d3ace312f0a0afb98e5cc6a2b723827abd195680cd97f983f2f95ed",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-9K8W",
+    "timestamp": "2026-12-23T21:00:07.232Z",
+    "repository": "XingChen-AGI/Xing4.0-29B-A4B",
+    "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
+    "contentHash": "4dcd3d28e96f1bb0ba9bfe492cc647b4763dd7b3f16cd5dc2e9906609d04e372",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

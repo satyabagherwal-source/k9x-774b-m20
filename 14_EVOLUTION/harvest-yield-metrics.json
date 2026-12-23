@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T20:47:26.473Z",
-  "total_cycles_completed": 20088,
-  "total_learnings_persisted": 20088,
+  "last_updated": "2026-12-23T21:00:07.245Z",
+  "total_cycles_completed": 20089,
+  "total_learnings_persisted": 20089,
   "total_rules_promoted": 16947,
   "history": [
-    {
-      "timestamp": "2026-12-23T03:10:50.142Z",
-      "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
-      "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T03:10:52.843Z",
       "repository": "sharkdp/bat",
@@ -1403,6 +1396,13 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T21:00:07.245Z",
+      "repository": "XingChen-AGI/Xing4.0-29B-A4B",
+      "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

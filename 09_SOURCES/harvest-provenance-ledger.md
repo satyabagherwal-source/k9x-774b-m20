@@ -21437,3 +21437,4 @@ Every entry in this ledger must capture:
 | `learn-github-ryze-ai-adgent-marketing-engineering-skills` | `https://github.com/Ryze-AI-Adgent/marketing-engineering-skills` | `401a5701` | Multi-dimensional audit evidence | 2026-12-23T20:47:05.165Z |
 | `learn-huggingface-viggle-qwen-image-2-1-viggle-turbo` | `https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-23T20:47:08.729Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b1b12a48` | Multi-dimensional audit evidence | 2026-12-23T20:47:26.464Z |
+| `learn-huggingface-xingchen-agi-xing4-0-29b-a4b` | `https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-23T21:00:07.239Z |
