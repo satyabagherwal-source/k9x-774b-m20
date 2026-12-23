@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T20:18:12.754Z",
+  "last_updated": "2026-12-23T20:32:05.573Z",
   "total_verified_learnings": 9395,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40223,
+  "total_items": 40225,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e119a843c5401fe92c318dbd44548cb2866c529332176afb712ba8cd80413a0",
+      "content_hash": "3518fc29e077927ac418460847c72df679fce402f4e8dc34af9ef95453d76b5d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T08:45:08.820Z"
+      "persisted_at": "2026-12-23T20:32:05.168Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f23ee146d737ea1f03e40e370ec03c9b5556fcd13ae829926ee8f16459cdb470",
+      "content_hash": "6aafb9394c7de3d2810c911d4b27f362eb939c6c0c5cb9da40b3c21d5746188d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T08:45:09.240Z"
+      "persisted_at": "2026-12-23T20:32:05.573Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -228231,8 +228231,8 @@
       "slug": "nats-io-nats-server",
       "platform": "github",
       "source_url": "https://github.com/nats-io/nats-server",
-      "source_version": "ef851475",
-      "content_hash": "74514138420436b8b85177de42671a7d27d826f7f8db71f765ffddaac9dd6f44",
+      "source_version": "16441874",
+      "content_hash": "44215ae75036addc8fb9b379ccd7e091ce01844fca98cca4f01a9d7b9fc5e790",
       "dossier_path": "07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
       "promoted_rules": [
@@ -228360,6 +228360,11 @@
           "number": 15450,
           "title": "copy subject on cache insert in canSubscribeInternal",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15669,
+          "title": "[FIXED] Push consumer only redelivers a failed delivery after AckWait",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228367,7 +228372,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T14:12:06.350Z",
+      "verified_at": "2026-12-23T20:31:53.095Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228409,10 +228414,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "repository": "nats-io/nats-server",
-      "source_version": "ef851475",
-      "content_hash": "29808d89429ce3250322b97327c8d79c5dcac473e260baf43641e9ac172c9b40",
+      "source_version": "16441874",
+      "content_hash": "c9f1efa0e7d805f5356949b9652903d1d47519ee9b6179246305ce9cde6d8311",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T14:12:07.488Z"
+      "persisted_at": "2026-12-23T20:31:54.681Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server",
@@ -228421,10 +228426,10 @@
       "relative_path": "08_VERIFICATION/nats-io-nats-server-verification-protocol-empirical-defect-shield-for-nats-io-na.md",
       "title": "Verification Protocol: Empirical Defect Shield for nats-io/nats-server",
       "repository": "nats-io/nats-server",
-      "source_version": "ef851475",
-      "content_hash": "b938a31e070db773827d22e8961fda88c5bd229851012dd3bc509f20857631a9",
+      "source_version": "16441874",
+      "content_hash": "5f83ef38181dbb9db923ffe89cbef35b96518b48b561af242ed092d5ff936d5d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T14:12:07.764Z"
+      "persisted_at": "2026-12-23T20:31:55.134Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meituan-longcat-longcat-2-5-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meituan-longcat-longcat-2-5-learnings-core-in",
@@ -228458,9 +228463,9 @@
       "title": "Technical Construction Intelligence: nats-io-nats-server-learnings Core Invariants",
       "repository": "nats-io-nats-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "88c1aa87eb2a38506e39276bf479dec243d45797fe586e52d8b2b5d32b2667aa",
+      "content_hash": "6f68852c1369c61f76e3d57685a5608fe8fee3d03882d28e743328994e398ef3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T14:12:21.040Z"
+      "persisted_at": "2026-12-23T20:32:01.771Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server-learnings",
@@ -228470,9 +228475,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nats-io-nats-server-learnings",
       "repository": "nats-io-nats-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d0f37c14e383e2565c8379a5c7f6a89728181bfb8cee24dd66bce03566e1902",
+      "content_hash": "478af3c52023fac858a5adc0ebdd87361ea568c5aa7fcddebe087c12b89802e8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T14:12:21.321Z"
+      "persisted_at": "2026-12-23T20:32:02.226Z"
     },
     "learn-huggingface-meta-llama-meta-llama-3-8b-instruct": {
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
@@ -307401,7 +307406,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
       "source_version": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
-      "content_hash": "08e1d2ce9e324bc7ec4d6b809ab6042080c49f00278ffbcbc168cd59bf78ff01",
+      "content_hash": "770e6ec674d4c637674e1bf26cb02439ad1777cf6f3003c8570ade0568c22609",
       "dossier_path": "07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md",
       "promoted_rules": [
@@ -307426,7 +307431,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T23:17:28.200Z",
+      "verified_at": "2026-12-23T20:31:42.394Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -307443,9 +307448,9 @@
       "title": "Research & Knowledge Intelligence: prism-ml/Ternary-Bonsai-2-27B-gguf Core Invariants",
       "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
       "source_version": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
-      "content_hash": "d226ea8f0dc6fc88992b57d860933d02363b2ed2a91f6fa7e9261d19a6f55656",
+      "content_hash": "415fbf7a6c39844a7a6a8edb522d1a1be41a96c26db2ea884665787200f79a9b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T23:17:29.116Z"
+      "persisted_at": "2026-12-23T20:31:43.469Z"
     },
     "rule-9104": {
       "learning_id": "rule-9104",
@@ -307493,9 +307498,9 @@
       "title": "Research & Knowledge Intelligence: hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings Core Invariants",
       "repository": "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "adfeae877a690b7d98e9329cf71302671a4e2d0876c654318ca2859638194789",
+      "content_hash": "aa13a186abb05096fdefe05bf82098c0a4494bc12631a8ef25ad4c80d9d7be98",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T23:17:49.027Z"
+      "persisted_at": "2026-12-23T20:31:58.938Z"
     },
     "agent_contract-agent-contract-skyhook-io-radar-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-skyhook-io-radar-learnings-autonomous-specialist-persona",
@@ -321501,9 +321506,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "b36c5fc1fa99cba8ce1b791ffaa217bd1cd203ee35b01521e3b3db3403cbb3e1",
+      "content_hash": "f124ff7846d50ddf74e1c35d8014153c64741265ac05418be3bdee73c5fa94ef",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T08:45:08.338Z"
+      "persisted_at": "2026-12-23T20:32:04.712Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -558150,13 +558155,13 @@
       "item_id": "candidate_directive-daemon-reconcile-watcher-after-saved-scan-rules-change",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-0CW2-daemon-reconcile-watcher-after-saved-scan-rules-change.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-9HMP-daemon-reconcile-watcher-after-saved-scan-rules-change.md",
       "title": "daemon): reconcile watcher after saved scan rules change",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a96271a6acdebf09fae61952b97a1955f087b2b6d8b47a1d4ffe3c1ac27907c",
+      "content_hash": "67e607dc862d7b8fd445d81f4c667ac60d02471fcde9799cbddce99db501595d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T08:45:07.779Z"
+      "persisted_at": "2026-12-23T20:32:04.226Z"
     },
     "rule-15441": {
       "learning_id": "rule-15441",
@@ -565907,6 +565912,32 @@
       "content_hash": "40d3fcb7717f6322f8e9e2c4389a96531e4806c16abccc2a7088f3503718a8d0",
       "domain_letter": "H",
       "persisted_at": "2026-12-23T20:02:05.967Z"
+    },
+    "rule-15669": {
+      "learning_id": "rule-15669",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15669,
+      "title": "[FIXED] Push consumer only redelivers a failed delivery after AckWait",
+      "source_url": "https://github.com/nats-io/nats-server",
+      "source_version": "16441874",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T20:31:53.095Z"
+    },
+    "candidate_directive-fixed-push-consumer-only-redelivers-a-failed-delivery-after-ackwait": {
+      "item_id": "candidate_directive-fixed-push-consumer-only-redelivers-a-failed-delivery-after-ackwait",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9FCJ-fixed-push-consumer-only-redelivers-a-failed-delivery-after-ackwait.md",
+      "title": "[FIXED] Push consumer only redelivers a failed delivery after AckWait",
+      "repository": "nats-io-nats-server-learnings",
+      "source_version": "HEAD",
+      "content_hash": "26cde7b10b5a1c1b12b5362523014fd219c0a3fd3951d3e26f898516240c6568",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T20:32:01.268Z"
     }
   },
   "ai-builder-brain": {

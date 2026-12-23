@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-AXT0",
-    "timestamp": "2026-12-21T22:49:49.476Z",
-    "repository": "aws/aws-cdk",
-    "learningId": "learn-github-aws-aws-cdk",
-    "contentHash": "e88cb8fecaf6a5b02da2f03378d45e7822f149dc80edc79b93c8ce5e58a04c1f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-URH8",
-    "timestamp": "2026-12-21T23:05:14.396Z",
-    "repository": "actix/actix-web",
-    "learningId": "learn-github-actix-actix-web",
-    "contentHash": "68104ed89abd0cfc468ec922a81e1c41f41b6aca2ddc529c0db790d259bd20e0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-UW70",
     "timestamp": "2026-12-21T23:05:20.508Z",
     "repository": "infracost/infracost",
@@ -7492,6 +7462,36 @@
     "contentHash": "8033647b0158b782f93422b46f791e94034652bbf2487b705afe3fc19adc8da1",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-919T",
+    "timestamp": "2026-12-23T20:31:43.025Z",
+    "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+    "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
+    "contentHash": "770e6ec674d4c637674e1bf26cb02439ad1777cf6f3003c8570ade0568c22609",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-99J7",
+    "timestamp": "2026-12-23T20:31:53.731Z",
+    "repository": "nats-io/nats-server",
+    "learningId": "learn-github-nats-io-nats-server",
+    "contentHash": "44215ae75036addc8fb9b379ccd7e091ce01844fca98cca4f01a9d7b9fc5e790",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

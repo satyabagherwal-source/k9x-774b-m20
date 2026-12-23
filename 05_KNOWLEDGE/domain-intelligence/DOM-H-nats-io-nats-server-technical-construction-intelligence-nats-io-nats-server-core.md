@@ -4,24 +4,24 @@
 {
   "source_repository": "nats-io/nats-server",
   "source_url": "https://github.com/nats-io/nats-server",
-  "source_version": "ef851475",
+  "source_version": "16441874",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T14:12:07.164Z",
+  "timestamp": "2026-12-23T20:31:54.208Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nats-io-nats-server",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nats-io/nats-server](https://github.com/nats-io/nats-server) (Revision: `ef851475`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T14:12:07.164Z`  
+> **Provenance**: Harvested from [nats-io/nats-server](https://github.com/nats-io/nats-server) (Revision: `16441874`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T20:31:54.208Z`  
 > **Learning ID**: `learn-github-nats-io-nats-server`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nats-io/nats-server:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats-server](https://github.com/nats-io/nats-server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T14:12:05.149Z  
+> **Harvest Timestamp**: 2026-12-23T20:31:51.440Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: High-Performance server for NATS.io, the cloud and edge native messaging system.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 21413 stars
+- **Stars / Engagement**: 21423 stars
 
 ---
 
@@ -628,6 +628,20 @@ func parseHostPort(hostPort string, defaultPort int) (host string, port int, err
 	return "", -1, errors.New("no hostport specified")
 }
 
+// Parse a comma-separated list of host/port strings, using defaultPort when one has no port.
+func parseHostPorts(hostPorts string, defaultPort int) ([]hostPort, error) {
+	var hps []hostPort
+	for _, hp := range strings.Split(hostPorts, ",") {
+		// Trim first, a leading space hides the brackets of an IPv6 address.
+		host, port, err := parseHostPort(strings.TrimSpace(hp), defaultPort)
+		if err != nil {
+			return nil, err
+		}
+		hps = append(hps, hostPort{host, port})
+	}
+	return hps, nil
+}
+
 // Returns true if URL u1 represents the same URL than u2,
 // false otherwise.
 func urlsAreEqual(u1, u2 *url.URL) bool {
@@ -799,25 +813,7 @@ func copyBytes(src []byte) []byte {
 	return dst
 }
 
-// copyStrings make a new slice of the same size than `src` and copy its content.
-// If `src` is nil, then this returns `nil`
-func copyStrings(src []string) []string {
-	if src == nil {
-		return nil
-	}
-	dst := make([]string, len(src))
-	copy(dst, src)
-	return dst
-}
-
-// Returns a byte slice for the INFO protocol.
-func generateInfoJSON(info *Info) []byte {
-	b, _ := json.Marshal(info)
-	pcs := [][]byte{[]byte("INFO"), b, []byte(CR_LF)}
-	return bytes.Join(pcs, []byte(" "))
-}
-
-// parallelTaskQueue starts a number of g
+// copyStrings make a n
 ```
 
 ### Core Architecture Module: `conf/fuzz.go`
@@ -2303,9 +2299,9 @@ func SetOCSPStatus(t *testing.T, ocspURL, certPEM string, status int) {
 
 ```
 
-### Core Architecture Module: `logger/log.go`
+### Core Architecture Module: `internal/subject/tokenize.go`
 ```
-// Copyright 2012-2025 The NATS Authors
+// Copyright 2026 The NATS Authors
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
@@ -2318,397 +2314,89 @@ func SetOCSPStatus(t *testing.T, ocspURL, certPEM string, status int) {
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package logger provides logging facilities for the NATS server
-package logger
+// Package subject provides helpers for NATS subject tokens.
+package subject
 
 import (
-	"fmt"
-	"log"
-	"os"
-	"path/filepath"
-	"strings"
-	"sync"
-	"sync/atomic"
-	"time"
+	"encoding/binary"
+	"math/bits"
 )
 
-// Default file permissions for log files.
-const defaultLogPerms = os.FileMode(0640)
-
-// Logger is the server logger
-type Logger struct {
-	sync.Mutex
-	logger     *log.Logger
-	debug      bool
-	trace      bool
-	infoLabel  string
-	warnLabel  string
-	errorLabel string
-	fatalLabel string
-	debugLabel string
-	traceLabel string
-	fl         *fileLogger
-}
-
-type LogOption interface {
-	isLoggerOption()
-}
-
-// LogUTC controls whether timestamps in the log output should be UTC or local time.
-type LogUTC bool
-
-func (l LogUTC) isLoggerOption() {}
-
-func logFlags(time bool, opts ...LogOption) int {
-	flags := 0
-	if time {
-		flags = log.LstdFlags | log.Lmicroseconds
+// Tokenize subject into the given tokens slice.
+func Tokenize(tokens []string, subject string) []string {
+	data := []byte(subject)
+	start, offset := 0, 0
+	for len(data)-offset >= 8 {
+		word := binary.LittleEndian.Uint64(data[offset : offset+8])
+		for mask := subjectDotMask(word); mask != 0; mask = removeFirstDot(mask) {
+			end := offset + firstDotIndex(mask)
+			tokens = append(tokens, subject[start:end])
+			start = end + 1
+		}
+		offset += 8
 	}
-
-	for _, opt := range opts {
-		switch v := opt.(type) {
-		case LogUTC:
-			if time && bool(v) {
-				flags |= log.LUTC
-			}
+	for i := offset; i < len(subject); i++ {
+		if subject[i] == '.' {
+			tokens = append(tokens, subject[start:i])
+			start = i + 1
 		}
 	}
-
-	return flags
+	return append(tokens, subject[start:])
 }
 
-// NewStdLogger creates a logger with output directed to Stderr
-func NewStdLogger(time, debug, trace, colors, pid bool, opts ...LogOption) *Logger {
-	flags := logFlags(time, opts...)
-
-	pre := ""
-	if pid {
-		pre = pidPrefix()
+// TokenizeNoEmpty is like Tokenize but returns nil if subject contains an empty token.
+func TokenizeNoEmpty(tokens []string, subject string) []string {
+	data := []byte(subject)
+	start, offset := 0, 0
+	for len(data)-offset >= 8 {
+		word := binary.LittleEndian.Uint64(data[offset : offset+8])
+		for mask := subjectDotMask(word); mask != 0; mask = removeFirstDot(mask) {
+			end := offset + firstDotIndex(mask)
+			if end == start {
+				return nil
+			}
+			tokens = append(tokens, subject[start:end])
+			start = end + 1
+		}
+		offset += 8
 	}
-
-	l := &Logger{
-		logger: log.New(os.Stderr, pre, flags),
-		debug:  debug,
-		trace:  trace,
+	for i := offset; i < len(subject); i++ {
+		if subject[i] == '.' {
+			if i == start {
+				return nil
+			}
+			tokens = append(tokens, subject[start:i])
+			start = i + 1
+		}
 	}
-
-	if colors {
-		setColoredLabelFormats(l)
-	} else {
-		setPlainLabelFormats(l)
-	}
-
-	return l
-}
-
-// NewFileLogger creates a logger with output directed to a file
-func NewFileLogger(filename string, time, debug, trace, pid bool, opts ...LogOption) *Logger {
-	flags := logFlags(time, opts...)
-
-	pre := ""
-	if pid {
-		pre = pidPrefix()
-	}
-
-	fl, err := newFileLogger(filename, pre, time)
-	if err != nil {
-		log.Fatalf("error opening file: %v", err)
+	if start >= len(subject) {
 		return nil
 	}
-
-	l := &Logger{
-		logger: log.New(fl, pre, flags),
-		debug:  debug,
-		trace:  trace,
-		fl:     fl,
-	}
-	fl.Lock()
-	fl.l = l
-	fl.Unlock()
-
-	setPlainLabelFormats(l)
-	return l
+	return append(tokens, subject[start:])
 }
 
-type writerAndCloser interface {
-	Write(b []byte) (int, error)
-	Close() error
-	Name() string
+// firstDotIndex returns the byte index of the first dot in a nonzero mask.
+func firstDotIndex(mask uint64) int {
+	return bits.TrailingZeros64(mask) / 8
 }
 
-type fileLogger struct {
-	out       int64
-	canRotate int32
-	sync.Mutex
-	l           *Logger
-	f           writerAndCloser
-	limit       int64
-	olimit      int64
-	pid         string
-	time        bool
-	closed      bool
-	maxNumFiles int
+// removeFirstDot clears the lowest set bit, which marks the first dot.
+func removeFirstDot(mask uint64) uint64 {
+	return mask & (mask - 1)
 }
 
-func newFileLogger(filename, pidPrefix string, time bool) (*fileLogger, error) {
-	fileflags := os.O_WRONLY | os.O_APPEND | os.O_CREATE
-	f, err := os.OpenFile(filename, fileflags, defaultLogPerms)
-	if err != nil {
-		return nil, err
-	}
-	stats, err := f.Stat()
-	if err != nil {
-		f.Close()
-		return nil, err
-	}
-	fl := &fileLogger{
-		canRotate: 0,
-		f:         f,
-		out:       stats.Size(),
-		pid:       pidPrefix,
-		time:      time,
-	}
-	return fl, nil
-}
-
-func (l *fileLogger) setLimit(limit int64) {
-	l.Lock()
-	l.olimit, l.limit = limit, limit
-	atomic.StoreInt32(&l.canRotate, 1)
-	rotateNow := l.out > l.limit
-	l.Unlock()
-	if rotateNow {
-		l.l.Noticef("Rotating logfile...")
-	}
-}
-
-func (l *fileLogger) setMaxNumFiles(max int) {
-	l.Lock()
-	l.maxNumFiles = max
-	l.Unlock()
-}
-
-func (l *fileLogger) logDirect(label, format string, v ...any) int {
-	var entrya = [256]byte{}
-	var entry = entrya[:0]
-	if l.pid != "" {
-		entry = append(entry, l.pid...)
-	}
-	if l.time {
-		now := time.Now()
-		year, month, day := now.Date()
-		hour, min, sec := now.Clock()
-		microsec := now.Nanosecond() / 1000
-		entry = append(entry, fmt.Sprintf("%04d/%02d/%02d %02d:%02d:%02d.%06d ",
-			year, month, day, hour, min, sec, microsec)...)
-	}
-	entry = append(entry, label...)
-	entry = append(entry, fmt.Sprintf(format, v...)...)
-	entry = append(entry, '\r', '\n')
-	l.f.Write(entry)
-	return len(entry)
-}
-
-func (l *fileLogger) logPurge(fname string) {
-	var backups []string
-	lDir := filepath.Dir(fname)
-	lBase := filepath.Base(fname)
-	entries, err := os.ReadDir(lDir)
-	if err != nil {
-		l.logDirect(l.l.errorLabel, "Unable to read directory %q for log purge (%v), will attempt next rotation", lDir, err)
-		return
-	}
-	for _, entry := range entries {
-		if entry.IsDir() || entry.Name() == lBase || !strings.HasPrefix(entry.Name(), lBase) {
-			continue
-		}
-		if stamp, found := strings.CutPrefix(entry.Name(), fmt.Sprintf("%s%s", lBase, ".")); found {
-			_, err := time.Parse("2006:01:02:15:04:05.999999999", strings.Replace(stamp, ".", ":", 5))
-			if err == nil {
-				backups = append(backups, entry.Name())
-			}
-		}
-	}
-	currBackups := len(backups)
-	maxBackups := l.maxNumFiles - 1
-	if currBackups > maxBackups {
-		// backups sorted oldest to latest based on timestamped lexical filename (ReadDir)
-		for i := 0; i < currBackups-maxBackups; i++ {
-			if err := os.Remove(filepath.Join(lDir, string(os.PathSeparator), backups[i])); err != nil {
-				l.logDirect(l.l.errorLabel, "Unable to remove backup log file %q (%v), will attempt next rotation", backups[i], err)
-				// Bail fast, we'll try again next rotation
-				return
-			}
-			l.logDirect(l.l.infoLabel, "Purged log file %q", backups[i])
-		}
-	}
-}
-
-func (l *fileLogger) Write(b []byte) (int, error) {
-	if atomic.LoadInt32(&l.canRotate) == 0 {
-		n, err := l.f.Write(b)
-		if err == nil {
-			atomic.AddInt64(&l.out, int64(n))
-		}
-		return n, err
-	}
-	l.Lock()
-	n, err := l.f.Write(b)
-	if err == nil {
-		l.out += int64(n)
-		if l.out > l.limit {
-			if err := l.f.Close(); err != nil {
-				l.limit *= 2
-				l.logDirect(l.l.errorLabel, "Unable to close logfile for rotation (%v), will attempt next rotation at size %v", err, l.limit)
-				l.Unlock()
-				return n, err
-			}
-			fname := l.f.Name()
-			now := time.Now()
-			bak := fmt.Sprintf("%s.%04d.%02d.%02d.%02d.%02d.%02d.%09d", fname,
-				now.Year(), now.Month(), now.Day(), now.Hour(), now.Minute(),
-				now.Second(), now.Nanosecond())
-			os.Rename(fname, bak)
-			fileflags := os.O_WRONLY | os.O_APPEND | os.O_CREATE
-			f, err := os.OpenFile(fname, fileflags, defaultLogPerms)
-			if err != nil {
-				l.Unlock()
-				panic(fmt.Sprintf("Unable to re-open the logfile %q after rotation: %v", fname, err))
-			}
-			l.f = f
-			n := l.logDirect(l.l.infoLabel, "Rotated log, backup saved as %q", bak)
-			l.out = int64(n)
-			l.limit = l.olimit
-			if l.maxNumFiles > 0 {
-				l.logPurge(fname)
-			}
-		}
-	}
-	l.Unlock()
-	return n, err
-}
-
-func (l *fileLogger) close() error {
-	l.Lock()
-	if l.closed {
-		l.Unlock()
-		return nil
-	}
-	l.closed = true
-	l.Unlock()
-	return l.f.Close()
-}
-
-// SetSizeLimit sets the size of a logfile after which a backup
-// is created with the file name + "year.month.day.hour.min.sec.nanosec"
-// and the current log is truncated.
-func (l *Logger) SetSizeLimit(limit int64) error {
-	l.Lock()
-	if l.fl == nil {
-		l.Unlock()
-		return fmt.Errorf("can set log size limit only for file logger")
-	}
-	fl := l.fl
-	l.Unlock()
-	fl.setLimit(limit)
-	return nil
-}
-
-// SetMaxNumFiles sets the number of archived log files that will be retained
-func (l *Logger) SetMaxNumFiles(max int) error {
-	l.Lock()
-	if l.fl == nil {
-		l.Unlock()
-		return fmt.Errorf("can set log max number of files only for file logger")
-	}
-	fl := l.fl
-	l.Unlock()
-	fl.setMaxNumFiles(max)
-	return nil
-}
-
-// NewTestLogger creates a logger with output directed to Stderr with a prefix.
-// Useful for tracing in tests when multiple servers are in the same pid
-func NewTestLogger(prefix string, time bool) *Logger {
-	flags := 0
-	if time {
-		flags = log.LstdFlags | log.Lmicroseconds
-	}
-	l := &Logger{
-		logger: log.New(os.Stderr, prefix, flags),
-		debug:  true,
-		trace:  true,
-	}
-	setColoredLabelFormats(l)
-	return l
-}
-
-// Close implements the io.Closer interface to clean up
-// resources in the server's logger implementation.
-// Caller must ensure threadsafety.
-func (l *Logger) Close() error {
-	if l.fl != nil {
-		return l.fl.close()
-	}
-	return nil
-}
-
-// Generate the pid prefix string
-func pidPrefix() string {
-	return fmt.Sprintf("[%d] ", os.Getpid())
-}
-
-func setPlainLabelFormats(l *Logger) {
-	l.infoLabel = "[INF] "
-	l.debugLabel = "[DBG] "
-	l.warnLabel = "[WRN] "
-	l.errorLabel = "[ERR] "
-	l.fatalLabel = "[FTL] "
-	l.traceLabel = "[TRC] "
-}
-
-func setColoredLabelFormats(l *Logger) {
-	colorFormat := "[\x1b[%sm%s\x1b[0m] "
-	l.infoLabel = fmt.Sprintf(colorFormat, "32", "INF")
-	l.debugLabel = fmt.Sprintf(colorFormat, "36", "DBG")
-	l.warnLabel = fmt.Sprintf(colorFormat, "0;93", "WRN")
-	l.errorLabel = fmt.Sprintf(colorFormat, "31", "ERR")
-	l.fatalLabel = fmt.Sprintf(colorFormat, "31", "FTL")
-	l.traceLabel = fmt.Sprintf(colorFormat, "33", "TRC")
-}
-
-// Noticef logs a notice statement
-func (l *Logger) Noticef(format string, v ...any) {
-	l.logger.Printf(l.infoLabel+format, v...)
-}
-
-// Warnf logs a notice statement
-func (l *Logger) Warnf(format string, v ...any) {
-	l.logger.Printf(l.warnLabel+format, v...)
-}
-
-// Errorf logs an error statement
-func (l *Logger) Errorf(format string, v ...any) {
-	l.logger.Printf(l.errorLabel+format, v...)
-}
-
-// Fatalf logs a fatal error
-func (l *Logger) Fatalf(format string, v ...any) {
-	l.logger.Fatalf(l.fatalLabel+format, v...)
-}
-
-// Debugf logs a debug statement
-func (l *Logger) Debugf(format string, v ...any) {
-	if l.debug {
-		l.logger.Printf(l.debugLabel+format, v...)
-	}
-}
-
-// Tracef logs a trace statement
-func (l *Logger) Tracef(format string, v ...any) {
-	if l.trace {
-		l.logger.Printf(l.traceLabel+format, v...)
-	}
+// subjectDotMask returns a mask with 0b10000000 for each '.' byte in word
+// and 0b00000000 for every other byte.
+func subjectDotMask(word uint64) uint64 {
+	const highBits uint64 = 0x8080808080808080
+	const eightDots uint64 = 0x2e2e2e2e2e2e2e2e
+	// Turn each dot into a zero byte.
+	x := word ^ eightDots
+	// If any bit in a byte in x is set, the shifts set that byte's high bit.
+	x |= x << 1
+	x |= x << 2
+	x |= x << 4
+	return ^x & highBits
 }
 
 ```
@@ -2740,643 +2428,874 @@ func (l *Logger) Tracef(format string, v ...any) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f3fce42` (2026-12-22)
-**Commit Message**: fix(leafnode): copy subject on cache insert in canSubscribeInternal (#9021)
+### Incident Patch 1: `a4604496` (2026-12-23)
+**Commit Message**: [FIXED] Push consumer only redelivers a failed delivery after AckWait (#8906)
 
-Fixes #8787.
+When a push delivery failed because nobody was subscribed, the message
+waited for AckWait even if a subscriber came back sooner. Pull consumers
+already requeue in that case.
 
-`leafReceiveAllowed` currently converts `subject` with
-`bytesToString(subject)` and passes it into `canSubscribeInternal` ->
-`Sublist.Match`. Because `Sublist.match` inserts keys into
-`Sublist.cache` without copying when caching is enabled, reusing the
-connection read buffer mutates cached map keys in place, breaking
-`reduceCacheCount` deletions (in the reported crash trace this led to an
-8 GiB map directory allocation and OOM).
+If no delivery interest is left, a still pending message goes on the
+redelivery queue and is sent once interest returns. Closed subscriptions
+don't count as interest, because on disconnect they stay in the sublist
+briefly after closing.
 
-As `@danhtran94` pointed out in #8787, this is still reachable on
-`main`/2.15.x when an accepted leaf is dialed with `hub: true` (where
-`processLeafNodeConnect` swaps cached `perms.pub` sublists into
-`perms.sub`), and the same change is a straightforward backport
-candidate for 2.14. Switching to `string(subject)` matches the other
-`canSubscribe`/`pubAllowed` callers and fixes both the inbound
-`leafMsgAllowed` path and the `msgtrace.go` trace-destination check.
+With the exception if interest is still there, delivery failed for
+another reason, so it's left to AckWait to avoid a retry loop. A message
+that has already reached MaxDeliver is also left to AckWait.
 
-Added `TestLeafNodeReceiveAllowedDoesNotAliasReadBuffer` (direct and
-end-to-end `hub: true` subtests), which fails on `main` and passes under
-`go test -race -count=3` along with the leafnode and sublist suites
-
-**File**: `server/client.go` (modified, +2/-2)
+**File**: `server/consumer.go` (modified, +34/-0)
 ```diff
-@@ -3489,7 +3489,7 @@ func (c *client) canSubscribeInternal(subject string, filter bool, optQueue ...s
- 		if filter {
- 			r = c.perms.sub.allow.MatchFilter(subject)
- 		} else {
--			r = c.perms.sub.allow.Match(subject)
-+			r = c.perms.sub.allow.match(subject, true, true)
- 		}
- 		allowed = len(r.psubs) > 0
- 		if queue != _EMPTY_ && len(r.qsubs) > 0 {
-@@ -3509,7 +3509,7 @@ func (c *client) canSubscribeInternal(subject string, filter bool, optQueue ...s
- 		if filter {
- 			r = c.perms.sub.deny.MatchFilter(subject)
- 		} else {
--			r = c.perms.sub.deny.Match(subject)
-+			r = c.perms.sub.deny.match(subject, true, true)
- 		}
- 		allowed = len(r.psubs) == 0
+@@ -6248,6 +6248,19 @@ func (o *consumer) didNotDeliver(seq uint64, subj string) {
+ 	o.mu.Unlock()
  
+ 	if checkDeliveryInterest {
++		// Queue up for redelivery once interest returns.
++		// With interest left the delivery failed for another reason, AckWait prevents retrying in a loop.
++		if !o.hasDeliveryInterest(o.hasOpenLocalInterest()) {
++			o.mu.Lock()
++			// If it can't be redelivered anymore, AckWait handles max deliveries.
++			maxed := o.maxdc > 0 && o.rdc[seq]+1 >= o.maxdc
++			if _, ok := o.pending[seq]; ok && !maxed && !o.onRedeliverQueue(seq) {
++				o.addToRedeliverQueue(seq)
++				// Interest could have returned already.
++				o.signalNewMessages()
++			}
++			o.mu.Unlock()
++		}
+ 		localInterest := !o.hasNoLocalInterest()
+ 		o.updateDeliveryInterest(localInterest)
+ 	}
+@@ -6806,6 +6819,27 @@ func (o *consumer) hasNoLocalInterest() bool {
+ 	return !interest
+ }
+ 
++// hasOpenLocalInterest returns whether we have local interest, ignoring closed subscriptions.
++// On disconnect these are closed before they are removed, but can't be delivered to anymore.
++func (o *consumer) hasOpenLocalInterest() bool {
++	o.mu.RLock()
++	r := o.acc.sl.Match(o.cfg.DeliverSubject)
++	o.mu.RUnlock()
++	for _, sub := range r.psubs {
++		if !sub.isClosed() {
++			return true
++		}
++	}
++	for _, qsubs := range r.qsubs {
++		for _, sub := range qsubs {
++			if !sub.isClosed() {
++				return true
++			}
++		}
++	}
++	return false
++}
++
+ // This is when the underlying stream has been purged.
+ // sseq is the new first seq for the stream after purge.
+ // Consumer lock should NOT be held but the parent stream
 ```
 
-**File**: `server/leafnode_test.go` (modified, +176/-0)
+**File**: `server/jetstream_consumer_test.go` (modified, +128/-0)
 ```diff
-@@ -15760,3 +15760,179 @@ func TestLeafNodeUnsubCloseRace(t *testing.T) {
- 		leaf.Shutdown()
- 	}
+@@ -15775,3 +15775,131 @@ func TestJetStreamConsumerNakDelayWithBackOff(t *testing.T) {
+ 	require_NoError(t, err)
+ 	require_LessThan(t, time.Since(start), 300*time.Millisecond)
  }
 +
-+func TestLeafNodeReceiveAllowedDoesNotAliasReadBuffer(t *testing.T) {
-+	checkCacheHealthy := func(t *testing.T, name string, sl *Sublist) {
++func TestJetStreamConsumerPushDidNotDeliverRedeliversOnInterest(t *testing.T) {
++	test := func(t *testing.T, disconnect bool) {
++		s := RunBasicJetStreamServer(t)
++		defer s.Shutdown()
++
++		nc, js := jsClientConnect(t, s)
++		defer nc.Close()
++
++		mset, err := s.globalAccount().addStream(&StreamConfig{Name: "TEST", Subjects: []string{"foo"}})
++		require_NoError(t, err)
++
++		sl := s.globalAccount().sl
++		var ssub *subscription
++		if disconnect {
++			sub := natsSubSync(t, nc, "deliver")
++			defer sub.Unsubscribe()
++			natsFlush(t, nc)
++			r := sl.Match("deliver")
++			require_Len(t, len(r.psubs), 1)
++			ssub = r.psubs[0]
++		}
++
++		// Paused, so redeliveries are only sent once resumed.
++		pauseUntil := time.Now().Add(time.Hour)
++		o, err := mset.addConsumer(&ConsumerConfig{
++			Durable:        "CONSUMER",
++			DeliverSubject: "deliver",
++			AckPolicy:      AckExplicit,
++			AckWait:        time.Minute,
++			PauseUntil:     &pauseUntil,
++		})
++		require_NoError(t, err)
++		_, err = js.Publish("foo", nil)
++		require_NoError(t, err)
++
++		// Simulate the message being delivered right as the last subscriber leaves.
++		o.mu.Lock()
++		o.sseq, o.dseq = 2, 2
++		o.trackPending(1, 1)
++		o.mu.Unlock()
++		if disconnect {
++			// On disconnect the subscription is closed before it's removed from the sublist.
++			ssub.close()
++		}
++		o.didNotDeliver(1, "deliver")
++		o.mu.RLock()
++		requeued := o.onRedeliverQueue(1)
++		o.mu.RUnlock()
++		require_True(t, requeued)
++		if disconnect {
++			require_NoError(t, sl.Remove(ssub))
++		}
++
++		// Should be redelivered when interest returns, not only after AckWait.
++		nc2 := natsConnect(t, s.ClientURL())
++		defer nc2.Close()
++		sub := natsSubSync(t, nc2, "deliver")
++		natsFlush(t, nc2)
++		o.mu.Lock()
++		o.cfg.PauseUntil = nil
++		o.signalNewMessages()
++		o.mu.Unlock()
++		msg, err := sub.NextMsg(2 * time.Second)
++		require_NoError(t, err)
++		meta, err := msg.Metadata()
++		require_NoError(t, err)
++		require_Equal(t, meta.Sequence.Stream, 1)
++	}
++
++	t.Run("NoInterest", func(t *testing.T) { test(t, false) })
++	t.Run("Disconnect", func(t *testing.T) { test(t, true) })
++}
++
++func TestJetStreamConsumerPushDidNotDeliverNoRequeue(t *testing.T) {
++	s := RunBasicJetStreamServer(t)
++	defer s.Shutdown()
++
++	nc := natsConnect(t, s.ClientURL())
++	defer nc.Close()
++
++	mset, err := s.globalAccount().addStream(&StreamConfig{Name: "TEST", Subjects: []string{"foo"}})
++	require_NoError(t, err)
++	natsPub(t, nc, "foo", nil)
++
++	requireNotRequeued := func(o *consumer) {
 +		t.Helper()
-+		checkFor(t, 2*time.Second, 5*time.Millisecond, func() error {
-+			if atomic.LoadInt32(&sl.ccSweep) != 0 {
-+				return fmt.Errorf("%s cache sweep still running", name)
++		o.didNotDeliver(1, o.cfg.DeliverSubject)
++		o.mu.RLock()
++		requeued := o.onRedeliverQueue(1)
++		o.mu.RUnlock()
++		require_False(t, requeued)
++	}
++
++	// With interest the delivery failed for another reason, must not be retried in a loop.
++	sub := natsSubSync(t, nc, "deliver.explicit")
++	defer sub.Unsubscribe()
++	natsFlush(t, nc)
++	o, err := mset.addConsumer(&ConsumerConfig{Durable: "EXPLICIT", DeliverSubject: "deliver.explicit", AckPolicy: AckExplicit, AckWait: time.Minute})
++	require_NoError(t, err)
++	_, err = sub.NextMsg(2 * time.Second)
++	require_NoError(t, err)
++	requireNotRequeued(o)
++	_, err = sub.NextMsg(250 * time.Millisecond)
++	require_Error(t, err, nats.ErrTimeout)
++
++	// Can't be redelivered after reaching MaxDeliver, that's left to AckWait.
++	sub = natsSubSync(t, nc, "deliver.max")
++	natsFlush(t, nc)
++	o, err = mset.addConsumer(&ConsumerConfig{Durable: "MAX", DeliverSubject: "deliver.max", AckPolicy: AckExplicit, AckWait: time.Minute, MaxDeliver: 1})
++	require_NoError(t, err)
++	_, err = sub.NextMsg(2 * time.Second)
++	require_NoError(t, err)
++	require_NoError(t, sub.Unsubscribe())
++	natsFlush(t, nc)
++	requireNotRequeued(o)
++
++	// AckNone has nothing pending to redeliver.
++	sub = natsSubSync(t, nc, "deliver.none")
++	natsFlush(t, nc)
++	o, err = mset.addConsumer(&ConsumerConfig{Durable: "NONE", DeliverSubject: "deliver.none", AckPolicy: AckNone})
++	require_NoError(t, err)
++	_, err = sub.NextMsg(2 * time.Second)
++	require_NoError(t, err)
++	require_NoError(t, sub.Unsubscribe())
++	natsFlush(t, nc)
++	requireNotRequeued(o)
++}
+```
+
+---
+
+### Incident Patch 2: `b2638f78` (2026-12-23)
+**Commit Message**: [FIXED] Leaked shadow subscriptions and interest on account reload (#9087)
+
+When stream imports change on a config reload or account JWT update,
+`processSubsOnConfigReload` replaces the shadow subscriptions in the
+exporting accounts. These could leak:
+
+- If the subscription was closed while `addShadowSubscriptions` was
+running, `unsubscribe` had already cleaned up and the new shadows were
+never removed. The ones already added before an error weren't tracked
+either.
+- The old shadows were removed without lowering their route, gateway and
+leafnode interest, so it remained after the import was removed or the
+client unsubscribed.
+- A `SUB` or another reload running concurrently overwrote `sub.shadow`,
+so the shadows it replaced were never removed. `sub.shadow` is now nil
+while adding, and if others were added in the meantime it retries with
+the latest imports.
+
+**File**: `server/accounts_test.go` (modified, +199/-0)
+```diff
+@@ -17,6 +17,7 @@ import (
+ 	"bufio"
+ 	"encoding/base64"
+ 	"encoding/json"
++	"errors"
+ 	"fmt"
+ 	"io"
+ 	"net"
+@@ -5006,3 +5007,201 @@ func TestAccountImportQueueSubUnsubscribeClosesShadowSubs(t *testing.T) {
+ 	})
+ 	require_True(t, stale[0].isClosed())
+ }
++
++func TestAccountImportNoShadowSubsLeakOnClosedSub(t *testing.T) {
++	test := func(t *testing.T, closeSub func(nc *nats.Conn, sub *nats.Subscription)) {
++		conf := createConfFile(t, []byte(`
++			listen: 127.0.0.1:-1
++			cluster { name: C, listen: 127.0.0.1:-1 }
++			accounts {
++				A { users: [{user: a, password: a}], exports: [{stream: "foo"}] }
++				B { users: [{user: b, password: b}], imports: [{stream: {account: A, subject: "foo"}}] }
++			}
++		`))
++		s, _ := RunServerWithConfig(conf)
++		defer s.Shutdown()
++
++		nc := natsConnect(t, s.ClientURL(), nats.UserInfo("b", "b"))
++		defer nc.Close()
++		sub := natsSubSync(t, nc, "foo")
++		natsFlush(t, nc)
++
++		accA, err := s.lookupAccount("A")
++		require_NoError(t, err)
++		accB, err := s.lookupAccount("B")
++		require_NoError(t, err)
++		routeInterest := func() int64 {
++			accA.mu.RLock()
++			defer accA.mu.RUnlock()
++			return accA.rm["R foo"]
++		}
++		require_True(t, accA.sl.HasInterest("foo"))
++		require_Equal(t, routeInterest(), 1)
++		r := accB.sl.Match("foo")
++		require_Len(t, len(r.psubs), 1)
++		ssub := r.psubs[0]
++
++		closeSub(nc, sub)
++		checkFor(t, 2*time.Second, 10*time.Millisecond, func() error {
++			if !ssub.isClosed() {
++				return errors.New("subscription not closed yet")
 +			}
 +			return nil
 +		})
-+		sl.RLock()
-+		defer sl.RUnlock()
-+		require_True(t, len(sl.cache) <= slCacheMax)
-+		for k := range sl.cache {
-+			_, ok := sl.cache[k]
-+			require_True(t, ok)
-+		}
-+	}
 +
-+	t.Run("direct", func(t *testing.T) {
-+		allow := NewSublistWithCache()
-+		require_NoError(t, allow.Insert(&subscription{subject: []byte(">")}))
-+		deny := NewSublistWithCache()
-+		require_NoError(t, deny.Insert(&subscription{subject: []byte("blocked.>")}))
-+
-+		c := &client{
-+			kind: LEAF,
-+			perms: &permissions{
-+				sub: perm{
-+					allow: allow,
-+					deny:  deny,
-+				},
-+			},
-+		}
-+
-+		buf := make([]byte, 64)
-+		// Single-entry check: mutating buf after leafReceiveAllowed must not mutate cached keys.
-+		subj := append(buf[:0], "inbox.original"...)
-+		c.mu.RLock()
-+		allowed := c.leafReceiveAllowed(subj)
-+		c.mu.RUnlock()
-+		require_True(t, allowed)
-+		for i := range subj {
-+			subj[i] = 'X'
-+		}
-+		for _, sl := range []*Sublist{allow, deny} {
-+			sl.RLock()
-+			_, ok := sl.cache["inbox.original"]
-+			sl.RUnlock()
-+			require_True(t, ok)
-+		}
-+
-+		// Bounded-growth check: reusing the same buffer for many unique subjects must keep caches bounded.
-+		total := slCacheMax * 4
-+		for i := 0; i < total; i++ {
-+			subj = fmt.Appendf(buf[:0], "inbox.%023d", i)
-+			c.mu.RLock()
-+			allowed := c.leafReceiveAllowed(subj)
-+			c.mu.RUnlock()
-+			require_True(t, allowed)
-+			// Simulate readLoop reusing the parse buffer immediately after processing.
-+			for j := range subj {
-+				subj[j] = 'Z'
++		// A reload can still be adding shadow subscriptions when the subscription is closed.
++		require_NoError(t, ssub.client.addShadowSubscriptions(accB, ssub))
++		checkFor(t, 2*time.Second, 10*time.Millisecond, func() error {
++			if accA.sl.HasInterest("foo") {
++				return errors.New("expected no shadow subscription")
 +			}
-+		}
-+
-+		checkCacheHealthy(t, "allow", allow)
-+		checkCacheHealthy(t, "deny", deny)
-+	})
-+
-+	t.Run("hub_dial_spoke", func(t *testing.T) {
-+		spokeConf := createConfFile(t, []byte(`
-+			server_name: "SPOKE"
-+			listen: "127.0.0.1:-1"
-+			accounts {
-+				A {
-+					users = [
-+						{ user: "a", password: "a" }
-+						{
-+							user: "leaf"
-+							password: "pwd"
-+							permissions: {
-+								publish: { allow: [">"], deny: ["blocked.>"] }
-+								subscribe: { allow: [">"] }
-+							}
-+						}
-+					]
-+				}
++			if n := routeInterest(); n != 0 {
++				return fmt.Errorf("expected no route interest, got %d", n)
 +			}
-+			leafnodes {
-+				listen: "127.0.0.1:-1"
-+				compression: off
-+			}
-+		`))
-+		spoke, ospoke := RunServerWithConfig(spokeConf)
-+		defer spoke.Shutdown()
-+
-+		hubConf := createConfFile(t, fmt.Appendf(nil, `
-+			server_name: "HUB"
-+			listen: "127.0.0.1:-1"
-+			accounts {
-+				A {
-+					users = [ { user: "a", password: "a" } ]
-+				}
-+			}
-+			leafnodes {
-+				compression: off
-+				remotes = [
-+					{
-+						url: "nats://leaf:pwd@127.0.0.1:%d"
-+						account: A
-+						compression: off
-+						hub: true
-+					}
-+				]
-+			}
-+		`, ospoke.LeafNode.Port))
-+		hub, _ := RunServerWithConfig(hubConf)
-+		defer hub.Shutdown()
-+
-+		checkLeafNodeConnected(t, hub)
-+		checkLeafNodeConnected(t, spoke)
-+
-+		var spokeLeaf *client
-+		spoke.mu.Lock()
-+		for _, spokeLeaf = range spoke.leafs {
-+			break
-+		}
-+		spoke.mu.Unlock()
-+		require_True(t, spokeLeaf != nil)
-+		spokeLeaf.mu.RLock()
-+		solicited := spokeLeaf.isSolicitedLeafNode()
-+		spokeSide := spokeLeaf.isSpokeLeafNode()
-+		var allow, deny *Sublist
-+		if spokeLeaf.perms != nil {
-+			allow = spokeLeaf.perms.sub.allow
-+			deny = spokeLeaf.perms.sub.deny
-+		}
-+		spokeLeaf.mu.RUnlock()
-+		require_False(t, solicited)
-+		require_True(t, spokeSide)
-+		require_True(t, allow != nil && allow.cache != nil && deny != nil && deny.cache != nil)
-+
-+		ncSpoke := natsConnect(t, spoke.ClientURL(), nats.UserInfo("a", "a"))
-+		defer ncSpoke.Close()
-+		ncHub := natsConnect(t, hub.ClientURL(), nats.UserInfo("a", "a"))
-+		defer ncHub.Close()
-+
-+		total := slCacheMax * 4
-+		var received atomic.Int64
-+		done := make(chan struct{})
-+		sub, err := ncSpoke.Subscribe("inbox.>", func(_ *nats.Msg) {
-+			if received.Add(1) == int64(total) {
-+				close(done)
-+			}
++			return nil
 +		})
-+		require_NoError(t, err)
-+		defer sub.Unsubscribe()
-+		natsFlush(t, ncSpoke)
-+		checkSubInterest(t, hub, "A", "inbox.>", 2*time.Second)
++	}
 +
-+		for i := 0; i < total; i++ {
-+			require_NoError(t, ncHub.Publish(fmt.Sprintf("inbox.%023d", i), nil))
-+		}
-+		natsFlush(t, ncHub)
-+
-+		select {
-+		case <-done:
-+		case <-time.After(10 * time.Second):
-+			require_Equal(t, received.Load(), int64(total))
-+		}
-+
-+		checkCacheHealthy(t, "allow", allow)
-+		checkCacheHealthy(t, "deny", deny)
++	t.Run("Unsubscribe", func(t *testing.T) {
++		test(t, func(_ *nats.Conn, sub *nats.Subscription) { require_NoError(t, sub.Unsubscribe()) })
++	})
++	t.Run("Disconnect", func(t *testing.T) {
++		test(t, func(nc *nats.Conn, _ *nats.Subscription) { nc.Close() })
 +	})
 +}
-```
-
----
-
-### Incident Patch 2: `ef851475` (2026-12-22)
-**Commit Message**: [FIXED] Propagate errors from fileStore.LoadLastSeq (#9073)
-
-Fixes #9072.
-
-`fileStore.LoadLastSeq` previously discarded the error returned by
-`lastSeqLocked` and fell back to `ErrStoreMsgNotFound` whenever `seq ==
-0`, and delegated `""` / `>` lookups to `LoadLastMsg` which also
-replaces read errors with `ErrStoreMsgNotFound`. When a message block
-was unreadable or failed S2 decompression, callers checking
-`Nats-Expected-Last-Subject-Sequence: 0` (such as KV `Create`) treated
-the error as a missing key and accepted the write.
-
-`LoadLastSeq` now propagates errors from `lastSeqLocked` and calls
-`msgForSeq` directly for `""` / `>` while still mapping `errDeletedMsg`
-and `ErrStoreEOF` to `ErrStoreMsgNotFound`. Added unit and KV regression
-tests in `server/filestore_test.go` covering closed stores, corrupt
-compressed blocks, and unreadable block files.
-
-**File**: `server/filestore.go` (modified, +14/-5)
-```diff
-@@ -9881,11 +9881,11 @@ func (fs *fileStore) loadLastLocked(subj string, sm *StoreMsg) (lsm *StoreMsg, e
- // The sequence is zero if no message matches. Subject should be non empty and not ">".
- // Lock should be held.
- func (fs *fileStore) lastSeqLocked(subj string) (*msgBlock, uint64, error) {
--	if fs.isClosed() || fs.lmb == nil {
-+	if fs.isClosed() {
- 		return nil, 0, ErrStoreClosed
- 	}
- 
--	if len(fs.blks) == 0 {
-+	if len(fs.blks) == 0 || fs.lmb == nil {
- 		return nil, 0, ErrStoreMsgNotFound
- 	}
- 
-@@ -10018,16 +10018,25 @@ func (fs *fileStore) LoadLastSeq(subject string) (uint64, error) {
- 	// Load the message to only return it if it still exists, like LoadLastMsg.
- 	if subject == _EMPTY_ || subject == fwcs {
- 		var smv StoreMsg
--		sm, err := fs.LoadLastMsg(subject, &smv)
--		if sm == nil {
-+		sm, err := fs.msgForSeq(fs.lastSeq(), &smv)
-+		if err != nil {
-+			if err == errDeletedMsg || err == ErrStoreEOF {
-+				return 0, ErrStoreMsgNotFound
++
++func TestAccountImportReloadKeepsShadowSubsRouteInterest(t *testing.T) {
++	template := `
++		listen: 127.0.0.1:-1
++		cluster { name: C, listen: 127.0.0.1:-1 }
++		accounts {
++			A { users: [{user: a, password: a}], exports: [{stream: ">"}] }
++			B { users: [{user: b, password: b}], imports: [%s] }
++		}
++	`
++	const foo, bar = `{stream: {account: A, subject: "foo"}}`, `{stream: {account: A, subject: "bar"}}`
++	conf := createConfFile(t, fmt.Appendf(nil, template, foo))
++	s, _ := RunServerWithConfig(conf)
++	defer s.Shutdown()
++
++	nc := natsConnect(t, s.ClientURL(), nats.UserInfo("b", "b"))
++	defer nc.Close()
++	natsSubSync(t, nc, "foo")
++	sub := natsSubSync(t, nc, "bar")
++	natsFlush(t, nc)
++
++	accA, err := s.lookupAccount("A")
++	require_NoError(t, err)
++	requireRouteInterest := func(foo, bar int64) {
++		t.Helper()
++		accA.mu.RLock()
++		defer accA.mu.RUnlock()
++		require_Equal(t, accA.rm["R foo"], foo)
++		require_Equal(t, accA.rm["R bar"], bar)
++	}
++	requireRouteInterest(1, 0)
++
++	// Still a single subscription on "foo".
++	reloadUpdateConfig(t, s, conf, fmt.Sprintf(template, foo+", "+bar))
++	requireRouteInterest(1, 1)
++
++	// Not imported anymore.
++	reloadUpdateConfig(t, s, conf, fmt.Sprintf(template, bar))
++	requireRouteInterest(0, 1)
++
++	require_NoError(t, sub.Unsubscribe())
++	natsFlush(t, nc)
++	requireRouteInterest(0, 0)
++}
++
++func TestAccountImportShadowSubsMatchImportsOnConcurrentReload(t *testing.T) {
++	conf := createConfFile(t, []byte(`
++		listen: 127.0.0.1:-1
++		cluster { name: C, listen: 127.0.0.1:-1 }
++		accounts {
++			A { users: [{user: a, password: a}], exports: [{stream: "foo"}, {stream: "bar"}] }
++			B {
++				users: [{user: b, password: b}]
++				imports: [{stream: {account: A, subject: "foo"}}, {stream: {account: A, subject: "bar"}}]
 +			}
- 			return 0, err
- 		}
-+		if sm == nil {
-+			return 0, ErrStoreMsgNotFound
 +		}
- 		return sm.seq, nil
- 	}
- 
- 	fs.mu.RLock()
--	_, seq, _ := fs.lastSeqLocked(subject)
-+	_, seq, err := fs.lastSeqLocked(subject)
- 	fs.mu.RUnlock()
-+	if err != nil {
-+		return 0, err
-+	}
- 	if seq == 0 {
- 		return 0, ErrStoreMsgNotFound
- 	}
-```
-
-**File**: `server/filestore_test.go` (modified, +184/-0)
-```diff
-@@ -20116,3 +20116,187 @@ func TestFileStoreFlushStreamStateLoopPermissionErrorNoDeadlock(t *testing.T) {
- 		return nil
- 	})
- }
-+
-+func TestFileStoreLoadLastSeqPropagatesErrors(t *testing.T) {
-+	t.Run("Closed", func(t *testing.T) {
-+		fs, err := newFileStore(
-+			FileStoreConfig{StoreDir: t.TempDir()},
-+			StreamConfig{Name: "zzz", Subjects: []string{"foo.*"}, Storage: FileStorage})
-+		require_NoError(t, err)
-+		_, _, err = fs.StoreMsg("foo.a", nil, []byte("v1"), 0)
-+		require_NoError(t, err)
-+		require_NoError(t, fs.Stop())
-+
-+		for _, subj := range []string{"foo.a", fwcs, _EMPTY_} {
-+			_, err = fs.LoadLastSeq(subj)
-+			require_Error(t, err, ErrStoreClosed)
-+		}
-+	})
-+
-+	t.Run("TruncatedEmpty", func(t *testing.T) {
-+		fs, err := newFileStore(
-+			FileStoreConfig{StoreDir: t.TempDir()},
-+			StreamConfig{Name: "zzz", Subjects: []string{"foo.*"}, Storage: FileStorage})
-+		require_NoError(t, err)
-+		defer fs.Stop()
-+
-+		_, _, err = fs.StoreMsg("foo.a", nil, []byte("v1"), 0)
-+		require_NoError(t, err)
-+		require_NoError(t, fs.Truncate(0))
-+
-+		for _, subj := range []string{"foo.a", fwcs, _EMPTY_} {
-+			seq, err := fs.LoadLastSeq(subj)
-+			require_Equal(t, seq, 0)
-+			require_Error(t, err, ErrStoreMsgNotFound)
-+		}
-+	})
-+
-+	t.Run("CorruptCompressedBlock", func(t *testing.T) {
-+		fs, err := newFileStore(
-+			FileStoreConfig{StoreDir: t.TempDir(), BlockSize: 128, Compression: S2Compression},
-+			StreamConfig{Name: "zzz", Subjects: []string{"foo.*", "bar"}, Storage: FileStorage, Compression: S2Compression})
-+		require_NoError(t, err)
-+		defer fs.Stop()
-+
-+		_, _, err = fs.StoreMsg("foo.a", nil, bytes.Repeat([]byte("a"), 256), 0)
-+		require_NoError(t, err)
-+		for range 4 {
-+			_, _, err = fs.StoreMsg("bar", nil, bytes.Repeat([]byte("b"), 256), 0)
-+			require_NoError(t, err)
-+		}
-+
-+		fs.mu.RLock()
-+		require_True(t, len(fs.blks) > 1)
-+		mb1 := fs.bim[1]
-+		lmb := fs.lmb
-+		fs.mu.RUnlock()
-+		require_NotNil(t, mb1)
-+		require_NotNil(t, lmb)
-+
-+		for _, mb := range []*msgBlock{mb1, lmb} {
-+			mb.mu.Lock()
-+			_, ferr := mb.flushPendingMsgsLocked()
-+			cerr := mb.closeFDsLocked()
-+			mb.clearCacheAndOffset()
-+			mb.fss = nil
-+			fn := mb.mfn
-+			mb.mu.Unlock()
-+			require_NoError(t, ferr)
-+			require_NoError(t, cerr)
-+
-+			raw, err := os.ReadFile(fn)
-+			require_NoError(t, err)
-+			require_True(t, len(raw) > 8)
-+			raw[len(raw)/2] ^= 0xff
-+			require_NoError(t, os.WriteFile(fn, raw, defaultFilePerms))
-+		}
-+
-+		for _, subj := range []string{"foo.a", fwcs, _EMPTY_} {
-+			seq, err := fs.LoadLastSeq(subj)
-+			require_Equal(t, seq, 0)
-+			require_True(t, err != nil)
-+			require_True(t, !errors.Is(err, ErrStoreMsgNotFound))
-+		}
-+	})
-+
-+	t.Run("UnreadableBlock", func(t *testing.T) {
-+		if runtime.GOOS == "windows" || os.Geteuid() == 0 {
-+			t.Skip("Requires POSIX file permission checks")
-+		}
-+
-+		fs, err := newFileStore(
-+			FileStoreConfig{StoreDir: t.TempDir()},
-+			StreamConfig{Name: "zzz", Subjects: []string{"foo.*", "bar"}, Storage: FileStorage})
-+		require_NoError(t, err)
-+		defer fs.Stop()
-+
-+		_, _, err = fs.StoreMsg("foo.a", nil, []byte("v1"), 0)
-+		require_NoError(t, err)
-+
-+		fs.mu.Lock()
-+		_, err = fs.newMsgBlockForWrite()
-+		fs.mu.Unlock()
-+		require_NoError(t, err)
-+
-+		_, _, err = fs.StoreMsg("bar", nil, []byte("v2"), 0)
-+		require_NoError(t, err)
-+
-+		fs.mu.RLock()
-+		mb1 := fs.bim[1]
-+		fs.mu.RUnlock()
-+		require_NotNil(t, mb1)
-+
-+		mb1.mu.Lock()
-+		_, ferr := mb1.flushPendingMsgsLocked()
-+		cerr := mb1.closeFDsLocked()
-+		mb1.clearCacheAndOffset()
-+		mb1.fss = nil
-+		fn := mb1.mfn
-+		mb1.mu.Unlock()
-+		require_NoError(t, ferr)
-+		require_NoError(t, cerr)
-+
-+		require_NoError(t, os.Chmod(fn, 0))
-+		defer os.Chmod(fn, defaultFilePerms)
-+
-+		seq, err := fs.LoadLastSeq("foo.a")
-+		require_Equal(t, seq, 0)
-+		require_True(t, errors.Is(err, os.ErrPermission))
-+	})
-+}
-+
-+func TestFileStoreLoadLastSeqKVCreateRejectsUnreadableBlock(t *testing.T) {
-+	s := RunBasicJetStreamServer(t)
++	`))
++	s, _ := RunServerWithConfig(conf)
 +	defer s.Shutdown()
 +
-+	nc, js := jsClientConnect(t, s)
++	nc := natsConnect(t, s.ClientURL(), nats.UserInfo("b", "b"))
 +	defer nc.Close()
-+
-+	kv, err := js.CreateKeyValue(&nats.KeyValueConfig{
-+		Bucket:      "B",
-+		History:     5,
-+		MaxBytes:    100_000,
-+		Storage:     nats.FileStorage,
-+		Compression: true,
-+	})
++	cid, err := nc.GetClientID()
++	require_NoError(t, err)
++	c := s.getClient(cid)
++	require_NotNil(t, c)
++	accA, err := s.lookupAccount("A")
++	require_NoError(t, err)
++	accB, err := s.lookupAccount("B")
 +	require_NoError(t, err)
 +
-+	_, err = kv.Create("k1", []byte("v1"))
-+	require_NoError(t, err)
-+
-+	val := bytes.Repeat([]byte("x"), 1000)
-+	for i := range 40 {
-+		_, err = kv.Put(fmt.Sprintf("f%02d", i), val)
-+		require_NoError(t, err)
++	imports := accB.imports.streams
++	require_Len(t, len(imports), 2)
++	setImports := func(n int) {
++		accB.mu.Lock()
++		accB.imports.streams = imports[:n]
++		accB.mu.Unlock()
++	}
++	requireShadowSubs := func(subject string, expected int) {
++		t.Helper()
++		require_Len(t, len(accA.sl.Match(subject).psubs), expected)
++		accA.mu.RLock()
++		defer accA.mu.RUnlock()
++		require_Equal(t, accA.rm["R "+subject], int64(expected))
 +	}
 +
-+	mset, err := s.GlobalAccount().lookupStream("KV_B")
-+	require_NoError(t, err)
-+	fs := mset.store.(*fileStore)
++	for i := range 5000 {
++		// Change the imports and reload, while also reloading and subscribing concurrently.
++		n := i % 3
++		var wg sync.WaitGroup
++		wg.Ad
+```
+
+**File**: `server/client.go` (modified, +52/-36)
+```diff
+@@ -3284,12 +3284,19 @@ type ime struct {
+ 
+ // If the client's account has stream imports and there are matches for this
+ // subscription's subject, then add shadow subscriptions in the other accounts
+-// that export this subject.
++// that export this subject. Replaces the shadow subscriptions we already had.
+ func (c *client) addShadowSubscriptions(acc *Account, sub *subscription) error {
+ 	if acc == nil {
+ 		return ErrMissingAccount
+ 	}
+ 
++retry:
++	// Must be nil while adding, so we can detect if they were added concurrently.
++	c.mu.Lock()
++	stale := sub.shadow
++	sub.shadow = nil
++	c.mu.Unlock()
 +
-+	fs.mu.RLock()
-+	require_True(t, len(fs.blks) > 1)
-+	mb1 := fs.bim[1]
-+	fs.mu.RUnlock()
-+	require_NotNil(t, mb1)
+ 	var (
+ 		_ims           [16]ime
+ 		ims            = _ims[:0]
+@@ -3378,30 +3385,61 @@ func (c *client) addShadowSubscriptions(acc *Account, sub *subscription) error {
+ 	}
+ 	acc.mu.RUnlock()
+ 
+-	var shadow []*subscription
+-
+-	if len(ims) > 0 {
+-		shadow = make([]*subscription, 0, len(ims))
+-	}
++	// Not nil, even if there are no matches.
++	shadow := make([]*subscription, 0, len(ims))
+ 
+ 	// Now walk through collected stream imports that matched.
++	var err error
+ 	for i := 0; i < len(ims); i++ {
+ 		ime := &ims[i]
+ 		// We will create a shadow subscription.
+-		nsub, err := c.addShadowSub(sub, ime)
+-		if err != nil {
+-			return err
++		var nsub *subscription
++		if nsub, err = c.addShadowSub(sub, ime); err != nil {
++			// Still track the ones we did add, so they get removed on unsubscribe.
++			break
+ 		}
+ 		shadow = append(shadow, nsub)
+ 	}
+ 
+-	if shadow != nil {
+-		c.mu.Lock()
+-		sub.shadow = shadow
++	c.mu.Lock()
++	if sub.isClosed() {
++		// If closed in the meantime, unsubscribe can't remove these anymore.
++		stale = append(stale, shadow...)
++		for _, nsub := range stale {
++			nsub.close()
++		}
++	} else if sub.shadow != nil {
++		// Added concurrently, retry since either could have used outdated imports.
+ 		c.mu.Unlock()
++		c.removeShadowSubs(append(stale, shadow...))
++		goto retry
++	} else {
++		sub.shadow = shadow
+ 	}
++	c.mu.Unlock()
+ 
+-	return nil
++	c.removeShadowSubs(stale)
++	return err
++}
 +
-+	mb1.mu.Lock()
-+	_, ferr := mb1.flushPendingMsgsLocked()
-+	cerr := mb1.closeFDsLocked()
-+	mb1.clearCacheAndOffset()
-+	mb1.fss = nil
-+	fn := mb1.mfn
-+	mb1.mu.Unlock()
-+	require_NoError(t, ferr)
-+	require_NoError(t, cerr)
-+
-+	raw, err := os.ReadFile(fn)
-+	require_NoError(t, err)
-+	require_True(t, len(raw) > 8)
-+	raw[len(r
++// Removes the shadow subscriptions from their accounts and updates remote interest.
++// Client lock should not be held.
++func (c *client) removeShadowSubs(shadow []*subscription) {
++	if len(shadow) == 0 {
++		return
++	}
++	isSpokeLeaf := c.isSpokeLeafNode()
++	updateRoute := !isSpokeLeaf && (c.kind == CLIENT || c.kind == SYSTEM || c.kind == LEAF || c.kind == JETSTREAM) && c.srv != nil
++	for _, nsub := range shadow {
++		if err := nsub.im.acc.sl.Remove(nsub); err != nil {
++			c.Debugf("Could not remove shadow import subscription for account %q", nsub.im.acc.Name)
++		}
++		if updateRoute {
++			c.srv.updateRemoteSubscription(nsub.im.acc, nsub, -1)
++		} else if isSpokeLeaf {
++			nsub.im.acc.updateLeafNodesEx(nsub, -1, true, nil)
++		}
++	}
+ }
+ 
+ // Add in the shadow subscription.
+@@ -3607,31 +3645,16 @@ func (c *client) unsubscribe(acc *Account, sub *subscription, force, remove bool
+ 	}
+ 
+ 	// Check to see if we have shadow subscriptions.
+-	var updateRoute bool
+-	var isSpokeLeaf bool
+ 	shadowSubs := sub.shadow
+ 	sub.shadow = nil
+-	if len(shadowSubs) > 0 {
+-		isSpokeLeaf = c.isSpokeLeafNode()
+-		updateRoute = !isSpokeLeaf && (c.kind == CLIENT || c.kind == SYSTEM || c.kind == LEAF || c.kind == JETSTREAM) && c.srv != nil
+-	}
+ 	sub.close()
+ 	for _, nsub := range shadowSubs {
+ 		nsub.close()
+ 	}
+ 	c.mu.Unlock()
+ 
+ 	// Process shadow subs if we have them.
+-	for _, nsub := range shadowSubs {
+-		if err := nsub.im.acc.sl.Remove(nsub); err != nil {
+-			c.Debugf("Could not remove shadow import subscription for account %q", nsub.im.acc.Name)
+-		}
+-		if updateRoute {
+-			c.srv.updateRemoteSubscription(nsub.im.acc, nsub, -1)
+-		} else if isSpokeLeaf {
+-			nsub.im.acc.updateLeafNodesEx(nsub, -1, true, nil)
+-		}
+-	}
++	c.removeShadowSubs(shadowSubs)
+ 
+ 	// Now check to see if this was part of a respMap entry for service imports.
+ 	// We can skip subscriptions on service import, JetStream ack and gateway routed replies.
+@@ -6566,14 +6589,7 @@ func (c *client) processSubsOnConfigReload(awcsti map[string]struct{}) {
+ 
+ 	// This list is all subs who are allowed and we need to check accounts.
+ 	for _, sub := range subs {
+-		c.mu.Lock()
+-		oldShadows := sub.shadow
+-		sub.shadow = nil
+-		c.mu.Unlock()
+ 		c.addShadowSubscriptions(acc, sub)
+-		for _, nsub := range oldShadows {
+-			nsub.im.acc.sl.Remove(nsub)
+-		}
+ 	}
+ 
+ 	// Unsubscribe all that need to be removed and report back to client and logs.
 ```
 
 ---
 
-### Incident Patch 3: `a48262e5` (2026-12-22)
-**Commit Message**: [FIXED] Stream restore fails as stalled when storing a chunk takes over 5s (#9057)
+### Incident Patch 3: `33c953cf` (2026-12-22)
+**Commit Message**: [FIXED] Escape client-supplied values in logs
 
-Since 2.14 processStreamRestore writes each chunk into a pipe that the
-restore reads from, so the write blocks while the restore stores the
-messages it has already read. The stall watchdog was refreshed when a
-chunk arrived and again once its write returned, so a write lasting over
-5s counted as the client being idle. With sync_always every restored
-message is synced to disk, a block of small messages can take that long,
-and the restore failed with "io: read/write on closed pipe" while the
-client was still waiting for its reply.
+Signed-off-by: Maurice van Veen <[REDACTED_EMAIL]>
 
-processStreamRestore now pauses the watchdog while a chunk is being
-written, so it only measures the time from the end of a write to the
-next chunk. A client that stops sending still fails the restore after
-5s.
-
-**File**: `server/jetstream_api.go` (modified, +24/-9)
+**File**: `server/auth.go` (modified, +1/-1)
 ```diff
-@@ -4462,6 +4462,10 @@ func (s *Server) jsStreamRestoreRequest(sub *subscription, c *client, _ *Account
- 	s.processStreamRestore(ci, acc, &cfg, subject, reply, string(msg))
- }
- 
-+// jsRestoreActivityInterval is how long a restore waits for its next chunk,
-+// while none is being written, before it fails as stalled.
-+const jsRestoreActivityInterval = 5 * time.Second
-+
- func (s *Server) processStreamRestore(ci *ClientInfo, acc *Account, cfg *StreamConfig, subject, reply, msg string) <-chan error {
- 	var resp = JSApiStreamRestoreResponse{ApiResponse: ApiResponse{Type: JSApiStreamRestoreResponseType}}
- 
-@@ -4576,12 +4580,12 @@ func (s *Server) processStreamRestore(ci *ClientInfo, acc *Account, cfg *StreamC
- 			return
+@@ -1037,7 +1037,7 @@ func (s *Server) processClientOrLeafAuthentication(c *client, opts *Options, isR
  		}
- 
--		// Signal activity before and after the blocking write.
--		// The pre-write signal refreshes the stall watchdog when the
--		// chunk arrives; the post-write signal refreshes it again once
--		// RestoreStream has consumed the data. This keeps the idle
--		// window between chunks anchored to the end of the previous
--		// write instead of its start.
-+		// Signal the start of the blocking write with zero bytes, and its end
-+		// with the bytes written. The write lasts until RestoreStream has
-+		// consumed the chunk, which can outlast the stall watchdog when
-+		// storing is slow, so the watchdog is paused in between. It only
-+		// measures the idle window between the end of a write and the
-+		// arrival of the next chunk.
- 		activeQ.push(0)
- 
- 		if _, err := pw.Write(msg); err != nil {
-@@ -4633,11 +4637,13 @@ func (s *Server) processStreamRestore(ci *ClientInfo, acc *Account, cfg *StreamC
- 			activeQ.unregister()
- 		}()
- 
--		const activityInterval = 5 * time.Second
--		notActive := time.NewTimer(activityInterval)
-+		notActive := time.NewTimer(jsRestoreActivityInterval)
- 		defer notActive.Stop()
- 
- 		total := 0
-+		// Chunks being written, each signaled with zero bytes as it starts.
-+		// The watchdog is paused while there are any.
-+		writing := 0
- 		var inputDone bool
- 		var replySubj string
- 		var inputErr error
-@@ -4727,8 +4733,17 @@ func (s *Server) processStreamRestore(ci *ClientInfo, acc *Account, cfg *StreamC
- 			case <-activeQ.ch:
- 				if n, ok := activeQ.popOne(); ok {
- 					total += n
-+					if n == 0 {
-+						writing++
-+					} else {
-+						writing--
-+					}
- 					if !inputDone {
--						notActive.Reset(activityInterval)
-+						if writing > 0 {
-+							notActive.Stop()
-+						} else {
-+							notActive.Reset(jsRestoreActivityInterval)
-+						}
- 					}
- 				}
- 			case <-notActive.C:
+ 		if pinnedAcounts != nil {
+ 			if _, ok := pinnedAcounts[issuer]; !ok {
+-				c.Debugf("Account %s not listed as operator pinned account", issuer)
++				c.Debugf("Account %q not listed as operator pinned account", issuer)
+ 				atomic.AddUint64(&s.pinnedAccFail, 1)
+ 				return false
+ 			}
 ```
 
-**File**: `server/jetstream_test.go` (modified, +46/-0)
+**File**: `server/client.go` (modified, +13/-8)
 ```diff
-@@ -14521,6 +14521,52 @@ func TestJetStreamRestoreFormatDetectionBounded(t *testing.T) {
- 	require_Contains(t, rresp.Error.Description, "size limit")
+@@ -806,9 +806,6 @@ func (c *client) initClient() {
+ 					}
+ 					conn = fmt.Sprintf("%s/%s", cip, conn)
+ 				}
+-				// Now that we have extracted host and port, escape
+-				// the string because it is going to be used in Sprintf
+-				conn = strings.ReplaceAll(conn, "%", "%%")
+ 			}
+ 		}
+ 	}
+@@ -2157,7 +2154,7 @@ func (c *client) markConnAsClosed(reason ClosedState) {
+ 				remoteURL = c.gw.connectURL
+ 			}
+ 			if remoteName != _EMPTY_ {
+-				tags = append(tags, fmt.Sprintf("Remote: %s", remoteName))
++				tags = append(tags, fmt.Sprintf("Remote: %q", remoteName))
+ 			}
+ 			if remoteURL != nil {
+ 				tags = append(tags, fmt.Sprintf("Host: %s", remoteURL.Host))
+@@ -7159,7 +7156,8 @@ func (c *client) doTLSHandshake(typ string, solicit bool, url *url.URL, tlsConfi
+ 			for _, cert := range ve.UnverifiedCertificates {
+ 				fp := sha256.Sum256(cert.Raw)
+ 				fph := hex.EncodeToString(fp[:])
+-				subjs = append(subjs, fmt.Sprintf("%s SHA-256: %s", cert.Subject.String(), fph))
++				// Quote the subject, the certificate isn't trusted.
++				subjs = append(subjs, fmt.Sprintf("%q SHA-256: %s", cert.Subject.String(), fph))
+ 			}
+ 		}
+ 		if len(subjs) > 0 {
+@@ -7346,7 +7344,8 @@ func (c *client) isClosed() bool {
+ 
+ func (c *client) format(format string) string {
+ 	if s := c.String(); s != _EMPTY_ {
+-		return fmt.Sprintf("%s - %s", s, format)
++		// Escape since the client info becomes part of the format.
++		return fmt.Sprintf("%s - %s", strings.ReplaceAll(s, "%", "%%"), format)
+ 	} else {
+ 		return format
+ 	}
+@@ -7355,7 +7354,8 @@ func (c *client) format(format string) string {
+ func (c *client) formatNoClientInfo(format string) string {
+ 	acc := c.ncsAcc.Load()
+ 	if acc != nil {
+-		return fmt.Sprintf("%s - Account:%s", format, acc)
++		// Escape since the account becomes part of the format.
++		return fmt.Sprintf("%s - Account:%s", format, strings.ReplaceAll(strconv.Quote(acc.(string)), "%", "%%"))
+ 	} else {
+ 		return format
+ 	}
+@@ -7366,7 +7366,12 @@ func (c *client) formatClientSuffix() string {
+ 	if user == nil || user.(string) == _EMPTY_ {
+ 		return _EMPTY_
+ 	}
+-	return fmt.Sprintf(" - %s", user)
++	// The label is "<type>:<value>", or only the type for tokens.
++	typ, value, ok := strings.Cut(user.(string), ":")
++	if !ok {
++		return fmt.Sprintf(" - %s", typ)
++	}
++	return fmt.Sprintf(" - %s:%q", typ, value)
  }
  
-+func TestJetStreamRestoreNotStalledWhileStoringChunk(t *testing.T) {
-+	s := RunBasicJetStreamServer(t)
-+	defer s.Shutdown()
-+
-+	nc, js := jsClientConnect(t, s)
-+	defer nc.Close()
-+
-+	_, err := js.AddStream(&nats.StreamConfig{Name: "TEST", Subjects: []string{"foo"}})
+ // Logging functionality scoped to a client or route.
+```
+
+**File**: `server/client_test.go` (modified, +68/-0)
+```diff
+@@ -16,12 +16,17 @@ package server
+ import (
+ 	"bufio"
+ 	"bytes"
++	"crypto/ed25519"
++	"crypto/rand"
+ 	"crypto/tls"
++	"crypto/x509"
++	"crypto/x509/pkix"
+ 	"encoding/base64"
+ 	"encoding/json"
+ 	"fmt"
+ 	"io"
+ 	"math"
++	"math/big"
+ 	"net"
+ 	"net/url"
+ 	"os"
+@@ -3078,6 +3083,69 @@ func TestClientConnectionName(t *testing.T) {
+ 	}
+ }
+ 
++func TestClientLogsEscapeClientInfo(t *testing.T) {
++	s, err := NewServer(DefaultOptions())
 +	require_NoError(t, err)
-+	// Large enough for the snapshot to span several S2 blocks.
-+	msg := bytes.Repeat([]byte("A"), 4096)
-+	for range 1000 {
-+		_, err = js.Publish("foo", msg)
-+		require_NoError(t, err)
-+	}
-+	sc, ss, snapshot := performStreamBackup(t, nc, "TEST")
-+	require_NoError(t, js.DeleteStream("TEST"))
++	l := &DummyLogger{}
++	s.SetLogger(l, true, true)
 +
-+	req, err := json.Marshal(&JSApiStreamRestoreRequest{Config: sc, State: ss})
-+	require_NoError(t, err)
-+	rmsg, err := nc.Request(fmt.Sprintf(JSApiStreamRestoreT, "TEST"), req, 5*time.Second)
-+	require_NoError(t, err)
-+	var rresp JSApiStreamRestoreResponse
-+	require_NoError(t, json.Unmarshal(rmsg.Data, &rresp))
-+	require_True(t, rresp.Error == nil)
++	c := &client{srv: s, kind: CLIENT}
++	c.ncs.Store(`cid:1 - "%s%d"`)
++	c.ncsAcc.Store("%s")
++	c.ncsUser.Store("user:%s\nforged")
 +
-+	// The restore takes the usage lock after reading its first S2 block. Holding it stops the restore
-+	// from consuming the chunk being written for longer than the stall watchdog, like a slow store.
-+	jsa := s.getJetStream().lookupAccount(s.GlobalAccount())
-+	jsa.usageMu.Lock()
-+	time.AfterFunc(jsRestoreActivityInterval+time.Second, jsa.usageMu.Unlock)
++	c.Errorf("invalid %q", "a\nb")
++	l.CheckContent(t, `cid:1 - "%s%d" - invalid "a\nb"`)
++	expected := `cid:1 - "%s%d" - invalid "a\nb" - Account:"%s" - user:"%s\nforged"`
++	c.RateLimitWarnf("invalid %q", "a\nb")
++	l.CheckContent(t, expected)
++	c.rateLimitFormatWarnf("invalid %q", "a\nb")
++	l.CheckContent(t, expected)
 +
-+	const chunk = 128 * 1024
-+	for i := 0; i < len(snapshot); i += chunk {
-+		rmsg, err = nc.Request(rresp.DeliverSubject, snapshot[i:min(i+chunk, len(snapshot))], 2*jsRestoreActivityInterval)
-+		require_NoError(t, err)
-+		require_Equal(t, string(rmsg.Data), _EMPTY_)
-+	}
-+	rmsg, err = nc.Request(rresp.DeliverSubject, nil, 5*time.Second)
-+	require_NoError(t, err)
-+	var cresp JSApiStreamCreateResponse
-+	require_NoError(t, json.Unmarshal(rmsg.Data, &cresp))
-+	require_True(t, cresp.Error == nil)
-+	require_Equal(t, cresp.StreamInfo.State.Msgs, 1000)
++	c.ncsUser.Store("token")
++	c.RateLimitWarnf("other")
++	l.CheckContent(t, `cid:1 - "%s%d" - other - Account:"%s" - token`)
 +}
 +
- func TestJetStreamRemoveExternalSource(t *testing.T) {
- 	ho := DefaultTestOptions
- 	ho.Port = 4000 //-1
++func TestClientTLSHandshakeErrorQuotesCertSubject(t *testing.T) {
++	tlsConfig, err := GenTLSConfig(&TLSConfigOpts{
++		CertFile: "../test/configs/certs/server-cert.pem",
++		KeyFile:  "../test/configs/certs/server-key.pem",
++		CaFile:   "../test/configs/certs/ca.pem",
++		Verify:   true,
++	})
++	require_NoError(t, err)
++	o := DefaultOptions()
++	o.TLSConfig = tlsConfig
++	s := RunServer(o)
++	defer s.Shutdown()
++	l := &captureErrorLogger{errCh: make(chan string, 10)}
++	s.SetLogger(l, false, false)
++
++	pub, key, err := ed25519.GenerateKey(rand.Reader)
++	require_NoError(t, err)
++	tmpl := &x509.Certificate{
++		SerialNumber: big.NewInt(1),
++		Subject:      pkix.Name{CommonName: "a\nforged"},
++		NotAfter:     time.Now().Add(time.Hour),
++	}
++	cert, err := x509.CreateCertificate(rand.Reader, tmpl, tmpl, pub, key)
++	require_NoError(t, err)
++
++	nc, err := nats.Connect(s.ClientURL(), nats.Secure(&tls.Config{
++		InsecureSkipVerify: true,
++		GetClientCertificate: func(*tls.CertificateRequestInfo) (*tls.Certificate, error) {
++			return &tls.Certificate{Certificate: [][]byte{cert}, PrivateKey: key}, nil
++		},
++	}))
++	if err == nil {
++		nc.Close()
++	}
++	require_Error(t, err)
++	line := require_ChanRead(t, l.errCh, 2*time.Second)
++	require_Contains(t, line, "TLS handshake error", `("CN=a\nforged" SHA-256: `)
++}
++
+ func TestClientLimits(t *testing.T) {
+ 	uKp, err := nkeys.CreateUser()
+ 	if err != nil {
+```
+
+**File**: `server/gateway_test.go` (modified, +1/-1)
+```diff
+@@ -8074,7 +8074,7 @@ func TestGatewayLogsRemoteURL(t *testing.T) {
+ 	checkNoticeContains(t, l, `Creating outbound gateway connection to "B" (`+gwHost+")")
+ 
+ 	s2.Shutdown()
+-	checkNoticeContains(t, l, "Gateway connection closed: "+ClientClosed.String()+" - Remote: "+s2.Name()+", Host: "+gwHost)
++	checkNoticeContains(t, l, fmt.Sprintf("Gateway connection closed: %s - Remote: %q, Host: %s", ClientClosed, s2.Name(), gwHost))
+ 	s1.Shutdown()
+ 	checkNoticeNotContains(t, l, remoteURLLogUser, remoteURLLogPassword)
+ }
+```
+
+**File**: `server/jwt_test.go` (modified, +33/-0)
+```diff
+@@ -7394,6 +7394,39 @@ func TestJWTOperatorPinnedAccounts(t *testing.T) {
+ 	connectFail(kps[1])                 // make sure the other user does not work
+ }
+ 
++func TestJWTOperatorPinnedAccountsLogQuotesAccount(t *testing.T) {
++	_, pinned := createKey(t)
++	conf := createConfFile(t, []byte(fmt.Sprintf(`
++		listen: 127.0.0.1:-1
++		operator: %s
++		resolver: MEMORY
++		resolver_pinned_accounts: [%s]
++	`, ojwt, pinned)))
++	s, _ := RunServerWithConfig(conf)
++	defer s.Shutdown()
++	l := &captureDebugLogger{dbgCh: make(chan string, 100)}
++	s.SetLogger(l, true, false)
++
++	akp, _ := createKey(t)
++	ukp, _ := nkeys.CreatePairWithAlg(nkeys.PrefixByteUser, nkeys.AlgEd25519)
++	seed, _ := ukp.Seed()
++	uclaim := newJWTTestUserClaims()
++	uclaim.Subject, _ = ukp.PublicKey()
++	uclaim.IssuerAccount = "A\nforged"
++	ujwt, err := uclaim.Encode(akp)
++	require_NoError(t, err)
++
++	_, err = nats.Connect(s.ClientURL(), nats.UserCredentials(genCredsFile(t, ujwt, seed)))
++	require_Error(t, err)
++	for {
++		line := require_ChanRead(t, l.dbgCh, time.Second)
++		if strings.Contains(line, "not listed as operator pinned account") {
++			require_Contains(t, line, `Account "A\nforged" not listed`)
++			return
++		}
++	}
++}
++
+ func TestJWTNoSystemAccountButNatsResolver(t *testing.T) {
+ 	dirSrv := t.TempDir()
+ 	for _, resType := range []string{"full", "cache"} {
+```
+
+**File**: `server/leafnode.go` (modified, +2/-2)
+```diff
+@@ -2212,7 +2212,7 @@ func (s *Server) addLeafNodeConnection(c *client, srvName, clusterName string, c
+ 		// If domain names mismatch always deny. This applies to system accounts as well as non system accounts.
+ 		// Not having a system account, account or JetStream disabled is considered a mismatch as well.
+ 		if acc != nil && acc == sysAcc {
+-			c.Noticef("System account connected from %s", srvDecorated())
++			c.Noticef("System account connected from %q", srvDecorated())
+ 			c.Noticef("JetStream not extended, domains differ")
+ 			c.mergeDenyPermissionsLocked(both, denyAllJs)
+ 			// When a remote with a system account is present in a server, unless otherwise disabled, the server will be
+@@ -2237,7 +2237,7 @@ func (s *Server) addLeafNodeConnection(c *client, srvName, clusterName string, c
+ 		blockMappingOutgoing = true
+ 	} else if acc == sysAcc {
+ 		// system account and same domain
+-		s.sys.client.Noticef("Extending JetStream domain %q as System Account connected from server %s",
++		s.sys.client.Noticef("Extending JetStream domain %q as System Account connected from server %q",
+ 			myRemoteDomain, srvDecorated())
+ 		// In an extension use case, pin leadership to server remotes connect to.
+ 		// Therefore, server with a remote that are not already in observer mode, need to be put into it.
+```
+
+**File**: `server/leafnode_test.go` (modified, +23/-1)
+```diff
+@@ -15334,11 +15334,33 @@ func TestLeafNodeLogsRemoteURL(t *testing.T) {
+ 	checkNoticeContains(t, l, "Leafnode connection created for account: $G ("+leafHost+")")
+ 
+ 	s1.Shutdown()
+-	checkNoticeContains(t, l, "Leafnode connection closed: "+ClientClosed.String()+" - Remote: "+s1.Name()+", Host: "+leafHost)
++	checkNoticeContains(t, l, fmt.Sprintf("Leafnode connection closed: %s - Remote: %q, Host: %s", ClientClosed, s1.Name(), leafHost))
+ 	s2.Shutdown()
+ 	checkNoticeNotContains(t, l, remoteURLLogUser, remoteURLLogPassword)
+ }
+ 
++func TestLeafNodeLogsQuoteRemoteName(t *testing.T) {
++	conf := createConfFile(t, []byte(`
++		listen: 127.0.0.1:-1
++		server_name: S
++		accounts { SYS { users: [{user: sys, password: pwd}] } }
++		system_account: SYS
++		leafnodes { listen: 127.0.0.1:-1 }
++	`))
++	s, l := runServerWithNoticeLogger(t, LoadConfig(conf))
++	defer s.Shutdown()
++
++	c, err := net.Dial("tcp", fmt.Sprintf("127.0.0.1:%d", s.getOpts().LeafNode.Port))
++	require_NoError(t, err)
++	defer c.Close()
++	_, err = c.Write([]byte(`CONNECT {"user":"sys","pass":"pwd","name":"a\nforged"}` + "\r\nPING\r\n"))
++	require_NoError(t, err)
++	checkNoticeContains(t, l, `System account connected from "a\nforged"`)
++
++	require_NoError(t, c.Close())
++	checkNoticeContains(t, l, `Remote: "a\nforged"`)
++}
++
+ // A leafnode can send a pull request with an _R_ reply and its own Nats-Request-Info.
+ // It may only speak for its own account, so the consumer must not track interest of another account.
+ func TestLeafNodeJetStreamPullForgedRequestInfo(t *testing.T) {
+```
+
+**File**: `server/mqtt.go` (modified, +3/-2)
+```diff
+@@ -1075,7 +1075,8 @@ func mqttCheckRemainingLength(packetType byte, pl int) error {
+ func (c *client) mqttTraceMsg(msg []byte) {
+ 	maxTrace := c.srv.getOpts().MaxTracedMsgLen
+ 	if maxTrace > 0 && len(msg) > maxTrace {
+-		c.Tracef("<<- MSG_PAYLOAD: [\"%s...\"]", msg[:maxTrace])
++		tm := fmt.Sprintf("%q", msg[:maxTrace])
++		c.Tracef("<<- MSG_PAYLOAD: [\"%s...\"]", tm[1:len(tm)-1])
+ 	} else {
+ 		c.Tracef("<<- MSG_PAYLOAD: [%q]", msg)
+ 	}
+@@ -4067,7 +4068,7 @@ func (c *client) mqttConnectTrace(cp *mqttConnectProto) string {
+ 		trace += " clean"
+ 	}
+ 	if c.opts.Username != _EMPTY_ {
+-		trace += fmt.Sprintf(" username=%s", c.opts.Username)
++		trace += fmt.Sprintf(" username=%q", c.opts.Username)
+ 	}
+ 	if c.opts.Password != _EMPTY_ {
+ 		trace += " password=****"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9091** (2026-12-23): [IMPROVED] Log account on JWT auth failures (@MauriceVanVeen)
+- **PR #9087** (2026-12-23): [FIXED] Leaked shadow subscriptions and interest on account reload (@MauriceVanVeen)
+- **PR #9084** (2026-12-23): [ADDED] List of addresses for one server in cluster routes (@MauriceVanVeen)
+- **PR #9083** (2026-12-23): [ADDED] Support a list of addresses in client and websocket advertise (@MauriceVanVeen)
+- **PR #9081** (2026-12-22): Make consumer pending maps value based (@sciascid)
 - **PR #9075** (2026-12-22): [FIXED] Staged message IDs surviving a stream leader change (@MauriceVanVeen)
-- **PR #9073** (2026-12-22): [FIXED] Propagate errors from fileStore.LoadLastSeq (@seedfunded)
-- **PR #9070** (closed): fix(server): reject subjects containing whitespace in IsValidLiteralSubject (@AnshSaxena05)
-- **PR #9060** (2026-12-22): [FIXED] Consumer redeliveries stalled by steady acks or delayed NAKs (@MauriceVanVeen)
-- **PR #9057** (2026-12-22): [FIXED] Stream restore fails as stalled when storing a chunk takes over 5s (@clwluvw)
-- **PR #9051** (2026-12-17): [FIXED] JetStream filestore: avoid self-deadlock in flushStreamStateLoop (@spoonnotfound)
 
 ---
 
@@ -3396,33 +3315,64 @@ next chunk. A client that stops sending still fails the restore after
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. leafnode): copy subject on cache insert in canSubscribeInternal
+## X. [FIXED] Push consumer only redelivers a failed delivery after AckWait
 
 **RULE**:
-When implementing operations in `server/client.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats-server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/consumer.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats-server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f3fce42`: leafnode): copy subject on cache insert in canSubscribeInternal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a4604496`: [FIXED] Push consumer only redelivers a failed delivery after AckWait. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/client.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/consumer.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			r = c.perms.sub.allow.match(subject, true, true)
-			r = c.perms.sub.deny.match(subject, true, true)
+		// Queue up for redelivery once interest returns.
+		// With interest left the delivery failed for another reason, AckWait prevents retrying in a loop.
+		if !o.hasDeliveryInterest(o.hasOpenLocalInterest()) {
+			o.mu.Lock()
+			// If it can't be redelivered anymore, AckWait handles max deliveries.
+			maxed := o.maxdc > 0 && o.rdc[seq]+1 >= o.maxdc
+			if _, ok := o.pending[seq]; ok && !maxed && !o.onRedeliverQueue(seq) {
+				o.addToRedeliverQueue(seq)
+				// Interest could have returned already.
+				o.signalNewMessages()
+			}
+			o.mu.Unlock()
+		}
+// hasOpenLocalInterest returns whether we have local interest, ignoring closed subscriptions.
+// On disconnect these are closed before they are removed, but can't be delivered to anymore.
+func (o *consumer) hasOpenLocalInterest() bool {
+	o.mu.RLock()
+	r := o.acc.sl.Match(o.cfg.DeliverSubject)
+	o.mu.RUnlock()
+	for _, sub := range r.psubs {
+		if !sub.isClosed() {
+			return true
+		}
+	}
+	for _, qsubs := range r.qsubs {
+		for _, sub := range qsubs {
+			if !sub.isClosed() {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			r = c.perms.sub.allow.Match(subject)
-			r = c.perms.sub.deny.Match(subject)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f3fce42` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a4604496` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

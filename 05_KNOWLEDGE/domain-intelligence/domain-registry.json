@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T20:18:12.308Z",
+  "last_updated": "2026-12-23T20:32:04.712Z",
   "total_records": 4693,
   "domains": {
     "A": {
@@ -15107,8 +15107,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "repository": "nats-io/nats-server",
-      "content_hash": "29808d89429ce3250322b97327c8d79c5dcac473e260baf43641e9ac172c9b40",
-      "created_at": "2026-12-22T14:12:07.488Z"
+      "content_hash": "c9f1efa0e7d805f5356949b9652903d1d47519ee9b6179246305ce9cde6d8311",
+      "created_at": "2026-12-23T20:31:54.681Z"
     },
     "DOM-D-3A6226D8": {
       "record_id": "DOM-D-3A6226D8",
@@ -15218,8 +15218,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats-server-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-learnings-technical-construction-intelligence-nats-io-nats-s.md",
       "repository": "nats-io-nats-server-learnings",
-      "content_hash": "88c1aa87eb2a38506e39276bf479dec243d45797fe586e52d8b2b5d32b2667aa",
-      "created_at": "2026-12-22T14:12:21.040Z"
+      "content_hash": "6f68852c1369c61f76e3d57685a5608fe8fee3d03882d28e743328994e398ef3",
+      "created_at": "2026-12-23T20:32:01.771Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria",
@@ -32177,8 +32177,8 @@
       "title": "Research & Knowledge Intelligence: prism-ml/Ternary-Bonsai-2-27B-gguf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prism-ml-ternary-bonsai-2-27b-gguf-research-knowledge-intelligence-prism-ml-t.md",
       "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
-      "content_hash": "d226ea8f0dc6fc88992b57d860933d02363b2ed2a91f6fa7e9261d19a6f55656",
-      "created_at": "2026-12-18T23:17:29.116Z"
+      "content_hash": "415fbf7a6c39844a7a6a8edb522d1a1be41a96c26db2ea884665787200f79a9b",
+      "created_at": "2026-12-23T20:31:43.469Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-",
@@ -32186,8 +32186,8 @@
       "title": "Research & Knowledge Intelligence: hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
-      "content_hash": "adfeae877a690b7d98e9329cf71302671a4e2d0876c654318ca2859638194789",
-      "created_at": "2026-12-18T23:17:49.027Z"
+      "content_hash": "aa13a186abb05096fdefe05bf82098c0a4494bc12631a8ef25ad4c80d9d7be98",
+      "created_at": "2026-12-23T20:31:58.938Z"
     },
     "domain_intelligence-quality-verification-intelligence-okteto-okteto-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-okteto-okteto-core-invariants",
@@ -35823,8 +35823,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "b36c5fc1fa99cba8ce1b791ffaa217bd1cd203ee35b01521e3b3db3403cbb3e1",
-      "created_at": "2026-12-23T08:45:08.338Z"
+      "content_hash": "f124ff7846d50ddf74e1c35d8014153c64741265ac05418be3bdee73c5fa94ef",
+      "created_at": "2026-12-23T20:32:04.712Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
