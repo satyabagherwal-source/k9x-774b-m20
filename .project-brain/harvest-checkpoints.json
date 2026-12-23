@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T18:31:56.124Z",
+  "last_updated": "2026-12-23T18:44:50.412Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -320,14 +320,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
-      "content_hash": "ed9e10bbdda9d51d23e40ba8693ba5d058f076dd480485316e8f7e1eec1b59f6",
-      "verified_at": "2026-12-18T21:32:18.131Z",
+      "content_hash": "1de39881a23cd4b6f1eeee578223fd3c9ab0e122b73d877c1f31005fdc828e05",
+      "verified_at": "2026-12-23T18:44:37.050Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T21:32:18.131Z"
+      "last_updated": "2026-12-23T18:44:37.050Z"
     },
     "meta-llama/Llama-3.1-8B-Instruct": {
       "repository": "meta-llama/Llama-3.1-8B-Instruct",
@@ -3636,14 +3636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mattermost-mattermost",
-      "content_hash": "a75ca274ae0d522c68dd51c17ef1d2e2d651b7e82f970d99ac9908efa0bc6477",
-      "verified_at": "2026-12-23T13:44:13.691Z",
+      "content_hash": "f6fd522c2083e03b7be893e705403cdf2bae96dc5bf94ef75948d0bbc6ef1bf2",
+      "verified_at": "2026-12-23T18:44:45.059Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T13:44:13.691Z"
+      "last_updated": "2026-12-23T18:44:45.059Z"
     },
     "chaos-mesh/chaos-mesh": {
       "repository": "chaos-mesh/chaos-mesh",
@@ -3711,14 +3711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ducaale-xh",
-      "content_hash": "285ebddcce1e00c828efe546ad4539c31b25673c1422c9feefecaae8aed5f886",
-      "verified_at": "2026-12-23T02:45:41.251Z",
+      "content_hash": "166777b01290d9146a53ffc6b664eaec575e5f96cc5b9c79edf4dcf8532114f8",
+      "verified_at": "2026-12-23T18:44:39.090Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T02:45:41.251Z"
+      "last_updated": "2026-12-23T18:44:39.090Z"
     },
     "NervJS/taro": {
       "repository": "NervJS/taro",
@@ -4176,14 +4176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustls-rustls",
-      "content_hash": "a5cbeffca186aee7b28763a0e5661bffc83aeed41da66880b6da6e1ee631b883",
-      "verified_at": "2026-12-20T19:50:09.386Z",
+      "content_hash": "479745c7401e0099ba63b02a4f31b095125b71f5ac978b667f800ff508078356",
+      "verified_at": "2026-12-23T18:44:50.411Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T19:50:09.386Z"
+      "last_updated": "2026-12-23T18:44:50.411Z"
     },
     "liyupi/yu-ai-agent": {
       "repository": "liyupi/yu-ai-agent",

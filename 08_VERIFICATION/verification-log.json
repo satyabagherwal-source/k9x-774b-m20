@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-SCVJ",
-    "timestamp": "2026-12-21T20:43:24.079Z",
-    "repository": "duckdb/duckdb",
-    "learningId": "learn-github-duckdb-duckdb",
-    "contentHash": "a9093320f1d00a5cfb377ef2a6f834ccc2aff2f582dbb573b6016ff4797b0645",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-9M4I",
-    "timestamp": "2026-12-21T20:56:49.218Z",
-    "repository": "clastix/kamaji",
-    "learningId": "learn-github-clastix-kamaji",
-    "contentHash": "c90d0bf0fa8fc1edfc645f574908c83324082f5067f61d0eef3d8dcccedc5402",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-9RAB",
-    "timestamp": "2026-12-21T20:56:55.907Z",
-    "repository": "ClickHouse/ClickHouse",
-    "learningId": "learn-github-clickhouse-clickhouse",
-    "contentHash": "c947b10d34cdaf8bc7e4c53eecdc00294212646452f5a11cc3f7b8a2ae7e1bde",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-R06A",
-    "timestamp": "2026-12-21T21:10:20.578Z",
-    "repository": "mochajs/mocha",
-    "learningId": "learn-github-mochajs-mocha",
-    "contentHash": "97d094ffe6d8911afa3acc6f86f912efef6b39460db44702f4871256f91c8af9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-R81N",
     "timestamp": "2026-12-21T21:10:30.779Z",
     "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -7490,6 +7430,66 @@
     "repository": "bee-san/Ciphey",
     "learningId": "learn-github-bee-san-ciphey",
     "contentHash": "e971fad84d6f343c5fd3e82f397e0d6127aec2eabc262ee07c07a2a4edcb5b62",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-FAY0",
+    "timestamp": "2026-12-23T18:44:37.032Z",
+    "repository": "stabilityai/stable-diffusion-xl-base-1.0",
+    "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
+    "contentHash": "1de39881a23cd4b6f1eeee578223fd3c9ab0e122b73d877c1f31005fdc828e05",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-FCIL",
+    "timestamp": "2026-12-23T18:44:39.069Z",
+    "repository": "ducaale/xh",
+    "learningId": "learn-github-ducaale-xh",
+    "contentHash": "166777b01290d9146a53ffc6b664eaec575e5f96cc5b9c79edf4dcf8532114f8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-FH4I",
+    "timestamp": "2026-12-23T18:44:45.042Z",
+    "repository": "mattermost/mattermost",
+    "learningId": "learn-github-mattermost-mattermost",
+    "contentHash": "f6fd522c2083e03b7be893e705403cdf2bae96dc5bf94ef75948d0bbc6ef1bf2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-FL96",
+    "timestamp": "2026-12-23T18:44:50.394Z",
+    "repository": "rustls/rustls",
+    "learningId": "learn-github-rustls-rustls",
+    "contentHash": "479745c7401e0099ba63b02a4f31b095125b71f5ac978b667f800ff508078356",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

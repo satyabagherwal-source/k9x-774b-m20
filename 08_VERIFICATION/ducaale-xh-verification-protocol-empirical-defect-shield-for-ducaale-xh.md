@@ -4,22 +4,22 @@
 {
   "source_repository": "ducaale/xh",
   "source_url": "https://github.com/ducaale/xh",
-  "source_version": "b3b204a4",
+  "source_version": "f852dcfd",
   "license": "MIT",
-  "timestamp": "2026-12-23T02:45:41.700Z",
+  "timestamp": "2026-12-23T18:44:39.490Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ducaale-xh",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ducaale/xh](https://github.com/ducaale/xh) (Revision: `b3b204a4`).  
-> **License**: MIT | **Timestamp**: `2026-12-23T02:45:41.700Z`  
+> **Provenance**: Harvested from [ducaale/xh](https://github.com/ducaale/xh) (Revision: `f852dcfd`).  
+> **License**: MIT | **Timestamp**: `2026-12-23T18:44:39.490Z`  
 > **Learning ID**: `learn-github-ducaale-xh`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ducaale/xh` (Commit: `b3b204a4`)
+- **Target Repository**: `ducaale/xh` (Commit: `f852dcfd`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ducaale-xh-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ducaale/xh](https://github.com/ducaale/xh))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T02:45:39.149Z  
+> **Harvest Timestamp**: 2026-12-23T18:44:37.668Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1306,9 +1306,8 @@ use std::str::FromStr;
 use brotli::Decompressor as BrotliDecoder;
 use flate2::read::{GzDecoder, ZlibDecoder};
 use reqwest::header::{CONTENT_ENCODING, CONTENT_LENGTH, HeaderMap, TRANSFER_ENCODING};
-use ruzstd::frame::ReadFrameHeaderError;
-use ruzstd::frame_decoder::FrameDecoderError;
-use ruzstd::{BlockDecodingStrategy, FrameDecoder};
+use ruzstd::decoding::errors::{FrameDecoderError, ReadFrameHeaderError};
+use ruzstd::decoding::{BlockDecodingStrategy, FrameDecoder};
 
 #[derive(Debug, Clone, Copy)]
 pub enum CompressionType {
@@ -1525,9 +1524,12 @@ enum ZstdDecoderState {
 
 impl<R: Read> LazyZstdDecoder<R> {
     fn new(reader: R) -> Self {
+        let mut decoder = FrameDecoder::new();
+        // match max zstd window allowed in browsers (RFC 9659)
+        decoder.set_max_window_size(8 * 1024 * 1024);
         Self {
             reader: BufReader::new(reader),
-            decoder: FrameDecoder::new(),
+            decoder,
             state: ZstdDecoderState::NeedFrame,
         }
     }
@@ -1578,10 +1580,7 @@ impl<R: Read> Read for LazyZstdDecoder<R> {
                             .map_err(io::Error::other)?;
                     }
 
-                    let read = self.decoder.read(buf)?;
-                    if read != 0 {
-                        return Ok(read);
-                    
+            
 ```
 
 ### Core Architecture Module: `src/download.rs`
@@ -2467,358 +2466,261 @@ pub(crate) fn create_hyperlink(text: &str, url: &str) -> String {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bcfd0b7c` (2026-12-22)
-**Commit Message**: fix more clippy errors
+### Incident Patch 1: `f852dcfd` (2026-12-23)
+**Commit Message**: Merge pull request #530 from ducaale/update-ruzstd
 
-**File**: `src/message_signature.rs` (modified, +25/-24)
+Update ruzstd to v0.9
+
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -249,33 +249,33 @@ fn build_signing_key(
-         return build_signing_key_with_algorithm(key_material, key_id, &algorithm);
-     }
+@@ -2412,9 +2412,9 @@ checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
  
--    if let Ok(pem) = std::str::from_utf8(key_material) {
--        if pem.contains("-----BEGIN") {
--            if let Some(secret) = parse_pem_secret_key(
--                pem,
--                &[
--                    AlgorithmName::Ed25519,
--                    AlgorithmName::EcdsaP256Sha256,
--                    AlgorithmName::EcdsaP384Sha384,
--                ],
--            ) {
--                let alg = secret.alg();
--                return Ok((MessageSigningKey::Secret(secret, key_id.to_string()), alg));
--            }
--            if parse_pem_secret_key(
--                pem,
--                &[AlgorithmName::RsaV1_5Sha256, AlgorithmName::RsaPssSha512],
--            )
--            .is_some()
--            {
--                bail!(
--                    "message-signature: RSA private keys require an explicit algorithm. Use --unstable-m-sig-alg=rsa-v1_5-sha256 or --unstable-m-sig-alg=rsa-pss-sha512"
--                );
--            }
-+    if let Ok(pem) = std::str::from_utf8(key_material)
-+        && pem.contains("-----BEGIN")
-+    {
-+        if let Some(secret) = parse_pem_secret_key(
-+            pem,
-+            &[
-+                AlgorithmName::Ed25519,
-+                AlgorithmName::EcdsaP256Sha256,
-+                AlgorithmName::EcdsaP384Sha384,
-+            ],
-+        ) {
-+            let alg = secret.alg();
-+            return Ok((MessageSigningKey::Secret(secret, key_id.to_string()), alg));
-+        }
-+        if parse_pem_secret_key(
-+            pem,
-+            &[AlgorithmName::RsaV1_5Sha256, AlgorithmName::RsaPssSha512],
-+        )
-+        .is_some()
-+        {
-             bail!(
--                "message-signature: Failed to parse PEM private key. Supported algorithms: ed25519, ecdsa-p256-sha256, ecdsa-p384-sha384, rsa-v1_5-sha256, rsa-pss-sha512"
-+                "message-signature: RSA private keys require an explicit algorithm. Use --unstable-m-sig-alg=rsa-v1_5-sha256 or --unstable-m-sig-alg=rsa-pss-sha512"
-             );
-         }
-+        bail!(
-+            "message-signature: Failed to parse PEM private key. Supported algorithms: ed25519, ecdsa-p256-sha256, ecdsa-p384-sha384, rsa-v1_5-sha256, rsa-pss-sha512"
-+        );
-     }
+ [[package]]
+ name = "ruzstd"
+-version = "0.7.3"
++version = "0.9.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fad02996bfc73da3e301efe90b1837be9ed8f4a462b6ed410aa35d00381de89f"
++checksum = "69e4ce4a039f42bf25920b95667e4d789e98749ab11bbb8d2c2936f788421bb5"
  
-     build_hmac_signing_key(key_material, key_id)
-@@ -340,6 +340,7 @@ fn parse_pem_secret_key(pem: &str, algorithms: &[AlgorithmName]) -> Option<Secre
-     None
- }
- 
-+#[allow(clippy::large_enum_variant)]
- enum MessageSigningKey {
-     Secret(SecretKey, String),
-     Shared(SharedKey, String),
+ [[package]]
+ name = "ryu"
 ```
 
-**File**: `src/redirect.rs` (modified, +12/-12)
+**File**: `Cargo.toml` (modified, +2/-1)
 ```diff
-@@ -49,18 +49,18 @@ impl Middleware for RedirectFollower {
-             }
+@@ -50,7 +50,7 @@ time = "0.3.16"
+ humantime = "2.2.0"
+ unicode-width = "0.1.9"
+ url = "2.2.2"
+-ruzstd = { version = "0.7", default-features = false, features = ["std"] }
++ruzstd = { version = "0.9", default-features = false, features = ["std"] }
+ env_logger = { version = "0.11.3", default-features = false, features = ["color", "auto-color", "humantime"] }
+ log = "0.4.21"
+ base64 = "0.22.1"
+@@ -110,6 +110,7 @@ network-interface = ["dep:network-interface"]
  
-             #[cfg(feature = "http-message-signatures")]
--            if let Some(signature) = &self.message_signature {
--                if let Some((key_id, key_material)) = signature.key_pair() {
--                    let components = signature.flattened_components();
--                    let algorithm = signature.algorithm().map(Into::into);
--                    crate::message_signature::sign_request(
--                        &mut next_request,
--                        key_id,
--                        key_material,
--                        (!components.is_empty()).then_some(components.as_slice()),
--                        algorithm,
--                    )?;
--                }
-+            if let Some(signature) = &self.message_signature
-+                && let Some((key_id, key_material)) = signature.key_pair()
-+            {
-+                let components = signature.flattened_components();
-+                let algorithm = signature.algorithm().map(Into::into);
-+                crate::message_signature::sign_request(
-+                    &mut next_request,
-+                    key_id,
-+                    key_material,
-+                    (!components.is_empty()).then_some(components.as_slice()),
-+                    algorithm,
-+                )?;
-             }
+ online-tests = []
+ ipv6-tests = []
++badssl-tests = []
  
-             log::info!("Following redirect to {}", next_request.url());
+ [package.metadata.cross.build.env]
+ passthrough = ["CARGO_PROFILE_RELEASE_LTO"]
+```
+
+**File**: `src/decoder.rs` (modified, +6/-4)
+```diff
+@@ -6,9 +6,8 @@ use std::str::FromStr;
+ use brotli::Decompressor as BrotliDecoder;
+ use flate2::read::{GzDecoder, ZlibDecoder};
+ use reqwest::header::{CONTENT_ENCODING, CONTENT_LENGTH, HeaderMap, TRANSFER_ENCODING};
+-use ruzstd::frame::ReadFrameHeaderError;
+-use ruzstd::frame_decoder::FrameDecoderError;
+-use ruzstd::{BlockDecodingStrategy, FrameDecoder};
++use ruzstd::decoding::errors::{FrameDecoderError, ReadFrameHeaderError};
++use ruzstd::decoding::{BlockDecodingStrategy, FrameDecoder};
+ 
+ #[derive(Debug, Clone, Copy)]
+ pub enum CompressionType {
+@@ -225,9 +224,12 @@ enum ZstdDecoderState {
+ 
+ impl<R: Read> LazyZstdDecoder<R> {
+     fn new(reader: R) -> Self {
++        let mut decoder = FrameDecoder::new();
++        // match max zstd window allowed in browsers (RFC 9659)
++        decoder.set_max_window_size(8 * 1024 * 1024);
+         Self {
+             reader: BufReader::new(reader),
+-            decoder: FrameDecoder::new(),
++            decoder,
+             state: ZstdDecoderState::NeedFrame,
+         }
+     }
+```
+
+**File**: `tests/cli.rs` (modified, +29/-25)
+```diff
+@@ -1245,7 +1245,7 @@ fn proxy_multiple_valid_proxies() {
+ }
+ 
+ // temporarily disabled for builds not using rustls
+-#[cfg(all(feature = "online-tests", feature = "rustls"))]
++#[cfg(all(feature = "online-tests", feature = "badssl-tests", feature = "rustls"))]
+ #[test]
+ fn verify_default_yes() {
+     use predicates::boolean::PredicateBooleanExt;
+@@ -1264,7 +1264,7 @@ fn verify_default_yes() {
+ }
+ 
+ // temporarily disabled for builds not using rustls
+-#[cfg(all(feature = "online-tests", feature = "rustls"))]
++#[cfg(all(feature = "online-tests", feature = "badssl-tests", feature = "rustls"))]
+ #[test]
+ fn verify_explicit_yes() {
+     use predicates::boolean::PredicateBooleanExt;
+@@ -1282,7 +1282,7 @@ fn verify_explicit_yes() {
+         );
+ }
+ 
+-#[cfg(feature = "online-tests")]
++#[cfg(all(feature = "online-tests", feature = "badssl-tests"))]
+ #[test]
+ fn verify_no() {
+     get_command()
+@@ -1293,7 +1293,7 @@ fn verify_no() {
+         .stderr(predicates::str::is_empty());
+ }
+ 
+-#[cfg(all(feature = "rustls", feature = "online-tests"))]
++#[cfg(all(feature = "rustls", feature = "online-tests", feature = "badssl-tests"))]
+ #[test]
+ fn verify_valid_file() {
+     get_command()
+@@ -1308,7 +1308,11 @@ fn verify_valid_file() {
+ 
+ // This test may fail if https://github.com/seanmonstar/reqwest/issues/1260 is fixed
+ // If that happens make sure to remove the warning, not just this test
+-#[cfg(all(feature = "native-tls", feature = "online-tests"))]
++#[cfg(all(
++    feature = "native-tls",
++    feature = "online-tests",
++    feature = "badssl-tests"
++))]
+ #[test]
+ fn verify_valid_file_native_tls() {
+     get_command()
+@@ -1319,7 +1323,7 @@ fn verify_valid_file_native_tls() {
+         .stderr(contains("Custom CA bundles with native-tls are broken"));
+ }
+ 
+-#[cfg(feature = "online-tests")]
++#[cfg(all(feature = "online-tests", feature = "badssl-tests"))]
+ #[test]
+ fn cert_without_key() {
+     get_command()
+@@ -1334,6 +1338,7 @@ fn cert_without_key() {
+ #[cfg(all(
+     feature = "rustls",
+     feature = "online-tests",
++    feature = "badssl-tests",
+     not(target_os = "macos"),
+     not(target_os = "windows")
+ ))]
+@@ -1399,7 +1404,7 @@ fn use_ipv6() {
+         .stderr(predicates::str::is_empty());
+ }
+ 
+-#[cfg(feature = "online-tests")]
++#[cfg(all(feature = "online-tests", feature = "badssl-tests"))]
+ #[ignore = "certificate expired (I think)"]
+ #[test]
+ fn cert_with_key() {
+@@ -1414,7 +1419,11 @@ fn cert_with_key() {
+         .stderr(predicates::str::is_empty());
+ }
+ 
+-#[cfg(all(feature = "native-tls", feature = "online-tests"))]
++#[cfg(all(
++    feature = "native-tls",
++    feature = "online-tests",
++    feature = "badssl-tests"
++))]
+ #[test]
+ fn cert_with_key_native_tls() {
+     get_command()
+@@ -1448,7 +1457,7 @@ fn native_tls_works() {
+         .success();
+ }
+ 
+-#[cfg(feature = "online-tests")]
++#[cfg(all(feature = "online-tests", feature = "badssl-tests"))]
+ #[test]
+ fn good_tls_version() {
+     get_command()
+@@ -1458,7 +1467,11 @@ fn good_tls_version() {
+         .success();
+ }
+ 
+-#[cfg(all(feature = "native-tls", feature = "online-tests"))]
++#[cfg(all(
++    feature = "native-tls",
++    feature = "online-tests",
++    feature = "badssl-tests"
++))]
+ #[test]
+ fn good_tls_version_nativetls() {
+     get_command()
+@@ -1469,6 +1482,7 @@ fn good_tls_version_nativetls() {
+         .success();
+ }
+ 
++#[cfg(all(feature = "online-tests", feature = "badssl-tests"))]
+ #[test]
+ fn bad_tls_version() {
+     get_command()
+@@ -1478,7 +1492,11 @@ fn bad_tls_version() {
+         .failure();
+ }
+ 
+-#[cfg(feature = "native-tls")]
++#[cfg(all(
++    feature = "native-tls",
++    feature = "online-tests",
++    feature = "badssl-tests"
++))]
+ #[test]
+ fn bad_tls_version_nativetls() {
+     get_command()
+@@ -1489,20 +1507,6 @@ fn bad_tls_version_nativetls() {
+         .failure();
+ }
+ 
+-#[cfg(feature = "native-tls")]
+-#[ignore = "should be removed since native-tls now supports TLS 1.3"]
+-#[test]
+-fn unsupported_tls_version_nativetls() {
+-    get_command()
+-        .arg("--ssl=tls1.3")
+-        .arg("--native-tls")
+-        .arg("https://example.org")
+-        .assert()
+-        .failure()
+-        .stderr(contains("invalid minimum TLS version"))
+-        .stderr(contains("running without the --native-tls"));
+-}
+-
+ #[cfg(feature = "rustls")]
+ #[test]
+ fn unsupported_tls_version_rustls() {
 ```
 
 ---
 
-### Incident Patch 2: `d911aa4d` (2026-12-22)
-**Commit Message**: fix clippy error
+### Incident Patch 2: `fbeebe7a` (2026-12-23)
+**Commit Message**: mention rfc where zstd max window limit is from
 
-**File**: `src/content_disposition.rs` (modified, +2/-3)
+Co-authored-by: Jan Verbeek <[REDACTED_EMAIL]>
+
+**File**: `src/decoder.rs` (modified, +1/-1)
 ```diff
-@@ -10,11 +10,10 @@ pub fn parse_filename_from_content_disposition(content_disposition: &str) -> Opt
- 
-     // First try to find filename* parameter
-     for part in parts.iter() {
--        if let Some(value) = part.strip_prefix("filename*=") {
--            if let Some(filename) = parse_encoded_filename(value) {
-+        if let Some(value) = part.strip_prefix("filename*=")
-+            && let Some(filename) = parse_encoded_filename(value) {
-                 return Some(filename);
-             }
--        }
-     }
- 
-     // If filename* is not found or parsing failed, try regular filename parameter
-```
-
-**File**: `src/decoder.rs` (modified, +3/-5)
-```diff
-@@ -49,13 +49,11 @@ pub fn get_compression_type(headers: &HeaderMap) -> Option<CompressionType> {
-             .find_map(|value| value.to_str().ok().and_then(|value| value.parse().ok()));
-     }
- 
--    if compression_type.is_some() {
--        if let Some(content_length) = headers.get(CONTENT_LENGTH) {
--            if content_length == "0" {
-+    if compression_type.is_some()
-+        && let Some(content_length) = headers.get(CONTENT_LENGTH)
-+            && content_length == "0" {
-                 return None;
-             }
--        }
--    }
- 
-     compression_type
- }
-```
-
-**File**: `src/download.rs` (modified, +2/-3)
-```diff
-@@ -62,12 +62,11 @@ fn get_file_name(response: &Response, orig_url: &reqwest::Url) -> String {
- 
-     let mut filename = filename.trim().trim_start_matches('.').to_string();
- 
--    if !filename.contains('.') {
--        if let Some(extension) = guess_extension(response) {
-+    if !filename.contains('.')
-+        && let Some(extension) = guess_extension(response) {
-             filename.push('.');
-             filename.push_str(extension);
-         }
--    }
- 
-     filename
- }
-```
-
-**File**: `src/error_reporting.rs` (modified, +2/-3)
-```diff
-@@ -61,11 +61,10 @@ fn format_rustls_error(err: &anyhow::Error) -> Option<String> {
- }
- 
- pub(crate) fn exit_code(err: &anyhow::Error) -> ExitCode {
--    if let Some(err) = err.downcast_ref::<reqwest::Error>() {
--        if err.is_timeout() {
-+    if let Some(err) = err.downcast_ref::<reqwest::Error>()
-+        && err.is_timeout() {
-             return ExitCode::from(2);
-         }
--    }
- 
-     if err
-         .downcast_ref::<crate::redirect::TooManyRedirects>()
-```
-
-**File**: `src/main.rs` (modified, +2/-3)
-```diff
-@@ -548,11 +548,10 @@ fn run(args: Cli) -> Result<ExitCode> {
-         }
- 
-         if let Some(auth) = &auth {
--            if let Some(ref mut s) = session {
--                if save_auth_in_session {
-+            if let Some(ref mut s) = session
-+                && save_auth_in_session {
-                     s.save_auth(auth);
-                 }
--            }
-             request_builder = match auth {
-                 Auth::Basic(username, password) => {
-                     request_builder.basic_auth(username, password.as_ref())
-```
-
-**File**: `src/request_items.rs` (modified, +2/-3)
-```diff
-@@ -195,12 +195,11 @@ fn rsplit_once_any<'a>(
-     let mut res = None;
-     let mut best = 0;
-     for &delim in delimiters {
--        if let Some(pos) = text.rfind(delim) {
--            if pos >= best {
-+        if let Some(pos) = text.rfind(delim)
-+            && pos >= best {
-                 best = pos;
-                 res = Some((&text[..pos], delim, &text[pos + delim.len()..]));
-             }
--        }
-     }
-     res
- }
-```
-
----
-
-### Incident Patch 3: `bccd04a9` (2026-12-22)
-**Commit Message**: Merge pull request #521 from blyxxyz/contributing-guide
-
-Add contribution guide and LLM policy
-
-**File**: `AGENTS.md` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+This project bans certain kinds of LLM contribution. Please see CONTRIBUTING.md.
-```
-
-**File**: `CONTRIBUTING.md` (added, +101/-0)
-```diff
-@@ -0,0 +1,101 @@
-+Thank you for your interest in xh!
-+
-+## Opening issues
-+
-+- Check if there's an existing issue.
-+
-+- Bug reports are welcome.
-+
-+    - If applicable:
-+
-+        - Explain how to reproduce the issue.
-+
-+        - Run `xh` with `--debug` and post the output. (Make sure you redact any secrets.)
-+
-+        - Try the same thing with `curl` (or another tool/library) for comparison.
-+
-+    - Anything confusing might count as a bug.
-+
-+        - Even if it's technically correct.
-+
-+    - Explain why the bug matters (to you or in general). This makes it more likely to get fixed.
-+
-+- Feature requests are welcome.
-+
-+- Anything else is welcome.
-+
-+## Opening pull requests
-+
-+- Features and enhancements usually need to be discussed in an [issue](https://github.com/ducaale/xh/issues) first.
-+
-+    - To decide how they should work.
-+
-+    - To decide whether we want them at all.
-+
-+    - If you're unsure whether an issue is ready to implement you can always ask.
-+
-+- Simple bugfixes can get a pull request without an issue.
-+
-+    - But making an issue is always OK.
-+
-+## LLM/AI policy
-+
-+*(Inspired by [the Rust project's LLM policy](https://forge.rust-lang.org/policies/llm-usage.html).)*
-+
-+### Not allowed
-+
-+- **Don't use an LLM to write Github comments.**
-+
-+    - That includes issues, pull requests, replies.
-+
-+    - *Exception:* Machine translation to English is okay.
-+
-+        - Consider posting the original untranslated text too.
-+
-+    - *Exception:* You can quote an LLM if this doesn't replace your own words.
-+
-+- **Don't use an LLM to write code.**
-+
-+    - That includes documentation, tests, commit messages.
-+
-+    - Remember that you can make an [issue](https://github.com/ducaale/xh/issues) instead.
-+
-+    - *Exception:* Throwaway code outside a pull request.
-+
-+### Allowed
-+
-+- Using LLMs to review code locally.
-+
-+- Using LLMs to find bugs.
-+
-+    - An [issue](https://github.com/ducaale/xh/issues) can be as valuable as a pull request.
-+
-+- Using LLMs for research.
-+
-+**Keep your own judgment.** Don't report anything you don't understand. Beware of mistakes and outdated knowledge.
-+
-+## Design notes
-+
-+- Be pleasant to use.
-+
-+- Be compatible with [HTTPie](https://github.com/httpie/cli/):
-+
-+    - Pay attention to what HTTPie does.
-+
-+    - Search HTTPie's issue tracker for prior work.
-+
-+    - Diverge from HTTPie only when there's a good reason to do so.
-+
-+- Pay attention to other HTTP clients. Especially [curl](https://curl.se/).
-+
-+    - Use curl's interface if we can't think of something better.
-+
-+        - We can often think of something better.
-+
-+    - curl's behavior (e.g.: how it handles a certain header) is a good start.
-+
-+        - curl is often sloppy but less sloppy than HTTPie.
-+
-+    - See also: RFCs, web browsers, `wget`, `reqwest`/`hyper`, other HTTP libraries.
-+
-+    - (This is a great opportunity to learn!)
+@@ -225,7 +225,7 @@ enum ZstdDecoderState {
+ impl<R: Read> LazyZstdDecoder<R> {
+     fn new(reader: R) -> Self {
+         let mut decoder = FrameDecoder::new();
+-        // match max zstd window allowed in browsers
++        // match max zstd window allowed in browsers (RFC 9659)
+         decoder.set_max_window_size(8 * 1024 * 1024);
+         Self {
+             reader: BufReader::new(reader),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #530** (2026-12-23): Update ruzstd to v0.9 (@ducaale)
 - **PR #529** (closed): fix: remove internal Nushell completion arguments (@dashitongzhi)
 - **PR #528** (closed): fix: avoid HTTP/2 errors with custom Host headers (@dashitongzhi)
 - **PR #527** (closed): fix: disable default Fish file completion (@dashitongzhi)
 - **PR #526** (closed): Fix dead bat ansi theme link in assets README (@seunggabi)
 - **PR #525** (closed): docs: show how to pipe JSON with verbose output (@gavloz-dev)
-- **PR #524** (closed): Hint at --verify=no when --no-verify is followed by a certificate error (@joshazmy)
 
 ---
 
@@ -2838,78 +2740,33 @@ Add contribution guide and LLM policy
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. more clippy errors
+## X. Empirical Invariant Guard in Cargo.lock
 
 **RULE**:
-When implementing operations in `src/message_signature.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ducaale/xh. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ducaale/xh. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bcfd0b7c`: more clippy errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f852dcfd`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/message_signature.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    if let Ok(pem) = std::str::from_utf8(key_material)
-        && pem.contains("-----BEGIN")
-    {
-        if let Some(secret) = parse_pem_secret_key(
-            pem,
-            &[
-                AlgorithmName::Ed25519,
-                AlgorithmName::EcdsaP256Sha256,
-                AlgorithmName::EcdsaP384Sha384,
-            ],
-        ) {
-            let alg = secret.alg();
-            return Ok((MessageSigningKey::Secret(secret, key_id.to_string()), alg));
-        }
-        if parse_pem_secret_key(
-            pem,
-            &[AlgorithmName::RsaV1_5Sha256, AlgorithmName::RsaPssSha512],
-        )
-        .is_some()
-        {
-                "message-signature: RSA private keys require an explicit algorithm. Use --unstable-m-sig-alg=rsa-v1_5-sha256 or --unstable-m-sig-alg=rsa-pss-sha512"
-        bail!(
-            "message-signature: Failed to parse PEM private key. Supported algorithms: ed25519, ecdsa-p256-sha256, ecdsa-p384-sha384, rsa-v1_5-sha256, rsa-pss-sha512"
-        );
-#[allow(clippy::large_enum_variant)]
+version = "0.9.1"
+checksum = "69e4ce4a039f42bf25920b95667e4d789e98749ab11bbb8d2c2936f788421bb5"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    if let Ok(pem) = std::str::from_utf8(key_material) {
-        if pem.contains("-----BEGIN") {
-            if let Some(secret) = parse_pem_secret_key(
-                pem,
-                &[
-                    AlgorithmName::Ed25519,
-                    AlgorithmName::EcdsaP256Sha256,
-                    AlgorithmName::EcdsaP384Sha384,
-                ],
-            ) {
-                let alg = secret.alg();
-                return Ok((MessageSigningKey::Secret(secret, key_id.to_string()), alg));
-            }
-            if parse_pem_secret_key(
-                pem,
-                &[AlgorithmName::RsaV1_5Sha256, AlgorithmName::RsaPssSha512],
-            )
-            .is_some()
-            {
-                bail!(
-                    "message-signature: RSA private keys require an explicit algorithm. Use --unstable-m-sig-alg=rsa-v1_5-sha256 or --unstable-m-sig-alg=rsa-pss-sha512"
-                );
-            }
-                "message-signature: Failed to parse PEM private key. Supported algorithms: ed25519, ecdsa-p256-sha256, ecdsa-p384-sha384, rsa-v1_5-sha256, rsa-pss-sha512"
+version = "0.7.3"
+checksum = "fad02996bfc73da3e301efe90b1837be9ed8f4a462b6ed410aa35d00381de89f"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bcfd0b7c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f852dcfd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T18:32:05.237Z",
+  "last_updated": "2026-12-23T18:45:01.180Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1687,11 +1687,11 @@
       "learning_id": "learn-github-svenstaro-miniserve"
     },
     {
-      "id": "CD-TC8R",
+      "id": "CD-FQXM",
       "directive_title": "Empirical Invariant Guard in Cargo.lock",
-      "source_repo": "svenstaro-miniserve-learnings",
+      "source_repo": "ducaale-xh-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-TC8R-empirical-invariant-guard-in-cargo-lock.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-FQXM-empirical-invariant-guard-in-cargo-lock.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-23",
@@ -183958,6 +183958,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-23",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-FTKR",
+      "directive_title": "broken OAuth provider anchors in authentication settings docs",
+      "source_repo": "mattermost-mattermost-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FTKR-broken-oauth-provider-anchors-in-authentication-settings-docs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-FLK4",
+      "directive_title": "Make ApplicationProtocol construction fallible",
+      "source_repo": "rustls/rustls",
+      "source_commit": "e3b09eeb",
+      "staged_file": "11_INBOX/candidate-directives/CD-FLK4-make-applicationprotocol-construction-fallible.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-A95C70",
+      "directive_title": "Empirical Invariant Guard in Cargo.lock",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ducaale-xh",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A95C70-empirical-invariant-guard-in-cargo-lock.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-REV-7F2CF8",
+      "directive_title": "broken OAuth provider anchors in authentication settings docs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mattermost-mattermost",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7F2CF8-broken-oauth-provider-anchors-in-authent.md",
+      "staged_date": "2026-12-23"
     }
   ]
 }

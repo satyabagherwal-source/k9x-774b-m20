@@ -4,23 +4,23 @@
 {
   "source_repository": "rustls/rustls",
   "source_url": "https://github.com/rustls/rustls",
-  "source_version": "b99155a4",
+  "source_version": "e3b09eeb",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-20T19:50:09.742Z",
+  "timestamp": "2026-12-23T18:44:50.788Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rustls-rustls",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rustls/rustls](https://github.com/rustls/rustls) (Revision: `b99155a4`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-20T19:50:09.742Z`  
+> **Provenance**: Harvested from [rustls/rustls](https://github.com/rustls/rustls) (Revision: `e3b09eeb`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-23T18:44:50.788Z`  
 > **Learning ID**: `learn-github-rustls-rustls`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
 - **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T19:50:07.656Z  
+> **Harvest Timestamp**: 2026-12-23T18:44:48.379Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A modern TLS library in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7954 stars
+- **Stars / Engagement**: 7961 stars
 
 ---
 
@@ -1310,7 +1310,7 @@ impl ConnectionOutput for ConnectionOutputs {
     fn handle(&mut self, ev: OutputEvent<'_>) {
         match ev {
             OutputEvent::ApplicationProtocol(protocol) => {
-                self.alpn_protocol = Some(ApplicationProtocol::from(protocol.as_ref()).to_owned())
+                self.alpn_protocol = Some(protocol.to_owned())
             }
             OutputEvent::CipherSuite(suite) => self.suite = Some(suite),
             OutputEvent::EarlyExporter(exporter) => self.early_exporter = Some(exporter),
@@ -1375,7 +1375,9 @@ pub(crate) fn maybe_send_fatal_alert(
 #[derive(Debug, PartialEq, Clone, Copy)]
 #[non_exhaustive]
 pub enum HandshakeKind {
-    /
+    /// A full handshake.
+    ///
+    ///
 ```
 
 ### Core Architecture Module: `admin/threads-seq.rs`
@@ -1663,7 +1665,7 @@ pub(crate) fn config(
         cfg.alpn_protocols = opts
             .protocols
             .iter()
-            .map(|proto| ApplicationProtocol::from(proto.as_bytes()).to_owned())
+            .map(|proto| ApplicationProtocol::try_from(proto.clone()).unwrap())
             .collect();
     }
 
@@ -1811,7 +1813,7 @@ impl client::ClientCredentialResolver for MultipleClientCredentialResolver {
                 }
 
                 // if the server sends any issuer hints, respect them
-                if cert.must_match_issuer && !cert.any
+                if cert.must_match_issuer && !cert.any_
 ```
 
 ### Core Architecture Module: `bogo/src/compress.rs`
@@ -2257,17 +2259,16 @@ fn exec(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3553** (2026-12-22): **Call to Action: Please open `rustls` to opt-in extensibility for censorship-resistance volunteers**
+  *Symptoms*: ### Summary > I am asking the `rustls` maintainers to take a principled look at our architecture and make room for controlled, opt-in extensibility—not as a theoretical wish list, but as an urgent appeal to support volunteer engineers helping people under severe network censorship.  ### The Appeal > Across the world, authoritarian firewalls still cut off entire populations from independent news, education, medicine, and basic human contact. People living inside those walls are not asking for convenience; they are trying to reach reality.  > A small number of unpaid volunteers are carrying much of that weight on the technical side—projects like `sing-box` and adjacent Rust networking efforts—racing to keep resilient transports alive while Rust itself becomes the foundation of modern systems work. Right now, they are forced to maintain fragile forks, duplicate cryptography, or stay stuck on older stacks just to experiment with `ClientHello` shaping, TLS fingerprinting, or REALITY-style handshakes.  > No technology is ever finished or pure in isolation. Security by default matters—and nobody is asking you to weaken `rustls`'s defaults. What we are pleading for is moral and engineering imagination: leave a clearly marked, opt-in door (behind explicit flags, unsafe/expert boundaries, or separate modules) so `rustls`'s safety and auditability can actually reach the people who need it most.  ### What We Are Asking `rustls` to Commit To - Keep the front door locked by default: Zero r
+  **Post-Mortem & Fix Analysis**:
+  > You do not have to use an LLM to express your feelings.
+
 - **Issue #3550** (2026-12-20): **docs: resolve links to dependencies with `-Zrustdoc-map`**
   *Symptoms*: With `--no-deps`, rustdoc has no location for items in other crates, so the link to `pki_types::PrivateKeyDer` in the howto was emitted verbatim as a relative URL and failed the link check.  `-Zrustdoc-map` makes cargo point such links at docs.rs, as docs.rs itself does.  This fixes eg https://github.com/rustls/rustls/actions/runs/50618656629 and should fix https://rustls.dev/docs/ which has been stuck in time for a couple of months.
   **Post-Mortem & Fix Analysis**:
   >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap256_aes_server | 1331028 | 1335245 | ⚠️ [4217](https://bench.rustls.dev/comparisons/f200f5bc172ff4721796cd3827511fed27243225:0a73c5c48fb871536644e90eb0dd9e23237934e9/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap256_aes_server) (0.32%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_client | 9419592 | 9482440 | [62848](https://bench.rustls.dev/comparisons/f200f5bc172ff4721796cd3827511fed27243225:0a73c5c48fb871536644e90eb0dd9e23237934e9/cacheg
   > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3550?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.04%. Comparing base ([`f200f5b`](https://app.codecov.io/gh/rustls/rustls/commit/f200f5bc172ff4721796cd3827511fed27243225?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`0a73c5c`](https://app.codecov.io/gh/rustls/rustls/commit/0a73c5c48fb871536644e90eb0dd9e23237934e9?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3550   +/-   ## ======================================= 
-
-- **Issue #3549** (2026-12-20): **Reenable tests needing test provider hashing**
-  *Symptoms*: adac144b5 could/should have enabled these.
-  **Post-Mortem & Fix Analysis**:
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_server | 2262849 | 2257615 | ✅ [-5234](https://bench.rustls.dev/comparisons/8745f772473f5959cb97b003a5150e799fc1ec71:89aea6bde0e048efe23abf4b2d546cff6cbf588a/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_server) (-0.23%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server | 12396174 | 12361365 | [-34809](https://bench.rustls.dev/comparisons/8745f772473f5959cb97b003a5150e799fc1ec71:89aea6bde0e048efe23abf4b2d546cff6cbf588a/cachegrind-
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3549?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.04%. Comparing base ([`8745f77`](https://app.codecov.io/gh/rustls/rustls/commit/8745f772473f5959cb97b003a5150e799fc1ec71?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`89aea6b`](https://app.codecov.io/gh/rustls/rustls/commit/89aea6bde0e048efe23abf4b2d546cff6cbf588a?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3549   +/-   ## ======================================= 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2284,36 +2285,399 @@ fn exec(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b99155a4` (2026-12-20)
-**Commit Message**: docs: resolve links to dependencies with `-Zrustdoc-map`
+### Incident Patch 1: `e3b09eeb` (2026-12-19)
+**Commit Message**: Make ApplicationProtocol construction fallible
 
-With `--no-deps`, rustdoc has no location for items in other crates,
-so the link to `pki_types::PrivateKeyDer` in the howto was emitted
-verbatim as a relative URL and failed the link check.
+A protocol name is encoded with a one byte length prefix and must
+not be empty, but `ApplicationProtocol` could be built from any
+`Vec<u8>` or slice.  Encoding an empty or over-long name tripped a
+`debug_assert!`, or produced a malformed extension in release builds.
 
-`-Zrustdoc-map` makes cargo point such links at docs.rs, as docs.rs
-itself does.
+Replace the `From` impls with `TryFrom`, using a new
+`ApiMisuse::InvalidApplicationProtocolLength`.  `From<&[u8; N]>`
+remains, and now rejects an unencodable `N` at compile time.
 
-**File**: `.github/workflows/docs.yml` (modified, +1/-1)
+**File**: `bogo/src/client.rs` (modified, +1/-1)
 ```diff
-@@ -40,7 +40,7 @@ jobs:
+@@ -145,7 +145,7 @@ pub(crate) fn config(
+         cfg.alpn_protocols = opts
+             .protocols
+             .iter()
+-            .map(|proto| ApplicationProtocol::from(proto.clone()))
++            .map(|proto| ApplicationProtocol::try_from(proto.clone()).unwrap())
+             .collect();
+     }
  
-       - name: cargo doc
-         # keep features in sync with Cargo.toml `[package.metadata.docs.rs]` section
--        run: cargo doc --locked --features brotli,std,tracing,zlib --no-deps --package rustls
-+        run: cargo doc --locked --features brotli,std,tracing,zlib --no-deps --package rustls -Zrustdoc-map
-         env:
-           RUSTDOCFLAGS: -Dwarnings --cfg=rustls_docsrs --html-after-content tag.html
+```
+
+**File**: `bogo/src/server.rs` (modified, +1/-1)
+```diff
+@@ -92,7 +92,7 @@ pub(crate) fn config(
+         cfg.alpn_protocols = opts
+             .protocols
+             .iter()
+-            .map(|proto| ApplicationProtocol::from(proto.clone()))
++            .map(|proto| ApplicationProtocol::try_from(proto.clone()).unwrap())
+             .collect::<Vec<_>>();
+     }
  
+```
+
+**File**: `examples/src/bin/tls-client-mio.rs` (modified, +3/-1)
+```diff
+@@ -533,7 +533,9 @@ fn make_config(args: &Args) -> Arc<ClientConfig> {
+     config.alpn_protocols = args
+         .proto
+         .iter()
+-        .map(|proto| ApplicationProtocol::from(proto.clone()))
++        .map(|proto| {
++            ApplicationProtocol::try_from(proto.clone()).expect("invalid ALPN protocol name")
++        })
+         .collect();
+     config.max_fragment_size = args.max_frag_size;
+ 
+```
+
+**File**: `examples/src/bin/tls-server-mio.rs` (modified, +3/-1)
+```diff
+@@ -694,7 +694,9 @@ fn make_config(args: &Args) -> Arc<ServerConfig> {
+     config.alpn_protocols = args
+         .proto
+         .iter()
+-        .map(|bytes| ApplicationProtocol::from(bytes.as_slice()).to_owned())
++        .map(|bytes| {
++            ApplicationProtocol::try_from(bytes.clone()).expect("invalid ALPN protocol name")
++        })
+         .collect();
+ 
+     Arc::new(config)
+```
+
+**File**: `rustls/src/common_state.rs` (modified, +1/-1)
+```diff
+@@ -215,7 +215,7 @@ impl ConnectionOutput for ConnectionOutputs {
+     fn handle(&mut self, ev: OutputEvent<'_>) {
+         match ev {
+             OutputEvent::ApplicationProtocol(protocol) => {
+-                self.alpn_protocol = Some(ApplicationProtocol::from(protocol.as_ref()).to_owned())
++                self.alpn_protocol = Some(protocol.to_owned())
+             }
+             OutputEvent::CipherSuite(suite) => self.suite = Some(suite),
+             OutputEvent::EarlyExporter(exporter) => self.early_exporter = Some(exporter),
+```
+
+**File**: `rustls/src/enums.rs` (modified, +106/-23)
+```diff
+@@ -5,7 +5,7 @@ use alloc::string::String;
+ use alloc::vec::Vec;
+ 
+ use crate::crypto::cipher::Payload;
+-use crate::error::InvalidMessage;
++use crate::error::{ApiMisuse, Error, InvalidMessage};
+ use crate::msgs::{Codec, ListLength, NonEmpty, Reader, SizedPayload, TlsListElement};
+ 
+ #[non_exhaustive]
+@@ -25,10 +25,17 @@ pub enum ApplicationProtocol<'a> {
+     Pop3,
+     Postgresql,
+     WebRtc,
+-    Other(Cow<'a, [u8]>),
++    Other(OtherProtocol<'a>),
+ }
+ 
+ impl<'a> ApplicationProtocol<'a> {
++    fn new(data: Cow<'a, [u8]>) -> Result<Self, Error> {
++        match data.len() {
++            1..=Self::MAX_LEN => Ok(Self::new_unchecked(data)),
++            actual => Err(ApiMisuse::InvalidApplicationProtocolLength { actual }.into()),
++        }
++    }
++
+     fn new_unchecked(data: Cow<'a, [u8]>) -> Self {
+         match data.as_ref() {
+             b"acme-tls/1" => Self::AcmeTls1,
+@@ -45,7 +52,7 @@ impl<'a> ApplicationProtocol<'a> {
+             b"pop3" => Self::Pop3,
+             b"postgresql" => Self::Postgresql,
+             b"webrtc" => Self::WebRtc,
+-            _r => Self::Other(data),
++            _r => Self::Other(OtherProtocol(data)),
+         }
+     }
+ 
+@@ -65,9 +72,14 @@ impl<'a> ApplicationProtocol<'a> {
+             Self::Pop3 => ApplicationProtocol::Pop3,
+             Self::Postgresql => ApplicationProtocol::Postgresql,
+             Self::WebRtc => ApplicationProtocol::WebRtc,
+-            Self::Other(data) => ApplicationProtocol::Other(Cow::Owned(data.to_vec())),
++            Self::Other(data) => {
++                ApplicationProtocol::Other(OtherProtocol(Cow::Owned(data.0.to_vec())))
++            }
+         }
+     }
++
++    /// The longest protocol name that can be encoded.
++    pub const MAX_LEN: usize = u8::MAX as usize;
+ }
+ 
+ impl<'a> Codec<'a> for ApplicationProtocol<'a> {
+@@ -90,33 +102,47 @@ impl TlsListElement for ApplicationProtocol<'_> {
+     };
+ }
+ 
+-impl From<Vec<u8>> for ApplicationProtocol<'static> {
+-    fn from(data: Vec<u8>) -> Self {
+-        Self::new_unchecked(Cow::Owned(data))
++/// Fails if `data` is empty or longer than [`ApplicationProtocol::MAX_LEN`].
++impl TryFrom<Vec<u8>> for ApplicationProtocol<'static> {
++    type Error = Error;
++
++    fn try_from(data: Vec<u8>) -> Result<Self, Self::Error> {
++        Self::new(Cow::Owned(data))
+     }
+ }
+ 
++/// Fails to compile if `N` is zero or greater than [`ApplicationProtocol::MAX_LEN`].
+ impl<'a, const N: usize> From<&'a [u8; N]> for ApplicationProtocol<'a> {
+     fn from(data: &'a [u8; N]) -> Self {
+-        ApplicationProtocol::from(&data[..])
++        const { assert!(N >= 1 && N <= ApplicationProtocol::MAX_LEN) };
++        Self::new_unchecked(Cow::Borrowed(data))
+     }
+ }
+ 
+-impl<'a> From<&'a [u8]> for ApplicationProtocol<'a> {
+-    fn from(data: &'a [u8]) -> Self {
+-        Self::new_unchecked(Cow::Borrowed(data))
++/// Fails if `data` is empty or longer than [`ApplicationProtocol::MAX_LEN`].
++impl<'a> TryFrom<&'a [u8]> for ApplicationProtocol<'a> {
++    type Error = Error;
++
++    fn try_from(data: &'a [u8]) -> Result<Self, Self::Error> {
++        Self::new(Cow::Borrowed(data))
+     }
+ }
+ 
+-impl From<String> for ApplicationProtocol<'static> {
+-    fn from(name: String) -> Self {
+-        Self::from(name.into_bytes())
++/// Fails if `name` is empty or longer than [`ApplicationProtocol::MAX_LEN`].
++impl TryFrom<String> for ApplicationProtocol<'static> {
++    type Error = Error;
++
++    fn try_from(name: String) -> Result<Self, Self::Error> {
++        Self::try_from(name.into_bytes())
+     }
+ }
+ 
+-impl<'a> From<&'a str> for ApplicationProtocol<'a> {
+-    fn from(name: &'a str) -> Self {
+-        Self::from(name.as_bytes())
++/// Fails if `name` is empty or longer than [`ApplicationProtocol::MAX_LEN`].
++impl<'a> TryFrom<&'a str> for ApplicationProtocol<'a> {
++    type Error = Error;
++
++    fn try_from(name: &'a str) -> Result<Self, Self::Error> {
++        Self::try_from(name.as_bytes())
+     }
+ }
+ 
+@@ -142,6 +168,16 @@ impl AsRef<[u8]> for ApplicationProtocol<'_> {
+     }
+ }
+ 
++/// A protocol name that has no dedicated [`ApplicationProtocol`] variant.
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub struct OtherProtocol<'a>(Cow<'a, [u8]>);
++
++impl AsRef<[u8]> for OtherProtocol<'_> {
++    fn as_ref(&self) -> &[u8] {
++        self.0.as_ref()
++    }
++}
++
+ enum_builder! {
+     /// The `HandshakeType` TLS protocol enum.  Values in this enum are taken
+     /// from the various RFCs covering TLS, and are listed by IANA.
+@@ -253,23 +289,38 @@ enum_builder! {
+ 
+ #[cfg(test)]
+ mod tests {
++    use alloc::vec;
++
+     use super::*;
+     use crate::msgs::{test_enum8, test_enum16};
+ 
+     #[test]
+     fn application_protocol_from_str() {
+-        assert_eq!(ApplicationProtocol::from("h2"), ApplicationProtocol::Http2);
+         assert_eq!(
+-            ApplicationProtocol::from(String::from("h2")),
+-            ApplicationProtocol::Http2
++            ApplicationProtocol::try_from("h2"),
++            Ok(ApplicationProtocol::Http2)
++        );
++        as
+```
+
+**File**: `rustls/src/error/mod.rs` (modified, +11/-0)
+```diff
+@@ -1765,6 +1765,17 @@ pub enum ApiMisuse {
+         actual: usize,
+     },
+ 
++    /// An [`ApplicationProtocol`][] was constructed from a name that cannot be encoded.
++    ///
++    /// The name must not be empty, nor longer than [`ApplicationProtocol::MAX_LEN`][].
++    ///
++    /// [`ApplicationProtocol`]: crate::enums::ApplicationProtocol
++    /// [`ApplicationProtocol::MAX_LEN`]: crate::enums::ApplicationProtocol::MAX_LEN
++    InvalidApplicationProtocolLength {
++        /// The actual name length provided
++        actual: usize,
++    },
++
+     /// [`Iv::new()`][] called with a value that exceeds the maximum IV length.
+     ///
+     /// The IV length must not exceed [`Iv::MAX_LEN`][].
+```
+
+**File**: `rustls/src/msgs/handshake_test.rs` (modified, +3/-3)
+```diff
+@@ -1165,7 +1165,7 @@ fn sample_client_hello_payload() -> ClientHelloPayload {
+             session_ticket: Some(ClientSessionTicket::Request),
+             ec_point_formats: Some(SupportedEcPointFormats::default()),
+             named_groups: Some(vec![NamedGroup::X25519]),
+-            protocols: Some(vec![ApplicationProtocol::from(vec![0])]),
++            protocols: Some(vec![ApplicationProtocol::from(&[0])]),
+             supported_versions: Some(SupportedProtocolVersions {
+                 tls13: true,
+                 ..Default::default()
+@@ -1210,7 +1210,7 @@ fn sample_server_hello_payload() -> ServerHelloPayload {
+             server_name_ack: Some(()),
+             session_ticket_ack: Some(()),
+             renegotiation_info: Some(SizedPayload::from(vec![0])),
+-            selected_protocol: Some(SingleProtocolName::new(ApplicationProtocol::from(vec![0]))),
++            selected_protocol: Some(SingleProtocolName::new(ApplicationProtocol::from(&[0]))),
+             key_share: Some(KeyShareEntry::new(NamedGroup::X25519, &[1, 2, 3][..])),
+             preshared_key: Some(3),
+             early_data_ack: Some(()),
+@@ -1426,7 +1426,7 @@ fn sample_new_session_ticket_payload_tls13() -> NewSessionTicketPayloadTls13 {
+ fn sample_encrypted_extensions() -> Box<EncryptedExtensions<'static>> {
+     Box::new(EncryptedExtensions {
+         server_name_ack: Some(()),
+-        selected_protocol: Some(SingleProtocolName::new(ApplicationProtocol::from(vec![0]))),
++        selected_protocol: Some(SingleProtocolName::new(ApplicationProtocol::from(&[0]))),
+         client_certificate_type: Some(CertificateType::RawPublicKey),
+         server_certificate_type: Some(CertificateType::RawPublicKey),
+         transport_parameters: Some(Payload::new(vec![1, 2, 3])),
+```
+
+---
+
+### Incident Patch 2: `27fc3b02` (2026-12-23)
+**Commit Message**: Add `ApplicationProtocol` conversions from `&str` and `String`
+
+**File**: `bogo/src/client.rs` (modified, +1/-1)
+```diff
+@@ -145,7 +145,7 @@ pub(crate) fn config(
+         cfg.alpn_protocols = opts
+             .protocols
+             .iter()
+-            .map(|proto| ApplicationProtocol::from(proto.as_bytes()).to_owned())
++            .map(|proto| ApplicationProtocol::from(proto.clone()))
+             .collect();
+     }
+ 
+```
+
+**File**: `bogo/src/server.rs` (modified, +1/-1)
+```diff
+@@ -92,7 +92,7 @@ pub(crate) fn config(
+         cfg.alpn_protocols = opts
+             .protocols
+             .iter()
+-            .map(|proto| ApplicationProtocol::from(proto.as_bytes()).to_owned())
++            .map(|proto| ApplicationProtocol::from(proto.clone()))
+             .collect::<Vec<_>>();
+     }
+ 
+```
+
+**File**: `examples/src/bin/tls-client-mio.rs` (modified, +1/-1)
+```diff
+@@ -533,7 +533,7 @@ fn make_config(args: &Args) -> Arc<ClientConfig> {
+     config.alpn_protocols = args
+         .proto
+         .iter()
+-        .map(|proto| ApplicationProtocol::from(proto.as_bytes()).to_owned())
++        .map(|proto| ApplicationProtocol::from(proto.clone()))
+         .collect();
+     config.max_fragment_size = args.max_frag_size;
+ 
+```
+
+**File**: `rustls/src/enums.rs` (modified, +29/-0)
+```diff
+@@ -1,6 +1,7 @@
+ #![expect(missing_docs)]
+ 
+ use alloc::borrow::Cow;
++use alloc::string::String;
+ use alloc::vec::Vec;
+ 
+ use crate::crypto::cipher::Payload;
+@@ -107,6 +108,18 @@ impl<'a> From<&'a [u8]> for ApplicationProtocol<'a> {
+     }
+ }
+ 
++impl From<String> for ApplicationProtocol<'static> {
++    fn from(name: String) -> Self {
++        Self::from(name.into_bytes())
++    }
++}
++
++impl<'a> From<&'a str> for ApplicationProtocol<'a> {
++    fn from(name: &'a str) -> Self {
++        Self::from(name.as_bytes())
++    }
++}
++
+ impl AsRef<[u8]> for ApplicationProtocol<'_> {
+     fn as_ref(&self) -> &[u8] {
+         match self {
+@@ -243,6 +256,22 @@ mod tests {
+     use super::*;
+     use crate::msgs::{test_enum8, test_enum16};
+ 
++    #[test]
++    fn application_protocol_from_str() {
++        assert_eq!(ApplicationProtocol::from("h2"), ApplicationProtocol::Http2);
++        assert_eq!(
++            ApplicationProtocol::from(String::from("h2")),
++            ApplicationProtocol::Http2
++        );
++
++        let borrowed = ApplicationProtocol::from("hq-interop");
++        assert_eq!(borrowed.as_ref(), b"hq-interop");
++        assert_eq!(
++            ApplicationProtocol::from(String::from("hq-interop")),
++            borrowed
++        );
++    }
++
+     #[test]
+     fn test_enums() {
+         test_enum8::<ContentType>(ContentType::ChangeCipherSpec, ContentType::Heartbeat);
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #3550** (2026-12-20): docs: resolve links to dependencies with `-Zrustdoc-map` (@ctz)
 - **PR #3549** (2026-12-20): Reenable tests needing test provider hashing (@ctz)
+- **PR #3547** (2026-12-23): Make `ApplicationProtocol` construction fallible (@ctz)
 - **PR #3545** (2026-12-18): Prepare 0.24.0-dev.4 (@ctz)
 - **PR #3543** (2026-12-18): Stop tracking negotiated TLS version in `SendPath` (@tgeoghegan)
 - **PR #3542** (2026-12-18): Keep CompressionCache variants consistent and check std API compatibility in CI (@Thanatos9404)
-- **PR #3540** (closed): Withdrawn (@forgo)
 
 ---
 
@@ -2333,31 +2697,31 @@ itself does.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: resolve links to dependencies with `-Zrustdoc-map`
+## X. Make ApplicationProtocol construction fallible
 
 **RULE**:
-When implementing operations in `.github/workflows/docs.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bogo/src/client.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b99155a4`: docs: resolve links to dependencies with `-Zrustdoc-map`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e3b09eeb`: Make ApplicationProtocol construction fallible. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/docs.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bogo/src/client.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        run: cargo doc --locked --features brotli,std,tracing,zlib --no-deps --package rustls -Zrustdoc-map
+            .map(|proto| ApplicationProtocol::try_from(proto.clone()).unwrap())
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        run: cargo doc --locked --features brotli,std,tracing,zlib --no-deps --package rustls
+            .map(|proto| ApplicationProtocol::from(proto.clone()))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b99155a4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e3b09eeb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

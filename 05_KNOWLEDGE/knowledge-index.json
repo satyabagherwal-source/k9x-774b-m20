@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T18:32:05.925Z",
+  "last_updated": "2026-12-23T18:45:01.860Z",
   "total_verified_learnings": 9395,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40197,
+  "total_items": 40201,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212888,8 +212888,8 @@
       "slug": "mattermost-mattermost",
       "platform": "github",
       "source_url": "https://github.com/mattermost/mattermost",
-      "source_version": "b101e5f9",
-      "content_hash": "a75ca274ae0d522c68dd51c17ef1d2e2d651b7e82f970d99ac9908efa0bc6477",
+      "source_version": "2b8ad742",
+      "content_hash": "f6fd522c2083e03b7be893e705403cdf2bae96dc5bf94ef75948d0bbc6ef1bf2",
       "dossier_path": "07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
       "promoted_rules": [
@@ -212992,6 +212992,11 @@
           "number": 15627,
           "title": "[MM-73265] Stop every visible post re-rendering when a post arrives in the open",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15657,
+          "title": "broken OAuth provider anchors in authentication settings docs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212999,7 +213004,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T13:44:13.085Z",
+      "verified_at": "2026-12-23T18:44:44.584Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213065,10 +213070,10 @@
       "relative_path": "08_VERIFICATION/mattermost-mattermost-verification-protocol-empirical-defect-shield-for-mattermo.md",
       "title": "Verification Protocol: Empirical Defect Shield for mattermost/mattermost",
       "repository": "mattermost/mattermost",
-      "source_version": "a97e664e",
-      "content_hash": "81acfe52cfe42560deb0c5680165bb6af761cda4b9d9f27e9a57dfb022ddf84f",
+      "source_version": "2b8ad742",
+      "content_hash": "c0df50e8cd5c06df9b36fc13954a01f4c08752275c77825c90e3fa4678a2b363",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T14:21:09.303Z"
+      "persisted_at": "2026-12-23T18:44:46.193Z"
     },
     "learn-github-juicedata-juicefs": {
       "learning_id": "learn-github-juicedata-juicefs",
@@ -213559,9 +213564,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mattermost-mattermost-learnings",
       "repository": "mattermost-mattermost-learnings",
       "source_version": "HEAD",
-      "content_hash": "a7e4c5cd136e753168aa6d55208426b20a7927f7123bbaa233e8636320bebc33",
+      "content_hash": "c60010d251b1ecb44024f34c102b16f209b1cb0481605c33aa6fcc5e28deb465",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T13:44:25.382Z"
+      "persisted_at": "2026-12-23T18:45:01.860Z"
     },
     "learn-github-embassy-rs-embassy": {
       "learning_id": "learn-github-embassy-rs-embassy",
@@ -218663,26 +218668,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8012,
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "source_url": "https://github.com/svenstaro/miniserve",
-      "source_version": "5a3544d0",
+      "source_url": "https://github.com/ducaale/xh",
+      "source_version": "f852dcfd",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-23T14:43:23.692Z"
+      "verified_at": "2026-12-23T18:44:38.651Z"
     },
     "candidate_directive-empirical-invariant-guard-in-cargo-lock": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TC8R-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-FQXM-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "repository": "svenstaro-miniserve-learnings",
+      "repository": "ducaale-xh-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b283dce050b53b47bc7eeae8490fe937c6062684ca86e62b0df4bcf1986d48a",
+      "content_hash": "7f0b45ef333907a2e6517c61567a5b487aed430f741a3a4650234555dd29814f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T14:43:35.357Z"
+      "persisted_at": "2026-12-23T18:44:57.755Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -281080,8 +281085,8 @@
       "slug": "rustls-rustls",
       "platform": "github",
       "source_url": "https://github.com/rustls/rustls",
-      "source_version": "b99155a4",
-      "content_hash": "a5cbeffca186aee7b28763a0e5661bffc83aeed41da66880b6da6e1ee631b883",
+      "source_version": "e3b09eeb",
+      "content_hash": "479745c7401e0099ba63b02a4f31b095125b71f5ac978b667f800ff508078356",
       "dossier_path": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "promoted_rules": [
@@ -281249,6 +281254,11 @@
           "number": 15167,
           "title": "resolve links to dependencies with `-Zrustdoc-map`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15658,
+          "title": "Make ApplicationProtocol construction fallible",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -281256,7 +281266,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T19:50:08.979Z",
+      "verified_at": "2026-12-23T18:44:49.894Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281298,10 +281308,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "repository": "rustls/rustls",
-      "source_version": "b99155a4",
-      "content_hash": "c5a996e02dabf0a7aa5d1c76f80e87d6d1ee8d5decae9b5898f68c0ef7dcfc83",
+      "source_version": "e3b09eeb",
+      "content_hash": "3caa635971e4b6186c749bec8c91a1d61a7c7e08cf8d0abb93b6f1135242c5ef",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T19:50:10.052Z"
+      "persisted_at": "2026-12-23T18:44:51.194Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls",
@@ -281310,10 +281320,10 @@
       "relative_path": "08_VERIFICATION/rustls-rustls-verification-protocol-empirical-defect-shield-for-rustls-rustls.md",
       "title": "Verification Protocol: Empirical Defect Shield for rustls/rustls",
       "repository": "rustls/rustls",
-      "source_version": "b99155a4",
-      "content_hash": "5596a07b3b2706d4710709f21e8aae44e0f26d04b0dc478a8427a807370a5713",
+      "source_version": "e3b09eeb",
+      "content_hash": "2b83c4296cede9ad1b9a353127451e204ef3ffe4afc4068331d8963b33f68279",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T19:50:10.348Z"
+      "persisted_at": "2026-12-23T18:44:51.607Z"
     },
     "rule-8768": {
       "learning_id": "rule-8768",
@@ -306048,7 +306058,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
       "source_version": "hf-stabilityai-stable-diffusion-xl-base-1.0",
-      "content_hash": "ed9e10bbdda9d51d23e40ba8693ba5d058f076dd480485316e8f7e1eec1b59f6",
+      "content_hash": "1de39881a23cd4b6f1eeee578223fd3c9ab0e122b73d877c1f31005fdc828e05",
       "dossier_path": "07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-xl-base-1.0-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-xl-base-1.0-learnings.md",
       "promoted_rules": [
@@ -306088,7 +306098,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T21:32:17.751Z",
+      "verified_at": "2026-12-23T18:44:36.576Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -313726,9 +313736,9 @@
       "title": "Research & Knowledge Intelligence: stabilityai/stable-diffusion-xl-base-1.0 Core Invariants",
       "repository": "stabilityai/stable-diffusion-xl-base-1.0",
       "source_version": "hf-stabilityai-stable-diffusion-xl-base-1.0",
-      "content_hash": "51fa84f57330e22e33c0d18943b70a3b5ca4b0c7a539b4ea04a58eee282237e8",
+      "content_hash": "7abfa7e867063f0a6862295f7dfdf287070f3141faaef41272c9a783e8281583",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T21:32:18.448Z"
+      "persisted_at": "2026-12-23T18:44:37.439Z"
     },
     "rule-9210": {
       "learning_id": "rule-9210",
@@ -313763,10 +313773,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mattermost-mattermost-architecture-intelligence-mattermost-mattermost-core-invar.md",
       "title": "Architecture Intelligence: mattermost/mattermost Core Invariants",
       "repository": "mattermost/mattermost",
-      "source_version": "b101e5f9",
-      "content_hash": "d9e3920892a0ce25a1b8e72cb90adb255bc3fb7c913790ca3487f7e651f8256f",
+      "source_version": "2b8ad742",
+      "content_hash": "f37fcd810f08e0ef13fe1d4722f6545b47c8c1c4698748dccf0655f5fd330f52",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T13:44:14.776Z"
+      "persisted_at": "2026-12-23T18:44:45.825Z"
     },
     "candidate_directive-filesystem-order-overlapping-opfs-file-accesses": {
       "item_id": "candidate_directive-filesystem-order-overlapping-opfs-file-accesses",
@@ -313812,9 +313822,9 @@
       "title": "Research & Knowledge Intelligence: hf-stabilityai-stable-diffusion-xl-base-1.0-learnings Core Invariants",
       "repository": "hf-stabilityai-stable-diffusion-xl-base-1.0-learnings",
       "source_version": "HEAD",
-      "content_hash": "f0c9e4e3c80cdcc660c5066d26bd5d638226afce15fe4d3dd064a1720b10caf8",
+      "content_hash": "874163f4996bc586851789425c209251fcf43f434f081914e362d037d15c2941",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T21:32:30.411Z"
+      "persisted_at": "2026-12-23T18:44:59.549Z"
     },
     "domain_intelligence-architecture-intelligence-mattermost-mattermost-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-mattermost-mattermost-learnings-core-invariants",
@@ -313824,9 +313834,9 @@
       "title": "Architecture Intelligence: mattermost-mattermost-learnings Core Invariants",
       "repository": "mattermost-mattermost-learnings",
       "source_version": "HEAD",
-      "content_hash": "6370bff9693e38786806f3e33857141f88d26121fee30b30da7da10a533c76bf",
+      "content_hash": "b5c3bf31af87ff8456655a6c7f9393bf7c3fccf907e33111cdb59d8b93fa336c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T13:44:24.904Z"
+      "persisted_at": "2026-12-23T18:45:01.542Z"
     },
     "rule-9211": {
       "learning_id": "rule-9211",
@@ -448666,11 +448676,16 @@
       "slug": "ducaale-xh",
       "platform": "github",
       "source_url": "https://github.com/ducaale/xh",
-      "source_version": "b3b204a4",
-      "content_hash": "285ebddcce1e00c828efe546ad4539c31b25673c1422c9feefecaae8aed5f886",
+      "source_version": "f852dcfd",
+      "content_hash": "166777b01290d9146a53ffc6b664eaec575e5f96cc5b9c79edf4dcf8532114f8",
       "dossier_path": "07_PROJECT_LEARNING/ducaale-xh-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ducaale-xh-learnings.md",
       "promoted_rules": [
+        {
+          "number": 8012,
+          "title": "Empirical Invariant Guard in Cargo.lock",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
         {
           "number": 12547,
           "title": "downgrade http crate to v1.5.0",
@@ -448692,7 +448707,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T02:45:40.680Z",
+      "verified_at": "2026-12-23T18:44:38.651Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -448734,10 +448749,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ducaale-xh-technical-construction-intelligence-ducaale-xh-core-invariants.md",
       "title": "Technical Construction Intelligence: ducaale/xh Core Invariants",
       "repository": "ducaale/xh",
-      "source_version": "b3b204a4",
-      "content_hash": "6a03c1d697baf29eeb67eaa23379e2e5e404aac517830a8ebf3c52a51df9ba29",
+      "source_version": "f852dcfd",
+      "content_hash": "816ecaf71be57f0044d9332cd8b6bca38b592fe04b9660b74c23828cb3517c7b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T02:45:42.195Z"
+      "persisted_at": "2026-12-23T18:44:39.966Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ducaale-xh": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ducaale-xh",
@@ -448746,10 +448761,10 @@
       "relative_path": "08_VERIFICATION/ducaale-xh-verification-protocol-empirical-defect-shield-for-ducaale-xh.md",
       "title": "Verification Protocol: Empirical Defect Shield for ducaale/xh",
       "repository": "ducaale/xh",
-      "source_version": "b3b204a4",
-      "content_hash": "08946fe1cac0eca80e8cfb296a35b36edbc260f29c6c9a54edc43dec630e2daa",
+      "source_version": "f852dcfd",
+      "content_hash": "5e864bd1db6a45ecf33afb4edb3ceeeded7c62f2bd6ad6635f2c3c6bf04fa460",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T02:45:42.550Z"
+      "persisted_at": "2026-12-23T18:44:40.391Z"
     },
     "rule-12548": {
       "learning_id": "rule-12548",
@@ -448785,9 +448800,9 @@
       "title": "Technical Construction Intelligence: ducaale-xh-learnings Core Invariants",
       "repository": "ducaale-xh-learnings",
       "source_version": "HEAD",
-      "content_hash": "99775c6962463ebb6ea098bc6a7e08d0fb5c9f98b5309c5ba4859d8dfca3acf4",
+      "content_hash": "163db30f0ec552b83ec64c34b9def605072a6d3c2798fcb40b3a4bdbbbd00820",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T02:45:54.568Z"
+      "persisted_at": "2026-12-23T18:44:58.264Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ducaale-xh-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ducaale-xh-learnings",
@@ -448797,9 +448812,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ducaale-xh-learnings",
       "repository": "ducaale-xh-learnings",
       "source_version": "HEAD",
-      "content_hash": "befcfaaac9edc64f21c722f41ec7ead4ab4c9d1d9afc48e8c40fa1a70ddf264e",
+      "content_hash": "042de112dc26f22bd779c479e771ef76301efd1d108103d27edf0648b5559e49",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T02:45:54.996Z"
+      "persisted_at": "2026-12-23T18:44:58.690Z"
     },
     "rule-12549": {
       "learning_id": "rule-12549",
@@ -565513,6 +565528,58 @@
       "content_hash": "9004617d3e78bc49c26d30bacc9c04b1ab78a322136d3e0520d88d599138f742",
       "domain_letter": "G",
       "persisted_at": "2026-12-23T18:32:05.237Z"
+    },
+    "rule-15657": {
+      "learning_id": "rule-15657",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15657,
+      "title": "broken OAuth provider anchors in authentication settings docs",
+      "source_url": "https://github.com/mattermost/mattermost",
+      "source_version": "2b8ad742",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T18:44:44.584Z"
+    },
+    "candidate_directive-broken-oauth-provider-anchors-in-authentication-settings-docs": {
+      "item_id": "candidate_directive-broken-oauth-provider-anchors-in-authentication-settings-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FTKR-broken-oauth-provider-anchors-in-authentication-settings-docs.md",
+      "title": "broken OAuth provider anchors in authentication settings docs",
+      "repository": "mattermost-mattermost-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e8a6599a9d4554ab5e2a05221256e58c1d28f5394dd8703aeb263fe9977466e4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T18:45:01.180Z"
+    },
+    "rule-15658": {
+      "learning_id": "rule-15658",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15658,
+      "title": "Make ApplicationProtocol construction fallible",
+      "source_url": "https://github.com/rustls/rustls",
+      "source_version": "e3b09eeb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T18:44:49.894Z"
+    },
+    "candidate_directive-make-applicationprotocol-construction-fallible": {
+      "item_id": "candidate_directive-make-applicationprotocol-construction-fallible",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FLK4-make-applicationprotocol-construction-fallible.md",
+      "title": "Make ApplicationProtocol construction fallible",
+      "repository": "rustls/rustls",
+      "source_version": "e3b09eeb",
+      "content_hash": "d1236bd570235152a377c90e855ec7db645d598e64719b67cfaa2d626a28a869",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T18:44:50.789Z"
     }
   },
   "ai-builder-brain": {

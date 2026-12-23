@@ -285,8 +285,8 @@
     "sourceUrl": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
     "sourceVersion": "hf-stabilityai-stable-diffusion-xl-base-1.0",
     "license": "Open-Source",
-    "contentHash": "ed9e10bbdda9d51d23e40ba8693ba5d058f076dd480485316e8f7e1eec1b59f6",
-    "lastHarvestedAt": "2026-12-18T21:32:18.116Z",
+    "contentHash": "1de39881a23cd4b6f1eeee578223fd3c9ab0e122b73d877c1f31005fdc828e05",
+    "lastHarvestedAt": "2026-12-23T18:44:37.039Z",
     "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0"
   },
   "hf-meta-llama-llama-3.1-8b-instruct": {
@@ -2333,10 +2333,10 @@
     "repository": "mattermost/mattermost",
     "platform": "github",
     "sourceUrl": "https://github.com/mattermost/mattermost",
-    "sourceVersion": "b101e5f9",
+    "sourceVersion": "2b8ad742",
     "license": "NOASSERTION",
-    "contentHash": "a75ca274ae0d522c68dd51c17ef1d2e2d651b7e82f970d99ac9908efa0bc6477",
-    "lastHarvestedAt": "2026-12-23T13:44:13.677Z",
+    "contentHash": "f6fd522c2083e03b7be893e705403cdf2bae96dc5bf94ef75948d0bbc6ef1bf2",
+    "lastHarvestedAt": "2026-12-23T18:44:45.049Z",
     "learningId": "learn-github-mattermost-mattermost"
   },
   "chaos-mesh-chaos-mesh": {
@@ -2383,10 +2383,10 @@
     "repository": "ducaale/xh",
     "platform": "github",
     "sourceUrl": "https://github.com/ducaale/xh",
-    "sourceVersion": "b3b204a4",
+    "sourceVersion": "f852dcfd",
     "license": "MIT",
-    "contentHash": "285ebddcce1e00c828efe546ad4539c31b25673c1422c9feefecaae8aed5f886",
-    "lastHarvestedAt": "2026-12-23T02:45:41.240Z",
+    "contentHash": "166777b01290d9146a53ffc6b664eaec575e5f96cc5b9c79edf4dcf8532114f8",
+    "lastHarvestedAt": "2026-12-23T18:44:39.077Z",
     "learningId": "learn-github-ducaale-xh"
   },
   "nervjs-taro": {
@@ -2693,10 +2693,10 @@
     "repository": "rustls/rustls",
     "platform": "github",
     "sourceUrl": "https://github.com/rustls/rustls",
-    "sourceVersion": "b99155a4",
+    "sourceVersion": "e3b09eeb",
     "license": "NOASSERTION",
-    "contentHash": "a5cbeffca186aee7b28763a0e5661bffc83aeed41da66880b6da6e1ee631b883",
-    "lastHarvestedAt": "2026-12-20T19:50:09.378Z",
+    "contentHash": "479745c7401e0099ba63b02a4f31b095125b71f5ac978b667f800ff508078356",
+    "lastHarvestedAt": "2026-12-23T18:44:50.401Z",
     "learningId": "learn-github-rustls-rustls"
   },
   "liyupi-yu-ai-agent": {

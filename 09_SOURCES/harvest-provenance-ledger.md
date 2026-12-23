@@ -21410,3 +21410,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-23T18:31:43.437Z |
 | `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `9ba9c1e4` | Multi-dimensional audit evidence | 2026-12-23T18:31:46.248Z |
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `f45239e0` | Multi-dimensional audit evidence | 2026-12-23T18:31:56.113Z |
+| `learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0` | `https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-23T18:44:37.039Z |
+| `learn-github-ducaale-xh` | `https://github.com/ducaale/xh` | `f852dcfd` | Multi-dimensional audit evidence | 2026-12-23T18:44:39.077Z |
+| `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `2b8ad742` | Multi-dimensional audit evidence | 2026-12-23T18:44:45.049Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `e3b09eeb` | Multi-dimensional audit evidence | 2026-12-23T18:44:50.401Z |
