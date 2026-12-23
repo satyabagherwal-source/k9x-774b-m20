@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T21:16:44.710Z",
+  "updated_at": "2026-12-23T21:33:08.417Z",
   "stats": {
-    "total_discovered": 22222,
-    "approved_pending_harvest": 21142,
+    "total_discovered": 22228,
+    "approved_pending_harvest": 21148,
     "harvested_count": 0,
     "rejected_count": 1080,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21089,
+      "COMMUNITY_AND_EXPERT": 21095,
       "OFFICIAL_DOCUMENTATION": 673,
       "STANDARDS_AND_SPECIFICATIONS": 257,
       "ENGINEERING_BLOGS": 12,
@@ -481356,6 +481356,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
         "fileName": "siderolabs-talos-learnings.md"
+      }
+    },
+    "SRC-31DE311281E4": {
+      "id": "SRC-31DE311281E4",
+      "url": "https://redirect.github.com/cert-manager/cert-manager",
+      "title": "https://redirect.github.com/cert-manager/cert-manager",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T21:33:06.561Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-EEC26DE70050": {
+      "id": "SRC-EEC26DE70050",
+      "url": "https://redirect.github.com/cert-manager/cert-manager/releases/tag/v1.22.0",
+      "title": "https://redirect.github.com/cert-manager/cert-manager/releases/tag/v1.22.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T21:33:07.112Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-4968D82017C8": {
+      "id": "SRC-4968D82017C8",
+      "url": "https://redirect.github.com/cert-manager/cert-manager/compare/v1.21.4...v1.22.0-beta.0",
+      "title": "https://redirect.github.com/cert-manager/cert-manager/compare/v1.21.4...v1.22.0-beta.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T21:33:07.413Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-7EEADCC1B4B7": {
+      "id": "SRC-7EEADCC1B4B7",
+      "url": "https://github.com/envoyproxy/envoy/pull/49887",
+      "title": "https://github.com/envoyproxy/envoy/pull/49887",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T21:33:07.702Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-76EE6A9DE3B8": {
+      "id": "SRC-76EE6A9DE3B8",
+      "url": "https://github.com/kubernetes/kubernetes/pull/133114",
+      "title": "https://github.com/kubernetes/kubernetes/pull/133114",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T21:33:07.985Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-05480563B482": {
+      "id": "SRC-05480563B482",
+      "url": "https://kubernetes.io/docs/tasks/administer-cluster/kubelet-credential-provider",
+      "title": "https://kubernetes.io/docs/tasks/administer-cluster/kubelet-credential-provider",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T21:33:08.417Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
       }
     }
   }

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T21:15:59.946Z",
-    "lastVerified": "2026-12-23T21:15:59.946Z",
+    "lastChecked": "2026-12-23T21:32:25.841Z",
+    "lastVerified": "2026-12-23T21:32:25.841Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -171,8 +171,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T20:31:54.314Z",
-    "lastVerified": "2026-12-23T20:31:54.314Z",
+    "lastChecked": "2026-12-23T21:32:20.649Z",
+    "lastVerified": "2026-12-23T21:32:20.649Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1498,5 +1498,67 @@
     "lastChecked": "2026-12-23T21:15:52.352Z",
     "revisionIdentifier": "98f6254e",
     "lastVerified": "2026-12-23T21:15:52.352Z"
+  },
+  "michael-a-kuykendall-shimmy": {
+    "name": "shimmy",
+    "officialUrl": "https://github.com/Michael-A-Kuykendall/shimmy",
+    "lastChecked": "2026-12-23T21:32:05.669Z",
+    "revisionIdentifier": "9f6d996e",
+    "lastVerified": "2026-12-23T21:32:05.669Z"
+  },
+  "hf-apple-lensvlm-9b": {
+    "name": "apple/LensVLM-9B",
+    "officialUrl": "https://huggingface.co/apple/LensVLM-9B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-23T21:32:08.341Z",
+    "lastVerified": "2026-12-23T21:32:08.341Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-apple-lensvlm-9b",
+    "contentHash": "ce62a31bb5f247fbc11bfe09aef807f269428ea11925b10e5b4c08492e760c4c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "streetwriters-notesnook": {
+    "name": "notesnook",
+    "officialUrl": "https://github.com/streetwriters/notesnook",
+    "lastChecked": "2026-12-23T21:32:11.023Z",
+    "revisionIdentifier": "193d9549",
+    "lastVerified": "2026-12-23T21:32:11.023Z"
+  },
+  "moby-buildkit": {
+    "name": "buildkit",
+    "officialUrl": "https://github.com/moby/buildkit",
+    "lastChecked": "2026-12-23T21:32:13.519Z",
+    "revisionIdentifier": "6cb726f2",
+    "lastVerified": "2026-12-23T21:32:13.519Z"
+  },
+  "cilium-cilium": {
+    "name": "cilium/cilium",
+    "officialUrl": "https://github.com/cilium/cilium",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-23T21:32:21.240Z",
+    "lastVerified": "2026-12-23T21:32:21.240Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "b63cb191125819e001cdb502f66b7fe466f2ee84bcf2cf58e816f9ca1ecdfc02",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "zilliztech-claude-context": {
+    "name": "claude-context",
+    "officialUrl": "https://github.com/zilliztech/claude-context",
+    "lastChecked": "2026-12-23T21:32:18.115Z",
+    "revisionIdentifier": "c5326ccb",
+    "lastVerified": "2026-12-23T21:32:18.115Z"
   }
 }

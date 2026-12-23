@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T21:16:46.407Z",
+  "last_updated": "2026-12-23T21:33:11.901Z",
   "total_verified_learnings": 9396,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "633123f1",
-      "content_hash": "088504e2a8733b30510c84391cb2c8ea0649151f11e8f90db796bd9f55d676b3",
+      "source_version": "efda76f2",
+      "content_hash": "ffcd43b55896b8e18427a7edd3f921a574b0cd7578898244d4b6079bd2cb6007",
       "domain_letter": "B",
-      "persisted_at": "2026-12-23T12:22:58.562Z"
+      "persisted_at": "2026-12-23T21:32:22.898Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "f37fa18fd1249e41d8d4c13fd21a92d614a0e476b4cbf9a29f6d06c806e1fe65",
+      "content_hash": "b8592776eb17f490195a4f4becb805f80f06c6ac9497bd42d6a5f8b3f61038c4",
       "domain_letter": "B",
-      "persisted_at": "2026-12-23T03:50:40.392Z"
+      "persisted_at": "2026-12-23T21:33:09.258Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112551,9 +112551,9 @@
       "title": "Research & Knowledge Intelligence: apple/LensVLM-9B Core Invariants",
       "repository": "apple/LensVLM-9B",
       "source_version": "hf-apple-lensvlm-9b",
-      "content_hash": "cbb8097c1af96be13ba3e47ef92cf1e6014720b48c9fcb4eb9b42022d73fcc74",
+      "content_hash": "ec7f80e0252f6bd8866433b2a4d7d18fb0c970a36d2088d75d4991d74292d699",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T00:13:47.466Z"
+      "persisted_at": "2026-12-23T21:32:10.238Z"
     },
     "candidate_directive-deps-update-go-dependencies": {
       "item_id": "candidate_directive-deps-update-go-dependencies",
@@ -112683,9 +112683,9 @@
       "title": "Research & Knowledge Intelligence: hf-apple-lensvlm-9b-learnings Core Invariants",
       "repository": "hf-apple-lensvlm-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "81167b0f01241ceb7417df70f5ba6297132030b42c3e4d239a390137510bdebd",
+      "content_hash": "6d35445743a831b48df13c64b41774eb892dea973e2fc215f26e4897d57e6a9a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T00:14:11.154Z"
+      "persisted_at": "2026-12-23T21:32:26.743Z"
     },
     "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants",
@@ -215514,8 +215514,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "633123f1",
-      "content_hash": "4e4314316bac31218f03912fd80e72ecd41b8627b515d7a794620ffc2a00f250",
+      "source_version": "efda76f2",
+      "content_hash": "b63cb191125819e001cdb502f66b7fe466f2ee84bcf2cf58e816f9ca1ecdfc02",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215955,7 +215955,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T12:22:57.099Z",
+      "verified_at": "2026-12-23T21:32:21.839Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223175,9 +223175,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c4e073db77ebaa8150f14f88ec167f35b79ed9cd8961c07651e478bc11febd2",
+      "content_hash": "9d128e6df144bfc0a6b12c972d580f8c35e583870b3e2392785a94d99b5eec13",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T20:18:12.308Z"
+      "persisted_at": "2026-12-23T21:33:11.452Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -223187,9 +223187,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c0a47b63739aa51809641a64f71fe5aebf00f1e5ff1c41ca57e7dc46f48ec42",
+      "content_hash": "9cff4e9e65546300b15a7a08de810cc58fa3fc7e7e501d19f3755fa2edc35912",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T20:18:12.754Z"
+      "persisted_at": "2026-12-23T21:33:11.901Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -308128,7 +308128,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/apple/LensVLM-9B",
       "source_version": "hf-apple-lensvlm-9b",
-      "content_hash": "57cb4169a457ce7a176e81146a496e7f08ad104894be99b29b26f5c7be88df3a",
+      "content_hash": "ce62a31bb5f247fbc11bfe09aef807f269428ea11925b10e5b4c08492e760c4c",
       "dossier_path": "07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md",
       "promoted_rules": [
@@ -308153,7 +308153,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T00:13:46.641Z",
+      "verified_at": "2026-12-23T21:32:09.172Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -484636,13 +484636,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RNCJ-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-G2UY-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "07ae46007957da5ea0555b28c9ad72185f7e86cf6cdd91f6232ebd96286ccaa2",
+      "content_hash": "9f2cbc32eabc4bd2695c971b3c88dc901042f377553217f1002236713ef3ca11",
       "domain_letter": "I",
-      "persisted_at": "2026-12-23T20:18:11.827Z"
+      "persisted_at": "2026-12-23T21:33:10.906Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",

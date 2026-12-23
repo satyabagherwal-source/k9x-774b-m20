@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-23T21:16:39.437Z",
+  "updated_at": "2026-12-23T21:33:06.261Z",
   "statistics": {
-    "total_nodes": 1197,
+    "total_nodes": 1198,
     "total_edges": 418,
     "domain_distribution": {
-      "D": 568,
+      "D": 569,
       "M": 1,
       "H": 323,
       "J": 42,
@@ -26680,6 +26680,28 @@
       ],
       "created_at": "2026-12-23T21:16:39.436Z",
       "updated_at": "2026-12-23T21:16:39.436Z"
+    },
+    "DOM-D-BD3C4353": {
+      "id": "DOM-D-BD3C4353",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): cilium/cilium",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  \n> **Source**: github ([https://github.com/cilium/ciliu -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  \n> **Source**: github ([https://github.com/cilium/ciliu",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://cilium-cilium/cilium-cilium-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-23T21:32:27.148Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (cilium-cilium)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-23T21:33:06.261Z",
+      "updated_at": "2026-12-23T21:33:06.261Z"
     }
   },
   "edges": [

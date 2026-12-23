@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T21:16:45.952Z",
-  "total_records": 4696,
+  "last_updated": "2026-12-23T21:33:11.452Z",
+  "total_records": 4697,
   "domains": {
     "A": {
       "total": 60,
@@ -144,7 +144,7 @@
       ]
     },
     "D": {
-      "total": 1514,
+      "total": 1515,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1659,7 +1659,8 @@
         "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-4-core-invariants",
         "DOM-D-0EE80098",
         "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-4-learnings-core-invariants",
-        "DOM-D-0D2283E9"
+        "DOM-D-0D2283E9",
+        "DOM-D-BD3C4353"
       ]
     },
     "E": {
@@ -10439,8 +10440,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "088504e2a8733b30510c84391cb2c8ea0649151f11e8f90db796bd9f55d676b3",
-      "created_at": "2026-12-23T12:22:58.562Z"
+      "content_hash": "ffcd43b55896b8e18427a7edd3f921a574b0cd7578898244d4b6079bd2cb6007",
+      "created_at": "2026-12-23T21:32:22.898Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -10457,8 +10458,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "f37fa18fd1249e41d8d4c13fd21a92d614a0e476b4cbf9a29f6d06c806e1fe65",
-      "created_at": "2026-12-23T03:50:40.392Z"
+      "content_hash": "b8592776eb17f490195a4f4becb805f80f06c6ac9497bd42d6a5f8b3f61038c4",
+      "created_at": "2026-12-23T21:33:09.258Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -10670,8 +10671,8 @@
       "title": "Research & Knowledge Intelligence: apple/LensVLM-9B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-lensvlm-9b-research-knowledge-intelligence-apple-lensvlm-9b-core-invari.md",
       "repository": "apple/LensVLM-9B",
-      "content_hash": "cbb8097c1af96be13ba3e47ef92cf1e6014720b48c9fcb4eb9b42022d73fcc74",
-      "created_at": "2026-12-19T00:13:47.466Z"
+      "content_hash": "ec7f80e0252f6bd8866433b2a4d7d18fb0c970a36d2088d75d4991d74292d699",
+      "created_at": "2026-12-23T21:32:10.238Z"
     },
     "domain_intelligence-content-information-intelligence-crossplane-crossplane-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-crossplane-crossplane-core-invariants",
@@ -10748,8 +10749,8 @@
       "title": "Research & Knowledge Intelligence: hf-apple-lensvlm-9b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-lensvlm-9b-learnings-research-knowledge-intelligence-hf-apple-lensvlm-9.md",
       "repository": "hf-apple-lensvlm-9b-learnings",
-      "content_hash": "81167b0f01241ceb7417df70f5ba6297132030b42c3e4d239a390137510bdebd",
-      "created_at": "2026-12-19T00:14:11.154Z"
+      "content_hash": "6d35445743a831b48df13c64b41774eb892dea973e2fc215f26e4897d57e6a9a",
+      "created_at": "2026-12-23T21:32:26.743Z"
     },
     "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants",
@@ -14087,8 +14088,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "7c4e073db77ebaa8150f14f88ec167f35b79ed9cd8961c07651e478bc11febd2",
-      "created_at": "2026-12-23T20:18:12.308Z"
+      "content_hash": "9d128e6df144bfc0a6b12c972d580f8c35e583870b3e2392785a94d99b5eec13",
+      "created_at": "2026-12-23T21:33:11.452Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -85256,6 +85257,48 @@
       "confidence": 0.86,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-23T21:16:39.362Z"
+    },
+    "DOM-D-BD3C4353": {
+      "record_id": "DOM-D-BD3C4353",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): cilium/cilium",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  \n> **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  \n> **Source Version**: `efda76f2`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synthesizer",
+      "content_hash": "53582076ff29af7ca2c4dc9be7e739f8b5e067ed5bd5159afcc89f4e05b6596f",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  \n> **Source**: github ([https://github.com/cilium/ciliu -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  \n> **Source**: github ([https://github.com/cilium/ciliu",
+      "provenance": {
+        "source_uri": "project://cilium-cilium/cilium-cilium-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-23T21:32:27.148Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (cilium-cilium)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of cilium-cilium"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-23T21:33:06.186Z"
     }
   }
 }

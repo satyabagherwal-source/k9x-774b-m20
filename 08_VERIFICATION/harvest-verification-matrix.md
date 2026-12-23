@@ -21409,3 +21409,6 @@
 | `CYCLE-20261223-TPO2` | `2026-12-23T21:15:47.378Z` | `FalkorDB/FalkorDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15672` | Yes (`c9d09b79...`) |
 | `CYCLE-20261223-TVZ4` | `2026-12-23T21:15:55.552Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15673` | Yes (`bcc634f5...`) |
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T21:16:39.444Z` | `falkordb-falkordb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-BA8FB429` [Domain H] | Yes (`4458cde1...`) |
+| `CYCLE-20261223-ERLY` | `2026-12-23T21:32:09.670Z` | `apple/LensVLM-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md` | Yes (`ce62a31b...`) |
+| `CYCLE-20261223-F1DR` | `2026-12-23T21:32:22.335Z` | `cilium/cilium` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/cilium-cilium-learnings.md` | Yes (`b63cb191...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T21:33:06.280Z` | `cilium-cilium` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-BD3C4353` [Domain D] | Yes (`53582076...`) |

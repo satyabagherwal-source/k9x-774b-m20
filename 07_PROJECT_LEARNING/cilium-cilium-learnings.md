@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `633123f1`  
+> **Source Version**: `efda76f2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T12:22:55.606Z  
+> **Timestamp**: 2026-12-23T21:32:21.245Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T12:22:55.602Z  
+> **Harvest Timestamp**: 2026-12-23T21:32:21.240Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26053 stars
+- **Stars / Engagement**: 26054 stars
 
 ---
 
@@ -1260,16 +1260,11 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50943** (2026-12-23): **dpgen: pick up `bpf/*.o` instead of only `bpf/bpf_*.o`**
-  *Symptoms*: This helps run dpgen for downstream distributions with different naming conventions for bpf objects.
-  **Post-Mortem & Fix Analysis**:
-  > /test
+- **Issue #50958** (2026-12-23): **chore(deps): update auto-merge-trusted-deps (v1.20)**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [cert-manager/cert-manager](https://redirect.github.com/cert-manager/cert-manager) |  | minor | `v1.21.3` → `v1.22.0` | | google/cloud-sdk ([changelog](https://cloud.google.com/sdk/docs/release-notes)) |  | patch | `596.0.0` → `596.0.1` | | [kubernetes/kubernetes](https://redirect.github.com/kubernetes/kubernetes) |  | minor | `v1.37.4` → `v1.38.0` | | quay.io/cilium/cilium-envoy |  | patch | `v1.39.6-1797429936-be3ad306cce229ce1db92133f22896ce20ebaae8` → `v1.39.6-1798030650-7e137f9073d22514d9eae45fde868fc9830f74e1` | | quay.io/cilium/cilium-envoy | stage | patch | `v1.39.6-1797429936-be3ad306cce229ce1db92133f22896ce20ebaae8` → `v1.39.6-1798030650-7e137f9073d22514d9eae45fde868fc9830f74e1` |  ---  ### Release Notes  <details> <summary>cert-manager/cert-manager</summary>  ### [`v1.22.0`](https://redirect.github.com/cert-manager/cert-manager/releases/tag/v1.22.0)  [Compare Source](https://redirect.github.com/cert-manager/cert-manager/compare/v1.21.4...v1.22.0-beta.0)  cert-manager is the easiest way to automatically manage certificates in Kubernetes and OpenShift clusters.  cert-manager 1.22 changes the default ECDSA curve to P-384, adds alpha support for ML-DSA (post-quantum) private keys, and adds an experimental Helm option to use the external Vault issuer. It also gives you more control over ACME Renewal Information (ARI) and DNS-01 checks, and it validates Certificates and Issu
 
-- **Issue #50934** (2026-12-22): **policy: keep Baseline tier when a Normal-tier Pass verdict is present**
-  *Symptoms*: Commit 290ba647714d ("policy: prevent Baseline tier from overriding Normal default-deny") drops Baseline-tier rules whenever a Normal-tier default-deny rule selects the endpoint. This assumes no Normal-tier policy produces a Pass verdict, as noted in the code comment.  In this commit, we do go through with this: only drop Baseline-tier rules when no Normal-tier rule in that direction has a Pass verdict.  Signed-off-by: Nicolas Busseneau <nicolas@isovalent.com> 
-  **Post-Mortem & Fix Analysis**:
-  > Marking for backport to v1.20 because https://github.com/cilium/cilium/pull/50768 was also marked for backport.
-  > /test
+- **Issue #50952** (2026-12-23): **[v1.18] gha: Use bing.com as connectivity test external target**
+  *Symptoms*: Since 2026-12-18 the TLS interception tests, such as client-egress-l7-tls-headers, fail with HTTP 503 on every run of ci-ipsec-e2e, ci-e2e-upgrade and ci-ipsec-upgrade. one.one.one.one, the default external target in cilium-cli, now serves a certificate with an ECDSA P-384 key. The Envoy version on this branch does not support P-384 [1].  Newer branches are not affected because the cli-test-config action defaults the external target to bing.com, which serves an RSA certificate.  This commit sets bing.com as the external target in the conn-disrupt-test-check action and in the ci-ipsec-e2e connectivity test defaults. Callers that pass their own external target still override it.  [1]: https://github.com/envoyproxy/envoy/pull/49887  Signed-off-by: Chris Tarazi <chris@isovalent.com> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1286,90 +1281,184 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `633123f1` (2026-12-22)
-**Commit Message**: dpgen: pick up `bpf/*.o` instead of only `bpf/bpf_*.o`
+### Incident Patch 1: `53b77880` (2026-12-07)
+**Commit Message**: Fix host L7 proxy routing to pods when endpoint routing is enabled
 
-This helps run dpgen for downstream distributions with different naming
-conventions for bpf objects.
+This commit adds the proxy redirection code path that was missing
+in `cil_host_policy()`.
 
-Signed-off-by: Timo Beckers <[REDACTED_EMAIL]>
+Fixes: #45957
 
-**File**: `pkg/datapath/maps/gen.go` (modified, +1/-1)
+Signed-off-by: Anton Tykhyy <[REDACTED_EMAIL]>
+
+**File**: `Documentation/security/policy/host.rst` (modified, +0/-8)
 ```diff
-@@ -3,4 +3,4 @@
+@@ -57,14 +57,6 @@ layer 7 DNS rules, but no other kinds of layer 7 rules.
+         verification policy is disabled or the Cilium image is white-listed. This issue
+         was `fixed <https://github.com/kubernetes/kubernetes/pull/133114>`_ in v1.35.
  
- package maps
+-.. attention::
+-
+-    Host L7 DNS policies are incompletely compatible with per-endpoint routes. If
+-    per-endpoint routes are enabled, the DNS proxy will work as long as the upstream
+-    DNS servers to which the host and any host-networking pods direct DNS requests
+-    are external to the cluster, but if upstream DNS is in-cluster (e.g. kube-dns)
+-    then those DNS requests will time out.
+-
  
--//go:generate go tool dpgen maps ../../../bpf/bpf_*.o
-+//go:generate go tool dpgen maps ../../../bpf/*.o
+ .. _KubeletEnsureSecretPulledImages: https://kubernetes.io/docs/concepts/containers/images/#ensureimagepullcredentialverification
+ .. _image credential providers: https://kubernetes.io/docs/tasks/administer-cluster/kubelet-credential-provider
 ```
 
-**File**: `pkg/datapath/types/gen.go` (modified, +1/-1)
+**File**: `bpf/bpf_host.c` (modified, +4/-3)
 ```diff
-@@ -3,4 +3,4 @@
+@@ -1907,6 +1907,7 @@ from_host_to_lxc(struct __ctx_buff *ctx, __be16 proto, __s8 *ext_err)
+ 	void *data, *data_end;
+ 	struct iphdr *ip4;
+ 	struct ipv6hdr *ip6;
++	bool from_proxy = tc_index_from_egress_proxy(ctx);
  
- package types
+ 	switch (proto) {
+ 	case bpf_htons(ETH_P_IPV6):
+@@ -1918,7 +1919,7 @@ from_host_to_lxc(struct __ctx_buff *ctx, __be16 proto, __s8 *ext_err)
+ 		if (!revalidate_data(ctx, &data, &data_end, &ip6))
+ 			return DROP_INVALID;
  
--//go:generate go tool dpgen types ../../../bpf/bpf_*.o
-+//go:generate go tool dpgen types ../../../bpf/*.o
+-		ret = ipv6_host_policy_egress(ctx, false, HOST_ID, 0, ip6, &trace, ext_err);
++		ret = ipv6_host_policy_egress(ctx, from_proxy, HOST_ID, 0, ip6, &trace, ext_err);
+ 		break;
+ 	case bpf_htons(ETH_P_IP):
+ 		if (!CONFIG(enable_ipv4)) {
+@@ -1935,7 +1936,7 @@ from_host_to_lxc(struct __ctx_buff *ctx, __be16 proto, __s8 *ext_err)
+ 		 * src_id is HOST_ID. Therefore, we don't need to pass a value
+ 		 * for the last parameter. That avoids an ipcache lookup.
+ 		 */
+-		ret = ipv4_host_policy_egress(ctx, false, HOST_ID, 0, ip4, &trace, ext_err);
++		ret = ipv4_host_policy_egress(ctx, from_proxy, HOST_ID, 0, ip4, &trace, ext_err);
+ 		break;
+ 	case bpf_htons(ETH_P_ARP):
+ 		if (!CONFIG(enable_ipv4)) {
+@@ -1999,7 +2000,7 @@ int cil_host_policy(struct __ctx_buff *ctx __maybe_unused)
+ 		__u32 lxc_id = ctx_load_meta(ctx, CB_DST_ENDPOINT_ID);
+ 
+ 		ret = from_host_to_lxc(ctx, proto, &ext_err);
+-		if (IS_ERR(ret))
++		if (IS_ERR(ret) || ret == CTX_ACT_REDIRECT)
+ 			goto drop_err;
+ 
+ 		local_delivery_fill_meta(ctx, src_sec_identity, false, false,
 ```
 
-**File**: `tools/dpgen/main.go` (modified, +2/-2)
+**File**: `cilium-cli/connectivity/builder/host_firewall_egress_to_fqdns.go` (modified, +10/-2)
 ```diff
-@@ -82,7 +82,7 @@ Patterns are interpreted as glob patterns to match eBPF object files.
- Use with go:generate in a Go source file (e.g. gen.go) to automatically detect
- the current package name:
+@@ -7,6 +7,7 @@ import (
+ 	"github.com/cilium/cilium/cilium-cli/connectivity/check"
+ 	"github.com/cilium/cilium/cilium-cli/connectivity/tests"
+ 	"github.com/cilium/cilium/cilium-cli/utils/features"
++	"github.com/cilium/cilium/pkg/versioncheck"
+ )
  
--    //go:generate go tool dpgen maps ../../../bpf/bpf_*.o
-+    //go:generate go tool dpgen maps ../../../bpf/*.o
- 
- If running outside of go:generate, the package name must be provided with -p/--package.`,
- 		PreRunE: func(cmd *cobra.Command, args []string) error {
-@@ -117,7 +117,7 @@ must be provided in a single invocation in order for dpgen to merge their BTF.
- Use with go:generate in a Go source file (e.g. gen.go) to automatically detect
- the current package name:
- 
--    //go:generate go tool dpgen types ../../../bpf/bpf_*.o`,
-+    //go:generate go tool dpgen types ../../../bpf/*.o`,
- 		PreRunE: func(cmd *cobra.Command, args []string) error {
- 			if typesOpts.goPkg == "" {
- 				return fmt.Errorf("package name cannot be empty, set with -p/--package or GOPACKAGE")
+ type hostFirewallEgressToFqdns struct{}
+@@ -19,12 +20,19 @@ func (t hostFirewallEgressToFqdns) build(ct *check.ConnectivityTest, templates m
+ 	// This policy only allows port 80 to domain-name, default one.one.one.one., DNS proxy enabled.
+ 	newTest("host-firewall-egress-to-fqdns", ct).
+ 		WithCiliumVersion(">=1.19.6").
++		WithCondition(func() bool {
++			if versioncheck.MustCompile(">=1.21.0-0")(ct.CiliumVersion) {
++				return true
++			}
++			// broken when proxying to in-cluster endpoints, see #45957
++			ok, _ := ct.Features.MatchRequirements(features.RequireDisabled(features.EndpointRoutes))
++			return ok
++		}).
+ 		WithUnsafeTests().
+ 		WithHostNetNSDaemonSet().
+ 		WithCondition(differentExternalTargets).
+ 		WithFeatureRequirements(
+-			features.RequireDisabled(features.EndpointRoutes), // currently broken when proxying to in-cluster endpoints, see #45957
+-			features.RequireDisabled(features.RHEL),           // currently broken, see #47921
++			features.RequireDisabled(features.RHEL), // currently broken, see #47921
+ 			features.RequireEnabled(features.L7Proxy),
+ 			features.RequireEnabled(features.HostFirewall)).
+ 		WithCiliumClusterwidePolicy(templates["hostFirewallEgressToFQDNsPolicyYAML"]).
 ```
 
 ---
 
-### Incident Patch 2: `c36de050` (2026-12-17)
-**Commit Message**: cilium-cli: connectivity: skip hostport conflict with custom CNI config
+### Incident Patch 2: `a1673019` (2026-12-23)
+**Commit Message**: images: update cilium-{runtime,builder}
 
-Skip the HostPort conflict check when a custom CNI config is used as
-then we don't know if "portMappings" capability is enabled or not.
+Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
 
-Fixes: d159dd8e0efd ("connectivity: test hostPort CNI conflicts")
-AIL:3
-Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
-
-**File**: `cilium-cli/connectivity/builder/hostport_cni_conflict.go` (modified, +3/-1)
+**File**: `.devcontainer/devcontainer.json` (modified, +1/-1)
 ```diff
-@@ -25,7 +25,9 @@ func (hostPortCNIConflict) build(ct *check.ConnectivityTest, _ map[string]string
- 			defer cancel()
- 			cm, err := ct.K8sClient().GetConfigMap(ctx, ct.Params().CiliumNamespace,
- 				defaults.ConfigMapName, metav1.GetOptions{})
--			if err != nil || cm.Data["kube-proxy-replacement"] != "true" ||
-+			if err != nil || cm.Data["write-cni-conf-when-ready"] == "" ||
-+				cm.Data["read-cni-conf"] != "" ||
-+				cm.Data["kube-proxy-replacement"] != "true" ||
- 				cm.Data["cni-check-host-port-conflict"] != "true" {
- 				return false
- 			}
+@@ -1,6 +1,6 @@
+ {
+   "name": "Cilium",
+-  "image": "quay.io/cilium/cilium-builder:8f012c2fd9d8c047b0bb4ccb7c37e41eef9e0b4b@sha256:a2fa4b7aec5ad7ab13dd417cb1a7081505b81a62b14edc0ea69c8f0a7c68f990",
++  "image": "quay.io/cilium/cilium-builder:65ae9dac19e7fdf5980bf5279c22efe0dad32303@sha256:f3639ed64f13eadf71a553d73c5485f80366c069c81998a2ae74545154e3f797",
+   "workspaceFolder": "/go/src/github.com/cilium/cilium",
+   "workspaceMount": "source=${localWorkspaceFolder},target=/go/src/github.com/cilium/cilium,type=bind",
+   // This container is based on the cilium-builder image, so contrib/scripts/builder.sh can run commands
+```
+
+**File**: `.github/actions/set-runtime-image/runtime-image.txt` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-quay.io/cilium/cilium-runtime:4077b170a786d60bff21623144d8e25f8bdabe56@sha256:d31d3e34a4f488687541b5efc788e16aa28fb16c0e5a50b7a4bc1b830b1e0efd
+\ No newline at end of file
++quay.io/cilium/cilium-runtime:2d2ae99ca2b01cd6798e80390e6fadfbe42cb366@sha256:f3e076500150016a2a38f7a17c8f79f874090aff12a3aa2527a130bd8a297407
+\ No newline at end of file
+```
+
+**File**: `images/cilium/Dockerfile` (modified, +2/-2)
+```diff
+@@ -3,8 +3,8 @@
+ # Copyright Authors of Cilium
+ # SPDX-License-Identifier: Apache-2.0
+ 
+-ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:8f012c2fd9d8c047b0bb4ccb7c37e41eef9e0b4b@sha256:a2fa4b7aec5ad7ab13dd417cb1a7081505b81a62b14edc0ea69c8f0a7c68f990
+-ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:4077b170a786d60bff21623144d8e25f8bdabe56@sha256:d31d3e34a4f488687541b5efc788e16aa28fb16c0e5a50b7a4bc1b830b1e0efd
++ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:65ae9dac19e7fdf5980bf5279c22efe0dad32303@sha256:f3639ed64f13eadf71a553d73c5485f80366c069c81998a2ae74545154e3f797
++ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:2d2ae99ca2b01cd6798e80390e6fadfbe42cb366@sha256:f3e076500150016a2a38f7a17c8f79f874090aff12a3aa2527a130bd8a297407
+ #
+ # cilium-envoy from github.com/cilium/proxy
+ #
+```
+
+**File**: `images/hubble-relay/Dockerfile` (modified, +1/-1)
+```diff
+@@ -7,7 +7,7 @@
+ # $ cosign verify $IMAGE_NAME --certificate-oidc-issuer https://accounts.google.com --certificate-identity keyless@distroless.iam.gserviceaccount.com
+ ARG BASE_IMAGE=gcr.io/distroless/static:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
+ ARG GOLANG_IMAGE=docker.io/library/golang:1.27.5@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a
+-ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:8f012c2fd9d8c047b0bb4ccb7c37e41eef9e0b4b@sha256:a2fa4b7aec5ad7ab13dd417cb1a7081505b81a62b14edc0ea69c8f0a7c68f990
++ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:65ae9dac19e7fdf5980bf5279c22efe0dad32303@sha256:f3639ed64f13eadf71a553d73c5485f80366c069c81998a2ae74545154e3f797
+ 
+ # BUILDPLATFORM is an automatic platform ARG enabled by Docker BuildKit.
+ # Represents the plataform where the build is happening, do not mix with
+```
+
+**File**: `images/operator/Dockerfile` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@
+ ARG BASE_IMAGE=scratch
+ ARG GOLANG_IMAGE=docker.io/library/golang:1.27.5@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a
+ ARG ALPINE_IMAGE=docker.io/library/alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+-ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:8f012c2fd9d8c047b0bb4ccb7c37e41eef9e0b4b@sha256:a2fa4b7aec5ad7ab13dd417cb1a7081505b81a62b14edc0ea69c8f0a7c68f990
++ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:65ae9dac19e7fdf5980bf5279c22efe0dad32303@sha256:f3639ed64f13eadf71a553d73c5485f80366c069c81998a2ae74545154e3f797
+ 
+ # BUILDPLATFORM is an automatic platform ARG enabled by Docker BuildKit.
+ # Represents the plataform where the build is happening, do not mix with
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50958** (2026-12-23): chore(deps): update auto-merge-trusted-deps (v1.20) (@cilium-renovate[bot])
+- **PR #50952** (closed): [v1.18] gha: Use bing.com as connectivity test external target (@christarazi)
+- **PR #50945** (closed): hive: early return in reconciler metrics when metrics are disabled (@MrFreezeex)
 - **PR #50943** (2026-12-23): dpgen: pick up `bpf/*.o` instead of only `bpf/bpf_*.o` (@ti-mo)
 - **PR #50934** (2026-12-22): policy: keep Baseline tier when a Normal-tier Pass verdict is present (@nbusseneau)
 - **PR #50928** (closed): gateway-api: wait for L4 EPs before marking Gateways programmed (@mhofstetter)
-- **PR #50925** (2026-12-21): ci: capture Gateway API sysdumps before test cleanup (@mhofstetter)
-- **PR #50922** (2026-12-20): chore(deps): update aws-actions/configure-aws-credentials action to v6.3.3 (v1.20) (@cilium-renovate[bot])
-- **PR #50921** (2026-12-20): chore(deps): update google/cloud-sdk docker tag to v596 (v1.20) (@cilium-renovate[bot])
 
 ---
 
@@ -1383,34 +1472,3 @@ Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. dpgen: pick up `bpf/*.o` instead of only `bpf/bpf_*.o`
-
-**RULE**:
-When implementing operations in `pkg/datapath/maps/gen.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `633123f1`: dpgen: pick up `bpf/*.o` instead of only `bpf/bpf_*.o`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/datapath/maps/gen.go`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-//go:generate go tool dpgen maps ../../../bpf/*.o
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-//go:generate go tool dpgen maps ../../../bpf/bpf_*.o
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `633123f1` are properly handled with clean fallback behavior.

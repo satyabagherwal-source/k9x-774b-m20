@@ -21442,3 +21442,6 @@ Every entry in this ledger must capture:
 | `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `8b674073` | Multi-dimensional audit evidence | 2026-12-23T21:15:47.385Z |
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `76108ac9` | Multi-dimensional audit evidence | 2026-12-23T21:15:55.558Z |
 | `learn-dom-h-ba8fb429` | `project://falkordb-falkordb` | `8b674073` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/falkordb-falkordb-learnings.md` | 2026-12-23T21:16:39.444Z |
+| `learn-huggingface-apple-lensvlm-9b` | `https://huggingface.co/apple/LensVLM-9B` | `hf-apple-l` | Multi-dimensional audit evidence | 2026-12-23T21:32:09.677Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `efda76f2` | Multi-dimensional audit evidence | 2026-12-23T21:32:22.341Z |
+| `learn-dom-d-bd3c4353` | `project://cilium-cilium` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md` | 2026-12-23T21:33:06.280Z |

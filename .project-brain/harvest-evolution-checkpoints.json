@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T21:16:46.809Z",
+  "last_updated": "2026-12-23T21:33:12.301Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-23T20:02:11.402Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-23T20:18:10.726Z",
+      "processed_at": "2026-12-23T21:33:09.815Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -398,9 +398,9 @@
       "staged_for_review": 1
     },
     "cilium-cilium-learnings.md": {
-      "processed_at": "2026-12-23T03:50:39.138Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-23T21:33:06.281Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "falkordb-falkordb-learnings.md": {
       "processed_at": "2026-12-23T21:16:39.445Z",
@@ -1918,7 +1918,7 @@
       "staged_for_review": 1
     },
     "hf-apple-lensvlm-9b-learnings.md": {
-      "processed_at": "2026-12-19T00:14:10.764Z",
+      "processed_at": "2026-12-23T21:32:26.128Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5253,7 +5253,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13284,
-  "total_canonical_promoted": 1181,
-  "total_staged_for_review": 9818
+  "total_dossiers_evaluated": 13287,
+  "total_canonical_promoted": 1182,
+  "total_staged_for_review": 9819
 }

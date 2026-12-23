@@ -405,8 +405,8 @@
     "sourceUrl": "https://huggingface.co/apple/LensVLM-9B",
     "sourceVersion": "hf-apple-lensvlm-9b",
     "license": "Open-Source",
-    "contentHash": "57cb4169a457ce7a176e81146a496e7f08ad104894be99b29b26f5c7be88df3a",
-    "lastHarvestedAt": "2026-12-19T00:13:47.091Z",
+    "contentHash": "ce62a31bb5f247fbc11bfe09aef807f269428ea11925b10e5b4c08492e760c4c",
+    "lastHarvestedAt": "2026-12-23T21:32:09.677Z",
     "learningId": "learn-huggingface-apple-lensvlm-9b"
   },
   "hf-altworld-hemmingway-1": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "633123f1",
+    "sourceVersion": "efda76f2",
     "license": "Apache-2.0",
-    "contentHash": "4e4314316bac31218f03912fd80e72ecd41b8627b515d7a794620ffc2a00f250",
-    "lastHarvestedAt": "2026-12-23T12:22:57.668Z",
+    "contentHash": "b63cb191125819e001cdb502f66b7fe466f2ee84bcf2cf58e816f9ca1ecdfc02",
+    "lastHarvestedAt": "2026-12-23T21:32:22.341Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
