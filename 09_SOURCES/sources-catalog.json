@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "8b7b8fe0",
+    "sourceVersion": "5d7651de",
     "license": "Apache-2.0",
-    "contentHash": "b8ccd64dcc9251e7206630c2bd7544a95f179fdd6d6c9866f3fa674077433e1a",
-    "lastHarvestedAt": "2026-12-23T00:13:09.245Z",
+    "contentHash": "09826eb6d5daa7a5031fe85e9c3509634ad4ad26756bf9b6112808abeebedd09",
+    "lastHarvestedAt": "2026-12-23T06:04:22.734Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -11963,10 +11963,10 @@
     "repository": "apache/pinot",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/pinot",
-    "sourceVersion": "e4564621",
+    "sourceVersion": "38b15d8c",
     "license": "Apache-2.0",
-    "contentHash": "4011ab135120226b3b2fd0c8a7b0f5a8b921da55bf6c21cbe7abcaf25e234326",
-    "lastHarvestedAt": "2026-12-21T22:36:58.291Z",
+    "contentHash": "9c45896bfb4c654b0ea95b857ff79dcb9b20f19dd0c70c10b8585ed4470efbec",
+    "lastHarvestedAt": "2026-12-23T06:04:20.708Z",
     "learningId": "learn-github-apache-pinot"
   },
   "n1neman-sapper-v2": {
@@ -12505,8 +12505,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Edge0-145B-NVFP4",
     "sourceVersion": "hf-edge0-edge0-145b-nvfp4",
     "license": "Open-Source",
-    "contentHash": "d6e8dfe2a6e0c45740379c394edeeb439fac14b904e20c798c5b7b66a001aa81",
-    "lastHarvestedAt": "2026-12-17T06:56:47.156Z",
+    "contentHash": "337fa27dab33a236e34ae7d1b24b2a17e50dda49007eb373d29df3bc56933533",
+    "lastHarvestedAt": "2026-12-23T06:04:05.711Z",
     "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4"
   },
   "lingyired-status-trio": {
@@ -13343,10 +13343,10 @@
     "repository": "NihilDigit/piko",
     "platform": "github",
     "sourceUrl": "https://github.com/NihilDigit/piko",
-    "sourceVersion": "a136658f",
+    "sourceVersion": "4fa9b249",
     "license": "AGPL-3.0",
-    "contentHash": "45df087cf1a30dc71f230867b041111ba9613cf721a7020d41ecdbce3ee66a76",
-    "lastHarvestedAt": "2026-12-16T06:49:57.733Z",
+    "contentHash": "0fbb79898178992d38c5024e40c4494a16373b7d41eba2ef8175fc029420aadb",
+    "lastHarvestedAt": "2026-12-23T06:04:14.172Z",
     "learningId": "learn-github-nihildigit-piko"
   },
   "indexable-inc-blaze": {

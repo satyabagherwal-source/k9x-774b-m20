@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source**: github ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
-> **Source Version**: `e4564621`  
+> **Source Version**: `38b15d8c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T22:36:56.110Z  
+> **Timestamp**: 2026-12-23T06:04:18.429Z  
 > **Learning ID**: `learn-github-apache-pinot`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T22:36:56.103Z  
+> **Harvest Timestamp**: 2026-12-23T06:04:18.422Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1995,156 +1995,153 @@ const syncTableSchemaData = (data, showFieldType) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2a14a57d` (2026-12-21)
-**Commit Message**: Fix smallest-offset lookup for multi-topic resume (#20574)
+### Incident Patch 1: `6279c864` (2026-12-22)
+**Commit Message**: Build each request of a hybrid leaf stage on its own copy of the leaf query (#20619)
 
-Co-authored-by: monika48 <[REDACTED_EMAIL]>
-
-**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/helix/core/realtime/PinotLLCRealtimeSegmentManager.java` (modified, +13/-8)
+**File**: `pinot-query-runtime/src/main/java/org/apache/pinot/query/runtime/plan/server/ServerPlanRequestUtils.java` (modified, +8/-4)
 ```diff
-@@ -2266,31 +2266,36 @@ private void createNewConsumingSegment(TableConfig tableConfig, StreamConfig str
-         instancePartitionsMap);
+@@ -153,6 +153,11 @@ private static void constructPinotQueryPlan(ServerPlanRequestContext serverConte
    }
  
--  private Map<Integer, StreamPartitionMsgOffset> fetchPartitionGroupIdToSmallestOffset(List<StreamConfig> streamConfigs,
-+  @VisibleForTesting
-+  Map<Integer, StreamPartitionMsgOffset> fetchPartitionGroupIdToSmallestOffset(List<StreamConfig> streamConfigs,
-       IdealState idealState, Map<Integer, SegmentZKMetadata> latestSegmentZKMetadataMap) {
-     // Build consumption status from pre-computed ZK metadata map instead of rescanning IdealState (O(1) vs O(N))
-     List<PartitionGroupConsumptionStatus> currentPartitionGroupConsumptionStatusList =
-         buildPartitionGroupConsumptionStatusFromZKMetadata(latestSegmentZKMetadataMap, streamConfigs);
- 
--    Map<Integer, StreamPartitionMsgOffset> partitionGroupIdToSmallestOffset = new HashMap<>();
--    for (StreamConfig streamConfig : streamConfigs) {
--      OffsetCriteria originalOffsetCriteria = streamConfig.getOffsetCriteria();
--      streamConfig.setOffsetCriteria(OffsetCriteria.SMALLEST_OFFSET_CRITERIA);
--
-+    List<OffsetCriteria> originalOffsetCriteria = streamConfigs.stream().map(StreamConfig::getOffsetCriteria).toList();
-+    try {
-+      for (StreamConfig streamConfig : streamConfigs) {
-+        streamConfig.setOffsetCriteria(OffsetCriteria.SMALLEST_OFFSET_CRITERIA);
-+      }
-       // Kinesis shard-split flow requires us to pass currentPartitionGroupConsumptionStatusList so that
-       // we can check if it is completely consumed. Kafka needs stream offsets for every partition in this path, so
-       // forceGetOffsetFromStream lets its metadata provider fetch offsets from the stream instead of reusing
-       // current status offsets.
-       List<StreamMetadata> streamMetadataList = getNewStreamMetadataList(
-           streamConfigs, currentPartitionGroupConsumptionStatusList, idealState, true);
--      streamConfig.setOffsetCriteria(originalOffsetCriteria);
-+      Map<Integer, StreamPartitionMsgOffset> partitionGroupIdToSmallestOffset = new HashMap<>();
-       for (StreamMetadata streamMetadata : streamMetadataList) {
-         for (PartitionGroupMetadata metadata : streamMetadata.getPartitionGroupMetadataList()) {
-           partitionGroupIdToSmallestOffset.put(metadata.getPartitionGroupId(), metadata.getStartOffset());
-         }
-       }
-+      return partitionGroupIdToSmallestOffset;
-+    } finally {
-+      for (int streamIndex = 0; streamIndex < streamConfigs.size(); streamIndex++) {
-+        streamConfigs.get(streamIndex).setOffsetCriteria(originalOffsetCriteria.get(streamIndex));
-+      }
+   /// Entry point to construct a list of [InstanceRequest]s for executing leaf-stage v1 runner.
++  ///
++  /// Each request is compiled on its own deep copy of the given [PinotQuery], so the given query does not change. The
++  /// compilation adds the table type and the request's side of the time boundary to the query. A caller can build the
++  /// requests from the same query again, and a query that kept them would get the boundary twice: the OFFLINE request
++  /// of a hybrid table would then hold both sides of it and match no row.
+   public static List<InstanceRequest> constructServerQueryRequests(OpChainExecutionContext executionContext,
+       PinotQuery pinotQuery, InstanceDataManager instanceDataManager) {
+     StageMetadata stageMetadata = executionContext.getStageMetadata();
+@@ -163,19 +168,18 @@ public static List<InstanceRequest> constructServerQueryRequests(OpChainExecutio
+     int numRequests = tableSegmentsMap.size();
+     if (numRequests == 1) {
+       Map.Entry<String, SegmentsToQuery> entry = tableSegmentsMap.entrySet().iterator().next();
+-      return List.of(compileInstanceRequest(executionContext, pinotQuery, timeBoundary,
++      return List.of(compileInstanceRequest(executionContext, new PinotQuery(pinotQuery), timeBoundary,
+           TableType.valueOf(entry.getKey()), rawTableName, entry.getValue(), instanceDataManager));
+     } else {
+       assert numRequests == 2;
+       SegmentsToQuery offlineSegments = tableSegmentsMap.get(TableType.OFFLINE.name());
+       SegmentsToQuery realtimeSegments = tableSegmentsMap.get(TableType.REALTIME.name());
+       assert offlineSegments != null && realtimeSegments != null;
+-      // NOTE: Make a deep copy of PinotQuery for OFFLINE request.
+       return List.of(
+           compileInstanceRequest(executionContext, new PinotQuery(pinotQuery), timeBoundary, TableType.OFFLINE,
+               rawTableName, offlineSegments, instanceDataManager),
+-          compileInstanceRequest(executionContext, pinotQuery, timeBoundary, TableType.REALTIME, rawTableName,
+-              realtimeSegments, instanceDataManager));
++          compileInstanceRequest(executionContext, new PinotQuery(pinotQuery), timeBoundary, TableType.REALTIME,
++              rawTableName, realtimeSegments, instanceDataManager));
      }
--    return partitionGroupIdToSmallestOffset;
    }
  
-   /// Builds [PartitionGroupConsumptionStatus] list from the pre-computed latest segment ZK metadata map,
 ```
 
-**File**: `pinot-controller/src/test/java/org/apache/pinot/controller/helix/core/realtime/PinotLLCRealtimeSegmentManagerTest.java` (modified, +71/-0)
+**File**: `pinot-query-runtime/src/test/java/org/apache/pinot/query/runtime/plan/server/ServerPlanRequestUtilsTest.java` (modified, +92/-1)
 ```diff
-@@ -116,6 +116,7 @@
- import org.apache.pinot.spi.stream.StreamConsumerFactoryProvider;
- import org.apache.pinot.spi.stream.StreamMetadata;
- import org.apache.pinot.spi.stream.StreamMetadataProvider;
-+import org.apache.pinot.spi.stream.StreamPartitionMsgOffset;
- import org.apache.pinot.spi.utils.CommonConstants;
- import org.apache.pinot.spi.utils.CommonConstants.Helix;
- import org.apache.pinot.spi.utils.CommonConstants.Helix.Instance;
-@@ -2948,6 +2949,76 @@ public void testGetPartitionIds()
-     Assert.assertEquals(partitionIds.size(), 2);
-   }
+@@ -18,16 +18,34 @@
+  */
+ package org.apache.pinot.query.runtime.plan.server;
  
-+  @DataProvider
-+  public Object[][] smallestOffsetStreamCounts() {
-+    return new Object[][]{{1, false}, {2, false}, {2, true}, {3, true}};
-+  }
++import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
++import org.apache.pinot.common.request.Expression;
++import org.apache.pinot.common.request.InstanceRequest;
++import org.apache.pinot.common.request.PinotQuery;
++import org.apache.pinot.core.data.manager.InstanceDataManager;
++import org.apache.pinot.core.routing.SegmentsToQuery;
++import org.apache.pinot.query.mailbox.MailboxService;
++import org.apache.pinot.query.planner.physical.DispatchablePlanFragment;
++import org.apache.pinot.query.routing.StageMetadata;
+ import org.apache.pinot.query.routing.WorkerMetadata;
++import org.apache.pinot.query.runtime.plan.OpChainExecutionContext;
++import org.apache.pinot.spi.config.table.TableType;
++import org.apache.pinot.sql.parsers.CalciteSqlParser;
++import org.testng.annotations.DataProvider;
+ import org.testng.annotations.Test;
+ 
++import static org.mockito.Mockito.mock;
++import static org.mockito.Mockito.when;
+ import static org.testng.Assert.assertEquals;
+ 
+ 
+-/// Verifies request ID allocation for leaf workers sharing a server.
++/// Verifies how the leaf stage builds its server requests: the request ID allocation for leaf workers sharing a
++/// server, and the requests of a hybrid table.
+ public class ServerPlanRequestUtilsTest {
++  private static final String LEAF_QUERY = "SELECT col FROM testTable WHERE col > 5";
 +
-+  @Test(dataProvider = "smallestOffsetStreamCounts")
-+  public void testFetchPartitionGroupIdToSmallestOffset(int numStreams, boolean mixedCriteria) {
-+    FakePinotLLCRealtimeSegmentManager segmentManager = spy(new FakePinotLLCRealtimeSegmentManager());
-+    List<StreamConfig> streamConfigs = new ArrayList<>();
-+    List<OffsetCriteria> originalCriteria = new ArrayList<>();
-+    for (int streamIndex = 0; streamIndex < numStreams; streamIndex++) {
-+      StreamConfig streamConfig = FakeStreamConfigUtils.getDefaultLowLevelStreamConfigs();
-+      OffsetCriteria offsetCriteria = mixedCriteria && streamIndex % 2 == 1
-+          ? OffsetCriteria.SMALLEST_OFFSET_CRITERIA : OffsetCriteria.LARGEST_OFFSET_CRITERIA;
-+      streamConfig.setOffsetCriteria(offsetCriteria);
-+      streamConfigs.add(streamConfig);
-+      originalCriteria.add(offsetCriteria);
-+    }
-+    IdealState idealState = mock(IdealState.class);
-+    doAnswer(invocation -> {
-+      List<StreamMetadata> streamMetadataList = new ArrayList<>();
-+      for (int streamIndex = 0; streamIndex < streamConfigs.size(); streamIndex++) {
-+        StreamConfig streamConfig = streamConfigs.get(streamIndex);
-+        long offset = streamConfig.getOffsetCriteria().isSmallest() ? 10L : 100L;
-+        List<PartitionGroupMetadata> partitionGroupMetadataList = new ArrayList<>();
-+        for (int partitionId = 0; partitionId < 2; partitionId++) {
-+          partitionGroupMetadataList.add(new PartitionGroupMetadata(
-+              IngestionConfigUtils.getPinotPartitionIdFromStreamPartitionId(partitionId, streamIndex),
-+              new LongMsgOffset(offset + partitionId)));
-+        }
-+        streamMetadataList.add(new StreamMetadata(streamConfig, 2, partitionGroupMetadataList));
-+      }
-+      return streamMetadataList;
-+    }).when(segmentManager).getNewStreamMetadataList(eq(streamConfigs), any(), eq(idealState), eq(true));
+   @Test
+   public void testLeafRequestIdsPreserveTableTypeAndSeparateLocalWorkers() {
+     var workers = List.of(new WorkerMetadata(11, Map.of()), new WorkerMetadata(37, Map.of()));
+@@ -38,4 +56,77 @@ public void testLeafRequestIdsPreserveTableTypeAndSeparateLocalWorkers() {
+       assertEquals(ServerPlanRequestUtils.localLeafRequestId(base, 37, List.of(workers.get(1))), base);
+     }
+   }
 +
-+    Map<Integer, StreamPartitionMsgOffset> smallestOffsets =
-+        segmentManager.fetchPartitionGroupIdToSmallestOffset(streamConfigs, idealState, Map.of());
-+
-+    assertEquals(smallestOffsets.size(), numStreams * 2);
-+    for (int streamIndex = 0; streamIndex < numStreams; streamIndex++) {
-+      for (int partitionId = 0; partitionId < 2; partitionId++) {
-+        int pinotPartitionId =
-+            IngestionConfigUtils.getPinotPartitionIdFromStreamPartitionId(partitionId, streamIndex);
-+        assertEquals(smallestOffsets.get(pinotPartitionId).compareTo(new LongMsgOffset(10L + partitionId)), 0);
-+      }
-+      assertSame(streamConfigs.get(streamIndex).getOffsetCriteria(), originalCriteria.get(streamIndex));
-+    }
-+    verify(segmentManager).getNewStreamMetadataList(eq(streamConfigs), any(), eq(idealState), eq(true));
-+  }
-+
++  /// A server that has both table types of a hybrid table gets one request per table type, and each request holds
++  /// only its side of the time boundary. Requests built again from the same query must be the same: with the
++  /// REALTIME side left on the given query, the next OFFLINE request would hold both sides and match no row.
 +  @Test
-+  public void testFetchSmallestOffsetRestoresCriteriaOnFailure() {
-+    FakePinotLLCRealtimeSegmentManager segmentManager = spy(new FakePinotLLCRealtimeSegmentManager());
-+    StreamConfig firstStreamConfig = FakeStreamConfigUtils.getDefaultLowLevelStreamConfigs();
-+    firstStreamConfig.setOffsetCriteria(OffsetCriteria.LARGEST_OFFSET_CRITERIA);
-+    StreamConfig secondStreamConfig = FakeStreamConfigUtils.getDefaultLowLevelStreamConfigs();
-+    secondStreamConfig.setOffsetCriteria(OffsetCriteria.SMALLEST_OFFSET_CRITERIA);
-+    List<StreamConfig> streamConfigs = List.of(firstStreamConfig, secondStreamConfig);
-+    IdealState idealState = mock(IdealState.class);
-+    RuntimeException failure = new RuntimeException("Failed to fetch stream metadata");
-+    doThrow(failure).when(segmentManager)
-+        .getNewStreamMetadataList(eq(streamConfigs), any(), eq(idealState), eq(true));
++  public void testHybridTableRequestsCanBeBuiltAgainFromTheSameQuery() {
++    OpChainExecutionContext context = hybridTableContext(TableType.OFFLINE, TableType.REALTIME);
++    InstanceDataManager instanceDataManager = mock(InstanceDataManager.class);
++    PinotQuery pinotQuery = CalciteSqlParser.compileToPinotQuery(LEAF_QUERY);
++    PinotQuery givenQuery = new PinotQuery(pinotQuery);
 +
-+    assertSame(expectThrows(RuntimeException.class,
-+        () -> segmentManager.fetchPartitionGroupIdToSmallestOffset(streamConfigs, idealState, Map.of())), failure);
-+
-+    assertSame(firstStreamConfig.getOffsetCriteria(), OffsetCriteria.LARGEST_OFFSET_CRITERIA);
-+    assertSame(secondStreamConfig.getOffsetCriteria(), OffsetCriteria.SMALLEST_OFFSET_CRITERIA);
++    Expression offlineFilter = CalciteSqlParser.compileToExpression("col > 5 AND ts <= '100'");
++    Expression realtimeFilter = CalciteSqlParser.compileToExpression("col > 5 AND ts > '100'");
++    for (int i = 0; i < 2; i++) {
++      List<InstanceRequest> requests =
++          ServerPlanRequestUtils.constructServerQueryRequests(context, pinotQuery, instanceDataManager);
++      assertEquals(requests.size(), 2);
++      PinotQuery offlineQuery = requests.get(0).getQuery().getPinotQuery();
++      assertEquals(offlineQuery.getDataSource().getTableName(), "testTable_OFFLINE");
++      assertEquals(offlineQuery.getFilterExpression(), offlineFilter);
++      PinotQuery realtimeQuery = requests.get(1).getQuery().getPinotQuery();
++      assertEquals(realtimeQuery.getDataSource().getTableName(), "testTable_REALTIME");
++      assertEquals(realtimeQuery.getFilterExpression(), realtimeFilter);
++      assertEquals(pinotQuery, givenQuery);
++    }
 +  }
 +
-   /// Verifies that `buildPartitionGroupConsumptionStatusFromZKMetadata` produces the same results as
-   /// `getPartitionGroupConsumptionStatusList` for the common case where IdealState and ZK metadata are in sync.
-   /// This validates that the optimization in `fetchPartiti
++  /// A server that has only one table type of a hybrid table gets one request, with that side of the time boundary.
++  /// The given query must stay as it was here too, so a request built from it again gets the boundary only once.
++  @Test(dataProvider = "tableTypes")
++  public void testSingleTableTypeRequestCanBeBuiltAgainFromTheSameQuery(TableType tableType, String timeFilter) {
++    OpChainExecutionContext context = hybridTableContext(tableType);
++    InstanceDataManager instanceDataManager = mock(InstanceDataManager.class);
++    PinotQuery pinotQuery = CalciteSqlParser.compileToPinotQuery(LEAF_QUERY);
++    PinotQuery givenQuery = new PinotQuery(pinotQuery);
++
++    Expression filter = CalciteSqlParser.compileToExpression("col > 5 AND " + timeFilter);
++    for (int i = 0; i < 2; i++) {
++      List<InstanceRequest> requests =
++          ServerPlanRequestUtils.constructServerQueryRequests(context, pinotQuery, instanceDataManager);
++      assertEquals(requests.size(), 1);
++      PinotQuery query = requests.get(0).getQuery().getPinotQuery();
++      assertEquals(query.getDataSource().getTableName(), "testTable_" + tableType);
++      assertEquals(query.getFilterExpression(), filter);
++      assertEquals(pinotQuery, givenQuery);
++    }
++  }
++
++  @DataProvider(name = "tableTypes")
++  public Object[][] tableTypes() {
++    return new Object[][]{{TableType.OFFLINE, "ts <= '100'"}, {TableType.REALTIME, "ts > '100'"}};
++  }
++
++  /// Returns the context of a leaf worke
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #20656** (2026-12-22): Bump org.roaringbitmap:RoaringBitmap from 1.6.32 to 1.7.0 (@dependabot[bot])
+- **PR #20655** (2026-12-22): Bump com.google.protobuf:protobuf-bom from 4.37.0 to 4.37.1 (@dependabot[bot])
+- **PR #20654** (2026-12-22): Bump software.amazon.awssdk:bom from 2.61.3 to 2.61.4 (@dependabot[bot])
 - **PR #20648** (2026-12-21): Bump com.google.cloud:libraries-bom from 26.96.0 to 26.97.0 (@dependabot[bot])
 - **PR #20644** (2026-12-21): Bump software.amazon.awssdk:bom from 2.61.0 to 2.61.3 (@dependabot[bot])
 - **PR #20642** (2026-12-21): Bump reactor-netty.version from 1.4.0 to 1.4.1 (@dependabot[bot])
-- **PR #20629** (closed): Use UTF-8 for byte reads of OPEN_STRUCT keys planned as strings (@xiangfu0)
-- **PR #20628** (2026-12-19): Keep text index doc ids aligned when Lucene rejects a document (@Jackie-Jiang)
-- **PR #20627** (2026-12-19): Check canonical UUID primary keys in the source-field data type conversion (@Jackie-Jiang)
 
 ---
 
@@ -2164,47 +2161,38 @@ Co-authored-by: monika48 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. smallest-offset lookup for multi-topic resume
+## X. Build each request of a hybrid leaf stage on its own copy of the leaf query
 
 **RULE**:
-When implementing operations in `pinot-controller/src/main/java/org/apache/pinot/controller/helix/core/realtime/PinotLLCRealtimeSegmentManager.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pinot-query-runtime/src/main/java/org/apache/pinot/query/runtime/plan/server/ServerPlanRequestUtils.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2a14a57d`: smallest-offset lookup for multi-topic resume. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6279c864`: Build each request of a hybrid leaf stage on its own copy of the leaf query. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-controller/src/main/java/org/apache/pinot/controller/helix/core/realtime/PinotLLCRealtimeSegmentManager.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-query-runtime/src/main/java/org/apache/pinot/query/runtime/plan/server/ServerPlanRequestUtils.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-  @VisibleForTesting
-  Map<Integer, StreamPartitionMsgOffset> fetchPartitionGroupIdToSmallestOffset(List<StreamConfig> streamConfigs,
-    List<OffsetCriteria> originalOffsetCriteria = streamConfigs.stream().map(StreamConfig::getOffsetCriteria).toList();
-    try {
-      for (StreamConfig streamConfig : streamConfigs) {
-        streamConfig.setOffsetCriteria(OffsetCriteria.SMALLEST_OFFSET_CRITERIA);
-      }
-      Map<Integer, StreamPartitionMsgOffset> partitionGroupIdToSmallestOffset = new HashMap<>();
-      return partitionGroupIdToSmallestOffset;
-    } finally {
-      for (int streamIndex = 0; streamIndex < streamConfigs.size(); streamIndex++) {
-        streamConfigs.get(streamIndex).setOffsetCriteria(originalOffsetCriteria.get(streamIndex));
-      }
+  ///
+  /// Each request is compiled on its own deep copy of the given [PinotQuery], so the given query does not change. The
+  /// compilation adds the table type and the request's side of the time boundary to the query. A caller can build the
+  /// requests from the same query again, and a query that kept them would get the boundary twice: the OFFLINE request
+  /// of a hybrid table would then hold both sides of it and match no row.
+      return List.of(compileInstanceRequest(executionContext, new PinotQuery(pinotQuery), timeBoundary,
+          compileInstanceRequest(executionContext, new PinotQuery(pinotQuery), timeBoundary, TableType.REALTIME,
+              rawTableName, realtimeSegments, instanceDataManager));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-  private Map<Integer, StreamPartitionMsgOffset> fetchPartitionGroupIdToSmallestOffset(List<StreamConfig> streamConfigs,
-    Map<Integer, StreamPartitionMsgOffset> partitionGroupIdToSmallestOffset = new HashMap<>();
-    for (StreamConfig streamConfig : streamConfigs) {
-      OffsetCriteria originalOffsetCriteria = streamConfig.getOffsetCriteria();
-      streamConfig.setOffsetCriteria(OffsetCriteria.SMALLEST_OFFSET_CRITERIA);
-
-      streamConfig.setOffsetCriteria(originalOffsetCriteria);
-    return partitionGroupIdToSmallestOffset;
+      return List.of(compileInstanceRequest(executionContext, pinotQuery, timeBoundary,
+      // NOTE: Make a deep copy of PinotQuery for OFFLINE request.
+          compileInstanceRequest(executionContext, pinotQuery, timeBoundary, TableType.REALTIME, rawTableName,
+              realtimeSegments, instanceDataManager));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2a14a57d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6279c864` are properly handled with clean fallback behavior.

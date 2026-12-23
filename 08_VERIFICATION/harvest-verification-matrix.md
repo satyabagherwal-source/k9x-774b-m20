@@ -21236,3 +21236,7 @@
 | `CYCLE-20261223-OEP2` | `2026-12-23T05:47:52.550Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`e62f8bae...`) |
 | `CYCLE-20261223-OHI1` | `2026-12-23T05:47:56.185Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15576` | Yes (`dc77a03e...`) |
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T05:48:38.770Z` | `fallow-rs-fallow` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B0E8C3F7` [Domain H] | Yes (`a5179807...`) |
+| `CYCLE-20261223-99L5` | `2026-12-23T06:04:05.705Z` | `Edge0/Edge0-145B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-edge0-145b-nvfp4-learnings.md` | Yes (`337fa27d...`) |
+| `CYCLE-20261223-9G46` | `2026-12-23T06:04:14.166Z` | `NihilDigit/piko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15577` | Yes (`0fbb7989...`) |
+| `CYCLE-20261223-9L5P` | `2026-12-23T06:04:20.701Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15578` | Yes (`9c45896b...`) |
+| `CYCLE-20261223-9MPZ` | `2026-12-23T06:04:22.727Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15579` | Yes (`09826eb6...`) |

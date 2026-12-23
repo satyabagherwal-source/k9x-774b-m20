@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Edge0/Edge0-145B-NVFP4",
   "source_version": "hf-edge0-edge0-145b-nvfp4",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T06:56:47.572Z",
+  "timestamp": "2026-12-23T06:04:06.262Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-edge0-edge0-145b-nvfp4",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Edge0/Edge0-145B-NVFP4](https://huggingface.co/Edge0/Edge0-145B-NVFP4) (Revision: `hf-edge0-e`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T06:56:47.572Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T06:04:06.262Z`  
 > **Learning ID**: `learn-huggingface-edge0-edge0-145b-nvfp4`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-edge0-edge0-145b-nvfp4-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Edge0/Edge0-145B-NVFP4](https://huggingface.co/Edge0/Edge0-145B-NVFP4))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T06:56:45.734Z  
+> **Harvest Timestamp**: 2026-12-23T06:04:04.496Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 76808 downloads | 331 likes
+- **Stars / Engagement**: 43817 downloads | 330 likes
 
 ---
 

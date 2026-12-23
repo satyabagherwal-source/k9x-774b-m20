@@ -21269,3 +21269,7 @@ Every entry in this ledger must capture:
 | `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `fff735d1` | Multi-dimensional audit evidence | 2026-12-23T05:47:52.556Z |
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `05a76d02` | Multi-dimensional audit evidence | 2026-12-23T05:47:56.191Z |
 | `learn-dom-h-b0e8c3f7` | `project://fallow-rs-fallow` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | 2026-12-23T05:48:38.770Z |
+| `learn-huggingface-edge0-edge0-145b-nvfp4` | `https://huggingface.co/Edge0/Edge0-145B-NVFP4` | `hf-edge0-e` | Multi-dimensional audit evidence | 2026-12-23T06:04:05.711Z |
+| `learn-github-nihildigit-piko` | `https://github.com/NihilDigit/piko` | `4fa9b249` | Multi-dimensional audit evidence | 2026-12-23T06:04:14.172Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `38b15d8c` | Multi-dimensional audit evidence | 2026-12-23T06:04:20.708Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `5d7651de` | Multi-dimensional audit evidence | 2026-12-23T06:04:22.734Z |

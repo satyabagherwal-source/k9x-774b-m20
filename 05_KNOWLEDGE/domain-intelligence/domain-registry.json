@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T05:48:47.517Z",
+  "last_updated": "2026-12-23T06:04:33.290Z",
   "total_records": 4666,
   "domains": {
     "A": {
@@ -16575,8 +16575,8 @@
       "title": "Research & Knowledge Intelligence: Edge0/Edge0-145B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-edge0-145b-nvfp4-research-knowledge-intelligence-edge0-edge0-145b-nvfp4.md",
       "repository": "Edge0/Edge0-145B-NVFP4",
-      "content_hash": "bd16ec338c800232fbc73c031ac982e49c91d3cfe0221074c24bdde1eb2a8b32",
-      "created_at": "2026-12-17T06:56:47.573Z"
+      "content_hash": "d6117cd3f8016477878ed3c1349b2c188b5fab82c1e965c300537b0222610fb7",
+      "created_at": "2026-12-23T06:04:06.263Z"
     },
     "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-core-invariants",
@@ -16635,8 +16635,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-edge0-145b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-edge0-145b-nvfp4-learnings-research-knowledge-intelligence-hf-edge0-edg.md",
       "repository": "hf-edge0-edge0-145b-nvfp4-learnings",
-      "content_hash": "a9fa610463f477407acea81cb3357cc7c8f75577fca5e798cde65df564544de5",
-      "created_at": "2026-12-17T06:56:58.882Z"
+      "content_hash": "9cb560cb164346d444378bcfdad7eab5a14815051adec99414ff4faf8dd9e07a",
+      "created_at": "2026-12-23T06:04:28.383Z"
     },
     "DOM-D-302F93C6": {
       "record_id": "DOM-D-302F93C6",
@@ -18429,8 +18429,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "5b2e3a113a56388db5ddc14a498f19ab22dc6edf3fbe87934c631b59839599a3",
-      "created_at": "2026-12-23T00:13:10.399Z"
+      "content_hash": "3c5c8844ac9b3f42057bf2ed4b6075d8e8bbbf7d06a77a88b6f6c8dc91402dc3",
+      "created_at": "2026-12-23T06:04:23.705Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -19461,8 +19461,8 @@
       "title": "Content & Information Intelligence: apache/pinot Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-content-information-intelligence-apache-pinot-core-invariants.md",
       "repository": "apache/pinot",
-      "content_hash": "e8dd7eeb948e0b208346639ace34a6fa9bfc1fbb64f7c1487cd9050920024c95",
-      "created_at": "2026-12-21T22:36:59.263Z"
+      "content_hash": "0672753c4abe0719c04a2f9fec029d6a6339cead939115df46febe8a871f10dc",
+      "created_at": "2026-12-23T06:04:21.752Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -29590,8 +29590,8 @@
       "title": "Content & Information Intelligence: apache-pinot-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-learnings-content-information-intelligence-apache-pinot-learnings-c.md",
       "repository": "apache-pinot-learnings",
-      "content_hash": "7d6e72ca0de886995d5c3f832b0d95a9ce8bf86c863f4c6a88ea5c6251913f92",
-      "created_at": "2026-12-21T22:37:10.678Z"
+      "content_hash": "e59c6373794597e597aa98bbc6c07ca6f4762678e006ad9c63ec99ef106e2296",
+      "created_at": "2026-12-23T06:04:33.290Z"
     },
     "domain_intelligence-research-knowledge-intelligence-speridlabs-idol-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-speridlabs-idol-core-invariants",
@@ -44691,8 +44691,8 @@
       "title": "Architecture Intelligence: NihilDigit/piko Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nihildigit-piko-architecture-intelligence-nihildigit-piko-core-invariants.md",
       "repository": "NihilDigit/piko",
-      "content_hash": "84d06989020da9a3e9becf44b5fde5ec471b224640276561e6761278c563c223",
-      "created_at": "2026-12-16T06:49:58.546Z"
+      "content_hash": "b4f3a8234b4fddc4f35e15abf8ee6ac6566fdd33031999322cf66b86654e60fd",
+      "created_at": "2026-12-23T06:04:15.205Z"
     },
     "domain_intelligence-architecture-intelligence-nihildigit-piko-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nihildigit-piko-learnings-core-invariants",
@@ -44700,8 +44700,8 @@
       "title": "Architecture Intelligence: nihildigit-piko-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nihildigit-piko-learnings-architecture-intelligence-nihildigit-piko-learnings-co.md",
       "repository": "nihildigit-piko-learnings",
-      "content_hash": "ffe2d9a70ffb37ffb6342ad357f60ca3e8db7a39da2652aeb212cedf4b8edb19",
-      "created_at": "2026-12-16T06:50:06.097Z"
+      "content_hash": "c83030e1d147f66220bb1fc0cb164b70705a24a9d8c8881a602968a55e397569",
+      "created_at": "2026-12-23T06:04:30.644Z"
     },
     "domain_intelligence-technical-construction-intelligence-citusdata-citus-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-citusdata-citus-core-invariants",

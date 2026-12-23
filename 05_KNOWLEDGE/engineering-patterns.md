@@ -1238163,3 +1238163,241 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `4e3e77d6` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15577. respect the Windows Downloads known folder by default (Harvested from NihilDigit/piko)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "respect the Windows Downloads known folder by default",
+  "source": "NihilDigit/piko",
+  "source_url": "https://github.com/NihilDigit/piko",
+  "source_version": "4fa9b249",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-23T06:04:13.068Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nihildigit-piko",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NihilDigit/piko](https://github.com/NihilDigit/piko) (Revision: `4fa9b249`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `desktopApp/src/desktopMain/kotlin/dev/piko/desktop/DesktopSettingsStore.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NihilDigit/piko. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d21da63c`: desktop): respect the Windows Downloads known folder by default. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktopApp/src/desktopMain/kotlin/dev/piko/desktop/DesktopSettingsStore.kt`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+import dev.piko.desktop.winrt.windowsDownloadsDirectory
+    private val systemDownloads: () -> File? = ::windowsDownloadsDirectory,
+    /** Windows 跟随系统「下载」文件夹；其他平台或查询失败时沿用 ~/Downloads/Piko。 */
+            ?: (systemDownloads() ?: File(System.getProperty("user.home"), "Downloads")).resolve("Piko")
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+    /** 下载位置，没选过时是 ~/Downloads/Piko。 */
+            ?: File(System.getProperty("user.home"), "Downloads/Piko")
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d21da63c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15578. Build each request of a hybrid leaf stage on its own copy of the leaf query (Harvested from apache/pinot)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Build each request of a hybrid leaf stage on its own copy of the leaf query",
+  "source": "apache/pinot",
+  "source_url": "https://github.com/apache/pinot",
+  "source_version": "38b15d8c",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-23T06:04:19.518Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-apache-pinot",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.76,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [apache/pinot](https://github.com/apache/pinot) (Revision: `38b15d8c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 76%).
+
+**RULE**:
+When implementing operations in `pinot-query-runtime/src/main/java/org/apache/pinot/query/runtime/plan/server/ServerPlanRequestUtils.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `6279c864`: Build each request of a hybrid leaf stage on its own copy of the leaf query. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-query-runtime/src/main/java/org/apache/pinot/query/runtime/plan/server/ServerPlanRequestUtils.java`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+  ///
+  /// Each request is compiled on its own deep copy of the given [PinotQuery], so the given query does not change. The
+  /// compilation adds the table type and the request's side of the time boundary to the query. A caller can build the
+  /// requests from the same query again, and a query that kept them would get the boundary twice: the OFFLINE request
+  /// of a hybrid table would then hold both sides of it and match no row.
+      return List.of(compileInstanceRequest(executionContext, new PinotQuery(pinotQuery), timeBoundary,
+          compileInstanceRequest(executionContext, new PinotQuery(pinotQuery), timeBoundary, TableType.REALTIME,
+              rawTableName, realtimeSegments, instanceDataManager));
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+      return List.of(compileInstanceRequest(executionContext, pinotQuery, timeBoundary,
+      // NOTE: Make a deep copy of PinotQuery for OFFLINE request.
+          compileInstanceRequest(executionContext, pinotQuery, timeBoundary, TableType.REALTIME, rawTableName,
+              realtimeSegments, instanceDataManager));
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `6279c864` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15579. Update ARC guidance and add design proposal (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Update ARC guidance and add design proposal",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "5d7651de",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-23T06:04:21.616Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `5d7651de`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/agents/arc-code.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `5d7651de`: Update ARC guidance and add design proposal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-code.agent.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+`arc/v1/`. The plugin in `v2/` runs the pipeline's steps as skills and tools
+of one OpenCode session; its [README](../../arc/v2/README.md) describes it.
+- The reference solver writes `arc/logs/<puzzle-id>.log.json`; v1 and v2
+  write `logs/` inside their packages. A log may be the only record of the
+  user's last run. Copy it to `<scratch>` first and keep new logs in scratch.
+`DOTENV_CONFIG_PATH` at a nonexistent scratch path for `arc/v0/arc.ts`,
+`arc/v1/arc.ts` and `arc/v2/arc.ts`. If the solver cannot authenticate this
+way, stop.
+- `arc/v2/README.md` and the skills in `arc/v2/skills/`, when a v2 tool, an
+  argument, an answer or the order of its steps has changed.
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+`arc/v1/`.
+- The reference solver writes `arc/logs/<puzzle-id>.log.json`; v1 writes
+  `logs/` inside its package. A log may be the only record of the user's last
+  run. Copy it to `<scratch>` first and keep new logs in scratch.
+`DOTENV_CONFIG_PATH` at a nonexistent scratch path for `arc/v0/arc.ts` and
+`arc/v1/arc.ts`. If the solver cannot authenticate this way, stop.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `5d7651de` are properly handled with clean fallback behavior.

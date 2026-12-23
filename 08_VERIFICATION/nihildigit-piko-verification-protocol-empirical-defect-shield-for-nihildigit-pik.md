@@ -4,22 +4,22 @@
 {
   "source_repository": "NihilDigit/piko",
   "source_url": "https://github.com/NihilDigit/piko",
-  "source_version": "a136658f",
+  "source_version": "4fa9b249",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-16T06:49:58.155Z",
+  "timestamp": "2026-12-23T06:04:14.740Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nihildigit-piko",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NihilDigit/piko](https://github.com/NihilDigit/piko) (Revision: `a136658f`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-16T06:49:58.155Z`  
+> **Provenance**: Harvested from [NihilDigit/piko](https://github.com/NihilDigit/piko) (Revision: `4fa9b249`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-23T06:04:14.740Z`  
 > **Learning ID**: `learn-github-nihildigit-piko`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NihilDigit/piko` (Commit: `a136658f`)
+- **Target Repository**: `NihilDigit/piko` (Commit: `4fa9b249`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nihildigit-piko-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NihilDigit/piko](https://github.com/NihilDigit/piko))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T06:49:55.852Z  
+> **Harvest Timestamp**: 2026-12-23T06:04:11.955Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 优雅、易用、高性能的 PikPak 客户端 | An elegant, easy-to-use, high-performance PikPak client
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1854 stars
+- **Stars / Engagement**: 1961 stars
 
 ---
 
@@ -304,6 +304,74 @@ private fun savedPosition(settings: DesktopSettingsStore, prefix: String): Windo
             .any { it.defaultConfiguration.bounds.intersects(titleBarGrip) }
     }.getOrDefault(false)
     return if (visible) WindowPosition(x.dp, y.dp) else null
+}
+
+```
+
+### Core Architecture Module: `iosApp/Piko/PikoVlcEngine.swift`
+```
+import UIKit
+import PikoKit
+
+/// A platform-only adapter; Compose owns the existing controls and session.
+final class PikoVlcFactory: NSObject, IosVlcFactory {
+    func create(source: String, local: Bool) -> (any IosVlcEngine)? {
+        dispatchPrecondition(condition: .onQueue(.main))
+        let url: URL
+        if local {
+            guard FileManager.default.fileExists(atPath: source) else { return nil }
+            url = URL(fileURLWithPath: source)
+        } else {
+            guard let parsed = URL(string: source),
+                  (parsed.scheme == "http" && parsed.host == "127.0.0.1" && parsed.port != nil) ||
+                  (parsed.scheme == "https" && !(parsed.host ?? "").isEmpty) else { return nil }
+            url = parsed
+        }
+        return MainActor.assumeIsolated { PikoVlcEngine(url: url) }
+    }
+}
+
+@MainActor
+private final class PikoVlcEngine: NSObject, IosVlcEngine {
+    let surface: UIView
+    private let engine: VlcPlayback
+
+    init(url: URL) {
+        let drawable = UIView()
+        drawable.backgroundColor = .black
+        drawable.isUserInteractionEnabled = false
+        surface = drawable
+        engine = VlcPlayback(url: url, surface: drawable, options: ["--network-caching=1500"])
+        super.init()
+    }
+
+    var state: String {
+        switch engine.state {
+        case .error: return "error"
+        case .ended: return "ended"
+        case .paused: return "paused"
+        default: return engine.isPlaying ? "playing" : "opening"
+        }
+    }
+    var positionMs: Int64 { Int64(engine.positionMs) }
+    var durationMs: Int64 { Int64(engine.durationMs) }
+    var aspect: Float {
+        let size = engine.videoSize
+        return size.height > 0 ? Float(size.width / size.height) : 0
+    }
+    var seekable: Bool { engine.isSeekable }
+    var audioTracks: [IosVlcTrack] { engine.audioTracks.map { IosVlcTrack(id: $0.id, title: $0.title) } }
+    var subtitleTracks: [IosVlcTrack] { engine.subtitleTracks.map { IosVlcTrack(id: $0.id, title: $0.title) } }
+    var selectedAudio: Int32 { engine.selectedAudioTrack }
+    var selectedSubtitle: Int32 { engine.selectedSubtitleTrack }
+    func play() { engine.play() }
+    func pause() { engine.pause() }
+    func seek(positionMs: Int64) -> Bool { engine.seek(to: Int32(clamping: positionMs)) }
+    func speed(value: Float) { engine.rate = value }
+    func volume(value: Float) { engine.volume = value }
+    func selectAudio(id: Int32) { engine.selectAudioTrack(id) }
+    func selectSubtitle(id: Int32) { engine.selectSubtitleTrack(id) }
+    func close() { engine.close() }
 }
 
 ```
@@ -754,6 +822,171 @@ internal class DownloadQueueStore(
         val cachedBytes = if (task.status != 
 ```
 
+### Core Architecture Module: `shared/src/commonMain/kotlin/dev/piko/shared/media/player/OnlineSubtitleSearchState.kt`
+```
+package dev.piko.shared.media.player
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import dev.piko.shared.media.subtitle.DownloadedSubtitle
+import dev.piko.shared.media.subtitle.OnlineSubtitleCandidate
+import dev.piko.shared.media.subtitle.OnlineSubtitleDownloadResult
+import dev.piko.shared.media.subtitle.OnlineSubtitleKeywordExtractor
+import dev.piko.shared.media.subtitle.OnlineSubtitleQuery
+import dev.piko.shared.media.subtitle.OnlineSubtitleService
+import dev.piko.shared.media.subtitle.OnlineSubtitleSource
+import dev.piko.shared.media.subtitle.SourceSearchStatus
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+class OnlineSubtitleSearchState(
+    private val service: OnlineSubtitleService,
+    private val scope: CoroutineScope,
+    val videoFileId: String,
+    private val rawFileName: String,
+    gcid: String?,
+    durationMillis: Long,
+    private val debounceMillis: Long = DEFAULT_DEBOUNCE_MILLIS,
+) {
+    private val initialExtracted = OnlineSubtitleKeywordExtractor.extract(rawFileName)
+    private var latestGcid: String? = gcid
+    private var latestDurationMillis: Long = durationMillis
+    private var userModifiedKeyword = false
+
+    var keyword by mutableStateOf(initialExtracted.keyword)
+        private set
+    var extractedCode by mutableStateOf(initialExtracted.extractedCode)
+        private set
+    var candidates by mutableStateOf<List<OnlineSubtitleCandidate>>(emptyList())
+        private set
+    var sourceStatuses by mutableStateOf<Map<OnlineSubtitleSource, SourceSearchStatus>>(emptyMap())
+        private set
+    var isSearching by mutableStateOf(false)
+        private set
+    var downloadingCandidateId by mutableStateOf<String?>(null)
+        private set
+    var actionError by mutableStateOf<String?>(null)
+        private set
+
+    private var currentSearchSeq = 0L
+    private var searchJob: Job? = null
+    private var debounceJob: Job? = null
+    private var downloadJob: Job? = null
+    private var disposed = false
+
+    init {
+        if (keyword.isNotBlank() || !latestGcid.isNullOrBlank()) {
+            searchNow()
+        }
+    }
+
+    fun updateVideoMetadata(gcid: String?, durationMillis: Long) {
+        if (disposed) return
+        val gcidBecameAvailable = latestGcid.isNullOrBlank() && !gcid.isNullOrBlank()
+        latestGcid = gcid
+        if (durationMillis > 0L) {
+            latestDurationMillis = durationMillis
+        }
+        if (gcidBecameAvailable && !userModifiedKeyword) {
+            searchNow()
+        }
+    }
+
+    fun onKeywordChanged(newKeyword: String) {
+        userModifiedKeyword = true
+        keyword = newKeyword
+        extractedCode = OnlineSubtitleKeywordExtractor.extract(newKeyword).extractedCode
+        actionError = null
+        debounceJob?.cancel()
+        debounceJob = scope.launch {
+            delay(debounceMillis)
+            searchNow()
+        }
+    }
+
+    fun searchNow() {
+        if (disposed) return
+        debounceJob?.cancel()
+        searchJob?.cancel()
+
+        val trimmedKeyword = keyword.trim()
+        val effectiveCode = OnlineSubtitleKeywordExtractor.extract(trimmedKeyword).extractedCode
+        extractedCode = effectiveCode
+        actionError = null
+
+        val seq = ++currentSearchSeq
+        val query = OnlineSubtitleQuery(
+            rawFileName = rawFileName,
+            keyword = trimmedKeyword,
+            extractedCode = effectiveCode,
+            gcid = latestGcid,
+            cid = null,
+            durationMillis = latestDurationMillis,
+        )
+
+        isSearching = true
+        searchJob = scope.launch {
+            service.search(query = query, searchSeq = seq).collect { update ->
+                if (disposed || update.searchSeq != currentSearchSeq) return@collect
+                candidates = update.candidates
+                sourceStatuses = update.sourceStatuses
+                isSearching = !update.isComplete
+            }
+        }
+    }
+
+    fun selectCandidate(
+        candidate: OnlineSubtitleCandidate,
+        onReady: (forFileId: String, DownloadedSubtitle) -> Unit,
+    ) {
+        if (disposed) return
+        downloadJob?.cancel()
+        actionError = null
+        downloadingCandidateId = candidate.id
+        downloadJob = scope.launch {
+            try {
+                when (val result = service.downloadAndValidate(candidate)) {
+                    is OnlineSubtitleDownloadResult.Success -> {
+                        if (!disposed) {
+                            onReady(videoFileId, result.subtitle)
+                        }
+                    }
+                    is OnlineSubtitleDownloadResult.RejectedBadSubtitle -> {
+                        if (!disposed) actionError = result.reason
+                    }
+                    is OnlineSubtitleDownloadResult.Failed -> {
+                        if (!disposed) actionError = result.message
+                    }
+                }
+            } finally {
+                if (downloadingCandidateId == candidate.id) {
+                    downloadingCandidateId = null
+                }
+            }
+        }
+    }
+
+    fun clearError() {
+        actionError = null
+    }
+
+    fun dispose() {
+        disposed = true
+        debounceJob?.cancel()
+        searchJob?.cancel()
+        downloadJob?.cancel()
+    }
+
+    companion object {
+        const val DEFAULT_DEBOUNCE_MILLIS = 1_000L
+    }
+}
+
+```
+
 ### Core Architecture Module: `shared/src/commonMain/kotlin/dev/piko/shared/media/player/PlayerScreenState.kt`
 ```
 package dev.piko.shared.media.player
@@ -770,6 +1003,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import dev.piko.data.auth.PlayerGestureDefaults
 import dev.piko.data.repository.isPlayableAudio
+import dev.piko.shared.data.SubtitleCalibrationProfileStore
 import dev.piko.shared.log.PikoLog
 import dev.piko.shared.log.logFile
 import dev.piko.shared.media.AUTO_QUALITY
@@ -778,11 +1012,25 @@ import dev.piko.shared.media.ORIGINAL_QUALITY
 import dev.piko.shared.media.PlayableMediaInfo
 import dev.piko.shared.media.PlayableMediaKind
 import dev.piko.shared.media.PreparedPlayback
+import dev.piko.shared.media.RandomAccessMediaSource
 import dev.piko.shared.media.bestTranscodeName
 import dev.piko.shared.media.transcodeName
 import dev.piko.shared.media.proxy.ProxyStream
 import dev.piko.shared.media.storyboard.StoryboardSource
 import dev.piko.shared.media.storyboard.StoryboardSourceResolver
+import dev.piko.shared.media.subtitle.AlignmentCandidate
+import dev.piko.shared.media.subtitle.DriveSubtitleSaveResult
+import dev.piko.shared.media.subtitle.DriveSubtitleSaver
+import dev.piko.shared.media.subtitle.LinearFitResult
+import dev.piko.shared.media.subtitle.ReferenceSubtitleOption
+import dev.piko.shared.media.subtitle.SaveConflictProbe
+import dev.piko.shared.media.subtitle.SaveConflictStrategy
+import dev.piko.shared.media.subtitle.SubtitleCalibrationKeys
+import dev.piko.shared.media.subtitle.SubtitleCalibrationSession
+import dev.piko.shared.media.subtitle.SubtitleCueItem
+import dev.piko.shared.media.subtitle.SubtitleFormat
+import dev.piko.shared.media.subtitle.SubtitleOrigin
+import dev.piko.shared.media.subtitle.SubtitleRatePreset
 import dev.piko.shared.runtime.PikoWorkloadGovernor
 import dev.piko.shared.runtime.WorkPhase
 import dev.piko.shared.runtime.WorkPurpose
@@ -852,6 +1100,12 @@ class PlayerScreenState(
     onPersistAiSubtitleOnDemand: (suspend (Boolean) -> Unit)? = null,
     initialAiSubtitleSavedSeconds: Long = 0L,
     onAddAiSubtitleSavedSeconds: (suspend (Long) -> Unit)? = null,
+    calibrationStore: SubtitleCalibrationProfileStore? = null,
+    driveSubtitleSaver: DriveSubtitleSaver? = null,
+    resolveVideoParentId: (suspend (fileId: String) -> String?)? = null,
+    isTargetFolderLocked: ((account: String, folderId: String) -> Boolean)? = null,
+    readLocalFileBytes: (suspend (path: String, maxBytes: Int) -> ByteArray?)? = null,
+    openLocalRandomAccess: (suspend (String) -> RandomAccessMediaSource?)? = null,
 ) {
     var fileId by mutableStateOf(initialFileId)
         private set
@@ -971,42 +1225,7 @@ class PlayerScreenState(
     val videoAspect: Float? by derivedStateOf {
         backend.videoAspect ?: mediaInfo?.let { info ->
             if (info.width > 0 && info.height > 0) {
-                if (rotationDegrees % 180 == 0) info.width.toFloat() / info.height
-                else info.height.toFloat() / info.width
-            } else null
-        } ?: knownContent?.let { content ->
-            val w = content.width ?: 0
-            val h = content.height ?: 0
-            if (w > 0 && h > 0) {
-                if (rotationDegrees % 180 == 0) w.toFloat() / h else h.toFloat() / w
-            } else null
-        }
-    }
-
-    val isLoading by derivedStateOf { isPreparing || isRecovering || (!isImage && (backend.isBuffering || seeking)) }
-
-    /** 加载与定位缓冲期间的实时网络速度（如 `"4.2 MB/s"` 或 `"680 KB/s"`）；本地播放或未采样到时为 null。 */
-    var loadingSpeedText by mutableStateOf<String?>(null)
-        private set
-
-    val durationMillis by derivedStateOf {
-        backend.durationMillis.takeIf { it > 0L }
-            ?: ((mediaInfo?.durationSeconds ?: 0L) * 1000L).takeIf { it > 0L }
-            ?: (knownContent?.durationMillis ?: 0L)
-    }
-
-    /** 后端不能调速时为 null，控件据此隐藏倍速入口。 */
-    val playbackSpeed by derivedStateOf { if (backend.supportsSpeed) backend.speed else null }
-
-    val qualityOptions by derivedStateOf {
-        val info = mediaInfo
-        if (isLocalPlayback) {
-            emptyList()
-        } else if (info != null) {
-            if (info.kind != PlayableMediaKind.Video) {
-                emptyList()
-            } else {
-     
+                if (rotationDegrees % 180 == 0) inf
 ```
 
 ### Core Architecture Module: `shared/src/commonMain/kotlin/dev/piko/shared/media/player/SubtitleBrowserState.kt`
@@ -1117,295 +1336,23 @@ class SubtitleBrowserState(
 
 ```
 
-### Core Architecture Module: `shared/src/commonMain/kotlin/dev/piko/shared/media/proxy/LoopbackSocketTuning.kt`
-```
-package dev.piko.shared.media.proxy
-
-import io.ktor.network.selector.SelectorManager
-import io.ktor.network.sockets.Socket
-
-/**
- * 本机回环代理连接写出端：直接向底层非阻塞传输通道写出并限制内核 `SO_SNDBUF`，
- * 绕开 Ktor `ByteChannel` 默认 1 MiB 用户态缓冲，使 [io.github.nihildigit.pikpak.ReadTicket] 游标紧贴播放器真实消费进度。
- */
-internal interface LoopbackSocketWriter {
-    suspend fun writeFully(buffer: ByteArray, offset: Int, length: Int)
-
-    suspend fun writeUtf8(text: String) {
-        val bytes = text.encodeToByteArray()
-        writeFully(bytes, 0, bytes.size)
-    }
-
-    suspend fun flushAndClose()
-}
-
-internal expect fun openLoopbackSocketWriter(
-    socket: Socket,
-    selector: SelectorManager,
-    sendBufferBytes: Int,
-): LoopbackSocketWriter
-
-```
-
-### Core Architecture Module: `shared/src/commonMain/kotlin/dev/piko/shared/media/storyboard/StoryboardEngine.kt`
-```
-package dev.piko.shared.media.storyboard
-
-import dev.piko.shared.log.PikoLog
-import dev.piko.shared.log.logFile
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.drop
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.updateAndGet
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
-import kotlin.math.abs
-import kotlin.time.Clock
-
-/**
- * 播放器实时状态快照，用于控制雪碧图三阶段触发与动态并发退让策略。
- */
-data class StoryboardPlaybackGate(
-    val firstFrameReady: Boolean = false,
-    val bufferedAheadMs: Long = 0L,
-    val isPlaying: Boolean = false,
-    /** 正在准备、重连、拖动定位或网络卡顿缓冲时为 true，后台雪碧图抓取立即暂停让路。 */
-    val isPlaybackBusy: Boolean = true,
-    /** 后端是否已上报可信缓冲读数：`true` 时 `bufferedAheadMs == 0L` 视为真实耗尽并立即退让；`false` 时视为未上报。 */
-    val hasBufferReading: Boolean = bufferedAheadMs > 0L,
-)
-
-/**
- * 单视频全片雪碧图引擎（仅对 `<= 480P` MPEG-TS 转码流启用，支持 HEVC `0x24` 与 H.264/AVC `0x1B`）：
- * - Stage (a) 磁盘缓存命中（按 `gcid`）：开播即并行读入（`< 5ms`，0 字节网络流量）；对旧版稀疏 `.sb2`（时长 `>= 3m` 且帧数不足计划槽位的 65%）自动在内存中降级为部分缓存并后台补齐；
- * - Stage (b) 事件驱动启动与统一动态并发调度：首帧就绪且暂停/缓冲健康（`>= 3s` 零等待启动，未上报缓冲余量时平稳播放 `>= 800ms` 启动）后，
- *   由单队列优先级调度器（Priority 0 用户焦距附近 16 槽 > Priority 1 Wave 1 锚点 > Priority 2 Wave 2 其余槽位）
- *   驱动动态并发（暂停或交互优先 6 路并发、播放中缓冲充裕时 Wave 1 4 路、Wave 2 3 路，缓冲低于 3s 或卡顿立即退让为 0）；
- * - 传输分层与增量流式扫描：流头探测、Priority 0 焦点槽与 Priority 1 Wave 1 锚点走 [StoryboardFetchPriority.URGENT] 高优通道，
- *   Wave 2 后台补齐走 [StoryboardFetchPriority.BACKGROUND] 礼让通道；流式读取边收边扫描并在首个完整 IDR 就绪后立即中止 HTTP 流，
- *   单次往返即可覆盖 10s+ 长 GOP 且零多余尾部流量；
- * - 复用单个持久化 [StoryboardIdrDecoder]，仅在 2–5ms 解码阶段串行加锁，网络拉取 100% 并行重叠。
- */
-class StoryboardEngine(
-    val source: StoryboardSource,
-    private val cache: StoryboardCache,
-    private val resolveStreamSize: suspend () -> Long?,
-    private val fetchRange: suspend (offset: Long, length: Int) -> ByteArray?,
-    private val decoderFactory: () -> StoryboardIdrDecoder?,
-    private val playbackGate: StateFlow<StoryboardPlaybackGate>,
-    private val scope: CoroutineScope,
-    private val nowMillis: () -> Long = { Clock.System.now().toEpochMilliseconds() },
-    private val streamFetcher: StoryboardStreamFetcher? = null,
-    private val onTransportGateChange: ((yieldBackground: Boolean, urgentAllowed: Boolean) -> Unit)? = null,
-    private val onClose: (() -> Unit)? = null,
-) : AutoCloseable {
-    private val initialSlotCount = StoryboardPlanner.slotCountForDuration(source.durationMillis)
-    private val boostCoalesceThresholdMs = run {
-        val slotStep = if (initialSlotCount > 0) source.durationMillis / initialSlotCount else 0L
-        maxOf(BOOST_COALESCE_MIN_DELTA_MS, slotStep / 2L)
-    }
-    private val stateLock = Mutex()
-    private val decodeLock = Mutex()
-    private val persistLock = Mutex()
-    private val decodedBySlot = LinkedHashMap<Int, StoryboardFrame>()
-    private val failedSlots = HashSet<Int>()
-
-    private val _timeline = MutableStateFlow(
-        StoryboardTimeline(
-            durationMillis = source.durationMillis,
-            totalSlots = initialSlotCount,
-            frames = emptyList(),
-            isComplete = false,
-        ),
-    )
-    val timeline: StateFlow<StoryboardTimeline> = _timeline.asStateFlow()
-
-    private val _plannedSlots = MutableStateFlow<List<StoryboardSlotPlan>>(emptyList())
-    val plannedSlots: StateFlow<List<StoryboardSlotPlan>> = _plannedSlots.asStateFlow()
-
-    private val priorityTargetMs = MutableStateFlow<Long?>(null)
-    private val hasUserBoost = MutableStateFlow(false)
-    internal val activePriorityTargetMs: Long? get() = priorityTargetMs.value
-    private var workerJob: Job? = null
-    @kotlin.concurrent.Volatile
-    private var closed = false
-    @kotlin.concurrent.Volatile
-    private var closeNotified = false
-    private var dirtyNewFrames = 0
-    private var continuationFetches = 0
-    private var totalBytesRead = 0L
-
-    private fun notifyClosedOnce() {
-        if (closeNotified) return
-        closeNotified = true
-        runCatching { onClose?.invoke() }
-    }
-
-    fun start() {
-        if (workerJob != null || closed) return
-        workerJob = scope.launch(Dispatchers.IO) {
-            try {
-                runEngine()
-            } finally {
-                notifyClosedOnce()
-            }
-        }
-    }
-
-    /**
-     * Stage (c) 用户交互覆盖：悬停进度条或打开「速览」时调用，立即打破冷启动等待并将目标时刻附近槽位抢占至最高优先级。
-     * 高频微幅移动（不足半个槽位间隔）自动合并，避免频繁重排优先级队列。
-     */
-    fun boostAround(targetMillis: Long) {
-        val maxMs = source.durationMillis.coerceAtLeast(0L)
-        val clamped = targetMillis.coerceIn(0L, maxMs)
-        val prev = priorityTargetMs.value
-        if (prev != null) {
-            val atBoundary = (clamped == 0L && prev != 0L) || (clamped == maxMs && prev != maxMs)
-            if (!atBoundary && abs(clamped - prev) < boostCoalesceThresholdMs) {
-                return
-            }
-        }
-        priorityTargetMs.value = clamped
-        if (!hasUserBoost.value) {
-            hasUserBoost.value = true
-        }
-    }
-
-    private suspend fun runEngine() {
-        // Stage (a): 磁盘缓存命中即刻加载（< 5ms，0 网络）
-        val cachedBundle = runCatching { cache.read(source.gcid) }.getOrNull()
-        var effectiveComplete = false
-        if (cachedBundle != null && cachedBundle.frames.isNotEmpty()) {
-            val sparseCompletedCache = isSparseCompletedCache(
-                bundle = cachedBundle,
-                durationMillis = source.durationMillis,
-                expectedSlots = initialSlotCount,
-            )
-            effectiveComplete = cachedBundle.completed && !sparseCompletedCache
-            stateLock.withLock {
-                for (frame in cachedBundle.frames) {
-                    decodedBySlot[frame.slotIndex] = frame
-                }
-                publishTimelineLocked(isComplete = effectiveComplete)
-            }
-            if (effectiveComplete) {
-                PikoLog.d(TAG, "Storyboard disk cache hit (complete, ${cachedBundle.frames.size} frames): ${logFile(source.fileId, source.mediaId)}")
-                return
-            }
-            if (sparseCompletedCache) {
-                PikoLog.i(
-                    TAG,
-                    "Storyboard disk cache sparse (${cachedBundle.frames.size}/$initialSlotCount frames), self-healing in background: ${logFile(source.fileId, source.mediaId)}",
-                )
-            } else {
-                PikoLog.d(TAG, "Storyboard disk cache hit (partial, ${cachedBundle.frames.size} frames), continuing fill: ${logFile(source.fileId, source.mediaId)}")
-            }
-        }
-
-        // Stage (b): 事件驱动等待首帧就绪且暂停/缓冲健康，或被 Stage (c) 交互零延迟打破
-        awaitStartupTrigger()
-        val engineStartMs = nowMillis()
-
-        val gateWatcher = onTransportGateChange?.let { callback ->
-            scope.launch(Dispatchers.Default) {
-                combine(playbackGate, hasUserBoost) { g, boosted ->
-                    val yieldBg = shouldYieldForBackground(g)
-                    val urgentOk = boosted || !yieldBg
-                    yieldBg to urgentOk
-                }.distinctUntilChanged().collect { (yieldBg, urgentOk) ->
-                    callback(yieldBg, urgentOk)
-                }
-            }
-        }
-
-        // 打开一次持久化单解码器，全程复用，退出时确定性释放
-        val decoder = decoderFactory()
-        if (decoder == null) {
-            gateWatcher?.cancel()
-            PikoLog.d(TAG, "Storyboard aborted: decoder unavailable: ${logFile(source.fileId, source.mediaId)}")
-            return
-        }
-        try {
-            val bootstrap = if (streamFetcher != null) {
-                bootstrapStreaming(streamFetcher, decoder)
-            } else {
-                bootstrapLegacyBatch(decoder)
-            } ?: return
-
-            val streamSize = bootstrap.streamSize
-            val slots = bootstrap.slots
-            val resolvedHeader = bootstrap.header
-
-            if (cachedBundle != null && !effectiveComplete) {
-                reconcileCachedSlots(slots)
-            }
-
-            // 若流式首探已顺手抽出第 0 槽位 IDR，零额外 RTT 直接解码入库
-            val needSlot0 = stateLock.withLock { 0 !in decodedBySlot }
-            if (needSlot0 && bootstrap.slot0Idr != null) {
-                decodeExtractedIdrIntoSlot(
-                    slotIndex = 0,
-                    extracted = bootstrap.slot0Idr,
-                    header = resolvedHeader,
-                    decoder = decoder,
-                )
-            }
-
-            val wave1 = StoryboardPlanner.wave1Indices(slots.size)
-            val wave2 = StoryboardPlanner.wave2Indices(slots.size, wave1)
-
-            // 统一优先级 + 动态并发调度器（覆盖 Priority 0 交互抢占、Priority 1 Wave 1、Priority 2 Wave 2）
-            runUnifiedScheduler(
-                wave1 = wave1,
-                wave2 = wave2,
-                allSlots = slots,
-                streamSize = streamSize,
-                header = resolvedHeader,
-                decoder = decoder,
-                engineStartMs = engineStartMs,
-            )
-
-            val summary = stateLock.withLock {
-                val processedAll = slots.isNotEmpty() && decodedBySlot.size + failedSlots.size >= slots.size
-                val minCompletedFrames = maxOf(1, (slots.size * MIN_COMPLETION_NUMERATOR) / MIN_COMPLETION_DENOMINATOR)
-                val done = processedAll && (failedSlots.isEmpty() || decodedBySlot.size >= minCompletedFrames)
-                CompletionSummary(
-                    allDone = done,
-                    
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #87** (2026-12-12): **希望可以增加重复文件筛选功能**
-  *Symptoms*: 老师，希望有重复文件筛选功能，主要是存太多文件空间不足，有重复筛选功能就可以把空间腾出来了，希望老师可以考虑下❤️❤️
-
-- **Issue #86** (2026-12-10): **feat(android): Telegram 频道挂载（网关契约 v1）**
-  *Symptoms*: ## Summary  Android 端新增「Telegram 频道挂载」：在网盘页挂载一个 Telegram 聊天/频道后，像浏览网盘一样列目录、播放视频。协议与 Telegram 网关侧解耦，全部实现放在 `dev/piko/fork/telegram/`。  ```text app/src/main/kotlin/ ├── dev/piko/fork/telegram/          # 新增：只在 fork 内实现的 Telegram 挂载 │   ├── TelegramGateway.kt           # 契约：DTO / 路径转义 / 挂载键 / 直链识别 │   ├── TelegramGatewayClient.kt     # 客户端：list / play / mounts │   ├── TelegramFileAccess.kt        # LocalFileAccess 实现，按挂载点路由 │   ├── TelegramMountAccess.kt       # 接入既有本地挂载存储 │   └── TelegramMountEntry.kt        # 挂载对话框 ├── PikoApplication.kt               # +12：注入 TelegramMountAccess ├── platform/AndroidPikoPlatform.kt  # +5：挂载入口插入 Telegram 菜单项 └── ui/screens/player/MediampVideoPlayerScreen.kt  # +1/−1：放行 http(s) 播放地址 ```  ```text DriveScreen「添加挂载」   AndroidPikoPlatform.rememberLocalFolderLauncher()     ForkMountEntry → TelegramMountEntry（表单 + 校验 + 取消）       TelegramGatewayClient.saveConfig() → /mount/telegram     listMounts() → 新增 "telegram:<chat_id>" 挂载 TelegramFileAccess.list(telegram:<chat_id>)   TelegramGatewayClient.children() → /list TelegramFileAccess.playbackPath(...)   → /play 返回 http(s) 直链 → mpv 直接打开 ```  上游改动共 3 处、18 行增量，详见 `fork-workflow/allowlist.txt`；共享模块（`shared/`）零改动，删除 `dev/piko/fork/telegram/` 与这 3 处接线即可完整回退。  ## Evidence  - **Before:** Android 没有 Telegram 挂载入口，网盘列表只支持 PikPak 与本地/SAF。   **After:** `:app:compileDebugKotlinAndroid` 通过；`fork-workflow/scripts/verify.ps1` 全绿（改动边界 + 脱敏 + 机械评分）；7 个 JVM 单测通过：  ```text app:testDebugUnitTest  tests="7" skipped="0" failure
+- **Issue #98** (2026-12-21): **[iOS] 给内置播放器加上 VLC 兼容播放**
+  *Symptoms*: 之前在 [#85](https://github.com/NihilDigit/piko/issues/85) 里提过，有些 MKV、AVI 文件在 iOS 上用系统播放器打不开。我把自己分支里的 VLC 播放功能移了过来，界面和操作都沿用原版。  播放本地文件或通过本机代理播放网盘原画时，MKV、AVI、WebM 等格式会优先用 VLC。其他格式还是先用 AVPlayer，遇到特定的格式或解码错误才会切到 VLC 再试一次。网络和登录出错时不会切换。  VLC 可以选音轨和内封字幕，暂时不支持外挂字幕和自动画中画。引入 MobileVLCKit 也会增加安装包体积。  目前只在 [iPhone 模拟器](https://github.com/lj487/piko/actions/runs/50472585395) 上测过。用同一个双音轨 MKV 分别跑了本地播放和本机代理播放，暂停、拖动、续播、切换音轨和字幕都正常。iPad、真机和实际网盘播放还没测过。
   **Post-Mortem & Fix Analysis**:
-  > 抱歉作者，我是想在自己的fork上尝试增加一个自己用的功能并学习您的代码，不小心把pr提交到了这里，很抱歉打扰到了您，我已关闭了该pr
-  > 没事没事，代码公开出来就是给大家玩的。这个功能其实挺不错的，直接合入 piko 在产品设计上有点奇怪，之后我可能会单独抽一个通用的信息流和文件浏览软件
+  > @NihilDigit 你好，之前在 #85 聊过的 iOS VLC 兼容播放已经整理好了，麻烦有空时帮忙看一下，尤其是播放器切换逻辑和 MobileVLCKit 的接入方式。谢谢！
+  > 感谢贡献！整体实现没问题，我已在分支上顺手补了一点细节对齐。  仓库的 CLA 自动引导评论这次没有弹出，合入前麻烦在本 PR 下直接回复下面这一行完成签署：  `I have read the CLA Document and I hereby sign the CLA`
+
+- **Issue #97** (2026-12-20): **fix(desktop): Windows 默认下载位置跟随系统「下载」文件夹**
+  *Symptoms*: Windows 用户通过「下载 → 属性 → 位置」把文件夹迁到其他磁盘后，Piko 仍按 `user.home/Downloads/Piko` 保存文件。首次使用和点击「恢复默认」时都会遇到这个问题。  改为通过现有的 JDK FFM 和 `ComInterop` 调用 `SHGetKnownFolderPath(FOLDERID_Downloads)`，在系统返回的位置下保留 `Piko` 子目录。使用 `KF_FLAG_DONT_VERIFY`，读取设置时不要求目标目录已存在，也不主动探测网络盘。解析结果不写入用户配置。  用户指定的目录仍优先。非 Windows 平台或查询失败时沿用 `~/Downloads/Piko`。不移动已有文件，也不改变下载暂存目录。  ### 验证 - Windows 实机，系统「下载」已迁到 E 盘：用 JDK 25 和 Kotlin 2.4.21 独立编译并运行此次涉及的设置存储、原生路径查询和下载存储代码，确认默认路径与系统目录下的 `Piko` 一致。自定义目录、单次任务覆盖、恢复默认和重开设置均符合预期。 - 在上述隔离环境中运行 `DesktopSettingsStoreTest` 的 8 项测试，全部通过；未包含无关的旧密码迁移测试，日志、窗口句柄和安装检测使用替身。 - `git diff --check` 通过。项目 Gradle 在配置阶段无法解析 `com.android.tools.build:gradle:9.5.1`，因此未完成完整桌面端测试和 Android 编译。
+  **Post-Mortem & Fix Analysis**:
+  > I have read the CLA Document and I hereby sign the CLA
+  > All contributors have signed the CLA  ✍️ ✅<br/><sub>Posted by the ****CLA Assistant Lite bot****.</sub>
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1422,473 +1369,387 @@ class StoryboardEngine(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `73d98a79` (2026-12-10)
-**Commit Message**: fix(android): disable vd-lavc-dr and add GPU render compatibility mode for Mali black screen
+### Incident Patch 1: `d21da63c` (2026-12-20)
+**Commit Message**: fix(desktop): respect the Windows Downloads known folder by default (#97)
 
-**File**: `app/src/main/kotlin/dev/piko/platform/AndroidPikoPlatform.kt` (modified, +35/-1)
+- Resolve FOLDERID_Downloads via shell32 SHGetKnownFolderPath (KF_FLAG_DONT_VERIFY) using JDK FFM and ComInterop
+- Fall back to ~/Downloads/Piko on non-Windows hosts or lookup failure without persisting the default path
+- Add DesktopSettingsStore unit tests and Windows native Known Folder resolution test
+
+**File**: `desktopApp/src/desktopMain/kotlin/dev/piko/desktop/DesktopSettingsStore.kt` (modified, +4/-2)
 ```diff
-@@ -57,6 +57,9 @@ import dev.piko.ui.LocalPikoServices
- import dev.piko.ui.platform.BackgroundTransferAccess
- import dev.piko.ui.platform.DownloadLocationPicker
- import kotlinx.coroutines.flow.Flow
-+import kotlinx.coroutines.flow.MutableStateFlow
-+import kotlinx.coroutines.flow.StateFlow
-+import kotlinx.coroutines.flow.asStateFlow
- import kotlinx.coroutines.flow.first
- import kotlinx.coroutines.flow.map
- import kotlinx.coroutines.runBlocking
-@@ -65,6 +68,7 @@ import dev.piko.ui.platform.LandscapeLock
- import dev.piko.ui.platform.LinkAssociation
- import dev.piko.ui.platform.LocalFileActions
- import dev.piko.ui.platform.PikoPlatform
-+import dev.piko.ui.platform.PlatformToggle
- import dev.piko.ui.platform.PlayerNetworkType
- import dev.piko.ui.platform.PlayerSystemStatusInfo
- import dev.piko.ui.platform.PreviewBackend
-@@ -73,6 +77,7 @@ import dev.piko.ui.platform.VideoPreviewSupport
- import dev.piko.ui.adaptive.FormFactor
- import dev.piko.ui.theme.MotionStyle
- import dev.piko.ui.theme.PikoMotionScale
-+import dev.piko.ui.screens.player.AndroidGpuCompat
- import dev.piko.ui.screens.player.MpvPlaybackBackend
- import dev.piko.ui.screens.player.MpvVideoSurface
- import dev.piko.ui.screens.player.findActivity
-@@ -135,6 +140,25 @@ class AndroidPikoPlatform(
+@@ -1,5 +1,6 @@
+ package dev.piko.desktop
  
-     override val supportsBlur: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
- 
-+    override val videoRenderCompatMode: PlatformToggle by lazy {
-+        object : PlatformToggle {
-+            private val prefs = context.getSharedPreferences(PLAYER_COMPAT_PREFS, Context.MODE_PRIVATE)
-+            private val state = MutableStateFlow(
-+                if (prefs.contains(KEY_VIDEO_RENDER_COMPAT_MODE)) {
-+                    prefs.getBoolean(KEY_VIDEO_RENDER_COMPAT_MODE, false)
-+                } else {
-+                    AndroidGpuCompat.shouldDefaultEnableRenderCompat()
-+                },
-+            )
-+            override val enabled: StateFlow<Boolean> = state.asStateFlow()
-+
-+            override fun set(enabled: Boolean) {
-+                state.value = enabled
-+                prefs.edit().putBoolean(KEY_VIDEO_RENDER_COMPAT_MODE, enabled).apply()
-+            }
-+        }
-+    }
-+
-     override val appSecurity: AndroidAppSecurity = AndroidAppSecurity(context)
- 
-     override fun observeSystemStatus(): Flow<PlayerSystemStatusInfo?> =
-@@ -926,7 +950,15 @@ class AndroidPikoPlatform(
-                 // 启动时已预加载主偏好内存快照，优先零阻塞直取，仅非标准实现时回退协程首帧读取
-                 val hardwareDecoding = (preferences as? SessionManager)?.currentHardwareDecoding()
-                     ?: runBlocking { preferences.hardwareDecodingFlow.first() }
--                MpvPreviewBackend(MpvPlaybackBackend(context, preview = true, keyframeStart = keyframeStart, hardwareDecoding = hardwareDecoding))
-+                MpvPreviewBackend(
-+                    MpvPlaybackBackend(
-+                        context,
-+                        preview = true,
-+                        keyframeStart = keyframeStart,
-+                        hardwareDecoding = hardwareDecoding,
-+                        gpuCompatMode = videoRenderCompatMode.enabled.value,
-+                    ),
-+                )
-             }
++import dev.piko.desktop.winrt.windowsDownloadsDirectory
+ import dev.piko.shared.PikoHome
+ import dev.piko.shared.log.PikoLog
+ import java.io.File
+@@ -19,6 +20,7 @@ class DesktopSettingsStore(
+     private val file: File = PikoHome.root.resolve("settings.properties").toFile(),
+     programDirectory: File? = System.getProperty("jpackage.app-path")?.takeIf { it.isNotBlank() }?.let { File(it).absoluteFile.parentFile },
+     workingDirectory: File = File("").absoluteFile,
++    private val systemDownloads: () -> File? = ::windowsDownloadsDirectory,
+ ) : AutoCloseable {
+     private val normalizedPath: Path = file.toPath().toAbsolutePath().normalize()
+     private val values = ConcurrentHashMap<String, String>()
+@@ -161,10 +163,10 @@ class DesktopSettingsStore(
          }
- 
-@@ -946,6 +978,8 @@ class AndroidPikoPlatform(
- 
-     private companion object {
-         const val TAG = "Platform"
-+        const val PLAYER_COMPAT_PREFS = "piko_android_player_compat"
-+        const val KEY_VIDEO_RENDER_COMPAT_MODE = "video_render_compat_mode"
      }
- }
  
+-    /** 下载位置，没选过时是 ~/Downloads/Piko。 */
++    /** Windows 跟随系统「下载」文件夹；其他平台或查询失败时沿用 ~/Downloads/Piko。 */
+     val downloadDirectory: File
+         get() = values["downloadDirectory"]?.let(::File)
+-            ?: File(System.getProperty("user.home"), "Downloads/Piko")
++            ?: (systemDownloads() ?: File(System.getProperty("user.home"), "Downloads")).resolve("Piko")
+ 
+     /** [path] 为空时回到默认位置，删掉存下的值，而不是存一个空路径。 */
+     fun setDownloadDirectory(path: String) {
 ```
 
-**File**: `app/src/main/kotlin/dev/piko/ui/screens/player/AndroidGpuCompat.kt` (added, +84/-0)
+**File**: `desktopApp/src/desktopMain/kotlin/dev/piko/desktop/winrt/WindowsKnownFolders.kt` (added, +40/-0)
 ```diff
-@@ -0,0 +1,84 @@
-+package dev.piko.ui.screens.player
+@@ -0,0 +1,40 @@
++package dev.piko.desktop.winrt
 +
-+import android.opengl.EGL14
-+import android.opengl.EGLConfig
-+import android.opengl.GLES20
-+import android.os.Build
++import java.io.File
++import java.lang.foreign.Arena
++import java.lang.foreign.FunctionDescriptor
++import java.lang.foreign.Linker
++import java.lang.foreign.MemorySegment
++import java.lang.foreign.SymbolLookup
++import java.lang.foreign.ValueLayout.ADDRESS
++import java.lang.foreign.ValueLayout.JAVA_BYTE
++import java.lang.foreign.ValueLayout.JAVA_INT
 +
-+/**
-+ * Android 端 libmpv OpenGL ES 渲染兼容判定。
-+ *
-+ * Android 10（API 29）及以下搭载 ARM Mali 驱动（mali_kbase）的机型在 `vo=gpu` 下易触发
-+ * FBO 与着色器黑屏（mpv-android #292），默认启用 `gpu-dumb-mode=yes` 改用直出渲染，
-+ * 同时允许用户在设置页手动切换。Android 11+ 与非 Mali GPU（如高通 Adreno）默认关闭，
-+ * 以保留完整 HDR 色调映射与缩放管线。
-+ */
-+internal object AndroidGpuCompat {
-+    fun shouldDefaultEnableRenderCompat(
-+        sdkInt: Int = Build.VERSION.SDK_INT,
-+        glRenderer: String? = if (sdkInt <= Build.VERSION_CODES.Q) queryGlRenderer() else null,
-+    ): Boolean {
-+        if (sdkInt > Build.VERSION_CODES.Q) return false
-+        val renderer = glRenderer?.trim()?.lowercase().orEmpty()
-+        return "mali" in renderer
-+    }
++private const val KF_FLAG_DONT_VERIFY = 0x4000
++private val FOLDERID_DOWNLOADS = ComInterop.guid("374DE290-123F-4565-9164-39C4925E467B")
++private val getKnownFolderPath by lazy {
++    Linker.nativeLinker().downcallHandle(
++        SymbolLookup.libraryLookup("shell32", Arena.global()).find("SHGetKnownFolderPath").orElseThrow(),
++        FunctionDescriptor.of(JAVA_INT, ADDRESS, JAVA_INT, ADDRESS, ADDRESS),
++    )
++}
 +
-+    /**
-+     * 通过一次性 1x1 离屏 EGL Pbuffer 读取真实的 `GL_RENDERER` 字符串（如 `Mali-G76`、`Adreno (TM) 640`），
-+     * 并在退出前恢复调用线程原有的 EGL 上下文，避免靠机型或代号字符串猜 GPU。
-+     */
-+    internal fun queryGlRenderer(): String? = runCatching {
-+        val prevDisplay = EGL14.eglGetCurrentDisplay()
-+        val prevDraw = EGL14.eglGetCurrentSurface(EGL14.EGL_DRAW)
-+        val prevRead = EGL14.eglGetCurrentSurface(EGL14.EGL_READ)
-+        val prevContext = EGL14.eglGetCurrentContext()
-+
-+        val display = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY)
-+        if (display == EGL14.EGL_NO_DISPLAY) return null
-+        val version = IntArray(2)
-+        if (!EGL14.eglInitialize(display, version, 0, version, 1)) return null
-+
-+        val configAttribs = intArrayOf(
-+            EGL14.EGL_RENDERABLE_TYPE, EGL14.EGL_OPENGL_ES2_BIT,
-+            EGL14.EGL_SURFACE_TYPE, EGL14.EGL_PBUFFER_BIT,
-+            EGL14.EGL_RED_SIZE, 8,
-+            EGL14.EGL_GREEN_SIZE, 8,
-+            EGL14.EGL_BLUE_SIZE, 8,
-+            EGL14.EGL_NONE,
-+        )
-+        val configs = arrayOfNulls<EGLConfig>(1)
-+        val numConfigs = IntArray(1)
-+        if (!EGL14.eglChooseConfig(display, configAttribs, 0, configs, 0, 1, numConfigs, 0) || numConfigs[0] <= 0) {
-+            return null
-+        }
-+        val config = configs[0] ?: return null
-+
-+        val surfaceAttribs = intArrayOf(
-+            EGL14.EGL_WIDTH, 1,
-+            EGL14.EGL_HEIGHT, 1,
-+            EGL14.EGL_NONE,
-+        )
-+        val surface = EGL14.eglCreatePbufferSurface(display, config, surfaceAttribs, 0)
-+        if (surface == EGL14.EGL_NO_SURFACE) return null
-+
-+        val contextAttribs = intArrayOf(EGL14.EGL_CONTEXT_CLIENT_VERSION, 2, EGL14.EGL_NONE)
-+        val context = EGL14.eglCreateContext(display, config, EGL14.EGL_NO_CONTEXT, contextAttribs, 0)
-+        if (context == EGL14.EGL_NO_CONTEXT) {
-+            EGL14.eglDestroySurface(display, surface)
-+            return null
-+        }
-+
-+        try {
-+            if (!EGL14.eglMakeCurrent(display, surface, surface, context)) return null
-+            GLES20.glGetString(GLES20.GL_RENDERER)?.takeIf { it.isNotBlank() }
-+        } finally {
-+            if (prevDisplay != EGL14.EGL_NO_DISPLAY && prevContext != EGL14.EGL_NO_CONTEXT) {
-+                EGL14.eglMakeCurrent(prevDisplay, prevDraw, prevRead, prevContext)
-+            } else {
-+                EGL14.eglMakeCurrent(display, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT)
++/** 只查当前位置，不探测重定向的网络盘，也不要求下载文件夹已经存在。 */
++internal fun windowsDownloadsDirectory(): File? {
++    if (!WinRTSupport.isWindows) return null
++    return runCatching {
++        Arena.ofConfined().use { arena ->
++            val out = arena.allocate(ADDRESS)
++            val hr = ComInterop.hresult(
++                getKnownFolderPath, arena.allocateFrom(JAVA_BYTE, *FOLDERID_DOWNLOADS), KF_FLAG_DONT_VERIFY, MemorySegment.NULL, out,
++            )
++            val path = out.get(ADDRESS, 0)
++            try {
++                if (hr < 0 || path.address() == 0L) return@use null
++                File(path.reinterpret(Long.MAX_VALUE).getString(0, Charsets.UTF_16LE)).takeIf { it.isAbsolute }
++            } finally {
++                ComInterop.taskMemFree(path)
 +            }
-+            EGL14.eglDestroySurface(display, surface)
-+            EGL14.eglDestroyContext(display, context)
 +        }
 +    }.getOrNull()
 +}
 ```
 
-**File**: `app/src/main/kotlin/dev/piko/ui/screens/player/MediampVideoPlayerScreen.kt` (modified, +2/-0)
+**File**: `desktopApp/src/desktopTest/kotlin/dev/piko/desktop/DesktopSettingsStoreTest.kt` (modified, +44/-5)
 ```diff
-@@ -98,12 +98,14 @@ fun MediampVideoPlayerScreen(
-     var siblingVideos by remember(initialFileId) { mutableStateOf<List<FileStat>>(emptyList()) }
+@@ -1,5 +1,7 @@
+ package dev.piko.desktop
  
-     val preferences = LocalPikoServices.current.preferences
-+    val platform = LocalPikoPlatform.current
-     val backend = remember(initialFileId) {
-         // 启动时已预热内存偏好快照，无锁直取，不在组合首帧阻塞主线程
-         val snapshot = preferences.currentSnapshot
-         MpvPlaybackBackend(
-             context.applicationContext,
-             hardwareDecoding = snapshot.hardwareDecoding,
-+            gpuCompatMode = platform.videoRenderCompatMode?.enabled?.value == true,
-             initialSubtitleStyle = snapshot.subtitleStyle,
-         )
++import dev.piko.desktop.winrt.WinRTSupport
++import dev.piko.desktop.winrt.windowsDownloadsDirectory
+ import dev.piko.shared.auth.PlainFileVault
+ import kotlinx.coroutines.runBlocking
+ import java.io.File
+@@ -11,14 +13,20 @@ import kotlin.test.AfterTest
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
+ import kotlin.test.assertFalse
++import kotlin.test.assertNotNull
++import kotlin.test.assertNull
+ import kotlin.test.assertTrue
+ 
+ class DesktopSettingsStoreTest {
+     private val base = Files.createTempDirectory("piko-settings").toFile()
+     private val file = base.resolve("settings.properties")
+     private val program = base.resolve("Piko")
+     private val elsewhere = base.resolve("cwd")
+-    private val default = File(System.getProperty("user.home"), "Downloads/Piko")
++    private val downloads = base.resolve("迁移后的下载目录")
++    private val default = downloads.resolve("Piko")
++
++    private fun openStore(programDirectory: File? = program) =
++        DesktopSettingsStore(file, programDirectory, elsewhere, systemDownloads = { downloads })
+ 
+     @AfterTest
+     fun cleanUp() {
+@@ -63,30 +71,61 @@ class DesktopSettingsStoreTest {
+         assertEquals(listOf(file.name), base.listFiles().orEmpty().map { it.name })
      }
-```
-
-**File**: `app/src/main/kotlin/dev/piko/ui/screens/player/MpvPlaybackBackend.kt` (modified, +19/-1)
-```diff
-@@ -47,6 +47,7 @@ import java.util.Locale
- import java.util.concurrent.LinkedBlockingQueue
- import java.util.concurrent.ThreadPoolExecutor
- import java.util.concurrent.TimeUnit
-+import java.util.concurrent.atomic.AtomicBoolean
- import java.util.concurrent.atomic.AtomicLong
- import kotlin.math.abs
  
-@@ -69,6 +70,8 @@ internal class MpvPlaybackBackend(
-     private val headless: Boolean = false,
-     /** 设置里的「硬件解码」，见 PikoUserPreferences.hardwareDecodingFlow。 */
-     private val hardwareDecoding: Boolean = true,
-+    /** 设置里的「视频渲染兼容模式」，开启时下发 gpu-dumb-mode=yes。 */
-+    private val gpuCompatMode: Boolean = false,
-     initialSubtitleStyle: SubtitleStylePrefs = SubtitleStylePrefs.DEFAULT,
- ) : PlaybackBackend, MPVLib.EventObserver, MPVLib.LogObserver {
- 
-@@ -193,6 +196,20 @@ internal class MpvPlaybackBackend(
-         mpv.setOptionString("vo", if (headless) "null" else VIDEO_OUTPUT)
-         mpv.setOptionString("gpu-context", "android")
-         mpv.setOptionString("opengl-es", "yes")
-+        // Android OpenGL ES 软解默认开启 Direct Rendering 会在 Mali/Exynos 驱动上导致零报错黑屏（mpv-android #508），
-+        // 关闭后改走常规纹理上传；硬解路径不受此项影响
-+        mpv.setOptionString("vd-lavc-dr", "no")
-+        if (gpuCompatMode && !headless) {
-+            // 跳过 FBO 与复杂着色器直接绘至默认帧缓冲，规避 Android 10 及以下 Mali 驱动黑屏（mpv-android #292）
-+            mpv.setOptionString("gpu-dumb-mode", "yes")
-+        }
-+        if (loggedDeviceRenderConfig.compareAndSet(false, true)) {
-+            PikoLog.d(
-+                "Player",
-+                "mpv render config (sdk=${Build.VERSION.SDK_INT}, hw=${Build.HARDWARE}, board=${Build.BOARD}, " +
-+                    "vd-lavc-dr=no, gpu-dumb-mode=${if (gpuCompatMode && !headless) "yes" else "no"})",
-+            )
-+        }
-         // 零拷贝的 mediacodec 走 AImageReader 与 vo=gpu 互通；老旧 AVI/MPEG-4 等编码自动走软解，
-         // H.264/HEVC/VP8/VP9/AV1 保持硬件解码，运行期 MediaCodec 异常时亦会自动回退软解
-         mpv.setOptionString("hwdec", if (hardwareDecoding) ANDROID_HWDEC_VALUE else "no")
-@@ -1033,7 +1050,7 @@ internal class MpvPlaybackBackend(
-             PikoLog.d("Player", "mpv audio output: ${mpv.getPropertyString("current-ao").orEmpty().ifEmpty { "none" }}, hwdec: $hwdec")
-         }
-         val summary = "mpv decoder state (preview=$preview, load=#$issuedLoads, surface=#$surfaceGeneration, trigger=$trigger): " +
--            "codec=${codec.ifEmpty { "unknown" }}, ${w}x$h, vo=${vo.ifEmpty { "none" }}, hwdec=$hwdec"
-+            "codec=${codec.ifEmpty { "unknown" }}, ${w}x$h, vo=${vo.ifEmpty { "none" }}, hwdec=$hwdec, dumb=${if (gpuCompatMode) "yes" else "no"}"
-         if (hardwareDecoding && !hwdecFallback.forcedSoftwareForCurrentFile && !headless && (hwdec == "no" || hwdec == "none") && codec.isNotEmpty()) {
-             PikoLog.w("Player", summary)
-         } else {
-@@ -1177,6 +1194,7 @@ internal class MpvPlaybackBackend(
-         // 够盖住一组交替刷的句子，又不至于把隔了很久再出现的同一个问题也吞掉
-         const val RECENT_MPV_LINES = 16
-         const val SPEED_SETTLE_NANOS = 400_000_000L
-+        val loggedDeviceRenderConfig = AtomicBoolean(false)
-     }
- }
- 
-```
-
-**File**: `app/src/test/kotlin/dev/piko/ui/screens/player/AndroidGpuCompatTest.kt` (added, +65/-0)
-```diff
-@@ -0,0 +1,65 @@
-+package dev.piko.ui.screens.player
-+
-+import android.os.Build
-+import org.junit.Assert.assertFalse
-+import org.junit.Assert.assertTrue
-+import org.junit.Test
-+
-+class AndroidGpuCompatTest {
-+
 +    @Test
-+    fun defaultsOnForMaliOnAndroid10AndBelow() {
-+        assertTrue(
-+            AndroidGpuCompat.shouldDefaultEnableRenderCompat(
-+                sdkInt = Build.VERSION_CODES.Q,
-+                glRenderer = "Mali-G76",
-+            ),
-+        )
-+        assertTrue(
-+            AndroidGpuCompat.shouldDefaultEnableRenderCompat(
-+                sdkInt = Build.VERSION_CODES.Q,
-+                glRenderer = "Mali-G76 MP10",
-+            ),
-+        )
-+        assertTrue(
-+            AndroidGpuCompat.shouldDefaultEnableRenderCompat(
-+                sdkInt = Build.VERSION_CODES.P,
-+                glRenderer = "Mali-G72",
-+            ),
-+        )
++    fun followsRedirectedDownloadsUnlessOverridden() {
++        val store = openStore()
++        assertEquals(default, store.downloadDirectory)
++        val custom = base.resolve("custom")
++        store.setDownloadDirectory(custom.absolutePath)
++        assertEquals(custom, store.downloadDirectory)
++        store.setDownloadDirectory("")
++        assertEquals(default, store.downloadDirectory)
++
++        val reopened = DesktopSettingsStore(file, systemDownloads = { base.resolve("moved") })
++        assertEquals(base.resolve("moved/Piko"), reopened.downloadDirectory)
 +    }
 +
 +    @Test
-+    fun defaultsOffForNonMaliOrAndroid11Plus() {
-+        assertFalse(
-+            AndroidGpuCompat.shouldDefaultEnableRenderCompat(
-+                sdkInt = Build.VERSION_CODES.Q,
-+                glRenderer = "Adreno (TM) 640",
-+            ),
++    fun fallsBackToHomeWhenSystemDownloadsIsUnavailable() {
++        val store = DesktopSettingsStore(file, systemDownloads = { null })
++        assertEquals(File(System.getProperty("user.home"), "Downloads/Piko"), store.downloadDirectory)
++    }
++
++    @Test
++    fun resolvesWindowsDownloadsKnownFolderThroughShell32() {
++        val resolved = windowsDownloadsDirectory()
++        if (WinRTSupport.isWindows) {
++            assertNotNull(resolved)
++            assertTrue(resolved.isAbsolute)
++        } else {
++            assertNull(resolved)
++        }
++    }
++
+     @Test
+     fun programDirectoryWrittenBy100IsDroppedWhateverTheWorkingDirectory() {
+         storeDownloadDirectory(program)
+ 
+-        val store = DesktopSettingsStore(file, programDirectory = program, workingDirectory = elsewhere)
++        val store = openStore()
+ 
+         assertEquals(default, store.downloadDirectory)
+         assertFalse("downloadDirectory" in file.readText())
+-        assertEquals(default, DesktopSettingsStore(file, programDirectory = null, workingDirectory = elsewhere).downloadDirectory)
++        assertEquals(default, openStore(programDirectory = null).downloadDirectory)
+     }
+ 
+     @Test
+     fun folderInsideProgramDirectoryIsDropped() {
+         storeDownloadDirectory(program.resolve("app"))
+ 
+-        assertEquals(default, DesktopSettingsStore(file, programDirectory = program, workingDirectory = elsewhere).downloadDirectory)
++        assertEquals(default, openStore().downloadDirectory)
+     }
+ 
+     @Test
+     fun chosenFolderOutsideProgramDirectoryIsKept() {
+         val chosen = base.resolve("Piko Downloads")
+         storeDownloadDirectory(chosen)
+ 
+-        assertEquals(chosen.absoluteFile, DesktopSettingsStore(file, programDirectory = program, workingDirectory = elsewhere).downloadDirectory)
++        assertEquals(chosen.absoluteFile, openStore().downloadDirectory)
+     }
+ 
+     @Test
+```
+
+**File**: `shared/src/desktopMain/kotlin/dev/piko/shared/PikoHome.kt` (modified, +1/-1)
+```diff
+@@ -19,7 +19,7 @@ import java.nio.file.Path
+  *    两个用户同时开同一份数据由单实例锁挡下，见 SingleInstance。
+  * 3. `~/.piko`，与旧版相同，已安装的用户升级后照旧读得到原来的数据。
+  *
+- * 下载目录的默认值（`~/Downloads/Piko`）不跟着走：那是用户的文件，不是程序的数据。
++ * 默认下载位置不跟着数据根目录走：那是用户的文件，不是程序的数据。
+  */
+ object PikoHome {
+     private class Resolved(val root: Path, val isDefault: Boolean, val portableFallback: PortableFallback? = null)
+```
+
+---
+
+### Incident Patch 2: `4fa9b249` (2026-12-21)
+**Commit Message**: fix(drive): decouple DriveScreenState.canAcceptAction from async tree accountGeneration
+
+**File**: `shared/src/commonMain/kotlin/dev/piko/shared/state/DriveScreenState.kt` (modified, +12/-2)
+```diff
+@@ -47,13 +47,16 @@ import dev.piko.shared.presentation.VaultEntryCommands
+ import dev.piko.shared.presentation.localizedName
+ import io.github.nihildigit.pikpak.DriveEvent
+ import io.github.nihildigit.pikpak.FileStat
++import kotlin.concurrent.Volatile
+ import kotlin.jvm.JvmMultifileClass
+ import kotlin.jvm.JvmName
+ import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.CoroutineStart
+ import kotlinx.coroutines.flow.MutableSharedFlow
+ import kotlinx.coroutines.flow.SharedFlow
+ import kotlinx.coroutines.flow.StateFlow
+ import kotlinx.coroutines.flow.asSharedFlow
++import kotlinx.coroutines.flow.first
+ import kotlinx.coroutines.isActive
+ import kotlinx.coroutines.launch
+ 
+@@ -107,9 +110,10 @@ class DriveScreenState(
+     class ArchivePasswordRequest(val archiveName: String, val incorrect: Boolean)
+ 
+     private val browserAccount = driveRepo.currentAccount
+-    private val browserGeneration = driveRepo.accountGeneration
++    @Volatile
++    private var accountLeft = false
+     private val canAcceptAction: Boolean
+-        get() = scope.isActive && driveRepo.currentAccount == browserAccount && driveRepo.accountGeneration == browserGeneration
++        get() = scope.isActive && !accountLeft && driveRepo.currentAccount == browserAccount
+     val acceptsActions: Boolean get() = canAcceptAction
+ 
+     val fileActions = FileCommands(driveRepo, fileWriteSession, browserAccount, folderVault, receiving) { canAcceptAction }
+@@ -181,6 +185,12 @@ class DriveScreenState(
+     )
+ 
+     init {
++        // 不绑定 FolderIndexCoordinator 的异步 accountGeneration，避免首次登录建库在首帧之后递增代次导致网盘页永久拒收加载与操作；
++        // 改为订阅 accountChanges 防止退出后重新登录同一账号（ABA）时旧会话继续生效。
++        scope.launch(start = CoroutineStart.UNDISPATCHED) {
++            driveRepo.accountChanges.first { it != browserAccount }
++            accountLeft = true
++        }
+         scope.launch {
+             navigation.folderStackFlow.collect { stack ->
+                 val id = stack.lastOrNull()?.id.orEmpty()
+```
+
+**File**: `shared/src/desktopTest/kotlin/dev/piko/shared/state/DriveScreenStateFirstSignInTest.kt` (added, +97/-0)
+```diff
+@@ -0,0 +1,97 @@
++package dev.piko.shared.state
++
++import dev.piko.shared.data.DesktopPikoTreeDatabaseFactory
++import dev.piko.shared.data.PikoClientProvider
++import dev.piko.shared.data.PikoDriveRepository
++import dev.piko.shared.smoke.FakePikPakServer
++import dev.piko.shared.smoke.MemoryPreferences
++import dev.piko.shared.smoke.awaitUntil
++import dev.piko.shared.smoke.smoke
++import io.github.nihildigit.pikpak.PikPakClient
++import java.nio.file.Files
++import kotlinx.coroutines.flow.MutableStateFlow
++import kotlinx.coroutines.yield
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertFalse
++import kotlin.test.assertTrue
++
++class DriveScreenStateFirstSignInTest {
++    @Test
++    fun firstSignInAsyncTreeInitDoesNotFreezeDriveLoading() = smoke { scope ->
++        val dir = Files.createTempDirectory("piko-first-signin-race").toFile()
++        val server = FakePikPakServer()
++        val sample = server.addFile("welcome.mkv")
++        val clientFlow = MutableStateFlow<PikPakClient?>(null)
++        val provider = object : PikoClientProvider {
++            override val currentClient = clientFlow
++        }
++        val prefs = MemoryPreferences()
++        val repository = PikoDriveRepository(
++            provider,
++            prefs,
++            treeDatabaseFactory = DesktopPikoTreeDatabaseFactory(dir),
 +        )
-+        assertFalse(
-+            AndroidGpuCompat.shouldDefaultEnableRenderCompat(
-+                sdkInt = Build.VERSION_CODES.Q,
-+                glRenderer = "PowerVR Rogue GE8320",
-+            ),
++        val client = server.client(account = "first-user@example.com")
++        try {
++            // Simulate first sign-in: currentClient becomes non-null and DriveScreenState mounts on the first frame
++            // before WorkspaceViewModel's async enterAccountAsync finishes opening SQLite and bumping accountGeneration.
++            clientFlow.value = client
++            val generationBeforeInit = repository.accountGeneration
++            val state = DriveScreenState(repository, prefs, scope)
++
++            repository.enterAccount(client.account)
++            assertTrue(
++                repository.accountGeneration > generationBeforeInit,
++                "Persistent SQLite tree initialization should increment accountGeneration on first sign-in",
++            )
++            assertTrue(state.acceptsActions, "First sign-in tree initialization must not invalidate the active DriveScreenState")
++
++            state.load()
++            awaitUntil("首次登录后网盘根目录完成加载") {
++                !state.isLoading && state.files.any { it.id == sample.id }
++            }
++            assertEquals(listOf(sample.id), state.files.map { it.id })
++        } finally {
++            repository.enterAccount(null)
++            client.close()
++            dir.deleteRecursively()
++        }
++    }
++
++    @Test
++    fun signOutAndReLoginSameAccountStillInvalidatesOldDriveScreenState() = smoke { scope ->
++        val dir = Files.createTempDirectory("piko-aba-relogin").toFile()
++        val server = FakePikPakServer()
++        val clientA = server.client(account = "aba-user@example.com")
++        val clientFlow = MutableStateFlow<PikPakClient?>(clientA)
++        val provider = object : PikoClientProvider {
++            override val currentClient = clientFlow
++        }
++        val prefs = MemoryPreferences()
++        val repository = PikoDriveRepository(
++            provider,
++            prefs,
++            treeDatabaseFactory = DesktopPikoTreeDatabaseFactory(dir),
 +        )
-+        assertFalse(
-+            AndroidGpuCompat.shouldDefaultEnableRenderCompat(
-+                sdkInt = Build.VERSION_CODES.Q,
-+                glRenderer = null,
-+            ),
-+        )
-+        assertFalse(
-+            AndroidGpuCompat.shouldDefaultEnableRenderCompat(
-+                sdkInt = Build.VERSION_CODES.R,
-+                glRenderer = "Mali-G76",
-+            ),
-+        )
-+        assertFalse(
-+            AndroidGpuCompat.shouldDefaultEnableRenderCompat(
-+                sdkInt = 34,
-+                glRenderer = "Mali-G715",
-+            ),
-+        )
++        try {
++            repository.enterAccount(clientA.account)
++            val oldState = DriveScreenState(repository, prefs, scope)
++            assertTrue(oldState.acceptsActions)
++
++            // Sign out -> sign back into the same account (ABA)
++            clientFlow.value = null
++            repository.enterAccount(null)
++            yield()
++            assertFalse(oldState.acceptsActions)
++
++            clientFlow.value = clientA
++            repository.enterAccount(clientA.account)
++            assertFalse(oldState.acceptsActions, "Old DriveScreenState must remain invalidated after ABA re-login")
++        } finally {
++            repository.enterAccount(null)
++            clientA.close()
++            dir.deleteRecursively()
++        }
 +    }
 +}
 ```
 
-**File**: `ui-core/src/commonMain/kotlin/dev/piko/ui/platform/PikoPlatform.kt` (modified, +3/-0)
-```diff
-@@ -57,6 +57,9 @@ interface PikoPlatform {
-     /** 打开新视频时复用并覆盖已有独立播放窗口（桌面端）。不支持独立多播放窗口的平台为 null，设置页隐藏该项。 */
-     val replacePlayerWindow: PlatformToggle? get() = null
- 
-+    /** 视频渲染兼容模式（Android）：启用 mpv 简化 GPU 渲染管线（gpu-dumb-mode=yes），绕开老旧 GPU 驱动黑屏。 */
-+    val videoRenderCompatMode: PlatformToggle? get() = null
-+
-     /**
-      * 界面字体。汉字不在其中时由系统按系统语言挑后备字体，英文系统上会逐字混用日文与中文字体，
-      * 需要的平台在这里给出一款带简体中文的字体。
-```
+---
 
-**File**: `ui-settings/src/commonMain/kotlin/dev/piko/ui/screens/settings/BrowseAndSaveSettingsSection.kt` (modified, +53/-2)
-```diff
-@@ -71,6 +71,43 @@ internal fun matchesReplacePlayerWindowQuery(searchQuery: String): Boolean = mat
-     "播放視窗",
- )
- 
-+internal fun videoRenderCompatModeTitle(): String = tr(
-+    "视频渲染兼容模式",
-+    "Video render compatibility mode",
-+    "映像レンダリング互換モード",
-+    "동영상 렌더링 호환 모드",
-+    "影片算繪相容模式",
-+)
-+
-+internal fun videoRenderCompatModeSupporting(): String = tr(
-+    "有声无画黑屏时开启，改用直出渲染",
-+    "Enable if video plays black with audio; uses direct GPU output",
-+    "音声のみで画面が黒い時にオン、直接描画を使用",
-+    "소리만 나오고 화면이 검을 때 켜기, 직접 출력 사용",
-+    "有聲無畫黑屏時開啟，改用直出算繪",
-+)
-+
-+internal fun matchesVideoRenderCompatModeQuery(searchQuery: String): Boolean = matchesSettingsQuery(
-+    searchQuery,
-+    "视频渲染兼容模式",
-+    "渲染兼容",
-+    "黑屏",
-+    "有声无画",
-+    "gpu",
-+    "mali",
-+    "dumb",
-+    "Video render compatibility mode",
-+    "black screen",
-+    "render",
-+    "gpu-dumb-mode",
-+    "映像レンダリング互換モード",
-+    "真っ黒",
-+    "동영상 렌더링 호환 모드",
-+    "검게",
-+    "影片算繪相容模式",
-+    "黑屏",
-+)
-+
- @Composable
- internal fun hasBrowseSectionMatches(searchQuery: String): Boolean {
-     if (searchQuery.isBlank()) return true
-@@ -88,10 +125,11 @@ internal fun hasBrowseSectionMatches(searchQuery: String): Boolean {
-     val matchResumePlayback = match("续播上次进度", "从头播放", "Resume playback", "start from beginning", "前回の続きから再生", "이어서 재생", "續播上次進度")
-     val matchReplacePlayerWindow = platform.replacePlayerWindow != null && matchesReplacePlayerWindowQuery(searchQuery)
-     val matchHwDec = match("硬件解码", "Hardware decoding", "mpv", "hwdec", "ハードウェアデコード", "하드웨어 디코딩", "硬體解碼")
-+    val matchVideoRenderCompat = platform.videoRenderCompatMode != null && matchesVideoRenderCompatModeQuery(searchQuery)
-     val matchClipAuto = match("信息流自动续播", "Auto-extend feed clips", "clips", "feed", "フィード", "피드 클립", "資訊流自動續播")
-     val matchExitConfirm = match("退出瀑布流与信息流时确认", "Confirm before exiting", "gallery", "clips", "feed", "瀑布流", "信息流", "退出确认", "終了時に確認", "종료 시 확인", "結束時確認")
-     return matchParse || matchHeuristic || matchBlur || matchFoldersFirst || matchPerFolderSort ||
--        matchPlayQuality || matchResumePlayback || matchReplacePlayerWindow || matchHwDec || matchClipAuto || matchExitConfirm
-+        matchPlayQuality || matchResumePlayback || matchReplacePlayerWindow || matchHwDec || matchVideoRenderCompat || matchClipAuto || matchExitConfirm
- }
- 
- @Composable
-@@ -164,9 +202,10 @@ internal fun BrowseSettingsSection(
-     val matchResumePlayback = match("续播上次进度", "从头播放", "Resume playback", "start from beginning", "前回の続きから再生", "이어서 재생", "續播上次進度")
-     val matchReplacePlayerWindow = platform.replacePlayerWindow != null && matchesReplacePlayerWindowQuery(searchQuery)
-     val matchHwDec = match("硬件解码", "Hardware decoding", "mpv", "hwdec", "ハードウェアデコード", "하드웨어 디코딩", "硬體解碼")
-+    val matchVideoRenderCompat = platform.videoRenderCompatMode != null && matchesVideoRenderCompatModeQuery(searchQuery)
-     val matchClipAuto = match("信息流自动续播", "Auto-extend feed clips", "clips", "feed", "フィード", "피드 클립", "資訊流自動續播")
-     val matchExitConfirm = match("退出瀑布流与信息流时确认", "Confirm before exiting", "gallery", "clips", "feed", "瀑布流", "信息流", "退出确认", "終了時に確認", "종료 시 확인", "結束時確認")
--    val matchPlayGroup = matchPlayQuality || matchResumePlayback || matchReplacePlayerWindow || matchHwDec || matchClipAuto || matchExitConfirm
-+    val matchPlayGroup = matchPlayQuality || matchResumePlayback || matchReplacePlayerWindow || matchHwDec || matchVideoRenderCompat || matchClipAuto || matchExitConfirm
- 
-     if (matchFilesGroup || matchPlayGroup) {
-         SettingsSectionBlock(
-@@ -309,6 +348,18 @@ internal fun BrowseSettingsSection(
-                             onCheckedChange = { scope.launch { sessionManager.setHardwareDecoding(it) } },
-                         )
-                     }
-+                    if (matchVideoRenderCompat) {
-+                        platform.videoRenderCompatMode?.let { toggle ->
-+                            val compatEnabled by toggle.enabled.collectAsState()
-+                            SettingsSwitchRow(
-+                                icon = Icons.Outlined.AutoFixHigh,
-+                                title = videoRenderCompatModeTitle(),
-+                                supporting = videoRenderCompatModeSupporting(),
-+                                checked = compatEnabled,
-+                                onCheckedChange = toggle::set,
-+                            )
-+                        }
-+                    }
-                     if (matchClipAuto) {
-                         SettingsSwitchRow(
-                             icon = Icons.Outlined.SwipeVertical,
-```
+### Incident Patch 3: `244607fb` (2026-12-21)
+**Commit Message**: fix(ios): close Skiko FontStyleSet explicitly instead of AutoCloseable.use
 
-**File**: `ui-settings/src/desktopTest/kotlin/dev/piko/ui/screens/settings/EInkAndCacheUiTest.kt` (modified, +16/-0)
+**File**: `ui/src/iosMain/kotlin/dev/piko/ui/platform/IosPikoPlatform.kt` (modified, +6/-1)
 ```diff
-@@ -104,6 +104,8 @@ class EInkAndCacheUiTest {
-                 assertZeroMiddleDots("formatCacheClearableSubtitle[$lang]", formatCacheClearableSubtitle(capped.clearableBytes))
-                 assertZeroMiddleDots("replacePlayerWindowTitle[$lang]", replacePlayerWindowTitle())
-                 assertZeroMiddleDots("replacePlayerWindowSupporting[$lang]", replacePlayerWindowSupporting())
-+                assertZeroMiddleDots("videoRenderCompatModeTitle[$lang]", videoRenderCompatModeTitle())
-+                assertZeroMiddleDots("videoRenderCompatModeSupporting[$lang]", videoRenderCompatModeSupporting())
-                 for (category in CacheCategory.entries) {
-                     assertZeroMiddleDots("cacheCategoryLabel($category)[$lang]", cacheCategoryLabel(category))
-                     val populated = CacheCategoryStats(category = category, bytes = 64L * 1024L * 1024L, fileCount = 12)
-@@ -148,4 +150,18 @@ class EInkAndCacheUiTest {
-         assertTrue(matchesReplacePlayerWindowQuery("播放視窗"))
-         assertFalse(matchesReplacePlayerWindowQuery("WebDAV"))
-     }
-+
-+    @Test
-+    fun videoRenderCompatModeSearchMatchesKeywordsAcrossLocales() {
-+        assertTrue(matchesVideoRenderCompatModeQuery(""))
-+        assertTrue(matchesVideoRenderCompatModeQuery("渲染兼容"))
-+        assertTrue(matchesVideoRenderCompatModeQuery("黑屏"))
-+        assertTrue(matchesVideoRenderCompatModeQuery("Mali"))
-+        assertTrue(matchesVideoRenderCompatModeQuery("black screen"))
-+        assertTrue(matchesVideoRenderCompatModeQuery("gpu-dumb-mode"))
-+        assertTrue(matchesVideoRenderCompatModeQuery("真っ黒"))
-+        assertTrue(matchesVideoRenderCompatModeQuery("렌더링 호환"))
-+        assertTrue(matchesVideoRenderCompatModeQuery("算繪相容"))
-+        assertFalse(matchesVideoRenderCompatModeQuery("WebDAV"))
-+    }
- }
+@@ -664,7 +664,12 @@ class IosPikoPlatform(
+         val trimmed = fontName.trim()
+         if (trimmed.isEmpty()) return null
+         val exists = runCatching {
+-            org.jetbrains.skia.FontMgr.default.matchFamily(trimmed).use { it.count() > 0 }
++            val styleSet = org.jetbrains.skia.FontMgr.default.matchFamily(trimmed)
++            try {
++                styleSet.count() > 0
++            } finally {
++                styleSet.close()
++            }
+         }.getOrDefault(false)
+         if (!exists) return null
+         return androidx.compose.ui.text.font.FontFamily(
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #98** (2026-12-21): [iOS] 给内置播放器加上 VLC 兼容播放 (@lj487)
+- **PR #97** (2026-12-20): fix(desktop): Windows 默认下载位置跟随系统「下载」文件夹 (@sdpd2333)
+- **PR #88** (2026-12-20): feat(player): add unified subtitle calibration, FFT/VAD alignment, and Drive save-back (@lililixxx1)
 - **PR #86** (closed): feat(android): Telegram 频道挂载（网关契约 v1） (@IvyC-zz)
-- **PR #72** (2026-12-06): fix(desktop): call disableTitleBar off the EDT to avoid macOS deadlock (@YSoung99)
-- **PR #70** (2026-12-07): feat(player): Android 主播放器支持双指缩放与平移 (@Jwlmn)
-- **PR #62** (2026-11-27): feat(desktop): add option to replace existing video player window (@azureghost)
-- **PR #55** (2026-11-22): feat: 保存信息流本机音量并支持指针端滑块调节 (@azureghost)
-- **PR #47** (2026-11-09): feat(ios): add ios 15 support and external playback (@bluedvst)
+- **PR #81** (2026-12-20): feat(player): add online subtitle search, mounting, and timing offset (@lililixxx1)
+- **PR #75** (closed): ci(macos): 增加 macOS Intel(x64) DMG 构建 (@kongjie0325-art)
 
 ---
 
@@ -1908,59 +1769,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. android): disable vd-lavc-dr and add GPU render compatibility mode for Mali blac
+## X. desktop): respect the Windows Downloads known folder by default
 
 **RULE**:
-When implementing operations in `app/src/main/kotlin/dev/piko/platform/AndroidPikoPlatform.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NihilDigit/piko. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `desktopApp/src/desktopMain/kotlin/dev/piko/desktop/DesktopSettingsStore.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NihilDigit/piko. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `73d98a79`: android): disable vd-lavc-dr and add GPU render compatibility mode for Mali black screen. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d21da63c`: desktop): respect the Windows Downloads known folder by default. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/src/main/kotlin/dev/piko/platform/AndroidPikoPlatform.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktopApp/src/desktopMain/kotlin/dev/piko/desktop/DesktopSettingsStore.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import dev.piko.ui.platform.PlatformToggle
-import dev.piko.ui.screens.player.AndroidGpuCompat
-    override val videoRenderCompatMode: PlatformToggle by lazy {
-        object : PlatformToggle {
-            private val prefs = context.getSharedPreferences(PLAYER_COMPAT_PREFS, Context.MODE_PRIVATE)
-            private val state = MutableStateFlow(
-                if (prefs.contains(KEY_VIDEO_RENDER_COMPAT_MODE)) {
-                    prefs.getBoolean(KEY_VIDEO_RENDER_COMPAT_MODE, false)
-                } else {
-                    AndroidGpuCompat.shouldDefaultEnableRenderCompat()
-                },
-            )
-            override val enabled: StateFlow<Boolean> = state.asStateFlow()
-
-            override fun set(enabled: Boolean) {
-                state.value = enabled
-                prefs.edit().putBoolean(KEY_VIDEO_RENDER_COMPAT_MODE, enabled).apply()
-            }
-        }
-    }
-
-                MpvPreviewBackend(
-                    MpvPlaybackBackend(
-                        context,
-                        preview = true,
-                     
+import dev.piko.desktop.winrt.windowsDownloadsDirectory
+    private val systemDownloads: () -> File? = ::windowsDownloadsDirectory,
+    /** Windows 跟随系统「下载」文件夹；其他平台或查询失败时沿用 ~/Downloads/Piko。 */
+            ?: (systemDownloads() ?: File(System.getProperty("user.home"), "Downloads")).resolve("Piko")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-                MpvPreviewBackend(MpvPlaybackBackend(context, preview = true, keyframeStart = keyframeStart, hardwareDecoding = hardwareDecoding))
+    /** 下载位置，没选过时是 ~/Downloads/Piko。 */
+            ?: File(System.getProperty("user.home"), "Downloads/Piko")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `73d98a79` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d21da63c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
