@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T11:37:40.314Z",
-  "total_records": 4672,
+  "last_updated": "2026-12-23T12:04:31.424Z",
+  "total_records": 4677,
   "domains": {
     "A": {
       "total": 58,
@@ -68,7 +68,7 @@
       ]
     },
     "B": {
-      "total": 59,
+      "total": 60,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -128,7 +128,8 @@
         "DOM-B-CCF04F83",
         "domain_intelligence-product-intelligence-ontos-ai-knowhere-core-invariants",
         "domain_intelligence-product-intelligence-ontos-ai-knowhere-learnings-core-invariants",
-        "DOM-B-A1C0CB42"
+        "DOM-B-A1C0CB42",
+        "DOM-B-7E62502D"
       ]
     },
     "C": {
@@ -1888,7 +1889,7 @@
       ]
     },
     "G": {
-      "total": 700,
+      "total": 702,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2589,7 +2590,9 @@
         "domain_intelligence-architecture-intelligence-fission-fission-core-invariants",
         "domain_intelligence-architecture-intelligence-fission-fission-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-mahmud0808-teledrive-core-invariants",
-        "domain_intelligence-architecture-intelligence-mahmud0808-teledrive-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-mahmud0808-teledrive-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-hereti",
+        "domain_intelligence-architecture-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-her"
       ]
     },
     "H": {
@@ -3870,7 +3873,7 @@
       ]
     },
     "I": {
-      "total": 279,
+      "total": 280,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4150,7 +4153,8 @@
         "domain_intelligence-content-information-intelligence-xingkongliang-skills-manager-learnings-core-inv",
         "domain_intelligence-content-information-intelligence-chocoford-excalidrawz-core-invariants",
         "domain_intelligence-content-information-intelligence-chocoford-excalidrawz-learnings-core-invariants",
-        "domain_intelligence-content-information-intelligence-pytest-dev-pytest-testinfra-core-invariants"
+        "domain_intelligence-content-information-intelligence-pytest-dev-pytest-testinfra-core-invariants",
+        "DOM-I-3FCB3500"
       ]
     },
     "J": {
@@ -4262,7 +4266,7 @@
       ]
     },
     "K": {
-      "total": 385,
+      "total": 386,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4648,7 +4652,8 @@
         "domain_intelligence-quality-verification-intelligence-hf-burner22-numbat-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-screens-core-inv",
         "DOM-K-B5CAD322",
-        "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-screens-learning"
+        "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-screens-learning",
+        "DOM-K-5A35B881"
       ]
     },
     "L": {
@@ -12029,8 +12034,8 @@
       "title": "Technical Construction Intelligence: laurent22/joplin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-technical-construction-intelligence-laurent22-joplin-core-invar.md",
       "repository": "laurent22/joplin",
-      "content_hash": "dd8deb145275892cd0621456c634d52aab148ed2018b60e421930f76e599f043",
-      "created_at": "2026-12-19T22:29:19.965Z"
+      "content_hash": "9d8287f3ee008382df0463ee07f88d7d7d8d26cb0fb748e3270d58c59d76a7ac",
+      "created_at": "2026-12-23T12:01:55.555Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants",
@@ -12107,8 +12112,8 @@
       "title": "Technical Construction Intelligence: laurent22-joplin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-learnings-technical-construction-intelligence-laurent22-joplin-.md",
       "repository": "laurent22-joplin-learnings",
-      "content_hash": "c1ba3305a7aed61e3e27461c7bf7af003110cee856ae204e059561f7bb43710e",
-      "created_at": "2026-12-19T22:29:30.594Z"
+      "content_hash": "c522fa60243bbcb4b3bc9703190b213a25b34fc4ec1d3f30479a263e89df5e1d",
+      "created_at": "2026-12-23T12:03:26.773Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian",
@@ -12206,8 +12211,8 @@
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "repository": "weaviate/weaviate",
-      "content_hash": "c3e0b176c8398032f6b927fb664e9fa6f2b8d0b5eef86cc6504d3ce1b2d06b09",
-      "created_at": "2026-12-19T12:51:38.868Z"
+      "content_hash": "61e90892878a0c24d7136b499381c37fdbd132a311b6537a815dd4cc46b675b4",
+      "created_at": "2026-12-23T11:58:43.659Z"
     },
     "DOM-K-199063A7": {
       "record_id": "DOM-K-199063A7",
@@ -40177,8 +40182,8 @@
       "title": "Technical Construction Intelligence: linkerd/linkerd2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-linkerd-linkerd2-technical-construction-intelligence-linkerd-linkerd2-core-invar.md",
       "repository": "linkerd/linkerd2",
-      "content_hash": "f2e2dc78665414cf86396221e22da35e984ead2ced911174cc51643acfaf7996",
-      "created_at": "2026-12-18T18:19:43.582Z"
+      "content_hash": "303a5f5516893d410f2d5daff850380ca701e3d2474db762d2d54c7d3686108e",
+      "created_at": "2026-12-23T11:59:36.947Z"
     },
     "domain_intelligence-technical-construction-intelligence-linkerd-linkerd2-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-linkerd-linkerd2-learnings-core-invariants",
@@ -40186,8 +40191,8 @@
       "title": "Technical Construction Intelligence: linkerd-linkerd2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-linkerd-linkerd2-learnings-technical-construction-intelligence-linkerd-linkerd2-.md",
       "repository": "linkerd-linkerd2-learnings",
-      "content_hash": "e66b78529f6722d0f8c008f365b3581c65e39402d97c6406fa1459df28dc33bc",
-      "created_at": "2026-12-18T18:19:56.103Z"
+      "content_hash": "f80f6d66ffa5854d136d631f8db081e22e455cfc0861d1b4c37851ed9ce569bd",
+      "created_at": "2026-12-23T12:04:31.424Z"
     },
     "domain_intelligence-architecture-intelligence-watchexec-watchexec-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-watchexec-watchexec-core-invariants",
@@ -84638,6 +84643,126 @@
       "confidence": 0.69,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-23T10:16:05.106Z"
+    },
+    "domain_intelligence-architecture-intelligence-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-hereti": {
+      "record_id": "domain_intelligence-architecture-intelligence-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-hereti",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic-architecture-intellig.md",
+      "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
+      "content_hash": "8f9ad62c8376c7e1b9c67852d9bada5b006b77a0ff3ec48447b99efef7631746",
+      "created_at": "2026-12-23T11:59:27.170Z"
+    },
+    "DOM-I-3FCB3500": {
+      "record_id": "DOM-I-3FCB3500",
+      "domain_letter": "I",
+      "domain_id": "content_information",
+      "domain_name": "Content & Information Intelligence",
+      "secondary_domains": [],
+      "title": "Refusal Oversteering Inducing Representation Collapse (BUG-ARA-02)",
+      "content": "Directional weight ablation must be localized to the top half of the transformer hierarchy where high-level semantic intent is processed, using an ultra-low steering factor ($\\le 0.0005$) coupled with a high preservation floor ($\\ge 0.98$).",
+      "content_hash": "9b23f8645ad62ed01c4b204decd03b8ded8cbc37bd2e6757310ea4abe94412c8",
+      "summary": "Safety vectors in intermediate layers ($0-15$) share activation directions with semantic negation, grammatical constraints, and logical clau -> Directional weight ablation must be localized to the top half of the transformer hierarchy where high-level semantic intent is processed, us",
+      "provenance": {
+        "source_uri": "project://hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic/hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-23T12:01:59.670Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "- `README.md` ARA Table:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-23T12:02:35.281Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-her": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-her",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic-learnings-architectur.md",
+      "repository": "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings",
+      "content_hash": "b7b7ffa7bf0b2b96988ff3f81478bab8024263d806349cfb429640e7f55e7353",
+      "created_at": "2026-12-23T12:02:37.683Z"
+    },
+    "DOM-K-5A35B881": {
+      "record_id": "DOM-K-5A35B881",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "CI Mobile Test Hangs on xcodebuild Simulator Failures (BUG-JOP-02)",
+      "content": "Subprocess wrappers must accept explicit lifecycle timeouts; relying on CI orchestration-level timeouts introduces massive resource starvation during platform daemon lockups.",
+      "content_hash": "79a28b501abc4590b778ce9c675e99a915a931690bdc0374d9739c56043a4091",
+      "summary": "`execCommand.ts` passed execution arguments to `execa` without configuring an explicit process execution timeout parameter. -> Subprocess wrappers must accept explicit lifecycle timeouts; relying on CI orchestration-level timeouts introduces massive resource starvati",
+      "provenance": {
+        "source_uri": "project://laurent22-joplin/laurent22-joplin-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-23T12:02:40.167Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (laurent22-joplin)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `9e2b4b99`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-23T12:03:24.333Z"
+    },
+    "DOM-B-7E62502D": {
+      "record_id": "DOM-B-7E62502D",
+      "domain_letter": "B",
+      "domain_id": "product",
+      "domain_name": "Product Intelligence",
+      "secondary_domains": [],
+      "title": "Silent Degradation of Tracing Metadata via Bad Attribute Delimiter (BUG-LINKERD-01)",
+      "content": "Parsing functions must never be coupled to standard environment variables without validating against the third-party specification defining that specific environment variable.",
+      "content_hash": "4e5f0db33a15fc997fa8cf0e63aa5f90e4230cc65366265e97eb8f00032bf24d",
+      "summary": "Reusing an existing newline-delimited parser function for a standards-based environment variable governed by the W3C/OpenTelemetry specifica -> Parsing functions must never be coupled to standard environment variables without validating against the third-party specification defining ",
+      "provenance": {
+        "source_uri": "project://linkerd-linkerd2/linkerd-linkerd2-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-23T12:03:28.138Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (linkerd-linkerd2)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue #15767 (`Proxy parses OTEL_RESOURCE_ATTRIBUTES as newline-separated instead of comma-separated`)."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-23T12:04:27.284Z"
     }
   }
 }

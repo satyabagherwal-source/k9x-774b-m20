@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T11:37:36.801Z",
+  "updated_at": "2026-12-23T12:04:28.689Z",
   "stats": {
-    "total_discovered": 21993,
-    "approved_pending_harvest": 20915,
+    "total_discovered": 21995,
+    "approved_pending_harvest": 20917,
     "harvested_count": 0,
     "rejected_count": 1078,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20867,
+      "COMMUNITY_AND_EXPERT": 20869,
       "OFFICIAL_DOCUMENTATION": 669,
       "STANDARDS_AND_SPECIFICATIONS": 255,
       "ENGINEERING_BLOGS": 12,
@@ -476332,6 +476332,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
         "fileName": "appwrite-appwrite-learnings.md"
+      }
+    },
+    "SRC-C3EBCAB60430": {
+      "id": "SRC-C3EBCAB60430",
+      "url": "https://10.0.0.1/",
+      "title": "https://10.0.0.1/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T12:04:28.360Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-0A9F7452963C": {
+      "id": "SRC-0A9F7452963C",
+      "url": "https://[fd00:10:96::1",
+      "title": "https://[fd00:10:96::1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T12:04:28.688Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
       }
     }
   }

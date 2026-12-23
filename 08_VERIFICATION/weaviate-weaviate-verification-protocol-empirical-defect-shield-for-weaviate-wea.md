@@ -4,22 +4,22 @@
 {
   "source_repository": "weaviate/weaviate",
   "source_url": "https://github.com/weaviate/weaviate",
-  "source_version": "9ad68ee6",
+  "source_version": "734db69a",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-19T12:51:38.515Z",
+  "timestamp": "2026-12-23T11:58:43.223Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-weaviate-weaviate",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [weaviate/weaviate](https://github.com/weaviate/weaviate) (Revision: `9ad68ee6`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-19T12:51:38.515Z`  
+> **Provenance**: Harvested from [weaviate/weaviate](https://github.com/weaviate/weaviate) (Revision: `734db69a`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-23T11:58:43.223Z`  
 > **Learning ID**: `learn-github-weaviate-weaviate`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `weaviate/weaviate` (Commit: `9ad68ee6`)
+- **Target Repository**: `weaviate/weaviate` (Commit: `734db69a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T12:51:36.793Z  
+> **Harvest Timestamp**: 2026-12-23T11:58:40.654Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17001 stars
+- **Stars / Engagement**: 17012 stars
 
 ---
 
@@ -1744,211 +1744,133 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a82c326e` (2026-12-18)
-**Commit Message**: Merge pull request #14314 from weaviate/fix/multivector-usage-all-dimension-rows
+### Incident Patch 1: `b78c6b63` (2026-12-18)
+**Commit Message**: Deregister and drain async replication on every exit of its stop, panic included
 
-fix(usage): report every dimensions row for multi-vector targets
+mayStopAsyncReplication now deregisters the shard and drains its workers
+from a defer, after the lock is released, so a panic in the locked stop
+no longer keeps the shard on the scheduler. On the normal path the order
+and the timeout handling are unchanged: the deferred drain still drops
+the captured tree on a drain timeout, through the named result.
 
-**File**: `adapters/repos/db/index.go` (modified, +11/-0)
+Shard.drop and teardownLocked stop async replication from a finalizer
+when a panic comes before their own stop call. Each marks the call
+before making it, so a stop that panicked is not run again.
+
+**File**: `adapters/repos/db/shard_async_replication.go` (modified, +9/-3)
 ```diff
-@@ -5495,6 +5495,17 @@ func (i *Index) GetVectorIndexConfigs() map[string]schemaConfig.VectorIndexConfi
- 	return configs
- }
+@@ -918,11 +918,12 @@ func (s *Shard) waitForMinimalHashTreeInitialization(ctx context.Context) error
  
-+// vectorIndexConfig is one entry of GetVectorIndexConfigs without the copy, nil if unknown.
-+func (i *Index) vectorIndexConfig(targetVector string) schemaConfig.VectorIndexConfig {
-+	i.vectorIndexUserConfigLock.Lock()
-+	defer i.vectorIndexUserConfigLock.Unlock()
-+
-+	if targetVector == "" {
-+		return i.vectorIndexUserConfig
-+	}
-+	return i.vectorIndexUserConfigs[targetVector]
+ // mayStopAsyncReplication cancels async replication, deregisters the shard, and drains (bounded).
+ // With capture it returns the tree for the caller to persist only AFTER the store is durable: a .ht is trusted verbatim, so it must never over-represent the store.
+-func (s *Shard) mayStopAsyncReplication(capture bool) hashtree.AggregatedHashTree {
++func (s *Shard) mayStopAsyncReplication(capture bool) (capturedHT hashtree.AggregatedHashTree) {
+ 	// A nil tree (async off, or a rebuild's disable→enable window) still requires
+ 	// the Deregister + drain below: an in-flight cycle from before the disable may
+ 	// be unwinding, and skipping the drain would let store teardown race it.
+-	var capturedHT hashtree.AggregatedHashTree
++	// Deferred so a panic in the stop below still deregisters and drains, after the unlock.
++	defer func() { capturedHT = s.deregisterAndDrainAsyncReplication(capturedHT) }()
+ 	// Unlocked in a defer: a panic must not leave the lock held for the drop of the torn shard.
+ 	func() {
+ 		s.asyncReplicationRWMux.Lock()
+@@ -942,10 +943,15 @@ func (s *Shard) mayStopAsyncReplication(capture bool) hashtree.AggregatedHashTre
+ 		s.clearAsyncCheckpointLocked()
+ 	}()
+ 
++	return capturedHT
 +}
 +
- // getTargetVectorIndexConfigs snapshots the named target-vector configs, without
- // the legacy one GetVectorIndexConfigs folds in under "".
- func (i *Index) getTargetVectorIndexConfigs() map[string]schemaConfig.VectorIndexConfig {
++// deregisterAndDrainAsyncReplication returns capturedHT, or nil when a worker outlives the drain.
++func (s *Shard) deregisterAndDrainAsyncReplication(capturedHT hashtree.AggregatedHashTree) hashtree.AggregatedHashTree {
+ 	// Deregister then drain: the bounded drain is the happens-before that no worker touches shard resources after this returns.
+ 	if s.index.asyncReplicationScheduler != nil {
+ 		if err := s.index.asyncReplicationScheduler.Deregister(s); err != nil {
+-			s.index.logger.WithField("action", "async_replication").Error(err)
++			s.index.logger.WithField("action", "async_replication").Errorf("deregister from the async replication scheduler: %v", err)
+ 		}
+ 	}
+ 
 ```
 
-**File**: `adapters/repos/db/index_usage.go` (modified, +66/-44)
+**File**: `adapters/repos/db/shard_drop.go` (modified, +9/-0)
 ```diff
-@@ -39,6 +39,7 @@ import (
- 	"github.com/weaviate/weaviate/entities/modelsext"
- 	"github.com/weaviate/weaviate/entities/schema"
- 	schemaConfig "github.com/weaviate/weaviate/entities/schema/config"
-+	enthfresh "github.com/weaviate/weaviate/entities/vectorindex/hfresh"
- 	enthnsw "github.com/weaviate/weaviate/entities/vectorindex/hnsw"
- 	"github.com/weaviate/weaviate/usecases/sharding"
- )
-@@ -338,7 +339,7 @@ func (i *Index) calculateLoadedShardUsage(ctx context.Context, shard *Shard, exa
- 		return nil, err
- 	}
- 
--	vectorStorageSize, uncompressedVectorSize, dimensionalities, err := shard.VectorStorageUsage(ctx, lsmPath, directories)
-+	vectorStorageSize, uncompressedVectorSize, dimensionsScans, err := shard.VectorStorageUsage(ctx, lsmPath, directories)
- 	if err != nil {
- 		return nil, err
- 	}
-@@ -364,17 +365,17 @@ func (i *Index) calculateLoadedShardUsage(ctx context.Context, shard *Shard, exa
- 		IndexStorageBytes:     indexUsage,                                                                 // lsm property folders and dimensions folder
- 		FullShardStorageBytes: vectorCommitLogsStorageSize + otherNonLSMFoldersStorageSize + indexUsage + uint64(objectStorageSize) + uint64(vectorStorageSize),
- 	}
--	shardUsage.NamedVectors, err = i.vectorUsages(ctx, shard, dimensionalities)
-+	shardUsage.NamedVectors, err = i.vectorUsages(ctx, shard, dimensionsScans)
- 	if err != nil {
- 		return nil, err
- 	}
- 	return shardUsage, nil
- }
- 
- // vectorUsages builds the usage entry of every vector index of a loaded shard.
--// dimensionalities holds the raw dimensions [Shard.VectorStorageUsage] already read
--// from the dimensions bucket; whatever it cannot answer is read on demand.
--func (i *Index) vectorUsages(ctx context.Context, shard *Shard, dimensionalities map[string]types.Dimensionality) (types.VectorsUsage, error) {
-+// scans holds the dimensions rows [Shard.VectorStorageUsage] already read from the
-+// dimensions bucket; whatever it cannot answer is read on demand.
-+func (i *Index) vectorUsages(ctx context.Context, shard *Shard, scans map[string]shardusage.DimensionsScan) (types.VectorsUsage, error) {
- 	vectorConfigs := i.GetVectorIndexConfigs()
- 	var usages types.VectorsUsage
- 	if err := shard.ForEachVectorIndex(func(targetVector string, vectorIndex VectorIndex) error {
-@@ -402,27 +403,28 @@ func (i *Index) vectorUsages(ctx context.Context, shard *Shard, dimensionalities
+@@ -116,6 +116,14 @@ func (s *Shard) drop() (err error) {
  		}
- 		dimInfo := GetDimensionCategory(vectorIndexConfig, isDynamicUpgraded)
+ 	}()
  
--		// a target vector added since VectorStorageUsage ran is missing from the map, and
--		// MUVERA reports encoded dimensions that the raw scan does not carry
--		encodedDimensions := i.muveraEncodedDimensions(shard.Name(), targetVector, vectorIndexConfig)
--		dimensionality, cached := dimensionalities[targetVector]
--		if !cached || encodedDimensions > 0 {
--			scan, err := shard.DimensionsUsage(ctx, targetVector, encodedDimensions)
--			if err != nil {
-+		opts := dimensionsScanOpts(vectorIndexConfig)
-+		opts.EncodedDimensions = i.muveraEncodedDimensions(shard.Name(), targetVector, vectorIndexConfig)
-+		scan, cached := scans[targetVector]
-+		if !cached {
-+			// a target vector added since VectorStorageUsage ran is missing from the map
-+			var err error
-+			if scan, err = shard.DimensionsUsage(ctx, targetVector, opts); err != nil {
- 				return err
- 			}
--			dimensionality = scan.Reported
- 		}
-+		// the cached scan knows no MUVERA encoding
-+		scan = scan.WithEncodedDimensions(opts.EncodedDimensions)
++	// A panic before the async replication stop must still take the shard off the async replication scheduler.
++	asyncReplicationStopped := false
++	defer func() {
++		if !asyncReplicationStopped {
++			s.mayStopAsyncReplication(false)
++		}
++	}()
++
+ 	// Drain before anything is torn down.
+ 	if drainErr := s.drainRefsForDrop(); drainErr != nil {
+ 		s.index.logger.WithFields(logrus.Fields{
+@@ -141,6 +149,7 @@ func (s *Shard) drop() (err error) {
+ 	s.clearDimensionMetrics() // not deleted in s.metrics.DeleteShardLabels
  
- 		usages = append(usages, &types.VectorUsage{
- 			Name:                   targetVector,
- 			Compression:            dimInfo.category.String(),
- 			VectorIndexType:        indexType,
- 			IsDynamic:              isDynamic,
--			VectorCompressionRatio: vectorCompressionRatio(vectorIndex.CompressionStats(), dimensionality.Dimensions),
-+			VectorCompressionRatio: vectorCompressionRatio(vectorIndex.CompressionStats(), scan.ReportedDimensions()),
- 			Bits:                   dimInfo.bits,
- 			MultiVectorConfig:      multiVectorConfigFromConfig(vectorIndexConfig),
--			Dimensionalities:       trackedDimensionalities(dimensionality),
-+			Dimensionalities:       trackedDimensionalities(scan.Reported),
- 		})
- 		return nil
- 	}); err != nil {
-@@ -432,14 +434,21 @@ func (i *Index) vectorUsages(ctx context.Context, shard *Shard, dimensionalities
- 	return usages, nil
- }
+ 	// persistHashtree=false: shard is being destroyed.
++	asyncReplicationStopped = true
+ 	s.mayStopAsyncReplication(false)
  
--// trackedDimensionalities wraps one target vector's dimensionality for the report,
--// and returns nothing when nothing was tracked. A configured vector holding no data
--// has no dimensionality to bill, rather than one of zero.
--func trackedDimensionalities(dimensionality types.Dimensionality) []*types.Dimensionality {
--	if dimensionality.Count <= 0 && dimensionality.Dimensions <= 0 {
--		return nil
-+// trackedDimensionalities wraps one target vector's reported dimensionalities for the
-+// report, and returns nothing when nothing was tracked. A configured vector holding no
-+// data has no dimensionality to bill, rather than one of zero.
-+f
+ 	ctx, cancel := context.WithTimeout(context.TODO(), 20*time.Second)
 ```
 
-**File**: `adapters/repos/db/index_usage_compression_ratio_test.go` (modified, +4/-1)
+**File**: `adapters/repos/db/shard_shutdown.go` (modified, +8/-0)
 ```diff
-@@ -17,6 +17,7 @@ import (
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
- 
-+	shardusage "github.com/weaviate/weaviate/adapters/repos/db/shard_usage"
- 	"github.com/weaviate/weaviate/adapters/repos/db/vector/common"
- 	"github.com/weaviate/weaviate/cluster/usage/types"
- 	"github.com/weaviate/weaviate/entities/models"
-@@ -156,6 +157,8 @@ func TestDimensionInfoCompressionRatio(t *testing.T) {
- 
- func TestUnloadedVectorUsage(t *testing.T) {
- 	dimensionality := types.Dimensionality{Dimensions: 64, Count: 10}
-+	rows := []types.Dimensionality{dimensionality}
-+	scan := shardusage.DimensionsScan{Rows: rows, Reported: rows}
- 
- 	tests := []struct {
- 		name            string
-@@ -308,7 +311,7 @@ func TestUnloadedVectorUsage(t *testing.T) {
- 
- 	for _, tt := range tests {
- 		t.Run(tt.name, func(t *testing.T) {
--			usage, err := unloadedVectorUsage("vec", tt.vectorConfig, dimensionality, tt.state)
-+			usage, err := unloadedVectorUsage("vec", tt.vectorConfig, scan, tt.state)
- 			if tt.wantErr {
- 				require.Error(t, err)
- 				return
-```
-
-**File**: `adapters/repos/db/index_usage_missing_files_test.go` (modified, +19/-4)
-```diff
-@@ -165,7 +165,9 @@ type usageIndexParams struct {
- 	namedVectors map[string]models.VectorConfig
- 	// vectorDimensions, when positive, stores a vector of that many dimensions
- 	// for every object under every configured named vector.
--	vectorDimensions  int
-+	vectorDimensions int
-+	// multiVectorTokens, when set, is object i's token count under every multi-vector.
-+	multiVectorTokens func(i int) int
- 	dimensionTracking dimensionTracking
- 	// generatedIDs builds every vector index and queue under a generated ID, as
- 	// a rebuild names them, instead of the naming rule's.
-@@ -321,17 +323,30 @@ func setupPopulatedLazyIndex(ctx context.Context, t *testing.T, params usageInde
- 			},
- 		}
- 		var vectors map[string][]float32
-+		var multiVectors map[string][][]float32
- 		if params.vectorDimensions > 0 {
- 			vector := make([]float32, params.vectorDimensions)
- 			for dim := range vector {
- 				vector[dim] = float32(i*params.vectorDimensions + dim)
- 			}
- 			vectors = make(map[string][]float32, len(namedVectorConfigs))
--			for targetVector := range namedVectorConfigs {
--				vectors[targetVector] = vector
-+			multiVectors = make(map[string][][]float32, len(namedVectorConfigs))
-+			for targetVector, cfg := range namedVectorConfigs {
-+				if params.multiVectorTokens == nil || !cfg.IsMultiVector() {
-+					vectors[targetVector] = vector
-+					continue
-+				}
-+				tokens := make([][]float32, params.multiVectorTokens(i))
-+				for token := range tokens {
-+					tokens[token] = make([]float32, params.vectorDimensions)
-+					for dim := range tokens[token] {
-+						tokens[token][dim] = float32(i+token+dim+1) / 1000
-+					}
-+				}
-+				multiVectors[targetVector] = tokens
- 			}
- 		}
--		require.NoError(t, index.putObject(ctx, storobj.FromObject(obj, nil, vectors, nil), nil, tenantName, 0))
-+		require.NoError(t, index.putObject(ctx, storobj.FromObject(obj, nil, vectors, multiVectors), nil, tenantName, 0))
+@@ -411,6 +411,13 @@ func (s *Shard) teardownLocked(ctx context.Context, marked func()) (err error) {
  	}
+ 	defer s.markShardTornAfterPanic()
+ 	defer s.releaseCountedStatus()
++	// A panic before the async replication stop must still take the shard off the async replication scheduler.
++	asyncReplicationStopped := false
++	defer func() {
++		if !asyncReplicationStopped {
++			s.mayStopAsyncReplication(false)
++		}
++	}()
+ 	report := s.report.Load()
+ 	report.Shards().TeardownStarted(s.index.ID(), s.name)
+ 	s.shutdownRequested.Store(false)
+@@ -454,6 +461,7 @@ func (s *Shard) teardownLocked(ctx context.Context, marked func()) (err error) {
+ 	).Unregister(ctx)
+ 	ec.Add(err)
  
- 	shard, release, err := index.GetShard(ctx, tenantName)
++	asyncReplicationStopped = true
+ 	capturedHT := s.mayStopAsyncReplication(true)
+ 
+ 	_ = s.ForEachVectorQueue(func(targetVector string, queue *VectorIndexQueue) error {
 ```
 
-**File**: `adapters/repos/db/index_usage_multivector_rows_test.go` (added, +359/-0)
+---
+
+### Incident Patch 2: `a82a3183` (2026-12-18)
+**Commit Message**: Pin that a panicking async replication stop leaves the shard on the scheduler
+
+mayStopAsyncReplication deregisters the shard from the async replication
+scheduler and drains its workers only after the locked stop returns. A
+panic in that stop skips both. So does a panic in the drop or teardown
+before the stop is reached. The scheduler then keeps the shard and its
+cycles after the drop has closed the store and renamed the directory,
+or on a torn shard.
+
+The tests register a shard through enableAsyncReplication on its
+index's real scheduler. They panic in the cancel (after or instead of
+the real cancel) or in the shut context cancel before the stop, through
+shutdown, COLD apply, offload halt and the four drop entry points, lazy
+and eager. They check that the scheduler no longer holds the shard,
+that no cycle is in flight, and that a shard created again registers.
+
+A guard row checks that the stop still drops a captured tree when a
+worker outlives the drain, and keeps it when the drain completes.
+
+**File**: `adapters/repos/db/shard_async_replication_stop_panic_test.go` (added, +197/-0)
 ```diff
-@@ -0,0 +1,359 @@
+@@ -0,0 +1,197 @@
 +//                           _       _
 +// __      _____  __ ___   ___  __ _| |_ ___
 +// \ \ /\ / / _ \/ _` \ \ / / |/ _` | __/ _ \
@@ -1965,558 +1887,268 @@ fix(usage): report every dimensions row for multi-vector targets
 +import (
 +	"context"
 +	"fmt"
-+	"sync"
++	"sync/atomic"
 +	"testing"
 +	"time"
 +
-+	"github.com/go-openapi/strfmt"
-+
-+	"github.com/stretchr/testify/assert"
 +	"github.com/stretchr/testify/require"
-+	"golang.org/x/sync/semaphore"
 +
-+	shardusage "github.com/weaviate/weaviate/adapters/repos/db/shard_usage"
-+	"github.com/weaviate/weaviate/cluster/usage/types"
-+	"github.com/weaviate/weaviate/entities/diskio"
 +	"github.com/weaviate/weaviate/entities/models"
-+	schemaConfig "github.com/weaviate/weaviate/entities/schema/config"
-+	entflat "github.com/weaviate/weaviate/entities/vectorindex/flat"
-+	enthfresh "github.com/weaviate/weaviate/entities/vectorindex/hfresh"
-+	enthnsw "github.com/weaviate/weaviate/entities/vectorindex/hnsw"
++	"github.com/weaviate/weaviate/entities/schema"
++	"github.com/weaviate/weaviate/entities/storobj"
 +)
 +
-+// TestIndex_UsageForCollection_MultiVectorRows pins that a multi-vector whose objects
-+// differ in token count, and so spread over several dimensions rows, is reported as one
-+// entry averaged over all of them on the loaded and the unloaded path.
-+func TestIndex_UsageForCollection_MultiVectorRows(t *testing.T) {
-+	const (
-+		multiVector  = "colbert"
-+		singleVector = "single"
-+		tenantName   = "test-tenant"
-+	)
-+	objectCount := int(populatedObjectsCount)
-+	muvera := enthnsw.MuveraConfig{Enabled: true, KSim: 2, DProjections: 4, Repetitions: 2}
-+
-+	tests := []struct {
-+		name     string
-+		tokenDim int
-+		tokens   func(i int) int
-+		muvera   bool
-+		hfresh   bool
-+		wantRows []types.Dimensionality
-+		// wantReported defaults to wantRows
-+		wantReported []types.Dimensionality
-+	}{
-+		{
-+			name:     "token counts differ",
-+			tokenDim: 32,
-+			tokens:   func(i int) int { return 2 + i%3 },
-+			wantRows: []types.Dimensionality{
-+				{Dimensions: 64, Count: 7},
-+				{Dimensions: 96, Count: 7},
-+				{Dimensions: 128, Count: 6},
-+			},
-+			// 1888 dimensions over 20 objects, 94.4 rounded
-+			wantReported: []types.Dimensionality{{Dimensions: 94, Count: objectCount}},
-+		},
-+		{
-+			// little-endian keys put the 200 row last in the bucket
-+			name:     "rows whose key order is not their numeric order",
-+			tokenDim: 100,
-+			tokens:   func(i int) int { return 2 + i%3 },
-+			wantRows: []types.Dimensionality{
-+				{Dimensions: 200, Count: 7},
-+				{Dimensions: 300, Count: 7},
-+				{Dimensions: 400, Count: 6},
-+			},
-+			wantReported: []types.Dimensionality{{Dimensions: 295, Count: objectCount}},
-+		},
-+		{
-+			name:     "every object has the same token count",
-+			tokenDim: 32,
-+			tokens:   func(i int) int { return 3 },
-+			wantRows: []types.Dimensionality{{Dimensions: 96, Count: objectCount}},
-+		},
-+		{
-+			name:     "muvera with differing token counts",
-+			tokenDim: 32,
-+			tokens:   func(i int) int { return 2 + i%3 },
-+			muvera:   true,
-+			wantRows: []types.Dimensionality{
-+				{Dimensions: 64, Count: 7},
-+				{Dimensions: 96, Count: 7},
-+				{Dimensions: 128, Count: 6},
-+			},
-+			wantReported: []types.Dimensionality{{Dimensions: muvera.EncodedDimensions(), Count: objectCount}},
-+		},
-+		{
-+			name:     "hfresh muvera with differing token counts",
-+			tokenDim: 32,
-+			tokens:   func(i int) int { return 2 + i%3 },
-+			muvera:   true,
-+			hfresh:   true,
-+			wantRows: []types.Dimensionality{
-+				{Dimensions: 64, Count: 7},
-+				{Dimensions: 96, Count: 7},
-+				{Dimensions: 128, Count: 6},
-+			},
-+			wantReported: []types.Dimensionality{{Dimensions: muvera.EncodedDimensions(), Count: objectCount}},
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			ctx := context.Background()
-+			if tt.wantReported == nil {
-+				tt.wantReported = tt.wantRows
-+			}
-+
-+			multiCfg := enthnsw.NewDefaultUserConfig()
-+			multiCfg.Multivector.Enabled = true
-+			if tt.muvera {
-+				multiCfg.Multivector.MuveraConfig = muvera
-+			}
-+			var multiVectorCfg schemaConfig.VectorIndexConfig = multiCfg
-+			if tt.hfresh {
-+				// hfresh sets only the muvera flag
-+				hfreshCfg := enthfresh.NewDefaultUserConfig()
-+				hfreshCfg.Multivector.MuveraConfig = muvera
-+				multiVectorCfg = hfreshCfg
-+			}
-+			singleCfg := entflat.NewDefaultUserConfig()
-+
-+			index, vectorConfigs := setupPopulatedLazyIndex(ctx, t, usageIndexParams{
-+				namedVectors: map[string]models.VectorConfig{
-+					multiVector:  {VectorIndexType: multiVectorCfg.IndexType(), VectorIndexConfig: multiVectorCfg},
-+					singleVector: {VectorIndexType: singleCfg.IndexType(), VectorIndexConfig: singleCfg},
-+				},
-+				vectorDimensions:  tt.tokenDim,
-+				multiVectorTokens: tt.tokens,
-+			})
-+			t.Cleanup(func() { _ = index.Shutdown(ctx) })
-+
-+			multiVectorFloats := 0
-+			for i := range objectCount {
-+				multiVectorFloats += tt.tokens(i) * tt.tokenDim
-+			}
-+			singleVectorFloats := obje
-```
-
-**File**: `adapters/repos/db/index_vector_storage_test.go` (modified, +19/-20)
-```diff
-@@ -33,7 +33,6 @@ import (
- 	resolver "github.com/weaviate/weaviate/adapters/repos/db/sharding"
- 	"github.com/weaviate/weaviate/cluster/router/types"
- 	"github.com/weaviate/weaviate/cluster/schema/local"
--	usagetypes "github.com/weaviate/weaviate/cluster/usage/types"
- 	"github.com/weaviate/weaviate/entities/diskio"
- 	"github.com/weaviate/weaviate/entities/loadlimiter"
- 	"github.com/weaviate/weaviate/entities/models"
-@@ -321,13 +320,13 @@ func TestIndex_CalculateUnloadedVectorsMetrics(t *testing.T) {
- 
- 				// the caller looks these up by target vector name
- 				require.Contains(t, dimensionalities, targetVector)
--				assert.Equal(t, tt.objectCount, dimensionalities[targetVector].Count)
--				assert.Equal(t, tt.vectorDimensions, dimensionalities[targetVector].Dimensions)
-+				assert.Equal(t, tt.objectCount, dimensionalities[targetVector].TotalCount())
-+				assert.Equal(t, tt.vectorDimensions, dimensionalities[targetVector].SmallestDimensions())
- 				if targetVector != "" {
- 					// the legacy index is iterated too and keeps its own entry
- 					require.Contains(t, dimensionalities, "")
--					assert.Equal(t, 0, dimensionalities[""].Count)
--					assert.Equal(t, 0, dimensionalities[""].Dimensions)
-+					assert.Equal(t, 0, dimensionalities[""].TotalCount())
-+					assert.Equal(t, 0, dimensionalities[""].SmallestDimensions())
- 				}
- 
- 				// For PQ compression, we need to account for the actual compression ratio
-@@ -393,8 +392,8 @@ func TestIndex_CalculateUnloadedVectorsMetrics(t *testing.T) {
- 
- 				// an index with no vectors written yet still gets an entry
- 				require.Contains(t, dimensionalities, "")
--				assert.Equal(t, 0, dimensionalities[""].Count)
--				assert.Equal(t, 0, dimensionalities[""].Dimensions)
-+				assert.Equal(t, 0, dimensionalities[""].TotalCount())
-+				assert.Equal(t, 0, dimensionalities[""].SmallestDimensions())
- 
- 				// Release the shard (this will flush all data to disk)
- 				release()
-@@ -617,11 +616,11 @@ func TestIndex_CalculateUnloadedDimensionsUsage(t *testing.T) {
- 				loaded, _, err := lazyShard.loadIfCold(ctx)
- 				require.NoError(t, err)
- 
--				dimensionality, err := loaded.DimensionsUsage(ctx, tt.targetVector, 0)
-+				dimensionality, err := loaded.DimensionsUsage(ctx, tt.targetVector, shardusage.ScanOpts{})
- 				require.NoError(t, err)
- 
--				assert.Equal(t, tt.expectedCount, dimensionality.Raw.Count)
--				assert.Equal(t, tt.expectedDims, dimensionality.Raw.Dimensions)
-+				assert.Equal(t, tt.expectedCount, dimensionality.TotalCount())
-+				assert.Equal(t, tt.expectedDims, dimensionality.SmallestDimensions())
- 
- 				// Release the shard (this will flush all data to disk)
- 				release()
-@@ -648,11 +647,11 @@ func TestIndex_CalculateUnloadedDimensionsUsage(t *testing.T) {
- 				loaded, _, err := lazyShard.loadIfCold(ctx)
- 				require.NoError(t, err)
- 
--				dimensionality, err := loaded.DimensionsUsage(ctx, tt.targetVector, 0)
-+				dimensionality, err := loaded.DimensionsUsage(ctx, tt.targetVector, shardusage.ScanOpts{})
- 				require.NoError(t, err)
- 
--				assert.Equal(t, tt.expectedCount, dimensionality.Raw.Count)
--				assert.Equal(t, tt.expectedDims, dimensionality.Raw.Dimensions)
-+				assert.Equal(t, tt.expectedCount, dimensionality.TotalCount())
-+				assert.Equal(t, tt.expectedDims, dimensionality.SmallestDimensions())
- 
- 				// Release the shard (this will flush all data to disk)
- 				release()
-@@ -838,8 +837,8 @@ func TestIndex_VectorStorageSize_ActiveVsUnloaded(t *testing.T) {
- 	// Test that active calculations are correct
- 	expectedSize := int64(objectCount*vectorDimensions*4) + int64(commitLogSize)
- 	assert.Equal(t, expectedSize, activeVectorStorageSize, "Active vector storage size should be close to expected")
--	assert.Equal(t, objectCount, dimensionality.Count, "Active shard object count should match")
--	assert.Equal(t, vectorDimensions, dimensionality.Dimensions, "Active shard dimensions should match")
-+	assert.Equal(t, objectCount, dimensionality.TotalCount(), "Active shard object count should match")
-+	assert.Equal(t, vectorDimensions, dimensionality.SmallestDimensions(), "Active shard dimensions should match")
- 	assert.Equal(t, objectCount, activeObjectCount, "Active object count should match")
- 
- 	// the dimensionalities read once per sweep reach the usage report unchanged
-@@ -862,10 +861,10 @@ func TestIndex_VectorStorageSize_ActiveVsUnloaded(t *testing.T) {
- 	// from the captured map, and has to be read on demand instead
- 	dimensionalitySources := []struct {
- 		name             string
--		dimensionalities map[string]usagetypes.Dimensionality
-+		dimensionalities map[string]shardusage.DimensionsScan
- 	}{
- 		{name: "captured by the sweep", dimensionalities: dimensionalities},
--		{name: "read on demand", dimensionalities: map[string]usagetypes.Dimensionality{}},
-+		{name: "read on demand", dimensionalities: map[string]shardusage.DimensionsScan{}},
- 	}
- 	for _, tt := range dimensionalitySources {
- 		t.Run(tt.name, func(t *testing.T) {
-@@ -963,11 +962,11 @@ func TestIndex
-```
-
-**File**: `adapters/repos/db/node_wide_metrics.go` (modified, +8/-9)
-```diff
-@@ -23,7 +23,6 @@ import (
- 	"github.com/sirupsen/logrus"
- 
- 	shardusage "github.com/weaviate/weaviate/adapters/repos/db/shard_usage"
--	usagetypes "github.com/weaviate/weaviate/cluster/usage/types"
- 	enterrors "github.com/weaviate/weaviate/entities/errors"
- 	schemaConfig "github.com/weaviate/weaviate/entities/schema/config"
- 	"github.com/weaviate/weaviate/entities/tenantactivity"
-@@ -721,26 +720,26 @@ func (l *LazyLoadShard) coldDimensionMetrics(ctx context.Context, configs map[st
- 	}
- 
- 	idx := l.shardOpts.index
--	targets := make(map[string]int, len(configs))
--	for targetVector := range configs {
--		targets[targetVector] = 0
-+	targets := make(map[string]shardusage.ScanOpts, len(configs))
-+	for targetVector, cfg := range configs {
-+		targets[targetVector] = dimensionsScanOpts(cfg)
- 	}
- 	scans, err := shardusage.CalculateUnloadedDimensionsUsageAll(ctx, idx.logger, idx.path(), l.shardOpts.name, targets)
- 	if err != nil {
- 		idx.logger.WithField("action", "observe_node_wide_metrics").WithField("shard", l.shardOpts.name).
- 			Warnf("read the vector dimensions of an unloaded shard; it is skipped until they can be read: %v", err)
- 		return DimensionMetrics{}, false
- 	}
--	dims := make(map[string]usagetypes.Dimensionality, len(scans))
-+	dims := make(map[string]shardusage.DimensionsTotals, len(scans))
- 	for targetVector, scan := range scans {
--		dims[targetVector] = scan.Raw
-+		dims[targetVector] = scan.Totals()
- 	}
- 	l.savedDims.Store(&dims)
- 	return savedDimensionMetrics(configs, dims), true
- }
- 
- // savedDimensionMetrics applies the current configs to saved raw figures; a vector missing from either counts 0, as after a reload.
--func savedDimensionMetrics(configs map[string]schemaConfig.VectorIndexConfig, dims map[string]usagetypes.Dimensionality) DimensionMetrics {
-+func savedDimensionMetrics(configs map[string]schemaConfig.VectorIndexConfig, dims map[string]shardusage.DimensionsTotals) DimensionMetrics {
- 	var total DimensionMetrics
- 	for targetVector, cfg := range configs {
- 		if d, ok := dims[targetVector]; ok {
-@@ -784,12 +783,12 @@ func calcVectorDimensionMetrics(ctx context.Context, sl ShardLike, vecName strin
- 
- // dimensionMetricsFrom is calcVectorDimensionMetrics for a vector's raw figures,
- // multiplied out as Shard.Dimensions and Shard.QuantizedDimensions do.
--func dimensionMetricsFrom(vecCfg schemaConfig.VectorIndexConfig, d usagetypes.Dimensionality) DimensionMetrics {
-+func dimensionMetricsFrom(vecCfg schemaConfig.VectorIndexConfig, d shardusage.DimensionsTotals) DimensionMetrics {
- 	dimInfo := GetDimensionCategoryLegacy(vecCfg)
- 	if dimInfo.category == DimensionCategoryPQ {
- 		return DimensionMetrics{Uncompressed: 0, Compressed: quantizedDimensions(d, dimInfo.segments)}
- 	}
--	return dimInfo.dimensionMetrics(totalDimensions(d))
-+	return dimInfo.dimensionMetrics(d.Dimensions)
- }
- 
- // dimensionMetrics is the gauge figures of count dimensions for every category but PQ, which counts segments.
-```
-
-**File**: `adapters/repos/db/shard.go` (modified, +9/-13)
-```diff
-@@ -37,7 +37,6 @@ import (
- 	"github.com/weaviate/weaviate/adapters/repos/db/vectormanifest"
- 	"github.com/weaviate/weaviate/cluster/replication/changelog"
- 	"github.com/weaviate/weaviate/cluster/router/types"
--	usagetypes "github.com/weaviate/weaviate/cluster/usage/types"
- 	"github.com/weaviate/weaviate/entities/additional"
- 	"github.com/weaviate/weaviate/entities/aggregation"
- 	"github.com/weaviate/weaviate/entities/backup"
-@@ -625,33 +624,30 @@ func (s *Shard) ObjectStorageSize(ctx context.Context) (int64, error) {
- }
- 
- // VectorStorageUsage calculates the total storage size of all vector indexes in the shard. It also
--// returns every target vector's dimensionality, so callers need not re-read the dimensions bucket.
--func (s *Shard) VectorStorageUsage(ctx context.Context, lsmPath string, directories []string) (int64, int64, map[string]usagetypes.Dimensionality, error) {
-+// returns every target vector's dimensions scan, so callers need not re-read the dimensions bucket.
-+func (s *Shard) VectorStorageUsage(ctx context.Context, lsmPath string, directories []string) (int64, int64, map[string]shardusage.DimensionsScan, error) {
- 	vectorMetrics, err := shardusage.CalculateUnloadedVectorsMetrics(lsmPath, directories)
- 	if err != nil {
- 		return 0, 0, nil, err
- 	}
- 
- 	uncompressedSize := int64(0)
--	dimensionalities := map[string]usagetypes.Dimensionality{}
-+	scans := map[string]shardusage.DimensionsScan{}
-+	configs := s.index.GetVectorIndexConfigs()
- 	if err := s.ForEachVectorIndex(func(targetVector string, index VectorIndex) error {
--		// Get dimensions and object count from the dimensions bucket for this specific target vector
--		dimensionality, err := s.calcTargetVectorDimensions(ctx, targetVector)
-+		// Get dimensions and object counts from the dimensions bucket for this specific target vector
-+		scan, err := s.calcTargetVectorDimensions(ctx, targetVector, dimensionsScanOpts(configs[targetVector]))
- 		if err != nil {
- 			return err
- 		}
--		dimensionalities[targetVector] = dimensionality
--		if dimensionality.Count == 0 || dimensionality.Dimensions == 0 {
--			return nil
--		}
--
--		uncompressedSize += int64(dimensionality.Count) * int64(dimensionality.Dimensions) * 4
-+		scans[targetVector] = scan
-+		uncompressedSize += int64(scan.TotalDimensions()) * 4
- 		return nil
- 	}); err != nil {
- 		return 0, 0, nil, err
- 	}
- 
--	return vectorMetrics.StorageBytes, uncompressedSize, dimensionalities, nil
-+	return vectorMetrics.StorageBytes, uncompressedSize, scans, nil
- }
- 
- func (s *Shard) isFallbackToSearchable() bool {
-```
-
----
-
-### Incident Patch 2: `4cf5b78b` (2026-12-18)
-**Commit Message**: fix(cluster): data race at RAFT startup and a transaction that never expires (#14350)
-
-* fix(cluster): set the slow-apply log gate before RAFT starts
-
-Store.Open set it after raft.NewRaft, whose goroutine may already be applying
-entries and reading it.
-
-* fix(cluster): expire a transaction that begins exactly at its deadline
-
-Its remaining time is then 0, which resetTxExpiry takes as no expiry.
-
-**File**: `cluster/store.go` (modified, +1/-1)
-```diff
-@@ -616,6 +616,7 @@ func (st *Store) Open(ctx context.Context) (err error) {
- 		"name":                 st.cfg.NodeID,
- 		"metadata_only_voters": st.cfg.MetadataOnlyVoters,
- 	}).Info("construct a new raft node")
-+	st.schemaManager.SetShouldLogSlowApply(st.shouldLogSlowApply)
- 	rn, err := raft.NewRaft(st.raftConfig(), st, st.logCache, st.logStore, st.snapshotStore, st.raftTransport)
- 	if err != nil {
- 		return fmt.Errorf("raft.NewRaft %v %w", st.raftTransport.LocalAddr(), err)
-@@ -664,7 +665,6 @@ func (st *Store) Open(ctx context.Context) (err error) {
- 		defer close(st.backupPrincipalMigrationDone)
- 		st.backupPrincipalMigrationLoop(st.backupPrincipalMigrationStop)
- 	}, st.log)
--	st.schemaManager.SetShouldLogSlowApply(st.shouldLogSlowApply)
- 	return nil
- }
- 
-```
-
-**File**: `usecases/cluster/transactions_test.go` (modified, +14/-0)
-```diff
-@@ -16,6 +16,7 @@ import (
- 	"fmt"
- 	"sync"
- 	"testing"
-+	"testing/synctest"
- 	"time"
- 
- 	"github.com/sirupsen/logrus/hooks/test"
-@@ -130,6 +131,19 @@ func TestTryingToCommitIncomingTransactionPastTTL(t *testing.T) {
- 	require.Nil(t, err)
- }
- 
-+func TestIncomingTransactionWithNoTimeLeft(t *testing.T) {
-+	man := newTestTxManager() // its slow log never stops, so it stays outside the bubble
-+	synctest.Test(t, func(t *testing.T) {
-+		tx := &Transaction{ID: "123456", Type: "my-type", Deadline: time.Now()}
-+
-+		_, err := man.IncomingBeginTransaction(context.Background(), tx)
-+		require.NoError(t, err)
-+		synctest.Wait()
-+
-+		require.ErrorContains(t, man.IncomingCommitTransaction(context.Background(), tx), "transaction TTL")
-+	})
++func asyncReplicationRegistered(s *Shard) bool {
++	sched := s.index.asyncReplicationScheduler
++	sched.mu.Lock()
++	defer sched.mu.Unlock()
++	_, ok := sched.entries[s]
++	return ok
 +}
 +
- func TestLettingATransactionExpire(t *testing.T) {
- 	payload := "my-payload"
- 	trType := TransactionType("my-type")
-```
-
-**File**: `usecases/cluster/transactions_write.go` (modified, +3/-1)
-```diff
-@@ -467,7 +467,9 @@ func (c *TxManager) IncomingBeginTransaction(ctx context.Context,
- 
- 	var ttl time.Duration
- 	if tx.Deadline.UnixMilli() != 0 {
--		ttl = time.Until(tx.Deadline)
-+		if ttl = time.Until(tx.Deadline); ttl == 0 {
-+			ttl = -1 // 0 means no expiry
++func timestampedObject(class string) *storobj.Object {
++	obj := testObject(class)
++	obj.Object.CreationTimeUnix = 1
++	obj.Object.LastUpdateTimeUnix = 1
++	return obj
++}
++
++// newAsyncReplicationShardFixture is a loaded shard holding one object a hash tree can index.
++func newAsyncReplicationShardFixture(t *testing.T, lazy bool) shardFixture {
++	t.Helper()
++	repo, migrator, schemaGetter, _ := newLazyLoadRepoWithConfig(t, singleShardState(), lazy, -1)
++	t.Cleanup(func() {
++		if err := repo.Shutdown(context.Background()); err != nil {
++			t.Logf("repo shutdown: %v", err)
 +		}
- 	}
- 	c.resetTxExpiry(ttl, tx.ID)
- 
++	})
++	f := shardFixture{migrator: migrator, class: newClassWithWarmProp("AsyncStop")}
++	schemaGetter.schema = schema.Schema{Objects: &models.Schema{Classes: []*models.Class{f.class}}}
++	f = addDropQueuesClass(t, f)
++	obj := timestampedObject(f.class.Class)
++	f.shard = putDropQueuesObject(t, f, obj)
++	f.id = obj.ID()
++	return f
++}
++
++// startAsyncReplication enables async replication on s and waits until the shard is registered on its index's scheduler.
++func startAsyncReplication(t *testing.T, s *Shard) {
++	t.Helper()
++	require.NoError(t, s.enableAsyncReplication(testCtx(), minAsyncReplicationConfig()))
++	require.Eventually(t, func() bool {
++		s.asyncReplicationRWMux.RLock()
++		defer s.asyncReplicationRWMux.RUnlock()
++		return s.hashtreeFullyInitialized
++	}, 10*time.Second, 10*time.Millisecond)
++	<-s.asyncRepDrained()
++	require.True(t, asyncReplicationRegistered(s))
++}
++
++// armAsyncReplicationCancelPanic makes the shard's next async replication stop panic, after or instead of the real cancel.
++func armAsyncReplicationCancelPanic(cancelFirst bool) func(t *testing.T, s *Shard) {
++	return func(t *testing.T, s *Shard) {
++		t.Helper()
++		fired := new(atomic.Bool)
++		s.asyncReplicationRWMux.Lock()
++		defer s.asyncReplicationRWMux.Unlock()
++		cancel := s.asyncReplicationCancelFunc
++		s.asyncReplicationCancelFunc = func() {
++			if !fired.CompareAndSwap(false, true) {
++				cancel()
++				return
++			}
++			if cancelFirst {
++				cancel()
++			}
++			panic("injected async replication stop panic")
++		}
++	}
++}
++
++func requireAsyncReplicationStopped(t *testing.T, s *Shard) {
++	t.Helper()
++	require.False(t, asyncReplicationRegistered(s), "the async replication scheduler still holds the shard")
++	select {
++	case <-s.asyncRepDrained():
++	default:
++		require.Fail(t, "an async replication cycle still runs on the shard")
++	}
++}
++
++var asyncReplicationStopPanics = []struct {
++	name       string
++	inPrologue bool
++	arm        func(t *testing.T, s *Shard)
++}{
++	{name: "cancel then panic", arm: armAsyncReplicationCancelPanic(true)},
++	{name: "cancel panics", arm: armAsyncReplicationCancelPanic(false)},
++	{name: "shut context cancel before the stop", inPrologue: true, arm: armShutContextCancelPanic},
++}
++
++func TestShard_AsyncReplicationStopPanicDeregistersTheShard(t *testing.T) {
++	t.Setenv("DISABLE_RECOVERY_ON_PANIC", "false")
++	type op struct {
++		name       string
++		drop       bool
++		recreate   bool
++		noPrologue bool
++		run        func(t *testing.T, f shardFixture) error
++	}
++	ops := []op{
++		{name: "shutdown", run: func(t *testing.T, f shardFixture) error {
++			return f.entry.Shutdown(testCtx())
++		}},
++		{name: "COLD apply", run: func(t *testing.T, f shardFixture) error {
++			return f.migrator.UpdateTenants(testCtx(), f.class, tenantUpdate(models.TenantActivityStatusCOLD, f.name), false)
++		}},
++		{name: "offload halt", noPrologue: true, run: func(t *testing.T, f shardFixture) error {
++			return f.shard.HaltForTransfer(testCtx(), true)
++		}},
++	}
++	for _, dr := range shardDrops {
++		ops = append(ops, op{name: dr.name, drop: true, recreate: !dr.removesIndex, run: func(t *testing.T, f shardFixture) error {
++			return dr.drop(f)
++		}})
++	}
++	for _, lazy := range []bool{true, false} {
++		for _, point := range asyncReplicationStopPanics {
++			for _, o := range ops {
++				if point.inPrologue && o.noPrologue {
++					continue
++				}
++				t.Run(fmt.Sprintf("lazy=%t/%s/%s", lazy, point.name, o.name), func(t *testing.T) {
++					f := newAsyncReplicationShardFixture(t, lazy)
++					startAsyncReplication(t, f.shard)
++					point.arm(t, f.shard)
++
++					panicked, err := ca
 ```
 
 ---
 
-### Incident Patch 3: `244cfde6` (2026-12-18)
-**Commit Message**: Add acceptance tests with group: prefix
+### Incident Patch 3: `c03d1f28` (2026-12-18)
+**Commit Message**: Finish a dropped shard's queue cleanup when a vector index drop panics in it
 
-**File**: `test/acceptance/authz/oidc_test.go` (modified, +80/-4)
+The drop's queue finalizer drops what the drop did not reach in a round
+that defers a further round of its own, so a vector index drop that
+panics in it no longer leaves the indexes after it, and their HFresh
+task queues, behind. Every item is marked before its drop, so a
+panicking one is not retried. A further round runs only if the last one
+marked something, which bounds the rounds by the number of items.
+Nothing is recovered: the newest panic still reaches the caller.
+
+Drop failures are now reported as they happen. The finalizer logs the
+ones the drop collected before it panicked, and the rounds log their
+own. The error the drop returns on the normal path is unchanged.
+
+**File**: `adapters/repos/db/shard_drop.go` (modified, +26/-14)
 ```diff
-@@ -26,6 +26,7 @@ import (
+@@ -105,9 +105,13 @@ func (s *Shard) drop() (err error) {
  
- 	"github.com/stretchr/testify/require"
- 	"github.com/weaviate/weaviate/client/authz"
-+	"github.com/weaviate/weaviate/client/experimental"
- 	clschema "github.com/weaviate/weaviate/client/schema"
- 	"github.com/weaviate/weaviate/entities/models"
- 	"github.com/weaviate/weaviate/test/docker"
-@@ -215,6 +216,13 @@ func TestRbacWithOIDC(t *testing.T) {
- 	}
+ 	// A panic before the queue and index drops finish must still take their queues off the scheduler.
+ 	reached := map[string]struct{}{}
++	var dropErrs []error
+ 	queuesDropped := false
+ 	defer func() {
+ 		if !queuesDropped {
++			for _, err := range dropErrs {
++				s.logFailedQueueDrop(err)
++			}
+ 			s.dropQueuesAfterFailedDrop(reached)
+ 		}
+ 	}()
+@@ -142,7 +146,7 @@ func (s *Shard) drop() (err error) {
+ 	ctx, cancel := context.WithTimeout(context.TODO(), 20*time.Second)
+ 	defer cancel()
+ 
+-	dropErrs := s.dropQueuesAndIndexes(ctx, reached)
++	s.dropQueuesAndIndexes(ctx, reached, func(err error) { dropErrs = append(dropErrs, err) })
+ 	queuesDropped = true
+ 	// Every queue and index is dropped before a failure is returned. A queue left
+ 	// open stays registered on the scheduler, so a shard created again under
+@@ -257,7 +261,7 @@ func (s *Shard) unregisterCallbacksAfterFailedDrop() {
  }
  
-+// prefixedGroupUser is the mock OIDC subject whose token carries prefixedGroup,
-+// custom-group with the "group:" prefix casbin puts on group subjects.
-+const (
-+	prefixedGroupUser = "prefixed-group-user"
-+	prefixedGroup     = "group:custom-group"
-+)
-+
- func TestRbacWithOIDCGroups(t *testing.T) {
- 	ctx := context.Background()
- 	tests := []struct {
-@@ -324,6 +332,35 @@ func TestRbacWithOIDCGroups(t *testing.T) {
- 				require.ElementsMatch(t, []string{"custom-group", otherGroup}, customGroups)
- 			})
- 
-+			// group:custom-group is a group of its own: it holds none of custom-group's
-+			// roles, and its own assignments leave custom-group's alone.
-+			t.Run("group named with the group prefix", func(t *testing.T) {
-+				tokenPrefixed, _ := docker.GetTokensFromMockOIDCWithHelperFor(t, compose.GetMockOIDCHelper().URI(), prefixedGroupUser)
-+				helper.DeleteClassWithAuthz(t, className, helper.CreateAuth(tokenAdmin))
-+
-+				ownInfo := helper.GetInfoForOwnUser(t, tokenPrefixed)
-+				require.Equal(t, []string{prefixedGroup}, ownInfo.Groups)
-+				require.Empty(t, ownInfo.Roles)
-+				require.Empty(t, helper.GetRolesForGroup(t, tokenAdmin, prefixedGroup, false))
-+				err := createClass(t, &models.Class{Class: className}, helper.CreateAuth(tokenPrefixed))
-+				require.ErrorAs(t, err, &forbidden)
-+
-+				helper.AssignRoleToGroup(t, tokenAdmin, createSchemaRoleName, prefixedGroup)
-+				require.NoError(t, createClass(t, &models.Class{Class: className}, helper.CreateAuth(tokenPrefixed)))
-+				roles := helper.GetRolesForGroup(t, tokenAdmin, prefixedGroup, false)
-+				require.Len(t, roles, 1)
-+				require.Equal(t, createSchemaRoleName, *roles[0].Name)
-+				require.ElementsMatch(t, []string{"custom-group", prefixedGroup}, helper.GetGroupsForRole(t, tokenAdmin, createSchemaRoleName))
-+				require.Subset(t, helper.GetKnownGroups(t, tokenAdmin), []string{"custom-group", prefixedGroup})
-+
-+				helper.RevokeRoleFromGroup(t, tokenAdmin, createSchemaRoleName, prefixedGroup)
-+				require.Empty(t, helper.GetRolesForGroup(t, tokenAdmin, prefixedGroup, false))
-+				require.Len(t, helper.GetRolesForGroup(t, tokenAdmin, "custom-group", false), 1)
-+				helper.DeleteClassWithAuthz(t, className, helper.CreateAuth(tokenAdmin))
-+				err = createClass(t, &models.Class{Class: className}, helper.CreateAuth(tokenPrefixed))
-+				require.ErrorAs(t, err, &forbidden)
-+			})
-+
- 			// delete class to test again after revocation
- 			helper.DeleteClassWithAuthz(t, className, helper.CreateAuth(tokenAdmin))
- 			helper.RevokeRoleFromGroup(t, tokenAdmin, createSchemaRoleName, "custom-group")
-@@ -350,7 +387,7 @@ func TestRbacWithOIDCRootGroups(t *testing.T) {
- 	}
- 	for _, test := range tests {
- 		t.Run(test.name, func(t *testing.T) {
--			compose, err := test.image.WithRbacRootGroups("custom-group").Start(ctx)
-+			compose, err := test.image.WithDbUsers().WithRbacRootGroups("custom-group").WithRbacViewerGroups(prefixedGroup).Start(ctx)
- 			require.NoError(t, err)
- 			defer func() {
- 				require.NoError(t, compose.Terminate(ctx))
-@@ -362,22 +399,42 @@ func TestRbacWithOIDCRootGroups(t *testing.T) {
- 			// description for details
- 			tokenAdmin, _ := docker.GetTokensFromMockOIDCWithHelper(t, compose.GetMockOIDCHelper().URI())
- 			tokenCustom, _ := docker.GetTokensFromMockOIDCWithHelper(t, compose.GetMockOIDCHelper().URI())
-+			tokenPrefixed, _ := docker.GetTokensFromMockOIDCWithHelperFor(t, compose.GetMockOIDCHelper().URI(), prefixedGroupUser)
- 
- 			className := strings.Replace(t.Name(), "/", "", 1) + "Class"
- 			helper.DeleteClassWithAuthz(t, className, helper.CreateAuth(tokenAdmin))
- 
-+			// group:custom-group is a viewer group, not the root group custom-group
-+			err = createClass(t, &models.Class{Class: className}, helper.CreateAuth(tokenPrefixed))
-+			var forbidden *clschema.SchemaObjectsCreateForbidden
-+			require.ErrorAs(t, err, &forbidden)
-+			requireRootOnlyExport(t, tokenPrefixed, false)
-+
- 			// custom user can create collection without any extra roles, because of membership in root group
- 			err = createClass(t, &models.Class{Class: className}, helper.CreateAuth(tokenCustom))
- 			require.NoError(t, err)
-+			requireRootOnlyExport(t, tokenCustom, true)
-+
-+			require.Equal(t, className, helper.GetClassAuth(t, className, tokenPrefixed).Class)
-+
-+			// each configured group is protected from role changes under its own name
-+			for _, group := range []string{"custom-group", prefixedGroup} {
-+				_, err = helper.Client(t).Authz.AssignRoleToGroup(
-+					authz.NewAssignRoleToGroupParams().WithID(group).WithBody(authz.AssignRoleToGroupBody{Roles: []string{authorization.Viewer}, Group
-```
-
-**File**: `test/docker/mockoidc/mockoidc.go` (modified, +3/-0)
-```diff
-@@ -74,6 +74,9 @@ func boolPtr(b bool) *bool { return &b }
- var legacyPreseedUsers = []mockoidc.User{
- 	&mockoidc.MockUser{Subject: "admin-user"},
- 	&mockoidc.MockUser{Subject: "custom-user", Groups: []string{"custom-group"}},
-+	// Its group is custom-group with the "group:" prefix casbin puts on group
-+	// subjects. Callers pull it by subject.
-+	&mockoidc.MockUser{Subject: "prefixed-group-user", Groups: []string{"group:custom-group"}},
+ // dropQueuesAndIndexes drops the queues, then the vector indexes, not in reached; each is marked first so a panicking one is not retried.
+-func (s *Shard) dropQueuesAndIndexes(ctx context.Context, reached map[string]struct{}) []error {
++func (s *Shard) dropQueuesAndIndexes(ctx context.Context, reached map[string]struct{}, report func(error)) {
+ 	first := func(key string) bool {
+ 		if _, ok := reached[key]; ok {
+ 			return false
+@@ -269,13 +273,12 @@ func (s *Shard) dropQueuesAndIndexes(ctx context.Context, reached map[string]str
+ 	// queues need to be closed first to make sure they are not writing anymore
+ 	// to their associated vector index, as they might still be using the store
+ 	// and other resources we are about to drop.
+-	var dropErrs []error
+ 	_ = s.ForEachVectorQueue(func(targetVector string, queue *VectorIndexQueue) error {
+ 		if !first("queue/" + targetVector) {
+ 			return nil
+ 		}
+ 		if err := queue.Drop(ctx); err != nil {
+-			dropErrs = append(dropErrs, fmt.Errorf("close queue of vector %q at %s: %w", targetVector, s.path(), err))
++			report(fmt.Errorf("close queue of vector %q at %s: %w", targetVector, s.path(), err))
+ 		}
+ 		return nil
+ 	})
+@@ -284,7 +287,7 @@ func (s *Shard) dropQueuesAndIndexes(ctx context.Context, reached map[string]str
+ 			return nil
+ 		}
+ 		if err := queue.Drop(ctx); err != nil {
+-			dropErrs = append(dropErrs, fmt.Errorf("close geo queue of prop %q at %s: %w", propName, s.path(), err))
++			report(fmt.Errorf("close geo queue of prop %q at %s: %w", propName, s.path(), err))
+ 		}
+ 		return nil
+ 	})
+@@ -293,22 +296,31 @@ func (s *Shard) dropQueuesAndIndexes(ctx context.Context, reached map[string]str
+ 			return nil
+ 		}
+ 		if err := index.Drop(ctx); err != nil {
+-			dropErrs = append(dropErrs, fmt.Errorf("remove vector index of vector %q at %s: %w", targetVector, s.path(), err))
++			report(fmt.Errorf("remove vector index of vector %q at %s: %w", targetVector, s.path(), err))
+ 		}
+ 		return nil
+ 	})
+-	return dropErrs
  }
  
- // namespacePreseedUsers contains OIDC users that pass classification:
+ // dropQueuesAfterFailedDrop drops what a panicking drop left, whose queues (HFresh's included) would stay on the scheduler.
+ func (s *Shard) dropQueuesAfterFailedDrop(reached map[string]struct{}) {
++	// A drop panicking here leaves the rest to a further round, run only if this one marked something.
++	done, before := false, len(reached)
++	defer func() {
++		if !done && len(reached) > before {
++			s.dropQueuesAfterFailedDrop(reached)
++		}
++	}()
+ 	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+ 	defer cancel()
+-	for _, err := range s.dropQueuesAndIndexes(ctx, reached) {
+-		s.index.logger.WithFields(logrus.Fields{
+-			"action": "drop_shard",
+-			"class":  s.class.Class,
+-			"shard":  s.name,
+-		}).Errorf("best-effort queue and vector index drop after a failed shard drop: %v", err)
+-	}
++	s.dropQueuesAndIndexes(ctx, reached, s.logFailedQueueDrop)
++	done = true
++}
++
++func (s *Shard) logFailedQueueDrop(err error) {
++	s.index.logger.WithFields(logrus.Fields{
++		"action": "drop_shard",
++		"class":  s.class.Class,
++		"shard":  s.name,
++	}).Errorf("best-effort queue and vector index drop after a failed shard drop: %v", err)
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14402** (2026-12-22): fix: refuse a geo deletion bitmap whose containers overlap (@amourao)
+- **PR #14396** (2026-12-21): fix(classification): count an object as succeeded only once it is written back (@amourao)
+- **PR #14374** (2026-12-22): fix(replication): don't hard-link live bolt files into replica snapshots (@moogacs)
 - **PR #14369** (2026-12-18): prepare release v1.38.26 (@antas-marcin)
 - **PR #14368** (2026-12-18): ci(docker): skip registries that already hold the release image in push_docker.sh (@antas-marcin)
 - **PR #14367** (2026-12-18): Revert "prepare release v1.38.26" (@antas-marcin)
-- **PR #14366** (2026-12-18): Fix flaky TestBackup_CompactionRunsDuringBackup by holding the backup open (@dirkkul)
-- **PR #14365** (2026-12-18): Name the namespace state when auto-schema cannot look up a beacon (@dirkkul)
-- **PR #14364** (2026-12-18): Return an error, not a panic, on a relativeScore weight count mismatch (@dirkkul)
 
 ---
 
@@ -2536,41 +2168,41 @@ Its remaining time is then 0, which resetTxExpiry takes as no expiry.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in index.go
+## X. Deregister and drain async replication on every exit of its stop, panic included
 
 **RULE**:
-When implementing operations in `adapters/repos/db/index.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `adapters/repos/db/shard_async_replication.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a82c326e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b78c6b63`: Deregister and drain async replication on every exit of its stop, panic included. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/index.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/shard_async_replication.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// vectorIndexConfig is one entry of GetVectorIndexConfigs without the copy, nil if unknown.
-func (i *Index) vectorIndexConfig(targetVector string) schemaConfig.VectorIndexConfig {
-	i.vectorIndexUserConfigLock.Lock()
-	defer i.vectorIndexUserConfigLock.Unlock()
-
-	if targetVector == "" {
-		return i.vectorIndexUserConfig
-	}
-	return i.vectorIndexUserConfigs[targetVector]
+func (s *Shard) mayStopAsyncReplication(capture bool) (capturedHT hashtree.AggregatedHashTree) {
+	// Deferred so a panic in the stop below still deregisters and drains, after the unlock.
+	defer func() { capturedHT = s.deregisterAndDrainAsyncReplication(capturedHT) }()
+	return capturedHT
 }
 
+// deregisterAndDrainAsyncReplication returns capturedHT, or nil when a worker outlives the drain.
+func (s *Shard) deregisterAndDrainAsyncReplication(capturedHT hashtree.AggregatedHashTree) hashtree.AggregatedHashTree {
+			s.index.logger.WithField("action", "async_replication").Errorf("deregister from the async replication scheduler: %v", err)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+func (s *Shard) mayStopAsyncReplication(capture bool) hashtree.AggregatedHashTree {
+	var capturedHT hashtree.AggregatedHashTree
+			s.index.logger.WithField("action", "async_replication").Error(err)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a82c326e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b78c6b63` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

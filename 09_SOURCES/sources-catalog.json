@@ -6213,10 +6213,10 @@
     "repository": "linkerd/linkerd2",
     "platform": "github",
     "sourceUrl": "https://github.com/linkerd/linkerd2",
-    "sourceVersion": "31388d49",
+    "sourceVersion": "c29a954c",
     "license": "Apache-2.0",
-    "contentHash": "820da866c9540f8f1a9b7c52a8e69806504c33e466532f5891a04823ce3753aa",
-    "lastHarvestedAt": "2026-12-19T21:46:14.767Z",
+    "contentHash": "d813c6102997853cf098edfaef30370d8c15b938e7745bb364a1817feb66555d",
+    "lastHarvestedAt": "2026-12-23T11:59:34.869Z",
     "learningId": "learn-github-linkerd-linkerd2"
   },
   "libsql-libsql": {
@@ -6853,10 +6853,10 @@
     "repository": "weaviate/weaviate",
     "platform": "github",
     "sourceUrl": "https://github.com/weaviate/weaviate",
-    "sourceVersion": "9ad68ee6",
+    "sourceVersion": "734db69a",
     "license": "NOASSERTION",
-    "contentHash": "cbe3693140732340c97f34a5c8e45a2212ae40bdbc7a8f1e9cc13a8067b914c3",
-    "lastHarvestedAt": "2026-12-19T12:51:38.132Z",
+    "contentHash": "30e2afa3098a09b3d9ea3d5224fe3d6ce2b1d0ef20c2bf24f392621bfa6cc53d",
+    "lastHarvestedAt": "2026-12-23T11:58:42.773Z",
     "learningId": "learn-github-weaviate-weaviate"
   },
   "topgrade-rs-topgrade": {
@@ -10313,10 +10313,10 @@
     "repository": "laurent22/joplin",
     "platform": "github",
     "sourceUrl": "https://github.com/laurent22/joplin",
-    "sourceVersion": "65a63e9e",
+    "sourceVersion": "04730b93",
     "license": "NOASSERTION",
-    "contentHash": "29cf45d433de700229259e24643f3382a8a29d4fd7ca523f7e6e98693af4dd03",
-    "lastHarvestedAt": "2026-12-19T22:29:18.915Z",
+    "contentHash": "ff0d02aa041d9a67deb98e649756e5ab7abd4de7e4f9518234ad8f1d1b0d2d70",
+    "lastHarvestedAt": "2026-12-23T12:01:53.659Z",
     "learningId": "learn-github-laurent22-joplin"
   },
   "appwrite-appwrite": {
@@ -12795,8 +12795,8 @@
     "sourceUrl": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
     "sourceVersion": "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic",
     "license": "Open-Source",
-    "contentHash": "4b2b3ef686b08c66c5a516f53e9f7497d3a612f5320499fffe81765db5f63408",
-    "lastHarvestedAt": "2026-12-17T12:17:13.486Z",
+    "contentHash": "321778d383e6f7b4d6331f33f541d09e819ef82ce5bacb510f38b2c1644dd5c9",
+    "lastHarvestedAt": "2026-12-23T11:59:26.250Z",
     "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic"
   },
   "hf-sensenova-sensenova-loop-9b": {

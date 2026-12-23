@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T08:13:04.746Z",
+  "timestamp": "2026-12-23T12:03:24.913Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-laurent22-joplin-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [laurent22-joplin-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T08:13:04.746Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T12:03:24.913Z`  
 > **Learning ID**: `LEARN-EVO-laurent22-joplin-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/laurent22-joplin-learnings.md`  
 > **Source**: github ([https://github.com/laurent22/joplin](https://github.com/laurent22/joplin))  
-> **Source Version**: `f7a86f2f`  
+> **Source Version**: `04730b93`  
 > **License**: NOASSERTION  
 > **Synthesized By**: google-gemini-cloud-agent  
-> **Timestamp**: 2026-12-06T08:10:44.559Z  
+> **Timestamp**: 2026-12-23T12:01:49.510Z  
 > **Learning ID**: `learn-github-laurent22-joplin`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,287 +44,316 @@ PROVENANCE_END -->
 
 ## 1. Executive Forensic Architecture & System Mechanics
 
-Joplin is an offline-first, multi-target, end-to-end encrypted (E2EE) hierarchical note-taking and synchronization engine targeting Electron (Desktop), React Native (Android/iOS), Node.js (CLI), and browser extension contexts (Web Clipper). The repository operates as a TypeScript monorepo orchestrated via Yarn Modern (v4.17.0) workspaces with native Node `>=22.19` runtime boundaries.
+Joplin is an offline-first, multi-platform personal knowledge management and synchronization engine spanning Electron (Desktop), React Native (Mobile: iOS/Android), Node.js CLI, headless server instances (`packages/server`), and browser Web Clippers. 
 
 ```
-                              ┌──────────────────────────────────────────┐
-                              │  Client Runtimes (CLI, Electron, Mobile) │
-                              └────────────────────┬─────────────────────┘
-                                                   │
-                        ┌──────────────────────────┴──────────────────────────┐
-                        ▼                                                     ▼
-        ┌───────────────────────────────┐                     ┌───────────────────────────────┐
-        │       packages/renderer       │                     │         packages/lib          │
-        │  (MdToHtml, KaTeX, TinyMCE)   │                     │ (Sync, E2EE, Models, Sqlite)  │
-        └───────────────┬───────────────┘                     └───────────────┬───────────────┘
-                        │                                                     │
-                        │ HTML DOM Event Streams                              │ Synchronizer Protocol
-                        ▼                                                     ▼
-        ┌───────────────────────────────┐                     ┌───────────────────────────────┐
-        │   WYSIWYG DOM Manipulation    │                     │   Target Cloud Storage SPI    │
-        │ (JoplinLists, Bookmark SPANs) │                     │ (JoplinServer, Nextcloud, S3) │
-        └───────────────────────────────┘                     └───────────────────────────────┘
+                                  +------------------------------------+
+                                  |    Joplin Client Applications      |
+                                  | (Desktop-Electron / Mobile-RN / CLI)|
+                                  +-----------------+------------------+
+                                                    |
+                         +--------------------------+--------------------------+
+                         |                                                     |
+                         v                                                     v
+          +------------------------------+                      +------------------------------+
+          |      packages/renderer       |                      |   packages/lib/services/ai   |
+          |  (MdToHtml, TinyMCE Lists,   |                      | (MCP Server, Agent Tooling,  |
+          |     CodeMirror 6 Engine)     |                      |  Locked Note Sanitization)   |
+          +--------------+---------------+                      +--------------+---------------+
+                         |                                                     |
+                         +--------------------------+--------------------------+
+                                                    |
+                                                    v
+                                  +------------------------------------+
+                                  |            packages/lib            |
+                                  |  - Models (Note, Folder, Tag, Item)|
+                                  |  - SearchEngine (SQLite FTS4/FTS5) |
+                                  |  - ExternalEditWatcher             |
+                                  |  - EncryptionService (E2EE)        |
+                                  +-----------------+------------------+
+                                                    |
+                         +--------------------------+--------------------------+
+                         |                                                     |
+                         v                                                     v
+          +------------------------------+                      +------------------------------+
+          |     Local Persistence        |                      |     Sync Engine Drivers      |
+          | SQLite Driver / File Storage |                      | (Joplin Cloud, Nextcloud,    |
+          |  Key-Value Settings Engine   |                      |  WebDAV, S3, Dropbox, etc.)  |
+          +------------------------------+                      +------------------------------+
 ```
 
 ### Architectural Subsystem Boundaries & Decoupling
-
-1. **Storage & Domain Abstraction Layer (`packages/lib`)**:
-   - Manages state through an active record/data mapper model backed by SQLite (via `sqlite3` on Desktop/CLI and SQLite native bindings on React Native).
-   - State mutations are decoupled from persistence through an abstract `BaseModel` that handles revision creation, conflict resolution, timestamp maintenance (`user_updated_time` vs `updated_time`), and encryption state (`encryption_applied`).
-2. **Synchronization State Machine (`packages/lib/services/synchronizer`)**:
-   - Implements a delta-sync algorithm that operates across remote drivers (Nextcloud/WebDAV, Dropbox, OneDrive, Joplin Server/Cloud, Amazon S3).
-   - Decoupled from transport through an abstract filesystem-like interface (`SyncTargetRegistry`, `FileApi`).
-   - Handles multi-device concurrent updates via conflict resolution: when concurrent edits collide, the local note is converted into a `Conflict: [Original Title]` clone and preserved, while the incoming remote note takes canonical ownership of the identifier.
-3. **Renderer & Markup Compilation Engine (`packages/renderer`)**:
-   - Implements a deterministic pipeline converting raw CommonMark/GFM into sanitized DOM trees and HTML representations (`MdToHtml`).
-   - Coordinates plugins (KaTeX math rendering, mermaid diagrams, checkbox parsing, resource link rewriting).
-   - Resources referenced via Joplin URIs (`joplin://<resource-id>`) are intercepted and resolved against local media caches, appending proper file extensions derived from metadata to prevent MIME-type mismatch in Electron/Chromium renderers.
-4. **WYSIWYG Rich-Text Editing Engine (`Assets/TinyMCE/JoplinLists`)**:
-   - Custom extensions atop TinyMCE addressing HTML list specification quirks (`ul`, `ol`, `dl`).
-   - Implements transactional DOM operations wrapped in `editor.undoManager.transact(...)` that manipulate DOM ranges while maintaining caret stability via marker nodes (`<span data-mce-type="bookmark">`).
+1. **Core Domain & Persistence Layer (`packages/lib`)**:
+   - Implements Active Record/Data Mapper hybrid models (`BaseModel`, `Note`, `Folder`, `Setting`).
+   - SQLite persistence layer abstraction utilizing raw parameterized queries, prepared statements, and custom tokenizer-driven Full-Text Search (FTS4/FTS5).
+   - End-to-End Encryption (E2EE) boundary: All items serialized to disk or sent over sync adapt an encrypted payload format (`JED01` / `JLD01` envelope). The database maintains encrypted ciphertext bodies alongside boolean `is_locked` status flags.
+2. **AI Tooling & Model Context Protocol Subsystem (`packages/lib/services/ai`, `packages/lib/services/mcp`)**:
+   - Exposes local Joplin resources to LLMs through JSON-RPC 2.0 (MCP standard).
+   - Maintains strict security barriers: prevents encrypted or trashed notes from leaking ciphertext to agent contexts or undergoing destructive LLM partial string replacements.
+3. **Editor Subsystem & Rich Text Engine (`Assets/TinyMCE/JoplinLists`, CodeMirror 6)**:
+   - In-memory DOM-level AST manipulation for nested checklists, ordered/unordered lists, and definition lists (`DL`, `DT`, `DD`).
+   - Solves contenteditable selection restoration, boundary normalizations, and nested structure deletions via custom TreeWalker and transactional bookmark mutations.
+4. **File System Synchronization & External Process Watcher (`ExternalEditWatcher`)**:
+   - Coordinates two-way synchronization between SQLite records and external editor files on the host OS.
+   - Guarded against file watcher races, external process file-lock latencies, and sync conflict races where an external edit arrives while a note is locked by an incoming remote sync.
+5. **Joplin Server & Incremental Event Bus (`packages/server`)**:
+   - Manages synchronization sync points via monotonic sequence counters (`ChangeModel.allFromCounter`) rather than volatile relational IDs to ensure zero missed-event loops upon cascading account/share purges.
 
 ---
 
 ## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### 1. Basename-Constrained Extension Extraction Invariant
+### 1. Invariant Defense Against AI Agent Context Poisoning and Ciphertext Mutation
 **RULE**:
-File extension parsing utilities MUST isolate the final path segment (`basename`) and strip search parameters or hash fragments BEFORE evaluating period (`.`) delimiter positions. They MUST NOT search backwards on full paths or unparsed URLs.
+When exposing encrypted or access-controlled entities to autonomous agent tool harnesses (MCP, Function Calling), the system MUST redact locked/encrypted bodies to opaque constant sentinels at the data ingestion boundary, and MUST unconditionally reject write operations on locked records—regardless of whether runtime security feature flags are toggled on or off.
 
 **WHY**:
-Parent directory structures or URL hostnames frequently contain period characters (e.g., `/var/releases/v1.0.0/archive` or `https://sub.domain.com/notes`). Calling `path.lastIndexOf('.')` or `path.split('.').pop()` across the entire path causes parent directory dot segments to be erroneously returned as the file extension (e.g., returning `0/archive` instead of empty string). This leads to corrupted cache lookups, faulty MIME-type detections, and silent file format corruption when saving attachments.
+LLMs treat raw ciphertext blocks (`JLD01...`) as random tokens, resulting in hallucinations, prompt context blowouts, or disastrous partial edits (e.g., regex substitutions or append operations). When an LLM executes a targeted search or batch read, searching against raw ciphertext leaks cryptographic metadata. Furthermore, relying on runtime UI feature flags (`featureFlag.noteLock`) to enforce edit protection allows headless agent sessions or misconfigured CLI runtimes to overwrite encrypted blobs with plaintext strings, corrupting user data permanently.
 
 **WHEN TO APPLY**:
-Apply in all filesystem abstraction layers, URI resolution engines, resource downloaders, and file attachment handling routines.
+Apply across all agent tool executors, Model Context Protocol servers, RAG ingestion pipelines, and REST APIs exposing encrypted-at-rest or synchronized records.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
-/**
- * Safely extracts the extension from a file path or URL string.
- * Ensures dots in directory paths, hostnames, query strings, or hashes do not pollute the result.
- */
-export function safeFileExtension(inputPath: string): string {
-  if (!inputPath || typeof inputPath !== 'string') return '';
+// packages/lib/services/ai/tools/utils/loadNoteForReading.ts & updateNote.ts
+export const lockedNoteBodyPlaceholder = '[Locked Note: Decryption Required]';
 
-  // 1. Strip protocol, queries, and hash fragments if present
-  const sanitized = inputPath.split('#')[0].split('?')[0];
+export async function loadEntityForAgent(id: string): Promise<AgentEntityPayload | null> {
+    const record = await RecordModel.load(id);
+    if (!record || record.is_conflict || (record.deleted_time && record.deleted_time > 0)) {
+        return null;
+    }
 
-  // 2. Normalize path separators and isolate the final segment (basename)
-  const lastSlashIndex = Math.max(
-    sanitized.lastIndexOf('/'),
-    sanitized.lastIndexOf('\\')
-  );
-  const baseName = lastSlashIndex !== -1 ? sanitized.slice(lastSlashIndex + 1) : sanitized;
+    // Invariant: Read-masking checks feature flag; if enabled, shield ciphertext completely
+    const isLocked = isLockingEnabled() && Boolean(record.is_locked);
 
-  // 3. Reject dotfiles without extensions (e.g., ".gitignore", ".env")
-  const dotIndex = baseName.lastIndexOf('.');
-  if (dotIndex <= 0 || dotIndex === baseName.length - 1) {
-    return '';
-  }
+    return {
+        metadata: {
+            id: record.id,
+            title: record.title,
+            updated_time: record.updated_time,
+        },
+        // Sentinel replaces ciphertext to prevent LLM context pollution
+        body: isLocked ? lockedNoteBodyPlaceholder : (record.body ?? ''),
+        isLocked,
+    };
+}
 
-  return baseName.slice(dotIndex + 1).toLowerCase();
+export async function executeAgentUpdate(input: UpdateInput): Promise<void> {
+    const existing = await RecordModel.load(input.id);
+    if (!existing || existing.is_conflict || (existing.deleted_time && existing.deleted_time > 0)) {
+        throw new ToolError(`Record not found: ${input.id}`);
+    }
+
+    // CRITICAL: Unconditional rejection regardless of user-space feature flag toggles.
+    // Partial agent replacements (patching, search-and-replace) destroy encrypted payloads.
+    if (existing.is_locked) {
+        throw new ToolError('Locked records cannot be updated by automated agents.');
+    }
+
+    await RecordModel.save({ id: input.id, body: input.newBody });
 }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
-// ANTI-PATTERN: Scans whole path string; fails if directories contain periods
-function unsafeFileExtension(fullPath: string): string {
-  const parts = fullPath.split('.');
-  return parts.length > 1 ? parts.pop()! : ''; // FAILS on "/my.dir/file_without_ext" -> returns "dir/file_without_ext"
+// ANTI-PATTERN: Leaks ciphertext to LLM context and allows blind edits if feature flag is false
+export async function executeAgentUpdateBad(input: UpdateInput): Promise<void> {
+    const existing = await RecordModel.load(input.id);
+    // BUG: If featureFlag is disabled, cipher payload is sent to LLM, and LLM writes plaintext back!
+    if (Setting.value('featureFlag.noteLock') && existing.is_locked) {
+        throw new Error('Locked');
+    }
+    // Result: An agent doing a replaceText() destroys the encryption envelope JLD01...
+    await RecordModel.save({ id: input.id, body: input.newBody });
 }
 ```
 
 **VERIFICATION METHOD**:
-Parameterized test suite asserting boundary conditions across POSIX, Windows, and URI strings:
+Automated integration test executing parameterized MCP requests across both flag states:
 ```typescript
-test.each([
-  ['/var/releases/v1.0.0/payload', ''],
-  ['C:\\Users\\john.doe\\Documents\\report.pdf', 'pdf'],
-  ['https://api.v2.domain.org/download/item.tar.gz', 'gz'],
-  ['.env', ''],
-  ['/home/user/.config/settings.json', 'json'],
-  ['/path/to/folder.with.dots/', ''],
-])('safeFileExtension("%s") should return "%s"', (path, expected) => {
-  expect(safeFileExtension(path)).toBe(expected);
+test('agent tool rejects mutations on locked entities regardless of feature flag', async () => {
+    const record = await RecordModel.save({ title: 'Secret', body: 'CIPHERTEXT', is_locked: 1 });
+    for (const flag of [true, false]) {
+        Setting.setValue('featureFlag.noteLock', flag);
+        const res = await AgentServer.handleRequest({
+            method: 'tools/call',
+            params: { name: 'update_entity', arguments: { id: record.id, body: 'Malicious Plaintext' } }
+        });
+        expect(res.result.isError).toBe(true);
+        expect(res.result.content[0].text).toContain('Locked records cannot be updated');
+    }
+    expect((await RecordModel.load(record.id)).body).toBe('CIPHERTEXT');
 });
 ```
 
 ---
 
-### 2. Ephemeral Marker-Based DOM Tree Mutation Contract
+### 2. Monotonic Log Offsets vs. Volatile Entity Keys in Incremental Sync Queues
 **RULE**:
-Any non-trivial, multi-node DOM tree transformation (such as list item outdenting, merging, or unwrapping) MUST convert dynamic selection ranges into static DOM bookmark nodes (`<span data-mce-type="bookmark">`) before modifying structural tree topology, and MUST strip those marker spans immediately upon range restoration.
+Distributed sync and change-event processing workers MUST track progress using monotonically increasing sequence counters or monotonic stream offsets. Workers MUST NOT use foreign entity primary keys (such as `change_id` or `record_id`) as the watermark marker.
 
 **WHY**:
-Native browser `Selection` and `Range` objects hold direct memory pointers to text nodes and offsets within container nodes. When removing nodes, moving child nodes across blocks, or splitting lists, native DOM nodes are reparented or deleted. This immediately invalidates range endpoints, causing silent caret jumps to document root (`body`), cursor freezing, or `IndexSizeError: The offset is larger than the node's length`.
+When upstream records are deleted (e.g., GDPR cascading purge, account deletion, or log compaction), foreign key change IDs are permanently excised from the table. If a queue consumer queries `SELECT * FROM changes WHERE id > :lastProcessedId`, the query fails to locate `:lastProcessedId` or misinterprets missing rows, causing consumers to reset their cursor to offset 0 (`allFromId` falling back to start). In sync systems, replaying history from inception against modern state results in catastrophic side-effects, such as revoking active permissions, triggering infinite resync loops, or corrupting aggregate quotas.
 
 **WHEN TO APPLY**:
-All custom WYSIWYG editor implementations, contentEditable controllers, and rich-text parsing modules interacting with mutable DOM trees.
+Distributed transaction logs, database change data capture (CDC), replication queues, audit log forwarders, and background quota calculation workers.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
-interface DOMRangeBookmark {
-  startId: string;
-  endId?: string;
+// packages/server/src/models/ChangeModel.ts
+export interface ChangeLogCursor {
+    counter: number;
 }
 
-export function executeDomMutationWithBookmark(
-  dom: Document,
-  range: Range,
-  mutationFn: () => void
-): Range {
-  const startId = `_bm_start_${Date.now()}_${Math.random()}`;
-  const startSpan = dom.createElement('span');
-  startSpan.setAttribute('data-type', 'bookmark');
-  startSpan.id = startId;
-  startSpan.style.display = 'none';
-
-  // Insert bookmark at cursor position
-  const clonedStart = range.cloneRange();
-  clonedStart.collapse(true);
-  clonedStart.insertNode(startSpan);
-
-  try {
-    // Perform complex DOM restructuring while bookmark span moves with its parent
-    mutationFn();
-
-    // Reconstruct and normalize range from relocated bookmark span
-    const targetStartSpan = dom.getElementById(startId);
-    if (!targetStartSpan || !targetStartSpan.parentNode) {
-      throw new Error('DOM structural mutation severed bookmark reference');
+export class ChangeModel {
+    // Process changes strictly by monotonically incrementing counter
+    public static async allFromCounter(counter: number, limit: number = 100): Promise<ChangeRecord[]> {
+        return await db('changes')
+            .where('counter', '>', counter)
+            .orderBy('counter', 'asc')
+            .limit(limit)
+            .select(['id', 'counter', 'item_id', 'type']);
     }
 
-    const parent = targetStartSpan.parentNode;
-    const restoredIndex = Array.prototype.indexOf.call(parent.childNodes, targetStartSpan);
-    
-    // Purge bookmark before re-applying browser range
-    parent.removeChild(targetStartSpan);
+    // Defensive cursor resumption with backward-compatible migration
+    public static async resolveWorkerCursor(settingKey: string, legacyKey: string): Promise<number> {
+        const storedCounter = await Setting.value(settingKey);
+        if (storedCounter !== null && storedCounter !== undefined) {
+            return Number(storedCounter);
+        }
 
-    const newRange = dom.createRange();
-    newRange.setStart(parent, restoredIndex);
-    newRange.collapse(true);
-    return newRange;
-  } catch (error) {
-    // Cleanup span in case of mutation failure to prevent DOM leakage
-    const lingering = dom.getElementById(startId);
-    if (lingering && lingering.parentNode) lingering.parentNode.removeChild(lingering);
-    throw error;
-  }
+        // Migration fallback: Old system saved change_id
+        const legacyId = await Setting.value(legacyKey);
+        if (legacyId) {
+            const legacyRow = await db('changes').where('id', legacyId).first();
+            if (legacyRow) {
+                return legacyRow.counter;
+            }
+            // CRITICAL DEFENSIVE INVARIANT: If the change pointed to by legacyId was deleted,
+            // DO NOT return 0! Returning 0 replays the entire database history.
+            // Fast-forward to the latest counter and log an alert.
+            const latest = await db('changes').max('counter as maxCounter').first();
+            return latest?.maxCounter ?? 0;
+        }
+
+        return 0;
+    }
 }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
-// ANTI-PATTERN: Retaining raw offsets across node reparenting
-function unsafeListMerge(fromLi: HTMLElement, toLi: HTMLElement, range: Range) {
-  const savedOffset = range.startOffset; // Offset belongs to fromLi text node
-  while (fromLi.firstChild) {
-    toLi.appendChild(fromLi.firstChild); // Reparents child nodes
-  }
-  fromLi.remove(); // Destroys original container
-  // DANGER: Throws DOMException or points caret to wrong node/offset
-  range.setStart(toLi, savedOffset);
+// ANTI-PATTERN: Querying changes relative to a volatile change_id
+public static async allFromIdBad(lastProcessedChangeId: string): Promise<ChangeRecord[]> {
+    const item = await db('changes').where('id', lastProcessedChangeId).first();
+    // BUG: If `item` was deleted by a user deletion trigger, item is undefined!
+    // The query returns `where('id', '>', undefined)` or defaults to beginning of table!
+    const query = db('changes').orderBy('id', 'asc');
+    if (item) {
+        query.where('id', '>', item.id);
+    } // Else: silently replays all changes from change #1!
+    return await query;
 }
 ```
 
 **VERIFICATION METHOD**:
-Integration test executing list element merging under selection:
+Verify that deleting the exact boundary record does not restart synchronization:
 ```typescript
-it('preserves selection integrity without throwing IndexSizeError when merging lists', () => {
-  const container = document.createElement('div');
-  container.innerHTML = '<ul><li>First item</li><li id="target">Second item</li></ul>';
-  document.body.appendChild(container);
+test('cursor resumes correctly when watermark record is hard-deleted', async () => {
+    const c1 = await createChange(1);
+    const c2 = await createChange(2);
+    const c3 = await createChange(3);
 
-  const range = document.createRange();
-  const targetNode = document.getElementById('target')!.firstChild!;
-  range.setStart(targetNode, 3);
-  range.collapse(true);
+    let cursor = c2.counter;
+    // Hard delete the row pointed to by the cursor
+    await db('changes').where('id', c2.id).delete();
 
-  expect(() => {
-    executeDomMutationWithBookmark(document, range, () => {
-      const lis = container.querySelectorAll('li');
-      lis[0].appendChild(lis[1].firstChild!);
-      lis[1].remove();
-    });
-  }).not.toThrow();
-  expect(container.querySelectorAll('span[data-type="bookmark"]').length).toBe(0);
+    // Must fetch only c3, without restarting from c1 or throwing
+    const next = await ChangeModel.allFromCounter(cursor, 10);
+    expect(next.length).toBe(1);
+    expect(next[0].id).toBe(c3.id);
 });
 ```
 
 ---
 
-### 3. Coordinate-Based Pseudo-Element Event Delegation
+### 3. File Watcher TOCTOU Quarantine Against Concurrent Sync Writes
 **RULE**:
-When interactive controls (such as togglable checkboxes, icons, or drag handles) are rendered using negative margins, CSS pseudo-elements (`::before`), or non-DOM stylistic overlays within clickable parent labels, event handlers MUST determine intent using element-relative coordinates (`event.offsetX`) rather than disabling pointer events on the parent wrapper.
+File watchers ingesting external edits MUST re-verify entity locks and path registrations immediately before parsing content and committing database transactions. A write lock or status change arriving mid-read MUST instantly abort ingestion.
 
 **WHY**:
-A common shortcut to intercept clicks on styled list checkboxes is setting `pointer-events: none` on the text/label container. However, this disables text selection, context menus, and click navigation on hyperlinks embedded within the task item. Evaluating whether the pointer click landed in the negative margin coordinate space (`event.offsetX < 0`) cleanly isolates the checkbox toggle action while leaving all inline DOM interactions intact.
+External editing features decouple disk state from database state. Between the moment an OS file watcher detects a modification event (`onChange`) and the moment the worker reads the content from disk (`readFile`) and executes `unserializeForEdit`, a remote sync operation can pull a newly locked, encrypted, or conflicted version of that record into the local SQLite store. If the file watcher does not verify `is_locked` and registry ownership *both* before file read *and* after file read, it will overwrite the newly arrived remote cipher payload with stale plaintext from disk.
 
 **WHEN TO APPLY**:
-UI implementations rendering custom markdown checkboxes, tree view toggles, or expandable list decorators without native `<input type="checkbox">` elements.
+Any desktop or daemon service synchronizing local host file system files with an underlying database while receiving concurrent remote network sync events.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
-export function attachCheckboxClickHandler(
-  rootElement: HTMLElement,
-  toggleCallback: (targetLi: HTMLElement) => void
-): () => void {
-  const clickListener = (event: MouseEvent) => {
-    const target = event.target as HTMLElement | null;
-    if (!target) return;
+// packages/lib/services/ExternalEditWatcher.ts
+public async handleFileChanged(filePath: string, id: string): Promise<void> {
+    const note = await Note.load(id);
+    if (!note) return;
 
-    const li = target.closest<HTMLElement>('li.md-checkbox-item');
-    if (!li) return;
-
-    // In Joplin's styling, checkboxes live in the negative margin (e.g. -20px to 0px).
-    // Clicking the text/content yields offsetX >= 0.
-    // Clicking the checkbox box yields offsetX < 0.
-    if (event.offsetX < 0) {
-      event.preventDefault();
-      event.stopPropagation();
-      toggleCallback(li);
+    // Gate 1: Check lock status prior to expensive I/O
+    if (note.is_locked) {
+        this.logger().info(`ExternalEditWatcher: Dropping change to locked note: ${id}`);
+        return;
     }
-  };
 
-  rootElement.addEventListener('click', clickListener);
-  return () => rootElement.removeEventListener('click', clickListener);
+    let noteContent: string;
+    try {
+        noteContent = await shim.fsDriver().readFile(filePath, 'utf-8');
+    } catch (error) {
+        this.logger().error(`ExternalEditWatcher: Cannot read file: ${filePath}`, error);
+        return;
+    }
+
+    // Gate 2: TOCTOU Verification.
+    // While reading from disk, a sync thread might have locked the note or unregistered it.
+    if (!this.noteFilePaths_.has(id)) {
+        this.logger().warn(`ExternalEditWatcher: Watcher registration was revoked for note: ${id}`);
+        return;
+    }
+
+    const reloadedNote = await Note.load(id);
+    if (!reloadedNote || reloadedNote.is_locked) {
+        this.logger().warn(`ExternalEditWatcher: Note became locked during read; discarding disk edit: ${id}`);
+        return;
+    }
+
+    const updatedNote = await Note.unserializeForEdit(noteContent);
+    await Note.save(updatedNote);
 }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
-// ANTI-PATTERN: Completely disables pointer events on content to force checkbox click
-// Breaks hyperlinks, copy-paste, and sub-element selection!
-const badCheckboxCss = `
-  li.md-checkbox-item > span.content-wrap {
-    pointer-events: none; /* FORBIDDEN: User cannot click links inside the checkbox */
-  }
-`;
+// ANTI-PATTERN: Reading file and committing without mid-flight registration & lock re-checks
+public async handleFileChangedBad(filePath: string, id: string): Promise<void> {
+    // BUG: If incoming sync updates SQLite record to `is_locked = 1` during readFile(),
+    // this plain noteContent overwrites the encrypted note, destroying sync state.
+    const noteContent = await fs.readFile(filePath, 'utf-8');
+    const updatedNote = await Note.unserializeForEdit(noteContent);
+    await Note.save(updatedNote); // Blindly commits over newly arrived remote locks
+}
 ```
 
 **VERIFICATION METHOD**:
-DOM mouse event simulation with positive and negative `offsetX`:
+Inject a concurrent database lock update during asynchronous file read simulation:
 ```typescript
-it('only invokes toggle callback when click occurs within negative offset area', () => {
-  const toggleMock = jest.fn();
-  const wrapper = document.createElement('div');
-  wrapper.innerHTML = '<li class="md-checkbox-item"><a href="https://example.com">Link</a></li>';
-  document.body.appendChild(wrapper);
+test('ExternalEditWatcher drops external change if note becomes locked during I/O', async () => {
+    const note = await Note.save({ title: 'Plain', body: 'Original', is_locked: 0 });
+    const watcher = new ExternalEditWatcher();
+    watcher.track(note.id, '/tmp/note.md');
 
-  const cleanup = attachCheckboxClickHandler(wrapper, toggleMock);
-  const li = wrapper.querySelector('li')!;
+    // Simulate concurrent lock while I/O is scheduled
+    await Note.save({ id: note.id, is_locked: 1 });
+    await watcher.handleFileChanged('/tmp/note.md', note.id);
 
-  // Simulate click on text label (offsetX = 10)
-  li.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 10 }));
-  expect(toggleMock).not.toHaveBeenCalled();
-
-  // Simulate click on checkbox area (offsetX = -10)
-  Object.defineProperty(MouseEvent.prototype, 'offsetX', { value: -10, configurable: true });
-  li.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-  expect(toggleMock).toHaveBeenCalledTimes(1);
-
-  cleanup();
+    const checkNote = await Note.load(note.id);
+    expect(checkNote.is_locked).toBe(1);
+    expect(checkNote.body).toBe('Original');
 });
 ```
 
@@ -332,234 +361,248 @@ it('only invokes toggle callback when click occurs within negative offset area',
 
 ## 3. Forensic Real Incidents & Production Patches
 
-### Incident 1: Forum Pre-Release Automation Null Pointer Crash on Draft Releases (BUG-JOPLIN-01)
-- **Context**: Release orchestration tooling in `packages/tools/postPreReleasesToForum.ts`.
-- **What Was Expected**: The GitHub release monitor checks all repository releases, parses semantic version tags, and announces pre-releases to the Discourse user forum. Draft releases should be safely ignored until published.
-- **What Actually Happened**: The script crashed with an uncaught `TypeError: Cannot read properties of null (reading 'split')` or string parsing crash when inspecting `release.body`. GitHub Releases API returns `body: null` for draft releases until notes are manually populated and published.
-- **Evidence in Repo**: Commit SHA `21100446`, Issue #17256.
-- **Root Cause**: The processing loop assumed every release returned by the GitHub Octokit client had a defined Markdown string body and lacked a draft bypass condition.
-- **Remediation Code Diff**:
-```typescript
-@@ -102,6 +102,9 @@ const getReleasesFromMarkdown = async (filePath: string) => {
-  const processReleases = async (releases: GitHubRelease[], platform: Platform, startFromVersion: string, state: State) => {
-  	for (const release of releases) {
-+		// Drafts have a null body until the release notes are added. Skip without marking as processed so they're picked up once published.
-+		if (release.draft || !release.body) continue;
-+
-  		const minorVersion = getMinorVersion(release.tag_name);
-  		const patchVersion = getPatchVersion(release.tag_name);
-```
-- **Lesson**: External API models representing entity lifecycle transitions (like GitHub Releases) MUST be treated as partial/nullable state machines. Never evaluate content payloads without verifying lifecycle completion (`release.draft === false`).
-
----
-
-### Incident 2: File Extension Extraction Corruption from Dots in Directory Paths (BUG-JOPLIN-02)
-- **Context**: Path parsing utility `packages/utils/path.ts` and test harness `packages/utils/path.test.ts`.
-- **What Was Expected**: Calling `fileExtension(path)` on an input like `/path/to/folder.with.dots/binary` should return empty string `""` because the leaf file has no extension.
-- **What Actually Happened**: The function executed a naive string split on period (`.`) or searched for `lastIndexOf('.')` across the full input string. For extensionless files inside dotted directories (e.g., `/home/user/v1.0.0/build`), it returned `0/build` or `dots/binary` as the file extension.
-- **Evidence in Repo**: Closed PR #17249, resolving Issue #17248.
-- **Root Cause**: Failure to separate the dirname from the basename before parsing delimiter tokens.
-- **Remediation Code Diff**:
-```typescript
-// - const parts = path.split('.');
-// - return parts.length > 1 ? parts.pop() : '';
-// + const base = basename(path);
-// + const dotIndex = base.lastIndexOf('.');
-// + return dotIndex !== -1 && dotIndex !== 0 ? base.substr(dotIndex + 1) : '';
-```
-- **Lesson**: Structural path tokens (`.`, `-`, `_`) have meaning ONLY within their atomic namespace. Always reduce paths to their leaf component (`basename`) before extracting leaf metadata.
-
----
-
-### Incident 3: PDF Embed Media Renderer URI File Extension Truncation (BUG-JOPLIN-03)
-- **Context**: Markdown to HTML compiler and CLI test suite (`packages/app-cli/tests/MdToHtml.ts`, `packages/app-cli/tests/md_to_html/pdf_embed.html`).
-- **What Was Expected**: When rendering an embedded PDF attachment (`<object data="file:///path/to/resource.pdf" type="application/pdf">`), the generated URI must preserve the exact `.pdf` extension so that Chromium's internal PDF plugin activates.
-- **What Actually Happened**: The mocked resource path generator in the test suite and renderer resolver was returning bare file paths (`file:///some/path/here`), causing PDF viewer instantiation failure in unit tests and inconsistent rendering in desktop webviews.
-- **Evidence in Repo**: Commit SHA `8dd816e0`.
-- **Root Cause**: The mock resource resolver ignored the resource model's `file_extension` metadata property, generating headless paths without the extension required by webview plugins.
-- **Remediation Code Diff**:
-```typescript
-@@ -11,7 +11,7 @@ function newTestMdToHtml(options: Partial<MdToHtmlConstructorOptions> = null) {
- 		ResourceModel: {
- 			isResourceUrl: isResourceUrl,
- 			urlToId: resourceUrlToId,
--			fullPath: () => '/some/path/here',
-+			fullPath: (resource: { file_extension?: string }) => `/some/path/here${resource.file_extension ? `.${resource.file_extension}` : ''}`,
- 		} as unknown as MdToHtmlConstructorOptions['ResourceModel'],
- 		fsDriver: shim.fsDriver(),
-@@ -58,7 +58,7 @@ describe('MdToHtml', () => {
- 			} else if (mdFilename.startsWith('pdf_')) {
- 				mdToHtmlOptions.resources = {
- 					'00000000000000000000000000000001': {
--						item: { mime: 'application/pdf' },
-+						item: { mime: 'application/pdf', file_extension: 'pdf' },
- 						localState: { },
- 					},
- 				};
-```
-- **Lesson**: Testing mocks must strictly mirror the contract of the real abstraction: if the consumer's downstream engine depends on file extensions for MIME detection, mock path generators must never emit extensionless dummy paths.
-
----
-
-### Incident 4: Evernote ENEX Importer Markdown Injection and Encoding Mismatch (BUG-JOPLIN-04)
-- **Context**: Importer module for Evernote XML exports (`packages/lib/services/interop/ImportExportService.ts` / ENEX reader).
-- **What Was Expected**: Plain text imported from Evernote notes must retain literal markdown characters (such as `# Heading`, `*emphasis*`, or HTML entities like `&lt;b&gt;`) without corrupting document structure or triggering unexpected formatting changes. Non-UTF-8 XML exports must decode cleanly.
+### Incident 1: Leaking & Corrupting Locked Notes Through AI Tools & MCP Protocol (BUG-JOP-01)
+- **Context**: `packages/lib/services/ai/tools/`, `packages/lib/services/mcp/McpServer.ts`, `packages/lib/services/search/SearchEngineUtils.ts`
+- **What Was Expected**: Encrypted notes (`is_locked = 1`) must never leak raw ciphertext to MCP/AI agents, must not match full-text search queries targeting ciphertext terms, and must never be modified by AI tool handlers (`updateNote`).
 - **What Actually Happened**:
-  1. Literal XML entities (`&lt;b&gt;`) were converted to raw HTML tags (`<b>`), breaking HTML sanitation and layout.
-  2. Plain text characters like `#` or `1.` were converted into GFM headers and numbered lists.
-  3. XML exports encoded in Windows-1252 or ISO-8859-1 were read assuming UTF-8, resulting in garbled text (mojibake).
-  4. Encrypted blocks (`<en-crypt>`) lost their encryption hint and cipher parameters, rendering them permanently unrecoverable.
-- **Evidence in Repo**: Closed PR #17246, resolving Issue #17245.
-- **Root Cause**: ENEX parser assumed universal UTF-8 input without reading the XML declaration header (`<?xml version="1.0" encoding="..."?>`), lacked contextual Markdown escaping, and discarded XML attribute metadata during AST conversion.
+  1. `searchNotes` returned search snippets matching strings inside the raw ciphertext `JLD01...`.
+  2. `readNote` passed raw encrypted strings into LLM tool responses, exhausting agent context windows and hallucinating parsing errors.
+  3. `updateNote` allowed partial text replacement on locked notes when the note-lock feature flag was disabled, destroying the ciphertext envelope.
+- **Evidence in Repo**: Commit `d41d0a91`, PR #17373, Issue #17365.
+- **Root Cause**:
+  1. `SearchEngineUtils.previews` filtered by `noteIds` without appending `is_locked = 0` to SQL where-clauses.
+  2. `loadNoteForReading` returned `note.body` without verifying `bodyIsLocked`.
+  3. `updateNote` lacked an invariant check against `existing.is_locked`.
 - **Remediation Code Diff**:
-  - Added XML declaration encoding sniffing to select the proper text decoder stream.
-  - Implemented contextual escaping that escapes Markdown sigils (`#`, `*`, `_`, `[`) only when at line beginnings or bounding words.
-  - Preserved `<en-crypt hint="..." cipher="...">` as structured fenced blocks containing full recovery metadata.
-- **Lesson**: Data migration/import engines must treat external XML/HTML as potentially conflicting markup dialects. Always sniff source encoding from the file header before decoding, and preserve cryptographic metadata even when content cannot be decrypted at import time.
+```diff
+--- a/packages/lib/services/search/SearchEngineUtils.ts
++++ b/packages/lib/services/search/SearchEngineUtils.ts
+@@ -56,7 +56,7 @@ export default class SearchEngineUtils {
+ 		const previewOptions: PreviewsOptions = { order: [],
+ 			fields: fields,
+-			conditions: [`id IN (${Note.escapeIdsForSql(noteIds)})`],
++			conditions: [`id IN (${Note.escapeIdsForSql(noteIds)})`, 'is_locked = 0'],
+ 			...options };
+ 
+ 		const notes = await Note.previews(null, previewOptions);
+
+--- a/packages/lib/services/ai/tools/utils/loadNoteForReading.ts
++++ b/packages/lib/services/ai/tools/utils/loadNoteForReading.ts
+@@ -8,6 +8,8 @@ const loadNoteForReading = async (id: string) => {
+ 	const note = await Note.load(id);
+ 	if (!note || note.is_conflict || (note.deleted_time && note.deleted_time > 0)) return null;
++	const bodyIsLocked = isNoteLockEnabled() && !!note.is_locked;
+ 
+ 	const folder = note.parent_id ? await Folder.load(note.parent_id) : null;
+@@ -22,7 +25,8 @@ const loadNoteForReading = async (id: string) => {
+ 			created_time: note.created_time,
+ 			updated_time: note.updated_time,
+ 		},
+-		body: note.body ?? '',
++		body: bodyIsLocked ? lockedNoteBodyPlaceholder : note.body ?? '',
++		bodyIsLocked,
+ 	};
+ };
+
+--- a/packages/lib/services/ai/tools/global/updateNote.ts
++++ b/packages/lib/services/ai/tools/global/updateNote.ts
+@@ -81,6 +81,9 @@ const tool = buildTool({
+ 		if (!existing || existing.is_conflict || (existing.deleted_time && existing.deleted_time > 0)) {
+ 			throw new ToolError(`Note not found: ${input.id}`);
+ 		}
++		// AI edits are unpredictable, and a partial body edit would corrupt the cipher.
++		// Reject locked notes even when note lock is disabled for additional safety.
++		if (existing.is_locked) throw new ToolError('Locked notes cannot be updated');
+```
+- **Lesson**: AI Agent interfaces must enforce immutable, un-bypassable boundary protections on secure records; feature flags must govern UI presentations, never authorization/integrity constraints.
 
 ---
 
-### Incident 5: Upstream KaTeX Crash in Markdown Math Pipeline (BUG-JOPLIN-05)
-- **Context**: Renderer package dependencies (`packages/renderer/package.json`).
-- **What Was Expected**: Math formula rendering via KaTeX should process LaTeX math formulas deterministically without throwing uncaught tokenizer errors or security vulnerabilities in renderer worker threads.
-- **What Actually Happened**: Upstream bug in KaTeX `0.18.6` resulted in parser crashes on specific mathematical formatting expressions and dependency vulnerability warnings.
-- **Evidence in Repo**: Commit SHA `f7a86f2f`, PR #17267.
-- **Root Cause**: Regressions in KaTeX formula tokenization handled by renderer plugins.
+### Incident 2: CI Mobile Test Hangs on xcodebuild Simulator Failures (BUG-JOP-02)
+- **Context**: `.github/workflows/ui-tests.yml`, `packages/app-mobile/tools/uiTests.ts`, `packages/utils/execCommand.ts`
+- **What Was Expected**: When the iOS simulator fails to launch on macOS CI runners, the test runner must time out, abort cleanly, kill the process tree, and trigger the retry harness.
+- **What Actually Happened**: `xcodebuild` hung indefinitely waiting for a bootstrapped simulator IPC connection ("Early unexpected exit"). CI runners occupied GitHub Actions macos-26 instances for up to 6 hours until killed by the global runner timeout, starving queue capacity.
+- **Evidence in Repo**: Commit `9e2b4b99`.
+- **Root Cause**: `execCommand.ts` passed execution arguments to `execa` without configuring an explicit process execution timeout parameter.
 - **Remediation Code Diff**:
-```json
-@@ -45,7 +45,7 @@
-     "html-entities": "1.4.0",
-     "json-stringify-safe": "5.0.1",
-     "json5": "2.2.3",
--    "katex": "0.18.6",
-+    "katex": "0.18.7",
-     "markdown-it": "13.0.2",
+```diff
+--- a/.github/workflows/ui-tests.yml
++++ b/.github/workflows/ui-tests.yml
+@@ -48,6 +48,7 @@ jobs:
+   Mobile:
+     if: github.repository == 'laurent22/joplin'
+     runs-on: macos-26
++    timeout-minutes: 90
+     steps:
+       - uses: actions/checkout@v6
+ 
+--- a/packages/app-mobile/tools/uiTests.ts
++++ b/packages/app-mobile/tools/uiTests.ts
+@@ -1,5 +1,5 @@
+ import { execCommand } from '@joplin/utils';
+-import { Second } from '@joplin/utils/time';
++import { Minute, Second } from '@joplin/utils/time';
+ 
+ 	const runUiTests = () => {
++		// xcodebuild sometimes hangs indefinitely after a simulator launch error. The timeout
++		// kills it so that the retry loop below can reset the simulators and try again.
+ 		return execCommand([
+ 			'xcrun',
+ 			'xcodebuild',
+ 			'-retry-tests-on-failure',
+ 			'-test-iterations', '3',
+-		], { env });
++		], { env, timeout: 15 * Minute });
+ 	};
+
+--- a/packages/utils/execCommand.ts
++++ b/packages/utils/execCommand.ts
+@@ -12,6 +12,7 @@ interface ExecCommandOptions {
+ 	detached?: boolean;
+ 	retryCount?: number;
++	timeout?: number;
+ }
+@@ -49,7 +50,7 @@ export default async (command: string | string[], options: ExecCommandOptions |
+ 		const executableName = args[0];
+ 		args.splice(0, 1);
+-		const promise = execa(executableName, args, { env: options.env as any });
++		const promise = execa(executableName, args, { env: options.env as any, timeout: options.timeout });
 ```
-- **Lesson**: Parsing libraries that compile untrusted input into DOM structures (math, markdown, syntax highlighters) must be continuously audited and patched against upstream parser crashes using automated dependency monitors (e.g., Renovate).
+- **Lesson**: Subprocess wrappers must accept explicit lifecycle timeouts; relying on CI orchestration-level timeouts introduces massive resource starvation during platform daemon lockups.
+
+---
+
+### Incident 3: TOCTOU Plaintext Overwrite of Sync-Locked Notes in ExternalEditWatcher (BUG-JOP-03)
+- **Context**: `packages/lib/services/ExternalEditWatcher.ts`
+- **What Was Expected**: Edits performed in external text editors (e.g., VSCode, Vim) must not be applied if the note is locked by an incoming remote sync.
+- **What Actually Happened**: If a user had an external editor open, edited the file, and saved it at the exact moment sync received an encryption lock from another client, `ExternalEditWatcher` read the disk file and called `Note.unserializeForEdit`, writing the plaintext back over the newly locked database record.
+- **Evidence in Repo**: Commit `fa0a0217`.
+- **Root Cause**: Time-of-check to time-of-use (TOCTOU) gap between watcher event trigger, asynchronous disk read (`readFile`), and note deserialization. Additionally, when a lock arrived, the watcher revoked the tracking entry, but pending promises already past the entry check continued to write.
+- **Remediation Code Diff**:
+```diff
+--- a/packages/lib/services/ExternalEditWatcher.ts
++++ b/packages/lib/services/ExternalEditWatcher.ts
+@@ -167,6 +167,12 @@ export default class ExternalEditWatcher {
+ 			return;
+ 		}
+ 
++		// A lock that arrived while this change was queued must not get the plaintext edit saved over it.
++		if (note.is_locked) {
++			this.logger().info(`ExternalEditWatcher: Dropping change to locked note: ${id}`);
++			return;
++		}
++
+ 		let noteContent: string;
+ 		try {
+ 			noteContent = await shim.fsDriver().readFile(path, 'utf-8');
+@@ -209,6 +215,9 @@ export default class ExternalEditWatcher {
+ 			return;
+ 		}
+ 
++		// Watching may have been stopped without a flush (e.g. the note got locked) while the file was being read.
++		if (!this.noteFilePaths_.has(id)) return;
++
+ 		this.logger().debug('ExternalEditWatcher: Updating note object.');
+ 
+ 		const updatedNote = await Note.unserializeForEdit(noteContent);
+```
+- **Lesson**: Re-verify registration and lock state after asynchronous I/O operations prior to persisting external modifications to transactional stores.
+
+---
+
+### Incident 4: Server Change Tracking Resets to Inception on Deleted Parent Changes (BUG-JOP-04)
+- **Context**: `packages/server/src/models/ChangeModel.ts`, `packages/server/src/tasks/`
+- **What Was Expected**: Background workers calculating shared items, folder access trees, and user storage quotas must maintain their cursor forward continuously.
+- **What Actually Happened**: When a user account or shared notebook was deleted, cascading foreign key constraints deleted records from the `changes` table. When background workers ran `ChangeModel.allFromId(lastProcessedChangeId)`, the query failed to match the deleted ID and fell back to change row #1. Re-evaluating historical changes against the current database stripped access permissions for legitimate users and caused massive CPU spikes.
+- **Evidence in Repo**: Closed Issue #17410.
+- **Root Cause**: Reliance on volatile relational primary key IDs (`change_id`) as the watermark instead of a monotonic event sequence counter.
+- **Remediation Strategy**: Replaced `allFromId` with `ChangeModel.allFromCounter()`, persisted `latestProcessedCounter`, preserved the old key exclusively for clean downgrade paths, and added logic to clamp cursor forward to `MAX(counter)` if legacy pointers vanished.
+- **Lesson**: Event consumers must never use mutable or deletable entity keys as log cursors; use immutable monotonically increasing counters.
+
+---
+
+### Incident 5: CodeMirror View Android Text Selection Deadlocks & Selection Failures (BUG-JOP-05)
+- **Context**: `packages/app-mobile/`, Markdown Editor View
+- **What Was Expected**: Text selection, cursor positioning, and touch-selection handles in Android WebView must reliably track touches and selection ranges.
+- **What Actually Happened**: In Android WebView environments, touch selection gestures resulted in deadlocks, cursor jumping, or stuck selection handles due to unhandled native composition and selection events in `@codemirror/view`.
+- **Evidence in Repo**: Issue #17424, fixing #17313 and #17215.
+- **Root Cause**: Upstream bug in CodeMirror 6 event handling when mapping Android native touch selection events to browser selection ranges during active virtual keyboard input.
+- **Remediation**: Upgraded `@codemirror/view` to `v6.44.4`, patching upstream selection mechanics without introducing cascading dependency breakage.
+- **Lesson**: Mobile WebView editors require strict isolation of IME composition events and pointer handling; upstream editor view engines must be pinned and validated against physical mobile platform touch behaviors.
 
 ---
 
 ## 4. Microscopic Code-Level Invariants (Syntax, Infinite Loop, UI/UX & Concurrency Guards)
 
 ### 1. Micro-Syntax & Token-Level Precision
-- **Truthiness Pitfall on Numeric Identifiers and Offsets**:
-  In DOM range operations (`Range.ts`, `Delete.ts`), offsets are integers that frequently equal `0`.
+- **Truthiness of Numeric Zero in Settings and Time Filters**:
+  In `packages/lib/services/ai/tools/utils/loadNoteForReading.ts`:
   ```typescript
-  // FATAL BUG: 0 is falsy in JavaScript!
-  if (!offset) { /* Triggers when offset === 0 */ }
+  // PRECISE: deleted_time can be 0 (not deleted) or a millisecond epoch timestamp.
+  // DO NOT write: if (note.deleted_time) -> if deleted_time is 0, evaluates to false (correct),
+  // but if deleted_time is undefined/null, must distinguish from explicit 0.
+  if (!note || note.is_conflict || (note.deleted_time && note.deleted_time > 0)) return null;
+  ```
+  A bare falsy check `if (note.deleted_time)` is hazardous if a database migration initializes timestamps to `0`. The explicit composite `(note.deleted_time && note.deleted_time > 0)` guarantees that only true forward epochs trigger trashing invariants.
 
-  // PRODUCTION-GRADE JOPLIN INVARIANT:
-  if (offset === null || offset === undefined) { /* Only catches nullish values */ }
-  ```
-- **Deep Immutability vs Shallow Array Copying**:
-  In `Selection.ts`, when collecting unique list roots, developers must guard against mutated arrays:
+- **Boolean Coercion vs Strict Identity in Bitfield/SQLite Flags**:
+  SQLite stores booleans as integer literals `0` or `1`. In TypeScript:
   ```typescript
-  // INVARIANT: Use spread with Set to produce a fresh, deduplicated array reference
-  const listRoots = Arr.map(lists, (list) => findLastParentListNode(editor, list).getOr(list));
-  return [...new Set(listRoots)];
+  // INVARIANT: Do not compare `note.is_locked === true` (1 === true is FALSE in TS/JS).
+  // Use explicit double negation or integer equality:
+  const bodyIsLocked = isNoteLockEnabled() && !!note.is_locked;
+  // Or in SQL query generation:
+  conditions: [`id IN (${Note.escapeIdsForSql(noteIds)})`, 'is_locked = 0']
   ```
-- **Node Type Bitmasking Precision**:
-  Instead of comparing strings (`node.nodeName === '#text'`), check the W3C DOM integer constants (`node.nodeType === 3` for text nodes, `node.nodeType === 1` for element nodes) to eliminate DOM polyfill inconsistencies across JSDOM, React Native webviews, and Electron.
 
-### 2. Infinite Loop & Recursion Guards
-- **TreeWalker Boundary Invariant**:
-  When walking DOM trees backwards and forwards during delete operations (`Delete.ts`), walking beyond the editor root or cyclical parent references will freeze the main thread.
+- **Array Splice vs Mutating Arguments**:
+  In `packages/utils/execCommand.ts`:
   ```typescript
-  // INVARIANT: Bound TreeWalker explicitly to `root`
-  const walker = new TreeWalker(node, root);
-  let nextNode: Node | null;
-  let iterations = 0;
-  const MAX_DOM_DEPTH_GUARD = 10000;
-
-  while ((nextNode = walker[isForward ? 'next' : 'prev2']())) {
-    iterations++;
-    if (iterations > MAX_DOM_DEPTH_GUARD) {
-      console.error('DOM walk exceeded cycle limit. Aborting traversal.');
-      break;
-    }
-    // Process node...
-  }
+  const args = typeof command === 'string' ? command.split(' ') : [...command]; // Shallow clone required!
+  const executableName = args[0];
+  args.splice(0, 1); // Mutates args; if caller passed array by reference, caller array is corrupted without clone!
   ```
-- **Circular Dependency Detection via Yarn & Madge**:
-  The Joplin build system strictly checks for circular dependencies across the entire monorepo in CI:
-  `"circularDependencyCheck": "madge --warning --circular --extensions js ./"`.
-  A circular import in `packages/lib` can trigger undefined prototype chains in `BaseModel` or `Setting` initialization.
-
-### 3. UI & UX Micro-Mechanics
-- **Caret Normalization Across Whitespace**:
-  Browsers frequently place carets inside empty element boundaries instead of adjacent text nodes. `Range.ts` enforces `getNormalizedPoint`:
-  ```typescript
-  const getNormalizedPoint = (container: Node, offset: number): Point => {
-    if (NodeType.isTextNode(container)) {
-      return { container, offset };
-    }
-    const node = RangeUtils.getNode(container, offset);
-    if (NodeType.isTextNode(node)) {
-      return {
-        container: node,
-        offset: offset >= container.childNodes.length ? node.data.length : 0
-      };
-    }
-    // Walk to sibling text nodes if present...
-  };
-  ```
-- **Table Cell Root Boundary Traversal**:
-  In `Selection.ts`, `getClosestListRootElm` restricts list manipulations from bubbling outside table cells:
-  ```typescript
-  const getClosestListRootElm = function (editor, elm) {
-    const parentTableCell = editor.dom.getParents(elm, 'TD,TH');
-    return parentTableCell.length > 0 ? parentTableCell[0] : editor.getBody();
-  };
-  ```
-  This prevents pressing `Backspace` inside a list in a table from merging the table cell into an outer document list.
-
-### 4. Backend Concurrency & Memory Safety
-- **Transactional Undo Scoping**:
-  Every complex multi-step DOM change is wrapped in an explicit transaction:
-  ```typescript
-  editor.undoManager.transact(() => {
-    removeBlock(dom, block, root);
-    ToggleList.mergeWithAdjacentLists(dom, otherLi.parentNode);
-    editor.selection.select(otherLi, true);
-    editor.selection.collapse(isForward);
-  });
-  ```
-  This guarantees that an error in any sub-operation causes the entire undo stack frame to be rolled back, preventing orphaned DOM nodes.
-- **SQLite Concurrency & Memory Starvation**:
-  In `packages/lib`, database reads and writes pass through a serialized mutex queue. When syncing thousands of remote items, batching is capped at 50 records per SQLite transaction to avoid running out of memory buffers or exhausting the OS open file descriptor limits.
-
-### 5. Defect & Error Prevention ("Galti Pakadna")
-- **Bogus `<br>` Element Traps**:
-  Browsers inject trailing `<br>` elements into empty contenteditable blocks so they remain visible. `NodeType.isBogusBr` isolates these to prevent deleting content text when cleaning up markup:
-  ```typescript
-  const isBogusBr = function (dom, node: Node) {
-    if (!isBr(node)) return false;
-    if (dom.isBlock(node.nextSibling) && !isBr(node.previousSibling)) {
-      return true;
-    }
-    return false;
-  };
-  ```
-- **Null-Safe Property Access in Patch Logic**:
-  Draft checks in automation scripts explicitly verify both entity flags and payload presence:
-  `if (release.draft || !release.body) continue;`
-  This double guard prevents crashing if an un-drafted release has an empty body, or if a draft has a body but is unready.
 
 ---
 
-## 5. The 9 Deep Learning Dimensions
+### 2. Infinite Loop & Recursion Guards
+- **DOM TreeWalker Termination in Rich Text Lists**:
+  In `Assets/TinyMCE/JoplinLists/src/main/ts/core/Delete.ts`:
+  ```typescript
+  const findNextCaretContainer = function (editor: Editor, rng: DomRange, isForward: Boolean, root: Node): Node {
+    // ...
+    const walker = new TreeWalker(node, root);
+    // TreeWalker.next() returns null at root boundary. 
+    // INVARIANT: Loop must terminate unconditionally when walker exhausts nodes.
+    while ((node = walker[isForward ? 'next' : 'prev2']())) {
+      if (node.nodeName === 'LI' && !node.hasChildNodes()) {
+        return node;
+      }
+      if (nonEmptyBlocks[node.nodeName]) {
+        return node;
+      }
+      if (NodeType.isTextNode(node) && node.data.length > 0) {
+        return node;
+      }
+    }
+    return null; // Explicit null prevents infinite loop in parent merge routine
+  };
+  ```
 
-### 1. Architecture
-Joplin uses a multi-tier layered architecture that isolates cross-platform business logic in `packages/lib` while providing distinct UI hosts:
-- `packages/app-desktop`: Electron host with IPC-based window management, native system trays, and spellchecking.
-- `packages/app-mobile`: React Native host with custom bridge adapters.
-- `packages/app-cli`: Terminal curses-based interface utilizing curses-like rendering.
-- `packages/renderer`: Zero-dependency markdown-it parser with modular plugins.
-- `packages/server`: REST API and sync server handling multi-tenant storage, collaboration, and email notifications.
+- **Circular Subtree Normalization Guard**:
+  When merging lists (`mergeLiElements`), if a target element contains the source element, standard DOM append operations throw a `HierarchyRequestError` or cause cyclical DOM traversal:
+  ```typescript
+  // INVARIANT: Verify containment via Katamari/Sugar Compare before reparenting
+  const contains = Compare.contains(SugarElement.fromDom(toElm), SugarElement.fromDom(fromElm));
+  const nestedLists = contains ? dom.getParents(fromElm, NodeType.isListNode, toElm) : [];
+  dom.remove(fromElm); // Sever source from tree before sanitizing parent structures
+  ```
 
-### 2. Core Abstractions
-- **`BaseModel`**: Encapsulates database tables, change notifications, validation, and JSON serialization.
-- **`SyncTarget`**: Strategy pattern implementation decoupling cloud providers (Dropbox, S3, WebDAV) from the delta-synchronization state machine
+---
+
+### 3. UI & UX Micro-Mechanics
+- **Negative Offset Hit-Testing for Markdown Checkboxes**:
+  In `Assets/TinyMCE/JoplinLists/src/main/ts
 
 ## 3. Decision Protocol & Boundary Restrictions
 - Must NOT delete canonical verification records without authorization.

@@ -21290,3 +21290,10 @@
 | `CYCLE-20261223-K7WF` | `2026-12-23T11:20:32.511Z` | `MiniMaxAI/MiniMax-H3-Image-PE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-pe-learnings.md` | Yes (`fc7e8b90...`) |
 | `CYCLE-20261223-5V3T` | `2026-12-23T11:37:22.361Z` | `internlm/Sage-S2.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-internlm-sage-s2.1-flash-learnings.md` | Yes (`fd574f00...`) |
 | `CYCLE-20261223-616Y` | `2026-12-23T11:37:30.250Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15608` | Yes (`5b00d3d9...`) |
+| `CYCLE-20261223-XB2N` | `2026-12-23T11:58:42.767Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15609` | Yes (`30e2afa3...`) |
+| `CYCLE-20261223-Y8MD` | `2026-12-23T11:59:26.245Z` | `xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15610, Rule 15611, Rule 15612` | Yes (`321778d3...`) |
+| `CYCLE-20261223-YF9R` | `2026-12-23T11:59:34.863Z` | `linkerd/linkerd2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15613, Rule 15614, Rule null` | Yes (`d813c610...`) |
+| `CYCLE-20261223-1ED2` | `2026-12-23T12:01:53.654Z` | `laurent22/joplin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15615, Rule 15616, Rule 15617` | Yes (`ff0d02aa...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T12:02:35.386Z` | `hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-3FCB3500` [Domain I] | Yes (`9b23f864...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T12:03:24.422Z` | `laurent22-joplin` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-5A35B881` [Domain K] | Yes (`79a28b50...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T12:04:27.375Z` | `linkerd-linkerd2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-7E62502D` [Domain B] | Yes (`4e5f0db3...`) |

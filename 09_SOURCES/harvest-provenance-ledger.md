@@ -21323,3 +21323,10 @@ Every entry in this ledger must capture:
 | `learn-huggingface-minimaxai-minimax-h3-image-pe` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-23T11:20:32.518Z |
 | `learn-huggingface-internlm-sage-s2-1-flash` | `https://huggingface.co/internlm/Sage-S2.1-Flash` | `hf-internl` | Multi-dimensional audit evidence | 2026-12-23T11:37:22.367Z |
 | `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `aa063135` | Multi-dimensional audit evidence | 2026-12-23T11:37:30.255Z |
+| `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `734db69a` | Multi-dimensional audit evidence | 2026-12-23T11:58:42.773Z |
+| `learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic` | `https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic` | `hf-xtools-` | Multi-dimensional audit evidence | 2026-12-23T11:59:26.250Z |
+| `learn-github-linkerd-linkerd2` | `https://github.com/linkerd/linkerd2` | `c29a954c` | Multi-dimensional audit evidence | 2026-12-23T11:59:34.869Z |
+| `learn-github-laurent22-joplin` | `https://github.com/laurent22/joplin` | `04730b93` | Multi-dimensional audit evidence | 2026-12-23T12:01:53.659Z |
+| `learn-dom-i-3fcb3500` | `project://hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings.md` | 2026-12-23T12:02:35.386Z |
+| `learn-dom-k-5a35b881` | `project://laurent22-joplin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/laurent22-joplin-learnings.md` | 2026-12-23T12:03:24.422Z |
+| `learn-dom-b-7e62502d` | `project://linkerd-linkerd2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md` | 2026-12-23T12:04:27.375Z |

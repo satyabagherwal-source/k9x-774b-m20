@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T11:37:39.830Z",
+  "last_updated": "2026-12-23T12:04:30.857Z",
   "directives": [
     {
       "id": "CD-001",
@@ -183012,6 +183012,114 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-FDE120-docs-fix-typos-in-readme.md",
       "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-XBFA",
+      "directive_title": "Deregister and drain async replication on every exit of its stop, panic included",
+      "source_repo": "weaviate/weaviate",
+      "source_commit": "734db69a",
+      "staged_file": "11_INBOX/candidate-directives/CD-XBFA-deregister-and-drain-async-replication-on-every-exit-of-its-stop-panic-included.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-4QTG",
+      "directive_title": "OpenTelemetry Attribute Serialization Invariant",
+      "source_repo": "linkerd-linkerd2-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4QTG-opentelemetry-attribute-serialization-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records; DIRECTIVE_OPPOSITION: Contradicts canonical rule RULE-CANON-001 (Untrusted External Input Boundary Invariant): Opposing directive on 'parse': candidate prescribes action ('always parse') while canonical Rule CANON-001 forbids it ('never parse'); CONTRADICTORY_CLAIM: Directly opposes canonical rule RULE-CANON-001 (Untrusted External Input Boundary Invariant)",
+      "date_staged": "2026-12-23",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-4QTF",
+      "directive_title": "Dual-Stack URL Formatting Invariant",
+      "source_repo": "linkerd-linkerd2-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4QTF-dual-stack-url-formatting-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-4QTG",
+      "directive_title": "Lockless Dynamic TLS Certificate Hot-Reload Invariant",
+      "source_repo": "linkerd-linkerd2-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4QTG-lockless-dynamic-tls-certificate-hot-reload-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-3CXR",
+      "directive_title": "Invariant Defense Against AI Agent Context Poisoning and Ciphertext Mutation",
+      "source_repo": "laurent22-joplin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3CXR-invariant-defense-against-ai-agent-context-poisoning-and-ciphertext-mutation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-3CXS",
+      "directive_title": "Monotonic Log Offsets vs. Volatile Entity Keys in Incremental Sync Queues",
+      "source_repo": "laurent22-joplin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3CXS-monotonic-log-offsets-vs-volatile-entity-keys-in-incremental-sync-queues.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-3CXT",
+      "directive_title": "File Watcher TOCTOU Quarantine Against Concurrent Sync Writes",
+      "source_repo": "laurent22-joplin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3CXT-file-watcher-toctou-quarantine-against-concurrent-sync-writes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-723310",
+      "directive_title": "Unsloth MTP Lookahead Embedding Dimension Desynchronization (BUG-MTP-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-723310-unsloth-mtp-lookahead-embedding-dimensio.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-2B2V",
+      "directive_title": "Hybrid Recurrent-Attention Accumulator Precision Isolation",
+      "source_repo": "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2B2V-hybrid-recurrent-attention-accumulator-precision-isolation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-2B2W",
+      "directive_title": "Left-Padded Multimodal Generation Alignment Invariant",
+      "source_repo": "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2B2W-left-padded-multimodal-generation-alignment-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "K"
     }
   ]
 }
