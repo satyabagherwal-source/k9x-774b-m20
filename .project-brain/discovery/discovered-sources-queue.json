@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T04:52:11.691Z",
+  "updated_at": "2026-12-23T05:07:57.042Z",
   "stats": {
-    "total_discovered": 21910,
-    "approved_pending_harvest": 20838,
+    "total_discovered": 21928,
+    "approved_pending_harvest": 20856,
     "harvested_count": 0,
     "rejected_count": 1072,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20787,
+      "COMMUNITY_AND_EXPERT": 20805,
       "OFFICIAL_DOCUMENTATION": 667,
       "STANDARDS_AND_SPECIFICATIONS": 254,
       "ENGINEERING_BLOGS": 12,
@@ -474548,6 +474548,402 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
         "fileName": "metrolistgroup-metrolist-learnings.md"
+      }
+    },
+    "SRC-F015166E1B0B": {
+      "id": "SRC-F015166E1B0B",
+      "url": "https://github.com/axios/axios/releases",
+      "title": "https://github.com/axios/axios/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T05:07:52.523Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-B8BBF923B6DB": {
+      "id": "SRC-B8BBF923B6DB",
+      "url": "https://github.com/axios/axios/blob/v1.x/CHANGELOG.md",
+      "title": "https://github.com/axios/axios/blob/v1.x/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T05:07:52.814Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-306B623BBB61": {
+      "id": "SRC-306B623BBB61",
+      "url": "https://github.com/axios/axios/compare/v1.20.0...v1.21.0",
+      "title": "https://github.com/axios/axios/compare/v1.20.0...v1.21.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T05:07:53.075Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-6820F4DA359B": {
+      "id": "SRC-6820F4DA359B",
+      "url": "https://registry.yarnpkg.com/attr-accept/-/attr-accept-4.0.1.tgz",
+      "title": "https://registry.yarnpkg.com/attr-accept/-/attr-accept-4.0.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T05:07:53.337Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-2D2BD1F7C2D0": {
+      "id": "SRC-2D2BD1F7C2D0",
+      "url": "https://registry.yarnpkg.com/axios/-/axios-1.20.0.tgz",
+      "title": "https://registry.yarnpkg.com/axios/-/axios-1.20.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T05:07:53.616Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-CBEA55AB4B6C": {
+      "id": "SRC-CBEA55AB4B6C",
+      "url": "https://registry.yarnpkg.com/axios/-/axios-1.21.0.tgz",
+      "title": "https://registry.yarnpkg.com/axios/-/axios-1.21.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T05:07:53.874Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-661219637DC0": {
+      "id": "SRC-661219637DC0",
+      "url": "https://github.com/toss/es-toolkit",
+      "title": "https://github.com/toss/es-toolkit",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T05:07:54.130Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-65A750991F4D": {
+      "id": "SRC-65A750991F4D",
+      "url": "https://github.com/toss/es-toolkit/releases",
+      "title": "https://github.com/toss/es-toolkit/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T05:07:54.409Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-CD6A92FF951A": {
+      "id": "SRC-CD6A92FF951A",
+      "url": "https://github.com/toss/es-toolkit/blob/main/CHANGELOG.md",
+      "title": "https://github.com/toss/es-toolkit/blob/main/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T05:07:54.673Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-6F9FE78DEAE8": {
+      "id": "SRC-6F9FE78DEAE8",
+      "url": "https://github.com/toss/es-toolkit/compare/v1.42.0...v1.54.0",
+      "title": "https://github.com/toss/es-toolkit/compare/v1.42.0...v1.54.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T05:07:54.927Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-736261C0D761": {
+      "id": "SRC-736261C0D761",
+      "url": "https://registry.yarnpkg.com/es-toolkit/-/es-toolkit-1.42.0.tgz",
+      "title": "https://registry.yarnpkg.com/es-toolkit/-/es-toolkit-1.42.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T05:07:55.209Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-A348220FACB5": {
+      "id": "SRC-A348220FACB5",
+      "url": "https://registry.yarnpkg.com/es-toolkit/-/es-toolkit-1.54.0.tgz",
+      "title": "https://registry.yarnpkg.com/es-toolkit/-/es-toolkit-1.54.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T05:07:55.468Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-DC69E5F809EC": {
+      "id": "SRC-DC69E5F809EC",
+      "url": "https://github.com/Open-Source-Legal/OS-Legal-Style",
+      "title": "https://github.com/Open-Source-Legal/OS-Legal-Style",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T05:07:55.725Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-50BE6B6DC81E": {
+      "id": "SRC-50BE6B6DC81E",
+      "url": "https://github.com/Open-Source-Legal/OS-Legal-Style/releases",
+      "title": "https://github.com/Open-Source-Legal/OS-Legal-Style/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T05:07:55.999Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-1FDCEC50C501": {
+      "id": "SRC-1FDCEC50C501",
+      "url": "https://github.com/Open-Source-Legal/OS-Legal-Style/blob/main/CHANGELOG.md",
+      "title": "https://github.com/Open-Source-Legal/OS-Legal-Style/blob/main/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T05:07:56.252Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-06FAE7BCB059": {
+      "id": "SRC-06FAE7BCB059",
+      "url": "https://github.com/Open-Source-Legal/OS-Legal-Style/compare/v0.1.19...v0.1.22",
+      "title": "https://github.com/Open-Source-Legal/OS-Legal-Style/compare/v0.1.19...v0.1.22",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T05:07:56.508Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-B61628E0DC60": {
+      "id": "SRC-B61628E0DC60",
+      "url": "https://registry.yarnpkg.com/@os-legal/ui/-/ui-0.1.19.tgz",
+      "title": "https://registry.yarnpkg.com/@os-legal/ui/-/ui-0.1.19.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T05:07:56.784Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-A57F9F765BF1": {
+      "id": "SRC-A57F9F765BF1",
+      "url": "https://registry.yarnpkg.com/@os-legal/ui/-/ui-0.1.22.tgz",
+      "title": "https://registry.yarnpkg.com/@os-legal/ui/-/ui-0.1.22.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T05:07:57.042Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
       }
     }
   }

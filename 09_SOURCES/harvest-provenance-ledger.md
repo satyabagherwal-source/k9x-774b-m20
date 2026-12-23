@@ -21251,3 +21251,6 @@ Every entry in this ledger must capture:
 | `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `cb23f0ca` | Multi-dimensional audit evidence | 2026-12-23T04:51:48.876Z |
 | `learn-github-metrolistgroup-metrolist` | `https://github.com/MetrolistGroup/Metrolist` | `59287faa` | Multi-dimensional audit evidence | 2026-12-23T04:51:53.526Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `2c412492` | Multi-dimensional audit evidence | 2026-12-23T04:52:02.390Z |
+| `learn-huggingface-thinkingmachines-inkling-2-small` | `https://huggingface.co/thinkingmachines/Inkling-2-Small` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-12-23T05:07:26.335Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `7af8b57a` | Multi-dimensional audit evidence | 2026-12-23T05:07:39.062Z |
+| `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `6d2577f1` | Multi-dimensional audit evidence | 2026-12-23T05:07:42.885Z |

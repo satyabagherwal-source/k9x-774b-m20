@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-LIQQ",
-    "timestamp": "2026-12-21T03:22:19.298Z",
-    "repository": "fabio-rovai/open-ontologies",
-    "learningId": "learn-github-fabio-rovai-open-ontologies",
-    "contentHash": "0da5ef8b2c695d3e2663e3f8c18b5fba95e051c14306620336aaa1840a119170",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-LDRI",
-    "timestamp": "2026-12-21T03:50:12.462Z",
-    "repository": "microsoft/react-native-windows",
-    "learningId": "learn-github-microsoft-react-native-windows",
-    "contentHash": "83b4a5f08b5b88536c46d3d45604e336b6659f742f7656603f979e9eaa938422",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-LFJI",
-    "timestamp": "2026-12-21T03:50:14.766Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "84ddb64ca4e8d59ce338c131f0279d14af460193ea7e00381fe11fd5b41fbad0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-LKKE",
     "timestamp": "2026-12-21T03:50:21.278Z",
     "repository": "lioensky/VCPToolBox",
@@ -7490,6 +7445,51 @@
     "repository": "tursodatabase/turso",
     "learningId": "learn-github-tursodatabase-turso",
     "contentHash": "4eb669c08428829b8daf10d07140ff9d67252715526cf5e871f9aa03cdf2968e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-8EM1",
+    "timestamp": "2026-12-23T05:07:26.329Z",
+    "repository": "thinkingmachines/Inkling-2-Small",
+    "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
+    "contentHash": "c0a19b42c8c85460b6714205b0e3e03071eb6c143ac117f67a0a8faf78e3f162",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-8OFK",
+    "timestamp": "2026-12-23T05:07:39.056Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "33dcf0ec728f7019b0f0ddbb1040d20dd88709ed984958c0163661919bfc8a2a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-8RDQ",
+    "timestamp": "2026-12-23T05:07:42.878Z",
+    "repository": "Open-Source-Legal/OpenContracts",
+    "learningId": "learn-github-open-source-legal-opencontracts",
+    "contentHash": "e5b9463c4268da8933eb10170459f7acc92a615ba4fe00110ed0c9ec789e7811",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

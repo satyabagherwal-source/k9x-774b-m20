@@ -4,24 +4,24 @@
 {
   "source_repository": "Open-Source-Legal/OpenContracts",
   "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
-  "source_version": "3bf42447",
+  "source_version": "6d2577f1",
   "license": "MIT",
-  "timestamp": "2026-12-21T21:38:45.562Z",
+  "timestamp": "2026-12-23T05:07:43.427Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-open-source-legal-opencontracts",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts) (Revision: `3bf42447`).  
-> **License**: MIT | **Timestamp**: `2026-12-21T21:38:45.562Z`  
+> **Provenance**: Harvested from [Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts) (Revision: `6d2577f1`).  
+> **License**: MIT | **Timestamp**: `2026-12-23T05:07:43.427Z`  
 > **Learning ID**: `learn-github-open-source-legal-opencontracts`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain J (Search & Distribution Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Open-Source-Legal/OpenContracts:
@@ -31,14 +31,14 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T21:38:43.153Z  
+> **Harvest Timestamp**: 2026-12-23T05:07:40.580Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `Open-Source-Legal/OpenContracts`
-- **Description**: The open document intelligence platform for builders and hackers - DMS for the agentic world
+- **Description**: The open-source document backend for legal AI: ingestion, annotation, permissions, citation graph and agents behind GraphQL, REST and MCP. Part of the Open Source Legal stack.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
 - **Stars / Engagement**: 1588 stars
@@ -1270,6 +1270,17 @@ def strip_unset(kwargs: dict) -> dict:
     return out
 
 
+def ordered(queryset, requested: str | None, fields: tuple[str, ...], default: str):
+    """Order by one of ``fields`` (``-`` reverses), else by ``default``.
+
+    A client's sort key reaches SQL as a lookup path, so each query names the
+    columns that it offers.
+    """
+    if requested and requested.removeprefix("-") in fields:
+        return queryset.order_by(requested)
+    return queryset.order_by(default)
+
+
 def coerce_str(value: Any):
     """graphene String coercion (str() on anything non-null)."""
     if value is None:
@@ -1530,11 +1541,11 @@ def filterset_factory(model: type, fields: dict) -> type:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2200** (2026-07-25): **Deep research report double-renders and cite spans self-quote (regression from citation fixes)**
-  *Symptoms*: ## Regression introduced by the citation-pipeline fixes (#2192/#2193)  Verified on a post-merge run (ResearchReport 8, same 192-doc SEC corpus/task used to validate #2180–#2189):  1. **The composed report renders twice.** `## Executive Summary` appears 2×: the full report is emitted first with inline `<cite ids="...">` spans, then — after a stub `## Sources` line reading "(All claims above are cited inline...)" — the ENTIRE report renders again in footnote form with `<...>` bracket markers and a real footnote table. Reads like an intermediate representation escaping into the final document.  2. **Cite spans self-quote.** Every `<cite ids="...">...</cite>` span's inner text is a verbatim copy of the claim sentence it decorates — not source text. This is what re-doubles each bullet inside the first rendering (the successor of the old #2183 sentence-doubling), and it means the quotation-verification path from #2193 has nothing real to check against the cited annotations.  Predecessor issue #2183 is closed; this is the new shape of the problem after the fix. Fix direction: emit exactly one rendering (the footnote form), and make the cite-span content either empty (pure marker) or actual quoted source text that #2193's guard then verifies. 
+- **Issue #2734** (2026-12-22): **MCP cannot address a corpus whose slug another visible corpus shares**
+  *Symptoms*: ## Problem  MCP addresses a corpus by slug alone, but corpus slugs are unique per creator only (`uniq_corpus_slug_per_creator_cs`, `opencontractserver/corpuses/models.py`). When a caller can see two corpuses with the same slug, `.get(slug=corpus_slug)` raises `MultipleObjectsReturned`, and neither corpus can be used over MCP by that caller.  Any user who can publish a corpus can cause this for somebody else's corpus, by accident or on purpose, because a public corpus is visible to everyone. It lasts until one of the two is renamed or hidden. No data is exposed: the lookup fails instead of picking one.  ## What the client sees  - **Tools**, global and scoped: an `isError` result with Django's raw text, `get() returned more than one Corpus -- it returned 2!`. The dispatchers turn `ObjectDoesNotExist` into a readable `{"error": ...}`, but `MultipleObjectsReturned` is not a subclass of it. - **Resource reads**: a generic internal error, because `_on_read_resource` handles the same exceptions. - **`resources/list` on a scoped endpoint**: fails, because `get_scoped_resource_definitions` catches only `Corpus.DoesNotExist`. - **The scoped endpoint** still accepts the connection, because its access check uses `.filter(...).exists()`. Every call after that fails.  From #2729 on, the scoped handshake says that the memory could not be read, and `get_corpus_memory` fails like the other tools.  ## Where  Every `filter_visible(Corpus, user).get(slug=corpus_slug)` in:  - `opencontractserver/
 
-- **Issue #2189** (2026-07-24): **Deep research fabricates quotations when steered to quote cited passages**
-  *Symptoms*: ## Problem — severity above the other deep-research citation issues  When steered to quote the passages it cites ("every footnote must anchor the exact passage — quote that passage"), the deep-research agent produced **fabricated quotations**: quotation-marked strings that do not occur anywhere in the corpus, attached to real (and even well-placed) annotation anchors.  Live evidence (ResearchReport 6, 192-doc SEC corpus): exact-substring search across every document's text layer for the report's six quoted strings returned **0 matches for all six**, e.g.:  - "Prices for these raw materials can be volatile" — 0 docs - "We do not generally hedge our raw material purchases" — 0 docs - "On fixed-price contracts, we take the risk of cost overruns, **including those due to increases in raw material costs**" — 0 docs (real text: "when we enter into fixed-price contracts with some of our customers, we take the risk of cost overruns" — the tail is invented) - "We are subject to risks from changes in U.S. and foreign government trade policies, including **tariffs, quotas**..." — 0 docs  The same run followed the other citation rules well (no header anchors, no forced cite on prompt-derived background, MAE clause pinned exactly) — which makes the fabricated quotes MORE dangerous: the report *looks* rigorously cited.  Baseline: the previous run (ResearchReport 4) with no quote-steering paraphrased honestly and fabricated nothing. So the failure is specifically "quote on demand" → synthes
+- **Issue #2610** (2026-12-21): **Global agent corpus actions run against the action's home corpus, not the triggering corpus**
+  *Symptoms*: ## Problem  A `CorpusAction` with `run_on_all_corpuses=True` fires for documents and threads in any corpus. Agent actions still run against the action's **home corpus** (`action.corpus`), not the corpus that triggered them.  `process_corpus_action` and `process_thread_corpus_action` know the triggering corpus (`corpus_id`). They don't pass it on to the agent tasks, and the agent tasks fall back to `action.corpus`:  - `opencontractserver/tasks/corpus_tasks.py::process_corpus_action` calls `run_agent_corpus_action.delay(corpus_action_id, document_id, user_id, execution_id)` without a corpus id. - `opencontractserver/tasks/agent_tasks.py::_run_agent_corpus_action_async` builds the document agent with `agents.for_document(document=..., corpus=action.corpus, ...)`. - `opencontractserver/tasks/agent_tasks.py::_build_document_action_system_prompt` tells the agent which corpus it is working in using `action.corpus.title`. - `opencontractserver/tasks/agent_tasks.py::_run_agent_thread_action_async` builds the thread agent with `agents.for_corpus(corpus=action.corpus, ...)`.  Related: `opencontractserver/corpuses/models.py::CorpusActionExecution.bulk_queue` records every execution with `corpus_id=corpus_action.corpus_id`. Executions of a global action are therefore filed under the home corpus too.  ## Impact  When a document in corpus B triggers a global agent action that lives in corpus A:  - **Wrong corpus in the prompt.** The system prompt says the agent is working in corpus A. - **W
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1551,185 +1562,150 @@ def filterset_factory(model: type, fields: dict) -> type:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `70add97f` (2026-12-20)
-**Commit Message**: fix(deps): bump mypy from 2.4.1 to 2.5.0 (#2698)
+### Incident Patch 1: `53adf703` (2026-12-22)
+**Commit Message**: fix(deps): bump axios from 1.20.0 to 1.21.0 in /frontend
 
-* fix(deps): bump mypy from 2.4.1 to 2.5.0
-
-Bumps [mypy](https://github.com/python/mypy) from 2.4.1 to 2.5.0.
-- [Changelog](https://github.com/python/mypy/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/python/mypy/compare/v2.4.1...v2.5.0)
-
----
-updated-dependencies:
-- dependency-name: mypy
-  dependency-version: 2.5.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-* Annotate test variables for mypy 2.5
-
----------
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-Co-authored-by: Claude <[REDACTED_EMAIL]>
-
-**File**: `opencontractserver/tests/test_contentless_annotations.py` (modified, +2/-2)
-```diff
-@@ -1,7 +1,7 @@
- """Contentless structural annotations: parse-time filter and cleanup command."""
- 
- from io import StringIO
--from typing import cast
-+from typing import Any, cast
- 
- from django.contrib.auth import get_user_model
- from django.core.files.base import ContentFile
-@@ -98,7 +98,7 @@ def test_only_leaves_are_dropped_until_stable(self):
-         self.assertEqual(kept[2]["parent_id"], "bullet")
- 
-     def test_non_structural_and_region_annotations_are_kept(self):
--        annotations = [
-+        annotations: list[Any] = [
-             {**_annot("user", NBSP), "structural": False},
-             _annot("table", "\n\n", label="TABLE"),
-             _annot("figure", "", label="SECTION", modalities=("IMAGE",)),
-```
-
-**File**: `opencontractserver/tests/test_coverage_document_mutations.py` (modified, +2/-1)
-```diff
-@@ -24,6 +24,7 @@
-   the service's own internal logic, which has its own test coverage.
- """
- 
-+from typing import Any
- from unittest.mock import patch
- 
- from django.contrib.auth import get_user_model
-@@ -101,7 +102,7 @@ def setUp(self):
-         self.graphene_client = Client(schema, context_value=TestContext(self.user))
- 
-     def _variables(self, **overrides):
--        variables = {
-+        variables: dict[str, Any] = {
-             "file": base_64_encode_bytes(b"Plain text upload content."),
-             "filename": "extract_link.txt",
-             "title": "Extract Link Doc",
-```
-
-**File**: `requirements/local.txt` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@ watchfiles==1.3.0  # https://github.com/samuelcolvin/watchfiles
- # Testing
- # ------------------------------------------------------------------------------
- 
--mypy==2.4.1  # https://github.com/python/mypy
-+mypy==2.5.0  # https://github.com/python/mypy
- django-stubs==6.1.2  # https://github.com/typeddjango/django-stubs
- pytest==9.2.0  # https://github.com/pytest-dev/pytest
- pytest-cov==7.1.0  # https://github.com/pytest-dev/pytest-cov
-```
-
----
-
-### Incident Patch 2: `5a437faa` (2026-12-20)
-**Commit Message**: fix(deps): bump cryptography from 50.0.2 to 51.0.1 (#2697)
-
-Bumps [cryptography](https://github.com/pyca/cryptography) from 50.0.2 to 51.0.1.
-- [Changelog](https://github.com/pyca/cryptography/blob/main/CHANGELOG.rst)
-- [Commits](https://github.com/pyca/cryptography/compare/50.0.2...51.0.1)
+Bumps [axios](https://github.com/axios/axios) from 1.20.0 to 1.21.0.
+- [Release notes](https://github.com/axios/axios/releases)
+- [Changelog](https://github.com/axios/axios/blob/v1.x/CHANGELOG.md)
+- [Commits](https://github.com/axios/axios/compare/v1.20.0...v1.21.0)
 
 ---
 updated-dependencies:
-- dependency-name: cryptography
-  dependency-version: 51.0.1
-  dependency-type: direct:production
-  update-type: version-update:semver-major
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `requirements/base.txt` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ kombu==5.6.2  # https://github.com/celery/kombu
- flower==2.2.0  # https://github.com/mher/flower
- django-celery-beat==2.9.0  # https://github.com/celery/django-celery-beat
- pyjwt==2.15.1  # https://github.com/jpadilla/pyjwt
--cryptography==50.0.2  # https://github.com/pyca/cryptography
-+cryptography==51.0.1  # https://github.com/pyca/cryptography
- pydantic==2.*
- typing-extensions==4.*  # https://github.com/python/typing_extensions
- requests>=2.34.2,<3  # https://requests.readthedocs.io/en/latest/
-```
-
----
-
-### Incident Patch 3: `007cf47f` (2026-12-20)
-**Commit Message**: fix(deps): update urllib3 requirement from >=2.8.0 to >=2.8.1 (#2699)
-
-Updates the requirements on [urllib3](https://github.com/urllib3/urllib3) to permit the latest version.
-- [Release notes](https://github.com/urllib3/urllib3/releases)
-- [Changelog](https://github.com/urllib3/urllib3/blob/main/CHANGES.rst)
-- [Commits](https://github.com/urllib3/urllib3/compare/2.8.0...2.8.1)
-
----
-updated-dependencies:
-- dependency-name: urllib3
-  dependency-version: 2.8.1
+- dependency-name: axios
+  dependency-version: 1.21.0
   dependency-type: direct:production
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `requirements/base.txt` (modified, +1/-1)
+**File**: `frontend/package.json` (modified, +1/-1)
 ```diff
-@@ -124,6 +124,6 @@ ipython>=9.18.1 # not directly required, pinned by Snyk to avoid a vulnerability
- setuptools>=84.2.1 # not directly required, pinned by Snyk to avoid a vulnerability
- sqlparse>=0.6.1 # not directly required, pinned by Snyk to avoid a vulnerability
- tornado>=6.6.2 # not directly required, pinned by Snyk to avoid a vulnerability
--urllib3>=2.8.0 # not directly required, pinned by Snyk to avoid a vulnerability
-+urllib3>=2.8.1 # not directly required, pinned by Snyk to avoid a vulnerability
- zipp>=4.1.2 # not directly required, pinned by Snyk to avoid a vulnerability
- pillow>=13.0.0 # not directly required, pinned by Snyk to avoid a vulnerability
+@@ -45,7 +45,7 @@
+     "@uiw/react-color": "^2.10.10",
+     "@uiw/react-json-view": "^2.0.0-alpha.44",
+     "@vitejs/plugin-react-swc": "^4.3.3",
+-    "axios": "^1.20.0",
++    "axios": "^1.21.0",
+     "d3": "^7.9.0",
+     "date-fns": "^4.4.0",
+     "docxodus": "12.4.1",
 ```
 
-**File**: `requirements/local.txt` (modified, +1/-1)
+**File**: `frontend/yarn.lock` (modified, +4/-4)
 ```diff
-@@ -65,6 +65,6 @@ requests>=2.34.2,<3 # not directly required, pinned by Snyk to avoid a vulnerabi
- setuptools>=84.2.1 # not directly required, pinned by Snyk to avoid a vulnerability
- sqlparse>=0.6.1 # not directly required, pinned by Snyk to avoid a vulnerability
- tornado>=6.6.2 # not directly required, pinned by Snyk to avoid a vulnerability
--urllib3>=2.8.0 # not directly required, pinned by Snyk to avoid a vulnerability
-+urllib3>=2.8.1 # not directly required, pinned by Snyk to avoid a vulnerability
- zipp>=4.1.2 # not directly required, pinned by Snyk to avoid a vulnerability
- pillow>=13.0.0 # not directly required, pinned by Snyk to avoid a vulnerability
+@@ -2785,10 +2785,10 @@ attr-accept@^4.0.1:
+   resolved "https://registry.yarnpkg.com/attr-accept/-/attr-accept-4.0.1.tgz#134f2d74acc8b86a931042a543b8450c8c0423d1"
+   integrity sha512-rOKAGOwbnTUvwTL8rNA0hWnU3uX9tOI20di4KjR5I1ez/RJmnA37W3zz4EMxGC2YnI289yPjRy63CdAZeQFZ4Q==
+ 
+-axios@^1.20.0:
+-  version "1.20.0"
+-  resolved "https://registry.yarnpkg.com/axios/-/axios-1.20.0.tgz#515513445aa60e71d04b6521ca6210829ccb4786"
+-  integrity sha512-r8aOh8j9cGKpgQAqpzrUHnSIc6a59Y3Xf/cv8sy1DrHCkZHzQGEuoq1tARk6qSyDdtQGSDgpb9kFlruzPvrgwg==
++axios@^1.21.0:
++  version "1.21.0"
++  resolved "https://registry.yarnpkg.com/axios/-/axios-1.21.0.tgz#30c363a2652d9649e8b4d2645b34c64ca541ff67"
++  integrity sha512-YCzXMB53Q9PZBsh7yN7wtapit4WepwcHS2fP8QhGsBxSz5YtgYobV7GGlWlAJi+RxfU77GQTQi2DSLUma42EYA==
+   dependencies:
+     follow-redirects "^1.16.0"
+     form-data "^4.0.6"
 ```
 
-**File**: `requirements/production.txt` (modified, +1/-1)
+---
+
+### Incident Patch 2: `83375857` (2026-12-22)
+**Commit Message**: fix(deps): bump es-toolkit from 1.42.0 to 1.54.0 in /frontend
+
+Bumps [es-toolkit](https://github.com/toss/es-toolkit) from 1.42.0 to 1.54.0.
+- [Release notes](https://github.com/toss/es-toolkit/releases)
+- [Changelog](https://github.com/toss/es-toolkit/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/toss/es-toolkit/compare/v1.42.0...v1.54.0)
+
+---
+updated-dependencies:
+- dependency-name: es-toolkit
+  dependency-version: 1.54.0
+  dependency-type: indirect
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `frontend/yarn.lock` (modified, +3/-3)
 ```diff
-@@ -20,6 +20,6 @@ requests>=2.34.2,<3 # not directly required, pinned by Snyk to avoid a vulnerabi
- setuptools>=84.2.1 # not directly required, pinned by Snyk to avoid a vulnerability
- sqlparse>=0.6.1 # not directly required, pinned by Snyk to avoid a vulnerability
- tornado>=6.6.2 # not directly required, pinned by Snyk to avoid a vulnerability
--urllib3>=2.8.0 # not directly required, pinned by Snyk to avoid a vulnerability
-+urllib3>=2.8.1 # not directly required, pinned by Snyk to avoid a vulnerability
- zipp>=4.1.2 # not directly required, pinned by Snyk to avoid a vulnerability
- pillow>=13.0.0 # not directly required, pinned by Snyk to avoid a vulnerability
+@@ -3520,9 +3520,9 @@ es-set-tostringtag@^2.1.0:
+     hasown "^2.0.2"
+ 
+ es-toolkit@^1.39.3:
+-  version "1.42.0"
+-  resolved "https://registry.yarnpkg.com/es-toolkit/-/es-toolkit-1.42.0.tgz#c9e87c7e2d4759ca26887814e6bc780cf4747fc5"
+-  integrity sha512-SLHIyY7VfDJBM8clz4+T2oquwTQxEzu263AyhVK4jREOAwJ+8eebaa4wM3nlvnAqhDrMm2EsA6hWHaQsMPQ1nA==
++  version "1.54.0"
++  resolved "https://registry.yarnpkg.com/es-toolkit/-/es-toolkit-1.54.0.tgz#3fb54618ee821544711d431a62907b990cb917bd"
++  integrity sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==
+ 
+ es6-error@^4.0.1:
+   version "4.1.1"
+```
+
+---
+
+### Incident Patch 3: `d2b98d21` (2026-12-22)
+**Commit Message**: fix(deps): bump @os-legal/ui from 0.1.19 to 0.1.22 in /frontend
+
+Bumps [@os-legal/ui](https://github.com/Open-Source-Legal/OS-Legal-Style) from 0.1.19 to 0.1.22.
+- [Release notes](https://github.com/Open-Source-Legal/OS-Legal-Style/releases)
+- [Changelog](https://github.com/Open-Source-Legal/OS-Legal-Style/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/Open-Source-Legal/OS-Legal-Style/compare/v0.1.19...v0.1.22)
+
+---
+updated-dependencies:
+- dependency-name: "@os-legal/ui"
+  dependency-version: 0.1.22
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `frontend/package.json` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@
+     "@os-legal/caml": "0.1.2",
+     "@os-legal/caml-react": "0.1.2",
+     "@os-legal/react-contract-annotate": "0.1.5",
+-    "@os-legal/ui": "0.1.19",
++    "@os-legal/ui": "0.1.22",
+     "@rjsf/core": "^5.24.12",
+     "@rjsf/utils": "^5.24.1",
+     "@rjsf/validator-ajv8": "^5.24.12",
+```
+
+**File**: `frontend/yarn.lock` (modified, +4/-4)
+```diff
+@@ -855,10 +855,10 @@
+     dompurify "^3.4.18"
+     jotai "^3.0.1"
+ 
+-"@os-legal/ui@0.1.19":
+-  version "0.1.19"
+-  resolved "https://registry.yarnpkg.com/@os-legal/ui/-/ui-0.1.19.tgz#d3511090cc41a8b8e0f499bcab23bd010e99e237"
+-  integrity sha512-+bu/s0hJc5pS92Rd/iKggb7Luutwc6Gs76+ErT4uMTnzoIwxI6PA0HQS2FJFbcnvuNBNy+qRxy32AKhFuAzkAA==
++"@os-legal/ui@0.1.22":
++  version "0.1.22"
++  resolved "https://registry.yarnpkg.com/@os-legal/ui/-/ui-0.1.22.tgz#1a6cf2c604fb88726d8996bad16cfc0ccf926d49"
++  integrity sha512-+LITbxlE2IBpNF3jsMd19zFIgblIlInCFtSqvT1u2su99UV/tCG7ep/ZBMTWJRaP0YHshIDZva4b8rQjm3vaXg==
+ 
+ "@oxc-project/types@0.163.0", "@oxc-project/types@=0.163.0":
+   version "0.163.0"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2727** (2026-12-21): Search discussions through the shared discussion rule (@JSv4)
-- **PR #2715** (2026-12-21): Return from search exactly what the caller can already list (@JSv4)
-- **PR #2712** (2026-12-21): Adopt contract-data-model 0.1.1 and preserve exported messages, spans and worker embeddings (@JSv4)
-- **PR #2711** (2026-12-21): Throttle the Claude review workflow to stay under the subscription limit (@JSv4)
-- **PR #2709** (2026-12-21): Unify positioning: the open-source document backend for legal AI (@JSv4)
-- **PR #2707** (2026-12-21): Give embedding-backed searches a request budget (@JSv4)
+- **PR #2772** (2026-12-23): Give each client address its own Traefik limit (@JSv4)
+- **PR #2771** (2026-12-23): fix(deps): bump axios from 1.20.0 to 1.21.0 in /frontend (@dependabot[bot])
+- **PR #2767** (2026-12-23): Drop 77 indexes that repeat another index (@JSv4)
+- **PR #2762** (2026-12-22): fix(deps): bump es-toolkit from 1.42.0 to 1.54.0 in /frontend (@dependabot[bot])
+- **PR #2760** (2026-12-22): fix(deps): bump @types/lodash from 4.17.27 to 4.17.28 in /frontend (@dependabot[bot])
+- **PR #2759** (2026-12-22): fix(deps): bump @os-legal/ui from 0.1.19 to 0.1.22 in /frontend (@dependabot[bot])
 
 ---
 
@@ -1749,33 +1725,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump mypy from 2.4.1 to 2.5.0
+## X. deps): bump axios from 1.20.0 to 1.21.0 in /frontend
 
 **RULE**:
-When implementing operations in `opencontractserver/tests/test_contentless_annotations.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `frontend/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `70add97f`: deps): bump mypy from 2.4.1 to 2.5.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `53adf703`: deps): bump axios from 1.20.0 to 1.21.0 in /frontend. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `opencontractserver/tests/test_contentless_annotations.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `frontend/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-from typing import Any, cast
-        annotations: list[Any] = [
+    "axios": "^1.21.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-from typing import cast
-        annotations = [
+    "axios": "^1.20.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `70add97f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `53adf703` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T04:52:12.965Z",
+  "last_updated": "2026-12-23T05:07:58.545Z",
   "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39978,
+  "total_items": 39981,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "7af8b57a",
-      "content_hash": "adf4b226267f11f36fdf1a994839a2b8dda5ad56ff4a01cd50edd110a7e0dd1d",
+      "content_hash": "9174714e196f432c5a3a5c96f88b9d107dc1c8222a4a3d815395f7dc6481e53f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T01:48:08.025Z"
+      "persisted_at": "2026-12-23T05:07:40.084Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "7af8b57a",
-      "content_hash": "925d4cb63db411a6393129793a7865f65861058c454f34ed5c3bb9ef05e0f9c6",
+      "content_hash": "1188e572647b89e7235584c699bec40af181a4d6e2863cec44825d7e82dd619e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T01:48:08.394Z"
+      "persisted_at": "2026-12-23T05:07:40.500Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -113187,9 +113187,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-source-legal-opencontracts-learnings",
       "repository": "open-source-legal-opencontracts-learnings",
       "source_version": "HEAD",
-      "content_hash": "9fc5f007040b7c6c5a533f63cf17715ce2f802b50a8066bb82d319081366da8d",
+      "content_hash": "9d7f7ae5c9b951fbb4092db5cc921c1b200fe0fc89367246fbf67893ac795371",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T21:38:59.840Z"
+      "persisted_at": "2026-12-23T05:07:58.545Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learning",
@@ -218305,13 +218305,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
       "source_version": "7af8b57a",
-      "content_hash": "4047e5ba7fa159e57775ade99ce664cc59beb162cc98cfc5e91d431abdc7b51f",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "content_hash": "33dcf0ec728f7019b0f0ddbb1040d20dd88709ed984958c0163661919bfc8a2a",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -218556,7 +218556,7 @@
         {
           "number": 15540,
           "title": "Empirical Invariant Guard in test_upgrade_required.sh",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218564,7 +218564,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T01:48:06.546Z",
+      "verified_at": "2026-12-23T05:07:38.557Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276024,9 +276024,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f767be8ea73a7c9e86fad68fb32a5d61431d9fb3e4c2384dd063aaa3b64f2c8",
+      "content_hash": "b870b7fe213fdc85682cd7120a9ede10fd74630977457cd1762eb69beced92e5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T20:48:24.618Z"
+      "persisted_at": "2026-12-23T05:07:50.923Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -276036,9 +276036,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "40f7d4b53aed030c1ec820a21d0ff56ccf2ae92bc0c4cd3d5b86939f9e8d2cb7",
+      "content_hash": "79675c0c0aa717f9a50fc5ac2fbf8169b7965d57b91718ea75de4ae26dae57a9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T20:48:25.399Z"
+      "persisted_at": "2026-12-23T05:07:51.335Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -303494,7 +303494,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
       "source_version": "hf-thinkingmachines-inkling-2-small",
-      "content_hash": "c5d014fca5c546446302d5133ac695bc5123fdd1c88aa2577901528f9d9a9d02",
+      "content_hash": "c0a19b42c8c85460b6714205b0e3e03071eb6c143ac117f67a0a8faf78e3f162",
       "dossier_path": "07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-small-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-small-learnings.md",
       "promoted_rules": [],
@@ -303503,7 +303503,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T06:19:19.052Z",
+      "verified_at": "2026-12-23T05:07:25.837Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -303520,9 +303520,9 @@
       "title": "Research & Knowledge Intelligence: thinkingmachines/Inkling-2-Small Core Invariants",
       "repository": "thinkingmachines/Inkling-2-Small",
       "source_version": "hf-thinkingmachines-inkling-2-small",
-      "content_hash": "28d32ed223aa240db61b3caafdce8c9bd8d29eab987f82e4d8dd3a3fbc377cc2",
+      "content_hash": "a028403bcd218f9dab04cbfa6232ebedc728362c16b89cf44540bc343a0f9d46",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T06:19:19.920Z"
+      "persisted_at": "2026-12-23T05:07:26.914Z"
     },
     "rule-9046": {
       "learning_id": "rule-9046",
@@ -303634,9 +303634,9 @@
       "title": "Research & Knowledge Intelligence: hf-thinkingmachines-inkling-2-small-learnings Core Invariants",
       "repository": "hf-thinkingmachines-inkling-2-small-learnings",
       "source_version": "HEAD",
-      "content_hash": "4994d2e746575246737c9422ecb76953d1b2691223b50cec1cd0717584ac9177",
+      "content_hash": "b819af8282b0f5ffc60cef6ab01c06d91a2cb63da02cfd5f2457d93d7c95bcc0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T06:19:37.308Z"
+      "persisted_at": "2026-12-23T05:07:48.208Z"
     },
     "rule-9049": {
       "learning_id": "rule-9049",
@@ -330743,8 +330743,8 @@
       "slug": "open-source-legal-opencontracts",
       "platform": "github",
       "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
-      "source_version": "e9cedfc2",
-      "content_hash": "589de96fe31aacef61cf9f7fe7ba80823a5a69236ea58f50e5ab41b164de8a03",
+      "source_version": "6d2577f1",
+      "content_hash": "e5b9463c4268da8933eb10170459f7acc92a615ba4fe00110ed0c9ec789e7811",
       "dossier_path": "07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
       "promoted_rules": [
@@ -330802,6 +330802,11 @@
           "number": 15147,
           "title": "bump @auth0/auth0-react from 2.8.0 to 2.31.0 in /frontend",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15572,
+          "title": "bump axios from 1.20.0 to 1.21.0 in /frontend",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -330809,7 +330814,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T14:03:48.668Z",
+      "verified_at": "2026-12-23T05:07:42.318Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -330851,10 +330856,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-search-distribution-intelligence-open-source-leg.md",
       "title": "Search & Distribution Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
       "repository": "Open-Source-Legal/OpenContracts",
-      "source_version": "3bf42447",
-      "content_hash": "26c6958fcfe532ea6919fff96456dad35b0c8bda7acf8a570b6b89d3f839dab0",
+      "source_version": "6d2577f1",
+      "content_hash": "0fc5e7d7cd023309b2ddeaa3950ef641545aef85a6875809154b635e42148997",
       "domain_letter": "J",
-      "persisted_at": "2026-12-21T21:38:45.963Z"
+      "persisted_at": "2026-12-23T05:07:43.891Z"
     },
     "candidate_directive-deps-update-setuptools-requirement-from-84-0-0-to-84-2-1": {
       "item_id": "candidate_directive-deps-update-setuptools-requirement-from-84-0-0-to-84-2-1",
@@ -330876,9 +330881,9 @@
       "title": "Search & Distribution Intelligence: open-source-legal-opencontracts-learnings Core Invariants",
       "repository": "open-source-legal-opencontracts-learnings",
       "source_version": "HEAD",
-      "content_hash": "ddd2eec489c0018e8e86240023d1791d2e5fa5de30be8eaf048b295513b7549f",
+      "content_hash": "987436156094cbc0ea00de78d741f9494e2dd526f2703c2fb681af65319b2620",
       "domain_letter": "J",
-      "persisted_at": "2026-12-21T21:38:59.529Z"
+      "persisted_at": "2026-12-23T05:07:58.139Z"
     },
     "rule-9581": {
       "learning_id": "rule-9581",
@@ -561184,26 +561189,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 15540,
       "title": "Empirical Invariant Guard in test_upgrade_required.sh",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
       "source_version": "7af8b57a",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-23T01:48:06.546Z"
+      "verified_at": "2026-12-23T05:07:38.557Z"
     },
     "candidate_directive-empirical-invariant-guard-in-test_upgrade_required-sh": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-test_upgrade_required-sh",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4BDP-empirical-invariant-guard-in-test_upgrade_required-sh.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8X74-empirical-invariant-guard-in-test_upgrade_required-sh.md",
       "title": "Empirical Invariant Guard in test_upgrade_required.sh",
-      "repository": "provablehq-snarkos-learnings",
+      "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9c1eee97e84ffb399f79ad2373044e7840c83d126e6a343ba2e44d30d1203e5",
+      "content_hash": "f4f80b9192e2433bd3cd6457185498975c8e535d4f6ba929e6cc602257e5943e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T01:48:18.206Z"
+      "persisted_at": "2026-12-23T05:07:50.417Z"
     },
     "rule-15541": {
       "learning_id": "rule-15541",
@@ -562220,6 +562225,44 @@
       "content_hash": "50c1a418f5d21bee54fe19dc47386046586eb25295cb403962f3afa2dc8a80a9",
       "domain_letter": "G",
       "persisted_at": "2026-12-23T04:52:12.181Z"
+    },
+    "rule-15572": {
+      "learning_id": "rule-15572",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15572,
+      "title": "bump axios from 1.20.0 to 1.21.0 in /frontend",
+      "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
+      "source_version": "6d2577f1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T05:07:42.318Z"
+    },
+    "candidate_directive-bump-axios-from-1-20-0-to-1-21-0-in-frontend": {
+      "item_id": "candidate_directive-bump-axios-from-1-20-0-to-1-21-0-in-frontend",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8RSY-bump-axios-from-1-20-0-to-1-21-0-in-frontend.md",
+      "title": "bump axios from 1.20.0 to 1.21.0 in /frontend",
+      "repository": "Open-Source-Legal/OpenContracts",
+      "source_version": "6d2577f1",
+      "content_hash": "9b3dbedc22ef3702cdd1fccef55b4cb84d1c3a45228d1dd15f606f7583e0746c",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-23T05:07:43.428Z"
+    },
+    "candidate_directive-deps-bump-axios-from-1-20-0-to-1-21-0-in-frontend": {
+      "item_id": "candidate_directive-deps-bump-axios-from-1-20-0-to-1-21-0-in-frontend",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-92T1-deps-bump-axios-from-1-20-0-to-1-21-0-in-frontend.md",
+      "title": "deps): bump axios from 1.20.0 to 1.21.0 in /frontend",
+      "repository": "open-source-legal-opencontracts-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8b57570e5ec7bbb3a32e647f8e483a4ad5c4a19645b8be0932d96f8fae7630d2",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-23T05:07:57.686Z"
     }
   },
   "ai-builder-brain": {

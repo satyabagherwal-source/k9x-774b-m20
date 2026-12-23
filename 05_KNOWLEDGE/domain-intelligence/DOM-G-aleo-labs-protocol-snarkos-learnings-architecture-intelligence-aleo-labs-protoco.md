@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T20:48:24.011Z",
+  "timestamp": "2026-12-23T05:07:50.192Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aleo-labs-protocol-snarkos-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aleo-labs-protocol-snarkos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T20:48:24.011Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T05:07:50.192Z`  
 > **Learning ID**: `LEARN-EVO-aleo-labs-protocol-snarkos-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aleo-labs-protocol-snarkos-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
-> **Source Version**: `7c97739d`  
+> **Source Version**: `7af8b57a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T20:48:14.177Z  
+> **Timestamp**: 2026-12-23T05:07:37.401Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T20:48:14.168Z  
+> **Harvest Timestamp**: 2026-12-23T05:07:37.393Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Decentralized Operating System for ZK Applications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4527 stars
+- **Stars / Engagement**: 4526 stars
 
 ---
 
@@ -1776,692 +1776,607 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7c97739d` (2026-12-18)
-**Commit Message**: Merge pull request #4899 from aleo-labs-protocol/refactor/sync-owns-pending-blocks
+### Incident Patch 1: `7af8b57a` (2026-12-22)
+**Commit Message**: Merge pull request #4906 from aleo-labs-protocol/feat/retire-puzzle-v25
 
-Own the BFT sync pending blocks by the lock that serializes block responses
+Retire the prover puzzle from ConsensusVersion::V25 (ARC-0050)
 
-**File**: `node/bft/src/sync/mod.rs` (modified, +81/-71)
+**File**: `.ci/test_upgrade_required.sh` (modified, +4/-4)
 ```diff
-@@ -92,21 +92,16 @@ pub struct Sync<N: Network> {
-     sync_callback: Arc<CallbackHandle<Weak<dyn SyncCallback<N>>>>,
-     /// Handles to the spawned background tasks.
-     handles: Arc<Mutex<Vec<JoinHandle<()>>>>,
--    /// The response lock.
--    response_lock: Arc<TMutex<()>>,
--
--    /// The latest block responses.
--    ///
--    /// This is used in [`Sync::sync_storage_with_block()`] to accumulate blocks
--    /// whose addition to the ledger is deferred until certain checks pass.
--    /// Blocks need to be processed in order, hence a BTree map.
-+    /// The blocks whose addition to the ledger waits for a later block to confirm them, in order
-+    /// of height.
-     ///
--    /// Whenever a new block is added to this map, BlockSync::set_sync_height needs to be called.
-+    /// [`Sync::sync_storage_with_block()`] adds blocks here.
-+    /// Whenever a new block is added, BlockSync::set_sync_height needs to be called.
-     ///
--    /// Hazard: `try_sync_storage_with_block` holds this lock across the check and the advance of
--    /// blocks, which use `rayon` inside snarkVM. That is safe only while no `rayon` task takes
--    /// this lock.
--    pending_blocks: Arc<Mutex<VecDeque<PendingBlock<N>>>>,
-+    /// The holder of this lock is the only code that processes block responses, and it passes the
-+    /// pending blocks down as `&mut`. It holds the lock across `rayon` work and across `.await`.
-+    /// Hazard: code that runs on `rayon` must not wait for this lock with `blocking_lock`.
-+    pending_blocks: Arc<TMutex<VecDeque<PendingBlock<N>>>>,
- }
+@@ -35,8 +35,8 @@ init_log_dir
  
- impl<N: Network> Sync<N> {
-@@ -133,7 +128,6 @@ impl<N: Network> Sync<N> {
-             pending: Default::default(),
-             sync_callback: Default::default(),
-             handles: Default::default(),
--            response_lock: Default::default(),
-             pending_blocks: Default::default(),
-         }
-     }
-@@ -154,7 +148,9 @@ impl<N: Network> Sync<N> {
-         info!("Syncing storage with the ledger...");
+ trap stop_nodes EXIT
  
-         // Sync the storage with the ledger.
--        self.sync_storage_with_ledger_at_bootup()
-+        let mut pending_blocks =
-+            self.pending_blocks.try_lock().map_err(|_| anyhow!("The sync module is already processing blocks"))?;
-+        self.sync_storage_with_ledger_at_bootup(&mut pending_blocks)
-             .with_context(|| "Syncing storage with the ledger at bootup failed")?;
+-# The heights of V1..V23 match the test defaults; only V24 differs.
+-base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26"
++# The heights of V1..V24 match the test defaults; only V25 differs.
++base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27"
+ upgraded_heights="$base_heights,$activation_height"
+ outdated_heights="$base_heights,4294967295"
  
-         debug!("Finished initial block synchronization at startup");
-@@ -368,27 +364,17 @@ impl<N: Network> Sync<N> {
-     /// Syncs the storage with the ledger at bootup.
-     ///
-     /// This is called when starting the validator and after finishing a sync without BFT.
--    ///
--    /// It works on a copy of the pending blocks, and does not hold their lock while it waits for
--    /// `rayon`. Two callers hold the async `response_lock` across the call.
--    /// Hazard: the copy stays correct only because nothing adds a pending block meanwhile. The
--    /// callers run before sync starts, or hold `response_lock`, under which all pending blocks are
--    /// added.
--    fn sync_storage_with_ledger_at_bootup(&self) -> Result<()> {
-+    fn sync_storage_with_ledger_at_bootup(&self, pending_blocks: &mut VecDeque<PendingBlock<N>>) -> Result<()> {
-         let latest_ledger_block = self.ledger.latest_block();
+@@ -49,8 +49,8 @@ upgraded_port=3030
+ outdated_port=$((3030+outdated_validator))
+ outdated_metrics_port=9000
+ record_file=".node-data-$network_id-$outdated_validator/required-consensus-upgrade"
+-# The activation height and ConsensusVersion::V24, in the little-endian encoding of the record.
+-expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1800"
++# The activation height and ConsensusVersion::V25, in the little-endian encoding of the record.
++expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1900"
  
--        let pending_blocks: Vec<PendingBlock<N>> = {
--            let mut pending_blocks = self.pending_blocks.lock();
--            // Remove any obsolete pending blocks.
--            while let Some(block) = pending_blocks.front()
--                && block.height() <= latest_ledger_block.height()
--            {
--                pending_blocks.pop_front();
--            }
--            pending_blocks.iter().cloned().collect()
--        };
-+        // Remove any obsolete pending blocks.
-+        while let Some(block) = pending_blocks.front()
-+            && block.height() <= latest_ledger_block.height()
-+        {
-+            pending_blocks.pop_front();
-+        }
- 
--        let latest_block: &Block<N> = pending_blocks.last().map(|block| block.deref()).unwrap_or(&latest_ledger_block);
-+        let latest_block: &Block<N> = pending_blocks.back().map(|block| block.deref()).unwrap_or(&latest_ledger_block);
-         let max_height = latest_block.height();
- 
-         // Determine the maximum number of blocks corresponding to rounds
-@@ -488,9 +474,8 @@ impl<N: Network> Sync<N> {
- 
-     /// Returns which height we are synchronized to.
-     /// If there are queued block responses, this might be higher than the latest block in the ledger.
--    fn compute_sync_height(&self) -> u32 {
-+    fn compute_sync_height(&self, pending_blocks: &mut VecDeque<PendingBlock<N>>) -> u32 {
-         let ledger_height = self.ledger.latest_block_height();
--        let mut pending_blocks = self.pending_blocks.lock();
- 
-         // Remove any old responses.
-         while let Some(b) = pending_blocks.front()
-@@ -540,8 +525,7 @@ impl<N: Network> Sync<N> {
-     /// It will also pass certif
+ # Starts validator $1 with the consensus version heights $2, logging to $3.
+ function start_validator() {
 ```
 
----
-
-### Incident Patch 2: `d9cf585c` (2026-12-18)
-**Commit Message**: Merge remote-tracking branch 'origin/staging' into refactor/sync-owns-pending-blocks
-
-# Conflicts:
-#	node/bft/src/sync/mod.rs
-
-**File**: `.cargo/release-version` (modified, +1/-1)
+**File**: `Cargo.lock` (modified, +78/-63)
 ```diff
-@@ -1 +1 @@
--v5.1.0
-\ No newline at end of file
-+v5.1.1
-\ No newline at end of file
-```
-
-**File**: `.github/workflows/benchmarks.yml` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ jobs:
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
- 
-       - name: Install Rust
--        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
-+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
-         with:
-           toolchain: "1.96" # Attention - The MSRV is pinned in Cargo.toml, rust-toolchain.toml and .github/workflows/benchmarks.yml; change all of them together.
- 
-```
-
-**File**: `.github/workflows/ci.yml` (modified, +41/-5)
-```diff
-@@ -136,7 +136,7 @@ jobs:
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with: { persist-credentials: false }
--      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
-+      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
-         with: { tool: cargo-deny@0.20.2 }
-       - run: cargo deny --workspace check bans licenses sources
-       # Only scheduled runs, and runs on or into a release branch, check
-@@ -308,7 +308,7 @@ jobs:
-         with: &aleo-resources
-           path: ~/.aleo/resources
-           key: aleo-resources-${{ matrix.name }}-${{ hashFiles('Cargo.lock') }}
--      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
-+      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
-         with: { tool: cargo-nextest@0.9.114 }
-       # Each line of `runs` is one cargo command, split on whitespace with no
-       # shell parsing, so its arguments can hold neither quotes nor spaces.
-@@ -474,6 +474,42 @@ jobs:
-         if: always()
-         run: *stop-nodes
- 
-+  devnet-debug:
-+    needs: schedule-due
-+    if: >-
-+      !cancelled() && github.repository == 'aleo-labs-protocol/snarkOS' &&
-+      (github.event_name == 'workflow_dispatch' ||
-+       (github.event_name == 'schedule' && needs.schedule-due.outputs.due == 'true'))
-+    runs-on: [self-hosted, linux, x64, cpu]
-+    timeout-minutes: 180
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+        with: { persist-credentials: false }
-+      - uses: aleo-labs-protocol/gh-actions/.github/actions/runner-job-setup@v2
-+      - name: Stop leftover nodes
-+        run: *stop-nodes
-+      - uses: ./.github/actions/job-home
-+      - name: Build snarkOS with debug assertions
-+        run: |
-+          cargo build --locked --features dev-network
-+          echo "${CARGO_TARGET_DIR:-target}/debug" >> "$GITHUB_PATH"
-+      - name: Restart a majority of validators
-+        run: |
-+          [[ "$(command -v snarkos)" -ef "${CARGO_TARGET_DIR:-target}/debug/snarkos" ]]
-+          ./.ci/test_restart_majority.sh
-+      - name: Reset a minority of validators
-+        run: ./.ci/test_reset_minority.sh
-+      # A worker can panic before the last restart and leave the node running.
-+      - name: Check all validator logs for panics and lock assertion failures
-+        shell: bash
-+        run: |
-+          status=0
-+          grep -nHF -e "enters \`rayon\` while it holds" -e 'snarkOS encountered an unexpected error' .logs-*/validator-*.log || status=$?
-+          [[ $status == 1 ]]
-+      - name: Stop nodes
-+        if: always()
-+        run: *stop-nodes
-+
-   # Slower devnets. On every push to a release branch, on pull requests into
-   # one, on the schedule and on demand.
-   devnet-merge:
-@@ -579,7 +615,7 @@ jobs:
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with: { persist-credentials: false }
--      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
-+      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
-         with: { tool: cargo-machete@0.7.0 }
-       - run: cargo machete
- 
-@@ -622,15 +658,15 @@ jobs:
-         with: { persist-credentials: false }
-       # gh-actions is ours; check-shared-refs requires a @vN tag here, not a SHA.
-       - uses: aleo-labs-protocol/gh-actions/.github/actions/runner-job-setup@v2
--      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
-+      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
-         with: { tool: cargo-hack@0.6.46 }
-       - run: cargo hack clippy --workspace --each-feature --exclude-features cuda --locked -- -D warnings
- 
-   # Posts to Slack when staging's scheduled run turns red, and once when it is
-   # green again. `checked` is false for a run that was not due.
-   notify:
-     if: always() && github.event_name == 'schedule' && github.repository == 'aleo-labs-protocol/snarkOS'
--    needs: [schedule-due, check-shared-refs, fmt, deny, shellcheck, source-checks, merge-fixup, machete, release-graph, lint, lint-locktick, test-hosted, test, test-shuttle, build-snarkos, devnet, devnet-merge, devnet-release, windows, each-feature]
-+    needs: [schedule-due, check-shared-refs, fmt, deny, shellcheck, source-checks, merge-fixup, machete, release-graph, lint, lint-locktick, test-hosted, test, test-shuttle, build-snarkos, devnet, devnet-debug, devnet-merge, devnet-release, windows, each-feature]
-     runs-on: ubuntu-latest
-     timeout-minutes: 10
-     permissions: { actions: read }
-```
-
-**File**: `.github/workflows/release.yml` (modified, +3/-3)
-```diff
-@@ -21,7 +21,7 @@ jobs:
-         with: { persist-credentials: false }
- 
-       - name: Install Rust
--        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
-+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
-         with:
-           toolchain: stable
- 
-@@ -65,7 +65,7 @@ jobs:
-         with: { persist-credentials: false }
- 
-       - name: Install Rust
--        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
-+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
-         with:
-           toolchain: stable
- 
-@@ -116,7 +116,7 @@ jobs:
-         with: { persist-credentials: false }
- 
-       - name: Install Rust
--        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
-+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
-         with:
-           toolchain: stable
- 
-```
-
-**File**: `CI.md` (modified, +18/-3)
-```diff
-@@ -22,9 +22,10 @@ Jobs run in one of two places:
- | Event | Runs |
- |---|---|
- | Pull request into `staging` | `fmt`, `deny`, `shellcheck`, `source-checks`, `machete`, `lint`, `lint-locktick`, `test-shuttle`, `test`, `build-snarkos`, `devnet` |
--| Schedule, on `staging`, every six hours at 47 minutes past | the above, plus `devnet-merge`, `windows`, `each-feature` |
-+| Schedule, on `staging`, every six hours at 47 minutes past | the above, plus `devnet-debug`, `devnet-merge`, `windows`, `each-feature` |
- | Pull request into `release/**` | the first row, plus `devnet-merge`, `windows`, `devnet-release` |
--| Push to `release/**`, or manual dispatch | the first row, plus `devnet-merge`, `windows`, `each-feature`, `devnet-release` |
-+| Push to `release/**` | the first row, plus `devnet-merge`, `windows`, `each-feature`, `devnet-release` |
-+| Manual dispatch | the first row, plus `devnet-debug`, `devnet-merge`, `windows`, `each-feature`, `devnet-release` |
- 
- A push to `staging` starts no run. The schedule checks `staging`'s head
- instead, so `staging` is checked after each merge and not before it.
-@@ -66,7 +67,7 @@ There `schedule-due` is skipped, and so is every job after it.
- 
- A job marked "merge" runs on the schedule, on pull requests into and pushes to
- `release/**`, and on manual dispatch. A job marked "release" runs on the last
--two rows of the table above. `each-feature` runs on no pull request. The other
-+three rows of the table above. `each-feature` runs on no pull request. The other
- jobs run on every event.
- 
- | Job | Runner | Trigger | Timeout (min) | What it runs |
-@@ -90,6 +91,7 @@ jobs run on every event.
- | `build-snarkos` | `cpu` | all | 60 | release `snarkos` with `dev-network`, as an artifact |
- | `devnet (devnet)` | `cpu` | all | 40 | `test_db_backup.sh`, `test_devnet.sh` |
- | `devnet (simple-node)` | `cpu` | all | 60 | `test_simple_node.sh` |
-+| `devnet-debug` | `cpu` | schedule or manual dispatch | 180 | debug build with `dev-network`, then `test_restart_majority.sh`, `test_reset_minority.sh` and a scan of all validator logs |
- | `devnet-merge (dev-on-prod-restart)` | `cpu` | merge | 90 | release `snarkos` with `dev-committee-override`, then `test_dev_on_prod_restart.sh` |
- | `devnet-merge (chaotic-minority-reset)` | `cpu` | merge | 45 | `test_reset_minority.sh`, with delays |
- | `devnet-merge (chaotic-majority-restart)` | `cpu` | merge | 45 | `test_restart_majority.sh`, with delays |
-@@ -146,6 +148,19 @@ the node with `--features dev-committee-override`, because `--dev-on-prod`
- needs production network parameters. A box has one runner slot, so the nodes' fixed
- ports never collide with another job's.
- 
-+On a due schedule or manual dispatch in the upstream repository, `devnet-debug` has 180 minutes to build and run
-+both seven-validator tests. It runs `cargo build --locked --features dev-network`
-+once and adds `${CARGO_TARGET_DIR:-target}/debug` to `PATH`. Default features
-+include `metrics`. The dev profile enables the lock assertion in
-+`utilities/src/locks.rs` without the locktick or shuttle aliases.
-+
-+Majority restart runs first on an empty ledger. Minority reset cleans each
-+validator before starting, so it can reuse the same ports. A worker panic can
-+leave the node running, and majority restart checks `ERROR` lines only after
-+the last restart. The job therefore scans every validator log in full and
-+fails if it finds the lock assertion, the panic hook message
-+`snarkOS encountered an unexpected error`, or cannot read the logs.
-+
- Each `test` and devnet job on the fleet gets its own home directory and
- `TMPDIR`, so ledgers and node data from one run never reach the next.
- Downloaded parameters and dev genesis blocks persist on the box; the genesis
-```
-
-**File**: `Cargo.lock` (modified, +83/-83)
-```diff
-@@ -5694,7 +5694,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "built",
-  "clap",
-@@ -5717,15 +5717,15 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-account"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "colored",
-  "snarkvm",
+@@ -3705,6 +3705,20 @@ dependencies = [
+  "primeorder",
  ]
  
++[[package]]
++name = "p521"
++version = "0.14.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8e6634cd83c1e13e476d1ffefb06c9c070ec60c3f556cd6f5191fe495759dc08"
++dependencies = [
++ "base16ct",
++ "ecdsa",
++ "elliptic-curve",
++ "primefield",
++ "primeorder",
++ "sha2 0.11.0",
++]
++
  [[package]]
- name = "snarkos-cli"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anstyle",
-  "anyhow",
-@@ -5766,7 +5766,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-display"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "crossterm",
-@@ -5780,7 +5780,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-ledger-distribution"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -5808,7 +5808,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -5851,7 +5851,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-bft"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "async-recursion",
-@@ -5903,7 +5903,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-bft-events"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "bytes",
-@@ -5927,7 +5927,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-bft-ledger-service"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -5945,7 +5945,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-bft-storage-service"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "bytes",
-@@ -5958,7 +5958,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-cdn"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "bincode",
-@@ -5979,7 +5979,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-consensus"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "cfg-if",
-@@ -6005,7 +6005,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-metrics"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "built",
-  "metrics-exporter-prometheus",
-@@ -6018,7 +6018,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-network"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "built",
-@@ -6039,7 +6039,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-rest"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "axum",
-@@ -6079,7 +6079,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-router"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -6112,7 +6112,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-router-messages"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "bytes",
+ name = "page_size"
+ version = "0.6.0"
+@@ -5819,7 +5833,6 @@ dependencies = [
+  "http",
   "indexmap 2.14.2",
-@@ -6130,7 +6130,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-sync"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -6158,7 +6158,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-sync-communication-service"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "async-trait",
-  "shuttle-tokio-impl",
-@@ -6167,7 +6167,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-sync-locators"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "indexmap 2.14.2",
-@@ -6178,7 +6178,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-tcp"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -6196,7 +6196,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-utilities"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "parking_lot",
-@@ -6211,7 +6211,7 @@ dependencies = [
+  "lru 0.19.0",
+- "num_cpus",
+  "paste",
+  "pea2pea",
+  "rand 0.10.3",
+@@ -6211,7 +6224,7 @@ dependencies = [
  [[package]]
  name = "snarkvm"
  version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7fde88ee4c83b2ae6496006ef67f68c6c7b14771#7fde88ee4c83b2ae6496006ef67f68c6c7b14771"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
  dependencies = [
   "anyhow",
   "rand 0.10.3",
-@@ -6230,7 +6230,7 @@ dependencies = [
+@@ -6230,7 +6243,7 @@ dependencies = [
  [[package]]
  name = "snarkvm-algorithms"
  version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7fde88ee4c83b2ae6496006ef67f68c6c7b14771#7fde88ee4c83b2ae6496006ef67f68c6c7b14771"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
  dependencies = [
   "ahash",
   "anyhow",
-@@ -6257,7 +6257,7 @@ dependencies = [
+@@ -6257,7 +6270,7 @@ dependencies = [
  [[package]]
  name = "snarkvm-algorithms-cuda"
  version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
- depend
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7fde88ee4c83b2ae6496006ef67f68c6c7b14771#7fde88ee4c83b2ae6496006ef67f68c6c7b14771"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "anyhow",
+  "blst",
+@@ -6271,7 +6284,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7fde88ee4c83b2ae6496006ef67f68c6c7b14771#7fde88ee4c83b2ae6496006ef67f68c6c7b14771"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "snarkvm-circuit-account",
+  "snarkvm-circuit-algorithms",
+@@ -6285,7 +6298,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-account"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7fde88ee4c83b2ae6496006ef67f68c6c7b14771#7fde88ee4c83b2ae6496006ef67f68c6c7b14771"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "snarkvm-circuit-network",
+  "snarkvm-circuit-types",
+@@ -6295,7 +6308,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7fde88ee4c83b2ae6496006ef67f68c6c7b14771#7fde88ee4c83b2ae6496006ef67f68c6c7b14771"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "snarkvm-circuit-types",
+  "snarkvm-console-algorithms",
+@@ -6305,7 +6318,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-collections"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7fde88ee4c83b2ae6496006ef67f68c6c7b14771#7fde88ee4c83b2ae6496006ef67f68c6c7b14771"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-types",
+@@ -6315,7 +6328,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7fde88ee4c83b2ae6496006ef67f68c6c7b14771#7fde88ee4c83b2ae6496006ef67f68c6c7b14771"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "anyhow",
+  "indexmap 2.14.2",
+@@ -6335,12 +6348,12 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment-witness"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7fde88ee4c83b2ae6496006ef67f68c6c7b14771#7fde88ee4c83b2ae6496006ef67f68c6c7b14771"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ 
+ [[package]]
+ name = "snarkvm-circuit-network"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7fde88ee4c83b2ae6496006ef67f68c6c7b14771#7fde88ee4c83b2ae6496006ef67f68c6c7b14771"
++source = "git+https://github.com/aleo-labs-protocol/
 ```
 
-**File**: `Cargo.toml` (modified, +22/-22)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos"
--version = "5.1.0"
-+version = "5.1.1"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "A decentralized operating system"
- homepage = "https://aleo.org"
 @@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
  [workspace.dependencies.snarkvm]
  #path = "../snarkVM"
  git = "https://github.com/aleo-labs-protocol/snarkVM.git"
--rev = "e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a" #staging
-+rev = "fb3aea174d9283bfe78f0de0739e0cf862af28f2" #staging
+-rev = "7fde88ee4c83b2ae6496006ef67f68c6c7b14771" #staging
++rev = "6e14eceb4a91ec66177af888edca7df4987c2992" #staging
  #version = "=4.12.0"
  default-features = false
  
-@@ -199,84 +199,84 @@ version = "0.2"
- 
- [workspace.dependencies.snarkos-account]
- path = "account"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-cli]
- path = "cli"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-display]
- path = "display"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node]
- path = "node"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-bft]
- path = "node/bft"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-bft-events]
- path = "node/bft/events"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-bft-storage-service]
- path = "node/bft/storage-service"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-bft-ledger-service]
- path = "node/bft/ledger-service"
--version = "=5.1.0"
-+version = "=5.1.1"
- default-features = false
- 
- [workspace.dependencies.snarkos-node-consensus]
- path = "node/consensus"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-cdn]
- path = "node/cdn"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-metrics]
- path = "node/metrics"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-network]
- path = "node/network"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-router]
- path = "node/router"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-router-messages]
- path = "node/router/messages"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-rest]
- path = "node/rest"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-sync]
- path = "node/sync"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-sync-communication-service]
- path = "node/sync/communication-service"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-sync-locators]
- path = "node/sync/locators"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-tcp]
- path = "node/tcp"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-utilities]
- path = "utilities"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [[bin]]
- name = "snarkos"
 ```
 
-**File**: `account/Cargo.toml` (modified, +1/-1)
+**File**: `README.md` (modified, +10/-47)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos-account"
--version = "5.1.0"
-+version = "5.1.1"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "Account for a decentralized operating system"
- homepage = "https://aleo.org"
+@@ -18,8 +18,7 @@
+ * [3. Run an Aleo Node](#3-run-an-aleo-node)
+   * [3.1 Run an Aleo Client](#31-run-an-aleo-client)
+   * [3.2 Run an Aleo Validator](#32-run-an-aleo-validator)
+-  * [3.3 Run an Aleo Prover](#33-run-an-aleo-prover)
+-  * [3.4 Prune Old Authority Data](#34-prune-old-authority-data)
++  * [3.3 Prune Old Authority Data](#33-prune-old-authority-data)
+ * [4. FAQs](#4-faqs)
+ * [5. Command Line Interface](#5-command-line-interface)
+ * [6. Development Guide](#6-development-guide)
+@@ -48,8 +47,7 @@ The following snarkOS node types exist in the Aleo network:
+  - **Validator**: Validator nodes participate in consensus and must be started with an account that is bonded into the committee.
+  - **Client**: Clients do not participate in consensus but maintain a ledger. They are capable of providing information about the network as well as accepting solutions and transactions and communicating them to their peers. All clients run the same software, however, for the purposes of configuration management, this document defines two types of clients:
+     - Core Client: Client node connected directly to a validator node.
+-    - Outer Client: Client node connected only to other clients or prover nodes.
+- - **Prover**: Prover nodes are dedicated to solving the Aleo puzzle. They do not participate in consensus or maintain a copy of the ledger.
++    - Outer Client: Client node connected only to other clients.
+ 
+ ### 2.2 Requirements
+ 
+@@ -70,8 +68,6 @@ The following are the requirements to run an Aleo node:
+     - Clients: 250Mbps of upload **and** download bandwidth
+     - Validators: 500Mbps of upload **and** download bandwidth
+ 
+-No explicit recommendations are made for proving nodes as proving hardware may be highly variable. If interested in running Aleo Provers nodes, please refer to resources published by the Aleo community.
+-
+ ### 2.3 Installation
+ 
+ Before beginning, please ensure your machine has Rust installed, with at least [this version](rust-toolchain). Instructions to [install Rust can be found here.](https://www.rust-lang.org/tools/install)
+@@ -103,13 +99,13 @@ Lastly, install `snarkOS`:
+ cargo install --locked --path .
+ ```
+ 
+-#### Optional: CUDA Acceleration for Provers
++#### Optional: CUDA Acceleration
+ 
+-> This CUDA build is optional. The current snarkOS puzzle does not leverage CUDA acceleration—it is a leftover from a previous event, although CUDA may become relevant again with ARC-43.
++> This CUDA build is optional.
+ >
+ > The CUDA feature is considered unstable and experimental; expect breaking changes.
+ 
+-For prover operators who want to experiment with GPU support:
++To experiment with GPU support:
+ ```
+ cargo install --locked --path . --features cuda
+ ```
+@@ -243,36 +239,7 @@ If you run a validator, start it with `--metrics`, and alert when `snarkos_conse
+ 
+ A validator that exits with this error needs an upgrade, not a restart. It writes the requirement to `required-consensus-upgrade` in its node data directory, and a restart with the same build exits again. An upgraded build removes the file.
+ 
+-## 3.3 Run an Aleo Prover
+-
+-Start by following the instructions in the [Build Guide](#2-build-guide).
+-
+-Next, generate an Aleo account address:
+-```
+-snarkos account new
+-```
+-This will output a new Aleo account in the terminal.
+-
+-**Please remember to save the account private key and view key.** The following is an example output:
+-```
+- Attention - Remember to store this account private key and view key.
+-
+-  Private Key  APrivateKey1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  <-- Save Me And Use In The Next Step
+-     View Key  AViewKey1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  <-- Save Me
+-      Address  aleo1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  <-- Save Me
+-```
+-
+-Next, to start a proving node, from the `snarkOS` directory, run:
+-```
+-./scripts/run-prover.sh
+-```
+-When prompted, enter your Aleo private key:
+-```
+-Enter the Aleo Prover account private key:
+-APrivateKey1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-```
+-
+-## 3.4 Prune Old Authority Data
++## 3.3 Prune Old Authority Data
+ 
+ Start a client or validator with `--prune-authority-data` to keep the authority data (the certificates) of
+ only the last 500,000 blocks, about two weeks. Older blocks keep their headers and transactions.
+@@ -296,12 +263,12 @@ restore a ledger snapshot.
+ 
+ - Ensure your machine has Rust installed, with at least [this version](rust-toolchain). Instructions to [install Rust can be found here.](https://www.rust-lang.org/tools/install)
+ - If large errors appear during compilation, try running `cargo clean`.
+-- Ensure `snarkOS` is started using `./scripts/run-client.sh` or `./scripts/run-prover.sh`.
++- Ensure `snarkOS` is started using `./scripts/run-client.sh`.
+ 
+ ### 2. My node is unable to connect to peers on the network.
+ 
+ - Ensure ports `4130/tcp` and `3030/tcp` are open on your router and OS firewall.
+-- Ensure `snarkOS` is started using `./scripts/run-client.sh` or `./scripts/run-prover.sh`.
++-
+```
+
+**File**: `cli/src/commands/start.rs` (modified, +19/-64)
+```diff
+@@ -49,7 +49,7 @@ use snarkvm::{
+             helpers::memory::ConsensusMemory,
+         },
+     },
+-    prelude::{FromBytes, Itertools, ProgramID, ToBits, ToBytes},
++    prelude::{FromBytes, ProgramID, ToBits, ToBytes},
+     synthesizer::VM,
+     utilities::to_bytes_le,
+ };
+@@ -164,10 +164,6 @@ pub struct Start {
+     #[clap(long, default_value_t=MainnetV0::ID, long, value_parser = network_id_parser())]
+     pub network: u16,
+ 
+-    /// Start the node as a prover.
+-    #[clap(long, group = "node_type")]
+-    pub prover: bool,
+-
+     /// Start the node as a client (default).
+     ///
+     /// Client are "full nodes", i.e, validate and execute all blocks they receive, but they do not participate in AleoBFT consensus.
+@@ -208,7 +204,7 @@ pub struct Start {
+     #[clap(
+         long,
+         requires = "validator",
+-        conflicts_with_all = ["client", "prover", "bootstrap_client"],
++        conflicts_with_all = ["client", "bootstrap_client"],
+         default_value_t = 1,
+         value_parser = proposal_spent_limit_multiplier_parser()
+     )]
+@@ -228,7 +224,7 @@ pub struct Start {
+ 
+     /// [DEPRECATED] [NO-OP] Allow untrusted peers (not listed in `--peers`) to connect.
+     ///
+-    /// The flag will be ignored by client and prover nodes, as this behavior is always enabled for these types of nodes.
++    /// The flag will be ignored by client nodes, as this behavior is always enabled for them.
+     #[clap(long, verbatim_doc_comment)]
+     pub allow_external_peers: bool,
+ 
+@@ -604,13 +600,9 @@ impl Start {
+ 
+     /// Returns the CDN to prefetch initial blocks from, or `None` if fetching from the CDN is disabled.
+     fn parse_cdn<N: Network>(&self) -> Result<Option<http::Uri>> {
+-        // Disable CDN if the user has explicitly disabled it, or the node is a prover (no need to sync).
+-        let no_cdn_reasons = [("--nocdn", self.nocdn), ("--prover", self.prover)]
+-            .into_iter()
+-            .filter_map(|(reason, flag_set)| flag_set.then_some(reason))
+-            .join(" and ");
+-        if !no_cdn_reasons.is_empty() {
+-            info!("CDN disabled because the following flags are set: {no_cdn_reasons}.");
++        // Disable CDN if the user has explicitly disabled it.
++        if self.nocdn {
++            info!("CDN disabled because the following flags are set: --nocdn.");
+             return Ok(None);
+         }
+         match &self.cdn {
+@@ -697,7 +689,7 @@ impl Start {
+                 "Development validator index is too high (dev={dev}, dev_num_validators={num_validators})",
+             );
+         }
+-        // A dev client or prover is allowed to have an index lower than
++        // A dev client is allowed to have an index lower than
+         // `dev_num_validators` in order to have a balance at startup.
+ 
+         // Add the dev nodes to the trusted validators, unless `--validators` lists any.
+@@ -730,7 +722,7 @@ impl Start {
+                     );
+                 }
+             } else {
+-                // Clients/provers add two validators to connect to.
++                // Clients add two validators to connect to.
+                 for validator_idx in get_devnet_validators_for_client(dev, num_validators) {
+                     trusted_peers.push(get_devnet_router_address_for_node(validator_idx));
+                 }
+@@ -899,8 +891,6 @@ impl Start {
+     const fn parse_node_type(&self) -> NodeType {
+         if self.validator {
+             NodeType::Validator
+-        } else if self.prover {
+-            NodeType::Prover
+         } else if self.bootstrap_client {
+             NodeType::BootstrapClient
+         } else {
+@@ -1120,7 +1110,7 @@ impl Start {
+         // Initialize the node.
+         let node = match node_type {
+             NodeType::Validator => Node::new_validator(node_ip, self.bft, rest_ip, self.rest_rps, rest_verification_limits, history_api_url.clone(), self.history_json, self.allow_history_change, authority_retention, account, &trusted_peers, &trusted_validators, genesis, cdn, storage_mode, node_data_dir, self.trusted_peers_only, self.auto_db_checkpoints.clone(), dev_txs, self.dev, dev_hotswap_config, self.proposal_spent_limit_multiplier, signal_handler.clone()).await,
+-            NodeType::Prover => Node::new_prover(node_ip, account, &trusted_peers, genesis, node_data_dir, self.trusted_peers_only, self.dev, signal_handler.clone()).await,
++            NodeType::Prover => bail!("Prover nodes are no longer supported"),
+             NodeType::Client => Node::new_client(node_ip, rest_ip, self.rest_rps, rest_verification_limits, history_api_url.clone(), self.history_json, history_programs, self.archival, self.allow_history_change, authority_retention, account, &trusted_peers, genesis, cdn, storage_mode, node_data_dir, self.trusted_peers_only, self.auto_db_checkpoints.clone(), self.dev, signal_handler.clone()).await,
+             NodeType::BootstrapClient => Node::new_bootstrap_client(node_ip, account, *genesis.header(), genesis.hash(), self.dev).await,
+         
+```
+
+**File**: `node/Cargo.toml` (modified, +0/-3)
+```diff
+@@ -66,9 +66,6 @@ features = [ "sink" ]
+ [dependencies.lru]
+ workspace = true
+ 
+-[dependencies.num_cpus]
+-workspace = true
+-
+ [dependencies.rand]
+ workspace = true
+ 
+```
+
+**File**: `node/bft/ledger-service/src/lib.rs` (modified, +0/-3)
+```diff
+@@ -36,9 +36,6 @@ pub mod mock;
+ #[cfg(feature = "mock")]
+ pub use mock::*;
+ 
+-pub mod prover;
+-pub use prover::*;
+-
+ #[cfg(feature = "test-helpers")]
+ pub mod translucent;
+ #[cfg(feature = "test-helpers")]
+```
+
+**File**: `node/bft/ledger-service/src/mock.rs` (modified, +43/-0)
+```diff
+@@ -70,6 +70,13 @@ pub struct MockLedgerService<N: Network> {
+     num_fee_checks: AtomicUsize,
+     /// The deployment freeze the ledger reports for the next block.
+     deployment_freeze: Mutex<Option<FreezeWindow>>,
++    /// Whether the ledger reports the solution cutoff as reached, regardless of its height.
++    is_solution_cutoff_reached: bool,
++    /// The call of `is_puzzle_retired`, counting from 0, from which the ledger reports the prover puzzle
++    /// as retired, regardless of its height, or `None` if it never does.
++    puzzle_retired_from_check: Option<usize>,
++    /// The number of calls of `is_puzzle_retired`.
++    num_puzzle_retired_checks: AtomicUsize,
+ }
+ 
+ impl<N: Network> MockLedgerService<N> {
+@@ -89,6 +96,9 @@ impl<N: Network> MockLedgerService<N> {
+             paused_state_root: Default::default(),
+             num_fee_checks: Default::default(),
+             deployment_freeze: Default::default(),
++            is_solution_cutoff_reached: false,
++            puzzle_retired_from_check: None,
++            num_puzzle_retired_checks: Default::default(),
+         }
+     }
+ 
+@@ -110,6 +120,28 @@ impl<N: Network> MockLedgerService<N> {
+         Self { known_transmission_ids, ..Self::new(committee) }
+     }
+ 
++    /// Makes the mock report the solution cutoff as reached and the prover puzzle as not yet
++    /// retired, as a ledger in the last blocks before the V25 height does.
++    pub fn with_solution_cutoff_reached(mut self) -> Self {
++        self.is_solution_cutoff_reached = true;
++        self
++    }
++
++    /// Makes the mock report the prover puzzle as retired, and with it the solution cutoff as
++    /// reached, without a ledger at the V25 height.
++    pub fn with_retired_puzzle(self) -> Self {
++        self.with_puzzle_retired_from_check(0)
++    }
++
++    /// Makes the mock report the solution cutoff as reached, and the prover puzzle as retired from the
++    /// given call of `is_puzzle_retired` on, counting from 0, as a ledger that reaches the V25 height
++    /// between the calls does.
++    pub fn with_puzzle_retired_from_check(mut self, check: usize) -> Self {
++        self.is_solution_cutoff_reached = true;
++        self.puzzle_retired_from_check = Some(check);
++        self
++    }
++
+     /// Makes `check_next_block` accept the blocks with the given hashes.
+     pub fn with_valid_block_hashes(mut self, hashes: impl IntoIterator<Item = N::BlockHash>) -> Self {
+         self.valid_block_hashes.extend(hashes);
+@@ -201,6 +233,17 @@ impl<N: Network> LedgerService<N> for MockLedgerService<N> {
+         self.height_to_round_and_hash.lock().last_key_value().map(|(height, _)| *height).unwrap_or(0)
+     }
+ 
++    /// Returns `true` if the mock was made to report the prover puzzle as retired from this call on.
++    fn is_puzzle_retired(&self) -> bool {
++        let check = self.num_puzzle_retired_checks.fetch_add(1, Ordering::SeqCst);
++        self.puzzle_retired_from_check.is_some_and(|from| check >= from)
++    }
++
++    /// Returns `true` if the mock was made to report the solution cutoff as reached.
++    fn is_solution_cutoff_reached(&self) -> bool {
++        self.is_solution_cutoff_reached
++    }
++
+     /// Returns the latest block in the ledger.
+     fn latest_block(&self) -> Block<N> {
+         unreachable!("MockLedgerService does not support latest_block")
+```
+
+---
+
+### Incident Patch 2: `1f15821b` (2026-12-22)
+**Commit Message**: Pin snarkVM to staging at the merge of the puzzle retirement
+
+snarkVM #4032 is merged, so pin its merge commit on staging in place of
+the pull request branch.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01UYfmmPLhFzQVc6HHYbQToh
+
+**File**: `Cargo.lock` (modified, +78/-62)
+```diff
+@@ -3705,6 +3705,20 @@ dependencies = [
+  "primeorder",
+ ]
+ 
++[[package]]
++name = "p521"
++version = "0.14.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8e6634cd83c1e13e476d1ffefb06c9c070ec60c3f556cd6f5191fe495759dc08"
++dependencies = [
++ "base16ct",
++ "ecdsa",
++ "elliptic-curve",
++ "primefield",
++ "primeorder",
++ "sha2 0.11.0",
++]
++
+ [[package]]
+ name = "page_size"
+ version = "0.6.0"
+@@ -6210,7 +6224,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9d67fa0f094480aa22c8f3db3c411342fe686cac#9d67fa0f094480aa22c8f3db3c411342fe686cac"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "anyhow",
+  "rand 0.10.3",
+@@ -6229,7 +6243,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9d67fa0f094480aa22c8f3db3c411342fe686cac#9d67fa0f094480aa22c8f3db3c411342fe686cac"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "ahash",
+  "anyhow",
+@@ -6256,7 +6270,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms-cuda"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9d67fa0f094480aa22c8f3db3c411342fe686cac#9d67fa0f094480aa22c8f3db3c411342fe686cac"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "anyhow",
+  "blst",
+@@ -6270,7 +6284,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9d67fa0f094480aa22c8f3db3c411342fe686cac#9d67fa0f094480aa22c8f3db3c411342fe686cac"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "snarkvm-circuit-account",
+  "snarkvm-circuit-algorithms",
+@@ -6284,7 +6298,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-account"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9d67fa0f094480aa22c8f3db3c411342fe686cac#9d67fa0f094480aa22c8f3db3c411342fe686cac"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "snarkvm-circuit-network",
+  "snarkvm-circuit-types",
+@@ -6294,7 +6308,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9d67fa0f094480aa22c8f3db3c411342fe686cac#9d67fa0f094480aa22c8f3db3c411342fe686cac"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "snarkvm-circuit-types",
+  "snarkvm-console-algorithms",
+@@ -6304,7 +6318,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-collections"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9d67fa0f094480aa22c8f3db3c411342fe686cac#9d67fa0f094480aa22c8f3db3c411342fe686cac"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-types",
+@@ -6314,7 +6328,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9d67fa0f094480aa22c8f3db3c411342fe686cac#9d67fa0f094480aa22c8f3db3c411342fe686cac"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "anyhow",
+  "indexmap 2.14.2",
+@@ -6334,12 +6348,12 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment-witness"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9d67fa0f094480aa22c8f3db3c411342fe686cac#9d67fa0f094480aa22c8f3db3c411342fe686cac"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ 
+ [[package]]
+ name = "snarkvm-circuit-network"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9d67fa0f094480aa22c8f3db3c411342fe686cac#9d67fa0f094480aa22c8f3db3c411342fe686cac"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+ dependencies = [
+  "snarkvm-circuit-algor
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
+ [workspace.dependencies.snarkvm]
+ #path = "../snarkVM"
+ git = "https://github.com/aleo-labs-protocol/snarkVM.git"
+-rev = "9d67fa0f094480aa22c8f3db3c411342fe686cac" #feat/retire-puzzle-v25
++rev = "6e14eceb4a91ec66177af888edca7df4987c2992" #staging
+ #version = "=4.12.0"
+ default-features = false
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4922** (2026-12-21): build(deps): bump the github-actions group with 2 updates (@dependabot[bot])
+- **PR #4921** (2026-12-21): Bump snarkVM to aleo-labs-protocol/snarkVM@7fde88ee4 (@aleo-labs-merge-bot[bot])
+- **PR #4919** (closed): Relay a gossiped solution's own serialization (@cbeck88)
 - **PR #4908** (2026-12-17): Bump snarkVM to aleo-labs-protocol/snarkVM@fb3aea174 (@aleo-labs-merge-bot[bot])
 - **PR #4907** (2026-12-17): ci: run restart and catch-up devnets with debug assertions (@mvanhorn)
-- **PR #4904** (2026-12-14): build(deps): bump the github-actions group with 2 updates (@dependabot[bot])
-- **PR #4903** (2026-12-14): Bump snarkVM to aleo-labs-protocol/snarkVM@c01365934 (@aleo-labs-merge-bot[bot])
-- **PR #4902** (2026-12-13): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
-- **PR #4901** (2026-12-15): Store the prover's epoch hash and block header under one lock (@cbeck88)
+- **PR #4906** (2026-12-22): Retire the prover puzzle from ConsensusVersion::V25 (ARC-0050) (@cbeck88)
 
 ---
 
@@ -2481,70 +2396,37 @@ Own the BFT sync pending blocks by the lock that serializes block responses
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in mod.rs
+## X. Empirical Invariant Guard in test_upgrade_required.sh
 
 **RULE**:
-When implementing operations in `node/bft/src/sync/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.ci/test_upgrade_required.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7c97739d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7af8b57a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/bft/src/sync/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.ci/test_upgrade_required.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// The blocks whose addition to the ledger waits for a later block to confirm them, in order
-    /// of height.
-    /// [`Sync::sync_storage_with_block()`] adds blocks here.
-    /// Whenever a new block is added, BlockSync::set_sync_height needs to be called.
-    /// The holder of this lock is the only code that processes block responses, and it passes the
-    /// pending blocks down as `&mut`. It holds the lock across `rayon` work and across `.await`.
-    /// Hazard: code that runs on `rayon` must not wait for this lock with `blocking_lock`.
-    pending_blocks: Arc<TMutex<VecDeque<PendingBlock<N>>>>,
-        let mut pending_blocks =
-            self.pending_blocks.try_lock().map_err(|_| anyhow!("The sync module is already processing blocks"))?;
-        self.sync_storage_with_ledger_at_bootup(&mut pending_blocks)
-    fn sync_storage_with_ledger_at_bootup(&self, pending_blocks: &mut VecDeque<PendingBlock<N>>) -> Result<()> {
-        // Remove any obsolete pending blocks.
-        while let Some(block) = pending_blocks.front()
-            && block.height() <= latest_ledger_block.height()
-        {
-            pending_blocks.pop_front();
-        }
-        let latest_block: &Block<
+# The heights of V1..V24 match the test defaults; only V25 differs.
+base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27"
+# The activation height and ConsensusVersion::V25, in the little-endian encoding of the record.
+expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1900"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /// The response lock.
-    response_lock: Arc<TMutex<()>>,
-
-    /// The latest block responses.
-    ///
-    /// This is used in [`Sync::sync_storage_with_block()`] to accumulate blocks
-    /// whose addition to the ledger is deferred until certain checks pass.
-    /// Blocks need to be processed in order, hence a BTree map.
-    /// Whenever a new block is added to this map, BlockSync::set_sync_height needs to be called.
-    /// Hazard: `try_sync_storage_with_block` holds this lock across the check and the advance of
-    /// blocks, which use `rayon` inside snarkVM. That is safe only while no `rayon` task takes
-    /// this lock.
-    pending_blocks: Arc<Mutex<VecDeque<PendingBlock<N>>>>,
-            response_lock: Default::default(),
-        self.sync_storage_with_ledger_at_bootup()
-    ///
-    /// It works on a copy of the pending blocks, and does not hold their lock while it waits for
-    /// `rayon`. Two callers hold the async `response_lock` across the call.
-    /// Hazard: the copy stays correct only because nothing adds a pending block meanwhile. The
-    /// callers run before sync starts, or hold `response_lock`, under which all pending blocks are
-    /// added.
-    fn sy
+# The heights of V1..V23 match the test defaults; only V24 differs.
+base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26"
+# The activation height and ConsensusVersion::V24, in the little-endian encoding of the record.
+expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1800"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7c97739d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7af8b57a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

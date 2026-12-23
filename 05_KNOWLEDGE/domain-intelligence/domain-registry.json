@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T04:52:12.557Z",
+  "last_updated": "2026-12-23T05:07:58.139Z",
   "total_records": 4663,
   "domains": {
     "A": {
@@ -10767,10 +10767,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "adf4b226267f11f36fdf1a994839a2b8dda5ad56ff4a01cd50edd110a7e0dd1d",
-      "created_at": "2026-12-23T01:48:08.025Z"
+      "content_hash": "9174714e196f432c5a3a5c96f88b9d107dc1c8222a4a3d815395f7dc6481e53f",
+      "created_at": "2026-12-23T05:07:40.084Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -26185,8 +26185,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "0f767be8ea73a7c9e86fad68fb32a5d61431d9fb3e4c2384dd063aaa3b64f2c8",
-      "created_at": "2026-12-18T20:48:24.618Z"
+      "content_hash": "b870b7fe213fdc85682cd7120a9ede10fd74630977457cd1762eb69beced92e5",
+      "created_at": "2026-12-23T05:07:50.923Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -31286,8 +31286,8 @@
       "title": "Research & Knowledge Intelligence: thinkingmachines/Inkling-2-Small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-small-research-knowledge-intelligence-thinkingmach.md",
       "repository": "thinkingmachines/Inkling-2-Small",
-      "content_hash": "28d32ed223aa240db61b3caafdce8c9bd8d29eab987f82e4d8dd3a3fbc377cc2",
-      "created_at": "2026-12-17T06:19:19.920Z"
+      "content_hash": "a028403bcd218f9dab04cbfa6232ebedc728362c16b89cf44540bc343a0f9d46",
+      "created_at": "2026-12-23T05:07:26.914Z"
     },
     "domain_intelligence-technical-construction-intelligence-codewhale-hq-codewhale-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-codewhale-hq-codewhale-core-invariants",
@@ -31313,8 +31313,8 @@
       "title": "Research & Knowledge Intelligence: hf-thinkingmachines-inkling-2-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-small-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-thinkingmachines-inkling-2-small-learnings",
-      "content_hash": "4994d2e746575246737c9422ecb76953d1b2691223b50cec1cd0717584ac9177",
-      "created_at": "2026-12-17T06:19:37.308Z"
+      "content_hash": "b819af8282b0f5ffc60cef6ab01c06d91a2cb63da02cfd5f2457d93d7c95bcc0",
+      "created_at": "2026-12-23T05:07:48.208Z"
     },
     "domain_intelligence-architecture-intelligence-tanstack-router-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tanstack-router-core-invariants",
@@ -38504,8 +38504,8 @@
       "title": "Search & Distribution Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-search-distribution-intelligence-open-source-leg.md",
       "repository": "Open-Source-Legal/OpenContracts",
-      "content_hash": "26c6958fcfe532ea6919fff96456dad35b0c8bda7acf8a570b6b89d3f839dab0",
-      "created_at": "2026-12-21T21:38:45.963Z"
+      "content_hash": "0fc5e7d7cd023309b2ddeaa3950ef641545aef85a6875809154b635e42148997",
+      "created_at": "2026-12-23T05:07:43.891Z"
     },
     "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-learnings-core-": {
       "record_id": "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-learnings-core-",
@@ -38513,8 +38513,8 @@
       "title": "Search & Distribution Intelligence: open-source-legal-opencontracts-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-learnings-search-distribution-intelligence-open-.md",
       "repository": "open-source-legal-opencontracts-learnings",
-      "content_hash": "ddd2eec489c0018e8e86240023d1791d2e5fa5de30be8eaf048b295513b7549f",
-      "created_at": "2026-12-21T21:38:59.529Z"
+      "content_hash": "987436156094cbc0ea00de78d741f9494e2dd526f2703c2fb681af65319b2620",
+      "created_at": "2026-12-23T05:07:58.139Z"
     },
     "domain_intelligence-architecture-intelligence-sentinel7-h3-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sentinel7-h3-core-invariants",

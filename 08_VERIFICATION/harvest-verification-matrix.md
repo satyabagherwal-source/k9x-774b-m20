@@ -21218,3 +21218,6 @@
 | `CYCLE-20261223-OB9H` | `2026-12-23T04:51:48.869Z` | `FalkorDB/FalkorDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15570` | Yes (`fe18272f...`) |
 | `CYCLE-20261223-OEUM` | `2026-12-23T04:51:53.518Z` | `MetrolistGroup/Metrolist` | Commit diff / Patch analysis | `VERIFIED` | `Rule null` | Yes (`4c3079b2...`) |
 | `CYCLE-20261223-OLOV` | `2026-12-23T04:52:02.383Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15571` | Yes (`4eb669c0...`) |
+| `CYCLE-20261223-8EM1` | `2026-12-23T05:07:26.329Z` | `thinkingmachines/Inkling-2-Small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-small-learnings.md` | Yes (`c0a19b42...`) |
+| `CYCLE-20261223-8OFK` | `2026-12-23T05:07:39.056Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15540` | Yes (`33dcf0ec...`) |
+| `CYCLE-20261223-8RDQ` | `2026-12-23T05:07:42.878Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15572` | Yes (`e5b9463c...`) |

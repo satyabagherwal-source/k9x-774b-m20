@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "6333e041",
+    "sourceVersion": "7af8b57a",
     "license": "Apache-2.0",
-    "contentHash": "027a507cab7d54d19e0e412701576380078a0c3da5f02e69ebb46f990541c04e",
-    "lastHarvestedAt": "2026-12-21T16:11:49.168Z",
+    "contentHash": "33dcf0ec728f7019b0f0ddbb1040d20dd88709ed984958c0163661919bfc8a2a",
+    "lastHarvestedAt": "2026-12-23T05:07:39.062Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -6323,10 +6323,10 @@
     "repository": "Open-Source-Legal/OpenContracts",
     "platform": "github",
     "sourceUrl": "https://github.com/Open-Source-Legal/OpenContracts",
-    "sourceVersion": "3bf42447",
+    "sourceVersion": "6d2577f1",
     "license": "MIT",
-    "contentHash": "1badcee25d7f5a1503d9184b59386e8884489eb291bdae915fc69dad27bafcf0",
-    "lastHarvestedAt": "2026-12-21T21:38:45.163Z",
+    "contentHash": "e5b9463c4268da8933eb10170459f7acc92a615ba4fe00110ed0c9ec789e7811",
+    "lastHarvestedAt": "2026-12-23T05:07:42.885Z",
     "learningId": "learn-github-open-source-legal-opencontracts"
   },
   "fastapi-fastapi": {
@@ -12445,8 +12445,8 @@
     "sourceUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
     "sourceVersion": "hf-thinkingmachines-inkling-2-small",
     "license": "Open-Source",
-    "contentHash": "c5d014fca5c546446302d5133ac695bc5123fdd1c88aa2577901528f9d9a9d02",
-    "lastHarvestedAt": "2026-12-17T06:19:19.502Z",
+    "contentHash": "c0a19b42c8c85460b6714205b0e3e03071eb6c143ac117f67a0a8faf78e3f162",
+    "lastHarvestedAt": "2026-12-23T05:07:26.335Z",
     "learningId": "learn-huggingface-thinkingmachines-inkling-2-small"
   },
   "tuist-tuist": {
