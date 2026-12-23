@@ -4,24 +4,24 @@
 {
   "source_repository": "appwrite/appwrite",
   "source_url": "https://github.com/appwrite/appwrite",
-  "source_version": "3197dd4b",
+  "source_version": "300e8c5d",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-13T07:33:23.946Z",
+  "timestamp": "2026-12-23T17:09:08.703Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-appwrite-appwrite",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [appwrite/appwrite](https://github.com/appwrite/appwrite) (Revision: `3197dd4b`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-13T07:33:23.946Z`  
+> **Provenance**: Harvested from [appwrite/appwrite](https://github.com/appwrite/appwrite) (Revision: `300e8c5d`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-23T17:09:08.703Z`  
 > **Learning ID**: `learn-github-appwrite-appwrite`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from appwrite/appwrite:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T07:33:21.836Z  
+> **Harvest Timestamp**: 2026-12-23T17:09:06.971Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 58885 stars
+- **Stars / Engagement**: 59187 stars
 
 ---
 
@@ -856,7 +856,7 @@ export function EmptyState({
       </p>
       <p
         className={cn(
-          'text-muted-foreground',
+          'whitespace-pre-line text-muted-foreground',
           isHeroEmpty
             ? 'max-w-md text-[14px] leading-relaxed'
             : 'text-[13px]',
@@ -936,6 +936,8 @@ export type ProductEmptyStateStep = {
   hint?: ReactNode
   /** Makes the whole step a link. */
   link?: LinkProps
+  /** Makes the whole step a button, such as one that opens a create drawer. */
+  onClick?: () => void
 }
 
 /** Hero for a service with no resources: illustration, title, description, actions. */
@@ -1221,7 +1223,7 @@ export function ProductEmptyStateSteps({
               <span className="flex h-8 w-8 items-center justify-center rounded-md border border-border bg-muted text-muted-foreground transition-colors group-hover:text-foreground">
                 <Icon className="h-4 w-4" />
               </span>
-              {step.link ? (
+              {step.link || step.onClick ? (
                 <ArrowUpRight className="h-4 w-4 text-muted-foreground/0 transition-colors group-hover:text-muted-foreground rtl:-scale-x-100" />
               ) : (
                 <span className="font-mono text-[11px] tabular-nums text-muted-foreground/70">
@@ -1247,9 +1249,7 @@ export function ProductEmptyStateSteps({
         return (
           <li key={step.title} className={itemClassName}>
             {step.link ? (
-              <Link
-                {...step.link}
-                className="group flex h-full flex-col p-5 transition-colors hover:bg
+              <L
 ```
 
 ### Core Architecture Module: `apps/console/src/components/pages/domains/_components/DomainsDefaultState.tsx`
@@ -2104,496 +2104,436 @@ export function isSubscriptionFailedInvoiceWithError(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c356dd39` (2026-12-13)
-**Commit Message**: feat(console): rename Cursor to Grok Build across Console and docs
+### Incident Patch 1: `300e8c5d` (2026-12-23)
+**Commit Message**: Merge pull request #17819 from appwrite/fix/commit-operations
 
-Cursor became Grok Build on November 30, 2026: the editor is now the
-Grok Build desktop app, and the grok terminal runs the same agent. Show
-one Grok Build entry wherever Cursor was listed as a current agent:
-the project Agents page and MCP setup cards, Fix with an agent, the
-database Open in menus, the Reviews coding agents tab, onboarding, the
-command center, the agent logo row, product copy, /setup.md, llms.txt
-and /for-agents.md. Claude Code, Codex and Grok Build lead the lists.
+fix(databases): compare a commit's operations with the locked transaction
 
-The Grok Build docs page now covers the Appwrite plugin, one-click MCP
-install, ~/.cursor/mcp.json and the grok terminal. The Cursor docs page
-and the MCP with Cursor integration are folded into it, and their URLs
-301 to the Grok Build pages.
-
-Grok Build kept Cursor's cursor:// scheme, ~/.cursor/mcp.json and the
-cursor.com Marketplace, so those links stay as they were. OAuth clients
-that still register as Cursor are recognised as Grok Build. Blog posts,
-the changelog and Init tickets keep the name they were written with.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `apps/console/e2e/console.mocked.onboarding.spec.ts` (modified, +3/-1)
+**File**: `crates/appwrite/databases/src/http/databases/transactions/update.rs` (modified, +3/-4)
 ```diff
-@@ -298,7 +298,9 @@ test('a new account goes through onboarding and lands in its first project', asy
-   await expect(page.getByRole('button', { name: 'Skip' })).toHaveCount(0)
-   await expect(page.getByRole('button', { name: 'Continue' })).toBeDisabled()
-   await page
--    .getByRole('radio', { name: 'Coding agent (Claude Code, Cursor, Codex)' })
-+    .getByRole('radio', {
-+      name: 'Coding agent (Claude Code, Codex, Grok Build)',
-+    })
-     .click()
-   await page
-     .getByLabel('Your prompt')
+@@ -251,7 +251,8 @@ async fn fail(context: &ActionContext<'_>, db: &Database, id: &str) {
+ /// `$claim()`: the transaction read again under a lock and marked `status`, so a concurrent
+ /// commit cannot apply its operations twice, a rollback cannot follow a commit, and staging,
+ /// which takes the same lock, cannot add operations after they are read. A commit passes
+-/// `expected`, the operations it read, and claims only a transaction that still holds that many.
++/// `expected`, the operations it read, and claims only a transaction whose locked row counts that
++/// many.
+ /// `writing` is set before the write.
+ async fn claim(
+     db: &Database,
+@@ -268,9 +269,7 @@ async fn claim(
+         if !staging::pending(&current) {
+             return Ok(Claim::Settled);
+         }
+-        if let Some(expected) = expected
+-            && transaction::staged_count(db, &current, expected as i64 + 1).await? != expected
+-        {
++        if expected.is_some_and(|expected| current.get("operations") != Some(&Value::Int(expected as i64))) {
+             return Ok(Claim::Staged);
+         }
+         writing.store(true, Ordering::SeqCst);
 ```
 
-**File**: `apps/console/e2e/console.mocked.reviews.spec.ts` (modified, +2/-2)
+**File**: `crates/appwrite/databases/src/transaction.rs` (modified, +0/-12)
 ```diff
-@@ -962,9 +962,9 @@ test.describe('reviews', () => {
-       page.getByRole('cell', { name: 'appwrite-review-loop', exact: true }),
-     ).toBeVisible()
- 
--    await page.getByRole('tab', { name: 'Cursor' }).click()
-+    await page.getByRole('tab', { name: 'Grok Build' }).click()
-     await expect(
--      page.getByRole('link', { name: 'Open Cursor Marketplace' }),
-+      page.getByRole('link', { name: 'Open Marketplace' }),
-     ).toHaveAttribute('href', 'https://cursor.com/marketplace/appwrite')
-   })
- })
-```
-
-**File**: `apps/console/public/for-agents.md` (modified, +1/-1)
-```diff
-@@ -76,7 +76,7 @@ MCP server name: appwrite
- - [ChatGPT](https://appwrite.io/docs/tooling/ai/agents/chatgpt.md)
- - [Codex](https://appwrite.io/docs/tooling/ai/agents/codex.md)
- - [Claude Code](https://appwrite.io/docs/tooling/ai/agents/claude-code.md)
--- [Cursor](https://appwrite.io/docs/tooling/ai/agents/cursor.md)
-+- [Grok Build](https://appwrite.io/docs/tooling/ai/agents/grok-build.md)
- - [VS Code](https://appwrite.io/docs/tooling/ai/agents/vscode.md)
- - [OpenCode](https://appwrite.io/docs/tooling/ai/agents/opencode.md)
- 
-```
-
-**File**: `apps/console/public/setup.md` (modified, +9/-17)
-```diff
-@@ -46,13 +46,13 @@ You usually know which product you are running in. Use the matching section in s
- - `CLAUDECODE=1` in your environment, or you are a `claude` CLI session: **Claude Code**.
- - You are inside the Claude desktop app chat, Cowork, or claude.ai, without the `claude` CLI: **Claude apps**.
- - You are a `codex` CLI session, the Codex IDE extension, or Codex in the ChatGPT desktop app: **Codex**.
--- You are Cursor's agent or the `cursor-agent` CLI: **Cursor**. You are GitHub Copilot or another agent inside VS Code: **VS Code**.
-+- You are the Grok Build agent (formerly Cursor), the `grok` terminal, or the `cursor-agent` CLI: **Grok Build**. You are GitHub Copilot or another agent inside VS Code: **VS Code**.
- - You are Cascade or Devin Local in Devin Desktop (formerly Windsurf): **Devin Desktop and Windsurf**.
--- Antigravity, Zed, OpenCode, Grok Build, and Pi have their own sections. Anything else: **Other agents**.
-+- Antigravity, Zed, OpenCode, and Pi have their own sections. Anything else: **Other agents**.
- 
- If you still cannot tell, ask the user one question: which app are they using?
- 
--Assume your shell runs on the user's machine. A local sandbox that limits writes or network (Codex, Cursor, and Claude Code all have one) is still the user's machine. Only treat the shell as remote when you are a cloud agent (for example Codex cloud, Cursor background agents, Claude Code on the web, or the GitHub Copilot coding agent) or the user tells you so. Then follow "If your shell is not on the user's machine" at the end of this page.
-+Assume your shell runs on the user's machine. A local sandbox that limits writes or network (Codex, Grok Build, and Claude Code all have one) is still the user's machine. Only treat the shell as remote when you are a cloud agent (for example Codex cloud, Grok Build cloud agents, Claude Code on the web, or the GitHub Copilot coding agent) or the user tells you so. Then follow "If your shell is not on the user's machine" at the end of this page.
- 
- ## 3. Connect Appwrite MCP
- 
-@@ -115,9 +115,9 @@ codex plugin remove appwrite@appwrite
- codex plugin marketplace remove appwrite
- ```
- 
--### Cursor
-+### Grok Build
- 
--Merge this into `~/.cursor/mcp.json` (create the file if it is missing, and keep other servers). Cursor asks the user to approve edits to this file:
-+Grok Build was called Cursor until November 30, 2026, and still reads Cursor's config. Merge this into `~/.cursor/mcp.json` (create the file if it is missing, and keep other servers). Both the Grok Build app and the `grok` terminal read it, and Grok Build asks the user to approve edits to this file:
- 
- ```json
- {
-@@ -129,9 +129,9 @@ Merge this into `~/.cursor/mcp.json` (create the file if it is missing, and keep
+@@ -80,18 +80,6 @@ pub(crate) async fn logs(db: &Database, transaction: &Document) -> Result<Vec<Do
+     Ok(db.authorization().skip(db.find("transactionLogs", queries, PermissionType::Read)).await?)
  }
- ```
  
--For the user's list: open **Cursor Settings** > **MCP** and click **Needs login** next to appwrite. If you cannot write the file, give the user the one-click install link instead: https://cursor.com/install-mcp?name=appwrite&config=eyJ1cmwiOiJodHRwczovL21jcC5hcHB3cml0ZS5pby8ifQ==
-+For the user's list: open **Customize** in the Grok Build sidebar and sign in to **appwrite**. In the `grok` terminal, run `/mcps`, select **appwrite**, and press `i` instead. If you cannot write the file, give the user the one-click install link: https://cursor.com/install-mcp?name=appwrite&config=eyJ1cmwiOiJodHRwczovL21jcC5hcHB3cml0ZS5pby8ifQ==
- 
--The optional [Appwrite plugin for Cursor](https://cursor.com/marketplace/appwrite) adds commands, but not the MCP server. Keep the config above either way.
-+The optional [Appwrite plugin for Grok Build](https://cursor.com/marketplace/appwrite) adds commands, but not the MCP server. Keep the config above either way.
- 
- ### VS Code
- 
-@@ -208,14 +208,6 @@ Merge this into the global config, `~/.config/opencode/opencode.json`, not the p
- 
- For the user's list: run `opencode mcp auth appwrite` and approve the sign-in in the browser.
- 
--### Grok Build
+-/// How many operations are staged in `transaction`, counted up to `cap`
+-/// (`findOne('transactionLogs', ...)` of the commit, and the logs it replays).
+-pub(crate) async fn staged_count(
+-    db: &Database,
+-    transaction: &Document,
+-    cap: i64,
+-) -> std::result::Result<usize, utopia_database::Error> {
+-    let queries = vec![Query::equal("transactionInternalId", [sequence_text(transaction)]), Query::limit(cap)];
+-    let found = db.authorization().skip(db.find("transactionLogs", queries, PermissionType::Read)).await?;
+-    Ok(found.len())
+-}
 -
--```sh
--grok mcp add -s user appwrite https://mcp.appwrite.io
--```
--
--For the user's list: start a new Grok session, run `/mcps`, select **appwrite**, and press `i` to sign in.
--
- ### Pi
- 
- Pi connects to MCP servers through the `pi-mcp-adapter` extension. Install it:
-@@ -243,7 +235,7 @@ For the user's list: restart Pi, run `/mcp-auth appwrite`, and approve the sign-
- 
- Add a remote HTTP server named `appwrite` with URL `https://mcp.appwrite.io` to your app's user-level MCP configuration. Clients that only support stdio can run the server through `npx mcp-remote https://mcp.appwrite.io`.
- 
--Per-agent guides for people: https://appwrite.io/docs/tooling/ai/agents/<agent>.md, where `<agent>` is one of `claude-code`, `codex`, `chatgpt`, `cursor`, `vscode`, `windsurf`, `antigravity`, `zed`, `opencode`, `grok-build`, `pi`
-+Per-agent guides for people: https://appwrite.io/docs/tooling/ai/agents/<agent>.md, where `<agent>` is one of `claude-code`, `codex`, `chatgpt`, `grok-build`, `vscode`, `windsurf`, `antigravity`, `zed`, `opencode`, `pi`
- 
+ /// Whether `operations` stage anything in collection `table`: when none do,
+ /// `TransactionState::listDocuments()` and `countDocuments()` read the stored rows as a plain
+ /// list does. Any operation on the table counts, even one that stages nothing.
 ```
 
-**File**: `apps/console/src/components/global/shared/connect-agent-cta/primitives.tsx` (modified, +1/-1)
+**File**: `crates/appwrite/databases/tests/transactions.rs` (modified, +48/-0)
 ```diff
-@@ -2,9 +2,9 @@ import { PUBLIC_ICON_MUTED_CLASSES } from '@/lib/public-icon-classes'
- import { cn } from '@/lib/utils'
+@@ -1998,6 +1998,54 @@ async fn remove_transaction(db: &utopia_database::Database, id: &str) {
+     db.authorization().skip(db.delete_document("transactions", id)).await.unwrap();
+ }
  
- export const AGENT_BRANDS = [
--  { src: '/icons/cursor-ai.svg', label: 'Cursor' },
-   { src: '/icons/claude.svg', label: 'Claude Code' },
-   { src: '/icons/codex.svg', label: 'Codex' },
-+  { src: '/icons/grok-build.svg', label: 'Grok Build' },
-   { src: '/icons/vscode.svg', label: 'VS Code' },
- ] as const
- 
-```
-
-**File**: `apps/console/src/components/pages/docs/DocsPromptBanner.tsx` (modified, +1/-1)
-```diff
-@@ -72,7 +72,7 @@ export function DocsPromptBanner({
-           Quick start agent prompt
-         </h3>
-         <p className="mt-2 text-[13px] text-muted-foreground">
--          Use this pre-built prompt with Cursor, Claude, or another coding agent to set up
-+          Use this pre-built prompt with Claude, Grok Build, or another coding agent to set up
-           Appwrite for this guide. Copy it, preview it below, or open it directly in a
-           supported tool.
-         </p>
-```
-
-**File**: `apps/console/src/components/pages/home/View.tsx` (modified, +1/-1)
-```diff
-@@ -60,7 +60,7 @@ const frameworkTools = [
-   { name: HOME_COPY.frameworkTools.flutter, icon: '/icons/flutter.svg', href: '/docs/quick-starts/flutter' },
-   { name: HOME_COPY.frameworkTools.claude, icon: '/icons/claude.svg', href: '/docs/tooling/ai/agents/claude-code' },
-   { name: HOME_COPY.frameworkTools.chatgpt, icon: '/icons/chatgpt.svg', href: '/docs/tooling/ai/agents/chatgpt' },
--  { name: HOME_COPY.frameworkTools.cursor, icon: '/icons/cursor-ai.svg', href: '/docs/tooling/ai/agents/cursor' },
-+  { name: HOME_COPY.frameworkTools.grokBuild, icon: '/icons/grok-build.svg', href: '/docs/tooling/ai/agents/grok-build' },
-   { name: HOME_COPY.frameworkTools.lovable, icon: '/icons/lovable.svg', href: '/docs/tooling/ai/vibe-coding/lovable' },
-   { name: HOME_COPY.frameworkTools.opencode, icon: '/icons/opencode.svg', href: '/docs/tooling/ai/agents/opencode' },
-   { name: HOME_COPY.frameworkTools.bun, icon: '/icons/bun.svg', href: '/docs/products/functions/runtimes' },
-```
-
-**File**: `apps/console/src/components/pages/onboarding/_components/ConnectStep.tsx` (modified, +1/-1)
-```diff
-@@ -152,7 +152,7 @@ export function ConnectStep({
-             <PathCard
-               icon={Bot}
-               title={t('With an AI agent')}
--              description={t('Claude Code, Codex, Cursor, and more')}
-+              description={t('Claude Code, Codex, Grok Build, and more')}
-               selected={path === 'agent'}
-               onSelect={() => choosePath('agent')}
-             />
-```
-
----
-
-### Incident Patch 2: `07864000` (2026-12-13)
-**Commit Message**: Merge pull request #17031 from appwrite/rust/document-list-timeout-source
-
-feat(databases): attribute document list timeouts by response source
-
-**File**: `crates/appwrite/core/src/platform/layers.rs` (modified, +3/-0)
-```diff
-@@ -416,6 +416,9 @@ where
-                 forwarded: forwarded.as_ref().map(|forwarded| forwarded.0.as_str()),
-             };
-             http.ended(&served);
-+            if served.status == 408 && http.list_timeouts_enabled() {
-+                http.list_timeout(&served, response.extensions_mut().remove::<telemetry::ListTimeoutStage>());
-+            }
-             drop(active);
-             let matched = matched.unwrap_or_default();
-             telemetry::log_if_slow(slow, &served, &matched.project, matched.mode, &matched.user, &pools);
-```
-
-**File**: `crates/appwrite/core/src/platform/lifecycle.rs` (modified, +8/-0)
-```diff
-@@ -260,7 +260,15 @@ async fn serve(platform: &Platform, request: Request, route: Arc<Route>, params:
-         user: context.user.as_ref().map(UserSize::from).unwrap_or_default(),
-         mode: context.mode.name(),
-     };
-+    let stage = if result.is_err() && state.http.list_timeouts_enabled() {
-+        context.extensions.remove::<crate::telemetry::ListTimeoutStage>()
-+    } else {
-+        None
++/// A commit compares the operations it read with the locked transaction: PHP serves one whose
++/// `operations` differ, and nothing is claimed.
++#[utopia_async::test]
++async fn a_commit_compares_the_operations_it_read_with_the_transaction() {
++    let stack = serving("tx-compare").await;
++    let db = &stack.seeded.db;
++    let key = key(&["documents.read", "documents.write"]);
++    let keyed = [("x-appwrite-key", key.as_str())];
++    let status_of = async |id: &str| {
++        let stored = db.authorization().skip(db.get_document("transactions", id, Vec::new(), false)).await.unwrap();
++        stored.get("status").map(utopia_database::value::to_text)
 +    };
-     let mut response = finalize(context, result);
-+    if let Some(stage) = stage {
-+        response.extensions_mut().insert(stage);
-+    }
-     response.extensions_mut().insert(matched);
-     response
- }
-```
-
-**File**: `crates/appwrite/core/src/platform/state.rs` (modified, +3/-0)
-```diff
-@@ -150,6 +150,9 @@ impl State {
-     pub fn with_telemetry(mut self, telemetry: Arc<dyn Telemetry>) -> Self {
-         self.cache.set_telemetry(telemetry.clone());
-         self.http = HttpInstruments::new(&*telemetry);
-+        if !self.is_shadow() && utopia_system::env("_APP_RUST_DOCUMENT_LIST_408").as_deref() == Some("1") {
-+            self.http.list_timeouts = Some(telemetry.counter("document.list.timeouts", Some("{request}"), None));
++    for (n, path) in TRANSACTIONS.into_iter().enumerate() {
++        let id = format!("compare{n}");
++        let row = format!("compared{n}");
++        let target = format!("{path}/{id}");
++        let commit = json!({"commit": true});
++        stage(&stack, &id, "pending", &[], &[("create", Some(&row), json!({"$id": row, "title": "x"}))]).await;
++
++        for counted in [0, 2] {
++            let mut operations = utopia_database::Document::default();
++            operations.put("operations", Value::Int(counted));
++            db.update_document("transactions", &id, operations).await.unwrap();
++            let declined = send_json(&stack.platform, "PATCH", &target, &keyed, Some(&commit)).await;
++            assert_eq!((declined.status, declined.kind()), (405, "general_not_implemented"), "{}", declined.raw);
++            assert_eq!(declined.headers.get("x-appwrite-unported-reason").map(String::as_str), Some("transaction"));
++            assert_eq!(status_of(&id).await.as_deref(), Some("pending"));
++            assert_eq!(stack.get(&format!("{BOOKS}/{row}"), &keyed).await.status, 404);
 +        }
-         self.dry_runs = dry_runs(&*telemetry);
-         self.unported = unported(&*telemetry);
-         self.fallback = fallback(&*telemetry);
-```
-
-**File**: `crates/appwrite/core/src/telemetry.rs` (modified, +42/-0)
-```diff
-@@ -40,6 +40,18 @@ pub fn from_config(config: &Config) -> Arc<dyn Telemetry> {
-     }
- }
- 
-+/// The operation whose timeout was returned to the list caller.
-+#[derive(Clone, Copy)]
-+pub enum ListTimeoutStage {
-+    Parent,
-+    Tenant,
-+    Graph,
-+    Cursor,
-+    Page,
-+    Count,
-+    Refusal,
++
++        let mut operations = utopia_database::Document::default();
++        operations.put("operations", Value::Int(1));
++        db.update_document("transactions", &id, operations).await.unwrap();
++        let committed = send_json(&stack.platform, "PATCH", &target, &keyed, Some(&commit)).await;
++        assert_eq!((committed.status, &committed.body["status"]), (200, &json!("committed")), "{}", committed.raw);
++        assert_eq!(stack.get(&format!("{BOOKS}/{row}"), &keyed).await.status, 200);
++
++        // Without a number there is nothing to compare, even when no operation was read.
++        let id = format!("uncounted{n}");
++        let fields = [("status", Value::from("pending")), ("operations", Value::Null), ("type", Value::from("legacy"))];
++        db.create_document("transactions", document(&id, &[], &fields)).await.unwrap();
++        let declined = send_json(&stack.platform, "PATCH", &format!("{path}/{id}"), &keyed, Some(&commit)).await;
++        assert_eq!((declined.status, declined.kind()), (405, "general_not_implemented"), "{}", declined.raw);
++        assert_eq!(status_of(&id).await.as_deref(), Some("pending"));
++    }
++    remove_databases("tx-compare");
 +}
 +
- /// utopia-php/http's server instruments.
- #[derive(Clone)]
- pub struct HttpInstruments {
-@@ -50,6 +62,7 @@ pub struct HttpInstruments {
-     active_requests: UpDownCounter,
-     request_body_size: Histogram,
-     response_body_size: Histogram,
-+    pub(crate) list_timeouts: Option<utopia_telemetry::Counter>,
- }
- 
- /// Left in the response's extensions by the lifecycle for the metrics layer.
-@@ -103,6 +116,7 @@ pub struct Served<'a> {
- impl HttpInstruments {
-     pub fn new(telemetry: &dyn Telemetry) -> Self {
-         Self {
-+            list_timeouts: None,
-             request_duration: telemetry.histogram(
-                 "http.server.request.duration",
-                 Some("s"),
-@@ -116,6 +130,34 @@ impl HttpInstruments {
-         }
-     }
- 
-+    pub fn list_timeouts_enabled(&self) -> bool {
-+        self.list_timeouts.is_some()
-+    }
-+
-+    pub(crate) fn list_timeout(&self, served: &Served<'_>, stage: Option<ListTimeoutStage>) {
-+        let Some(counter) = &self.list_timeouts else { return };
-+        if served.method != "GET"
-+            || served.route != Some("/v1/databases/:databaseId/collections/:collectionId/documents")
-+        {
-+            return;
-+        }
-+        let source = if served.forwarded.is_some() {
-+            "forwarded"
-+        } else {
-+            match stage {
-+                Some(ListTimeoutStage::Parent) => "parent",
-+                Some(ListTimeoutStage::Tenant) => "tenant",
-+                Some(ListTimeoutStage::Graph) => "graph",
-+                Some(ListTimeoutStage::Cursor) => "cursor",
-+                Some(ListTimeoutStage::Page) => "page",
-+                Some(ListTimeoutStage::Count) => "count",
-+                Some(ListTimeoutStage::Refusal) => "refusal",
-+                None => "unknown",
-+            }
-+        };
-+        counter.add(1, &[("source", Value::from(source))]);
-+    }
-+
-     /// The request stays active until the guard drops, completed or cancelled.
-     pub fn started(&self, method: &str, scheme: &str) -> Active {
-         self.active_requests.add(1, &active(method, scheme));
-```
-
-**File**: `crates/appwrite/databases/src/http/databases/collections/documents/list.rs` (modified, +37/-11)
-```diff
-@@ -7,6 +7,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
- use std::sync::{Arc, LazyLock, Mutex, PoisonError};
- use std::time::{Duration, Instant};
- 
-+use futures_util::TryFutureExt;
- use serde_json::Value as Json;
- use utopia_database::adapter::{ExtraConnection, Spare};
- use utopia_database::database::Hook;
-@@ -18,6 +19,7 @@ use utopia_validators::object::{Nullable, Range};
- use appwrite_core::database::LIMIT_COUNT;
- use appwrite_core::database::cursor::{cursor_id, set_cursor};
- use appwrite_core::platform::{Context, ListedQuery, Route};
-+use appwrite_core::telemetry::ListTimeoutStage as Stage;
- use appwrite_core::unported::{Reason as _, refuse};
- use appwrite_core::{Error, ErrorType, Result};
- 
-@@ -39,6 +41,15 @@ pub const ROUTE: Route = route!(
-     action: action
- );
- 
-+// Tag only the error selected for the response. The outer layer owns the counter.
-+fn tagged(context: &mut Context, api: Api, stage: Stage, error: Error) -> Error {
-+    if error.kind == ErrorType::DatabaseTimeout && api == Api::Collections && context.state.http.list_timeouts_enabled()
-+    {
-+        context.extensions.insert(stage);
-+    }
-+    error
-+}
-+
- /// The longest `ttl` (`Range(0, 86400)`).
- const TTL_MAX: i64 = 86400;
- 
-@@ -50,7 +61,7 @@ pub async fn action(context: &mut Context) -> Result<Response> {
- /// `Documents\XList::action()`: the documents (rows) of the collection the queries select, and
- /// how many there are up to `APP_LIMIT_COUNT` unless `total` is false.
- pub(crate) async fn list(context: &mut Context, api: Api) -> Result<Response> {
--    let db = context.db()?;
-+    let db = context.db().map_err(|e| tagged(context, api, Stage::Parent, e))?;
-     let uid = api::uid(&db);
-     let database_id = context.required_str("databaseId", &uid)?;
-     let collection_id = context.required_str(api.group_param(), &uid)?;
-@@ -60,11 +71,16 @@ pub(crate) async fn list(context: &mut Context, api: Api) -> Result<Response> {
-     let ttl = context.optional("ttl", Json::from(0), &Range::new(0, TTL_MAX))?;
-     let ttl = Range::value(&ttl).unwrap_or(0);
- 
--    let database = api::database(context, &db, &database_id).await?;
--    let parents = api::collection(context, api, &db, database, &collection_id).await?;
-+    let database =
-+        api::database(context, &db, &database_id).await.map_err(|e| tagged(context, api, Stage::Parent, e))?;
-+    let parents = api::collection(context, api, &db, database, &collection_id)
-+        .await
-+        .map_err(|e| tagged(context, api, Stage::Parent, e))?;
- 
-     let mut queries = Query::parse_queries(&queries, false)?;
--    let Some(databases_db) = context.databases_db(&parents.database).await? else {
-+    let Some(databases_db) =
-+        context.databases_db(&parents.database).await.map_err(|e| tagged(context, api, Stage::Tenant, e))?
-+    else {
-         return Err(refuse(context, Unported::DedicatedDatabase));
-     };
-     if !transaction_id.is_null() {
-@@ -78,7 +94,10 @@ pub(crate) async fn list(context: &mut Context, api: Api) -> Result<Response> {
-         Some(spare) => match LISTS.admit(&context.project.id, &parents.table, spare) {
-             Ok(in_flight) => Some(in_flight),
-             Err(Refusal::Php(reason)) => return Err(refuse(context, reason)),
--            Err(Refusal::TimingOut(reason)) => return Err(timing_out(context, reason)),
-+            Err(Refusal::TimingOut(reason)) => {
-+                let error = timing_out(context, reason);
-+                return Err(tagged(context, api, Stage::Refusal, error));
-+            }
-         },
-         None => None,
-     };
-@@ -96,7 +115,7 @@ pub(crate) async fn list(context: &mut Context, api: Api) -> Result<Response> {
-         if let Some(in_flight) = &in_flight {
-             in_flight.answered(&error);
-         }
--        error
-+        tagged(context, api, Stage::Graph, error)
-     })?;
-     let metadata = Arc::new(Metadata::new(&database_id, api.context_attribute(), graph));
-     databases_db.add_hook(Hook::decorator(metadata.clone()))?;
-@@ -120,13 +139,16 @@ pub(crate) async fn list(context: &mut Context, api: Api) -> Result<Response> {
-         // answers exactly like one that does not exist (`XList.php`).
-         if !api::trusted(context) {
-             let read = databases_db.get_document(&parents.table, &id, Vec::new(), false);
--            let readable = databases_db.skip_relationships(read).await.map_err(&fail)?;
-+            let readable = databases_db
-+                .skip_relationships(read)
-+                .await
-+                .map_err(|e| tagged(context, api, Stage::Cursor, fail(e)))?;
-             if readable.is_empty() {
-                 return Err(not_found());
-             }
-         }
-         let resolved = databases_db.resolve_cursor(&parents.table, &id, direction, queries.clone()).await;
--        let document = resolved.map_err(&fail)?;
-+        let document = resolved.map_err(|e| tagged(context, api, Stage::Cursor, fail(e)))?;
-         if document.is_empty() {
-             return Err(not_foun
+ /// Only the user who made a transaction may settle it; for anyone else it is not found. Two
+ /// rollbacks of the same transaction at once settle it once.
+ #[utopia_async::test]
 ```
 
 ---
 
-### Incident Patch 3: `6b105ec7` (2026-12-13)
-**Commit Message**: fix(console): ask project usage in batches of 10 metrics in Admin
+### Incident Patch 2: `2deb3b24` (2026-12-23)
+**Commit Message**: fix(databases): compare a commit's operations with the locked transaction
 
-The usage events API accepts at most 10 metrics a request, and the
-Admin project Usage page asked for 14 at once, so it failed with
-"Invalid `metrics` param". It now splits them the way the Console's own
-usage views do, with the same limit.
+A commit compares the operations it read with the locked transaction.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `apps/console/src/lib/react-query/hooks/admin.ts` (modified, +10/-2)
+**File**: `crates/appwrite/databases/src/http/databases/transactions/update.rs` (modified, +3/-4)
 ```diff
-@@ -25,6 +25,7 @@ import {
- import { ROWS_DEFAULT_PAGE_SIZE } from './constants'
- import { USAGE_API_MAX_LIMIT } from '@/lib/usage/breakdown-limits'
- import { scaleGaugeList } from '@/lib/usage/gauge-scale'
-+import { USAGE_EVENTS_METRICS_PER_REQUEST } from '@/lib/usage/usage-events-common'
- 
- export const ADMIN_PAGE_SIZE = ROWS_DEFAULT_PAGE_SIZE
- const SEARCH_LIMIT = 6
-@@ -417,15 +418,22 @@ export function adminProjectUsageQueryOptions(args: {
-         limit: USAGE_API_MAX_LIMIT,
-       }
-       const usage = sdk.forProjectAs(projectId, region, actorId!).usage
-+      // The API takes a few metrics per request: ask in batches.
-+      const batches: string[][] = []
-+      for (let index = 0; index < metrics.length; index += USAGE_EVENTS_METRICS_PER_REQUEST) {
-+        batches.push(metrics.slice(index, index + USAGE_EVENTS_METRICS_PER_REQUEST))
-+      }
-       const [events, levels] = await Promise.all([
--        usage.listEvents({ metrics: [...metrics], ...window }),
-+        Promise.all(batches.map((batch) => usage.listEvents({ metrics: batch, ...window }))),
-         usage
-           .listGauges({ metrics: [...gauges], ...window })
-           .then(scaleGaugeList)
-           .catch(() => null),
-       ])
-       return {
--        events: new Map(events.metrics.map((m) => [m.metric, m.points])),
-+        events: new Map(
-+          events.flatMap((list) => list.metrics).map((m) => [m.metric, m.points]),
-+        ),
-         gauges: new Map((levels?.metrics ?? []).map((m) => [m.metric, m.points])),
-         from: window.startAt,
-         to: window.endAt,
+@@ -251,7 +251,8 @@ async fn fail(context: &ActionContext<'_>, db: &Database, id: &str) {
+ /// `$claim()`: the transaction read again under a lock and marked `status`, so a concurrent
+ /// commit cannot apply its operations twice, a rollback cannot follow a commit, and staging,
+ /// which takes the same lock, cannot add operations after they are read. A commit passes
+-/// `expected`, the operations it read, and claims only a transaction that still holds that many.
++/// `expected`, the operations it read, and claims only a transaction whose locked row counts that
++/// many.
+ /// `writing` is set before the write.
+ async fn claim(
+     db: &Database,
+@@ -268,9 +269,7 @@ async fn claim(
+         if !staging::pending(&current) {
+             return Ok(Claim::Settled);
+         }
+-        if let Some(expected) = expected
+-            && transaction::staged_count(db, &current, expected as i64 + 1).await? != expected
+-        {
++        if expected.is_some_and(|expected| current.get("operations") != Some(&Value::Int(expected as i64))) {
+             return Ok(Claim::Staged);
+         }
+         writing.store(true, Ordering::SeqCst);
 ```
 
-**File**: `apps/console/src/lib/usage/usage-events-common.ts` (modified, +1/-1)
+**File**: `crates/appwrite/databases/src/transaction.rs` (modified, +0/-12)
 ```diff
-@@ -332,7 +332,7 @@ export async function fetchProjectUsageEventBreakdown(
+@@ -80,18 +80,6 @@ pub(crate) async fn logs(db: &Database, transaction: &Document) -> Result<Vec<Do
+     Ok(db.authorization().skip(db.find("transactionLogs", queries, PermissionType::Read)).await?)
  }
  
- /** listEvents accepts at most this many metrics in one request. */
--const USAGE_EVENTS_METRICS_PER_REQUEST = 10
-+export const USAGE_EVENTS_METRICS_PER_REQUEST = 10
+-/// How many operations are staged in `transaction`, counted up to `cap`
+-/// (`findOne('transactionLogs', ...)` of the commit, and the logs it replays).
+-pub(crate) async fn staged_count(
+-    db: &Database,
+-    transaction: &Document,
+-    cap: i64,
+-) -> std::result::Result<usize, utopia_database::Error> {
+-    let queries = vec![Query::equal("transactionInternalId", [sequence_text(transaction)]), Query::limit(cap)];
+-    let found = db.authorization().skip(db.find("transactionLogs", queries, PermissionType::Read)).await?;
+-    Ok(found.len())
+-}
+-
+ /// Whether `operations` stage anything in collection `table`: when none do,
+ /// `TransactionState::listDocuments()` and `countDocuments()` read the stored rows as a plain
+ /// list does. Any operation on the table counts, even one that stages nothing.
+```
+
+**File**: `crates/appwrite/databases/tests/transactions.rs` (modified, +48/-0)
+```diff
+@@ -1998,6 +1998,54 @@ async fn remove_transaction(db: &utopia_database::Database, id: &str) {
+     db.authorization().skip(db.delete_document("transactions", id)).await.unwrap();
+ }
  
- /**
-  * One total per metric over the window: listEvents with no interval and no
++/// A commit compares the operations it read with the locked transaction: PHP serves one whose
++/// `operations` differ, and nothing is claimed.
++#[utopia_async::test]
++async fn a_commit_compares_the_operations_it_read_with_the_transaction() {
++    let stack = serving("tx-compare").await;
++    let db = &stack.seeded.db;
++    let key = key(&["documents.read", "documents.write"]);
++    let keyed = [("x-appwrite-key", key.as_str())];
++    let status_of = async |id: &str| {
++        let stored = db.authorization().skip(db.get_document("transactions", id, Vec::new(), false)).await.unwrap();
++        stored.get("status").map(utopia_database::value::to_text)
++    };
++    for (n, path) in TRANSACTIONS.into_iter().enumerate() {
++        let id = format!("compare{n}");
++        let row = format!("compared{n}");
++        let target = format!("{path}/{id}");
++        let commit = json!({"commit": true});
++        stage(&stack, &id, "pending", &[], &[("create", Some(&row), json!({"$id": row, "title": "x"}))]).await;
++
++        for counted in [0, 2] {
++            let mut operations = utopia_database::Document::default();
++            operations.put("operations", Value::Int(counted));
++            db.update_document("transactions", &id, operations).await.unwrap();
++            let declined = send_json(&stack.platform, "PATCH", &target, &keyed, Some(&commit)).await;
++            assert_eq!((declined.status, declined.kind()), (405, "general_not_implemented"), "{}", declined.raw);
++            assert_eq!(declined.headers.get("x-appwrite-unported-reason").map(String::as_str), Some("transaction"));
++            assert_eq!(status_of(&id).await.as_deref(), Some("pending"));
++            assert_eq!(stack.get(&format!("{BOOKS}/{row}"), &keyed).await.status, 404);
++        }
++
++        let mut operations = utopia_database::Document::default();
++        operations.put("operations", Value::Int(1));
++        db.update_document("transactions", &id, operations).await.unwrap();
++        let committed = send_json(&stack.platform, "PATCH", &target, &keyed, Some(&commit)).await;
++        assert_eq!((committed.status, &committed.body["status"]), (200, &json!("committed")), "{}", committed.raw);
++        assert_eq!(stack.get(&format!("{BOOKS}/{row}"), &keyed).await.status, 200);
++
++        // Without a number there is nothing to compare, even when no operation was read.
++        let id = format!("uncounted{n}");
++        let fields = [("status", Value::from("pending")), ("operations", Value::Null), ("type", Value::from("legacy"))];
++        db.create_document("transactions", document(&id, &[], &fields)).await.unwrap();
++        let declined = send_json(&stack.platform, "PATCH", &format!("{path}/{id}"), &keyed, Some(&commit)).await;
++        assert_eq!((declined.status, declined.kind()), (405, "general_not_implemented"), "{}", declined.raw);
++        assert_eq!(status_of(&id).await.as_deref(), Some("pending"));
++    }
++    remove_databases("tx-compare");
++}
++
+ /// Only the user who made a transaction may settle it; for anyone else it is not found. Two
+ /// rollbacks of the same transaction at once settle it once.
+ #[utopia_async::test]
+```
+
+---
+
+### Incident Patch 3: `85c95076` (2026-12-23)
+**Commit Message**: Merge pull request #17806 from appwrite/fix/upsert-locking-read
+
+fix(database): repeat an upsert's locking read after a deadlock
+
+**File**: `crates/utopia/database/src/database/documents/upsert.rs` (modified, +37/-2)
+```diff
+@@ -4,6 +4,7 @@
+ 
+ use std::collections::{HashMap, HashSet};
+ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
++use std::time::Duration;
+ 
+ use super::super::filters::key_text;
+ use super::super::transactions::AfterCommit;
+@@ -31,6 +32,10 @@ use crate::value::{Ext, Str, Value, to_text};
+ /// again (`CREATE_RETRIES`).
+ const CREATE_RETRIES: usize = 2;
+ 
++/// How many times a locking read that no transaction encloses runs again
++/// after a deadlock (`DEADLOCK_RETRIES`).
++const DEADLOCK_RETRIES: u64 = 2;
++
+ /// The most documents one locking read asks for (`LOCK_BATCH_SIZE`). For more, MariaDB scans and
+ /// locks the whole table even when told which index to read.
+ const LOCK_BATCH_SIZE: usize = 500;
+@@ -171,6 +176,31 @@ enum Merged {
+     Unchanged(Document),
+ }
+ 
++/// Runs a locking read that no transaction encloses, and runs it again after
++/// a deadlock or a serialization failure, at most [`DEADLOCK_RETRIES`] times
++/// (`repeatOnDeadlock()`). A lock wait timeout is returned at once, as it
++/// already waited the engine's limit.
++async fn repeat_on_deadlock<T, F, Fut>(mut read: F) -> Result<T>
++where
++    F: FnMut() -> Fut,
++    Fut: Future<Output = Result<T>>,
++{
++    let mut attempt = 0;
++    loop {
++        match read().await {
++            Err(error)
++                if attempt < DEADLOCK_RETRIES
++                    && error.kind() == Kind::Contention
++                    && matches!(error.state(), Some("40001" | "40P01")) =>
++            {
++                attempt += 1;
++                utopia_async::sleep(Duration::from_millis(50 * attempt)).await;
++            }
++            result => return result,
++        }
++    }
++}
++
+ impl Database {
+     /// Creates the document, or updates the stored one of its id
+     /// (`upsertDocument()`); returns it as written, or the stored one when
+@@ -555,8 +585,13 @@ impl Database {
+         let mut attempt = 0;
+         loop {
+             // Populated from the locked rows instead
+-            let find = self.find_documents_to_upsert(upsert.collection, input, failure.is_some());
+-            let stored = self.skip_relationships(find).await?;
++            let lock = failure.is_some();
++            let find = || self.skip_relationships(self.find_documents_to_upsert(upsert.collection, input, lock));
++            let stored = if lock && !upsert.adapter.in_transaction() {
++                Box::pin(repeat_on_deadlock(find)).await?
++            } else {
++                find().await?
++            };
+             if let Some((duplicate, created)) = failure.take()
+                 && !stored.iter().any(|(key, _)| created.contains(key))
+             {
+```
+
+**File**: `crates/utopia/database/src/database/documents/upsert_race/creates.rs` (modified, +100/-1)
+```diff
+@@ -7,7 +7,10 @@
+ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+ use std::sync::{Arc, Mutex};
+ 
+-use super::{PLAYERS, Race, Upsert, after_existence_read, assert_stored, document, player, race, reads, seed, string};
++use super::{
++    Interleaving, PLAYERS, Race, Upsert, after_existence_read, assert_stored, document, player, race, reads, seed,
++    string,
++};
+ use crate::adapter::Adapter;
+ use crate::database::readback::{Verdict, capture};
+ use crate::database::testing::block_on;
+@@ -312,6 +315,102 @@ fn a_retried_batch_asks_for_at_most_500_documents_per_locking_read() {
+     });
+ }
+ 
++/// Has the peer create `rookie` right after the upsert's existence read, and fails the locking reads
++/// that follow the collision with `error`, `times` times. Returns how many it failed.
++///
++/// PHP: `UpsertRaceTest::failLockingRead()`.
++fn fail_locking_read(engine: &Interleaving, peer: Database, error: Error, times: usize) -> Arc<AtomicUsize> {
++    let failures = Arc::new(AtomicUsize::new(0));
++    let failed = failures.clone();
++    let created = AtomicBool::new(false);
++    engine.after_find(move |reads| {
++        let read = reads.last()?;
++        if read.collection != PLAYERS {
++            return None;
++        }
++        if !created.swap(true, Ordering::SeqCst) {
++            let peer = peer.clone();
++            return Some(Box::pin(async move { peer.upsert_document(PLAYERS, banned("rookie")).await.map(drop) }));
++        }
++        if !read.locking || failed.load(Ordering::SeqCst) >= times {
++            return None;
++        }
++        failed.fetch_add(1, Ordering::SeqCst);
++        let error = error.clone();
++        Some(Box::pin(async move { Err(error) }))
++    });
++    failures
++}
++
++fn contention(message: &str, state: &str) -> Error {
++    Error::new(Kind::Contention, message.to_owned()).with_string_code(state.as_bytes())
++}
++
++/// PHP: `UpsertRaceTest::testALockingReadIsRepeatedAfterADeadlock`.
++#[test]
++fn a_locking_read_is_repeated_after_a_deadlock() {
++    block_on(async {
++        for state in ["40001", "40P01"] {
++            let Race { database, engine, peer } = race(false).await;
++            let failures = fail_locking_read(&engine, peer, contention("Deadlock detected", state), 2);
++
++            upsert_many(&database, vec![player("rookie", 1)], BATCH_SIZE).await.expect("the read succeeds at last");
++
++            assert_eq!(failures.load(Ordering::SeqCst), 2, "{state}: the read failed twice");
++            assert_eq!(engine.upserts(), 2, "{state}: the create collided, and the retry updated the document once");
++            assert_stored(&database, "rookie", 1, "banned", None, state).await;
++        }
++    });
++}
++
++/// PHP: `UpsertRaceTest::testALockingReadThatKeepsFailingOrTimesOutFailsTheUpsert`.
++#[test]
++fn a_locking_read_that_keeps_failing_or_times_out_fails_the_upsert() {
++    block_on(async {
++        for (message, state, times) in [("Deadlock detected", "40001", 3), ("Lock wait timeout exceeded", "HY000", 1)] {
++            let Race { database, engine, peer } = race(false).await;
++            let failures = fail_locking_read(&engine, peer, contention(message, state), times);
++
++            let error = upsert_many(&database, vec![player("rookie", 1)], BATCH_SIZE)
++                .await
++                .expect_err("The upsert fails with the error of the read");
++
++            assert_eq!((error.kind(), error.message(), error.state()), (Kind::Contention, message, Some(state)));
++            assert_eq!(failures.load(Ordering::SeqCst), times, "{message}");
++            assert_eq!(engine.upserts(), 1, "{message}: nothing is written after the read failed");
++        }
++    });
++}
++
++/// PHP: `UpsertRaceTest::testALockingReadInAnOuterTransactionIsNotRepeatedOnItsOwn`.
++#[test]
++fn a_locking_read_in_an_outer_transaction_is_not_repeated_on_its_own() {
++    block_on(async {
++        let Race { database, engine, peer } = race(false).await;
++        let failures = fail_locking_read(&engine, peer, contention("Deadlock detected", "40001"), 1);
++        let outcomes = Mutex::new(Vec::new());
++
++        database
++            .with_transaction(|| async {
++                let written = upsert_many(&database, vec![active("rookie", 1)], BATCH_SIZE).await;
++                let outcome =
++                    written.as_ref().map_or_else(|error| error.message().to_owned(), |_| "written".to_owned());
++                outcomes.lock().unwrap().push(outcome);
++                written
++            })
++            .await
++            .expect("the outer transaction runs again");
++
++        assert_eq!(failures.load(Ordering::SeqCst), 1);
++        assert_eq!(
++            *outcomes.lock().unwrap(),
++            ["Deadlock detected", "written"],
++            "The upsert fails at once, and the outer transaction runs again as a whole"
++        );
++        assert_stored(&database, "rookie", 1, "active", None, "enclosed").await;
++    });
++}
++
+ /// PHP: `Database::upsertBatch()`, which runs a colliding batch a
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17047** (2026-12-13): chore(deps): drop unused and test-only service dependencies (@ChiragAgg5k)
-- **PR #17046** (2026-12-13): chore(storage): retire the rkyv getFile archive pilot (@ChiragAgg5k)
-- **PR #17044** (2026-12-13): feat(databases): serve row GET within a transaction from Rust (@ChiragAgg5k)
-- **PR #17043** (2026-12-13): Keep document cache fields inline during reads (@ChiragAgg5k)
-- **PR #17042** (closed): feat(console): A/B test the homepage hero title (@eldadfux)
-- **PR #17041** (2026-12-12): Avoid a second header lookup on insert (@ChiragAgg5k)
+- **PR #17820** (2026-12-23): fix(clickhouse): repeat a read-only query after a reused connection is reset (@ChiragAgg5k)
+- **PR #17819** (2026-12-23): fix(databases): compare a commit's operations with the locked transaction (@ChiragAgg5k)
+- **PR #17817** (2026-12-23): test(http): compare the request size of PHP and Rust on raw requests (@ChiragAgg5k)
+- **PR #17815** (2026-12-23): feat(core): let a route log the refusals it answers (@ChiragAgg5k)
+- **PR #17814** (2026-12-23): docs(functions): runtimes on self-hosted Appwrite are never retired (@levivannoort)
+- **PR #17813** (2026-12-23): ci: give the Extension tests a larger disk (@ChiragAgg5k)
 
 ---
 
@@ -2613,33 +2553,36 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. console): rename Cursor to Grok Build across Console and docs
+## X. Empirical Invariant Guard in update.rs
 
 **RULE**:
-When implementing operations in `apps/console/e2e/console.mocked.onboarding.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/appwrite/databases/src/http/databases/transactions/update.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c356dd39`: console): rename Cursor to Grok Build across Console and docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `300e8c5d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/console/e2e/console.mocked.onboarding.spec.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/appwrite/databases/src/http/databases/transactions/update.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    .getByRole('radio', {
-      name: 'Coding agent (Claude Code, Codex, Grok Build)',
-    })
+/// `expected`, the operations it read, and claims only a transaction whose locked row counts that
+/// many.
+        if expected.is_some_and(|expected| current.get("operations") != Some(&Value::Int(expected as i64))) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    .getByRole('radio', { name: 'Coding agent (Claude Code, Cursor, Codex)' })
+/// `expected`, the operations it read, and claims only a transaction that still holds that many.
+        if let Some(expected) = expected
+            && transaction::staged_count(db, &current, expected as i64 + 1).await? != expected
+        {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c356dd39` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `300e8c5d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

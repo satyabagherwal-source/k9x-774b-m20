@@ -21357,3 +21357,6 @@
 | `CYCLE-20261223-R3HS` | `2026-12-23T16:33:49.168Z` | `storybookjs/storybook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15644` | Yes (`3908fafb...`) |
 | `CYCLE-20261223-RBE3` | `2026-12-23T16:33:59.403Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15645` | Yes (`f00eae0e...`) |
 | `CYCLE-20261223-JIOX` | `2026-12-23T16:55:55.233Z` | `sentence-transformers/all-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-minilm-l6-v2-learnings.md` | Yes (`9bb1e2fb...`) |
+| `CYCLE-20261223-0BY1` | `2026-12-23T17:08:59.641Z` | `cross-encoder/ms-marco-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md` | Yes (`53102727...`) |
+| `CYCLE-20261223-0IMF` | `2026-12-23T17:09:08.295Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12563` | Yes (`9ba1ecb5...`) |
+| `CYCLE-20261223-0PPM` | `2026-12-23T17:09:17.482Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15646` | Yes (`0e77d4c8...`) |

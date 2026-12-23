@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T16:55:55.247Z",
+  "last_updated": "2026-12-23T17:09:17.499Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -96,14 +96,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2",
-      "content_hash": "87e0ddbbd80d6d21cf79256bd14d9bce8f0c2868f7204bcb2602ed6542357d40",
-      "verified_at": "2026-12-18T20:06:42.141Z",
+      "content_hash": "53102727514c3b77b179fef8f68bb9fdd94474828ce0388b69e37c4af84efb81",
+      "verified_at": "2026-12-23T17:08:59.658Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T20:06:42.141Z"
+      "last_updated": "2026-12-23T17:08:59.658Z"
     },
     "epicweb-dev/advanced-react-patterns": {
       "repository": "epicweb-dev/advanced-react-patterns",
@@ -10071,14 +10071,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-milvus-io-milvus",
-      "content_hash": "820882c141d1df2d4f327f716b5a7bfa1a245f63475d2e21fe79bd2ef119c8e5",
-      "verified_at": "2026-12-23T09:52:45.374Z",
+      "content_hash": "0e77d4c891d3ebc326601c7999bb52a777e31b0b57bf2837fa21f54690c7b5c1",
+      "verified_at": "2026-12-23T17:09:17.498Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T09:52:45.374Z"
+      "last_updated": "2026-12-23T17:09:17.498Z"
     },
     "ynqa/jnv": {
       "repository": "ynqa/jnv",
@@ -15501,14 +15501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-appwrite-appwrite",
-      "content_hash": "5b00d3d94abfea722b7e8ac0e110c030292912e6ab58de9ef8c7e1a8ffa29d02",
-      "verified_at": "2026-12-23T11:37:30.265Z",
+      "content_hash": "9ba1ecb5600927cf6ae40e4b71caa7b399257360247ea9063351cdab52a19ac1",
+      "verified_at": "2026-12-23T17:09:08.311Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T11:37:30.265Z"
+      "last_updated": "2026-12-23T17:09:08.311Z"
     },
     "expo/expo": {
       "repository": "expo/expo",

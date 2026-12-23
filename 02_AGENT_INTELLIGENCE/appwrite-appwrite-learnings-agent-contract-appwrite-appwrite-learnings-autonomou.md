@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T11:37:37.320Z",
+  "timestamp": "2026-12-23T17:09:23.047Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-appwrite-appwrite-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [appwrite-appwrite-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T11:37:37.320Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T17:09:23.047Z`  
 > **Learning ID**: `LEARN-EVO-appwrite-appwrite-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source**: github ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
-> **Source Version**: `aa063135`  
+> **Source Version**: `300e8c5d`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T11:37:28.356Z  
+> **Timestamp**: 2026-12-23T17:09:06.976Z  
 > **Learning ID**: `learn-github-appwrite-appwrite`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T11:37:28.350Z  
+> **Harvest Timestamp**: 2026-12-23T17:09:06.971Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 59176 stars
+- **Stars / Engagement**: 59187 stars
 
 ---
 
@@ -2116,433 +2116,436 @@ export function isSubscriptionFailedInvoiceWithError(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4831357e` (2026-12-23)
-**Commit Message**: Merge pull request #17772 from appwrite/fix/account-admin-mode
+### Incident Patch 1: `300e8c5d` (2026-12-23)
+**Commit Message**: Merge pull request #17819 from appwrite/fix/commit-operations
 
-fix(account): refuse account changes in admin mode on a project
+fix(databases): compare a commit's operations with the locked transaction
 
-**File**: `app/controllers/shared/api.php` (modified, +15/-0)
+**File**: `crates/appwrite/databases/src/http/databases/transactions/update.rs` (modified, +3/-4)
 ```diff
-@@ -143,6 +143,9 @@
-         // Step 4: Get scopes for the role
-         $scopes = $roles[$role]['scopes'];
- 
-+        // An API key replaces the user below, so note first whether the request is signed in as one
-+        $isSignedIn = ! $user->isEmpty();
-+
-         // Step 5: API Key Authentication
-         if ($request->getHeaderLine('x-appwrite-key') !== '' && $apiKey === null) {
-             throw new Exception(Exception::USER_UNAUTHORIZED);
-@@ -540,6 +543,18 @@
-                 }
-             }
- 
-+            // Account changes are refused in admin mode on a project, unless the route's label allows them.
-+            if (
-+                $isSignedIn
-+                && $project->getId() !== 'console'
-+                && $mode === APP_MODE_ADMIN
-+                && $namespace === 'account'
-+                && $route->getMethod() !== Request::METHOD_GET
-+                && $route->getLabel('adminMode', null) !== 'allow'
-+            ) {
-+                throw new Exception(Exception::GENERAL_BAD_REQUEST, 'Admin mode is not allowed for account changes');
-+            }
-+
-             // DocumentsDB runs only on MongoDB and VectorsDB only on PostgreSQL, while an
-             // installation deploys just the engine backing the platform, so neither is on
-             // until an operator provisions that engine and says so. Closed to everyone --
+@@ -251,7 +251,8 @@ async fn fail(context: &ActionContext<'_>, db: &Database, id: &str) {
+ /// `$claim()`: the transaction read again under a lock and marked `status`, so a concurrent
+ /// commit cannot apply its operations twice, a rollback cannot follow a commit, and staging,
+ /// which takes the same lock, cannot add operations after they are read. A commit passes
+-/// `expected`, the operations it read, and claims only a transaction that still holds that many.
++/// `expected`, the operations it read, and claims only a transaction whose locked row counts that
++/// many.
+ /// `writing` is set before the write.
+ async fn claim(
+     db: &Database,
+@@ -268,9 +269,7 @@ async fn claim(
+         if !staging::pending(&current) {
+             return Ok(Claim::Settled);
+         }
+-        if let Some(expected) = expected
+-            && transaction::staged_count(db, &current, expected as i64 + 1).await? != expected
+-        {
++        if expected.is_some_and(|expected| current.get("operations") != Some(&Value::Int(expected as i64))) {
+             return Ok(Claim::Staged);
+         }
+         writing.store(true, Ordering::SeqCst);
 ```
 
-**File**: `crates/appwrite/account/src/http/account/devices/create.rs` (modified, +1/-1)
+**File**: `crates/appwrite/databases/src/transaction.rs` (modified, +0/-12)
 ```diff
-@@ -13,7 +13,7 @@ pub const ROUTE: Route = route!(
-     name: "createDevice",
-     sdk: "createDevice",
-     scopes: SESSIONS_WRITE,
--    labels: Labels { abuse: LIMITS, ..Labels::NONE },
-+    labels: Labels { abuse: LIMITS, admin_mode: true, ..Labels::NONE },
-     summary: "Create device",
-     description: "Create an account switching device. A device is a container, scoped to one browser or app install, that holds multiple sessions and tracks which one is active. Once a device exists, session creation endpoints attach the new session to it automatically, so a single browser can stay signed in to several accounts and switch between them. A device holds at most one session per user: signing in again as a user it already holds replaces that user's session. The device lives as long as its newest session.\n\nThe device secret is returned in a cookie. Run this on app start: if the browser already has a valid device, the existing one is returned with the same status code instead of an error, so it is always safe to call.\n\nEvery session that joins the device rotates the device secret and re-issues the cookie, so an earlier copy of the secret stops working. A client that keeps the secret itself, rather than relying on the cookie, must replace it from each session response.",
-     group: "devices",
-```
-
-**File**: `crates/appwrite/account/src/http/account/devices/delete.rs` (modified, +1/-1)
-```diff
-@@ -15,7 +15,7 @@ pub const ROUTE: Route = route!(
-     name: "deleteDevice",
-     sdk: "deleteDevice",
-     scopes: SESSIONS_WRITE,
--    labels: Labels { abuse: LIMITS, ..Labels::NONE },
-+    labels: Labels { abuse: LIMITS, admin_mode: true, ..Labels::NONE },
-     summary: "Delete device",
-     description: "Delete the account switching device for the current browser. Every session the device holds is signed out, each firing its own session delete event, the device is removed, and both the device and session cookies are cleared. Use the string 'current' to reference the current browser's device.",
-     group: "devices",
-```
-
-**File**: `crates/appwrite/account/src/http/account/devices/session/update.rs` (modified, +1/-1)
-```diff
-@@ -16,7 +16,7 @@ pub const ROUTE: Route = route!(
-     name: "updateDeviceSession",
-     sdk: "updateDeviceSession",
-     scopes: SESSIONS_WRITE,
--    labels: Labels { abuse: LIMITS, ..Labels::NONE },
-+    labels: Labels { abuse: LIMITS, admin_mode: true, ..Labels::NONE },
-     summary: "Update device session",
-     description: "Switch the active account on an account switching device to one of the sessions it holds. The chosen session becomes active and its secret is written to the browser's session cookie, so subsequent requests authenticate as that account. Use the string 'current' to reference the current browser's device.\n\nSwitching rotates the chosen session's secret. Any other holder of that session, such as a copy kept elsewhere, stops working, so a session should not be shared across devices.",
-     group: "devices",
-```
-
-**File**: `crates/appwrite/account/src/http/account/jwts/create.rs` (modified, +1/-0)
-```diff
-@@ -29,6 +29,7 @@ pub const ROUTE: Route = route!(
-         abuse: JWT_LIMITS,
-         authentication: Some(Authentication::Jwt),
-         impersonation: Some(Impersonation::Allow),
-+        admin_mode: true,
-         ..Labels::NONE
-     },
-     dry_run: true,
-```
-
-**File**: `crates/appwrite/account/tests/support/mod.rs` (modified, +1/-1)
-```diff
-@@ -291,7 +291,7 @@ fn filtered(key: &str, filter: &str) -> Attribute {
-     attribute
+@@ -80,18 +80,6 @@ pub(crate) async fn logs(db: &Database, transaction: &Document) -> Result<Vec<Do
+     Ok(db.authorization().skip(db.find("transactionLogs", queries, PermissionType::Read)).await?)
  }
  
--fn strings(values: &[&str]) -> Value {
-+pub fn strings(values: &[&str]) -> Value {
-     utopia_database::value::list(values.iter().map(|v| Value::from(*v)))
- }
- 
+-/// How many operations are staged in `transaction`, counted up to `cap`
+-/// (`findOne('transactionLogs', ...)` of the commit, and the logs it replays).
+-pub(crate) async fn staged_count(
+-    db: &Database,
+-    transaction: &Document,
+-    cap: i64,
+-) -> std::result::Result<usize, utopia_database::Error> {
+-    let queries = vec![Query::equal("transactionInternalId", [sequence_text(transaction)]), Query::limit(cap)];
+-    let found = db.authorization().skip(db.find("transactionLogs", queries, PermissionType::Read)).await?;
+-    Ok(found.len())
+-}
+-
+ /// Whether `operations` stage anything in collection `table`: when none do,
+ /// `TransactionState::listDocuments()` and `countDocuments()` read the stored rows as a plain
+ /// list does. Any operation on the table counts, even one that stages nothing.
 ```
 
-**File**: `crates/appwrite/account/tests/writes.rs` (modified, +83/-1)
+**File**: `crates/appwrite/databases/tests/transactions.rs` (modified, +48/-0)
 ```diff
-@@ -3,11 +3,13 @@
- 
- mod support;
- 
-+use appwrite_account::Account;
- use appwrite_core::auth::jwt;
- use appwrite_core::database::documents::Attributes;
-+use appwrite_core::platform::Module;
- use serde_json::{Value as Json, json};
- use support::{
--    ADA, ADMIN, Answer, CY, DEE, EVE, OPENSSL_KEY, Stack, get, messages, refused, remove_databases, send, stack,
-+    ADA, ADMIN, Answer, CY, DEE, EVE, OPENSSL_KEY, Stack, get, key, messages, refused, remove_databases, send, stack,
- };
- use utopia_database::{Document, Query, Value};
- 
-@@ -478,3 +480,83 @@ async fn a_project_without_jwt_authentication_issues_none() {
-     assert_eq!(answer.body["message"], "JWT authentication is disabled for this project");
-     remove_databases("jwt-disabled");
+@@ -1998,6 +1998,54 @@ async fn remove_transaction(db: &utopia_database::Database, id: &str) {
+     db.authorization().skip(db.delete_document("transactions", id)).await.unwrap();
  }
+ 
++/// A commit compares the operations it read with the locked transaction: PHP serves one whose
++/// `operations` differ, and nothing is claimed.
++#[utopia_async::test]
++async fn a_commit_compares_the_operations_it_read_with_the_transaction() {
++    let stack = serving("tx-compare").await;
++    let db = &stack.seeded.db;
++    let key = key(&["documents.read", "documents.write"]);
++    let keyed = [("x-appwrite-key", key.as_str())];
++    let status_of = async |id: &str| {
++        let stored = db.authorization().skip(db.get_document("transactions", id, Vec::new(), false)).await.unwrap();
++        stored.get("status").map(utopia_database::value::to_text)
++    };
++    for (n, path) in TRANSACTIONS.into_iter().enumerate() {
++        let id = format!("compare{n}");
++        let row = format!("compared{n}");
++        let target = format!("{path}/{id}");
++        let commit = json!({"commit": true});
++        stage(&stack, &id, "pending", &[], &[("create", Some(&row), json!({"$id": row, "title": "x"}))]).await;
 +
-+/// The console user signed in in admin mode, as an owner of `p1`'s organization.
-+const AS_ADMIN: [(&str, &str); 2] = [ADMIN, ("x-appwrite-mode", "admin")];
++        for counted in [0, 2] {
++            let mut operations = utopia_database::Document::default();
++            operations.put("operations", Value::Int(counted));
++            db.update_document("transactions", &id, operations).await.unwrap();
++            let declined = send_json(&stack.platform, "PATCH", &target, &keyed, Some(&commit)).await;
++            assert_eq!((declined.status, declined.kind()), (405, "general_not_implemented"), "{}", declined.raw);
++            assert_eq!(declined.headers.get("x-appwrite-unported-reason").map(String::as_str), Some("transaction"));
++            assert_eq!(status_of(&id).await.as_deref(), Some("pending"));
++            assert_eq!(stack.get(&format!("{BOOKS}/{row}"), &keyed).await.status, 404);
++        }
 +
-+/// Makes the console user an owner of `p1`'s organization.
-+async fn own_project(stack: &Stack) {
-+    let console = &stack.console;
-+    let skip = console.authorization();
-+    let organization = support::document("org", &["any"], &[("name", Value::from("Org"))]);
-+    let organization = skip.skip(console.create_document("teams", organization)).await.unwrap();
-+    let sequence = |document: &Document| document.sequence().map(utopia_database::value::to_text).unwrap();
-+    let admin = skip.skip(console.get_document("users", "admin", Vec::new(), false)).await.unwrap();
-+    let fields = [
-+        ("userId", Value::from("admin")),
-+        ("userInternalId", Value::from(sequence(&admin).as_str())),
-+        ("teamId", Value::from("org")),
-+        ("roles", support::strings(&["owner"])),
-+        ("confirm", Value::Bool(true)),
-+    ];
-+    skip.skip(console.create_document("memberships", support::document("mo", &["any"], &fields))).await.unwrap();
-+    let mut updates = Document::default();
-+    updates.put("teamInternalId", Value::from(sequence(&organization).as_str()));
-+    skip.skip(console.update_document("projects", "p1", updates)).await.unwrap();
++        let mut operations = utopia_database::Document::default();
++        operations.put("operations", Value::Int(1));
++        db.update_document("transactions", &id, operations).await.unwrap();
++        let committed = send_json(&stack.platform, "PATCH", &target, &keyed, Some(&commit)).await;
++        assert_eq!((committed.status, &committed.body["status"]), (200, &json!("committed")), "{}", committed.raw);
++        assert_eq!(stack.get(&format!("{BOOKS}/{row}"), &keyed).await.status, 200);
++
++        // Without a number there is nothing to compare, even when no operation was read.
++        let id = format!("uncounted{n}");
++        let fields = [("status", Value::from("pending")), ("operations", Value::Null), ("type", Value::from("legacy"))];
++        db.create_document("transactions", document(&id, &[], &fields)).await.unwrap();
++        let declined = send_json(&stack.platform, "PATCH", &format!("{path}/{id}"), &keyed, Some(&commit)).await;
++        assert_eq!((declined.status, declined.kind()), (405, "general_not_implemented"), "{}", declined.raw);
++        assert_eq!(status_of(&id).await.as_deref(), Some("pending"));
++    }
++    remove_databases("tx-compare");
 +}
 +
-+#[utopia_async::test]
-+async fn admin_mode_on_a_project_changes_no_account() {
-+    let stack = stack("admin_mode", "{}").await;
-+    own_project(&stack).await;
-+    let refused_write = "Admin mode is not allowed for account changes";
-+    let answer = stack.send("DELETE", "/v1/account", &AS_ADMIN, json!({})).await;
-+    assert_eq!(refused(&answer), (400, "general_bad_request"), "{}", answer.body);
-+    assert_eq!(answer.body["message"], refused_write);
-+    assert!(stack.deletes().await.is_empty(), "a refused delete left a job");
-+    assert!(stack.events().await.is_empty() && stack.audits().await.is_empty(), "a refused write left messages");
-+
-+    // Reads, by HEAD too, still answer with the console user.
-+    let account = get(&stack.platform, "/v1/account", &AS_ADMIN).await;
-+    assert_eq!((account.status, &account.body["$id"]), (200, &json!("admin")), "{}", account.body);
-+    assert_eq!(send(&stack.platform, "HEAD", "/v1/account", &AS_ADMIN).await.status, 200);
-+
-+    // Every write of the module is refused, but for those labelled, also when a project key is
-+    // sent with the session.
-+    let key = key(&["account", "sessions.write", "targets.write"]);
-+    let session = ADMIN.1.trim_start_matches("a_session_console=");
-+    let with_key = [("x-appwrite-session", session), ("x-appwrite-key", key.as_str()), AS_ADMIN[1]];
-+    let cookies = json!({"a_session_console": session}).to_string();
-+    let fallback = [("x-fallback-cookies", cookies.as_str()), with_key[1], AS_ADMIN[1]];
-+    let mut writes = 0;
-+    for route in Account.rust_routes() {
-+        if route.namespace() != "account" || *route.method() == "GET" || route.labels().admin_mode {
-+            continue;
-+        }
-+        let target = route.path().split('/').map(|part| if part.starts_with(':') { "x" } else { part });
-+        let target = target.collect::<Vec<_>>().join("/");
-+        for headers in [&AS_ADMIN[..], &with_key[..], &fallback[..]] {
-+            let answer = stack.send(route.method().as_str(), &target, headers, json!({})).await;
-+            assert_eq!(refused(&answer), (400, "general_bad_request"), "{} {target}: {}", route.method(), answer.body);
-+            assert_eq!(answer.body["message"], refused_write, "{} {target}", route.method());
-+        }
-+        writes += 1;
-+    }
-+    assert!(writes > 10, "only {writes} account writes were asked");
-+    let jwt = stack.send("POST", "/v1/account/jwts", &AS_ADMIN, json!({})).await;
-+    assert_eq!(jwt.status, 201, "{}", jwt.body);
-+
-+    // A key alone is not signed in as a user.
-+    let keyed = stack.send("DELETE", "/v1/account/targets/x/push", &with_key[1..], json!({})).await;
-+    assert_eq!(refused(&keyed), (404, "user_target_not_found"), "{}", keyed.body);
-+
-+    let mut allowed: Vec<_> =
-+        Account.routes().iter().filter(|route| route.labels().admin_mode).map(|route| route.name()).collect();
-+    allowed.
-```
-
-**File**: `crates/appwrite/core/src/platform/hooks/init/auth/mod.rs` (modified, +12/-0)
-```diff
-@@ -272,6 +272,18 @@ fn authorize(context: &Context, key_actor: bool, actor_email: Option<String>) ->
-         }
-     }
- 
-+    // Account changes are refused in admin mode on a project, unless the
-+    // route's label allows them.
-+    if context.mode == Mode::Admin
-+        && !context.project.is_console()
-+        && context.user.is_some()
-+        && context.route.namespace() == "account"
-+        && *context.route.method() != Method::GET
-+        && !context.route.labels().admin_mode
-+    {
-+        return Err(Error::with_message(ErrorType::GeneralBadRequest, "Admin mode is not allowed for account changes"));
-+    }
-+
-     // Products an operator provisions (DocumentsDB, VectorsDB, embeddings)
-     // are closed to everyone, keys included, until turned on.
-     if !context.route.namespace().is_empty() && !product_enabled(&state.config.products, context.route.namespace()) {
+ /// Only the user who made a transaction may settle it; for anyone else it is not found. Two
+ /// rollbacks of the same transaction at once settle it once.
+ #[utopia_async::test]
 ```
 
 ---
 
-### Incident Patch 2: `6249e93e` (2026-12-23)
-**Commit Message**: Merge pull request #17780 from appwrite/chore/quiet-write-checks
+### Incident Patch 2: `2deb3b24` (2026-12-23)
+**Commit Message**: fix(databases): compare a commit's operations with the locked transaction
 
-chore(databases): log a readback only when it is not a match
+A commit compares the operations it read with the locked transaction.
 
-**File**: `crates/appwrite/databases/src/readback.rs` (modified, +4/-0)
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `crates/appwrite/databases/src/http/databases/transactions/update.rs` (modified, +3/-4)
 ```diff
-@@ -300,6 +300,10 @@ impl Outcome {
- 
-     fn record(&self, word: &'static str, reason: &'static str) {
-         self.count(word, reason);
-+        // The counter is enough for a row that was stored as written.
-+        if word == "match" {
-+            return;
-+        }
-         if self.update {
-             tracing::info!(parent: None, route = self.route, word, pre = self.pre, reason, "database update readback");
-         } else {
-```
-
-**File**: `crates/appwrite/databases/tests/readback.rs` (modified, +7/-5)
-```diff
-@@ -228,11 +228,13 @@ async fn check_http(test: &str, edition: &str, rate: f64, expected: usize) {
-     if probe {
-         let output = log.0.lock().unwrap();
-         let logs = String::from_utf8_lossy(&output);
--        assert!(logs.lines().any(|line| line.contains("updateRow")
--            && line.contains(r#"pre="coherent""#)
--            && line.contains(r#"word="match""#)));
--        for route in ["incrementDocumentAttribute", "decrementRowColumn"] {
--            assert!(logs.lines().any(|line| line.contains(route) && line.contains("database update readback")));
-+        // A row stored as written is only counted. The receipts of all writes stay.
-+        assert!(!logs.contains(r#"word="match""#));
-+        for route in ["updateDocument", "updateRow", "incrementDocumentAttribute", "decrementRowColumn"] {
-+            assert!(
-+                logs.lines().any(|line| line.contains(route) && line.contains("database write receipt")),
-+                "{route}"
-+            );
+@@ -251,7 +251,8 @@ async fn fail(context: &ActionContext<'_>, db: &Database, id: &str) {
+ /// `$claim()`: the transaction read again under a lock and marked `status`, so a concurrent
+ /// commit cannot apply its operations twice, a rollback cannot follow a commit, and staging,
+ /// which takes the same lock, cannot add operations after they are read. A commit passes
+-/// `expected`, the operations it read, and claims only a transaction that still holds that many.
++/// `expected`, the operations it read, and claims only a transaction whose locked row counts that
++/// many.
+ /// `writing` is set before the write.
+ async fn claim(
+     db: &Database,
+@@ -268,9 +269,7 @@ async fn claim(
+         if !staging::pending(&current) {
+             return Ok(Claim::Settled);
          }
-     }
-     assert_eq!(points().len(), expected);
+-        if let Some(expected) = expected
+-            && transaction::staged_count(db, &current, expected as i64 + 1).await? != expected
+-        {
++        if expected.is_some_and(|expected| current.get("operations") != Some(&Value::Int(expected as i64))) {
+             return Ok(Claim::Staged);
+         }
+         writing.store(true, Ordering::SeqCst);
 ```
 
----
-
-### Incident Patch 3: `342e78bf` (2026-12-23)
-**Commit Message**: fix(abuse): key email limits on the canonical address on the console only
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01F3M7tuqC1hqz5yqxG3U9z5
-Co-authored-by: Torsten Dittmann <[REDACTED_EMAIL]>
-
-**File**: `crates/appwrite/core/src/platform/hooks/init/abuse.rs` (modified, +23/-15)
+**File**: `crates/appwrite/databases/src/transaction.rs` (modified, +0/-12)
 ```diff
-@@ -161,18 +161,19 @@ fn values(context: &Context) -> Vec<(String, String)> {
-             Value::Number(n) => n.to_string(),
-             other => php_std::json::to_string(other, Flags::UNESCAPED_UNICODE).unwrap_or_else(|_| "{}".to_owned()),
-         };
--        values.push(param(name, text));
-+        values.push(param(name, text, context.project.id == "console"));
-     }
-     values
+@@ -80,18 +80,6 @@ pub(crate) async fn logs(db: &Database, transaction: &Document) -> Result<Vec<Do
+     Ok(db.authorization().skip(db.find("transactionLogs", queries, PermissionType::Read)).await?)
  }
  
- /// One `param.<name>` value. Sign in matches emails, and directories match
--/// usernames, case-insensitively, so the limit must too. The aliases of one
--/// inbox (`a.lex+1@gmail.com`, `alex@gmail.com`) reach the same person, so
--/// they share a count.
--fn param(name: &str, text: String) -> (String, String) {
-+/// usernames, case-insensitively, so the limit must too. On the console the
-+/// aliases of one inbox (`a.lex+1@gmail.com`, `alex@gmail.com`) share a
-+/// count too.
-+fn param(name: &str, text: String, console: bool) -> (String, String) {
-     let text = match name {
--        "email" => canonical(text.to_ascii_lowercase()),
-+        "email" if console => canonical(text.to_ascii_lowercase()),
-+        "email" => text.to_ascii_lowercase(),
-         "username" => text.trim_matches(TRIM).to_ascii_lowercase(),
-         _ => text,
-     };
-@@ -220,25 +221,32 @@ mod tests {
-         assert_eq!(Limit::attempts(&[Part::Ip, Part::UserAgent], 1, 60).key(&[]), "ip:,userAgent:");
-     }
- 
--    /// Every alias of one inbox keys one count, as PHP's `Limit::values()`
--    /// keeps it, another inbox its own, and an address with no canonical form
--    /// counts as written.
-+    /// On the console every alias of one inbox keys one count, as PHP's
-+    /// `Limit::values()` keeps it, another inbox its own, and an address with
-+    /// no canonical form counts as written. Other projects keep the address.
-     #[test]
--    fn inbox_aliases_share_one_key() {
-+    fn console_inbox_aliases_share_one_key() {
-         let limit = Limit::attempts(&[Part::ProjectId, Part::Url, Part::Param("email")], 10, 3600);
--        let key = |email: &str| {
-+        let key = |email: &str, console: bool| {
-             let values = [
-                 ("projectId".to_owned(), "p1".to_owned()),
-                 ("url".to_owned(), "/v1/account".to_owned()),
--                param("email", email.to_owned()),
-+                param("email", email.to_owned(), console),
-             ];
-             limit.key(&values)
-         };
-         for alias in ["alexcarter@gmail.com", "Alex.Carter@gmail.com", "a.l.e.x.c.a.r.t.e.r+1@googlemail.com"] {
--            assert_eq!(key(alias), "projectId:p1,url:/v1/account,param.email:alexcarter@gmail.com");
-+            assert_eq!(key(alias, true), "projectId:p1,url:/v1/account,param.email:alexcarter@gmail.com");
-         }
--        assert_eq!(key("jordanmiller@gmail.com"), "projectId:p1,url:/v1/account,param.email:jordanmiller@gmail.com");
--        assert_eq!(param("email", "Not An Address".to_owned()).1, "not an address");
-+        assert_eq!(
-+            key("jordanmiller@gmail.com", true),
-+            "projectId:p1,url:/v1/account,param.email:jordanmiller@gmail.com"
-+        );
-+        assert_eq!(param("email", "Not An Address".to_owned(), true).1, "not an address");
-+        assert_eq!(
-+            key("Alex.Carter+1@gmail.com", false),
-+            "projectId:p1,url:/v1/account,param.email:alex.carter+1@gmail.com"
-+        );
-     }
- 
-     /// `param.a|b` is kept per whichever of the params the request carries, under the part's
-```
-
-**File**: `src/Appwrite/Abuse/Limit.php` (modified, +3/-3)
-```diff
-@@ -147,10 +147,10 @@ public static function values(Route $route, Request $request, Document $project,
-         foreach (\array_merge($request->getParams(), $pathParams) as $key => $value) {
-             if (! empty($value)) {
-                 $value = (\is_array($value) || \is_object($value)) ? (string) \json_encode($value) : (string) $value;
--                // Sign in matches emails, and directories match usernames, case-insensitively, so the limit must too. The
--                // aliases of one inbox (`a.lex+1@gmail.com`, `alex@gmail.com`) reach the same person, so they share a count.
-+                // Sign in matches emails, and directories match usernames, case-insensitively, so the limit must too. On
-+                // the console the aliases of one inbox (`a.lex+1@gmail.com`, `alex@gmail.com`) share a count too.
-                 $values['param.' . $key] = match ($key) {
--                    'email' => self::canonical(\strtolower($value)),
-+                    'email' => $project->getId() === 'console' ? self::canonical(\strtolower($value)) : \strtolower($value),
-                     'username' => \strtolower(\trim($value)),
-                     default => $value,
-                 };
-```
-
-**File**: `tests/e2e/Services/Account/AccountBase.php` (modified, +2/-1)
-```diff
-@@ -549,7 +549,8 @@ public function testAccountCreateLimitPerInbox(): void
-         $create = fn (string $email): array => $this->client->call(Client::METHOD_POST, '/account', [
-             'origin' => 'http://localhost',
-             'content-type' => 'application/json',
--            'x-appwrite-project' => $this->getProject()['$id'],
-+            // Inbox aliases share a count on the console only
-+            'x-appwrite-project' => 'console',
-             // A fresh address each time, so only the per-inbox limit can refuse
-             'x-forwarded-for' => '198.51.100.' . random_int(1, 254),
-         ], [
-```
-
-**File**: `tests/unit/Abuse/LimitTest.php` (modified, +12/-9)
-```diff
-@@ -143,24 +143,27 @@ public function testDirectoryUsernameVariantsShareOneKey(): void
-         $this->assertSame(['projectId:project,url:/v1/account/sessions/ldap,param.username:alice'], \array_values(\array_unique($keys)));
-     }
- 
--    public function testInboxAliasesShareOneKey(): void
-+    public function testConsoleInboxAliasesShareOneKey(): void
-     {
-         $route = new Route('POST', '/v1/account/sessions/email');
-         $limit = Limit::failures(['projectId', 'url', 'param.email'], 10);
+-/// How many operations are staged in `transaction`, counted up to `cap`
+-/// (`findOne('transactionLogs', ...)` of the commit, and the logs it replays).
+-pub(crate) async fn staged_count(
+-    db: &Database,
+-    transaction: &Document,
+-    cap: i64,
+-) -> std::result::Result<usize, utopia_database::Error> {
+-    let queries = vec![Query::equal("transactionInternalId", [sequence_text(transaction)]), Query::limit(cap)];
+-    let found = db.authorization().skip(db.find("transactionLogs", queries, PermissionType::Read)).await?;
+-    Ok(found.len())
+-}
 -
--        $keys = [];
--        foreach (['alexcarter@gmail.com', 'Alex.Carter@gmail.com', 'a.l.e.x.c.a.r.t.e.r+1@googlemail.com', 'jordanmiller@gmail.com'] as $email) {
-+        $key = function (string $email, string $projectId) use ($route, $limit): string {
-             $swoole = new SwooleRequest();
-             $swoole->server = ['remote_addr' => '203.0.113.10', 'request_method' => 'POST'];
-             $swoole->post = ['email' => $email];
- 
--            $keys[] = $limit->key(Limit::values($route, new Request($swoole), new Document(['$id' => 'project']), new Document(['$id' => 'user']), []));
--        }
-+            return $limit->key(Limit::values($route, new Request($swoole), new Document(['$id' => $projectId]), new Document(['$id' => 'user']), []));
-+        };
-+
-+        $keys = \array_map(fn (string $email): string => $key($email, 'console'), ['alexcarter@gmail.com', 'Alex.Carter@gmail.com', 'a.l.e.x.c.a.r.t.e.r+1@googlemail.com', 'jordanmiller@gmail.com']);
- 
--        // Gmail delivers every alias to one inbox, so they share one count, and another inbox keeps its own.
-+        // Gmail delivers every alias to one inbox, so on the console they share one count, and another inbox keeps its own.
-         $this->assertSame([
--            'projectId:project,url:/v1/account/sessions/email,param.email:alexcarter@gmail.com',
--            'projectId:project,url:/v1/account/sessions/email,param.email:jordanmiller@gmail.com',
-+            'projectId:console,url:/v1/account/sessions/email,param.email:alexcarter@gmail.com',
-+            'projectId:console,url:/v1/account/sessions/email,param.email:jordanmiller@gmail.com',
-         ], \array_values(\array_unique($keys)));
-+
-+        // Other projects keep the address as written, lowercased.
-+        $this->assertSame('projectId:project,url:/v1/account/sessions/email,param.email:alex.carter+1@gmail.com', $key('Alex.Carter+1@gmail.com', 'project'));
-     }
+ /// Whether `operations` stage anything in collection `table`: when none do,
+ /// `TransactionState::listDocuments()` and `countDocuments()` read the stored rows as a plain
+ /// list does. Any operation on the table counts, even one that stages nothing.
+```
+
+**File**: `crates/appwrite/databases/tests/transactions.rs` (modified, +48/-0)
+```diff
+@@ -1998,6 +1998,54 @@ async fn remove_transaction(db: &utopia_database::Database, id: &str) {
+     db.authorization().skip(db.delete_document("transactions", id)).await.unwrap();
  }
+ 
++/// A commit compares the operations it read with the locked transaction: PHP serves one whose
++/// `operations` differ, and nothing is claimed.
++#[utopia_async::test]
++async fn a_commit_compares_the_operations_it_read_with_the_transaction() {
++    let stack = serving("tx-compare").await;
++    let db = &stack.seeded.db;
++    let key = key(&["documents.read", "documents.write"]);
++    let keyed = [("x-appwrite-key", key.as_str())];
++    let status_of = async |id: &str| {
++        let stored = db.authorization().skip(db.get_document("transactions", id, Vec::new(), false)).await.unwrap();
++        stored.get("status").map(utopia_database::value::to_text)
++    };
++    for (n, path) in TRANSACTIONS.into_iter().enumerate() {
++        let id = format!("compare{n}");
++        let row = format!("compared{n}");
++        let target = format!("{path}/{id}");
++        let commit = json!({"commit": true});
++        stage(&stack, &id, "pending", &[], &[("create", Some(&row), json!({"$id": row, "title": "x"}))]).await;
++
++        for counted in [0, 2] {
++            let mut operations = utopia_database::Document::default();
++            operations.put("operations", Value::Int(counted));
++            db.update_document("transactions", &id, operations).await.unwrap();
++            let declined = send_json(&stack.platform, "PATCH", &target, &keyed, Some(&commit)).await;
++            assert_eq!((declined.status, declined.kind()), (405, "general_not_implemented"), "{}", declined.raw);
++            assert_eq!(declined.headers.get("x-appwrite-unported-reason").map(String::as_str), Some("transaction"));
++            assert_eq!(status_of(&id).await.as_deref(), Some("pending"));
++            assert_eq!(stack.get(&format!("{BOOKS}/{row}"), &keyed).await.status, 404);
++        }
++
++        let mut operations = utopia_database::Document::default();
++        operations.put("operations", Value::Int(1));
++        db.update_document("transactions", &id, operations).await.unwrap();
++        let committed = send_json(&stack.platform, "PATCH", &target, &keyed, Some(&commit)).await;
++        assert_eq!((committed.status, &committed.body["status"]), (200, &json!("committed")), "{}", committed.raw);
++        assert_eq!(stack.get(&format!("{BOOKS}/{row}"), &keyed).await.status, 200);
++
++        // Without a number there is nothing to compare, even when no operation was read.
++        let id = format!("uncounted{n}");
++        let fields = [("status", Value::from("pending")), ("operations", Value::Null), ("type", Value::from("legacy"))];
++        db.create_document("transactions", document(&id, &[], &fields)).await.unwrap();
++        let declined = send_json(&stack.platform, "PATCH", &format!("{path}/{id}"), &keyed, Some(&commit)).await;
++        assert_eq!((declined.status, declined.kind()), (405, "general_not_implemented"), "{}", declined.raw);
++        assert_eq!(status_of(&id).await.as_deref(), Some("pending"));
++    }
++    remove_databases("tx-compare");
++}
++
+ /// Only the user who made a transaction may settle it; for anyone else it is not found. Two
+ /// rollbacks of the same transaction at once settle it once.
+ #[utopia_async::test]
+```
+
+---
+
+### Incident Patch 3: `85c95076` (2026-12-23)
+**Commit Message**: Merge pull request #17806 from appwrite/fix/upsert-locking-read
+
+fix(database): repeat an upsert's locking read after a deadlock
+
+**File**: `crates/utopia/database/src/database/documents/upsert.rs` (modified, +37/-2)
+```diff
+@@ -4,6 +4,7 @@
+ 
+ use std::collections::{HashMap, HashSet};
+ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
++use std::time::Duration;
+ 
+ use super::super::filters::key_text;
+ use super::super::transactions::AfterCommit;
+@@ -31,6 +32,10 @@ use crate::value::{Ext, Str, Value, to_text};
+ /// again (`CREATE_RETRIES`).
+ const CREATE_RETRIES: usize = 2;
+ 
++/// How many times a locking read that no transaction encloses runs again
++/// after a deadlock (`DEADLOCK_RETRIES`).
++const DEADLOCK_RETRIES: u64 = 2;
++
+ /// The most documents one locking read asks for (`LOCK_BATCH_SIZE`). For more, MariaDB scans and
+ /// locks the whole table even when told which index to read.
+ const LOCK_BATCH_SIZE: usize = 500;
+@@ -171,6 +176,31 @@ enum Merged {
+     Unchanged(Document),
+ }
+ 
++/// Runs a locking read that no transaction encloses, and runs it again after
++/// a deadlock or a serialization failure, at most [`DEADLOCK_RETRIES`] times
++/// (`repeatOnDeadlock()`). A lock wait timeout is returned at once, as it
++/// already waited the engine's limit.
++async fn repeat_on_deadlock<T, F, Fut>(mut read: F) -> Result<T>
++where
++    F: FnMut() -> Fut,
++    Fut: Future<Output = Result<T>>,
++{
++    let mut attempt = 0;
++    loop {
++        match read().await {
++            Err(error)
++                if attempt < DEADLOCK_RETRIES
++                    && error.kind() == Kind::Contention
++                    && matches!(error.state(), Some("40001" | "40P01")) =>
++            {
++                attempt += 1;
++                utopia_async::sleep(Duration::from_millis(50 * attempt)).await;
++            }
++            result => return result,
++        }
++    }
++}
++
+ impl Database {
+     /// Creates the document, or updates the stored one of its id
+     /// (`upsertDocument()`); returns it as written, or the stored one when
+@@ -555,8 +585,13 @@ impl Database {
+         let mut attempt = 0;
+         loop {
+             // Populated from the locked rows instead
+-            let find = self.find_documents_to_upsert(upsert.collection, input, failure.is_some());
+-            let stored = self.skip_relationships(find).await?;
++            let lock = failure.is_some();
++            let find = || self.skip_relationships(self.find_documents_to_upsert(upsert.collection, input, lock));
++            let stored = if lock && !upsert.adapter.in_transaction() {
++                Box::pin(repeat_on_deadlock(find)).await?
++            } else {
++                find().await?
++            };
+             if let Some((duplicate, created)) = failure.take()
+                 && !stored.iter().any(|(key, _)| created.contains(key))
+             {
+```
+
+**File**: `crates/utopia/database/src/database/documents/upsert_race/creates.rs` (modified, +100/-1)
+```diff
+@@ -7,7 +7,10 @@
+ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+ use std::sync::{Arc, Mutex};
+ 
+-use super::{PLAYERS, Race, Upsert, after_existence_read, assert_stored, document, player, race, reads, seed, string};
++use super::{
++    Interleaving, PLAYERS, Race, Upsert, after_existence_read, assert_stored, document, player, race, reads, seed,
++    string,
++};
+ use crate::adapter::Adapter;
+ use crate::database::readback::{Verdict, capture};
+ use crate::database::testing::block_on;
+@@ -312,6 +315,102 @@ fn a_retried_batch_asks_for_at_most_500_documents_per_locking_read() {
+     });
+ }
+ 
++/// Has the peer create `rookie` right after the upsert's existence read, and fails the locking reads
++/// that follow the collision with `error`, `times` times. Returns how many it failed.
++///
++/// PHP: `UpsertRaceTest::failLockingRead()`.
++fn fail_locking_read(engine: &Interleaving, peer: Database, error: Error, times: usize) -> Arc<AtomicUsize> {
++    let failures = Arc::new(AtomicUsize::new(0));
++    let failed = failures.clone();
++    let created = AtomicBool::new(false);
++    engine.after_find(move |reads| {
++        let read = reads.last()?;
++        if read.collection != PLAYERS {
++            return None;
++        }
++        if !created.swap(true, Ordering::SeqCst) {
++            let peer = peer.clone();
++            return Some(Box::pin(async move { peer.upsert_document(PLAYERS, banned("rookie")).await.map(drop) }));
++        }
++        if !read.locking || failed.load(Ordering::SeqCst) >= times {
++            return None;
++        }
++        failed.fetch_add(1, Ordering::SeqCst);
++        let error = error.clone();
++        Some(Box::pin(async move { Err(error) }))
++    });
++    failures
++}
++
++fn contention(message: &str, state: &str) -> Error {
++    Error::new(Kind::Contention, message.to_owned()).with_string_code(state.as_bytes())
++}
++
++/// PHP: `UpsertRaceTest::testALockingReadIsRepeatedAfterADeadlock`.
++#[test]
++fn a_locking_read_is_repeated_after_a_deadlock() {
++    block_on(async {
++        for state in ["40001", "40P01"] {
++            let Race { database, engine, peer } = race(false).await;
++            let failures = fail_locking_read(&engine, peer, contention("Deadlock detected", state), 2);
++
++            upsert_many(&database, vec![player("rookie", 1)], BATCH_SIZE).await.expect("the read succeeds at last");
++
++            assert_eq!(failures.load(Ordering::SeqCst), 2, "{state}: the read failed twice");
++            assert_eq!(engine.upserts(), 2, "{state}: the create collided, and the retry updated the document once");
++            assert_stored(&database, "rookie", 1, "banned", None, state).await;
++        }
++    });
++}
++
++/// PHP: `UpsertRaceTest::testALockingReadThatKeepsFailingOrTimesOutFailsTheUpsert`.
++#[test]
++fn a_locking_read_that_keeps_failing_or_times_out_fails_the_upsert() {
++    block_on(async {
++        for (message, state, times) in [("Deadlock detected", "40001", 3), ("Lock wait timeout exceeded", "HY000", 1)] {
++            let Race { database, engine, peer } = race(false).await;
++            let failures = fail_locking_read(&engine, peer, contention(message, state), times);
++
++            let error = upsert_many(&database, vec![player("rookie", 1)], BATCH_SIZE)
++                .await
++                .expect_err("The upsert fails with the error of the read");
++
++            assert_eq!((error.kind(), error.message(), error.state()), (Kind::Contention, message, Some(state)));
++            assert_eq!(failures.load(Ordering::SeqCst), times, "{message}");
++            assert_eq!(engine.upserts(), 1, "{message}: nothing is written after the read failed");
++        }
++    });
++}
++
++/// PHP: `UpsertRaceTest::testALockingReadInAnOuterTransactionIsNotRepeatedOnItsOwn`.
++#[test]
++fn a_locking_read_in_an_outer_transaction_is_not_repeated_on_its_own() {
++    block_on(async {
++        let Race { database, engine, peer } = race(false).await;
++        let failures = fail_locking_read(&engine, peer, contention("Deadlock detected", "40001"), 1);
++        let outcomes = Mutex::new(Vec::new());
++
++        database
++            .with_transaction(|| async {
++                let written = upsert_many(&database, vec![active("rookie", 1)], BATCH_SIZE).await;
++                let outcome =
++                    written.as_ref().map_or_else(|error| error.message().to_owned(), |_| "written".to_owned());
++                outcomes.lock().unwrap().push(outcome);
++                written
++            })
++            .await
++            .expect("the outer transaction runs again");
++
++        assert_eq!(failures.load(Ordering::SeqCst), 1);
++        assert_eq!(
++            *outcomes.lock().unwrap(),
++            ["Deadlock detected", "written"],
++            "The upsert fails at once, and the outer transaction runs again as a whole"
++        );
++        assert_stored(&database, "rookie", 1, "active", None, "enclosed").await;
++    });
++}
++
+ /// PHP: `Database::upsertBatch()`, which runs a colliding batch a
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17781** (2026-12-23): feat(console): turn DNSSEC on or off in domain settings, behind a flag (@ChiragAgg5k)
-- **PR #17780** (2026-12-23): chore(databases): log a readback only when it is not a match (@ChiragAgg5k)
-- **PR #17779** (2026-12-23): fix(vcs): answer 400 when a list of installations is searched (@ChiragAgg5k)
-- **PR #17778** (2026-12-23): fix(console): keep the Sentry packages on one version (@ChiragAgg5k)
-- **PR #17777** (2026-12-23): chore(deps): bump utopia-php/database to 10.6.0 (@ChiragAgg5k)
-- **PR #17776** (2026-12-23): feat(abuse): count console email limits per canonical address (@TorstenDittmann)
+- **PR #17820** (2026-12-23): fix(clickhouse): repeat a read-only query after a reused connection is reset (@ChiragAgg5k)
+- **PR #17819** (2026-12-23): fix(databases): compare a commit's operations with the locked transaction (@ChiragAgg5k)
+- **PR #17817** (2026-12-23): test(http): compare the request size of PHP and Rust on raw requests (@ChiragAgg5k)
+- **PR #17815** (2026-12-23): feat(core): let a route log the refusals it answers (@ChiragAgg5k)
+- **PR #17814** (2026-12-23): docs(functions): runtimes on self-hosted Appwrite are never retired (@levivannoort)
+- **PR #17813** (2026-12-23): ci: give the Extension tests a larger disk (@ChiragAgg5k)
 
 ---
 
@@ -2562,45 +2565,36 @@ Co-authored-by: Torsten Dittmann <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in api.php
+## X. Empirical Invariant Guard in update.rs
 
 **RULE**:
-When implementing operations in `app/controllers/shared/api.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/appwrite/databases/src/http/databases/transactions/update.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4831357e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `300e8c5d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/controllers/shared/api.php`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/appwrite/databases/src/http/databases/transactions/update.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        // An API key replaces the user below, so note first whether the request is signed in as one
-        $isSignedIn = ! $user->isEmpty();
-
-            // Account changes are refused in admin mode on a project, unless the route's label allows them.
-            if (
-                $isSignedIn
-                && $project->getId() !== 'console'
-                && $mode === APP_MODE_ADMIN
-                && $namespace === 'account'
-                && $route->getMethod() !== Request::METHOD_GET
-                && $route->getLabel('adminMode', null) !== 'allow'
-            ) {
-                throw new Exception(Exception::GENERAL_BAD_REQUEST, 'Admin mode is not allowed for account changes');
-            }
-
+/// `expected`, the operations it read, and claims only a transaction whose locked row counts that
+/// many.
+        if expected.is_some_and(|expected| current.get("operations") != Some(&Value::Int(expected as i64))) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+/// `expected`, the operations it read, and claims only a transaction that still holds that many.
+        if let Some(expected) = expected
+            && transaction::staged_count(db, &current, expected as i64 + 1).await? != expected
+        {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4831357e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `300e8c5d` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

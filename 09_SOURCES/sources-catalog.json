@@ -155,8 +155,8 @@
     "sourceUrl": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
     "sourceVersion": "hf-cross-encoder-ms-marco-minilm-l6-v2",
     "license": "Open-Source",
-    "contentHash": "87e0ddbbd80d6d21cf79256bd14d9bce8f0c2868f7204bcb2602ed6542357d40",
-    "lastHarvestedAt": "2026-12-18T20:06:42.126Z",
+    "contentHash": "53102727514c3b77b179fef8f68bb9fdd94474828ce0388b69e37c4af84efb81",
+    "lastHarvestedAt": "2026-12-23T17:08:59.648Z",
     "learningId": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2"
   },
   "hf-baai-bge-small-en-v1.5": {
@@ -6673,10 +6673,10 @@
     "repository": "milvus-io/milvus",
     "platform": "github",
     "sourceUrl": "https://github.com/milvus-io/milvus",
-    "sourceVersion": "77789b22",
+    "sourceVersion": "29bef916",
     "license": "Apache-2.0",
-    "contentHash": "820882c141d1df2d4f327f716b5a7bfa1a245f63475d2e21fe79bd2ef119c8e5",
-    "lastHarvestedAt": "2026-12-23T09:52:45.363Z",
+    "contentHash": "0e77d4c891d3ebc326601c7999bb52a777e31b0b57bf2837fa21f54690c7b5c1",
+    "lastHarvestedAt": "2026-12-23T17:09:17.489Z",
     "learningId": "learn-github-milvus-io-milvus"
   },
   "ynqa-jnv": {
@@ -10323,10 +10323,10 @@
     "repository": "appwrite/appwrite",
     "platform": "github",
     "sourceUrl": "https://github.com/appwrite/appwrite",
-    "sourceVersion": "aa063135",
+    "sourceVersion": "300e8c5d",
     "license": "BSD-3-Clause",
-    "contentHash": "5b00d3d94abfea722b7e8ac0e110c030292912e6ab58de9ef8c7e1a8ffa29d02",
-    "lastHarvestedAt": "2026-12-23T11:37:30.255Z",
+    "contentHash": "9ba1ecb5600927cf6ae40e4b71caa7b399257360247ea9063351cdab52a19ac1",
+    "lastHarvestedAt": "2026-12-23T17:09:08.301Z",
     "learningId": "learn-github-appwrite-appwrite"
   },
   "expo-expo": {

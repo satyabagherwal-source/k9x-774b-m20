@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T16:56:06.533Z",
-    "lastVerified": "2026-12-23T16:56:06.533Z",
+    "lastChecked": "2026-12-23T17:09:21.437Z",
+    "lastVerified": "2026-12-23T17:09:21.437Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -110,9 +110,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-23T15:57:28.269Z",
+    "lastChecked": "2026-12-23T17:09:10.975Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-23T15:57:28.269Z"
+    "lastVerified": "2026-12-23T17:09:10.975Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -303,5 +303,77 @@
     "lastChecked": "2026-12-23T16:56:04.279Z",
     "revisionIdentifier": "84453fa8",
     "lastVerified": "2026-12-23T16:56:04.279Z"
+  },
+  "tabbyml-tabby": {
+    "name": "tabby",
+    "officialUrl": "https://github.com/TabbyML/tabby",
+    "lastChecked": "2026-12-23T17:08:55.793Z",
+    "revisionIdentifier": "21b29048",
+    "lastVerified": "2026-12-23T17:08:55.793Z"
+  },
+  "hf-cross-encoder-ms-marco-minilm-l6-v2": {
+    "name": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "officialUrl": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-23T17:08:58.560Z",
+    "lastVerified": "2026-12-23T17:08:58.560Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2",
+    "contentHash": "53102727514c3b77b179fef8f68bb9fdd94474828ce0388b69e37c4af84efb81",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "appwrite-appwrite": {
+    "name": "appwrite/appwrite",
+    "officialUrl": "https://github.com/appwrite/appwrite",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-23T17:09:06.971Z",
+    "lastVerified": "2026-12-23T17:09:06.971Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-appwrite-appwrite",
+    "contentHash": "9ba1ecb5600927cf6ae40e4b71caa7b399257360247ea9063351cdab52a19ac1",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 10,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kubernetes-sigs-aws-load-balancer-controller": {
+    "name": "aws-load-balancer-controller",
+    "officialUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
+    "lastChecked": "2026-12-23T17:09:03.292Z",
+    "revisionIdentifier": "a506c47a",
+    "lastVerified": "2026-12-23T17:09:03.292Z"
+  },
+  "smallstep-cli": {
+    "name": "cli",
+    "officialUrl": "https://github.com/smallstep/cli",
+    "lastChecked": "2026-12-23T17:09:05.804Z",
+    "revisionIdentifier": "af04dfbc",
+    "lastVerified": "2026-12-23T17:09:05.804Z"
+  },
+  "milvus-io-milvus": {
+    "name": "milvus-io/milvus",
+    "officialUrl": "https://github.com/milvus-io/milvus",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-23T17:09:15.594Z",
+    "lastVerified": "2026-12-23T17:09:15.594Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-milvus-io-milvus",
+    "contentHash": "0e77d4c891d3ebc326601c7999bb52a777e31b0b57bf2837fa21f54690c7b5c1",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T13:31:08.821Z",
+  "timestamp": "2026-12-23T17:09:25.563Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-milvus-io-milvus-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [milvus-io-milvus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T13:31:08.821Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T17:09:25.563Z`  
 > **Learning ID**: `LEARN-EVO-milvus-io-milvus-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from milvus-io-milvus-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source**: github ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
-> **Source Version**: `91244f2d`  
+> **Source Version**: `29bef916`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T13:31:00.264Z  
+> **Timestamp**: 2026-12-23T17:09:15.600Z  
 > **Learning ID**: `learn-github-milvus-io-milvus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T13:31:00.257Z  
+> **Harvest Timestamp**: 2026-12-23T17:09:15.594Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46853 stars
+- **Stars / Engagement**: 46938 stars
 
 ---
 
@@ -937,10 +937,15 @@ import (
 	"hash"
 	"hash/fnv"
 	"math"
+	"strings"
 	"unsafe"
 
+	"google.golang.org/protobuf/proto"
+
 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+	"github.com/milvus-io/milvus/pkg/v3/proto/planpb"
 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
 	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
 )
 
@@ -1277,76 +1282,230 @@ func (stringField *StringFieldAccessor) Hash(idx int) uint64 {
 
 func (stringField *StringFieldAccessor) SetVals(fieldData *schemapb.FieldData) {
 	stringField.vals = fieldData.GetScalars().GetStringData().GetData()
-	stringField.validData = typeutil.GetFieldDataValidData(fieldData)
-}
-
-func (stringField *StringFieldAccessor) RowCount() int {
-	return len(stringField.vals)
-}
-
-func (stringField *StringFieldAccessor) ValAt
+	stringField.validData = typeutil.GetFieldDataValidD
 ```
 
-### Core Architecture Module: `internal/cdc/util/util.go`
+### Core Architecture Module: `internal/agg/core.go`
 ```
-package util
+package agg
 
 import (
-	"github.com/milvus-io/milvus/pkg/v3/proto/streamingpb"
-	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
-	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-	"github.com/milvus-io/milvus/pkg/v3/util/replicateutil"
+	"slices"
+
+	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
 )
 
-// IsStaleTopologyChange reports whether an AlterReplicateConfig message predates
-// the replication task it is being evaluated against.
-//
-// A replicator does not necessarily start reading at the live position: it
-// resumes from the checkpoint reported by the target cluster, which after a
-// `restore secondary` is the position the backup was taken at. Replaying from
-// there walks over every topology change made since — including ones that
-// removed this very edge before it was re-created — and those describe a past
-// state, not an instruction for the task replaying them.
-//
-// The initialized checkpoint carries the time tick of the AlterReplicateConfig
-// that created the task, so anything at or before it predates the task itself.
-// A zero value means the field is absent (task written by an older version), in
-// which case no ordering is enforced and the previous behavior is kept.
-func IsStaleTopologyChange(msg message.ImmutableMessage, replicateInfo *streamingpb.ReplicatePChannelMeta) bool {
-	initTimeTick := replicateInfo.GetInitializedCheckpoint().GetTimeTick()
-	return initTimeTick != 0 && msg.TimeTick() <= initTimeTick
+// Core is immutable. All mutable state belongs to an individual reduction
+// buffer or Search level invocation.
+type Core struct {
+	plans       []aggregateStatePlan
+	width       int
+	merges      []compiledMerge
+	outputs     []aggregateOutputBinding
+	inputs      []int64
+	needsValues []bool
+	dependent   bool
 }
 
-// IsReplicationRemovedByAlterReplicateConfigMessage reports whether the given
-// AlterReplicateConfig message removes the replication task described by
-// replicateInfo, i.e. whether its topology still carries the task's
-// `current -> target` edge. A message that predates the task is not an
-// instruction for it and never removes it.
-func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMessage, replicateInfo *streamingpb.ReplicatePChannelMeta) (replicationRemoved bool) {
-	prcMsg := message.MustAsImmutableAlterReplicateConfigMessageV2(msg)
-	header := prcMsg.Header()
+type executor struct {
+	core   *Core
+	states []columnState
+	seen   []int
+	epoch  int
+}
 
-	// Check ignore field - if true, this message should be ignored
-	// This is used for incomplete switchover messages that should be ignored after force promote
-	if header.Ignore {
-		return false
-	}
+// A state owns all groups of one physical operator. Its internal encoding
+// need not match its partial column.
+type columnState interface {
+	// Grow to n groups. A capacity hint never changes the number of live groups.
+	grow(n, capacity int)
+	update(BatchView) error
+	partial() (*schemapb.FieldData, error)
+}
 
-	if IsStaleTopologyChange(msg, replicateInfo) {
-		return false
-	}
-
-	replicateConfig := header.ReplicateConfiguration
-	currentClusterID := paramtable.Get().CommonCfg.ClusterPrefix.GetValue()
-	currentCluster := replicateutil.MustNewConfigHelper(currentClusterID, replicateConfig).GetCurrentCluster()
-	_, err := currentCluster.GetTargetChannel(replicateInfo.GetSourceChannelName(),
-		replicateInfo.GetTargetCluster().GetClusterId())
+func NewCore(operators []LogicalAggregate) (*Core, error) {
+	p, err := CompileAggregationPlan(operators)
 	if err != nil {
-		// Cannot find the target channel, it means that the `current->target` topology edge is removed,
-		// it means that the replication is removed.
-		return true
+		return nil, err
 	}
-	return false
+	c := p.executor
+	// Only Search consumes raw columns. Combine validity-only and value
+	// requirements for all operators reading the same input field.
+	positions := make(map[int64]uint32, len(p.Physical))
+	refs := make([]uint32, len(p.Physical))
+	for i, spec := range p.Physical {
+		index, ok := positions[spec.FieldId]
+		if !ok {
+			index = uint32(len(c.inputs))
+			positions[spec.FieldId] = index
+			c.inputs = append(c.inputs, spec.FieldId)
+			c.needsValues = append(c.needsValues, false)
+		}
+		refs[i] = index
+		c.plans[i].input = refs[i : i+1 : i+1]
+		if !c.plans[i].operator.validityOnly {
+			c.needsValues[index] = true
+		}
+	}
+	return c, nil
+}
+
+func (c *Core) executor(types []schemapb.DataType, raw bool) (*executor, error) {
+	if len(types) != c.width {
+		return nil, merr.WrapErrServiceInternalMsg("aggregate state width mismatch")
+	}
+	e := &executor{core: c, states: make([]columnState, c.width)}
+	for i, p := range c.plans {
+		s, err := p.operator.newState(types[i], raw)
+		if err != nil {
+			return nil, err
+		}
+		e.states[i] = s
+	}
+	return e, nil
+}
+
+func (e *executor) grow(n, capacity int) {
+	for _, s := range e.states {
+		s.grow(n, capacity)
+	}
+}
+
+// Aggregate evaluates one selection of raw rows. Repeated group IDs are
+// expected on this path. The caller owns grouping and output ordering.
+func (c *Core) Aggregate(input BatchView, rows, groups []int, n int) ([]*schemapb.FieldData, error) {
+	if len(c.plans) == 0 {
+		return nil, nil
+	}
+	if (input.owner != nil && input.owner != c) || n < 0 || len(rows) != len(groups) || len(input.columns) != len(c.inputs) {
+		return nil, merr.WrapErrServiceInternalMsg("invalid aggregate input")
+	}
+	maxRow := -1
+	for i, g := range groups {
+		if uint(g) >= uint(n) || rows[i] < 0 {
+			return nil, merr.WrapErrServiceInternalMsg("invalid aggregate selection")
+		}
+		maxRow = max(maxRow, rows[i])
+	}
+	for _, col := range input.columns {
+		if valid := typeutil.GetFieldDataValidData(col); len(valid) > 0 && maxRow >= len(valid) {
+			return nil, merr.WrapErrDataIntegrityMsg("aggregate row exceeds validity mask")
+		}
+	}
+	types := make([]schemapb.DataType, c.width)
+	for i, p := range c.plans {
+		t, err := p.operator.resultType(input.columns[p.input[0]].GetType())
+		if err != nil {
+			return nil, err
+		}
+		types[i] = t
+	}
+	e, err := c.executor(types, true)
+	if err != nil {
+		return nil, err
+	}
+	e.grow(n, n)
+	input.rows, input.groups = rows, groups
+	if err = e.update(input); err != nil {
+		return nil, err
+	}
+	cols, err := e.writePartial(nil)
+	if err != nil {
+		return nil, err
+	}
+	return c.finalize(cols)
+}
+
+func (e *executor) update(input BatchView) error {
+	for i, p := range e.core.plans {
+		if err := e.states[i].update(input.project(p.input)); err != nil {
+			return merr.Wrapf(err, "update aggregate %d", i)
+		}
+	}
+	return nil
+}
+
+func (e *executor) merge(input BatchView, n, capacity int) error {
+	if len(input.columns) != e.core.width || input.refs != nil || len(input.rows) != len(input.groups) {
+		return merr.WrapErrServiceInternalMsg("invalid aggregate merge input")
+	}
+	e.grow(n, capacity)
+	if !e.core.dependent {
+		return e.apply(input)
+	}
+	// A later contribution to a group must see all earlier writes, including
+	// those scheduled after a joint reader. Split only at repeated IDs.
+	e.seen = growSlice(e.seen, n, capacity)
+	e.epoch++
+	start := 0
+	for i, g := range input.groups {
+		if e.seen[g] == e.epoch {
+			part := input
+			part.rows, part.groups = input.rows[start:i], input.groups[start:i]
+			if err := e.apply(part); err != nil {
+				return err
+			}
+			start = i
+			e.epoch++
+		}
+		e.seen[g] = e.epoch
+	}
+	input.rows, input.groups = input.rows[start:], input.groups[start:]
+	return e.apply(input)
+}
+
+func (e *executor) apply(input BatchView) error {
+	for i := range e.core.merges {
+		rule := &e.core.merges[i]
+		if err := rule.apply(stateWriter{e.states, rule}, input.project(rule.read)); err != nil {
+			return merr.Wrapf(err, "merge aggregate rule %d", i)
+		}
+	}
+	return nil
+}
+
+func (e *executor) writePartial(retain map[int]retainedColumn) ([]*schemapb.FieldData, error) {
+	cols := make([]*schemapb.FieldData, 0, len(e.states))
+	for i, s := range e.states {
+		if f := e.core.plans[i].operator.retain; retain != nil && f != nil {
+			retain[i] = f(s)
+			continue
+		}
+		col, err := s.partial()
+		if err != nil {
+			return nil, merr.Wrapf(err, "encode aggregate %d", i)
+		}
+		cols = append(cols, col)
+	}
+	return cols, nil
+}
+
+func (c *Core) finalize(cols []*schemapb.FieldData) ([]*schemapb.FieldData, error) {
+	if len(cols) != c.width {
+		return nil, merr.WrapErrServiceInternalMsg("invalid aggregate finalization width")
+	}
+	v := BatchView{columns: cols}
+	out := make([]*schemapb.FieldData, len(c.outputs))
+	for i, b := range c.outputs {
+		col, err := b.operator.Finalize(v.project(b.columns))
+		if err != nil {
+			return nil, merr.Wrapf(err, "finalize aggregate %d", i)
+		}
+		out[i] = col
+	}
+	return out, nil
+}
+
+func growSlice[T any](s []T, n, capacity int) []T {
+	if n <= len(s) {
+		return s
+	}
+	// Grow reserves additional slots. Only the observed groups become live.
+	s = slices.Grow(s, max(n, capacity)-len(s))
+	clear(s[len(s):n])
+	return s[:n]
 }
 
 ```
@@ -1357,14 +1516,11 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56813** (2026-12-11): **fix: Restore ExecuteDQL tests on the QueryView path**
-  *Symptoms*: issue: #41791  ## Problem  The ExecuteDQL tests added in #55472 still import the `internal/proxy/shardclient` package and set the old Proxy load-balancing policy. The package was removed in #56607. This breaks test-tag compilation and the Go static check on `master`, including the CI run for #56744.  ## Changes  Inject a QueryView client into the ExecuteDQL test Proxy through `SetViewQueryClient`. The REST retry test records the Search request at the QueryView boundary and returns the existing batch results. It still checks the full-queue retry delay, quota charges, and forwarded collection, partition, and vector count.  ## Validation  - `make build-cpp` - `go test -tags dynamic,test -gcflags='all=-N -l' -count=1 ./internal/proxy ./internal/distributed/proxy ./internal/distributed/proxy/httpserver -run ExecuteDQL -timeout 300s` - `make static-check` 
-  **Post-Mortem & Fix Analysis**:
-  > [ci-v2-notice] Notice: New ci-v2 system is enabled for this PR.  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check  // for ci-v2/code-check - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build  // for ci-v2/build - /ci-rerun-build-all  // for ci-v2/build-all (multi-arch builds) - /ci-rerun-buildenv  // for ci-v2/build-env (build milvus-env builder images; update .env after the new tag is ready) - /ci-rerun-ut-integration  // for ci-v2/ut-integration, will rerun ci-v2/build - /ci-rerun-ut-go  // for ci-v2/ut-go, will rerun ci-v2/build - /ci-rerun-ut-cpp  // for ci-v2/ut-cpp - /ci-rerun-ut  // for all ci-v2/ut-integration, ci-v2/ut-go, ci-v2/ut-cpp, will rerun ci-v2/build - /ci-rerun-e2e-default  // for ci-v2/e2e-default - /ci-rerun-e2e-pulsar-wp  // for ci-v2/e2e-pulsar-wp (GCP branch-equivalent Pulsar + Woodpecker Python E2E) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e pool dispatcher) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp 
-  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/milvus-io/milvus/pull/56813#pullrequestreview-6293278347" title="LGTM">congqixia</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=milvus-io%2Fmilvus).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[internal/proxy/OWNERS](https://github.com/milvus-io/milvus/blob/master/internal/proxy/OWNERS)~~ [congqixia]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
+- **Issue #57414** (2026-12-23): **test: Stabilize local file I/O pool ordering for equal-priority tasks**
+  *Symptoms*: ## Why the test flakes  [CI build #15045](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-build-ut-ciloop-pipeline-for-tcus/15045/pipeline-overview/) failed in `AsyncLoadExecutorTest.LocalFileIOPoolOrdersByPriorityAndSequence`. The test expected `10, 20, 21, 30, 40, 50` and observed `10, 21, 20, 30, 40, 50`.  Tasks 20 and 21 both have High priority and sequence 10. The test submits 20 first, but the default async load executor can run their coroutines on different workers. Task 21 can therefore reach the local I/O queue first. Blocking the only I/O worker until all six tasks are pending prevents early execution, yet leaves that enqueue order unconstrained.  ## Change  Give the submitting coroutines a dedicated single-worker executor. This makes the handoff to the I/O queue deterministic without resizing the shared load pool. The real local I/O queue still schedules all six pending tasks. The original priority, sequence, and FIFO assertions are unchanged. No production code changes.  Fixes #57413  ## Validation  Repeated the target test on macOS arm64 using the same native library and GoogleTest flags for both variants.  | Test source | Iterations | Passed | Failed | | --- | ---: | ---: | ---: | | Original | 5,000 | 4,944 | 56 | | This PR | 5,000 | 5,000 | 0 |  All 56 failures had the same 20/21 inversion. The initial investigation also reproduced it 6 times in 1,000 runs with #57405 and 31 times in 2,000 runs with that PR's C++ change reverted. A 
 
-- **Issue #56812** (2026-12-11): **fix: [3.0] report offline worker node ID in CheckDelegatorDataReady**
-  *Symptoms*: issue: #55984  ### What this PR fixes In `CheckDelegatorDataReady` (`internal/querycoordv2/utils/util.go`), the segment worker-availability check looks up `version.GetNodeID()` in `nodeMgr`, but when the worker is offline it passed `leader.ID` to `merr.WrapErrNodeOffline`. As a result, QueryCoord logs and returned errors blamed the healthy shard leader (StreamingNode) instead of naming the offline worker QueryNode (or `-1` when marked offline by the delegator).  ### Changes - **`internal/querycoordv2/utils/util.go`**:   - Wrap `version.GetNodeID()` in `merr.WrapErrNodeOffline` instead of `leader.ID`.   - Log both `leaderID` and `workerNodeID` alongside `segmentID` and `err`. - **`internal/querycoordv2/utils/util_test.go`**:   - Reset `suite.nodeMgr` per subtest in `TestCheckLeaderAvaliableFailed`.   - Bring leader `11111` online in `"shard worker not available"` so the test actually exercises the worker-offline branch (previously it returned early at the leader-offline branch), and assert the error reports `node=2` rather than `node=11111`.   - Add a `"segment marked offline on delegator"` subtest covering `NodeID = -1`.  > Note: `3.0`-only diagnostic fix — `master` retired `CheckDelegatorDataReady` with the QueryView migration.  ### Verification - `gofmt -l internal/querycoordv2/utils/util.go internal/querycoordv2/utils/util_test.go` and `git diff --check` (clean) - `go vet -tags dynamic,test ./internal/querycoordv2/utils/... ./internal/querycoordv2/dist/... ./internal/query
+- **Issue #57413** (2026-12-23): **[Bug]: LocalFileIOPoolOrdersByPriorityAndSequence intermittently reverses equal-key tasks**
+  *Symptoms*: ### Is there an existing issue for this?  - [x] I have searched the existing issues  ### Environment  - Milvus master, test source at `fb86416056` - C++ GoogleTest, reproduced locally on macOS arm64 - Also observed in [Jenkins build #15045](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-build-ut-ciloop-pipeline-for-tcus/15045/pipeline-overview/) on #57405  ### Current Behavior  `AsyncLoadExecutorTest.LocalFileIOPoolOrdersByPriorityAndSequence` intermittently fails the final order assertion. In a local run, 56 of 5,000 iterations failed with the same two tasks reversed.  ### Expected Behavior  The test should establish a deterministic enqueue order for tasks 20 and 21 before checking FIFO behavior in the local I/O queue.  ### Steps To Reproduce  Run the C++ test binary with the following GoogleTest flags on a machine with multiple workers in the default async load executor.  ```text --gtest_filter=AsyncLoadExecutorTest.LocalFileIOPoolOrdersByPriorityAndSequence --gtest_repeat=5000 ```  ### Milvus Log  ```text AsyncLoadExecutorTest.cpp:767: Failure Expected equality of these values:   order     Which is: { 10, 21, 20, 30, 40, 50 }   (std::vector<int>{10, 20, 21, 30, 40, 50})     Which is: { 10, 20, 21, 30, 40, 50 } ```  ### Anything else?  Both tasks have High priority and sequence 10. The test blocks the only local I/O worker while it starts the six coroutines. Those coroutines run on the default multi-worker load executor, so task 21 can reach th
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1381,1644 +1537,1386 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5119eed8` (2026-12-10)
-**Commit Message**: fix: preserve Storage V3 segment stats across snapshot restore (#56384)
+### Incident Patch 1: `a768b755` (2026-12-23)
+**Commit Message**: enhance: skip inactive rows by 64-bit words in expression row loops (#57205)
 
-issue: #56343
+issue: #57204
 
-## Why
+### What
 
-Manifest-backed Storage V3 segments store their authoritative byte,
-row-level, and delete counters in `SegmentInfo.Stats` and may omit
-protobuf `FieldBinlog` arrays (`Binlogs` / `Deltalogs`) after restart or
-export. Previously:
+With several AND/OR conditions, the later ones receive a mask
+(`bitmap_input`) of the rows that are still undecided, called active
+rows below. Their row loops tested it one bit per row. For `a < 10 &&
+name == "x"` over 1M rows where 1% pass the first condition, the second
+one still made 1M tests to find 10K rows. With about half the rows left,
+the branch was mispredicted so often that a cheap predicate such as `==`
+took longer than without a mask.
 
-1. `SegmentDescription` (protobuf and Avro V6+ OCF) did not persist
-`Statistics`, so snapshots lost V3 byte/delta/null-count statistics on
-creation and export.
-2. Restore registered target segments with empty `Stats`, causing
-`SegmentInfo.GetSegmentSize()` to return `0` for manifest-only V3
-segments and letting compaction planner pack full-size segments together
-into oversized merge plans, while losing historical delete counts on
-legacy pre-`Stats` snapshots.
-3. `installCopySegmentResult` unconditionally ran
-`meta.UpdateBinlogsOperator`, which rebuilt `SegmentInfo.Stats` from
-`result.Binlogs`/`result.Deltalogs` (empty or partial for V3 segments)
-and wiped pre-registered `Stats`.
+The loops now call `ForEachActiveRow` (`exec/expression/ActiveRows.h`),
+which reads the mask 64 rows at a time: it skips an empty word, runs a
+plain loop over a full one, and otherwise visits only the set bits.
+
+Converted: JSON, VARCHAR and ARRAY predicates, IN on BOOL and on long
+numeric lists, membership filter, GIS, column compare, `MATCH_*`, and
+the FM-index LIKE/regex recheck. The SIMD IN path and the validity mask
+after a unary compare process the whole batch anyway and now use word
+operations.
+
+Most scans without a mask run through the helper too. It calls the row
+body from only two places and counts rows with an `int`; otherwise
+
+**File**: `internal/core/src/exec/expression/ActiveRows.h` (added, +73/-0)
+```diff
+@@ -0,0 +1,73 @@
++// Licensed to the LF AI & Data foundation under one
++// or more contributor license agreements. See the NOTICE file
++// distributed with this work for additional information
++// regarding copyright ownership. The ASF licenses this file
++// to you under the Apache License, Version 2.0 (the
++// "License"); you may not use this file except in compliance
++// with the License. You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++#include <algorithm>
++#include <cstddef>
++#include <cstdint>
++
++#include "common/Types.h"
++
++namespace milvus {
++namespace exec {
++
++// Calls func(i), in increasing order, for every i in [0, size) whose bit
++// cursor + i is set in active_rows, skipping inactive rows a 64-bit word at a
++// time. An empty active_rows means there is no candidate mask, and every row
++// is active.
++//
++// Scans without a mask run through here too, so keep two calls of func and an
++// int row number: with more calls GCC stops inlining the row body, and with a
++// size_t it cannot step pointers in bodies that take an int.
++template <typename Func>
++inline void
++ForEachActiveRow(const TargetBitmapView& active_rows,
++                 size_t cursor,
++                 int size,
++                 Func&& func) {
++    bool has_mask = !active_rows.empty();
++    if (has_mask && size == 1) {
++        // By-offset evaluation often passes one row per call, where a bit test
++        // is cheaper than reading a word.
++        if (!active_rows[cursor]) {
++            return;
++        }
++        has_mask = false;
++    }
++    for (int row = 0; row < size;) {
++        int run_end = size;
++        if (has_mask) {
++            const int count = std::min(64, size - row);
++            const uint64_t all_active = ~uint64_t(0) >> (64 - count);
++            uint64_t word = active_rows.read(cursor + row, count);
++            run_end = row + count;
++            if (word != all_active) {
++                for (; word != 0; word &= word - 1) {
++                    func(row + __builtin_ctzll(word));
++                }
++                row = run_end;
++                continue;
++            }
++        }
++        for (; row < run_end; ++row) {
++            func(row);
++        }
++    }
++}
++
++}  // namespace exec
++}  // namespace milvus
+```
+
+**File**: `internal/core/src/exec/expression/ActiveRowsTest.cpp` (added, +66/-0)
+```diff
+@@ -0,0 +1,66 @@
++// Licensed to the LF AI & Data foundation under one
++// or more contributor license agreements. See the NOTICE file
++// distributed with this work for additional information
++// regarding copyright ownership. The ASF licenses this file
++// to you under the Apache License, Version 2.0 (the
++// "License"); you may not use this file except in compliance
++// with the License. You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#include <gtest/gtest.h>
++
++#include <random>
++#include <vector>
++
++#include "common/Types.h"
++#include "exec/expression/ActiveRows.h"
++
++namespace milvus::exec {
++
++// Compares with a per-bit scan for masks with empty, full and mixed words,
++// unaligned view offsets and cursors, and partial first and last words.
++TEST(ActiveRowsTest, MatchesPerBitScan) {
++    const auto visited = [](const TargetBitmapView& mask,
++                            size_t cursor,
++                            int size) {
++        std::vector<int> rows;
++        ForEachActiveRow(mask, cursor, size, [&](int i) { rows.push_back(i); });
++        return rows;
++    };
++    EXPECT_EQ(visited(TargetBitmapView{}, 17, 3), (std::vector<int>{0, 1, 2}));
++
++    std::mt19937_64 rng(20261221);
++    constexpr size_t kBits = 1024;
++    for (double density : {0.0, 0.05, 0.5, 0.95, 1.0}) {
++        std::bernoulli_distribution bit(density);
++        TargetBitmap storage(kBits, false);
++        for (size_t i = 0; i < kBits; ++i) {
++            storage[i] = bit(rng);
++        }
++        for (size_t offset : {0, 1, 63, 64, 70}) {
++            const auto mask = storage.view(offset, kBits - offset);
++            for (size_t cursor : {0, 1, 31, 64, 127}) {
++                for (int size : {0, 1, 63, 64, 65, 129, 500}) {
++                    std::vector<int> expected;
++                    for (int i = 0; i < size; ++i) {
++                        if (mask[cursor + i]) {
++                            expected.push_back(i);
++                        }
++                    }
++                    ASSERT_EQ(visited(mask, cursor, size), expected)
++                        << "density=" << density << " offset=" << offset
++                        << " cursor=" << cursor << " size=" << size;
++                }
++            }
++        }
++    }
++}
++
++}  // namespace milvus::exec
+```
+
+**File**: `internal/core/src/exec/expression/BinaryRangeExpr.cpp` (modified, +5/-9)
+```diff
+@@ -256,25 +256,21 @@ PhyBinaryRangeFilterExpr::ExecRangeVisitorImplForJsonPreciseNumeric(
+             processed_cursor += size;
+             return;
+         }
+-        const bool has_bitmap_input = !bitmap_input.empty();
+-        for (int i = 0; i < size; ++i) {
++        ForEachActiveRow(bitmap_input, processed_cursor, size, [&](int i) {
+             auto offset = i;
+             if constexpr (filter_type == FilterType::random) {
+                 offset = offsets ? offsets[i] : i;
+             }
+             if (valid_data && !valid_data[offset]) {
+                 res[i] = valid_res[i] = false;
+-                continue;
+-            }
+-            if (has_bitmap_input && !bitmap_input[processed_cursor + i]) {
+-                continue;
++                return;
+             }
+ 
+             auto number = ExtractJsonNumberWithUint64DoubleFallback(
+                 data[offset], pointer);
+             if (!number.has_value()) {
+                 res[i] = valid_res[i] = false;
+-                continue;
++                return;
+             }
+             auto lower_comparison =
+                 CompareExtractedJsonNumberToBound(*number, lower_bound);
+@@ -283,14 +279,14 @@ PhyBinaryRangeFilterExpr::ExecRangeVisitorImplForJsonPreciseNumeric(
+             if (!lower_comparison.has_value() ||
+                 !upper_comparison.has_value()) {
+                 res[i] = false;
+-                continue;
++                return;
+             }
+             const auto lower_matches = lower_inclusive ? *lower_comparison >= 0
+                                                        : *lower_comparison > 0;
+             const auto upper_matches = upper_inclusive ? *upper_comparison <= 0
+                                                        : *upper_comparison < 0;
+             res[i] = lower_matches && upper_matches;
+-        }
++        });
+         processed_cursor += size;
+     };
+ 
+```
+
+**File**: `internal/core/src/exec/expression/BinaryRangeExpr.h` (modified, +9/-20)
+```diff
+@@ -38,6 +38,7 @@
+ #include "common/Types.h"
+ #include "common/Vector.h"
+ #include "common/protobuf_utils.h"
++#include "exec/expression/ActiveRows.h"
+ #include "exec/expression/Element.h"
+ #include "exec/expression/EvalCtx.h"
+ #include "exec/expression/Expr.h"
+@@ -73,11 +74,7 @@ struct BinaryRangeElementFunc {
+         if constexpr (filter_type == FilterType::random ||
+                       std::is_same_v<T, std::string> ||
+                       std::is_same_v<T, std::string_view>) {
+-            bool has_bitmap_input = !bitmap_input.empty();
+-            for (size_t i = 0; i < n; ++i) {
+-                if (has_bitmap_input && !bitmap_input[i + start_cursor]) {
+-                    continue;
+-                }
++            ForEachActiveRow(bitmap_input, start_cursor, n, [&](size_t i) {
+                 auto offset = (offsets) ? offsets[i] : i;
+                 if constexpr (lower_inclusive && upper_inclusive) {
+                     res[i] = val1 <= src[offset] && src[offset] <= val2;
+@@ -88,7 +85,7 @@ struct BinaryRangeElementFunc {
+                 } else {
+                     res[i] = val1 < src[offset] && src[offset] < val2;
+                 }
+-            }
++            });
+             return;
+         }
+ 
+@@ -119,9 +116,6 @@ struct BinaryRangeElementFunc {
+             res[i] = valid_res[i] = false;                                  \
+             break;                                                          \
+         }                                                                   \
+-        if (has_bitmap_input && !bitmap_input[i + start_cursor]) {          \
+-            break;                                                          \
+-        }                                                                   \
+         if constexpr (std::is_same_v<GetType, int64_t>) {                   \
+             auto x = ExtractJsonNumberWithUint64DoubleFallback(src[offset], \
+                                                                pointer);    \
+@@ -167,8 +161,7 @@ struct BinaryRangeElementFuncForJson {
+                const TargetBitmapView& bitmap_input,
+                size_t start_cursor,
+                const int32_t* offsets = nullptr) {
+-        bool has_bitmap_input = !bitmap_input.empty();
+-        for (size_t i = 0; i < n; ++i) {
++        ForEachActiveRow(bitmap_input, start_cursor, n, [&](size_t i) {
+             auto offset = i;
+             if constexpr (filter_type == FilterType::random) {
+                 offset = (offsets) ? offsets[i] : i;
+@@ -182,7 +175,7 @@ struct BinaryRangeElementFuncForJson {
+             } else {
+                 BinaryRangeJSONCompare(val1 < value && value < val2);
+             }
+-        }
++        });
+     }
+ };
+ 
+@@ -207,25 +200,21 @@ struct BinaryRangeElementFuncForArray {
+                const TargetBitmapView& bitmap_input,
+                size_t start_cursor,
+                const int32_t* offsets = nullptr) {
+-        bool has_bitmap_input = !bitmap_input.empty();
+         AssertInfo(index >= 0,
+                    "array element range predicate requires nested path");
+-        for (size_t i = 0; i < n; ++i) {
+-            if (has_bitmap_input && !bitmap_input[i + start_cursor]) {
+-                continue;
+-            }
++        ForEachActiveRow(bitmap_input, start_cursor, n, [&](size_t i) {
+             size_t offset = i;
+             if constexpr (filter_type == FilterType::random) {
+                 offset = (offsets) ? offsets[i] : i;
+             }
+             if (valid_data && !valid_data[offset]) {
+                 res[i] = valid_res[i] = false;
+-                continue;
++                return;
+             }
+             if (!HasArrayElementAt(src[offset], index)) {
+                 res[i] = false;
+                 valid_res[i] = false;
+-                continue;
++                return;
+             }
+             auto value =
+                 src[offset].template get_data_unchecked<GetType>(index);
+@@ -238,7 +227,7 @@ struct BinaryRangeElementFuncForArray {
+             } else {
+                 res[i] = val1 < value && value < val2;
+             }
+-        }
++        });
+     }
+ };
+ 
+```
+
+**File**: `internal/core/src/exec/expression/CompareExpr.h` (modified, +3/-5)
+```diff
+@@ -38,6 +38,7 @@
+ #include "common/Vector.h"
+ #include "common/protobuf_utils.h"
+ #include "common/type_c.h"
++#include "exec/expression/ActiveRows.h"
+ #include "exec/expression/EvalCtx.h"
+ #include "exec/expression/Expr.h"
+ #include "exec/expression/ValueLookupSource.h"
+@@ -109,12 +110,9 @@ struct CompareElementFunc {
+         }
+ 
+         if (!bitmap_input.empty()) {
+-            for (int i = 0; i < size; ++i) {
+-                if (!bitmap_input[start_cursor + i]) {
+-                    continue;
+-                }
++            ForEachActiveRow(bitmap_input, start_cursor, size, [&](int i) {
+                 res[i] = CompareColumnValues<T, U, op>(left[i], right[i]);
+-            }
++            });
+             return;
+         }
+ 
+```
+
+**File**: `internal/core/src/exec/expression/ExistsExpr.cpp` (modified, +4/-7)
+```diff
+@@ -20,6 +20,7 @@
+ 
+ #include "bitset/bitset.h"
+ #include "common/Consts.h"
++#include "exec/expression/ActiveRows.h"
+ #include "exec/expression/ExprCacheHelper.h"
+ #include "common/EasyAssert.h"
+ #include "common/Json.h"
+@@ -210,21 +211,17 @@ PhyExistsFilterExpr::EvalJsonExistsForDataSegment(EvalCtx& context) {
+             processed_cursor += size;
+             return;
+         }
+-        bool has_bitmap_input = !bitmap_input.empty();
+-        for (int i = 0; i < size; ++i) {
++        ForEachActiveRow(bitmap_input, processed_cursor, size, [&](int i) {
+             auto offset = i;
+             if constexpr (filter_type == FilterType::random) {
+                 offset = (offsets) ? offsets[i] : i;
+             }
+             if (valid_data && !valid_data[offset]) {
+                 res[i] = false;
+-                continue;
+-            }
+-            if (has_bitmap_input && !bitmap_input[processed_cursor + i]) {
+-                continue;
++                return;
+             }
+             res[i] = data[offset].exist(pointer);
+-        }
++        });
+         processed_cursor += size;
+     };
+ 
+```
+
+**File**: `internal/core/src/exec/expression/Expr.h` (modified, +70/-55)
+```diff
+@@ -1769,11 +1769,29 @@ class SegmentExpr : public Expr {
+                            FixedVector<bool>,
+                            std::vector<ElementType>>;
+ 
++    // Evaluate the elements that VisitArrayElementRun has left in value_buffer.
++    template <typename Buffer, typename Consumer>
++    static void
++    FlushElements(Buffer& value_buffer, Consumer&& consume) {
++        if (!value_buffer.empty()) {
++            consume(value_buffer.data(),
++                    ValidityView{},
++                    static_cast<int>(value_buffer.size()));
++            value_buffer.clear();
++        }
++    }
++
+     // Normalize one physical ARRAY row into batches of logical ElementType.
+     // Scalar ARRAY rows expose their leaf payload, while recursive ARRAY rows
+     // expose their child ArrayValueView values. The caller only sees the
+     // uniform (data, valid_data, size) batch contract. A null element is
+     // reported through valid_data; its value slot is a default value.
++    //
++    // Rows are often short, and one consume call per row costs more than a
++    // cheap predicate. Scalar elements that cannot be null are therefore
++    // collected in value_buffer across rows. Call FlushElements before
++    // evaluating anything else, and after the last row while the rows are
++    // still readable.
+     template <typename ElementType, typename RowType, typename Consumer>
+     static void
+     VisitArrayElementRun(const RowType& row,
+@@ -1832,7 +1850,6 @@ class SegmentExpr : public Expr {
+                              std::is_same_v<ElementType, ArrayValueView>) {
+             // Recursive ARRAY: each element is an inner Array, null when the
+             // inner Array itself is NULL.
+-            value_buffer.clear();
+             value_buffer.reserve(static_cast<size_t>(length));
+             for (int32_t i = 0; i < length; ++i) {
+                 value_buffer.push_back(row.array_at(first_element + i));
+@@ -1841,10 +1858,10 @@ class SegmentExpr : public Expr {
+                 return !value_buffer[j - first_element].is_null();
+             });
+             consume(value_buffer.data(), validity(has_null), length);
++            value_buffer.clear();
+         } else if constexpr (std::is_same_v<Row, ArrayValueView>) {
+             // Element-nullable scalar ARRAY: null leaves keep their logical
+             // slot and are reported invalid.
+-            value_buffer.clear();
+             value_buffer.reserve(static_cast<size_t>(length));
+             const bool has_null =
+                 collect_validity([&](int32_t j) { return row.is_valid(j); });
+@@ -1856,22 +1873,32 @@ class SegmentExpr : public Expr {
+                         : ElementType{});
+             }
+             consume(value_buffer.data(), validity(has_null), length);
++            value_buffer.clear();
+         } else if constexpr (std::is_same_v<ElementType, std::string_view> ||
+                              std::is_same_v<ElementType, std::string> ||
+                              std::is_same_v<ElementType, int8_t> ||
+                              std::is_same_v<ElementType, int16_t>) {
+             // String elements are not contiguous values, and INT8/INT16 are
+-            // physically stored as INT32. Normalize them one at a time.
++            // physically stored as INT32: copy them.
+             for (int32_t i = 0; i < length; ++i) {
+-                auto value = row.template get_data_unchecked<ElementType>(
+-                    first_element + i);
+-                consume(&value, ValidityView{}, 1);
++                value_buffer.push_back(
++                    row.template get_data_unchecked<ElementType>(first_element +
++                                                                 i));
+             }
+         } else {
+             const auto* data =
+                 reinterpret_cast<const ElementType*>(row.data()) +
+                 first_element;
+-            consume(data, ValidityView{}, length);
++            if (length >= 256) {
++                // Copying a long row costs more than a call of its own.
++                FlushElements(value_buffer, consume);
++                consume(data, ValidityView{}, length);
++            } else {
++                value_buffer.insert(value_buffer.end(), data, data + length);
++            }
++        }
++        if (value_buffer.size() >= 1024) {
++            FlushElements(value_buffer, consume);
+         }
+     }
+ 
+@@ -1902,6 +1929,18 @@ class SegmentExpr : public Expr {
+ 
+         EnsureRawDataPrefetched();
+ 
++        const auto evaluate = [&](const ElementType* data,
++                                  ValidityView valid_data,
++                                  int batch_size) {
++            evaluate_batch(data,
++                           valid_data,
++                           nullptr,
++                           batch_size,
++                           res + processed_elems,
++                           valid_res + processed_elems,
++                           values...);
++            processe
+```
+
+**File**: `internal/core/src/exec/expression/GISFunctionFilterExpr.cpp` (modified, +25/-48)
+```diff
+@@ -30,6 +30,7 @@
+ #include "common/PreparedGeometry.h"
+ #include "common/Types.h"
+ #include "common/Utils.h"
++#include "exec/expression/ActiveRows.h"
+ #include "index/contracts/query/ISpatialReader.h"
+ #include "geos_c.h"
+ #include "log/Log.h"
+@@ -65,14 +66,10 @@ namespace exec {
+              * predicate on a per-thread context so concurrent lock-free        \
+              * readers never touch the same non-thread-safe context. */ \
+             GEOSContextHandle_t tls_ctx = GetThreadLocalGEOSContext();           \
+-            for (int i = 0; i < size; ++i) {                                     \
++            ForEachActiveRow(bitmap_input, batch_offset, size, [&](int i) {      \
+                 if (valid_data && !valid_data[i]) {                              \
+                     res[i] = valid_res[i] = false;                               \
+-                    continue;                                                    \
+-                }                                                                \
+-                if (!bitmap_input.empty() &&                                     \
+-                    !bitmap_input[batch_offset + i]) {                           \
+-                    continue;                                                    \
++                    return;                                                      \
+                 }                                                                \
+                 auto absolute_offset = segment_offsets[i];                       \
+                 auto cached_geometry =                                           \
+@@ -83,10 +80,10 @@ namespace exec {
+                  * instead of failing the whole query. */ \
+                 if (cached_geometry == nullptr) {                                \
+                     res[i] = false;                                              \
+-                    continue;                                                    \
++                    return;                                                      \
+                 }                                                                \
+                 res[i] = cached_geometry->method(right_source, tls_ctx);         \
+-            }                                                                    \
++            });                                                                  \
+         } else {                                                                 \
+             /* Thread-local context: a throwing row can no longer leak a       \
+              * per-batch GEOS_init_r context. TryParseFromWkb throws only on    \
+@@ -95,23 +92,19 @@ namespace exec {
+              * (see the KNOWN LIMIT note on TryParseFromWkb) -- evaluates to    \
+              * false, matching the cache branch above. */ \
+             GEOSContextHandle_t tls_ctx = GetThreadLocalGEOSContext();           \
+-            for (int i = 0; i < size; ++i) {                                     \
++            ForEachActiveRow(bitmap_input, batch_offset, size, [&](int i) {      \
+                 if (valid_data && !valid_data[i]) {                              \
+                     res[i] = valid_res[i] = false;                               \
+-                    continue;                                                    \
+-                }                                                                \
+-                if (!bitmap_input.empty() &&                                     \
+-                    !bitmap_input[batch_offset + i]) {                           \
+-                    continue;                                                    \
++                    return;                                                      \
+                 }                                                                \
+                 Geometry left;                                                   \
+                 if (!left.TryParseFromWkb(                                       \
+                         tls_ctx, data[i].data(), data[i].size())) {              \
+                     res[i] = false;                                              \
+-                    continue;                                                    \
++                    return;                                                      \
+                 }                                                                \
+                 res[i] = left.method(right_source, tls_ctx);                     \
+-            }                                                                    \
++            });                                                                  \
+         }                                                                        \
+     };                                                                           \
+     int64_t processed_size = ProcessDataByScan<_DataType, true>(                 \
+@@ -144,14 +137,10 @@ namespace exec {
+              * predicate on a per-thread con
+```
+
+---
+
+### Incident Patch 2: `29bef916` (2026-12-23)
+**Commit Message**: fix: include V3 text and PK stats in final resource estimates (#57114)
+
+issue: #57113
 
 ## What changed
 
-- **Persist `Statistics` on `SegmentDescription` (protobuf + Avro V6+
-OCF) and `CopySegmentResult`**:
-- Added `Statistics stats = 21;` to `SegmentDescription` and `Stati
+QueryNode loads text indexes and PK Bloom filters from a Storage V3
+manifest, but final resource estimation receives a Go load info without
+`TextStatsLogs` or `Statslogs`. Finalization consequently caches an
+estimate that omits these costs.
 
-**File**: `internal/datacoord/copysegment/restore_compaction_test.go` (modified, +634/-1)
+This follows up on
+[#52282](https://github.com/milvus-io/milvus/issues/52282) and
+[#52284](https://github.com/milvus-io/milvus/pull/52284), which included
+forwarding text statistics but explicitly deferred PK Bloom estimation.
+It supplies the missing text input in the current QueryView path and
+adds the deferred PK contribution at the same finalization boundary.
+
+Prepare a temporary final-estimation input inside
+`segments.FinalizeLoad`:
+
+- Resolve manifest statistics after data, delta and PK preparation
+finish, before caching the final estimate. Reuse statistics already
+decoded into the operation's matching `LoadManifest`; this enrichment
+performs no additional manifest open or storage read.
+- Select text statistics by target schema and required field scope,
+including eligible StructArray text children. Retain size/identity
+metadata without t
+
+**File**: `internal/querynodev2/qvresource/qv_load_parity_test.go` (modified, +3/-2)
 ```diff
-@@ -19,9 +19,11 @@ package copysegment
- import (
- 	"context"
- 	"fmt"
-+	"math"
- 	"testing"
- 
- 	"github.com/bytedance/mockey"
-+	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
- 	"google.golang.org/protobuf/encoding/protojson"
- 	"google.golang.org/protobuf/proto"
-@@ -31,12 +33,16 @@ import (
- 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
- 	"github.com/milvus-io/milvus/internal/datacoord/compaction"
- 	ctask "github.com/milvus-io/milvus/internal/datacoord/compaction/task"
-+	"github.com/milvus-io/milvus/internal/datacoord/compaction/view"
-+	"github.com/milvus-io/milvus/internal/datacoord/index"
- 	"github.com/milvus-io/milvus/internal/datacoord/meta"
- 	"github.com/milvus-io/milvus/internal/metacache"
- 	kvdatacoord "github.com/milvus-io/milvus/internal/metastore/kv/datacoord"
-+	"github.com/milvus-io/milvus/internal/metastore/model"
- 	snapshotstorage "github.com/milvus-io/milvus/internal/snapshotio/storage"
- 	"github.com/milvus-io/milvus/internal/storage"
- 	"github.com/milvus-io/milvus/internal/storagev2/packed"
-+	"github.com/milvus-io/milvus/pkg/v3/common"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
- 	snapshotio "github.com/milvus-io/milvus/pkg/v3/snapshotio/format"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-@@ -281,7 +287,7 @@ func TestRestoreSegmentRetainsEffectiveInsertTime(t *testing.T) {
- 	require.NoError(t, err)
- 	decoded := &datapb.SegmentDescription{}
- 	require.NoError(t, proto.Unmarshal(data, decoded))
--	target := RestoredSegmentInfo(decoded, 20, 30, 40, "target", 500)
-+	target := RestoredSegmentInfo(decoded, 20, 30, 40, "target", 500, decoded.GetStats())
- 	require.EqualValues(t, 300, meta.SegmentEffectiveTs(target.SegmentInfo))
- 	require.EqualValues(t, 300, target.GetCommitTimestamp())
- 	require.EqualValues(t, 100, target.GetStartPosition().GetTimestamp())
-@@ -377,3 +383,630 @@ func TestLoadCopySnapshotPreservesLegacyFingerprintAfterRestart(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestResolveRestoreSegmentStats(t *testing.T) {
-+	// Schema row size: Int64 (8B) + FloatVector dim=128 (512B) = 520 B/row.
-+	schema := &schemapb.CollectionSchema{
-+		Name: "v3_coll",
-+		Fields: []*schemapb.FieldSchema{
-+			{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64, IsPrimaryKey: true},
-+			{
-+				FieldID: 101, Name: "vec", DataType: schemapb.DataType_FloatVector,
-+				TypeParams: []*commonpb.KeyValuePair{{Key: common.DimKey, Value: "128"}},
-+			},
-+		},
-+	}
-+
-+	t.Run("authoritative snapshot Stats preserved and FieldLogicalSizes stripped", func(t *testing.T) {
-+		src := &datapb.SegmentDescription{
-+			SegmentId: 1, StorageVersion: storage.StorageV3, SegmentLevel: datapb.SegmentLevel_L1, NumOfRows: 100,
-+			Stats: &datapb.Statistics{
-+				InsertBinlogSize:  12345,
-+				DeleteNumRows:     3,
-+				FieldLogicalSizes: &datapb.FieldLogicalSizes{Version: 1, RowCount: 100},
-+			},
-+		}
-+		got := ResolveRestoreSegmentStats(src)
-+		require.NotNil(t, got)
-+		assert.Equal(t, int64(12345), got.GetInsertBinlogSize())
-+		assert.Equal(t, int64(3), got.GetDeleteNumRows())
-+		assert.Nil(t, got.GetFieldLogicalSizes())
-+
-+		v2Src := &datapb.SegmentDescription{
-+			SegmentId: 2, StorageVersion: storage.StorageV2, SegmentLevel: datapb.SegmentLevel_L1, NumOfRows: 10,
-+			Stats: &datapb.Statistics{InsertBinlogSize: 55},
-+		}
-+		got = ResolveRestoreSegmentStats(v2Src)
-+		require.NotNil(t, got)
-+		assert.Equal(t, int64(55), got.GetInsertBinlogSize())
-+
-+		// Partial authoritative Stats (e.g. delete-only) is preserved without fabricating estimates at registration.
-+		deleteOnly := &datapb.SegmentDescription{
-+			SegmentId: 3, StorageVersion: storage.StorageV3, SegmentLevel: datapb.SegmentLevel_L1, NumOfRows: 2000,
-+			Stats: &datapb.Statistics{
-+				DeleteNumRows:      50,
-+				DeltaBinlogSize:    2048,
-+				DeltaBinlogCount:   1,
-+				DeltaTimestampFrom: 30,
-+				DeltaTimestampTo:   40,
-+			},
-+		}
-+		got = ResolveRestoreSegmentStats(deleteOnly)
-+		require.NotNil(t, got)
-+		assert.Equal(t, int64(0), got.GetInsertBinlogSize())
-+		assert.Equal(t, int64(50), got.GetDeleteNumRows())
-+		assert.Equal(t, int64(2048), got.GetDeltaBinlogSize())
-+	})
-+
-+	t.Run("legacy snapshots without Stats defer to install-time worker manifest stats", func(t *testing.T) {
-+		assert.Nil(t, ResolveRestoreSegmentStats(nil))
-+		assert.Nil(t, ResolveRestoreSegmentStats(&datapb.SegmentDescription{
-+			SegmentId: 700, StorageVersion: storage.StorageV3, SegmentLevel: datapb.SegmentLevel_L1, NumOfRows: 2000,
-+			Stats: &datapb.Statistics{},
-+		}))
-+		assert.Nil(t, ResolveRestoreSegmentStats(&datapb.SegmentDescription{
-+			SegmentId: 701, StorageVersion: storage.StorageV3, SegmentLevel: datapb.SegmentLevel_L1, NumOfRows: 2000,
-+			Deltalogs: []*datapb.FieldBinlog{{FieldID: 0, Binlogs: []*datapb.Binlog{{LogID: 2, EntriesNum: 4, MemorySize: 64}}}},
-+		}))
-+		assert.Nil(t, ResolveRestoreSegmentStats(&datapb.SegmentDescription{
-+			SegmentId: 702, StorageVersion: storage.StorageV3, SegmentLevel: datapb.SegmentLevel_L0, NumOfRow
+@@ -90,7 +90,8 @@ func TestQVExternalDeltasReachSharedLoader(t *testing.T) {
+ func TestQVFinalizeRunsAfterAllMetadataConsumers(t *testing.T) {
+ 	paramtable.Init()
+ 	loader := &fakeQVLoader{segment: &fakeQVSegment{id: 10}}
+-	patch := mockey.Mock((*fakeQVLoader).FinalizeLoad).To(func(l *fakeQVLoader, _ qvLoadedSegment) error {
++	patch := mockey.Mock((*fakeQVLoader).FinalizeLoad).To(func(l *fakeQVLoader, ctx context.Context, _ qvLoadedSegment) error {
++		require.NoError(t, ctx.Err(), "finalization must use the outer load context after errgroup.Wait")
+ 		require.True(t, l.loadCalled)
+ 		require.True(t, l.deltaCalled)
+ 		require.True(t, l.pkCalled)
+@@ -125,7 +126,7 @@ func TestQVFinalizeCompactsPhysicalSegmentMetadata(t *testing.T) {
+ 	before := segment.ResourceUsageEstimate()
+ 	require.NotEmpty(t, segment.LoadInfo().GetBinlogPaths())
+ 	physical := &qvLocalSegment{segment: segment, collection: collection}
+-	require.NoError(t, (realQVSegmentLoader{}).FinalizeLoad(physical))
++	require.NoError(t, (realQVSegmentLoader{}).FinalizeLoad(ctx, physical))
+ 	require.Nil(t, physical.Collection())
+ 	require.Nil(t, segment.(*segments.LocalSegment).GetCollection())
+ 	require.Empty(t, segment.LoadInfo().GetBinlogPaths())
 ```
 
-**File**: `internal/datacoord/copysegment/restore_segments.go` (modified, +74/-2)
+**File**: `internal/querynodev2/qvresource/qv_physical_segment_loader.go` (modified, +5/-3)
 ```diff
-@@ -23,9 +23,13 @@ import (
- 
- 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
- 	"github.com/milvus-io/milvus-proto/go-api/v3/msgpb"
-+	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
- 	"github.com/milvus-io/milvus/internal/datacoord/meta"
-+	snapshotstorage "github.com/milvus-io/milvus/internal/snapshotio/storage"
-+	"github.com/milvus-io/milvus/internal/storage"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-+	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
- )
- 
- // registerRestoreSegments resumes registration from the durable Job, before
-@@ -49,15 +53,24 @@ func (c *Checker) registerRestoreSegments(job CopySegmentJob) error {
- 		if !ok {
- 			return merr.WrapErrDataIntegrityMsg("restore job has no mapping for source channel %s", source.GetChannelName())
- 		}
--		segment := RestoredSegmentInfo(source, job.GetCollectionId(), mapping.GetPartitionId(), mapping.GetTargetSegmentId(), channel, recipe.GetTransformStartAfterTimeticks()[channel])
-+		resolvedStats := ResolveRestoreSegmentStats(source)
-+		segment := RestoredSegmentInfo(
-+			source,
-+			job.GetCollectionId(),
-+			mapping.GetPartitionId(),
-+			mapping.GetTargetSegmentId(),
-+			channel,
-+			recipe.GetTransformStartAfterTimeticks()[channel],
-+			resolvedStats,
-+		)
- 		if err := c.Meta.AddSegment(c.Ctx, segment); err != nil {
- 			return err
+@@ -102,7 +102,7 @@ func (l *queryViewPhysicalSegmentLoader) LoadBase(ctx context.Context, info *que
+ 			return nil, nil, err
  		}
  	}
+-	if err := l.loader.FinalizeLoad(loaded); err != nil {
++	if err := l.loader.FinalizeLoad(ctx, loaded); err != nil {
+ 		return nil, nil, err
+ 	}
+ 	if info.GetLevel() != datapb.SegmentLevel_L0 {
+@@ -207,12 +207,14 @@ func (l realQVSegmentLoader) LoadPKCandidate(ctx context.Context, segment qvLoad
  	return nil
  }
  
--func RestoredSegmentInfo(source *datapb.SegmentDescription, collectionID, partitionID, segmentID int64, channel string, start uint64) *meta.SegmentInfo {
-+func RestoredSegmentInfo(source *datapb.SegmentDescription, collectionID, partitionID, segmentID int64, channel string, start uint64, stats *datapb.Statistics) *meta.SegmentInfo {
- 	startPos := proto.Clone(source.GetStartPosition()).(*msgpb.MsgPosition)
- 	dmlPos := proto.Clone(source.GetDmlPosition()).(*msgpb.MsgPosition)
- 	if startPos != nil {
-@@ -75,5 +88,64 @@ func RestoredSegmentInfo(source *datapb.SegmentDescription, collectionID, partit
- 		StartPosition: startPos, DmlPosition: dmlPos,
- 		StorageVersion: source.GetStorageVersion(), IsSorted: source.GetIsSorted(),
- 		CommitTimestamp: source.GetCommitTimestamp(), TransformStartAfterTimetick: start,
-+		Stats: clonePortableStats(stats),
- 	})
- }
-+
-+func clonePortableStats(stats *datapb.Statistics) *datapb.Statistics {
-+	if stats == nil {
-+		return nil
+-func (l realQVSegmentLoader) FinalizeLoad(segment qvLoadedSegment) error {
++func (l realQVSegmentLoader) FinalizeLoad(ctx context.Context, segment qvLoadedSegment) error {
+ 	local, err := asQVLocalSegment(segment)
+ 	if err != nil {
+ 		return err
+ 	}
+-	segments.FinalizeLoad(local.segment)
++	if err := segments.FinalizeLoad(ctx, local.segment); err != nil {
++		return err
 +	}
-+	cloned := proto.Clone(stats).(*datapb.Statistics)
-+	cloned.FieldLogicalSizes = nil
-+	return cloned
-+}
-+
-+// requiresRestoreInsertStats reports whether a restored segment needs
-+// insert-byte statistics preserved or reconstructed beyond FieldBinlog arrays.
-+func requiresRestoreInsertStats(storageVersion int64, level datapb.SegmentLevel, numOfRows int64) bool {
-+	return storageVersion >= storage.StorageV3 && level != datapb.SegmentLevel_L0 && numOfRows > 0
-+}
-+
-+// ResolveRestoreSegmentStats returns portable authoritative Statistics from
-+// SegmentDescription.Stats when present. Legacy snapshots without Stats stay
-+// nil at registration so installCopySegmentResult can populate exact physical
-+// stats from the worker's manifest copy (falling back to binlogs or a schema
-+// estimate only when unavailable).
-+func ResolveRestoreSegmentStats(source *datapb.SegmentDescription) *datapb.Statistics {
-+	srcStats := clonePortableStats(source.GetStats())
-+	if !snapshotstorage.HasNonEmptySegmentStats(srcStats) {
-+		return nil
-+	}
-+	return srcStats
-+}
-+
-+func sumFieldBinlogMemorySize(binlogs []*datapb.FieldBinlog) int64 {
-+	var total int64
-+	for _, fb := range binlogs {
-+		for _, b := range fb.GetBinlogs() {
-+			if size := b.GetMemorySize(); size > 0 {
-+				if total > math.MaxInt64-size {
-+					return math.MaxInt64
-+				}
-+				total += size
-+			}
-+		}
-+	}
-+	return total
-+}
-+
-+func estimateRestoreInsertSize(schema *schemapb.CollectionSchema, numOfRows int64) int64 {
-+	if schema == nil || numOfRows <= 0 {
-+		return 0
-+	}
-+	bytesPerRow, err := typeutil.EstimateSizePerRecord(schema)
-+	if err != nil || bytesPerRow <= 0 {
-+		return 0
-+	}
-+	perRow := int64(bytesPerRow)
-+	if numOfRows > math.MaxInt64/perRow {
-+		return math.MaxInt64
-+	}
-+	return perRow * numOfRows
-+}
+ 	if err := local.segment.(*segments.LocalSegment).DetachPreparingCollection(); err != nil {
+ 		return err
+ 	}
 ```
 
-**File**: `internal/datacoord/copysegment/task.go` (modified, +157/-3)
+**File**: `internal/querynodev2/qvresource/qv_physical_segment_loader_test.go` (modified, +87/-0)
 ```diff
-@@ -1443,6 +1443,138 @@ func copySegmentResultInstalled(segment *meta.SegmentInfo) bool {
- 	return segment != nil && segment.GetState() == commonpb.SegmentState_Flushed
- }
+@@ -4,6 +4,7 @@ package qvresource
  
-+func sanitizeWorkerV3Stats(raw *datapb.Statistics) *datapb.Statistics {
-+	stats := clonePortableStats(raw)
-+	if stats == nil {
-+		return nil
-+	}
-+	if stats.InsertBinlogSize < 0 {
-+		stats.InsertBinlogSize = 0
-+	}
-+	if stats.StatsBinlogSize < 0 {
-+		stats.StatsBinlogSize = 0
-+	}
-+	if stats.DeltaBinlogSize < 0 {
-+		stats.DeltaBinlogSize = 0
-+	}
-+	if stats.DeleteNumRows < 0 {
-+		stats.DeleteNumRows = 0
-+	}
-+	if stats.InsertBinlogCount < 0 {
-+		stats.InsertBinlogCount = 0
-+	}
-+	if stats.DeltaBinlogCount < 0 {
-+		stats.DeltaBinlogCount = 0
-+	}
-+	stats.InsertBinlogSize = snapshotstorage.CapSegmentStatsSize(0, 0, stats.InsertBinlogSize)
-+	stats.StatsBinlogSize = snapshotstorage.CapSegmentStatsSize(stats.InsertBinlogSize, 0, stats.StatsBinlogSize)
-+	stats.DeltaBinlogSize = snapshotstorage.CapSegmentStatsSize(stats.InsertBinlogSize, stats.StatsBinlogSize, stats.DeltaBinlogSize)
-+	if groups := stats.GetLoadResource().GetColumnGroups(); len(groups) > 0 {
-+		for _, g := range groups {
-+			if len(g.GetFieldIds()) == 0 || g.GetMemorySize() <= 0 {
-+				stats.LoadResource = nil
-+				break
-+			}
-+		}
-+	}
-+	if !snapshotstorage.HasNonEmptySegmentStats(stats) {
-+		return nil
-+	}
-+	return stats
-+}
-+
-+func reconcileDeltaStats(dst, a, b *datapb.Statistics) {
-+	if dst == nil {
-+		return
-+	}
-+	if maxDeletes := max(a.GetDeleteNumRows(), b.GetDeleteNumRows()); maxDeletes > dst.GetDeleteNumRows() {
-+		dst.DeleteNumRows = maxDeletes
-+	}
-+	if maxCount := max(a.GetDeltaBinlogCount(), b.GetDeltaBinlogCount()); maxCount > dst.GetDeltaBinlogCount() {
-+		dst.DeltaBinlogCount = maxCount
-+	}
-+	if maxBytes := max(a.GetDeltaBinlogSize(), b.GetDeltaBinlogSize()); maxBytes > 0 {
-+		if capped := snapshotstorage.CapSegmentStatsSize(dst.GetInsertBinlogSize(), dst.GetStatsBinlogSize(), maxBytes); capped > dst.GetDeltaBinlogSize() {
-+			dst.DeltaBinlogSize = capped
-+		}
-+	}
-+	for _, tsFrom := range []uint64{a.GetDeltaTimestampFrom(), b.GetDeltaTimestampFrom()} {
-+		if tsFrom != 0 && (dst.DeltaTimestampFrom == 0 || tsFrom < dst.DeltaTimestampFrom) {
-+			dst.DeltaTimestampFrom = tsFrom
-+		}
-+	}
-+	if tsTo := max(a.GetDeltaTimestampTo(), b.GetDeltaTimestampTo()); tsTo > dst.DeltaTimestampTo {
-+		dst.DeltaTimestampTo = tsTo
-+	}
-+}
-+
-+// applyInstalledV3Stats reconciles seg.Stats after UpdateBinlogsOperator runs
-+// on a StorageV3 copy target. Caller hands ownership of preserved (already
-+// cloned via clonePortableStats).
-+func applyInstalledV3Stats(
-+	seg *meta.SegmentInfo,
-+	preserved *datapb.Statistics,
-+	result *datapb.CopySegmentResult,
-+	schema *schemapb.CollectionSchema,
-+) bool {
-+	if seg == nil || seg.GetStorageVersion() < storage.StorageV3 {
-+		return false
-+	}
-+	workerStats := sanitizeWorkerV3Stats(result.GetStats())
-+	derived, coverage := snapshotstorage.DeriveSegmentStatsFromBinlogs(
-+		result.GetBinlogs(),
-+		result.GetStatslogs(),
-+		result.GetBm25Logs(),
-+		result.GetDeltalogs(),
-+		schema,
-+		seg.GetNumOfRows(),
-+	)
-+	complete := coverage == snapshotstorage.InsertBinlogCoverageComplete &&
-+		derived.GetInsertBinlogSize() > 0
-+	rawInsertBytes := sumFieldBinlogMemorySize(result.GetBinlogs())
-+	requiresInsert := requiresRestoreInsertStats(seg.GetStorageVersion(), seg.GetLevel(), seg.GetNumOfRows())
-+
-+	if preserved == nil && workerStats == nil && complete {
-+		return false
-+	}
-+
-+	target := preserved
-+	if target == nil {
-+		target = &datapb.Statistics{}
-+	}
-+
-+	// Reconcile InsertBinlogSize by authority:
-+	// preserved snapshot Stats > complete PB binlogs > worker copied bytes > schema estimate.
-+	if target.GetInsertBinlogSize() <= 0 {
-+		if complete {
-+			target.InsertBinlogSize = snapshotstorage.CapInsertBinlogSize(target, derived.GetInsertBinlogSize())
-+		} else if workerStats.GetInsertBinlogSize() > 0 {
-+			target.InsertBinlogSize = snapshotstorage.CapInsertBinlogSize(target, max(workerStats.GetInsertBinlogSize(), rawInsertBytes))
-+		} else if requiresInsert {
-+			target.InsertBinlogSize = snapshotstorage.CapInsertBinlogSize(target, max(rawInsertBytes, estimateRestoreInsertSize(schema, seg.GetNumOfRows())))
-+		}
-+	}
-+
-+	if target.GetStatsBinlogSize() == 0 {
-+		if maxStats := max(workerStats.GetStatsBinlogSize(), derived.GetStatsBinlogSize()); maxStats > 0 {
-+			target.StatsBinlogSize = snapshotstorage.CapSegmentStatsSize(target.GetInsertBinlogSize(), target.GetDeltaBinlogSize(), maxStats)
-+		}
-+	}
-+
-+	if !snapshotstorage.HasDeltaSegmentStats(target) {
-+		reconcileDeltaStats(target, workerStats, derived)
-+	}
-+
-+	// Merge derived first so complete PB binlogs supply uncompressed LoadResource
-+	// and row-level fields, while workerStats supplies manifest-derived metadata
-+	// (InsertBinlogCount, Formats, LoadResource) when PB binlogs are incomplete.
-+	snapshotstorage.MergeMissingSegmentStats(target, derived)
-+	snapshotstorage.MergeMissingSegmentStats(target, workerStats)
-
-```
-
-**File**: `internal/datacoord/copysegment/task_test.go` (modified, +613/-1)
-```diff
-@@ -19,6 +19,7 @@ package copysegment
  import (
  	"context"
- 	"fmt"
-+	"math"
++	"path/filepath"
  	"strconv"
  	"sync/atomic"
  	"testing"
-@@ -2121,7 +2122,7 @@ func TestCopySegmentFieldLogicalSizes(t *testing.T) {
- 	source.FieldLogicalSizes = nil
- 	require.Nil(t, copySourceFieldSizes(source, copyFieldIdentity(srcSchema, srcSchema)))
- 
--	target := RestoredSegmentInfo(source, 100, 10, 2001, "ch1", 1)
-+	target := RestoredSegmentInfo(source, 100, 10, 2001, "ch1", 1, source.GetStats())
- 	require.NoError(t, mt.AddSegment(ctx, target))
- 	result := &datapb.CopySegmentResult{SegmentId: 2001, ImportedRows: 10, ManifestPath: packed.MarshalManifestPath("files/insert_log/100/10/2001", 4), ManifestIndexRewritten: proto.Bool(true), FieldLogicalSizes: matched}
- 	apply := func() error {
-@@ -2969,3 +2970,614 @@ func (s *CopySegmentTaskSuite) TestSyncCopySegmentTask_StagesOnlyNonL0() {
- 	s.Require().NotNil(group)
- 	s.Equal([]int64{101}, group.NewSegmentIDs)
- }
-+
-+func TestInstallCopySegmentResultPreservesV3Stats(t *testing.T) {
-+	ctx := context.Background()
-+	schema := &schemapb.CollectionSchema{
-+		Name: "v3_coll",
-+		Fields: []*schemapb.FieldSchema{
-+			{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64, IsPrimaryKey: true},
-+			{
-+				FieldID: 101, Name: "vec", DataType: schemapb.DataType_FloatVector,
-+				TypeParams: []*commonpb.KeyValuePair{{Key: common.DimKey, Value: "128"}},
-+			},
-+		},
-+	}
-+
-+	newHarness := func(seg *meta.SegmentInfo) (*meta.Meta, CopySegmentMeta, CopySegmentTask, *index.IndexMeta) {
-+		catalog := kvdatacoord.NewCatalog(meta.NewMetaMemoryKV(), "", "")
-+		store := metacache.NewMetaStore(catalog)
-+		mt := &meta.Meta{
-+			Ctx:       ctx,
-+			Catalog:   catalog,
-+			MetaStore: store,
-+			Segments:  meta.NewSegmentsInfo(store),
-+		}
-+		mt.AddCollection(&meta.CollectionInfo{ID: seg.GetCollectionID(), Schema: schema})
-+		require.NoError(t, mt.AddSegment(ctx, seg))
-+		copyMeta, err := NewCopySegmentMeta(ctx, catalog, mt, nil, nil, nil)
-+		require.NoError(t, err)
-+		job := NewTestCopyJob(100, datapb.CopySegmentJobState_CopySegmentJobExecuting).(*Job)
-+		job.CollectionId = seg.GetCollectionID()
-+		require.NoError(t, copyMeta.AddJob(ctx, job))
-+		task := CreateTestCopyTask(seg.GetCollectionID(), seg.GetID()).(*Task)
-+		require.NoError(t, copyMeta.AddTask(ctx, task))
-+		im := index.CreateTestIndexMeta(t, seg.GetCollectionID(), nil, catalog)
-+		return mt, copyMeta, task, im
-+	}
-+
-+	t.Run("V3 empty result binlogs preserves pre-registered Stats", func(t *testing.T) {
-+		expectedStats := &datapb.Statistics{
-+			InsertBinlogSize:  512 << 20,
-+			StatsBinlogSize:   4 << 20,
-+			DeltaBinlogSize:   1 << 20,
-+			DeleteNumRows:     25,
-+			InsertBinlogCount: 3,
-+			DeltaBinlogCount:  2,
-+			LoadResource: &datapb.LoadResourceStatistics{
-+				ColumnGroups: []*datapb.ColumnGroupStatistics{
-+					{GroupId: 0, FieldIds: []int64{100}, MemorySize: 8 << 20},
-+					{GroupId: 1, FieldIds: []int64{101}, MemorySize: 504 << 20},
-+				},
-+			},
-+		}
-+		seg := meta.NewSegmentInfo(&datapb.SegmentInfo{
-+			ID: 2001, CollectionID: 1, PartitionID: 10, InsertChannel: "ch1",
-+			NumOfRows: 100000, State: commonpb.SegmentState_Importing, IsImporting: true,
-+			Level: datapb.SegmentLevel_L1, StorageVersion: storage.StorageV3,
-+			Stats: expectedStats,
-+		})
-+		mt, copyMeta, task, im := newHarness(seg)
-+		result := &datapb.CopySegmentResult{
-+			SegmentId:    2001,
-+			ImportedRows: 100000,
-+			ManifestPath: packed.MarshalManifestPath("files/insert_log/1/10/2001", 2),
-+		}
-+		require.NoError(t, installCopySegmentResult(ctx, result, task, copyMeta, mt, im, nil, false))
-+		got := mt.GetSegment(ctx, 2001)
-+		require.NotNil(t, got)
-+		assert.Equal(t, commonpb.SegmentState_Flushed, got.GetState())
-+		assert.True(t, proto.Equal(expectedStats, got.GetStats()))
-+		assert.Equal(t, int64((512<<20)+(4<<20)+(1<<20)), got.GetSegmentSize())
-+	})
-+
-+	t.Run("V3 partial result binlogs does not overwrite pre-registered Stats", func(t *testing.T) {
-+		expectedStats := &datapb.Statistics{
-+			InsertBinlogSize: 910 << 20,
-+		}
-+		seg := meta.NewSegmentInfo(&datapb.SegmentInfo{
-+			ID: 2002, CollectionID: 1, PartitionID: 10, InsertChannel: "ch1",
-+			NumOfRows: 100000, State: commonpb.SegmentState_Importing, IsImporting: true,
-+			Level: datapb.SegmentLevel_L1, StorageVersion: storage.StorageV3,
-+			Stats: expectedStats,
-+		})
-+		mt, copyMeta, task, im := newHarness(seg)
-+		result := &datapb.CopySegmentResult{
-+			SegmentId:    2002,
-+			ImportedRows: 100000,
-+			Binlogs: []*datapb.FieldBinlog{{
-+				FieldID: 102,
-+				Binlogs: []*datapb.Binlog{{LogID: 1, EntriesNum: 1000, MemorySize: 10 << 20}},
-+			}},
-+			ManifestPath: packed.MarshalManifestPath("files/insert_log/1/10/2002", 3),
-+		}
-+		require.NoError(t, installCopySegmentResult(ctx, result, task, copyMeta, mt, im, nil, false))
-+		got := mt.GetSegment(ctx, 2002)
-+		require.NotNil(t, got)
-+		assert.Equal(t, int64(910<<20), got.GetStats().GetInsertBinlogSize())
-+		assert.Nil(t, got.GetStats().GetLoadResource(), "partial-row r
-```
-
-**File**: `internal/datacoord/handler.go` (modified, +57/-4)
-```diff
-@@ -638,6 +638,16 @@ func (h *ServerHandler) GenSnapshot(ctx context.Context, collectionID UniqueID,
- 				info.GetInsertChannel())
- 		}
- 		if meta.SegmentEffectiveTs(info.SegmentInfo) < seekTs {
-+			if info.Stats == nil && info.GetStorageVersion() >= storage.StorageV3 {
-+				info.Stats, _ = snapshotstorage.DeriveSegmentStatsFromBinlogs(
-+					info.GetBinlogs(),
-+					info.GetStatslogs(),
-+					info.GetBm25Statslogs(),
-+					info.GetDeltalogs(),
-+					collInfo.Schema,
-+					info.GetNumOfRows(),
-+				)
-+			}
- 			segmentInfos = append(segmentInfos, info.SegmentInfo)
- 			tasks[info.GetID()] = records
- 		}
-@@ -659,18 +669,23 @@ func (h *ServerHandler) GenSnapshot(ctx context.Context, collectionID UniqueID,
- 	}
- 
- 	// get delta logs from compactTo segments
--	lo.ForEach(segmentInfos, func(segInfo *datapb.SegmentInfo, _ int) {
-+	for _, segInfo := range segmentInfos {
- 		deltalogs, err := h.GetDeltaLogFromCompactTo(ctx, segInfo.GetID())
- 		if err != nil {
- 			mlog.Error(ctx, "get delta logs from compactTo failed when generating snapshot",
- 				mlog.FieldCollectionID(collectionID),
- 				mlog.Uint64("snapshotTs", snapshotTs),
- 				mlog.FieldSegmentID(segInfo.GetID()),
- 				mlog.Err(err))
--			return
-+			continue
- 		}
--		segInfo.Deltalogs = append(segInfo.GetDeltalogs(), deltalogs...)
--	})
-+		if len(deltalogs) > 0 {
-+			segInfo.Deltalogs = append(segInfo.GetDeltalogs(), deltalogs...)
-+			if segInfo.GetStorageVersion() >= storage.StorageV3 {
-+				mergeSnapshotDeltaStats(segInfo.Stats, deltalogs)
-+			}
-+		}
-+	}
- 
- 	var rootPath string
- 	if h.s.meta.ChunkManager != nil {
-@@ -692,6 +707,16 @@ func (h *ServerHandler) GenSnapshot(ctx context.Context, collectionID UniqueID,
- 		if !collInfo.IsExternal() {
- 			fieldSizes = meta.SegmentFieldLogicalSizes(segInfo)
- 		}
-+		var stats *datapb.Statistics
-+		if segInfo.GetStorageVersion() >= storage.StorageV3 {
-+			stats = segInfo.GetStats()
-+			if stats != nil {
-+				stats.FieldLogicalSizes = nil
-+			}
-+			if !snapshotstorage.HasNonEmptySegmentStats(stats) {
-+				stats = nil
-+			}
-+		}
- 		segDescList = append(segDescList, &datapb.SegmentDescription{
- 			SegmentId:         segInfo.GetID(),
- 			SegmentLevel:      segInfo.GetLevel(),
-@@ -713,6 +738,7 @@ func (h *ServerHandler) GenSnapshot(ctx context.Context, collectionID UniqueID,
- 			ManifestPath:      segInfo.GetManifestPath(),
- 			ManifestHasIndex:  proto.Bool(segInfo.GetManifestHasIndex()),
- 			FieldLogicalSizes: fieldSizes,
-+			Stats:             stats,
- 		})
- 	}
- 
-@@ -828,3 +854,30 @@ func (h *ServerHandler) GetDeltaLogFromCompactTo(ctx context.Context, segmentID
- 
- 	return getChildrenDelta(segmentID)
- }
-+
-+// mergeSnapshotDeltaStats incrementally folds compactTo deltalogs into stats
-+// without resetting previously accumulated manifest-owned delta counters.
-+func mergeSnapshotDeltaStats(stats *datapb.Statistics, addedDeltalogs []*datapb.FieldBinlog) {
-+	if stats == nil || len(addedDeltalogs) == 0 {
-+		return
-+	}
-+	deltaInc := storage.BuildStatsFromFieldBinlogs(nil, nil, nil, addedDeltalogs)
-+	if inc := deltaInc.GetDeltaBinlogSize(); inc > 0 {
-+		headroom := snapshotstorage.CapSegmentStatsSize(stats.GetInsertBinlogSize(), stats.GetStatsBinlogSize(), math.MaxInt64)
-+		if stats.DeltaBinlogSize >= headroom {
-+			stats.DeltaBinlogSize = headroom
-+		} else if inc > headroom-stats.DeltaBinlogSize {
-+			stats.DeltaBinlogSize = headroom
-+		} else {
-+			stats.DeltaBinlogSize += inc
-+		}
-+	}
-+	stats.DeltaBinlogCount += deltaInc.GetDeltaBinlogCount()
-+	stats.DeleteNumRows += deltaInc.GetDeleteNumRows()
-+	if tsFrom := deltaInc.GetDeltaTimestampFrom(); tsFrom != 0 && (stats.DeltaTimestampFrom == 0 || tsFrom < stats.DeltaTimestampFrom) {
-+		stats.DeltaTimestampFrom = tsFrom
-+	}
-+	if tsTo := deltaInc.GetDeltaTimestampTo(); tsTo > stats.DeltaTimestampTo {
-+		stats.DeltaTimestampTo = tsTo
-+	}
-+}
-```
-
-**File**: `internal/datacoord/handler_test.go` (modified, +268/-0)
-```diff
-@@ -11,9 +11,11 @@ import (
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/mock"
- 	"github.com/stretchr/testify/require"
-+	"google.golang.org/protobuf/proto"
- 
- 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
- 	"github.com/milvus-io/milvus-proto/go-api/v3/msgpb"
-+	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
- 	"github.com/milvus-io/milvus/internal/datacoord/broker"
- 	"github.com/milvus-io/milvus/internal/datacoord/copysegment"
- 	"github.com/milvus-io/milvus/internal/datacoord/gc"
-@@ -2414,6 +2416,272 @@ func TestGenSnapshot_IncludesV3ManifestOnlySegment(t *testing.T) {
- 	assert.Contains(t, err.Error(), "invalid manifest path for segment 2004")
- }
- 
-+func TestGenSnapshot_CapturesV3StatsAndMergesCompactToDeltalogs(t *testing.T) {
-+	ctx := context.Background()
-+	handler := &ServerHandler{
-+		s: &Server{
-+			broker:      broker.NewCoordinatorBroker(meta.NewMockMixCoord()),
-+			meta:        &meta.Meta{},
-+			domainMetas: domainMetas{indexMeta: &index.IndexMeta{}},
-+		},
-+	}
-+	seedCollections(handler.s, &meta.CollectionInfo{
-+		ID: 200,
-+		Schema: &schemapb.CollectionSchema{
-+			Name: "v3_snap",
-+			Fields: []*schemapb.FieldSchema{
-+				{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64, IsPrimaryKey: true},
-+				{FieldID: 101, Name: "vec", DataType: schemapb.DataType_FloatVector},
-+			},
-+		},
-+		ShardsNum:          1,
-+		ConsistencyLevel:   commonpb.ConsistencyLevel_Strong,
-+		VChannelNames:      []string{"ch-1"},
-+		Partitions:         []int64{10},
-+		PartitionIDsByName: map[string]int64{"_default": 10},
-+	})
-+
-+	mockIndexes := mockey.Mock((*index.IndexMeta).GetIndexesForCollection).To(func(_ *index.IndexMeta, _ UniqueID, _ string) []*model.Index {
-+		return nil
-+	}).Build()
-+	defer mockIndexes.UnPatch()
-+
-+	manifestPath := packed.MarshalManifestPath("files/insert_log/200/10/3001", 2)
-+	srcStats := &datapb.Statistics{
-+		InsertBinlogSize:   256 * 1024 * 1024,
-+		StatsBinlogSize:    8192,
-+		DeltaBinlogSize:    1024,
-+		DeleteNumRows:      10,
-+		InsertBinlogCount:  2,
-+		DeltaBinlogCount:   1,
-+		TimestampQuantiles: []int64{10, 20, 30, 40, 50},
-+		TimestampFrom:      10,
-+		TimestampTo:        50,
-+		DeltaTimestampFrom: 60,
-+		DeltaTimestampTo:   70,
-+		NullCounts:         map[int64]int64{101: 3},
-+		LoadResource: &datapb.LoadResourceStatistics{
-+			ColumnGroups: []*datapb.ColumnGroupStatistics{{GroupId: 0, FieldIds: []int64{0, 1, 100}, MemorySize: 256 * 1024 * 1024}},
-+		},
-+		Formats:            []string{"parquet"},
-+		ValidElementCounts: map[int64]int64{102: 50},
-+		FieldLogicalSizes: &datapb.FieldLogicalSizes{
-+			Version:  storage.FieldLogicalSizeVersion,
-+			RowCount: 10000,
-+			Fields:   map[int64]*datapb.FieldLogicalSize{100: {PayloadBytes: 80000}},
-+		},
-+	}
-+
-+	v3WithStats := meta.NewSegmentInfo(&datapb.SegmentInfo{
-+		ID:                        3001,
-+		CollectionID:              200,
-+		PartitionID:               10,
-+		InsertChannel:             "ch-1",
-+		NumOfRows:                 10000,
-+		Level:                     datapb.SegmentLevel_L1,
-+		State:                     commonpb.SegmentState_Flushed,
-+		StartPosition:             &msgpb.MsgPosition{ChannelName: "ch-1", Timestamp: 100},
-+		DmlPosition:               &msgpb.MsgPosition{ChannelName: "ch-1", Timestamp: 200},
-+		StorageVersion:            storage.StorageV3,
-+		ManifestPath:              manifestPath,
-+		FieldLogicalSizesManifest: manifestPath,
-+		Stats:                     proto.Clone(srcStats).(*datapb.Statistics),
-+	})
-+	v3ZeroStats := meta.NewSegmentInfo(&datapb.SegmentInfo{
-+		ID:             3002,
-+		CollectionID:   200,
-+		PartitionID:    10,
-+		InsertChannel:  "ch-1",
-+		NumOfRows:      500,
-+		Level:          datapb.SegmentLevel_L1,
-+		State:          commonpb.SegmentState_Flushed,
-+		StartPosition:  &msgpb.MsgPosition{ChannelName: "ch-1", Timestamp: 100},
-+		DmlPosition:    &msgpb.MsgPosition{ChannelName: "ch-1", Timestamp: 200},
-+		StorageVersion: storage.StorageV3,
-+		ManifestPath:   packed.MarshalManifestPath("files/insert_log/200/10/3002", 2),
-+	})
-+	// Catalog-recovered V3 segment with nil Stats and complete Binlogs derives full Stats in GenSnapshot.
-+	v3BinlogDerived := &meta.SegmentInfo{
-+		SegmentInfo: &datapb.SegmentInfo{
-+			ID:             3003,
-+			CollectionID:   200,
-+			PartitionID:    10,
-+			InsertChannel:  "ch-1",
-+			NumOfRows:      100,
-+			Level:          datapb.SegmentLevel_L1,
-+			State:          commonpb.SegmentState_Flushed,
-+			StartPosition:  &msgpb.MsgPosition{ChannelName: "ch-1", Timestamp: 100},
-+			DmlPosition:    &msgpb.MsgPosition{ChannelName: "ch-1", Timestamp: 200},
-+			StorageVersion: storage.StorageV3,
-+			ManifestPath:   packed.MarshalManifestPath("files/insert_log/200/10/3003", 2),
-+			Binlogs: []*datapb.FieldBinlog{
-+				{FieldID: 100, Binlogs: []*datapb.Binlog{{LogID: 1, EntriesNum: 100, MemorySize: 800}}},
-+				{FieldID: 101, Binlogs: []*datapb.Binlog{{LogID: 2, EntriesNum: 100, MemorySize: 3296}}},
-+			},
-+		},
-+	}
-+
-+	v3PartialBinl
-```
-
-**File**: `internal/datacoord/snapshot/exporter_test.go` (modified, +240/-0)
-```diff
-@@ -24,14 +24,22 @@ import (
- 	"testing"
- 
- 	"github.com/bytedance/mockey"
-+	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
-+	"google.golang.org/protobuf/proto"
- 
-+	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
-+	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
- 	sharedsnapshot "github.com/milvus-io/milvus/internal/snapshotio/storage"
- 	"github.com/milvus-io/milvus/internal/storage"
+@@ -18,8 +19,13 @@ import (
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+ 	"github.com/milvus-io/milvus/internal/querynodev2/qnview"
+ 	"github.com/milvus-io/milvus/internal/querynodev2/segments"
++	"github.com/milvus-io/milvus/internal/storage"
 +	"github.com/milvus-io/milvus/internal/storagev2/packed"
-+	"github.com/milvus-io/milvus/pkg/v3/common"
- 	"github.com/milvus-io/milvus/pkg/v3/objectstorage"
- 	objectstore "github.com/milvus-io/milvus/pkg/v3/objectstorage/store"
  	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/indexpb"
-+	snapshotformat "github.com/milvus-io/milvus/pkg/v3/snapshotio/format"
++	"github.com/milvus-io/milvus/pkg/v3/proto/indexpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/querypb"
 +	"github.com/milvus-io/milvus/pkg/v3/util/merr"
++	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
  )
  
- type snapshotExporterStoreTarget struct{ objectstore.ObjectStore }
-@@ -138,3 +146,235 @@ func newSnapshotExporterStoreMock(
- 	t.Cleanup(func() { mockCopy.UnPatch() })
- 	return target
+ func TestQueryViewPhysicalSegmentLoader_LoadBorrowsCollectionAndWrapsSegment(t *testing.T) {
+@@ -95,6 +101,87 @@ func TestRealQVSegmentLoader_NewSegmentUsesCollection(t *testing.T) {
+ 	assert.Zero(t, collections.getCount)
  }
-+
-+func TestSnapshotExporter_V3StatsPreservedInExportedOCF(t *testing.T) {
-+	ctx := context.Background()
-+	cm := storage.NewLocalChunkManager(objectstorage.RootPath(t.TempDir()))
-+
-+	schema := &schemapb.CollectionSchema{
-+		Name: "v3_export",
-+		Fields: []*schemapb.FieldSchema{
-+			{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64, IsPrimaryKey: true},
-+			{
-+				FieldID: 101, Name: "vec", DataType: schemapb.DataType_FloatVector, Nullable: true,
-+				TypeParams: []*commonpb.KeyValuePair{{Key: common.DimKey, Value: "128"}},
-+			},
-+		},
-+	}
-+
-+	manifestFiles := make(map[string]*snapshotformat.NativeManifestFiles, 6)
-+	writeV3Manifest := func(segID int64) (string, string) {
-+		base := path.Join(cm.RootPath(), fmt.Sprintf("files/insert_log/100/1/%d", segID))
-+		manifestFile := path.Join(base, "_metadata/manifest-1.avro")
-+		dataFile := path.Join(base, "_data/0.parquet")
-+		require.NoError(t, cm.Write(ctx, manifestFile, []byte("manifest")))
-+		require.NoError(t, cm.Write(ctx, dataFile, []byte("parquet")))
-+		manifestFiles[fmt.Sprint(segID)] = &snapshotformat.NativeManifestFiles{
-+			ManifestFile: manifestFile,
-+			ColumnFiles:  []string{dataFile},
-+		}
-+		return packed.MarshalManifestPath(base, 1), dataFile
-+	}
-+	manifest1, dataFile1 := writeV3Manifest(1001)
-+	manifest2, dataFile2 := writeV3Manifest(1002)
-+	manifest3, _ := writeV3Manifest(1003)
-+	manifest4, dataFile4 := writeV3Manifest(1004)
-+	manifest5, dataFile5 := writeV3Manifest(1005)
-+	manifest6, dataFile6 := writeV3Manifest(1006)
-+
-+	defer mockey.Mock(packed.ReadManifestFiles).To(func(_ context.Context, mp string, _ *indexpb.StorageConfig) (*snapshotformat.NativeManifestFiles, error) {
-+		base, _, err := packed.UnmarshalManifestPath(mp)
-+		if err != nil {
-+			return nil, err
-+		}
-+		files, ok := manifestFiles[path.Base(base)]
-+		if !ok {
-+			return nil, merr.WrapErrDataIntegrityMsg("unexpected manifest path: %s", mp)
-+		}
-+		return files, nil
-+	}).Build().UnPatch()
-+
-+	expectedStats1 := &datapb.Statistics{
-+		InsertBinlogSize:  384 << 20,
-+		StatsBinlogSize:   2 << 20,
-+		InsertBinlogCount: 4,
-+		DeleteNumRows:     7,
-+		DeltaBinlogSize:   1024,
-+		NullCounts:        map[int64]int64{101: 12},
-+	}
-+	withFieldSizes := proto.Clone(expectedStats1).(*datapb.Statistics)
-+	withFieldSizes.FieldLogicalSizes = &datapb.FieldLogicalSizes{
-+		Version:  storage.FieldLogicalSizeVersion,
-+		RowCount: 10000,
-+		Fields:   map[int64]*datapb.FieldLogicalSize{100: {PayloadBytes: 80000}},
-+	}
-+
-+	snapshot := createTestSnapshotDataForMeta()
-+	snapshot.Collection.Schema = schema
-+	seg1 := snapshot.Segments[0]
-+	clearSegmentNonInsertFiles(seg1)
-+	seg1.SegmentId = 1001
-+	seg1.StorageVersion = storage.StorageV3
-+	seg1.SegmentLevel = datapb.SegmentLevel_L1
-+	seg1.NumOfRows = 10000
-+	seg1.ManifestPath = manifest1
-+	seg1.Binlogs = []*datapb.FieldBinlog{{
-+		FieldID: 100,
-+		Binlogs: []*datapb.Binlog{{LogID: 1, LogPath: dataFile1, EntriesNum: 10000, MemorySize: 384 << 20}},
+ 
++func TestRealQVSegmentLoaderKeepsManifestStatsOutOfLoadInfo(t *testing.T) {
++	paramtable.Init()
++	params := paramtable.Get()
++	require.NoError(t, params.Save(params.CommonCfg.BloomFilterEnabled.Key, "true"))
++	t.Cleanup(func() { params.Reset(params.CommonCfg.BloomFilterEnabled.Key) })
++	dir := t.TempDir()
++	config := &indexpb.StorageConfig{StorageType: "local", RootPath: dir}
++	entries := packed.TextIndexStatEntries(map[int64]*datapb.TextIndexStats{
++		101: {FieldID: 101, MemorySize: 300, LogSize: 400, Files: []string{filepath.Join(dir, "text.v3")}},
++	}, 3)
++	entries = append(entries, packed.FieldBinlogStatEntry("bloom_filter", 100, &datapb.FieldBinlog{
++		Binlogs: []*datapb.Binlog{{LogPath: filepath.Join(dir, "_stats", "bloom_filter.100", "1"), MemorySize: 700}},
++	}))
++	pointer, err := packed.CommitManifestUpdates(packed.MarshalManifestPath(dir, packed.ManifestEarliest), config,
++		&packed.ManifestUpdates{Stats: entries})
++	require.NoError(t, err)
++	manifest, err := packed.OpenLoadManifest(t.Context(), pointer, config)
++	require.NoError(t, err)
++	defer manifest.Close()
++	schema := &schemapb.CollectionSchema{Fields: []*schemapb.FieldSchema{
++		{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64, IsPrimaryKey: true},
++		{FieldID: 101, Name: "body", DataType: schemapb.DataType_VarChar},
 +	}}
-+	seg1.Stats = withFieldSizes
++	collection := segments.NewCollectionWithoutSegcoreForTest(1, schema).WithLoadScope(nil, []int64{100, 101})
++	runtime := &queryViewCollectionRuntimeGuard{collection: collection, collectionID: 1, schema: schema}
++	input := &querypb.SegmentLoadInfo{CollectionID: 1, SegmentID: 7, StorageVersion: storage.StorageV3, ManifestPath: pointer}
++	patch := mockey.Mock(segments.NewSegment).To(func(_ context.Context, _ *segments.Collection, _ segments.SegmentManager, _ segments.SegmentType, _ int64, info *querypb.SegmentLoadInfo) (segments.Segment, error) {
++		require.Same(t, input, info)
++		require.Empty(t, info.GetTextStatsLogs())
++		require.Empty(t, info.GetStatslogs())
++		return nil, assert.AnError
++	}).Build()
++	defer patch.UnPatch()
++	loader := realQVSegmentLoader{}
++	_, err = loader.NewSegment(packed.WithLoadManifest(t.Context(), manifest), runtime, input)
++	require.ErrorIs(t, err, assert.AnError)
++	require.Equal(t, 1, patch.Times())
++	require.Empty(t, input.GetTextStatsLogs())
++	require.Empty(t, input.GetStatslogs())
++}
 +
-+	// Legacy referenced V3 segment without persisted Stats but with complete insert binlogs
-+	// including a populated nullable vector field.
-+	seg2 := &datapb.SegmentDescription{
-+		SegmentId:      1002,
-+		PartitionId:    seg1.PartitionId,
-+		ChannelName:    seg1.ChannelName,
-+		SegmentLevel:   datapb.SegmentLevel_L1,
-+		StorageVersion: storage.StorageV3,
-+		NumOfRows:      2000,
-+		ManifestPath:   manifest2,
-+		Binlogs: []*datapb.FieldBinlog{
-+			{FieldID: 100, Binlogs: []*datapb.Binlog{{LogID: 2, LogPath: dataFile2, EntriesNum: 2000, TimestampFrom: 100, TimestampTo: 200, MemorySize: 16_000}}},
-+			{FieldID: 101, Binlogs: []*datapb.Binlog{{LogID: 3, LogPath: dataFile2, EntriesNum: 2000, TimestampFrom: 100, TimestampTo: 200, MemorySize: 2_000_000}}},
-+		},
++func TestRealQVSegmentLoaderFinalizeFailureKeepsCollection(t *testing.T) {
++	collection := segments.NewCollectionWithoutSegcoreForTest(1, &schemapb.CollectionSchema{})
++	local := &qvLocalSegment{segment: &segments.LocalSegment{}, collection: collection}
++	ctx := t.Context()
++	patch := mockey.Mock(segments.FinalizeLoad).To(func(actualCtx context.Context, segment segments.Segment) error {
++		require.Same(t, ctx, actualCtx)
++		require.Same(t, local.segment, segment)
++		return merr.ErrServiceResourceInsufficient
++	}).Build()
++	defer patch.UnPatch()
++	require.ErrorIs(t, (realQVSegmentLoader{}).FinalizeLoad(ctx, local), merr.ErrServiceResourceInsufficient)
++	require.Same(t, collection, local.Collection(), "failed finalization must not detach the preparing collection")
++}
++
++func TestPhysicalLoadFinalizationFailureReleasesBeforeAdmission(t *testing.T) {
++	segment := &fakeQVSegment{id: 10}
++	released := 0
++	loader := &fakeQVLoader{
++		segment: segment,
++		admission: callbackLoadReservation{release: func() {
++			released++
++			require.Equal(t, 1, segment.releaseCount)
++		}},
 +	}
-+
-+	// Legacy manifest-only V3 segment without Stats or Binlogs stays nil in exported bundle.
-+	seg3 := &datapb.SegmentDescription{
-+		SegmentId:      100
++	patch := mockey.Mock((*fakeQVLoader).FinalizeLoad).To(func(l *fakeQVLoader, ctx context.Context, loaded qvLoadedSegment) error {
++		require.NoError(t, ctx.Err())
++		require.True(t, l.loadCalled && l.deltaCalled && l.pkCalled)
++		return merr.ErrServiceResourceInsufficient
++	}).Build()
++	defer patch.UnPatch()
++	pin := mockey.Mock((*fakeQVLoader).PinInitialReadState).Return(nil, nil).Build()
++	defer pin.UnPatch()
++	loaded, read, err := newQueryViewPhysicalSegmentLoader(nil, loader).LoadBase(t.Context(), &querypb.SegmentLoadInfo{SegmentID: 10}, fakeQVCollectionRuntime{})
++	require.ErrorIs(t, err, merr.ErrServiceResourceInsuf
 ```
 
-**File**: `internal/datacoord/snapshot/manager.go` (modified, +35/-11)
+**File**: `internal/querynodev2/qvresource/qv_segment_interfaces.go` (modified, +1/-1)
 ```diff
-@@ -1412,15 +1412,31 @@ func (sm *Manager) restoreData(
+@@ -47,5 +47,5 @@ type qvSegmentLoader interface {
+ 	LoadSegment(ctx context.Context, segment qvLoadedSegment, info *querypb.SegmentLoadInfo, startPK func(lazy bool)) (segments.LoadResourceReservation, error)
+ 	LoadDeltaLogs(ctx context.Context, segment qvLoadedSegment, info *querypb.SegmentLoadInfo) error
+ 	LoadPKCandidate(ctx context.Context, segment qvLoadedSegment, info *querypb.SegmentLoadInfo, lazy bool) error
+-	FinalizeLoad(segment qvLoadedSegment) error
++	FinalizeLoad(ctx context.Context, segment qvLoadedSegment) error
+ }
+```
+
+**File**: `internal/querynodev2/qvresource/qv_segment_test_fixtures_test.go` (modified, +1/-1)
+```diff
+@@ -157,7 +157,7 @@ func (l *fakeQVLoader) LoadPKCandidate(ctx context.Context, segment qvLoadedSegm
+ 	return err
+ }
+ 
+-func (l *fakeQVLoader) FinalizeLoad(qvLoadedSegment) error {
++func (l *fakeQVLoader) FinalizeLoad(context.Context, qvLoadedSegment) error {
+ 	l.finalized = true
+ 	return l.err
+ }
+```
+
+**File**: `internal/querynodev2/segments/segment.go` (modified, +16/-10)
+```diff
+@@ -222,20 +222,27 @@ func compactSegmentLoadInfoForRuntime(loadInfo *querypb.SegmentLoadInfo, schema
+ }
+ 
+ // FinalizeLoad caches resource estimates and discards load-only metadata after
+-// all data, index, delta and PK metadata consumers have finished.
+-func FinalizeLoad(segment Segment) {
++// all data, index, delta and PK metadata consumers have finished. The load's
++// manifest must remain open until this returns. Failure leaves metadata intact
++// for cleanup and must prevent publishing the segment.
++func FinalizeLoad(ctx context.Context, segment Segment) error {
+ 	if local, ok := segment.(*LocalSegment); ok {
+-		local.compactLoadInfoForRuntime()
++		return local.finalizeLoad(ctx)
  	}
- 	actualSnapshotFingerprint := ""
- 	if external {
--		actualSnapshotFingerprint, err = snapshotstorage.SnapshotFingerprint(snapshotData)
--		if err != nil {
--			return handleExternalError("failed to fingerprint external snapshot", err)
-+		if expectedSnapshotFingerprint != "" {
-+			matched, verifyErr := snapshotstorage.VerifySnapshotFingerprint(snapshotData, expectedSnapshotFingerprint)
-+			if verifyErr != nil {
-+				return handleExternalError("failed to fingerprint external snapshot", verifyErr)
-+			}
-+			if !matched {
-+				fingerprintErr := merr.WrapErrDataIntegrityMsg(
-+					"external snapshot changed after preflight validation",
-+				)
-+				return handleExternalError("snapshot fingerprint mismatch", fingerprintErr)
-+			}
-+			if snapshotstorage.IsLegacySnapshotFingerprint(expectedSnapshotFingerprint) {
-+				snapshotData = snapshotstorage.StripSegmentStats(snapshotData)
-+			}
-+			// Keep the verified fingerprint verbatim (including legacy v1) so
-+			// subsequent loadCopySnapshot reloads of the unmodified object verify
-+			// and strip Stats under the same rule instead of hashing Stats != nil
-+			// against a stripped-Stats v2 digest.
-+			actualSnapshotFingerprint = expectedSnapshotFingerprint
- 		}
--		if expectedSnapshotFingerprint != "" && actualSnapshotFingerprint != expectedSnapshotFingerprint {
--			fingerprintErr := merr.WrapErrDataIntegrityMsg(
--				"external snapshot changed after preflight validation",
--			)
--			return handleExternalError("snapshot fingerprint mismatch", fingerprintErr)
-+		if actualSnapshotFingerprint == "" {
-+			actualSnapshotFingerprint, err = snapshotstorage.SnapshotFingerprint(snapshotData)
-+			if err != nil {
-+				return handleExternalError("failed to fingerprint external snapshot", err)
-+			}
- 		}
++	return nil
+ }
+ 
+-func (s *baseSegment) compactLoadInfoForRuntime() {
++func (s *baseSegment) finalizeLoad(ctx context.Context) error {
+ 	if s.segmentType != SegmentTypeSealed || s.Level() == datapb.SegmentLevel_L0 {
+-		return
++		return nil
+ 	}
+ 	loadInfo := s.LoadInfo()
++	estimateInfo, err := prepareFinalEstimateInput(ctx, s.collection, loadInfo)
++	if err != nil {
++		return err
++	}
+ 	schema := s.collection.Schema()
+-	usage, err := estimateLogicalResourceUsageOfSegment(schema, loadInfo, resourceEstimateFactor{
++	usage, err := estimateLogicalResourceUsageOfSegment(ctx, schema, estimateInfo, resourceEstimateFactor{
+ 		deltaDataExpansionFactor:        paramtable.Get().QueryNodeCfg.DeltaDataExpansionRate.GetAsFloat(),
+ 		jsonKeyStatsExpansionFactor:     paramtable.Get().QueryNodeCfg.JSONKeyStatsExpansionFactor.GetAsFloat(),
+ 		textIndexExpansionFactor:        paramtable.Get().QueryNodeCfg.TextIndexExpansionFactor.GetAsFloat(),
+@@ -244,12 +251,11 @@ func (s *baseSegment) compactLoadInfoForRuntime() {
+ 		TieredEvictableDiskCacheRatio:   paramtable.Get().QueryNodeCfg.TieredEvictableDiskCacheRatio.GetAsFloat(),
+ 	})
+ 	if err != nil {
+-		s.resourceUsageCache.Store(nil)
+-		mlog.Warn(context.TODO(), "unreachable: failed to get resource usage estimate of segment", mlog.Err(err), mlog.FieldCollectionID(s.Collection()), mlog.FieldSegmentID(s.ID()))
+-		return
++		return err
+ 	}
+ 	s.resourceUsageCache.Store(usage)
+ 	s.loadInfo.Store(compactSegmentLoadInfoForRuntime(loadInfo, schema))
++	return nil
+ }
+ 
+ func (s *baseSegment) SetPKCandidate(candidate pkoracle.Candidate) {
+@@ -326,7 +332,7 @@ func (s *baseSegment) ResourceUsageEstimate() ResourceUsage {
+ 		return *cache
  	}
  
-@@ -1664,8 +1680,7 @@ func (sm *Manager) createRestoreJob(
- 	for _, segDesc := range snapshotData.Segments {
- 		sourceSegmentID := segDesc.GetSegmentId()
- 		if !external && !createsCollection {
--			segInfo := sm.meta.GetSegment(ctx, sourceSegmentID)
--			if segInfo == nil {
-+			if sm.meta.GetSegment(ctx, sourceSegmentID) == nil {
- 				mlog.Warn(ctx, "source segment not found in meta, skipping",
- 					mlog.Int64("sourceSegmentID", sourceSegmentID))
- 				continue
-@@ -1726,7 +1741,16 @@ func (sm *Manager) createRestoreJob(
- 		}
+-	usage, err := estimateLogicalResourceUsageOfSegment(s.collection.Schema(), s.LoadInfo(), resourceEstimateFactor{
++	usage, err := estimateLogicalResourceUsageOfSegment(context.TODO(), s.collection.Schema(), s.LoadInfo(), resourceEstimateFactor{
+ 		deltaDataExpansionFactor:        paramtable.Get().QueryNodeCfg.DeltaDataExpansionRate.GetAsFloat(),
+ 		jsonKeyStatsExpansionFactor:     paramtable.Get().QueryNodeCfg.JSONKeyStatsExpansionFactor.GetAsFloat(),
+ 		textIndexExpansionFactor:        paramtable.Get().QueryNodeCfg.TextIndexExpansionFactor.GetAsFloat(),
+```
+
+**File**: `internal/querynodev2/segments/segment_loader.go` (modified, +0/-43)
+```diff
+@@ -97,15 +97,6 @@ type LoadResourceReservation interface {
  
- 		if !createsCollection {
--			targetSegments[targetSegmentID] = copysegment.RestoredSegmentInfo(segDesc, targetCollection, targetPartitionID, targetSegmentID, targetChannelName, starts[targetChannelName])
-+			resolvedStats := copysegment.ResolveRestoreSegmentStats(segDesc)
-+			targetSegments[targetSegmentID] = copysegment.RestoredSegmentInfo(
-+				segDesc,
-+				targetCollection,
-+				targetPartitionID,
-+				targetSegmentID,
-+				targetChannelName,
-+				starts[targetChannelName],
-+				resolvedStats,
-+			)
- 		}
+ type LoadResource = loadresource.LoadResource
+ 
+-type resourceEstimateFactor struct {
+-	deltaDataExpansionFactor        float64
+-	jsonKeyStatsExpansionFactor     float64
+-	textIndexExpansionFactor        float64
+-	TieredEvictionEnabled           bool
+-	TieredEvictableMemoryCacheRatio float64
+-	TieredEvictableDiskCacheRatio   float64
+-}
+-
+ func NewLoader(
+ 	ctx context.Context,
+ 	manager *Manager,
+@@ -1177,40 +1168,6 @@ func (loader *segmentLoader) patchEntryNumber(ctx context.Context, segment *Loca
+ 	return err
+ }
+ 
+-// this function is used to estimate the logical resource usage of a segment, which should only be used when tiered eviction is enabled
+-// the result is the final resource usage of the segment inevictable part plus the final usage of evictable part with cache ratio applied
+-// TODO: the inevictable part is not correct, since we cannot know the final resource usage of interim index and default-value column before loading,
+-// current they are ignored, but we should consider them in the future
+-func estimateLogicalResourceUsageOfSegment(schema *schemapb.CollectionSchema, loadInfo *querypb.SegmentLoadInfo, multiplyFactor resourceEstimateFactor) (usage *ResourceUsage, err error) {
+-	options := loadresource.DefaultSegmentFinalEstimateOptions()
+-	options.DeltaDataExpansionFactor = multiplyFactor.deltaDataExpansionFactor
+-	options.JSONKeyStatsExpansionFactor = multiplyFactor.jsonKeyStatsExpansionFactor
+-	options.TextIndexExpansionFactor = multiplyFactor.textIndexExpansionFactor
+-	options.TieredEvictionEnabled = multiplyFactor.TieredEvictionEnabled
+-	options.TieredEvictableMemoryCacheRatio = multiplyFactor.TieredEvictableMemoryCacheRatio
+-	options.TieredEvictableDiskCacheRatio = multiplyFactor.TieredEvictableDiskCacheRatio
+-	estimate, err := loadresource.EstimateSegmentFinalResource(context.Background(), schema, loadInfo, options, func(fn func() error) error {
+-		_, err := GetDynamicPool().Submit(func() (any, error) {
+-			return nil, fn()
+-		}).Await()
+-		return err
+-	})
+-	if err != nil {
+-		return nil, err
+-	}
+-
+-	mlog.Debug(context.TODO(), "estimate logical resource usage result",
+-		mlog.Int64("segmentID", loadInfo.GetSegmentID()),
+-		mlog.Uint64("memorySize", estimate.MemoryBytes),
+-		mlog.Uint64("diskSize", estimate.DiskBytes),
+-	)
+-
+-	return &ResourceUsage{
+-		MemorySize: estimate.MemoryBytes,
+-		DiskSize:   estimate.DiskBytes,
+-	}, nil
+-}
+-
+ // prepareIndexLoadParams injects QueryNode-local index load parameters into each
+ // index's IndexParams in place. These params (e.g. DISKANN num_load_thread) are
+ // derived from local QueryNode resources/config and are never persisted in the
+```
+
+**File**: `internal/querynodev2/segments/segment_loader_test.go` (modified, +11/-11)
+```diff
+@@ -1753,7 +1753,7 @@ func (suite *SegmentLoaderTextIndexEstimateSuite) TestLogicalEstimate_NonMmap_Ev
+ 		TieredEvictableMemoryCacheRatio: 1.0, // 100% of evictable memory is counted
+ 		TieredEvictableDiskCacheRatio:   1.0,
  	}
- 
+-	usage, err := estimateLogicalResourceUsageOfSegment(suite.schema, loadInfo, factor)
++	usage, err := estimateLogicalResourceUsageOfSegment(context.Background(), suite.schema, loadInfo, factor)
+ 	suite.NoError(err)
+ 	expectedMemorySize := uint64(textIndexSize) + expectedTantivyValidityBitmapBytes(loadInfo.GetNumOfRows())
+ 	suite.EqualValues(expectedMemorySize, usage.MemorySize, "non-mmap text index files and validity bitmap must be in evictable memory")
+@@ -1776,7 +1776,7 @@ func (suite *SegmentLoaderTextIndexEstimateSuite) TestLogicalEstimate_Mmap_Evict
+ 		TieredEvictableMemoryCacheRatio: 1.0,
+ 		TieredEvictableDiskCacheRatio:   1.0,
+ 	}
+-	usage, err := estimateLogicalResourceUsageOfSegment(suite.schema, loadInfo, factor)
++	usage, err := estimateLogicalResourceUsageOfSegment(context.Background(), suite.schema, loadInfo, factor)
+ 	suite.NoError(err)
+ 	suite.EqualValues(expectedTantivyValidityBitmapBytes(loadInfo.GetNumOfRows()), usage.MemorySize, "mmap text index validity bitmap must be in evictable memory")
+ 	suite.EqualValues(textIndexSize, usage.DiskSize, "mmap text index must be in evictable disk")
+@@ -1800,7 +1800,7 @@ func (suite *SegmentLoaderTextIndexEstimateSuite) TestLogicalEstimate_CacheRatio
+ 		TieredEvictableMemoryCacheRatio: cacheRatio,
+ 		TieredEvictableDiskCacheRatio:   1.0,
+ 	}
+-	usage, err := estimateLogicalResourceUsageOfSegment(suite.schema, loadInfo, factor)
++	usage, err := estimateLogicalResourceUsageOfSegment(context.Background(), suite.schema, loadInfo, factor)
+ 	suite.NoError(err)
+ 	evictableMemorySize := uint64(textIndexSize) + expectedTantivyValidityBitmapBytes(loadInfo.GetNumOfRows())
+ 	expected := uint64(float64(evictableMemorySize) * cacheRatio)
+@@ -1819,7 +1819,7 @@ func (suite *SegmentLoaderTextIndexEstimateSuite) TestLogicalEstimate_EmptyTextS
+ 		TieredEvictableMemoryCacheRatio: 1.0,
+ 		TieredEvictableDiskCacheRatio:   1.0,
+ 	}
+-	usage, err := estimateLogicalResourceUsageOfSegment(suite.schema, loadInfo, factor)
++	usage, err := estimateLogicalResourceUsageOfSegment(context.Background(), suite.schema, loadInfo, factor)
+ 	suite.NoError(err)
+ 	suite.EqualValues(0, usage.MemorySize)
+ 	suite.EqualValues(0, usage.DiskSize)
+@@ -1844,7 +1844,7 @@ func (suite *SegmentLoaderTextIndexEstimateSuite) TestLogicalEstimate_MultipleTe
+ 		TieredEvictableMemoryCacheRatio: 1.0,
+ 		TieredEvictableDiskCacheRatio:   1.0,
+ 	}
+-	usage, err := estimateLogicalResourceUsageOfSegment(suite.schema, loadInfo, factor)
++	usage, err := estimateLogicalResourceUsageOfSegment(context.Background(), suite.schema, loadInfo, factor)
+ 	suite.NoError(err)
+ 	validityBitmapBytes := expectedTantivyValidityBitmapBytes(loadInfo.GetNumOfRows())
+ 	suite.EqualValues(uint64(size1+size2)+2*validityBitmapBytes, usage.MemorySize, "each text field must include its word-aligned validity bitmap in logical estimate")
+@@ -1868,7 +1868,7 @@ func (suite *SegmentLoaderTextIndexEstimateSuite) TestLogicalEstimate_DiskCacheR
+ 		TieredEvictableMemoryCacheRatio: 1.0,
+ 		TieredEvictableDiskCacheRatio:   diskCacheRatio,
+ 	}
+-	usage, err := estimateLogicalResourceUsageOfSegment(suite.schema, loadInfo, factor)
++	usage, err := estimateLogicalResourceUsageOfSegment(context.Background(), suite.schema, loadInfo, factor)
+ 	suite.NoError(err)
+ 	suite.EqualValues(expectedTantivyValidityBitmapBytes(loadInfo.GetNumOfRows()), usage.MemorySize, "mmap text index validity bitmap must remain in memory")
+ 	expected := uint64(float64(textIndexSize) * diskCacheRatio)
+@@ -1892,7 +1892,7 @@ func (suite *SegmentLoaderTextIndexEstimateSuite) TestLogicalEstimate_ExpansionF
+ 		TieredEvictableMemoryCacheRatio: 1.0,
+ 		TieredEvictableDiskCacheRatio:   1.0,
+ 	}
+-	usage, err := estimateLogicalResourceUsageOfSegment(suite.schema, loadInfo, factor)
++	usage, err := estimateLogicalResourceUsageOfSegment(context.Background(), suite.schema, loadInfo, factor)
+ 	suite.NoError(err)
+ 	expected := uint64(float64(textIndexSize)*expansionFactor) + expectedTantivyValidityBitmapBytes(loadInfo.GetNumOfRows())
+ 	suite.EqualValues(expected, usage.MemorySize)
+@@ -2124,7 +2124,7 @@ func TestEstimateLogicalResourceUsage_DroppedFieldSkipped(t *testing.T) {
+ 			},
+ 		}
+ 		factor := resourceEstimateFactor{}
+-		usage, err := estimateLogicalResourceUsageOfSegment(schema, loadInfo, factor)
++		usage, err := estimateLogicalResourceUsageOfSegment(context.Background(), schema, loadInfo, factor)
+ 		assert.NoError(t, err)
+ 		assert.NotNil(t, usage)
+ 	})
+@@ -2145,7 +2145,7 @@ func TestEstimateLogicalResourceUsage_DroppedFieldSkipped(t *testing.T) {
+ 			},
+ 		}
+ 		factor := resourceEstimateFactor{}
+-		usage, err := estimateLogicalResourceUsageOfSegment(schema, loadInfo, factor)
++		usage, err := estimateLogicalResourceUsageOfSegment(context.Background(), schema, loadInfo, factor)
+ 		
 ```
 
 ---
 
-### Incident Patch 2: `595d7c27` (2026-12-10)
-**Commit Message**: fix: Support adding Struct Array sub-fields on ordinary external collections (#56616)
+### Incident Patch 3: `65883589` (2026-12-23)
+**Commit Message**: enhance: cache KnowhereConfig stage params and avoid stack-trace errors on missing optional search params (#57042)
 
-issue: #56488
+issue: #57041
 
 ## Summary
 
-Enable adding Struct Array sub-fields via `AlterCollectionSchema`
-(`AlterSchemaAddStructSubField`) on ordinary (non-`milvus-table`)
-external collections (`parquet`, `lance-table`, `vortex`,
-`iceberg-table`, `paimon-table`, `deltalake-table`).
+Eliminates two major Go CPU hotspots observed under high-QPS `nq=1`
+search workloads (~17% of Go CPU combined):
 
-### Root Cause
+1. **Lock-free epoch-validated cache for `knowhereConfig` stage
+parameters (~9.2% CPU)**:
+- Avoids full-table `config.Manager.walkProjection` scans on every
+search request (`OptimizeSearchParams -> KnowhereConfig.HasIndexParams
+-> ParamGroup.GetValue`).
+2. **Zero-allocation optional KV lookup on Proxy/DQL search & query hot
+paths (~7.6% + 0.9% CPU)**:
+- Replaces `funcutil.GetAttrByKeyFromRepeatedKV` with
+`funcutil.TryGetAttrByKeyFromRepeatedKV` so missing optional
+search/query parameters no longer trigger `cockroachdb/errors`
+`runtime.Callers` stack unwinding (~15x per normal search).
+- Avoids stack capture in `config.Manager.GetConfig` on `ErrKeyNotFound`
+while preserving error message format and `errors.Is(err,
+ErrKeyNotFound)` semantics.
 
-Ordinary external Struct Array sub-fields share a single physical Arrow
-parent column (e.g., `clips`) in Loon manifest `column_groups`, unlike
-internal collections and `milvus-table` external collections where each
-sub-field maps to its own flattened numeric FieldID column. Checking
-whether the parent column exists in `column_groups` therefore cannot
-distinguish already-bound sub-fields from newly added unbound sub-fields
-across DataNode refresh, QueryNode load/reopen/take, and IndexNode
-builds.
+## Changes
 
-### Changes
+- **`pkg/config/manager.go`, `pkg/config/manager_policy.go`**:
+- Add monotonic `cacheEpoch atomic.Uint64` and `CacheEpoch() uint64` on
+`Manager`, incremented inside `EvictCachedVal
 
-1. **Manifest child-binding tracking and pre-refresh isolation**
-(`9df8d2eb52`)
-- Persist ordinary external Struct child bindings (`fieldID ->
-parent_ext[child]`) in the Loon manifest `external.struct_bindings` stat
-(`Paths: nil`, avoiding `ColumnGroupFile.Properties` mutations) on
-initial manifest creation an
-
-**File**: `docs/design-docs/design_docs/20261115-ordinary-external-struct.md` (modified, +22/-0)
+**File**: `internal/proxy/accesslog/info/util.go` (modified, +2/-2)
 ```diff
-@@ -76,6 +76,28 @@ change them. Ordinary inner collections and numeric milvus-table mappings must
- retain their existing behavior. `StructArrayFieldSchema.external_field` is added
- in `milvus-proto` and plumbed through Go SDK and RESTful v2 APIs.
- 
-+`AlterSchemaAddStructSubField` adds an element-nullable child to an existing
-+ordinary external Struct. An empty mapping, the child name, and its full
-+physical path all resolve to `parent_external_field[child]`. RootCoord assigns
-+the child ID and records this path in the schema before broadcasting ALTER.
-+
-+Each ordinary external segment with Struct children records their decimal
-+field IDs and canonical paths in the metadata of the `external.struct_bindings`
-+manifest stat, with an empty file list. This distinguishes children that share
-+one physical parent column. Before explicit refresh, reads and index builds
-+can still use original children. Accessing a newly added child requires a
-+matching binding in the loaded revision. Legacy manifests expose the original
-+children and use the schema's added-child marker to identify later additions.
-+
-+Refresh updates the bindings and any missing physical columns together. When a
-+Struct child was added through `AlterSchemaAddStructSubField`, refresh checks
-+each unique file's footer schema against the Struct projection before
-+publishing segment revisions, while row-size sampling retains the baseline
-+segment-sampling policy. Missing children or incompatible file schemas fail the
-+refresh and leave the previous revision live. Value-level defects in
-+non-sampled rows still surface on read through the shared normalization path.
-+`RefreshLoad` makes the updated revision visible on a loaded collection.
-+
- ## CDC boundary
- 
- Creation carries the normalized schema in the existing CreateCollection WAL
-```
-
-**File**: `internal/core/src/common/FieldMeta.cpp` (modified, +5/-1)
-```diff
-@@ -269,6 +269,9 @@ FieldMeta::ToProto() const {
-     };
- 
-     if (data_->type_ == DataType::VECTOR_ARRAY) {
-+        if (is_added_struct_sub_field()) {
-+            add_type_param(kAddedStructSubFieldKey, "true");
-+        }
-         add_type_param("dim", std::to_string(get_dim()));
-         if (auto metric = get_metric_type(); metric.has_value()) {
-             add_index_param("metric_type", metric.value());
-@@ -374,7 +377,8 @@ FieldMeta::ParseFrom(const milvus::proto::schema::FieldSchema& schema_proto) {
-                          nullable,
-                          schema_proto.element_nullable(),
-                          external_field_mapping,
--                         local_format()};
-+                         local_format(),
-+                         type_map.count(kAddedStructSubFieldKey) != 0};
-     }
- 
-     if (IsVectorDataType(data_type)) {
-```
-
-**File**: `internal/core/src/common/FieldMeta.h` (modified, +14/-1)
-```diff
-@@ -175,6 +175,8 @@ class FieldMeta {
-             .element_type_ = element_type,
-             .nullable_ = nullable,
-             .element_nullable_ = element_nullable,
-+            .is_added_struct_sub_field_ =
-+                type_params.count(kAddedStructSubFieldKey) != 0,
-             .default_value_ = std::move(default_value),
-             .external_field_mapping_ = std::move(external_field_mapping),
-             .local_format_ = std::move(local_format),
-@@ -220,14 +222,16 @@ class FieldMeta {
-               bool nullable,
-               bool element_nullable,
-               std::string external_field_mapping = "",
--              std::string local_format = LOCAL_FORMAT_RAW)
-+              std::string local_format = LOCAL_FORMAT_RAW,
-+              bool is_added_struct_sub_field = false)
-         : FieldMeta(Data{
-               .name_ = std::move(name),
-               .id_ = id,
-               .type_ = type,
-               .element_type_ = element_type,
-               .nullable_ = nullable,
-               .element_nullable_ = element_nullable,
-+              .is_added_struct_sub_field_ = is_added_struct_sub_field,
-               .vector_info_ = VectorInfo{dim, std::move(metric_type)},
-               .external_field_mapping_ = std::move(external_field_mapping),
-               .local_format_ = std::move(local_format),
-@@ -453,6 +457,11 @@ class FieldMeta {
-         return data_->local_format_;
-     }
- 
-+    bool
-+    is_added_struct_sub_field() const {
-+        return data_->is_added_struct_sub_field_;
-+    }
-+
-     milvus::proto::schema::FieldSchema
-     ToProto() const;
- 
-@@ -491,6 +500,9 @@ class FieldMeta {
-     static void
-     ValidateArrayLeafType(DataType leaf_type, const std::string& field_name);
- 
-+    static constexpr const char* kAddedStructSubFieldKey =
-+        "__struct_sub_field_added__";
-+
-     struct VectorInfo {
-         int64_t dim_;
-         std::optional<knowhere::MetricType> metric_type_;
-@@ -508,6 +520,7 @@ class FieldMeta {
-         DataType element_type_ = DataType::NONE;
-         bool nullable_;
-         bool element_nullable_ = false;
-+        bool is_added_struct_sub_field_ = false;
-         std::optional<DefaultValueType> default_value_;
-         std::optional<VectorInfo> vector_info_;
-         std::optional<StringInfo> string_info_;
-```
-
-**File**: `internal/core/src/segcore/ChunkedSegmentSealedImpl.cpp` (modified, +17/-12)
-```diff
-@@ -1531,15 +1531,15 @@ ChunkedSegmentSealedImpl::CaptureLoadInfoSnapshot() const {
-     return CapturePublishedState()->load_info;
+@@ -95,8 +95,8 @@ func getSdkTypeByUserAgent(userAgents []string) (string, bool) {
  }
  
--std::shared_ptr<milvus_storage::api::ColumnGroups>
--ChunkedSegmentSealedImpl::GetCachedColumnGroupsForManifest(
-+ManifestFieldMetadata
-+ChunkedSegmentSealedImpl::GetCachedMetadataForManifest(
-     const std::string& manifest_path) const {
-     auto info = CaptureLoadInfoSnapshot();
-     if (info == nullptr || !info->HasManifestPath() ||
-         !::IsSameLoonManifestPath(info->GetManifestPath(), manifest_path)) {
--        return nullptr;
-+        return {};
-     }
--    return info->GetCachedColumnGroups();
-+    return info->GetCachedManifestMetadata();
+ func getAnnsFieldFromKvs(kvs []*commonpb.KeyValuePair) string {
+-	field, err := funcutil.GetAttrByKeyFromRepeatedKV("anns_field", kvs)
+-	if err != nil {
++	field, ok := funcutil.TryGetAttrByKeyFromRepeatedKV("anns_field", kvs)
++	if !ok {
+ 		return "default"
+ 	}
+ 	return field
+```
+
+**File**: `internal/proxy/dql/feature_usage_hooks.go` (modified, +4/-4)
+```diff
+@@ -237,8 +237,8 @@ func collectLegacyRankStrategy(searchParams []*commonpb.KeyValuePair, set *featu
+ 	if set == nil {
+ 		return
+ 	}
+-	strategy, err := funcutil.GetAttrByKeyFromRepeatedKV(RankTypeKey, searchParams)
+-	if err != nil || strategy == "" {
++	strategy, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(RankTypeKey, searchParams)
++	if !ok || strategy == "" {
+ 		// REST v2 sends the key with an empty value when no ranker was given;
+ 		// that is no ranker, not an unrecognized one.
+ 		return
+@@ -263,8 +263,8 @@ func collectLegacyRankStrategy(searchParams []*commonpb.KeyValuePair, set *featu
+ // convertLegacyParams unmarshals a moment later, and only for a legacy hybrid
+ // search that carries rank_params.
+ func legacyNormScoreEnabled(searchParams []*commonpb.KeyValuePair) bool {
+-	raw, err := funcutil.GetAttrByKeyFromRepeatedKV(ParamsKey, searchParams)
+-	if err != nil || raw == "" {
++	raw, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(ParamsKey, searchParams)
++	if !ok || raw == "" {
+ 		return false
+ 	}
+ 	// The key has to appear literally for the object to hold it, so this skips
+```
+
+**File**: `internal/proxy/dql/search_util.go` (modified, +39/-49)
+```diff
+@@ -218,8 +218,8 @@ func (s *SearchInfo) DetermineSearchType(hasFilter bool) internalpb.SearchType {
+ // Supports dynamic fields: age:desc (maps to $meta["age"])
+ // Validates that fields exist in schema and are sortable types.
+ func parseOrderByFields(searchParamsPair []*commonpb.KeyValuePair, schema *schemapb.CollectionSchema) ([]OrderByField, error) {
+-	orderByStr, err := funcutil.GetAttrByKeyFromRepeatedKV(OrderByFieldsKey, searchParamsPair)
+-	if err != nil || orderByStr == "" {
++	orderByStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(OrderByFieldsKey, searchParamsPair)
++	if !ok || orderByStr == "" {
+ 		return nil, nil
+ 	}
+ 
+@@ -584,7 +584,7 @@ func lastPageCursorState(results *schemapb.SearchResultData) (hasPK bool, pkByte
  }
  
- std::shared_ptr<const ChunkedSegmentSealedImpl::PublishedSegmentState>
-@@ -9316,15 +9316,15 @@ ChunkedSegmentSealedImpl::Reopen(
-     milvus::OpContext* op_ctx,
-     const milvus::proto::segcore::SegmentLoadInfo& new_load_info,
-     SealedFieldLayoutPtr new_schema) {
--    Reopen(op_ctx, new_load_info, std::move(new_schema), nullptr);
-+    Reopen(op_ctx, new_load_info, std::move(new_schema), {});
- }
+ func parseSearchIteratorV2Info(searchParamsPair []*commonpb.KeyValuePair, groupByFieldId int64, isIterator bool, offset int64, queryTopK *int64, largeTopKEnabled bool) (*planpb.SearchIteratorV2Info, error) {
+-	isIteratorV2Str, _ := funcutil.GetAttrByKeyFromRepeatedKV(SearchIterV2Key, searchParamsPair)
++	isIteratorV2Str, _ := funcutil.TryGetAttrByKeyFromRepeatedKV(SearchIterV2Key, searchParamsPair)
+ 	isIteratorV2, _ := strconv.ParseBool(isIteratorV2Str)
+ 	if !isIteratorV2 {
+ 		return nil, nil
+@@ -609,7 +609,7 @@ func parseSearchIteratorV2Info(searchParamsPair []*commonpb.KeyValuePair, groupB
+ 	}
  
- void
- ChunkedSegmentSealedImpl::Reopen(
-     milvus::OpContext* op_ctx,
-     const milvus::proto::segcore::SegmentLoadInfo& new_load_info,
-     SealedFieldLayoutPtr new_schema,
--    std::shared_ptr<milvus_storage::api::ColumnGroups> groups) {
-+    ManifestFieldMetadata metadata) {
-     std::lock_guard<std::mutex> reopen_guard(reopen_mutex_);
+ 	// parse token, generate if not exist
+-	token, _ := funcutil.GetAttrByKeyFromRepeatedKV(SearchIterIdKey, searchParamsPair)
++	token, _ := funcutil.TryGetAttrByKeyFromRepeatedKV(SearchIterIdKey, searchParamsPair)
+ 	if token == "" {
+ 		generatedToken, err := uuid.NewRandom()
+ 		if err != nil {
+@@ -621,7 +621,7 @@ func parseSearchIteratorV2Info(searchParamsPair []*commonpb.KeyValuePair, groupB
+ 	}
  
-     auto current = CapturePublishedState();
-@@ -9347,7 +9347,7 @@ ChunkedSegmentSealedImpl::Reopen(
-         has_schema_update ? std::move(new_schema) : current_schema,
-         *current->load_info,
-         read_state_fork_,
--        std::move(groups));
-+        std::move(metadata));
-     CheckCancellation(op_ctx, id_, "ChunkedSegmentSealedImpl::Reopen()");
-     SegmentLoadInfo current_mutable(*current->load_info);
-     current_mutable.ResolveLegacyBinlogChildFields(current_schema, nullptr);
-@@ -9894,13 +9894,12 @@ ChunkedSegmentSealedImpl::GetCommitTimestamp() const {
- void
- ChunkedSegmentSealedImpl::SetLoadInfo(
-     proto::segcore::SegmentLoadInfo load_info) {
--    SetLoadInfo(std::move(load_info), nullptr);
-+    SetLoadInfo(std::move(load_info), {});
- }
+ 	// parse batch size, required non-zero value
+-	batchSizeStr, _ := funcutil.GetAttrByKeyFromRepeatedKV(SearchIterBatchSizeKey, searchParamsPair)
++	batchSizeStr, _ := funcutil.TryGetAttrByKeyFromRepeatedKV(SearchIterBatchSizeKey, searchParamsPair)
+ 	if batchSizeStr == "" {
+ 		return nil, merr.WrapErrParameterMissingMsg("batch size is required")
+ 	}
+@@ -642,7 +642,7 @@ func parseSearchIteratorV2Info(searchParamsPair []*commonpb.KeyValuePair, groupB
+ 	}
  
- void
--ChunkedSegmentSealedImpl::SetLoadInfo(
--    proto::segcore::SegmentLoadInfo load_info,
--    std::shared_ptr<milvus_storage::api::ColumnGroups> groups) {
-+ChunkedSegmentSealedImpl::SetLoadInfo(proto::segcore::SegmentLoadInfo load_info,
-+                                      ManifestFieldMetadata metadata) {
-     std::lock_guard<std::mutex> reopen_guard(reopen_mutex_);
-     auto current = CapturePublishedState();
-     auto schema_snapshot = current->fields;
-@@ -9914,7 +9913,7 @@ ChunkedSegmentSealedImpl::SetLoadInfo(
-     // pre-cancelled OpContext before any storage/manifest IO happens.
-     auto published = std::make_shared<SegmentLoadInfo>(std::move(load_info),
-                                                        schema_snapshot);
--    published->SetCachedColumnGroups(std::move(groups));
-+    published->SetCachedManifestMetadata(std::move(metadata));
-     PublishStateOnline(BuildNextPublishedState(
-         current,
-         MakeStateDelta(
-@@ -11603,6 +11602,9 @@ ChunkedSegmentSealedImpl::TryTakeForRetrieve(
-         }
-         has_vector_output =
-             has_vector_output || IsVectorDataType(field_meta.get_data_type());
-+        if (!snapshot->fields->HasManifestBinding(field_id)) {
-+            return false;
-+        }
-         auto column_name = snapshot->fields->get_storage_column_name(field_id);
-         if (snapshot->load_info && snapshot->load_info->HasManifestPath() &&
-             !snapshot->load_info->HasManifestColumn(column_name)) {
-@@ -11916,6 +11918,9 @@ ChunkedSegmentSealedImpl::TryTakeForSearch(
-         }
-         has_vector_output =
-             has_vector_output || IsVectorDataType(field_meta.get_data_type());
-+        if (!snapshot->fields->HasManifestBinding(field_id)) {
-+            return false;
-+        }
-         auto column_name = snapshot->fields->get_storage_column_name(field_id);
-         if (snapshot->load_info && snapshot->load_info->HasManifestPath() &&
-             !snapshot->load_info->HasManifestColumn(column_name)) {
+ 	// append optional last bound if applicable
+-	lastBoundStr, _ := funcutil.GetAttrByKeyFromRepeatedKV(SearchIterLastBoundKey, searchParamsPair)
++	lastBoundStr, _ := funcutil.TryGetAttrByKeyFromRepeatedKV(SearchIterLastBoundKey, searchParamsPair)
+ 	if lastBoundStr != "" {
+ 		lastBound, err := strconv.ParseFloat(lastBoundStr, 32)
+ 		if err != nil {
+@@ -659,7 +659,7 @@ func parseSearchIteratorV2Info(searchParamsPair []*commonpb.KeyValuePair, groupB
+ 	// Unlike search_iter_id (which many SDKs cache once on page 1 and keep
+ 	// constant), search_iter_cursor is updated per page and carries exact
+ 	// (last_bound, last_primary_key[, last_element_index]) tie state.
+-	cursor, _ := funcutil.GetAttrByKeyFromRepeatedKV(SearchIterCursorKey, searchParamsPair)
++	cursor, _ := funcutil.TryGetAttrByKeyFromRepeatedKV(SearchIterCursorKey, searchParamsPair)
+ 	if cursor != "" {
+ 		bound, pkType, hasPK, pkBytes, elemIdx, ok := decodeSearchIterCursor(cursor)
+ 		if !ok {
+@@ -684,8 +684,8 @@ func parseSearchInfo(searchParamsPair []*commonpb.KeyValuePair, schema *schemapb
+ 	var topK int64
+ 	isAdvanced := rankParams != nil
+ 	externalLimit := rankParams.GetLimit() + rankParams.GetOffset()
+-	topKStr, err := funcutil.GetAttrByKeyFromRepeatedKV(TopKKey, searchParamsPair)
+-	if err != nil {
++	topKStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(TopKKey, searchParamsPair)
++	if !ok {
+ 		if externalLimit <= 0 {
+ 			return nil, merr.WrapErrParameterMissingMsg("%s is required", TopKKey)
+ 		}
+@@ -704,10 +704,10 @@ func parseSearchInfo(searchParamsPair []*commonpb.KeyValuePair, schema *schemapb
+ 
+ 	requestedLimit := topK
+ 
+-	isIteratorStr, _ := funcutil.GetAttrByKeyFromRepeatedKV(IteratorField, searchParamsPair)
++	isIteratorStr, _ := funcutil.TryGetAttrByKeyFromRepeatedKV(IteratorField, searchParamsPair)
+ 	isIterator := (isIteratorStr == "True") || (isIteratorStr == "true")
+ 
+-	collectionIDStr, _ := funcutil.GetAttrByKeyFromRepeatedKV(CollectionID, searchParamsPair)
++	collectionIDStr, _ := funcutil.TryGetAttrByKeyFromRepeatedKV(CollectionID, searchParamsPair)
+ 	collectionId, _ := strconv.ParseInt(collectionIDStr, 0, 64)
+ 
+ 	if err := validateLimit(topK, largeTopKEnabled); err != nil {
+@@ -727,8 +727,9 @@ func parseSearchInfo(searchParamsPair []*commonpb.KeyValuePair, schema *schemapb
+ 	var offset int64
+ 	// ignore offset if isAdvanced
+ 	if !isAdvanced {
+-		offsetStr, err := funcutil.GetAttrByKeyFromRepeatedKV(OffsetKey, searchParamsPair)
+-		if err == nil {
++		offsetStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(OffsetKey, searchParamsPair)
++		if ok {
++			var err error
+ 			offset, err = strconv.ParseInt(offsetStr, 0, 64)
+ 			if err != nil {
+ 				return nil, merr.WrapErrParameterInvalidMsg("%s [%s] is invalid", OffsetKey, offsetStr)
+@@ -748,21 +749,15 @@ func parseSearchInfo(sea
 ```
 
-**File**: `internal/core/src/segcore/ChunkedSegmentSealedImpl.h` (modified, +4/-4)
+**File**: `internal/proxy/dql/task_query.go` (modified, +8/-20)
 ```diff
-@@ -388,7 +388,7 @@ class ChunkedSegmentSealedImpl : public SegmentSealed {
-     Reopen(milvus::OpContext* op_ctx,
-            const milvus::proto::segcore::SegmentLoadInfo& new_load_info,
-            SealedFieldLayoutPtr fields,
--           std::shared_ptr<milvus_storage::api::ColumnGroups> groups);
-+           ManifestFieldMetadata metadata);
+@@ -476,28 +476,23 @@ func parseQueryParams(queryParamsPair []*commonpb.KeyValuePair, largeTopKEnabled
+ 		collectionID      int64
+ 		extractTimeFields []string
+ 	)
+-	reduceStopForBestStr, err := funcutil.GetAttrByKeyFromRepeatedKV(ReduceStopForBestKey, queryParamsPair)
+-	// if reduce_stop_for_best is provided
+-	if err == nil {
++	if reduceStopForBestStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(ReduceStopForBestKey, queryParamsPair); ok {
+ 		reduceStopForBest, err = strconv.ParseBool(reduceStopForBestStr)
+ 		if err != nil {
+ 			return nil, merr.WrapErrParameterInvalid("true or false", reduceStopForBestStr,
+ 				"value for reduce_stop_for_best is invalid")
+ 		}
+ 	}
  
-     void
-     LazyCheckSchema(SchemaPtr sch, milvus::OpContext* op_ctx) override;
-@@ -398,10 +398,10 @@ class ChunkedSegmentSealedImpl : public SegmentSealed {
+-	isIteratorStr, err := funcutil.GetAttrByKeyFromRepeatedKV(IteratorField, queryParamsPair)
+-	// if reduce_stop_for_best is provided
+-	if err == nil {
++	if isIteratorStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(IteratorField, queryParamsPair); ok {
+ 		isIterator, err = strconv.ParseBool(isIteratorStr)
+ 		if err != nil {
+ 			return nil, merr.WrapErrParameterInvalid("true or false", isIteratorStr,
+ 				"value for iterator field is invalid")
+ 		}
+ 	}
  
-     void
-     SetLoadInfo(milvus::proto::segcore::SegmentLoadInfo load_info,
--                std::shared_ptr<milvus_storage::api::ColumnGroups> groups);
-+                ManifestFieldMetadata metadata);
+-	collectionIdStr, err := funcutil.GetAttrByKeyFromRepeatedKV(CollectionID, queryParamsPair)
+-	if err == nil {
++	if collectionIdStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(CollectionID, queryParamsPair); ok {
+ 		collectionID, err = strconv.ParseInt(collectionIdStr, 0, 64)
+ 		if err != nil {
+ 			return nil, merr.WrapErrParameterInvalid("int value for collection_id", CollectionID,
+@@ -516,19 +511,15 @@ func parseQueryParams(queryParamsPair []*commonpb.KeyValuePair, largeTopKEnabled
  
--    [[nodiscard]] std::shared_ptr<milvus_storage::api::ColumnGroups>
--    GetCachedColumnGroupsForManifest(const std::string& manifest_path) const;
-+    [[nodiscard]] ManifestFieldMetadata
-+    GetCachedMetadataForManifest(const std::string& manifest_path) const;
+ 	limit = typeutil.Unlimited
+ 	isLimitProvided := false
+-	limitStr, err := funcutil.GetAttrByKeyFromRepeatedKV(LimitKey, queryParamsPair)
+-	// if limit is provided
+-	if err == nil {
++	if limitStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(LimitKey, queryParamsPair); ok {
+ 		isLimitProvided = true
+ 		limit, err = strconv.ParseInt(limitStr, 0, 64)
+ 		if err != nil {
+ 			return nil, merr.WrapErrParameterInvalidMsg("%s [%s] is invalid", LimitKey, limitStr)
+ 		}
+ 	}
+ 	if isLimitProvided {
+-		offsetStr, err := funcutil.GetAttrByKeyFromRepeatedKV(OffsetKey, queryParamsPair)
+-		// if offset is provided
+-		if err == nil {
++		if offsetStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(OffsetKey, queryParamsPair); ok {
+ 			offset, err = strconv.ParseInt(offsetStr, 0, 64)
+ 			if err != nil {
+ 				return nil, merr.WrapErrParameterInvalidMsg("%s [%s] is invalid", OffsetKey, offsetStr)
+@@ -540,17 +531,15 @@ func parseQueryParams(queryParamsPair []*commonpb.KeyValuePair, largeTopKEnabled
+ 		}
+ 	}
  
-     void
-     SetCommitTimestamp(uint64_t ts) override;
+-	extractTimeFieldsStr, err := funcutil.GetAttrByKeyFromRepeatedKV(TimefieldsKey, queryParamsPair)
+-	if err == nil {
++	if extractTimeFieldsStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(TimefieldsKey, queryParamsPair); ok {
+ 		extractTimeFields = strings.FieldsFunc(extractTimeFieldsStr, func(r rune) bool {
+ 			return r == ',' || r == ' '
+ 		})
+ 	}
+ 
+ 	// parse group by fields
+-	groupByFieldsStr, err := funcutil.GetAttrByKeyFromRepeatedKV(GroupByFieldsKey, queryParamsPair)
+ 	var groupByFields []string
+-	if err == nil {
++	if groupByFieldsStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(GroupByFieldsKey, queryParamsPair); ok {
+ 		splitFields := strings.Split(groupByFieldsStr, ",")
+ 		for _, field := range splitFields {
+ 			trimmed := strings.TrimSpace(field)
+@@ -561,9 +550,8 @@ func parseQueryParams(queryParamsPair []*commonpb.KeyValuePair, largeTopKEnabled
+ 	}
+ 
+ 	// parse order by fields (e.g., "price:desc,rating:asc"). Only colon-separated format is supported.
+-	orderByFieldsStr, err := funcutil.GetAttrByKeyFromRepeatedKV(OrderByFieldsKey, queryParamsPair)
+ 	var orderByFields []string
+-	if err == nil {
++	if orderByFieldsStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(OrderByFieldsKey, queryParamsPair); ok {
+ 		splitFields := strings.Split(orderByFieldsStr, ",")
+ 		for _, field := range splitFields {
+ 			trimmed := strings.TrimSpace(field)
 ```
 
-**File**: `internal/core/src/segcore/ChunkedSegmentSealedStorageV2Test.cpp` (modified, +411/-0)
+**File**: `internal/proxy/dql/task_search.go` (modified, +13/-17)
 ```diff
-@@ -53,6 +53,7 @@
- #include <utility>
- #include <vector>
- #include "segcore/default_fs.h"
-+#include "segcore/external_utils_c.h"
- #include "segcore/retrieve_result_export_c.h"
+@@ -491,7 +491,7 @@ func (t *SearchTask) PreExecute(ctx context.Context) (retErr error) {
  
- #include "NamedType/named_type_impl.hpp"
-@@ -5665,6 +5666,416 @@ TEST_P(TestChunkSegmentStorageV2, DupPkAcrossChunkBoundaryRangeOps) {
-     }
- }
+ 	// Currently, we get vectors by requery. Once we support getting vectors from search,
+ 	// searches with small result size could no longer need requery.
+-	traceVal, _ := funcutil.GetAttrByKeyFromRepeatedKV(PipelineTraceKey, t.request.GetSearchParams())
++	traceVal, _ := funcutil.TryGetAttrByKeyFromRepeatedKV(PipelineTraceKey, t.request.GetSearchParams())
+ 	t.traceEnabled = strings.EqualFold(traceVal, "true")
+ 	timezone, err := resolveTimezone(ctx, t.request.GetSearchParams(), collectionInfo)
+ 	if err != nil {
+@@ -667,12 +667,10 @@ func (t *SearchTask) initSearchAggregation() error {
+ 		return merr.WrapErrParameterInvalidMsg("highlighter and search_aggregation cannot be used simultaneously")
+ 	}
  
-+TEST(LazyManifest, OrdinaryStructAddedChildRequiresRefreshedManifest) {
-+    auto fs = GetDefaultArrowFileSystem();
-+    const auto path = UniqueManifestTestPath("ordinary_struct_reopen");
-+    StorageV2TempDirGuard guard(fs, path);
-+    ASSERT_TRUE(fs->CreateDir(path).ok());
-+    proto::schema::CollectionSchema source;
-+    source.set_external_source("s3://test-bucket/data");
-+    source.set_external_spec(R"({"format":"parquet"})");
-+    auto* pk = source.add_fields();
-+    pk->set_fieldid(100);
-+    pk->set_name(VIRTUAL_PK_FIELD_NAME);
-+    pk->set_data_type(proto::schema::DataType::Int64);
-+    pk->set_is_primary_key(true);
-+    auto* parent = source.add_struct_array_fields();
-+    parent->set_name("items");
-+    parent->set_external_field("physical");
-+    parent->set_fieldid(200);
-+    auto* first = parent->add_fields();
-+    first->set_fieldid(201);
-+    first->set_name("items[a]");
-+    first->set_external_field("physical[a]");
-+    first->set_data_type(proto::schema::DataType::Array);
-+    first->set_element_type(proto::schema::DataType::Int64);
-+    auto original_schema = Schema::ParseFrom(source);
-+    auto* added = parent->add_fields();
-+    added->CopyFrom(*first);
-+    added->set_name("items[b]");
-+    added->set_external_field("physical[b]");
-+    added->set_fieldid(202);
-+    added->set_element_nullable(true);
-+    auto marker = added->add_type_params();
-+    marker->set_key("__struct_sub_field_added__");
-+    marker->set_value("true");
-+    auto* added_vec = parent->add_fields();
-+    added_vec->set_fieldid(203);
-+    added_vec->set_name("items[vec]");
-+    added_vec->set_external_field("physical[vec]");
-+    added_vec->set_data_type(proto::schema::DataType::ArrayOfVector);
-+    added_vec->set_element_type(proto::schema::DataType::FloatVector);
-+    added_vec->set_element_nullable(true);
-+    auto vec_dim = added_vec->add_type_params();
-+    vec_dim->set_key("dim");
-+    vec_dim->set_value("2");
-+    auto vec_marker = added_vec->add_type_params();
-+    vec_marker->set_key("__struct_sub_field_added__");
-+    vec_marker->set_value("true");
-+    source.set_version(2);
-+    auto new_schema = Schema::ParseFrom(source);
-+
-+    auto write_group = [&](const std::vector<std::string>& names,
-+                           bool include_vec) {
-+        arrow::ArrayVector values;
-+        std::vector<std::string> field_names = names;
-+        for (size_t i = 0; i < names.size(); ++i) {
-+            arrow::Int64Builder builder;
-+            EXPECT_TRUE(builder.Append(11 + i).ok());
-+            values.push_back(builder.Finish().ValueOrDie());
-+        }
-+        if (include_vec) {
-+            field_names.push_back("vec");
-+            arrow::FixedSizeBinaryBuilder vec_builder(
-+                arrow::fixed_size_binary(2 * sizeof(float)));
-+            const float vec[2] = {1.5f, 2.5f};
-+            EXPECT_TRUE(
-+                vec_builder.Append(reinterpret_cast<const uint8_t*>(vec)).ok());
-+            values.push_back(vec_builder.Finish().ValueOrDie());
-+        }
-+        auto items = arrow::StructArray::Make(values, field_names).ValueOrDie();
-+        auto table = arrow::Table::Make(
-+            arrow::schema({arrow::field("physical", items->type())}), {items});
-+        const auto file = path + "/" + field_names.back() +
-+                          (include_vec ? "_v" : "") + ".parquet";
-+        auto sink = fs->OpenOutputStream(file).ValueOrDie();
-+        EXPECT_TRUE(parquet::arrow::WriteTable(
-+                        *table, arrow::default_memory_pool(), sink, 1)
-+                        .ok());
-+        EXPECT_TRUE(sink->Close().ok());
-+        auto group = std::make_shared<milvus_storage::api::ColumnGroup>();
-+        group->format = "parquet";
-+        group->columns = {"physical"};
-+        milvus_storage::api::ColumnGroupFile fragment;
-+        fragment.path = file;
-+        fragment.start_index = 0;
-+        fragment.end_index = 1;
-+        group->files.push_back(fragment);
-+        return group;
-+    };
-+    auto txn = milvus_storage::api::transaction::Transaction::Open(fs, path)
-+                   .ValueOrDie();
-+    txn->AddColumnGroup(write_group({"a"}, false));
-+    const auto initial = txn->Commit().ValueOrDie();
-+    proto::segcore::SegmentLoadInfo info;
-+    info.set_segmentid(3198);
-+    info.set_collectionid(1);
-+    info.set_partitionid(1);
-+    info.set_num_of_rows(1);
-+    info.set_storageversion(STORAGE_V3);
-+    auto manifest_path = [&](int64_t version) {
-+        return nlohmann::json({{"base_path", path}, {"ver", version}}).dump();
-+    };
-+    info.set_manifest_path(manifest_path(initial));
-+    ChunkedSegmentSealedImpl segment(
-+        original_schem
+-	groupByField, err := funcutil.GetAttrByKeyFromRepeatedKV(GroupByFieldKey, t.request.GetSearchParams())
+-	if err == nil && strings.TrimSpace(groupByField) != "" {
++	if groupByField, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(GroupByFieldKey, t.request.GetSearchParams()); ok && strings.TrimSpace(groupByField) != "" {
+ 		return merr.WrapErrParameterInvalidMsg("group_by_field and search_aggregation cannot be used simultaneously")
+ 	}
+-	groupByFields, err := funcutil.GetAttrByKeyFromRepeatedKV(GroupByFieldsKey, t.request.GetSearchParams())
+-	if err == nil && strings.TrimSpace(groupByFields) != "" {
++	if groupByFields, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(GroupByFieldsKey, t.request.GetSearchParams()); ok && strings.TrimSpace(groupByFields) != "" {
+ 		return merr.WrapErrParameterInvalidMsg("group_by_fields and search_aggregation cannot be used simultaneously")
+ 	}
+ 
+@@ -738,9 +736,9 @@ func (t *SearchTask) initAdvancedSearchRequest(ctx context.Context) error {
+ 
+ 	// Old SDK hybrid callers pass only singular group_by_field; output must
+ 	// downgrade plural→singular the same way the non-advanced path does.
+-	_, errGroupByField := funcutil.GetAttrByKeyFromRepeatedKV(GroupByFieldKey, t.request.GetSearchParams())
+-	_, errGroupByFields := funcutil.GetAttrByKeyFromRepeatedKV(GroupByFieldsKey, t.request.GetSearchParams())
+-	t.legacyGroupByWire = errGroupByField == nil && errGroupByFields != nil && t.request.GetSearchAggregation() == nil
++	_, hasGroupByField := funcutil.TryGetAttrByKeyFromRepeatedKV(GroupByFieldKey, t.request.GetSearchParams())
++	_, hasGroupByFields := funcutil.TryGetAttrByKeyFromRepeatedKV(GroupByFieldsKey, t.request.GetSearchParams())
++	t.legacyGroupByWire = hasGroupByField && !hasGroupByFields && t.request.GetSearchAggregation() == nil
+ 
+ 	var err error
+ 	var filterPlanSize int64
+@@ -930,8 +928,7 @@ func (t *SearchTask) initAdvancedSearchRequest(ctx context.Context) error {
+ 		}
+ 
+ 		// set analyzer name for sub search
+-		analyzer, err := funcutil.GetAttrByKeyFromRepeatedKV(AnalyzerKey, subReq.GetSearchParams())
+-		if err == nil {
++		if analyzer, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(AnalyzerKey, subReq.GetSearchParams()); ok {
+ 			internalSubReq.AnalyzerName = analyzer
+ 		}
+ 
+@@ -1180,9 +1177,9 @@ func (t *SearchTask) initSearchRequest(ctx context.Context) error {
+ 	log := mlog.With(mlog.Int64("collID", t.GetCollectionID()), mlog.String("collName", t.collectionName))
+ 
+ 	// Old SDK: group_by_field only, no group_by_fields, no agg → output as singular.
+-	_, errGroupByField := funcutil.GetAttrByKeyFromRepeatedKV(GroupByFieldKey, t.request.GetSearchParams())
+-	_, errGroupByFields := funcutil.GetAttrByKeyFromRepeatedKV(GroupByFieldsKey, t.request.GetSearchParams())
+-	t.legacyGroupByWire = errGroupByField == nil && errGroupByFields != nil && t.request.GetSearchAggregation() == nil
++	_, hasGroupByField := funcutil.TryGetAttrByKeyFromRepeatedKV(GroupByFieldKey, t.request.GetSearchParams())
++	_, hasGroupByFields := funcutil.TryGetAttrByKeyFromRepeatedKV(GroupByFieldsKey, t.request.GetSearchParams())
++	t.legacyGroupByWire = hasGroupByField && !hasGroupByFields && t.request.GetSearchAggregation() == nil
+ 
+ 	plan, queryInfo, offset, isIterator, orderByFields, searchType, err := t.tryGeneratePlan(
+ 		t.request.GetSearchParams(),
+@@ -1239,8 +1236,7 @@ func (t *SearchTask) initSearchRequest(ctx context.Context) error {
+ 		return merr.WrapErrParameterInvalidMsg("order_by and function rerank cannot be used together: they specify conflicting sort criteria")
+ 	}
+ 
+-	analyzer, err := funcutil.GetAttrByKeyFromRepeatedKV(AnalyzerKey, t.request.GetSearchParams())
+-	if err == nil {
++	if analyzer, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(AnalyzerKey, t.request.GetSearchParams()); ok {
+ 		t.AnalyzerName = analyzer
+ 	}
+ 
+@@ -1510,8 +1506,8 @@ func (t *SearchTask) tryGeneratePlan(
+ 	functionScore *schemapb.FunctionScore,
+ 	functionRerank bool,
+ ) (*planpb.PlanNode, *planpb.QueryInfo, int64, bool, []OrderByField, internalpb.SearchType, error) {
+-	annsFieldName, err := funcutil.GetAttrByKeyFromRepeatedKV(AnnsFieldKey, params)
+-	if err != nil || len(annsFieldName) == 0 {
++	annsFieldName, ok := funcutil.TryGetAttrByKeyFromR
 ```
 
-**File**: `internal/core/src/segcore/ChunkedSegmentSealedTest.cpp` (modified, +1/-1)
+**File**: `internal/proxy/impl.go` (modified, +2/-2)
 ```diff
-@@ -2207,7 +2207,7 @@ TEST(test_chunk_segment, ReopenSharesCachedColumnGroupsForSameManifest) {
-     info.set_num_of_rows(5);
-     info.set_manifest_path(R"({"ver":3,"base_path":"segment"})");
-     auto groups = std::make_shared<milvus_storage::api::ColumnGroups>();
--    base->SetLoadInfo(info, groups);
-+    base->SetLoadInfo(info, {groups, nullptr});
+@@ -3267,8 +3267,8 @@ func (node *Proxy) transformSearchByPK(ctx context.Context, request *milvuspb.Se
+ 	}
  
-     auto reopen = [&](segcore::ChunkedSegmentSealedImpl& read,
-                       const LoonManifest& manifest) {
+ 	// Get anns_field from search params, or infer from schema if only one vector field exists
+-	annsFieldName, err := funcutil.GetAttrByKeyFromRepeatedKV(AnnsFieldKey, request.SearchParams)
+-	if err != nil || annsFieldName == "" {
++	annsFieldName, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(AnnsFieldKey, request.SearchParams)
++	if !ok || annsFieldName == "" {
+ 		vecFields := typeutil.GetVectorFieldSchemas(collectionInfo.Schema.CollectionSchema)
+ 		if len(vecFields) == 0 {
+ 			return nil, merr.WrapErrParameterInvalidMsg("collection %s has no vector field, search is not supported", request.GetCollectionName())
 ```
 
-**File**: `internal/core/src/segcore/SealedFieldLayout.h` (modified, +24/-6)
+**File**: `internal/proxy/request_registry.go` (modified, +1/-1)
 ```diff
-@@ -35,10 +35,12 @@ class SealedFieldLayout {
-         std::shared_ptr<const Schema> schema,
-         LoadScope scope,
-         IndexMetaPtr indexes = nullptr,
--        std::shared_ptr<const MilvusTableFieldIdMapping> mapping = nullptr)
-+        std::shared_ptr<const MilvusTableFieldIdMapping> mapping = nullptr,
-+        std::shared_ptr<const ExternalStructBindings> struct_bindings = nullptr)
-         : schema_(std::move(schema)),
-           index_meta_(std::move(indexes)),
-           mapping_(std::move(mapping)),
-+          struct_bindings_(std::move(struct_bindings)),
-           scope_(scope.WithDependencies(*schema_)) {
-         std::unordered_set<std::string> external_columns;
-         external_columns_ = std::make_shared<std::vector<std::string>>();
-@@ -77,13 +79,19 @@ class SealedFieldLayout {
-     std::shared_ptr<const SealedFieldLayout>
-     WithIndexMeta(IndexMetaPtr indexes) const {
-         return std::make_shared<const SealedFieldLayout>(
--            schema_, scope_, std::move(indexes), mapping_);
-+            schema_, scope_, std::move(indexes), mapping_, struct_bindings_);
-     }
-     std::shared_ptr<const SealedFieldLayout>
-     WithManifestMapping(
--        std::shared_ptr<const MilvusTableFieldIdMapping> mapping) const {
-+        std::shared_ptr<const MilvusTableFieldIdMapping> mapping,
-+        std::shared_ptr<const ExternalStructBindings> struct_bindings =
-+            nullptr) const {
-         return std::make_shared<const SealedFieldLayout>(
--            schema_, scope_, index_meta_, std::move(mapping));
-+            schema_,
-+            scope_,
-+            index_meta_,
-+            std::move(mapping),
-+            std::move(struct_bindings));
-     }
-     bool
-     Matches(const SchemaPtr& schema,
-@@ -152,8 +160,17 @@ class SealedFieldLayout {
-     }
-     bool
-     HasManifestBinding(FieldId id) const {
--        return !mapping_ || !schema_->IsExternalDataField(id) ||
--               mapping_->physical_columns.count(id.get()) != 0;
-+        if (!schema_->IsExternalDataField(id)) {
-+            return true;
-+        }
-+        if (mapping_) {
-+            return mapping_->physical_columns.count(id.get()) != 0;
-+        }
-+        return IsOrdinaryExternalStructChildBound(
-+            (*schema_)[id],
-+            schema_->IsOrdinaryExternalStruct(
-+                schema_->GetPhysicalColumnName(id)),
-+            struct_bindings_.get());
-     }
-     bool
-     has_field(FieldId id) const {
-@@ -325,6 +342,7 @@ class SealedFieldLayout {
-     std::shared_ptr<const Schema> schema_;
-     IndexMetaPtr index_meta_;
-     std::shared_ptr<const MilvusTableFieldIdMapping> mapping_;
-+    std::shared_ptr<const ExternalStructBindings> struct_bindings_;
-     LoadScope scope_;
-     std::vector<FieldId> field_ids_;
-     std::unordered_map<std::string, bool> vortex_columns_;
+@@ -153,7 +153,7 @@ func clientAddrFromContext(ctx context.Context) string {
+ // kvInt64 returns the first of keys present in kvs as an int64, or 0.
+ func kvInt64(kvs []*commonpb.KeyValuePair, keys ...string) int64 {
+ 	for _, key := range keys {
+-		if raw, err := funcutil.GetAttrByKeyFromRepeatedKV(key, kvs); err == nil {
++		if raw, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(key, kvs); ok {
+ 			if v, err := strconv.ParseInt(raw, 10, 64); err == nil {
+ 				return v
+ 			}
 ```
 
----
-
-### Incident Patch 3: `dbe5ad9b` (2026-12-10)
-**Commit Message**: enhance: Disable Kafka GSSAPI and PyUDF in FIPS builds (#56701)
-
-issue: #55082
-
-## Behavior
-
-Kafka remains a supported WAL in FIPS builds. With
-`MILVUS_FIPS_ENABLED=ON`, the Makefile always includes the Go `dynamic`
-build tag, even when a caller overrides `MILVUS_GO_BUILD_TAGS`. On Linux
-amd64, omitting that tag selects the static librdkafka bundled with
-confluent-kafka-go v1.9.1. Its embedded OpenSSL 1.1.1n is outside the
-OpenSSL 3 FIPS provider checks added in #56110. With `dynamic`, the
-client resolves librdkafka through pkg-config. In the standard Milvus
-build, this selects the Conan shared library and Kafka TLS uses the
-OpenSSL configuration checked at startup. [Go client link
-selection](https://github.com/confluentinc/confluent-kafka-go/blob/v1.9.1/kafka/build_dynamic.go)
-
-The FIPS build also sets `sasl_cyrus=False` for librdkafka 2.6.1. This
-disables SASL/GSSAPI (Kerberos) on Linux while preserving TLS and
-librdkafka's built-in PLAIN, SCRAM and OAUTHBEARER mechanisms. Operators
-using SASL over TLS should select `SASL_SSL` and an explicit supported
-mechanism. The existing `kafka.securityProtocol` transport setting still
-applies. [Conan recipe
-option](https://github.com/milvus
-
-**File**: `Makefile` (modified, +2/-3)
+**File**: `internal/proxy/search_auto_load.go` (modified, +1/-1)
 ```diff
-@@ -170,13 +170,12 @@ $(error FIPS build tags must not contain literal quote characters)
- endif
- 	override GOFIPS140 := $(GO_FIPS_SNAPSHOT)
- 	export GOFIPS140
--	# Go accepts whitespace-separated or comma-separated tags. Normalize custom
--	# lists before adding a required tag so the Go tool sees it as its own tag.
-+	# Normalize custom tags and use Conan's librdkafka in FIPS builds.
- 	empty :=
- 	space := $(empty) $(empty)
- 	comma := ,
- 	fips_go_tags := $(subst $(comma), ,$(MILVUS_GO_BUILD_TAGS)$(asan_go_tag)$(cuda_go_tag))
--	override MILVUS_GO_BUILD_TAGS := $(subst $(space),$(comma),$(strip $(filter-out milvus_fips,$(fips_go_tags)) milvus_fips))
-+	override MILVUS_GO_BUILD_TAGS := $(subst $(space),$(comma),$(strip dynamic $(filter-out dynamic milvus_fips,$(fips_go_tags)) milvus_fips))
- else
- 	MILVUS_GO_BUILD_TAGS := $(MILVUS_GO_BUILD_TAGS)$(asan_go_tag)$(cuda_go_tag)
- endif
-```
-
-**File**: `docs/design-docs/design_docs/20261123-fips-go-cryptographic-module.md` (modified, +5/-0)
-```diff
-@@ -72,6 +72,11 @@ Stored hashes are unchanged; the RFC known-answer tests still pass.
-   and `minio.ssl.tlsMinVersion` values of `1.0` or `1.1` act as `1.2`.
- - **The banner line changes** from `Milvus FIPS in Go: BoringCrypto <bool>` to
-   `FIPS: on (Go Cryptographic Module v1.0.0, OpenSSL FIPS provider)`.
-+- **Kafka** remains available. The Linux FIPS build omits the Cyrus SASL provider
-+  for GSSAPI/Kerberos. Configure `SSL` for TLS or `SASL_SSL` with a supported
-+  mechanism such as SCRAM-SHA-256 or SCRAM-SHA-512.
-+- **PyUDF** must stay disabled. A FIPS Proxy rejects
-+  `function.pyUDF.enabled=true` before it starts Python.
- 
- Default builds continue to use Go's standard cryptography with their existing FIPS mode defaults.
- 
-```
-
-**File**: `internal/core/conanfile.py` (modified, +1/-1)
-```diff
-@@ -33,7 +33,7 @@ class MilvusConan(ConanFile):
-         "prometheus-cpp/1.2.4#0918d66c13f97acb7809759f9de49b3f",
-         "google-cloud-cpp/2.28.0@milvus/dev#468918b43cec43624531a0340398cf43",
-         "opentelemetry-cpp/1.23.0@milvus/dev#11bc565ec6e82910ae8f7471da756720",
--        "librdkafka/2.6.1@milvus/dev#a15d9fefad917290d59fa3fcbc144888",
-+        "librdkafka/2.6.1@milvus/dev#124f531c8be5e7c414e4c7273011c3e1",
-         "roaring/3.0.0#25a703f80eda0764a31ef939229e202d",
-         "crc32c/1.1.2",
-         "simde/0.8.2#5e1edfd5cba92f25d79bf6ef4616b972",
-```
-
-**File**: `internal/util/function/pyudf/config.go` (modified, +5/-0)
-```diff
-@@ -26,6 +26,7 @@ import (
- 	"time"
- 
- 	"github.com/milvus-io/milvus/pkg/v3/mlog"
-+	"github.com/milvus-io/milvus/pkg/v3/util/fips"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
- )
-@@ -71,6 +72,10 @@ func (r *runtimeConfiguration) initialize(ctx context.Context) error {
- 	r.once.Do(func() {
- 		config := Config{}
- 		if configValue(ctx, &paramtable.Get().FunctionCfg.PyUDFEnabled, strconv.ParseBool) {
-+			if fips.Enabled {
-+				r.err = merr.WrapErrParameterInvalidMsg("FIPS builds require function.pyUDF.enabled=false")
-+				return
-+			}
- 			config, r.err = NewConfig(ctx)
- 			if r.err != nil {
- 				return
-```
-
-**File**: `internal/util/function/pyudf/config_test.go` (modified, +22/-0)
-```diff
-@@ -27,6 +27,7 @@ import (
- 	"github.com/stretchr/testify/require"
- 
- 	"github.com/milvus-io/milvus/pkg/v3/mlog"
-+	"github.com/milvus-io/milvus/pkg/v3/util/fips"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
- )
-@@ -103,6 +104,10 @@ func TestNewConfigInvalidValuesUseDefaults(t *testing.T) {
- 				_, err = got.SupervisorArgs()
- 				require.NoError(t, err)
- 				isolateRuntimeConfig(t)
-+				if fips.Enabled && want.Enabled {
-+					require.ErrorIs(t, processConfig.initialize(context.Background()), merr.ErrParameterInvalid)
-+					return
-+				}
- 				require.NoError(t, processConfig.initialize(context.Background()))
- 				startup, err := RuntimeConfig()
- 				require.NoError(t, err)
-@@ -190,10 +195,24 @@ func TestCheckEnabled(t *testing.T) {
- 	swapParam(t, item, "true")
- 	require.ErrorIs(t, CheckEnabled(), merr.ErrParameterInvalid, "enabling requires restart")
- 	processConfig = &runtimeConfiguration{}
-+	if fips.Enabled {
-+		err := StartSupervisor(context.Background())
-+		require.ErrorIs(t, err, merr.ErrParameterInvalid)
-+		require.ErrorContains(t, err, "function.pyUDF.enabled=false")
-+		require.ErrorIs(t, CheckEnabled(), merr.ErrServiceUnavailable, "a failed startup must not publish a runtime configuration")
-+		return
-+	}
- 	require.NoError(t, processConfig.initialize(context.Background()))
- 	assert.NoError(t, CheckEnabled())
- }
- 
-+func requirePyUDFRuntime(t *testing.T) {
-+	t.Helper()
-+	if fips.Enabled {
-+		t.Skip("requires an enabled PyUDF runtime")
-+	}
-+}
-+
- func isolateRuntimeConfig(t *testing.T) {
- 	t.Helper()
- 	previous := processConfig
-@@ -209,6 +228,7 @@ func TestRuntimeConfigRequiresInitialization(t *testing.T) {
- }
- 
- func TestRuntimeConfigFrozenAfterStartup(t *testing.T) {
-+	requirePyUDFRuntime(t)
- 	isolateRuntimeConfig(t)
- 	f := &paramtable.Get().FunctionCfg
- 	swapParam(t, &f.PyUDFEnabled, "true")
-@@ -249,6 +269,7 @@ func TestRuntimeConfigFrozenAfterStartup(t *testing.T) {
- }
- 
- func TestRuntimeConfigFallbackIsFrozen(t *testing.T) {
-+	requirePyUDFRuntime(t)
- 	isolateRuntimeConfig(t)
- 	f := &paramtable.Get().FunctionCfg
- 	swapParam(t, &f.PyUDFEnabled, "true")
-@@ -282,6 +303,7 @@ func TestRuntimeConfigInvalidEnabledDefaultsToDisabled(t *testing.T) {
- }
- 
- func TestRuntimeConfigLogsFallbackOnce(t *testing.T) {
-+	requirePyUDFRuntime(t)
- 	isolateRuntimeConfig(t)
- 	f := &paramtable.Get().FunctionCfg
- 	swapParam(t, &f.PyUDFEnabled, "true")
-```
-
-**File**: `internal/util/function/pyudf/supervisor_test.go` (modified, +1/-0)
-```diff
-@@ -301,6 +301,7 @@ func TestStopSupervisorBoundsBackgroundWait(t *testing.T) {
- }
- 
- func TestSupervisorAndClientShareStartupConfig(t *testing.T) {
-+	requirePyUDFRuntime(t)
- 	isolateRuntimeConfig(t)
- 	previous := processSupervisor
- 	processSupervisor = &supervisor{}
-```
-
-**File**: `scripts/3rdparty_build.sh` (modified, +4/-0)
-```diff
-@@ -186,6 +186,10 @@ if [[ "${USE_TSAN:-OFF}" == "ON" ]]; then
-     fi
-     cp "${CPP_SRC_DIR}/milvus_tsan.py" "$CONAN_HOME_DIR/extensions/hooks/hook_milvus_tsan.py"
- fi
-+if [[ "${MILVUS_FIPS_ENABLED:-OFF}" == "ON" ]]; then
-+    # Keep Kafka TLS and built-in SASL mechanisms; disable the Cyrus GSSAPI provider.
-+    CONAN_PROFILE_ARGS+=(-o:h "librdkafka/*:sasl_cyrus=False")
-+fi
- cat > "$CONAN_HOME_DIR/extensions/hooks/hook_fix_shared_lib_env.py" << 'HOOK_EOF'
- import os, platform
- 
-```
-
-**File**: `scripts/fips_build_test.sh` (modified, +1/-1)
-```diff
-@@ -46,7 +46,7 @@ check_settings "v1.0.0|dynamic,custom,use_asan,cuda,milvus_fips" \
-     MILVUS_FIPS_ENABLED=ON GOFIPS140=inprocess MILVUS_GO_BUILD_TAGS=dynamic,custom USE_ASAN=ON WITH_GPU=ON
- 
- check_settings "v1.0.0|dynamic,custom,milvus_fips" \
--    MILVUS_FIPS_ENABLED=ON 'MILVUS_GO_BUILD_TAGS=dynamic   custom milvus_fips'
-+    MILVUS_FIPS_ENABLED=ON 'MILVUS_GO_BUILD_TAGS=custom   milvus_fips'
- 
- # Embedded quotes change how Go parses the entire list, including the required tag.
- for tags in "'dynamic' 'custom'" '"dynamic" "custom"'; do
+@@ -37,7 +37,7 @@ import (
+ // retired, including schema lookup and all shard results. This also applies to
+ // explicitly loaded collections. Iterators retain their original read binding.
+ func (node *Proxy) retryDQL(ctx context.Context, dbName, collectionName string, params []*commonpb.KeyValuePair, execute func(context.Context) (bool, error)) error {
+-	iteratorValue, _ := funcutil.GetAttrByKeyFromRepeatedKV(IteratorField, params)
++	iteratorValue, _ := funcutil.TryGetAttrByKeyFromRepeatedKV(IteratorField, params)
+ 	isIterator, _ := strconv.ParseBool(iteratorValue)
+ 	refreshes := 0
+ 	autoLoad := Params.ProxyCfg.EnableAutoLoad.GetAsBool()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #56813** (2026-12-11): fix: Restore ExecuteDQL tests on the QueryView path (@sijie-ni-0214)
-- **PR #56812** (2026-12-11): fix: [3.0] report offline worker node ID in CheckDelegatorDataReady (@bigsheeper)
-- **PR #56806** (2026-12-11): fix: [3.0] evict dead remote workers and propagate unserviceable transitions (@bigsheeper)
-- **PR #56801** (closed): fix: [hotfix-2.6.27] eliminate tSafe wait thundering herd (@haorenfsa)
-- **PR #56788** (2026-12-11): fix: [2.6] forward OpContext into ChunkedColumnGroup sync warmup (@bigsheeper)
-- **PR #56783** (2026-12-11): fix: [3.0] bump milvus-io/arrow to v17.0.3 for nullable FixedSizeList (@weiliu1031)
+- **PR #57414** (2026-12-23): test: Stabilize local file I/O pool ordering for equal-priority tasks (@sijie-ni-0214)
+- **PR #57412** (closed): feat: locate per-anchor context windows in ordered query candidates (@Hanaroku152)
+- **PR #57385** (2026-12-23): fix: [3.0] Avoid collection locks in read dispatch (@congqixia)
+- **PR #57370** (2026-12-23): fix: [cp 3.0] authorize REST v2 searches before schema validation (@MrPresent-Han)
+- **PR #57362** (closed): fix: align milvus-common to 555b0a689a for Knowhere 28844894 (@CLiqing)
+- **PR #57339** (2026-12-23): fix: [cp 2.6] cancel availableCtx immediately after WAL close lifetime wait (@chyezh)
 
 ---
 
@@ -3038,58 +2936,63 @@ option](https://github.com/milvus
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. preserve Storage V3 segment stats across snapshot restore
+## X. enhance: skip inactive rows by 64-bit words in expression row loops
 
 **RULE**:
-When implementing operations in `internal/datacoord/copysegment/restore_compaction_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/core/src/exec/expression/ActiveRows.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5119eed8`: preserve Storage V3 segment stats across snapshot restore. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a768b755`: enhance: skip inactive rows by 64-bit words in expression row loops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/datacoord/copysegment/restore_compaction_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/src/exec/expression/ActiveRows.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"math"
-	"github.com/stretchr/testify/assert"
-	"github.com/milvus-io/milvus/internal/datacoord/compaction/view"
-	"github.com/milvus-io/milvus/internal/datacoord/index"
-	"github.com/milvus-io/milvus/internal/metastore/model"
-	"github.com/milvus-io/milvus/pkg/v3/common"
-	target := RestoredSegmentInfo(decoded, 20, 30, 40, "target", 500, decoded.GetStats())
+// Licensed to the LF AI & Data foundation under one
+// or more contributor license agreements. See the NOTICE file
+// distributed with this work for additional information
+// regarding copyright ownership. The ASF licenses this file
+// to you under the Apache License, Version 2.0 (the
+// "License"); you may not use this file except in compliance
+// with the License. You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
 
-func TestResolveRestoreSegmentStats(t *testing.T) {
-	// Schema row size: Int64 (8B) + FloatVector dim=128 (512B) = 520 B/row.
-	schema := &schemapb.CollectionSchema{
-		Name: "v3_coll",
-		Fields: []*schemapb.FieldSchema{
-			{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64, IsPrimaryKey: true},
-			{
-				FieldID: 101, Name: "vec", DataType: schemapb.DataType_FloatVector,
-				TypeParams: []*commonpb.KeyValuePair{{Key: common.DimKey, Value: "128"}},
-			},
-		},
-	}
+#pragma once
 
-	t.Run("authoritative snapshot Stats preserved and FieldLogicalSizes stripped", func(t *testing.T) {
-		src := &datapb.SegmentDescription{
-			SegmentId: 1, StorageVersion: storage.StorageV3, SegmentLevel: datapb.SegmentLevel_L1, NumOfRows: 100,
-			Stats: &datapb.Statistics{
-				InsertBinlogSize:  12345,
-				DeleteNumRows:     3,
-				FieldLogicalSizes: &datapb.FieldLo
+#include <algorithm>
+#include <cstddef>
+#include <cstdint>
+
+#include "common/Types.h"
+
+namespace milvus {
+namespace exec {
+
+// Calls func(i), in increasing order, for every i in [0, size) whose bit
+// cursor + i is set in active_rows, skipping inactive rows a 64-bit word at a
+// time. An empty active_rows means there is no candidate mask, and every row
+// is active.
+//
+// Scans without a mask ru
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	target := RestoredSegmentInfo(decoded, 20, 30, 40, "target", 500)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5119eed8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a768b755` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

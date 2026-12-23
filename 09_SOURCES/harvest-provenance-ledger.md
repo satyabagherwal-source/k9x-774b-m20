@@ -21390,3 +21390,6 @@ Every entry in this ledger must capture:
 | `learn-github-storybookjs-storybook` | `https://github.com/storybookjs/storybook` | `7c4070b4` | Multi-dimensional audit evidence | 2026-12-23T16:33:49.176Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `8eeb9a6c` | Multi-dimensional audit evidence | 2026-12-23T16:33:59.411Z |
 | `learn-huggingface-sentence-transformers-all-minilm-l6-v2` | `https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-23T16:55:55.238Z |
+| `learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2` | `https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2` | `hf-cross-e` | Multi-dimensional audit evidence | 2026-12-23T17:08:59.648Z |
+| `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `300e8c5d` | Multi-dimensional audit evidence | 2026-12-23T17:09:08.301Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `29bef916` | Multi-dimensional audit evidence | 2026-12-23T17:09:17.489Z |
