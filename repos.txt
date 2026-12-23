@@ -6168,3 +6168,7 @@ https://github.com/jordond/MaterialKolor
 # --- Automatically Discovered by AI Scout Engine [2026-12-23T20:46:58.225Z] ---
 # [AI-AGENTS] Ryze-AI-Adgent/marketing-engineering-skills (5369 score) - Claude skills for marketing: 49 free marketing skills for Claude Code and claude
 https://github.com/Ryze-AI-Adgent/marketing-engineering-skills
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-23T22:05:07.880Z] ---
+# [HUGGINGFACE-AI-MODELS] sabicap/sabi-noema-1.5 (5670 score) - Verified Hugging Face Model: sabicap/sabi-noema-1.5 (367 likes, 2245 downloads)
+https://huggingface.co/sabicap/sabi-noema-1.5

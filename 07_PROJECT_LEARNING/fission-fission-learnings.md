@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source**: github ([https://github.com/fission/fission](https://github.com/fission/fission))  
-> **Source Version**: `8f11a1d6`  
+> **Source Version**: `419b1858`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T15:40:53.950Z  
+> **Timestamp**: 2026-12-23T22:05:27.018Z  
 > **Learning ID**: `learn-github-fission-fission`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fission/fission](https://github.com/fission/fission))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T15:40:53.943Z  
+> **Harvest Timestamp**: 2026-12-23T22:05:27.011Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Fast and Simple Serverless Functions for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 8958 stars
+- **Stars / Engagement**: 8957 stars
 
 ---
 
@@ -173,6 +173,9 @@ const (
 	// jsonpath='{.status.conditions}'` can tell snapshot-serving from
 	// fallback-serving without reading logs.
 	FunctionReasonToolAliasFallback = "ToolAliasFallback"
+	// The alias or target belongs to another Function, or the snapshot
+	// predates Tool opt-in. The MCP server removes any previous entry.
+	FunctionReasonToolAliasUnavailable = "ToolAliasUnavailable"
 
 	// Provisioned condition reasons (RFC-0026 provisioner).
 	FunctionReasonProvisionedSatisfied = "ProvisionedSatisfied" // ProvisionedReady >= ProvisionedTarget
@@ -212,19 +215,15 @@ const (
 	TimeTriggerReasonInvalidCron    = "InvalidCron" // cron failed the robfig/cron parser (CEL cannot express it)
 
 	// MessageQueueTrigger condition reasons
-	MessageQueueTriggerReasonSubscribed = "Subscribed"
+	MessageQueueTriggerReasonSubscribed      = "Subscribed"
+	MessageQueueTriggerReasonSubscribeFailed = "SubscribeFailed"
 	// MessageQueueTriggerReasonNotOwned: the head that held this trigger's
 	// subscription tore it down because a spec change moved the trigger to a
 	// different MQ type/kind — whether another head picks it up depends on that
 	// head being deployed.
 	MessageQueueTriggerReasonNotOwned = "NotOwned"
 
-	// CanaryConfig condition reasons (mirror Status string enum)
-	CanaryConfigReasonInProgress = "InProgress"
-	CanaryConfigReasonSucceeded  = "Succeeded"
-	CanaryConfigReasonFailed     = "Failed"
-	CanaryConfigReasonAborted    = "Aborted"
-	CanaryConfigReasonUnknown    = 
+	
 ```
 
 ### Core Architecture Module: `pkg/apis/core/v1/const.go`
@@ -709,6 +708,50 @@ func (spec EnvironmentSpec) EffectiveTerminationGracePeriod() int64 {
 
 ```
 
+### Core Architecture Module: `pkg/apis/core/v1/environment_ref.go`
+```
+// SPDX-FileCopyrightText: The Fission Authors
+//
+// SPDX-License-Identifier: Apache-2.0
+
+package v1
+
+// WithDefaultNamespace resolves a named environment relative to the function
+// or package that references it. An explicit namespace is preserved for validation.
+func (ref EnvironmentReference) WithDefaultNamespace(namespace string) EnvironmentReference {
+	if ref.Name != "" && ref.Namespace == "" {
+		ref.Namespace = namespace
+	}
+	return ref
+}
+
+// ReferencesEnvironment matches a named environment in the function's namespace.
+func (fn *Function) ReferencesEnvironment(namespace, name string) bool {
+	ref := fn.Spec.Environment.WithDefaultNamespace(fn.Namespace)
+	return fn.Namespace == namespace && ref.Name != "" && ref.Name == name && ref.Namespace == namespace
+}
+
+```
+
+### Core Architecture Module: `pkg/apis/core/v1/executor.go`
+```
+// SPDX-FileCopyrightText: The Fission Authors
+//
+// SPDX-License-Identifier: Apache-2.0
+
+package v1
+
+// GetExecutorType applies the Function API default without modifying an
+// informer object or a version snapshot. Unknown explicit types stay invalid.
+func (fn *Function) GetExecutorType() ExecutorType {
+	if t := fn.Spec.InvokeStrategy.ExecutionStrategy.ExecutorType; t != "" {
+		return t
+	}
+	return ExecutorTypePoolmgr
+}
+
+```
+
 ### Core Architecture Module: `pkg/apis/core/v1/functionalias.go`
 ```
 // SPDX-FileCopyrightText: The Fission Authors
@@ -863,157 +906,6 @@ func InternalAuthSecretName() string {
 
 ```
 
-### Core Architecture Module: `pkg/apis/core/v1/mountpath_validation.go`
-```
-// SPDX-FileCopyrightText: The Fission Authors
-//
-// SPDX-License-Identifier: Apache-2.0
-
-package v1
-
-import (
-	"errors"
-	"fmt"
-	"path"
-	"strings"
-)
-
-// CleanMountPath normalises a MountPath and reports whether it is usable.
-//
-// The value is RELATIVE to the /secrets or /configs root, never absolute
-// (RFC-0030 §4): generic pool pods share a fixed set of emptyDirs frozen at
-// pool creation, so the fetcher physically cannot materialise a file at an
-// arbitrary absolute path, and the container executor accepts the same
-// constraint rather than diverging per executor.
-//
-// It is exported because the fetcher must derive exactly the same directory the
-// webhook validated. Two implementations of "where does this go" would drift,
-// and the drift would only show up as files written somewhere nobody looks.
-func CleanMountPath(mountPath string) (string, error) {
-	if mountPath == "" {
-		return "", nil
-	}
-	if path.IsAbs(mountPath) {
-		return "", fmt.Errorf("mountPath %q must be relative: it is resolved under the shared secrets/configs root, not the container filesystem root", mountPath)
-	}
-	if strings.ContainsRune(mountPath, '\\') {
-		return "", fmt.Errorf("mountPath %q must not contain a backslash", mountPath)
-	}
-
-	cleaned := path.Clean(mountPath)
-	// path.Clean turns "a/../.." into ".." and "." into "."; both escape or
-	// collapse to the root, neither of which is a usable per-object directory.
-	if cleaned == "." || cleaned == ".." || strings.HasPrefix(cleaned, "../") {
-		return "", fmt.Errorf("mountPath %q must stay within the shared secrets/configs root", mountPath)
-	}
-	return cleaned, nil
-}
-
-// ObjectSubPath is the directory one referenced object's keys are written to,
-// relative to the shared /secrets or /configs root: MountPath when set, the
-// historical <namespace>/<name> otherwise.
-//
-// Exported so the fetcher derives exactly the directory admission validated.
-// Two implementations of "where does this go" would drift, and the drift would
-// surface only as files written somewhere nobody looks.
-func ObjectSubPath(mountPath, namespace, name string) (string, error) {
-	cleaned, err := CleanMountPath(mountPath)
-	if err != nil {
-		return "", err
-	}
-	if cleaned != "" {
-		return cleaned, nil
-	}
-	return path.Join(namespace, name), nil
-}
-
-// validateMountPaths applies the RFC-0030 §4 rules to a function's file
-// projections: each MountPath must be relative and confined, and no two
-// references of the same kind may resolve to the same directory.
-//
-// The duplicate rule is the part admission can enforce. The final path segment
-// written is the referenced object's DATA KEY, and keys are mutable after
-// admission, so a webhook cannot see them — two references sharing a directory
-// can have one object's later-added key overwrite a file the other wrote.
-// Rejecting the shared directory removes the half this layer can see; the
-// fetcher refuses to overwrite a file another object wrote in the same
-// specialization pass, which covers the keys admission cannot know about.
-//
-// Collisions are computed on the RESOLVED directory, not on MountPath alone. A
-// reference with no MountPath still occupies <namespace>/<name>, so an explicit
-// MountPath of "default/creds" collides with a reference to secret "creds" in
-// namespace "default" even though only one of the two sets the field. Checking
-// explicit values against each other would miss exactly that case while
-// claiming the directory is unshared.
-func (spec FunctionSpec) validateMountPaths() error {
-	var errs error
-
-	// Secrets and ConfigMaps land under DIFFERENT roots, so a path may repeat
-	// across the two kinds without colliding — track them separately.
-	seenSecret := map[string]string{}
-	seenConfig := map[string]string{}
-
-	for _, s := range spec.Secrets {
-		dir, err := ObjectSubPath(s.MountPath, s.Namespace, s.Name)
-		if err != nil {
-			errs = errors.Join(errs, MakeValidationErr(ErrorInvalidValue, "SecretReference.MountPath", s.MountPath, err.Error()))
-			continue
-		}
-		if prev, dup := seenSecret[dir]; dup {
-			errs = errors.Join(errs, MakeValidationErr(ErrorInvalidValue, "SecretReference.MountPath", s.MountPath,
-				fmt.Sprintf("resolves to %q, already used by secret %q; two secrets writing to one directory can overwrite each other's keys", dir, prev)))
-			continue
-		}
-		seenSecret[dir] = s.Name
-	}
-
-	for _, c := range spec.ConfigMaps {
-		dir, err := ObjectSubPath(c.MountPath, c.Namespace, c.Name)
-		if err != nil {
-			errs = errors.Join(errs, MakeValidationErr(ErrorInvalidValue, "ConfigMapReference.MountPath", c.MountPath, err.Error()))
-			continue
-		}
-		if prev, dup := seenConfig[dir]; dup {
-			errs = errors.Join(errs, MakeValidationErr(ErrorInvalidValue, "ConfigMapReference.MountPath", c.MountPath,
-				fmt.Sprintf("resolves to %q, already used by configmap %q; two configmaps writing to one directory can overwrite each other's keys", dir, prev)))
-			continue
-		}
-		seenConfig[dir] = c.Name
-	}
-
-	return errs
-}
-
-```
-
-### Core Architecture Module: `pkg/apis/core/v1/ownerref.go`
-```
-// SPDX-FileCopyrightText: The Fission Authors
-//
-// SPDX-License-Identifier: Apache-2.0
-
-package v1
-
-import (
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-)
-
-// FunctionOwnerRef is the ownerRef an RFC-0025 object (FunctionVersion,
-// FunctionAlias) carries back to the Function it belongs to, so the garbage
-// collector removes it along with that Function; Controller and
-// BlockOwnerDeletion are left unset because no controller adopts these
-// objects and Function deletion must never block on them.
-func FunctionOwnerRef(fn *Function) metav1.OwnerReference {
-	return metav1.OwnerReference{
-		APIVersion: SchemeGroupVersion.String(),
-		Kind:       "Function",
-		Name:       fn.Name,
-		UID:        fn.UID,
-	}
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1041,236 +933,26 @@ func FunctionOwnerRef(fn *Function) metav1.OwnerReference {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8f11a1d6` (2026-12-22)
-**Commit Message**: Preserve pool Deployment identity and async version pins (#3774)
+### Incident Patch 1: `56ac4104` (2026-12-22)
+**Commit Message**: Builder: validate commands, cancel interrupted builds and retain diagnostics (#3783)
 
-Keep specialization on a single Environment revision and protect Deployment updates and deletions against replacement. Preserve immutable selectors during pool updates.
-
-Retry missing async routes on the pinned version until a direct API read confirms deletion.
-
-**File**: `.github/workflows/tlc.yaml` (modified, +6/-2)
-```diff
-@@ -7,8 +7,10 @@ on:
-     paths:
-       - 'docs/rfc/specs/**'
-       - 'pkg/executor/funcreconciler/**'
--      - 'pkg/executor/executortype/poolmgr/reconciler*.go'
-+      - 'pkg/executor/executortype/poolmgr/**'
-       - 'pkg/versioning/aliascontroller*.go'
-+      - 'pkg/router/async.go'
-+      - 'pkg/router/asyncinvoke/deliverer*.go'
-       - 'pkg/statestore/**'
-       - 'pkg/workflow/**'
-       - 'hack/run-tlc.sh'
-@@ -19,8 +21,10 @@ on:
-     paths:
-       - 'docs/rfc/specs/**'
-       - 'pkg/executor/funcreconciler/**'
--      - 'pkg/executor/executortype/poolmgr/reconciler*.go'
-+      - 'pkg/executor/executortype/poolmgr/**'
-       - 'pkg/versioning/aliascontroller*.go'
-+      - 'pkg/router/async.go'
-+      - 'pkg/router/asyncinvoke/deliverer*.go'
-       - 'pkg/statestore/**'
-       - 'pkg/workflow/**'
-       - 'hack/run-tlc.sh'
-```
-
-**File**: `docs/rfc/specs/README.md` (modified, +60/-0)
-```diff
-@@ -17,6 +17,10 @@ The specs are the design source of truth for these protocols: change the protoco
- | `funcdispatch.tla` | Function deletion, backend transitions and finalizer retries | Executor |
- | `poolreplay.tla` | Repeated Function events after pod adoption | Pool manager |
- | `aliasdrift.tla` | Environment changes during alias resolution | RFC-0025 |
-+| `poolenv.tla` | Consistent environment reads during specialization and deployment updates | Pool manager |
-+| `pooldeployment.tla` | Pool Deployment updates, adoption and deletion | Pool manager |
-+| `poolselector.tla` | Immutable selectors for plain and per-image pools | Pool manager |
-+| `asyncpin.tla` | Async delivery during a version route miss | Router |
- 
- ## RFC-0024 async dispatcher
- 
-@@ -164,3 +168,59 @@ It excludes permanent watch failures and changes to multiple environments.
- - `aliasdrift-name.cfg` ignores the named target until resolution reaches the cache and violates `NameMapped`.
- - `aliasdrift-target.cfg` drops a digest resolution event and violates `Converged`.
- - `aliasdrift-patch.cfg` accepts a stale status patch and violates `CurrentWrite`.
-+
-+## Pool Environment snapshots
-+
-+`poolenv` checks that a specialization uses one Environment revision from pod selection through cache publication.
-+An update can publish a new revision for the next request.
-+Building a pod template must leave the shared Environment annotations intact.
-+The model covers one update and one specialization.
-+It assumes callers do not mutate a published Environment.
-+
-+- `poolenv-reload.cfg` reads a different environment after pod selection and violates `E1OneEnvironment`.
-+- `poolenv-alias.cfg` writes template annotations into the shared environment and violates `E2NoTemplateWrites`.
-+
-+## Pool Deployment changes
-+
-+`pooldeployment` checks one writer and one competing change to a Deployment.
-+A status change may have advanced the resource version since pool creation.
-+The pool manager reads the current Deployment, checks its identity and sends its resource version with the update.
-+A failed write leaves the previous environment active.
-+Deletion checks the UID because a replacement can reuse the name.
-+The model assumes atomic Kubernetes requests.
-+The fake-client tests also check finalizers and the environment and image labels on startup adoption.
-+Run `go test -race -run TestPoolDeployment ./pkg/executor/executortype/poolmgr`.
-+
-+- `pooldeployment-adopt.cfg` accepts a replacement before the write and violates `P1KeepReplacement`.
-+- `pooldeployment-delete.cfg` deletes by name alone and violates `P1KeepReplacement`.
-+- `pooldeployment-blind.cfg` overwrites a concurrent update and violates `P2NoLostWrite`.
-+- `pooldeployment-cached.cfg` reuses a stale resource version and violates `P3CurrentRead`.
-+- `pooldeployment-error.cfg` publishes an unsuccessful update and violates `P4PublishOnSuccess`.
-+
-+## Pool selectors
-+
-+The `poolselector` model checks one Environment with a plain pool and two possible image hashes.
-+It checks that label edits preserve the selector and that the pod template still matches it.
-+New plain pools exclude image pods even when the Environment has a reserved hash label.
-+Legacy Deployments keep their original selectors until recreation.
-+This pins any user labels in those selectors on warm pods and leaves legacy plain selectors broad.
-+The model excludes controller timing and assumes valid initial pool identity.
-+See `TestPoolSelector`, `TestLegacyPoolSelector`, and the Kubernetes test `TestEnvPoolsizeUpdate`.
-+
-+- `poolselector-mutable.cfg` includes editable labels in a new selector and violates `Immutable`.
-+- `poolselector-overlap.cfg` lets a new plain pool select image pods and violates `Isolated`.
-+- `poolselector-legacy.cfg` replaces a legacy selector during an update and violates `Immutable`.
-+- `poolselector-hash.cfg` copies an Environment image hash into a plain pod and violates `Routing`.
-+
-+## Async version pins
-+
-+`asyncpin` models one queued call to v1 after the live function moves to v2.
-+A router can miss the v1 route while v1 still exists.
-+Only a marked route miss and a direct API read that confirms deletion permit a call to v2.
-+A live version or a failed read keeps the pin for retry.
-+The model checks one retry after recovery and assumes version names are stable.
-+It excludes ambiguous network failures after execution.
-+
-+- `asyncpin-miss.cfg` treats a route miss as deletion and violates `Pinned`.
-+- `asyncpin-error.cfg` falls back after a failed read and violates `Pinned`.
-+- `asyncpin-marker.cfg` retries a function-generated 404 on v2 and violates `SingleCall`.
-```
-
-**File**: `docs/rfc/specs/asyncpin-error.cfg` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    VerifyGone = TRUE
-+    FailClosed = FALSE
-+    CheckMarker = TRUE
-+INVARIANT Pinned SingleCall Recovered
-```
-
-**File**: `docs/rfc/specs/asyncpin-marker.cfg` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    VerifyGone = TRUE
-+    FailClosed = TRUE
-+    CheckMarker = FALSE
-+INVARIANT Pinned SingleCall Recovered
-```
-
-**File**: `docs/rfc/specs/asyncpin-miss.cfg` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    VerifyGone = FALSE
-+    FailClosed = TRUE
-+    CheckMarker = TRUE
-+INVARIANT Pinned SingleCall Recovered
-```
-
-**File**: `docs/rfc/specs/asyncpin.cfg` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    VerifyGone = TRUE
-+    FailClosed = TRUE
-+    CheckMarker = TRUE
-+INVARIANT Pinned SingleCall Recovered
-```
-
-**File**: `docs/rfc/specs/asyncpin.tla` (added, +40/-0)
-```diff
-@@ -0,0 +1,40 @@
-+--------------------------- MODULE asyncpin ---------------------------
-+(* An enqueue pins v1. The live Function now serves v2. A router replica
-+   may lack the v1 route even while v1 exists. One retry is modeled. *)
-+EXTENDS Naturals, Sequences
-+CONSTANTS VerifyGone, FailClosed, CheckMarker
-+VARIABLES version, route, readOK, phase, attempts, called
-+vars == <<version, route, readOK, phase, attempts, called>>
-+Init ==
-+    /\ version \in {"live", "deleted"}
-+    /\ route \in {"miss", "function404", "ok"}
-+    /\ readOK \in BOOLEAN
-+    /\ phase = "post" /\ attempts = 0 /\ called = <<>>
-+
-+Post ==
-+    /\ phase = "post"
-+    /\ called' = IF route = "miss" THEN called ELSE Append(called, "v1")
-+    /\ phase' = IF route = "miss" \/ (~CheckMarker /\ route = "function404")
-+                THEN "check" ELSE "done"
-+    /\ attempts' = attempts + 1
-+    /\ UNCHANGED <<version, route, readOK>>
-+
-+Check ==
-+    /\ phase = "check"
-+    /\ LET fallback == ~VerifyGone \/ (readOK /\ version = "deleted") \/ (~readOK /\ ~FailClosed)
-+       IN /\ called' = IF fallback THEN Append(called, "v2") ELSE called
-+          /\ phase' = IF fallback THEN "done" ELSE "retry"
-+    /\ UNCHANGED <<version, route, readOK, attempts>>
-+
-+Recover ==
-+    /\ phase = "retry" /\ attempts = 1
-+    /\ readOK' = TRUE
-+    /\ route' = IF version = "live" THEN "ok" ELSE "miss"
-+    /\ phase' = "post"
-+    /\ UNCHANGED <<version, called, attempts>>
-+
-+Next == Post \/ Check \/ Recover
-+Pinned == (called = <<"v2">>) => (version = "deleted" /\ readOK)
-+SingleCall == Len(called) <= 1
-+Recovered == attempts = 2 /\ phase \in {"done", "retry"} => Len(called) = 1
-+=======================================================================
-```
-
-**File**: `docs/rfc/specs/pooldeployment-adopt.cfg` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS FreshRead = TRUE
-+          MatchUID = FALSE
-+          UseVersion = TRUE
-+          DeleteUID = TRUE
-+          PublishOnError = FALSE
-+INVARIANTS P1KeepReplacement
-```
-
----
-
-### Incident Patch 2: `26780221` (2026-12-22)
-**Commit Message**: Versioning: detect environment drift and reconcile same-name replacements (#3773)
-
-* versioning: reconcile environment drift across alias cache updates
+* builder: return failed build logs without replaying HTTP 500 responses
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
-* versioning: handle same-name replacements in publishing and retention
+* builder: drain both streams, stop canceled builds and bound stored logs
+
+Stream output to pod logs through a single writer. Retain the latest 128 KiB for the HTTP reply and Package status, including responses from older builders.
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
-* specs: check alias drift and concurrent status writes with TLC
+* builder: restrict command selection and scope cleanup to one build
+
+Keep the standard commands and both build.sh forms. Require explicit approval for other wrappers. Filter signing variables and stage each source under a bounded, unique name.
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+* cli: verify local builder wrapper approval against the image ID
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
@@ -1278,174 +960,507 @@ Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/tlc.yaml` (modified, +2/-0)
+**File**: `docs/builder-commands.md` (added, +38/-0)
 ```diff
-@@ -8,6 +8,7 @@ on:
-       - 'docs/rfc/specs/**'
-       - 'pkg/executor/funcreconciler/**'
-       - 'pkg/executor/executortype/poolmgr/reconciler*.go'
-+      - 'pkg/versioning/aliascontroller*.go'
-       - 'pkg/statestore/**'
-       - 'pkg/workflow/**'
-       - 'hack/run-tlc.sh'
-@@ -19,6 +20,7 @@ on:
-       - 'docs/rfc/specs/**'
-       - 'pkg/executor/funcreconciler/**'
-       - 'pkg/executor/executortype/poolmgr/reconciler*.go'
-+      - 'pkg/versioning/aliascontroller*.go'
-       - 'pkg/statestore/**'
-       - 'pkg/workflow/**'
-       - 'hack/run-tlc.sh'
+@@ -0,0 +1,38 @@
++# Builder command policy
++
++The builder manager checks the effective command before it fetches source.
++A nonempty Package `spec.buildcmd` takes precedence over Environment `spec.builder.command`.
++The builder checks each HTTP request independently.
++Use the exact spelling in the first column.
++
++| Command | Execution in an updated builder |
++| --- | --- |
++| Empty or `/build` | `/build` |
++| `build` or `/usr/local/bin/build` | `/usr/local/bin/build` |
++| `./build.sh` | The executable script in the source directory |
++| `sh build.sh` | `/bin/sh ./build.sh` in the source directory |
++| Approved absolute path | The configured wrapper without arguments |
++
++## Upgrade
++
++Check existing Package and Environment commands before you update the manager.
++Move custom build steps and arguments into an executable wrapper in the builder image.
++Use a clean absolute path without whitespace or shell operators, for example `/opt/acme/build`.
++Set `FISSION_BUILDER_COMMAND` in the builder image and `spec.builder.command` in the Environment to that path.
++Omit the Package override or set it to the same path.
++For local builds, use the same image and pass the exact path to `--buildcmd`.
++The CLI checks the wrapper against the image configuration and starts the image by ID.
++Setting the variable on the host does not approve a wrapper.
++
++Update the builder binary in each environment image.
++The new manager restricts requests it sends to older images.
++Older images still apply their original command rules to direct requests and use their original executable search path.
++
++## Trust boundary
++
++Restrict write access to Environments and builder images.
++Only use shared builders for trusted source.
++Scripts and package managers can run source code with the permissions of the builder.
++The builder removes Fission signing keys from the child environment.
++This does not isolate the child from other files, processes or network services.
++Use prebuilt deployment packages for untrusted source.
 ```
 
-**File**: `docs/rfc/specs/README.md` (modified, +15/-0)
+**File**: `docs/rfc/specs/buildlog-head.cfg` (added, +7/-0)
 ```diff
-@@ -16,6 +16,7 @@ The specs are the design source of truth for these protocols: change the protoco
- | `aliasrefresh.tla` | Sticky keys and replacement alias weights on both listeners | RFC-0013 and RFC-0025 |
- | `funcdispatch.tla` | Function deletion, backend transitions and finalizer retries | Executor |
- | `poolreplay.tla` | Repeated Function events after pod adoption | Pool manager |
-+| `aliasdrift.tla` | Environment changes during alias resolution | RFC-0025 |
+@@ -0,0 +1,7 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    LimitSender = TRUE
++    LimitStatus = TRUE
++    KeepTail = FALSE
++INVARIANT SmallReply FitsStatus Diagnostic ShortIntact
+```
+
+**File**: `docs/rfc/specs/buildlog-legacy.cfg` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    LimitSender = TRUE
++    LimitStatus = FALSE
++    KeepTail = TRUE
++INVARIANT SmallReply FitsStatus Diagnostic ShortIntact
+```
+
+**File**: `docs/rfc/specs/buildlog-sender.cfg` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    LimitSender = FALSE
++    LimitStatus = TRUE
++    KeepTail = TRUE
++INVARIANT SmallReply FitsStatus Diagnostic ShortIntact
+```
+
+**File**: `docs/rfc/specs/buildlog.cfg` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    LimitSender = TRUE
++    LimitStatus = TRUE
++    KeepTail = TRUE
++INVARIANT SmallReply FitsStatus Diagnostic ShortIntact
+```
+
+**File**: `docs/rfc/specs/buildlog.checks` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++buildlog-sender:SmallReply
++buildlog-legacy:FitsStatus
++buildlog-head:Diagnostic
+```
+
+**File**: `docs/rfc/specs/buildlog.md` (added, +16/-0)
+```diff
+@@ -0,0 +1,16 @@
++# Build log retention
++
++`buildlog` models a builder reply and a Package status update with a budget of three symbols.
++A legacy builder sends all output.
++The manager can append one symbol before it saves the status.
++The model checks both size limits and preservation of short logs and the last builder diagnostic.
++The diagnostic guarantee assumes that the extra message fits alongside the diagnostic and truncation notice.
++The model excludes JSON encoding and the size of other Package fields.
++
++The implementation retains up to 128 KiB including a notice when earlier output is omitted.
++`TestBuildLogTail` checks UTF-8 boundaries and the full pod stream.
++`TestPackageStatusBoundsLegacyBuildLog` exercises the status write with an oversized reply.
++
++- `buildlog-sender.cfg` sends an oversized response and violates `SmallReply`.
++- `buildlog-legacy.cfg` stores an oversized legacy reply and violates `FitsStatus`.
++- `buildlog-head.cfg` loses the final diagnostic and violates `Diagnostic`.
+```
+
+**File**: `docs/rfc/specs/buildlog.tla` (added, +37/-0)
+```diff
+@@ -0,0 +1,37 @@
++-------------------------- MODULE buildlog --------------------------
++(* Each element represents a byte. ! is a final diagnostic, # the
++   truncation notice. A legacy builder can return an unlimited log.
++   The manager can append another message after receiving the reply. *)
++EXTENDS Naturals, Sequences
++CONSTANTS LimitSender, LimitStatus, KeepTail
++VARIABLES phase, legacy, stream, reply, stored
++vars == <<phase, legacy, stream, reply, stored>>
++Budget == 3
++Limit(s) ==
++    IF Len(s) <= Budget THEN s
++    ELSE IF KeepTail THEN <<"#">> \o SubSeq(s, Len(s) - Budget + 2, Len(s))
++         ELSE SubSeq(s, 1, Budget - 1) \o <<"#">>
++Init ==
++    /\ legacy \in BOOLEAN /\ phase = "write"
++    /\ stream = <<>> /\ reply = <<>> /\ stored = <<>>
++Write ==
++    /\ phase = "write" /\ Len(stream) < 5
++    /\ stream' = Append(stream, "x")
++    /\ UNCHANGED <<phase, legacy, reply, stored>>
++Send ==
++    /\ phase = "write" /\ phase' = "receive"
++    /\ stream' = Append(stream, "!")
++    /\ reply' = IF legacy \/ ~LimitSender THEN stream' ELSE Limit(stream')
++    /\ UNCHANGED <<legacy, stored>>
++Commit ==
++    /\ phase = "receive" /\ phase' = "done"
++    /\ \E extra \in {<<>>, <<"m">>} :
++          /\ stored' = IF LimitStatus THEN Limit(reply \o extra) ELSE reply \o extra
++          /\ stream' = stream \o extra
++    /\ UNCHANGED <<legacy, reply>>
++Next == Write \/ Send \/ Commit
++SmallReply == legacy \/ Len(reply) <= Budget
++FitsStatus == Len(stored) <= Budget
++Diagnostic == phase = "done" => \E i \in 1..Len(stored) : stored[i] = "!"
++ShortIntact == (phase = "done" /\ Len(stream) <= Budget) => stored = stream
++=====================================================================
+```
+
+---
+
+### Incident Patch 2: `4cb1a557` (2026-12-22)
+**Commit Message**: Router: isolate live and pinned address lookups and trace rollback probes (#3776)
+
+* router: use the same Function identity for address lookup and publication
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+* integration: bound each rollback probe and report HTTP progress
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+* specs: check address cache ownership across version and UID changes
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+* poolmgr: retire stale warm pods across executor rollouts
+
+An earlier ReplicaSet can already be at zero when the runtime changes. Include its survivors only when the retiring runtime differs from the live Environment and Deployment. Keep teardown scoped to the original ReplicaSet.
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+* router: preserve streaming deadlines during cold starts
+
+Keep the stream watchdog and caller in control of address resolution. A classic function deadline can otherwise abort every specialization. Cover cancellation, policy changes and retries with fake time and a bounded TLA+ model.
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+* router: identify resync corrections and isolate global drift checks
+
+Run the two te
+
+**File**: `.github/workflows/tlc.yaml` (modified, +4/-0)
+```diff
+@@ -9,6 +9,8 @@ on:
+       - 'pkg/executor/funcreconciler/**'
+       - 'pkg/executor/executortype/poolmgr/**'
+       - 'pkg/versioning/aliascontroller*.go'
++      - 'pkg/router/functionServiceMap.go'
++      - 'pkg/router/resolver_executor.go'
+       - 'pkg/router/async.go'
+       - 'pkg/router/asyncinvoke/deliverer*.go'
+       - 'pkg/statestore/**'
+@@ -23,6 +25,8 @@ on:
+       - 'pkg/executor/funcreconciler/**'
+       - 'pkg/executor/executortype/poolmgr/**'
+       - 'pkg/versioning/aliascontroller*.go'
++      - 'pkg/router/functionServiceMap.go'
++      - 'pkg/router/resolver_executor.go'
+       - 'pkg/router/async.go'
+       - 'pkg/router/asyncinvoke/deliverer*.go'
+       - 'pkg/statestore/**'
+```
+
+**File**: `docs/rfc/specs/README.md` (modified, +31/-0)
+```diff
+@@ -22,6 +22,8 @@ The specs are the design source of truth for these protocols: change the protoco
+ | `poolselector.tla` | Immutable selectors for plain and per-image pools | Pool manager |
+ | `asyncpin.tla` | Async delivery during a version route miss | Router |
+ | `imageadoption.tla` | Idle image Deployments after executor restart | RFC-0012 pool manager |
++| `addressowner.tla` | Router address publication and concurrent resolution across Function changes | RFC-0002, RFC-0025 |
++| `streamstart.tla` | Cold start deadlines for streaming requests | Router |
  
  ## RFC-0024 async dispatcher
  
-@@ -149,3 +150,17 @@ A generation change or a separate configuration refresh must recycle the pod.
- The model excludes alias retention and assumes a stable Function UID.
- 
- - `poolreplay-blind.cfg` refreshes on every repeat observation and violates `ReplaySafe`.
+@@ -243,3 +245,32 @@ See `TestImageDeploymentAdoption`, `TestImagePoolDeleteRetry` and `TestPoolDeplo
+ - `imageadoption-attached.cfg` ignores the first request and violates `KeepAttached`.
+ - `imageadoption-blind.cfg` deletes after replacement or ownership change and violates `KeepForeign`.
+ - `imageadoption-drop.cfg` abandons cleanup after one failure and violates `ReclaimIdle`.
 +
-+## Alias resolution and environment changes
++## Router address ownership
 +
-+`aliasdrift` checks both orders of an environment update and the first resolved target reaching the alias cache.
-+A name pin permits the environment watch to enqueue immediately from the spec.
-+A digest pin requires another reconciliation when the resolved name becomes visible.
-+Once both events arrive and the queue drains, the alias must report the changed generation.
-+The model separately checks that an outdated status patch cannot overwrite a concurrent target edit.
-+It assumes a visible version snapshot, successful cache reads and delivery of both events.
-+It excludes permanent watch failures and changes to multiple environments.
++`addressowner` models one namespace and name with two UIDs, two generations and a pinned version.
++A handler can hold generation one while a fresh read selects generation two.
++A pinned caller can arrive while the live lookup is in progress.
++A delayed invalidation can follow a replacement.
++The address must be stored under the identity actually sent to the executor.
++A replacement cannot reuse the previous address or lose its entry to the previous owner.
++A pinned follower must find its own result after successful publication.
++The model assumes successful RPCs and excludes cache expiry, pool admission and network errors.
++`TestAddressOwnerReplacement`, `TestAddressOwnerPinnedFlight` and `TestAddressOwnerRefresh` cover these cases in Go.
 +
-+- `aliasdrift-name.cfg` ignores the named target until resolution reaches the cache and violates `NameMapped`.
-+- `aliasdrift-target.cfg` drops a digest resolution event and violates `Converged`.
-+- `aliasdrift-patch.cfg` accepts a stale status patch and violates `CurrentWrite`.
++- `addressowner-reuse.cfg` omits UID and violates `NoReuse`.
++- `addressowner-evict.cfg` lets a late invalidation erase the replacement and violates `PreserveNew`.
++- `addressowner-join.cfg` combines live and pinned lookups and violates `PinnedResult`.
++- `addressowner-stale.cfg` refreshes after selecting the cache key and violates `PublishedUnderTarget`.
++
++## Streaming cold starts
++
++`streamstart` models a three-tick cold start and a two-tick classic function timeout.
++Canceling specialization discards its progress, so a second attempt with the same deadline also fails.
++A streaming request can wait for the pod while the stream watchdog and caller still bound the wait.
++Idle expiry, maximum duration and disconnect each occur at tick one in separate scenarios.
++The model stops at address resolution and assumes the executor can finish within its own specialization limit.
++
++- `streamstart-splittimeout.cfg` applies the classic timeout to both streaming attempts and violates `StreamProgress`.
++- `streamstart-honorparent.cfg` ignores stream cancellation and violates `ParentBound`.
++- `streamstart-boundclassic.cfg` drops the classic deadline and violates `ClassicBound`.
 ```
 
-**File**: `docs/rfc/specs/aliasdrift-name.cfg` (added, +7/-0)
+**File**: `docs/rfc/specs/addressowner-evict.cfg` (added, +7/-0)
 ```diff
 @@ -0,0 +1,7 @@
 +INIT Init
 +NEXT Next
 +CONSTANTS
-+  ReadSpec = FALSE
-+  WatchTarget = TRUE
-+  GuardPatch = TRUE
-+INVARIANT NameMapped Converged CurrentWrite
++    CacheUID = FALSE
++    FlightVersion = TRUE
++    RefreshFirst = TRUE
++INVARIANT PreserveNew
 ```
 
-**File**: `docs/rfc/specs/aliasdrift-patch.cfg` (added, +7/-0)
+**File**: `docs/rfc/specs/addressowner-join.cfg` (added, +7/-0)
 ```diff
 @@ -0,0 +1,7 @@
 +INIT Init
 +NEXT Next
 +CONSTANTS
-+  ReadSpec = TRUE
-+  WatchTarget = TRUE
-+  GuardPatch = FALSE
-+INVARIANT NameMapped Converged CurrentWrite
++    CacheUID = TRUE
++    FlightVersion = FALSE
++    RefreshFirst = TRUE
++INVARIANT PinnedResult
 ```
 
-**File**: `docs/rfc/specs/aliasdrift-target.cfg` (added, +7/-0)
+**File**: `docs/rfc/specs/addressowner-reuse.cfg` (added, +7/-0)
 ```diff
 @@ -0,0 +1,7 @@
 +INIT Init
 +NEXT Next
 +CONSTANTS
-+  ReadSpec = TRUE
-+  WatchTarget = FALSE
-+  GuardPatch = TRUE
-+INVARIANT NameMapped Converged CurrentWrite
++    CacheUID = FALSE
++    FlightVersion = TRUE
++    RefreshFirst = TRUE
++INVARIANT NoReuse
 ```
 
-**File**: `docs/rfc/specs/aliasdrift.cfg` (added, +7/-0)
+**File**: `docs/rfc/specs/addressowner-stale.cfg` (added, +7/-0)
 ```diff
 @@ -0,0 +1,7 @@
 +INIT Init
 +NEXT Next
 +CONSTANTS
-+  ReadSpec = TRUE
-+  WatchTarget = TRUE
-+  GuardPatch = TRUE
-+INVARIANT NameMapped Converged CurrentWrite
++    CacheUID = TRUE
++    FlightVersion = TRUE
++    RefreshFirst = FALSE
++INVARIANT PublishedUnderTarget
 ```
 
-**File**: `docs/rfc/specs/aliasdrift.tla` (added, +35/-0)
+**File**: `docs/rfc/specs/addressowner.cfg` (added, +7/-0)
 ```diff
-@@ -0,0 +1,35 @@
-+------------------------- MODULE aliasdrift -------------------------
-+(* A status write has resolved the target against generation one. The
-+   environment and alias informers may observe their updates in either order.
-+   One in-flight status patch may also race a spec update. *)
-+CONSTANTS ReadSpec, WatchTarget, GuardPatch
-+VARIABLES pin, seen, env, queued, drift, stale, wrote
-+vars == <<pin,seen,env,queued,drift,stale,wrote>>
+@@ -0,0 +1,7 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    CacheUID = TRUE
++    FlightVersion = TRUE
++    RefreshFirst = TRUE
++INVARIANT NoReuse PinnedResult PreserveNew PublishedUnderTarget
+```
+
+**File**: `docs/rfc/specs/addressowner.tla` (added, +50/-0)
+```diff
+@@ -0,0 +1,50 @@
++------------------------- MODULE addressowner -------------------------
++(* One namespace/name. B replaces A at generation 1. A pinned projection
++   of A can have the same UID and generation as its live counterpart.
++   Each request resolves successfully unless it follows another request.
++   Keep addresses distinct to observe incorrect reuse even if DNS collides. *)
++CONSTANTS CacheUID, FlightVersion, RefreshFirst
++VARIABLES phase, cache, flight, waiting, answer
++vars == <<phase, cache, flight, waiting, answer>>
++Live == <<"A", 1, "live">>
++Pin == <<"A", 1, "pinned">>
++New == <<"B", 1, "live">>
++Update == <<"A", 2, "live">>
++Targets == {Live, Pin, New, Update}
++Key(t) == <<IF CacheUID THEN t[1] ELSE "same", t[2], t[3]>>
++Lock(t) == <<t[1], t[2], IF FlightVersion THEN t[3] ELSE "same">>
++(* The handler captured generation 1 before the manager observed generation 2. *)
++Snapshot(t) == IF t = Update THEN Live ELSE t
++Selected(t) == IF RefreshFirst THEN t ELSE Snapshot(t)
++Empty == [k \in {Key(t) : t \in Targets} |-> <<"none", 0, "none">>]
 +Init ==
-+    /\ pin \in {"name","digest"}
-+    /\ seen = FALSE /\ env = FALSE /\ queued = FALSE /\ drift = FALSE
-+    /\ stale \in BOOLEAN /\ wrote = FALSE
-+Environment ==
-+    /\ ~env
-+    /\ env' = TRUE
-+    /\ queued' = (queued \/ seen \/ (pin = "name" /\ ReadSpec))
-+    /\ UNCHANGED <<pin,seen,drift,stale,wrote>>
-+Target ==
-+    /\ ~seen
-+    /\ seen' = TRUE
-+    /\ queued' = (queued \/ WatchTarget)
-+    /\ UNCHANGED <<pin,env,drift,stale,wrote>>
-+Drain ==
-+    /\ queued
-+    /\ drift' = env
-+    /\ queued' = FALSE
-+    /\ UNCHANGED <<pin,seen,env,stale,wrote>>
-+Patch ==
-+    /\ ~wrote /\ (~stale \/ ~GuardPatch)
-+    /\ wrote' = TRUE
-+    /\ UNCHANGED <<pin,seen,env,queued,drift,stale>>
-+Next == Environment \/ Target \/ Drain \/ Patch
-+NameMapped == pin = "name" /\ env /\ ~seen => queued \/ drift
-+Converged == env /\ seen /\ ~queued => drift
-+CurrentWrite == wrote => ~stale
-+====================================================================
++    /\ phase = "start" /\ cache = Empty /\ flight = Live
++    /\ waiting = FALSE /\ answer = <<"none", 0, "none">>
++Start ==
++    /\ phase = "start" /\ phase' = "running"
++    /\ flight' \in Targets
++    /\ UNCHANGED <<cache, waiting, answer>>
++Join ==
++    /\ phase = "running" /\ phase' = "joined"
++    /\ waiting' = (Lock(Selected(flight)) = Lock(Pin))
++    /\ UNCHANGED <<cache, flight, answer>>
++Publish ==
++    /\ phase \in {"running","joined"} /\ phase' = "published"
++    /\ LET key == Key(Selected(flight))
++       IN cache' = [cache EXCEPT ![key] = flight]
++    /\ UNCHANGED <<flight, waiting, answer>>
++Read ==
++    /\ phase = "published" /\ phase' = "read"
++    /\ answer' = IF waiting THEN cache[Key(Pin)] ELSE cache[Key(New)]
++    /\ UNCHANGED <<cache, flight, waiting>>
++Invalidate ==
++    /\ phase = "published" /\ phase' = "removed"
++    /\ cache' = [cache EXCEPT ![Key(Live)] = <<"none", 0, "none">>]
++    /\ UNCHANGED <<flight, waiting, answer>>
++Next == Start \/ Join \/ Publish \/ Read \/ Invalidate
++        \/ (phase \in {"read","removed"} /\ UNCHANGED vars)
++NoReuse == phase = "read" /\ ~waiting => answer \in {<<"none", 0, "none">>,New}
++PinnedResult == phase = "read" /\ waiting => answer = Pin
++PreserveNew == phase = "removed" /\ flight = New => cache[Key(New)] = New
++PublishedUnderTarget == phase = "published" => cache[Key(flight)] = flight
++=======================================================================
 ```
 
-**File**: `hack/run-tlc.sh` (modified, +4/-1)
+---
+
+### Incident Patch 3: `2e0e293c` (2026-12-23)
+**Commit Message**: cli: isolate local rebuilds and select plugins in executable search order (#3798)
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+**File**: `docs/rfc/specs/localreload-bindings.cfg` (added, +9/-0)
 ```diff
-@@ -63,7 +63,7 @@ tlc() {
- 
- fail=0
- 
--for cfg in queue.cfg workflowfold.cfg workflowbranch.cfg eventlogsub.cfg quota.cfg aliasgc.cfg routeowner.cfg aliasowner.cfg aliasrefresh.cfg funcdispatch.cfg poolreplay.cfg; do
-+for cfg in queue.cfg workflowfold.cfg workflowbranch.cfg eventlogsub.cfg quota.cfg aliasgc.cfg routeowner.cfg aliasowner.cfg aliasrefresh.cfg funcdispatch.cfg poolreplay.cfg aliasdrift.cfg; do
-   spec="$(basename "${cfg}" .cfg).tla"
-   echo "=== TLC (must pass): ${cfg} ==="
-   if tlc "${cfg}" "${spec}"; then
-@@ -85,6 +85,9 @@ for pair in "queue-unguarded:NoOrphanedCurrentDelivery" \
-   "funcdispatch-uid:ReplacementProtected" \
-   "funcdispatch-drain:DrainSafe" \
-   "poolreplay-blind:ReplaySafe" \
-+  "aliasdrift-name:NameMapped" \
-+  "aliasdrift-target:Converged" \
-+  "aliasdrift-patch:CurrentWrite" \
-   "aliasrefresh-cascade:StickyCurrent" \
-   "aliasrefresh-sticky:StickyCurrent" \
-   "aliasrefresh-internal:SplitCurrent" \
+@@ -0,0 +1,9 @@
++INIT Init
++NEXT Next
++CONSTANT Fault = "bindings"
++INVARIANT Isolated
++INVARIANT NoOrphans
++INVARIANT Recoverable
++INVARIANT ExitOwnership
++INVARIANT BindingLifetime
++INVARIANT NoAbandonedCreate
+```
+
+**File**: `docs/rfc/specs/localreload-cancel.cfg` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++INIT Init
++NEXT Next
++CONSTANT Fault = "cancel"
++INVARIANT Isolated
++INVARIANT NoOrphans
++INVARIANT Recoverable
++INVARIANT ExitOwnership
++INVARIANT BindingLifetime
++INVARIANT NoAbandonedCreate
+```
+
+**File**: `docs/rfc/specs/localreload-early.cfg` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++INIT Init
++NEXT Next
++CONSTANT Fault = "early"
++INVARIANT Isolated
++INVARIANT NoOrphans
++INVARIANT Recoverable
++INVARIANT ExitOwnership
++INVARIANT BindingLifetime
++INVARIANT NoAbandonedCreate
+```
+
+**File**: `docs/rfc/specs/localreload-keep.cfg` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++INIT Init
++NEXT Next
++CONSTANT Fault = "keep"
++INVARIANT Isolated
++INVARIANT NoOrphans
++INVARIANT Recoverable
++INVARIANT ExitOwnership
++INVARIANT BindingLifetime
++INVARIANT NoAbandonedCreate
+```
+
+**File**: `docs/rfc/specs/localreload-lostCleanup.cfg` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++INIT Init
++NEXT Next
++CONSTANT Fault = "lostCleanup"
++INVARIANT Isolated
++INVARIANT NoOrphans
++INVARIANT Recoverable
++INVARIANT ExitOwnership
++INVARIANT BindingLifetime
++INVARIANT NoAbandonedCreate
+```
+
+**File**: `docs/rfc/specs/localreload-reuse.cfg` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++INIT Init
++NEXT Next
++CONSTANT Fault = "reuse"
++INVARIANT Isolated
++INVARIANT NoOrphans
++INVARIANT Recoverable
++INVARIANT ExitOwnership
++INVARIANT BindingLifetime
++INVARIANT NoAbandonedCreate
+```
+
+**File**: `docs/rfc/specs/localreload.cfg` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++INIT Init
++NEXT Next
++CONSTANT Fault = "none"
++INVARIANT Isolated
++INVARIANT NoOrphans
++INVARIANT Recoverable
++INVARIANT ExitOwnership
++INVARIANT BindingLifetime
++INVARIANT NoAbandonedCreate
+```
+
+**File**: `docs/rfc/specs/localreload.checks` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++localreload-reuse:Isolated
++localreload-lostCleanup:NoOrphans
++localreload-early:Recoverable
++localreload-keep:ExitOwnership
++localreload-cancel:NoAbandonedCreate
++localreload-bindings:BindingLifetime
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3774** (2026-12-22): PoolMgr: preserve Deployment identity and selectors, and keep async delivery pinned during route updates (@sanketsudake)
-- **PR #3773** (2026-12-22): Versioning: detect environment drift and reconcile same-name replacements (@sanketsudake)
-- **PR #3772** (2026-12-22): Executor: retry Function cleanup and preserve warm pods on replay (@sanketsudake)
-- **PR #3770** (2026-12-22): Refresh alias routes and reject versions from a replaced Function (@sanketsudake)
-- **PR #3769** (2026-12-17): integration: stabilize cold Go builds and remove the public proxy dependency (@sanketsudake)
-- **PR #3768** (2026-12-17): Align benchmark dependencies and check both Go modules in CI (@sanketsudake)
+- **PR #3804** (2026-12-23): MQ triggers: recover subscriptions, scaler resources and delivery progress (@sanketsudake)
+- **PR #3803** (2026-12-23): MCP: reconcile tool ownership when aliases or tenants change (@sanketsudake)
+- **PR #3802** (2026-12-23): Bundle: report startup failures and track executor releases (@sanketsudake)
+- **PR #3801** (2026-12-23): Timer: cancel obsolete schedules and preserve queued webhook deliveries (@sanketsudake)
+- **PR #3800** (2026-12-23): E2E: wait for the webhook to bind before allocating sibling service ports (@sanketsudake)
+- **PR #3799** (2026-12-23): CLI: validate archive inputs and guard package updates against concurrent edits (@sanketsudake)
 
 ---
 
@@ -1465,34 +1480,51 @@ Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Preserve pool Deployment identity and async version pins
+## X. Builder: validate commands, cancel interrupted builds and retain diagnostics
 
 **RULE**:
-When implementing operations in `.github/workflows/tlc.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/builder-commands.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8f11a1d6`: Preserve pool Deployment identity and async version pins. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `56ac4104`: Builder: validate commands, cancel interrupted builds and retain diagnostics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/tlc.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/builder-commands.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      - 'pkg/executor/executortype/poolmgr/**'
-      - 'pkg/router/async.go'
-      - 'pkg/router/asyncinvoke/deliverer*.go'
-      - 'pkg/executor/executortype/poolmgr/**'
-      - 'pkg/router/async.go'
-      - 'pkg/router/asyncinvoke/deliverer*.go'
+# Builder command policy
+
+The builder manager checks the effective command before it fetches source.
+A nonempty Package `spec.buildcmd` takes precedence over Environment `spec.builder.command`.
+The builder checks each HTTP request independently.
+Use the exact spelling in the first column.
+
+| Command | Execution in an updated builder |
+| --- | --- |
+| Empty or `/build` | `/build` |
+| `build` or `/usr/local/bin/build` | `/usr/local/bin/build` |
+| `./build.sh` | The executable script in the source directory |
+| `sh build.sh` | `/bin/sh ./build.sh` in the source directory |
+| Approved absolute path | The configured wrapper without arguments |
+
+## Upgrade
+
+Check existing Package and Environment commands before you update the manager.
+Move custom build steps and arguments into an executable wrapper in the builder image.
+Use a clean absolute path without whitespace or shell operators, for example `/opt/acme/build`.
+Set `FISSION_BUILDER_COMMAND` in the builder image and `spec.builder.command` in the Environment to that path.
+Omit the Package override or set it to the same path.
+For local builds, use the same image and pass the exact path to `--buildcmd`.
+The CLI checks the wrapper against 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-      - 'pkg/executor/executortype/poolmgr/reconciler*.go'
-      - 'pkg/executor/executortype/poolmgr/reconciler*.go'
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8f11a1d6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `56ac4104` are properly handled with clean fallback behavior.

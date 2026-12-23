@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-23T21:00:18.512Z",
+    "lastChecked": "2026-12-23T22:05:29.208Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-23T21:00:18.512Z"
+    "lastVerified": "2026-12-23T22:05:29.208Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T21:49:34.906Z",
-    "lastVerified": "2026-12-23T21:49:34.906Z",
+    "lastChecked": "2026-12-23T22:05:32.731Z",
+    "lastVerified": "2026-12-23T22:05:32.731Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1632,5 +1632,77 @@
     "lastChecked": "2026-12-23T21:49:21.184Z",
     "revisionIdentifier": "b030e1bd",
     "lastVerified": "2026-12-23T21:49:21.184Z"
+  },
+  "hf-sabicap-sabi-noema-1.5": {
+    "name": "sabicap/sabi-noema-1.5",
+    "officialUrl": "https://huggingface.co/sabicap/sabi-noema-1.5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-23T22:05:13.917Z",
+    "lastVerified": "2026-12-23T22:05:13.917Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sabicap-sabi-noema-1-5",
+    "contentHash": "e3ae73c125c312c68d9e8157d4cbc62722a53ec7d156d5820048fcfd87fb1801",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-altworld-hemmingway-1": {
+    "name": "HemmingwayAI/Hemmingway-1",
+    "officialUrl": "https://huggingface.co/Altworld/Hemmingway-1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-23T22:05:17.357Z",
+    "lastVerified": "2026-12-23T22:05:17.357Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-altworld-hemmingway-1",
+    "contentHash": "486ce37429d0dd3ff1f4d2643b5dc8e67c0093d6407a51ec58c12d11cd15b689",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "faridsafi-react-native-gifted-chat": {
+    "name": "react-native-gifted-chat",
+    "officialUrl": "https://github.com/FaridSafi/react-native-gifted-chat",
+    "lastChecked": "2026-12-23T22:05:19.154Z",
+    "revisionIdentifier": "4aaa649c",
+    "lastVerified": "2026-12-23T22:05:19.154Z"
+  },
+  "fission-fission": {
+    "name": "fission/fission",
+    "officialUrl": "https://github.com/fission/fission",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-23T22:05:27.011Z",
+    "lastVerified": "2026-12-23T22:05:27.011Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-fission-fission",
+    "contentHash": "d055b395304ecdde3851a39ccb8d28e3bba543d117125bcc56c2bb570d2bc97b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "trufflesecurity-trufflehog": {
+    "name": "trufflehog",
+    "officialUrl": "https://github.com/trufflesecurity/trufflehog",
+    "lastChecked": "2026-12-23T22:05:23.730Z",
+    "revisionIdentifier": "569617c8",
+    "lastVerified": "2026-12-23T22:05:23.730Z"
+  },
+  "oceanbase-oceanbase": {
+    "name": "oceanbase",
+    "officialUrl": "https://github.com/oceanbase/oceanbase",
+    "lastChecked": "2026-12-23T22:05:26.204Z",
+    "revisionIdentifier": "d375c6d7",
+    "lastVerified": "2026-12-23T22:05:26.204Z"
   }
 }

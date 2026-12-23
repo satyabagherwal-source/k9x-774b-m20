@@ -21416,3 +21416,7 @@
 | `CYCLE-20261223-0QTJ` | `2026-12-23T21:49:15.079Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15674` | Yes (`27066ef1...`) |
 | `CYCLE-20261223-0U5T` | `2026-12-23T21:49:19.409Z` | `callstack/react-native-paper` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md` | Yes (`f730f5e2...`) |
 | `CYCLE-20261223-12FZ` | `2026-12-23T21:49:30.143Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15675` | Yes (`ade96472...`) |
+| `CYCLE-20261223-LBNV` | `2026-12-23T22:05:15.211Z` | `sabicap/sabi-noema-1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sabicap-sabi-noema-1.5-learnings.md` | Yes (`e3ae73c1...`) |
+| `CYCLE-20261223-LE72` | `2026-12-23T22:05:18.494Z` | `HemmingwayAI/Hemmingway-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-altworld-hemmingway-1-learnings.md` | Yes (`486ce374...`) |
+| `CYCLE-20261223-LLOO` | `2026-12-23T22:05:28.200Z` | `fission/fission` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fission-fission-learnings.md` | Yes (`d055b395...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T22:06:13.282Z` | `hf-sabicap-sabi-noema-1.5` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-6316FEEE` [Domain D] | Yes (`bdc619b7...`) |

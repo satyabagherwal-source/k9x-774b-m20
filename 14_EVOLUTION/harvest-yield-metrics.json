@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T21:49:30.159Z",
-  "total_cycles_completed": 20098,
-  "total_learnings_persisted": 20098,
+  "last_updated": "2026-12-23T22:05:28.366Z",
+  "total_cycles_completed": 20101,
+  "total_learnings_persisted": 20101,
   "total_rules_promoted": 16951,
   "history": [
-    {
-      "timestamp": "2026-12-23T03:36:57.044Z",
-      "repository": "RediSearch/RediSearch",
-      "learningId": "learn-github-redisearch-redisearch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T03:50:14.443Z",
-      "repository": "Comfy-Org/RelayVSR",
-      "learningId": "learn-huggingface-comfy-org-relayvsr",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T03:50:21.939Z",
-      "repository": "sceneview/sceneview",
-      "learningId": "learn-github-sceneview-sceneview",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T03:50:27.420Z",
       "repository": "cilium/cilium",
@@ -1403,6 +1382,27 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T22:05:15.226Z",
+      "repository": "sabicap/sabi-noema-1.5",
+      "learningId": "learn-huggingface-sabicap-sabi-noema-1-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T22:05:18.510Z",
+      "repository": "HemmingwayAI/Hemmingway-1",
+      "learningId": "learn-huggingface-altworld-hemmingway-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T22:05:28.366Z",
+      "repository": "fission/fission",
+      "learningId": "learn-github-fission-fission",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

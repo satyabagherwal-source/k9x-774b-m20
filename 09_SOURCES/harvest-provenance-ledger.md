@@ -21449,3 +21449,7 @@ Every entry in this ledger must capture:
 | `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `099c4002` | Multi-dimensional audit evidence | 2026-12-23T21:49:15.087Z |
 | `learn-github-callstack-react-native-paper` | `https://github.com/callstack/react-native-paper` | `746045b6` | Multi-dimensional audit evidence | 2026-12-23T21:49:19.417Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `87fad7d5` | Multi-dimensional audit evidence | 2026-12-23T21:49:30.151Z |
+| `learn-huggingface-sabicap-sabi-noema-1-5` | `https://huggingface.co/sabicap/sabi-noema-1.5` | `hf-sabicap` | Multi-dimensional audit evidence | 2026-12-23T22:05:15.218Z |
+| `learn-huggingface-altworld-hemmingway-1` | `https://huggingface.co/Altworld/Hemmingway-1` | `hf-altworl` | Multi-dimensional audit evidence | 2026-12-23T22:05:18.501Z |
+| `learn-github-fission-fission` | `https://github.com/fission/fission` | `419b1858` | Multi-dimensional audit evidence | 2026-12-23T22:05:28.207Z |
+| `learn-dom-d-6316feee` | `project://hf-sabicap-sabi-noema-1.5` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sabicap-sabi-noema-1.5-learnings.md` | 2026-12-23T22:06:13.282Z |

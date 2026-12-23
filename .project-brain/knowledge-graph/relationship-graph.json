@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-23T21:33:06.261Z",
+  "updated_at": "2026-12-23T22:06:13.275Z",
   "statistics": {
-    "total_nodes": 1198,
-    "total_edges": 418,
+    "total_nodes": 1199,
+    "total_edges": 419,
     "domain_distribution": {
-      "D": 569,
+      "D": 570,
       "M": 1,
       "H": 323,
       "J": 42,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 404,
+      "CONSTRAINED_BY_ARCHITECTURE": 405,
       "VERIFIED_BY_TEST": 10,
       "STYLED_BY_DESIGN": 4
     }
@@ -26702,6 +26702,29 @@
       ],
       "created_at": "2026-12-23T21:33:06.261Z",
       "updated_at": "2026-12-23T21:33:06.261Z"
+    },
+    "DOM-D-6316FEEE": {
+      "id": "DOM-D-6316FEEE",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): sabicap/sabi-noema-1.5",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sabicap-sabi-noema-1.5-learnings.md`  \n> **Source**: huggingface ([https://huggin -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sabicap-sabi-noema-1.5-learnings.md`  \n> **Source**: huggingface ([https://huggin",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-sabicap-sabi-noema-1.5/hf-sabicap-sabi-noema-1.5-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-23T22:05:32.981Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-sabicap-sabi-noema-1.5)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-23T22:06:13.275Z",
+      "updated_at": "2026-12-23T22:06:13.275Z"
     }
   },
   "edges": [
@@ -30884,6 +30907,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-BA8FB429 [H] with Domain G",
       "created_at": "2026-12-23T21:16:39.437Z"
+    },
+    {
+      "id": "EDGE-4F835467CC86",
+      "sourceId": "DOM-D-6316FEEE",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-6316FEEE [D] with Domain M",
+      "created_at": "2026-12-23T22:06:13.275Z"
     }
   ]
 }

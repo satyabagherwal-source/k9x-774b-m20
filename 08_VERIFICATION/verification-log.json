@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-QTWF",
-    "timestamp": "2026-12-21T23:58:10.143Z",
-    "repository": "ShayanAbbas1/dbdelve",
-    "learningId": "learn-github-shayanabbas1-dbdelve",
-    "contentHash": "f0ef15d32528e1ec8d7289efa08fb36104ab5d6ee413f3ceb382a0b91698c780",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-82KH",
-    "timestamp": "2026-12-22T00:11:34.529Z",
-    "repository": "embassy-rs/embassy",
-    "learningId": "learn-github-embassy-rs-embassy",
-    "contentHash": "860fc929d22d471bb4d701118e8a3af6bc6ab62a8b4bd597e8b5a702a476b12b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-85V8",
-    "timestamp": "2026-12-22T00:11:38.804Z",
-    "repository": "nitrojs/nitro",
-    "learningId": "learn-github-nitrojs-nitro",
-    "contentHash": "ed2241ad93d663278b11a95bc6324ef112c30f68dc22447e74abae5c2f8a4995",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-8AJ7",
     "timestamp": "2026-12-22T00:11:44.851Z",
     "repository": "nolabs-ai/nono",
@@ -7492,6 +7447,51 @@
     "contentHash": "ade9647280e0045439c223364f203e80a02121d5170878606092df8b714b10a8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-LBNV",
+    "timestamp": "2026-12-23T22:05:15.211Z",
+    "repository": "sabicap/sabi-noema-1.5",
+    "learningId": "learn-huggingface-sabicap-sabi-noema-1-5",
+    "contentHash": "e3ae73c125c312c68d9e8157d4cbc62722a53ec7d156d5820048fcfd87fb1801",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-LE72",
+    "timestamp": "2026-12-23T22:05:18.494Z",
+    "repository": "HemmingwayAI/Hemmingway-1",
+    "learningId": "learn-huggingface-altworld-hemmingway-1",
+    "contentHash": "486ce37429d0dd3ff1f4d2643b5dc8e67c0093d6407a51ec58c12d11cd15b689",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-LLOO",
+    "timestamp": "2026-12-23T22:05:28.200Z",
+    "repository": "fission/fission",
+    "learningId": "learn-github-fission-fission",
+    "contentHash": "d055b395304ecdde3851a39ccb8d28e3bba543d117125bcc56c2bb570d2bc97b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

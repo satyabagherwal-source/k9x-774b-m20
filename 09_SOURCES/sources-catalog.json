@@ -415,8 +415,8 @@
     "sourceUrl": "https://huggingface.co/Altworld/Hemmingway-1",
     "sourceVersion": "hf-altworld-hemmingway-1",
     "license": "Open-Source",
-    "contentHash": "43f214b4a231d9670c0d7ddcc9a8126740a61e09e67d5455db4023bf8aac139b",
-    "lastHarvestedAt": "2026-12-19T00:42:51.197Z",
+    "contentHash": "486ce37429d0dd3ff1f4d2643b5dc8e67c0093d6407a51ec58c12d11cd15b689",
+    "lastHarvestedAt": "2026-12-23T22:05:18.501Z",
     "learningId": "learn-huggingface-altworld-hemmingway-1"
   },
   "hf-fastino-gliner2.5-decide": {
@@ -2273,10 +2273,10 @@
     "repository": "fission/fission",
     "platform": "github",
     "sourceUrl": "https://github.com/fission/fission",
-    "sourceVersion": "8f11a1d6",
+    "sourceVersion": "419b1858",
     "license": "Apache-2.0",
-    "contentHash": "4008ffca55e49120dcac8e784093ac43e67ecbec9d388fab71468ba5ada16111",
-    "lastHarvestedAt": "2026-12-22T15:40:56.304Z",
+    "contentHash": "d055b395304ecdde3851a39ccb8d28e3bba543d117125bcc56c2bb570d2bc97b",
+    "lastHarvestedAt": "2026-12-23T22:05:28.207Z",
     "learningId": "learn-github-fission-fission"
   },
   "smallstep-cli": {
@@ -15388,5 +15388,15 @@
     "contentHash": "359ff0a16efb038e5486f19acf9079e2efc992077da209ef7326c0839b7f7439",
     "lastHarvestedAt": "2026-12-23T20:47:05.165Z",
     "learningId": "learn-github-ryze-ai-adgent-marketing-engineering-skills"
+  },
+  "hf-sabicap-sabi-noema-1.5": {
+    "repository": "sabicap/sabi-noema-1.5",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/sabicap/sabi-noema-1.5",
+    "sourceVersion": "hf-sabicap-sabi-noema-1.5",
+    "license": "Open-Source",
+    "contentHash": "e3ae73c125c312c68d9e8157d4cbc62722a53ec7d156d5820048fcfd87fb1801",
+    "lastHarvestedAt": "2026-12-23T22:05:15.218Z",
+    "learningId": "learn-huggingface-sabicap-sabi-noema-1-5"
   }
 }

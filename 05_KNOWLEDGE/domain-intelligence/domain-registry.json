@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T21:49:41.098Z",
-  "total_records": 4697,
+  "last_updated": "2026-12-23T22:06:18.909Z",
+  "total_records": 4700,
   "domains": {
     "A": {
       "total": 60,
@@ -144,7 +144,7 @@
       ]
     },
     "D": {
-      "total": 1515,
+      "total": 1518,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1660,7 +1660,10 @@
         "DOM-D-0EE80098",
         "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-4-learnings-core-invariants",
         "DOM-D-0D2283E9",
-        "DOM-D-BD3C4353"
+        "DOM-D-BD3C4353",
+        "domain_intelligence-research-knowledge-intelligence-sabicap-sabi-noema-1-5-core-invariants",
+        "DOM-D-6316FEEE",
+        "domain_intelligence-research-knowledge-intelligence-hf-sabicap-sabi-noema-1-5-learnings-core-invaria"
       ]
     },
     "E": {
@@ -10881,8 +10884,8 @@
       "title": "Research & Knowledge Intelligence: HemmingwayAI/Hemmingway-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-altworld-hemmingway-1-research-knowledge-intelligence-hemmingwayai-hemmingway.md",
       "repository": "HemmingwayAI/Hemmingway-1",
-      "content_hash": "990410ac4ca875dcd53474c69a067ea4558fe3e226bfa097d23e0c383b3ca0a0",
-      "created_at": "2026-12-19T00:42:51.740Z"
+      "content_hash": "c77357b4346eba5398885e525f010f3807a513d40121165f4aff6a71b81405dd",
+      "created_at": "2026-12-23T22:05:19.155Z"
     },
     "domain_intelligence-quality-verification-intelligence-saffsanity-sill-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-saffsanity-sill-core-invariants",
@@ -10959,8 +10962,8 @@
       "title": "Research & Knowledge Intelligence: hf-altworld-hemmingway-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-altworld-hemmingway-1-learnings-research-knowledge-intelligence-hf-altworld-h.md",
       "repository": "hf-altworld-hemmingway-1-learnings",
-      "content_hash": "51af4c2e67c4be2ef1c99dbf820e090c424096c355660402c8c4587dc3b0225e",
-      "created_at": "2026-12-19T00:43:12.992Z"
+      "content_hash": "9990f7fc9eca8c819ddf6e8a8ddabd569eff3a78414c1b0a7904e7f3b8e52766",
+      "created_at": "2026-12-23T22:06:15.359Z"
     },
     "domain_intelligence-quality-verification-intelligence-saffsanity-sill-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-saffsanity-sill-learnings-core-invariants",
@@ -77777,8 +77780,8 @@
       "title": "Quality & Verification Intelligence: fission/fission Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fission-fission-quality-verification-intelligence-fission-fission-core-invariant.md",
       "repository": "fission/fission",
-      "content_hash": "94de23bb4ef9bc227f07a86381e3b8f62057e0e590f93dc00b376049e8c3fd42",
-      "created_at": "2026-12-17T22:18:12.969Z"
+      "content_hash": "877b643a97eaba6fc20fad9f5aa510b4efc491471de746c9abe7a1db75c562d1",
+      "created_at": "2026-12-23T22:05:29.385Z"
     },
     "domain_intelligence-quality-verification-intelligence-fission-fission-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-fission-fission-learnings-core-invariants",
@@ -77786,8 +77789,8 @@
       "title": "Quality & Verification Intelligence: fission-fission-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fission-fission-learnings-quality-verification-intelligence-fission-fission-lear.md",
       "repository": "fission-fission-learnings",
-      "content_hash": "07e5b84d65713c9f76c2ae55bb11ab3d13fb76a3ecf055593cf76a6266452b42",
-      "created_at": "2026-12-17T22:18:22.678Z"
+      "content_hash": "7b1645536b7e1ac6683f2d24003d7781436bf341eb5d5d5bcc1734e37de7ecb2",
+      "created_at": "2026-12-23T22:06:18.909Z"
     },
     "domain_intelligence-technical-construction-intelligence-sxyazi-yazi-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-sxyazi-yazi-core-invariants",
@@ -85299,6 +85302,66 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-23T21:33:06.186Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-sabicap-sabi-noema-1-5-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-sabicap-sabi-noema-1-5-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: sabicap/sabi-noema-1.5 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sabicap-sabi-noema-1-5-research-knowledge-intelligence-sabicap-sabi-noema-1-5.md",
+      "repository": "sabicap/sabi-noema-1.5",
+      "content_hash": "ef035ac07ced705a0212cf7bf504e6650b99e8b0ccf742a9a72dd7728fe2d79c",
+      "created_at": "2026-12-23T22:05:15.798Z"
+    },
+    "DOM-D-6316FEEE": {
+      "record_id": "DOM-D-6316FEEE",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): sabicap/sabi-noema-1.5",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sabicap-sabi-noema-1.5-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/sabicap/sabi-noema-1.5](https://huggingface.co/sabicap/sabi-noema-1.5))  \n> **Source Version**: `hf-sabicap-s`  \n> **License**: Open-Source  \n> **Synth",
+      "content_hash": "bdc619b7367a411f6958894344b865b747e04de200fa108d993de257f173cb63",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sabicap-sabi-noema-1.5-learnings.md`  \n> **Source**: huggingface ([https://huggin -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sabicap-sabi-noema-1.5-learnings.md`  \n> **Source**: huggingface ([https://huggin",
+      "provenance": {
+        "source_uri": "project://hf-sabicap-sabi-noema-1.5/hf-sabicap-sabi-noema-1.5-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-23T22:05:32.981Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-sabicap-sabi-noema-1.5)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-sabicap-sabi-noema-1.5"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-23T22:06:13.194Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-sabicap-sabi-noema-1-5-learnings-core-invaria": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sabicap-sabi-noema-1-5-learnings-core-invaria",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-sabicap-sabi-noema-1.5-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sabicap-sabi-noema-1-5-learnings-research-knowledge-intelligence-hf-sabicap-s.md",
+      "repository": "hf-sabicap-sabi-noema-1.5-learnings",
+      "content_hash": "e78fcf6826582084ed6e8b44f840c8422820407afc3e7ffd0c30bf2a8be0c1de",
+      "created_at": "2026-12-23T22:06:14.172Z"
     }
   }
 }

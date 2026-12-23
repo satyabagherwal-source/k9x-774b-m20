@@ -24856,5 +24856,17 @@
     "qualityScore": 5369,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-23T20:43:23.924Z"
+  },
+  {
+    "name": "sabicap/sabi-noema-1.5",
+    "fullName": "sabicap/sabi-noema-1.5",
+    "url": "https://huggingface.co/sabicap/sabi-noema-1.5",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: sabicap/sabi-noema-1.5 (367 likes, 2245 downloads)",
+    "likes": 367,
+    "downloads": 2245,
+    "qualityScore": 5670,
+    "discoveredAt": "2026-12-23T22:02:59.662Z"
   }
 ]
