@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T23:57:18.300Z",
+  "last_updated": "2026-12-23T00:13:22.235Z",
   "total_records": 4654,
   "domains": {
     "A": {
@@ -18417,8 +18417,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "fd0e649af639b9814044b32b67051e6fadeebdfdf085cdf77b184162bc3f20e4",
-      "created_at": "2026-12-22T23:09:23.547Z"
+      "content_hash": "5b2e3a113a56388db5ddc14a498f19ab22dc6edf3fbe87934c631b59839599a3",
+      "created_at": "2026-12-23T00:13:10.399Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -27197,8 +27197,8 @@
       "title": "Human & Need Intelligence: DefGuard/defguard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-human-need-intelligence-defguard-defguard-core-invariants.md",
       "repository": "DefGuard/defguard",
-      "content_hash": "f31e1a3bf44c22131932f86b2d74a3d0059017bc0e386d05257ce4eef2ae4c5e",
-      "created_at": "2026-12-22T16:55:55.084Z"
+      "content_hash": "d0d25f99b4dda223152a8fdd7db53267ce41e8a27a6546f9f0db6a391d518883",
+      "created_at": "2026-12-23T00:13:03.784Z"
     },
     "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants",
@@ -27215,8 +27215,8 @@
       "title": "Human & Need Intelligence: defguard-defguard-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-learnings-human-need-intelligence-defguard-defguard-learnings-.md",
       "repository": "defguard-defguard-learnings",
-      "content_hash": "e4074f99032acfec2a98099c32a73d5478b605942265a5c27e05a508c479c63b",
-      "created_at": "2026-12-16T11:39:37.680Z"
+      "content_hash": "e6e4d1cb5c526a4e30de535dae041050c872d928e5eebb3fff72e13fabb2bc63",
+      "created_at": "2026-12-23T00:13:18.000Z"
     },
     "domain_intelligence-architecture-intelligence-databendlabs-databend-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-databendlabs-databend-core-invariants",
@@ -27575,8 +27575,8 @@
       "title": "Research & Knowledge Intelligence: xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-research-knowledge-in.md",
       "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
-      "content_hash": "a9a2a9f039e05c1a561ef522b2b88a184e436e98c6e4335fa70104466f3ecbe8",
-      "created_at": "2026-12-17T01:49:13.452Z"
+      "content_hash": "3c8cbfbff3cfff575c4090d8f3978e78b1b39a33c89d3823a44932d91e5d73e4",
+      "created_at": "2026-12-23T00:12:50.935Z"
     },
     "domain_intelligence-technical-construction-intelligence-zeronsh-zeron-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zeronsh-zeron-learnings-core-invariants",
@@ -27593,8 +27593,8 @@
       "title": "Research & Knowledge Intelligence: hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-learnings-research-kn.md",
       "repository": "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings",
-      "content_hash": "87049db70bb9871492096dbc5f7159f360f5415e8960f21cf3b6af85c00d51eb",
-      "created_at": "2026-12-17T01:49:24.905Z"
+      "content_hash": "02521d6064bc0a0cf40aed193e87c909ed012a657f62c4d06f7141be3d8d5113",
+      "created_at": "2026-12-23T00:13:15.380Z"
     },
     "domain_intelligence-technical-construction-intelligence-authzed-spicedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-authzed-spicedb-learnings-core-invariants",
@@ -29605,8 +29605,8 @@
       "title": "Quality & Verification Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-yugabyte-yugabyte-db-quality-verification-intelligence-yugabyte-yugabyte-db-core.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "c3914c7936403a1dee12a232b97089742e990f14271bc6abd9f1563a0b9181f6",
-      "created_at": "2026-12-21T16:51:36.400Z"
+      "content_hash": "e0d12760f30ee80361565237f2e2938436c97e4e1be359b5d4c2f320b8954941",
+      "created_at": "2026-12-23T00:13:09.398Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants",
@@ -33310,8 +33310,8 @@
       "title": "Quality & Verification Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-yugabyte-yugabyte-db-learnings-quality-verification-intelligence-yugabyte-yugaby.md",
       "repository": "yugabyte-yugabyte-db-learnings",
-      "content_hash": "c1e815179cc49a820ef415e09d86e67cc741336e4ba18b5f63edcced062a5b67",
-      "created_at": "2026-12-21T16:51:43.174Z"
+      "content_hash": "4a79d3b455b054210d86727fcef8b0542885e96219bfc859c80cc978001d9896",
+      "created_at": "2026-12-23T00:13:22.235Z"
     },
     "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-core-invariants",

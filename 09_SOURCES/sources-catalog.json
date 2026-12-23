@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "016e7189",
+    "sourceVersion": "8b7b8fe0",
     "license": "Apache-2.0",
-    "contentHash": "e075ee8cee7883f97c10ac779fc8c7558f8eb04a7fc49dfba49c9400adf8bddc",
-    "lastHarvestedAt": "2026-12-22T23:09:22.838Z",
+    "contentHash": "b8ccd64dcc9251e7206630c2bd7544a95f179fdd6d6c9866f3fa674077433e1a",
+    "lastHarvestedAt": "2026-12-23T00:13:09.245Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2443,10 +2443,10 @@
     "repository": "DefGuard/defguard",
     "platform": "github",
     "sourceUrl": "https://github.com/DefGuard/defguard",
-    "sourceVersion": "04015731",
+    "sourceVersion": "c95311cb",
     "license": "NOASSERTION",
-    "contentHash": "44bd162f19bade983f303fe9a859b96ca69fe216b3c6a42de135b3504ddef5ba",
-    "lastHarvestedAt": "2026-12-22T16:55:54.045Z",
+    "contentHash": "5e57c5de61f2edcaa81c4dba30edbfc46a22ae9bb29f7baf7ef532d47302abf1",
+    "lastHarvestedAt": "2026-12-23T00:13:02.638Z",
     "learningId": "learn-github-defguard-defguard"
   },
   "tamagui-tamagui": {
@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "21a23f2f",
+    "sourceVersion": "d3c99502",
     "license": "NOASSERTION",
-    "contentHash": "7f744e4691280c8293c125cd8e9c08aff5b9023cbac73380c62e546a2a386529",
-    "lastHarvestedAt": "2026-12-21T16:51:35.715Z",
+    "contentHash": "e67fd077210a5887d241bee177d9b089a24644a7ac394d17651e71d7a4e01444",
+    "lastHarvestedAt": "2026-12-23T00:13:07.862Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {
@@ -12115,8 +12115,8 @@
     "sourceUrl": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
     "sourceVersion": "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic",
     "license": "Open-Source",
-    "contentHash": "66ff6c3b0fdb054d81080359e01aad7dca9f218d4db07c58b9f1096e8204c7b3",
-    "lastHarvestedAt": "2026-12-17T01:49:13.084Z",
+    "contentHash": "b014b94a2a5fe71e658b3e93f161c2a384b4ca51fb34e4e8d3460ea0329c6ea0",
+    "lastHarvestedAt": "2026-12-23T00:12:50.304Z",
     "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic"
   },
   "hf-prunaai-p-h3-image": {

@@ -21150,3 +21150,7 @@
 | `CYCLE-20261222-55RE` | `2026-12-22T23:56:59.114Z` | `baidu/ERNIE-5.5-Flash-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-base-learnings.md` | Yes (`accbbafa...`) |
 | `CYCLE-20261222-56PY` | `2026-12-22T23:57:00.358Z` | `NeuralNomadsAI/CodeNomad` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md` | Yes (`c703176c...`) |
 | `CYCLE-20261222-5COK` | `2026-12-22T23:57:08.084Z` | `electron/electron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15532` | Yes (`a9068e82...`) |
+| `CYCLE-20261223-PJP5` | `2026-12-23T00:12:50.297Z` | `xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings.md` | Yes (`b014b94a...`) |
+| `CYCLE-20261223-PT7R` | `2026-12-23T00:13:02.631Z` | `DefGuard/defguard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15533` | Yes (`5e57c5de...`) |
+| `CYCLE-20261223-PX8U` | `2026-12-23T00:13:07.854Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15534` | Yes (`e67fd077...`) |
+| `CYCLE-20261223-PYBA` | `2026-12-23T00:13:09.238Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15535` | Yes (`b8ccd64d...`) |

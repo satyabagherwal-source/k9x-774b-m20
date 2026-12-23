@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T16:51:42.655Z",
+  "timestamp": "2026-12-23T00:13:21.465Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yugabyte-yugabyte-db-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yugabyte-yugabyte-db-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T16:51:42.655Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T00:13:21.465Z`  
 > **Learning ID**: `LEARN-EVO-yugabyte-yugabyte-db-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source**: github ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
-> **Source Version**: `21a23f2f`  
+> **Source Version**: `d3c99502`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T16:51:33.931Z  
+> **Timestamp**: 2026-12-23T00:13:04.743Z  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T16:51:33.925Z  
+> **Harvest Timestamp**: 2026-12-23T00:13:04.735Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1404,6 +1404,7 @@ class NetworkManager():
 # https://github.com/YugaByte/yugabyte-db/blob/master/licenses/POLYFORM-FREE-TRIAL-LICENSE-1.0.0.txt
 
 import base64
+import hashlib
 import json
 import logging
 import os
@@ -1560,6 +1561,7 @@ AARCH64_ARCHITECTURES = ("aarch64", "arm64")
 
 # Max length of a single DNS label per RFC 1035.
 MAX_DNS_LABEL_LENGTH = 63
+DNS_LABEL_HASH_LENGTH = 8
 
 
 def oci_instance_action_conflict_handler(e):
@@ -1571,13 +1573,17 @@ def oci_instance_action_conflict_retry(fn):
     return request_retry_decorator(fn, oci_instance_action_conflict_handler)
 
 
-def sanitize_dns_label(name, max_length=MAX_DNS_LABEL_LENGTH):
+def sanitize_dns_label(name):
     """Convert an arbitrary instance name into a valid OCI VNIC hostname label.
 
     OCI hostname labels back the VCN-internal DNS records and must comply with
     RFC 952/1123: only alphanumeric characters and hyphens, must start with a
     letter, must not end with a hyphen, and be at most 63 characters long.
     Returns None if no valid label can be derived from the given name.
+
+    Hostname labels must be unique within a subnet, and the part of a node name
+    that tells nodes apart (-n1, -n2, ...) is at its end, so a longer label is
+    not just cut: it keeps its start and ends with a hash of the whole label.
     """
     if not name:
         return None
@@ -1589,7 +1595,11 @@ def sanitize_dns_label(name, max_length=MAX_DNS_LABEL_LENGTH):
     # Labels must begin with a letter.
     if not label[0].isalpha():
         label = "h" + label
-    return label[:max_length].rstrip("-") or None
+    if len(label) <= MAX_DNS_LABEL_LENGTH:
+        return label
+    digest = hashlib.sha256(label.encode("utf-8")).hexdigest()[:DNS_LABEL_HASH_LENGTH]
+    head = label[:MAX_DNS_LABEL_LENGTH - DNS_LABEL_HASH_LENGTH - 1].rstrip("-")
+    return "{}-{}".format(head, digest)
 
 
 def uses_instance_principal():
@@ -1685,19 +1695,7 @@ class OciCloudAdmin:
 
     @property
     def compute_management_client(self):
-        if self._compute_management_client is None:
-            self._compute_management_client = self._build_client(ComputeManagementClient)
-        return self._compute_management_client
-
-    @property
-    def network_client(self):
-        if self._network_client is None:
-            self._network_client = self._build_client(VirtualNetworkClient)
-        return self._network_client
-
-    @property
-    def blockstorage_client(self):
-        if self._blockstorage_clien
+     
 ```
 
 ### Core Architecture Module: `managed/devops/opscli/ybops/utils/__init__.py`
@@ -2268,13 +2266,14 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41414** (2026-12-21): **[BACKPORT 2026.2][PLAT-23982] YBA: Check the universe key in KMS before tasks restart masters (#38559)**
-  *Symptoms*: ## Summary  **Problem:** a task that restarts masters pushes the universe key to the masters only after the restart. If YBA cannot get the key from KMS, a non-rolling run restarts every master and then fails. This happens when KMS access is lost and the YBA key cache is empty, for example after a YBA restart. No master then has the key, so a tserver that restarts after that cannot start.  **Fix:** a new precheck, `CheckUniverseKeyInKms`. It gets the active universe key from KMS directly, not from the YBA cache. If no key is active, YBA pushes no key, so it skips the check. If it cannot get the key, the task fails before any process stops. The error names the KMS config, the cause, and the runtime flag that turns the check off.  **Where the check runs** (only when the universe has EAR keys):  | Task | Check | |---|---| | VM and K8s upgrades that restart a master process (a node with `isMaster`) | Yes (4) | | `RollbackResizeNode`, `RollbackUpgrade` and `RollbackKubernetesUpgrade` | Yes (3) | | `SoftwareUpgradeYB` canary resume, and its YSQL major catalog upgrade path | Yes (1) | | Pause and Resume, VM and K8s | Yes (2) | | xCluster Pause and Resume | Yes, on both universes, before the source freezes | | K8s gflags upgrade, rolling | Yes, the master pass pushes the key even for a tserver-only change | | K8s gflags upgrade, non-rolling | Yes, because it deletes every pod | | K8s overrides, logging and telemetry upgrades | Yes, because they can roll master pods | | K8s edit that r
-
-- **Issue #41397** (2026-12-21): **[PLAT-23918] YBA: Look up v1 support bundles within the universe in the URL**
-  *Symptoms*: ## Summary  The v1 support bundle get, download and delete APIs now find the bundle by its UUID and the universe in the URL, as the v2 support bundle API already does.  - New `SupportBundle.getInUniverseOrBadRequest(universeUUID, bundleUUID)`. A bundle of   another universe gets the same 400 "Invalid Bundle UUID" as an unknown UUID, so the v1   responses do not change. - `SupportBundleController` get, download and delete use it through one private helper.   Delete now checks the customer and universe before the bundle lookup. - Download streams the bundle it already loaded, instead of two more lookups by UUID.  ## Test plan  - [x] `SupportBundleControllerTest`: 3 new tests (get, download and delete of a bundle that   belongs to another universe return 400; delete keeps the row and the file). All 17 tests   pass. The 3 new tests fail without the change. - [x] Local YBA: `yba universe support-bundle describe|download|delete` through another   universe return 400, and the bundle stays. Through its own universe, all three work. - [x] `javafmtAll`, `swaggerGen` (no generated changes), `lint-java.sh`.   me_kode_review:LGTM;Sagittarius3.0 
+- **Issue #41532** (2026-12-22): **[PLAT-24547] YBA: Export DB node metrics to YugabyteDB Aeon for connected-mode universes**
+  *Symptoms*: ## Summary  **Draft, stacked on #41139 (PLAT-22905).** Until that merges, this PR's diff includes it. To review only the metrics changes, compare `PLAT-22905...PLAT-24547` on the fork: https://github.com/anmalysh-yb/yugabyte-db/compare/PLAT-22905...PLAT-24547  Perf Advisor connected mode needs the universe's DB node metrics in YugabyteDB Aeon. This adds a separate `metrics/aeon` pipeline to the DB node OpenTelemetry collector for universes registered through an Aeon integration. It is not part of the customer's metrics export: it doesn't appear in the metrics export config, its UI or its API.  Five commits, each a review step:  1. **Scrape interval.** The Aeon integration gets `metricsScrapeIntervalSec` (10–300 s, 30 by default). The universe gets `paMetricsScrapeIntervalSec`, the interval its nodes were last given. The v2 universe info carries it with `aeon_integration_uuid`, so YBM and Perf Advisor read it from the universe YBA pushes. 2. **The pipeline in the collector config** (VM and Kubernetes): its own Prometheus receiver scraping what YBA's Prometheus scrapes (master, tserver, YSQL, YCQL, node exporter on VMs) at the integration's interval, without HELP/TYPE; the node's identity attributes; an OTLP/HTTP exporter to the integration's ingest endpoint that reads the ingest key from a file the collector rereads when it changes. Behind the internal flag `yb.pa.aeon.db_node_metrics_export`, off by default. 3. **VM lifecycle.** Registering a universe through an integration r
   **Post-Mortem & Fix Analysis**:
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/41397) <!-- Reviewable:end --> 
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/41532) <!-- Reviewable:end --> 
+  > Moved to a review PR on the fork (anmalysh-yb/yugabyte-db#1), based on PLAT-22905, so it shows only the metrics changes. This reopens against master once #41139 merges.
+
+- **Issue #41507** (2026-12-22): **[BACKPORT 2026.1][PLAT-23968] YBA: Give each ShellProcessHandlerTest test its own directory (#41335)**
+  *Symptoms*: ## Summary  `ShellProcessHandlerTest` kept its files in the fixed `/tmp/yugaware_tests/spht_certs`. sbt can run the class in two forks at the same time (on 2026.1 every `testOnly` of it does), and then one fork's files and `@After` cleanup land in the other's directory. The tests added with in-memory sensitive output (#38453) count the files in that directory, so they fail with `expected:<2> but was:<4>`; others fail with `NoSuchFileException` on a pid file the other fork deleted.  Each test now gets its own directory, `Files.createTempDirectory` under `/tmp/yugaware_tests`, deleted in `@After` as before. Test-only change.  Original commit: 282c7ce30182350d824414a1f7f118022780ca60 / #41335  ## Test plan  - [x] `ShellProcessHandlerTest` on 2026.1, two copies running at the same time, three rounds: 19/19 in every copy. - [x] No `spht_*` directories left under `/tmp/yugaware_tests` afterwards. - [x] `./build-support/lint.sh --rev origin/2026.1`: 0 errors.  ## Merge conflicts  ### 2026.2 --> 2026.1 No conflicts.  ### master --> 2026.2 No conflicts.  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2291,511 +2290,513 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3e12f0de` (2026-12-21)
-**Commit Message**: [#41365] CDC: Fix CDCSDKYsqlTest.TestIntentSSTFileCleanupAfterConsumption (#41366)
+### Incident Patch 1: `d3c99502` (2026-12-22)
+**Commit Message**: [#41211] YSQL: Fix PgMiniTest.RegexRecursionLimit stack overflow crash in DocDB threads (#41212)
 
 ## Summary
 
-On a consistent stream the producer can't always move the checkpoint past a transaction it has already streamed, for example when a WAL op with a later hybrid time sits ahead of that transaction's APPLY. In that case it reports how far it got through `safe_hybrid_time`, `wal_segment_index` and `max_index_in_sort_window`, but the `GetChangeRecordCount` helper dropped these fields. As a result, every call restarted from checkpoint `1:2` and returned the first transaction again, until the duplicates added up to the expected 1000 records, so the acknowledged checkpoint never moved and no intent SST files were cleaned up. The helper now sends each tablet's three fields back on the next request, as `cdcsdk_virtual_wal.cc` does; the CSI log shows the same stuck `1:2` checkpoint, but the op that blocked it there is unknown, since the leader-change NO_OP seen locally did not happen in CI.
+In TSAN runs the test process died with `SIGSEGV` while evaluating the pushed down `regexp_count(c0, repeat('a', 10000))`; the crash left no stack trace, so the stack overflow is inferred from the code and from 100 TSAN iterations passing with the fix.
+`stack_is_too_deep()` never fires in DocDB threads because `stack_base_ptr` is not set there, so the regex code relied only on `yb_max_recursion_depth` (1500 in this test), a frame count that does not account for frame size or the 512 KB thread stack and so can overflow it with the larger TSAN frames.
+Make `stack_is_too_deep()` check the current thread's actual stack bounds in DocDB threads, keeping 64 KB free, and have `STACK_TOO_DEEP` use it in addition to the depth limit, so that such a regex fails with `regular expression is too complex` instead of crashing the tserver.
+Other pushed down expressions that call `check_stack_depth()` in these threads now also get an error instead of overflowing the stack.
+
+---
+_Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and veri
+
+**File**: `src/postgres/src/backend/utils/misc/stack_depth.c` (modified, +45/-0)
+```diff
+@@ -21,6 +21,10 @@
+ #include "miscadmin.h"
+ #include "utils/guc_hooks.h"
+ 
++/* YB includes */
++#include "pg_yb_utils.h"
++#include <pthread.h>
++
+ 
+ /* GUC variable for maximum stack depth (measured in kilobytes) */
+ int			max_stack_depth = 100;
+@@ -34,6 +38,12 @@ static ssize_t max_stack_depth_bytes = 100 * (ssize_t) 1024;
+  */
+ static char *stack_base_ptr = NULL;
+ 
++/* YB: stack a DocDB thread keeps free for calls below the last depth check. */
++#define YB_THREAD_STACK_SLOP (64 * 1024)
++
++/* YB declarations */
++static bool YbThreadStackIsTooDeep(const char *stack_address);
++
+ 
+ /*
+  * set_stack_base: set up reference point for stack depth checking
+@@ -127,6 +137,10 @@ stack_is_too_deep(void)
+ 	stack_address = (char *) __builtin_frame_address(0);
+ #endif
+ 
++	/* YB: stack_base_ptr is not set in DocDB threads. */
++	if (IsMultiThreadedMode())
++		return YbThreadStackIsTooDeep(stack_address);
++
+ 	/*
+ 	 * Compute distance from reference point to my stack frame.
+ 	 */
+@@ -215,3 +229,34 @@ get_stack_depth_rlimit(void)
+ 	return WIN32_STACK_RLIMIT;
+ #endif
+ }
++
++/*
++ * YbThreadStackIsTooDeep: stack_is_too_deep() for DocDB threads
++ *
++ * DocDB evaluates pushed down expressions in threads whose stacks have their
++ * own bounds, unrelated to max_stack_depth.
++ */
++static bool
++YbThreadStackIsTooDeep(const char *stack_address)
++{
++	/* lowest address of this thread's stack, looked up once */
++	static YB_THREAD_LOCAL void *stack_limit = NULL;
++
++	if (stack_limit == NULL)
++	{
++#ifdef __APPLE__
++		stack_limit = (char *) pthread_get_stackaddr_np(pthread_self()) -
++			pthread_get_stacksize_np(pthread_self());
++#else
++		pthread_attr_t attr;
++		size_t		stack_size;
++
++		if (pthread_getattr_np(pthread_self(), &attr) != 0)
++			return false;
++		pthread_attr_getstack(&attr, &stack_limit, &stack_size);
++		pthread_attr_destroy(&attr);
++#endif
++	}
++
++	return stack_address - (char *) stack_limit < YB_THREAD_STACK_SLOP;
++}
+```
+
+**File**: `src/postgres/src/include/regex/regguts.h` (modified, +2/-1)
+```diff
+@@ -540,7 +540,8 @@ struct fns
+ extern YB_THREAD_LOCAL int yb_regex_recursion_depth;
+ 
+ #define STACK_TOO_DEEP(re)	(IsMultiThreadedMode() ? \
+-	yb_regex_recursion_depth > *YBCGetGFlags()->yb_max_recursion_depth : \
++	(yb_regex_recursion_depth > *YBCGetGFlags()->yb_max_recursion_depth || \
++	 stack_is_too_deep()) : \
+ 	(*((struct fns *) (re)->re_fns)->stack_too_deep) ())
+ 
+ /*
+```
+
+---
+
+### Incident Patch 2: `3131f2bb` (2026-12-22)
+**Commit Message**: [PLAT-24437] Build: Move YBA and yugabyted Go modules to the newest golang.org/x releases (#41197)
+
+## Motivation
+
+#40708 moved the YBA and yugabyted Go components to Go 1.27.5 and the
+golang.org/x releases of 2026-12-08. Newer x releases are out since
+then; we keep these modules on the newest x releases so security fixes
+land as small, routine bumps.
+
+## Changes
+
+go.mod and go.sum in `managed/node-agent`, `managed/yba-cli`,
+`managed/yba-installer` and `yugabyted-ui/apiserver`:
+- golang.org/x/net 0.64.0 to 0.65.0
+- golang.org/x/crypto 0.60.0 to 0.62.0
+- golang.org/x/sys 0.50.0 to 0.51.0
+- golang.org/x/text 0.44.0 to 0.45.0
+- golang.org/x/term 0.48.0 to 0.49.0
+
+Only modules each go.mod already lists change; golang.org/x/exp and the
+Go version (1.27.5) stay as they are.
+
+## Test plan
+
+- `go build ./...` in `managed/yba-cli`: passes.
+- `go test -count=1 ./...` in yba-cli, yba-installer and the apiserver,
+and `go build`/`go test` in node-agent: the same packages pass and fail
+as on unmodified master in my checkout (the failures need generated
+protobuf code and embedded files that the full build creates).
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+Co-authored-by: 
+
+**File**: `managed/node-agent/go.mod` (modified, +4/-4)
+```diff
+@@ -18,8 +18,8 @@ require (
+ 	github.com/spf13/pflag v1.0.10
+ 	github.com/spf13/viper v1.21.0
+ 	github.com/thoas/go-funk v0.9.3
+-	golang.org/x/crypto v0.60.0
+-	golang.org/x/net v0.64.0
++	golang.org/x/crypto v0.62.0
++	golang.org/x/net v0.65.0
+ 	google.golang.org/grpc v1.85.0
+ 	google.golang.org/protobuf v1.36.12
+ 	gopkg.in/ini.v1 v1.67.3
+@@ -66,7 +66,7 @@ require (
+ 	github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.5 // indirect
+ 	golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e // indirect
+-	golang.org/x/sys v0.50.0 // indirect
+-	golang.org/x/text v0.44.0 // indirect
++	golang.org/x/sys v0.51.0 // indirect
++	golang.org/x/text v0.45.0 // indirect
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261026165753-2ffab32bce7e // indirect
+ )
+```
+
+**File**: `managed/node-agent/go.sum` (modified, +10/-0)
+```diff
+@@ -205,6 +205,8 @@ golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+ golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
+ golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
+ golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
++golang.org/x/crypto v0.62.0 h1:fnfBGeDTM7ALeYoo88VbAksoKfWscObCOiUvImAbwZo=
++golang.org/x/crypto v0.62.0/go.mod h1:qywgRrkk8CUzHAezvsBJWGQjrBXHTAgebh8POubonFg=
+ golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e h1:HgI6W1OolKK6tcV74is+rl9SMT0njsHlp0TbQiGXI/A=
+ golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e/go.mod h1:DBoxwWhjaW8DJJw/YeM4zpeOKMC1FMXSblsYy+1mFSw=
+ golang.org/x/net v0.0.0-20180906233101-161cd47e91fd/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+@@ -214,6 +216,8 @@ golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+ golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
+ golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
+ golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
++golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
++golang.org/x/net v0.65.0/go.mod h1:ZX1VKpGHFtZWlJzoohc4zR6CQMLvEsAdDFWxAOLWRwQ=
+ golang.org/x/sync v0.0.0-20180314180146-1d60e4601c6f/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sys v0.0.0-20180909124046-d0be0721c37e/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+ golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+@@ -223,18 +227,24 @@ golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
+ golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+ golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
+ golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
++golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
++golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+ golang.org/x/term v0.47.0 h1:cpyOwQkr2Nzxe2p6KnrTG7Ei2wtzjsuSjhpXXepZ/BM=
+ golang.org/x/term v0.47.0/go.mod h1:efAfAuG6RKABvg1ArGebRkvX6LXul14SM67o2e4mUCY=
+ golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
++golang.org/x/term v0.49.0 h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=
+ golang.org/x/text v0.3.0/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ=
+ golang.org/x/text v0.3.2/go.mod h1:bEr9sfX3Q8Zfm5fL9x+3itogRgK3+ptLWKqgva+5dAk=
+ golang.org/x/text v0.43.0 h1:1QivrlhwAsnMOcqgOdl9my7s9OyZl8O5/UGUTJVXoWc=
+ golang.org/x/text v0.43.0/go.mod h1:hbSIYA/amXcRXTFSZqh8tWHEoqRvvbKPJ2uz/KU+a+s=
+ golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
+ golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
++golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
++golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
+ golang.org/x/tools v0.0.0-20180917221912-90fa682c2a6e/go.mod h1:n7NCudcB/nEzxVGmLbDWY5pfWTLqBcC2KZ6jyYvM4mQ=
+ golang.org/x/tools v0.52.0 h1:ryxg4U63oaUYk7uOLTF37n43f4qgtGvqV4Ioit1BaEs=
+ golang.org/x/tools v0.52.0/go.mod h1:ItcP5UNaVGG+Yc4eIYmaFLNJ4soEopkx5Y2d4lcEurs=
++golang.org/x/tools v0.53.0 h1:T3bIVp3zjHG9/aEiFk6BXxFh5/Vcbk7JA5hRq1cG8IU=
+ gonum.org/v1/gonum v0.17.0 h1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4=
+ gonum.org/v1/gonum v0.17.0/go.mod h1:El3tOrEuMpv2UdMrbNlKEh9vd86bmQ6vqIcDwxEOc1E=
+ google.golang.org/genproto/googleapis/rpc v0.0.0-20261026165753-2ffab32bce7e h1:w3fy/G8OrJHYexn+u5y7hFyc8YRRIr7DCevtIOwAcGY=
+```
+
+**File**: `managed/yba-cli/go.mod` (modified, +4/-4)
+```diff
+@@ -20,7 +20,7 @@ require (
+ 	github.com/yugabyte/platform-go-client v0.0.0-20261202105859-dabd087c3140
+ 	github.com/yugabyte/platform-go-client/v2 v2.0.0-20261202105859-dabd087c3140
+ 	golang.org/x/exp v0.0.0-20230905200255-921286631fa9
+-	golang.org/x/term v0.48.0
++	golang.org/x/term v0.49.0
+ 	gopkg.in/yaml.v2 v2.4.0
+ 	gopkg.in/yaml.v3 v3.0.1
+ 	gotest.tools/v3 v3.5.0
+@@ -54,7 +54,7 @@ require (
+ 	github.com/spf13/cast v1.10.0 // indirect
+ 	github.com/subosito/gotenv v1.6.0 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.4 // indirect
+-	golang.org/x/crypto v0.60.0 // indirect
+-	golang.org/x/sys v0.50.0 // indirect
+-	golang.org/x/text v0.44.0 // indirect
++	golang.org/x/crypto v0.62.0 // indirect
++	golang.org/x/sys v0.51.0 // indirect
++	golang.org/x/text v0.45.0 // indirect
+ )
+```
+
+**File**: `managed/yba-cli/go.sum` (modified, +8/-8)
+```diff
+@@ -124,8 +124,8 @@ go.yaml.in/yaml/v3 v3.0.4/go.mod h1:DhzuOOF2ATzADvBadXxruRBLzYTpT36CKvDb3+aBEFg=
+ golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACkg1iLfiJU5Ep61QUkGW8qpdssI0+w=
+ golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
+ golang.org/x/crypto v0.3.0/go.mod h1:hebNnKkNXi2UzZN1eVRvBB7co0a+JxK6XbPiWVs/3J4=
+-golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
+-golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
++golang.org/x/crypto v0.62.0 h1:fnfBGeDTM7ALeYoo88VbAksoKfWscObCOiUvImAbwZo=
++golang.org/x/crypto v0.62.0/go.mod h1:qywgRrkk8CUzHAezvsBJWGQjrBXHTAgebh8POubonFg=
+ golang.org/x/exp v0.0.0-20230905200255-921286631fa9 h1:GoHiUyI/Tp2nVkLI2mCxVkOjsbSXD66ic0XW0js0R9g=
+ golang.org/x/exp v0.0.0-20230905200255-921286631fa9/go.mod h1:S2oDrQGGwySpoQPVqRShND87VCbxmc6bL1Yd2oYrm6k=
+ golang.org/x/mod v0.6.0-dev.0.20220419223038-86c51ed26bb4/go.mod h1:jJ57K6gSWd91VN4djpZkiMVwK6gcyfeH4XE8wZrZaV4=
+@@ -149,19 +149,19 @@ golang.org/x/sys v0.0.0-20220715151400-c0bba94af5f8/go.mod h1:oPkhp1MJrh7nUepCBc
+ golang.org/x/sys v0.0.0-20220722155257-8c9f86f7a55f/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.1.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.2.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+-golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
+-golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
++golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
++golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+ golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1/go.mod h1:bj7SfCRtBDWHUb9snDiAeCFNEtKQo2Wmx5Cou7ajbmo=
+ golang.org/x/term v0.0.0-20210927222741-03fcf44c2211/go.mod h1:jbD1KX2456YbFQfuXm/mYQcufACuNUgVhRMnK/tPxf8=
+ golang.org/x/term v0.2.0/go.mod h1:TVmDHMZPmdnySmBfhjOoOdhjzdE1h4u1VwSiw2l1Nuc=
+-golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
+-golang.org/x/term v0.48.0/go.mod h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=
++golang.org/x/term v0.49.0 h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=
++golang.org/x/term v0.49.0/go.mod h1:98Ti7e/jKtf56IfbLHjzwo63eyvRZGwnEtVJcqzstEM=
+ golang.org/x/text v0.3.0/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ=
+ golang.org/x/text v0.3.3/go.mod h1:5Zoc/QRtKVWzQhOtBMvqHzDpF6irO9z98xDceosuGiQ=
+ golang.org/x/text v0.3.7/go.mod h1:u+2+/6zg+i71rQMx5EYifcz6MCKuco9NR6JIITiCfzQ=
+ golang.org/x/text v0.4.0/go.mod h1:mrYo+phRRbMaCq/xk9113O4dZlRixOauAjOtrjsXDZ8=
+-golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
+-golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
++golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
++golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
+ golang.org/x/tools v0.0.0-20180917221912-90fa682c2a6e/go.mod h1:n7NCudcB/nEzxVGmLbDWY5pfWTLqBcC2KZ6jyYvM4mQ=
+ golang.org/x/tools v0.0.0-20191119224855-298f0cb1881e/go.mod h1:b+2E5dAYhXwXZwtnZ6UAqBI28+e2cm9otk0dWdXHAEo=
+ golang.org/x/tools v0.1.12/go.mod h1:hNGJHUnrk76NpqgfD5Aqm5Crs+Hm0VOH/i9J2+nxYbc=
+```
+
+**File**: `managed/yba-installer/go.mod` (modified, +4/-4)
+```diff
+@@ -14,10 +14,10 @@ require (
+ 	github.com/vmware-labs/yaml-jsonpath v0.3.2
+ 	github.com/xeipuuv/gojsonschema v1.2.0
+ 	go.etcd.io/etcd/client/pkg/v3 v3.5.35
+-	golang.org/x/crypto v0.60.0
++	golang.org/x/crypto v0.62.0
+ 	golang.org/x/exp v0.0.0-20240506185415-9bf2ced13842
+-	golang.org/x/sys v0.50.0
+-	golang.org/x/term v0.48.0
++	golang.org/x/sys v0.51.0
++	golang.org/x/term v0.49.0
+ 	gopkg.in/ini.v1 v1.67.0
+ 	gopkg.in/yaml.v3 v3.0.1
+ 	sigs.k8s.io/yaml v1.4.0
+@@ -45,5 +45,5 @@ require (
+ 	github.com/xeipuuv/gojsonreference v0.0.0-20180127040603-bd5ef7bd5415 // indirect
+ 	go.uber.org/multierr v1.11.0 // indirect
+ 	go.uber.org/zap v1.27.0 // indirect
+-	golang.org/x/text v0.44.0 // indirect
++	golang.org/x/text v0.45.0 // indirect
+ )
+```
+
+**File**: `managed/yba-installer/go.sum` (modified, +10/-10)
+```diff
+@@ -147,8 +147,8 @@ go.uber.org/zap v1.27.0/go.mod h1:GB2qFLM7cTU87MWRP2mPIjqfIDnGu+VIO4V/SdhGo2E=
+ golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACkg1iLfiJU5Ep61QUkGW8qpdssI0+w=
+ golang.org/x/crypto v0.0.0-20191011191535-87dc89f01550/go.mod h1:yigFU9vqHzYiE8UmvKecakEJjdnWj3jj499lnFckfCI=
+ golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
+-golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
+-golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
++golang.org/x/crypto v0.62.0 h1:fnfBGeDTM7ALeYoo88VbAksoKfWscObCOiUvImAbwZo=
++golang.org/x/crypto v0.62.0/go.mod h1:qywgRrkk8CUzHAezvsBJWGQjrBXHTAgebh8POubonFg=
+ golang.org/x/exp v0.0.0-20240506185415-9bf2ced13842 h1:vr/HnozRka3pE4EsMEg1lgkXJkTFJCVUX+S/ZT6wYzM=
+ golang.org/x/exp v0.0.0-20240506185415-9bf2ced13842/go.mod h1:XtvwrStGgqGPLc4cjQfWqZHG1YFdYs6swckp8vpsjnc=
+ golang.org/x/mod v0.3.0/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
+@@ -159,8 +159,8 @@ golang.org/x/net v0.0.0-20200520004742-59133d7f0dd7/go.mod h1:qpuaurCH72eLCgpAm/
+ golang.org/x/net v0.0.0-20201021035429-f5854403a974/go.mod h1:sp8m0HH+o8qH0wwXwYZr8TS3Oi6o0r6Gce1SSxlDquU=
+ golang.org/x/net v0.0.0-20210428140749-89ef3d95e781/go.mod h1:OJAsFXCWl8Ukc7SiCT/9KSuxbyM7479/AVlXFRxuMCk=
+ golang.org/x/net v0.0.0-20220225172249-27dd8689420f/go.mod h1:CfG3xpIq0wQ8r1q4Su4UZFWDARRcnwPjda9FqA0JpMk=
+-golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
+-golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
++golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
++golang.org/x/net v0.65.0/go.mod h1:ZX1VKpGHFtZWlJzoohc4zR6CQMLvEsAdDFWxAOLWRwQ=
+ golang.org/x/sync v0.0.0-20180314180146-1d60e4601c6f/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20201020160332-67f06af15bc9/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+@@ -179,18 +179,18 @@ golang.org/x/sys v0.0.0-20210423082822-04245dca01da/go.mod h1:h1NjWce9XRLGQEsW7w
+ golang.org/x/sys v0.0.0-20210615035016-665e8c7367d1/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.0.0-20211216021012-1d35b9e2eb4e/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.0.0-20220715151400-c0bba94af5f8/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+-golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
+-golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
++golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
++golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+ golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1/go.mod h1:bj7SfCRtBDWHUb9snDiAeCFNEtKQo2Wmx5Cou7ajbmo=
+ golang.org/x/term v0.0.0-20210927222741-03fcf44c2211/go.mod h1:jbD1KX2456YbFQfuXm/mYQcufACuNUgVhRMnK/tPxf8=
+-golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
+-golang.org/x/term v0.48.0/go.mod h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=
++golang.org/x/term v0.49.0 h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=
++golang.org/x/term v0.49.0/go.mod h1:98Ti7e/jKtf56IfbLHjzwo63eyvRZGwnEtVJcqzstEM=
+ golang.org/x/text v0.3.0/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ=
+ golang.org/x/text v0.3.3/go.mod h1:5Zoc/QRtKVWzQhOtBMvqHzDpF6irO9z98xDceosuGiQ=
+ golang.org/x/text v0.3.6/go.mod h1:5Zoc/QRtKVWzQhOtBMvqHzDpF6irO9z98xDceosuGiQ=
+ golang.org/x/text v0.3.7/go.mod h1:u+2+/6zg+i71rQMx5EYifcz6MCKuco9NR6JIITiCfzQ=
+-golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
+-golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
++golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
++golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
+ golang.org/x/tools v0.0.0-20180917221912-90fa682c2a6e/go.mod h1:n7NCudcB/nEzxVGmLbDWY5pfWTLqBcC2KZ6jyYvM4mQ=
+ golang.org/x/tools v0.0.0-20191119224855-298f0cb1881e/go.mod h1:b+2E5dAYhXwXZwtnZ6UAqBI28+e2cm9otk0dWdXHAEo=
+ golang.org/x/tools v0.0.0-20201224043029-2b0845dc783e/go.mod h1:emZCQorbCU4vsT4fOWvOPXz4eW1wZW4PmDk9uLelYpA=
+```
+
+**File**: `yugabyted-ui/apiserver/go.mod` (modified, +4/-4)
+```diff
+@@ -26,12 +26,12 @@ require (
+ 	github.com/valyala/bytebufferpool v1.0.0 // indirect
+ 	github.com/valyala/fasttemplate v1.2.2 // indirect
+ 	go.uber.org/multierr v1.10.0 // indirect
+-	golang.org/x/crypto v0.60.0 // indirect
++	golang.org/x/crypto v0.62.0 // indirect
+ 	golang.org/x/exp v0.0.0-20231110203233-9a3e6036ecaa // indirect
+-	golang.org/x/net v0.64.0 // indirect
++	golang.org/x/net v0.65.0 // indirect
+ 	golang.org/x/sync v0.25.0 // indirect
+-	golang.org/x/sys v0.50.0 // indirect
+-	golang.org/x/text v0.44.0 // indirect
++	golang.org/x/sys v0.51.0 // indirect
++	golang.org/x/text v0.45.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+ )
+```
+
+**File**: `yugabyted-ui/apiserver/go.sum` (modified, +8/-8)
+```diff
+@@ -64,18 +64,18 @@ go.uber.org/zap v1.28.0 h1:IZzaP1Fv73/T/pBMLk4VutPl36uNC+OSUh3JLG3FIjo=
+ go.uber.org/zap v1.28.0/go.mod h1:rDLpOi171uODNm/mxFcuYWxDsqWSAVkFdX4XojSKg/Q=
+ go.yaml.in/yaml/v3 v3.0.4 h1:tfq32ie2Jv2UxXFdLJdh3jXuOzWiL1fo0bu/FbuKpbc=
+ go.yaml.in/yaml/v3 v3.0.4/go.mod h1:DhzuOOF2ATzADvBadXxruRBLzYTpT36CKvDb3+aBEFg=
+-golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
+-golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
++golang.org/x/crypto v0.62.0 h1:fnfBGeDTM7ALeYoo88VbAksoKfWscObCOiUvImAbwZo=
++golang.org/x/crypto v0.62.0/go.mod h1:qywgRrkk8CUzHAezvsBJWGQjrBXHTAgebh8POubonFg=
+ golang.org/x/exp v0.0.0-20231110203233-9a3e6036ecaa h1:FRnLl4eNAQl8hwxVVC17teOw8kdjVDVAiFMtgUdTSRQ=
+ golang.org/x/exp v0.0.0-20231110203233-9a3e6036ecaa/go.mod h1:zk2irFbV9DP96SEBUUAy67IdHUaZuSnrz1n472HUCLE=
+-golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
+-golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
++golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
++golang.org/x/net v0.65.0/go.mod h1:ZX1VKpGHFtZWlJzoohc4zR6CQMLvEsAdDFWxAOLWRwQ=
+ golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
+ golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+-golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
+-golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+-golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
+-golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
++golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
++golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
++golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
++golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
+ golang.org/x/time v0.16.0 h1:vMb6ptszcQMkcwiRTAuNNU50gom6++Q/6gY2hDM6VDE=
+ golang.org/x/time v0.16.0/go.mod h1:rVKOqvZeKvrDKTQiAHJ7wmwP0RzleSphoEA9RcdLA0s=
+ gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405/go.mod h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0=
+```
+
+---
+
+### Incident Patch 3: `83aee3af` (2026-12-21)
+**Commit Message**: [#41372] DocDB: Fix ExternalObjectLockTestOneTS.TabletServerKillsSessionsWhenItsLeaseExpires on lease refusal (#41373)
+
+## Summary
+
+Since the fail-fast lease check from #34670, the tserver refuses a PG session's queries with `PG session was created under YSQL lease epoch` (`INVALID_YSQL_LEASE`) as soon as its YSQL lease stops being live, and only kills the session some time later. The test's wait loop treated that refusal as a hard error, so it failed before the kill it waits for. The new shared `WaitForPGSessionKilled` helper keeps polling through the refusal and still requires a session-killed error within the same `timeout`. `TabletServerKillsSessionsWhenItAcquiresNewLease`, which had the same loop, now uses the helper too.
 
 ---
 _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._
 
 ## Test plan
 
-./yb_build.sh asan --clang21 --cxx-test cdcsdk_ysql-test 
+./yb_build.sh tsan --clang21 --cxx-test object_lock-test --gtest-filter ExternalObjectLockTestOneTS.TabletServerKillsSessionsWhenItsLeaseExpires -n 100 --stop-at-failure -- -p 6
+./yb_build.sh tsan --clang21 --cxx-test object_lock-test --gtest-filter ExternalObjectLockTestOneTS.TabletServerKillsSessionsWhenIt
 
-**File**: `src/yb/integration-tests/cdcsdk_ysql_test_base.cc` (modified, +18/-0)
+**File**: `src/yb/integration-tests/object_lock-test.cc` (modified, +24/-24)
 ```diff
-@@ -1863,6 +1863,13 @@ Result<int64> CDCSDKYsqlTest::GetChangeRecordCount(
-     std::map<TabletId, std::vector<CDCSDKProtoRecordPB>> records) {
-   std::vector<TabletId> tablet_ids;
-   std::map<TabletId, CDCSDKCheckpointPB> explicit_checkpoints;
-+  // Per tablet: where the last response left off, echoed back like the virtual WAL does.
-+  struct StreamPosition {
-+    int64_t safe_hybrid_time = -1;
-+    int32_t wal_segment_index = 0;
-+    int64_t max_index_in_sort_window = 0;
-+  };
-+  std::map<TabletId, StreamPosition> stream_positions;
-   for (int i = 0; i < tablets.size(); ++i) {
-     tablet_ids.push_back(tablets.Get(i).tablet_id());
-   }
-@@ -1889,6 +1896,12 @@ Result<int64> CDCSDKYsqlTest::GetChangeRecordCount(
-       }
-       // cdc_proxy_ is pinned to one tserver; let it forward to the leader if leadership moved.
-       change_req.set_serve_as_proxy(true);
-+      // The checkpoint cannot always move past a streamed txn (e.g. a later-HT op precedes its
-+      // APPLY in the WAL); these fields tell the producer, on any peer, what was already sent.
-+      const auto& stream_pos = stream_positions[tablet_ids[i]];
-+      change_req.set_safe_hybrid_time(stream_pos.safe_hybrid_time);
-+      change_req.set_wal_segment_index(stream_pos.wal_segment_index);
-+      change_req.set_max_index_in_sort_window(stream_pos.max_index_in_sort_window);
+@@ -94,6 +94,10 @@ bool StatusContainsMessage(const Status& status, std::string_view s);
  
-       // If the stream is configured for explicit checkpointing, then we will populate the
-       // explicit_cdc_sdk_checkpoint field as well.
-@@ -1938,6 +1951,11 @@ Result<int64> CDCSDKYsqlTest::GetChangeRecordCount(
+ bool PGSessionKilledStatus(const Status& status);
  
-         tablet_to_checkpoint[tablet_ids[i]] = change_resp.cdc_sdk_checkpoint();
-         explicit_checkpoints[tablet_ids[i]] = explicit_cp;
-+        stream_positions[tablet_ids[i]] = {
-+            .safe_hybrid_time =
-+                change_resp.has_safe_hybrid_time() ? change_resp.safe_hybrid_time() : -1,
-+            .wal_segment_index = change_resp.wal_segment_index(),
-+            .max_index_in_sort_window = change_resp.max_index_in_sort_window()};
-       } else {
-         status = StatusFromPB(change_resp.error().status());
-         if (status.IsTabletSplit()) {
-```
-
----
-
-### Incident Patch 2: `957eb72c` (2026-12-20)
-**Commit Message**: [#41355] DocDB: Fix VectorLSMTest.ConcurrentSearchWhileInsertingAcrossSegments/kYbHnswHnswlibWithPayload starvation (#41356)
-
-## Summary
-
-The test runs with `FLAGS_TEST_vector_index_exact` set. In that mode `IndexWrapperBase` serialized inserts against searches with its own `std::shared_mutex` (`TEST_search_exact_mutex_`), which on glibc (gcc builds) prefers readers, so the test's overlapping exact scans kept the lock read-held, starved inserts, and the 60s wait for background inserts timed out, which is the hang CSI recorded. Exact mode now takes the existing starvation-free `search_insert_mutex_` (`TwoGroupMutex`) instead, and `TwoGroupMutex::StartPhase` now admits every parked waiter of the starting group into `active_` at once, because before that the first woken waiter could end the phase alone and a write phase could admit as few as one insert. The test change at HEAD, which runs 4 searchers instead of 2 and stops them through the `ThreadHolder` stop flag, only makes the failure reproduce more often and is not the fix.
-
----
-_Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._
-
-## Test plan
-
-./yb_
-
-**File**: `src/yb/ann_methods/vector_lsm-test.cc` (modified, +4/-4)
-```diff
-@@ -3766,16 +3766,17 @@ TEST_P(VectorLSMTest, ConcurrentSearchWhileInsertingAcrossSegments) {
-   constexpr size_t kDimensions = 8;
-   constexpr size_t kNumEntries = 16384;
-   constexpr size_t kBatchSize = 64;
--  constexpr size_t kNumSearchers = 2;
-+  // Searches overlapping in the insert registry must not stall the completion of insert tasks.
-+  constexpr size_t kNumSearchers = 4;
++// Waits for the PG session of conn to be killed by its tserver, querying table meanwhile.
++Status WaitForPGSessionKilled(
++    pgwrapper::PGConn& conn, std::string_view table, MonoDelta timeout);
++
+ bool SameCodeAndMessage(const Status& lhs, const Status& rhs);
  
-   ANNOTATE_UNPROTECTED_WRITE(FLAGS_vector_index_enable_compactions) = false;
- 
-   FloatVectorLSM lsm;
-   ASSERT_OK(OpenVectorLSM(lsm, kDimensions, /* vectors_per_chunk = */ kNumEntries));
- 
--  std::atomic<bool> stop{false};
-   std::atomic<size_t> num_searches{0};
-   ThreadHolder threads;
-+  auto& stop = threads.stop_flag();
-   for (size_t i = 0; i != kNumSearchers; ++i) {
-     threads.AddThreadFunctor([&lsm, &stop, &num_searches] {
-       std::uniform_real_distribution<> distribution;
-@@ -3789,8 +3790,7 @@ TEST_P(VectorLSMTest, ConcurrentSearchWhileInsertingAcrossSegments) {
- 
-   ASSERT_OK(InsertRandom(lsm, kDimensions, kNumEntries, kBatchSize));
-   ASSERT_OK(WaitForBackgroundInsertsDone(lsm));
--  stop = true;
--  threads.JoinAll();
-+  threads.Stop();
-   LOG(INFO) << num_searches.load() << " searches ran concurrently with the inserts";
-   ASSERT_GT(num_searches.load(), 0);
- 
-```
-
-**File**: `src/yb/util/two_group_mutex.cc` (modified, +7/-3)
-```diff
-@@ -33,9 +33,8 @@ void TwoGroupMutex::Lock(Side& mine, const Side& other) {
-   }
-   ++mine.waiting;
-   auto phase = mine.phase;
--  mine.cond.wait(lock, [this, &mine, phase] { return mode_ == mine.mode && mine.phase != phase; });
--  --mine.waiting;
--  ++active_;
-+  // StartPhase admits this request into active_, so the phase cannot end before it runs.
-+  mine.cond.wait(lock, [&mine, phase] { return mine.phase != phase; });
+ MATCHER_P(EqualsStatus, expected_status, "") {
+@@ -2392,18 +2396,7 @@ TEST_F(ExternalObjectLockTestOneTS, TabletServerKillsSessionsWhenItAcquiresNewLe
+   ASSERT_OK(WaitForTServerLeaseToExpire(ts_uuid, kTimeout));
+   ASSERT_OK(
+       cluster_->SetFlag(tablet_server(kTSIdx), kTServerYsqlLeaseRefreshFlagName, "true"));
+-  ASSERT_OK(WaitFor(
+-      [&conn, kTableName]() -> Result<bool> {
+-        auto result = conn.FetchRow<int64_t>(Format("SELECT count(*) from $0", kTableName));
+-        if (result.ok()) {
+-          return false;
+-        }
+-        if (PGSessionKilledStatus(result.status())) {
+-          return true;
+-        }
+-        return result.status();
+-      },
+-      timeout, "Wait for pg session to be killed"));
++  ASSERT_OK(WaitForPGSessionKilled(conn, kTableName, timeout));
+   // Once re-acquiring the lease, the tserver should accept new sessions again.
+   ASSERT_OK(WaitFor(
+       [this, kTSIdx]() -> Result<bool> {
+@@ -2423,18 +2416,7 @@ TEST_F(ExternalObjectLockTestOneTS, TabletServerKillsSessionsWhenItsLeaseExpires
+   ASSERT_OK(cluster_->SetFlag(tablet_server(kTSIdx), kTServerYsqlLeaseRefreshFlagName, "false"));
+   auto cluster_client =
+       master::MasterClusterClient(cluster_->GetLeaderMasterProxy<master::MasterClusterProxy>());
+-  ASSERT_OK(WaitFor(
+-      [&conn, kTableName]() -> Result<bool> {
+-        auto result = conn.FetchRow<int64_t>(Format("SELECT count(*) from $0", kTableName));
+-        if (result.ok()) {
+-          return false;
+-        }
+-        if (PGSessionKilledStatus(result.status())) {
+-          return true;
+-        }
+-        return result.status();
+-      },
+-      timeout, "Wait for pg session to be killed"));
++  ASSERT_OK(WaitForPGSessionKilled(conn, kTableName, timeout));
+   // At this point we shouldn't be able to start a new session.
+   ExternalClusterPGConnectionOptions conn_options;
+   conn_options.timeout_secs = 2;
+@@ -3256,6 +3238,24 @@ bool PGSessionKilledStatus(const Status& status) {
+                                      StatusContainsMessage(status, shutdown_message));
  }
  
- void TwoGroupMutex::Unlock(Side& mine, Side& other) {
-@@ -65,6 +64,11 @@ void TwoGroupMutex::Unlock(Side& mine, Side& other) {
- std::condition_variable& TwoGroupMutex::StartPhase(Side& side) {
-   mode_ = side.mode;
-   ++side.phase;
-+  // Admits all the waiters at once. Counting each one only once it woke let the first one to wake
-+  // end the phase while the others were still waking, so under steady contention a phase could
-+  // admit a single request.
-+  active_ += side.waiting;
-+  side.waiting = 0;
-   return side.cond;
++Status WaitForPGSessionKilled(
++    pgwrapper::PGConn& conn, std::string_view table, MonoDelta timeout) {
++  // Killing the session lags the lease loss; until then the tserver refuses the session's ops.
++  return WaitFor(
++      [&conn, table]() -> Result<bool> {
++        auto result = conn.FetchRow<int64_t>(Format("SELECT count(*) from $0", table));
++        if (result.ok() || StatusContainsMessage(
++                               result.status(), "PG session was created under YSQL lease epoch")) {
++          return false;
++        }
++        if (PGSessionKilledStatus(result.status())) {
++          return true;
++        }
++        return result.status();
++      },
++      timeout, "Wait for pg session to be killed");
++}
++
+ bool SameCodeAndMessage(const Status& lhs, const Status& rhs) {
+   return lhs.code() == rhs.code() && lhs.message() == rhs.message();
  }
- 
-```
-
-**File**: `src/yb/util/two_group_mutex.h` (modified, +8/-8)
-```diff
-@@ -79,25 +79,25 @@ class TwoGroupMutex {
-     explicit Side(Mode mode_value) : mode(mode_value) {}
- 
-     std::condition_variable cond;
-+    // Requests parked for this group's next phase, not yet admitted.
-     size_t waiting = 0;
--    // Bumped each time this group's phase (re)starts, so a request that parked while its own group
--    // was already active waits for the next phase instead of barging into the current one. With
--    // several waiters queued for the same phase the bump can happen more than once: each waiter
--    // wakes, takes its turn, and on unlock may itself start the next phase for the remaining
--    // waiters, so the counter advances per active waiter rather than only when fresh requests park.
-+    // Bumped each time this group's phase (re)starts, which admits every parked request at once. A
-+    // request that parked while its own group was already active waits for the next phase instead
-+    // of barging into the current one.
-     size_t phase = 0;
-     const Mode mode;
-   };
- 
-   void Lock(Side& mine, const Side& other);
-   void Unlock(Side& mine, Side& other);
--  // Sets the active mode to side.mode and advances its phase counter, returning the condition
--  // variable that should be notified (by the caller, after releasing mutex_) to wake its waiters.
-+  // Sets the active mode to side.mode, advances its phase counter and admits its waiters, returning
-+  // the condition variable that should be notified (by the caller, after releasing mutex_) to wake
-+  // them.
-   std::condition_variable& StartPhase(Side& side);
- 
-   std::mutex mutex_;
-   Mode mode_ = Mode::kIdle;
--  size_t active_ = 0;  // holders in the current phase
-+  size_t active_ = 0;  // holders in the current phase, including admitted waiters not yet woken
-   Side read_{Mode::kRead};
-   Side write_{Mode::kWrite};
- };
-```
-
-**File**: `src/yb/vector_index/index_wrapper_base.h` (modified, +5/-10)
-```diff
-@@ -17,7 +17,6 @@
- #include <memory>
- #include <mutex>
- #include <optional>
--#include <shared_mutex>
- #include <utility>
- 
- #include "yb/rocksdb/util/heap.h"
-@@ -90,10 +89,6 @@ class IndexWrapperBase : public VectorIndexIf<Vector, DistanceResult> {
-     if (immutable_) {
-       return STATUS_FORMAT(IllegalState, "Attempt to insert value to immutable vector");
-     }
--    if (PREDICT_FALSE(FLAGS_TEST_vector_index_exact)) {
--      std::unique_lock lock(TEST_search_exact_mutex_);
--      return impl().DoInsert(vector_id, v, payload);
--    }
-     // Take the write side: concurrent inserts run together (the backend coordinates them via its
-     // own per-node locks) but exclude searches, whose lock-free traversal must not observe a
-     // half-applied insert.
-@@ -175,16 +170,17 @@ class IndexWrapperBase : public VectorIndexIf<Vector, DistanceResult> {
-   Result<std::vector<VectorWithDistance<DistanceResult>>> Search(
-       const Vector& query_vector, const SearchOptions& options)
-       const override {
--    if (PREDICT_FALSE(FLAGS_TEST_vector_index_exact)) {
--      std::shared_lock lock(TEST_search_exact_mutex_);
--      return SearchExact(query_vector, options);
--    }
-     // Take the read side while the index is still mutable, so searches never overlap an insert.
-     // Immutable (flushed/loaded) indexes have no writers and are searched lock-free.
-     std::optional<TwoGroupMutex::ReadLock> lock;
-     if (!immutable()) {
-       lock.emplace(search_insert_mutex_);
-     }
-+    // Exact search shares this lock rather than using a std::shared_mutex, which prefers readers on
-+    // glibc, so back-to-back exact scans could starve inserts indefinitely.
-+    if (PREDICT_FALSE(FLAGS_TEST_vector_index_exact)) {
-+      return SearchExact(query_vector, options);
-+    }
-     return impl().DoSearch(query_vector, options);
-   }
- 
-@@ -270,7 +266,6 @@ class IndexWrapperBase : public VectorIndexIf<Vector, DistanceResult> {
-   // See SetSortedDeletions. An index has either these or deletions_.
-   VectorLSMDeletionList sorted_deletions_;
-   ScopedTrackedConsumption sorted_deletions_consumption_;
--  mutable std::shared_mutex TEST_search_exact_mutex_;
- 
-   // Block cache space reserved for this index's footprint (#32357). Held for the index's lifetime
-   // and released on destruction. Empty when no block cache is set or the feature is disabled.
-```
-
----
-
-### Incident Patch 3: `c9d4d505` (2026-12-20)
-**Commit Message**: [#40386] YSQL: Fix CREATE PUBLICATION FOR ALL TABLES failing on a concurrent DROP TABLE (#40872)
-
-## Summary
-
-With object locking, `CREATE PUBLICATION ... FOR ALL TABLES` waited for
-a concurrent `DROP TABLE` and, once the drop committed, failed with
-`could not open relation with OID`. Both `GetAllPublicationRelations`
-and `yb_log_unsupported_publication_relations` called `table_open` on
-every table in `pg_class`, only to check for a primary key.
-
-- When `yb_cdcsdk_stream_tables_without_primary_key` is on (the
-default), the primary-key check is not needed, so no table is opened.
-`CREATE PUBLICATION` no longer waits for the drop, as in upstream
-PostgreSQL.
-- When it is off, `try_table_open` is used instead, and a table dropped
-while waiting for its lock is skipped.
-
-Listing the tables of such a publication (`pg_publication_tables`)
-failed the same way. It still waits for the drop, as in upstream, but
-now leaves out the dropped table.
-
-Both functions also now check `is_publishable_class` and the
-internal-table exclusion before opening a table, so system catalogs are
-no longer opened.
-
-## Test plan
-
-- [x] New isolation spec `yb.orig.create_publication_concurrent_drop` in
-`yb_isolation_
-
-**File**: `src/postgres/src/backend/catalog/pg_publication.c` (modified, +27/-8)
-```diff
-@@ -1138,12 +1138,23 @@ GetAllPublicationRelations(Oid pubid, char relkind, bool pubviaroot)
- 
- 		if (IsYugaByteEnabled())
- 		{
--			Relation	rel;
-+			bool		publishable;
- 
--			rel = table_open(relid, AccessShareLock);
--			if (yb_is_publishable_relation(rel))
-+			publishable = (is_publishable_class(relid, relForm) &&
-+						   !yb_is_internal_table_to_be_excluded_from_cdc(relid));
-+
-+			if (publishable && !yb_cdcsdk_stream_tables_without_primary_key)
-+			{
-+				Relation	rel = try_table_open(relid, AccessShareLock);
-+
-+				/* NULL if a concurrent DROP TABLE deleted the table. */
-+				publishable = (rel != NULL && YBRelationHasPrimaryKey(rel));
-+				if (rel != NULL)
-+					table_close(rel, AccessShareLock);
-+			}
-+
-+			if (publishable)
- 				result = lappend_oid(result, relid);
--			table_close(rel, AccessShareLock);
- 
- 			/* Skip the below is_publishable_class call. */
- 			continue;
-@@ -2036,6 +2047,9 @@ yb_log_unsupported_publication_relations(void)
- 	TableScanDesc scan;
- 	HeapTuple	tuple;
- 
-+	if (yb_cdcsdk_stream_tables_without_primary_key)
-+		return;
-+
- 	classRel = table_open(RelationRelationId, AccessShareLock);
- 
- 	ScanKeyInit(&key[0],
-@@ -2051,11 +2065,16 @@ yb_log_unsupported_publication_relations(void)
- 		Oid			relid = relForm->oid;
- 		Relation	rel;
- 
--		rel = table_open(relid, AccessShareLock);
-+		if (!is_publishable_class(relid, relForm) ||
-+			yb_is_internal_table_to_be_excluded_from_cdc(relid))
-+			continue;
-+
-+		/* NULL if a concurrent DROP TABLE deleted this table. */
-+		rel = try_table_open(relid, AccessShareLock);
-+		if (rel == NULL)
-+			continue;
- 
--		if (is_publishable_class(RelationGetRelid(rel), relForm) &&
--			!yb_cdcsdk_stream_tables_without_primary_key &&
--			!YBRelationHasPrimaryKey(rel))
-+		if (!YBRelationHasPrimaryKey(rel))
- 		{
- 			ereport(NOTICE,
- 					(errmsg("tables without primary key will be skipped")));
-```
-
-**File**: `src/postgres/src/test/isolation/expected/yb.orig.create_publication_concurrent_drop.out` (added, +106/-0)
-```diff
-@@ -0,0 +1,106 @@
-+Parsed test spec with 2 sessions
-+
-+starting permutation: s1_begin s1_drop s2_create_pub s1_commit s2_pub_tables
-+step s1_begin: BEGIN ISOLATION LEVEL READ COMMITTED;
-+step s1_drop: DROP TABLE t_drop;
-+step s2_create_pub: CREATE PUBLICATION p FOR ALL TABLES;
-+step s1_commit: COMMIT;
-+step s2_pub_tables: 
-+	SELECT tablename FROM pg_publication_tables
-+	WHERE pubname = 'p' ORDER BY tablename;
-+
-+tablename
-+---------
-+t_keep   
-+t_no_pk  
-+(2 rows)
-+
-+
-+starting permutation: s1_begin s1_drop s2_create_pub s1_rollback s2_pub_tables
-+step s1_begin: BEGIN ISOLATION LEVEL READ COMMITTED;
-+step s1_drop: DROP TABLE t_drop;
-+step s2_create_pub: CREATE PUBLICATION p FOR ALL TABLES;
-+step s1_rollback: ROLLBACK;
-+step s2_pub_tables: 
-+	SELECT tablename FROM pg_publication_tables
-+	WHERE pubname = 'p' ORDER BY tablename;
-+
-+tablename
-+---------
-+t_drop   
-+t_keep   
-+t_no_pk  
-+(3 rows)
-+
-+
-+starting permutation: s2_pk_required s1_begin s1_drop s2_create_pub s1_commit s2_pub_tables
-+step s2_pk_required: SET yb_cdcsdk_stream_tables_without_primary_key = false;
-+step s1_begin: BEGIN ISOLATION LEVEL READ COMMITTED;
-+step s1_drop: DROP TABLE t_drop;
-+step s2_create_pub: CREATE PUBLICATION p FOR ALL TABLES; <waiting ...>
-+step s1_commit: COMMIT;
-+s2: NOTICE:  tables without primary key will be skipped
-+step s2_create_pub: <... completed>
-+step s2_pub_tables: 
-+	SELECT tablename FROM pg_publication_tables
-+	WHERE pubname = 'p' ORDER BY tablename;
-+
-+tablename
-+---------
-+t_keep   
-+(1 row)
-+
-+
-+starting permutation: s2_pk_required s1_begin s1_drop s2_create_pub s1_rollback s2_pub_tables
-+step s2_pk_required: SET yb_cdcsdk_stream_tables_without_primary_key = false;
-+step s1_begin: BEGIN ISOLATION LEVEL READ COMMITTED;
-+step s1_drop: DROP TABLE t_drop;
-+step s2_create_pub: CREATE PUBLICATION p FOR ALL TABLES; <waiting ...>
-+step s1_rollback: ROLLBACK;
-+s2: NOTICE:  tables without primary key will be skipped
-+step s2_create_pub: <... completed>
-+step s2_pub_tables: 
-+	SELECT tablename FROM pg_publication_tables
-+	WHERE pubname = 'p' ORDER BY tablename;
-+
-+tablename
-+---------
-+t_drop   
-+t_keep   
-+(2 rows)
-+
-+
-+starting permutation: s2_create_pub s1_begin s1_drop s2_pub_tables s1_commit
-+step s2_create_pub: CREATE PUBLICATION p FOR ALL TABLES;
-+step s1_begin: BEGIN ISOLATION LEVEL READ COMMITTED;
-+step s1_drop: DROP TABLE t_drop;
-+step s2_pub_tables: 
-+	SELECT tablename FROM pg_publication_tables
-+	WHERE pubname = 'p' ORDER BY tablename;
-+ <waiting ...>
-+step s1_commit: COMMIT;
-+step s2_pub_tables: <... completed>
-+tablename
-+---------
-+t_keep   
-+t_no_pk  
-+(2 rows)
-+
-+
-+starting permutation: s2_pk_required s2_create_pub s1_begin s1_drop s2_pub_tables s1_commit
-+step s2_pk_required: SET yb_cdcsdk_stream_tables_without_primary_key = false;
-+s2: NOTICE:  tables without primary key will be skipped
-+step s2_create_pub: CREATE PUBLICATION p FOR ALL TABLES;
-+step s1_begin: BEGIN ISOLATION LEVEL READ COMMITTED;
-+step s1_drop: DROP TABLE t_drop;
-+step s2_pub_tables: 
-+	SELECT tablename FROM pg_publication_tables
-+	WHERE pubname = 'p' ORDER BY tablename;
-+ <waiting ...>
-+step s1_commit: COMMIT;
-+step s2_pub_tables: <... completed>
-+tablename
-+---------
-+t_keep   
-+(1 row)
-+
-```
-
-**File**: `src/postgres/src/test/isolation/specs/yb.orig.create_publication_concurrent_drop.spec` (added, +51/-0)
-```diff
-@@ -0,0 +1,51 @@
-+# Creating a FOR ALL TABLES publication, or listing its tables, while a DROP
-+# TABLE is in progress (GH #40386).
-+#
-+# Both used to open every table, which waited for the dropper's lock and then
-+# failed with "could not open relation with OID" once the drop committed.
-+#
-+# With yb_cdcsdk_stream_tables_without_primary_key on (the default), no table
-+# is opened, so CREATE PUBLICATION does not wait. With it off, each table is
-+# opened to check for a primary key: CREATE PUBLICATION waits for the drop,
-+# then skips the dropped table.
-+#
-+# Listing the tables waits for the drop in both cases, as in upstream, because
-+# pg_get_publication_tables() opens each table it returns.
-+
-+setup
-+{
-+  CREATE TABLE t_drop (id int PRIMARY KEY);
-+  CREATE TABLE t_keep (id int PRIMARY KEY);
-+  CREATE TABLE t_no_pk (id int);
-+}
-+
-+teardown
-+{
-+  DROP PUBLICATION IF EXISTS p;
-+  DROP TABLE IF EXISTS t_drop, t_keep, t_no_pk;
-+}
-+
-+session s1
-+step s1_begin		{ BEGIN ISOLATION LEVEL READ COMMITTED; }
-+step s1_drop		{ DROP TABLE t_drop; }
-+step s1_commit		{ COMMIT; }
-+step s1_rollback	{ ROLLBACK; }
-+
-+session s2
-+step s2_pk_required	{ SET yb_cdcsdk_stream_tables_without_primary_key = false; }
-+step s2_create_pub	{ CREATE PUBLICATION p FOR ALL TABLES; }
-+step s2_pub_tables
-+{
-+	SELECT tablename FROM pg_publication_tables
-+	WHERE pubname = 'p' ORDER BY tablename;
-+}
-+# Sessions are reused across permutations.
-+teardown		{ RESET yb_cdcsdk_stream_tables_without_primary_key; }
-+
-+permutation s1_begin s1_drop s2_create_pub s1_commit s2_pub_tables
-+permutation s1_begin s1_drop s2_create_pub s1_rollback s2_pub_tables
-+permutation s2_pk_required s1_begin s1_drop s2_create_pub s1_commit s2_pub_tables
-+permutation s2_pk_required s1_begin s1_drop s2_create_pub s1_rollback s2_pub_tables
-+
-+permutation s2_create_pub s1_begin s1_drop s2_pub_tables s1_commit
-+permutation s2_pk_required s2_create_pub s1_begin s1_drop s2_pub_tables s1_commit
-```
-
-**File**: `src/postgres/src/test/isolation/yb_isolation_object_locking_schedule` (modified, +1/-0)
-```diff
-@@ -29,3 +29,4 @@ test: yb.orig.alter_partitioned_table_locks
- test: yb.orig.rollback_to_savepoint_retains_table_locks
- test: yb.orig.revoke_honored_in_txn_block
- test: yb.orig.conflict_retry_retakes_object_locks
-+test: yb.orig.create_publication_concurrent_drop
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41414** (2026-12-21): [BACKPORT 2026.2][PLAT-23982] YBA: Check the universe key in KMS before tasks restart masters (#38559) (@Deepti-yb)
-- **PR #41397** (2026-12-21): [PLAT-23918] YBA: Look up v1 support bundles within the universe in the URL (@Deepti-yb)
-- **PR #41396** (2026-12-21): [PLAT-24640] YBA: Fix Edit Read Replica placement failing with "Cannot delete default partition" (@haikarthikssk)
-- **PR #41387** (2026-12-21): [PLAT-23724] YBA: User tag edits are not applied to the RR nodes (@Lingeshwar)
-- **PR #41385** (2026-12-21): [BACKPORT 2026.2][PLAT-17081] YBA: Alert when TServer follower lag grows at clock rate (#40609) (@Deepti-yb)
-- **PR #41366** (2026-12-21): [#41365] CDC: Fix CDCSDKYsqlTest.TestIntentSSTFileCleanupAfterConsumption (@csi-fix)
+- **PR #41532** (closed): [PLAT-24547] YBA: Export DB node metrics to YugabyteDB Aeon for connected-mode universes (@anmalysh-yb)
+- **PR #41507** (2026-12-22): [BACKPORT 2026.1][PLAT-23968] YBA: Give each ShellProcessHandlerTest test its own directory (#41335) (@asc-073-yb)
+- **PR #41506** (2026-12-22): [BACKPORT 2026.2][PLAT-23968] YBA: Give each ShellProcessHandlerTest test its own directory (#41335) (@asc-073-yb)
+- **PR #41502** (2026-12-22): [BACKPORT 2026.2][PLAT-24164] YBA: Use the node's ports for YNP config during Edit Universe (#40978) (@shashwat-yb)
+- **PR #41490** (closed): [PLAT-23969] YBA: [DO NOT MERGE] Run UniversePerfLocalTest without the fix (@asc-073-yb)
+- **PR #41484** (2026-12-22): [BACKPORT 2026.2.0][#34560] YSQL: Turn off yb_tcmalloc_release_after_statement by default (#41465) (@iSignal)
 
 ---
 
@@ -2815,38 +2816,64 @@ no longer opened.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#41365] CDC: Fix CDCSDKYsqlTest.TestIntentSSTFileCleanupAfterConsumption
+## X. [#41211] YSQL: Fix PgMiniTest.RegexRecursionLimit stack overflow crash in DocDB 
 
 **RULE**:
-When implementing operations in `src/yb/integration-tests/cdcsdk_ysql_test_base.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/postgres/src/backend/utils/misc/stack_depth.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3e12f0de`: [#41365] CDC: Fix CDCSDKYsqlTest.TestIntentSSTFileCleanupAfterConsumption. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d3c99502`: [#41211] YSQL: Fix PgMiniTest.RegexRecursionLimit stack overflow crash in DocDB threads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/integration-tests/cdcsdk_ysql_test_base.cc`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/utils/misc/stack_depth.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-  // Per tablet: where the last response left off, echoed back like the virtual WAL does.
-  struct StreamPosition {
-    int64_t safe_hybrid_time = -1;
-    int32_t wal_segment_index = 0;
-    int64_t max_index_in_sort_window = 0;
-  };
-  std::map<TabletId, StreamPosition> stream_positions;
-      // The checkpoint cannot always move past a streamed txn (e.g. a later-HT op precedes its
-      // APPLY in the WAL); these fields tell the producer, on any peer, what was already sent.
-      const auto& stream_pos = stream_positions[tablet_ids[i]];
-      change_req.set_safe_hybrid_time(stream_pos.safe_hybrid_time);
-      change_req.set_wal_segment_index(stream_pos.wal_segment_index);
-      change_req.set_max_index_in_sort_window(stream_pos.max_index_in_sort_window);
-        stream_positions[tablet_ids[i]] = {
-            .safe_hybrid_time =
-                change_resp.has_safe_hybrid_time() ? change_resp.safe_hybrid_time() : -1,
-            .wal_segment_index = change_resp.wal_segment_index(),
-            .max_index_in_sort_window = change_resp.max_index_in_sort_window()};
+/* YB includes */
+#include "pg_yb_utils.h"
+#include <pthread.h>
+
+/* YB: stack a DocDB thread keeps free for calls below the last depth check. */
+#define YB_THREAD_STACK_SLOP (64 * 1024)
+
+/* YB declarations */
+static bool YbThreadStackIsTooDeep(const char *stack_address);
+
+	/* YB: stack_base_ptr is not set in DocDB threads. */
+	if (IsMultiThreadedMode())
+		return YbThreadStackIsTooDeep(stack_address);
+
+
+/*
+ * YbThreadStackIsTooDeep: stack_is_too_deep() for DocDB threads
+ *
+ * DocDB evaluates pushed down expressions in threads whose stacks have their
+ * own bounds, unrelated to max_stack_depth.
+ */
+static bool
+YbThreadStackIsTooDeep(const char *stack_address)
+{
+	/* lowest address of this thread's stack, looked up once */
+	static YB_THREAD_LOCAL void *stack_limit = NULL;
+
+	if (stack_limit == NULL)
+	{
+#ifdef __APPLE__
+		stack_limit = (char *) pthread_get_stackaddr_np(pthread_self()) -
+			pthread_get_stacksize_np(pthread_self());
+#else
+		pthread_attr_t attr;
+		size_t		stack_size;
+
+		if (pthread_getattr_np(pthread_self(), &attr) != 0)
+			return false;
+		pthread_attr_getstack(&attr, &stack_limit, &stack_size);
+		pthread_attr_destroy(&attr);
+#endif
+	}
+
+	return stack_address - (char *) stac
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2856,7 +2883,7 @@ Subsystems managing C data structures, boundary deserialization, API parsing, or
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3e12f0de` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d3c99502` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

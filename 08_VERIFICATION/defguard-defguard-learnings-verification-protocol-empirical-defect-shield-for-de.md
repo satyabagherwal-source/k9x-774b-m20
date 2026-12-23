@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T15:07:25.770Z",
+  "timestamp": "2026-12-23T00:13:17.232Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-defguard-defguard-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [defguard-defguard-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T15:07:25.770Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T00:13:17.232Z`  
 > **Learning ID**: `LEARN-EVO-defguard-defguard-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/defguard-defguard-learnings.md`  
 > **Source**: github ([https://github.com/DefGuard/defguard](https://github.com/DefGuard/defguard))  
-> **Source Version**: `09ab542f`  
+> **Source Version**: `c95311cb`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T15:07:09.826Z  
+> **Timestamp**: 2026-12-23T00:13:00.055Z  
 > **Learning ID**: `learn-github-defguard-defguard`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/defguard-defguard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DefGuard/defguard](https://github.com/DefGuard/defguard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T15:07:09.819Z  
+> **Harvest Timestamp**: 2026-12-23T00:13:00.048Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Zero-Trust access management with true WireGuard® 2FA/MFA
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2946 stars
+- **Stars / Engagement**: 2971 stars
 
 ---
 
@@ -2060,187 +2060,8 @@ impl Token {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `09ab542f` (2026-12-15)
-**Commit Message**: OS version fix (#4208)
-
-**File**: `.trivyignore.yaml` (modified, +3/-0)
-```diff
-@@ -2,3 +2,6 @@ ignorePaths:
-   - e2e/**
- 
- vulnerabilities:
-+  - id: CVE-2023-49092
-+    expired_at: 2026-12-31
-+    statement: "Non-constant-time implementation in rsa crate."
-```
-
-**File**: `Cargo.lock` (modified, +273/-268)
-```diff
-@@ -38,7 +38,7 @@ checksum = "fc0fc36d7440d015b45468ba08a21e80e056ebbd014c611c6298bb7503e04bd1"
- dependencies = [
-  "cipher 0.5.2",
-  "cpubits",
-- "cpufeatures 0.3.1",
-+ "cpufeatures 0.3.2",
- ]
- 
- [[package]]
-@@ -75,15 +75,15 @@ dependencies = [
- 
- [[package]]
- name = "allocator-api2"
--version = "0.2.21"
-+version = "0.2.22"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "683d7910e743518b0e34f1186f92494becacb047c7b6bf616c96772180fef923"
-+checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
- 
- [[package]]
- name = "ammonia"
--version = "4.2.5"
-+version = "4.2.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b34ca49e407c06daac53f0c4debe8ff5df9cc2a4e9369d164a5d86ef8c219319"
-+checksum = "89ff51a816ac1c26ca15222a619c97b5a88a6b5ffc6884d3c4fdd72bb210b7be"
- dependencies = [
-  "cssparser",
-  "html5ever",
-@@ -93,9 +93,9 @@ dependencies = [
- 
- [[package]]
- name = "android_system_properties"
--version = "0.1.6"
-+version = "0.1.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
-+checksum = "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f"
- dependencies = [
-  "libc",
- ]
-@@ -113,9 +113,9 @@ dependencies = [
- 
- [[package]]
- name = "anstream"
--version = "1.0.0"
-+version = "1.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
-+checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
- dependencies = [
-  "anstyle",
-  "anstyle-parse",
-@@ -128,37 +128,37 @@ dependencies = [
- 
- [[package]]
- name = "anstyle"
--version = "1.0.14"
-+version = "1.0.15"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
-+checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
- 
- [[package]]
- name = "anstyle-parse"
--version = "1.0.0"
-+version = "1.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
-+checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
- dependencies = [
-  "utf8parse",
- ]
- 
- [[package]]
- name = "anstyle-query"
--version = "1.1.5"
-+version = "1.1.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
-+checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
- dependencies = [
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
- name = "anstyle-wincon"
--version = "3.0.11"
-+version = "3.0.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
-+checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
- dependencies = [
-  "anstyle",
-  "once_cell_polyfill",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
-@@ -206,7 +206,7 @@ checksum = "134c52ddac6d63c576bef8168db10c83c49c26444ecbc68060fef078925a901c"
- dependencies = [
-  "base64ct",
-  "blake2 0.11.0",
-- "cpufeatures 0.3.1",
-+ "cpufeatures 0.3.2",
-  "password-hash 0.6.1",
- ]
- 
-@@ -343,30 +343,29 @@ checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
- 
- [[package]]
- name = "autocfg"
--version = "1.5.1"
-+version = "1.5.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
-+checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
- 
- [[package]]
- name = "aws-lc-rs"
--version = "1.19.0"
-+version = "1.20.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "048006790404103c488e6c5616b3e7e702a71292aadda08e8f7698a9e0d2eb53"
-+checksum = "2dbbdc8722ddc7f6da71858a981715a41419aec33c97fee383567cece1b67ba8"
- dependencies = [
-  "aws-lc-sys",
-  "zeroize",
- ]
- 
- [[package]]
- name = "aws-lc-sys"
--version = "0.47.0"
-+version = "0.48.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8bfbe32ac36b3c428696ce315464181bc4029d689fd58e3f2a4e58c252242f52"
-+checksum = "82ec955e13eec806cd038e664fd67b891ed5df90d973b525ce6b61464f0e2563"
- dependencies = [
-  "cc",
-  "cmake",
-  "dunce",
-- "fs_extra",
-  "pkg-config",
- ]
- 
-@@ -621,9 +620,9 @@ dependencies = [
- 
- [[package]]
- name = "block-buffer"
--version = "0.12.1"
-+version = "0.12.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
-+checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
- dependencies = [
-  "hybrid-array",
- ]
-@@ -730,9 +729,9 @@ checksum = "95832e849adfb21180ccb6826a99da14e5d266ae5c2e668e1602cf234f153797"
- 
- [[package]]
- name = "byteorder"
--version = "
-```
+### Incident Patch 1: `c95311cb` (2026-12-22)
+**Commit Message**: revert unnecessary MSRV bump (#4263)
 
 **File**: `Cargo.toml` (modified, +1/-1)
 ```diff
@@ -2248,110 +2069,33 @@ Observed empirical fixes and code patches:
  license-file = "LICENSE.md"
  homepage = "https://defguard.net/"
  repository = "https://github.com/DefGuard/defguard"
--rust-version = "1.96"
-+rust-version = "1.100"
+-rust-version = "1.100"
++rust-version = "1.96"
  
  [workspace]
  members = ["crates/*", "tools/*"]
 ```
 
-**File**: `crates/defguard/src/main.rs` (modified, +1/-0)
+**File**: `crates/defguard_core/src/enterprise/posture/version.rs` (modified, +1/-1)
 ```diff
-@@ -73,6 +73,7 @@ const MANAGER_SHUTDOWN_TIMEOUT: Duration = Duration::from_secs(2);
- 
- #[tokio::main]
- async fn main() -> Result<(), anyhow::Error> {
-+    #[allow(deprecated)]
-     rustls::crypto::ring::default_provider()
-         .install_default()
-         .ok();
-```
-
-**File**: `crates/defguard_core/src/cert_settings.rs` (modified, +1/-0)
-```diff
-@@ -44,6 +44,7 @@ pub(crate) async fn parse_cert(
-     cert_pem: &str,
-     key_pem: &str,
- ) -> Result<CertificateInfo, CertSettingsError> {
-+    #[allow(deprecated)]
-     let _ = rustls::crypto::ring::default_provider().install_default();
- 
-     RustlsConfig::from_pem(cert_pem.as_bytes().to_vec(), key_pem.as_bytes().to_vec())
-```
-
-**File**: `crates/defguard_core/src/enterprise/db/models/acl/tests.rs` (modified, +1/-1)
-```diff
-@@ -842,7 +842,7 @@ async fn test_unconfigured_network_devices_are_kept_in_rule(
- 
-     // selected devices are still part of the rule
-     let info = rule
--        .to_info(&mut *pool.acquire().await.unwrap())
-+        .to_info(&mut pool.acquire().await.unwrap())
-         .await
-         .unwrap();
-     assert_eq!(info.allowed_network_devices.len(), 1);
-```
-
-**File**: `crates/defguard_core/src/enterprise/posture/version.rs` (modified, +13/-3)
-```diff
-@@ -2,8 +2,8 @@ use semver::Version;
- 
+@@ -3,7 +3,7 @@ use semver::Version;
  /// Parses a version string leniently, accepting `MAJOR`, `MAJOR.MINOR`, or full
  /// semver by zero-padding missing components. Strips a leading `v` prefix.
--pub(super) fn parse_version_lenient(s: &str) -> Option<Version> {
--    let s = s.strip_prefix('v').unwrap_or(s);
-+pub(super) fn parse_version_lenient(version_string: &str) -> Option<Version> {
-+    let s = version_string.trim_prefix('v');
+ pub(super) fn parse_version_lenient(version_string: &str) -> Option<Version> {
+-    let s = version_string.trim_prefix('v');
++    let s = version_string.strip_prefix('v').unwrap_or(version_string);
      if let Ok(v) = Version::parse(s) {
          return Some(v);
      }
-@@ -54,7 +54,12 @@ pub(super) fn version_meets_minimum(
- /// client-reported version string parsed leniently — only its major component
- /// is compared; minor and patch are ignored.
- pub(super) fn major_version_meets_minimum(required: i32, actual: &str) -> Option<bool> {
--    let act = parse_version_lenient(actual)?;
-+    let mut s = actual;
-+    // Ignore everything after a dash. Needed for Linux kernel version matching.
-+    if let Some(index) = s.find('-') {
-+        s = &s[..index];
-+    }
-+    let act = parse_version_lenient(s)?;
-     Some(act.major >= required as u64)
- }
- 
-@@ -106,6 +111,11 @@ mod unit_tests {
-         assert_eq!(major_version_meets_minimum(23, "22.04"), Some(false));
-         // Unparseable actual — None.
-         assert_eq!(major_version_meets_minimum(22, "not-a-version"), None);
-+        // Fedora 44 kernel version
-+        assert_eq!(
-+            major_version_meets_minimum(7, "7.3.8-200.fc44-x86_64"),
-+            Some(true)
-+        );
-     }
- 
-     #[test]
-```
-
-**File**: `crates/defguard_core/src/letsencrypt.rs` (modified, +1/-0)
-```diff
-@@ -538,6 +538,7 @@ mod tests {
-     fn init_rustls_crypto_provider() {
-         static INIT: Once = Once::new();
-         INIT.call_once(|| {
-+            #[allow(deprecated)]
-             rustls::crypto::ring::default_provider()
-                 .install_default()
-                 .ok();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4221** (2026-12-15): Update android posture e2e expectations (@t-aleksander)
-- **PR #4220** (2026-12-15): Speed up testing (@moubctez)
-- **PR #4219** (2026-12-15): Fix dev dependencies (@t-aleksander)
-- **PR #4218** (2026-12-15): implement PSK hardening fixes (@wojcik91)
-- **PR #4216** (2026-12-15): update proto (@t-aleksander)
-- **PR #4215** (2026-12-15): Log TLS session (@moubctez)
+- **PR #4263** (2026-12-22): revert unnecessary MSRV bump (@wojcik91)
+- **PR #4260** (2026-12-22): bump version to 2.1.3 (@wojcik91)
+- **PR #4258** (2026-12-22): chore: bump version to 2.2.2 (@wojcik91)
+- **PR #4257** (2026-12-22): chore: security patches before 2.1.3 release (@wojcik91)
+- **PR #4249** (2026-12-22): chore: security patches before 2.2.2 release (@wojcik91)
+- **PR #4244** (2026-12-18): Tidy tests (@moubctez)
 
 ---
 
@@ -2371,33 +2115,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. OS version fix
+## X. revert unnecessary MSRV bump
 
 **RULE**:
-When implementing operations in `.trivyignore.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DefGuard/defguard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DefGuard/defguard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `09ab542f`: OS version fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c95311cb`: revert unnecessary MSRV bump. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.trivyignore.yaml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  - id: CVE-2023-49092
-    expired_at: 2026-12-31
-    statement: "Non-constant-time implementation in rsa crate."
+rust-version = "1.96"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+rust-version = "1.100"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `09ab542f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c95311cb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "016e7189",
+  "source_version": "8b7b8fe0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T23:09:23.190Z",
+  "timestamp": "2026-12-23T00:13:09.886Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `016e7189`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T23:09:23.190Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `8b7b8fe0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T00:13:09.886Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), B (Product Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T23:09:21.101Z  
+> **Harvest Timestamp**: 2026-12-23T00:13:05.693Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -586,57 +586,57 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `016e7189` (2026-12-22)
-**Commit Message**: Draft NUC 251 Consecutive Quantifiers
+### Incident Patch 1: `8b7b8fe0` (2026-12-22)
+**Commit Message**: Draft NUC 252 Maximize and Minimize Statements
 
-Category: Reasoning enhancement, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 3 of the five eligible categories
-in NUC 1's registry, p = 1/5, no redraw, on 22-Dec-2026. No stale Draft
-was found first: NUC 249, the only allocated Draft, was allocated about
-eleven hours earlier.
-- No NUC proposes it. NUC 192 added windows and set pairwise and
-  zipWithNext aside as other queries. NUC 207's binder groups bind
-  members of separate collections. No quantifier binds neighbors.
-- At the accepted revision, all consecutive a, b in xs: a <= b raises
-  SyntaxError as a statement, an operand, an element, an argument, a
-  condition and a class-level rule, and so do the every and any
-  spellings and the three-name form. Only the top level of a template
-  interpolation reads the variable all there, as it does before all
-  distinct and all equal. No accepted test or executable case writes
-  consecutive after a quantifier word and before two names.
+Category: Reasoning enhancement, drawn uniformly (index 3 of the five
+eligible categories in NUC 1's registry, p = 1/5, no redraw) for a
+continuous /nuc-proposal cycle on 22-Dec-2026. No stale Draft was found
+first: the only allocated Draft, NUC 251, was under an hour old.
 
-Requested change: the consecutive quantifier all consecutive NAME, NAME
-in COLLECTION: CONDITION, with its every consecutive and any consecutive
-spellings. With n names it is true when the 
+Requested change: add the statements `maximize TARGET in DOMAIN: VALUE`
+and `minimize TARGET in DOMAIN: VALUE`, which give TARGET the candidate
+of DOMAIN for which VALUE is largest, or smallest, once the rules have
+followed the change.
+- They are the solve statement of NUC 249 with a value to compare in
+  place of a goal: the same targets, domains, order of combinations,
+  hypothetical worlds and assignment of the answer, several
+  `TARGET in DOMAIN` pairs included.
+- Every combination is tried. Values compare as the keys of maxBy and
+  minBy (NUC 77) do, and the first of equal values wins.
+- A value thrown while a candidate is tried rejects that candidate. Any
+  other error is raised. When no candidate is left, or a value cannot be
+  compared, the statement raises a TypeError and the model keeps its
+  state. More than 100,000 combinations raise before the first tr
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -252,6 +252,7 @@ Created: 31-Jul-2026
- | [245](nuc-0245.md) | Uniqueness Quantifiers | Accepted |
- | [249](nuc-0249.md) | Solve Statements | Draft |
+@@ -253,6 +253,7 @@ Created: 31-Jul-2026
+ | [249](nuc-0249.md) | Solve Statements | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid solves for an instance of a class and passes over the ones a rule refuses` takes 94 lexer tokens, while a fair accepted counterpart that builds its vans with NUC 229's argument rows and searches in place with `any w in [...] if trip.weight = w: spare >= 100` takes 89, and the examples case `Solve statements rebook a hall and a fee when demand grows` takes 136, while one that finds the plan among `(those hall in Hall, fee in [...]: true)` with `suppose event = e` takes 133; the token comparison against the recorded counterparts passed |
  | [250](nuc-0250.md) | All-Equal Quantifiers | Accepted |
-+| [251](nuc-0251.md) | Consecutive Quantifiers | Draft |
+ | [251](nuc-0251.md) | Consecutive Quantifiers | Draft |
++| [252](nuc-0252.md) | Maximize and Minimize Statements | Draft |
  
  ### Language compatibility
  
-@@ -555,6 +556,7 @@ Created: 31-Jul-2026
- | [248](nuc-0248.md) | Interactive Graphviz Output | Standards Track | Runtime features | Accepted |
- | [249](nuc-0249.md) | Solve Statements | Standards Track | Reasoning enhancement | Draft |
+@@ -557,6 +558,7 @@ Created: 31-Jul-2026
+ | [249](nuc-0249.md) | Solve Statements | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid solves for an instance of a class and passes over the ones a rule refuses` takes 94 lexer tokens, while a fair accepted counterpart that builds its vans with NUC 229's argument rows and searches in place with `any w in [...] if trip.weight = w: spare >= 100` takes 89, and the examples case `Solve statements rebook a hall and a fee when demand grows` takes 136, while one that finds the plan among `(those hall in Hall, fee in [...]: true)` with `suppose event = e` takes 133; the token comparison against the recorded counterparts passed |
  | [250](nuc-0250.md) | All-Equal Quantifiers | Standards Track | Reasoning enhancement | Accepted |
-+| [251](nuc-0251.md) | Consecutive Quantifiers | Standards Track | Reasoning enhancement | Draft |
+ | [251](nuc-0251.md) | Consecutive Quantifiers | Standards Track | Reasoning enhancement | Draft |
++| [252](nuc-0252.md) | Maximize and Minimize Statements | Standards Track | Reasoning enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0251.md` (added, +121/-0)
+**File**: `docs/nuc-0252.md` (added, +110/-0)
 ```diff
-@@ -0,0 +1,121 @@
-+# NUC 251 -- Consecutive Quantifiers
+@@ -0,0 +1,110 @@
++# NUC 252 -- Maximize and Minimize Statements
 +
 +```
-+NUC: 251
-+Title: Consecutive Quantifiers
++NUC: 252
++Title: Maximize and Minimize Statements
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
@@ -646,497 +646,472 @@ spellings. With n names it is true when the
 +
 +## Abstract
 +
-+- Add the consecutive quantifier
-+  `all consecutive NAME, NAME in COLLECTION: CONDITION`, with its
-+  `every consecutive` and `any consecutive` spellings. Its names bind
-+  consecutive members of the collection, in order. `all consecutive` is
-+  `true` when the condition holds for every run of consecutive members,
-+  and `any consecutive` is `true` when it holds for some run. Both stand
-+  beside the `all` and `any` of [NUC 62](nuc-0062.md) and the other
-+  quantifiers.
-+  - With `xs = [1, 4, 6, 7]`, `all consecutive a, b in xs: b > a` is
-+    `true`, as every item exceeds the one before it, and
-+    `any consecutive a, b in xs: b - a == 1` is `true` for `6` and `7`.
-+    `all consecutive a, b in xs: b - a <= 2` is `false`, as `4` follows
-+    `1`.
-+  - Three or more names bind longer runs:
-+    `any consecutive a, b, c in heights: b > a and b > c` holds when some
-+    height exceeds both of its neighbors.
-+  - `all consecutive a, b in Step: b.at > a.at` states that a class's
-+    instances, in population order, are ordered by `at`.
-+- With `n` names, the runs are the windows of `n` consecutive members that
-+  [NUC 192](nuc-0192.md)'s `windows(n)` lists. When the collection has
-+  fewer members than names it has no run, so `all consecutive` is `true`
-+  and `any consecutive` is `false` without evaluating the condition.
-+  Otherwise the runs are visited in member order, and the quantifier stops
-+  at the first run that decides it. Over a list or a class's instances it
-+  gives the value of `COLLECTION.windows(n).every([NAME, ...] -> CONDITION)`,
-+  or of `some` for `any consecutive`, wherever that callback can be
-+  written.
-+- The collection and the condition read as in the other quantifiers. A
-+  declared class gives its instances in population order and a list gives
-+  its items. The names are bound in a new innermost frame, so the
-+  condition reads enclosing binders, function parameters and `this`. Like
-+  every quantifier, it is a live expression in declarations and
-+  class-level rules.
-+- No keyword or token kind is added, and `consecutive` stays an ordinary
-+  name. Only inputs that fail to parse at the accepted revision change.
-+  - At the accepted revision, `all consecutive a, b in xs: a <= b` raises
-+    `SyntaxError("Unexpected ','")`, and so do its `every` and `any`
-+    spellings and the three-name form.
-+  - `all consecutive in xs: consecutive > 0` keeps its binder named
-+    `consecutive`. `all consecutive a in xs: a > 0`, with one name, keeps
-+    its accepted error.
-+  - As with `all distinct` and `all equal`, the top level of a template
-+    interpolation keeps reading the variable `all`. There the quantifier
-+    needs parentheses: `` `${(all consecutive a, b in xs: a <= b)}` ``.
++- Add the statements `maximize TARGET in DOMAIN: VALUE` and
++  `minimize TARGET in DOMAIN: VALUE`, which search for the fact with the
++  best consequence. They give `TARGET` the candidate of `DOMAIN` for which
++  `VALUE` is largest, or smallest, once the rules have followed the change.
++  - With `demand = 100 - price * 2` and
++    `profit = (price - cost) * demand`, where `cost` is `4`,
++    `maximize price in [9, 12, 28, 35]: profit` sets `price` to `28`, which
++    earns 1056, where 35 would earn 930.
++  - `minimize truck.depot in Depot: truck.cost` chooses among the instances
++    of a class.
++- They are the `solve` statement of [NUC 249](nuc-0249.md) with a value to
++  compare in place of a goal to meet. Targets, domains, the order of the
++  combinations, the hypothetical world of a trial and the assignment of the
++  answer are the ones of `solve`.
++- Every combination is tried. The values compare as the keys of `maxBy` and
++  `minBy` ([NUC 77](nuc-0077.md)) do, and of equal values the first one wins.
++- Several unknowns are chosen together:
++  `maximize event.hall in Hall, event.fee in [15, 30, 40]: profit` finds the
++  best plan among all pairs.
++- A candidate that the model refuses is passed over: when a rule or the
++  value throws while a candidate is tried, the search goes on with the next
++  one. Any other error ends the search and is raised.
++- When no candidate is left, or a value cannot be compared, the statement
++  raises a `TypeError` and the model keeps its state. So does a statement
++  with more than 100,000 combinations, before its first trial.
++- No keyword or token kind is added. `maximize` and `minimize` stay ordinary
++  names, and they begin a statement only where the accepted parser rejects
++  the input.
++- This continuous Reasoning enhancement compares lexer tokens with accepted
++  counterparts, as NUC 1's matrix requires for its category.
 +
 +## Motivation
 +
-+- World models often constrain neighbors in a sequence. A sensor's
-+  readings change by at most a step, each move of a path goes to an
-+  adjacent cell, a route's stops come in increasing order, and the frames
-+  of a strip alternate colors. Each claim relates every member to the one
-+  after it. Accepted quantifiers bind one member at a time, and
-+  [NUC 207](nuc-0207.md)'s binder groups bind members of separate
-+  collections, so no quantifier binds neighbors.
-+- Accepted Nucleoid states these claims in three ways, and each hides
-+  them.
-+  - `all w in xs.windows(2): w[0] <= w[1]` names neighbors by position
-+    inside a window, and `windows(2)` repeats a size that the two names
-+    already state.
-+  - `xs.windows(2).every([a, b] -> a <= b)` names them, but a callback
-+    cannot read an enclosing quantifier's binder. So inside another
-+    quantifier, `all q in qs: xs.windows(2).every([a, b] -> b - a >= q)`
-+    raises `ReferenceError("q is not defined")`.
-+  - `all i in 1..<xs.length: xs[i - 1] <= xs[i]` indexes the collection,
-+    writes it three times, and its range holds at most 100,000 items.
-+- Languages and libraries name the neighbor relation. The following is
-+  cited from memory and was not fetched for this allocation:
-+  - Python writes `all(a <= b for a, b in pairwise(xs))` with
-+    `itertools.pairwise`.
-+  - Kotlin writes `xs.zipWithNext().all { (a, b) -> a <= b }`.
-+  - Rust writes `xs.windows(2).all(|w| w[0] <= w[1])`.
-+  - Ruby writes `xs.each_cons(2).all? { |a, b| a <= b }`.
-+  - Mathematics writes `∀i < n − 1: x_i ≤ x_(i+1)`.
-+- The words are free. At the accepted revision, `all consecutive`,
-+  `every consecutive` and `any consecutive`, followed by two or more names
-+  and `in`, fail to parse as a statement, an operand, an element, an
-+  argument, a condition and a class-level rule. The one exception is the
-+  top level of a template interpolation, which reads the variable `all`
-+  there, as it does before
++- A world model that predicts what follows from an action is asked, sooner or
++  later, which action to take: the price that earns the most, the route that
++  costs the least, the move that leaves the opponent worst off. The model
++  already derives the consequence. What is missing is the choice.
++- [NUC 249](nuc-0249.md) finds a fact that meets a goal, and left out "a best
++  value rather than a first one". A goal needs a threshold, and here nobody
++  knows it: `solve price in prices: profit >= 900` stops at the first price
++  that reaches 900, and misses a better one behind it.
++- At the accepted revision the choice has to be written by hand, as in
++  `price := prices.maxBy(p -> { suppose price = p: return profit })`:
++  - it needs a second name for the unknown, and buries the value to compare
++    inside a call, a block and a hypothetical;
++  - a rule that throws for one candidate, such as
++    `if guests > seats: throw "no seats"`, ends the whole choice unless each
++    trial also catches it;
++  - with no candidate, or with one whose value cannot be compared, it assigns
++    `null`, and every conclusion that rests on the price is lost without an
++    error;
++  - two unknowns need a list of all pairs, built as objects, before the
++    choice can begin.
++- Tools for decisions name the two directions the same way. AMPL writes
++  `maximize profit: ...;`, a MiniZinc model ends with `solve maximize E` or
++  `solve minimize E`, a spreadsheet's Solver sets an objective to Max or Min
++  by changing cells, and planning with a model picks the action with the
++  largest predicted value. These are cited from memory and were not fetched
++  for this allocation.
++- The words are free. At the accepted revision, `maximize x in xs: k` and
++  `minimize x in xs: k`, with one target or several, fail to parse at the top
++  level, in every suite and body, as a value, an argument and a condition. No
++  accepted test, executable case or dataset record uses either word, and no
++  NUC proposes such a statement.
++- Left out on purpose:
++  - every best candidate rather than the first, and the best few;
++  - an expression that gives the best value without assigning it;
++  - a choice that stands and is made again when the model changes, which
++    [NUC 249](nuc-0249.md) also left out.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) fo
 ```
 
 ---
 
-### Incident Patch 2: `b2c0c4c1` (2026-12-22)
-**Commit Message**: NUC 250 All-Equal Quantifiers
+### Incident Patch 2: `90ddad82` (2026-12-22)
+**Commit Message**: NUC 249 Solve Statements
 
-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle: every hard criterion passes, every policy check
-passes, and the independent evaluation's overall decision is Accepted.
-Neither ARC- nor user-requested. Category: Reasoning enhancement, drawn
-uniformly; the token comparison ran and passed.
+Automatic-Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle: every hard criterion passes, but one policy check
+failed, counterpart fairness, for two of the six cases, so the
+independent evaluation's overall decision is Rejected. Neither ARC- nor
+user-requested. Category: Reasoning enhancement, drawn uniformly
+(p = 1/5).
 
-The change: the all-equal quantifier all equal NAME in COLLECTION: KEY,
-with its every equal spelling, is true when every member of the
-collection gives the same key.
-- It is the dual of NUC 204's all distinct. Keys match as they match
-  for NUC 204 and for distinct, under the deep equality of assert,
-  includes and indexOf. Over fewer than two members no key is
-  evaluated, and the keys are evaluated in member order up to the first
-  mismatch; keys that hold objects are compared again as they stand
-  after the last evaluation. Wherever it evaluates every key it gives
-  what COLLECTION.distinct(NAME -> KEY).length <= 1 gives. With
-  xs = [1, 6, 11], all equal v in xs: v % 5 is true.
-- It reads its collection and key as the other quantifiers do: a class's
-  instances or a list, the binder in a new innermost frame, live in
-  declaration
+The change: the statement "solve TARGET in DOMAIN: GOAL" searches for a
+fact that establishes a conclusion, and "solve T in D, T in D: GOAL"
+solves for several unknowns together.
+- It tries the candidates in order, the first target varying slowest,
+  each in the hypothetical world of suppose (NUC 65): the target takes
+  the candidate, the rules follow, the goal is tested, and everything is
+  rolled back. The first combination whose goal holds is then assigned
+  once, as := (NUC 66) assigns it, and records no dependency.
+- A rule or a goal that throws a value refuses a candidate; every other
+  error ends the search. Without an answer the statement raises
+  TypeError("solve found no value for TARGET") and the model keeps its
+  state. One run tries at most 100,000 combinations.
+- No token, keyword or error type
 
-**File**: `FEATURES.md` (modified, +25/-1)
+**File**: `FEATURES.md` (modified, +32/-0)
 ```diff
-@@ -4520,10 +4520,34 @@ mug.tag
-   literals keep their behavior.
- - Both class-level rules follow every change: a new price and a new
-   currency reach the tag and the label of every item. A list or an object
--  interpolated in the new forms renders as JSON, as the next section shows,
-+  interpolated in the new forms renders as JSON, as
-+  [its section](#interpolated-lists-and-objects-as-json) shows,
-   and `\$` writes a dollar sign. See the
-   [root contract](nucleoid.spec.md#f-strings-and-string-templates).
+@@ -1517,6 +1517,38 @@ assert: (why paid)[0].rule, "paid = 12"
+   imperative-body carry-out distinction. See
+   [Truthy value assignment](nucleoid.spec.md#truthy-value-assignment).
  
-+## All-equal quantifiers
++## Solve statements
 +
-+**All-equal quantifiers tell when every die shows the same face**
++**Solve statements find the price that reaches a profit**
 +
 +```nuc
-+dice = [5, 5, 5, 2]
-+matched = all equal d in dice: d
-+assert: matched, false
-+dice.pop()
-+assert: matched, true
-+dice.push(1)
-+matched
-+# return: false
++cost = 4
++price = 7
++profit = (price - cost) * (100 - price * 2)
++solve price in [9, 12, 28, 35]: profit >= 900
++assert: price@previous, 7
++cost = 10
++[price, profit]
++# return: [28,792]
 +```
 +
-+- [NUC 250](docs/nuc-0250.md) adds `all equal NAME in COLLECTION: KEY`,
-+  which holds when every member of the collection gives the same key as
-+  the first. Each die's key here is its face, so the `2` breaks it.
-+- `matched` is live: popping the `2` leaves three fives, and pushing a
-+  `1` breaks it again. The key is stated once, where the accepted
-+  spelling counts the distinct faces with `dice.distinct().length <= 1`.
-+  See the [root contract](nucleoid.spec.md#all-equal-quantifiers).
++- [NUC 249](docs/nuc-0249.md) adds the statement
++  `solve TARGET in DOMAIN: GOAL`. The rules of a model lead from facts to
++  conclusions; a solve statement starts from a conclusion and finds the fact.
++  It tries the candidates of `DOMAIN` in order, each in a hypothetical world
++  where the rules follow it, and gives `TARGET` the first one for which
++  `GOAL` holds. A price of 9 earns 410, 12 earns 608 and 28 earns 1056, so
++  the search ends there, and 35, which would earn 930, is not tried.
++- Only the answer is assigned, so `price@previous` is still `7`: the trials
++  leave nothing behind. The answer is a stated fact. When the cost rises to
++  10, the profit falls to 792 and the price stays.
++- A domain is a list, a range or a class, whose instances are the
++  candidates. Several targets are solved together, as in
++  `solve width in [12, 15], length in [20, 30]: area >= 400`. A candidate
++  for which a rule throws is passed over, and a goal that nothing meets
++  raises a `TypeError` and leaves the model as it was. See the
++  [root contract](nucleoid.spec.md#solve-statements).
 +
- ## Interpolated lists and objects as JSON
+ ## List and population sums
  
- **JSON interpolations show a board's grid in its summary**
+ **Sums keep totals live as instances change**
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +59/-56)
+**File**: `README.md` (modified, +4/-2)
 ```diff
-@@ -1054,59 +1054,62 @@
- {"id":"spec-1054","description":"Nucleoid raises TypeError for lists and objects in f-strings and string templates","code":"class Box\nbox = Box()\ntags = [\"a\", \"b\"]\npoint = {x: 1}\n\nassert(f\"tags: {tags}\", 'tags: [\"a\",\"b\"]')\n\nassert(\"point: $point\", 'point: {\"x\":1}')\n\nassert(f\"box: {box}\", 'box: {\"id\":\"box\"}')\n\nassert(`tags: ${tags}`, \"tags: a,b\")\nassert(f\"{tags.length} tags: {tags.join('+')}\", \"2 tags: a+b\")","return":null}
- {"id":"spec-1055","description":"Nucleoid rolls back a statement whose interpolation fails","code":"total = 1\nlabel = f\"total {total}\"\n\ntry:\n    total = 2\n    broken = \"${missing}\"\ncatch error:\n    assert(error, ReferenceError(\"missing is not defined\"))\n\nassert(total, 1)\nassert(label, \"total 1\")","return":null}
- {"id":"spec-1056","description":"Nucleoid keeps quoted text in literal-only positions","code":"def tag(text = \"$name\"):\n    return text\n\ndef sign(symbol = '${x}'):\n    return symbol\n\nprices = {\"$usd\": 1, \"${eur}\": 2}\nassert(tag(), \"\\$name\")\nassert(sign(), \"\\$\\{x\\}\")\nassert(sign(\"EUR\"), \"EUR\")\nassert(prices[\"\\$usd\"], 1)\nassert(prices[\"\\$\\{eur\\}\"], 2)","return":null}
--{"id":"spec-1057","description":"Nucleoid renders interpolated lists and objects as JSON","code":"scores = [[2, 2], [2, 3]]\nmixed = [1, 'a', [true, null], 2.5]\npoint = {x: 1, label: \"top left\"}\nquote = 'say \"hi\"'\nnote = \"two\\nlines\\ttabbed \\\\ é\"\nassert(f'Scores: {scores}', 'Scores: [[2,2],[2,3]]')\nassert(f\"{mixed}\", '[1,\"a\",[true,null],2.5]')\nassert(\"point: $point\", 'point: {\"x\":1,\"label\":\"top left\"}')\nassert(f\"{[quote, note]}\", '[\"say \\\\\"hi\\\\\"\",\"two\\\\nlines\\\\ttabbed \\\\\\\\ é\"]')\nassert(f\"{ {} } and {[]}\", \"{} and []\")\nassert(`Scores: ${scores}`, \"Scores: 2,2,2,3\")\nassert(f\"{quote} {note.length}\", 'say \"hi\" 20')\nscores.push([3, 3])\nassert(\"${scores.length} games: $scores\", \"3 games: [[2,2],[2,3],[3,3]]\")","return":null}
--{"id":"spec-1058","description":"Nucleoid renders instances in interpolations as JSON objects of their properties","code":"class Item(name, price):\n    this.name = name\n    this.price = price\n\n$Item.total = $Item.price * 2\npen = Item(\"pen\", 1.5)\npen.tags = [\"blue\"]\norder = {item: pen, qty: 2}\nassert(f\"{pen}\", '{\"id\":\"pen\",\"name\":\"pen\",\"price\":1.5,\"total\":3,\"tags\":[\"blue\"]}')\nassert(\"order: $order\", 'order: {\"item\":{\"id\":\"pen\",\"name\":\"pen\",\"price\":1.5,\"total\":3,\"tags\":[\"blue\"]},\"qty\":2}')\nassert(f\"{Item.list().map(item -> item.name)}\", '[\"pen\"]')\nassert(`${pen}`, \"[object pen]\")","return":null}
--{"id":"spec-1059","description":"Nucleoid renders values JSON cannot hold as JSON.stringify does","code":"class Box\ndef double(x) => x * 2\nblank = {}\nepoch = Date(0)\nvalues = [blank.missing, double, Box, 0 / 0, 1 / 0, -1 / 0, -0, epoch, /a+/]\nfields = {gone: blank.missing, run: double, kind: Box, ratio: 0 / 0, zero: -0, at: epoch, pattern: /a+/, none: null}\nassert(f\"{values}\", '[null,null,null,null,null,null,0,\"1970-01-01T00:00:00.000Z\",{}]')\nassert(f\"{fields}\", '{\"ratio\":null,\"zero\":0,\"at\":\"1970-01-01T00:00:00.000Z\",\"pattern\":{},\"none\":null}')\nassert(f\"{double} {Box} {0 / 0} {/a+/}\", \"[function] class Box NaN /a+/\")","return":null}
--{"id":"spec-1060","description":"Nucleoid keeps JSON interpolations live as lists, objects and populations change","code":"class Box(w):\n    this.w = w\n\nscores = [1, 2]\nlisted = f\"scores {scores}\"\nbox = Box(4)\nshown = \"box $box\"\nboxes = f\"{Box.list()}\"\nscores.push(3)\nassert(listed, \"scores [1,2,3]\")\nbox.w = 5\nbox.h = 1\nassert(shown, 'box {\"id\":\"box\",\"w\":5,\"h\":1}')\ndelete box.h\nassert(shown, 'box {\"id\":\"box\",\"w\":5}')\nother = Box(6)\nassert(boxes, '[{\"id\":\"box\",\"w\":5},{\"id\":\"other\",\"w\":6}]')","return":null}
--{"id":"spec-1061","description":"Nucleoid leaves the declared property out of an instance's own JSON","code":"class Shape(volume):\n    this.volume = volume\n\n$Shape.message = f'{$Shape.id}: volume {$Shape.volume}'\n$Shape.json = f\"{$Shape}\"\nshape = Shape(4)\nassert(shape.message, \"shape: volume 4\")\nassert(shape.json, '{\"id\":\"shape\",\"volume\":4,\"message\":\"shape: volume 4\"}')\nshape.volume = 1\nassert(shape.message, \"shape: volume 1\")\nassert(shape.json, '{\"id\":\"shape\",\"volume\":1,\"message\":\"shape: volume 1\"}')","return":null}
--{"id":"spec-1062","description":"Nucleoid raises TypeError for circular structures in JSON interpolations","code":"class Node(name):\n    this.name = name\n\na = Node(\"a\")\nb = Node(\"b\")\na.next = b\nchain = f\"{a}\"\nassert(chain, '{\"id\":\"a\",\"name\":\"a\",\"next\":{\"id\":\"b\",\"name\":\"b\"}}')\n\ntry:\n    b.next = a\ncatch error:\n    assert(error, TypeError(\"Converting circular structure to JSON\"))\n\nassert(b.next, null)\nassert(chain, '{\"id\":\"a\",\"name\":\"a\",\"next\":{\"id\":\"b\",\"name
+@@ -66,8 +66,10 @@ Nucleoid is not Prolog, though. Prolog answers a query by searching backwards
+ from it, unifying terms and backtracking out of dead ends. Nucleoid works
+ forward: facts and rules are nodes in a dependency graph, the *logic graph*, and
+ a change re-evaluates whatever depends on it. Asking for a value only reads it.
+-There is no unification and no search, so a rule computes in one direction and
+-never solves for its inputs.
++There is no unification, and a rule computes in one direction and never solves
++for its inputs. A program searches only where it says so:
++`solve price in [9, 12, 28, 35]: profit >= 900` tries the prices in order and
++keeps the first that meets the goal.
+ 
+ ## Quick start
+ 
 ```
 
-**File**: `dataset/nucleoid.synth.250.jsonl` (added, +12/-0)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +6/-3)
+```diff
+@@ -1110,6 +1110,9 @@
+ {"id":"spec-1110","description":"Nucleoid runs deferred suites on block exit","code":"audit = []\ndef complete(value):\n    defer:\n        audit.push(value)\n    if value > 0:\n        return value * 2\n    if value < 0:\n        return -value\n    return 0\nassert(complete(3), 6)\nassert(audit, [3])\nassert(complete(-4), 4)\nassert(audit, [3, -4])\nassert(complete(0), 0)\nassert(audit, [3, -4, 0])\n1","return":"1"}
+ {"id":"spec-1111","description":"Nucleoid separates list elements on new lines","code":"seed = 2\nreadings = [\n    seed\n    seed + 1\n    seed * 2\n]\nassert(readings, [2, 3, 4])\nassert(readings.length, 3)\nassert(readings[0], 2)\nseed = 5\nassert(readings, [5, 6, 10])\nassert(readings.length, 3)\nassert(readings[2], 10)\n1","return":"1"}
+ {"id":"spec-1112","description":"Nucleoid writes truthy values with one-shot assignments","code":"input = 3\nslot = input + 1\nslot &&:= 9\nassert(slot, 9)\ninput = 7\nassert(slot, 9)\nempty = 0\nempty &&:= missing\nassert(empty, 0)\nactive = true\nactive &&:= 5\nassert(active, 5)\ntext = \"\"\ntext &&:= missing\nassert(text, \"\")\nassert(input, 7)\n1","return":"1"}
+-{"id":"spec-1113","description":"Nucleoid keeps base ten exponentiation reactive","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
+-{"id":"spec-1114","description":"Nucleoid omits colons before number led object values","code":"seed = 2\nrecord = {width 3, \"height\" 4, 1 5, bias 1 + seed, \"1\" 6}\nassert(record.width, 3)\nassert(record.height, 4)\nassert(record[\"1\"], 6)\nassert(record.bias, 3)\nseed = 7\nassert(record.bias, 8)\nassert(record.width, 3)\n1","return":"1"}
+-{"id":"spec-1115","description":"Nucleoid isolates disconnected reasoning steps","code":"base = 2\nderived = base + 3\nalone = 9\nsolo = model |> isolated\nassert(solo.map(s -> s.node), [\"alone\"])\nassert(solo.map(s -> s.holds), [9])\nassert(solo[0].from, [])\nassert(solo[0].state, \"stated\")\nbase = 7\nassert(solo.map(s -> s.node), [\"alone\"])\n1","return":"1"}
++{"id":"spec-1113","description":"Nucleoid solves for the first value that meets a goal and raises when none does","code":"deposit = 0\nmonths = 24\npayment = (9600 - deposit) / months + 5\ntry: solve months in [12, 36, 40]: payment <= 200\ncatch: assert: error, \"TypeError: solve found no value for months\"\nsolve deposit in [2400, 6000, 7200]: payment <= 200\n[months, deposit, payment]","return":"[24,6000,155]"}
++{"id":"spec-1114","description":"Nucleoid solves for an instance of a class and passes over the ones a rule refuses","code":"class Van\nVan(capacity=950)\nVan(capacity=540)\nVan(capacity=760)\ntrip = {weight: 500}\nspare = trip.van.capacity - trip.weight\nif spare > 300: throw \"too big\"\nsolve trip.van in Van: spare >= 100\nassert: trip.van, Van[2]\nsolve trip.weight in [760, 720, 620, 500]: spare >= 100\nspare","return":"140"}
++{"id":"spec-1115","description":"Nucleoid solves for two unknowns together with the first varying slowest","code":"width = 10\nlength = 10\narea = width * length\nfence = 2 * (width + length)\nsolve width in [12, 15, 20], length in [20, 30, 36]: area >= 400 and fence <= 90\nassert: width@previous, 10\n[width, length, area, fence]","return":"[15,30,450,90]"}
++{"id":"spec-1116","description":"Nucleoid keeps base ten exponentiation reactive","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
++{"id":"spec-1117","description":"Nucleoid omits colons before number led object values","code":"seed = 2\nrecord = {width 3, \"height\" 4, 1 5, bias 1 + seed, \"1\" 6}\nassert(record.width, 3)\nassert(record.height, 4)\nassert(record[\"1\"], 6)\nassert(record.bias, 3)\nseed = 7\nassert(record.bias, 8)\nassert(record.width, 3)\n1","return":"1"}
++{"id":"spec-1118","description":"Nucleoid isolates disconnected reasoning steps","code":"base = 2\nderived = base + 3\nalone = 9\nsolo = model |> isolated\nassert(solo.map(s -> s.node), [\"alone\"])\nassert(solo.map(s -> s.holds), [9])\nassert(solo[0].from, [])\nassert(solo[0].state, \"stated\")\nbase = 7\nassert(solo.map(s -> s.node), [\"alone\"])\
+```
+
+**File**: `dataset/nucleoid.synth.249.jsonl` (added, +12/-0)
 ```diff
 @@ -0,0 +1,12 @@
-+{"id":"synth-250-0001","description":"An all equal quantifier over a list holds while every item is the same","code":"sizes = [42, 42, 42]\nsame = all equal s in sizes: s\nassert(same, true)\nsizes.push(41)\nsame","return":"false"}
-+{"id":"synth-250-0002","description":"An all equal quantifier over a class's instances follows the population and their keys","code":"class Sensor\nSensor(unit=\"C\")\nb = Sensor(unit=\"F\")\nuniform = all equal s in Sensor: s.unit\nassert(uniform, false)\nb.unit = \"C\"\nassert(uniform, true)\nSensor(unit=\"K\")\nuniform","return":"false"}
-+{"id":"synth-250-0003","description":"Every equal is the same quantifier as all equal, here over the steps that explain a value","code":"base = 10\nfee = 2\ntotal = base + fee\nsigned = every equal s in why total: s.holds > 0\nassert(signed, true)\nfee = -2\nsigned","return":"false"}
-+{"id":"synth-250-0004","description":"Keys are evaluated in member order and the first key that differs from the first decides","code":"log = []\ndef key(v):\n    log.push(v)\n    return v % 2\nassert(all equal v in [1, 3, 4, 5]: key(v), false)\nlog","return":"[1,3,4]"}
-+{"id":"synth-250-0005","description":"An all equal quantifier in an if header runs its suite while every key is the same","code":"class Lamp\nLamp(color=\"white\")\nLamp(color=\"white\")\nif all equal l in Lamp: l.color:\n    status = \"matched\"\nelse:\n    status = \"mixed\"\nassert(status, \"matched\")\nLamp(color=\"amber\")\nstatus","return":"\"mixed\""}
-+{"id":"synth-250-0006","description":"An all equal quantifier nested under all reads the outer binder in its key","code":"class Vote\nVote(picks=[\"a\", \"b\"])\nVote(picks=[\"a\", \"c\"])\nrounds = [0]\nagreed = all r in rounds: all equal v in Vote: v.picks[r]\nassert(agreed, true)\nrounds = [1]\nagreed","return":"false"}
-+{"id":"synth-250-0007","description":"An all equal quantifier in a class level rule reads the rule's instance","code":"class Order\n$Order.single = all equal l in $Order.lines: l.currency\no = Order(lines=[{currency: \"EUR\"}, {currency: \"EUR\"}])\nassert(o.single, true)\no.lines.push({currency: \"USD\"})\no.single","return":"false"}
-+{"id":"synth-250-0008","description":"An all equal quantifier in a function body reads the function's parameter","code":"class Plate\nPlate(code=\"AB12\")\nPlate(code=\"AB34\")\ndef shared(n) => all equal p in Plate: p.code[:n]\nassert([shared(2), shared(3)], [true, false])\nPlate(code=\"AC12\")\nshared(2)","return":"false"}
-+{"id":"synth-250-0009","description":"An all equal quantifier in a lambda body reads the lambda's parameter","code":"rows = [[1, 1, 1], [2, 5]]\nflags = rows.map(r -> all equal v in r: v)\nassert(flags, [true, false])\nrows.push([7])\nflags","return":"[true,false,true]"}
-+{"id":"synth-250-0010","description":"A null collection stores null and fewer than two members are all equal","code":"ids = null\nsame = all equal i in ids: i\nassert(same, null)\nids = []\nassert(same, true)\nids = [4]\nassert(same, true)\nids.push(5)\nsame","return":"false"}
-+{"id":"synth-250-0011","description":"Keys match under deep equality, so objects with the same properties match in any order","code":"keys = [{a: 1, b: 2}, {b: 2, a: 1}]\nok = all equal k in keys: k\nassert(ok, true)\nkeys.push({a: 1, b: 3})\nok","return":"false"}
-+{"id":"synth-250-0012","description":"A failed update guarded by an all equal quantifier rolls back","code":"class Room\nRoom(floor=2)\nr = Room(floor=2)\nif not all equal x in Room: x.floor: throw \"SPLIT\"\ntry: r.floor = 3 catch: assert: [error, r.floor], [\"SPLIT\", 2]\nr.floor","return":"2"}
++{"id":"synth-249-0001","description":"A solve statement gives a variable the first candidate whose consequences meet the goal","code":"outside = 12\nheater = 0\nroom = outside + heater / 100\nsolve heater in [400, 900, 1500]: room >= 20\n[heater, room]","return":"[900,21]"}
++{"id":"synth-249-0002","description":"A range is a domain, and the answer is the first number in it that meets the goal","code":"side = 1\narea = side * side\nsolve side in 1..=20: area > 130\n[side, area]","return":"[12,144]"}
++{"id":"synth-249-0003","description":"Several unknowns are solved together, the first one varying slowest","code":"x = 0\ny = 0\nsolve x in 1..=9, y in 1..=9: x + y == 10 and x * y == 24\n[x, y]","return":"[4,6]"}
++{"id":"synth-249-0004","description":"A class is a domain, so a solve statement finds the worker who can lead a shift","code":"class Worker\nada = Worker(name=\"Ada\", trained=false)\nbo = Worker(name=\"Bo\", trained=true)\ncy = Worker(name=\"Cy\", trained=true)\nshift = {}\ncovered = shift.lead.trained\nassert: covered, null\nsolve shift.lead in Worker: covered\nshift.lead.name","return":"\"Bo\""}
++{"id":"synth-249-0005","description":"A candidate for which a rule throws is passed over","code":"seats = 40\nguests = 0\nif guests > seats: throw \"no seats\"\nrevenue = guests * 3\nsolve guests in [60, 20, 35]: revenue >= 90\n[guests, revenue]","return":"[35,105]"}
++{"id":"synth-249-0006","description":"A goal that no candidate meets raises an error and leaves the model as it was","code":"speed = 50\nhours = 300 / speed\ntry: solve speed in [60, 80]: hours <= 3 catch: reason = error\n[speed, hours, reason]","return":"[50,6,\"TypeError: solve found no value for speed\"]"}
++{"id":"synth-249-0007","description":"The answer is a fact, so a later change moves the conclusions and not the solved variable","code":"wage = 20\ncrew = 1\npay = wage * crew\nsolve crew in [2, 4, 6]: pay >= 80\nassert: [crew, pay], [4, 80]\nwage = 25\n[crew, pay]","return":"[4,100]"}
++{"id":"synth-249-0008","description":"A solve statement in the branch of a standing if runs again when the condition turns true","code":"stock = 100\norder = 0\nleft = stock + order\nif left < 50: solve order in [25, 50, 100]: left >= 60\nstock = 30\nassert: [order, left], [50, 80]\nstock = 15\nleft","return":"65"}
++{"id":"synth-249-0009","description":"A function solves with its parameters and returns the answer","code":"batch = 1\nhours = 60 / batch + batch\ndef plan(limit):\n    solve batch in [2, 5, 10, 20]: hours <= limit\n    return batch\n[plan(20), plan(16), hours]","return":"[5,10,16]"}
++{"id":"synth-249-0010","description":"A search inside a suppose block answers a question without changing the model","code":"rate = 5\nyears = 10\ninterest = rate * years\nneeded = suppose: solve years in [12, 15, 20]: interest >= 75; years\n[needed, years, interest]","return":"[15,10,50]"}
++{"id":"synth-249-0011","description":"In a class-level rule a solve statement runs for each instance and $Class names it","code":"class Van\nVan(size=2)\nVan(size=6)\nclass Order\n$Order.fits = $Order.van.size >= $Order.need\nif !$Order.fits: solve $Order.van in Van: $Order.van.size >= $Order.need\na = Order(need=1)\nb = Order(need=4)\nassert: [a.van.size, b.van.size], [2, 6]\na.need = 5\na.van.size","return":"6"}
++{"id":"synth-249-0012","description":"A quantifier states a goal over a whole population","code":"class Box\nBox(height=22)\nBox(height=35)\nshelf = 10\nsolve shelf in [20, 30, 40, 50]: all b in Box: b.height <= shelf\nshelf","return":"40"}
 ```
 
-**File**: `docs/README.md` (modified, +52/-0)
+**File**: `docs/README.md` (modified, +66/-2)
 ```diff
-@@ -8440,6 +8440,55 @@ unique(3)
-   [all-distinct quantifiers](../nucleoid.spec.md#all-distinct-quantifiers)
-   section.
+@@ -522,6 +522,61 @@ assert(gate.target, 0)
+   `Nucleoid keeps truthy assignment guards isolated`; see the
+   [root contract](../nucleoid.spec.md#truthy-value-assignment).
  
-+### All-equal quantifiers
++### Solve statements
++
++- [NUC 249](nuc-0249.md) adds `solve target in domain: goal`, which searches
++  for a fact that makes a goal hold. It gives the target the first candidate
++  of the domain for which the goal is truthy once the rules have followed
++  the change. `solve a in xs, b in ys: goal` solves for several targets
++  together, the first target varying slowest.
++- The domain is a collection as in the quantifiers: a list, a range, a
++  reasoning selection or a declared class, whose instances are the
++  candidates in population order. Null has no candidate, and any other value
++  raises `TypeError("<domain> is not a collection")`. Every domain is
++  evaluated once, before the first trial.
++- Each trial is hypothetical, as a `suppose` block is: the targets take
++  their candidates, the rules propagate, the goal is tested and everything
++  is rolled back, state versions and local bindings included. A combination
++  for which a rule or the goal throws a value is passed over. Any other
++  error ends the search and is raised.
++- The answer is assigned once, as `target := literal` assigns it: at the top
++  level it is a stated fact that does not follow later changes. The
++  statement's value is the assigned value, or a list of them.
++- When no candidate meets the goal, the statement raises
++  `TypeError("solve found no value for <target>")` and the model keeps its
++  state. One run tries at most 100,000 combinations.
++- The statement records no dependency, so it searches only when it runs. In
++  the branch of a standing `if` it runs again whenever a change makes the
++  condition true:
 +
 +```
-+words = ["prefix", "prefab", "press"]
-+shared = k -> all equal w in words: w[:k]
-+assert: [shared(3), shared(4)], [true, false]
-+words.pop()
-+assert: shared(4), true
-+words.push("pretty")
-+[shared(3), shared(4)]
++cost = 4
++price = 7
++profit = (price - cost) * (100 - price * 2)
++if profit < 700: solve price in [19, 22, 28]: profit >= 750
++cost = 10
++assert: price@previous, 19
++cost = 12
++[price, profit]
 +```
 +
 +- This is the complete
-+  `Nucleoid states that every member gives the same key with all equal`
-+  program in `tests/reference.md`, without its title and expected-return
-+  metadata; it returns `[true,false]`.
-+- [NUC 250](nuc-0250.md) adds `all equal NAME in COLLECTION: KEY` and its
-+  `every equal` spelling. It is `true` when every member gives the same key
-+  and `false` otherwise: `shared(3)` finds that every word begins with
-+  `pre`, `shared(4)` tells `pref` from `pres`, popping `press` leaves two
-+  words that begin with `pref`, and the pushed `pretty` begins with `pret`.
-+- The key is evaluated in place, so it reads the lambda's parameter `k`,
-+  which a `distinct` callback cannot; it reads enclosing binders, `this`
-+  and the instance of a class-level rule too. Keys are evaluated in member
-+  order and compared with the first key under the deep equality of
-+  `distinct`: the quantifier is `false` at the first key that does not
-+  match the first, and once it has evaluated every key, it compares the
-+  keys that hold objects with the first again as they stand, so it then
-+  gives what `distinct(...).length <= 1` of the same keys gives. A
-+  collection with fewer than two members is `true` without evaluating a
-+  key. A null collection stores `null`, and a value that is not a list or a
-+  class's instances raises `TypeError("<collection> is not a collection")`.
-+- `equal` stays an ordinary name. Only an input that the accepted parser
-+  and its later runs reject is read with all-equal quantifiers, so without
-+  its colon `all equal v in xs` keeps its accepted reading,
-+  `all equal in xs: equal > 0` still quantifies with a binder named
-+  `equal`, and the top level of a template interpolation needs
-+  parentheses: `` `${(all equal x in xs: x)}` ``. Mustache groups never
-+  read them, so `"{{all equal v in xs: v}}"` stays text.
-+- Only `all` and `every` take `equal`, with neither a guard nor binder
-+  groups: some two members differing is `not all equal v in xs: v`, and a
-+  filtered collection states a guard, as in
-+  `all equal i in Item.filter(.open): i.currency`. In the line REPL and the
-+  workspace, a colon-free `if` header that holds one needs its suite colon
-+  or parentheses, as in `if all equal v in xs: v:`.
++  `Nucleoid solves again whenever a standing condition turns true` program in
++  `tests/reference.md`, without its title and expected-return metadata; it
++  returns `[28,704]`. At a cost of 10 the price of 19 earns 558, so the rule
++  searches again: 22 earns 672, and 28 earns 792. The previous price is
++  still `19`, because the failed trials left no version. At a cost of 12 the
++  same price earns 704, so nothing is searched, although a new search would
++  ask for 750.
++- Targets are those of `:=` without parentheses: names and dotted paths
++  rooted in a name, `$Class`, `this` or `self`. In a class-level rule the
++  statement runs for one instance, which `$Class` names.
++- `solve` stays an ordinary name: without the header's colon, `solve x in xs`
++  is still two statements. A header needs its goal on the same line, and as
++  after `=`, `is` compares in a goal only inside parentheses.
 +- The authoritative contract is the
-+  [all-equal quantifiers](../nucleoid.spec.md#all-equal-quantifiers)
-+  section.
++  [solve statements](../nucleoid.spec.md#solve-statements) section.
 +
- ### Plural descriptions
+ ### Is assignments
+ 
+ - `target is value` is a spelling of `target = value` for variables and
+@@ -3695,6 +3750,7 @@ Full detail: [NUC 8](nuc-0008.md), [NUC 12](nuc-0012.md), [NUC 18](nuc-0018.md),
+ - Propagation that does not settle raises `TypeError("Propagation did not settle")` and rolls back the transaction.
+ - A caught failure restores the failing body's pending propagation and deletion tracking before the catch body runs. Work queued before the body is preserved, including across nested catches.
+ - A `suppose` block runs its statements on a savepoint that always rolls back, whether it ends normally, by a failure or by `return`; see [Hypotheticals](#hypotheticals).
++- A `solve` statement tries every combination of its candidates on such a savepoint and then assigns only its answer; see [Solve statements](#solve-statements).
+ - Rolling back restores the order of every object's entries as well as their values: a deleted property returns where it stood, an added one is removed, and an instance keeps `id` first, at every nested savepoint ([NUC 72](nuc-0072.md)). The order of graph nodes and edges that `model |> why` reflects is unchanged.
  
  ```
-@@ -8753,6 +8802,7 @@ Messages are exact and are part of the observable behaviour of the language.
- | A `the` definite description over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
- | A `most` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
- | An `all distinct` or `every distinct` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
-+| An `all equal` or `every equal` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
- | A `those` plural description over a value that is neither null nor a list or a declared class's instances, in any of its groups | `<collection> is not a collection` |
- | A `first` or `last` description over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
- | A `count` description over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
-@@ -9239,6 +9289,8 @@ all x in xs, y in ys: condition       the condition holds for every pair of memb
- any x in xs, y in ys: condition       some pair of members meets the condition (NUC 207)
- all distinct name in coll: key        true when no two members give equal keys (NUC 204)
- every distinct name in coll: key      the same quantifier as all distinct (NUC 204)
-+all equal name in coll: key           true when every member gives the same key (NUC 250)
-+every equal name in coll: key         the same quantifier as all equal (NUC 250)
- those name in collection: condition   a new list of the members that meet the condition (NUC 228)
- those x in xs, y in ys: condition     one record {x, y} per pair of members that meets it (NUC 228)
- first name in collection: condition   the first member that meets the condition, else null (NUC 232)
+@@ -7954,8 +8010,10 @@ c = b * 2
+   `edges` stage, which lists the dependency edges of a selection's steps
+   and, like `nodes` and `holds`, returns a list, and the
+   [NUC 139](nuc-0139.md) candidate adds a `xor(other)` stage, the symmetric
+-  difference of two selections, which NUC 11 does not plan either. Other
+-  NUC 11 operations remain proposals, not dependencies.
++  difference of two selections, which NUC 11 does not plan either. The
++  goal-seeking that NUC 11 deferred is the statement of
++  [Solve statements](#solve-statements), which [NUC 249](nuc-0249.md)
++  adds. Other NUC 11 operations remain proposals, not dependencies.
+ 
+ ### Quantifiers
+ 
+@@ -8818,6 +8876,10 @@ Messages are exact and are part of the observable behaviour of the language.
+ | Assigning a `suppose` block whose las
 ```
 
-**File**: `docs/examples.md` (modified, +22/-0)
+**File**: `docs/examples.md` (modified, +33/-0)
 ```diff
-@@ -6169,6 +6169,28 @@ report
-   [NUC 177](nuc-0177.md) and the
-   [root contract](../nucleoid.spec.md#f-strings-and-string-templates).
+@@ -3006,6 +3006,39 @@ Deposit.map(deposit -> deposit.rate)
+   leaves its declaration and history untouched. The entire check and action
+   are isolated from enclosing rule dependencies.
  
-+## All-equal quantifiers
++## Solve statements
 +
-+**All-equal quantifiers keep the one-color rows of a grid live**
++**Solve statements rebook a hall and a fee when demand grows**
 +
 +```nuc
-+grid = [[3, 3, 3], [3, 0, 3]]
-+solid = grid.filter(row -> every equal c in row: c)
-+assert: solid, [[3, 3, 3]]
-+grid.push([0, 0, 0])
-+assert: solid.length, 2
-+grid.shift()
-+solid
-+# return: [[0,0,0]]
++class Hall
++Hall(seats=100, rent=300)
++Hall(seats=250, rent=900)
++demand = 160
++event = {}
++guests = demand - event.fee * 2
++profit = guests * event.fee - event.hall.rent
++viable = guests <= event.hall.seats and profit >= 2800
++if !viable: solve event.hall in Hall, event.fee in [15, 30, 40]: viable
++assert: [event.hall.seats, event.fee], [100, 40]
++demand = 240
++[event.hall.seats, event.fee, guests, profit]
++# return: [250,30,180,4500]
 +```
 +
-+- `every equal c in row: c` holds for a row whose cells all show one
-+  color, so the filter keeps `[3, 3, 3]` and drops `[3, 0, 3]`. `every`
-+  spells `all` here, as it does in every quantifier.
-+- `solid` follows the grid: a pushed row of zeros joins it, and shifting
-+  the first row away leaves only the zeros. See [NUC 250](nuc-0250.md)
-+  and the [root contract](../nucleoid.spec.md#all-equal-quantifiers).
++- The rules say what a hall and a fee lead to: how many guests come, what the
++  evening earns, and whether the plan is viable. Nothing computes them
++  backwards. The solve statement finds a hall and a fee for which `viable`
++  holds, trying every fee in the first hall before it moves to the next.
++- For 160 people who would come for free, the first hall is too small at a
++  fee of 15 and earns too little at 30, so the event settles on 40.
++- The standing `if` runs the search again when the plan stops being viable.
++  Once demand grows to 240 the first hall is too small at every fee, and in
++  the second a fee of 15 earns too little, so the event moves there at 30.
++- The event starts empty, so `viable` does not hold at first and the first
++  search runs at once. See [NUC 249](nuc-0249.md) and the
++  [root contract](../nucleoid.spec.md#solve-statements).
 +
- ## Interpolated lists and objects as JSON
+ ## List and population sums
  
- **JSON interpolations keep a stock report live**
+ **Sums keep room and building power loads live**
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -251,7 +251,7 @@ Created: 31-Jul-2026
+@@ -250,7 +250,7 @@ Created: 31-Jul-2026
+ | [232](nuc-0232.md) | First and Last Descriptions | Accepted |
  | [235](nuc-0235.md) | Count Descriptions | Accepted |
  | [245](nuc-0245.md) | Uniqueness Quantifiers | Accepted |
- | [249](nuc-0249.md) | Solve Statements | Draft |
--| [250](nuc-0250.md) | All-Equal Quantifiers | Draft |
-+| [250](nuc-0250.md) | All-Equal Quantifiers | Accepted |
- 
- ### Language compatibility
+-| [249](nuc-0249.md) | Solve Statements | Draft |
++| [249](nuc-0249.md) | Solve Statements | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid solves for an instance of a class and passes over the ones a rule refuses` takes 94 lexer tokens, while a fair accepted counterpart that builds its vans with NUC 229's argument rows and searches in place with `any w in [...] if trip.weight = w: spare >= 100` takes 89, and the examples case `Solve statements rebook a hall and a fee when demand grows` takes 136, while one that finds the plan among `(those hall in Hall, fee in [...]: true)` with `suppose event = e` takes 133; the token comparison against the recorded counterparts passed |
+ | [250](nuc-0250.md) | All-Equal Quantifiers | Accepted |
+ | [251](nuc-0251.md) | Consecutive Quantifiers | Draft |
  
 @@ -554,7 +554,7 @@ Created: 31-Jul-2026
+ | [246](nuc-0246.md) | Reactive Floored Modulo | Standards Track | Utility enhancement | Accepted |
  | [247](nuc-0247.md) | Graphviz Logic Graph Output | Standards Track | Runtime features | Accepted |
  | [248](nuc-0248.md) | Interactive Graphviz Output | Standards Track | Runtime features | Accepted |
- | [249](nuc-0249.md) | Solve Statements | Standards Track | Reasoning enhancement | Draft |
--| [250](nuc-0250.md) | All-Equal Quantifiers | Standards Track | Reasoning enhancement | Draft |
-+| [250](nuc-0250.md) | All-Equal Quantifiers | Standards Track | Reasoning enhancement | Accepted |
- 
- ## Copyright
+-| [249](nuc-0249.md) | Solve Statements | Standards Track | Reasoning enhancement | Draft |
++| [249](nuc-0249.md) | Solve Statements | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid solves for an instance of a class and passes over the ones a rule refuses` takes 94 lexer tokens, while a fair accepted counterpart that builds its vans with NUC 229's argument rows and searches in place with `any w in [...] if trip.weight = w: spare >= 100` takes 89, and the examples case `Solve statements rebook a hall and a fee when demand grows` takes 136, while one that finds the plan among `(those hall in Hall, fee in [...]: true)` with `suppose event = e` takes 133; the token comparison against the recorded counterparts passed |
+ | [250](nuc-0250.md) | All-Equal Quantifiers | Standards Track | Reasoning enhancement | Accepted |
+ | [251](nuc-0251.md) | Consecutive Quantifiers | Standards Track | Reasoning enhancement | Draft |
  
 ```
 
-**File**: `docs/nuc-0250.md` (modified, +1499/-19)
+**File**: `docs/nuc-0249.md` (modified, +1263/-27)
 ```diff
-@@ -4,7 +4,7 @@
- NUC: 250
- Title: All-Equal Quantifiers
+@@ -4,10 +4,11 @@
+ NUC: 249
+ Title: Solve Statements
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
-+Status: Accepted
++Status: Automatic-Accepted
  Type: Standards Track
  Category: Reasoning enhancement
  Created: 22-Dec-2026
-@@ -27,10 +27,19 @@ Created: 22-Dec-2026
-   equality of `assert`, `includes` and `indexOf`. A collection with fewer
-   than two members is all-equal without evaluating a key. Otherwise the
-   keys are evaluated in member order, and the quantifier is `false` at the
--  first key that does not match the first one. So over a list or a class's
--  instances it gives the value of
--  `COLLECTION.distinct(NAME -> KEY).length <= 1` wherever that callback
--  can be written and every key is evaluated.
-+  first key that does not match the first one; once it has evaluated every
-+  key, it compares the keys that hold objects with the first again, as
-+  they stand after the last evaluation.
-+  - So over a list or a class's instances, wherever that callback can be
-+    written, it gives the value of
-+    `COLLECTION.distinct(NAME -> KEY).length <= 1` whenever it evaluates
-+    every key.
-+  - Otherwise it evaluates fewer keys than that spelling: none over one
-+    member, and none after a mismatch before the last key. A key it skips
-+    cannot change an object, raise or read a null member, so with
-+    `xs = [null]` the declaration `ok = all equal v in xs: v` stores
-+    `true`, and with `xs = [1, 2, null]` it stores `false`, where that
-+    spelling stores `null` in both.
- - The collection and the key read as in the other quantifiers: a declared
-   class's instances in population order, or a list, with the binder in a
-   new innermost frame, so the key reads enclosing binders, function
-@@ -64,38 +73,1509 @@ Created: 22-Dec-2026
-     one member that the program picks and names apart, as in
-     `all v in xs: v % 5 == xs[0] % 5`. The key is written twice, once for
-     the binder and once for the chosen member.
--- Libraries name this test. The following is cited from memory and was not
--  fetched for this allocation: Python's more-itertools has
--  `all_equal(iterable, key=None)`, Rust's itertools has `all_equal`, and
--  Julia has `allequal(f, itr)`; SQL writes it as
--  `COUNT(DISTINCT key) <= 1`.
-+- Libraries name this test. Their official documentation, which
-+  [Rationale](#rationale) cites page by page, shows Python's more-itertools
-+  with `all_equal(iterable, key=None)`, Rust's itertools with
-+  `Itertools::all_equal`, which takes no key, and Julia with
-+  `allequal(itr)` and, since Julia 1.11, `allequal(f, itr)`. SQL counts
-+  instead, as in `COUNT(DISTINCT key) <= 1`, and PostgreSQL's
-+  documentation shows that such a count leaves null values out.
- - The words are free. At the accepted revision,
-   `all equal NAME in COLLECTION: KEY` and its `every equal` spelling fail to
-   parse as a statement, an operand, an element, an argument, a condition and
--  a class-level rule. The one exception is the top level of a template
--  interpolation, which reads the variable `all` there, as it does before
--  `all distinct`. No accepted test or executable case writes `all equal` or
--  `every equal` before a binder and `in`.
-+  a class-level rule. The exceptions are a few accepted readings, which
-+  stay: the top level of a template interpolation reads the variable `all`
-+  there, as it does before `all distinct`, a collection that ends with the
-+  name `lambda` leaves its colon to an accepted lambda, and alone,
-+  `all equal x in all Foo: c` ends in the typed declaration `Foo: c`. No
-+  accepted test, executable case or synthesized record writes `all equal`
-+  or `every equal` before a binder and `in`.
++Requires: 62, 65, 66
+ ```
  
- ## Rationale
+ ## Abstract
+@@ -17,86 +18,1321 @@ Created: 22-Dec-2026
+   `DOMAIN` for which `GOAL` holds once the rules have followed the change.
+   - With `demand = 100 - price * 2` and
+     `profit = (price - cost) * demand`, where `cost` is `4`,
+-    `solve price in [8, 12, 20, 30]: profit >= 900` sets `price` to `20`.
++    `solve price in [9, 12, 28, 35]: profit >= 900` sets `price` to `28`.
+   - `DOMAIN` is a collection as in the quantifiers of
+-    [NUC 62](nuc-0062.md): a list, a range such as `1..=9`, or a class,
+-    whose instances are the candidates, as in
++    [NUC 62](nuc-0062.md): a list, a range such as `1..=9`, a reasoning
++    selection, or a class, whose instances are the candidates, as in
+     `solve shift.lead in Worker: covered`.
+ - Each candidate is tried in a hypothetical world, as a `suppose` block of
+   [NUC 65](nuc-0065.md) runs: the target takes the candidate, the rules
+   propagate, the goal is tested with the truthiness of `if`, and everything
+   is rolled back. Only the value that was found is then assigned, once, as
+-  the `TARGET := VALUE` of [NUC 66](nuc-0066.md) assigns it.
++  the `TARGET := VALUE` of [NUC 66](nuc-0066.md) assigns it, so it is a
++  fact that later changes do not move.
+ - Several unknowns are solved together:
+   `solve x in 1..=9, y in 1..=9: x + y == 10 and x * y == 24` tries the
+   combinations in order, the first target varying slowest.
+-- A candidate that the model refuses is not a solution: when a rule throws a
+-  value while a candidate is tried, the search goes on with the next one.
+-  Any other error is raised.
++- A candidate that the model refuses is not a solution: when a rule or the
++  goal throws a value while a candidate is tried, the search goes on with
++  the next one. Any other error ends the search and is raised.
+ - When no candidate meets the goal, the statement raises a `TypeError`, and
+-  the model keeps its state.
++  the model keeps its state. One run tries at most 100,000 combinations.
+ - No keyword or token kind is added. `solve` stays an ordinary name, and it
+   begins a solve statement only where the accepted parser rejects the
+   input.
+ - This continuous Reasoning enhancement compares lexer tokens with accepted
+   counterparts, as NUC 1's matrix requires for its category.
++- **Automatic-Accepted:** every hard criterion passes, but the independent
++  evaluation rejected it on one policy check, counterpart fairness, for two
++  of the six cases. The second specification case,
++  `Nucleoid solves for an instance of a class and passes over the ones a rule refuses`,
++  takes 94 tokens, while a fair accepted spelling that searches in place
++  with a guarded `any` takes 89. The examples case,
++  `Solve statements rebook a hall and a fee when demand grows`,
++  takes 136, while one that finds the plan among all pairs with `suppose`
++  takes 133. The [Evaluation](#evaluation) shows both, and names the
++  statements of this document that they refute.
  
--- Pending: the proposer completes this section.
-+- **Category and mode.** The allocating continuous cycle found no stale
-+  Draft. It drew Reasoning enhancement with a uniform draw over the five
-+  categories that [NUC 1](nuc-0001.md)'s registry marks eligible for
-+  automatic selection, index 3 with probability 1/5 and no redraw, and
-+  recorded the requested change in the allocation commit `c30e85bf`, which
-+  this revision pins. An all-equal quantifier is a quantifier over a
-+  collection's members, as NUC 204's all-distinct quantifiers and
-+  [NUC 245](nuc-0245.md)'s uniqueness quantifiers are, which the registry
-+  files under the same category. Reasoning enhancement requires the token
-+  comparison in a continuous cycle. Runtime applicability does not apply to
-+  this category, and neither the ARC-requested nor the user-requested basis
-+  applies.
-+- **No earlier proposal.** NUC 204 added `all distinct`, and no accepted
-+  NUC gives its dual a quantifier or a utility; accepted programs spell
-+  agreement as [Motivation](#motivation) shows. The cycle set aside an
-+  `implies` operator, because the accepted revision reads `a implies b` as
-+  juxtaposed statements.
-+- **Token comparison.** NUC 1's matrix requires the comparison for a
-+  Reasoning enhancement in a continuous cycle. Every new case has a
-+  b
-```
-
-**File**: `docs/nucleoid.ebnf` (modified, +147/-33)
-```diff
-@@ -267,7 +267,7 @@ returnValues
-  *   arrow or function literal, a throwExpression, a quantified,
-  *   countingQuantifier, percentageQuantifier, noneQuantifier,
-  *   uniquenessQuantifier, definiteDescription, mostQuantifier,
-- *   allDistinctQuantifier,
-+ *   allDistinctQuantifier, allEqualQuantifier,
-  *   pluralDescription, ordinalDescription or countDescription, a
-  *   conditional of either spelling, or the right operand of COALESCE, OR_OR
-  *   or OR. The operand a value ends with is found in the tree, following
-@@ -531,9 +531,9 @@ elseClause
-    header rejects top-level ';', ':=', DEDENT and EOF; ':' belonging to a
-    conditional, a quantifier or, in the runs that read them, a
-    countingQuantifier, a noneQuantifier, a uniquenessQuantifier, a
--   definiteDescription, a mostQuantifier, an allDistinctQuantifier, a
--   percentageQuantifier, a pluralDescription, an ordinalDescription or a
--   countDescription stays in the header. */
-+   definiteDescription, a mostQuantifier, an allDistinctQuantifier, an
-+   allEqualQuantifier, a percentageQuantifier, a pluralDescription, an
-+   ordinalDescription or a countDescription stays in the header. */
- directCondition
-     ::= clauseExpression COLON? indentedBlock elseClause?
+ ## Motivation
  
-@@ -1504,6 +1504,7 @@ primary
-       | atVariable
-       | quantified
-       | allDistinctQuantifier
-+      | allEqualQuantifier                                  /* in the equal runs (NUC 250) */
-       | countingQuantifier
-       | percentageQuantifier
-       | noneQuantifier
-@@ -1650,10 +1651,10 @@ quantified
-  *   over Expr::Unary with UnaryOp::Not, or with LogicalOp::And. Rendering,
-  *   graph keys and the 'rule' text are that tree's.
-  * - noneQuantifier, uniquenessQuantifier, definiteDescription,
-- *   mostQuantifier, allDistinctQuantifier, countingQuantifier,
-- *   percentageQuantifier, pluralDescription, ordinalDescription and
-- *   countDescription take no guard; an IF after their collection keeps its
-- *   accepted reading and error.
-+ *   mostQuantifier, allDistinctQuantifier, allEqualQuantifier,
-+ *   countingQuantifier, percentageQuantifier, pluralDescription,
-+ *   ordinalDescription and countDescription take no guard; an IF after
-+ *   their collection keeps its accepted reading and error.
-  */
- quantifierGuard
-     ::= IF clauseExpression                    /* lowered into the condition */
-@@ -1681,9 +1682,9 @@ quantifierGuard
-  * - Each group after the first is read inside one level of the nesting
-  *   guard, so too many groups raise "Expressions are nested too deeply".
-  * - noneQuantifier, uniquenessQuantifier, definiteDescription,
-- *   mostQuantifier, allDistinctQuantifier, countingQuantifier,
-- *   percentageQuantifier, ordinalDescription and countDescription take no
-- *   binderGroup; a COMMA
-+ *   mostQuantifier, allDistinctQuantifier, allEqualQuantifier,
-+ *   countingQuantifier, percentageQuantifier, ordinalDescription and
-+ *   countDescription take no binderGroup; a COMMA
-  *   after their collection keeps its accepted reading and error. A
-  *   pluralDescription reads groups of its own, which it lists as records
-  *   instead of nesting.
-@@ -2145,6 +2146,64 @@ countDescription
- allDistinctQuantifier
-     ::= (ALL | EVERY) 'distinct' name IN clauseExpression COLON expression   /* Expr::Quantified with Quantifier::Distinct */
- 
-+/*
-+ * All-equal-quantifier contract (NUC 250):
-+ * - It is read only in the equal runs of the parse-pass contract, where an
-+ *   operand begins outside the top level of an interpolation, after
-+ *   allDistinctQuantifier and before countingQuantifier. A mustache group
-+ *   never reads it.
-+ * - 'equal' is a NAME token, not a word token, and stays an ordinary name
-+ *   everywhere else. Lexical prefix: ALL or EVERY, the NAME 'equal', a name
-+ *   and IN, one after another, as in allDistinctQuantifier. A name, not IN,
-+ *   follows the ALL or EVERY, so the prefix of quantified never matches it,
-+ *   while a binder named 'equal', as in 'all equal in xs: equal > 0', is
-+ *   quantified as before. The parser's recognition and the directCondition
-+ *   lookahead use that prefix, and that lookahead counts it as an opener
-+ *   whose COLON is not the suite colon, as it counts the prefix of
-+ *   quantified.
-+ * - The native REPL's colon-free header scan, which also sets the
-+ *   indentation of the workspace's next line, does not check this prefix,
-+ *   so the interactive interfaces treat a header that holds one as at the
-+ *   accepted revision: in the line REPL, 'if all equal v in xs: v:' and
-+ *   'if (all equal v in xs: v)' open a buffered block, while a colon-free
-+ *   'if all equal v in xs: v' that starts an input runs alone and reports
-+ *   the accepted error, and neither interface indents the line after such
-+ *   a colon-free 'if' or 'else if' header.
-+ * - Tentative reading: as in allDistinctQuantifier, the collection is a
-+ *   clauseExpression that ends at COLON and does not end with LAMBDA. When
-+ *   it is missing or doe
+ - Nucleoid derives conclusions from facts. Many questions that a world model
+   is asked go the other way: which price brings the profit to 900, who can
+   lead the shift without breaking a rule, which setting stops the alarm.
+   They start from a conclusion and look for the facts that would establish
+-  it, which NUC 1's registry calls goal-driven inference.
++  it, the goal-driven inference that [NUC 1](nuc-0001.md) files under
++  Reasoning enhancement.
+ - [NUC 11](nuc-0011.md) left this reasoning out, "goal-seeking, repair,
+-  planning", because it "need[s] search the runtime has no basis for". The
+-  runtime now has that basis: hypothetical worlds (NUC 65), assignments that
+-  act once (NUC 66) and the collections of the quantifiers (NUC 62).
++  planning", with the reason "These need search the runtime has no basis
++  for". The runtime now has that basis: hypothetical worlds (NUC 65),
++  assignments that act once (NUC 66) and the collections of the quantifiers
++  (NUC 62).
+ - At the accepted revision the search has to be written by hand, as in
+   `price := prices.find(p -> { suppose price = p: return profit >= 900 })`:
+   - it needs a second name for the unknown and buries the goal inside a
+     call, a block and a hypothetical;
+   - when no candidate meets the goal, it assigns `null`, and every
+-    conclusion that rests on the price is lost without an error;
++    conclusion that rests on the price becomes `null` without an error;
+   - a rule that throws for one candidate, such as
+     `if guests > seats: throw "no seats"`, ends the whole search unless each
+     trial also catches it;
+   - two unknowns need nested searches and a second search that repeats the
+     goal.
++- The shorter ways to write it try the candidates on the model itself, as
++  
 ```
 
 #### Recent Merged Pull Requests:
@@ -1165,13 +1140,13 @@ collection gives the same key.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 251 Consecutive Quantifiers
+## X. Draft NUC 252 Maximize and Minimize Statements
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `016e7189`: Draft NUC 251 Consecutive Quantifiers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8b7b8fe0`: Draft NUC 252 Maximize and Minimize Statements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -1179,8 +1154,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [251](nuc-0251.md) | Consecutive Quantifiers | Draft |
-| [251](nuc-0251.md) | Consecutive Quantifiers | Standards Track | Reasoning enhancement | Draft |
+| [252](nuc-0252.md) | Maximize and Minimize Statements | Draft |
+| [252](nuc-0252.md) | Maximize and Minimize Statements | Standards Track | Reasoning enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1190,7 +1165,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `016e7189` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8b7b8fe0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

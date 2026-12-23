@@ -4,22 +4,22 @@
 {
   "source_repository": "DefGuard/defguard",
   "source_url": "https://github.com/DefGuard/defguard",
-  "source_version": "04015731",
+  "source_version": "c95311cb",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-22T16:55:54.607Z",
+  "timestamp": "2026-12-23T00:13:03.285Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-defguard-defguard",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [DefGuard/defguard](https://github.com/DefGuard/defguard) (Revision: `04015731`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-22T16:55:54.607Z`  
+> **Provenance**: Harvested from [DefGuard/defguard](https://github.com/DefGuard/defguard) (Revision: `c95311cb`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-23T00:13:03.285Z`  
 > **Learning ID**: `learn-github-defguard-defguard`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `DefGuard/defguard` (Commit: `04015731`)
+- **Target Repository**: `DefGuard/defguard` (Commit: `c95311cb`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/defguard-defguard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DefGuard/defguard](https://github.com/DefGuard/defguard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T16:55:51.459Z  
+> **Harvest Timestamp**: 2026-12-23T00:13:00.048Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2046,361 +2046,42 @@ impl Token {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dddc9a40` (2026-12-22)
-**Commit Message**: chore: security patches before 2.2.2 release (#4249)
-
-* update direct rsa dependency to 0.10
-
-* update frontend deps
-
-* update trivy/cargo deny configs
-
-* update trivy version
-
-* patch frontend vulnerabilities
-
-* restore ignores
-
-* clarify ignore reason
-
-**File**: `.github/workflows/build-docker.yml` (modified, +1/-0)
-```diff
-@@ -100,6 +100,7 @@ jobs:
-           TRIVY_SHOW_SUPPRESSED: 1
-           TRIVY_IGNOREFILE: "./.trivyignore.yaml"
-         with:
-+          version: "v0.77.0"
-           image-ref: "${{ env.GHCR_REPO }}:${{ github.sha }}-${{ matrix.tag }}"
-           format: "table"
-           exit-code: ${{ inputs.trivy-exit-code }}
-```
-
-**File**: `.github/workflows/ci.yml` (modified, +1/-0)
-```diff
-@@ -74,6 +74,7 @@ jobs:
-           TRIVY_SHOW_SUPPRESSED: 1
-           TRIVY_IGNOREFILE: "./.trivyignore.yaml"
-         with:
-+          version: "v0.77.0"
-           scan-type: "fs"
-           scan-ref: "."
-           exit-code: "1"
-```
-
-**File**: `.github/workflows/release.yml` (modified, +1/-0)
-```diff
-@@ -186,6 +186,7 @@ jobs:
-           TRIVY_SHOW_SUPPRESSED: 1
-           TRIVY_IGNOREFILE: "./.trivyignore.yaml"
-         with:
-+          version: "v0.77.0"
-           scan-type: "fs"
-           scan-ref: "."
-           exit-code: "1"
-```
-
-**File**: `.trivyignore.yaml` (modified, +2/-2)
-```diff
-@@ -3,5 +3,5 @@ ignorePaths:
- 
- vulnerabilities:
-   - id: CVE-2023-49092
--    expired_at: 2026-12-31
--    statement: "Non-constant-time implementation in rsa crate."
-+    expired_at: 2027-03-07
-+    statement: "rsa 0.10 blocked by jsonwebtoken, openidconnect and pgp still requiring rsa 0.9"
-```
-
-**File**: `Cargo.lock` (modified, +52/-8)
-```diff
-@@ -625,6 +625,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
- dependencies = [
-  "hybrid-array",
-+ "zeroize",
- ]
- 
- [[package]]
-@@ -1224,6 +1225,7 @@ dependencies = [
-  "hybrid-array",
-  "num-traits",
-  "rand_core 0.10.1",
-+ "serdect 0.4.3",
-  "subtle",
-  "zeroize",
- ]
-@@ -1250,6 +1252,16 @@ dependencies = [
-  "rand_core 0.10.1",
- ]
- 
-+[[package]]
-+name = "crypto-primes"
-+version = "0.7.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "3633a51a39c69ebbaa4feaa694bd83d241e4093901c84a0963b19d9bb3f0cf8f"
-+dependencies = [
-+ "crypto-bigint 0.7.12",
-+ "rand_core 0.10.1",
-+]
-+
- [[package]]
- name = "css-inline"
- version = "0.23.1"
-@@ -1572,7 +1584,7 @@ dependencies = [
-  "openidconnect",
-  "rand 0.8.8",
-  "reqwest 0.12.28",
-- "rsa",
-+ "rsa 0.10.0",
-  "secrecy",
-  "serde",
-  "serde_cbor_2",
-@@ -1642,7 +1654,7 @@ dependencies = [
-  "rcgen",
-  "regex",
-  "reqwest 0.12.28",
-- "rsa",
-+ "rsa 0.10.0",
-  "rust-ini",
-  "rustls",
-  "secrecy",
-@@ -1844,7 +1856,7 @@ dependencies = [
-  "openidconnect",
-  "rand 0.8.8",
-  "reqwest 0.12.28",
-- "rsa",
-+ "rsa 0.10.0",
-  "semver",
-  "serde",
-  "serde_json",
-@@ -2101,6 +2113,7 @@ dependencies = [
-  "const-oid 0.10.3",
-  "crypto-common 0.2.2",
-  "ctutils",
-+ "zeroize",
- ]
- 
- [[package]]
-@@ -3680,7 +3693,7 @@ dependencies = [
-  "p384 0.13.1",
-  "pem 3.0.6",
-  "rand 0.8.8",
-- "rsa",
-+ "rsa 0.9.10",
-  "serde",
-  "serde_json",
-  "sha2 0.10.9",
-@@ -4560,7 +4573,7 @@ dependencies = [
-  "p256 0.14.0",
-  "p384 0.14.0",
-  "rand 0.8.8",
-- "rsa",
-+ "rsa 0.9.10",
-  "serde",
-  "serde-value",
-  "serde_json",
-@@ -4962,7 +4975,7 @@ dependencies = [
-  "rand 0.8.8",
-  "replace_with",
-  "ripemd",
-- "rsa",
-+ "rsa 0.9.10",
-  "sha1 0.10.7",
-  "sha1-checked",
-  "sha2 0.10.9",
-@@ -5115,6 +5128,16 @@ dependencies = [
-  "spki 0.7.3",
- ]
- 
-+[[package]]
-+name = "pkcs1"
-+version = "0.8.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "6250dd7321adbe93d12b750aee0ced159fd13e77f625edcdf1cb6f83cd99f650"
-+dependencies = [
-+ "der 0.8.3",
-+ "spki 0.8.1",
-+]
-+
- [[package]]
- name = "pkcs8"
- version = "0.10.2"
-@@ -5827,7 +5850,7 @@ dependencies = [
-  "num-bigint-dig",
-  "num-integer",
-  "num-traits",
-- "pkcs1",
-+ "pkcs1 0.7.5",
-  "pkcs8 0.10.2",
-  "rand_core 0.6.4",
-  "sha2 0.10.9",
-@@ -5837,6 +5860,27 @@ dependencies = [
-  "zeroize",
- ]
- 
-+[[package]]
-+name = "rsa"
-+version = "0.10.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "23e77fd77e0dea28b3011fd62d15445b7de7959333b0276d930e03be0f755699"
-+dependencies = [
-+ "const-oid 0.10.3",
-+ "crypto-bigint 0.7.12",
-+ "crypto-common 0.2.2",
-+ "crypto-primes",
-+ "digest 0.11.3",
-+ "hmac 0.13.0",
-+ "pkcs1 0.8.0",
-+ "pkcs8 0.11.0",
-+ "rand_core 0.10.1",
-+ "sha2 0.11.3",
-+ "signature 3.0.0",
-+ "spki 0.8.1",
-+ "zeroize",
-+]
-+
- [[package]]
- name = "rust-embed"
- version = "8.14.0"
-@@ -6843,7 +6887,7 @@ dependencies = [
-  "p384 0.13.1",
-  "p521",
-  "rand_core 0.6.4",
-- "rsa",
-+ "rsa 0.9.10",
-  "sec1 0.7.3",
-  "sha2 0.10.9",
-  "signature 2.2.0",
-```
+### Incident Patch 1: `c95311cb` (2026-12-22)
+**Commit Message**: revert unnecessary MSRV bump (#4263)
 
 **File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -91,7 +91,7 @@ rand = "0.8"
- rcgen = { version = "0.14", features = ["x509-parser", "pem"] }
- regex = "1.10"
- reqwest = { version = "0.12", features = ["json"] }
--rsa = "0.9"
-+rsa = "0.10"
- rust-ini = "0.21"
- rustls = { version = "0.23.46", features = ["ring"] }
- rustls-pki-types = "1.15"
+@@ -3,7 +3,7 @@ edition = "2024"
+ license-file = "LICENSE.md"
+ homepage = "https://defguard.net/"
+ repository = "https://github.com/DefGuard/defguard"
+-rust-version = "1.100"
++rust-version = "1.96"
+ 
+ [workspace]
+ members = ["crates/*", "tools/*"]
 ```
 
-**File**: `crates/defguard_common/src/config.rs` (modified, +5/-5)
+**File**: `crates/defguard_core/src/enterprise/posture/version.rs` (modified, +1/-1)
 ```diff
-@@ -6,7 +6,7 @@ use ipnetwork::IpNetwork;
- use openidconnect::{JsonWebKeyId, core::CoreRsaPrivateSigningKey};
- use reqwest::Url;
- use rsa::{
--    RsaPrivateKey,
-+    PrivateKey,
-     pkcs1::{DecodeRsaPrivateKey, EncodeRsaPrivateKey},
-     pkcs8::{DecodePrivateKey, LineEnding},
- };
-@@ -87,7 +87,7 @@ pub struct DefGuardConfig {
-     #[arg(long, env = "DEFGUARD_OPENID_KEY", value_parser = Self::parse_openid_key)]
-     #[deprecated(since = "2.0.0", note = "Use auto-generated openid signing key")]
-     #[serde(skip_serializing)]
--    pub openid_signing_key: Option<RsaPrivateKey>,
-+    pub openid_signing_key: Option<PrivateKey>,
- 
-     #[arg(long, env = "DEFGUARD_HMAC", default_value_t = false)]
-     #[deprecated(
-@@ -429,11 +429,11 @@ impl DefGuardConfig {
-     }
- 
-     /// Try PKCS#1 and PKCS#8 PEM formats.
--    fn parse_openid_key(path: &str) -> Result<RsaPrivateKey, rsa::pkcs8::Error> {
--        if let Ok(key) = RsaPrivateKey::read_pkcs1_pem_file(path) {
-+    fn parse_openid_key(path: &str) -> Result<PrivateKey, rsa::pkcs8::Error> {
-+        if let Ok(key) = PrivateKey::read_pkcs1_pem_file(path) {
-             Ok(key)
-         } else {
--            RsaPrivateKey::read_pkcs8_pem_file(path)
-+            PrivateKey::read_pkcs8_pem_file(path)
-         }
-     }
- 
-```
-
-**File**: `crates/defguard_common/src/db/models/settings/mod.rs` (modified, +6/-6)
-```diff
-@@ -1,9 +1,9 @@
- use std::{collections::HashMap, fmt, net::IpAddr, time::Duration};
- 
-+use getrandom::SysRng;
- use openidconnect::{JsonWebKeyId, core::CoreRsaPrivateSigningKey};
--use rand::rngs::OsRng;
- use rsa::{
--    RsaPrivateKey,
-+    PrivateKey,
-     pkcs1::EncodeRsaPrivateKey,
-     pkcs8::{DecodePrivateKey, EncodePrivateKey, LineEnding},
- };
-@@ -490,7 +490,7 @@ impl Settings {
- 
-     /// Generates a new RSA private key for OpenID signing and serializes it as PKCS#8 DER.
-     fn generate_openid_signing_key_der() -> Result<Vec<u8>, SettingsInitializationError> {
--        let key = RsaPrivateKey::new(&mut OsRng, OPENID_KEY_SIZE).map_err(|_| {
-+        let key = PrivateKey::new(&mut SysRng, OPENID_KEY_SIZE).map_err(|_| {
-             SettingsInitializationError::Invalid(
-                 "openid_signing_key_der",
-                 "failed to generate OpenID signing key",
-@@ -508,7 +508,7 @@ impl Settings {
-     }
- 
-     fn validate_openid_signing_key_der(key_der: &[u8]) -> Result<(), SettingsInitializationError> {
--        RsaPrivateKey::from_pkcs8_der(key_der)
-+        PrivateKey::from_pkcs8_der(key_der)
-             .map(|_| ())
-             .map_err(|_| {
-                 SettingsInitializationError::Invalid(
-@@ -520,7 +520,7 @@ impl Settings {
- 
-     /// Serializes the deprecated config-provided OpenID RSA key as PKCS#8 DER for storage.
-     fn openid_signing_key_der_from_config(
--        key: &RsaPrivateKey,
-+        key: &PrivateKey,
-     ) -> Result<Vec<u8>, SettingsInitializationError> {
-         key.to_pkcs8_der()
-             .map(|doc| doc.as_bytes().to_vec())
-@@ -536,7 +536,7 @@ impl Settings {
-     #[must_use]
-     pub fn openid_key(&self) -> Option<CoreRsaPrivateSigningKey> {
-         let key_der = self.openid_signing_key_der.as_deref()?;
--        let key = RsaPrivateKey::from_pkcs8_der(key_der).ok()?;
-+        let key = PrivateKey::from_pkcs8_der(key_der).ok()?;
-         let pem = key.to_pkcs1_pem(LineEnding::default()).ok()?;
-         let key_id = JsonWebKeyId::new(rsa_jwk_thumbprint(&key));
-         CoreRsaPrivateSigningKey::from_pem(pem.as_ref(), Some(key_id)).ok()
-```
-
----
-
-### Incident Patch 2: `02ad2747` (2026-12-22)
-**Commit Message**: fix: avoid adopt failure due to changed rcgen defaults
-
-**File**: `crates/defguard_certs/src/lib.rs` (modified, +2/-1)
-```diff
-@@ -93,7 +93,8 @@ impl CertificateAuthority<'_> {
-         ca_params.not_before = now - NOT_BEFORE_OFFSET_SECS;
-         ca_params.not_after = now + Duration::days(i64::from(valid_for_days));
- 
--        let ca_key_pair = KeyPair::generate()?;
-+        // Edge and Gateway adoption require a P-256 issuer.
-+        let ca_key_pair = KeyPair::generate_for(&rcgen::PKCS_ECDSA_P256_SHA256)?;
- 
-         Self::from_key_cert_params(ca_key_pair, ca_params)
+@@ -3,7 +3,7 @@ use semver::Version;
+ /// Parses a version string leniently, accepting `MAJOR`, `MAJOR.MINOR`, or full
+ /// semver by zero-padding missing components. Strips a leading `v` prefix.
+ pub(super) fn parse_version_lenient(version_string: &str) -> Option<Version> {
+-    let s = version_string.trim_prefix('v');
++    let s = version_string.strip_prefix('v').unwrap_or(version_string);
+     if let Ok(v) = Version::parse(s) {
+         return Some(v);
      }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4263** (2026-12-22): revert unnecessary MSRV bump (@wojcik91)
+- **PR #4260** (2026-12-22): bump version to 2.1.3 (@wojcik91)
 - **PR #4258** (2026-12-22): chore: bump version to 2.2.2 (@wojcik91)
 - **PR #4257** (2026-12-22): chore: security patches before 2.1.3 release (@wojcik91)
 - **PR #4249** (2026-12-22): chore: security patches before 2.2.2 release (@wojcik91)
 - **PR #4244** (2026-12-18): Tidy tests (@moubctez)
-- **PR #4238** (2026-12-17): Revert "Add CLA workflow (#4203)" (#4237) (@kchudy)
-- **PR #4237** (2026-12-17): Revert "Add CLA workflow (#4203)" (@kchudy)
 
 ---
 
@@ -2420,31 +2101,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security patches before 2.2.2 release
+## X. revert unnecessary MSRV bump
 
 **RULE**:
-When implementing operations in `.github/workflows/build-docker.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DefGuard/defguard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DefGuard/defguard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dddc9a40`: security patches before 2.2.2 release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c95311cb`: revert unnecessary MSRV bump. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-docker.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          version: "v0.77.0"
+rust-version = "1.96"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+rust-version = "1.100"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dddc9a40` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c95311cb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

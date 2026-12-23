@@ -21183,3 +21183,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baidu-ernie-5-5-flash-base` | `https://huggingface.co/baidu/ERNIE-5.5-Flash-Base` | `hf-baidu-e` | Multi-dimensional audit evidence | 2026-12-22T23:56:59.122Z |
 | `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `f3c13072` | Multi-dimensional audit evidence | 2026-12-22T23:57:00.365Z |
 | `learn-github-electron-electron` | `https://github.com/electron/electron` | `54b8578b` | Multi-dimensional audit evidence | 2026-12-22T23:57:08.091Z |
+| `learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic` | `https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic` | `hf-xtools-` | Multi-dimensional audit evidence | 2026-12-23T00:12:50.304Z |
+| `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `c95311cb` | Multi-dimensional audit evidence | 2026-12-23T00:13:02.638Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `d3c99502` | Multi-dimensional audit evidence | 2026-12-23T00:13:07.862Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `8b7b8fe0` | Multi-dimensional audit evidence | 2026-12-23T00:13:09.245Z |
