@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-23T15:41:05.387Z",
+    "lastChecked": "2026-12-23T16:56:06.527Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-23T15:41:05.387Z"
+    "lastVerified": "2026-12-23T16:56:06.527Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T16:34:04.425Z",
-    "lastVerified": "2026-12-23T16:34:04.425Z",
+    "lastChecked": "2026-12-23T16:56:06.533Z",
+    "lastVerified": "2026-12-23T16:56:06.533Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -251,5 +251,57 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "lapce-lapce": {
+    "name": "lapce",
+    "officialUrl": "https://github.com/lapce/lapce",
+    "lastChecked": "2026-12-23T16:55:51.650Z",
+    "revisionIdentifier": "fb9151b0",
+    "lastVerified": "2026-12-23T16:55:51.650Z"
+  },
+  "hf-sentence-transformers-all-minilm-l6-v2": {
+    "name": "sentence-transformers/all-MiniLM-L6-v2",
+    "officialUrl": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-23T16:55:54.186Z",
+    "lastVerified": "2026-12-23T16:55:54.186Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
+    "contentHash": "9bb1e2fb2eb514664b20682c0efd1aed412e92a464927aa514230245b473f1db",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "enaqx-awesome-react": {
+    "name": "awesome-react",
+    "officialUrl": "https://github.com/enaqx/awesome-react",
+    "lastChecked": "2026-12-23T16:55:56.978Z",
+    "revisionIdentifier": "e6fd973e",
+    "lastVerified": "2026-12-23T16:55:56.978Z"
+  },
+  "nginx-kubernetes-ingress": {
+    "name": "kubernetes-ingress",
+    "officialUrl": "https://github.com/nginx/kubernetes-ingress",
+    "lastChecked": "2026-12-23T16:55:59.243Z",
+    "revisionIdentifier": "f1832325",
+    "lastVerified": "2026-12-23T16:55:59.243Z"
+  },
+  "openziti-zrok": {
+    "name": "zrok",
+    "officialUrl": "https://github.com/openziti/zrok",
+    "lastChecked": "2026-12-23T16:56:01.630Z",
+    "revisionIdentifier": "1e97e201",
+    "lastVerified": "2026-12-23T16:56:01.630Z"
+  },
+  "run-llama-llama_index": {
+    "name": "llama_index",
+    "officialUrl": "https://github.com/run-llama/llama_index",
+    "lastChecked": "2026-12-23T16:56:04.279Z",
+    "revisionIdentifier": "84453fa8",
+    "lastVerified": "2026-12-23T16:56:04.279Z"
   }
 }

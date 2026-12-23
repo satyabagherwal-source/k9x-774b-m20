@@ -21389,3 +21389,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-23T16:33:41.605Z |
 | `learn-github-storybookjs-storybook` | `https://github.com/storybookjs/storybook` | `7c4070b4` | Multi-dimensional audit evidence | 2026-12-23T16:33:49.176Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `8eeb9a6c` | Multi-dimensional audit evidence | 2026-12-23T16:33:59.411Z |
+| `learn-huggingface-sentence-transformers-all-minilm-l6-v2` | `https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-23T16:55:55.238Z |
