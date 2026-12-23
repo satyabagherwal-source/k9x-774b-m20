@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-23T02:20:43.148Z",
+  "updated_at": "2026-12-23T02:59:33.508Z",
   "statistics": {
-    "total_nodes": 1178,
+    "total_nodes": 1179,
     "total_edges": 412,
     "domain_distribution": {
-      "D": 562,
+      "D": 563,
       "M": 1,
       "H": 314,
       "J": 41,
@@ -26256,6 +26256,28 @@
       ],
       "created_at": "2026-12-23T02:20:43.148Z",
       "updated_at": "2026-12-23T02:20:43.148Z"
+    },
+    "DOM-D-81F1136A": {
+      "id": "DOM-D-81F1136A",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): aquasecurity/trivy",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  \n> **Source**: github ([https://github.com/aquasec -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  \n> **Source**: github ([https://github.com/aquasec",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://aquasecurity-trivy/aquasecurity-trivy-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-23T02:58:57.941Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aquasecurity-trivy)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-23T02:59:33.508Z",
+      "updated_at": "2026-12-23T02:59:33.508Z"
     }
   },
   "edges": [

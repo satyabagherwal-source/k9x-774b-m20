@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T02:45:46.181Z",
-  "total_cycles_completed": 19884,
-  "total_learnings_persisted": 19884,
-  "total_rules_promoted": 16809,
+  "last_updated": "2026-12-23T02:58:48.371Z",
+  "total_cycles_completed": 19888,
+  "total_learnings_persisted": 19888,
+  "total_rules_promoted": 16810,
   "history": [
-    {
-      "timestamp": "2026-12-22T07:52:37.967Z",
-      "repository": "crate/crate",
-      "learningId": "learn-github-crate-crate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T08:03:59.784Z",
-      "repository": "briaai/Fibo-2.0-dev",
-      "learningId": "learn-huggingface-briaai-fibo-2-0-dev",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T08:04:12.405Z",
-      "repository": "DataifyResearch/Minimax-h3_Singularity_V3",
-      "learningId": "learn-huggingface-dataifyresearch-minimax-h3_singularity_v3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T08:06:22.366Z",
-      "repository": "Ontos-AI/knowhere",
-      "learningId": "learn-github-ontos-ai-knowhere",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T08:21:55.121Z",
       "repository": "domcyrus/rustnet",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-23T02:45:46.181Z",
       "repository": "Jarvis322/macos-sysdata",
       "learningId": "learn-github-jarvis322-macos-sysdata",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T02:58:33.216Z",
+      "repository": "Comfy-Org/MiniMax-H3-Image",
+      "learningId": "learn-huggingface-comfy-org-minimax-h3-image",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T02:58:40.897Z",
+      "repository": "a2ui-project/a2ui",
+      "learningId": "learn-github-a2ui-project-a2ui",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T02:58:41.383Z",
+      "repository": "aquasecurity/trivy",
+      "learningId": "learn-github-aquasecurity-trivy",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T02:58:48.371Z",
+      "repository": "vespa-engine/vespa",
+      "learningId": "learn-github-vespa-engine-vespa",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

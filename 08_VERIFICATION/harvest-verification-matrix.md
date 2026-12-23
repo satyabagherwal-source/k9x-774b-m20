@@ -21182,3 +21182,8 @@
 | `CYCLE-20261223-61RX` | `2026-12-23T02:45:38.301Z` | `MiniMaxAI/MiniMax-H3-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-learnings.md` | Yes (`00668727...`) |
 | `CYCLE-20261223-641E` | `2026-12-23T02:45:41.234Z` | `ducaale/xh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15547` | Yes (`285ebddc...`) |
 | `CYCLE-20261223-67UG` | `2026-12-23T02:45:46.168Z` | `Jarvis322/macos-sysdata` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15548` | Yes (`b2208312...`) |
+| `CYCLE-20261223-MNOX` | `2026-12-23T02:58:33.201Z` | `Comfy-Org/MiniMax-H3-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-image-learnings.md` | Yes (`4f332325...`) |
+| `CYCLE-20261223-MTIQ` | `2026-12-23T02:58:40.754Z` | `a2ui-project/a2ui` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md` | Yes (`bf77a603...`) |
+| `CYCLE-20261223-MTZS` | `2026-12-23T02:58:41.368Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md` | Yes (`3529f8b3...`) |
+| `CYCLE-20261223-MZDV` | `2026-12-23T02:58:48.355Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8529` | Yes (`dd4375a1...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T02:59:33.513Z` | `aquasecurity-trivy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-81F1136A` [Domain D] | Yes (`13102452...`) |

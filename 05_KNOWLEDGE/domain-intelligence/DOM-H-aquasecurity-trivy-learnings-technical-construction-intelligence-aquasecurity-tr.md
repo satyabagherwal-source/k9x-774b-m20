@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T22:06:13.181Z",
+  "timestamp": "2026-12-23T02:59:34.936Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aquasecurity-trivy-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aquasecurity-trivy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T22:06:13.181Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T02:59:34.936Z`  
 > **Learning ID**: `LEARN-EVO-aquasecurity-trivy-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aquasecurity-trivy-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  
 > **Source**: github ([https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy))  
-> **Source Version**: `86cdabee`  
+> **Source Version**: `a3fa59c3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T22:05:27.540Z  
+> **Timestamp**: 2026-12-23T02:58:40.292Z  
 > **Learning ID**: `learn-github-aquasecurity-trivy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T22:05:27.414Z  
+> **Harvest Timestamp**: 2026-12-23T02:58:40.286Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 41263 stars
+- **Stars / Engagement**: 41297 stars
 
 ---
 
@@ -1030,272 +1030,31 @@ type TracingConfiguration struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cf414f6e` (2026-12-21)
-**Commit Message**: fix(sbom): skip NOASSERTION and empty licenses in SPDX input (#11904)
+### Incident Patch 1: `a3fa59c3` (2026-12-22)
+**Commit Message**: docs(rapidfort): remove experimental warning (#11988)
 
-**File**: `pkg/fanal/analyzer/sbom/sbom_test.go` (modified, +0/-3)
-```diff
-@@ -186,9 +186,6 @@ func Test_sbomAnalyzer_Analyze(t *testing.T) {
- 										Version:   "v0.20.2",
- 									},
- 								},
--								Licenses: []string{
--									"NOASSERTION",
--								},
- 							},
- 						},
- 					},
-```
+Signed-off-by: Janit Lodha <[REDACTED_EMAIL]>
 
-**File**: `pkg/sbom/spdx/testdata/happy/no-relationship.json` (modified, +31/-2)
+**File**: `docs/guide/coverage/others/rapidfort.md` (modified, +0/-3)
 ```diff
-@@ -67,8 +67,8 @@
-       "versionInfo": "1.36.0",
-       "supplier": "NOASSERTION",
-       "downloadLocation": "NONE",
--      "licenseConcluded": "NONE",
--      "licenseDeclared": "NONE",
-+      "licenseConcluded": "NOASSERTION",
-+      "licenseDeclared": "NOASSERTION",
-       "copyrightText": "",
-       "externalRefs": [
-         {
-@@ -91,6 +91,35 @@
-           "copyrightText": ""
-         }
-       ]
-+    },
-+    {
-+      "name": "co.elastic.apm:apm-agent-common",
-+      "SPDXID": "SPDXRef-Package-5b7a1c3e9d2f4a60",
-+      "versionInfo": "1.36.0",
-+      "supplier": "NOASSERTION",
-+      "downloadLocation": "NONE",
-+      "copyrightText": "",
-+      "externalRefs": [
-+        {
-+          "referenceCategory": "PACKAGE-MANAGER",
-+          "referenceType": "purl",
-+          "referenceLocator": "pkg:maven/co.elastic.apm/apm-agent-common@1.36.0"
-+        }
-+      ],
-+      "primaryPackagePurpose": "LIBRARY",
-+      "files": [
-+        {
-+          "fileName": "modules/apm/elastic-apm-agent-1.36.0.jar",
-+          "SPDXID": "SPDXRef-File-4d457bf4ff3526ea",
-+          "checksums": [
-+            {
-+              "algorithm": "SHA1",
-+              "checksumValue": "d2a9ad9b159eb650d25add9395c4f4198f200066"
-+            }
-+          ],
-+          "copyrightText": ""
-+        }
-+      ]
-     }
-   ],
-   "files": []
-```
-
-**File**: `pkg/sbom/spdx/unmarshal.go` (modified, +6/-1)
-```diff
-@@ -185,7 +185,7 @@ func (s *SPDX) parsePackage(spdxPkg spdx.Package) (*core.Component, error) {
- 	}
+@@ -1,8 +1,5 @@
+ # RapidFort
  
- 	// License
--	if spdxPkg.PackageLicenseDeclared != "NONE" {
-+	if !isNoLicense(spdxPkg.PackageLicenseDeclared) {
- 		component.Licenses = strings.Split(spdxPkg.PackageLicenseDeclared, ",")
- 	}
+-!!! warning "EXPERIMENTAL"
+-    Scanning results may be inaccurate.
+-
+ This page describes the details of the [RapidFort](https://www.rapidfort.com/) curated vulnerability feed.
+ RapidFort publishes curated builds of container images based on [Ubuntu](../os/ubuntu.md), [Debian](../os/debian.md), [Alpine](../os/alpine.md), [Red Hat Enterprise Linux](../os/rhel.md), [Oracle Linux](../os/oracle.md), [Rocky Linux](../os/rocky.md), [AlmaLinux](../os/alma.md) and [Amazon Linux](../os/amazon.md), together with the corresponding security advisories.
  
-@@ -340,3 +340,8 @@ func (s *SPDX) isTrivySBOM(spdxDocument *spdx.Document) bool {
- func isFile(elementID spdx.ElementID) bool {
- 	return strings.HasPrefix(string(elementID), ElementFile)
- }
-+
-+// isNoLicense returns true if the license field has no license information.
-+func isNoLicense(license string) bool {
-+	return license == "" || license == noneField || license == noAssertionField
-+}
-```
-
-**File**: `pkg/sbom/spdx/unmarshal_test.go` (modified, +21/-0)
-```diff
-@@ -338,6 +338,27 @@ func TestUnmarshaler_Unmarshal(t *testing.T) {
- 									},
- 								},
- 							},
-+							{
-+								ID:       "co.elastic.apm:apm-agent-common:1.36.0",
-+								Name:     "co.elastic.apm:apm-agent-common",
-+								Version:  "1.36.0",
-+								FilePath: "modules/apm/elastic-apm-agent-1.36.0.jar",
-+								Digest:   "sha1:d2a9ad9b159eb650d25add9395c4f4198f200066",
-+								Digests: []digest.SourcedDigest{
-+									{
-+										Digest: "sha1:d2a9ad9b159eb650d25add9395c4f4198f200066",
-+										Source: digest.SourceSBOM,
-+									},
-+								},
-+								Identifier: ftypes.PkgIdentifier{
-+									PURL: &packageurl.PackageURL{
-+										Type:      packageurl.TypeMaven,
-+										Namespace: "co.elastic.apm",
-+										Name:      "apm-agent-common",
-+										Version:   "1.36.0",
-+									},
-+								},
-+							},
- 						},
- 					},
- 				},
-```
-
----
-
-### Incident Patch 2: `63cbf304` (2026-12-21)
-**Commit Message**: fix(sbom): prefix SPDX IDs of all component types with the type (#11906)
-
-**File**: `pkg/sbom/spdx/marshal.go` (modified, +3/-0)
-```diff
-@@ -366,6 +366,9 @@ func (m *Marshaler) spdxPackage(c *core.Component, timeNow, pkgDownloadLocation
- 				Supplier:     c.Supplier,
- 			}
- 		}
-+	default:
-+		// Other types use the type as the prefix, as the root does, e.g. "Platform-<hash>".
-+		elementType = camelCase(string(c.Type))
- 	}
- 
- 	var pkgExtRefs []*spdx.PackageExternalReference
-```
-
-**File**: `pkg/sbom/spdx/marshal_test.go` (modified, +100/-0)
-```diff
-@@ -60,6 +60,34 @@ func bomWithoutRoot() *core.BOM {
- 	return bom
- }
- 
-+// bomWithPlatform returns a BOM with components of types other than OS, application and library,
-+// e.g. a KBOM in CycloneDX scanned with `trivy sbom`.
-+func bomWithPlatform() *core.BOM {
-+	bom := core.NewBOM(core.Options{})
-+	cluster := &core.Component{
-+		Root:    true,
-+		Type:    core.TypePlatform,
-+		Name:    "k8s.io/kubernetes",
-+		Version: "1.29.0",
-+	}
-+	node := &core.Component{
-+		Type:    core.TypePlatform,
-+		Name:    "node-1",
-+		Version: "1.29.0",
-+	}
-+	image := &core.Component{
-+		Type:    core.TypeContainerImage,
-+		Name:    "registry.k8s.io/kube-proxy",
-+		Version: "v1.29.0",
-+	}
-+	bom.AddComponent(cluster)
-+	bom.AddComponent(node)
-+	bom.AddComponent(image)
-+	bom.AddRelationship(cluster, node, core.RelationshipContains)
-+	bom.AddRelationship(node, image, core.RelationshipContains)
-+	return bom
-+}
-+
- func TestMarshaler_Marshal(t *testing.T) {
- 	testCases := []struct {
- 		name        string
-@@ -1578,6 +1606,78 @@ func TestMarshaler_Marshal(t *testing.T) {
- 				},
- 			},
- 		},
-+		{
-+			name: "components of other types",
-+			inputReport: types.Report{
-+				SchemaVersion: report.SchemaVersion,
-+				ArtifactName:  "kbom.cdx.json",
-+				ArtifactType:  ftypes.TypeCycloneDX,
-+				BOM:           bomWithPlatform(),
-+			},
-+			wantSBOM: &spdx.Document{
-+				SPDXVersion:       spdx.Version,
-+				DataLicense:       spdx.DataLicense,
-+				SPDXIdentifier:    tspdx.DocumentSPDXIdentifier,
-+				DocumentName:      "k8s.io/kubernetes",
-+				DocumentNamespace: "http://trivy.dev/platform/k8s.io/kubernetes-3ff14136-e09f-4df9-80ea-000000000001",
-+				CreationInfo: &spdx.CreationInfo{
-+					Creators: []common.Creator{
-+						{
-+							Creator:     "aquasecurity",
-+							CreatorType: "Organization",
-+						},
-+						{
-+							Creator:     "trivy-0.56.2",
-+							CreatorType: "Tool",
-+						},
-+					},
-+					Created: "2021-08-25T12:20:30Z",
-+				},
-+				Packages: []*spdx.Package{
-+					{
-+						PackageSPDXIdentifier:   spdx.ElementID("Platform-f7be2d2872971663"),
-+						PackageName:             "node-1",
-+						PackageVersion:          "1.29.0",
-+						PackageDownloadLocation: "NONE",
-+						PackageLicenseConcluded: "NOASSERTION",
-+						PackageLicenseDeclared:  "NOASSERTION",
-+					},
-+					{
-+						PackageSPDXIdentifier:   spdx.ElementID("ContainerImage-73e45c3dd003d997"),
-+						PackageName:             "registry.k8s.io/kube-proxy",
-+						PackageVersion:          "v1.29.0",
-+						PackageDownloadLocation: "NONE",
-+						PackageLicenseConcluded: "NOASSERTION",
-+						PackageLicenseDeclared:  "NOASSERTION",
-+					},
-+					{
-+						PackageSPDXIdentifier:   spdx.ElementID("Platform-fcd7d26eaa39e782"),
-+						PackageName:             "k8s.io/kubernetes",
-+						PackageDownloadLocation: "NONE",
-+						PackageLicenseConcluded: "NOASSERTION",
-+						PackageLicenseDeclared:  "NOASSERTION",
-+						PrimaryPackagePurpose:   tspdx.PackagePurposeSource,
-+					},
-+				},
-+				Relationships: []*spdx.Relationship{
-+					{
-+						RefA:         spdx.DocElementID{ElementRefID: "DOCUMENT"},
-+						RefB:         spdx.DocElementID{ElementRefID: "Platform-fcd7d26eaa39e782"},
-+						Relationship: "DESCRIBES",
-+					},
-+					{
-+						RefA:         spdx.DocElementID{ElementRefID: "Platform-f7be2d2872971663"},
-+						RefB:         spdx.DocElementID{ElementRefID: "ContainerImage-73e45c3dd003d997"},
-+						Relationship: "CONTAINS",
-+					},
-+					{
-+						RefA:         spdx.DocElementID{ElementRefID: "Platform-fcd7d26eaa39e782"},
-+						RefB:         spdx.DocElementID{ElementRefID: "Platform-f7be2d2872971663"},
-+						Relationship: "CONTAINS",
-+					},
-+				},
-+			},
-+		},
- 	}
- 
- 	for _, tc := range testCases {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #11988** (2026-12-22): docs(rapidfort): remove experimental warning (@rfJanit)
+- **PR #11985** (closed): feat(alpine): detect Docker Hardened Images from os-release ID_LIKE (@shakir-fattani)
+- **PR #11976** (closed): fix(ansible): break include and role dependency cycles in parser (@lxcxjxhx)
 - **PR #11961** (2026-12-18): test(crypto): update the crypto test image to v4 (@nikpivkin)
 - **PR #11958** (closed): chore(deps): bump the common group across 1 directory with 21 updates (@dependabot[bot])
 - **PR #11934** (closed): chore(deps): bump the common group across 1 directory with 12 updates (@dependabot[bot])
-- **PR #11933** (2026-12-16): chore: add crypto scanning to CODEOWNERS (@nikpivkin)
-- **PR #11926** (closed): fix(fs): skip files that disappear during filesystem scan (@liangzaihuanyv)
-- **PR #11924** (2026-12-16): fix(cloudformation): keep Fn::Split unresolved when inputs are not strings (@Cosmess)
 
 ---
 

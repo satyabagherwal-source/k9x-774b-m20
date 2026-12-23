@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T05:41:25.018Z",
+  "timestamp": "2026-12-23T02:58:56.065Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-a2ui-project-a2ui-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [a2ui-project-a2ui-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T05:41:25.018Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T02:58:56.065Z`  
 > **Learning ID**: `LEARN-EVO-a2ui-project-a2ui-learnings`
 
 
 ## 1. Skill Overview & Purpose
 Procedural playbook defining verified operational and implementation patterns for **a2ui-project-a2ui-learnings**.
-- **Canonical Domain**: Domain G (Architecture Intelligence)
+- **Canonical Domain**: Domain I (Content & Information Intelligence)
 - **Model Independence**: Universal (Applies across Claude, Gemini, GPT, and Local agents)
 
 ## 2. Prerequisites & Technical Boundary
@@ -30,10 +30,10 @@ Procedural playbook defining verified operational and implementation patterns fo
 ## 3. Step-by-Step Procedural Workflow
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md`  
 > **Source**: github ([https://github.com/a2ui-project/a2ui](https://github.com/a2ui-project/a2ui))  
-> **Source Version**: `5086aa38`  
+> **Source Version**: `918498f2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T05:40:33.932Z  
+> **Timestamp**: 2026-12-23T02:58:39.639Z  
 > **Learning ID**: `learn-github-a2ui-project-a2ui`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -47,7 +47,7 @@ Procedural playbook defining verified operational and implementation patterns fo
 > **Canonical Artifact**: `07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/a2ui-project/a2ui](https://github.com/a2ui-project/a2ui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T05:40:33.926Z  
+> **Harvest Timestamp**: 2026-12-23T02:58:39.633Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -57,7 +57,7 @@ Procedural playbook defining verified operational and implementation patterns fo
 - **Description**: Open-source generative UI framework: agents stream layout data, and apps render it with native components in React, Angular, Lit, Flutter, SwiftUI and Jetpack Compose.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 19567 stars
+- **Stars / Engagement**: 20037 stars
 
 ---
 
@@ -116,11 +116,12 @@ _STRICT_TYPE_KEYWORDS = frozenset({
     "properties",
     "required",
     "type",
+    "x-a2ui-url-context",
 })
 
 # Keywords that only annotate a schema, which may sit next to a keyword that
 # determines the whole type (`$ref`, `const`, a union or a one-item `allOf`).
-_ANNOTATION_KEYWORDS = frozenset({"description", "default"})
+_ANNOTATION_KEYWORDS = frozenset({"description", "default", "x-a2ui-url-context"})
 
 # Keywords that only apply to a schema with an explicit `type`.
 _TYPED_KEYWORDS = frozenset({"properties", "required", "items", "additionalProperties"})
@@ -143,7 +144,7 @@ _CONSTRAINT_KEYWORDS: dict[str, str] = {
 }
 
 # Annotation keywords of a property that spec-faithful models only publish.
-_PUBLISHED_KEYWORDS: tuple[str, ...] = ("format",)
+_PUBLISHED_KEYWORDS: tuple[str, ...] = ("format", "x-a2ui-url-context")
 
 
 def json_type_name(value: Any) -> str:
@@ -239,6 +240,9 @@ class PydanticCodegen:
         # `format` is published, extra `allOf` members are kept (`SpecAllOf`)
         # and descriptions keep their line breaks.
         self.spec_fidelity = False
+        # When set, extra `allOf` members beyond the first are preserved via
+        # `SpecAllOf` even when `spec_fidelity` is False.
+        self.preserve_allof = False
         # The `a2ui.core.schema._json_schema` helpers the generated code uses.
         self.used_helpers: set[str] = set()
         # When set, the models keep what a catalog document without common
@@ -288,6 +292,7 @@ class PydanticCodegen:
         keys = set(prop)
         if (
             keys - _STRICT_TYPE_KEYWORDS
+            or (not self.spec_fidelity and "x-a2ui-url-context" in prop)
             or ("oneOf" in prop and "anyOf" in prop)
             or len(prop.get("allOf", [])) > 1
             or isinstance(prop.get("type"), list)
@@ -301,13 +306,7 @@ class PydanticCodegen:
         if "const" in prop:
             siblings = keys - {"const"} - _ANNOTATION_KEYWORDS
             const_type = json_type_name(prop["const"])
-            type_matches = prop.get("type") == const_type or (
-                prop.get("type") == "number" and const_type == "integer"
-            )
-            if siblings - {"type"} or ("type" in siblings and not type_matches):
-                raise self._unsupported(prop_name, prop)
-        for union_key in ("oneOf", "anyOf"):
-            if
+            type_matches = prop.ge
 ```
 
 ### Core Architecture Module: `.agents/skills/a2ui-generate-pydantic-models/scripts/utils.py`
@@ -408,6 +407,7 @@ def to_snake_case(name: str) -> str:
         name = name.lstrip("@") or "at"
     if re.match(r"^v\d+(?:_\d+)*$", name):
         return name
+    name = name.replace("-", "_")
     s1 = re.sub(r"(.)([A-Z][a-z]+)", r"\1_\2", name)
     return re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", s1).lower()
 
@@ -566,9 +566,219 @@ def topological_sort_defs(defs: dict[str, Any]) -> list[str]:
         if name in visited:
             return
         visited.add(name)
-        for dep in sorted(graph.get(name, set()), key=spec_index.__getitem__):
-            visit(dep)
-        
+        for dep in sorted(graph.get(name, set()), key=spec_index.__getitem__
+```
+
+### Core Architecture Module: `eval/a2ui_eval/report_hooks.py`
+```
+# Copyright 2024 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+"""Stdlib-only strategy reporting hooks for eval summary and comparison CLIs.
+
+Kept free of `inspect_ai` and `a2ui` imports so standalone CLI scripts such as
+`eval/bin/run_ci_evals.py` and `eval/bin/report_evals.py` can run under system
+Python without activating the eval virtualenv.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass
+import statistics
+from typing import Any
+
+SampleColumn = tuple[str, Callable[[Mapping[str, Any]], str]]
+
+_DECISION_METADATA_KEYS: tuple[str, ...] = (
+    "decision_backend",
+    "decision_model_id",
+    "decision_latency_ms",
+    "decision_calls",
+    "decision_fallback",
+    "decision_tier",
+    "decision_template_id",
+)
+
+
+def _has_decision_metadata(samples: Sequence[Mapping[str, Any]]) -> bool:
+    """Returns True when any sample carries decision strategy metadata."""
+    for sample in samples:
+        meta = sample.get("metadata") or {}
+        if any(meta.get(key) is not None for key in _DECISION_METADATA_KEYS):
+            return True
+    return False
+
+
+def _first_meta_str(samples: Sequence[Mapping[str, Any]], key: str) -> str | None:
+    """Returns the first truthy string value for `key` in sample metadata."""
+    for sample in samples:
+        val = (sample.get("metadata") or {}).get(key)
+        if val:
+            return str(val)
+    return None
+
+
+def numeric_metadata_values(
+    samples: Sequence[Mapping[str, Any]], key: str
+) -> list[float]:
+    """Collects non-null numeric metadata values for `key` across `samples`."""
+    values: list[float] = []
+    for sample in samples:
+        val = (sample.get("metadata") or {}).get(key)
+        if val is not None:
+            values.append(float(val))
+    return values
+
+
+def decision_summarize_samples(
+    samples: Sequence[Mapping[str, Any]],
+) -> dict[str, Any]:
+    """Extracts decision-specific aggregate metrics for `report_evals.strategy_summary`."""
+    if not samples or not _has_decision_metadata(samples):
+        return {}
+
+    decision_lats = numeric_metadata_values(samples, "decision_latency_ms")
+    decision_calls = numeric_metadata_values(samples, "decision_calls")
+    fallback_count = sum(
+        1 for s in samples if (s.get("metadata") or {}).get("decision_fallback")
+    )
+    return {
+        "median_decision_latency_ms": (
+            statistics.median(decision_lats) if decision_lats else None
+        ),
+        "round_trips_per_surface": (
+            statistics.mean(decision_calls) if decision_calls else None
+        ),
+        "fallback_rate": fallback_count / len(samples),
+        "decision_backend": _first_meta_str(samples, "decision_backend"),
+        "decision_model_id": _first_meta_str(samples, "decision_model_id"),
+    }
+
+
+def decision_group_variant(samples: Sequence[Mapping[str, Any]]) -> str | None:
+    """Returns the decision backend name used by `samples`, if any."""
+    return _first_meta_str(samples, "decision_backend")
+
+
+def _format_decision_path(sample: Mapping[str, Any]) -> str:
+    """Formats the `Path` column cell from `decision_tier` and `decision_template_id`."""
+    meta = sample.get("metadata") or {}
+    tier = meta.get("decision_tier") or "-"
+    template_id = meta.get("decision_template_id") or "-"
+    return f"{tier} · {template_id}"
+
+
+def _format_decision_ms(sample: Mapping[str, Any]) -> str:
+    """Formats the `Decision ms` column cell from `decision_latency_ms`."""
+    meta = sample.get("metadata") or {}
+    dec_ms = meta.get("decision_latency_ms")
+    return f"{float(dec_ms):.1f}ms" if dec_ms is not None else "-"
+
+
+def decision_sample_columns(
+    samples: Sequence[Mapping[str, Any]],
+) -> list[tuple[str, Callable[[Mapping[str, Any]], str]]]:
+    """Returns extra markdown summary columns when `samples` carry decision metadata."""
+    if not _has_decision_metadata(samples):
+        return []
+    return [
+        ("Path", _format_decision_path),
+        ("Decision ms", _format_decision_ms),
+    ]
+
+
+@dataclass(frozen=True)
+class StrategyReportHooks:
+    """Optional strategy-specific hooks for eval summary and comparison reports."""
+
+    summarize_samples: (
+        Callable[[Sequence[Mapping[str, Any]]], dict[str, Any]] | None
+    ) = None
+    group_variant: Callable[[Sequence[Mapping[str, Any]]], str | None] | None = None
+    sample_columns: (
+        Callable[[Sequence[Mapping[str, Any]]], Sequence[SampleColumn]] | None
+    ) = None
+
+
+STRATEGY_REPORT_HOOKS: dict[str, StrategyReportHooks] = {
+    "decision": StrategyReportHooks(
+        summarize_samples=decision_summarize_samples,
+        group_variant=decision_group_variant,
+        sample_columns=decision_sample_columns,
+    ),
+}
+
+
+def _matching_report_hooks(strategy: str | None) -> Sequence[StrategyReportHooks]:
+    """Returns the report hooks applicable to `strategy` (or all hooks if unset)."""
+    if strategy is not None:
+        hook = STRATEGY_REPORT_HOOKS.get(strategy)
+        return (hook,) if hook is not None else ()
+    return tuple(STRATEGY_REPORT_HOOKS.values())
+
+
+def collect_strategy_summary(
+    samples: Sequence[Mapping[str, Any]],
+    strategy: str | None = None,
+) -> dict[str, Any]:
+    """Collects strategy-specific aggregate summary fields for `samples`."""
+    merged: dict[str, Any] = {}
+    for hook in _matching_report_hooks(strategy):
+        if hook.summarize_samples is not None:
+            merged.update(hook.summarize_samples(samples))
+    return merged
+
+
+def collect_sample_columns(
+    samples: Sequence[Mapping[str, Any]],
+    strategy: str | None = None,
+) -> list[SampleColumn]:
+    """Collects extra markdown summary columns contributed by strategy hooks."""
+    columns: list[SampleColumn] = []
+    for hook in _matching_report_hooks(strategy):
+        if hook.sample_columns is not None:
+            columns.extend(hook.sample_columns(samples))
+    return columns
+
+
+def collect_group_variant(
+    samples: Sequence[Mapping[str, Any]],
+    strategy: str | None = None,
+) -> str | None:
+    """Returns an optional strategy-defined grouping variant label for `samples`."""
+    for hook in _matching_report_hooks(strategy):
+        if hook.group_variant is not None:
+            variant = hook.group_variant(samples)
+            if variant:
+                return variant
+    return None
+
+
+__all__ = [
+    "STRATEGY_REPORT_HOOKS",
+    "SampleColumn",
+    "StrategyReportHooks",
+    "collect_group_variant",
+    "collect_sample_columns",
+    "collect_strategy_summary",
+    "decision_group_variant",
+    "decision_sample_columns",
+    "decision_summarize_samples",
+    "numeric_metadata_values",
+]
+
 ```
 
 ### Core Architecture Module: `eval/a2ui_eval/scorers.py`
@@ -855,12 +1065,70 @@ def collect_payload_facts(
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import time
-from inspect_ai.solver import Solver, solver, TaskState, Generate
-from inspect_ai.model._model import sample_model_usage
+from collections.abc import MutableMapping
 from pathlib import Path
+import time
+from typing import Any
+
+from inspect_ai.model._model import sample_model_usage
+from inspect_ai.solver import Generate, Solver, TaskState, solver
 
 GIT_ROOT = (Path(__file__).resolve().parent / "../../..").resolve()
+
+
+def snapshot_model_usage(model_name: str) -> tuple[int, int, int, int]:
+    """Returns `(total_input, cached, output, reasoning)` tokens for `model_name`."""
+    usage = sample_model_usage().get(model_name)
+    if not usage:
+        return (0, 0, 0, 0)
+    raw_input = usage.input_tokens or 0
+    cache_read = usage.input_tokens_cache_read or 0
+    cache_write = usage.input_tokens_cache_write or 0
+    return (
+        raw_input + cache_read + cache_write,
+        cache_read + cache_write,
+        usage.output_tokens or 0,
+        usage.reasoning_tokens or 0,
+    )
+
+
+def record_usage_delta(
+    metadata: MutableMapping[str, Any],
+    model_name: str,
+    before: tuple[int, int, int, int],
+    duration: float,
+    *,
+    accumulate: bool = False,
+) -> None:
+    """Writes or accumulates `inference_*` token and duration deltas into `metadata`."""
+    after_total_input, after_cached, after_output, after_reasoning = (
+        snapshot_model_usage(model_name)
+    )
+    before_total_input, before_cached, before_output, before_reasoning = before
+    deltas: dict[str, int | float] = {
+        "inference_duration_seconds": duration,
+        "inference_input_tokens": after_total_input - before_total_input,
+        "inference_output_tokens": after_output - before_output,
+        "inference_cached_tokens": after_cached - before_cached,
+        "inference_reasoning_tokens": after_reasoning - before_reasoning,
+    }
+    for key, delta in deltas.items():
+        if accumulate:
+            metadata[key] = (metadata.get(key) or 0) + delta
+        else:
+            metadata[key] = delta
+
+
+def extract_working_time(output: Any, start_time: float) -> float:
+    """Returns pure model working time from `output`, falling back to wall time."""
+    working_time = getattr(output, "time", None)
+    if working_time is None:
+        output_call = getattr(output, "call", None)
+        if output_call and getattr(output_call, "time", None):
+            working_time = output_call.time
+    return (
+        float(working_time) if working_time is not None else (time.time() - start_time)
+    )
 
 
 @solver
@@ -869,47 +1137,13 @@ def measured_generate() -> Solver:
 
     async def solve(state: TaskState, generate: Generate) -> TaskState:
         start_time = time.time()
-
-        usage_before = sample_model_usage().get(str(state.model))
-        before_input = usage_before.input_tokens if usage_before else 0
-        before_cr = usage_before.input_tokens_cache_read or 0 if usage_before else 0
-        before_cw = usage_before.input_tokens_cache_write or 0 if usage_before else 0
-        before_total_input = before_input + before_cr + before_cw
-        before_cached = before_cr + before_cw
-        before_output = usage_before.output_tokens if usage_before else 0
-        before_reasoning = usage_before.reasoning_tokens or 0 if usage_before else 0
+        model_name = str(state.model)
+        before = snapshot_model_usage(model_name)
 
         state = await generate(state)
 
-        usage_after = sample_model_usage().get(str(state.model))
-        after_input = usage_after.input_tokens if usage_after else 0
-        after_cr = usage_after.input_tokens_cache_read or 0 if usage_after else 0
-        after_cw = usage_after.input_tokens_cache_write or 0 if usage_after else 0
-        after_total_input = after_input + after_cr + after_cw
-        after_cached = after_cr + after_cw
-        after_output = usage_after.output_tokens if usage_after else 0
-        after_reasoning = usage_after.reasoning_tokens or 0 if usage_after else 0
-
-        # Redefine inference_duration_seconds to measure pure working time of successful model call
-        working_time = None
-        output_call = (
-            getattr(state.output, "call", None) if hasattr(state, "output") else None
-        )
-        if output_call and getattr(output_call, "time", None):
-            working_time = output_call.time
-
-        duration = (
-            working_time if working_time is not None else (time.time() - start_time)
-        )
-        state.metadata["inference_duration_seconds"] = duration
-        state.metadata["inference_input_tokens"] = (
-            after_total_input - before_total_input
-        )
-        state.metadata["inference_output_tokens"] = after_output - before_output
-        state.metadata["inference_cached_tokens"] = after_cached - before_cached
-        state.metadata["inference_reasoning_tokens"] = (
-            after_reasoning - before_reasoning
-        )
+        duration = extract_working_time(getattr(state, "output", None), start_time)
+        record_usage_delta(state.metadata, model_name, before, duration)
 
         return state
 
@@ -1877,153 +2111,17 @@ def get_git_diff(workspace_root: str) -> str:
 
 ```
 
-### Core Architecture Module: `python/a2ui_adk/src/a2ui/adk/renderer_calls_store.py`
-```
-# Copyright 2024 Google LLC
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-#      https://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
-
-"""Module for the A2uiRendererCallsStore.
-
-A `RendererFunctionCalls` holds the agent's pending `callRendererFunction`
-calls of one conversation, as asyncio futures, so like an
-`A2uiRequestProcessor` it can't be kept in ADK session state.
-`A2uiRendererCallsStore` keeps one per session in memory. A tool gets the
-session's instance to call a renderer function, and the callback from
-`a2ui_rpc_callback` gets the same instance to settle the call when the
-renderer's `rendererFunctionResponse` arrives.
-
-Usage Example:
-
-  ```python
-  renderer_calls = A2uiRendererCallsStore()
-
-  # In the agent
-  agent = LlmAgent(
-      ...,
-      before_agent_callback=a2ui_rpc_callback(
-          catalogs=catalogs, renderer_calls=renderer_calls.get
-      ),
-  )
-
-  # In a tool
-  message, result = renderer_calls.get(tool_context).call(
-      catalog_id=CATALOG_ID, name="getLocation"
-  )
-
-  # When the session ends
-  renderer_calls.remove(session.id)
-  ```
-"""
-
-from __future__ import annotations
-
-from google.adk.agents.readonly_context import ReadonlyContext
-from google.adk.utils.feature_decorator import experimental
-
-from a2ui.rpc import DEFAULT_RENDERER_CALL_TIMEOUT, RendererFunctionCalls
-
-
-@experimental
-class A2uiRendererCallsStore:
-    """Keeps a `RendererFunctionCalls` for each session, outside session state.
-
-    `get` creates the session's instance the first time it is asked for, with
-    the store's `default_timeout` and `max_pending`. Call `remove` when a
-    session ends: it disposes the session's instance, which fails its pending
-    calls. Nothing is evicted on its own.
-    """
-
-    def __init__(
-        self,
-        *,
-        default_timeout: float | None = DEFAULT_RENDERER_CALL_TIMEOUT,
-        max_pending: int | None = None,
-    ) -> None:
-        """Initializes the store.
-
-        Args:
-            default_timeout: The `default_timeout` of each session's
-                `RendererFunctionCalls`.
-            max_pending: The `max_pending` of each session's
-                `RendererFunctionCalls`.
-
-        Raises:
-            ValueError: If `default_timeout` is not a finite positive number
-                or None, or `max_pending` is less than 1, as for
-                `RendererFunctionCalls`.
-        """
-        # Checks the settings the way each session's instance will.
-        RendererFunctionCalls(default_timeout=default_timeout, max_pending=max_pending)
-        self._default_timeout = default_timeout
-        self._max_pending = max_pending
-        self._calls: dict[str, RendererFunctionCalls] = {}
-
-    def get(self, ctx: ReadonlyContext) -> RendererFunctionCalls:
-        """Returns the `RendererFunctionCalls` of the context's session.
-
-        It has the signature of a `RendererFunctionCallsProvider`, so it can be
-        passed as the `renderer_calls` of `a2ui_rpc_callback`.
-        """
-        return self.get_for_session(ctx.session.id)
-
-    def get_for_session(self, session_id: str) -> RendererFunctionCalls:
-        """Returns the session's `RendererFunctionCalls`, creating it if needed.
-
-        An instance that was disposed outside the store is replaced.
-        """
-        calls = self._calls.get(session_id)
-        if calls is None or calls.disposed:
-            calls = RendererFunctionCalls(
-                default_timeout=self._default_timeout, max_pending=self._max_pending
-            )
-            self._calls[session_id] = calls
-        return calls
-
-    def remove(self, session_id: str, reason: str = "The session was removed.") -> None:
-        """Removes and disposes the session's instance, if it has one.
-
-        Its pending calls fail with `A2uiRpcError(reason)`.
-        """
-        calls = self._calls.pop(session_id, None)
-        if calls is not None:
-            calls.dispose(reason)
-
-    def dispose(self, reason: str = "The store was disposed.") -> None:
-        """Removes and disposes every session's instance, as on shutdown."""
-        calls, self._calls = self._calls, {}
-        for instance in calls.values():
-            instance.dispose(reason)
-
-    def __contains__(self, session_id: object) -> bool:
-        return session_id in self._calls
-
-    def __len__(self) -> int:
-        return len(self._calls)
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4685** (2026-12-09): **docs(site): document cross-SDK Agent SDK extensibility**
-  *Symptoms*: ## Motivation  Keep the public developer guide in sync with the TypeScript and Dart Agent SDK extensibility additions.  ## Summary of Changes  - Updated `docs/site/src/content/docs/guides/extending-the-agent-sdk.mdx` to document cross-SDK support across TypeScript, Python, and Dart for `RendererState.commit`, `surfaceCatalogs`, `ExpressCompiler`, `validatePayload`, and experimental `CatalogSchemaInspector` / `resolveDefaultCatalogId` (`@a2ui/agent/experimental`, `a2ui.utils.experimental`, `package:a2ui_agent/experimental.dart`). - Added Starlight `<Tabs>` code examples using public facade imports only.  ## Testing Performed  - `yarn format:check:all` - `python3 scripts/fix_licenses.py --check`  Part 6 of 6 in Stack B (stacked on `feat/ext-6b-dart-playground`).
+- **Issue #4905** (2026-12-21): **chore(release): register @a2ui/catalog-foundation in release infrastructure**
+  *Symptoms*: **Problem:** `@a2ui/catalog-foundation` landed on `main` in #4852-#4857, but it is not yet registered in `.github/release_packages.json`, tracked by `.github/workflows/api_surface.yml`, listed in `docs/contributing/release/npm.md`, or covered by release-script tests.  ## Changes  1. Added the `catalog-foundation` (`@a2ui/catalog-foundation`) manifest entry to `.github/release_packages.json` with `paths` covering `typescript/catalogs/foundation/` and `catalogs/foundation/`, `exclude` filtering out `typescript/catalogs/foundation/demo/`, test harnesses, tests, and Markdown files, `internal_deps: ["web_core"]`, `tag: "npm/catalog-foundation/v{version}"`, `bootstrap_since` anchored immediately before #4852, `pre_1_0_feature_bump: "patch"`, and `auto_tag: true`. 2. Added the initial `typescript/catalogs/foundation/CHANGELOG.md` stub (`## Unreleased`) required by the release-notes manifest check so `release_notes.py write-section` strips it and generates the first `0.1.0` section cleanly at release time. 3. Added `"catalogs/foundation/**"` to the pull request path filters in `.github/workflows/api_surface.yml`. 4. Added `catalog-foundation` to the valid `--package` list in `docs/contributing/release/npm.md`. 5. Added test coverage in `.github/scripts/tests/test_release_notes.py`, `typescript/scripts/upload_manifest.test.mjs`, and `typescript/scripts/publish_npm.test.mjs` verifying manifest resolution and `@a2ui/web_core` -> `@a2ui/catalog-foundation` publish ordering.  ## Verificat
 
-- **Issue #4661** (2026-12-08): **release(python): a2ui-core 0.9.0, a2ui-agent-sdk 0.14.0, a2ui-agent-experimental 0.1.0**
-  *Symptoms*: ## Summary  Prepare the next Python SDK release for `a2ui-core` (`0.9.0`), `a2ui-agent-sdk` (`0.14.0`), and the initial release of `a2ui-agent-experimental` (`0.1.0`) by adding release changelog sections, updating the internal `a2ui-core` dependency pin in `a2ui-agent-sdk`, and updating package `fallback-version` values.  ## Changes  - `python/a2ui_core/CHANGELOG.md` and `python/a2ui_core/pyproject.toml`: Add the `## 0.9.0` changelog section (6 entries, including 3 breaking changes) and bump `fallback-version` from `0.8.0` to `0.9.0`. - `python/a2ui_agent/CHANGELOG.md` and `python/a2ui_agent/pyproject.toml`: Add the `## 0.14.0` changelog section (11 entries, including 1 breaking change and the updated core dependency pin), update the `a2ui-core` dependency constraint from `>=0.8.0,<0.9.0` to `>=0.9.0,<0.10.0`, and bump `fallback-version` from `0.13.0` to `0.14.0`. - `python/a2ui_agent_experimental/CHANGELOG.md` and `python/a2ui_agent_experimental/pyproject.toml`: Add the initial `## 0.1.0` changelog section (2 entries covering the decision kernel and synthesis tracks) and bump `fallback-version` from `0.0.0` to `0.1.0`.  ## Impact & Risks  - This PR prepares metadata and changelogs for the release workflow (`release-pypi.yml`) and does not change runtime code. - `a2ui-core 0.9.0` and `a2ui-agent-sdk 0.14.0` include previously landed breaking changes documented in their respective `CHANGELOG.md` sections. - `a2ui-a2a` (`0.5.0`) and `a2ui-adk` (`0.4.0`) have no unreleased commi
+- **Issue #4903** (2026-12-18): **docs: decision diagram composed step**
+  *Symptoms*: ## Problem  _Replace this paragraph with a description of the problem this PR solves. List which issues are fixed by this PR. For larger changes, raising an issue first helps reduce redundant work._  ## Changes  _Replace this paragraph with a description of what this PR is changing or adding. Consider including before/after screenshots._  ## Pre-launch Checklist  One time:  - [ ] I signed the [CLA]. - [x] I read the [Contributors Guide]. - [x] I read the [Style Guide]. - [x] I have built and run at least one [sample].  For this PR:  - [ ] My PR title follows `<type>(<scope>): <subject>` (use `!` and add the `breaking-change` label or a `BREAKING CHANGE:` footer if breaking), and does not edit package `CHANGELOG.md` files (generated at release time). - [x] I updated/added relevant documentation. - [ ] My code changes (if any) have tests. - [ ] If my branch is on a fork, I have verified that [scripts/e2e_test.sh](https://github.com/a2ui-project/a2ui/blob/main/scripts/e2e_test.sh) passes.  If you need help, consider asking for advice on the [discussion board].  <!-- Links -->  [CLA]: https://cla.developers.google.com/ [Contributors Guide]: https://github.com/a2ui-project/a2ui/blob/main/CONTRIBUTING.md [discussion board]: https://github.com/a2ui-project/a2ui/discussions [Style Guide]: https://github.com/a2ui-project/a2ui/blob/main/CONTRIBUTING.md#coding-style [sample]: https://github.com/a2ui-project/a2ui/blob/main/samples/simple_chat/README.md 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2040,968 +2138,1246 @@ class A2uiRendererCallsStore:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aae84c77` (2026-12-08)
-**Commit Message**: feat(eval): add expect_no_ui solvers, dev-split lock, and trace import (#4646)
+### Incident Patch 1: `9ccd3106` (2026-12-22)
+**Commit Message**: feat(embed): render markdown in the app (#4334)
 
-## Summary
+### Summary
 
-Wires `expect_no_ui` plain-text handling and one-shot vs. repair
-telemetry into all eval solver strategies. Locks
-`iterative_format_optimizer` to the `dev` split with 3-stage log
-parsing, and updates `import_trace.py` to emit semantic assertions with
-PII redaction and Express payload compilation.
+The basic catalog renders every body `Text` as markdown, but the app
+built by `a2ui-embed build` had no markdown renderer. Every view logged
+a `[MarkdownDirective]` warning and showed markdown as raw characters,
+which hurts tool UIs that show content like GitHub issue bodies.
 
-## Changes
+The built app now renders markdown with `@a2ui/markdown-it` by default.
+`startEmbedApp` takes an optional `markdown` renderer and passes it to
+the basic catalog through its Lit context. The build config gets
+`markdown: boolean` (default `true`), and the generated entry passes
+`renderMarkdown` only when it is on. The choice lives at build time
+because only the build can leave the renderer out of the bundle: a
+runtime default would always import it. Without a renderer the app
+escapes the text, so `markdown: false` shows the text as typed without
+the warning.
 
-- Updated `eval/a2ui_eval/strategies/format.py`,
-`eval/a2ui_eval/strategies/subagent_tool.py`,
-`eval/a2ui_eval/strategies/skill_mode.py`, and
-`eval/datasets/defaults.py` for plain-text replies on `expect_no_ui`
-samples, one-shot/repair telemetry, and outer-agent `system_prompt`
-injection.
-- Exported public `interpolate_version()` in `eval/a2ui_eval/dataset.py`
-for reuse by `eval/bin/import_trace.py`.
-- Updated
-`eval/iterative_format_optimizer/skills/inference-format-optimizer/scripts/`
-(`runner.py`, `optimize_format.py`, `compare_results.py`,
-`utils/reporter.py`) for `dev`-split enforcement, `--dataset` selection,
-3-stage scorer parsing, and pure inference latency extraction.
-- Updated `eval/bin/import_trace.py` with `--split`, `--cuj-category`,
-`--strict-component-assertions`, PII-safe
+Tool results are untrusted. `renderMarkdown` keeps raw HTML as text,
+drops `javascript:` links and sanitizes with DOMPurify, and images still
+follow the host CSP. The app now intercepts link clicks, scrolls `#`
+fragment links in-page inside the link's root node, and opens absolute
+`http:`, `http
 
-**File**: `eval/a2ui_eval/dataset.py` (modified, +6/-3)
+**File**: `typescript/embed/README.md` (modified, +11/-0)
 ```diff
-@@ -68,13 +68,16 @@ def _resolve_catalog_path(catalog_path: str) -> str:
-     return catalog_path
+@@ -142,6 +142,8 @@ The app:
+ - Sends every A2UI action to the server's `a2ui_action` tool as an `ActionCall`, with at most four calls in flight. The messages in the result update the surfaces in place. A `userMessage.text` is posted to the conversation as a user message when the host supports `ui/message`, or shown in an inline fallback notice when the host omits or declines `ui/message`. A failed action shows a dismissible notice and keeps the surfaces.
+ - Reports its size to the host and follows the host theme: it applies the host's theme, style variables and fonts, and maps the standard MCP Apps variables onto the A2UI basic catalog theme.
+ - Shares the data model of each surface created with `sendDataModel: true` with the model, as described below.
++- Renders the markdown of the basic catalog's body `Text` with the `markdown` renderer, as described below.
++- Opens links through the host's `ui/open-link` request instead of following them in its frame. It only opens `http:`, `https:` and `mailto:` links, and shows a notice when the host does not open links.
+ - Runs under the default MCP Apps CSP (`default-src 'none'` with inline scripts and styles): it never evaluates code or makes network requests. Note that `basicCatalog`'s `openUrl` function calls `window.open` directly (blocked in sandboxed iframes without `allow-popups`) rather than routing through `ui/open-link`.
  
+ ### Model context
+@@ -156,6 +158,12 @@ When the user changes the data model of a surface created with `sendDataModel: t
+ - A new tool result clears the shared context, and deleting a `sendDataModel` surface removes its data model from it.
+ - Nothing is sent when the host does not support `ui/update-model-context`.
  
--def _interpolate_version(path: str, version: str | None) -> str:
-+def interpolate_version(path: str, version: str | None) -> str:
-     """Fills the '{version}' placeholder and maps moved catalog locations."""
-     if version:
-         path = path.replace("{version}", _version_to_dir_name(version))
-     return _resolve_catalog_path(path)
- 
- 
-+_interpolate_version = interpolate_version
++### Markdown
 +
++The basic catalog renders body `Text` as markdown with the `markdown` renderer, which receives the text and returns HTML. Without one, the app shows the text as typed. The app HTML built by `@a2ui/embed/build` passes `renderMarkdown` from `@a2ui/markdown-it` unless the config sets `markdown: false`.
 +
- def _normalize_catalog_specs(
-     item: dict[str, Any],
-     version: str | None,
-@@ -97,12 +100,12 @@ def _normalize_catalog_specs(
-     specs: list[dict[str, Any]] = []
-     for raw in raw_specs:
-         specs.append({
--            "path": _interpolate_version(raw["path"], version),
-+            "path": interpolate_version(raw["path"], version),
-             "catalog_id": raw.get("catalog_id"),
-             "allowed_components": raw.get("allowed_components"),
-             "allowed_functions": raw.get("allowed_functions"),
-             "examples": [
--                _interpolate_version(e, version) for e in raw.get("examples") or []
-+                interpolate_version(e, version) for e in raw.get("examples") or []
-             ],
-         })
-     return specs
++Tool results are untrusted, so the renderer must sanitize the HTML it returns. `renderMarkdown` does: it leaves raw HTML in the markdown as text, drops `javascript:` and other script links, and sanitizes the result with DOMPurify. Images still follow the host's content security policy, which by default only loads `data:` and `blob:` images.
++
+ ### Theming
+ 
+ The app maps these host variables onto the A2UI theme. Each mapping falls back to the A2UI default when the host omits the variable.
+@@ -203,6 +211,7 @@ export default defineConfig({
+   renderer: 'lit', // Optional (default: 'lit')
+   output: 'dist/a2ui-app.html',
+   title: 'Sales', // Optional (default: 'A2UI app')
++  markdown: false, // Optional (default: true)
+ });
+ ```
+ 
+@@ -226,6 +235,8 @@ file:
+ 
+ `catalogs` lists web_core `Catalog` objects for A2UI v1.x, with unique IDs. `basicCatalog` is the A2UI v1.0 basic catalog. Custom components can be Lit elements or plain Web Components.
+ 
++`markdown` decides whether body `Text` renders markdown with `@a2ui/markdown-it`, as described in [Markdown](#markdown). Set it to `false` to show the text as typed; the app is then about 150 KiB smaller.
++
+ The build evaluates the config file in Node to write the catalog schema file, and bundles the same config file into the app, so the schema and the app always come from the same catalogs. As a result, the config file and the catalog modules it imports must load both in Node and in the browser: keep browser-only code, such as `document` access, inside component methods that run on render, and Node-only code, such as `node:fs`, out of the config file.
+ 
+ The build fails if the app would load a script, stylesheet, or other resource
 ```
 
-**File**: `eval/a2ui_eval/strategies/format.py` (modified, +17/-0)
+**File**: `typescript/embed/package.json` (modified, +4/-0)
 ```diff
-@@ -245,6 +245,11 @@ async def solve(state: TaskState, generate: Generate) -> TaskState:
-         if not state.output or not state.output.completion:
-             return state
- 
-+        assertions = state.metadata.get("assertions") or {}
-+        if assertions.get("expect_no_ui"):
-+            state.metadata["validation_retries_used"] = 0
-+            return state
-+
-         resolved_catalog_path = str(GIT_ROOT / state.metadata["catalog"])
-         ctx = _CompileContext(
-             format_name=format_name,
-@@ -255,6 +260,10 @@ async def solve(state: TaskState, generate: Generate) -> TaskState:
-         )
- 
-         completion = state.output.completion.strip()
-+        if "inference_input_tokens" in state.metadata:
-+            state.metadata["first_attempt_input_tokens"] = state.metadata[
-+                "inference_input_tokens"
-+            ]
-         result = await _attempt_compile(ctx, completion)
-         state.metadata["pass_at_1"] = result.ok
- 
-@@ -272,8 +281,16 @@ async def solve(state: TaskState, generate: Generate) -> TaskState:
-             ).strip()
-             result = await _attempt_compile(ctx, completion)
- 
-+        first_attempt_valid = bool(state.metadata["pass_at_1"])
-         state.metadata["pass_at_k"] = result.ok
-+        state.metadata["first_attempt_valid"] = first_attempt_valid
-         state.metadata["validation_retries_used"] = retries_used
-+        if first_attempt_valid:
-+            state.metadata["compile_status"] = "clean"
-+        elif result.ok:
-+            state.metadata["compile_status"] = "repaired"
-+        else:
-+            state.metadata["compile_status"] = "failed"
-         _apply_compile_result(state, result, completion)
-         return state
- 
+@@ -71,6 +71,7 @@
+       "dependencies": [
+         "../core/web_core:build",
+         "../renderers/lit:build",
++        "../renderers/markdown-it:build",
+         "copy-spec"
+       ],
+       "files": [
+@@ -149,6 +150,7 @@
+       "dependencies": [
+         "../core/web_core:build",
+         "../renderers/lit:build",
++        "../renderers/markdown-it:build",
+         "copy-spec"
+       ],
+       "files": [
+@@ -170,6 +172,8 @@
+   },
+   "author": "Google",
+   "dependencies": {
++    "@a2ui/markdown-it": "workspace:*",
++    "@lit/context": "^1.1.6",
+     "@modelcontextprotocol/ext-apps": "^1.7.4",
+     "ajv": "^8.17.1",
+     "esbuild": "^0.28.1",
 ```
 
-**File**: `eval/a2ui_eval/strategies/skill_mode.py` (modified, +3/-1)
+**File**: `typescript/embed/src/builder/build.test.ts` (modified, +30/-0)
 ```diff
-@@ -106,7 +106,9 @@ def _skill_index_prompt(
-             " not in this prompt. Before writing any UI, call `read_a2ui_skill`"
-             " with the name of each skill you need, starting with"
-             f" `{CORE_SKILL_NAME}`, and follow the loaded instructions exactly."
--            f" Then reply with the UI enclosed in {tag}."
-+            " When a user interface is appropriate for the request, reply with"
-+            f" the UI enclosed in {tag}. If the request is best answered in"
-+            " plain text without a UI, reply directly in plain text."
-         ),
-         "",
-         "Available skills:",
+@@ -190,6 +190,29 @@ export default {catalogs: [greetingCatalog], output: 'app.html'};
+     assert.match(warnings[0], /above 5\.00 MiB/);
+   });
+ 
++  it('passes the markdown renderer to the runtime, unless markdown is false', async () => {
++    await project.write({
++      'with.mjs': `
++import {greetingCatalog} from './src/catalog.ts';
++export default {catalogs: [greetingCatalog], output: 'with.html'};
++`,
++      'without.mjs': `
++import {greetingCatalog} from './src/catalog.ts';
++export default {catalogs: [greetingCatalog], output: 'without.html', markdown: false};
++`,
++    });
++
++    const withMarkdown = await build('with.mjs');
++    const withoutMarkdown = await build('without.mjs');
++
++    // markdown-it names its token types in strings that survive minification.
++    const bundlesMarkdownIt = async (htmlPath: string) =>
++      (await readFile(htmlPath, 'utf8')).includes('heading_open');
++    assert.equal(await bundlesMarkdownIt(withMarkdown.htmlPath), true);
++    assert.equal(await bundlesMarkdownIt(withoutMarkdown.htmlPath), false);
++    assert.ok(withMarkdown.htmlBytes > withoutMarkdown.htmlBytes);
++  });
++
+   describe('errors', () => {
+     const writeConfig = (body: string) =>
+       project.write({
+@@ -258,6 +281,13 @@ export default {catalogs: [greetingCatalog], output: 'app.html'};
+       await assert.rejects(build(), /unknown renderer "react"/);
+     });
+ 
++    it('reports a markdown option that is not a boolean', async () => {
++      await writeConfig(
++        "export default {catalogs: [greetingCatalog], output: 'app.html', markdown: 'yes'};",
++      );
++      await assert.rejects(build(), /`markdown` must be `true` or `false`/);
++    });
++
+     it('reports a config importing a module that does not exist', async () => {
+       await project.write({
+         'a2ui-embed.config.mjs': "import {x} from './missing.ts';\nexport default x;",
 ```
 
-**File**: `eval/a2ui_eval/strategies/subagent_tool.py` (modified, +23/-18)
+**File**: `typescript/embed/src/builder/build.ts` (modified, +14/-1)
 ```diff
-@@ -42,7 +42,6 @@
-     Solver,
-     TaskState,
-     solver,
--    system_message,
-     use_tools,
- )
- from inspect_ai.tool import Tool, tool
-@@ -68,6 +67,7 @@
-     "compiled_messages",
-     "subagent_pass_at_1",
-     "subagent_validation_retries_used",
-+    "subagent_tool_called",
- )
+@@ -93,7 +93,9 @@ export async function buildApp({
+   const catalogSchemaPath = htmlPath.replace(/\.html$/, '.catalog.json');
  
+   const catalogSchemaFile = createCatalogSchemaFile(embedConfig.catalogs);
+-  const {script, style} = await bundleApp(configPath, configApiPath, runtimeModule);
++  const {script, style} = await bundleApp(configPath, configApiPath, runtimeModule, {
++    markdown: embedConfig.markdown ?? true,
++  });
+   const html = renderAppHtml({title: embedConfig.title ?? DEFAULT_TITLE, script, style});
  
-@@ -221,6 +221,7 @@ async def execute(input: str) -> str:  # pylint: disable=redefined-builtin
-             input: The UI layout request.
-         """
-         sample_meta: dict[str, Any] = store().get(SAMPLE_META_STORE_KEY) or {}
-+        sample_meta["subagent_tool_called"] = True
-         catalog_path = sample_meta.get("catalog")
-         if not catalog_path:
-             raise ValueError("Catalog path is missing from the store.")
-@@ -327,30 +328,34 @@ async def solve(state: TaskState, generate: Generate) -> TaskState:  # pylint: d
-     return solve
+   const externalReferences = findExternalReferences(html);
+@@ -124,13 +126,16 @@ async function bundleApp(
+   configPath: string,
+   configApiPath: string,
+   runtimeModule: string,
++  {markdown}: {markdown: boolean},
+ ): Promise<{script: string; style: string}> {
+   const entry = [
+     // Import the runtime first so zod_jitless runs before any catalog schema in the config.
+     `import {startEmbedApp} from ${JSON.stringify(runtimeModule)};`,
+     `import config from ${JSON.stringify(`./${basename(configPath)}`)};`,
++    ...(markdown ? [`import {renderMarkdown} from ${JSON.stringify(markdownModule())};`] : []),
+     'startEmbedApp({',
+     '  catalogs: config.catalogs,',
++    ...(markdown ? ['  markdown: renderMarkdown,'] : []),
+     `  root: document.getElementById(${JSON.stringify(ROOT_ELEMENT_ID)}),`,
+     '});',
+   ].join('\n');
+@@ -159,6 +164,14 @@ async function bundleApp(
+   return {script: output('.js'), style: output('.css')};
+ }
  
- 
-+@solver
-+def _outer_system_prompt() -> Solver:
-+    """Injects the outer agent prompt plus any domain system_prompt."""
++/**
++ * The path of `@a2ui/markdown-it`, resolved from this package: it is a dependency of
++ * `@a2ui/embed`, so projects that build an app need not install it.
++ */
++function markdownModule(): string {
++  return fileURLToPath(import.meta.resolve('@a2ui/markdown-it'));
++}
 +
-+    async def solve(state: TaskState, generate: Generate) -> TaskState:  # pylint: disable=unused-argument
-+        base = (
-+            "You are a helpful assistant. When the user's request warrants a"
-+            " user interface, delegate to the `a2ui_specialist` tool. When"
-+            " plain text is sufficient and no UI is appropriate, reply directly"
-+            " in plain text without calling `a2ui_specialist`."
-+        )
-+        domain = str(state.metadata.get("system_prompt") or "").strip()
-+        full = f"## Domain Instructions\n{domain}\n\n{base}" if domain else base
-+        state.messages.insert(0, ChatMessageSystem(content=full))
-+        return state
-+
-+    return solve
-+
-+
- def subagent_tool_strategy(
-     version: str | None = None,
-     subagent_format: str = "direct_json",
-     max_validation_retries: int = 0,
- ) -> list[Solver]:
--    """Returns the solver chain for the 'subagent_tool' evaluation strategy.
--
--    Args:
--        version: The protocol version the specialist targets. None uses each
--            sample's `version` metadata, then `0.9.1`.
--        subagent_format: The inference format the specialist writes in,
--            `direct_json` or `express`.
--        max_validation_retries: How many times a rejected specialist answer is
--            sent back with the validation error before the tool gives up.
--
--    Returns:
--        The list of solvers for the `subagent_tool` strategy.
--    """
-+    """Returns the solver chain for the 'subagent_tool' evaluation strategy."""
-     validate_format(subagent_format)
-     return [
--        system_message(
--            "You are a helpful assistant. To fulfill UI requests, you MUST"
--            " delegate to the `a2ui_specialist` tool."
--        ),
-+        _outer_system_prompt(),
-         push_metadata_to_store(),
-         use_tools([
-             a2ui_specialist(
+ /** Resolves a module next to this one, in TypeScript when the tests run the sources. */
+ function siblingModule(name: string): string {
+   const here = fileURLToPath(import.meta.url);
 ```
 
-**File**: `eval/bin/import_trace.py` (modified, +107/-16)
+**File**: `typescript/embed/src/builder/built_app.test.ts` (modified, +35/-3)
 ```diff
-@@ -36,8 +36,8 @@
- final user turn that precedes the golden assistant A2UI payload (the last
- assistant message holding an `<a2ui-json>` or `<a2ui>` block), secrets and
- personal data are redacted, and Stage 2 `assertions` are derived from the
--golden payload when it is Direct JSON. The entry is checked against
--`datasets/dataset_schema.json` and appended to the output YAML.
-+golden payload when it is Direct JSON or compilable Express. The entry is
-+checked against `datasets/dataset_schema.json` and appended to the output YAML.
+@@ -108,6 +108,26 @@ function surfaceText(): string {
+   return text;
+ }
  
- Output files must live under `eval/datasets/`, whose `.gitattributes` encrypts
- every YAML file through transcrypt. The tool refuses to write a YAML file
-@@ -432,16 +432,48 @@ def _parse_json_lines(block: str) -> list[dict[str, Any]] | None:
-     return items or None
- 
- 
--def derive_assertions(payload: list[dict[str, Any]]) -> dict[str, list[str]]:
--    """Builds Stage 2 assertions from a golden Direct JSON payload."""
-+def derive_assertions(
-+    payload: list[dict[str, Any]],
-+    *,
-+    strict_components: bool = False,
-+    sanitize: bool = True,
-+) -> dict[str, Any]:
-+    """Builds Stage 2 assertions from a golden A2UI payload.
++/**
++ * The markdown the surface rendered: the text of its `<strong>` and of its list items. Like
++ * {@link surfaceText}, it walks shadow roots and declares no nested functions.
++ */
++function renderedMarkdown(): {strong: string | undefined; items: string[]} {
++  const result: {strong: string | undefined; items: string[]} = {strong: undefined, items: []};
++  const surface = document.querySelector('a2ui-surface');
++  const pending: Node[] = surface ? [surface] : [];
++  while (pending.length > 0) {
++    const node = pending.shift()!;
++    if (node instanceof Element) {
++      if (node.localName === 'strong') result.strong = node.textContent ?? '';
++      if (node.localName === 'li') result.items.push(node.textContent ?? '');
++      if (node.shadowRoot) pending.push(node.shadowRoot);
++    }
++    pending.push(...Array.from(node.childNodes));
++  }
++  return result;
++}
 +
-+    By default emits format-agnostic semantic assertions (`requires_action`,
-+    plus up to 5 non-trivial `required_data_values`). Pass
-+    `strict_components=True` to derive strict widget/path/action assertions.
-+    """
-     facts = collect_payload_facts(payload)
--    assertions: dict[str, list[str]] = {}
--    if facts.component_types:
--        assertions["required_components"] = sorted(facts.component_types)
--    if facts.bound_paths:
--        assertions["required_bindings"] = sorted(facts.bound_paths)
-+    assertions: dict[str, Any] = {}
-+    if strict_components:
-+        if facts.component_types:
-+            assertions["required_components"] = sorted(facts.component_types)
-+        if facts.bound_paths:
-+            assertions["required_bindings"] = sorted(facts.bound_paths)
-+        if facts.action_names:
-+            assertions["required_actions"] = sorted(facts.action_names)
-+        return assertions
-+
-     if facts.action_names:
--        assertions["required_actions"] = sorted(facts.action_names)
-+        assertions["requires_action"] = True
-+    seen: set[str] = set()
-+    values: list[str] = []
-+    for raw in facts.data_values:
-+        cleaned = " ".join(str(raw).split()).strip()
-+        if cleaned.lower() in {"true", "false"}:
-+            continue
-+        if sanitize:
-+            sanitized = sanitize_text(cleaned)
-+            if sanitized != cleaned:
-+                continue
-+        if len(cleaned) >= 3 and cleaned.lower() not in seen:
-+            seen.add(cleaned.lower())
-+            values.append(cleaned)
-+        if len(values) >= 5:
-+            break
-+    if values:
-+        assertions["required_data_values"] = values
-     return assertions
+ /**
+  * Polls `read` in `frame` until `accept` holds. Playwright's `waitForFunction` evaluates strings,
+  * which the app's CSP blocks, while `evaluate` with a function is exempt.
+@@ -141,7 +161,7 @@ const PAYLOAD = {
+         components: [
+           {id: 'root', component: 'Column', children: ['title', 'body']},
+           {id: 'title', component: 'Text', text: 'Revenue'},
+-          {id: 'body', component: 'Text', text: 'Grew 12% in March.'},
++          {id: 'body', component: 'Text', text: 'Grew **12%** in March.\n\n- EMEA\n- APAC'},
+         ],
+       },
+     },
+@@ -184,10 +204,14 @@ export default defineConfig({catalogs: [basicCatalog], output: 'dist/app.html'})
+     await project.remove();
+   });
  
+-  it('renders a tool result under the default CSP and reports its size', async () => {
++  it('renders a tool result with markdown under the default CSP and reports its size', async () => {
+     const {htmlPath, htmlBytes} = await build({cwd: project.dir});
+     const appHtml = await readFile(htmlPath, 'utf8');
+     console.log(`Built app: ${htmlBytes} bytes`);
++    const warnings: string[] = [];
++    page.on('console', message => {
++      if (message.type() === 'warning') warnings.push(message.text());
++    });
  
-@@ -484,6 +516,9 @@ def build_entry(
-     description: str | None,
-     tags: list[str],
-     sanitize: bool = True,
-+    split: str | None = None,
-+    cuj_category: str | None = None,
-+    strict_components: bool = False,
- ) -> dict[str, Any]:
-     """Turns a normalised conversation into a schema-shaped dataset entry."""
-     system_prompt, conversation = split_system_prompt(messages)
-@@ -500,27 +535,61 @@ def build_entry(
-         "description": description,
-         "catalog": catalog,
-     }
-+    if split:
-+        entry["split"] = split
-+    if cuj_category:
-+        entry["cuj_category"] = cuj_category
-     if system_prompt:
-         entry["system_prompt"] = system_prompt
-     entry["messages"] = kept
-     entry["target"] = description
-     if tags:
-         entry["tags"] = tags
--    assertions = _golden_assertions(conversation, golden_index)
-+    assertions = _golden_assertions(
-+        conversation,
-+        golden_index,
-+        catalog=catalog,
-+        strict_components=strict_components,
-+        sanitize=sanitize,
-+    )
-     if assertions:
-         entry["assertions"] = assertions
-     return entry
- 
- 
- def _golden_assertions(
--    conversation: list[dict[str, Any]], golden_index: int | None
--) -> dict[str, list[str]]:
--    """Derives assertions from the golden message, or returns an empty dict."""
-+    conversation: list[dict[str, Any]],
-+    golden_index: int | None,
-+    *,
-+    catalog: str = DEFAULT_CATALOG,
-+    strict_components: bool = False,
-+    sanitize: bool = True,
-+) -> dict[str, Any]:
-+    """Derives assertions from a Direct JSON or Express golden message."""
-     if golden_index is None:
-         return {}
--    block = extract_a2ui_block(conversation[golden_index].get("content") or "")
-+    content = conversation[golden_index].get("content") or ""
-+    block = extract_a2ui_block(content)
-     payload = parse_payload(block) if block else None
--    return derive_assertions(payload) if payload else {}
-+    if payload is None and block:
-+        try:
-+            from a2ui_eval.dataset import interpolate_version
-+            from a2ui_eval.runner i
+     await page.addInitScript({content: RECORD_VIOLATIONS});
+     await page.route(HOST_URL, route =>
+@@ -226,10 +250,18 @@ export default defineConfig({catalogs: [basicCatalog], output: 'dist/app.html'})
+     const text = await waitUntil(
+       app,
+       surfaceText,
+-      value => value.includes('Grew 12% in March.'),
++      value => value.includes('APAC'),
+       'the surface to render',
+     );
+     assert.match(text, /Revenue/);
++    assert.deepEqual(await app.evaluate(renderedMarkdown), {
++      strong: '12%',
++      items: ['EMEA', 'APAC'],
++    });
++    assert.deepEqual(
++      warnings.filter(warning => warning.includes('MarkdownDirective')),
++      [],
++    );
+     await waitUntil(
+       hostFrame,
+       () => (globalThis as unknown as PageGlobals).host!.sizes,
 ```
 
-**File**: `eval/datasets/defaults.py` (modified, +2/-0)
+**File**: `typescript/embed/src/builder/config.ts` (modified, +6/-0)
 ```diff
-@@ -27,6 +27,7 @@
- 3. Among the 'updateComponents' messages in the output, there MUST be one root component with id: 'root'.
- 4. Ensure all component children are referenced by ID, NOT nested inline as objects.
- 5. Always wrap every A2UI JSON block in both the literal opening <a2ui-json> tag and closing </a2ui-json> tag. Do NOT wrap the tags in backticks or replace the opening <a2ui-json> tag with a markdown code fence (such as ```json).
-+6. Only emit an A2UI block when the user's request warrants a user interface. For plain-text questions or requests where no UI is appropriate, reply in plain text without A2UI tags.
- """
- 
- FORMAT_AGNOSTIC_ROLE_DESCRIPTION = (
-@@ -39,4 +40,5 @@
- 1. Construct the user interface on surfaceId 'main'.
- 2. If components are defined, ensure there is one root component with id: 'root'.
- 3. Always wrap every A2UI block in both the literal opening <a2ui> tag and closing </a2ui> tag. Do NOT wrap the tags in backticks or replace the opening <a2ui> tag with a markdown code fence (such as ```a2ui).
-+4. Only emit an A2UI block when the user's request warrants a user interface. For plain-text questions or requests where no UI is appropriate, reply in plain text without A2UI tags.
- """
-```
-
-**File**: `eval/iterative_format_optimizer/skills/inference-format-optimizer/scripts/compare_results.py` (modified, +12/-7)
-```diff
-@@ -306,18 +306,23 @@ def extract_metrics(
-         val_schema = None
-         val_quality = None
-         if isinstance(s_scores, dict):
--            a2ui_sc = s_scores.get("a2ui_scorer")
--            if isinstance(a2ui_sc, dict):
--                val_schema = a2ui_sc.get("value")
--            qa_sc = s_scores.get("measured_model_graded_qa")
-+            s1_sc = s_scores.get("stage1_schema_scorer") or s_scores.get("a2ui_scorer")
-+            if isinstance(s1_sc, dict):
-+                val_schema = s1_sc.get("value")
-+            qa_sc = s_scores.get("stage3_rubric_judge") or s_scores.get(
-+                "measured_model_graded_qa"
-+            )
-             if isinstance(qa_sc, dict):
-                 val_quality = qa_sc.get("value")
-         elif isinstance(s_scores, list):
-             for sc in s_scores:
-                 if isinstance(sc, dict):
--                    if sc.get("name") == "a2ui_scorer":
-+                    if sc.get("name") in ("stage1_schema_scorer", "a2ui_scorer"):
-                         val_schema = sc.get("value")
--                    elif sc.get("name") == "measured_model_graded_qa":
-+                    elif sc.get("name") in (
-+                        "stage3_rubric_judge",
-+                        "measured_model_graded_qa",
-+                    ):
-                         val_quality = sc.get("value")
- 
-         if val_schema is not None:
-@@ -326,7 +331,7 @@ def extract_metrics(
-                 schema_passes += 1
-         if val_quality is not None:
-             total_quality += 1
--            if val_quality == "C":
-+            if val_quality in ("C", 1.0):
-                 quality_passes += 1
- 
-     schema_acc = (schema_passes / total_schema) if total_schema > 0 else None
-```
-
-**File**: `eval/iterative_format_optimizer/skills/inference-format-optimizer/scripts/optimize_format.py` (modified, +41/-12)
-```diff
-@@ -322,6 +322,14 @@ def main(argv: list[str] | None = None) -> None:
-         default=0.0,
-         help="Generation temperature for evaluation model",
-     )
-+    parser.add_argument(
-+        "--dataset",
-+        type=str,
-+        default=None,
-+        help=(
-+            "Dataset name to evaluate (defaults to cuj_v1_0 if present, else core_v1_0)"
-+        ),
-+    )
-     args = parser.parse_args(argv)
- 
-     if args.compile:
-@@ -376,9 +384,21 @@ def main(argv: list[str] | None = None) -> None:
-     # 1. Run Pytest unit tests
-     pytest_results = run_unit_tests()
- 
--    # 2. Setup prompts filter (small-scale by default, unless --full is provided)
-+    # 2. Setup dataset & prompts filter (locked to --split dev to prevent leakage)
-+    datasets_dir = os.path.join(eval_root, "datasets")
-+    default_dataset = (
-+        "cuj_v1_0"
-+        if os.path.exists(os.path.join(datasets_dir, "cuj_v1_0.yaml"))
-+        else "core_v1_0"
-+    )
-+    selected_dataset = args.dataset or default_dataset
-     selected_prompts = args.prompt
--    if not args.full and not args.sanity and not selected_prompts:
-+    if (
-+        not args.full
-+        and not args.sanity
-+        and not selected_prompts
-+        and selected_dataset == "core_v1_0"
-+    ):
-         selected_prompts = [
-             "dogBreedGenerator",
-             "loginForm",
-@@ -407,6 +427,8 @@ def main(argv: list[str] | None = None) -> None:
-         thinking_budget=args.thinking_budget,
-         epochs=args.epochs,
-         temperature=args.temperature,
-+        split="dev",
-+        dataset=selected_dataset,
-     )
- 
-     if not eval_success:
-@@ -440,23 +462,30 @@ def main(argv: list[str] | None = None) -> None:
-             algo_passed = False
-             quality_passed = False
-             if isinstance(s_scores, dict):
-+                s1_obj = s_scores.get("stage1_schema_scorer") or s_scores.get(
-+                    "a2ui_scorer"
-+                )
-                 algo_passed = (
--                    s_scores.get("a2ui_scorer", {}).get("value") == 1.0
--                    if isinstance(s_scores.get("a2ui_scorer"), dict)
--                    else False
-+                    s1_obj.get("value") == 1.0 if isinstance(s1_obj, dict) else False
-+                )
-+                s3_obj = s_scores.get("stage3_rubric_judge") or s_scores.get(
-+                    "measured_model_graded_qa"
-                 )
-                 quality_passed = (
--                    s_scores.get("measured_model_graded_qa", {}).get("value") == "C"
--                    if isinstance(s_scores.get("measured_model_graded_qa"), dict)
-+                    s3_obj.get("value") in ("C", 1.0)
-+                    if isinstance(s3_obj, dict)
-                     else False
-                 )
-             elif isinstance(s_scores, list):
-                 for sc in s_scores:
-                     if isinstance(sc, dict):
--                        if sc.get("name") == "a2ui_scorer":
-+                        if sc.get("name") in ("stage1_schema_scorer", "a2ui_scorer"):
-                             algo_passed = sc.get("value") == 1.0
--                        elif sc.get("name") == "measured_model_graded_qa":
--                            quality_passed = sc.get("value") == "C"
-+                        elif sc.get("name") in (
-+                            "stage3_rubric_judge",
-+                            "measured_model_graded_qa",
-+                        ):
-+                            quality_passed = sc.get("value") in ("C", 1.0)
- 
-             s_dur = None
-             s_reas = None
-@@ -507,7 +536,7 @@ def main(argv: list[str] | None = None) -> None:
-             "thinking_budget": args.thinking_budget,
-             "temperature": args.temperature,
-             "model": args.model,
--            "dataset": "core_v1_0",
-+            "dataset": selected_dataset,
-             "epochs": epochs_val,
-             "run_name": budget_name,
-         }
-@@ -516,7 +545,7 @@ def main(argv: list[str] | None = None) -> None:
-             "model": args.model,
-             "thinking_budget": args.thinking_budget,
-             "temperature": args.temperature,
--            "dataset": "core_v1_0",
-+            "dataset": selected_dataset,
-             "epochs": epochs_val,
-             "run_config": run_config,
-             "metrics": {
-```
-
----
-
-### Incident Patch 2: `2c16570a` (2026-12-08)
-**Commit Message**: fix(deps): pin sharp to ^0.35.4 via resolutions (GHSA-rgj7-g3m4-5g8c) (#4640)
-
-## Summary
-
-Pin `sharp` to `^0.35.4` in root `package.json` `resolutions` to resolve
-security advisory GHSA-rgj7-g3m4-5g8c in `miniflare`'s transitive
-dependency.
-
-## Changes
-
-- Added `"sharp": "^0.35.4"` to `resolutions` in `package.json`.
-- Regenerated `yarn.lock`, collapsing `miniflare@4.20260611.0`'s nested
-`sharp@0.34.5` onto the hoisted `sharp@0.35.4` already resolved for
-`next@16.3.6`.
-
-**File**: `package.json` (modified, +2/-1)
-```diff
-@@ -91,6 +91,7 @@
-     "ip-address": "10.1.1",
-     "@anthropic-ai/sdk": "0.91.1",
-     "postcss": "8.5.10",
--    "fast-xml-parser": "5.7.0"
-+    "fast-xml-parser": "5.7.0",
-+    "sharp": "0.35.4"
-   }
+@@ -35,4 +35,10 @@ export interface EmbedBuildConfig {
+   output: string;
+   /** The document title of the app. Optional (default: `'A2UI app'`). */
+   title?: string;
++  /**
++   * Whether the basic catalog's body Text renders markdown, with `@a2ui/markdown-it`. Set it to
++   * `false` to show the text as typed and leave the markdown renderer out of the app. Optional
++   * (default: `true`).
++   */
++  markdown?: boolean;
  }
 ```
 
-**File**: `yarn.lock` (modified, +2/-315)
+**File**: `typescript/embed/src/builder/csp.test.ts` (modified, +1/-0)
 ```diff
-@@ -3173,15 +3173,6 @@ __metadata:
-   languageName: node
-   linkType: hard
+@@ -103,6 +103,7 @@ export default defineConfig({catalogs: [basicCatalog], output: 'app.html'});
+     assert.equal(root.started, 'true');
+     assert.equal(root.catalogs, 'https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json');
+     assert.equal(root.marker, '</script><!-- end -->');
++    assert.equal(root.markdown, 'function');
+   });
  
--"@emnapi/runtime@npm:^1.7.0":
--  version: 1.9.1
--  resolution: "@emnapi/runtime@npm:1.9.1"
--  dependencies:
--    tslib: "npm:^2.4.0"
--  checksum: 10c0/750edca117e0363ab2de10622f8ee60e57d8690c2f29c49704813da5cd627c641798d7f3cb0d953c62fdc71688e02e333ddbf2c1204f38b47e3e40657332a6f5
--  languageName: node
--  linkType: hard
--
- "@emnapi/wasi-threads@npm:1.2.1":
-   version: 1.2.1
-   resolution: "@emnapi/wasi-threads@npm:1.2.1"
-@@ -3944,25 +3935,13 @@ __metadata:
-   languageName: node
-   linkType: hard
+   it('reports a runtime that needs eval', async () => {
+```
+
+**File**: `typescript/embed/src/builder/load_config.ts` (modified, +3/-0)
+```diff
+@@ -143,6 +143,9 @@ export function validateConfig(value: unknown, source: string): EmbedBuildConfig
+   if (config.title !== undefined && typeof config.title !== 'string') {
+     fail('`title` must be a string.');
+   }
++  if (config.markdown !== undefined && typeof config.markdown !== 'boolean') {
++    fail('`markdown` must be `true` or `false`.');
++  }
+   return config as EmbedBuildConfig;
+ }
  
--"@img/colour@npm:^1.0.0, @img/colour@npm:^1.1.0":
-+"@img/colour@npm:^1.1.0":
-   version: 1.1.0
-   resolution: "@img/colour@npm:1.1.0"
-   checksum: 10c0/2ebea2c0bbaee73b99badcefa04e1e71d83f36e5369337d3121dca841f4569533c4e2faddda6d62dd247f0d5cca143711f9446c59bcce81e427ba433a7a94a17
-   languageName: node
-   linkType: hard
- 
--"@img/sharp-darwin-arm64@npm:0.34.5":
--  version: 0.34.5
--  resolution: "@img/sharp-darwin-arm64@npm:0.34.5"
--  dependencies:
--    "@img/sharp-libvips-darwin-arm64": "npm:1.2.4"
--  dependenciesMeta:
--    "@img/sharp-libvips-darwin-arm64":
--      optional: true
--  conditions: os=darwin & cpu=arm64
--  languageName: node
--  linkType: hard
--
- "@img/sharp-darwin-arm64@npm:0.35.4":
-   version: 0.35.4
-   resolution: "@img/sharp-darwin-arm64@npm:0.35.4"
-@@ -3975,18 +3954,6 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"@img/sharp-darwin-x64@npm:0.34.5":
--  version: 0.34.5
--  resolution: "@img/sharp-darwin-x64@npm:0.34.5"
--  dependencies:
--    "@img/sharp-libvips-darwin-x64": "npm:1.2.4"
--  dependenciesMeta:
--    "@img/sharp-libvips-darwin-x64":
--      optional: true
--  conditions: os=darwin & cpu=x64
--  languageName: node
--  linkType: hard
--
- "@img/sharp-darwin-x64@npm:0.35.4":
-   version: 0.35.4
-   resolution: "@img/sharp-darwin-x64@npm:0.35.4"
-@@ -4008,158 +3975,76 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"@img/sharp-libvips-darwin-arm64@npm:1.2.4":
--  version: 1.2.4
--  resolution: "@img/sharp-libvips-darwin-arm64@npm:1.2.4"
--  conditions: os=darwin & cpu=arm64
--  languageName: node
--  linkType: hard
--
- "@img/sharp-libvips-darwin-arm64@npm:1.3.3":
-   version: 1.3.3
-   resolution: "@img/sharp-libvips-darwin-arm64@npm:1.3.3"
-   conditions: os=darwin & cpu=arm64
-   languageName: node
-   linkType: hard
- 
--"@img/sharp-libvips-darwin-x64@npm:1.2.4":
--  version: 1.2.4
--  resolution: "@img/sharp-libvips-darwin-x64@npm:1.2.4"
--  conditions: os=darwin & cpu=x64
--  languageName: node
--  linkType: hard
--
- "@img/sharp-libvips-darwin-x64@npm:1.3.3":
-   version: 1.3.3
-   resolution: "@img/sharp-libvips-darwin-x64@npm:1.3.3"
-   conditions: os=darwin & cpu=x64
-   languageName: node
-   linkType: hard
- 
--"@img/sharp-libvips-linux-arm64@npm:1.2.4":
--  version: 1.2.4
--  resolution: "@img/sharp-libvips-linux-arm64@npm:1.2.4"
--  conditions: os=linux & cpu=arm64 & libc=glibc
--  languageName: node
--  linkType: hard
--
- "@img/sharp-libvips-linux-arm64@npm:1.3.3":
-   version: 1.3.3
-   resolution: "@img/sharp-libvips-linux-arm64@npm:1.3.3"
-   conditions: os=linux & cpu=arm64 & libc=glibc
-   languageName: node
-   linkType: hard
- 
--"@img/sharp-libvips-linux-arm@npm:1.2.4":
--  version: 1.2.4
--  resolution: "@img/sharp-libvips-linux-arm@npm:1.2.4"
--  conditions: os=linux & cpu=arm & libc=glibc
--  languageName: node
--  linkType: hard
--
- "@img/sharp-libvips-linux-arm@npm:1.3.3":
-   version: 1.3.3
-   resolution: "@img/sharp-libvips-linux-arm@npm:1.3.3"
-   conditions: os=linux & cpu=arm & libc=glibc
-   languageName: node
-   linkType: hard
- 
--"@img/sharp-libvips-linux-ppc64@npm:1.2.4":
--  version: 1.2.4
--  resolution: "@img/sharp-libvips-linux-ppc64@npm:1.2.4"
--  conditions: os=linux & cpu=ppc64 & libc=glibc
--  languageName: node
--  linkType: hard
--
- "@img/sharp-libvips-linux-ppc64@npm:1.3.3":
-   version: 1.3.3
-   resolution: "@img/sharp-libvips-linux-ppc64@npm:1.3.3"
-   conditions: os=linux & cpu=ppc64 & libc=glibc
-   languageName: node
-   linkType: hard
- 
--"@img/sharp-libvips-linux-riscv64@npm:1.2.4":
--  version: 1.2.4
--  resolution: "@img/sharp-libvips-linux-riscv64@npm:1.2.4"
--  conditions: os=linux & cpu=riscv64 & libc=glibc
--  languageName: node
--  linkType: hard
--
- "@img/sharp-libvips-linux-riscv64@npm:1.3.3":
-   version: 1.3.3
-   resolution: "@img/sharp-libvips-linux-riscv64@npm:1.3.3"
-   conditions: os=linux & cpu=riscv64 & libc=glibc
-   languageName: node
-   linkType: hard
- 
--"@img/sharp-libvips-linux-s390x@npm:1.2.4":
--  version: 1.2.4
--  resolution: "@img/sharp-libvips-linux-s390x@npm:1.2.4"
--  conditions: os=linux & cpu=s390x & libc=glibc
--  languageName: node
--  linkType: hard
--
- "@img/sharp-libvips-linux-s390x@npm:1.3.3":
-   version: 1.3.3
-   resolution: "@img/sharp-libvips-linux-s390x@npm:1.3.3"
-   conditions: os=linux & cpu=s390x & libc=glibc
-   languageName: node
-   linkType: hard
- 
--"@img/sharp-libvips-linux-x64@npm:1.2.4":
--  version: 1.2.4
--  resolution: "@img/sharp-libvips-linux-x64@npm:1.2.4"
--  conditions: os=li
 ```
 
 ---
 
-### Incident Patch 3: `88501d72` (2026-12-07)
-**Commit Message**: docs(spec): add A2UI MCP extension specification v1.0 (#4574)
+### Incident Patch 2: `398837c2` (2026-12-22)
+**Commit Message**: feat(angular)!: support <a2ui-surface> selector on SurfaceComponent (#4861)
 
-## Summary
+### Summary
 
-Formalizes the [A2UI over MCP
-guide](https://a2ui.org/guides/a2ui-over-mcp/) into a single-file
-normative v1.0 transport extension specification at
-`specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md`,
-mirroring the A2A extension layout
-(`specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md`)
-and aligned with [MCP
-`2026-07-28`](https://modelcontextprotocol.io/specification/2026-07-28),
-[MCP Apps
-(`SEP-1865`)](https://modelcontextprotocol.io/extensions/apps/overview),
-and `@a2ui/catalog-mcp`.
+`SurfaceComponent` now matches both `a2ui-surface` and
+`a2ui-v09-surface`, listing `a2ui-surface` first so
+`createComponent(SurfaceComponent)` without `hostElement` creates an
+`<a2ui-surface>` element while keeping `<a2ui-v09-surface>` as a
+deprecated alias with no runtime warning. Single-version templates can
+adopt `<a2ui-surface>` while keeping existing `<a2ui-v09-surface>`
+templates working.
 
-**Live Preview**: https://a2ui.org/pr-preview/pr-4574/
+Components that import both `SurfaceComponent` and the deprecated v0.8
+`Surface` from `@a2ui/angular/v0_8` must wrap the v0.8 component in a
+standalone component so the two selectors do not collide, as done in the
+Angular explorer.
 
-**Modified pages:**
+BREAKING CHANGE: `SurfaceComponent` (`@a2ui/angular`,
+`@a2ui/angular/v0_9`) now matches `<a2ui-surface>` in addition to
+`<a2ui-v09-surface>`, sharing a selector with the deprecated v0.8
+`Surface` from `@a2ui/angular/v0_8`. A component importing both fails
+with `NG0300` in development mode when rendering `<a2ui-surface>`; move
+the v0.8 `Surface` into its own standalone wrapper component and import
+the wrapper instead. Calling `createComponent(SurfaceComponent)` without
+`host
 
--
-https://a2ui.org/pr-preview/pr-4574/specification/v1.0-mcp-extension-specification/
-- https://a2ui.org/pr-preview/pr-4574/specification/v1.0-a2ui/
-- https://a2ui.org/pr-preview/pr-4574/guides/a2ui-over-mcp/
-
-## Changes
-
--
-**`specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md`**:
-- **Architecture, roles, and coexistence:** Defines MCP Server
-(tool/resource producer or remote agent), MCP Host/Client (orchestrator
-/ conversational agent), and A2UI Renderer responsibilities, and
-clarifies 
-
-**File**: `docs/site/SITE_OUTLINE.md` (modified, +2/-0)
+**File**: `blueprints/codebases/typescript/renderers/angular/codebase.blueprint.md` (modified, +1/-1)
 ```diff
-@@ -77,6 +77,7 @@ All cross-page links must target these exact Starlight routes (with `docs/site/s
- | **Specification** | `<ver>` SDKs Specification                     | **P1**   | `content/docs/specification/<ver>-sdks.md`                                | `/specification/<ver>-sdks/`                               |
- | **Specification** | `<ver>` JSON Schemas Explorer                  | **P1**   | `content/docs/specification/<ver>-schemas.mdx`                            | `/specification/<ver>/schemas/`                            |
- | **Specification** | `<ver>` A2A Extension                          | **P1**   | `content/docs/specification/<ver>-a2ui-extension-specification.md`        | `/specification/<ver>-a2ui-extension-specification/`       |
-+| **Specification** | v1.0 MCP Extension                             | **P1**   | `content/docs/specification/v1.0-mcp-extension-specification.md`          | `/specification/v1.0-mcp-extension-specification/`         |
- | **Specification** | `<ver>` Evolution Guide                        | **P1**   | `content/docs/specification/<ver>-evolution-guide.md`                     | `/specification/<ver>-evolution-guide/`                    |
- | **Specification** | `<ver>` Basic Catalog Guide                    | **P1**   | `content/docs/specification/<ver>-basic-catalog-implementation-guide.mdx` | `/specification/<ver>-basic-catalog-implementation-guide/` |
+@@ -18,7 +18,7 @@ local_development:
+ The Angular adapter (`@a2ui/angular`) rendering visual components and universal W3C Custom Elements dynamically, built on `@a2ui/web_core` and `@a2ui/web_core/universal` with root entry point `src/index.ts` (`ng-package.json`) and versioned subpaths for v0.9 (`src/v0_9`, including `src/v0_9/testing`) and legacy v0.8 (`src/v0_8`).
  
-@@ -427,6 +428,7 @@ Single-source specification markdown files directly from `specification/` and `c
-     - `v1.0 SDKs Specification`: [`specification/v1_0/docs/sdks_spec.md`](../../specification/v1_0/docs/sdks_spec.md)
-     - `v1.0 JSON Schemas Explorer`: `/specification/v1.0/schemas/`
-     - `v1.0 A2A Extension`: [`specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md`](../../specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md)
-+    - `v1.0 MCP Extension`: [`specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md`](../../specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md)
-     - `v1.0 Evolution Guide`: [`specification/v1_0/docs/evolution_guide.md`](../../specification/v1_0/docs/evolution_guide.md)
-     - `v1.0 Basic Catalog Guide`: [`catalogs/basic/v1/basic_catalog_implementation_guide.md`](../../catalogs/basic/v1/basic_catalog_implementation_guide.md)
- - **v0.9.1** _(note briefly that v0.9.1 supersedes v0.9)_
+ - **Native Signal Reactivity (`initializeAngularReactivity`, `ComponentBinder`)**: Internal `initializeAngularReactivity` (`src/core/reactivity.ts`, called by `provideA2Ui`, `A2uiRendererService`, and `ComponentBinder`) plugs Angular's `signal`, `computed`, and `effect` primitives into `@a2ui/web_core` via `setSignalImplementation`. `ComponentBinder` binds resolved `ComponentNode.props` (`binder.bindNode(node)`) into `BoundProperty<T>` signals; `binder.bind(context)` is retained as a `@deprecated` compatibility path per [a2ui_framework_adapter.blueprint.md](../../../../modules/a2ui_framework_adapter.blueprint.md) and reads `@checks` on v1.0+ versus `checks` below v1.0.
+-- **Surface & Host Resolution (`SurfaceComponent`, `ComponentHostComponent`, `SurfaceNodeResolver`)**: `SurfaceComponent` (`a2ui-v09-surface`) provides a per-surface `SurfaceNodeResolver` owning a `NodeResolver` and mounts a root `ComponentHostComponent` (`a2ui-v09-component-host`). `ComponentHostComponent` mounts universal Web Component entries (`WebComponentImplementation` / `AngularWebComponentImplementation`) directly as custom elements, mounts custom Angular `CatalogComponent` entries (including `toWebComponent`-wrapped `<a2ui-ng-*>` entries) natively via `NgComponentOutlet`, scopes DI `MarkdownRenderer` to descendant universal elements via Lit `context-request` for `Context.markdown`, and hands `A2UI_ELEMENT_CONNECTED_EVENT` to each entry's optional `onElementConnected(element, context, injector)` callback.
++- **Surface & Host Resolution (`SurfaceComponent`, `ComponentHostComponent`, `SurfaceNodeResolver`)**: `SurfaceComponent` (`a2ui-surface`) provides a per-surface `SurfaceNodeResolver` owning a `NodeResolver` and mounts a root `ComponentHostComponent` (`a2ui-v09-component-host`). `ComponentHostComponent` mounts universal Web Component entries (`WebComponentImplementation` / `AngularWebComponentImplementation`) directly as custom elements, mounts custom Angular `CatalogComponent` entries (including `toWebComponent`-wrapped `<a2ui-ng-*>` entries) natively via `NgComponentOutlet`, scopes DI `MarkdownRenderer` to descendant universal elements via Lit `context-request` for `Context.markdown`, and hands `A2UI_ELEMENT_CONNECTED_EVENT` to each entry's optional `onElementConnected(element, context, injector)` callback.
+ - **Universal Custom Elements (`AngularWcHost`, `toWebComponent`, `AngularCatalog`)**: `toWebComponent` wraps Angular catalog components into lazy `a2ui-ng-<name>` `AngularWcHost` subclasses (and `AngularCatalog` auto-attaches lazy wrappers to plain `{...api, component}` entries) accepting `el.node` (`el.context` is `@deprecated` and retained per [a2ui_framework_adapter.blueprint.md](../../../../modules/a2ui_framework_adapter.blueprint.md)) so Angular components and Lit Web Components interleave. `AngularWcHost` resolves its `Injector` in order: explicit `el.injector`, nearest DOM ancestor in `hostInjectors`, owning `SurfaceGroupModel` in `surfaceGroupInjectors`, then the active fallback stack (`activeInjectors`).
+ - **Host accessibility (`src/core/accessibility.ts`)**: `ComponentHostComponent` (for a native Angular component) and `AngularWcHost` call `bindHostAccessibility` from `@a2ui/web_core/universal`. Each provides its own `A2UI_ACCESSIBILITY_TARGETS`, which `AccessibilityTargetDirective` (`[a2uiAccessibilityTarget]`) and `ValidationErrorsDirective` (`[a2uiValidationErrors]`) fill with the elements the component marks.
+ - **Basic Catalog & Conformance (`src/basic-catalog.ts`, `src/v0_9/`, `karma.conf.js`)**: Both root `BasicCatalog` (`protocolVersion: '1.0'`) and `src/v0_9` `BasicCatalog` (`protocolVersion: '0.9'`) expose `@a2ui/web_core` universal Web Component implementations directly via `BASIC_COMPONENTS: WebComponentImplementation[]` inside `AngularCatalog` (`Catalog<AngularCatalogComponent>`). Karma runs `src/adapter_conformance.spec.ts` (`conformance/core/accessibility.yaml`, `conformance/core/adapter_conformance.yaml`, `conformance/adapter/adapter_conformance_v0_9.yaml`) and `src/e2e_scenarios.spec.ts` (recursive `conformance/e2e/**/*.yaml`).
 ```
 
-**File**: `docs/site/astro.config.mjs` (modified, +4/-0)
+**File**: `blueprints/modules/a2ui_framework_adapter.blueprint.md` (modified, +7/-7)
 ```diff
-@@ -324,6 +324,10 @@ export default defineConfig({
-                   label: 'A2A Extension',
-                   slug: 'specification/v1.0-a2ui-extension-specification',
-                 },
-+                {
-+                  label: 'MCP Extension',
-+                  slug: 'specification/v1.0-mcp-extension-specification',
-+                },
-                 {
-                   label: 'Evolution Guide',
-                   slug: 'specification/v1.0-evolution-guide',
+@@ -374,13 +374,13 @@ interface A2uiFallbackError {
+ 
+ `V` is the platform's view type. The concept names (`fallbacks`, `pending`, `error`, and the `info` fields) are the same everywhere; only the delivery follows each framework:
+ 
+-| Platform | API                                                                                                                                                                        |
+-| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+-| Flutter  | `A2uiSurface(surface: surface, fallbacks: A2uiFallbacks(pending: (context, info) => ..., error: (context, info) => ...))`                                                  |
+-| React    | `<A2uiSurface surface={surface} fallbacks={{pending: info => ..., error: info => ...}} />`                                                                                 |
+-| Lit      | ``<a2ui-surface .surface=${surface} .fallbacks=${{pending: info => html`...`, error: info => html`...`}}></a2ui-surface>``                                                 |
+-| Angular  | `<a2ui-v09-surface [surfaceId]="surfaceId" [fallbacks]="{pending: pendingTpl, error: errorTpl}" />`, each a `TemplateRef` rendered with `{$implicit: info}` as its context |
+-| SwiftUI  | `Surface(viewModel: viewModel, catalogs: catalogs, fallbacks: A2UIFallbacks(pending: { info in ... }, error: { info in ... }))`                                            |
++| Platform | API                                                                                                                                                                    |
++| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
++| Flutter  | `A2uiSurface(surface: surface, fallbacks: A2uiFallbacks(pending: (context, info) => ..., error: (context, info) => ...))`                                              |
++| React    | `<A2uiSurface surface={surface} fallbacks={{pending: info => ..., error: info => ...}} />`                                                                             |
++| Lit      | ``<a2ui-surface .surface=${surface} .fallbacks=${{pending: info => html`...`, error: info => html`...`}}></a2ui-surface>``                                             |
++| Angular  | `<a2ui-surface [surfaceId]="surfaceId" [fallbacks]="{pending: pendingTpl, error: errorTpl}" />`, each a `TemplateRef` rendered with `{$implicit: info}` as its context |
++| SwiftUI  | `Surface(viewModel: viewModel, catalogs: catalogs, fallbacks: A2UIFallbacks(pending: { info in ... }, error: { info in ... }))`                                        |
+ 
+ Angular passes a `TemplateRef`, Angular's way to hand over a view factory, rendered with `{$implicit: info}` as its context so `<ng-template let-info>` works directly. A template opts out by rendering no element (for example a false `@if`). The host stays `display: contents`, so an empty view produces no layout item, which counts as nothing.
+ 
 ```
 
-**File**: `docs/site/llms.txt` (modified, +1/-0)
+**File**: `docs/site/src/content/docs/guides/authoring-universal-components.mdx` (modified, +1/-2)
 ```diff
-@@ -63,6 +63,7 @@ Parallel Markdown editions of documentation pages are available by appending `.m
- - [v1.0 JSON Schemas](https://a2ui.org/specification/v1.0/schemas/) ([Raw catalog.json](https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json))
- - [v1.0 Basic Catalog Implementation Guide](https://a2ui.org/specification/v1.0-basic-catalog-implementation-guide/) ([Markdown](https://a2ui.org/specification/v1.0-basic-catalog-implementation-guide.md))
- - [v1.0 A2A Extension Specification](https://a2ui.org/specification/v1.0-a2ui-extension-specification/) ([Markdown](https://a2ui.org/specification/v1.0-a2ui-extension-specification.md))
-+- [v1.0 MCP Extension Specification](https://a2ui.org/specification/v1.0-mcp-extension-specification/) ([Markdown](https://a2ui.org/specification/v1.0-mcp-extension-specification.md))
- - [v1.0 Evolution Guide](https://a2ui.org/specification/v1.0-evolution-guide/) ([Markdown](https://a2ui.org/specification/v1.0-evolution-guide.md))
- 
- ## Ecosystem & Optional
+@@ -261,8 +261,7 @@ export const appConfig: ApplicationConfig = {
+   selector: 'app-root',
+   standalone: true,
+   imports: [SurfaceComponent],
+-  // SurfaceComponent from @a2ui/angular uses 'a2ui-v09-surface' in both v1.0 and v0.9.1.
+-  template: `<a2ui-v09-surface surfaceId="main" />`,
++  template: `<a2ui-surface surfaceId="main" />`,
+ })
+ export class AppComponent {}
+ ```
 ```
 
-**File**: `docs/site/src/content/docs/guides/a2ui-over-mcp.mdx` (modified, +48/-9)
+**File**: `docs/site/src/content/docs/guides/client-integration.mdx` (modified, +2/-9)
 ```diff
-@@ -16,7 +16,10 @@ Instead of repeating the component tree on every tool invocation, the server sen
-   configure `@a2ui/catalog-mcp` and invoke MCP tools from Lit, React, or Angular surfaces, see [Call
-   MCP Tools from A2UI](../mcp-catalog/). If your MCP server ships a sandboxed HTML widget (`ui://`,
-   `text/html;profile=mcp-app`) rather than A2UI JSON messages, see [Embed MCP Apps in A2UI
--  Surfaces](../mcp-apps-in-a2ui/).
-+  Surfaces](../mcp-apps-in-a2ui/). For the normative v1.0 wire specification, see the [MCP Extension
-+  Specification](../../specification/v1.0-mcp-extension-specification/) (note: the runnable examples
-+  below use `_meta.ui.resourceUri` for compatibility with current `@a2ui/catalog-mcp` releases,
-+  while the v1.0 specification standardizes the vendor-prefixed `_meta["org.a2ui/ui"]` key).
- </Aside>
- 
- <video
-@@ -704,11 +707,11 @@ ui_resource = types.EmbeddedResource(
-   </TabItem>
- </Tabs>
- 
--| `audience` value | Behavior                                                                   |
--| ---------------- | -------------------------------------------------------------------------- |
--| _(omitted)_      | Visible to both the user's renderer and the LLM.                           |
--| `["user"]`       | Rendered for the user and excluded from the LLM context window.            |
--| `["assistant"]`  | Passed to the LLM for follow-up reasoning without rendering on the client. |
-+| `audience` value | Advisory host behavior                                                                                           |
-+| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
-+| _(omitted)_      | Visible to both the user's renderer and the LLM.                                                                 |
-+| `["user"]`       | Rendered for the user; LLM-orchestrating hosts should exclude the raw JSON from the model context window (hint). |
-+| `["assistant"]`  | Intended for LLM follow-up reasoning; host-level A2UI bridges should skip rendering on the client.               |
- 
+@@ -3,7 +3,7 @@ title: 'How to Integrate A2UI into a Client'
+ description: 'Step-by-step guide to integrating A2UI client renderers into Flutter, React, Lit, Angular, SwiftUI, and Jetpack Compose apps.'
  ---
  
-@@ -933,7 +936,7 @@ When clicked, the renderer resolves `/dates/start` and `/dates/end` against the
+-import {Aside, Tabs, TabItem} from '@astrojs/starlight/components';
++import {Tabs, TabItem} from '@astrojs/starlight/components';
+ import SchemaChips from '../../../components/docs/common/SchemaChips.astro';
+ 
+ Integrate an A2UI [renderer](../../concepts/glossary/#renderer) into a Flutter, React, Lit, Angular, SwiftUI, or Jetpack Compose application using the [Renderer SDKs](../../concepts/sdks/#renderer-sdk) to display interactive UIs from an AI agent and send user actions back.
+@@ -483,7 +483,7 @@ import {A2uiRendererService, SurfaceComponent} from '@a2ui/angular';
+   changeDetection: ChangeDetectionStrategy.OnPush,
+   template: `
+     @for (surfaceId of surfaceIds(); track surfaceId) {
+-      <a2ui-v09-surface [surfaceId]="surfaceId" />
++      <a2ui-surface [surfaceId]="surfaceId" />
+     }
+   `,
+ })
+@@ -509,13 +509,6 @@ export class AgentSurfacesComponent {
  }
  ```
  
--Declare all five parameters in the server's `a2ui_action` tool schema so schema-validating MCP SDKs do not strip `surfaceId`, `sourceComponentId`, or `timestamp`:
-+Declare all five required parameters (plus optional `userMessage` and `metadata`) in the server's `a2ui_action` tool schema so schema-validating MCP SDKs do not strip fields, and mark `visibility: ['app']` so hosts keep it hidden from language models:
+-<Aside type="caution" title="Angular surface selector name">
+-  In `@a2ui/angular`, `SurfaceComponent` currently uses the `<a2ui-v09-surface>` selector for A2UI
+-  `v1.0` surfaces (tracked in [#4009](https://github.com/a2ui-project/a2ui/issues/4009)). The
+-  unversioned `<a2ui-surface>` selector in `@a2ui/angular/v0_8` belongs only to the legacy `v0.8`
+-  renderer.
+-</Aside>
+-
+   </TabItem>
+   <TabItem label="SwiftUI">
  
- <Tabs syncKey="sdk-lang">
-   <TabItem label="TypeScript">
-@@ -952,6 +955,12 @@ server.registerTool(
-       sourceComponentId: z.string(),
-       timestamp: z.string(),
-       context: z.record(z.string(), z.unknown()),
-+      userMessage: z.string().optional(),
-+      metadata: z.record(z.string(), z.unknown()).optional(),
-+    },
-+    _meta: {
-+      'org.a2ui/ui': {visibility: ['app']},
-+      ui: {visibility: ['app']},
-     },
+```
+
+**File**: `samples/simple_chat/a2ui/README.md` (modified, +1/-2)
+```diff
+@@ -55,5 +55,4 @@ Issues found during generation, per example.
+ - [#4701](https://github.com/a2ui-project/a2ui/issues/4701): every Express
+   answer targets surface `main` unless the prompt says otherwise.
+ - [#4706](https://github.com/a2ui-project/a2ui/issues/4706): Angular renderer
+-  v1.0 entry keeps the `a2ui-v09-surface` selector, has no package `exports`,
+-  and types action props as objects.
++  v1.0 entry has no package `exports` and types action props as objects.
+```
+
+**File**: `samples/simple_chat/a2ui/python_angular/renderer/src/app/model-answer.component.ts` (modified, +1/-1)
+```diff
+@@ -53,7 +53,7 @@ import {AnswerUi} from './a2ui';
+           />
+         }
+         @case ('surface') {
+-          <div class="surface"><a2ui-v09-surface [surfaceId]="part.surfaceId" /></div>
++          <div class="surface"><a2ui-surface [surfaceId]="part.surfaceId" /></div>
+         }
+         @case ('error') {
+           <p class="error">Could not show a part of this answer: {{ part.message }}</p>
+```
+
+**File**: `typescript/renderers/angular/README.md` (modified, +7/-1)
+```diff
+@@ -125,11 +125,17 @@ import {SurfaceComponent} from '@a2ui/angular/v0_9';
+   selector: 'app-root',
+   standalone: true,
+   imports: [SurfaceComponent],
+-  template: ` <a2ui-v09-surface surfaceId="main-surface" /> `,
++  template: ` <a2ui-surface surfaceId="main-surface" /> `,
+ })
+ export class AppComponent {}
+ ```
+ 
++The deprecated `<a2ui-v09-surface>` selector alias remains supported for
++backwards compatibility. The deprecated v0.8 `Surface` from
++`@a2ui/angular/v0_8` also uses `<a2ui-surface>`, so a single component cannot
++import both; wrap the v0.8 `Surface` in its own standalone component to render
++both side by side.
++
+ ### Dynamic Component Hosting
+ 
+ For more fine-grained control, use the `ComponentHostComponent` to render specific components within a surface:
+```
+
+**File**: `typescript/renderers/angular/a2ui_explorer/src/app/demo.component.ts` (modified, +20/-5)
+```diff
+@@ -15,10 +15,12 @@
+  */
+ 
+ import {
++  ChangeDetectionStrategy,
+   ChangeDetectorRef,
+   Component,
+   OnInit,
+   inject,
++  input,
+   OnDestroy,
+   effect,
+   signal,
+@@ -47,6 +49,19 @@ import {ActionDispatcher} from './action-dispatcher.service';
+ import {Catalog as CatalogV08, DEFAULT_CATALOG as DEFAULT_CATALOG_V08} from '@a2ui/angular/v0_8';
+ import {observeMcpApps} from './mcp';
+ 
++/** Isolates the deprecated v0.8 Surface selector so it does not collide with SurfaceComponent. */
++@Component({
++  selector: 'a2ui-v08-surface-wrapper',
++  standalone: true,
++  imports: [SurfaceV08],
++  host: {style: 'display: contents;'},
++  template: `<a2ui-surface [surfaceId]="surfaceId()" />`,
++  changeDetection: ChangeDetectionStrategy.OnPush,
++})
++class SurfaceV08Wrapper {
++  readonly surfaceId = input.required<string>();
++}
++
+ /**
+  * Main dashboard component for A2UI v0.8 / v0.9 / v1.0 Angular Renderer.
+  * It provides a sidebar of examples, a canvas for rendering,
+@@ -55,7 +70,7 @@ import {observeMcpApps} from './mcp';
+ @Component({
+   selector: 'a2ui-v0-9-demo',
+   standalone: true,
+-  imports: [CommonModule, SurfaceComponentV09, SurfaceV08],
++  imports: [CommonModule, SurfaceComponentV09, SurfaceV08Wrapper],
+   template: `
+     <div class="dashboard">
+       <!-- Sidebar Navigation -->
+@@ -198,14 +213,14 @@ import {observeMcpApps} from './mcp';
+         <div class="canvas-frame">
+           <div class="rendered-content" [class.protocol-version-08]="version === Version.V0_8">
+             <ng-container *ngIf="surfaceId()">
+-              <a2ui-v09-surface
++              <a2ui-surface
+                 *ngIf="version === Version.V0_9 || version === Version.V1_0"
+                 [surfaceId]="surfaceId()"
+-              ></a2ui-v09-surface>
+-              <a2ui-surface
++              ></a2ui-surface>
++              <a2ui-v08-surface-wrapper
+                 *ngIf="version === Version.V0_8"
+                 [surfaceId]="surfaceId()"
+-              ></a2ui-surface>
++              ></a2ui-v08-surface-wrapper>
+             </ng-container>
+             <div *ngIf="!surfaceId()" class="empty-canvas">
+               Surface not initialized. Click '+1 Message' to begin.
+```
+
+---
+
+### Incident Patch 3: `918498f2` (2026-12-22)
+**Commit Message**: feat(embed): add Express tools to @a2ui/embed/mcp/server (#4504)
+
+### Summary
+
+Builds host-authored A2UI Express support directly into
+`@a2ui/embed/mcp/server` so an MCP server can let the host model author
+compact A2UI Express without running a server-side LLM or adding a
+separate entry point.
+
+`app.registerExpressTools(options)` registers two tools on top of
+`createA2uiApp`: a plain-text guide tool (`get_a2ui_guide`) that
+documents the app's catalogs, examples, and registered actions, and an
+MCP App render tool (`render_a2ui`) that compiles Express into validated
+v1.0 A2UI messages inside `structuredContent.a2ui`. It supports a
+built-in `submit` action via `allowSubmit: true` and pre-validation
+post-processing via `transformMessages` (such as server-side image
+hydration under strict CSP).
+
+### Changes
+
+- `typescript/embed/src/mcp/server/create_a2ui_app.ts`: Add
+`app.registerExpressTools(options)` to `A2uiApp` and pass the app's
+internal action routes map to `registerExpressToolsOnApp`.
+- `typescript/embed/src/mcp/server/register_express_tools.ts`: Implement
+`registerExpressToolsOnApp` with upfront tool-name and catalog
+validation, optional hardened `allowSubmit` (registered via
+`
+
+**File**: `typescript/embed/README.md` (modified, +14/-0)
+```diff
+@@ -131,6 +131,20 @@ app.action(
+ 
+ `@a2ui/embed` strips unsafe control and bidirectional formatting characters from `userMessage` and caps its UTF-8 byte length at 4 KiB by default (`maxUserMessageBytes` on `createA2uiApp` or per `app.action`, pass `null` to disable the cap). Constrain untrusted fields tightly in `argsSchema` (enums, regexes, length limits) when interpolating them into `userMessage`.
+ 
++### Host-authored Express
++
++Call `app.registerExpressTools(options)` when you want the host model to author A2UI Express directly without running a server-side LLM. It registers a plain-text guide tool (`get_a2ui_guide` by default) and an MCP App render tool (`render_a2ui` by default) that compiles Express into validated A2UI v1.0 messages:
++
++```ts
++app.registerExpressTools({
++  guideToolName: 'get_sales_ui_guide', // Optional (default: 'get_a2ui_guide')
++  renderToolName: 'render_sales_view', // Optional (default: 'render_a2ui')
++  allowSubmit: true, // Optional (default: false); registers built-in `submit` action
++});
++```
++
++`@a2ui/embed/mcp/server` also exports `loadCatalogsFromSchemaFile(source)` (accepting a file path, `file:` URL, or parsed catalog schema object) for server-authored `@a2ui/agent` handlers.
++
+ ## App runtime
+ 
+ The iframe runtime is bundled internally into the app HTML by `@a2ui/embed/build`. Inside the host's sandboxed iframe, it connects to the host with the [MCP Apps App SDK](https://github.com/modelcontextprotocol/ext-apps) and renders the A2UI payload of each tool result with the Lit renderer and the configured catalogs.
+```
+
+**File**: `typescript/embed/package.json` (modified, +3/-0)
+```diff
+@@ -69,6 +69,7 @@
+     "build": {
+       "command": "tsc -b --pretty",
+       "dependencies": [
++        "../agents/a2ui_agent:build",
+         "../core/web_core:build",
+         "../renderers/lit:build",
+         "../renderers/markdown-it:build",
+@@ -148,6 +149,7 @@
+     "lint": {
+       "command": "eslint .",
+       "dependencies": [
++        "../agents/a2ui_agent:build",
+         "../core/web_core:build",
+         "../renderers/lit:build",
+         "../renderers/markdown-it:build",
+@@ -172,6 +174,7 @@
    },
-   async ({name, surfaceId, context}) => {
-@@ -974,8 +983,38 @@ server.registerTool(
-   <TabItem label="Python">
+   "author": "Google",
+   "dependencies": {
++    "@a2ui/agent": "workspace:*",
+     "@a2ui/markdown-it": "workspace:*",
+     "@lit/context": "^1.1.6",
+     "@modelcontextprotocol/ext-apps": "^1.7.4",
+```
+
+**File**: `typescript/embed/src/mcp/server/compile_express.ts` (added, +204/-0)
+```diff
+@@ -0,0 +1,204 @@
++/*
++ * Copyright 2024 Google LLC
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     https://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++import {A2uiError, ExpressParser, type CatalogApi} from '@a2ui/agent';
++import type {AgentToRendererMessage} from '@a2ui/web_core/v1_0';
++
++/** Input to {@link compileExpressToMessages}. */
++export interface CompileExpressInput {
++  readonly express: string;
++  readonly catalogs: readonly CatalogApi[];
++  readonly surfaceId?: string;
++  readonly defaultSendDataModel: boolean;
++}
++
++/** Result of compiling A2UI Express into v1.0 A2UI messages. */
++export interface CompiledExpressResult {
++  readonly messages: AgentToRendererMessage[];
++  readonly surfaceId: string;
++  readonly componentTypes: string[];
++}
++
++/** A2UI v1.0 `agent_to_renderer` surface message kinds accepted by `@a2ui/embed` surfaces. */
++export const SURFACE_MESSAGE_KINDS = [
++  'createSurface',
++  'updateComponents',
++  'updateDataModel',
++  'deleteSurface',
++] as const;
++
++const FENCE_RE = /^```[a-zA-Z0-9_-]*\s*\n([\s\S]*?)\n```\s*$/;
++const LEADING_A2UI_TAG_RE = /^<a2ui(?:\s|>)/i;
++
++/**
++ * Extracts raw A2UI Express DSL blocks from input that may be bare, wrapped in one or more
++ * `<a2ui>...</a2ui>` blocks, or accidentally wrapped in a markdown code fence.
++ *
++ * @throws {Error} If an `<a2ui>` block is unterminated.
++ */
++export function unwrapExpressSource(raw: string, parser: ExpressParser): string[] {
++  let source = raw.trim();
++  const fenceMatch = FENCE_RE.exec(source);
++  if (fenceMatch) {
++    source = fenceMatch[1].trim();
++  }
++  if (source.length === 0) {
++    return [];
++  }
++  if (!LEADING_A2UI_TAG_RE.test(source)) {
++    return [source];
++  }
++
++  const blocks: string[] = [];
++  let sawBlock = false;
++  for (const part of parser.unwrap(source)) {
++    if (part.type !== 'a2ui') {
++      if (LEADING_A2UI_TAG_RE.test(part.text)) {
++        throw new Error('Unterminated <a2ui> block in Express source.');
++      }
++      continue;
++    }
++    sawBlock = true;
++    if (!part.isFinal) {
++      throw new Error('Unterminated <a2ui> block in Express source.');
++    }
++    const trimmed = part.a2uiRaw.trim();
++    if (trimmed.length > 0) {
++      blocks.push(trimmed);
++    }
++  }
++  if (!sawBlock) {
++    throw new Error('Unterminated <a2ui> block in Express source.');
++  }
++  return blocks;
++}
++
++/**
++ * Compiles A2UI Express DSL into v1.0 `AgentToRendererMessage[]` and applies
++ * `defaultSendDataModel`.
++ */
++export function compileExpressToMessages(input: CompileExpressInput): CompiledExpressResult {
++  if (input.surfaceId !== undefined && input.surfaceId.length === 0) {
++    throw new Error('surfaceId must not be empty.');
++  }
++  const fallbackSurfaceId = input.surfaceId ?? 'main';
++  const parser = new ExpressParser([...input.catalogs], fallbackSurfaceId, '1.0');
++  const blocks = unwrapExpressSource(input.express, parser);
++  if (blocks.length === 0) {
++    throw new Error('Express source is empty.');
++  }
++
++  const compiled: AgentToRendererMessage[] = [];
++  for (const block of blocks) {
++    compiled.push(...(parser.compile(block, true) as AgentToRendererMessage[]));
++  }
++
++  if (compiled.length === 0) {
++    throw new Error('Compiled Express produced zero A2UI messages.');
++  }
++
++  const messages = structuredClone(compiled) as Record<string, unknown>[];
++  const components: Record<string, unknown>[] = [];
++  let resolvedSurfaceId: string | undefined;
++
++  for (const msg of messages) {
++    if (resolvedSurfaceId === undefined) {
++      resolvedSurfaceId = findMessageSurfaceId(msg);
++    }
++    if (isPlainRecord(msg['createSurface'])) {
++      const cs = msg['createSurface'];
++      if (input.defaultSendDataModel && cs['sendDataModel'] === undefined) {
++        cs['sendDataModel'] = true;
++      }
++      if (Array.isArray(cs['components'])) {
++        for (const comp of cs['components']) {
++          if (isPlainRecord(comp)) components.push(comp);
++        }
++      }
++    }
++    if (
++      isPlainRecord(msg['updateComponents']) &&
++      Array.isArray(msg['updateComponents']['components'])
++    ) {
++      for (const comp of msg['updateComponents']['components']) {
++        if (isPlainRecord(comp)) components.push(comp);
++      }
++    }
++  }
++
++  return {
++    messages: messages as AgentToRendererMessage[],
++    surfaceId: resolvedSurfaceId ?? fallbackSurfaceId,
++    componentTypes: extractComponentTypes(components),
++  };
++}
++
++/** Formats compiler or validation errors with an actionable repair hint for 
+```
+
+**File**: `typescript/embed/src/mcp/server/create_a2ui_app.ts` (modified, +19/-2)
+```diff
+@@ -49,6 +49,11 @@ import {
+ } from '../../contract/index.js';
+ import {A2uiValidator, type A2uiValidationResult} from './a2ui_validator.js';
+ import {loadCatalogSchemaFile} from './load_catalog_schema_file.js';
++import {
++  registerExpressToolsOnApp,
++  type ExpressToolsHandle,
++  type RegisterExpressToolsOptions,
++} from './register_express_tools.js';
+ import {
+   DEFAULT_MAX_USER_MESSAGE_BYTES,
+   sanitizeUserMessage,
+@@ -200,6 +205,12 @@ export interface A2uiApp {
  
- ```python
--# In @app.list_tools(), declare name, surfaceId, sourceComponentId, timestamp,
--# and context in the "a2ui_action" inputSchema, then handle it in @app.call_tool():
-+# In @app.list_tools(), declare the tool with every action field and keep it
-+# hidden from language models:
-+types.Tool(
-+    name="a2ui_action",
-+    title="A2UI Action",
-+    description="Handles user actions emitted by A2UI surfaces.",
-+    inputSchema={
-+        "type": "object",
-+        "properties": {
-+            "name": {"type": "string"},
-+            "surfaceId": {"type": "string"},
-+            "sourceComponentId": {"type": "string"},
-+            "timestamp": {"type": "string"},
-+            "context": {"type": "object"},
-+            "userMessage": {"type": "string"},
-+            "metadata": {"type": "object"},
+   /** Validates A2UI messages against the A2UI specification and the app's catalogs. */
+   validate(messages: unknown): A2uiValidationResult;
++
++  /**
++   * Registers a plain-text catalog guide tool (`get_a2ui_guide`) and an MCP App render tool
++   * (`render_a2ui`) so the host model can author A2UI Express directly without a server-side LLM.
++   */
++  registerExpressTools(options?: RegisterExpressToolsOptions): ExpressToolsHandle;
+ }
+ 
+ interface ActionRoute {
+@@ -224,7 +235,8 @@ export function createA2uiApp(server: McpServer, options: A2uiAppOptions): A2uiA
+       ? options.maxUserMessageBytes
+       : DEFAULT_MAX_USER_MESSAGE_BYTES;
+   const resourceUri = options.resourceUri ?? DEFAULT_RESOURCE_URI;
+-  const validator = new A2uiValidator(loadCatalogSchemaFile(options.catalogSchema));
++  const catalogSchemaFile = loadCatalogSchemaFile(options.catalogSchema);
++  const validator = new A2uiValidator(catalogSchemaFile);
+   const routes = new Map<string, ActionRoute>();
+   let actionToolRegistered = false;
+ 
+@@ -333,7 +345,7 @@ export function createA2uiApp(server: McpServer, options: A2uiAppOptions): A2uiA
+     routes.set(name, route);
+   }
+ 
+-  return {
++  const app: A2uiApp = {
+     resourceUri,
+ 
+     tool<Args extends ZodRawShapeCompat = Record<never, AnySchema>>(
+@@ -396,7 +408,12 @@ export function createA2uiApp(server: McpServer, options: A2uiAppOptions): A2uiA
+     validate(messages: unknown): A2uiValidationResult {
+       return validator.validate(messages);
+     },
++
++    registerExpressTools(expressOptions?: RegisterExpressToolsOptions): ExpressToolsHandle {
++      return registerExpressToolsOnApp(app, server, catalogSchemaFile, routes, expressOptions);
++    },
+   };
++  return app;
+ }
+ 
+ async function readHtml(html: A2uiAppOptions['html']): Promise<string> {
+```
+
+**File**: `typescript/embed/src/mcp/server/describe_actions.test.ts` (added, +214/-0)
+```diff
+@@ -0,0 +1,214 @@
++/*
++ * Copyright 2024 Google LLC
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     https://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++import assert from 'node:assert/strict';
++import {describe, it} from 'node:test';
++import type {AnySchema} from '@modelcontextprotocol/sdk/server/zod-compat.js';
++import {z} from 'zod';
++import {z as z4} from 'zod/v4';
++import {describeActionRoutes, type DescribedActionRoute} from './describe_actions.js';
++
++describe('describeActionRoutes', () => {
++  it('returns an empty string when no routes are registered', () => {
++    assert.equal(describeActionRoutes(new Map()), '');
++  });
++
++  it('describes registered actions in registration order', () => {
++    const routes = new Map<string, DescribedActionRoute>([
++      [
++        'filter_flights',
++        {
++          description: 'Filters and re-queries flights in place.',
++          argsSchema: {
++            date: z.string().describe('Departure date in YYYY-MM-DD format'),
++            cabin: z.enum(['economy', 'business']).optional().describe('Cabin class'),
++            maxStops: z.number().int().default(1),
++            carriers: z.array(z.string()),
++            bounds: z.object({maxPrice: z.number(), nonstopOnly: z.boolean().optional()}),
++          },
 +        },
-+        "required": [
-+            "name",
-+            "surfaceId",
-+            "sourceComponentId",
-+            "timestamp",
-+            "context",
-+        ],
-+    },
-+    _meta={
-+        "org.a2ui/ui": {"visibility": ["app"]},
-+        "ui": {"visibility": ["app"]},
-+    },
-+)
++      ],
++      ['reset_filters', {argsSchema: {}}],
++      [
++        'ask_layover',
++        {
++          description: 'Asks the assistant to plan transit during the layover.',
++          argsSchema: {airport: z.string().describe('IATA airport code')},
++        },
++      ],
++    ]);
 +
-+# Then handle it in @app.call_tool():
- if name == "a2ui_action":
-     action_name = arguments["name"]
-     surface_id = arguments["surfaceId"]
-```
-
-**File**: `docs/site/src/content/docs/specification/v1.0-mcp-extension-specification.md` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+---
-+title: v1.0 MCP Extension
-+slug: specification/v1.0-mcp-extension-specification
-+description: A2UI v1.0 extension specification for the Model Context Protocol (MCP).
-+---
++    assert.equal(
++      describeActionRoutes(routes),
++      [
++        'Registered MCP server actions:',
++        'Bind interactive component events ONLY to the registered event names listed below. Never invent unregistered event names such as `"click"`.',
++        '',
++        '- `filter_flights`: Filters and re-queries flights in place.',
++        '  - `context`:',
++        '    - `date` (`string`, required): Departure date in YYYY-MM-DD format',
++        '    - `cabin` (`"economy" | "business"`, optional): Cabin class',
++        '    - `maxStops` (`integer`, optional, default `1`)',
++        '    - `carriers` (`string[]`, required)',
++        '    - `bounds` (`{maxPrice: number; nonstopOnly?: boolean}`, required)',
++        '- `reset_filters`',
++        '  - `context`: `{}` (no parameters)',
++        '- `ask_layover`: Asks the assistant to plan transit during the layover.',
++        '  - `context`:',
++        '    - `airport` (`string`, required): IATA airport code',
++      ].join('\n'),
++    );
++  });
 +
-+--8<-- "specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md"
++  it('produces identical output for equivalent Zod v3 and Zod v4 shapes', () => {
++    const v3Routes = new Map<string, DescribedActionRoute>([
++      [
++        'select_date',
++        {
++          description: 'Loads results for the chosen date.',
++          argsSchema: {
++            date: z.string().describe('ISO date'),
++            cabin: z.enum(['economy', 'business']).optional().describe('Cabin class'),
++            limit: z.number().default(10),
++            tags: z.array(z.string()),
++            filter: z.object({maxPrice: z.number(), nonstop: z.boolean().optional()}),
++          },
++        },
++      ],
++    ]);
++
++    const v4Routes = new Map<string, DescribedActionRoute>([
++      [
++        'select_date',
++        {
++          description: 'Loads results for the chosen date.',
++          argsSchema: {
++            date: z4.string().describe('ISO date'),
++            cabin: z4.enum(['economy', 'business']).optional().describe('Cabin class'),
++            limit: z4.number().default(10),
++            tags: z4.array(z4.string()),
++            filter: z4.object({maxPrice: z4.number(), nonstop: z4.boolean().optional()}),
++          },
++        },
++      ],
++    ]);
++
++    assert.equal(describeActionRoutes(v3Routes), describeActionRoutes(v4Routes));
++  });
++
++  it('never throws on custom, async, or unrecognized schemas', () => {
++    const routes = new Map<string, DescribedActionRoute>([
++      [
++        'custom_route',
++        {
++          argsSchema: {
++            known: z4.string().describe('Known string'),
++            custom: z4
++              .custom<symbol>((val): val is symbol => typeof val === 'symbol')
++              .describe('Custom token'),
++            asyncField: z.string().refine(async () => true),
++            broken: {} as unknown as AnySchema,
++          },
++        },
++      ],
++    ]);
++
++    const text = describeActionRoutes(routes);
++    assert.match(t
 ```
 
-**File**: `docs/site/src/lib/spec-schemas.mjs` (modified, +2/-0)
+**File**: `typescript/embed/src/mcp/server/describe_actions.ts` (added, +398/-0)
 ```diff
-@@ -53,6 +53,8 @@ export const SPEC_DOC_ROUTES = {
-   'specification/v1_0/docs/a2ui_protocol.md': 'specification/v1.0-a2ui',
-   'specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md':
-     'specification/v1.0-a2ui-extension-specification',
-+  'specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md':
-+    'specification/v1.0-mcp-extension-specification',
-   'specification/v1_0/docs/evolution_guide.md': 'specification/v1.0-evolution-guide',
-   'catalogs/basic/v1/basic_catalog_implementation_guide.md':
-     'specification/v1.0-basic-catalog-implementation-guide',
+@@ -0,0 +1,398 @@
++/*
++ * Copyright 2024 Google LLC
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     https://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++import {
++  getSchemaDescription,
++  isSchemaOptional,
++  objectFromShape,
++  safeParse,
++  type AnySchema,
++  type ZodRawShapeCompat,
++} from '@modelcontextprotocol/sdk/server/zod-compat.js';
++import {toJsonSchemaCompat} from '@modelcontextprotocol/sdk/server/zod-json-schema-compat.js';
++
++/** Metadata of a registered action route summarized by {@link describeActionRoutes}. */
++export interface DescribedActionRoute {
++  description?: string;
++  argsSchema: ZodRawShapeCompat;
++}
++
++const MAX_SCHEMA_DEPTH = 4;
++
++/**
++ * Formats registered action routes into a deterministic Markdown contract for model instructions.
++ * Returns `''` when `routes` is empty.
++ */
++export function describeActionRoutes(routes: ReadonlyMap<string, DescribedActionRoute>): string {
++  if (routes.size === 0) {
++    return '';
++  }
++
++  const lines = [
++    'Registered MCP server actions:',
++    'Bind interactive component events ONLY to the registered event names listed below. Never invent unregistered event names such as `"click"`.',
++    '',
++  ];
++
++  for (const [name, route] of routes) {
++    const summary = routeSummary(route);
++    lines.push(`- ${codeSpan(name)}${summary ? `: ${summary}` : ''}`);
++
++    const entries = Object.entries(route.argsSchema);
++    if (entries.length === 0) {
++      lines.push('  - `context`: `{}` (no parameters)');
++      continue;
++    }
++
++    lines.push('  - `context`:');
++    const extracted = extractShapeSchemas(route.argsSchema);
++    for (const [paramName, fieldSchema] of entries) {
++      const fieldInfo = extracted.get(paramName);
++      const propSchema = fieldInfo?.propSchema;
++      const typeText = propSchema
++        ? formatJsonSchemaType(propSchema, 0, fieldInfo?.rootSchema)
++        : 'unknown';
++      const optional = isFieldOptional(fieldSchema, fieldInfo?.inRequiredSet, propSchema);
++      const hasDefault =
++        propSchema !== undefined &&
++        Object.hasOwn(propSchema, 'default') &&
++        propSchema['default'] !== undefined;
++      const requirementText = hasDefault
++        ? `optional, default ${codeSpan(formatLiteral(propSchema['default']))}`
++        : optional
++          ? 'optional'
++          : 'required';
++      const description = fieldDescription(fieldSchema, propSchema);
++      lines.push(
++        `    - ${codeSpan(paramName)} (${codeSpan(typeText)}, ${requirementText})${description ? `: ${description}` : ''}`,
++      );
++    }
++  }
++
++  return lines.join('\n');
++}
++
++interface ExtractedFieldInfo {
++  propSchema?: Record<string, unknown>;
++  rootSchema?: Record<string, unknown>;
++  inRequiredSet?: boolean;
++}
++
++function extractShapeSchemas(shape: ZodRawShapeCompat): Map<string, ExtractedFieldInfo> {
++  const result = new Map<string, ExtractedFieldInfo>();
++  const wholeJson = tryConvertShape(shape);
++  if (wholeJson !== undefined) {
++    const properties = isRecord(wholeJson['properties']) ? wholeJson['properties'] : {};
++    const required = new Set(
++      Array.isArray(wholeJson['required'])
++        ? wholeJson['required'].filter((key): key is string => typeof key === 'string')
++        : [],
++    );
++    for (const key of Object.keys(shape)) {
++      const prop = properties[key];
++      result.set(key, {
++        propSchema: isRecord(prop) ? prop : undefined,
++        rootSchema: wholeJson,
++        inRequiredSet: required.has(key),
++      });
++    }
++    return result;
++  }
++
++  for (const [key, fieldSchema] of Object.entries(shape)) {
++    const singleJson = tryConvertShape({[key]: fieldSchema});
++    if (singleJson !== undefined) {
++      const properties = isRecord(singleJson['properties']) ? singleJson['properties'] : {};
++      const required =
++        Array.isArray(singleJson['required']) && singleJson['required'].includes(key);
++      const prop = properties[key];
++      result.set(key, {
++        propSchema: isRecord(prop) ? prop : undefined,
++        rootSchema: singleJson,
++        inRequiredSet: required,
++      });
++    } else {
++      result.set(key, {});
++    }
++  }
++  return result;
++}
++
++function tryConvertShape(shape: ZodRawShapeCompat): Record<string, unknown> | undefined {
++  try {
++    const converted = toJsonSchemaCompat(objectFromShape(shape));
++    return isRecord(converted) ? converted : undefined;
++  } catch {
++    return undefined;
++  }
++}
++
++function isFieldOptional(
++  fieldSchema: AnySchema,
++  inRequ
 ```
 
-**File**: `specification/v1_0/README.md` (modified, +1/-0)
+**File**: `typescript/embed/src/mcp/server/index.ts` (modified, +10/-0)
 ```diff
-@@ -19,3 +19,4 @@ These documents describe the pure, transport-agnostic A2UI protocol:
- For integrations using specific communication channels, A2UI defines transport-specific extensions:
+@@ -15,6 +15,7 @@
+  */
  
- - [A2A (Agent-to-Agent) extension](extensions/a2a/docs/a2ui_extension_specification.md): The specification mapping A2UI envelopes into A2A messages, including Agent Card metadata and two-way data model synchronization.
-+- [MCP (Model Context Protocol) extension](extensions/mcp/docs/a2ui_extension_specification.md): The specification mapping A2UI layout templates (`a2ui://`), per-call tool updates, capability negotiation, and renderer events over MCP.
+ export {type A2uiValidationError, type A2uiValidationResult} from './a2ui_validator.js';
++export {type CompiledExpressResult} from './compile_express.js';
+ export {
+   createA2uiApp,
+   type A2uiActionConfig,
+@@ -29,4 +30,13 @@ export {
+   type A2uiToolHandler,
+   type A2uiToolOutput,
+ } from './create_a2ui_app.js';
++export {loadCatalogsFromSchemaFile} from './load_catalogs.js';
++export {
++  DEFAULT_GUIDE_TOOL_NAME,
++  DEFAULT_RENDER_TOOL_NAME,
++  DEFAULT_SUBMIT_ACTION_NAME,
++  type ExpressRenderSummaryInfo,
++  type ExpressToolsHandle,
++  type RegisterExpressToolsOptions,
++} from './register_express_tools.js';
+ export {DEFAULT_MAX_USER_MESSAGE_BYTES} from '../../contract/sanitize_user_message.js';
 ```
 
-**File**: `specification/v1_0/docs/a2ui_protocol.md` (modified, +3/-3)
+**File**: `typescript/embed/src/mcp/server/load_catalogs.ts` (added, +79/-0)
 ```diff
-@@ -90,7 +90,7 @@ To support A2UI, a transport layer must fulfill the following contract:
- 2.  **Message framing**: The transport must clearly delimit individual JSON envelope messages (e.g., using newlines in JSONL, WebSocket frames, or SSE events).
- 3.  **Metadata support**: The transport must provide a mechanism to associate metadata with messages. This is critical for:
-     - **Data model synchronization**: The `sendDataModel` feature requires the renderer to send the current data model state as metadata alongside user actions.
--    - **Capabilities exchange**: Renderer capabilities (supported catalogs, custom components) and Agent capabilities are exchanged via metadata or transport-specific handshakes (like Agent Cards in A2A or initialization in MCP).
-+    - **Capabilities exchange**: Renderer capabilities (supported catalogs, custom components) and Agent capabilities are exchanged via metadata or transport-specific mechanisms (like Agent Cards in A2A, or `server/discover`, per-request `_meta`, and session initialization in MCP).
- 4.  **Bidirectional capability (optional)**: While the rendering stream is unidirectional (Agent -> Renderer), interactive applications require a return channel for `action` messages (Renderer -> Agent).
- 
- ### Transport bindings
-@@ -107,7 +107,7 @@ The **[A2A Extension](../extensions/a2a/docs/a2ui_extension_specification.md)**
- 
- #### MCP (Model Context Protocol) binding
- 
--**[MCP](https://modelcontextprotocol.io/docs/getting-started/intro)** is a standard protocol for exposing data and tools to LLMs. A2UI can be carried over MCP tool calls, tool outputs, or resource subscriptions, allowing agents to dynamically render rich user interfaces for renderer-side applications.
-+The **[MCP Extension](../extensions/mcp/docs/a2ui_extension_specification.md)** maps A2UI over the **[Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28)**. It standardizes `a2ui://` layout template resources, `_meta["org.a2ui/ui"]` (and legacy `_meta.ui`) tool-to-resource linkage, per-call `updateDataModel` tool results, capability negotiation, and bidirectional action, function, and error forwarding.
- 
- #### Other transports
- 
-@@ -1627,7 +1627,7 @@ An agent advertises its capabilities using the [`agent_capabilities.json`] schem
- 
- The `a2uiRendererCapabilities` object in transport metadata follows the [`renderer_capabilities.json`] schema to describe the renderer's capabilities.
- 
--Capabilities carried per message are scoped to that message's turn, and omitting them withdraws A2UI for that turn; capabilities carried at session setup are scoped to the session. Each transport binding states which applies (see [Capability scoping](../extensions/a2a/docs/a2ui_extension_specification.md#capability-scoping) for the A2A rule).
-+Capabilities carried per message are scoped to that message's turn, and omitting them withdraws A2UI for that turn except where the transport binding defines a fixed-template fallback; capabilities carried at session setup are scoped to the session. Each transport binding states which applies (see [A2A capability scoping](../extensions/a2a/docs/a2ui_extension_specification.md#capability-scoping) and [MCP capability resolution and fallback](../extensions/mcp/docs/a2ui_extension_specification.md#server-capability-resolution-order-and-fallback)).
- 
- **Properties:**
- 
+@@ -0,0 +1,79 @@
++/*
++ * Copyright 2024 Google LLC
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     https://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++/// <reference types="node" />
++
++import {InMemoryCatalogProvider, type CatalogApi} from '@a2ui/agent';
++
++import type {CatalogSchemaFile} from '../../contract/index.js';
++import {loadCatalogSchemaFile} from './load_catalog_schema_file.js';
++
++/**
++ * Loads all catalogs from an `@a2ui/embed` catalog schema file (a file path, `file:` URL, or
++ * parsed {@link CatalogSchemaFile}) for use with `@a2ui/agent`.
++ */
++export function loadCatalogsFromSchemaFile(
++  catalogSchema: string | URL | CatalogSchemaFile,
++): CatalogApi[] {
++  const parsed = loadCatalogSchemaFile(catalogSchema);
++  return Object.entries(parsed.catalogs).map(([catalogId, rawSchema]) => {
++    const protocolVersion =
++      typeof rawSchema['protocolVersion'] === 'string' ? rawSchema['protocolVersion'] : '1.0';
++    return new InMemoryCatalogProvider(rawSchema, protocolVersion, catalogId).load();
++  });
++}
++
++/**
++ * Resolves a requested subset of catalog IDs against `allCatalogs`.
++ *
++ * When `requestedIds` is omitted or empty, returns all catalogs in registration order.
++ *
++ * @throws {Error} If any requested catalog ID is unknown.
++ */
++export function selectCatalogs(
++  allCatalogs: readonly CatalogApi[],
++  requestedIds?: readonly string[],
++): CatalogApi[] {
++  if (!requestedIds || requestedIds.length === 0) {
++    return [...allCatalogs];
++  }
++
++  const byId = new Map(allCatalogs.map(catalog => [catalog.id, catalog]));
++  const selected: CatalogApi[] = [];
++  const seen = new Set<string>();
++  const unknown: string[] = [];
++
++  for (const id of requestedIds) {
++    const catalog = byId.get(id);
++    if (!catalog) {
++      unknown.push(id);
++      continue;
++    }
++    if (!seen.has(id)) {
++      seen.add(id);
++      selected.push(catalog);
++    }
++  }
++
++  if (unknown.length > 0) {
++    const available = allCatalogs.map(c => `"${c.id}"`).join(', ');
++    throw new Error(
++      `Unknown catalog ID(s): ${unknown.map(id => `"${id}"`).join(', ')}. Available catalogs: ${available}.`,
++    );
++  }
++
++  return selected;
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4685** (closed): docs(site): document cross-SDK Agent SDK extensibility (@gspencergoog)
-- **PR #4661** (2026-12-08): release(python): a2ui-core 0.9.0, a2ui-agent-sdk 0.14.0, a2ui-agent-experimental 0.1.0 (@gspencergoog)
-- **PR #4652** (2026-12-08): fix(ci): improve api_surface for stacked PRs, TS worktrees, and Python (@jacobsimionato)
-- **PR #4650** (closed): feat(eval): add one-shot status, failure taxonomy, mutated catalog, and follow-up CUJs (@gspencergoog)
-- **PR #4648** (2026-12-08): feat(eval): add tiered CI, judge calibration CLI, and retire legacy v1 (@gspencergoog)
-- **PR #4647** (2026-12-08): feat(eval): add protocol_v1_0, cuj_v1_0, and mutated-catalog datasets (@gspencergoog)
+- **PR #4905** (2026-12-21): chore(release): register @a2ui/catalog-foundation in release infrastructure (@ditman)
+- **PR #4903** (2026-12-18): docs: decision diagram composed step (@vpm238)
+- **PR #4902** (2026-12-18): docs: move the decision models docs to gemini-decision-2 (@vpm238)
+- **PR #4901** (2026-12-18): fix(swift/core): align RegexSubset safety checks with hardened v1.0 spec (@gspencergoog)
+- **PR #4897** (2026-12-21): chore(release): prepare Dart, npm, Python, and Swift releases (@yjbanov)
+- **PR #4893** (closed): docs(ecosystem): add xds (@xds/a2ui-react) to catalogs and component libraries (@kjmin-dev)
 
 ---
 
@@ -3021,38 +3397,40 @@ clarifies
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. eval): add expect_no_ui solvers, dev-split lock, and trace import
+## X. embed): render markdown in the app
 
 **RULE**:
-When implementing operations in `eval/a2ui_eval/dataset.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in a2ui-project/a2ui. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `typescript/embed/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in a2ui-project/a2ui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aae84c77`: eval): add expect_no_ui solvers, dev-split lock, and trace import. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9ccd3106`: embed): render markdown in the app. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `eval/a2ui_eval/dataset.py`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `typescript/embed/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-def interpolate_version(path: str, version: str | None) -> str:
-_interpolate_version = interpolate_version
+- Renders the markdown of the basic catalog's body `Text` with the `markdown` renderer, as described below.
+- Opens links through the host's `ui/open-link` request instead of following them in its frame. It only opens `http:`, `https:` and `mailto:` links, and shows a notice when the host does not open links.
+### Markdown
 
+The basic catalog renders body `Text` as markdown with the `markdown` renderer, which receives the text and returns HTML. Without one, the app shows the text as typed. The app HTML built by `@a2ui/embed/build` passes `renderMarkdown` from `@a2ui/markdown-it` unless the config sets `markdown: false`.
 
-            "path": interpolate_version(raw["path"], version),
-                interpolate_version(e, version) for e in raw.get("examples") or []
+Tool results are untrusted, so the renderer must sanitize the HTML it returns. `renderMarkdown` does: it leaves raw HTML in the markdown as text, drops `javascript:` and other script links, and sanitizes the result with DOMPurify. Images still follow the host's content security policy, which by default only loads `data:` and `blob:` images.
+
+  markdown: false, // Optional (default: true)
+`markdown` decides whether body `Text` renders markdown with `@a2ui/markdown-it`, as described in [Markdown](#markdown). Set it to `false` to show the text as typed; the app is then 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-def _interpolate_version(path: str, version: str | None) -> str:
-            "path": _interpolate_version(raw["path"], version),
-                _interpolate_version(e, version) for e in raw.get("examples") or []
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aae84c77` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9ccd3106` are properly handled with clean fallback behavior.
 
 
 ## 4. Empirical Verification & Quality Gate

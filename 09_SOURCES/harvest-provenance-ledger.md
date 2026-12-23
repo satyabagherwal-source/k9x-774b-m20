@@ -21215,3 +21215,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-minimaxai-minimax-h3-image` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-23T02:45:38.306Z |
 | `learn-github-ducaale-xh` | `https://github.com/ducaale/xh` | `b3b204a4` | Multi-dimensional audit evidence | 2026-12-23T02:45:41.240Z |
 | `learn-github-jarvis322-macos-sysdata` | `https://github.com/Jarvis322/macos-sysdata` | `a05ff665` | Multi-dimensional audit evidence | 2026-12-23T02:45:46.173Z |
+| `learn-huggingface-comfy-org-minimax-h3-image` | `https://huggingface.co/Comfy-Org/MiniMax-H3-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-23T02:58:33.208Z |
+| `learn-github-a2ui-project-a2ui` | `https://github.com/a2ui-project/a2ui` | `918498f2` | Multi-dimensional audit evidence | 2026-12-23T02:58:40.761Z |
+| `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `a3fa59c3` | Multi-dimensional audit evidence | 2026-12-23T02:58:41.376Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `2c69519e` | Multi-dimensional audit evidence | 2026-12-23T02:58:48.363Z |
+| `learn-dom-d-81f1136a` | `project://aquasecurity-trivy` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md` | 2026-12-23T02:59:33.513Z |

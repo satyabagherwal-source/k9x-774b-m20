@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T02:45:46.185Z",
+  "last_updated": "2026-12-23T02:58:48.375Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7116,14 +7116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aquasecurity-trivy",
-      "content_hash": "67dd894ab4b38b23d48051a7a5c8c8558e10639c54843e2d4beba97c405af470",
-      "verified_at": "2026-12-21T22:05:28.634Z",
+      "content_hash": "3529f8b3f4fd8fe336cdbd463c00f4866969339758a616e8bf7d1537e6415250",
+      "verified_at": "2026-12-23T02:58:41.386Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T22:05:28.634Z"
+      "last_updated": "2026-12-23T02:58:41.386Z"
     },
     "sfu-db/connector-x": {
       "repository": "sfu-db/connector-x",
@@ -8931,14 +8931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vespa-engine-vespa",
-      "content_hash": "17d0fb6fe9687e59578e86071620bb276ee109cda2b51a95bab11b1699e40b0f",
-      "verified_at": "2026-12-21T19:31:57.639Z",
+      "content_hash": "dd4375a1f2c6732331882a7b067fd2cfb979a27ee25293dad92b1b8ea3c72642",
+      "verified_at": "2026-12-23T02:58:48.375Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T19:31:57.639Z"
+      "last_updated": "2026-12-23T02:58:48.375Z"
     },
     "radix-ui/themes": {
       "repository": "radix-ui/themes",
@@ -18111,14 +18111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-a2ui-project-a2ui",
-      "content_hash": "2334c1b39507484037bde27e9ee76637ca06fdc590e37cec064a4c8df7191278",
-      "verified_at": "2026-12-19T14:53:23.036Z",
+      "content_hash": "bf77a6037e15f5c2ed41895d6fedb52406d035bf9ccf684e21630b34c9315976",
+      "verified_at": "2026-12-23T02:58:40.900Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T14:53:23.036Z"
+      "last_updated": "2026-12-23T02:58:40.900Z"
     },
     "milind-soni/OpenMausBot": {
       "repository": "milind-soni/OpenMausBot",
@@ -18486,14 +18486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-minimax-h3-image",
-      "content_hash": "9287b814300c8d45d99cbd4adcaf690a72be67423d2b98f66d388bb62fea8d60",
-      "verified_at": "2026-12-17T04:18:43.275Z",
+      "content_hash": "4f332325bfe8d7305e52d1546334379eccc798a331815c5f771736572b4f9aa8",
+      "verified_at": "2026-12-23T02:58:33.219Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T04:18:43.275Z"
+      "last_updated": "2026-12-23T02:58:33.219Z"
     },
     "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF": {
       "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",

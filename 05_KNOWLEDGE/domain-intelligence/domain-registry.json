@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T02:45:57.813Z",
-  "total_records": 4655,
+  "last_updated": "2026-12-23T02:59:35.141Z",
+  "total_records": 4656,
   "domains": {
     "A": {
       "total": 57,
@@ -140,7 +140,7 @@
       ]
     },
     "D": {
-      "total": 1504,
+      "total": 1505,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1645,7 +1645,8 @@
         "domain_intelligence-research-knowledge-intelligence-kingnish-chotu-tts-v0-3-core-invariants",
         "DOM-D-F6A08263",
         "domain_intelligence-research-knowledge-intelligence-hf-kingnish-chotu-tts-v0-3-learnings-core-invari",
-        "DOM-D-100DBB6E"
+        "DOM-D-100DBB6E",
+        "DOM-D-81F1136A"
       ]
     },
     "E": {
@@ -20044,8 +20045,8 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-learnings-technical-construction-intelligence-aquasecurity-tr.md",
       "repository": "aquasecurity-trivy-learnings",
-      "content_hash": "529afbcf7f60baba86c382875e5fedd95d767ded720cc2c341358931ffe06499",
-      "created_at": "2026-12-21T22:06:13.368Z"
+      "content_hash": "24d25d6f03ddc17c0321e8b66180e093b44717bec5f7f269522190bb4a49601e",
+      "created_at": "2026-12-23T02:59:35.141Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants",
@@ -20341,8 +20342,8 @@
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "repository": "vespa-engine/vespa",
-      "content_hash": "4b3b327fbee2bbb40a4a8e02e6a0e9f157409c5796c3fade306695a644c4dc5e",
-      "created_at": "2026-12-21T19:31:58.878Z"
+      "content_hash": "97e3933deae06f7fe56a648ec9f189fd0eae3b00fd4a20c648904adca521e06f",
+      "created_at": "2026-12-23T02:58:49.218Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants",
@@ -24852,8 +24853,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MiniMax-H3-Image Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-minimax-h3-image-research-knowledge-intelligence-comfy-org-minimax-.md",
       "repository": "Comfy-Org/MiniMax-H3-Image",
-      "content_hash": "40b0cf00ff8b2700a1eb62b5f111cf97d0b8bd5d59d7fa620302264a778ab6aa",
-      "created_at": "2026-12-17T04:18:43.598Z"
+      "content_hash": "a80bbfce63b2c1ab7fa73875460aed8c913fe2b6316f0f76c873029b9c3228d2",
+      "created_at": "2026-12-23T02:58:33.617Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-minimax-h3-image-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-minimax-h3-image-learnings-core-inv",
@@ -24861,8 +24862,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-minimax-h3-image-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-minimax-h3-image-learnings-research-knowledge-intelligence-hf-comfy.md",
       "repository": "hf-comfy-org-minimax-h3-image-learnings",
-      "content_hash": "71b24a570057732f93ba0eb88a75df51a491f5028df520fb8e6f117c3f660f1c",
-      "created_at": "2026-12-17T04:19:03.429Z"
+      "content_hash": "c2805b811cddda8a11d59909bb606c606e4dad966e27fc33d1d8a909d7bcf140",
+      "created_at": "2026-12-23T02:58:53.699Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mradermacher-gemma-4-31b-it-ara-heretic-gguf-cor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mradermacher-gemma-4-31b-it-ara-heretic-gguf-cor",
@@ -48335,8 +48336,8 @@
       "title": "Content & Information Intelligence: a2ui-project/a2ui Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-a2ui-project-a2ui-content-information-intelligence-a2ui-project-a2ui-core-invari.md",
       "repository": "a2ui-project/a2ui",
-      "content_hash": "61656a9fe73a6a5569fd928bd2e5002fe70f643b2e39a726c45ca19a0f561722",
-      "created_at": "2026-12-16T04:16:11.682Z"
+      "content_hash": "ef8f55f87f94fa50852c2e4f53d2baf52534b6f98bc4c17c5840a204a8385116",
+      "created_at": "2026-12-23T02:58:41.859Z"
     },
     "domain_intelligence-content-information-intelligence-a2ui-project-a2ui-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-a2ui-project-a2ui-learnings-core-invariants",
@@ -48344,8 +48345,8 @@
       "title": "Content & Information Intelligence: a2ui-project-a2ui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-a2ui-project-a2ui-learnings-content-information-intelligence-a2ui-project-a2ui-l.md",
       "repository": "a2ui-project-a2ui-learnings",
-      "content_hash": "6c62f73b214f02fd2c4e6ad952fa55c774fed8a6337172dd64ef24c8d9f39cdb",
-      "created_at": "2026-12-16T04:16:24.502Z"
+      "content_hash": "6063f19c301aed549051d13b022bd2c6abf7d341cc1cb0cec59d4eb1055fcc62",
+      "created_at": "2026-12-23T02:58:56.697Z"
     },
     "DOM-D-15A70146": {
       "record_id": "DOM-D-15A70146",
@@ -84247,6 +84248,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-23T02:20:43.076Z"
+    },
+    "DOM-D-81F1136A": {
+      "record_id": "DOM-D-81F1136A",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): aquasecurity/trivy",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  \n> **Source**: github ([https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy))  \n> **Source Version**: `a3fa59c3`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structura",
+      "content_hash": "1310245281cfcc20953e93e6a8a8658dc6b88308836a43396a85f2403b76db17",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  \n> **Source**: github ([https://github.com/aquasec -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  \n> **Source**: github ([https://github.com/aquasec",
+      "provenance": {
+        "source_uri": "project://aquasecurity-trivy/aquasecurity-trivy-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-23T02:58:57.941Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aquasecurity-trivy)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of aquasecurity-trivy"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-23T02:59:33.417Z"
     }
   }
 }
