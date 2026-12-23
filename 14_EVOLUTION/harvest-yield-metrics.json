@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T21:00:07.245Z",
-  "total_cycles_completed": 20089,
-  "total_learnings_persisted": 20089,
-  "total_rules_promoted": 16947,
+  "last_updated": "2026-12-23T21:15:55.566Z",
+  "total_cycles_completed": 20092,
+  "total_learnings_persisted": 20092,
+  "total_rules_promoted": 16949,
   "history": [
-    {
-      "timestamp": "2026-12-23T03:10:52.843Z",
-      "repository": "sharkdp/bat",
-      "learningId": "learn-github-sharkdp-bat",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T03:11:02.348Z",
-      "repository": "pulumi/pulumi",
-      "learningId": "learn-github-pulumi-pulumi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T03:23:47.046Z",
-      "repository": "LoyalAI/Underdog-Woof",
-      "learningId": "learn-huggingface-conwayresearch-underdog-woof",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T03:23:56.046Z",
       "repository": "wquguru/cicada",
@@ -1403,6 +1382,27 @@
       "repository": "XingChen-AGI/Xing4.0-29B-A4B",
       "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T21:15:43.810Z",
+      "repository": "SupersonicLabs/Julia-1",
+      "learningId": "learn-huggingface-supersoniclabs-julia-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T21:15:47.397Z",
+      "repository": "FalkorDB/FalkorDB",
+      "learningId": "learn-github-falkordb-falkordb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T21:15:55.566Z",
+      "repository": "siderolabs/talos",
+      "learningId": "learn-github-siderolabs-talos",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

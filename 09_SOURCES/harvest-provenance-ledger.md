@@ -21438,3 +21438,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-viggle-qwen-image-2-1-viggle-turbo` | `https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-23T20:47:08.729Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b1b12a48` | Multi-dimensional audit evidence | 2026-12-23T20:47:26.464Z |
 | `learn-huggingface-xingchen-agi-xing4-0-29b-a4b` | `https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-23T21:00:07.239Z |
+| `learn-huggingface-supersoniclabs-julia-1` | `https://huggingface.co/SupersonicLabs/Julia-1` | `hf-superso` | Multi-dimensional audit evidence | 2026-12-23T21:15:43.801Z |
+| `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `8b674073` | Multi-dimensional audit evidence | 2026-12-23T21:15:47.385Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `76108ac9` | Multi-dimensional audit evidence | 2026-12-23T21:15:55.558Z |
+| `learn-dom-h-ba8fb429` | `project://falkordb-falkordb` | `8b674073` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/falkordb-falkordb-learnings.md` | 2026-12-23T21:16:39.444Z |

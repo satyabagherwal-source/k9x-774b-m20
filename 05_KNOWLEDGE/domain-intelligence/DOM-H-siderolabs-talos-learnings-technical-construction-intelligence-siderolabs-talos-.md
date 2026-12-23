@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T15:00:44.309Z",
+  "timestamp": "2026-12-23T21:16:45.199Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-siderolabs-talos-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [siderolabs-talos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T15:00:44.309Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T21:16:45.199Z`  
 > **Learning ID**: `LEARN-EVO-siderolabs-talos-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from siderolabs-talos-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source**: github ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
-> **Source Version**: `80387464`  
+> **Source Version**: `76108ac9`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T14:59:51.803Z  
+> **Timestamp**: 2026-12-23T21:15:53.362Z  
 > **Learning ID**: `learn-github-siderolabs-talos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,17 +45,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T14:59:51.796Z  
+> **Harvest Timestamp**: 2026-12-23T21:15:53.355Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `siderolabs/talos`
-- **Description**: Talos Linux is a modern Linux distribution built for Kubernetes.
+- **Description**: Talos Linux is a secure, immutable, minimal OS for Kubernetes, virtual machines, and containers.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11753 stars
+- **Stars / Engagement**: 11763 stars
 
 ---
 
@@ -1920,14 +1920,11 @@ func ValidateMemoryManagerState(raw []byte, cfg MemoryManagerConfig, machine Mac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15373** (2026-12-22): **release(v1.14.9): prepare release**
-  *Symptoms*: This is the official v1.14.9 release. 
+- **Issue #15394** (2026-12-23): **fix: don't block on stopping a service which is not running**
+  *Symptoms*: Stopping a service which was loaded, but not started yet, blocked forever: the service never reaches a 'down' state, and if it was started concurrently, `Start` dropped the pending shutdown request as a stale one.  This could hang the reboot sequence if it was stopping the `kubelet` while the controller was about to start it.  Check that the service is running, subscribe to its state and request the shutdown atomically with respect to `Start`, and skip the services which are not running. 
 
-- **Issue #15372** (2026-12-21): **fix: redact the Flannel backend PSK in BootstrapManifestsConfig**
-  *Symptoms*: Switch BootstrapManifestsConfig over to sensitive. It can contain a wireguard PSK, which should be redacted. This also adds in redaction for the document.
-  **Post-Mortem & Fix Analysis**:
-  > KernelCmdline is not sensitive by design, any pod can read `/proc/cmdline` anyways
-  > > KernelCmdline is not sensitive by design, any pod can read `/proc/cmdline` anyways  fixed
+- **Issue #15393** (2026-12-23): **release(v1.15.0): prepare release**
+  *Symptoms*: This is the official v1.15.0 release. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1944,666 +1941,796 @@ func ValidateMemoryManagerState(raw []byte, cfg MemoryManagerConfig, machine Mac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `537ece15` (2026-12-21)
-**Commit Message**: fix: use META hint about STATE encryption in read-only mode only
+### Incident Patch 1: `d615eb62` (2026-12-23)
+**Commit Message**: fix: don't block on stopping a service which is not running
 
-Use the hint to unlock the STATE volume, but defer key sync to the
-moment actual machine config is acquired.
+Stopping a service which was loaded, but not started yet, blocked forever:
+the service never reaches a 'down' state, and if it was started
+concurrently, `Start` dropped the pending shutdown request as a stale one.
+
+This could hang the reboot sequence if it was stopping the `kubelet`
+while the controller was about to start it.
+
+Check that the service is running, subscribe to its state and request the
+shutdown atomically with respect to `Start`, and skip the services which
+are not running.
 
 Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
-**File**: `api/resource/definitions/block/block.proto` (modified, +6/-0)
+**File**: `internal/app/machined/pkg/system/service_runner.go` (modified, +1/-1)
 ```diff
-@@ -145,6 +145,10 @@ message EncryptionSpec {
-   uint64 block_size = 5;
-   repeated string perf_options = 6;
-   bool allow_discards = 7;
-+  // KeySyncDeferred defers the sync of the key slots with the configured keys:
-+  // the volume is opened with the configured keys, but the key slots are left as is
-+  // until the sync is no longer deferred.
-+  bool key_sync_deferred = 8;
+@@ -227,7 +227,7 @@ func (svcrunner *ServiceRunner) Run(notifyChannels ...chan<- struct{}) error {
+ 
+ 	if dependencies := svcrunner.service.DependsOn(svcrunner.runtime); len(dependencies) > 0 {
+ 		serviceConditions := xslices.Map(dependencies, func(dep string) conditions.Condition {
+-			return waitForService(instance, []StateEvent{StateEventUp}, dep)
++			return waitForService(svcrunner.instance, []StateEvent{StateEventUp}, dep)
+ 		})
+ 		serviceDependencies := conditions.WaitForAll(serviceConditions...)
+ 
+```
+
+**File**: `internal/app/machined/pkg/system/system.go` (modified, +87/-44)
+```diff
+@@ -19,6 +19,7 @@ import (
+ 	"github.com/hashicorp/go-multierror"
+ 	"github.com/siderolabs/gen/maps"
+ 	"github.com/siderolabs/gen/xslices"
++	"golang.org/x/sync/errgroup"
+ 
+ 	"github.com/siderolabs/talos/internal/app/machined/pkg/runtime"
+ 	"github.com/siderolabs/talos/internal/app/machined/pkg/system/events"
+@@ -185,30 +186,9 @@ func (s *singleton) Start(serviceIDs ...string) error {
+ 		s.wg.Add(1)
+ 
+ 		go func(id string, svcrunner *ServiceRunner) {
+-			err := func() error {
+-				defer func() {
+-					s.runningMu.Lock()
+-					delete(s.running, id)
+-					s.runningMu.Unlock()
+-				}()
+-				defer s.wg.Done()
+-
+-				return svcrunner.Run(runNotify)
+-			}()
+-
+-			switch {
+-			case err == nil:
+-				svcrunner.UpdateState(context.Background(), events.StateFinished, "Service finished successfully")
+-			case errors.Is(err, ErrSkip):
+-				svcrunner.UpdateState(context.Background(), events.StateSkipped, "Service skipped")
+-			default:
+-				msg := err.Error()
+-				if len(msg) > 0 {
+-					msg = strings.ToUpper(msg[:1]) + msg[1:]
+-				}
++			defer s.wg.Done()
+ 
+-				svcrunner.UpdateState(context.Background(), events.StateFailed, "%s", msg)
+-			}
++			s.finishRun(id, svcrunner, svcrunner.Run(runNotify))
+ 		}(id, svcrunner)
+ 
+ 		// wait for svcrunner.Run to enter the running phase, and then return
+@@ -218,6 +198,41 @@ func (s *singleton) Start(serviceIDs ...string) error {
+ 	return multiErr.ErrorOrNil()
  }
  
- // FSScrubScheduleSpec is the spec for FSScrubSchedule resource.
-@@ -477,6 +481,8 @@ message VolumeStatusSpec {
-   //
-   // The filesystem is grown on mount, and whenever the volume size changes while mounted.
-   bool grow = 29;
-+  // EncryptionKeySyncPending indicates that the volume was opened, but the key slots were not synced yet with the configured keys.
-+  bool encryption_key_sync_pending = 30;
++// finishRun records the result of the service run which has just ended.
++//
++// The service is removed from the running list and moved to the terminal state under the same lock, so a service
++// which is not in the running list has no state updates pending from its previous run.
++func (s *singleton) finishRun(id string, svcrunner *ServiceRunner, err error) {
++	s.runningMu.Lock()
++	defer s.runningMu.Unlock()
++
++	delete(s.running, id)
++
++	switch {
++	case err == nil:
++		svcrunner.UpdateState(context.Background(), events.StateFinished, "Service finished successfully")
++	case errors.Is(err, ErrSkip):
++		svcrunner.UpdateState(context.Background(), events.StateSkipped, "Service skipped")
++	default:
++		msg := err.Error()
++		if len(msg) > 0 {
++			msg = strings.ToUpper(msg[:1]) + msg[1:]
++		}
++
++		svcrunner.UpdateState(context.Background(), events.StateFailed, "%s", msg)
++	}
++}
++
++// isRunning checks if the service is in the running list.
++func (s *singleton) isRunning(id string) bool {
++	s.runningMu.Lock()
++	defer s.runningMu.Unlock()
++
++	_, running := s.running[id]
++
++	return running
++}
++
+ // StartAll starts all the services.
+ func (s *singleton) StartAll() {
+ 	s.mu.Lock()
+@@ -274,7 +289,9 @@ func (s *singleton) PreShutdown(ctx context.Context) error {
+ 	return multiErr.ErrorOrNil()
  }
  
- // VolumeTrimScheduleSpec is the spec for VolumeTrimSchedule resource.
-```
-
-**File**: `hack/release.toml` (modified, +1/-0)
-```diff
-@@ -35,6 +35,7 @@ Talos is built with Go 1.27.5.
-         description = """\
- The container runtime (CRI), and with it the kubelet and all pods, now starts only after the TPM is locked (PCR 11 is extended with the `start-the-world` phase).
- The TPM is locked once `STATE`, `EPHEMERAL` and every volume encrypted with a TPM key are ready; this also applies to nodes without a TPM.
-+For `STATE`, Talos also waits until its key slots are synced with the machine configuration.
- If such a volume never becomes ready (e.g. its disk selector matches no disk), the kubelet doesn't start: Talos logs a warning every 5 minutes listing the volumes it is waiting for,
- and `talosctl service cri` shows that it is waiting for the TPM to be locked.
- Fix or remove the volume configuration to let the node proceed.
-```
-
-**File**: `internal/app/machined/pkg/controllers/block/internal/volumes/encrypt.go` (modified, +167/-18)
-```diff
-@@ -11,6 +11,7 @@ import (
- 	"slices"
- 	"time"
- 
-+	"github.com/siderolabs/gen/value"
- 	"github.com/siderolabs/gen/xerrors"
- 	"github.com/siderolabs/go-blockdevice/v2/blkid"
- 	blockdev "github.com/siderolabs/go-blockdevice/v2/block"
-@@ -30,6 +31,7 @@ func HandleEncryption(ctx context.Context, logger *zap.Logger, volumeContext Man
- 		volumeContext.Status.EncryptionProvider = block.EncryptionProviderNone
- 		volumeContext.Status.EncryptionFailedSyncs = nil
- 		volumeContext.Status.ConfiguredEncryptionKeys = nil
-+		volumeContext.Status.EncryptionKeySyncPending = false
- 
- 		return nil
- 	case block.EncryptionProviderLUKS2:
-@@ -55,24 +57,12 @@ func HandleEncryptionWithHandler(ctx context.Context, logger *zap.Logger, volume
- 	ctx, cancel := context.WithTimeout(ctx, encryptionTimeout)
- 	defer cancel()
- 
--	// lock either the parent device or the device itself
--	devPath := volumeContext.Status.ParentLocation
--	if devPath == "" {
--		devPath = volumeContext.Status.Location
--	}
--
--	dev, err := blockdev.NewFromPath(devPath, blockdev.OpenForWrite())
-+	unlock, err := lockDisk(ctx, volumeContext)
- 	if err != nil {
--		return xerrors.NewTaggedf[Retryable]("error opening disk: %w", err)
-+		return err
- 	}
- 
--	defer dev.Close() //nolint:errcheck
--
--	if err = dev.RetryLockWithTimeout(ctx, true, 10*time.Second); err != nil {
--		return xerrors.NewTaggedf[Retryable]("error locking disk: %w", err)
--	}
--
--	defer dev.Unlock() //nolint:errcheck
-+	defer unlock()
- 
- 	info, err := blkid.ProbePath(volumeContext.Status.Location, blkid.WithSkipLocking(true))
- 	if err != nil {
-@@ -82,6 +72,13 @@ func HandleEncryptionWithHandler(ctx context.Context, logger *zap.Logger, volume
- 	switch info.Name {
- 	case "":
- 		// no filesystem, encrypt
-+		//
-+		// without provisioning instructions the volume is never formatted: e.g. the STATE volume without the machine configuration
-+		// is opened with the encryption config from META, which is only a hint, and should never be used to encrypt the volume
-+		if value.IsZero(volumeContext.Cfg.TypedSpec().Provisioning) {
-+			return fmt.Errorf("volume is not encrypted, and there are no provisioning instructions to encrypt it")
-+		}
-+
- 		logger.Info("formatting and encrypting volume")
- 
- 		if err = handler.FormatAndEncrypt(ctx, logger, volumeContext.Status.Location); err != nil {
-@@ -98,7 +95,10 @@ func HandleEncryptionWithHandler(ctx context.Context, logger *zap.Logger, volume
- 
- 	mappedName := handler.Name() + "-" + volumeContext.Cfg.Metadata().ID()
- 
--	mappedPath, usedSlot, failedSyncs, err := handler.Open(ctx, logger, volumeContext.Status.Location, mappedName)
-+	// the key slots are synced right away unless the sync is deferred (see SyncEncryptionKeys)
-+	syncKeys := !volumeContext.Cfg.TypedSpec().Encryption.KeySyncDeferred
-+
-+	mappedPath, usedSlot, failedSyncs, err := handler.Open(ctx, logger, volumeContext.Status.Location, mappedName, syncKeys)
- 	if err != nil {
- 		return xerrors.NewTaggedf[Retryable]("error opening encrypted volume: %w", err)
- 	}
-@@ -112,9 +112,160 @@ func HandleEncryptionWithHandler(ctx context.Context, logger *zap.Logger, volume
- 	volumeContext.Status.MountLocation = resolvedPath
- 	volumeContext.Status.EncryptionProvider = volumeContext.Cfg.TypedSpec().Encryption.Provider
- 	volumeContext.Status.EncryptionFailedSyncs = failedSyncs
-+	volumeContext.Status.EncryptionKeySyncPending = !syncKeys
-+
-+	setEncryptionKeysStatus(volumeContext, usedSlot)
-+
-+	return nil
-+}
-+
-+// keySyncRetryTimeout is the time the failing sync of the key slots is retried for (since the first failure) before giving up.
-+const keySyncRetryTimeout = 3 * time.Minute
-+
-+// SyncEncryptionKeys syncs the key slots of an open encrypted volume, if the sync was deferred when the volume was opened.
+-// Stop will initiate a shutdown of the specified service.
++// Stop will initiate a shutdown of the specified service, and wait for it to stop.
 +//
-+// The volume is in use, so the failure to sync the key slots doesn't affect the volume phase: it is reported
-+// in the list of failed syncs.
-+//
-+// The failed sync is left pending to be retried (see KeySyncFailedSince) for keySyncRetryTimeout, after that
-+// the key slots are left as they are.
-+func SyncEncryptionKeys(ctx context.Context, logger *zap.Logger, volumeContext ManagerContext) {
-+	if !volumeContext.Status.EncryptionKeySyncPending {
-+		return
-+	}
-+
-+	encryptionConfig := volumeContext.Cfg.TypedSpec().Encryption
-+
-+	if encryptionConfig.KeySyncDeferred {
-+		// wait for the configuration to allow the sync
-+		return
-+	}
-+
-+	volumeID := volumeContext.Cfg.Metadata().ID()
-+
-+	if encryptionConfig.Provider != volumeContext.Status.EncryptionProvider {
-+		logger.Warn(
-+			"skipping the sync of the encryption key slots, as the encryption provider doesn't match",
-+			zap.Stringer("configured", encryptionConfig.Provider),
-+			zap.Stringer("actual", volumeContext.Status.EncryptionProvider),
-+		)
-+
-+		volumeContext.Status.EncryptionFailedSyncs = []string{
-+			fmt.Sprintf("key slots not synced: configured encryption provider %s doesn't match the actual provider %s",
-+				encryptionConfig.Provider, volumeContext.Status.EncryptionProvider),
-+		}
-
-```
-
-**File**: `internal/app/machined/pkg/controllers/block/internal/volumes/encrypt_test.go` (added, +210/-0)
-```diff
-@@ -0,0 +1,210 @@
-+// This Source Code Form is subject to the terms of the Mozilla Public
-+// License, v. 2.0. If a copy of the MPL was not distributed with this
-+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
-+
-+package volumes_test
-+
-+import (
-+	"os"
-+	"path/filepath"
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	"go.uber.org/zap/zaptest"
-+
-+	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/block/internal/volumes"
-+	"github.com/siderolabs/talos/pkg/machinery/resources/block"
-+)
-+
-+// TestSyncEncryptionKeysNoSync covers the cases when the key slots are not touched (so no device is needed).
-+func TestSyncEncryptionKeysNoSync(t *testing.T) {
-+	t.Parallel()
-+
-+	for _, test := range []struct {
-+		name string
-+
-+		provider      block.EncryptionProviderType
-+		keySyncDefer  bool
-+		statusPending bool
-+
-+		expectedPending     bool
-+		expectedFailedSyncs []string
-+	}{
-+		{
-+			name:     "not pending",
-+			provider: block.EncryptionProviderLUKS2,
-+		},
-+		{
-+			name:            "deferred",
-+			provider:        block.EncryptionProviderLUKS2,
-+			keySyncDefer:    true,
-+			statusPending:   true,
-+			expectedPending: true,
-+		},
-+		{
-+			name:          "provider mismatch",
-+			provider:      block.EncryptionProviderNone,
-+			statusPending: true,
-+			expectedFailedSyncs: []string{
-+				"key slots not synced: configured encryption provider none doesn't match the actual provider luks2",
-+			},
-+		},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			t.Parallel()
-+
-+			cfg := block.NewVolumeConfig(block.NamespaceName, "TEST")
-+			cfg.TypedSpec().Encryption = block.EncryptionSpec{
-+				Provider: test.provider,
-+				Keys: []block.EncryptionKey{
-+					{
-+						Slot:             0,
-+						Type:             block.EncryptionKeyStatic,
-+						StaticPassphrase: []byte("first"),
-+					},
-+				},
-+				KeySyncDeferred: test.keySyncDefer,
++// Services which are not running are skipped: Stop doesn't prevent them from being started later.
+ func (s *singleton) Stop(ctx context.Context, serviceIDs ...string) (err error) {
+ 	if len(serviceIDs) == 0 {
+ 		return err
+@@ -373,6 +390,11 @@ func (s *singleton) stopServices(ctx context.Context, services []string, waitFor
+ 
+ 		// build a list of dependencies to wait for before stopping each of the services
+ 		for name, svcrunner := range servicesToStop {
++			if !s.isRunning(name) {
++				// nothing to wait for, and if the service was never started, it is not going to be 'down'
++				continue
 +			}
 +
-+			slot := 3
-+
-+			status := &block.VolumeStatusSpec{
-+				Phase:                    block.VolumePhaseReady,
-+				Location:                 "/dev/does-not-exist",
-+				EncryptionProvider:       block.EncryptionProviderLUKS2,
-+				EncryptionKeySyncPending: test.statusPending,
-+				EncryptionSlot:           &slot,
-+				ConfiguredEncryptionKeys: []string{"tpm"},
-+			}
-+
-+			volumes.SyncEncryptionKeys(t.Context(), zaptest.NewLogger(t), volumes.ManagerContext{
-+				Cfg:    cfg,
-+				Status: status,
-+			})
-+
-+			assert.Equal(t, test.expectedPending, status.EncryptionKeySyncPending)
-+
-+			assert.Equal(t, test.expectedFailedSyncs, status.EncryptionFailedSyncs)
-+
-+			// nothing else is changed
-+			assert.Equal(t, block.VolumePhaseReady, status.Phase)
-+			assert.Equal(t, 3, *status.EncryptionSlot)
-+			assert.Equal(t, []string{"tpm"}, status.ConfiguredEncryptionKeys)
+ 			for _, dependency := range svcrunner.service.DependsOn(s.runtime) {
+ 				reverseDependencies[dependency] = append(reverseDependencies[dependency], name)
+ 			}
+@@ -382,36 +404,61 @@ func (s *singleton) stopServices(ctx context.Context, services []string, waitFor
+ 	s.mu.Unlock()
+ 
+ 	// shutdown all the services waiting for rev deps
+-	var shutdownWg sync.WaitGroup
++	var eg errgroup.Group
+ 
+ 	// wait max 30 seconds for reverse deps to shut down
+ 	shutdownCtx, shutdownCtxCancel := context.WithTimeout(ctx, 30*time.Second)
+ 	defer shutdownCtxCancel()
+ 
+-	stoppedConds := make([]conditions.Condition, 0, len(servicesToStop))
+-
+-	for name, svcrunner := range servicesToStop {
+-		shutdownWg.Add(1)
+-
+-		stoppedConds = append(stoppedConds, waitForService(s, []StateEvent{StateEventDown}, name))
+-
+-		go func(svcrunner *ServiceRunner, reverseDeps []string) {
+-			defer shutdownWg.Done()
++	for name := range servicesToStop {
++		reverseDeps := reverseDependencies[name]
+ 
++		eg.Go(func() error {
+ 			conds := xslices.Map(reverseDeps, func(dep string) conditions.Condition { return waitForService(s, []StateEvent{StateEventDown}, dep) })
+ 			allDeps := conditions.WaitForAll(conds...)
+ 
+ 			if err := allDeps.Wait(shutdownCtx); err != nil {
+-				log.Printf("gave up on %s while stopping %q", allDeps, svcrunner.id)
++				log.Printf("gave up on %s while stopping %q", allDeps, name)
+ 			}
+ 
+-			svcrunner.Shutdown()
+-		}(svcrunner, reverseDependencies[name])
++			return s.stopService(ctx, name)
 +		})
 +	}
++
++	return eg.Wait()
 +}
 +
-+// TestSyncEncryptionKeysRetry covers the failing sync of the key slots: it is retried for a limited time.
-+func TestSyncEncryptionKeysRetry(t *testing.T) {
-+	t.Parallel()
-+
-+	for _, test := range []struct {
-+		name string
-+
-+		failedSince map[string]time.Time
-+
-+		expectedPending bool
-+	}{
-+		{
-+			name: "no retries",
-+		},
-+		{
-+			name:            "first failure",
-+			failedSince:     map[string]time.Time{},
-+			expectedPending: true,
-+		},
-+		{
-+			name:            "failing for a short time",
-+			failedSince:     map[string]time.Time{"TEST": time.Now().Add(-time.Second)},
-+			expectedPending: true,
-+		},
-+		{
-+			name:        "failing for too long",
-+			failedSince: map[string]time.Time{"TEST": time.Now().Add(-time.Hour)},
-+		},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			t.Parallel()
-+
-+			cfg := block.NewVolumeConfig(block.NamespaceName, "TEST")
-+			cfg.TypedSpec().Encryption = block.EncryptionSpec{
-+				Provider: block.EncryptionProviderLUKS2,
-+				Keys: []block.EncryptionKey{
-+					{
-+						Slot:             0,
-+						Type:             block.EncryptionKeyStatic,
-+						StaticPassphrase: []byte("first"),
-+					},
-+				},
-+			}
-+
-+			status := &block.VolumeStatusSpec{
-+				Phase:                    block.VolumePhaseReady,
-+				Location:                 "/dev/does-not-exist",
-+				EncryptionProvider:       block.EncryptionProviderLUKS2,
-+				EncryptionKeySyncPending: true,
-+			}
-+
-+			volumes.SyncEncryptionKeys(t.Context(), zaptest.NewLogger(t), volumes.ManagerContext{
-+				Cfg:                cfg,
-+				Status:             status,
-+				KeySyncFailedSince: test.failedSince,
-+			})
-+
-+			assert.Equal(t, test.expectedPending, status.EncryptionKeySyncPending)
-+
-+			// the failure is reported, but the volume stays ready
-+			assert.Equal(t, block.VolumePhaseReady, status.Phase)
-+			assert.Len(t, status.EncryptionFailedSyncs, 1)
-+
-+			if test.expectedPending {
-+				assert.Contains(t, test.failedSince, "TEST")
-+			} else {
-+				assert.NotContains(t, test.failedSince, "TEST")
-+			}
-+		})
-+	}
-+}
-+
-+// TestHandleEncryptionNoProvisioning verifies that a volume without provisioning instructions is never encrypted.
-+func TestHandleEncryp
++// s
 ```
 
-**File**: `internal/app/machined/pkg/controllers/block/internal/volumes/volumeconfig/resources.go` (modified, +2/-2)
+**File**: `internal/app/machined/pkg/system/system_test.go` (modified, +158/-0)
 ```diff
-@@ -17,10 +17,10 @@ import (
+@@ -15,12 +15,14 @@ import (
+ 	"github.com/siderolabs/go-retry/retry"
+ 	"github.com/stretchr/testify/require"
+ 	"github.com/stretchr/testify/suite"
++	"golang.org/x/sync/errgroup"
  
- // BuildVolumeResources builds the volume resources in the order they are to be published.
- func BuildVolumeResources(
--	ctx context.Context, cfg configconfig.Config, encryptionMeta *runtime.MetaKey, inContainer, isAgent bool,
-+	ctx context.Context, cfg configconfig.Config, encryptionMeta *runtime.MetaKey, stateKeySyncDeferred, inContainer, isAgent bool,
- ) ([]VolumeResource, error) {
- 	transformers := append(
--		GetSystemVolumeTransformers(ctx, encryptionMeta, inContainer, isAgent),
-+		GetSystemVolumeTransformers(ctx, encryptionMeta, stateKeySyncDeferred, inContainer, isAgent),
- 		UserVolumeTransformers...,
- 	)
- 
-```
-
-**File**: `internal/app/machined/pkg/controllers/block/internal/volumes/volumeconfig/resources_test.go` (modified, +1/-1)
-```diff
-@@ -75,7 +75,7 @@ func TestBuildVolumeResourcesProvisioningOrder(t *testing.T) {
- 			t.Parallel()
- 
- 			resources, err := volumeconfig.BuildVolumeResources(
--				t.Context(), machineConfig(t, test.promoteSystemVolumes), nil,
-+				t.Context(), machineConfig(t, test.promoteSystemVolumes), nil, false,
- 				machineruntime.ModeMetal.InContainer(), machineruntime.ModeMetal.IsAgent(),
- 			)
- 			require.NoError(t, err)
-```
-
-**File**: `internal/app/machined/pkg/controllers/block/internal/volumes/volumeconfig/system_volumes.go` (modified, +18/-5)
-```diff
-@@ -24,9 +24,13 @@ import (
+ 	"github.com/siderolabs/talos/internal/app/machined/pkg/runtime"
+ 	"github.com/siderolabs/talos/internal/app/machined/pkg/runtime/logging"
+ 	"github.com/siderolabs/talos/internal/app/machined/pkg/runtime/v1alpha1"
+ 	"github.com/siderolabs/talos/internal/app/machined/pkg/system"
+ 	"github.com/siderolabs/talos/internal/app/machined/pkg/system/events"
++	"github.com/siderolabs/talos/internal/app/machined/pkg/system/runner"
  )
  
- // GetSystemVolumeTransformers returns the transformers for system volumes.
-+//
-+// The stateKeySyncDeferred defers the sync of the key slots of the STATE volume with the configured keys,
-+// it only applies if the machine configuration is present: the encryption config stored in META
-+// is only used to open the volume, so the sync is always deferred until the machine configuration is loaded.
- func GetSystemVolumeTransformers(ctx context.Context,
- 	encryptionMeta *runtime.MetaKey,
--	inContainer, isAgent bool,
-+	stateKeySyncDeferred, inContainer, isAgent bool,
- ) []volumeConfigTransformer { //nolint:gocyclo
- 	metaVolumeTransformer := func(_ configconfig.Config) ([]VolumeResource, error) {
- 		return []VolumeResource{
-@@ -43,7 +47,7 @@ func GetSystemVolumeTransformers(ctx context.Context,
- 
- 	return []volumeConfigTransformer{
- 		metaVolumeTransformer,
--		GetStateVolumeTransformer(encryptionMeta, inContainer, isAgent),
-+		GetStateVolumeTransformer(encryptionMeta, stateKeySyncDeferred, inContainer, isAgent),
- 		GetEphemeralVolumeTransformer(inContainer),
- 		GetPromotableSystemVolumesTransformer(inContainer),
- 		StandardDirectoryVolumesTransformer,
-@@ -52,7 +56,7 @@ func GetSystemVolumeTransformers(ctx context.Context,
+ var (
+@@ -172,6 +174,162 @@ func (suite *SystemServicesSuite) TestStartAfterStopFailed() {
+ 	suite.Require().NoError(system.Services(nil).Stop(context.Background(), "stopfailed"))
  }
  
- // GetStateVolumeTransformer returns the transformer for the STATE volume.
--func GetStateVolumeTransformer(encryptionMeta *runtime.MetaKey, inContainer, isAgent bool) volumeConfigTransformer {
-+func GetStateVolumeTransformer(encryptionMeta *runtime.MetaKey, stateKeySyncDeferred, inContainer, isAgent bool) volumeConfigTransformer {
- 	return func(cfg configconfig.Config) ([]VolumeResource, error) {
- 		var volumeConfigurator func(*block.VolumeConfig) error
- 
-@@ -71,7 +75,7 @@ func GetStateVolumeTransformer(encryptionMeta *runtime.MetaKey, inContainer, isA
- 		} else {
- 			// STATE configuration should be always created, but it depends on the configuration presence
- 			if cfg != nil && cfg.Machine() != nil {
--				volumeConfigurator = manageStateConfigPresent(cfg)
-+				volumeConfigurator = manageStateConfigPresent(cfg, stateKeySyncDeferred)
- 			} else {
- 				volumeConfigurator = manageStateNoConfig(encryptionMeta, isAgent)
- 			}
-@@ -246,6 +250,10 @@ func manageStateNoConfig(encryptionMeta *runtime.MetaKey, isAgent bool) func(vc
- 				); err != nil {
- 					return fmt.Errorf("error converting encryption for %s: %w", constants.StatePartitionLabel, err)
- 				}
++// TestStopBeforeStart verifies that stopping a service which is loaded, but not started yet
++// doesn't block, and doesn't affect the following start (regression test).
++func TestStopBeforeStart(t *testing.T) {
++	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
++	defer cancel()
 +
-+				// the encryption config in META is only a hint to open the volume, the key slots are synced
-+				// with the encryption config of the machine configuration once it is acquired
-+				spec.Encryption.KeySyncDeferred = true
- 			} else {
- 				spec.Encryption = block.EncryptionSpec{}
- 			}
-@@ -255,7 +263,7 @@ func manageStateNoConfig(encryptionMeta *runtime.MetaKey, isAgent bool) func(vc
- 		WriterFunc()
- }
- 
--func manageStateConfigPresent(cfg configconfig.Config) func(vc *block.VolumeConfig) error {
-+func manageStateConfigPresent(cfg configconfig.Config, keySyncDeferred bool) func(vc *block.VolumeConfig) error {
- 	return func(vc *block.VolumeConfig) error {
- 		extraVolumeConfig, _ := cfg.Volumes().ByName(constants.StatePartitionLabel)
- 
-@@ -289,6 +297,11 @@ func manageStateConfigPresent(cfg configconfig.Config) func(vc *block.VolumeConf
- 			WithScrub(cfg, extraVolumeConfig).
- 			WithLocator(celmatch.VolumePartitionLabelOnSystemDisk(constants.StatePartitionLabel)).
- 			WithConvertEncryptionConfiguration(encryptionConfig).
-+			WithFunc(func(spec *block.VolumeConfigSpec) error {
-+				spec.Encryption.KeySyncDeferred = keySyncDeferred
++	services := system.NewServices(newRuntime(t))
++	t.Cleanup(func() { services.Shutdown(context.Background()) })
 +
-+				return nil
-+			}).
- 			Apply(vc.TypedSpec())
- 	}
- }
++	services.Load(&MockService{name: "notstarted"})
++
++	// there is nothing to stop yet
++	require.NoError(t, services.Stop(ctx, "notstarted"))
++
++	waitForServiceState(t, services, "notstarted", events.StateInitialized)
++
++	require.NoError(t, services.Start("notstarted"))
++
++	waitForServiceState(t, services, "notstarted", events.StateRunning)
++
++	// the service keeps running
++	time.Sleep(100 * time.Millisecond)
++
++	waitForServiceState(t, services, "notstarted", events.StateRunning)
++
++	require.NoError(t, services.Stop(ctx, "notstarted"))
++
++	waitForServiceState(t, services, "notstarted", events.StateFinished)
++}
++
++// TestStopWithRevDepsNotStarted verifies that a reverse dependency which was never started
++// doesn't delay stopping the service (regression test).
++func TestStopWithRevDepsNotStarted(t *testing.T) {
++	// less than the time to wait for the reverse dependencies
++	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
++	defer cancel()
++
++	services := system.NewServices(newRuntime(t))
++	t.Cleanup(func() { services.Shutdown(context.Background()) })
++
++	services.LoadAndStart(&MockService{name: "base"})
++	services.Load(&MockService{name: "dependent", dependencies: []string{"base"}})
++
++	waitForServiceState(t, services, "base", events.StateRunning)
++
++	require.NoError(t, services.StopWithRevDepenencies(ctx, "base"))
++
++	waitForServiceState(t, services, "base", events.StateFinished)
++	waitForServiceState(t, services, "dependent", events.StateInitialized)
++}
++
++// slowStopRunner reports that it was asked to stop, and stops only when it is allowed to.
++type slowStopRunner struct {
++	MockRunner
++
++	stoppingCh chan struct{}
++	allowCh    chan struct{}
++}
++
++func (r *slowStopRunner) Run(ctx context.Context, eventSink events.Recorder, onStart runner.OnStart) (runner.Status, error) {
++	status, err := r.MockRunner.Run(ctx, eventSink, onStart)
++
++	close(r.stoppingCh)
++	<-r.allowCh
++
++	return status, err
++}
++
++// TestStopServiceExitedAndRestarted verifies that Stop doesn't block on a service which exits on its own before it is
++// asked to stop, and is started again while the other services are still being stopped (regression test).
++func TestStopServiceExitedAndRestarted(t *testing.T) {
++	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
++	defer cancel()
++
++	services := system.NewServices(newRuntime(t))
++	t.Cleanup(func() { services.Shutdown(context.Background()) })
++
++	newSlowStopRunner := func() (*slowStopRunner, func()) {
++		r := &slowStopRunner{
++			stoppingCh: make(chan struct{}),
++			allowCh:    make(chan struct{}),
++		}
++
++		allow := sync.OnceFunc(func() { close(r.allowCh) })
++		t.Cleanup(allow)
++
++		return r, allow
++	}
++
++	exitCh := make(chan error)
++	dependentRunner, allowDependent := newSlowStopRunner()
++	otherDependentRunner, allowOtherDependent := newSlowStopRunner()
++
++	services.LoadAndStart(
++		&MockService{name: "base", runner: &MockRunner{exitCh: exitCh}},
++		&MockService{name: "dependent", dependencies: []string{"base"}, runner: dependentRunner},
++		&MockService{name: "other"},
++		&MockService{name: "other-dependent", dependencies: []string{"other"}, runner: otherDependentRunner},
++	)
++
++	waitForServiceState(t, services, "dependent", events.StateRunning)
++	waitForServiceState(t, services, "other-dependent", events.StateRunning)
++
++	errCh := make(chan error, 1)
++
++	go func() { errCh <- services.StopWithRevDepenencies(ctx, "base", "other") }()
++
++	<-dependentRunner.stoppingCh
++	<-otherDependentRunner.stoppingCh
++
++	// the dependent is still stopping, so the base service is not asked to stop yet
++	exitCh <- errors.New("exited")
++
++	waitForServiceState(t, services, "base", events.StateFailed)
++
++	// now it is the turn of the base service to be stopped, but it is not running
++	allowDependent()
++	
 ```
 
-**File**: `internal/app/machined/pkg/controllers/block/internal/volumes/volumeconfig/system_volumes_test.go` (modified, +23/-3)
+---
+
+### Incident Patch 2: `b75b5154` (2026-12-22)
+**Commit Message**: fix: don't wait for the boot partition when booted from a CD-ROM
+
+The kernel never creates partition devices for a CD-ROM, so the partitions
+of an ISO image are published without a device path. The boot disk
+controller ignored them while waiting for the boot partition, so each UEFI
+boot from a CD-ROM was blocked until the 30s timeout expired.
+
+End the wait when the boot partition is found on a CD-ROM: it never
+resolves to a boot disk, but there is nothing else to wait for.
+
+This fixes the integration-embedded test.
+
+Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
+
+**File**: `internal/app/machined/pkg/controllers/block/boot_disk.go` (modified, +3/-2)
 ```diff
-@@ -47,7 +47,7 @@ func TestGetSystemVolumeTransformers(t *testing.T) {
- 	ctx := context.Background()
- 	encryptionMeta := runtime.NewMetaKey(runtime.NamespaceName, runtime.MetaKeyTagToID(meta.StateEncryptionConfig))
+@@ -148,8 +148,9 @@ func (ctrl *BootDiskController) reconcile(ctx context.Context, r controller.Runt
+ 		return false, err
+ 	}
  
--	transformers := volumeconfig.GetSystemVolumeTransformers(ctx, encryptionMeta, false, false)
-+	transformers := volumeconfig.GetSystemVolumeTransformers(ctx, encryptionMeta, false, false, false)
- 	require.Len(t, transformers, 6, "should return 6 transformers")
+-	// only the volumes which might be the boot partition count (e.g. not a Talos disk image on a loop device)
+-	if !waiter.Discovered(logger, partitionUUID, bootpartition.UsablePartitionUUIDs(volumes)) {
++	// a Talos disk image on a loop device doesn't end the wait, but the installation media in a CD-ROM does:
++	// the boot partition is found, even though it can't be resolved to a boot disk
++	if !waiter.Discovered(logger, partitionUUID, bootpartition.BootPartitionUUIDs(volumes)) {
+ 		return false, nil
+ 	}
  
- 	var allResources []volumeconfig.VolumeResource //nolint:prealloc // this is a test
-@@ -85,6 +85,7 @@ func TestGetStateVolumeTransformer(t *testing.T) {
- 		name string
- 
- 		encryptionMeta *runtime.MetaKey
-+		keySyncDefer   bool
- 		inContainer    bool
- 		isAgent        bool
- 		cfg            *v1alpha1.Config
-@@ -124,6 +125,22 @@ func TestGetStateVolumeTransformer(t *testing.T) {
- 					assert.Equal(t, constants.StateMountPoint, vc.TypedSpec().Mount.TargetPath)
- 
- 					assert.NotEmpty(t, vc.TypedSpec().Provisioning)
-+					assert.False(t, vc.TypedSpec().Encryption.KeySyncDeferred)
-+				})
-+			},
-+		},
-+		{
-+			name:           "W/ config, key sync deferred",
-+			keySyncDefer:   true,
-+			encryptionMeta: nil,
-+			cfg:            &baseCfg,
-+			checkFunc: func(t *testing.T, resources []volumeconfig.VolumeResource) {
-+				require.Len(t, resources, 1)
-+
-+				testTransformFunc(t, resources[0].TransformFunc, func(t *testing.T, vc *block.VolumeConfig, err error) {
-+					require.NoError(t, err)
-+
-+					assert.True(t, vc.TypedSpec().Encryption.KeySyncDeferred)
- 				})
- 			},
- 		},
-@@ -170,7 +187,7 @@ func TestGetStateVolumeTransformer(t *testing.T) {
- 		t.Run(tc.name, func(t *testing.T) {
- 			t.Parallel()
- 
--			transformer := volumeconfig.GetStateVolumeTransformer(tc.encryptionMeta, tc.inContainer, tc.isAgent)
-+			transformer := volumeconfig.GetStateVolumeTransformer(tc.encryptionMeta, tc.keySyncDefer, tc.inContainer, tc.isAgent)
- 			resources, err := transformer(container.NewV1Alpha1(tc.cfg))
- 			require.NoError(t, err)
- 
-@@ -729,7 +746,7 @@ func TestStateVolumeTransformerWithEncryptionMeta(t *testing.T) {
- 	encryptionMeta := runtime.NewMetaKey(runtime.NamespaceName, runtime.MetaKeyTagToID(meta.StateEncryptionConfig))
- 	encryptionMeta.TypedSpec().Value = string(encryptionMetaMarshalled)
- 
--	transformer := volumeconfig.GetStateVolumeTransformer(encryptionMeta, false, false)
-+	transformer := volumeconfig.GetStateVolumeTransformer(encryptionMeta, false, false, false)
- 
- 	resources, err := transformer(nil)
- 	require.NoError(t, err)
-@@ -740,6 +757,9 @@ func TestStateVolumeTransformerWithEncryptionMeta(t *testing.T) {
- 
- 		// Encryption should be set from meta
- 		assert.NotEmpty(t, vc.TypedSpec().Encryption)
-+
-+		// the keys from meta are only used to open the volume, even if the sync wouldn't be deferred for the machine config
-+		assert.True(t, vc.TypedSpec().Encryption.KeySyncDeferred)
+```
+
+**File**: `internal/app/machined/pkg/controllers/block/boot_disk_test.go` (modified, +42/-0)
+```diff
+@@ -38,6 +38,48 @@ func TestBootDiskSuite(t *testing.T) {
  	})
  }
  
++// BootDiskNoWaitSuite uses timeouts which never expire, so that a test hitting one of the waits fails.
++type BootDiskNoWaitSuite struct {
++	ctest.DefaultSuite
++}
++
++func TestBootDiskNoWaitSuite(t *testing.T) {
++	t.Parallel()
++
++	suite.Run(t, &BootDiskNoWaitSuite{
++		Timeout: 10 * time.Second,
++		AfterSetup: func(suite *ctest.DefaultSuite) {
++			suite.Require().NoError(suite.Runtime().RegisterController(&blockctrls.BootDiskController{
++				BootPartitionWaitTimeout: time.Hour,
++				SettleTimeout:            time.Hour,
++			}))
++		},
++	})
++}
++
++func (suite *BootDiskNoWaitSuite) TestCDROM() {
++	bootPartition := runtimeres.NewBootPartitionStatus(runtimeres.NamespaceName, runtimeres.BootPartitionStatusID)
++	bootPartition.TypedSpec().PartitionUUID = testBootPartitionUUID
++	suite.Create(bootPartition)
++
++	// booted from an ISO image on a CD-ROM: the kernel doesn't create devices for its partitions
++	dv := block.NewDiscoveredVolume(block.NamespaceName, "sr0p2")
++	dv.TypedSpec().Type = "partition"
++	dv.TypedSpec().Parent = "sr0"
++	dv.TypedSpec().ParentDevPath = "/dev/sr0"
++	dv.TypedSpec().PartitionUUID = testBootPartitionUUID
++	suite.Create(dv)
++
++	discoveredVolumesStatus := block.NewDiscoveredVolumesStatus(block.NamespaceName, block.DiscoveredVolumesStatusID)
++	discoveredVolumesStatus.TypedSpec().Ready = true
++	suite.Create(discoveredVolumesStatus)
++
++	ctest.AssertResource(suite, block.BootDiskID, func(r *block.BootDisk, asrt *assert.Assertions) {
++		asrt.Empty(r.TypedSpec().DiskID)
++		asrt.Empty(r.TypedSpec().DevPath)
++	})
++}
++
+ func (suite *BootDiskSuite) createBootPartitionStatus() {
+ 	suite.createBootPartitionStatusWithUUID(testBootPartitionUUID)
+ }
 ```
 
----
-
-### Incident Patch 2: `3dd53294` (2026-12-21)
-**Commit Message**: fix: continue block discovery on EMEDIUMTYPE
-
-A secondary DRBD device can reject a read-only open while its peer is
-primary. Skip that device so discovery can scan the remaining devices
-and remove stale volumes.
-
-Closes #15348
-
-Signed-off-by: Mateusz Urbanek <[REDACTED_EMAIL]>
-
-**File**: `internal/app/machined/pkg/controllers/block/discovery.go` (modified, +8/-1)
+**File**: `internal/app/machined/pkg/controllers/block/internal/bootpartition/resolve.go` (modified, +15/-6)
 ```diff
-@@ -252,7 +252,7 @@ type (
- 	errDeviceGone struct{}
- )
+@@ -87,29 +87,38 @@ func ResolveDisk(partitionUUID string, volumes []Volume, disks []Disk) Resolutio
+ 	return resolution(candidates, devPaths)
+ }
  
--//nolint:gocyclo
-+//nolint:gocyclo,cyclop
- func (ctrl *DiscoveryController) probeDevice(ctx context.Context, r controller.Runtime, logger *zap.Logger, id string, device *block.Device, touchedIDs map[string]struct{}) error {
- 	logger = logger.With(zap.String("device", id))
- 	devPath := filepath.Join("/dev", id)
-@@ -268,6 +268,13 @@ func (ctrl *DiscoveryController) probeDevice(ctx context.Context, r controller.R
- 			return xerrors.NewTaggedf[errDeviceGone]("blockdevice %s is gone: %w", devPath, err)
- 		}
- 
-+		// A secondary DRBD device may refuse a read-only open while its peer is primary.
-+		if errors.Is(err, unix.EMEDIUMTYPE) {
-+			logger.Debug("device cannot be probed", zap.Error(err))
-+
-+			return xerrors.NewTaggedf[errProbeFailure]("failed to open blockdevice %s: %w", devPath, err)
-+		}
-+
- 		return fmt.Errorf("failed to open blockdevice %s: %w", devPath, err)
+-// disksWithPartition returns the disks (and their device paths) which hold the partition with the given UUID.
+ // Usable reports whether the volume might be the boot partition on the boot disk.
+ func (volume Volume) Usable() bool {
+ 	// a partition without a device (e.g. of an ISO image on a CD-ROM) can't be used
+ 	if volume.DevPath == "" || volume.Parent == "" {
+ 		return false
  	}
  
+-	// a disk image of Talos might be attached to a loop device, it's never the boot disk
+-	return !strings.HasPrefix(volume.Parent, "loop")
++	return !volume.onLoopDevice()
++}
++
++// onLoopDevice reports whether the volume is a partition of a loop device.
++//
++// A disk image of Talos might be attached to a loop device, it's never the boot disk.
++func (volume Volume) onLoopDevice() bool {
++	return strings.HasPrefix(volume.Parent, "loop")
+ }
+ 
+-// UsablePartitionUUIDs returns the partition UUIDs of the volumes which might be the boot partition (see Usable).
+-func UsablePartitionUUIDs(volumes []Volume) iter.Seq[string] {
++// BootPartitionUUIDs returns the partition UUIDs of the volumes the machine might have been booted from.
++//
++// This includes the partitions without a device (e.g. of an ISO image on a CD-ROM): such a partition never makes
++// a boot disk (see Usable), but if the machine was booted from it, there is nothing else to wait for.
++func BootPartitionUUIDs(volumes []Volume) iter.Seq[string] {
+ 	return func(yield func(string) bool) {
+ 		for _, volume := range volumes {
+-			if volume.Usable() && !yield(volume.PartitionUUID) {
++			if !volume.onLoopDevice() && !yield(volume.PartitionUUID) {
+ 				return
+ 			}
+ 		}
+ 	}
+ }
+ 
++// disksWithPartition returns the disks (and their device paths) which hold the partition with the given UUID.
+ func disksWithPartition(partitionUUID string, volumes []Volume) ([]string, map[string]string) {
+ 	var candidates []string
+ 
 ```
 
 ---
 
-### Incident Patch 3: `43d19165` (2026-12-20)
-**Commit Message**: fix: harden the LUKS header validation
+### Incident Patch 3: `89754bc6` (2026-12-16)
+**Commit Message**: fix: close DoH connections when the proxy is closed
 
-Import https://github.com/siderolabs/go-blockdevice/pull/173
+Closing the DNS-over-HTTPS proxy only closed the connections which were
+idle at that moment. A query or a health check still in progress left its
+HTTP/2 connection open until the idle timeout (90 seconds), and the health
+check wasn't interrupted at all.
 
+Interrupt the health check on close, let the queries in progress finish,
+and close all connections after the last one. Queries after close fail
+with `ErrClosed`, same as for the plain DNS and DNS-over-TLS proxy.
+
+This also fixes the intermittent goleak failure in the unit tests of the
+network controllers.
+
+Signed-off-by: Jens van de Wiel <[REDACTED_EMAIL]>
 Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
-**File**: `go.mod` (modified, +4/-4)
+**File**: `internal/pkg/dns/doh/doh.go` (modified, +65/-13)
 ```diff
-@@ -91,7 +91,7 @@ require (
- 	github.com/jeromer/syslogparser v1.1.0
- 	github.com/jsimonetti/rtnetlink/v2 v2.3.1-0.20261201114230-2a87fb8014a4
- 	github.com/jxskiss/base62 v1.1.0
--	github.com/klauspost/compress v1.20.5
-+	github.com/klauspost/compress v1.21.0
- 	github.com/klauspost/cpuid/v2 v2.4.2
- 	github.com/lestrrat-go/helium v0.12.0
- 	github.com/linode/go-metadata v0.3.1
-@@ -133,7 +133,7 @@ require (
- 	github.com/siderolabs/discovery-client v0.1.15
- 	github.com/siderolabs/gen v0.8.8
- 	github.com/siderolabs/go-adv v1.0.0
--	github.com/siderolabs/go-blockdevice/v2 v2.0.37
-+	github.com/siderolabs/go-blockdevice/v2 v2.0.38
- 	github.com/siderolabs/go-circular v0.2.3
- 	github.com/siderolabs/go-cmd v0.2.1
- 	github.com/siderolabs/go-copy v0.1.0
-@@ -180,9 +180,9 @@ require (
- 	golang.org/x/net v0.64.0
- 	golang.org/x/oauth2 v0.38.0
- 	golang.org/x/sync v0.25.0
--	golang.org/x/sys v0.50.0
-+	golang.org/x/sys v0.51.0
- 	golang.org/x/term v0.48.0
--	golang.org/x/text v0.44.0
-+	golang.org/x/text v0.45.0
- 	golang.org/x/time v0.16.0
- 	golang.zx2c4.com/wireguard/wgctrl v0.0.0-20241231184526-a9ab2273dd10
- 	google.golang.org/grpc v1.85.0
+@@ -50,6 +50,9 @@ const (
+ // nextProtos is the ALPN list of a DoH client (RFC 8484, section 5.2).
+ var nextProtos = []string{"h2", "http/1.1"}
+ 
++// ErrClosed is returned when the proxy is used after it was closed.
++var ErrClosed = errors.New("doh: proxy is closed")
++
+ // Proxy is a DoH upstream resolver.
+ //
+ // It satisfies both the [dns.Upstream] interface used by the resolver handler
+@@ -67,8 +70,26 @@ type Proxy struct {
+ 	httpClient *http.Client
+ 	probe      probe.Probe
+ 
+-	fails  atomic.Uint32
+-	closed atomic.Bool
++	// closed is canceled by Close: it interrupts the queries and the health check in progress,
++	// and closes all connections to the upstream.
++	closed context.Context //nolint:containedctx
++	cancel context.CancelFunc
++
++	fails atomic.Uint32
++}
++
++// upstreamConn is a connection which is closed when the proxy is closed.
++type upstreamConn struct {
++	net.Conn
++
++	stopWatch func() bool
++}
++
++// Close implements [net.Conn].
++func (c *upstreamConn) Close() error {
++	c.stopWatch()
++
++	return c.Conn.Close()
+ }
+ 
+ // NewProxy creates a new DoH proxy.
+@@ -84,19 +105,19 @@ func NewProxy(addr, serverName string) *Proxy {
+ 		url:        "https://" + serverName + path,
+ 	}
+ 
++	p.closed, p.cancel = context.WithCancel(context.Background())
++
+ 	transport := &http.Transport{
+ 		// Redirect direct dials to the upstream to the pre-resolved IP so DoH
+ 		// itself does not require recursive DNS. When http.Transport.Proxy
+ 		// returns a URL, address is the proxy's host:port — pass it through so
+ 		// HTTPS_PROXY is honored.
+ 		DialContext: func(ctx context.Context, network, address string) (net.Conn, error) {
+-			d := &net.Dialer{Timeout: dialTimeout}
+-
+ 			if host, _, err := net.SplitHostPort(address); err == nil && host == serverName {
+-				return d.DialContext(ctx, network, addr)
++				address = addr
+ 			}
+ 
+-			return d.DialContext(ctx, network, address)
++			return p.dial(ctx, network, address)
+ 		},
+ 		ForceAttemptHTTP2:     true,
+ 		IdleConnTimeout:       90 * time.Second,
+@@ -155,19 +176,43 @@ func (p *Proxy) Healthcheck() {
+ // Start sets the interval between health check probes.
+ func (p *Proxy) Start(duration time.Duration) { p.probe.Start(duration) }
+ 
+-// Close releases any idle connections held by the underlying transport.
++// Close stops the health checks, interrupts the queries in progress and closes the connections to the upstream.
+ func (p *Proxy) Close() {
+-	if p.closed.Swap(true) {
+-		return
+-	}
+-
+ 	p.probe.Stop()
++	p.cancel()
++}
++
++// withClose returns a context which is also canceled when the proxy is closed.
++func (p *Proxy) withClose(ctx context.Context) (context.Context, context.CancelFunc) {
++	ctx, cancel := context.WithCancel(ctx)
++	stop := context.AfterFunc(p.closed, cancel)
+ 
+-	if t, ok := p.httpClient.Transport.(*http.Transport); ok {
+-		t.CloseIdleConnections()
++	return ctx, func() {
++		stop()
++		cancel()
+ 	}
+ }
+ 
++// dial establishes a connection which is closed when the proxy is closed.
++//
++// [http.Transport.CloseIdleConnections] is not enough here: the transport finishes a dial in the background after
++// its request is canceled, and an HTTP/2 connection might be still busy for a moment after the response is read.
++// Either would leave a connection open until IdleConnTimeout.
++func (p *Proxy) dial(ctx context.Context, network, address string) (net.Conn, error) {
++	ctx, cancel := p.withClose(ctx)
++	defer cancel()
++
++	conn, err := (&net.Dialer{Timeout: dialTimeout}).DialContext(ctx, network, address)
++	if err != nil {
++		return nil, err
++	}
++
++	return &upstreamConn{
++		Conn:      conn,
++		stopWatch: context.AfterFunc(p.closed, func() { conn.Close() }), //nolint:errcheck
++	}, nil
++}
++
+ // Exchange sends the DNS query as a DoH POST request and returns the parsed
+ // response. It implements the [dns.Upstream] interface.
+ //
+@@ -189,6 +234,13 @@ func (p *Proxy) connect(ctx context.Context, req *dns.Msg) (*dns.Msg, error) {
+ 		return nil, errors.New("doh: nil request")
+ 	}
+ 
++	if p.closed.Err() != nil {
++		return nil, ErrClosed
++	}
++
++	ctx, cancel := p.withClose(ctx)
++	defer cancel()
++
+ 	// the ID is set to zero for HTTP cache friendliness (RFC 8484, section 4.1)
+ 	query := *req
+ 	query.Id = 0
 ```
 
-**File**: `go.sum` (modified, +8/-8)
+**File**: `internal/pkg/dns/doh/doh_test.go` (modified, +156/-0)
 ```diff
-@@ -1130,8 +1130,8 @@ github.com/kballard/go-shellquote v0.0.0-20180428030007-95032a82bc51/go.mod h1:C
- github.com/keybase/go-keychain v0.0.1 h1:way+bWYa6lDppZoZcgMbYsvC7GxljxrskdNInRtuthU=
- github.com/keybase/go-keychain v0.0.1/go.mod h1:PdEILRW3i9D8JcdM+FmY6RwkHGnhHxXwkPPMeUgOK1k=
- github.com/kisielk/gotool v1.0.0/go.mod h1:XhKaO+MFFWcvkIS/tQcRk01m1F5IRFswLeQ+oQHNcck=
--github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
--github.com/klauspost/compress v1.20.5/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
-+github.com/klauspost/compress v1.21.0 h1:sGk6j2IOVftytfzKQhHFlCqk29knNsn5S4tp4k0vNGw=
-+github.com/klauspost/compress v1.21.0/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
- github.com/klauspost/cpuid/v2 v2.4.2 h1:xRw7IZEsAgVCp6trS/DgWbTAqpixhmywgVgBjYGg1bQ=
- github.com/klauspost/cpuid/v2 v2.4.2/go.mod h1:19jmZ9mjzoF//ddRSUsv0zfBTJWh3QJh9FNxZTMrGxU=
- github.com/kr/fs v0.1.0/go.mod h1:FFnZGqtBN9Gxj7eW1uZ42v5BccTP0vu6NEaFoC2HwRg=
-@@ -1398,8 +1398,8 @@ github.com/siderolabs/go-adv v1.0.0 h1:ZWXnoGq1GKeEIkLSR4o6oKcayFsowZkJsWcyQqwPk
- github.com/siderolabs/go-adv v1.0.0/go.mod h1:nR6YwduJv56mZI1D3ow1Zok5lwefiM94hS0o1d6KmNc=
- github.com/siderolabs/go-api-signature v0.4.1 h1:SOLfNj82AkfbnNVfzwmNwn0ptgf1ICQhqDCwo0f7Yg8=
- github.com/siderolabs/go-api-signature v0.4.1/go.mod h1:bCjb/Ki2JTXpll91i47Djc0SW6KQNIIaL0hpFzxMIVk=
--github.com/siderolabs/go-blockdevice/v2 v2.0.37 h1:poXzSbFIjME8W3HKQjjng18cIsAcX6x+udmkSeCwBUo=
--github.com/siderolabs/go-blockdevice/v2 v2.0.37/go.mod h1:DxSN4wwugZLLTNDDbW4/1OMPcEsYQSwyOOomU5oaJFQ=
-+github.com/siderolabs/go-blockdevice/v2 v2.0.38 h1:DUlBNts2EmQ8Dhn5wV2OtPuEvPaKi2NJHd4CIdD4d28=
-+github.com/siderolabs/go-blockdevice/v2 v2.0.38/go.mod h1:zzXpp6BD2bGiQGk2pZRs3QWbCLhes04P6UHfJ5cQqHw=
- github.com/siderolabs/go-circular v0.2.3 h1:GKkA1Tw79kEFGtWdl7WTxEUTbwtklITeiRT0V1McHrA=
- github.com/siderolabs/go-circular v0.2.3/go.mod h1:YBN/q9YpQphUYnBtBgPsngauSHj1TEZfgQZWZVjk1WE=
- github.com/siderolabs/go-cmd v0.2.1 h1:499+nXoEKTtUnMvlXfiwMz2fudnunfB75dJR6AKYbAA=
-@@ -1978,8 +1978,8 @@ golang.org/x/sys v0.39.0/go.mod h1:OgkHotnGiDImocRcuBABYBEXf8A9a87e/uXjp9XT3ks=
- golang.org/x/sys v0.40.0/go.mod h1:OgkHotnGiDImocRcuBABYBEXf8A9a87e/uXjp9XT3ks=
- golang.org/x/sys v0.41.0/go.mod h1:OgkHotnGiDImocRcuBABYBEXf8A9a87e/uXjp9XT3ks=
- golang.org/x/sys v0.42.0/go.mod h1:4GL1E5IUh+htKOUEOaiffhrAeqysfVGipDYzABqnCmw=
--golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
--golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
-+golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
-+golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
- golang.org/x/telemetry v0.0.0-20240228155512-f48c80bd79b2/go.mod h1:TeRTkGYfJXctD9OcfyVLyj2J3IxLnKwHJR8f4D8a3YE=
- golang.org/x/telemetry v0.0.0-20240521205824-bda55230c457/go.mod h1:pRgIJT+bRLFKnoM1ldnzKoxTIn14Yxz928LQRYYgIN0=
- golang.org/x/telemetry v0.0.0-20250710130107-8d8967aff50b/go.mod h1:4ZwOYna0/zsOKwuR5X/m0QFOJpSZvAxFfkQT+Erd9D4=
-@@ -2042,8 +2042,8 @@ golang.org/x/text v0.32.0/go.mod h1:o/rUWzghvpD5TXrTIBuJU77MTaN0ljMWE47kxGJQ7jY=
- golang.org/x/text v0.33.0/go.mod h1:LuMebE6+rBincTi9+xWTY8TztLzKHc/9C1uBCG27+q8=
- golang.org/x/text v0.34.0/go.mod h1:homfLqTYRFyVYemLBFl5GgL/DWEiH5wcsQ5gSh1yziA=
- golang.org/x/text v0.35.0/go.mod h1:khi/HExzZJ2pGnjenulevKNX1W67CUy0AsXcNubPGCA=
--golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
--golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
-+golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
-+golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
- golang.org/x/time v0.0.0-20181108054448-85acf8d2951c/go.mod h1:tRJNPiyCQ0inRvYxbN9jk5I+vvW/OXSQhTDSoE431IQ=
- golang.org/x/time v0.0.0-20190308202827-9d24e82272b4/go.mod h1:tRJNPiyCQ0inRvYxbN9jk5I+vvW/OXSQhTDSoE431IQ=
- golang.org/x/time v0.0.0-20191024005414-555d28b269f0/go.mod h1:tRJNPiyCQ0inRvYxbN9jk5I+vvW/OXSQhTDSoE431IQ=
+@@ -11,6 +11,7 @@ import (
+ 	"net"
+ 	"net/http"
+ 	"net/http/httptest"
++	"os"
+ 	"sync/atomic"
+ 	"testing"
+ 	"time"
+@@ -137,6 +138,161 @@ func TestExchange(t *testing.T) {
+ 	require.Error(t, err)
+ }
+ 
++// blockingServer is a DoH server which holds the requests until released, and tracks its open connections.
++type blockingServer struct {
++	*httptest.Server
++
++	entered chan struct{}
++	release chan struct{}
++	open    atomic.Int32
++}
++
++func newBlockingServer(t *testing.T) *blockingServer {
++	t.Helper()
++
++	s := &blockingServer{
++		entered: make(chan struct{}, 1),
++		release: make(chan struct{}),
++	}
++
++	handler := &dohServer{}
++
++	s.Server = httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		s.entered <- struct{}{}
++
++		select {
++		case <-s.release:
++			handler.ServeHTTP(w, r)
++		case <-r.Context().Done():
++		}
++	}))
++	s.EnableHTTP2 = true
++	s.Config.ConnState = func(_ net.Conn, state http.ConnState) {
++		switch state { //nolint:exhaustive
++		case http.StateNew:
++			s.open.Add(1)
++		case http.StateClosed:
++			s.open.Add(-1)
++		}
++	}
++	s.StartTLS()
++
++	t.Cleanup(s.Close)
++
++	return s
++}
++
++func (s *blockingServer) newProxy(t *testing.T) *doh.Proxy {
++	t.Helper()
++
++	pool := x509.NewCertPool()
++	pool.AddCert(s.Certificate())
++
++	p := doh.NewProxy(s.Listener.Addr().String(), "example.com")
++	t.Cleanup(p.Close)
++
++	p.SetRootCAs(pool)
++
++	return p
++}
++
++func (s *blockingServer) waitEntered(t *testing.T) {
++	t.Helper()
++
++	select {
++	case <-s.entered:
++	case <-time.After(5 * time.Second):
++		t.Fatal("the request didn't reach the server")
++	}
++}
++
++func (s *blockingServer) assertNoConnections(t *testing.T) {
++	t.Helper()
++
++	assert.Eventually(t, func() bool { return s.open.Load() == 0 }, 2*time.Second, 10*time.Millisecond,
++		"connections should be closed")
++}
++
++func TestCloseIdle(t *testing.T) {
++	server := newBlockingServer(t)
++	close(server.release)
++
++	p := server.newProxy(t)
++
++	req := new(dns.Msg)
++	req.SetQuestion("example.com.", dns.TypeA)
++
++	_, err := p.Exchange(t.Context(), req, "udp")
++	require.NoError(t, err)
++
++	p.Close()
++	server.assertNoConnections(t)
++
++	_, err = p.Exchange(t.Context(), req, "udp")
++	require.ErrorIs(t, err, doh.ErrClosed)
++}
++
++// TestCloseDuringExchange verifies that a query in progress is interrupted, and doesn't leave its connection open.
++func TestCloseDuringExchange(t *testing.T) {
++	server := newBlockingServer(t)
++	p := server.newProxy(t)
++
++	req := new(dns.Msg)
++	req.SetQuestion("example.com.", dns.TypeA)
++
++	errCh := make(chan error, 1)
++
++	go func() {
++		_, err := p.Exchange(t.Context(), req, "udp")
++		errCh <- err
++	}()
++
++	server.waitEntered(t)
++	p.Close()
++
++	require.Error(t, <-errCh)
++	server.assertNoConnections(t)
++}
++
++// TestCloseDuringHealthcheck verifies that a health check stuck on the upstream is interrupted.
++func TestCloseDuringHealthcheck(t *testing.T) {
++	server := newBlockingServer(t)
++	p := server.newProxy(t)
++
++	p.Healthcheck()
++
++	server.waitEntered(t)
++	p.Close()
++
++	server.assertNoConnections(t)
++}
++
++// TestCloseDuringHandshake verifies that a connection stuck in the TLS handshake is closed.
++func TestCloseDuringHandshake(t *testing.T) {
++	ln, err := (&net.ListenConfig{}).Listen(t.Context(), "tcp", "127.0.0.1:0")
++	require.NoError(t, err)
++
++	t.Cleanup(func() { ln.Close() }) //nolint:errcheck
++
++	p := doh.NewProxy(ln.Addr().String(), "example.com")
++	t.Cleanup(p.Close)
++
++	p.Healthcheck()
++
++	conn, err := ln.Accept()
++	require.NoError(t, err)
++
++	t.Cleanup(func() { conn.Close() }) //nolint:errcheck
++
++	p.Close()
++
++	// the server never answers the handshake, so the read ends only when the client closes the connection
++	require.NoError(t, conn.SetReadDeadline(time.Now().Add(2*time.Second)))
++
++	_, err = io.Copy(io.Discard, conn)
++	require.NotErrorIs(t, err, os.ErrDeadlineExceeded)
++}
++
+ // TestDialContextRouting verifies that the transport's DialContext redirects
+ // direct dials to the upstream's pre-resolved IP, while passing through any
+ // other address unchanged (i.e. the http.Transport.Proxy hand-off when
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15373** (2026-12-22): release(v1.14.9): prepare release (@smira)
-- **PR #15372** (2026-12-21): fix: redact the Flannel backend PSK in BootstrapManifestsConfig (@fire833)
-- **PR #15369** (2026-12-21): chore: get ready for Talos 1.16 (@smira)
-- **PR #15368** (2026-12-21): backports: for v1.14.9 (@smira)
-- **PR #15367** (2026-12-21): fix: don't fail EthernetStatus on links without link settings (@smira)
-- **PR #15356** (2026-12-21): fix: use META hint about STATE encryption in read-only mode only (@smira)
+- **PR #15394** (2026-12-23): fix: don't block on stopping a service which is not running (@smira)
+- **PR #15393** (2026-12-23): release(v1.15.0): prepare release (@smira)
+- **PR #15392** (2026-12-23): feat: containerd 2.3.9 and pull issue (@smira)
+- **PR #15391** (closed): fix: skip DRBD devices in block discovery (@anisf)
+- **PR #15389** (2026-12-23): fix: set a default max headers size for http transport (@fire833)
+- **PR #15386** (2026-12-22): fix: limit cmdline size and count for cgroup reaping (@fire833)
 
 ---
 
@@ -2623,36 +2750,31 @@ Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. use META hint about STATE encryption in read-only mode only
+## X. don't block on stopping a service which is not running
 
 **RULE**:
-When implementing operations in `api/resource/definitions/block/block.proto`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/app/machined/pkg/system/service_runner.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `537ece15`: use META hint about STATE encryption in read-only mode only. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d615eb62`: don't block on stopping a service which is not running. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/resource/definitions/block/block.proto`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/app/machined/pkg/system/service_runner.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  // KeySyncDeferred defers the sync of the key slots with the configured keys:
-  // the volume is opened with the configured keys, but the key slots are left as is
-  // until the sync is no longer deferred.
-  bool key_sync_deferred = 8;
-  // EncryptionKeySyncPending indicates that the volume was opened, but the key slots were not synced yet with the configured keys.
-  bool encryption_key_sync_pending = 30;
+			return waitForService(svcrunner.instance, []StateEvent{StateEventUp}, dep)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+			return waitForService(instance, []StateEvent{StateEventUp}, dep)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `537ece15` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d615eb62` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

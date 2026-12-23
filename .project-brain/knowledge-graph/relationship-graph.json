@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-23T18:18:33.193Z",
+  "updated_at": "2026-12-23T21:16:39.437Z",
   "statistics": {
-    "total_nodes": 1196,
-    "total_edges": 417,
+    "total_nodes": 1197,
+    "total_edges": 418,
     "domain_distribution": {
       "D": 568,
       "M": 1,
-      "H": 322,
+      "H": 323,
       "J": 42,
       "K": 107,
       "L": 34,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 403,
+      "CONSTRAINED_BY_ARCHITECTURE": 404,
       "VERIFIED_BY_TEST": 10,
       "STYLED_BY_DESIGN": 4
     }
@@ -26657,6 +26657,29 @@
       ],
       "created_at": "2026-12-23T18:18:33.193Z",
       "updated_at": "2026-12-23T18:18:33.193Z"
+    },
+    "DOM-H-BA8FB429": {
+      "id": "DOM-H-BA8FB429",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "ci: add REVIEW.md, and skip the code pipeline for a PR that changes only agent f",
+      "summary": "Prevents defects observed in production commit `8b674073`: ci: add REVIEW.md, and skip the code pipeline for a PR that changes only agent fi -> When implementing operations in `.github/workflows/codeql.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions,",
+      "confidence": 0.86,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://falkordb-falkordb/falkordb-falkordb-learnings.md",
+        "source_version": "8b674073",
+        "observed_at": "2026-12-23T21:15:45.011Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (falkordb-falkordb)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-23T21:16:39.436Z",
+      "updated_at": "2026-12-23T21:16:39.436Z"
     }
   },
   "edges": [
@@ -30829,6 +30852,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-977D3638 [H] with Domain A",
       "created_at": "2026-12-23T18:18:33.193Z"
+    },
+    {
+      "id": "EDGE-80CE64F5CC96",
+      "sourceId": "DOM-H-BA8FB429",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-BA8FB429 [H] with Domain G",
+      "created_at": "2026-12-23T21:16:39.437Z"
     }
   ]
 }

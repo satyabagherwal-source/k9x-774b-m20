@@ -395,8 +395,8 @@
     "sourceUrl": "https://huggingface.co/SupersonicLabs/Julia-1",
     "sourceVersion": "hf-supersoniclabs-julia-1",
     "license": "Open-Source",
-    "contentHash": "d3e773eb2204cb6bdd48e40d4414d3fc4c85acadbabb258cf23bc3ff99930693",
-    "lastHarvestedAt": "2026-12-18T23:56:09.337Z",
+    "contentHash": "de054c8ed52e048fa9bb5a375b56e74c86b217a4de89ee0534874a280b55715d",
+    "lastHarvestedAt": "2026-12-23T21:15:43.801Z",
     "learningId": "learn-huggingface-supersoniclabs-julia-1"
   },
   "hf-apple-lensvlm-9b": {
@@ -2893,10 +2893,10 @@
     "repository": "FalkorDB/FalkorDB",
     "platform": "github",
     "sourceUrl": "https://github.com/FalkorDB/FalkorDB",
-    "sourceVersion": "cb23f0ca",
+    "sourceVersion": "8b674073",
     "license": "NOASSERTION",
-    "contentHash": "fe18272f597b7bba2d74457b82fd73c805996e0ca8e4ba2039bbaddf011a8991",
-    "lastHarvestedAt": "2026-12-23T04:51:48.876Z",
+    "contentHash": "c9d09b79162a2173b028b1fad53e40adb8a5dc29b021dccbea4122b0765f7815",
+    "lastHarvestedAt": "2026-12-23T21:15:47.385Z",
     "learningId": "learn-github-falkordb-falkordb"
   },
   "feathersjs-feathers": {
@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "80387464",
+    "sourceVersion": "76108ac9",
     "license": "MPL-2.0",
-    "contentHash": "019a803dfdd87eff8edf81c3d8b06572a45c4e8c0a89159a3c590685219473c4",
-    "lastHarvestedAt": "2026-12-22T14:59:54.089Z",
+    "contentHash": "bcc634f50291f46f8f2a541aaac35a45a240b382cda15472721f1fbc8abd9e99",
+    "lastHarvestedAt": "2026-12-23T21:15:55.558Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {

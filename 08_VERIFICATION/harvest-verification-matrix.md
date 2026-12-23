@@ -21405,3 +21405,7 @@
 | `CYCLE-20261223-SVJM` | `2026-12-23T20:47:08.722Z` | `Viggle/Qwen-Image-2.1-viggle-turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md` | Yes (`5289b043...`) |
 | `CYCLE-20261223-T98A` | `2026-12-23T20:47:26.458Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15671` | Yes (`30628b5a...`) |
 | `CYCLE-20261223-9K8W` | `2026-12-23T21:00:07.232Z` | `XingChen-AGI/Xing4.0-29B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-xing4.0-29b-a4b-learnings.md` | Yes (`4dcd3d28...`) |
+| `CYCLE-20261223-TMWI` | `2026-12-23T21:15:43.794Z` | `SupersonicLabs/Julia-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-supersoniclabs-julia-1-learnings.md` | Yes (`de054c8e...`) |
+| `CYCLE-20261223-TPO2` | `2026-12-23T21:15:47.378Z` | `FalkorDB/FalkorDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15672` | Yes (`c9d09b79...`) |
+| `CYCLE-20261223-TVZ4` | `2026-12-23T21:15:55.552Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15673` | Yes (`bcc634f5...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T21:16:39.444Z` | `falkordb-falkordb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-BA8FB429` [Domain H] | Yes (`4458cde1...`) |

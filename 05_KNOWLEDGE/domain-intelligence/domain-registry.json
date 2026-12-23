@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T21:00:23.627Z",
-  "total_records": 4695,
+  "last_updated": "2026-12-23T21:16:45.952Z",
+  "total_records": 4696,
   "domains": {
     "A": {
       "total": 60,
@@ -2605,7 +2605,7 @@
       ]
     },
     "H": {
-      "total": 1277,
+      "total": 1278,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3883,7 +3883,8 @@
         "DOM-H-5E03E9DA",
         "DOM-H-21156534",
         "DOM-H-C0D6C6DD",
-        "DOM-H-977D3638"
+        "DOM-H-977D3638",
+        "DOM-H-BA8FB429"
       ]
     },
     "I": {
@@ -10519,8 +10520,8 @@
       "title": "Research & Knowledge Intelligence: SupersonicLabs/Julia-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-supersoniclabs-julia-1-research-knowledge-intelligence-supersoniclabs-julia-1.md",
       "repository": "SupersonicLabs/Julia-1",
-      "content_hash": "bc87cdc79096c946f15ab1e1db0d1ea19eba034edf795f2e4db6bd3de392bdc3",
-      "created_at": "2026-12-18T23:56:09.663Z"
+      "content_hash": "e69c0ac47280e500585fe34633f3bc54233bf88ccfb410398593f08a39359e5d",
+      "created_at": "2026-12-23T21:15:44.370Z"
     },
     "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-core-invariants",
@@ -10537,8 +10538,8 @@
       "title": "Research & Knowledge Intelligence: hf-supersoniclabs-julia-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-supersoniclabs-julia-1-learnings-research-knowledge-intelligence-hf-supersoni.md",
       "repository": "hf-supersoniclabs-julia-1-learnings",
-      "content_hash": "eb99614a252939592cbf8d78a19fb8c0820cbcaf0b64d1b3eb3ab53b0fd9dfe8",
-      "created_at": "2026-12-18T23:56:54.895Z"
+      "content_hash": "cad612740e8622e2baeda4e20b08fc07dcbccbdabe01a719af0fd260a0178f53",
+      "created_at": "2026-12-23T21:16:42.311Z"
     },
     "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-learnings-core-invaria",
@@ -15400,8 +15401,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "a3d0c40b4e920aa23ab327718bb96e6f8bf00e102fbff2dd235a714f2bc76779",
-      "created_at": "2026-12-22T14:59:55.082Z"
+      "content_hash": "73373afd024b94cf5e4703da4fef54ddcd3de5a5d9f8979c6730cc6a8d13accc",
+      "created_at": "2026-12-23T21:15:56.557Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -15522,8 +15523,8 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-learnings-technical-construction-intelligence-siderolabs-talos-.md",
       "repository": "siderolabs-talos-learnings",
-      "content_hash": "884338bceaa3a4c628d50d7174f9119518a558185f81548114e507cd9b888371",
-      "created_at": "2026-12-22T15:00:45.026Z"
+      "content_hash": "b6b5d8c2b79ec6ae152ce709a2eebace810705f9bdb563a17bf22980206ceef3",
+      "created_at": "2026-12-23T21:16:45.952Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants",
@@ -21519,8 +21520,8 @@
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "repository": "FalkorDB/FalkorDB",
-      "content_hash": "2758a3473a0fb3906e65bc5bbabcd389aa0c04251ee768e470abf9586c08f20b",
-      "created_at": "2026-12-23T04:51:49.782Z"
+      "content_hash": "6bd6bae5ba530f568e6d909bda3d25e8e89fdb31e12b8dd07b5858131223c3c8",
+      "created_at": "2026-12-23T21:15:48.412Z"
     },
     "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants",
@@ -21537,8 +21538,8 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-learnings-technical-construction-intelligence-falkordb-falkord.md",
       "repository": "falkordb-falkordb-learnings",
-      "content_hash": "92503e00eab435c14573afbf8f00f9c92e3d7f9c78957d911f92b5493b490224",
-      "created_at": "2026-12-23T04:52:08.101Z"
+      "content_hash": "bf600afd09d72497c70557dc80ab54b4532a0ed008d56dacb820cf13f3f14fc7",
+      "created_at": "2026-12-23T21:16:40.707Z"
     },
     "DOM-D-04368044": {
       "record_id": "DOM-D-04368044",
@@ -85213,6 +85214,48 @@
       "repository": "ryze-ai-adgent-marketing-engineering-skills-learnings",
       "content_hash": "fc7af3e9bb7f729c8b1358fbc3e9e710d6c436b47e0b69a2601dbc2191ea8b42",
       "created_at": "2026-12-23T20:47:33.985Z"
+    },
+    "DOM-H-BA8FB429": {
+      "record_id": "DOM-H-BA8FB429",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "ci: add REVIEW.md, and skip the code pipeline for a PR that changes only agent f",
+      "content": "When implementing operations in `.github/workflows/codeql.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "4458cde1016253b69b621b491d67c5bb21d1b958d7e9a43fe4bf655dc69ad91b",
+      "summary": "Prevents defects observed in production commit `8b674073`: ci: add REVIEW.md, and skip the code pipeline for a PR that changes only agent fi -> When implementing operations in `.github/workflows/codeql.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions,",
+      "provenance": {
+        "source_uri": "project://falkordb-falkordb/falkordb-falkordb-learnings.md",
+        "source_version": "8b674073",
+        "observed_at": "2026-12-23T21:15:45.011Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (falkordb-falkordb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of falkordb-falkordb"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.86,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-23T21:16:39.362Z"
     }
   }
 }

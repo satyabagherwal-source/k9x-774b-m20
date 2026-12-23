@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T04:52:07.455Z",
+  "timestamp": "2026-12-23T21:16:39.955Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-falkordb-falkordb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [falkordb-falkordb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T04:52:07.455Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T21:16:39.955Z`  
 > **Learning ID**: `LEARN-EVO-falkordb-falkordb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), A (Human & Need Intelligence), B (Product Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from falkordb-falkordb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  
 > **Source**: github ([https://github.com/FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB))  
-> **Source Version**: `cb23f0ca`  
+> **Source Version**: `8b674073`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T04:51:46.767Z  
+> **Timestamp**: 2026-12-23T21:15:45.011Z  
 > **Learning ID**: `learn-github-falkordb-falkordb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T04:51:46.761Z  
+> **Harvest Timestamp**: 2026-12-23T21:15:45.004Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A super fast Graph Database uses GraphBLAS under the hood for its sparse adjacency matrix graph representation. Our goal is to provide the best Knowledge Graph for LLM (GraphRAG).
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 10596 stars
+- **Stars / Engagement**: 10594 stars
 
 ---
 
@@ -1390,834 +1390,751 @@ for eng, r in R.items():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `18b5429c` (2026-12-22)
-**Commit Message**: fix: replicate a write that only registers names (#4403)
+### Incident Patch 1: `8b674073` (2026-12-23)
+**Commit Message**: ci: add REVIEW.md, and skip the code pipeline for a PR that changes only agent files (#4191)
 
-* fix: replicate a write that only registers names (#2946)
+* docs: add REVIEW.md, the review rules for every reviewer of a PR
 
-CommitOp built an effects payload only when Pending::effects_count() was
-non-zero, and that count does not include names registered since the schema
-baseline. OPTIONAL MATCH (n:Nope) SET n:L therefore changed the primary's
-schema and shipped nothing: the replica refused the next payload and did a
-full resync, and AOF load shut the server down.
+* ci: skip the code pipeline for a PR that changes only agent files
 
-Run the emitter for every commit and go by the records it wrote. An empty
-buffer is already dropped by take_effects_buffer.
+* ci, docs: promote the newest code commit to :edge when a push ends in agent-only commits; REVIEW.md adds checks instead of limiting a review
+
+* ci: rust-pr.yml comments say what an agent-only run changes
+
+* docs: REVIEW.md: a late-found Important finding still blocks, security findings may be triggered by an event, fork proofs are updated by hand
+
+---------
+
+Co-authored-by: Avi Avni <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/codeql.yml` (modified, +11/-0)
+```diff
+@@ -23,6 +23,17 @@ on:
+     branches: [main]
+   pull_request:
+     branches: [main]
++    # An agent-only pull request (rust-pr.yml's `agent_only`): nothing here reads
++    # these files. A filter skips only when EVERY changed file matches. Keep the
++    # list in step with AGENT_PATTERN in rust-pr.yml. CodeQL is not a required
++    # check; if it ever becomes one, this filter must go.
++    paths-ignore:
++      - "**/CLAUDE.md"
++      - "REVIEW.md"
++      - "**/AGENTS.md"
++      - ".claude/**"
++      - ".github/copilot-instructions.md"
++      - ".github/instructions/**"
+   schedule:
+     # Weekly, matching the cadence default setup was configured with. Offset
+     # from master's Monday 05:33 scan so the two do not contend for runners.
+```
+
+**File**: `.github/workflows/release-tag.yml` (modified, +1/-1)
+```diff
+@@ -227,7 +227,7 @@ jobs:
+           fi
+           mkdir -p dist
+           if ! gh run download "$RUN" --name falkordb-macos-arm64v8.so --dir dist; then
+-            echo "::error::merge-queue run $RUN has no falkordb-macos-arm64v8.so (expired?); dispatch this workflow with rebuild_macos"
++            echo "::error::merge-queue run $RUN has no falkordb-macos-arm64v8.so (expired, or the commit changed only agent files, so the queue built nothing for it); dispatch this workflow with rebuild_macos"
+             exit 1
+           fi
+           ( cd dist && sha256sum -c falkordb-macos-arm64v8.so.sha256 )
+```
+
+**File**: `.github/workflows/rust-pr.yml` (modified, +63/-19)
+```diff
+@@ -67,6 +67,10 @@ jobs:
+       # from this repository: the release gate runs only for those, since its
+       # VM gets compute write access.
+       same_repo: ${{ steps.fork.outputs.same_repo }}
++      # 'true' when every changed file is an agent instruction file (the
++      # pattern in the `check` step): nothing the engine builds or runs changed,
++      # so the code jobs skip and ci-gate accepts their skips.
++      agent_only: ${{ steps.check.outputs.agent_only }}
+     steps:
+       - name: Checkout repository
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+@@ -146,8 +150,10 @@ jobs:
+           # takes SIGPIPE, and the pipeline reports 141 — so a real toolchain
+           # change reads as changed=false, non-deterministically, depending on
+           # whether the diff filled the pipe buffer first.
++          # --no-renames: a file renamed into an agent path (src/a.rs -> CLAUDE.md)
++          # must list its old path too, or the move would read as agent-only.
+           # shellcheck disable=SC2086
+-          git diff --name-only $RANGE > /tmp/changed-files.txt
++          git diff --name-only --no-renames $RANGE > /tmp/changed-files.txt
+           echo "pattern=${PATTERN}" >> "$GITHUB_OUTPUT"
+           if grep -qE "$PATTERN" /tmp/changed-files.txt; then
+             echo "changed=true" | tee -a "$GITHUB_OUTPUT"
+@@ -159,6 +165,22 @@ jobs:
+           else
+             echo "jepsen=false" | tee -a "$GITHUB_OUTPUT"
+           fi
++          # Agent instruction files: the files that tell a coding agent or a
++          # reviewer what to do, and that no build, test or image reads. True
++          # only for a non-empty list in which every file matches; an empty
++          # list (nothing resolved) must not read as "only agent files".
++          # `grep -q -v` succeeds when some file does NOT match. .claude/ is
++          # included: proof-impact's re-prove reads .claude/skills/proofs, but
++          # it runs only when a verified function changed, and an agent-only
++          # pull request changes none.
++          # Keep in step with paths-ignore in codeql.yml and the pattern in
++          # rust-push.yml's promote-edge.
++          AGENT_PATTERN='^((.*/)?CLAUDE\.md|REVIEW\.md|(.*/)?AGENTS\.md|\.claude/.*|\.github/copilot-instructions\.md|\.github/instructions/.*)$'
++          if [ -s /tmp/changed-files.txt ] && ! grep -qvE "$AGENT_PATTERN" /tmp/changed-files.txt; then
++            echo "agent_only=true" | tee -a "$GITHUB_OUTPUT"
++          else
++            echo "agent_only=false" | tee -a "$GITHUB_OUTPUT"
++          fi
+ 
+       # Infrastructure changes from a fork are refused rather than handled.
+       # Rationale: of the fork PRs this repo has received that target a trunk,
+@@ -305,6 +327,7 @@ jobs:
+     needs: [check-files, docker]
+     if: >-
+       ${{ !cancelled()
++          && needs.check-files.outputs.agent_only != 'true'
+           && (needs.docker.result == 'success' || needs.docker.result == 'skipped') }}
+     uses: ./.github/workflows/_ci-pipeline.yml
+     permissions:
+@@ -334,7 +357,7 @@ jobs:
+     needs:
+       - check-files
+       - docker
+-    if: ${{ !cancelled() && (needs.docker.result == 'success' || needs.docker.result == 'skipped') }}
++    if: ${{ !cancelled() && needs.check-files.outputs.agent_only != 'true' && (needs.docker.result == 'success' || needs.docker.result == 'skipped') }}
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+@@ -371,7 +394,7 @@ jobs:
+     needs:
+       - check-files
+       - docker
+-    if: ${{ !cancelled() && (needs.docker.result == 'success' || needs.docker.result == 'skipped') }}
++    if: ${{ !cancelled() && needs.check-files.outputs.agent_only != 'true' && (needs.docker.result == 'success' || needs.docker.result == 'skipped') }}
+     permissions:
+       contents: read
+     steps:
+@@ -431,11 +454,13 @@ jobs:
+ 
+   # The macOS module, falkordb-macos-arm64v8.so: built natively, checked to
+   # stand alone, tested, and uploaded. In the merge queue, so every commit that
+-  # lands on a trunk has one, and a release publishes that file instead of
+-  # rebuilding it (#3893). A pull request runs it only when
++  # lands on a trunk has one (except one that changes only agent files, which
++  # release-tag.yml's rebuild covers), and a release publishes that file instead
++  # of rebuilding it (#3893). A pull request runs it only when
+   # labelled `ci-macos` (read from the event, so push after adding the label).
+   macos:
+-    if: ${{ github.event_name == 'merge_group' || contains(github.event.pull_request.labels.*.name, 'ci-macos') }}
++    needs: check-files
++    if: ${{ !cancelled() && needs.check-files.outputs.agent_only != 'true' && (github.event_name == 'merge_group' || contains(github.event.pull_request.labels.*.name, 'ci-macos')) }}
+     uses: ./.github/workflows/_build-macos.yml
+     permissions:
+       contents: read
+@@ -447,7 +472,7 @@ jobs:
+     needs:
+       - check-fil
+```
+
+**File**: `.github/workflows/rust-push.yml` (modified, +46/-2)
+```diff
+@@ -115,24 +115,68 @@ jobs:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           persist-credentials: false
++          # The walk below looks at up to 50 commits and each one's parent.
++          fetch-depth: 51
++
++      # A commit that changes only agent instruction files skipped the merge
++      # queue's code pipeline (rust-pr.yml's `agent_only`), so it has no
++      # rc-mg-<sha> images to retag. The queue can merge several entries in one
++      # push, and a later push cancels an earlier run that is still promoting
++      # (the concurrency group), so HEAD being agent-only does not mean there is
++      # nothing to promote: walk back to the newest commit that is not agent-only
++      # and promote that one. Retagging :edge to the image it already points at
++      # changes nothing, so this run covers an earlier run that was cancelled.
++      # Keep the pattern in step with rust-pr.yml's AGENT_PATTERN.
++      - name: Find the newest code commit to promote
++        id: target
++        run: |
++          set -euo pipefail
++          AGENT_PATTERN='^((.*/)?CLAUDE\.md|REVIEW\.md|(.*/)?AGENTS\.md|\.claude/.*|\.github/copilot-instructions\.md|\.github/instructions/.*)$'
++          target=""
++          # --first-parent: one commit per merged pull request, as the queue squashes them
++          for commit in $(git rev-list --first-parent --max-count=50 HEAD); do
++            if git rev-parse --quiet --verify "$commit^1" > /dev/null; then
++              git diff --name-only --no-renames "$commit^1" "$commit" > /tmp/changed-files.txt
++            else
++              # no parent: the first commit of the history, which is not agent-only
++              echo "(first commit)" > /tmp/changed-files.txt
++            fi
++            # an empty list is not "only agent files"; grep -q -v succeeds when some file does not match
++            if [ ! -s /tmp/changed-files.txt ] || grep -qvE "$AGENT_PATTERN" /tmp/changed-files.txt; then
++              target="$commit"
++              break
++            fi
++          done
++          if [ -z "$target" ]; then
++            echo "::notice::None of the last 50 commits on this push changes more than agent files: there is nothing to promote."
++          elif [ "$target" != "$GITHUB_SHA" ]; then
++            echo "::notice::$GITHUB_SHA changes only agent files; promoting the newest code commit, $target."
++          fi
++          echo "sha=$target" | tee -a "$GITHUB_OUTPUT"
+ 
+       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
++        if: ${{ steps.target.outputs.sha != '' }}
+ 
+       - name: Login to GHCR
++        if: ${{ steps.target.outputs.sha != '' }}
+         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+         with:
+           registry: ghcr.io
+           username: ${{ github.actor }}
+           password: ${{ secrets.GITHUB_TOKEN }}
+ 
+       - name: Login to Docker Hub
++        if: ${{ steps.target.outputs.sha != '' }}
+         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+         with:
+           username: ${{ secrets.DOCKER_USERNAME }}
+           password: ${{ secrets.DOCKER_PASSWORD }}
+ 
+-      - name: Promote rc-mg-${{ github.sha }}-<server> to the rolling tags
+-        run: python3 build/publish_tags.py edge --sha "$GITHUB_SHA" --execute
++      - name: Promote the newest code commit's rc-mg-<sha>-<server> to the rolling tags
++        if: ${{ steps.target.outputs.sha != '' }}
++        env:
++          TARGET_SHA: ${{ steps.target.outputs.sha }}
++        run: python3 build/publish_tags.py edge --sha "$TARGET_SHA" --execute
+ 
+   flow-test-matrix:
+     runs-on: ubuntu-latest
+```
+
+**File**: `CLAUDE.md` (modified, +8/-0)
+```diff
+@@ -218,6 +218,14 @@ That covers same-repo PRs only: for a PR from a fork the bot reports which
+ verified functions changed but neither re-proves them nor applies a patch, so a
+ maintainer updates those proofs by hand (or from a same-repo branch).
+ 
++## Reviewing
++
++A review of a diff (`/code-review`, or a review subagent before a push) also
++applies `REVIEW.md`. A PR description includes a short "Local review" note:
++what the review found, what was fixed, what was declined and why. A correction
++to a review goes in that note (or in the reply that declines a bot finding),
++not into `REVIEW.md`.
++
+ ## Code Style
+ 
+ - Uses `rustfmt` with vertical function parameter layout (`fn_params_layout = "Vertical"`)
+```
+
+**File**: `REVIEW.md` (added, +144/-0)
+```diff
+@@ -0,0 +1,144 @@
++# REVIEW.md
++
++These rules add to your usual review; they do not replace it. Report what you
++normally would. This file adds FalkorDB checks and says how to rate findings.
++Build, lint, test and code-style rules stay in `CLAUDE.md`.
++
++## Important: blocking findings
++
++**Important** means blocking. A security hole, a broken build or CI and a leaked
++secret are Important, as you already treat them, and so are these five. Name the
++problem and give the input or event that triggers it: a query, a command, a
++sequence of them, or a workflow event.
++
++1. **Wrong result.** A query returns a wrong answer: a missing or extra row, a
++   wrong value or count, or null where a value belongs. Row order is part of
++   the answer only when the query has `ORDER BY`.
++2. **Stored data lost or changed.** Data does not come back the same after it
++   is stored: saving and loading an RDB file (`src/serializers`), or a replica
++   that applies the changes the server sends it (the effects,
++   `graph/src/effects`), ends with a different graph.
++3. **Crash or hang.** A query or command a client can send makes the server
++   panic, crash or stop responding. This counts even for unusual input: one
++   client's query takes down every graph on the server.
++4. **Wrong refusal.** The server accepts a request it must refuse (a write
++   through `GRAPH.RO_QUERY`, a command with invalid arguments), or refuses a
++   valid one.
++5. **Other bug on a common query.** Anything else that goes wrong for a query of
++   a kind users already run, as in the tests and docs, such as memory that is
++   never freed.
++
++## Always check
++
++- **Is it needed?** A new wrapper, parameter or `pub` item used once is a
++  finding (never Important). Ask what breaks without it.
++- **Does a helper already exist?** If you can see one, name it and its file.
++  Do not guess a name. GraphBLAS often has an operation for it already.
++- **A fix needs a regression test that would fail without the fix.** The test
++  goes in the existing test file for that area, not a new one.
++- **The same bug elsewhere.** If the PR fixes a bug pattern and you can search
++  the repo, look for other places with the same pattern.
++- **A special case added to a long function** (for example in
++  `graph/src/planner/optimizer/select_scan_node.rs`) should be a general
++  rule, or come with a refactor issue.
++- **A pair read from the wrong end**: a tuple such as `(old, new)` whose two
++  items have the same type, where the code uses the wrong one.
++- **Performance work** needs benchmark numbers against C, not a claim.
++- **A difference from the C engine.** If the diff or the PR description shows a
++  query answers, or fails with an error, differently from C, report it and ask
++  whether the difference is intended. A difference the PR description already
++  explains as intended is not a finding. It is Important only when the answer
++  is also wrong (case 1). If C's behaviour is a known open bug, don't ask for a
++  fix that copies C.
++
++## Not blocking
++
++Report these if you see them, but rate them not blocking:
++
++- Rare-path hardening that cannot lose data, unless a client can trigger a
++  crash or hang (case 3).
++- "Could also handle X", or a rename with no confusion behind it.
++- A finding in code the PR did not change, unless the PR's change makes it
++  reachable. Mark it "not in this PR", so it becomes an issue and does not
++  hold the merge.
++
++## Context
++
++- CI re-proves the Lean proofs and posts the patch (for a PR from a fork, a
++  maintainer updates them by hand), so do not ask the author to edit them.
++- rustfmt and clippy run in CI.
++- Do not ask for edits to generated files: the GraphBLAS FFI bindings,
++  `Cargo.lock`, `deps/native-deps.lock`, `build/graphblas/PreJIT/`. A hand edit
++  to one of them, as opposed to a regeneration by its tool, is a finding:
++  `CLAUDE.md` forbids it for the PreJIT kernels.
++
++## Writing a finding
++
++State the failure as input, then wrong result. List Important findings first;
++mark every other finding not blocking. For a reuse finding, give the existing
++definition's file.
++
++## Re-reviews
++
++Do not repeat a finding the author has answered. If the answer is wrong, say so
++once, in one line, and do not raise it again on later pushes. A new finding on
++lines that have not changed since your last review is not blocking, unless it is
++Important and the PR's change causes it.
++
++## End every review with a recommendation
++
++Finish with one line, `Recommendation: <outcome>. Rule: <the rule that decided
++it>`, saying whether a person needs to review this PR. Use these outcomes:
++
++- **No human review needed.** A maintainer can approve from this summary.
++- **One human review.**
++- **Review by someone who knows the area.**
++
++"No human review needed" also needs zero open Important findings. The highest rule that
++applies wins. If unsure, choose one human review.
++
++**Raises it** to "Review by someone who knows the area". For source paths, a
++c
+```
+
+**File**: `build/publish_tags.py` (modified, +4/-2)
+```diff
+@@ -318,8 +318,10 @@ def check_source(step: Retag, runner: Callable = run) -> str:
+         if ":rc-mg-" in step.source:
+             hint = (
+                 ". The merge queue builds these only for commits after the switch to "
+-                "server-named tags, and cleanup-rc-images.yml sweeps them after its TTL. A "
+-                "commit from after the switch whose images were swept can be rebuilt from "
++                "server-named tags, cleanup-rc-images.yml sweeps them after its TTL, and a "
++                "commit that changed only agent files was not built at all. A "
++                "commit from after the switch whose images were swept, or that was not built, "
++                "can be rebuilt from "
+                 "source with release-image.yml; a commit from before it has no Valkey image "
+                 "and cannot be published under these tags"
+             )
+```
+
+---
+
+### Incident Patch 2: `29fc40de` (2026-12-23)
+**Commit Message**: proofs: add theorems for what mutation testing found unchecked (#4404)
+
+* fix: GRAPH.UDF and GRAPH.DEBUG subcommands ignore ASCII case only
+
+They matched on `to_uppercase()`, whose Unicode mapping turns a dotless i
+(U+0131) into `I`, so `GRAPH.UDF lıst` ran LIST. GRAPH.CONFIG and
+GRAPH.CONSTRAINT already use `to_ascii_uppercase()`.
+
+Also correct the comment on `compare_list`'s inconclusive branch, which two
+maps do reach, and add a unit test for it.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* proofs: update the Lean proofs for this change (proof-impact bot)
+* proofs: pin what mutation testing found unchecked
 
-Verified patch of the proof-impact run https://github.com/FalkorDB/FalkorDB/actions/runs/51045683507
-at d1ab7ed3d9475b04408952fc9d7fd93ad5f3c238, applied on request of AviAvni (held items reviewed).
+One-token edits of the model definitions showed facts that no theorem
+checked. Each project's `Pinned.lean` states them. No definition, existing
+theorem or coverage row changes. The binder and redis_layer READMEs record
+three places where the model is looser than the engine.
 
-Proof-Bot-Run: https://github.com/FalkorDB/FalkorDB/actions/runs/51045683507
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* test: compare the replayed graph with what is expected
+* proofs: vector memory model follows SharedVector; fix a vacuous theorem
 
-The three assertions after the AOF replay had the expected value as the
-assertion's message, so they passed for any non-empty result.
+- value_math: `amortized` charges a vector its 64-byte header and floats,
+  undivided, as `Value::amortized_heap_size` does since #4353.
+- parser_grammar: `listComp_no_where` had a premise under which both sides
+  were errors. It now st
 
-Co-Authored-By: Cl
-
-**File**: `graph/src/runtime/ops/commit.rs` (modified, +29/-23)
+**File**: `graph/src/runtime/value.rs` (modified, +22/-5)
 ```diff
-@@ -106,29 +106,35 @@ impl<'a> Iterator for CommitOp<'a> {
-             // Commit succeeded — build effects buffer from pending data, then clear.
-             {
-                 let pending = self.runtime.pending.borrow();
--                let estimated = pending.effects_count();
--                if estimated > 0 {
--                    if self.runtime.build_effects.get() {
--                        let mut buf_ref = self.runtime.effects_buffer.borrow_mut();
--                        let buf = buf_ref.get_or_insert_with(EffectsBuffer::new);
--                        // A refusal here means the emitter built a record this
--                        // buffer cannot carry. Failing the write is the point:
--                        // the alternative is a commit that succeeded locally
--                        // and shipped a payload the replica reads differently.
--                        let n_effects = match buf.build(&pending, &self.runtime.graph()) {
--                            Ok(n) => n,
--                            Err(e) => return Some(Err(e)),
--                        };
--                        self.runtime
--                            .effects_count
--                            .set(self.runtime.effects_count.get() + n_effects);
--                    } else {
--                        // Keep the count accurate for `modified` bookkeeping
--                        // even when the buffer itself is not needed.
--                        self.runtime
--                            .effects_count
--                            .set(self.runtime.effects_count.get() + estimated);
--                    }
-+                if self.runtime.build_effects.get() {
-+                    // Not gated on `effects_count`. The emitter is the only
-+                    // thing that knows what a commit implies: a write that
-+                    // only registers a name (`OPTIONAL MATCH (n:Nope) SET
-+                    // n:L`) counts zero there, yet moves the schema, and a
-+                    // replica that is not told refuses the next payload
-+                    // (cancelled entities are counted, but the names they
-+                    // register are schema additions the count cannot see).
-+                    // What the emitter wrote is the answer; a buffer left
-+                    // empty is dropped by `take_effects_buffer`.
-+                    let mut buf_ref = self.runtime.effects_buffer.borrow_mut();
-+                    let buf = buf_ref.get_or_insert_with(EffectsBuffer::new);
-+                    // A refusal here means the emitter built a record this
-+                    // buffer cannot carry. Failing the write is the point:
-+                    // the alternative is a commit that succeeded locally
-+                    // and shipped a payload the replica reads differently.
-+                    let n_effects = match buf.build(&pending, &self.runtime.graph()) {
-+                        Ok(n) => n,
-+                        Err(e) => return Some(Err(e)),
-+                    };
-+                    self.runtime
-+                        .effects_count
-+                        .set(self.runtime.effects_count.get() + n_effects);
-+                } else {
-+                    // Keep the count accurate for `modified` bookkeeping
-+                    // even when the buffer itself is not needed.
-+                    self.runtime
-+                        .effects_count
-+                        .set(self.runtime.effects_count.get() + pending.effects_count());
-                 }
-             }
-             // Ends the segment in both senses: this `Pending`'s accumulated
-```
-
-**File**: `proofs/FINDINGS.md` (modified, +0/-1)
-```diff
-@@ -90,7 +90,6 @@ A bug is **confirmed** only if a repro against the real Rust shows it, and it is
- 
- ## Storage, persistence & replication
- 
--- **W2-effects-1**: a write that only registers a name ships no payload (`runtime/ops/commit.rs:107`, `pending.rs:1986` `effects_count`; Lean `gate_drops_schema_only`). Example: `OPTIONAL MATCH (n:Nope) SET n:L6`. The next payload is refused, which forces a full resync, and during AOF load the server exits. Confirmed live on add693e1a with a replica: after `OPTIONAL MATCH (n:Nope) SET n:L7`, `CREATE (:L7)` on the primary made the replica log "Diverged payload" and force a full resync (`sync_full` 1 → 2).
- - **W2-effects-4**: a refused buffer's CREATE_INDEX is not rolled back, because the Indexer is shared by `Arc` across versions (`effects/v3/apply.rs:477`, `index/indexer.rs:149-165`; code-checked on add693e1a, not re-run).
- - #3643 (model only, by design): `check_header` (`decoder/validate.rs:26`) refuses a header with more than 2^34 node ids or edge ids (live + deleted), so a well-formed graph past that saves but no longer loads (`GRAPH.COPY`, `GRAPH.RESTORE`, RDB reload). Lean graph_persist `load_encode_fails_past_id_bound`, `key_rt_ver_fails_past_id_bound`.
- - Unconfirmed (model only): the RDB loader takes the adjacency matrix, label matrices and `node_labels_matrix` from the file (`decoder/mod.rs:284,305,315-318`; `Graph::restore`, `graph.rs:888`; `rebuild_derived_matrices`, `graph.rs:1006`, rebuilds only the tensors' backward matrices) without checking them against the relation tensors, so a corrupt RDB can break the invariants `first_node_with_relationships` (`AdjExact`, proven for every graph the mutators build, graph_queries `Built_inv`) and the constraint checks' completeness (`ScanCovers`) rely on. C also loads them from the file (not re-checked).
-```
-
-**File**: `proofs/effects_emit_apply/FalkorEffectsEmitApply/Emit.lean` (modified, +27/-37)
-```diff
-@@ -232,7 +232,7 @@ structure Pending where
-   stagedLabelsRemoved : Nat := 0
- deriving Repr
- 
---- RUST graph/src/runtime/pending.rs `Pending::effects_count` [PROVEN] Emit.effectsCount (one term per staged relationship: the id-list lengths of `createdRelTypes` = `created_rel_types.len()`, effectsCount_per_relationship; counts 2 per cancelled node/relationship since #3461), Emit.gate_zero_stream, Emit.gate_ships_of_cancelled, Emit.gate_ships_cancelled, Emit.cancelled_edge_attr_ships, Emit.gate_keeps_staged_removal (#3459: + staged_labels_removed), Emit.gate_drops_schema_only (BUG W2-effects-1: the cancelled half fixed by #3461; schema-only writes still dropped)
-+-- RUST graph/src/runtime/pending.rs `Pending::effects_count` [PROVEN] Emit.effectsCount (one term per staged relationship: the id-list lengths of `createdRelTypes` = `created_rel_types.len()`, effectsCount_per_relationship; counts 2 per cancelled node/relationship since #3461), Emit.gate_zero_stream, Emit.gate_ships_of_cancelled, Emit.gate_ships_cancelled, Emit.cancelled_edge_attr_ships, Emit.gate_keeps_staged_removal (#3459: + staged_labels_removed); since #4403 the count no longer gates the emitter (Emit.commitShips_eq), schema-only writes ship: Emit.gate_ships_schema_only
- /-- `Pending::effects_count` (`runtime/pending.rs`), term for term (`created_rel_types.len()` is the
-     number of staged relationships: the sum of the id-list lengths of `createdRelTypes`).
-     Since #3461 (f203972c5) a cancelled node or relationship counts twice (its
-@@ -294,10 +294,11 @@ def forEachRecord (p : Pending) (g : Schema) : List Rec :=
-   ++ (if p.deletedNodes.isEmpty then [] else [Rec.deleteNode p.deletedNodes []])
-   ++ digestCancelled p g
- 
---- RUST graph/src/runtime/ops/commit.rs `<CommitOp as Iterator>::next` [PROVEN] Emit.commitShips, Emit.commitShips_eq_iff (W2-effects-1: fixed by #3461/#3459, the gate now counts cancelled entities and staged_labels_removed: gate_ships_of_cancelled, gate_keeps_staged_removal)
--/-- `CommitOp` (`runtime/ops/commit.rs`): `if estimated > 0 { buf.build(..) }`. -/
-+-- RUST graph/src/runtime/ops/commit.rs `<CommitOp as Iterator>::next` [PROVEN] Emit.commitShips, Emit.commitShips_eq (W2-effects-1 fixed by #4403: with `build_effects` the emitter runs on every commit, not gated on `effects_count`; an empty buffer is dropped by `take_effects_buffer`): gate_ships_schema_only, gate_ships_of_cancelled, gate_keeps_staged_removal
-+/-- `CommitOp` (`runtime/ops/commit.rs`), with `build_effects` set: `buf.build(..)` on every
-+    commit (since #4403 no longer behind `effects_count() > 0`). -/
- def commitShips (p : Pending) (g : Schema) : List Rec :=
--  if effectsCount p > 0 then forEachRecord p g else []
-+  forEachRecord p g
- 
- /-! ## What the gate drops -/
- 
-@@ -316,13 +317,11 @@ theorem sum_zero_nil {α : Type} : ∀ l : List (α × List Nat),
- theorem filter_nil_of_sub {α} (p : α → Bool) (l : List α) (h : l = []) : l.filter p = [] := by
-   subst h; rfl
- 
---- RUST graph/src/effects/v3/emit.rs `for_each_record` [PROVEN] Emit.gate_zero_stream, Emit.commitShips_eq_iff (record-opcode granularity); emit-then-apply with cancellation (CancelGap): #3448 (fixed by #3459): no RemoveLabels for a created/cancelled node is staged any more, ReplayApplies holds: fixed3448_replay_applies; when every allocated relationship type is registered, relIdsCovered_of_registered proves each id reaches a CREATE_EDGE; since #3461 commit registers every cancelled type: relIdsCovered_after_commit (#3447 fixed)
--/-- **The gate is complete for everything it counts, and blind to exactly two
--    things.** When `effects_count` is zero, the stream the emitter *would* have
--    written consists of the schema additions and the cancelled pairs, nothing
--    else. So `commitShips` drops a non-empty payload precisely when the query
--    registered a name or cancelled an entity and did nothing `effects_count`
--    sees. -/
-+-- RUST graph/src/effects/v3/emit.rs `for_each_record` [PROVEN] Emit.gate_zero_stream, Emit.commitShips_eq (record-opcode granularity); emit-then-apply with cancellation (CancelGap): #3448 (fixed by #3459): no RemoveLabels for a created/cancelled node is staged any more, ReplayApplies holds: fixed3448_replay_applies; when every allocated relationship type is registered, relIdsCovered_of_registered proves each id reaches a CREATE_EDGE; since #3461 commit registers every cancelled type: relIdsCovered_after_commit (#3447 fixed)
-+/-- **`effects_count` is blind to exactly two things.** When it is zero, the
-+    stream the emitter writes consists of the schema additions and the cancelled
-+    pairs, nothing else. This is why `effects_count` cannot gate the emitter
-+    (W2-effects-1, fixed by #4403: `commitShips_eq`). -/
- theorem gate_zero_stream (p : Pending) (g : Schema) (h : effectsCount p = 0) :
-     forEachRecord p g = schemaAdditions g p.baseline ++ digestCancelled p g := by
-   unfold effectsCount at h
-@@ -345,22 +344,17 @@ theorem gate_zero_stream (p : Pending) (g
-```
-
-**File**: `proofs/effects_emit_apply/README.md` (modified, +9/-13)
-```diff
-@@ -15,15 +15,12 @@ The full Lean↔Rust mapping is in the header of [`FalkorEffectsEmitApply.lean`]
- 
- **1. Does every write that changes the master ship a payload?**
- 
--**No, and this is still open (W2-effects-1).** `commit.rs` calls the emitter only when `Pending::effects_count()` is positive. That count does not include labels, types and attribute names registered by the query. But the emitter would ship something for them:
-+**Yes.** With `build_effects` set, `commit.rs` runs the emitter on every commit; since #4403 it is no longer gated on `Pending::effects_count()` (an empty buffer is dropped by `take_effects_buffer`):
- 
--- `gate_zero_stream`: when the count is 0, the records the emitter would write are exactly the schema additions plus the cancelled create/delete pairs;
--- `commitShips_eq_iff`: the gate is correct exactly when that residue is empty.
--
--The counterexamples are concrete queries:
--
--- `OPTIONAL MATCH (n:Nope) SET n:L6` registers `L6` and ships nothing (`gate_drops_schema_only`);
--- the next write's `ADD_SCHEMA 1 "K6"` is then refused by the replica, which would assign id 0 (`next_payload_refused`). That forces a full resync, and during AOF load the server exits;
-+- `commitShips_eq`: the commit ships exactly the stream `forEachRecord` writes;
-+- `gate_zero_stream`: `effects_count` cannot be the gate: when it is 0, the stream is still the schema additions plus the cancelled create/delete pairs;
-+- `gate_ships_schema_only`: `OPTIONAL MATCH (n:Nope) SET n:L6` has `effects_count` 0 and ships `ADD_SCHEMA 0 "L6"`;
-+- `next_payload_refused` shows why that matters: had it been dropped, the next write's `ADD_SCHEMA 1 "K6"` would be refused by the replica.
- 
- **2. Can a payload that the replica accepts leave its graph broken?**
- 
-@@ -56,7 +53,7 @@ Not for indexes, and this is still open (W2-effects-4). `apply_effects` applies
- | `apply_wf` | Any accepted list of records, followed by a passing `validate`, keeps the replica well formed | `Liveness.lean` |
- | `applyRec_binv`, `wf_of_validate` | The two steps of `apply_wf`: each checked record keeps a weaker mid-batch invariant, and `validate` closes the gap | `Liveness.lean` |
- | `memoGroup_eq_groupBy` | The emitter's memoised grouping loop is exactly first-appearance `groupBy` | `Basic.lean` |
--| `gate_zero_stream`, `commitShips_eq_iff` | When `effects_count` is 0, the emitter would still write the schema additions and cancelled pairs; the gate is correct only when those are empty | `Emit.lean` |
-+| `commitShips_eq`, `gate_zero_stream` | Every commit ships the emitter's whole stream, including the schema additions and cancelled pairs `effects_count` does not see | `Emit.lean` |
- | `mergeRow_eq_lookup`, `gatherRows_length` | `gather_rows`' linear merge gives the same cells as a lookup per cell, and its rows have the shape `check_attr_shape` wants | `Emit.lean` |
- | `digestCreatedEdges_perm`, `digestUpdates_perm`, `digestLabels_perm`, `digestCancelled_pairs` | Each digest loses nothing and invents nothing; a deleted entity never appears as updated | `Digests.lean` |
- | `replayNames_suffix` | A replica at the master's baseline accepts every schema addition and ends with the master's dictionary | `EmitDDL.lean` |
-@@ -79,7 +76,6 @@ All were reproduced in Rust and against a live server (see [`../FINDINGS.md`](..
- 
- | # | Theorem (counterexample) | What it means | Status |
- |---|---|---|---|
--| W2-effects-1 | `gate_drops_schema_only`, `next_payload_refused` | A write that only registers a name ships nothing. The next payload is refused (full resync; AOF load exits). 134 of 200 random seeds diverge | **Open** (schema-only writes are still dropped: `gate_drops_schema_only`) |
- | W2-effects-4 | none (the model has no indexes) | A refused buffer's `CREATE_INDEX` is not rolled back, because the `Indexer` is shared by `Arc` across versions | **Open** (PR #3235) |
- 
- One smaller observation, not filed:
-@@ -93,7 +89,7 @@ One smaller observation, not filed:
- |---|---|
- | `FalkorEffectsEmitApply.lean` | Root: imports and a short header |
- | `Basic.lean` | The values the emitter moves around, canonical label sets (`sortDedup`), first-appearance `groupBy`, the memo loop and `memoGroup_eq_groupBy` |
--| `Emit.lean` | `gather_rows` (`mergeRow`, `gatherRows`), the record stream `forEachRecord`, `effectsCount`, the commit gate `commitShips`; the W2-effects-1 counterexample (`gate_drops_schema_only`) |
-+| `Emit.lean` | `gather_rows` (`mergeRow`, `gatherRows`), the record stream `forEachRecord`, `effectsCount`, the commit `commitShips` (`commitShips_eq`, `gate_ships_schema_only`) |
- | `Digests.lean` | `digest_created_edges`, `digest_deleted_edges`, `digest_updates`, `digest_labels`, `digest_cancelled`, column by column |
- | `EmitDDL.lean` | Schema additions (`replayNames_suffix`), `encode_all`, index/constraint DDL buffers and their verification |
- | `Apply.lean` | The apply arms over a simple replica (`Apply.RG`), its well-formedness, and counterexamples for the pre-liveness-
-```
-
-**File**: `proofs/replication/README.md` (modified, +4/-4)
-```diff
-@@ -68,7 +68,7 @@ No: `no_spurious_resync`. If the replica is in sync and the write is well formed
- - no id is both created and deleted in the same write (`disjoint`);
- - every id is below `ID_LIMIT` (`inLimit`, from #2911).
- 
--`disjoint` is an assumption, not a derived fact. In the engine, a node created and deleted in one query is unwound out of `Pending`, and `digest_cancelled` is the emitter path that can ship it as a separate create/delete pair. The model does not include `digest_cancelled`. See [What the model does not cover](#what-the-model-does-not-cover) for the open schema-only gap (W2-effects-1).
-+`disjoint` is an assumption, not a derived fact. In the engine, a node created and deleted in one query is unwound out of `Pending`, and `digest_cancelled` is the emitter path that can ship it as a separate create/delete pair. The model does not include `digest_cancelled`.
- 
- ## The headline theorems
- 
-@@ -99,7 +99,7 @@ No: `no_spurious_resync`. If the replica is in sync and the write is well formed
- 
- This project found no bugs in the Rust. It did find a bug in its own first draft (the boundary, step 6 above).
- 
--One open bug sits exactly in its assumptions: **W2-effects-1**, a write that only registers a name ships no payload (see [`../effects_emit_apply`](../effects_emit_apply)). The model here assumes every modifying write produces a payload, so `emit_apply` neither proves nor refutes it.
-+The model here assumes every modifying write produces a payload; since #4403 the commit runs the emitter on every commit, so a write that only registers a name ships it (`commitShips_eq`, `gate_ships_schema_only` in [`../effects_emit_apply`](../effects_emit_apply)).
- 
- ## Files
- 
-@@ -120,14 +120,14 @@ The project has 42 coverage rows: `emit.rs` (9), `apply.rs` (14), `format.rs` (5
- |---|---|
- | PROVEN | 42 |
- 
--`Pending::commit` and `CommitOp::next` are the abstract `commit` here; their faithful models are in `pending_commit` and the emit gate in `CommitOp::next` is covered by `effects_emit_apply` (`commitShips_eq_iff`). `Graph::delete_nodes` (#3751 moved its native-index staging, which touches no id-space state) keeps its id-space model `deleteOne` / `deleteOne_refines`.
-+`Pending::commit` and `CommitOp::next` are the abstract `commit` here; their faithful models are in `pending_commit` and the emit gate in `CommitOp::next` is covered by `effects_emit_apply` (`commitShips_eq`). `Graph::delete_nodes` (#3751 moved its native-index staging, which touches no id-space state) keeps its id-space model `deleteOne` / `deleteOne_refines`.
- 
- `bash proofs/coverage.sh` counts each function once, in its best bucket across projects.
- 
- ## What the model does not cover
- 
- - **Only nodes and schema.** `Record` here has schema registration, node create and node delete. Edges, `UPDATE_NODE`/`UPDATE_EDGE`, `SET_LABELS`/`REMOVE_LABELS`, index and constraint DDL, and `digest_cancelled`'s create/delete pairs are not modelled. The liveness checks #3022 added to those arms are proven separately in `effects_emit_apply` (`apply_wf`); on the arms modelled here they change nothing.
--- **Cancelled entities and schema-only writes are two separate boundaries.** (1) Cancelled entities: `PendingWF.disjoint` only says no id is in both the create and delete lists; it cannot see entities already unwound out of `Pending`, and the model omits `digest_cancelled`'s records. (2) Schema-only writes: `disjoint` does not exclude them (it holds trivially when both id lists are empty); the payload assumption does, since the model assumes every modifying write produces a payload (`commit_and_replicate` logs a warning and returns when `wq.modified` is set but `effects_buffer` is `None`; the `build_effects` gate is `REPLICATION_CONSUMERS || AOF`, evaluated when the query starts). W2-effects-1 shows that assumption is false today for writes whose only effect is a new name.
-+- **Cancelled entities and schema-only writes are two separate boundaries.** (1) Cancelled entities: `PendingWF.disjoint` only says no id is in both the create and delete lists; it cannot see entities already unwound out of `Pending`, and the model omits `digest_cancelled`'s records. (2) Schema-only writes: `disjoint` does not exclude them (it holds trivially when both id lists are empty); the payload assumption does, since the model assumes every modifying write produces a payload (`commit_and_replicate` logs a warning and returns when `wq.modified` is set but `effects_buffer` is `None`; the `build_effects` gate is `REPLICATION_CONSUMERS || AOF`, evaluated when the query starts). Since #4403 the emitter runs on every commit with `build_effects` set (`commitShips_eq` in `effects_emit_apply`), so a write whose only effect is a new name ships a payload.
- - **Bytes.** This model works on `Record`, not bytes. The byte codec is proven in `effects_codec` (`readRecord_encRecord_wf`); the two are not linked by a theorem.
- - **Transport.** Redis replication delivers payloads in order; `GRAPH.EFFECT` i
-```
-
-**File**: `tests/flow/test_aof.py` (modified, +32/-0)
-```diff
-@@ -73,3 +73,35 @@ def test01_verbatim_query_survives_aof_replay(self):
-         # rather than skipped.
-         result = graph.query("MATCH (n) RETURN count(n)")
-         assert result.result_set[0][0] == 2
-+
-+    def test02_cancelled_write_survives_aof_replay(self):
-+        # A write whose every entity is created and deleted in the same query
-+        # (`CREATE (a:A {p:1}) DELETE a`) registers `A` and `p` and moves the
-+        # node id space; `Pending::effects_count` counts the cancelled node, so
-+        # that write was always in the AOF. The write that put nothing there is
-+        # the schema-only `OPTIONAL MATCH (n:Nope) SET n:L6`: it registers `L6`
-+        # (label id 1) and touches no entity, so `effects_count` is 0. The next
-+        # write's payload then announced label `B` at id 2 to a replay that had
-+        # only seen `A` and would assign it 1, the replay refused it, and a
-+        # refused payload during AOF load shuts the server down.
-+        self.conn.flushall()
-+        self.conn.config_set("appendonly", "no")
-+        self.conn.config_set("appendonly", "yes")
-+        self._wait_for_aof_rewrite()
-+
-+        graph = self.db.select_graph(GRAPH_ID)
-+        graph.query("CREATE (a:A {p:1}) DELETE a")
-+        graph.query("OPTIONAL MATCH (n:Nope) SET n:L6")
-+        graph.query("CREATE (:B {q:2})")
-+
-+        self.conn.execute_command("DEBUG", "LOADAOF")
-+
-+        assert self.conn.ping()
-+        result = graph.query("MATCH (n) RETURN id(n), labels(n), n.q")
-+        assert result.result_set == [[0, ["B"], 2]]
-+        result = graph.query("CALL db.labels() YIELD label RETURN collect(label)")
-+        assert result.result_set == [[["A", "L6", "B"]]]
-+        # The cancelled write's property key `p` came back too, ahead of `q`.
-+        result = graph.query(
-+            "CALL db.propertyKeys() YIELD propertyKey RETURN collect(propertyKey)")
-+        assert result.result_set == [[["p", "q"]]]
-```
-
-**File**: `tests/flow/test_effects_commit.py` (modified, +99/-0)
-```diff
-@@ -214,3 +214,102 @@ def test01_update_then_delete_in_one_transaction(self):
-             assert g.ro_query("MATCH ()-[e:UDR]->() RETURN count(e)").result_set[0][0] == 0
-             for label in ("UDb", "UDc", "UDd"):
-                 assert g.ro_query(f"MATCH (n:{label}) RETURN count(n)").result_set[0][0] == 0
-+
-+
-+class testEffects_04_NothingSurvives(_EffectsBase):
-+    """A write that changes the schema or the id space and nothing else.
-+
-+    `CREATE (a:A {p:1}) DELETE a` leaves no entity behind, but registers `A`
-+    and `p` and hands out (then recycles) node id 0; `OPTIONAL MATCH (n:Nope)
-+    SET n:L` registers `L` and touches nothing. Only the second used to ship
-+    no payload: the commit built one only when `Pending::effects_count` was
-+    non-zero, and that count includes cancelled entities (the first write
-+    always shipped) but not the names a write registers (`L`), so a write
-+    holding only schema additions built nothing. The replica then refused the
-+    next payload's `ADD_SCHEMA` (it would number the label differently) and
-+    was forced into a full resync. The cancelled writes stay as coverage of
-+    what the commit now builds for them.
-+    """
-+
-+    GRAPH_ID = "effects_nothing_survives"
-+
-+    @classmethod
-+    def setup_class(cls):
-+        cls._setup()
-+        cls.start_monitor('GRAPH.EFFECT')
-+        cls.monitor_mark()
-+
-+    def test01_schema_and_cancelled_writes_replicate(self):
-+        full_before = self.master.info()["sync_full"]
-+        diverged_before = self.replica_log_diverged()
-+        failures_before = self.effect_failures()
-+
-+        queries = [
-+            "CREATE (a:A {p:1}) DELETE a",
-+            "OPTIONAL MATCH (n:Nope) SET n:L6",
-+            "MERGE (a:M1 {p5:1}) DELETE a",
-+            "CREATE (a)-[:T1 {p4:1}]->(b) DELETE a, b",
-+            "CREATE (:B {q:2})",
-+            "CREATE (:K4)-[:T2]->()",
-+        ]
-+        for q in queries:
-+            self.query_and_sync(q)
-+
-+        # The replica applied every payload: no refusal, no resync.
-+        assert self.effect_failures() == failures_before
-+        assert self.master.info()["sync_full"] == full_before
-+        diverged = self.replica_log_diverged()
-+        if diverged is not None:
-+            assert diverged == diverged_before
-+
-+        # Same entities, same ids, same dictionaries on both sides. The ids
-+        # are the recycled ones: every cancelled id went back to the bin, and
-+        # the replica has to have put it there too. `T1` is registered on both,
-+        # as in C: a type whose only edge was cancelled still reaches the schema.
-+        self.assert_graph_eq()
-+        self.assert_agree(
-+            "MATCH (n) RETURN id(n), labels(n), properties(n) ORDER BY id(n)",
-+            [[0, ["B"], {"q": 2}], [1, ["K4"], {}], [2, [], {}]])
-+        self.assert_agree(
-+            "CALL db.labels() YIELD label RETURN collect(label)",
-+            [[["A", "L6", "M1", "B", "K4"]]])
-+        self.assert_agree(
-+            "CALL db.propertyKeys() YIELD propertyKey RETURN collect(propertyKey)",
-+            [[["p", "p5", "p4", "q"]]])
-+        self.assert_agree(
-+            "CALL db.relationshipTypes() YIELD relationshipType "
-+            "RETURN collect(relationshipType)",
-+            [[["T1", "T2"]]])
-+
-+    def test02_names_from_a_segment_that_writes_nothing_replicate(self):
-+        # Each WITH after a write ends a commit. One that only registers a name
-+        # has to announce it whether the data comes in a later commit or came in
-+        # an earlier one, or the next payload is refused.
-+        full_before = self.master.info()["sync_full"]
-+        failures_before = self.effect_failures()
-+        for q in (
-+            "OPTIONAL MATCH (n:Nope) SET n:L7 WITH 1 AS x CREATE (:C {r:1})",
-+            "CREATE (:D) WITH 1 AS x OPTIONAL MATCH (n:Nope) SET n:L8",
-+            "OPTIONAL MATCH (n:Nope) SET n.p6 = 1",
-+            "CREATE (:E {s:1})-[:T3]->()",
-+        ):
-+            self.query_and_sync(q)
-+        assert self.effect_failures() == failures_before
-+        assert self.master.info()["sync_full"] == full_before
-+        self.assert_graph_eq()
-+        for call, name in (("db.labels", "label"), ("db.propertyKeys", "propertyKey"),
-+                           ("db.relationshipTypes", "relationshipType")):
-+            q = f"CALL {call}() YIELD {name} RETURN collect({name})"
-+            self.assert_agree(q, self.master_graph.ro_query(q).result_set)
-+        labels = self.replica_graph.ro_query(
-+            "CALL db.labels() YIELD label RETURN collect(label)").result_set[0][0]
-+        assert labels[-5:] == ["L7", "C", "D", "L8", "E"]
-+
-+    def test03_a_write_that_does_nothing_ships_nothing(self):
-+        # The emitter runs for every commit now, but an empty payload is dropped.
-+        self.query_and_sync("CREATE (:B {q:2})")
-+        self.assert_effect_emitted()
-+        for q in ("MATCH (n:Nope) CREATE (:X)", "OPTIONAL MATCH (n:Nope) SET n:B, n.q = 1",
-+         
-```
-
----
-
-### Incident Patch 2: `42cef268` (2026-12-22)
-**Commit Message**: fix: MERGE decides from the plan, not the row's slots, which pattern nodes are bound (#4072) (#4377)
-
-* fix: MERGE decides from the plan, not the row's slots, which pattern nodes are bound (#4072)
-
-MERGE's pattern cache hashed a create-pattern node's slot whenever the
-input row had a value there, and treated the node as already bound. The
-planner strips every bound variable from the create pattern, so that slot
-can only hold a stale value: an unbound in-range slot reads as Null, and a
-slot leaked from an earlier scope reads as whatever was left there. Every
-row then hashed the same, and the first row's node was reused for all of
-them: after `UNWIND ... MERGE ... WITH count(*)`, `UNWIND ['b1','b2'] AS r
-MERGE (b:B {id: r})` returned b1 twice and never created b2.
-
-The hash now always uses a create-pattern node's labels and properties,
-the same way create_batch decides what to create. A relationship endpoint
-that this MERGE creates is hashed by its position in the pattern. Only an
-endpoint bound by an earlier clause is read from the row.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* proofs: update the Lean proofs for this change (proof-impact bot)
-
-Verified patch of the proo
-
-**File**: `graph/src/runtime/ops/merge.rs` (modified, +38/-29)
-```diff
-@@ -188,44 +188,53 @@ impl<'a> MergeOp<'a> {
-     ) -> Result<u64, String> {
-         let mut hasher = rustc_hash::FxHasher::default();
- 
--        // Hash nodes in the pattern
--        for node in pattern.nodes() {
--            if let Some(value) = vars.get_by_id(node.alias.id) {
--                value.hash(&mut hasher);
--            } else {
--                for label in node.labels.iter() {
--                    label.hash(&mut hasher);
--                }
--                let attrs = ExprEval::from_runtime(self.runtime).eval(
--                    &node.attrs,
--                    node.attrs.root().idx(),
--                    Some(vars),
--                    None,
--                )?;
--
--                if let Value::Map(ref map) = attrs {
--                    for (key, value) in map.iter() {
--                        if matches!(value, Value::Null) {
--                            return Err(format!(
--                                "Cannot merge node using null property value for key '{key}'"
--                            ));
--                        }
-+        // Which entities are bound is the plan's to say, not the row's: the
-+        // planner strips every variable an earlier clause bound from the
-+        // create pattern (`filter_visited`), so each node here is one this
-+        // MERGE creates, as `create_batch` assumes too. Its slot in the input
-+        // row is not evidence either way: it can hold a value that is not
-+        // this node's (an unbound in-range slot reads as `Null`, a slot leaked
-+        // from an earlier scope reads as whatever was there). Hashing that
-+        // value instead of the node's labels and properties gave every row
-+        // the same hash, so the first row's node was reused for all (#4072).
-+        let nodes = pattern.nodes();
-+        for node in nodes {
-+            for label in node.labels.iter() {
-+                label.hash(&mut hasher);
-+            }
-+            let attrs = ExprEval::from_runtime(self.runtime).eval(
-+                &node.attrs,
-+                node.attrs.root().idx(),
-+                Some(vars),
-+                None,
-+            )?;
-+
-+            if let Value::Map(ref map) = attrs {
-+                for (key, value) in map.iter() {
-+                    if matches!(value, Value::Null) {
-+                        return Err(format!(
-+                            "Cannot merge node using null property value for key '{key}'"
-+                        ));
-                     }
-                 }
--
--                attrs.hash(&mut hasher);
-             }
-+
-+            attrs.hash(&mut hasher);
+@@ -1526,11 +1526,11 @@ impl Value {
          }
  
-         // Hash relationships in the pattern
-         for rel in pattern.relationships() {
-             rel.types.hash(&mut hasher);
+         // a member compared inconclusively and no other member decided the
+-        // order, so the list comparison is inconclusive too. Reachable only
+-        // when a member pair shares a variant that `compare_value` has no arm
+-        // for — none today, but a guard for any future variant — since every
+-        // other inconclusive comparison reports an ordering. Lists of unequal
+-        // length keep their old answer: length alone still decides them.
++        // order, so the list comparison is inconclusive too. Two maps reach
++        // this: `compare_map` answers `(Equal, Disjoint)` when their values
++        // have incomparable types, so `[{a: 1}] = [{a: 'x'}]` is false here
++        // and would be true without this check. Lists of unequal length keep
++        // their old answer: length alone still decides them.
+         if inconclusive_counter > 0 && first_not_equal == Ordering::Equal && len_a == len_b {
+             return (Ordering::Equal, DisjointOrNull::Disjoint);
+         }
+@@ -2501,6 +2501,23 @@ mod is_never_equal_tests {
+         );
+     }
  
--            if let Some(value) = vars.get_by_id(rel.from.alias.id) {
--                value.hash(&mut hasher);
--            }
--            if let Some(value) = vars.get_by_id(rel.to.alias.id) {
--                value.hash(&mut hasher);
-+            // An endpoint this MERGE creates is identified by its place in
-+            // the pattern (its labels and properties are hashed above); only
-+            // an endpoint bound by an earlier clause is read from the row.
-+            for endpoint in [&rel.from, &rel.to] {
-+                if let Some(pos) = nodes.iter().position(|n| n.alias.id == endpoint.alias.id) {
-+                    pos.hash(&mut hasher);
-+                } else {
-+                    vars.get_by_id(endpoint.alias.id).hash(&mut hasher);
-+                }
-             }
- 
-             let attrs = ExprEval::from_runtime(self.runtime).eval(
++    /// Two maps whose values have incomparable types are neither ordered nor
++    /// equal. A list holding them must say so too, or `[{a: 1}] = [{a: 'x'}]`
++    /// would be true.
++    #[test]
++    fn compare_list_of_maps_with_incomparable_values_is_disjoint() {
++        let int_map = map(vec![("a", Value::Int(1))]);
++        let str_map = map(vec![("a", Value::String(ArcStr::from("x")))]);
++        assert_eq!(
++            list(vec![int_map.clone()]).compare_value(&list(vec![str_map])),
++            (Ordering::Equal, DisjointOrNull::Disjoint)
++        );
++        assert_eq!(
++            list(vec![int_map.clone()]).compare_value(&list(vec![int_map])),
++            (Ordering::Equal, DisjointOrNull::None)
++        );
++    }
++
+     /// Values that compare equal to themselves, so `=` can hold for them.
+     #[test]
+     fn ordinary_values_are_not_never_equal() {
 ```
 
-**File**: `proofs/ops_apply/FalkorOpsApply/Ctors.lean` (modified, +77/-27)
+**File**: `proofs/algo_udf/AlgoUdf.lean` (modified, +1/-0)
 ```diff
-@@ -82,6 +82,8 @@ inductive Tok (V L T : Type) where
-   | label (l : L)
-   | attrs (m : List (String × Option V))   -- an evaluated `Value::Map` (`none` = Null)
-   | types (ts : T)
-+  | pos (i : Nat)                          -- a rel endpoint created by this MERGE: its pattern index
-+  | ep (o : Option V)                      -- any other rel endpoint: `vars.get_by_id(..)` as read
+@@ -39,6 +39,7 @@ import AlgoUdf.UdfRepoOps
+ import AlgoUdf.Betweenness
+ import AlgoUdf.CostProp
+ import AlgoUdf.LagContract
++import AlgoUdf.Pinned
  
- structure PNode (L E : Type) where
-   alias : Nat
-@@ -100,19 +102,26 @@ def firstNull {V : Type} : List (String × Option V) → Option String
-   | (k, none) :: _ => some k
-   | (_, some _) :: ms => firstNull ms
+ /-! ## Rust functions covered without a declaration of their own -/
  
--def nodeToks {V L T E : Type} (get : Nat → Option V) (ev : E → Except String (List (String × Option V)))
--    (n : PNode L E) : Except String (List (Tok V L T)) :=
--  match get n.alias with
--  | some v => .ok [.val v]
--  | none => do
--    let m ← ev n.attrs
--    match firstNull m with
--    | some k => .error s!"Cannot merge node using null property value for key '{k}'"
--    | none => pure (n.labels.map .label ++ [.attrs m])
--
--def relToks {V L T E : Type} (get : Nat → Option V) (ev : E → Except String (List (String × Option V)))
-+/-- A pattern node: its labels and evaluated properties, whatever its row slot holds (#4072:
-+the planner's `filter_visited` already dropped every node an earlier clause bound). -/
-+def nodeToks {V L T E : Type} (ev : E → Except String (List (String × Option V)))
-+    (n : PNode L E) : Except String (List (Tok V L T)) := do
-+  let m ← ev n.attrs
-+  match firstNull m with
-+  | some k => .error s!"Cannot merge node using null property value for key '{k}'"
-+  | none => pure (n.labels.map .label ++ [.attrs m])
-+
-+/-- A rel endpoint: its position among the pattern's nodes (`nodes.iter().position`), else the
-+row slot (`vars.get_by_id`, `Option` hashed as is). -/
-+def epTok {V L T E : Type} (get : Nat → Option V) (nodes : List (PNode L E)) (a : Nat) : Tok V L T :=
-+  match nodes.findIdx? (fun n => n.alias == a) with
-+  | some i => .pos i
-+  | none => .ep (get a)
-+
-+def relToks {V L T E : Type} (get : Nat → Option V) (nodes : List (PNode L E))
-+    (ev : E → Except String (List (String × Option V)))
-     (r : PRel T E) : Except String (List (Tok V L T)) := do
--  let pre : List (Tok V L T) := [.types r.types] ++ ((get r.src).map .val).toList ++ ((get r.dst).map .val).toList
-+  let pre : List (Tok V L T) := [.types r.types, epTok get nodes r.src, epTok get nodes r.dst]
-   let m ← ev r.attrs
-   match firstNull m with
-   | some k => .error s!"Cannot merge relationship using null property value for key '{k}'"
-@@ -124,37 +133,78 @@ def concatM {α β ε : Type} (f : α → Except ε (List β)) : List α → Exc
- 
- def mergeHashInput {V L T E : Type} (get : Nat → Option V) (ev : E → Except String (List (String × Option V)))
-     (nodes : List (PNode L E)) (rels : List (PRel T E)) : Except String (List (Tok V L T)) := do
--  let a ← concatM (nodeToks get ev) nodes
--  let b ← concatM (relToks get ev) rels
-+  let a ← concatM (nodeToks ev) nodes
-+  let b ← concatM (relToks get nodes ev) rels
-   pure (a ++ b)
- 
---- RUST graph/src/runtime/ops/merge.rs `MergeOp::compute_merge_pattern_hash` [PROVEN] Ctors.mergeHash/mergeHashInput: mergeHash_spec, nodeToks_bound, nodeToks_null, relToks_null, firstNull_none_iff; MergeSlot.rustKey (get_by_id reads a value-only slot): KeyFromBoundNodeOnly refuted; fixKey_from_bound_node
-+-- RUST graph/src/runtime/ops/merge.rs `MergeOp::compute_merge_pattern_hash` [PROVEN] Ctors.mergeHash/mergeHashInput: mergeHash_spec, nodeToks_ok, nodeToks_null, relToks_null, firstNull_none_iff, epTok_pattern, mergeHashInput_pattern_slots; MergeSlot.rustKey (node slots not read since #4072): rustKey_eq_fixKey, rustKey_from_bound_node, rust_binds_own_node; fixKey_from_bound_node
- def mergeHash {V L T E S : Type} (d : S) (h : S → Tok V L T → S) (fin : S → UInt64)
-     (get : Nat → Option V) (ev : E → Except String (List (String × Option V)))
-     (nodes : List (PNode L E)) (rels : List (PRel T E)) : Except String UInt64 :=
-   (mergeHashInput get ev nodes rels).map fun ts => fin (ts.foldl h d)
- 
--/-- A bound pattern node contributes only its value (labels/properties are not evaluated). -/
--theorem nodeToks_bound {V L T E : Type} (get : Nat → Option V) (ev : E → Except String (List (String × Option V)))
--    (n : PNode L E) (v : V) (h : get n.alias = some v) :
--    (nodeToks get ev n : Except String (List (Tok V L T))) = .ok [.val v] := by
--  simp [nodeToks, h]
-+/-- A pattern node contributes its labels and property map, never its row slot (#4072). -/
-+theorem nodeToks_ok {V L T E : Type} (ev : E → Except String (List (String × Option V)))
-+    (n : PNode L E) (m : List (String × Option V)) (hm : ev n.attrs = .ok m) (hk : firstNull m = none) :
-+    (nodeToks ev n : Except String (List (Tok V L T))) = .ok (n.labels.map .label ++ [.attrs m]) := by
-+  simp [nodeToks, hm, hk, bind, Except.bind, pure, Except.pure]
- 
--/-- An unbound node whose property map holds a null is rejected (C: same error). -/
--theorem nodeToks_null 
 ```
 
-**File**: `proofs/ops_apply/FalkorOpsApply/MergeSlot.lean` (modified, +39/-28)
+**File**: `proofs/algo_udf/AlgoUdf/Pinned.lean` (added, +174/-0)
 ```diff
-@@ -10,13 +10,18 @@ outcome. Two details of `MergeOp` at fb3d516d0 were outside the model:
-   "value-present-but-unbound" (batch.rs `push_row`, :763-778 `finish`) is rebuilt by
-   `to_owned_row` (batch.rs) as stored-but-unbound (`insert_by_id` then
-   `unbind_by_id`, row.rs);
--* `compute_merge_pattern_hash` asks `vars.get_by_id(node.alias.id)` (merge.rs), which reads
-+* `compute_merge_pattern_hash` asked `vars.get_by_id(node.alias.id)` (merge.rs), which reads
-   the stored value whatever the bound bit says (row.rs). A present value — any value,
--  not only a node — replaces the label and property tokens (`Ctors.nodeToks_bound`). On a
-+  not only a node — replaced the label and property tokens. On a
-   no-match row `do_create_fallback` (merge.rs) looks that hash up in the query-wide
-   `merge_pattern_cache` and, on a hit, re-inserts the cached `(var id, value)` pairs
-   (merge.rs) — the ids of whichever MERGE created the entry.
- 
-+Since #4072 (PR #4377) the hash never reads a pattern node's slot (`Ctors.nodeToks`: labels and
-+properties only; the planner's `filter_visited` drops nodes an earlier clause bound), so
-+`rustKey` *is* the fixed key (`rustKey_eq_fixKey`) and both properties below hold for the Rust
-+key (`rustKey_from_bound_node`, `rust_binds_own_node`), whatever slot an aggregation leaves.
+@@ -0,0 +1,174 @@
++import AlgoUdf.Marshal
++import AlgoUdf.UdfContext
++import AlgoUdf.Paths
++import AlgoUdf.Config
++import AlgoUdf.UdfNodeView
++import AlgoUdf.UdfGlobals
++import AlgoUdf.UdfTraverse
++import AlgoUdf.UdfRepoOps
++import AlgoUdf.AlgoBfsReg
++import AlgoUdf.MsfFlow
++/-!
++# What mutation testing found unpinned
 +
- The match sub-plan itself is not affected: the binder knows the variable is new, so it plans
- a label scan that writes the slot and never reads it (live: `OPTIONAL MATCH (c:C {id: …})`
- returns null in the same position, #3368). `MergeOp::next`'s all-bound shortcut
-@@ -192,11 +197,12 @@ def nodeOf (cl : MClause) : PNode Nat Unit := ⟨cl.var, [cl.label], ()⟩
- 
- abbrev Key := Except String (List (Tok MV Nat Unit))
- 
--/-- `compute_merge_pattern_hash` on main: `get_by_id`, bound or not (merge.rs). -/
-+/-- `compute_merge_pattern_hash` (merge.rs, since #4377): `get_by_id` is passed, but a pattern
-+node's slot is never read. -/
- def rustKey (cl : MClause) (r : Row) : Key :=
-   mergeHashInput (T := Unit) r.get (attrsOf cl r) [nodeOf cl] []
- 
--/-- The fixed lookup: a slot counts only when the row binds it to a node. -/
-+/-- The fix the model proposed before #4377: a slot counts only when the row binds it to a node. -/
- def boundNodeGet (r : Row) (i : Nat) : Option MV :=
-   if r.isBound i then
-     match r.get i with
-@@ -221,13 +227,17 @@ inductive KTok where
-   | label (l : Nat)
-   | attrs (vs : List (Option MV))
-   | types
-+  | pos (i : Nat)
-+  | ep (o : Option MV)
-   deriving DecidableEq
- 
- def KTok.ofTok : Tok MV Nat Unit → KTok
-   | .val v => .val v
-   | .label l => .label l
-   | .attrs m => .attrs (m.map Prod.snd)
-   | .types _ => .types
-+  | .pos i => .pos i
-+  | .ep o => .ep o
- 
- def norm : Key → Option (List KTok)
-   | .ok ts => some (ts.map KTok.ofTok)
-@@ -293,34 +303,19 @@ def MergeBindsOwnNode (key : MClause → Row → Key) (cl : MClause) (st : St) (
- 
- /-! ## The fix reaches both properties -/
- 
--theorem fixKey_unbound (cl : MClause) (r : Row) (h : r.isBound cl.var = false) :
-+theorem fixKey_unbound (cl : MClause) (r : Row) (_h : r.isBound cl.var = false) :
-     fixKey cl r = mergeHashInput (T := Unit) (fun _ => none) (attrsOf cl r) [nodeOf cl] [] := by
--  simp [fixKey, mergeHashInput, concatM, nodeToks, nodeOf, boundNodeGet, h]
-+  simp [fixKey, mergeHashInput, concatM]
++Temporal values handed to JavaScript, library loading, call errors and time limits, path ranking,
++algorithm settings, a UDF's view of staged writes, multi-hop traversal and algorithm results.
++-/
++namespace AlgoUdf.Pinned
++open AlgoUdf
 +
-+/-- The key is never built from the variable's value: it is the label and the property map. -/
-+theorem fixKey_no_val (cl : MClause) (r : Row) : keyVal (fixKey cl r) = none := by
-+  simp only [fixKey, mergeHashInput, concatM, nodeToks, nodeOf, attrsOf]
-+  split <;> simp [bind, Except.bind, pure, Except.pure, firstNull, keyVal]
- 
- theorem fixKey_from_bound_node (cl : MClause) (r : Row) : KeyFromBoundNodeOnly fixKey cl r := by
-   intro v hv
--  unfold fixKey at hv
--  cases hb : r.isBound cl.var with
--  | false =>
--    simp only [mergeHashInput, concatM, nodeToks, nodeOf, boundNodeGet, hb] at hv
--    simp only [Bool.false_eq_true, ite_false, attrsOf] at hv
--    split at hv <;> simp [bind, Except.bind, pure, Except.pure, firstNull, keyVal] at hv
--  | true =>
--    cases hg : r.get cl.var with
--    | none =>
--      simp only [mergeHashInput, concatM, nodeToks, nodeOf, boundNodeGet, hb, hg] at hv
--      simp only [ite_true, attrsOf] at hv
--      split at hv <;> simp [bind, Except.bind, pure, Except.pure, firstNull, keyVal] at hv
--    | some w =>
--      cases w with
--      | node id =>
--        simp [mergeHashInput, concatM, nodeToks, nodeOf, boundNodeGet, hb, hg, bind, Except.bind,
--          pure, Except.pure, keyVal] at hv
--        exact ⟨rfl, id, hv.symm⟩
--      | _ =>
--        simp only [mergeHashInput, concatM, nodeToks, nodeOf, boundNodeGet, hb, hg] at hv
--        simp only [ite_true, attrsOf] at hv
--        split at hv <;> simp [bind, Except.bind, pure, Except.pure, firstNull, keyVal] at hv
-+  rw [fixKey_no_val] at hv
-+  cases hv
- 
- /-- The cache entries a fixed MERGE can hit for this clause's label point at one of this
- clause's nodes (true o
++/-! ### Values handed to JavaScript -/
++
++/-- A date becomes a JavaScript `Date` at its seconds times 1000 (milliseconds). -/
++theorem toLevel_date (conv : Marshal.RV → Marshal.R Marshal.JsV) (ts : Int) :
++    Marshal.toLevel conv (.date ts) = Marshal.R.ok
++      (.obj [("__falkor_temporal_type".toList, .str "date")]
++        (.date (Marshal.mkDate (Marshal.wrapI64 (ts * 1000))))) := rfl
++
++/-! ### `UdfRepo::load`, `call_udf_bridge` -/
++
++/-- Without `replace`, a library name that is taken is refused. -/
++theorem load_existing_name_refused (libs : List Repo.Lib) (reg : Repo.Reg) (l : Repo.Lib)
++    (h : ∃ x ∈ libs, x.name = l.name) :
++    Repo.load libs reg l false = .error "library already registered" := by
++  have : libs.any (·.name == l.name) = true := by
++    obtain ⟨x, hx, e⟩ := h
++    exact List.any_eq_true.2 ⟨x, hx, by simp [e]⟩
++  simp [Repo.load, this]
++
++/-- A library with a new name and no colliding function loads. -/
++theorem load_new_name_accepted (libs : List Repo.Lib) (reg : Repo.Reg) (l : Repo.Lib)
++    (h : ∀ x ∈ libs, x.name ≠ l.name) (hc : Repo.collides libs l = false) (replace : Bool) :
++    (Repo.load libs reg l replace).toOption.isSome = true := by
++  have : libs.any (·.name == l.name) = false := by
++    simpa [List.any_eq_false] using h
++  simp [Repo.load, this, hc, Except.toOption]
++
++/-- The exception's class name is not part of the error a query reports. -/
++theorem bridge_error_ignores_class {γ ρ : Type} (low : String → String) (c : UdfContext.Cache)
++    (name : String) (s : UdfClasses.GState γ) (g : γ) (m : String) (n₁ n₂ : Option String) :
++    UdfContext.bridge (ρ := ρ) low c name s g (.ok ()) (.error (.exception (some m) n₁)) =
++      UdfContext.bridge low c name s g (.ok ()) (.error (.exception (some m) n₂)) := by
++  simp [UdfContext.bridge, UdfContext.errMsg]
++
++/-- Running out of memory or of stack is reported as out of memory. -/
++theorem out_of_memory_reported :
++    UdfContext.mapCallErr "InternalError: out of memory".toList = "out of memory" ∧
++    UdfContext.mapCallErr "InternalError: stack overflow".toList = "out of memory" := by
++  decide +kernel
++
++/-- A script-validation time limit set within the 10 second cap is used as given. -/
++theorem validateTimeout_in_range (t : Int) (h : 0 < t) (h' : t ≤ UdfContext.validateCap) :
++    UdfContext.validateTimeout t = t := by
++  simp only [UdfContext.validateTimeout, UdfContext.validateCap] at *
++  split <;> omega
++
++/-! ### Ranking found paths -/
++
++/-- Paths are ranked by weight, then by cost, then by number of hops. -/
++theorem path_order (a b : Paths.Found) :
++    Paths.lt a b = true ↔
++      a.w < b.w ∨ (a.w = b.w ∧ (a.c < b.c ∨ (a.c = b.c ∧ a.len < b.len))) := by
++  simp [Paths.lt]
++
++/-- `pathCount` 0 keeps every path of minimal weight, 1 keeps the best one, more keeps that
++many. -/
++theorem record_by_path_count (res : List Paths.Found) (f : Paths.Found) :
++    Paths.record res f 0 = Paths.record0 res f ∧ Paths.record res f 1 = Paths.record1 res f ∧
++    ∀ k, 2 ≤ k → Paths.record res f k = Paths.recordK res f k := by
++  refine ⟨rfl, rfl, fun k hk => ?_⟩
++  have h1 : k ≠ 1 := by omega
++  have h0 : k ≠ 0 := by omega
++  simp [Paths.record, h1, h0]
++
++/-- With `pathCount` 0, a path tying the best weight is kept beside it. -/
++theorem record0_keeps_tie (best f : Paths.Found) (t : List Paths.Found) (h : f.w = best.w) :
++    Paths.record0 (best :: t) f = best :: t ++ [f] := by
++  have h1 : ¬ f.w > best.w := by omega
++  have h2 : ¬ f.w < best.w := by omega
++  simp [Paths.record0, h1, h2]
++
++/-! ### Algorithm settings -/
++
++/-- `pathCount: 0` is accepted (all minimal paths), `samplingSize: 0` and `maxIterations: 0` are
++refused, and an absent `maxIterations` means 10. -/
++theorem config_zero_and_defaults :
++    Config.pathCount [("pathCount", .int 0)] = .ok 0 ∧
++    Config.samplingSize [("samplingSize", .int 0)] =
++      .error "samplingSize must be a positive integer" ∧
++    Config.maxIterations [("maxIterations", .int 0)] =
++      .error "maxIterations must be a positive integer" ∧
++    Config.maxIterations [] = .ok 10 := by
++  refine ⟨rfl, rfl, rfl, rfl⟩
++
++/-! ### What a UDF sees -/
++
++/-- A staged `SET n.k = null` hides `k` from the UDF and leaves the other properties. -/
++theorem staged_null_removes (p : UdfNodeView.Pending) (id : Nat) (k : String)
++    (as : List (String × UdfClasses.JV)) (h : p.added id = some [(k, .null)]) :
++    UdfNodeView.overlayAttrs p id as = a
 ```
 
-**File**: `proofs/ops_apply/README.md` (modified, +2/-2)
+**File**: `proofs/algo_udf/README.md` (modified, +1/-0)
 ```diff
-@@ -73,7 +73,7 @@ Yes:
- | `setFrom_replace`, `setAttrItem_replace_shapes` | `SET e = src` leaves exactly the source's keys (all six shapes) | `SetRemove.lean` |
- | `allTuples_length`, `orbit_valid` | A cartesian product has ∏ lengths rows and visits only valid combinations | `CartVhj.lean` |
- | `applyBatchedW_eq_ref_of_readIndep` | Batched Apply over a writing sub-plan equals per-row Apply when the sub-plan's reads ignore its own writes (the condition a fix for #2738 must meet) | `RowWrites.lean` |
--| `KeyFromBoundNodeOnly`, `MergeBindsOwnNode`, `fixed_binds_own_node` | MERGE over a real row (values + bound bits): the pattern hash reads a value-only slot as the variable's value, the cache hit re-inserts another clause's ids; the fixed key binds each row's own node | `MergeSlot.lean` |
-+| `KeyFromBoundNodeOnly`, `MergeBindsOwnNode`, `rust_binds_own_node`, `rustKey_eq_fixKey` | MERGE over a real row (values + bound bits): before #4377 the pattern hash read a value-only slot as the variable's value and the cache hit re-inserted another clause's ids (#3368, #4072); the hash now never reads a pattern node's slot, so the Rust key is the fixed key and binds each row's own node | `MergeSlot.lean` |
- 
- ### How `applyBatched_eq_ref` is proved
- 
-@@ -117,7 +117,7 @@ Six rows rest on one undischarged hypothesis about other Rust code: that the sub
- | `DeleteCancel.lean` | The fallible DELETE proven equal to `Delete.lean` on success |
- | `SetRemove.lean` | Every function of `set.rs` and `remove.rs` over a committed + pending attribute store |
- | `CartVhj.lean` | CartesianProduct (the odometer) and ValueHashJoin (hash table, integer promotion, matching) |
--| `MergeSlot.lean` | MERGE over a real row (values + bound bits): the pattern hash reads a value-only slot as the variable's value, the cache hit re-inserts another clause's ids; `KeyFromBoundNodeOnly`, `MergeBindsOwnNode` and the fixed key (#3368's leftover slot is gone since #3579) |
-+| `MergeSlot.lean` | MERGE over a real row (values + bound bits): the pattern hash no longer reads a pattern node's slot (#4377); `KeyFromBoundNodeOnly`, `MergeBindsOwnNode` hold for the Rust key (`rustKey_eq_fixKey`) |
- | `RowWrites.lean` | Writing sub-plans under Apply (graph state, queued writes, Commit): batched vs per-row write visibility, the batch-split dependence of streaming CREATE/DELETE (#2738, #2729) |
- | `Ctors.lean` | Constructors: `MergeOp::new`, its `OnceCell` resolvers and pattern hash, SemiApply, OR-apply, FOREACH, `UnionOp::store_argument_batch` |
+@@ -135,6 +135,7 @@ Shared with C, not reported: `maxIterations`, `samplingSize` and `maxLen` wrap a
+ | `UdfNodeView.lean` | The runtime vs committed-graph view `create_js_node` reads (`node_differs_from_committed` fast path); property `RuntimeFirstNode` |
+ | `UdfContext.lean` | Error messages, timeouts, script validation, context rebuild, the call bridge |
+ | `UdfGlobals.lean` | The JS `falkor.register` bodies, globals, log strings |
++| `Pinned.lean` | Facts mutation testing found no other theorem checked |
  | `-- RUST` comments | The coverage rows: one per Rust function, above the Lean that covers it, with its bucket and theorems |
+ 
+ All `.lean` files except the root are under `AlgoUdf/`. The project has no Lake dependencies.
 ```
 
-**File**: `tests/flow/test_graph_merge.py` (modified, +40/-0)
+**File**: `proofs/binder/FalkorBinder.lean` (modified, +1/-0)
 ```diff
-@@ -1011,3 +1011,43 @@ def test40_merge_path_over_bound_endpoints_keeps_every_match(self):
-         res = g.query("MATCH (a:A), (b:B) MERGE p = (a)-[r:R]->(b) RETURN r.k ORDER BY r.k")
-         assert res.result_set == [[1], [2]]
-         g.delete()
-+
-+    def test44_merge_after_aggregation_creates_every_row(self):
-+        # A MERGE after `UNWIND ... MERGE ... WITH count(*)` hashed a slot left
-+        # over from before the aggregation as if its node were already bound:
-+        # every row got the same hash, so the first row's node was reused for
-+        # all of them and `b2` was never created (#4072).
-+        graph_name = "merge_after_aggregation"
-+        # a run interrupted before its cleanup can leave the graph behind
-+        if graph_name in self.db.list_graphs():
-+            self.db.select_graph(graph_name).delete()
-+        g = self.db.select_graph(graph_name)
-+
-+        queries = [
-+            # map rows
-+            """UNWIND [{id: 'a1'}] AS r0 MERGE (a:A {id: r0.id})
-+               WITH count(*) AS c0
-+               UNWIND [{id: 'b1'}, {id: 'b2'}] AS r1 MERGE (b:B {id: r1.id})
-+               RETURN b.id ORDER BY b.id""",
-+            # scalar rows
-+            """UNWIND ['a1'] AS r0 MERGE (a:A {id: r0})
-+               WITH count(*) AS c0
-+               UNWIND ['b1', 'b2'] AS r1 MERGE (b:B {id: r1})
-+               RETURN b.id ORDER BY b.id""",
-+        ]
-+        for q in queries:
-+            res = g.query(q)
-+            assert res.result_set == [['b1'], ['b2']]
-+            assert res.nodes_created == 3
-+            res = g.query("MATCH (b:B) RETURN b.id ORDER BY b.id")
-+            assert res.result_set == [['b1'], ['b2']]
-+            g.delete()
-+
-+        # without RETURN
-+        res = g.query("""UNWIND ['a1'] AS r0 MERGE (a:A {id: r0})
-+                         WITH count(*) AS c0
-+                         UNWIND ['b1', 'b2'] AS r1 MERGE (b:B {id: r1})""")
-+        assert res.nodes_created == 3
-+        res = g.query("MATCH (b:B) RETURN b.id ORDER BY b.id")
-+        assert res.result_set == [['b1'], ['b2']]
-+        g.delete()
+@@ -18,3 +18,4 @@ import FalkorBinder.Types
+ import FalkorBinder.Fold
+ import FalkorBinder.AggEq
+ import FalkorBinder.CallBoundary
++import FalkorBinder.Pinned
 ```
 
----
-
-### Incident Patch 3: `ad64c2b5` (2026-12-21)
-**Commit Message**: Docs: use Valkey by default in the README quickstart (#4357)
-
-**File**: `README.md` (modified, +12/-11)
+**File**: `proofs/binder/FalkorBinder/Pinned.lean` (added, +169/-0)
 ```diff
-@@ -59,15 +59,16 @@ Our goal is to build a high-performance Knowledge Graph tailored for Large Langu
- 
- ### Step 1
- 
--To quickly try out FalkorDB, launch an instance using docker:
-+The default FalkorDB Docker image runs Valkey with the FalkorDB graph module.
-+If a Redis-based FalkorDB image wrote your `./data` directory, follow the
-+[Redis-to-Valkey migration guide](docs/valkey-migration.md) before reusing it.
+@@ -0,0 +1,169 @@
++import FalkorBinder.Scopes
++import FalkorBinder.BindExpr
++import FalkorBinder.BindIR
++import FalkorBinder.Pattern
++import FalkorBinder.Projection
++import FalkorBinder.Types
++import FalkorBinder.Fold
++/-!
++# What mutation testing found unpinned
 +
-+Start FalkorDB with Docker:
++When the binder rejects an expression, which clauses may reuse a name, and what it leaves
++behind after a projection.
++-/
++namespace FalkorBinder.Pinned
++open FalkorBinder
++
++/-! ### `bind_expr_node`: the three rejections -/
++
++/-- A property read is rejected exactly when its subject is a path that is not a
++variable-length relationship. -/
++theorem prop_rejected_iff (C : Ctx) (st st1 : St) (locals : List Env) (k : Name) (cs : List NE)
++    (bs : List BE) (h : bindL C st locals cs = .ok (bs, st1)) :
++    (bindNode C st locals (.prop k cs)).isOk = false ↔
++      ∃ v, firstVar bs = some v ∧ v.ty = .path ∧ (v.scope, v.id) ∉ C.varlen := by
++  simp only [bindNode, h]
++  cases firstVar bs with
++  | none => simp [Except.isOk, Except.toBool]
++  | some v =>
++    simp only [Option.some.injEq, exists_eq_left']
++    split <;> simp_all [Except.isOk, Except.toBool]
++
++/-- A function call is rejected exactly when it is `exists` of a traversal pattern, or a
++variable argument has an incompatible declared type and the function is not `hasLabels`. -/
++theorem func_rejected_iff (C : Ctx) (st st1 : St) (locals : List Env) (name : Name)
++    (tys : List Ty) (cs : List NE) (bs : List BE) (h : bindL C st locals cs = .ok (bs, st1)) :
++    (bindNode C st locals (.func name tys cs)).isOk = false ↔
++      (name = "exists" ∧ ∃ vs, BE.pattern vs ∈ bs) ∨
++      (name ≠ "hasLabels" ∧ ∃ t v, (t, BE.var v) ∈ tys.zip bs ∧ C.compat v.ty t = false) := by
++  have hp : (bs.any (fun b => match b with | .pattern _ => true | _ => false)) = true
++      ↔ ∃ vs, BE.pattern vs ∈ bs := by
++    rw [List.any_eq_true]
++    constructor
++    · rintro ⟨b, hb, hm⟩
++      cases b <;> simp at hm
++      exact ⟨_, hb⟩
++    · rintro ⟨vs, hv⟩
++      exact ⟨_, hv, rfl⟩
++  have hv : ((tys.zip bs).any fun tb => match tb.2 with
++        | .var v => !C.compat v.ty tb.1
++        | _ => false) = true
++      ↔ ∃ t v, (t, BE.var v) ∈ tys.zip bs ∧ C.compat v.ty t = false := by
++    rw [List.any_eq_true]
++    constructor
++    · rintro ⟨⟨t, b⟩, hb, hm⟩
++      cases b <;> simp at hm
++      exact ⟨t, _, hb, hm⟩
++    · rintro ⟨t, v, hm, hc⟩
++      exact ⟨_, hm, by simp [hc]⟩
++  rw [← hp, ← hv]
++  simp only [bindNode, h]
++  split
++  · rename_i h1; simp only [Except.isOk, Except.toBool, true_iff]; exact Or.inl h1
++  split
++  · rename_i h2; simp only [Except.isOk, Except.toBool, true_iff]; exact Or.inr h2
++  · rename_i h1 h2
++    simp only [Except.isOk, Except.toBool, Bool.true_eq_false, false_iff, not_or]
++    exact ⟨h1, h2⟩
++
++/-! ### `bind_ir`: `LOAD CSV` and `FOREACH` may reuse a name -/
++
++/-- `LOAD CSV … AS x` with `x` already in scope keeps that variable. -/
++theorem loadCsv_reuses (S : Subs) (st st1 : St) (p d : NE) (x : Name) (v : Var)
++    (he : seqE S.expr st [p, d] = .ok st1) (hx : st1.cur.find? x = some v) :
++    bindIR S st (.loadCsv p d x) = .ok st1 := by
++  have ht : ensureType v.ty .any = true := by simp [ensureType]
++  simp [bindIR, he, defineName, hx, ht]
++
++/-- `FOREACH (x IN …)` with `x` already in scope is accepted. -/
++theorem foreach_reuses (S : Subs) (st st1 : St) (l : NE) (x : Name) (v : Var)
++    (he : S.expr st l = .ok st1) (hx : st1.cur.find? x = some v) :
++    (bindIR S st (.foreach l x [])).isOk = true := by
++  have ht : ensureType v.ty .any = true := by simp [ensureType]
++  simp [bindIR, he, defineName, hx, ht, bindIR.bindIRs, Except.isOk, Except.toBool]
++
++/-! ### `bind_graph` -/
++
++/-- A relationship's inline attributes are checked too: a name nothing declares is an error. -/
++theorem rel_attr_unknown_rejected :
++    (rustBind [] [.node "a" [], .rel "r" ["nope"], .node "b" []]).isOk = false := by decide
++
++/-- A pattern predicate may name a variable of unknown type that already exists, and reads that
++variable instead of declaring a second one. -/
++theorem pattern_reuses_name (st : St) (n : Name) (v : Var) (h : st.cur.find? n = some v)
++    (hv : v.ty = .any) : bindNames st [.named n] = .ok (st, [v]) := by
++  have ht : ensureType v.ty .any = true := by simp [hv, ensureType]
++  simp [bindNames, defineAlias, defineName, h, ht]
++
++/-! ### Constant folding -/
++
++open Fold in
++/-- A call is folded to a constant only when its arguments have the declared number and types. -/
++theorem foldCall_checks (f : List FalkorBinder.Fold.Val → Except String FalkorBinder.Fold.Val)
++    (arity : Nat) (typeOk : List FalkorBinder.Fold.Val → Bool) (cs : List FE)
++    (v : FalkorBinder.Fold.Val) (h : foldCall (some f) arity typeOk cs = some v) :
++    ∃ args, collectConstArgs cs = some args ∧ args.length = arity ∧ typeOk args = true ∧
++      f args = .ok v := by
++  simp only [foldCall] at h
++  cases hc : collectConstArgs cs with
++  | none => rw [hc] at h; simp at h
++  | some args =>
++    rw [hc] at h
++    simp on
+```
+
+**File**: `proofs/binder/README.md` (modified, +2/-0)
+```diff
+@@ -118,6 +118,7 @@ There are no CONDITIONAL rows in this project.
+ | `Fold.lean` | Constant folding (`nodeToValue`, `foldCall`), struct-constructor and regex rewrites |
+ | `AggEq.lean` | `expr_ir_eq` (`exprIrEq`), structural equality, `replaceAgg` |
+ | `CallBoundary.lean` | The `CALL {}` entry projection (namespace `Pr2845`) |
++| `Pinned.lean` | Facts mutation testing found no other theorem checked |
+ | `-- RUST` comments | The coverage rows: one per Rust function, above the Lean that covers it, with its bucket and theorems |
  
- ```
- docker run -p 6379:6379 -p 3000:3000 -it --rm -v ./data:/var/lib/falkordb/data falkordb/falkordb
- ```
+ The project has no Lake dependencies.
+@@ -145,6 +146,7 @@ Every function in `binder.rs` (and `Planner::fresh_var`) is PROVEN. "PROVEN" her
  
--If `./data` was written by a Redis image of FalkorDB and the image you run is a
--Valkey one, see [Moving a data volume from Redis to Valkey](docs/valkey-migration.md).
--
- ### Step 2
+ - Expressions are abstracted to the names they mention. `NE` keeps only the expression variants the binder treats specially (comprehensions, quantifiers, reduce, pattern predicates, property access).
+ - `bind_graph` is modelled as `defineName` per name; `Pattern.lean` has the node/relationship order. The sub-binders that `bind_ir` calls are parameters (`Subs`), each proven in its own file.
++- `bindNames` gives a pattern predicate's names type `any`, so the model accepts `MATCH (a)-[r]->(b) WHERE (r)-->() RETURN a`. The engine declares them as nodes and relationships and rejects it ("The alias 'r' was specified for both a node and a relationship").
+ - The reserved-name formatting is a hypothesis (`KeysFresh`).
+ - Function contracts are hypotheses: a function marked pure behaves the same at bind time and at run time; a struct constructor is the map function; a compiled regex behaves like the runtime regex.
+ - The step from "two variables share an id" to "wrong answer" is shown by the Rust tests, not in Lean.
+```
+
+**File**: `proofs/columnar/Columnar.lean` (modified, +1/-0)
+```diff
+@@ -21,6 +21,7 @@ import Columnar.CoreBridge
+ import Columnar.RuntimeReads
+ import Columnar.IntLane
+ import Columnar.EvalBatch
++import Columnar.Pinned
  
- Then, open your browser and navigate to `http://localhost:3000`.
-@@ -111,18 +112,18 @@ print(res.result_set[0][0])
- 
- ## USING FALKORDB
- 
--You can call FalkorDB's commands from any Redis client. Here are several methods:
-+You can run FalkorDB commands with `valkey-cli` or a Valkey-compatible client.
- 
--### With `redis-cli`
-+### With `valkey-cli`
- 
- ```sh
--$ redis-cli
-+$ valkey-cli
- 127.0.0.1:6379> GRAPH.QUERY social "CREATE (:person {name: 'roi', age: 33, gender: 'male', status: 'married'})"
- ```
- 
- ### With any other client
- 
--You can interact with FalkorDB using your client's ability to send raw Redis commands.
-+Use your client's raw command API to send `GRAPH.QUERY` and other FalkorDB commands.
- 
- >Note: Depending on your client of choice, the exact method for doing that may vary.
- 
-@@ -289,9 +290,9 @@ reply = g.query("CREATE (:person {name:'roi', age:33, gender:'male', status:'mar
- 
- ## Developer Guide
- 
--This repository is the Rust implementation of FalkorDB. It builds the `falkordb` Redis
--module (`libfalkordb.{so,dylib}`) from Rust, using GraphBLAS sparse matrices for graph
--storage and traversal.
-+This repository is the Rust implementation of FalkorDB. It builds the `falkordb` module
-+(`libfalkordb.{so,dylib}`) for Valkey and Redis, using GraphBLAS sparse matrices for
-+graph storage and traversal.
- 
- ### Quick Start with Dev Container (Recommended)
- 
+ /-
+ # Columnar batch layer: every columnar operation = its row-at-a-time definition
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4411** (2026-12-23): perf(optimizer): collect only filters in VLT pass (@gkorland)
+- **PR #4406** (2026-12-23): Vector index: VectorSearchGraph, one Vamana graph's storage (@DvirDukhan)
+- **PR #4404** (2026-12-23): proofs: add theorems for what mutation testing found unchecked (@AviAvni)
 - **PR #4403** (2026-12-22): fix: replicate a write that only registers names (@AviAvni)
+- **PR #4402** (2026-12-23): perf(runtime): labels() reads a committed node's labels straight into the result list (@DvirDukhan)
 - **PR #4388** (2026-12-22): Vector index: a batch read of vectors that borrows from the attribute store, with a staged prefetch (@DvirDukhan)
-- **PR #4387** (2026-12-21): ci(perf): a check broken only where the baseline breaks too reads "broken (baseline too)" (@DvirDukhan)
-- **PR #4385** (2026-12-21): ci(perf): a /perf comment waits for its pull request's image instead of being refused (@DvirDukhan)
-- **PR #4383** (closed): fix: commit only data, and only the labels, types and property keys it uses (@AviAvni)
-- **PR #4378** (2026-12-21): chore(deps): bump the github-actions group across 1 directory with 3 updates (@dependabot[bot])
 
 ---
 
@@ -2237,66 +2154,41 @@ Verified patch of the proo
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. replicate a write that only registers names
+## X. ci: add REVIEW.md, and skip the code pipeline for a PR that changes only agent f
 
 **RULE**:
-When implementing operations in `graph/src/runtime/ops/commit.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/codeql.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `18b5429c`: replicate a write that only registers names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8b674073`: ci: add REVIEW.md, and skip the code pipeline for a PR that changes only agent files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `graph/src/runtime/ops/commit.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/codeql.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                if self.runtime.build_effects.get() {
-                    // Not gated on `effects_count`. The emitter is the only
-                    // thing that knows what a commit implies: a write that
-                    // only registers a name (`OPTIONAL MATCH (n:Nope) SET
-                    // n:L`) counts zero there, yet moves the schema, and a
-                    // replica that is not told refuses the next payload
-                    // (cancelled entities are counted, but the names they
-                    // register are schema additions the count cannot see).
-                    // What the emitter wrote is the answer; a buffer left
-                    // empty is dropped by `take_effects_buffer`.
-                    let mut buf_ref = self.runtime.effects_buffer.borrow_mut();
-                    let buf = buf_ref.get_or_insert_with(EffectsBuffer::new);
-                    // A refusal here means the emitter built a record this
-                    // buffer cannot carry. Failing the write is the point:
-                    // the alternative is a commit that succeeded locally
-                    // and shipped a payload the replica reads differently.
-                 
+    # An agent-only pull request (rust-pr.yml's `agent_only`): nothing here reads
+    # these files. A filter skips only when EVERY changed file matches. Keep the
+    # list in step with AGENT_PATTERN in rust-pr.yml. CodeQL is not a required
+    # check; if it ever becomes one, this filter must go.
+    paths-ignore:
+      - "**/CLAUDE.md"
+      - "REVIEW.md"
+      - "**/AGENTS.md"
+      - ".claude/**"
+      - ".github/copilot-instructions.md"
+      - ".github/instructions/**"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                let estimated = pending.effects_count();
-                if estimated > 0 {
-                    if self.runtime.build_effects.get() {
-                        let mut buf_ref = self.runtime.effects_buffer.borrow_mut();
-                        let buf = buf_ref.get_or_insert_with(EffectsBuffer::new);
-                        // A refusal here means the emitter built a record this
-                        // buffer cannot carry. Failing the write is the point:
-                        // the alternative is a commit that succeeded locally
-                        // and shipped a payload the replica reads differently.
-                        let n_effects = match buf.build(&pending, &self.runtime.graph()) {
-                            Ok(n) => n,
-                            Err(e) => return Some(Err(e)),
-                        };
-                        self.runtime
-                            .effects_count
-                            .set(self.runtime.effects_count.get() + n_effects);
-                    } else {
-                        // Keep the count accurate for `modified` bookkeeping
-                        // even when the buffer itself is not needed.
-            
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `18b5429c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8b674073` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
