@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T15:41:49.331Z",
-  "total_records": 4688,
+  "last_updated": "2026-12-23T15:59:12.380Z",
+  "total_records": 4690,
   "domains": {
     "A": {
       "total": 60,
@@ -144,7 +144,7 @@
       ]
     },
     "D": {
-      "total": 1513,
+      "total": 1514,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1658,7 +1658,8 @@
         "DOM-D-41548F99",
         "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-4-core-invariants",
         "DOM-D-0EE80098",
-        "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-4-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-4-learnings-core-invariants",
+        "DOM-D-0D2283E9"
       ]
     },
     "E": {
@@ -2602,7 +2603,7 @@
       ]
     },
     "H": {
-      "total": 1275,
+      "total": 1276,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3878,7 +3879,8 @@
         "DOM-H-C010FC98",
         "DOM-H-9A2C4402",
         "DOM-H-5E03E9DA",
-        "DOM-H-21156534"
+        "DOM-H-21156534",
+        "DOM-H-C0D6C6DD"
       ]
     },
     "I": {
@@ -11637,8 +11639,8 @@
       "title": "Technical Construction Intelligence: react/react-native Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-technical-construction-intelligence-react-react-native-core-i.md",
       "repository": "react/react-native",
-      "content_hash": "9f31f603c283f53b85977e4c86900e23c7e323cc78b305d742f345f3116d4ced",
-      "created_at": "2026-12-23T10:15:28.580Z"
+      "content_hash": "0d3b5306a5a196804e6351ec9707f5908d8841a4bd215e1c526dcf98f3ec5705",
+      "created_at": "2026-12-23T15:57:25.601Z"
     },
     "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants",
@@ -23015,8 +23017,8 @@
       "title": "Content & Information Intelligence: gravitl-netmaker-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-learnings-content-information-intelligence-gravitl-netmaker-lea.md",
       "repository": "gravitl-netmaker-learnings",
-      "content_hash": "2d9b61927fcaf46ae201b9a7ef1b476fd833fb46d1e93389dd0a8695d08b91da",
-      "created_at": "2026-12-23T00:31:34.899Z"
+      "content_hash": "8362a12450f6ff129bcfe74c5cb3ade64a495313a913765b3185b94051b36d4d",
+      "created_at": "2026-12-23T15:59:12.380Z"
     },
     "domain_intelligence-architecture-intelligence-tuist-tuist-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tuist-tuist-core-invariants",
@@ -28764,8 +28766,8 @@
       "title": "Technical Construction Intelligence: react-react-native-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-learnings-technical-construction-intelligence-react-react-nat.md",
       "repository": "react-react-native-learnings",
-      "content_hash": "d2b80772a5fa244c62352a240aaf2f6a08481c0b20ccb3a27b4b77354f4ac49a",
-      "created_at": "2026-12-23T10:16:07.394Z"
+      "content_hash": "408ba93c181d70bfb0be89462044b653d68631c0a52f7f9ad3cfb05fc9158302",
+      "created_at": "2026-12-23T15:58:17.894Z"
     },
     "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants",
@@ -30143,8 +30145,8 @@
       "title": "Content & Information Intelligence: gravitl/netmaker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-content-information-intelligence-gravitl-netmaker-core-invarian.md",
       "repository": "gravitl/netmaker",
-      "content_hash": "55f6630dcfbaec508769c1052cbb86306e65be24df55a99d8849d7d07f964ea6",
-      "created_at": "2026-12-23T00:31:24.677Z"
+      "content_hash": "7e9b9f99e8f5328ca4e88973c5727a56c06abaebc148df5a3485220b75bf56c0",
+      "created_at": "2026-12-23T15:57:28.436Z"
     },
     "DOM-D-8E8B1BED": {
       "record_id": "DOM-D-8E8B1BED",
@@ -31365,8 +31367,8 @@
       "title": "Research & Knowledge Intelligence: convaiinnovations/laya Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-convaiinnovations-laya-research-knowledge-intelligence-convaiinnovations-laya.md",
       "repository": "convaiinnovations/laya",
-      "content_hash": "af94e2b66736666786a96c1626912820b14d3a0e13214bda2165311f26e8a137",
-      "created_at": "2026-12-18T19:12:47.608Z"
+      "content_hash": "aec4489aa536ee39819e89ec04af329a16c43b4a1bb59ffb91d6a090944831d5",
+      "created_at": "2026-12-23T15:57:17.209Z"
     },
     "domain_intelligence-quality-verification-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-oxc-project-oxc-core-invariants",
@@ -31392,8 +31394,8 @@
       "title": "Research & Knowledge Intelligence: hf-convaiinnovations-laya-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-convaiinnovations-laya-learnings-research-knowledge-intelligence-hf-convaiinn.md",
       "repository": "hf-convaiinnovations-laya-learnings",
-      "content_hash": "97ff7405e53eb04c93a59f5585db4556eab91ce74c38c3b5072db6339861a80c",
-      "created_at": "2026-12-18T19:13:06.548Z"
+      "content_hash": "2809e609e009735d7a4de077fdedc588df12e20f3ce584c7c216de830cf473c6",
+      "created_at": "2026-12-23T15:57:32.274Z"
     },
     "domain_intelligence-research-knowledge-intelligence-edge0-audio8-asr-infinite-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-asr-infinite-core-invariants",
@@ -85038,6 +85040,90 @@
       "repository": "hf-zai-org-glm-5.4-learnings",
       "content_hash": "196399543b349bbb3fe84fa09e81005276645cd198ca57fe391326677c75dc36",
       "created_at": "2026-12-23T15:41:41.624Z"
+    },
+    "DOM-H-C0D6C6DD": {
+      "record_id": "DOM-H-C0D6C6DD",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "strong JS thread manager capture during bundle URL resolution",
+      "content": "When implementing operations in `packages/react-native/ReactCommon/react/runtime/platform/ios/ReactCommon/RCTInstance.mm`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "1966f62c76a8e53bca45791ded29fb18979c41cc39bc6ca20980339acb97f6ed",
+      "summary": "Prevents defects observed in production commit `4c84295a`: strong JS thread manager capture during bundle URL resolution. Unvalidated execut -> When implementing operations in `packages/react-native/ReactCommon/react/runtime/platform/ios/ReactCommon/RCTInstance.mm`, engineers MUST en",
+      "provenance": {
+        "source_uri": "project://react-react-native/react-react-native-learnings.md",
+        "source_version": "4c84295a",
+        "observed_at": "2026-12-23T15:57:22.217Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-react-native"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.9,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-23T15:58:15.445Z"
+    },
+    "DOM-D-0D2283E9": {
+      "record_id": "DOM-D-0D2283E9",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): gravitl/netmaker",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  \n> **Source**: github ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  \n> **Source Version**: `33388992`  \n> **License**: NOASSERTION  \n> **Synthesized By**: zero-clone-structural-syn",
+      "content_hash": "fe0a2656995305029ec0c3f0399e5a789a6dce098192cb4bd3649306a75cbddf",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  \n> **Source**: github ([https://github.com/gravitl/n -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  \n> **Source**: github ([https://github.com/gravitl/n",
+      "provenance": {
+        "source_uri": "project://gravitl-netmaker/gravitl-netmaker-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-23T15:58:18.764Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (gravitl-netmaker)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of gravitl-netmaker"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-23T15:59:11.121Z"
     }
   }
 }

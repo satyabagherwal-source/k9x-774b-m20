@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T15:41:48.421Z",
+  "updated_at": "2026-12-23T15:59:11.634Z",
   "stats": {
-    "total_discovered": 22155,
-    "approved_pending_harvest": 21076,
+    "total_discovered": 22156,
+    "approved_pending_harvest": 21077,
     "harvested_count": 0,
     "rejected_count": 1079,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21025,
+      "COMMUNITY_AND_EXPERT": 21026,
       "OFFICIAL_DOCUMENTATION": 673,
       "STANDARDS_AND_SPECIFICATIONS": 255,
       "ENGINEERING_BLOGS": 12,
@@ -479889,6 +479889,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
         "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-CF89EA3B6C88": {
+      "id": "SRC-CF89EA3B6C88",
+      "url": "https://api.digitalocean.com/v2/droplets?tag_name=%24TAG",
+      "title": "https://api.digitalocean.com/v2/droplets?tag_name=%24TAG",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T15:59:11.634Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
+        "fileName": "gravitl-netmaker-learnings.md"
       }
     }
   }

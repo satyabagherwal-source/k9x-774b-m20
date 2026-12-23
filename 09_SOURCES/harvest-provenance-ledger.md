@@ -21380,3 +21380,8 @@ Every entry in this ledger must capture:
 | `learn-github-kubernetes-sigs-aws-load-balancer-controller` | `https://github.com/kubernetes-sigs/aws-load-balancer-controller` | `a506c47a` | Multi-dimensional audit evidence | 2026-12-23T15:41:04.137Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `01a9fee1` | Multi-dimensional audit evidence | 2026-12-23T15:41:09.146Z |
 | `learn-dom-d-0ee80098` | `project://hf-zai-org-glm-5.4` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-zai-org-glm-5.4-learnings.md` | 2026-12-23T15:41:40.934Z |
+| `learn-huggingface-convaiinnovations-laya` | `https://huggingface.co/convaiinnovations/laya` | `hf-convaii` | Multi-dimensional audit evidence | 2026-12-23T15:57:16.654Z |
+| `learn-github-react-react-native` | `https://github.com/react/react-native` | `4c84295a` | Multi-dimensional audit evidence | 2026-12-23T15:57:24.568Z |
+| `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `33388992` | Multi-dimensional audit evidence | 2026-12-23T15:57:27.856Z |
+| `learn-dom-h-c0d6c6dd` | `project://react-react-native` | `4c84295a` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-23T15:58:15.540Z |
+| `learn-dom-d-0d2283e9` | `project://gravitl-netmaker` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md` | 2026-12-23T15:59:11.209Z |

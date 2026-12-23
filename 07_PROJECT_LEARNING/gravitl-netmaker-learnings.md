@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source**: github ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
-> **Source Version**: `6bc09038`  
+> **Source Version**: `33388992`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T00:31:22.326Z  
+> **Timestamp**: 2026-12-23T15:57:26.662Z  
 > **Learning ID**: `learn-github-gravitl-netmaker`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T00:31:22.320Z  
+> **Harvest Timestamp**: 2026-12-23T15:57:26.657Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Netmaker is a WireGuard-powered Zero Trust networking platform for building fast, secure, and scalable virtual networks across clouds, devices, and infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11918 stars
+- **Stars / Engagement**: 11915 stars
 
 ---
 
@@ -526,7 +526,28 @@ func decryptMsgWithHost(host *schema.Host, msg []byte) ([]byte, error) {
 		return nil, err
 	}
 
+	if logic.UsesHybridTrafficKey(host) {
+		key, err := deriveHybridHostKey(host, serverPrivTKey, nodePubTKey, ncutils.HybridHostToServer)
+		if err != nil {
+			return nil, err
+		}
+		return ncutils.BoxOpenWithKey(msg, key)
+	}
+
 	return ncutils.DeChunk(msg, nodePubTKey, serverPrivTKey)
+}
+
+// deriveHybridHostKey computes the hybrid key shared with host for one direction.
+func deriveHybridHostKey(host *schema.Host, serverPrivKey, hostPubKey *[32]byte, direction string) (*[32]byte, error) {
+	mlkemKey, err := logic.RetrieveMLKEMKey()
+	if err != nil {
+		return nil, err
+	}
+	secret, err := mlkemKey.Decapsulate(host.MLKEMCiphertext)
+	if err != nil {
+		return nil, err
+	}
+	return ncutils.DeriveHybridKey(serverPrivKey, hostPubKey, secret, host.MLKEMCiphertext, direction)
 }
 
 func DecryptMsg(node *models.Node, msg []byte) ([]byte, error) {
@@ -646,7 +667,8 @@ func encryptMsg(host *schema.Host, msg []byte) ([]byte, error) {
 }
 
 // deriveHostTrafficKey computes the AES-256 key shared with host, derived via
-// ECDH between the server's private traffic key and the host's public one.
+// ECDH between the server's private traffic key and the host's public one, and
+// mixed with an ML-KEM secret for hosts that use hybrid keys.
 func deriveHostTrafficKey(host *schema.Host) ([]byte, error) {
 	trafficKey, err := logic.RetrievePrivateTrafficKey()
 	if err != nil {
@@ -659,6 +681,13 @@ func deriveHostTrafficKey(host *schema.Host) ([]byte, error) {
 	hostPubKey, err := ncutils.ConvertBytesToKey(host.TrafficKeyPublic)
 	if err != nil {
 		return nil, err
+	}
+	if logic.UsesHybridTrafficKey(host) {
+		key, err := deriveHybridHostKey(host, serverPrivKey, hostPubKey, ncutils.HybridServerToHost)
+		if err != nil {
+			return nil, err
+		}
+		return key[:], nil
 	}
 	return ncutils.DeriveSharedKey(serverPrivKey, hostPubKey)
 }
@@ -906,6 +935,79 @@ func convertBytesToMsg(b [][]byte) ([]byte, error) {
 
 ```
 
+### Core Architecture Module: `netclient/ncutils/hybrid.go`
+```
+package ncutils
+
+import (
+	"crypto/hkdf"
+	"crypto/mlkem"
+	"crypto/rand"
+	"crypto/sha256"
+	"fmt"
+	"io"
+
+	"golang.org/x/crypto/nacl/box"
+)
+
+// HybridTrafficKeyMinVersion is the first release, of both server and client,
+// with hybrid (X25519 + ML-KEM-768) traffic keys. It and newer versions use them.
+const HybridTrafficKeyMinVersion = "v1.8.5"
+
+// HKDF labels for DeriveHybridKey. Each direction gets its own key because the
+// two directions use different ciphers.
+const (
+	HybridServerToHost = "netmaker-hybrid-traffic-key-v1 server-to-host"
+	HybridHostToServer = "netmaker-hybrid-traffic-key-v1 host-to-server"
+)
+
+// DeriveHybridKey derives a 256-bit key from both the X25519 shared secret of
+// the two traffic keys and an ML-KEM-768 shared secret, so recovering it
+// requires breaking both. ciphertext is the ML-KEM ciphertext that carried
+// mlkemSecret, and direction is one of the Hybrid* labels.
+func DeriveHybridKey(localPrivate, remotePublic *[32]byte, mlkemSecret, ciphertext []byte, direction string) (*[32]byte, error) {
+	if len(mlkemSecret) != mlkem.SharedKeySize || len(ciphertext) != mlkem.CiphertextSize768 {
+		return nil, fmt.Errorf("invalid ML-KEM secret or ciphertext size: %d, %d", len(mlkemSecret), len(ciphertext))
+	}
+	var shared [32]byte
+	box.Precompute(&shared, remotePublic, localPrivate)
+
+	secret := make([]byte, 0, len(mlkemSecret)+len(shared))
+	secret = append(secret, mlkemSecret...)
+	secret = append(secret, shared[:]...)
+	key, err := hkdf.Key(sha256.New, secret, ciphertext, direction, 32)
+	if err != nil {
+		return nil, err
+	}
+	return (*[32]byte)(key), nil
+}
+
+// BoxSealWithKey seals message as a single NaCl box with an already derived
+// key: the nonce followed by the box. This is the layout of a one-chunk Chunk
+// message. It is never split, so pieces of a message cannot be dropped or
+// reordered without detection.
+func BoxSealWithKey(message []byte, key *[32]byte) ([]byte, error) {
+	var nonce [24]byte
+	if _, err := io.ReadFull(rand.Reader, nonce[:]); err != nil {
+		return nil, err
+	}
+	return box.SealAfterPrecomputation(nonce[:], message, &nonce, key), nil
+}
+
+// BoxOpenWithKey opens a message sealed by BoxSealWithKey.
+func BoxOpenWithKey(encrypted []byte, key *[32]byte) ([]byte, error) {
+	if len(encrypted) < 24 {
+		return nil, fmt.Errorf("encrypted message too short: %d bytes", len(encrypted))
+	}
+	decrypted, ok := box.OpenAfterPrecomputation(nil, encrypted[24:], (*[24]byte)(encrypted[:24]), key)
+	if !ok {
+		return nil, fmt.Errorf("could not decrypt message")
+	}
+	return decrypted, nil
+}
+
+```
+
 ### Core Architecture Module: `netclient/ncutils/iface.go`
 ```
 package ncutils
@@ -968,15 +1070,6 @@ func ConvertBytesToKey(data []byte) (*[32]byte, error) {
 
 ```
 
-### Core Architecture Module: `netclient/ncutils/util.go`
-```
-package ncutils
-
-// CheckInInterval - the interval for check-in time in units/minute
-const CheckInInterval = 1
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1009,672 +1102,664 @@ const CheckInInterval = 1
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6bc09038` (2026-12-22)
-**Commit Message**: Merge pull request #4326 from gravitl/NM-433
+### Incident Patch 1: `8ddc5729` (2026-12-23)
+**Commit Message**: Security Fixes (#4327)
 
-NM-433: allow Post-Quantum Protection only on netclient v1.8.5+
+* fix: remove unused github actions files;
 
-**File**: `controllers/hosts.go` (modified, +11/-0)
+* fix: remove unused mq topic;
+
+* fix: prevent panic on invalid host id;
+
+* fix: check resource directly;
+
+* fix: add flag to allow preauth token as valid;
+
+* fix: redact value for enrollment key subject audit logs;
+
+* fix: redact secret fields in audit log events;
+
+---------
+
+Co-authored-by: Abhishek Kondur <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/branchtest.yml` (removed, +0/-67)
 ```diff
-@@ -599,6 +599,17 @@ func updateHost(w http.ResponseWriter, r *http.Request) {
- 
- 	newHost := newHostData.ConvertAPIHostToNMHost(currHost)
- 
-+	if newHost.EnablePQC && !logic.HostSupportsPQC(currHost.Version) {
-+		if !currHost.EnablePQC {
-+			logic.ReturnErrorResponse(w, r, logic.FormatError(
-+				fmt.Errorf("Post-Quantum Protection requires netclient %s or later", logic.MinPQCVersion),
-+				logic.BadReq,
-+			))
-+			return
-+		}
-+		newHost.EnablePQC = false
-+	}
-+
- 	if logic.IsUserOwnedHost(currHost) && newHost.IsDefault && !currHost.IsDefault {
- 		logic.ReturnErrorResponse(w, r, logic.FormatError(
- 			errors.New("user-registered devices cannot be marked as default hosts"),
+@@ -1,67 +0,0 @@
+-name: Deploy and Test Branch
+-
+-on:
+-  workflow_dispatch:
+-    inputs:
+-      branch:
+-        description: 'Branch to deploy and test'
+-        required: true
+-        default: 'develop'
+-  pull_request:
+-      types: [opened, synchronize, reopened]
+-      branches: [develop]
+-
+-jobs:
+-  skip-check:
+-    runs-on: ubuntu-latest
+-    outputs:
+-      skip: ${{ steps.skip.outputs.skip }}
+-    steps:
+-      - id: skip
+-        uses: fkirc/skip-duplicate-actions@v5
+-        with:
+-          concurrent_skipping: 'always'
+-  
+-  getbranch:
+-    runs-on: ubuntu-latest
+-    needs: skip-check
+-    if: ${{ needs.skip-check.outputs.skip != 'true' }}
+-    outputs:
+-      netclientbranch: ${{ steps.getbranch.outputs.netclientbranch }}
+-      netmakerbranch: ${{ steps.getbranch.outputs.netmakerbranch }}
+-    steps:
+-      - name: Determine branches
+-        id: determine_branches
+-        run: |
+-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+-            echo "NETMAKER_BRANCH=${{ github.event.inputs.branch }}" >> $GITHUB_ENV
+-            echo "NETCLIENT_BRANCH=${{ github.event.inputs.branch }}" >> $GITHUB_ENV
+-          else
+-            echo "NETMAKER_BRANCH=${{ github.head_ref }}" >> $GITHUB_ENV
+-            echo "NETCLIENT_BRANCH=develop" >> $GITHUB_ENV
+-          fi
+-      - name: Checkout netclient repository
+-        uses: actions/checkout@v7
+-        with:
+-          repository: gravitl/netclient
+-          fetch-depth: 0
+-      - name: Check if netclient branch exists and set output
+-        id: getbranch 
+-        run: |
+-          if git ls-remote --heads origin ${{ env.NETCLIENT_BRANCH }} | grep -q ${{ env.NETCLIENT_BRANCH }}; then
+-            echo "netclient branch ${{ env.NETCLIENT_BRANCH }} exists"
+-            echo "netclientbranch=${{ env.NETCLIENT_BRANCH }}" >> $GITHUB_OUTPUT
+-          else
+-            echo "netclient branch ${{ env.NETCLIENT_BRANCH }} does not exist, using develop"
+-            echo "netclientbranch=develop" >> $GITHUB_OUTPUT
+-          fi
+-          echo "netmakerbranch=${{ env.NETMAKER_BRANCH }}" >> $GITHUB_OUTPUT
+-
+-  branchtest:
+-    uses: gravitl/devops/.github/workflows/testdeploybranch.yml@master
+-    needs: [getbranch, skip-check]
+-    with:
+-      netclientbranch: ${{ needs.getbranch.outputs.netclientbranch }}
+-      netmakerbranch: ${{ needs.getbranch.outputs.netmakerbranch }}
+-      tag: ${{ github.run_id }}-${{ github.run_attempt }}
+-    secrets: inherit
 ```
 
-**File**: `controllers/server.go` (modified, +7/-2)
+**File**: `.github/workflows/deletedroplets.yml` (removed, +0/-143)
 ```diff
-@@ -62,6 +62,7 @@ func cpuProfile(w http.ResponseWriter, r *http.Request) {
+@@ -1,143 +0,0 @@
+-name: Delete Droplets
+-
+-on:
+-  workflow_run:
+-    workflows: [Deploy and Test Branch]
+-    types:
+-      - completed
+-
+-jobs:
+-  on-success:
+-    runs-on: ubuntu-latest
+-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+-    steps:
+-      - name: get logs
+-        uses: dawidd6/action-download-artifact@v28
+-        with:
+-          run_id: ${{ github.event.workflow_run.id}}
+-          if_no_artifact_found: warn
+-      - name: get server name
+-        run: |
+-          echo "SERVER=$(cat ./server/server)" >> $GITHUB_ENV
+-      - name: get PR
+-        env:
+-          GH_TOKEN: ${{ github.token }}
+-        run: |
+-          echo "pull_request=$(gh api -H 'Accept: application/vnd.github+json' -H 'X-Github-Api-Version: 2022-11-28' \
+-            /repos/${{ github.repository}}/actions/runs/${{ github.event.workflow_run.id }} | jq .pull_requests[0].number)" >> $GITHUB_ENV
+-      - name: discord success message
+-        uses: appleboy/discord-action@master
+-        with:
+-          webhook_id: ${{ secrets.DISCORD_WEBHOOK_ID }}
+-          webhook_token: ${{ secrets.DISCORD_WEBHOOK_TOKEN }}
+-          color: "#42f545"
+-          username: "GitHub Bot"
+-          message: " ${{ github.repository }}:${{ github.event.workflow_run.name }}:PR ${{ env.pull_request }} was successful: droplets from this workflow (tag ${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt}}) will be deleted in 15 min"
+-          file: ./results/results.log
+-      - name: delete droplets
+-        if: success() || failure()
+-        run: |
+-          sleep 30m
+-          response=$(curl -X DELETE \
+-            -H "Content-Type: application/json" \
+-            -H "Authorization: Bearer $DIGITALOCEAN_TOKEN" \
+-            -w "\n%{http_code}" \
+-            "https://api.digitalocean.com/v2/droplets?tag_name=$TAG")
+-          
+-          status_code=$(echo "$response" | tail -n1)
+-          body=$(echo "$response" | sed '$d')
+-          
+-          echo "Response body: $body"
+-          echo "Status code: $status_code"
+-          
+-          if [ "$status_code" -eq 204 ]; then
+-            echo "Droplets deleted successfully"
+-          else
+-            echo "Failed to delete droplets. Status code: $status_code"
+-            exit 1
+-          fi
+-          sleep 1m
+-        env:
+-          DIGITALOCEAN_TOKEN: ${{ secrets.DO_TEST_TOKEN }}
+-          TAG: ${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
+-      - name: mark server as available
+-        if: success() || failure()
+-        uses: appleboy/ssh-action@master
+-        with:
+-          host: server.${{ env.SERVER }}.clustercat.com
+-          username: root
+-          key: ${{ secrets.TESTING_SSH_KEY }}
+-          script: |
+-            rm /tmp/branchtest
+-
+-  on-failure:
+-    runs-on: ubuntu-latest
+-    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+-    steps:
+-      - name: get logs
+-        uses: dawidd6/action-download-artifact@v28
+-        with:
+-          run_id: ${{ github.event.workflow_run.id}}
+-          if_no_artifact_found: warn
+-      - name: get server name
+-        run: |
+-          echo "SERVER=$(cat ./server/server)" >> $GITHUB_ENV
+-      - name: get PR
+-        env:
+-          GH_TOKEN: ${{ github.token }}
+-        run: |
+-          echo "pull_request=$(gh api -H 'Accept: application/vnd.github+json' -H 'X-Github-Api-Version: 2022-11-28' \
+-            /repos/${{ github.repository}}/actions/runs/${{ github.event.workflow_run.id }} | jq .pull_requests[0].number)" >> $GITHUB_ENV
+-      - name: discord failure message
+-        uses: appleboy/discord-action@master
+-        with:
+-          webhook_id: ${{ secrets.DISCORD_WEBHOOK_ID }}
+-          webhook_token: ${{ secrets.DISCORD_WEBHOOK_TOKEN }}
+-          color: "#990000"
+-          username: "GitHub Bot"
+-          message: " ${{ github.repository}}:${{ github.event.workflow_run.name }}:PR ${{ env.pull_request}} failed: droplets from this workflow (tag ${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}) will be deleted in 3 hours"
+-          file: ./results/results.log
+-      - name: discord error message
+-        uses: appleboy/discord-action@master
+-        with:
+-          webhook_id: ${{ secrets.DISCORD_WEBHOOK_ID }}
+-          webhook_token: ${{ secrets.DISCORD_WEBHOOK_TOKEN }}
+-          color: "#990000"
+-          username: "GitHub Bot"
+-          message: "errors from ${{ github.event.workflow_run.name }}"
+-          file: ./results/errors.log
+-      - name: delete droplets
+-        if: success() || failure()
+-        run: |
+-          sleep 30m
+-          response=$(curl -X DELETE \
+-            -H "Content-Type: application/json" \
+-            -H "Authorization: Bearer $DIGITALOCEAN_TOKEN" \
+-            -w "\n%{http_code}" \
+-            "https://api.digitalocean.com/v2/droplets?tag_name=$TAG")
+-          
+-          status_code=$(echo "$response" | tail -n1)
+-          body=$(e
+```
+
+**File**: `auth/host_session.go` (modified, +1/-1)
+```diff
+@@ -138,7 +138,7 @@ func joinHostToNetworks(ctx context.Context, key models.EnrollmentKey, host *sch
+ 			logic.LogEvent(ctx, &models.Event{
+ 				Action: schema.JoinHostToNet,
+ 				Source: models.Subject{
+-					ID:   key.Value,
++					ID:   key.ID,
+ 					Name: sourceName,
+ 					Type: schema.EnrollmentKeySub,
+ 				},
+```
+
+**File**: `controllers/enrollmentkeys.go` (modified, +5/-5)
+```diff
+@@ -233,7 +233,7 @@ func regenerateEnrollmentKeyToken(w http.ResponseWriter, r *http.Request) {
+ 		},
+ 		TriggeredBy: r.Header.Get("user"),
+ 		Target: models.Subject{
+-			ID:   newKey.Value,
++			ID:   newKey.ID,
+ 			Name: enrollmentKeyName(newKey),
+ 			Type: schema.EnrollmentKeySub,
+ 		},
+@@ -277,7 +277,7 @@ func deleteEnrollmentKey(w http.ResponseWriter, r *http.Request) {
+ 		},
+ 		TriggeredBy: r.Header.Get("user"),
+ 		Target: models.Subject{
+-			ID:   keyID,
++			ID:   key.ID,
+ 			Name: enrollmentKeyName(key),
+ 			Type: schema.EnrollmentKeySub,
+ 		},
+@@ -392,7 +392,7 @@ func createEnrollmentKey(w http.ResponseWriter, r *http.Request) {
+ 		},
+ 		TriggeredBy: r.Header.Get("user"),
+ 		Target: models.Subject{
+-			ID:   newKey.Value,
++			ID:   newKey.ID,
+ 			Name: enrollmentKeyName(newKey),
+ 			Type: schema.EnrollmentKeySub,
+ 		},
+@@ -457,7 +457,7 @@ func updateEnrollmentKey(w http.ResponseWriter, r *http.Request) {
+ 		},
+ 		TriggeredBy: r.Header.Get("user"),
+ 		Target: models.Subject{
+-			ID:   newKey.Value,
++			ID:   newKey.ID,
+ 			Name: enrollmentKeyName(newKey),
+ 			Type: schema.EnrollmentKeySub,
+ 		},
+@@ -641,7 +641,7 @@ func enrollmentKeyName(key *schema.EnrollmentKey) string {
+ 		return key.Name
+ 	}
+ 	if key != nil {
+-		return key.Value
++		return key.ID
+ 	}
+ 	return ""
+ }
+```
+
+**File**: `controllers/node.go` (modified, +1/-1)
+```diff
+@@ -222,7 +222,7 @@ func authorizeHostIdentity(r *http.Request, authToken string) (string, error) {
+ 		return hostID, nil
+ 	}
+ 
+-	username, _, _, userErr := logic.VerifyUserToken(r.Context(), authToken)
++	username, _, _, userErr := logic.VerifyUserToken(r.Context(), authToken, false)
+ 	if userErr != nil || username == "" || username == logic.MasterUser {
+ 		return "", logic.Unauthorized_Err
+ 	}
+```
+
+**File**: `controllers/server.go` (modified, +2/-1)
+```diff
+@@ -184,7 +184,8 @@ func allowUsers(next http.Handler) http.HandlerFunc {
+ 		} else {
+ 			authToken = tokenSplit[1]
  		}
+-		user, _, _, err := logic.VerifyUserToken(r.Context(), authToken)
++		// pre-MFA tokens are accepted so that clients can tell if MFA is enforced.
++		user, _, _, err := logic.VerifyUserToken(r.Context(), authToken, true)
+ 		if err != nil || user == "" {
+ 			if err != nil {
+ 				logger.Log(4, "unauthorized:", err.Error())
+```
+
+**File**: `logic/enrollmentkey.go` (modified, +2/-0)
+```diff
+@@ -264,6 +264,7 @@ func ModelsEnrollmentKeyFromSchema(key schema.EnrollmentKey) models.EnrollmentKe
+ 		tags = append(tags, key.Name)
  	}
+ 	return models.EnrollmentKey{
++		ID:                key.ID,
+ 		Expiration:        key.Expiration,
+ 		UsesRemaining:     key.UsesRemaining,
+ 		Value:             key.Value,
+@@ -283,6 +284,7 @@ func ModelsEnrollmentKeyFromSchema(key schema.EnrollmentKey) models.EnrollmentKe
+ // SchemaEnrollmentKeyFromModels converts a models enrollment key to the schema type.
+ func SchemaEnrollmentKeyFromModels(key models.EnrollmentKey) *schema.EnrollmentKey {
+ 	sk := &schema.EnrollmentKey{
++		ID:                key.ID,
+ 		Value:             key.Value,
+ 		Networks:          append(datatypes.JSONSlice[string](nil), key.Networks...),
+ 		Unlimited:         key.Unlimited,
+```
+
+**File**: `logic/jwts.go` (modified, +8/-2)
+```diff
+@@ -7,6 +7,7 @@ import (
+ 	"encoding/hex"
+ 	"errors"
+ 	"fmt"
++	"slices"
+ 	"strings"
+ 	"sync"
+ 	"time"
+@@ -292,8 +293,7 @@ func GetUserNameFromToken(ctx context.Context, authtoken string) (username strin
+ 	return "", Unauthorized_Err
  }
-+
- // @Summary     Write a memory profile snapshot
- // @Router      /api/server/mem_profile [post]
- // @Tags        Server
-@@ -369,7 +370,7 @@ func reInit(ctx context.Context, curr, new models.ServerSettings, force bool) {
- 	// On NetclientAutoUpdate disable, forced or not, disable AutoUpdate for all hosts.
- 	// On force ManageSSH enable, enable ManageSSH for all hosts.
- 	// On ManageSSH disable, forced or not, disable ManageSSH for all hosts.
--	// On force EnablePQC enable, enable EnablePQC for all hosts.
-+	// On force EnablePQC enable, enable EnablePQC for hosts that support it.
- 	// On EnablePQC disable, forced or not, disable EnablePQC for all hosts.
- 	if force || !new.EnableFlowLogs || !new.NetclientAutoUpdate || !new.ManageSSH || !new.EnablePQC {
- 		if curr.NetclientAutoUpdate != new.NetclientAutoUpdate ||
-@@ -388,7 +389,11 @@ func reInit(ctx context.Context, curr, new models.ServerSettings, force bool) {
- 					host.ManageSSH = new.ManageSSH
- 				}
- 				if curr.EnablePQC != new.EnablePQC {
--					host.EnablePQC = new.EnablePQC
-+					if new.EnablePQC {
-+						host.EnablePQC = logic.HostSupportsPQC(host.Version)
-+					} else {
-+						host.EnablePQC = false
-+					}
- 				}
- 				_ = host.Upsert(ctx)
- 				_ = mq.HostUpdate(&models.HostUpdate{
-```
-
-**File**: `logic/hosts.go` (modified, +4/-1)
-```diff
-@@ -186,7 +186,7 @@ func CreateHost(ctx context.Context, h *schema.Host) error {
- 		h.DNS = "no"
+ 
+-// VerifyUserToken func will used to Verify the JWT Token while using APIS
+-func VerifyUserToken(ctx context.Context, tokenString string) (username string, issuperadmin, isadmin bool, err error) {
++func VerifyUserToken(ctx context.Context, tokenString string, allowPreAuth bool) (username string, issuperadmin, isadmin bool, err error) {
+ 	claims := &models.UserClaims{}
+ 
+ 	if tokenString == servercfg.GetMasterKey() && servercfg.GetMasterKey() != "" {
+@@ -304,6 +304,9 @@ func VerifyUserToken(ctx context.Context, tokenString string) (username string,
+ 	if err != nil {
+ 		return "", false, false, err
  	}
- 	h.ManageSSH = GetServerSettings(ctx).ManageSSH
--	h.EnablePQC = GetServerSettings(ctx).EnablePQC
-+	h.EnablePQC = GetServerSettings(ctx).EnablePQC && HostSupportsPQC(h.Version)
- 
- 	return h.Upsert(ctx)
- }
-@@ -245,6 +245,9 @@ func UpdateHost(ctx context.Context, newHost, currentHost *schema.Host) {
- 	if !GetFeatureFlags(ctx).EnableFlowLogs || !GetServerSettings(ctx).EnableFlowLogs {
- 		newHost.EnableFlowLogs = false
- 	}
-+	if newHost.EnablePQC && !HostSupportsPQC(currentHost.Version) {
-+		newHost.EnablePQC = false
++	if !allowPreAuth && slices.Contains(claims.Audience, "auth:mfa") {
++		return "", false, false, Unauthorized_Err
 +	}
- 	if newHost.IsDefault && !currentHost.IsDefault {
- 		newHost.IsStaticPort = true
- 		newHost.IsStatic = true
-```
-
-**File**: `logic/version.go` (modified, +19/-0)
-```diff
-@@ -11,6 +11,25 @@ import (
- 
- const MinVersion = "v0.17.0"
- 
-+// MinPQCVersion is the first netclient version that can run Post-Quantum Protection.
-+const MinPQCVersion = "v1.8.5"
-+
-+// HostSupportsPQC reports whether a netclient version can enable Post-Quantum Protection.
-+// Development builds are treated as current. Empty or unparsable versions are unsupported.
-+func HostSupportsPQC(ver string) bool {
-+	if ver == "dev" {
-+		return true
-+	}
-+	if strings.TrimSpace(ver) == "" {
-+		return false
-+	}
-+	lessThan, err := VersionLessThan(ver, MinPQCVersion)
-+	if err != nil {
-+		return false
-+	}
-+	return !lessThan
-+}
-+
- // IsVersionCompatible checks that the version passed is compabtible (>=) with MinVersion
- func IsVersionCompatible(ver string) bool {
- 	// during dev, assume developers know what they are doing
-```
-
-**File**: `logic/version_pqc_test.go` (added, +26/-0)
-```diff
-@@ -0,0 +1,26 @@
-+package logic
-+
-+import "testing"
-+
-+func TestHostSupportsPQC(t *testing.T) {
-+	cases := []struct {
-+		version string
-+		want    bool
-+	}{
-+		{version: "dev", want: true},
-+		{version: "v1.8.5", want: true},
-+		{version: "1.8.5", want: true},
-+		{version: "v1.8.6", want: true},
-+		{version: "v1.9.0", want: true},
-+		{version: "v1.8.4", want: false},
-+		{version: "v1.8.0", want: false},
-+		{version: "v1.7.9", want: false},
-+		{version: "", want: false},
-+		{version: "not-a-version", want: false},
-+	}
-+	for _, tc := range cases {
-+		if got := HostSupportsPQC(tc.version); got != tc.want {
-+			t.Errorf("HostSupportsPQC(%q) = %v, want %v", tc.version, got, tc.want)
+ 	if claims.TokenType == models.AccessTokenType {
+ 		jti := claims.ID
+ 		if jti != "" {
+@@ -329,6 +332,9 @@ func VerifyUserToken(ctx context.Context, tokenString string) (username string,
+ 		if err != nil {
+ 			return "", false, false, err
+ 		}
++		if user.AccountDisabled {
++			return "", false, false, errors.New("user account disabled")
 +		}
-+	}
-+}
-```
-
-**File**: `main.go` (modified, +1/-1)
-```diff
-@@ -39,7 +39,7 @@ import (
- 	"golang.org/x/exp/slog"
- )
  
--var version = "v1.8.0"
-+var version = "v1.8.5"
- 
- //	@title			NetMaker
- //	@version		1.8.0
+ 		err = checkUserAccess(ctx, user.ID, claims)
+ 		if err != nil {
 ```
 
 ---
 
-### Incident Patch 2: `97c152c6` (2026-12-22)
-**Commit Message**: NM-433: resolve merge conflicts
+### Incident Patch 2: `38e2b5b5` (2026-12-23)
+**Commit Message**: Merge pull request #4325 from gravitl/pre-release-v1-8-5-fixes
 
-**File**: `controllers/device.go` (modified, +1/-1)
-```diff
-@@ -77,7 +77,7 @@ func registerDevice(w http.ResponseWriter, r *http.Request) {
- 	if err != nil {
- 		errType := logic.Internal
- 		switch {
--		case strings.HasPrefix(err.Error(), "error verifying host's identity"):
-+		case errors.Is(err, logic.ErrHostVerificationFailed):
- 			errType = logic.UnAuthorized
- 		case err.Error() == "host does not belong to user",
- 			err.Error() == "host already registered to another user",
-```
+Pre release v1.8.5 fixes
 
-**File**: `controllers/enrollmentkeys.go` (modified, +1/-1)
+**File**: `db/expr/json.go` (modified, +48/-2)
 ```diff
-@@ -533,7 +533,7 @@ func handleHostRegister(w http.ResponseWriter, r *http.Request) {
- 	if newHost.HostPass == "" {
- 		err = errors.New("host pass is required")
- 		logger.Log(0, "error registering host:", err.Error())
--		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "internal"))
-+		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "badrequest"))
- 		return
- 	}
- 
-```
-
-**File**: `controllers/node_test.go` (modified, +4/-1)
-```diff
-@@ -59,7 +59,10 @@ func deleteAllNodes() {
- func createTestNode() *models.Node {
- 	createNodeHosts()
- 	n := createNodeWithParams("skynet", "")
--	_ = logic.AssociateNodeToHost(n, &linuxHost)
-+	n.HostID = linuxHost.ID
-+	_ = logic.ConvertModelsNodeToSchemaNode(n).Create(db.WithContext(context.TODO()))
-+	linuxHost.Nodes = []string{n.ID.String()}
-+	_ = linuxHost.Upsert(db.WithContext(context.TODO()))
- 	return n
- }
- 
-```
-
-**File**: `logic/acls.go` (modified, +191/-16)
-```diff
-@@ -927,6 +927,12 @@ func GetFwRulesOnIngressGateway(ctx context.Context, node models.Node) (rules []
- 	forwarded := nodesForwardedByGateway(ctx, node, meshNodes)
- 	relayedEgresses := egressesHostedOnNodes(forwarded, node.Network)
- 	if defaultDevicePolicy.Enabled {
-+		// AllowAll is only set when All Resources and All Users are both open.
-+		// With All Users off the ingress chain is DROP, so admin-managed config
-+		// files still need explicit resource-policy rules. User devices stay on
-+		// GetFwRulesForUserDevicesOnGw; do not grant them via the mesh range.
-+		rules = append(rules, getAllResourcesExtClientFwRulesOnGw(nodes)...)
-+		rules = append(rules, getExtClientEgressFwRulesOnIngressGw(ctx, node)...)
- 		for _, relayedNode := range forwarded {
- 			// A relayed/auto-relayed user device is not granted the mesh range by
- 			// the default device policy; GetFwRulesForUserDevicesOnGw emits its
-@@ -983,6 +989,10 @@ func GetFwRulesOnIngressGateway(ctx context.Context, node models.Node) (rules []
- 		allRsrcsClients[nodeI.StaticNode.ClientID] = struct{}{}
- 		rules = appendExtClientBlanketFwRules(rules, node, nodeI)
- 	}
-+	// Blanket rules only cover the mesh range. ExtraAllowedIPs sit outside it,
-+	// and pairwise emission is skipped for these clients, so attach each
-+	// reachable extclient's egress ranges the same way device policies do.
-+	rules = appendAllRsrcsClientExtraAllowedIPFwRules(rules, nodes, allRsrcsClients)
- 	rules = appendStaticPeerFwRules(node, nodes, prepared, allRsrcsClients, rules)
- 
- 	// For each extclient attached to this gateway, emit explicit allow rules to every
-@@ -1287,6 +1297,174 @@ func staticSide(a, b models.Node) (staticNode, peer models.Node, ok bool) {
- 	return b, a, true
- }
- 
-+// getAllResourcesExtClientFwRulesOnGw grants enabled admin-managed config files
-+// the same mesh access All Resources gives other resources. Sources and
-+// destinations are enumerated overlays (plus ExtraAllowedIPs), never the mesh
-+// NetworkRange, so host-backed user devices stay on user policies.
-+func getAllResourcesExtClientFwRulesOnGw(nodes []models.Node) (rules []models.FwRule) {
-+	var clients, resources []models.Node
-+	for i := range nodes {
-+		n := nodes[i]
-+		if n.IsStatic {
-+			if n.IsUserNode || !n.StaticNode.Enabled {
-+				continue
-+			}
-+			clients = append(clients, models.ConvertToStaticNode(n.StaticNode))
-+			continue
-+		}
-+		if IsUserOwnedDevice(&n) {
-+			continue
-+		}
-+		resources = append(resources, n)
-+	}
-+	if len(clients) == 0 {
-+		return
-+	}
-+	for i := range clients {
-+		client := clients[i]
-+		for j := range resources {
-+			rules = append(rules, biOverlayFwRules(client, resources[j])...)
-+			rules = append(rules, extraAllowedIPFwRules(client, resources[j])...)
-+		}
-+		for j := i + 1; j < len(clients); j++ {
-+			rules = append(rules, biOverlayFwRules(client, clients[j])...)
-+			rules = append(rules, extraAllowedIPFwRules(client, clients[j])...)
-+			rules = append(rules, extraAllowedIPFwRules(clients[j], client)...)
-+		}
-+	}
-+	return
-+}
-+
-+func overlayFwAddr4(n models.Node) net.IPNet {
-+	if n.IsStatic && n.StaticNode.Address != "" {
-+		return n.StaticNode.AddressIPNet4()
-+	}
-+	if n.Address.IP != nil {
-+		return n.AddressIPNet4()
-+	}
-+	return net.IPNet{}
-+}
-+
-+func overlayFwAddr6(n models.Node) net.IPNet {
-+	if n.IsStatic && n.StaticNode.Address6 != "" {
-+		return n.StaticNode.AddressIPNet6()
-+	}
-+	if n.Address6.IP != nil {
-+		return n.AddressIPNet6()
-+	}
-+	return net.IPNet{}
-+}
-+
-+func biOverlayFwRules(a, b models.Node) (rules []models.FwRule) {
-+	a4, b4 := overlayFwAddr4(a), overlayFwAddr4(b)
-+	if a4.IP != nil && b4.IP != nil {
-+		rules = append(rules,
-+			models.FwRule{SrcIP: a4, DstIP: b4, AllowedProtocol: schema.ALL, Allow: true},
-+			models.FwRule{SrcIP: b4, DstIP: a4, AllowedProtocol: schema.ALL, Allow: true},
-+		)
-+	}
-+	a6, b6 := overlayFwAddr6(a), overlayFwAddr6(b)
-+	if a6.IP != nil && b6.IP != nil {
-+		rules = append(rules,
-+			models.FwRule{SrcIP: a6, DstIP: b6, AllowedProtocol: schema.ALL, Allow: true},
-+			models.FwRule{SrcIP: b6, DstIP: a6, AllowedProtocol: schema.ALL, Allow: true},
-+		)
-+	}
-+	return
-+}
-+
-+// appendAllRsrcsClientExtraAllowedIPFwRules grants ExtraAllowedIPs whenever a
-+// config file is allowed to all resources. Overlay access is not enough: those
-+// CIDRs are outside the mesh range, and skipClients keeps pairwise rules from
-+// emitting them.
-+func appendAllRsrcsClientExtraAllowedIPFwRules(rules []models.FwRule, nodes []models.Node, allRsrcsClients map[string]struct{}) []models.FwRule {
-+	if len(allRsrcsClients) == 0 {
-+		return rules
-+	}
-+	var clients, sources []models.Node
-+	for i := range nodes {
-+		n := nodes[i]
-+		if n.IsStatic {
-+			if n.IsUserNode || !n.StaticNode.Enabled {
-+				continue
-+			}
-+			client := models.ConvertToStaticNode(n.StaticNode)
-+			clients = append(clients, client)
-+			sources = append(sources, client)
-+			continue
-+		}
-+		if IsUserOwnedDevice(&n) {
-+			continue
-+		}
-+		sources = append(sources, n)
-+	}
-+	for _, client := range
-```
-
-**File**: `logic/device.go` (modified, +8/-20)
-```diff
-@@ -36,6 +36,10 @@ var (
- 	CleanupDeviceHostForOwnershipTransfer = DefaultCleanupDeviceHostForOwnershipTransfer
+@@ -50,10 +50,25 @@ const (
+ 	Lte Op = "<="
  )
  
-+var (
-+	ErrHostVerificationFailed = errors.New("error verifying host's identity")
-+)
++// sqliteKeyEscaper escapes the characters that would end, or start an escape
++// in, a quoted JSONPath label.
++var sqliteKeyEscaper = strings.NewReplacer(`\`, `\\`, `"`, `\"`)
 +
- // DefaultCleanupDeviceHostForOwnershipTransfer removes pending joins and network nodes from a host.
- func DefaultCleanupDeviceHostForOwnershipTransfer(ctx context.Context, host *schema.Host) error {
- 	if host == nil {
-@@ -406,27 +410,11 @@ func JoinDeviceNetwork(ctx context.Context, user *schema.User, host *schema.Host
- // ensureDeviceNodeLinkedToHost verifies a node exists for host+network and that
- // its ID is on host.Nodes (required for GET /api/v1/host Nodes / peer updates).
- func ensureDeviceNodeLinkedToHost(ctx context.Context, host *schema.Host, networkID string) error {
--	nodeSchema, err := getHostNodeOnNetwork(ctx, host, networkID)
--	if err != nil {
-+	if _, err := getHostNodeOnNetwork(ctx, host, networkID); err != nil {
- 		return fmt.Errorf("host node missing on network: %w", err)
++// sqliteLabel returns key as a quoted JSONPath label, e.g. "netmaker.asdfasdf".
++func sqliteLabel(key string) string {
++	return `"` + sqliteKeyEscaper.Replace(key) + `"`
++}
++
+ // sqlitePath returns a JSONPath string that safely handles keys containing
+-// dots or other special characters, e.g. $."netmaker.asdfasdf"
++// dots, quotes or other special characters, e.g. $."netmaker.asdfasdf"
+ func sqlitePath(key string) string {
+-	return fmt.Sprintf(`$."%s"`, key)
++	return "$." + sqliteLabel(key)
++}
++
++// sqliteNestedPath returns the JSONPath of key inside the object at parent,
++// e.g. $."prefs"."theme".
++func sqliteNestedPath(parent, key string) string {
++	return "$." + sqliteLabel(parent) + "." + sqliteLabel(key)
+ }
+ 
+ // keyVar returns the bind value addressing key: the key itself on Postgres,
+@@ -129,6 +144,24 @@ func Remove(col string, keys ...string) clause.Expr {
  	}
--	fresh := &schema.Host{ID: host.ID}
--	if err := fresh.Get(ctx); err != nil {
--		return err
--	}
--	if StringSliceContains(fresh.Nodes, nodeSchema.ID) {
--		host.Nodes = fresh.Nodes
--		return nil
--	}
--	modelsNode, err := GetNodeByID(nodeSchema.ID)
--	if err != nil {
--		return err
--	}
--	if err := AssociateNodeToHost(&modelsNode, fresh); err != nil {
--		return err
--	}
--	host.Nodes = fresh.Nodes
--	return nil
-+	_, err := SyncHostNodesFromDB(ctx, host)
-+	return err
  }
  
- // reconnectUserDeviceNode sets Connected=true on an existing host node after a
-@@ -558,7 +546,7 @@ func RegisterDevice(ctx context.Context, user *schema.User, newHost *schema.Host
- 
- 		err = bcrypt.CompareHashAndPassword([]byte(existing.HostPass), []byte(newHost.HostPass))
- 		if err != nil {
--			return empty, fmt.Errorf("error verifying host's identity: %w", err)
-+			return empty, ErrHostVerificationFailed
- 		}
- 
- 		if existing.TenantID != "" && existing.TenantID != tenantID {
-```
-
-**File**: `logic/hosts.go` (modified, +0/-27)
-```diff
-@@ -512,33 +512,6 @@ func UpdateHostNetwork(h *schema.Host, network string, add bool) (*models.Node,
- 	return nil, errors.New("host not part of the network " + network)
- }
- 
--// AssociateNodeToHost - associates a node with a host and persists both.
--func AssociateNodeToHost(n *models.Node, h *schema.Host) error {
--	if n == nil || h == nil {
--		return errors.New("node and host are required")
--	}
--	if len(h.ID.String()) == 0 || h.ID == uuid.Nil {
--		return ErrInvalidHostID
--	}
--
--	currentHost := &schema.Host{ID: h.ID}
--	if err := currentHost.Get(db.WithContext(context.TODO())); err != nil {
--		return fmt.Errorf("failed to fetch host before node association: %w", err)
--	}
--
--	n.HostID = h.ID
--	if err := UpsertNode(n); err != nil {
--		return err
--	}
--
--	h.Nodes = currentHost.Nodes
--	if !StringSliceContains(h.Nodes, n.ID.String()) {
--		h.Nodes = append(h.Nodes, n.ID.String())
--	}
--
--	return h.Upsert(db.WithContext(context.TODO()))
--}
--
- // DisassociateNodeFromHost - deletes a node and removes from host nodes
- // should be the only way nodes are deleted as of 0.18
- func DisassociateNodeFromHost(ctx context.Context, n *models.Node, h *schema.Host) error {
-```
-
-**File**: `logic/ingress_extclient_fw_test.go` (added, +195/-0)
-```diff
-@@ -0,0 +1,195 @@
-+package logic
-+
-+import (
-+	"net"
-+	"testing"
-+
-+	"github.com/google/uuid"
-+	"github.com/gravitl/netmaker/models"
-+)
-+
-+func TestGetAllResourcesExtClientFwRulesOnGw_AllowsConfigFileToNodes(t *testing.T) {
-+	infra := models.Node{
-+		CommonNode: models.CommonNode{
-+			ID:      uuid.New(),
-+			Address: net.IPNet{IP: net.ParseIP("100.64.0.5"), Mask: net.CIDRMask(32, 32)},
-+		},
-+	}
-+	userDevice := models.Node{
-+		CommonNode: models.CommonNode{
-+			ID:      uuid.New(),
-+			Address: net.IPNet{IP: net.ParseIP("100.64.0.9"), Mask: net.CIDRMask(32, 32)},
-+		},
-+		OwnerID: "alice",
-+	}
-+	configFile := models.ConvertToStaticNode(models.ExtClient{
-+		ClientID:        "laptop",
-+		Address:         "100.64.0.20",
-+		Enabled:         true,
-+		ExtraAllowedIPs: []string{"192.168.50.0/24"},
-+	})
-+	rac := models.ConvertToStaticNode(models.ExtClient{
-+		ClientID:             "rac-user",
-+		Address:              "100.64.0.21",
-+		Enabled:              true,
-+		RemoteAccessClientID: "mac",
-+		OwnerID:              "bob",
-+	})
-+	disabled := models.ConvertToStaticNode(models.ExtClient{
-+		ClientID: "offline",
-+		Address:  "100.64.0.22",
-+		Enabled:  false,
-+	})
-+
-+	rules := getAllResourcesExtClientFwRulesOnGw([]models.Node{infra, userDevice, configFile, rac, disabled})
-+	if !fwRulesAllow(rules, "100.64.0.20/32", "100.64.0.5/32") {
-+		t.Fatalf("config file must reach the infra node, got %+v", rules)
-+	}
-+	if !fwRulesAllow(rules, "100.64.0.5/32", "100.64.0.20/32") {
-+		t.Fatalf("infra node must reach the config file, got %+v", rules)
-+	}
-+	if !fwRulesAllow(rules, "100.64.0.5/32", "192.168.50.0/24") {
-+		t.Fatalf("infra node must reach ExtraAllowedIPs behind the config file, got %+v", rules)
-+	}
-+	other := models.ConvertToStaticNode(models.ExtClient{
-+		ClientID:        "site-box",
-+		Address:         "100.64.0.23",
-+		Enabled:         true,
-+		ExtraAllowedIPs: []string{"10.20.0.0/24"},
-+	})
-+	pairRules := getAllResourcesExtClientFwRulesOnGw([]models.Node{infra, configFile, other})
-+	if !fwRulesAllow(pairRules, "100.64.0.20/32", "100.64.0.23/32") {
-+		t.Fatalf("config file must reach the other config file overlay, got %+v", pairRules)
-+	}
-+	if !fwRulesAllow(pairRules, "100.64.0.20/32", "10.20.0.0/24") {
-+		t.Fatalf("access to an extclient must also allow its ExtraAllowedIPs, got %+v", pairRules)
-+	}
-+	if !fwRulesAllow(pairRules, "100.64.0.23/32", "192.168.50.0/24") {
-+		t.Fatalf("access to an extclient must also allow its ExtraAllowedIPs, got %+v", pairRules)
-+	}
-+	if fwRulesAllow(rules, "100.64.0.20/32", "100.64.0.9/32") || fwRulesAllow(rules, "100.64.0.9/32", "100.64.0.20/32") {
-+		t.Fatalf("All Resources must not grant a user device via config-file rules, got %+v", rules)
-+	}
-+	if fwRulesAllow(rules, "100.64.0.21/32", "100.64.0.5/32") {
-+		t.Fatalf("RAC clients stay on user policies, got %+v", rules)
-+	}
-+	if fwRulesAllow(rules, "100.64.0.22/32", "100.64.0.5/32") {
-+		t.Fatalf("disabled config files must not get resource rules, got %+v", rules)
-+	}
-+	for _, rule := range rules {
-+		if rule.DstIP.IP == nil {
-+			t.Fatalf("config-file rules must name a destination, got %+v", rule)
++// RemoveNested deletes key from the object at parent inside col.
++//
++//	db.Model(&u).UpdateColumn("meta", expr.RemoveNested("meta", "prefs", "theme"))
++func RemoveNested(col, parent, key string) clause.Expr {
++	switch d := CurrentDialect(); d {
++	case DialectPostgres:
++		return clause.Expr{
++			SQL:  fmt.Sprintf("%s #- ARRAY[?::text, ?::text]", col),
++			Vars: []interface{}{parent, key},
 +		}
-+		if rule.SrcIP.IP != nil && rule.SrcIP.String() == infra.NetworkRange.String() {
-+			t.Fatalf("must not use the mesh range as a source, got %+v", rule)
++	default:
++		return clause.Expr{
++			SQL:  fmt.Sprintf("json_remove(%s, ?)", col),
++			Vars: []interface{}{sqliteNestedPath(parent, key)},
 +		}
 +	}
 +}
 +
-+func TestAppendAllRsrcsClientExtraAllowedIPFwRules_AddsExtClientEgressRanges(t *testing.T) {
-+	infra := models.Node{
-+		CommonNode: models.CommonNode{
-+			ID:      uuid.New(),
-+			Address: net.IPNet{IP: net.ParseIP("100.64.0.5"), Mask: net.CIDRMask(32, 32)},
-+		},
+ // RemoveByValue returns a SET expression that rebuilds col without any entries
+ // whose value equals targetValue.
+ //
+@@ -234,6 +267,19 @@ func WhereHasKey(col, key string) clause.Expr {
+ 	}
+ }
+ 
++// WhereHasNestedKey matches rows where key is present in the object at parent
++// inside col, whatever its value (including JSON null).
++//
++//	db.Where(expr.WhereHasNestedKey("meta", "prefs", "theme")).Find(&rows)
++func WhereHasNestedKey(col, parent, key string) clause.Expr {
++	switch CurrentDialect() {
++	case DialectPostgres:
++		return clause.Expr{SQL: fmt.Sprintf("jsonb_exists(%s->?::text, ?::text)", col), Vars: []interface{}{parent, key}}
++	default:
++		return clause.Expr{SQL: fmt.Sprintf("json_type(%s, ?) IS NOT NULL", col), Vars: []interface{}{sqliteNestedPath(parent, key)}}
 +	}
-+	userDevice := models.Node{
-+		CommonNode: models.CommonNode{
-+			ID:      uuid.New(),
-+			Address: net.IPNet{IP: net.ParseIP("100.64.0.9"), Mask: net.CIDRMask(32, 32)},
-+		},
-+		OwnerID: "alice",
-+	}
-+	allRsrc := models.ConvertToStaticNode(models.ExtClient{
-+		ClientID:        "laptop",
-+		Address:         "100.64.0.20",
-+		Enabled:         true,
-+		ExtraAllowedIPs: []string{"192.168.50.0/24"},
-+	})
-+	other := models.ConvertToStaticNode(models.ExtClient{
-+		ClientID:        "site-box",
-+		Address:         "100.64.0.23",
-+		Enabled:         true,
-+		ExtraAllowedIPs: []string{"10.20.0.0/24"},
-+	})
++}
 +
-+	rules := appendAllRsrcsClientExtraAllowedIPFwRules(nil, []models.Node{infra, userDevice, allRsrc, other}, map[string]struct{}{
-+		"laptop": {},
-+	})
-+	if !fwRulesAllow(rules, "100.64.0.20/32", "10.20.0.0/24") {
-+		t.Fatalf("all-resources config file must reach ExtraAllowedIPs of another extclient, got %+v", rules)
-+	}
-+	if !fwRulesAllow(rules, "100.64.0.5/32", "192.168.50.0/24") {
-+		t.Fatalf("infra node must reach ExtraAllowedIPs of an all-resources extclient, got %+v", rules)
-+	}
-+	if !fwRulesAllow(rules, "100.64.0.23/32", "192.168.50.0/24") {
-+		t.Fatalf("other config file must reach ExtraAllowedIPs of an all-resources extclient, got %+v", rules)
-+	}
-+	if fwRulesAllow(rules, "100.64.0.9/32", "192.168.50.0/24") {
-+		t.Fatalf("user devices must stay on user policies, got %+v", rules)
-+	}
-+	if fwRulesAllow
+ // WhereHasKeyIn matches rows where any key of col is returned by query, a
+ // single-column subquery.
+ //
 ```
 
-**File**: `logic/networks.go` (modified, +34/-5)
+**File**: `db/expr/json_test.go` (modified, +32/-0)
 ```diff
-@@ -6,6 +6,7 @@ import (
- 	"encoding/binary"
- 	"errors"
- 	"fmt"
-+	"log/slog"
- 	"math/big"
- 	"net"
- 	"sort"
-@@ -37,6 +38,12 @@ func DeleteNetwork(ctx context.Context, network string, force bool, done chan st
+@@ -55,3 +55,35 @@ func TestKeysAreBound(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestNestedKeysAreBound(t *testing.T) {
++	const key = `o'brien{x}@corp.com`
++	tests := []struct {
++		dialect string
++		remove  string
++		hasKey  string
++		vars    []interface{}
++	}{
++		{"sqlite", "json_remove(m, ?)", "json_type(m, ?) IS NOT NULL", []interface{}{`$."p"."o'brien{x}@corp.com"`}},
++		{"postgres", "m #- ARRAY[?::text, ?::text]", "jsonb_exists(m->?::text, ?::text)", []interface{}{"p", key}},
++	}
++	for _, tt := range tests {
++		t.Run(tt.dialect, func(t *testing.T) {
++			t.Setenv("DATABASE", tt.dialect)
++
++			rm := RemoveNested("m", "p", key)
++			assert.Equal(t, tt.remove, rm.SQL)
++			assert.Equal(t, tt.vars, rm.Vars)
++
++			hk := WhereHasNestedKey("m", "p", key)
++			assert.Equal(t, tt.hasKey, hk.SQL)
++			assert.Equal(t, tt.vars, hk.Vars)
++		})
++	}
++}
++
++func TestSQLiteKeysAreEscaped(t *testing.T) {
++	t.Setenv("DATABASE", "sqlite")
++	assert.Equal(t, []interface{}{`$."a\"b\\c"`}, Remove("m", `a"b\c`).Vars)
++	assert.Equal(t, []interface{}{`$."p\""."a\"b\\c"`}, RemoveNested("m", `p"`, `a"b\c`).Vars)
++}
+```
+
+**File**: `main.go` (modified, +4/-1)
+```diff
+@@ -302,7 +302,10 @@ func runMessageQueue(wg *sync.WaitGroup, ctx context.Context) {
+ 					err.Error(),
+ 				)
+ 			}
+-			if err := logic.DeleteNode(ctx, node, true); err != nil {
++			// scoped to the node's tenant, so that its metrics, and the
++			// cached metrics of its peers, are cleaned up.
++			nodeCtx := scope.WithContext(ctx, scope.TenantScope, node.TenantID)
++			if err := logic.DeleteNode(nodeCtx, node, true); err != nil {
+ 				slog.Error(
+ 					"error deleting expired node",
+ 					"nodeid",
+```
+
+**File**: `pro/logic/metrics.go` (modified, +67/-18)
+```diff
+@@ -67,6 +67,14 @@ func LoadNodeMetricsToCache(ctx context.Context) error {
+ 	if err != nil {
  		return err
  	}
- 
-+	nodeCount, err := GetNetworkNonServerNodeCount(ctx, network)
-+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
-+		// the nodes are unknown, deleting the network would orphan them.
-+		return err
-+	}
-+
- 	defer func(ctx context.Context) {
- 		// Delete default network enrollment key
- 		keys, _ := GetAllEnrollmentKeys(ctx)
-@@ -51,16 +58,23 @@ func DeleteNetwork(ctx context.Context, network string, force bool, done chan st
- 		_ = (&schema.TagMember{NetworkID: _network.ID}).DeleteByNetwork(ctx)
- 	}(scope.WithContext(db.WithContext(context.Background()), scope.Level(ctx), scope.ID(ctx)))
- 
--	nodeCount, err := GetNetworkNonServerNodeCount(ctx, network)
--	if nodeCount == 0 || errors.Is(err, gorm.ErrRecordNotFound) {
-+	if nodeCount == 0 {
- 		// delete server nodes first then db records
--		return _network.Delete(ctx)
-+		err = _network.Delete(ctx)
++	if removeDeletedPeers(ctx, records) {
++		// reloaded, rather than edited in memory, so that only what is stored
++		// gets cached.
++		records, err = (&schema.MetricsRecord{}).List(ctx)
 +		if err != nil {
 +			return err
 +		}
-+		deleteNetworkIPs(ctx, _network)
-+		close(done)
-+		return nil
- 	}
- 
- 	// Remove All Nodes
- 	go func(ctx context.Context) {
- 		nodes, err := GetNetworkNodes(ctx, network)
--		if err == nil {
-+		if err != nil {
-+			slog.Error("failed to get nodes of network being deleted", "network", network, "error", err)
-+		} else {
- 			for _, node := range nodes {
- 				node := node
- 				host := &schema.Host{ID: node.HostID}
-@@ -71,21 +85,36 @@ func DeleteNetwork(ctx context.Context, network string, force bool, done chan st
- 					// delete ext clients belonging to gateway
- 					DeleteGatewayExtClients(ctx, node.ID.String())
- 				}
--				DisassociateNodeFromHost(ctx, &node, host)
-+				if err := DisassociateNodeFromHost(ctx, &node, host); err != nil {
-+					slog.Error("failed to remove node of network being deleted", "network", network, "node", node.ID, "error", err)
-+				}
- 			}
- 		}
- 		// delete server nodes first then db records
- 		err = _network.Delete(ctx)
- 		if err != nil {
-+			slog.Error("failed to delete network", "network", network, "error", err)
- 			return
- 		}
-+		deleteNetworkIPs(ctx, _network)
- 		done <- struct{}{}
- 		close(done)
- 	}(scope.WithContext(db.WithContext(context.Background()), scope.Level(ctx), scope.ID(ctx)))
- 
++	}
+ 	for _, r := range records {
+ 		if servercfg.CacheEnabled() {
+ 			storeMetricsInCache(ctx, r.Key, r.Value.Data())
+@@ -76,6 +84,54 @@ func LoadNodeMetricsToCache(ctx context.Context) error {
  	return nil
  }
  
-+func deleteNetworkIPs(ctx context.Context, network *schema.Network) {
-+	err := (&schema.IPAllocation{TenantID: network.TenantID, NetworkID: network.ID}).DeleteByNetwork(ctx)
++// livePeerIDs returns the IDs that can be keys of a metrics record's
++// connectivity: those of the nodes and of the ext clients.
++func livePeerIDs(ctx context.Context) (map[string]struct{}, error) {
++	nodes, err := logic.GetAllNodes(ctx)
 +	if err != nil {
-+		slog.Error("failed to delete ip allocations of deleted network", "network", network.Name, "error", err)
++		return nil, err
 +	}
-+	err = (&schema.IPPool{TenantID: network.TenantID, NetworkID: network.ID}).DeleteByNetwork(ctx)
++	clients, err := logic.GetAllExtClients(ctx)
 +	if err != nil {
-+		slog.Error("failed to delete ip pools of deleted network", "network", network.Name, "error", err)
++		return nil, err
 +	}
++	live := make(map[string]struct{}, len(nodes)+len(clients))
++	for i := range nodes {
++		live[nodes[i].ID.String()] = struct{}{}
++	}
++	for i := range clients {
++		live[clients[i].ClientID] = struct{}{}
++	}
++	return live, nil
 +}
 +
- // AssignVirtualNATDefaults determines safe defaults based on VPN CIDR
- func AssignVirtualNATDefaults(network *schema.Network, vpnCIDR string) {
- 	const (
++// removeDeletedPeers removes the peers that no longer exist from the
++// connectivity of the metrics records, e.g. nodes deleted before their removal
++// from the metrics of their peers was reliable. Each peer is removed with
++// RemovePeer, so that metrics saved meanwhile aren't overwritten. Reports
++// whether any was removed.
++func removeDeletedPeers(ctx context.Context, records []schema.MetricsRecord) bool {
++	live, err := livePeerIDs(ctx)
++	if err != nil {
++		slog.Error("failed to list peers, skipping removal of deleted peers from metrics", "error", err)
++		return false
++	}
++	deleted := make(map[string]struct{})
++	for _, r := range records {
++		for id := range r.Value.Data().Connectivity {
++			if _, ok := live[id]; !ok {
++				deleted[id] = struct{}{}
++			}
++		}
++	}
++	for id := range deleted {
++		if err := (&schema.MetricsRecord{}).RemovePeer(ctx, id); err != nil {
++			slog.Error("failed to remove deleted peer from metrics", "peer", id, "error", err)
++		}
++	}
++	return len(deleted) > 0
++}
++
+ // GetMetrics - gets the metrics
+ func GetMetrics(ctx context.Context, nodeid string) (*models.Metrics, error) {
+ 	var metrics models.Metrics
+@@ -125,27 +181,20 @@ func DeleteMetrics(ctx context.Context, nodeid string) error {
+ 
+ // DeleteNodeMetricsFromPeers - removes a deleted node's entry from all peers' connectivity maps
+ func DeleteNodeMetricsFromPeers(ctx context.Context, nodeID string) {
+-	peers, err := logic.GetAllNodes(ctx)
+-	if err != nil {
+-		slog.Error("failed to fetch nodes for peer metrics cleanup", "error", err)
++	// a single update, so that removals of nodes deleted together can't undo
++	// each other, as a read, edit and write of each peer's metrics would.
++	if err := (&schema.MetricsRecord{}).RemovePeer(ctx, nodeID); err != nil {
++		slog.Error("failed to remove deleted node from peer metrics", "deleted_node", nodeID, "error", err)
+ 		return
+ 	}
+-	for _, peer := range peers {
+-		peerID := peer.ID.String()
+-		if peerID == nodeID {
+-			continue
+-		}
+-		peerMetrics, err := GetMetrics(ctx, peerID)
+-		if err != nil || peerMetrics.Connectivity == nil {
+-			continue
+-		}
+-		if _, exists := peerMetrics.Connectivity[nodeID]; exists {
+-			delete(peerMetrics.Connectivity, nodeID)
+-			if err := UpdateMetrics(ctx, peerID, peerMetrics); err != nil {
+-				slog.Error("failed to update peer metrics after removing deleted node",
+-					"peer", peerID, "deleted_node", nodeID, "error", err)
++	if servercfg.CacheEnabled() {
++		// the cached metrics that list the node are reloaded on their next read.
++		getTenantMetricsCache(scope.ID(ctx)).Range(func(key, value any) bool {
++			if _, ok := value.(models.Metrics).Connectivity[nodeID]; ok {
++				deleteMetricsFromCache(ctx, key.(string))
+ 			}
+-		}
++			return true
++		})
+ 	}
+ }
+ 
+```
+
+**File**: `schema/metrics_record.go` (modified, +11/-0)
+```diff
+@@ -6,6 +6,7 @@ import (
+ 	"time"
+ 
+ 	"github.com/gravitl/netmaker/db"
++	"github.com/gravitl/netmaker/db/expr"
+ 	dbtypes "github.com/gravitl/netmaker/db/types"
+ 	"github.com/gravitl/netmaker/scope"
+ 	"gorm.io/datatypes"
+@@ -69,6 +70,16 @@ func (r *MetricsRecord) Delete(ctx context.Context) error {
+ 	return db.FromContext(ctx).Where(fmt.Sprintf("key = ? AND %s.tenant_id = ?", metricsRecordsTable), r.Key, scope.ID(ctx)).Delete(r).Error
+ }
+ 
++// RemovePeer removes the peer from the connectivity of every metrics record.
++func (*MetricsRecord) RemovePeer(ctx context.Context, peerID string) error {
++	query := db.FromContext(ctx).Model(&MetricsRecord{}).
++		Where(expr.WhereHasNestedKey("value", "connectivity", peerID))
++	if tenantID := scope.ID(ctx); tenantID != "" {
++		query = dbtypes.WithFilter(fmt.Sprintf("%s.tenant_id", metricsRecordsTable), tenantID)(query)
++	}
++	return query.UpdateColumn("value", expr.RemoveNested("value", "connectivity", peerID)).Error
++}
++
+ func (*MetricsRecord) List(ctx context.Context) ([]MetricsRecord, error) {
+ 	var records []MetricsRecord
+ 	query := db.FromContext(ctx).Model(&MetricsRecord{})
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4328** (2026-12-23): v1.8.5: add relese notes, bump up version (@abhishek9686)
+- **PR #4327** (2026-12-23): Security Fixes (@VishalDalwadi)
 - **PR #4326** (2026-12-22): NM-433: allow Post-Quantum Protection only on netclient v1.8.5+ (@abhishek9686)
+- **PR #4325** (2026-12-23): Pre release v1.8.5 fixes (@VishalDalwadi)
+- **PR #4323** (2026-12-23): Post Quantum Encryption Keys for MQ messages (@VishalDalwadi)
 - **PR #4317** (2026-12-21): Master (@abhishek9686)
-- **PR #4316** (2026-12-21): Release v1.8.0 (@abhishek9686)
-- **PR #4315** (2026-12-21): v1.8.0: fix(go): keep config files reachable when All Users is disabled (@abhishek9686)
-- **PR #4314** (2026-12-21): NM-433: add opt-in post-quantum WireGuard PSK negotiation and config-file PSKs (@abhishek9686)
-- **PR #4313** (2026-12-21): v1.8.5 Pre-Release Fixes (@VishalDalwadi)
 
 ---
 
@@ -1688,44 +1773,3 @@ NM-433: allow Post-Quantum Protection only on netclient v1.8.5+
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Empirical Invariant Guard in hosts.go
-
-**RULE**:
-When implementing operations in `controllers/hosts.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `6bc09038`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `controllers/hosts.go`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-	if newHost.EnablePQC && !logic.HostSupportsPQC(currHost.Version) {
-		if !currHost.EnablePQC {
-			logic.ReturnErrorResponse(w, r, logic.FormatError(
-				fmt.Errorf("Post-Quantum Protection requires netclient %s or later", logic.MinPQCVersion),
-				logic.BadReq,
-			))
-			return
-		}
-		newHost.EnablePQC = false
-	}
-
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6bc09038` are properly handled with clean fallback behavior.

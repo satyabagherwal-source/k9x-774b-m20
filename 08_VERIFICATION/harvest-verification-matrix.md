@@ -21347,3 +21347,8 @@
 | `CYCLE-20261223-V9C4` | `2026-12-23T15:41:04.132Z` | `kubernetes-sigs/aws-load-balancer-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15641` | Yes (`1bf2ce21...`) |
 | `CYCLE-20261223-VD7A` | `2026-12-23T15:41:09.142Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15642` | Yes (`12e4a1ed...`) |
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T15:41:40.934Z` | `hf-zai-org-glm-5.4` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0EE80098` [Domain D] | Yes (`8f0d54d1...`) |
+| `CYCLE-20261223-G3QG` | `2026-12-23T15:57:16.648Z` | `convaiinnovations/laya` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md` | Yes (`34ad643a...`) |
+| `CYCLE-20261223-G9UA` | `2026-12-23T15:57:24.562Z` | `react/react-native` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15643` | Yes (`e42a3e96...`) |
+| `CYCLE-20261223-GCDL` | `2026-12-23T15:57:27.849Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md` | Yes (`a4dcb054...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T15:58:15.540Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C0D6C6DD` [Domain H] | Yes (`1966f62c...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T15:59:11.209Z` | `gravitl-netmaker` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0D2283E9` [Domain D] | Yes (`fe0a2656...`) |
