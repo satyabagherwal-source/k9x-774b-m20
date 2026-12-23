@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T14:43:42.760Z",
-  "total_records": 4682,
+  "last_updated": "2026-12-23T14:58:30.293Z",
+  "total_records": 4684,
   "domains": {
     "A": {
       "total": 60,
@@ -3878,7 +3878,7 @@
       ]
     },
     "I": {
-      "total": 280,
+      "total": 282,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4159,7 +4159,9 @@
         "domain_intelligence-content-information-intelligence-chocoford-excalidrawz-core-invariants",
         "domain_intelligence-content-information-intelligence-chocoford-excalidrawz-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-pytest-dev-pytest-testinfra-core-invariants",
-        "DOM-I-3FCB3500"
+        "DOM-I-3FCB3500",
+        "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-core-invariants",
+        "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-learnings-core-invariants"
       ]
     },
     "J": {
@@ -18445,8 +18447,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "2a89516bd5611d6f14ae2b10e29e4d28168b96ac9c9236e9b358913979c32bcf",
-      "created_at": "2026-12-23T13:55:54.701Z"
+      "content_hash": "c02f749991bf2bbf45efda5e80f6f0e5c5eddc0e99f69b02ce14fe0e542bcaa9",
+      "created_at": "2026-12-23T14:58:21.230Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -27057,8 +27059,8 @@
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "repository": "alibaba/zvec",
-      "content_hash": "2fabcc59698a21b61a285e22fb948c9602b0b8e6246f67cbc84be9a4f5c70c6a",
-      "created_at": "2026-12-22T05:12:37.044Z"
+      "content_hash": "5664349a7d76d921861e18a96ef3cbb8e4d0e23115bcbbc7039b3788ba5c039c",
+      "created_at": "2026-12-23T14:58:18.131Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -29660,8 +29662,8 @@
       "title": "Human & Need Intelligence: zulip/zulip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-human-need-intelligence-zulip-zulip-core-invariants.md",
       "repository": "zulip/zulip",
-      "content_hash": "73f1c6d82060435dc98063ac570858b80f01a58d2d0dedd3786cc063652efa96",
-      "created_at": "2026-11-29T00:00:48.226Z"
+      "content_hash": "1580c52970d1c0be0d544e2f4e64ec7a62fd44a88a754f8ed85d49cd3a7f87ad",
+      "created_at": "2026-12-23T14:58:12.498Z"
     },
     "domain_intelligence-human-need-intelligence-zulip-zulip-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-zulip-zulip-learnings-core-invariants",
@@ -29669,8 +29671,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "a54b882c64e52d5969a157c36d6245b7e3736134336f2d8cf0705b03d9ac3d25",
-      "created_at": "2026-11-30T02:45:37.757Z"
+      "content_hash": "120916d1c7f55710cfcec9377ec904b0f504e30d4bedd95ebcac3bb4083498e5",
+      "created_at": "2026-12-23T14:58:30.293Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -35245,8 +35247,8 @@
       "title": "Research & Knowledge Intelligence: inworld/voice-isolator Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inworld-voice-isolator-research-knowledge-intelligence-inworld-voice-isolator.md",
       "repository": "inworld/voice-isolator",
-      "content_hash": "51d95d8df06c71ca8e90d7fc097115d227a1286a76005f57876d4a00c88a1bbd",
-      "created_at": "2026-12-17T15:27:11.605Z"
+      "content_hash": "9e0d66a231cb47b874899ff00efbc062b9631986082ede4e47179da016798720",
+      "created_at": "2026-12-23T14:58:02.203Z"
     },
     "DOM-E-DB6AB3E1": {
       "record_id": "DOM-E-DB6AB3E1",
@@ -35302,8 +35304,8 @@
       "title": "Research & Knowledge Intelligence: hf-inworld-voice-isolator-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inworld-voice-isolator-learnings-research-knowledge-intelligence-hf-inworld-v.md",
       "repository": "hf-inworld-voice-isolator-learnings",
-      "content_hash": "e5e1519c28e769e6287f60ca79e3f265a005b277d3830570e50c046e475ec1f6",
-      "created_at": "2026-12-17T15:27:31.023Z"
+      "content_hash": "4bdc09fe9eb34474497c0e2519490ec2ea4a44e9479b016fa078d34665c53eb3",
+      "created_at": "2026-12-23T14:58:27.873Z"
     },
     "DOM-D-7AF79394": {
       "record_id": "DOM-D-7AF79394",
@@ -84912,6 +84914,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-23T14:27:27.028Z"
+    },
+    "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: mufeedvh/code2prompt Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mufeedvh-code2prompt-content-information-intelligence-mufeedvh-code2prompt-core-.md",
+      "repository": "mufeedvh/code2prompt",
+      "content_hash": "1ed816165f1f4113e8c7499fefc4480b70bcc9352d274534c4c9048f2c9a9900",
+      "created_at": "2026-12-23T14:58:06.848Z"
+    },
+    "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: mufeedvh-code2prompt-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mufeedvh-code2prompt-learnings-content-information-intelligence-mufeedvh-code2pr.md",
+      "repository": "mufeedvh-code2prompt-learnings",
+      "content_hash": "2c75f587233dff7c0cfcc71b5fc3addda3a15a3d1e32b980d9bab67c61955c35",
+      "created_at": "2026-12-23T14:58:26.527Z"
     }
   }
 }

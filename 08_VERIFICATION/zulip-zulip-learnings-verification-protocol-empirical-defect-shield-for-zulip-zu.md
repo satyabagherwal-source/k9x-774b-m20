@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T00:56:31.390Z",
+  "timestamp": "2026-12-23T14:58:29.691Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zulip-zulip-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zulip-zulip-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T00:56:31.390Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T14:58:29.691Z`  
 > **Learning ID**: `LEARN-EVO-zulip-zulip-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source**: github ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
-> **Source Version**: `195f9789`  
+> **Source Version**: `9498c7d6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T00:52:19.386Z  
+> **Timestamp**: 2026-12-23T14:58:09.474Z  
 > **Learning ID**: `learn-github-zulip-zulip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T00:52:19.382Z  
+> **Harvest Timestamp**: 2026-12-23T14:58:09.468Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26471 stars
+- **Stars / Engagement**: 26541 stars
 
 ---
 
@@ -1235,11 +1235,11 @@ def check_rabbitmq_queues() -> None:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41056** (2026-12-19): **channel folders: Case-only rename fails and unarchiving causes 500 error / stale UI**
-  *Symptoms*: I ran into a bug when trying to change the capitalization of an existing channel folder (for example, renaming `Engineering` to `engineering` in **Organization settings -> Channel folders**). Instead of letting you rename it like channels do, it fails with `"Channel folder name already in use"`:  <img width="1165" height="911" alt="Zulip-01" src="https://github.com/user-attachments/assets/09efd9c9-681b-4b86-bf67-47a68a6c0777" />  <img width="1239" height="935" alt="zulip-02" src="https://github.com/user-attachments/assets/3acbefb6-ce5c-47d1-898d-e4f503aae1f0" />  While checking `PATCH /api/v1/channel_folders/<id>` for this, I also noticed two related issues when unarchiving a folder (`is_archived=false`): - If you archive a folder, create a new folder with the same name, and then try to unarchive the old one, it crashes with a `500 Internal Server Error` instead of returning a `400` error.  <img width="1919" height="613" alt="zulip-03" src="https://github.com/user-attachments/assets/e429bcfa-8b3a-4234-aa91-4a4022cfa2dc" />  - When unarchiving succeeds, the folder doesn't reappear in **Organization settings -> Channel folders** without refreshing the page (and the client doesn't add it back to active folders).  <img width="1243" height="948" alt="zulip-04" src="https://github.com/user-attachments/assets/e5a20bc1-dd2f-420f-b46e-747a6199a622" />  <img width="1229" height="936" alt="zulip-05" src="https://github.com/user-attachments/assets/63f599c0-b586-40e8-8783-6179a94c2087" />
+- **Issue #41104** (2026-12-22): **puppeteer: Avoid requiring DNS for zulipdev.com during tests.**
+  *Symptoms*: This allows the Puppeteer test runner and Chromium tests to resolve `zulipdev.com` and its subdomains locally when running without internet access, without needing to modify `/etc/hosts` or run setup scripts as root.  - Connects directly to `127.0.0.1:9981` with explicit `Host` headers in `server_is_up()` (`tools/lib/test_server.py`) and the `/flush_caches` request (`tools/test-js-with-puppeteer`) so startup and cache resets no longer block on public DNS. - Passes `--host-resolver-rules=MAP zulipdev.com 127.0.0.1,MAP *.zulipdev.com 127.0.0.1` to Chromium in `ensure_browser()` (`web/e2e-tests/lib/common.ts`), guarded by `!is_firefox`.  Difference from the earlier discussion on the issue: instead of adding a root-only script to edit `/etc/hosts` in Vagrant/Droplets, this keeps DNS resolution self-contained inside the test runner and Chromium, so it works in any environment (including developer laptops offline).  Note: Firefox still uses system DNS resolution because `--host-resolver-rules` is Chromium-specific.  Fixes: #12599  **How changes were tested:**  - Ran `python -m py_compile tools/lib/test_server.py tools/test-js-with-puppeteer` (exit code 0). - Full Puppeteer/TypeScript E2E suite was not run locally in this environment; relying on CI to verify the full Puppeteer run.  **Screenshots and screen captures:**  Not applicable (test runner tooling only).  <details> <summary>Self-review checklist</summary>  - [x] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contribu
 
-- **Issue #40988** (2026-12-14): **Messages show as a code block at first when the default code block language is math, quote or spoiler**
-  *Symptoms*: With the default code block language set to `math`, untagged code blocks first show as a plain code block and only change to the formula a few seconds later.  **Steps to reproduce**  1. In organization settings set "Default language for code blocks" to `math`. 2. In a channel send:         ```        \frac{9}{10}        ```  **Expected:**  The formula 9/10 is shown as soon as the message is sent.  **Actual:**  The message first shows a grey code block with `\frac{9}{10}`. A few seconds later it changes to 9/10.  The same happens with `quote` and `spoiler` and with the channel-level default. It also happens when editing a message and in the compose preview. In the Drafts list the draft stays as a code block and never shows the formula.  The server applies the default language to untagged code blocks, but the web app's own markdown renderer (`web/src/fenced_code.ts`) which shows the message before the server's version arrives, doesn't.  Right after sending:  <img width="814" height="158" alt="image" src="https://github.com/user-attachments/assets/0d772646-920e-4f39-8129-c4934132700a" />  15 seconds later:  <img width="814" height="168" alt="image" src="https://github.com/user-attachments/assets/d3ab2b14-01a6-4433-9c46-29af5d9d1c13" />  I'd like to work on this.   **Zulip Server and web app version:**  - [ ] Zulip Cloud (`*.zulipchat.com`) - [ ] Zulip Server 13.x - [ ] Zulip Server 12.x - [ ] Zulip Server 11.x - [ ] Zulip Server 10.x or older - [x] Other or not sure  Development
+- **Issue #41098** (2026-12-20): **[ai] markdown: Don't autolink invalid email-like strings.**
+  *Symptoms*: Fixes: #14518  The bare-email autolinker accepted any final dot-separated component, so strings like `core-js@2.6.11` and `test@1.0` rendered as `mailto:` links. An explicit `mailto:` prefix was also left as plain text in front of the linked address.  Require the email domain to end in a valid TLD, matching how bare domain URLs are autolinked, and include an optional `mailto:` prefix in the link.  **How changes were tested:**  - [x] `./tools/test-backend zerver.tests.test_markdown` (182 tests passed) - [x] `ruff check` and `ruff format --check` on the changed file  <details> <summary>Self-review checklist</summary>  - [x] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code) the changes for clarity and maintainability       (variable names, code reuse, readability, etc.). - [x] Followed the [AI use policy](https://zulip.readthedocs.io/en/latest/contributing/contributing.html#ai-use-policy-and-guidelines).  Communicate decisions, questions, and potential concerns.  - [x] Explains differences from previous plans (e.g., issue description). - [x] Highlights technical choices and bugs encountered. - [x] Calls out remaining decisions and concerns. - [x] Automated tests verify logic where appropriate.  Individual commits are ready for review (see [commit discipline](https://zulip.readthedocs.io/en/latest/contributing/commit-discipline.html)).  - [x] Each commit is a coherent idea. - [x] Commit message(s) explain reasoning and mot
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1256,203 +1256,372 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `08237228` (2026-12-17)
-**Commit Message**: zilencer: Fix 500 for test notifications with invalid base_payload.
+### Incident Patch 1: `ed7ce2db` (2026-12-15)
+**Commit Message**: importer/slack: Fix crash and misplaced replies when converting threads.
 
-The bouncer accepted any dict as a test notification's
-`base_payload`, then read the realm's name and URL from it. A remote
-server that sent `{}` got a 500 error.
+We identified a thread by its timestamp and the user who started it.
+Slack doesn't always include that user in a reply, so we fell back to
+the bot that sent the reply, and then to a cache of who sent each
+parent message.
 
-Validate those fields with a Pydantic model, so a missing or
-non-string value gets a 400 error. Other fields still pass through
-to the device unchanged.
+The import crashed with a KeyError if neither was available, such as
+for a user's reply when only part of the chat history was exported.
+It also crashed on a thread started by a shared file, if only the
+file's metadata had the user who shared it. Replies by bots to another
+bot's message could end up in the "No channel message" topic, even
+though the parent message was imported.
 
-Signed-off-by: Prakhar Pratyush <[REDACTED_EMAIL]>
+Identify threads by their channel and timestamp instead. Timestamps
+are unique within a channel, so we no longer need to know who started
+the thread:
+https://docs.slack.dev/messaging/retrieving-messages/#individual_messages
 
-**File**: `zerver/tests/test_push_notifications.py` (modified, +50/-0)
+This also keeps threads in different channels apart if they have the
+same timestamp. One test fixture had two threads with the same
+timestamp in a single channel, which can't happen in Slack, so give
+them different timestamps.
+
+Fixes part of #39650.
+
+Co-Authored-By: Aman Agrawal <[REDACTED_EMAIL]
+
+**File**: `zerver/data_import/slack.py` (modified, +5/-58)
 ```diff
-@@ -192,6 +192,56 @@ def test_send_test_push_notification_bouncer_without_legacy_fields(self) -> None
-             "This is a test notification from Zulip Dev (http://zulip.testserver).",
-         )
+@@ -926,52 +926,6 @@ def get_messages_iterator(
+         yield from sorted(messages_for_one_day, key=get_timestamp_from_message)
  
-+    def test_send_test_push_notification_bouncer_invalid_base_payload(self) -> None:
-+        user = self.example_user("cordelia")
-+        remote_device = RemotePushDeviceToken.objects.create(
-+            server=self.server,
-+            user_uuid=str(user.uuid),
-+            token="abcd",
-+            kind=RemotePushDeviceToken.APNS,
-+            ios_app_id="org.zulip.Zulip",
-+        )
-+        payload = {
-+            "realm_uuid": str(user.realm.uuid),
-+            "user_uuid": str(user.uuid),
-+            "user_id": user.id,
-+            "token": remote_device.token,
-+            "token_kind": remote_device.kind,
+ 
+-# This is cached globally so that thread parent lookup works across multiple calls to
+-# channel_message_to_zerver_message, and across multiple message JSON files (e.g.
+-# for responses posted on a date after the thread root was created).
+-# The keys for this map are thread_ts values (timestamps) - as that's what appears to
+-# be the most sensible "thread identifier" for our purposes; Slack doesn't provide
+-# a thread ID.
+-thread_parent_map: dict[str, str] = {}
+-
+-
+-def reset_import_state() -> None:
+-    thread_parent_map.clear()
+-
+-
+-def get_parent_user_id_from_thread_message(thread_message: ZerverFieldsT, subtype: str) -> str:
+-    """
+-    This retrieves the user id of the sender of the original thread
+-    message.
+-    """
+-
+-    # Some messages posted by bots don't have a user key, but only a bot_id (namely, ones with
+-    # subtype bot_message). For those, use bot_id as fallback when the user field doesn't exist.
+-    try:
+-        if subtype == "thread_broadcast":
+-            try:
+-                return thread_message["root"]["user"]
+-            except KeyError:
+-                return thread_message["root"]["bot_id"]
+-        elif is_thread_parent_message(thread_message):
+-            try:
+-                ret = thread_message["user"]
+-            except KeyError:
+-                ret = thread_message["bot_id"]
+-            # Cache the thread parent's user/bot ID for later use. This will allow us to determine
+-            # the parent user id for thread replies.
+-            thread_parent_map[thread_message["thread_ts"]] = ret
+-            return ret
+-        else:
+-            try:
+-                return thread_message["parent_user_id"]
+-            except KeyError:
+-                return thread_message["bot_id"]
+-    except KeyError:
+-        # If Slack doesn't specify the parent user/bot ID in this message, use the cached one.
+-        return thread_parent_map[thread_message["thread_ts"]]
+-
+-
+ def get_zulip_thread_topic_name(
+     message_content: str, thread_ts: datetime, thread_counter: dict[str, int]
+ ) -> str:
+@@ -1055,9 +1009,10 @@ def is_thread_parent_message(message: ZerverFieldsT) -> bool:
+ 
+ 
+ def get_thread_key(message: ZerverFieldsT) -> str:
+-    subtype = message.get("subtype", False)
+-    parent_user_id = get_parent_user_id_from_thread_message(message, subtype)
+-    return f"{message['thread_ts']}-{parent_user_id}"
++    # Slack timestamps are only unique within a channel. Direct messages
++    # have no channel_name, but they don't need a unique key, since their
++    # threads aren't converted into topics.
++    return f"{message.get('channel_name')}-{message['thread_ts']}"
+ 
+ 
+ def is_slack_thread_message(convert_slack_threads: bool, message: ZerverFieldsT) -> bool:
+@@ -1087,12 +1042,8 @@ def count_thread_replies(
+         if is_message_skipped_during_conversion(message):
+             continue
+ 
+-        # Compute the key on every thread message so the thread parent's
+-        # user id is cached in thread_parent_map before its replies (which
+-        # may omit parent_user_id) look it up; see get_thread_key.
+-        thread_key = get_thread_key(message)
+         if not is_thread_parent_message(message):
+-            thread_reply_counts[thread_key] += 1
++            thread_reply_counts[get_thread_key(message)] += 1
+ 
+     return thread_reply_counts
+ 
+@@ -1825,10 +1776,6 @@ def do_convert_directory(
+     processes: int = 6,
+     convert_slack_threads: bool = False,
+ ) -> None:
+-    # Start from a clean slate: the module-level id maps below persist across
+-    # Slack imports in a long-lived worker, so reset them before touching
+-    # anything.
+-    reset_import_state()
+     check_slack_token_access(token, SLACK_IMPORT_TOKEN_SCOPES)
+ 
+     os.makedirs(output_dir, exist_ok=True)
+```
+
+**File**: `zerver/tests/fixtures/slack_fixtures/exported_messages_fixtures/thread_with_long_topic_name.json` (modified, +3/-3)
+```diff
+@@ -17,16 +17,16 @@
+     {
+         "text": "random message but it is too long for the thread two electric boogaloo",
+         "user": "U061A1R2R",
+-        "ts": "1439868294.000008",
+-        "thread_ts": "1439868294.000008",
++        "ts": "1439868294.000009",
++        "thread_ts": "1439868294.000009",
+         "channel_name": "random"
+     },
+     {
+         "text": "second thread",
+         "user": "U061A5N1G",
+         "ts": "1439869294.000008",
+         "parent_user_id": "U061A1R2R",
+-        "thread_ts": "1439868294.000008",
++        "thread_ts": "1439868294.000009",
+         "channel_name": "random"
+     }
+ ]
+```
+
+**File**: `zerver/tests/test_slack_importer.py` (modified, +148/-7)
+```diff
+@@ -71,7 +71,6 @@
+     process_message_files,
+     slack_emoji_name_to_codepoint,
+     slack_workspace_to_realm,
+-    thread_parent_map,
+     users_to_zerver_userprofile,
+ )
+ from zerver.lib.exceptions import InvalidEmailsInImportError, SlackImportInvalidFileError
+@@ -1719,6 +1718,154 @@ def test_thread_cross_link_skipped_for_direct_messages(self) -> None:
+         self.assertEqual(conversion_result.zerver_message[1]["content"], "dm thread reply")
+         self.assertEqual(conversion_result.zerver_message[1][EXPORT_TOPIC_NAME], Message.DM_TOPIC)
+ 
++    def test_thread_reply_without_imported_parent_message(self) -> None:
++        # The parent message can be missing, for example when only part of
++        # the chat history is exported.
++        reply_without_parent_message = {
++            "text": "orphaned reply",
++            "user": "U061A5N1G",
++            "ts": "1439868294.000007",
++            "thread_ts": "1434052702.000002",
++            "channel_name": "random",
 +        }
-+        base_payload = get_base_payload(user)
-+        invalid_base_payloads_and_errors = [
-+            ({}, 'request["base_payload"]["realm_name"] field is missing: Field required'),
-+            (
-+                {**base_payload, "realm_name": None},
-+                'request["base_payload"]["realm_name"] is not a string',
-+            ),
-+            (
-+                {**base_payload, "realm_url": 1},
-+                'request["base_payload"]["realm_url"] is not a string',
-+            ),
-+            (
-+                {
-+                    key: value
-+                    for key, value in base_payload.items()
-+                    if key not in ["realm_url", "realm_uri"]
-+                },
-+                'Invalid request["base_payload"]: Value error, Missing realm_url',
-+            ),
++        conversion_result = self.run_channel_message_to_zerver_message_with_fixtures(
++            [], all_messages=[reply_without_parent_message]
++        )
++
++        self.assert_length(conversion_result.zerver_message, 1)
++        self.assertEqual(conversion_result.zerver_message[0]["content"], "orphaned reply")
++        self.assertEqual(
++            conversion_result.zerver_message[0][EXPORT_TOPIC_NAME],
++            "2015/06/11 19:58:22 No channel message",
++        )
++
++    def test_thread_with_parent_message_sent_by_file_user(self) -> None:
++        # Some file_share messages only identify their sender in the
++        # shared file's metadata.
++        parent_message = {
++            "text": "shared a file",
++            "subtype": "file_share",
++            "file": {
++                "user": "U061A5N1G",
++                "title": "notes",
++                "url_private": "https://docs.example.com/notes",
++            },
++            "ts": "1434139102.000002",
++            "thread_ts": "1434139102.000002",
++            "channel_name": "random",
++        }
++        reply_message = {
++            "text": "thanks",
++            "user": "U061A1R2R",
++            "ts": "1439868294.000007",
++            "parent_user_id": "U061A5N1G",
++            "thread_ts": "1434139102.000002",
++            "channel_name": "random",
++        }
++        conversion_result = self.run_channel_message_to_zerver_message_with_fixtures(
++            [], all_messages=[parent_message, reply_message]
++        )
++
++        self.assert_length(conversion_result.zerver_message, 2)
++        self.assertEqual(
++            conversion_result.zerver_message[0][EXPORT_TOPIC_NAME], MAIN_SLACK_IMPORT_TOPIC
++        )
++        self.assertEqual(
++            conversion_result.zerver_message[1][EXPORT_TOPIC_NAME], "2015-06-12 shared a file"
++        )
++
++    def test_thread_replies_to_bot_message(self) -> None:
++        # Messages sent by bots can have a bot_id instead of a user, in
++        # which case the replies to them may not have a parent_user_id.
++        parent_message = {
++            "text": "Vote in this poll",
++            "subtype": "bot_message",
++            "bot_id": "B1",
++            "ts": "1434139102.000002",
++            "thread_ts": "1434139102.000002",
++            "channel_name": "random",
++        }
++        reply_messages = [
++            {
++                "text": "reply by a user",
++                "user": "U061A1R2R",
++                "ts": "1439868294.000007",
++                "thread_ts": "1434139102.000002",
++                "channel_name": "random",
++            },
++            {
++                "text": "reply by another bot",
++                "subtype": "bot_message",
++                "bot_id": "B2",
++                "ts": "1439868295.000007",
++                "thread_ts": "1434139102.000002",
++                "channel_name": "random",
++            },
++            {
++                "text": "reply also sent to the channel",
++                "subtype": "thread_broadcast",
++                "user": "U061A1R2R",
++                "root": parent_message,
++                "ts": "1439868296.000007",
++                "thread_ts": "1434139102.000002",
++                "channel_name": "random",
++            },
 +        ]
-+        with mock.patch(
-+            "zerver.lib.push_notifications.send_apple_push_notification"
-+        ) as mock_send_apple_push_notification:
-+            for invalid_base_payload, expected_error in invalid_base_payloads_and_errors:
-+                result = self.uuid_post(
-+                    self.server_uuid,
-+                    "/api/v1/remotes/push/test_notification",
-+                    {**payload, "base_payload": invalid_base_payload},
-+                    subdomain="",
-+                    content_type="application/json",
-+                )
-+                self.assert_json_error(result, expected_error)
-+        mock_send_apple_push_notification.assert_not_called()
++        conversion_result = self.run_channel_message_to_zerver_message_with_fixtures(
++            [],
++            all_messages=[parent_message, *reply_messages],
++            slack_user_id_to_zulip_user_id={"U061A1R2R": 43, "B1": 6, "B2": 7},
++        )
 +
-     def test_send_test_push_notification_api_no_bouncer_config(self) -> None:
-         """
-         Tests the endpoint on a server that doesn't use the bouncer, due to having its
-```
-
-**File**: `zilencer/views.py` (modified, +18/-2)
-```diff
-@@ -800,13 +800,29 @@ def delete_duplicate_registrations(
-     return deduplicated_registrations_to_return
- 
- 
-+class TestNotificationBasePayload(BaseModel):
-+    realm_name: str
-+    realm_url: str | None = None
-+    # TODO/compatibility: Servers older than 9.0 send only realm_uri, not realm_url.
-+    realm_uri: str | None = None
-+
-+    # The bouncer sends the whole base payload on to the device.
-+    model_config = ConfigDict(extra="allow")
-+
-+    @model_validator(mode="after")
-+    def validate_terms(self) -> "TestNotificationBasePayload":
-+        if self.realm_url is None and self.realm_uri is None:
-+            raise ValueError("Missing realm_url")
-+        return self
-+
-+
- class TestNotificationPayload(BaseModel):
-     token: str
-     token_kind: int
-     user_id: int
-     user_uuid: str
-     realm_uuid: str | None = None
--    base_payload: dict[str, Any]
-+    base_payload: TestNotificationBasePayload
- 
-     model_config = ConfigDict(extra="forbid")
- 
-@@ -829,7 +845,7 @@ def remote_server_send_test_notification(
-     # and the actual format of the test notification is defined on the bouncer, as that
-     # gives us the flexibility to modify it freely, without relying on other servers
-     # upgrading.
--    base_payload = payload.base_payload
-+    base_payload = payload.base_payload.model_dump(exclude_unset=True)
- 
-     # This is a new endpoint, so it can assume it will only be used by newer
-     # servers that will send user both UUID and ID.
++        zerver_message = conversion_result.zerver_message
++        self.assert_length(zerver_message, 4)
++        expected_topic_name = "2015-06-12 Vote in this poll"
++        topic_link_syntax = get_stream_topic_link_syntax(2, "random", expected_topic_name)
++        self.assertEqual(
++            zerver_message[0]["content"],
++            f"Vote in this poll\n\n*3 replies in {topic_link_syntax}*",
++        )
++        self.assertEqual(zerver_message[0][EXPORT_TOPIC_NAME], 
 ```
 
 ---
 
-### Incident Patch 2: `bfb1cd17` (2026-12-03)
-**Commit Message**: event_types: Remove unused rendered_description from RealmUpdateEvent.
+### Incident Patch 2: `c436feca` (2026-12-22)
+**Commit Message**: commit-message: Name the commit that introduced a bug.
 
-Nothing sets this field. The realm/update event stopped carrying
-rendered_description at feature level 464; a description change is
-sent as a realm/update_dict event.
+Some bug fixes already do this, with a sentence like "Since
+62093ee37d, ...". It tells a reviewer how long the bug has existed
+and which change to compare the fix with. It also makes it possible
+to find the changes that caused bugs by searching the Git log.
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+This only applies when Git history shows such a commit, so that
+agents don't guess at one.
 
-**File**: `zerver/lib/event_types.py` (modified, +0/-1)
+I ran the skill's evals on 20 of the commits, 16 of them fixes. The
+mean score was 6.9 with the old skill and 6.7 with the new one,
+which is within noise, and messages were about the same length. No
+message named a commit, as the diff alone doesn't show one.
+
+I also tried 4 fixes with the commit that caused the bug included
+in the prompt. The new skill named it in 3 of them, and the old one
+in 2. With only unrelated history, on 2 more fixes, neither blamed a
+commit.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `.claude/skills/commit-message/SKILL.md` (modified, +2/-0)
 ```diff
-@@ -645,7 +645,6 @@ class RealmUpdateEvent(BaseEvent):
-     op: Literal["update"] = "update"
-     property: str
-     value: bool | int | str | None
--    rendered_description: str | None = None
+@@ -31,6 +31,8 @@ body.
+ Common shapes:
  
- 
- class RealmUserCore(BaseEventModel):
+ - Bug fix: what was wrong, and in what case. What the user saw.
++  If git history shows that a commit introduced the bug, name it:
++  "Since 62093ee37d, ...".
+   Add "Fix this by ..." only if the fix isn't obvious from the
+   summary. Then anything else that changed.
+ - Refactor: why it's better, and why behavior stays the same.
 ```
 
 ---
 
-### Incident Patch 3: `52a266c1` (2026-12-03)
-**Commit Message**: api-docs: Document that orig_rendered_content can be null.
+### Incident Patch 3: `910a728a` (2026-12-22)
+**Commit Message**: claude: Tell agents when to stop testing and fixing.
 
-A message's rendered content is null in the database if a data
-import failed to render it. Editing such a message sends that null
-as orig_rendered_content in the update_message event, and stores it
-as prev_rendered_content in the message's edit_history.
+Newer models check their own work more by default. They re-run tests
+that already passed, and fix unrelated problems they notice along the
+way, which makes a PR slower to write and harder to review.
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+The section on separate PRs read as if fixing any bug you find was
+fine as long as it got its own PR. It now covers only the fixes that
+the work needs.
 
-**File**: `zerver/openapi/zulip.yaml` (modified, +8/-0)
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `AGENTS.md` (modified, +9/-6)
 ```diff
-@@ -3070,12 +3070,16 @@ paths:
-                                     immediately prior to this edit, in the original [Zulip-flavored Markdown](/help/format-your-message-using-markdown) format.
-                                 orig_rendered_content:
-                                   type: string
-+                                  nullable: true
-                                   description: |
-                                     Only present if this event changed the message content.
+@@ -218,12 +218,14 @@ coherent idea."** This is non-negotiable.
  
-                                     The original content of the message with ID `message_id`
-                                     immediately prior to this edit, rendered as HTML.
+ ### Open Independently Useful Fixes as Separate PRs
  
-+                                    Will be `null` if the server had not rendered that content,
-+                                    which is possible for messages from a data import.
+-If, while building a feature, you find and fix a pre-existing bug or
+-make a refactor that would be worth merging even if the feature never
+-lands, split this into its own PR. A small isolated PR gets more
+-scrutiny than the same change as part of a large PR. Prep commits
+-that mainly make sense in the context of the feature PR should stay
+-in the feature's PR.
++If you notice a problem that is unrelated to your task, don't fix it.
++List it when you report on your work, and let the user decide.
 +
-                                     See [Markdown message formatting](/api/message-formatting) for details on Zulip's HTML format.
-                                 content:
-                                   type: string
-@@ -29905,11 +29909,15 @@ components:
-                   edit event.
-               prev_rendered_content:
-                 type: string
-+                nullable: true
-                 description: |
-                   Only present if message's content was edited.
++If your work needs a bug fix or refactor that would be worth merging
++even if the feature never lands, split this into its own PR. A small
++isolated PR gets more scrutiny than the same change as part of a large
++PR. Prep commits that mainly make sense in the context of the feature
++PR should stay in the feature's PR.
  
-                   The rendered HTML representation of `prev_content`.
+ ### Commit Message Format
  
-+                  Will be `null` if the server had not rendered that content,
-+                  which is possible for messages from a data import.
-+
-                   See [Markdown message formatting](/api/message-formatting) for details on Zulip's HTML format.
-               prev_stream:
-                 type: integer
+@@ -241,6 +243,7 @@ test files).
+ 
+ Manage your time by running specific backend test collections, not
+ the entire suite; the node suite is fast enough to run in full.
++Once they pass, don't run them again unless the code has changed.
+ 
+ ```bash
+ # Includes mypy and typescript checkers
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41097** (closed): data_import: Handle deleted users' messages from Rocket.Chat. (@dharmeshsgupta)
-- **PR #41089** (closed): Optimize attachment list updates (@naynkalita)
-- **PR #41063** (closed): [ai] reminders: Fix text messages starting with /poll treated as polls. (@Rushikumar-06)
-- **PR #41061** (closed): github: Add option to omit repository name from discussion topics (@nirbhay67)
-- **PR #41060** (2026-12-17): docs: Add notes with link to blog post for GSoC 2027 participation. (@laurynmm)
-- **PR #41057** (closed): Channel folders rename unarchive (@0xshellghost)
+- **PR #41127** (2026-12-23): [ai] self-review: Add eval results for Opus 5.6. (@amanagr)
+- **PR #41124** (2026-12-23): [ai] claude: Tell agents when to stop testing and fixing. (@amanagr)
+- **PR #41121** (2026-12-23): topic: Avoid querying UserProfile to fetch topic participants. (@prakhar1144)
+- **PR #41118** (2026-12-22): [ai] Add guidance and a check for reviewing outside PRs with AI agents. (@amanagr)
+- **PR #41117** (2026-12-22): [ai] commit-message: Name the commit that introduced a bug. (@amanagr)
+- **PR #41113** (2026-12-22): docs: Fix PostgreSQL upgrade instructions for Docker. (@maltokyo)
 
 ---
 
@@ -1472,61 +1641,64 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. zilencer: Fix 500 for test notifications with invalid base_payload.
+## X. importer/slack: Fix crash and misplaced replies when converting threads.
 
 **RULE**:
-When implementing operations in `zerver/tests/test_push_notifications.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `zerver/data_import/slack.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `08237228`: zilencer: Fix 500 for test notifications with invalid base_payload.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ed7ce2db`: importer/slack: Fix crash and misplaced replies when converting threads.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `zerver/tests/test_push_notifications.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `zerver/data_import/slack.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    def test_send_test_push_notification_bouncer_invalid_base_payload(self) -> None:
-        user = self.example_user("cordelia")
-        remote_device = RemotePushDeviceToken.objects.create(
-            server=self.server,
-            user_uuid=str(user.uuid),
-            token="abcd",
-            kind=RemotePushDeviceToken.APNS,
-            ios_app_id="org.zulip.Zulip",
-        )
-        payload = {
-            "realm_uuid": str(user.realm.uuid),
-            "user_uuid": str(user.uuid),
-            "user_id": user.id,
-            "token": remote_device.token,
-            "token_kind": remote_device.kind,
-        }
-        base_payload = get_base_payload(user)
-        invalid_base_payloads_and_errors = [
-            ({}, 'request["base_payload"]["realm_name"] field is missing: Field required'),
-            (
-                {**base_payload, "realm_name": None},
-                'request["base_payload"]["realm_name"] is not a string',
-            ),
-            (
-                {**base_payload, "realm_url": 1},
-                'request["base_payload"]["realm_url"] is not a string',
-            ),
-            (
-                {
-                    key: value
-                    for
+    # Slack timestamps are only unique within a channel. Direct messages
+    # have no channel_name, but they don't need a unique key, since their
+    # threads aren't converted into topics.
+    return f"{message.get('channel_name')}-{message['thread_ts']}"
+            thread_reply_counts[get_thread_key(message)] += 1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+# This is cached globally so that thread parent lookup works across multiple calls to
+# channel_message_to_zerver_message, and across multiple message JSON files (e.g.
+# for responses posted on a date after the thread root was created).
+# The keys for this map are thread_ts values (timestamps) - as that's what appears to
+# be the most sensible "thread identifier" for our purposes; Slack doesn't provide
+# a thread ID.
+thread_parent_map: dict[str, str] = {}
+
+
+def reset_import_state() -> None:
+    thread_parent_map.clear()
+
+
+def get_parent_user_id_from_thread_message(thread_message: ZerverFieldsT, subtype: str) -> str:
+    """
+    This retrieves the user id of the sender of the original thread
+    message.
+    """
+
+    # Some messages posted by bots don't have a user key, but only a bot_id (namely, ones with
+    # subtype bot_message). For those, use bot_id as fallback when the user field doesn't exist.
+    try:
+        if subtype == "thread_broadcast":
+            try:
+                return thread_message["root"]["user"]
+            except KeyError:
+                return thread_message["root"]["bot_id"]
+        elif is_thread_parent_message(thread_message):
+            try:
+       
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `08237228` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ed7ce2db` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

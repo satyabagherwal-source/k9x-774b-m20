@@ -6,16 +6,16 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T12:42:01.393Z",
+  "timestamp": "2026-12-23T14:58:25.869Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-REEXTRACT-mufeedvh-code2prompt-learnings",
+  "learning_id": "LEARN-EVO-mufeedvh-code2prompt-learnings",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mufeedvh-code2prompt-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T12:42:01.393Z`  
-> **Learning ID**: `LEARN-REEXTRACT-mufeedvh-code2prompt-learnings`
+> **License**: Open-Source | **Timestamp**: `2026-12-23T14:58:25.869Z`  
+> **Learning ID**: `LEARN-EVO-mufeedvh-code2prompt-learnings`
 
 
 ## 1. Scope & Verification Target
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md`  
 > **Source**: github ([https://github.com/mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt))  
-> **Source Version**: `d762d9bb`  
+> **Source Version**: `adf342cd`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-04T03:23:52.706Z  
+> **Timestamp**: 2026-12-23T14:58:03.769Z  
 > **Learning ID**: `learn-github-mufeedvh-code2prompt`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-04T03:23:31.641Z  
+> **Harvest Timestamp**: 2026-12-23T14:58:03.762Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A CLI tool to convert your codebase into a single LLM prompt with source tree, prompt templating, and token counting.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7747 stars
+- **Stars / Engagement**: 7799 stars
 
 ---
 
@@ -560,6 +560,319 @@ impl BuiltinTemplates {
 
 ```
 
+### Core Architecture Module: `crates/code2prompt-core/src/compression.rs`
+```
+//! Render declaration spans from the same syntax tree used for entity extraction.
+
+use crate::entity_map::{EntitySummary, summarize};
+use sem_core::model::entity::SemanticEntity;
+use std::collections::{HashMap, HashSet};
+use std::fmt::Write;
+use std::path::Path;
+use tree_sitter::{Node, Tree};
+
+const INDENT: &str = "    ";
+
+// Document and data plugins describe sections or keys, not declarations.
+pub(crate) fn is_compressible(path: &str) -> bool {
+    let extension = Path::new(path)
+        .extension()
+        .and_then(|s| s.to_str())
+        .unwrap_or("");
+    ![
+        "md", "mdx", "json", "toml", "yaml", "yml", "csv", "tsv", "tex", "latex", "cls", "sty",
+    ]
+    .iter()
+    .any(|ext| extension.eq_ignore_ascii_case(ext))
+}
+
+struct Header {
+    start: usize,
+    line: usize,
+    header_end: usize,
+    end: usize,
+}
+
+pub(crate) fn render(
+    source: &str,
+    entities: &[SemanticEntity],
+    tree: Option<&Tree>,
+    line_numbers: bool,
+    include_map: bool,
+) -> (Option<String>, Vec<EntitySummary>) {
+    // A missing grammar or an unrecognized file must retain the original text.
+    let mut signatures = HashMap::new();
+    let code = tree.and_then(|tree| {
+        let headers = collect_headers(
+            source,
+            entities,
+            tree,
+            include_map.then_some(&mut signatures),
+        );
+        (!headers.is_empty()).then(|| render_headers(source, headers, line_numbers))
+    });
+    let summaries = if include_map {
+        summarize(entities, |e| {
+            signatures.get(e.id.as_str()).map(|s| (*s).to_owned())
+        })
+    } else {
+        Vec::new()
+    };
+    (code, summaries)
+}
+
+fn collect_headers<'a>(
+    source: &'a str,
+    entities: &'a [SemanticEntity],
+    tree: &Tree,
+    mut signatures: Option<&mut HashMap<&'a str, &'a str>>,
+) -> Vec<Header> {
+    let mut headers = Vec::new();
+    let offsets: Vec<_> = std::iter::once(0)
+        .chain(source.match_indices('\n').map(|(i, _)| i + 1))
+        .collect();
+    let mut positions = SourcePositions::default();
+    for entity in entities {
+        let Some((node, header)) =
+            declaration(tree.root_node(), source, &offsets, entity, &mut positions)
+        else {
+            continue;
+        };
+        if let Some(signatures) = &mut signatures {
+            signatures.insert(&entity.id, source[header.start..header.header_end].trim());
+        }
+        headers.push(header);
+
+        // sem-core 0.13 omits required trait methods, but the Rust grammar exposes them.
+        if node.kind() == "trait_item"
+            && let Some(body) = node.child_by_field_name("body")
+        {
+            let mut cursor = body.walk();
+            for method in body
+                .named_children(&mut cursor)
+                .filter(|n| n.kind() == "function_signature_item")
+            {
+                headers.extend(header_for_declaration(method, source));
+            }
+        }
+    }
+    headers
+}
+
+// sem-core provides exact text and lines, but no byte columns. A position
+// can only be claimed once, even when identical declarations share a line.
+#[derive(Default)]
+struct SourcePositions {
+    next: usize,
+    used: HashSet<usize>,
+}
+
+fn declaration<'a>(
+    root: Node<'a>,
+    source: &str,
+    offsets: &[usize],
+    entity: &SemanticEntity,
+    positions: &mut SourcePositions,
+) -> Option<(Node<'a>, Header)> {
+    let line = *offsets.get(entity.start_line.checked_sub(1)?)?;
+    let end = offsets
+        .get(entity.end_line)
+        .copied()
+        .unwrap_or(source.len());
+    let text = entity.content.as_str();
+    let first_char = text.chars().next()?.len_utf8();
+    // Search forward in source order first. Retry earlier positions only
+    // when the extractor returned entities out of order.
+    let span = source.get(line..end)?;
+    let from = positions.next.saturating_sub(line).min(span.len());
+    let matches = |offset: usize| {
+        span[offset..]
+            .match_indices(text)
+            .map(move |(i, _)| line + offset + i)
+    };
+    let forward = matches(from);
+    let earlier = matches(0).take_while(|&i| i < line + from);
+    forward.chain(earlier).find_map(|start| {
+        let node = declaration_at(root, start, start + text.len())?;
+        let header = header_for_declaration(node, source)?;
+        if !positions.used.insert(start) {
+            return None;
+        }
+        positions.next = start + first_char;
+        Some((node, header))
+    })
+}
+
+fn declaration_at(root: Node<'_>, start: usize, stop: usize) -> Option<Node<'_>> {
+    let mut node = root.named_descendant_for_byte_range(start, stop)?;
+    // Rust outer attributes are sibling nodes bundled into the entity content.
+    if node.kind() == "source_file" || node.start_byte() != start || node.end_byte() != stop {
+        node = node.first_named_child_for_byte(start)?;
+        while node.kind() == "attribute_item" {
+            node = node.next_named_sibling()?;
+        }
+    }
+    if node.start_byte() < start || node.end_byte() != stop || node.is_error() {
+        return None;
+    }
+    Some(node)
+}
+
+fn header_for_declaration(node: Node<'_>, source: &str) -> Option<Header> {
+    let mut first = node
+        .parent()
+        .filter(|p| p.kind() == "export_statement")
+        .unwrap_or(node);
+    while let Some(prev) = first
+        .prev_named_sibling()
+        .filter(|n| matches!(n.kind(), "attribute_item" | "decorator"))
+    {
+        first = prev;
+    }
+
+    let mut end = node.end_byte();
+    let header_end = if let Some(body) = body_node(node) {
+        let start = body.start_byte();
+        // Keep the opening brace without including a same-line statement.
+        start + usize::from(body.child(0).is_some_and(|child| child.kind() == "{"))
+    } else {
+        match node.kind() {
+            "function_signature_item"
+            | "method_signature"
+            | "property_signature"
+            | "function_signature"
+            | "abstract_method_signature"
+            | "type_item"
+            | "type_alias_declaration"
+            | "struct_item"
+            | "mod_item"
+            | "associated_type" => {
+                if source[end..].starts_with(';') {
+                    end += 1;
+                }
+                end
+            }
+            // Unknown declaration shapes may contain executable code. Only keep
+            // the prefix through their name, or skip them if no name is available.
+            _ => node.child_by_field_name("name")?.end_byte(),
+        }
+    };
+    Some(Header {
+        start: first.start_byte(),
+        line: first.start_position().row + 1,
+        header_end,
+        end,
+    })
+}
+
+fn body_node(node: Node<'_>) -> Option<Node<'_>> {
+    let declaration = match node.kind() {
+        // TypeScript stores the aliased type in the same field as a variable initializer.
+        "type_alias_declaration" => return None,
+        "decorated_definition" => node.child_by_field_name("definition")?,
+        "lexical_declaration" | "variable_declaration" => node.named_child(0)?,
+        "call_expression" => {
+            let args = node.child_by_field_name("arguments")?;
+            let mut cursor = args.walk();
+            return args
+                .named_children(&mut cursor)
+                .find_map(|arg| arg.child_by_field_name("body"));
+        }
+        _ => node,
+    };
+    if let Some(body) = declaration.child_by_field_name("body") {
+        return Some(body);
+    }
+    let value = declaration.child_by_field_name("value")?;
+    Some(value.child_by_field_name("body").unwrap_or(value))
+}
+
+fn render_headers(source: &str, mut headers: Vec<Header>, numbered: bool) -> String {
+    headers.sort_by_key(|h| (h.start, std::cmp::Reverse(h.end)));
+    let mut output = String::new();
+    let mut open = Vec::new();
+    let mut last = 0;
+
+    for h in headers {
+        if h.start < last {
+            continue;
+        }
+        render_gap(
+            &mut output,
+            &mut open,
+            &source[last..h.start],
+            last,
+            numbered,
+        );
+        while open.last().is_some_and(|&end| end <= h.start) {
+            open.pop();
+        }
+        for (i, text) in source[h.start..h.header_end].trim_end().lines().enumerate() {
+            if numbered {
+                write!(output, "{:4} | ", h.line + i).unwrap();
+            }
+            writeln!(output, "{}{}", INDENT.repeat(open.len()), text.trim()).unwrap();
+        }
+        open.push(h.end);
+        last = h.header_end;
+    }
+    render_gap(&mut output, &mut open, &source[last..], last, numbered);
+    output
+}
+
+// Consume each completed range once, including ranges that end inside a gap.
+fn render_gap(
+    output: &mut String,
+    open: &mut Vec<usize>,
+    skipped: &str,
+    start: usize,
+    numbered: bool,
+) {
+    let Some(offset) = skipped.find(|c: char| !c.is_whitespace()) else {
+        return;
+    };
+    while open.last().is_some_and(|&end| end <= start + offset) {
+        open.pop();
+    }
+    if numbered {
+        output.push_str("     | ");
+    }
+    writeln!(output, "{}…", INDENT.repeat(open.len())).unwrap();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn document_extensions_are_case_insensitive() {
+        assert!(!is_compressible("example/README.MD"));
+        assert!(!is_compressible("data.json"));
+        assert!(is_compressible("main.rs"));
+    }
+
+    #[test]
+    fn blank_gaps_do_not_emit_markers() {
+        let mut output = String::new();
+        render_gap(&mut output, &mut Vec::new(), "\n \n", 0, true);
+        assert!(output.is_empty());
+    }
+
+    #[test]
+    fn gap_depth_tracks_the_first_omitted_byte() {
+        let mut output = String::new();
+        let mut open = vec![100, 12];
+        render_gap(&mut output, &mut open, "\n   omitted", 10, true);
+        assert_eq!(output, "     |     …\n");
+        assert_eq!(open, [100]);
+    }
+
+    #[test]
+    fn matches_reordered_entities_to_their_source_positions() {
+        let source = "fn first() { secret(); } fn second() { secret(); }";
+
+```
+
 ### Core Architecture Module: `crates/code2prompt-core/src/configuration.rs`
 ```
 //! This module defines the `Code2PromptConfig` struct and its Builder for configuring the behavior
@@ -628,12 +941,20 @@ pub struct Code2PromptConfig {
     /// Default: `false`
     pub entity_map: bool,
 
+    /// Replace supported source bodies with signature outlines before counting tokens.
+    /// Files without usable declarations keep their processed content. Requires
+    /// the `entity-map` build feature, even when the separate code map is disabled.
+    ///
+    /// Default: `false`
+    pub compress: bool,
+
     /// Include hidden files and directories in processing.
     /// 
     /// Default: `false`
     pub hidden: bool,
 
-    /// If true, .gitignore rules will be ignored.
+    /// Skip Git ignore rules from `.gitignore`, `.git/info/exclude`, and global Git excludes.
+    /// Rules in `.ignore` still apply.
     pub no_ignore: bool,
 
     /// Defines the sorting method for files.
@@ -696,6 +1017,16 @@ pub struct Code2PromptConfig {
 }
 
 impl Code2PromptConfig {
+    pub(crate) fn validate_features(&self) -> anyhow::Result<()> {
+        if self.compress && !cfg!(feature = "entity-map") {
+            anyhow::bail!(
+                "`compress` needs code2prompt built with the `entity-map` feature \
+                 (rebuild with `--features entity-map`)"
+            );
+        }
+        Ok(())
+    }
+
     pub fn builder() -> Code2PromptConfigBuilder {
         Code2PromptConfigBuilder::default()
     }
@@ -842,28 +1173,7 @@ pub fn export_config_to_toml(config: &Code2PromptConfig) -> Result<String, toml:
         full_directory_tree: config.full_directory_tree,
         output_format: Some(config.output_format),
         sort_method: config.sort_method,
-        encoding: Some(config.encoding),
-        token_format: Some(config.token_format),
-        diff_enabled: config.diff_enabled,
-        diff_branches: config
-            .diff_branches
-            .as_ref()
-            .map(|(a, b)| vec![a.clone(), b.clone()]),
-        log_branches: config
-            .log_branches
-            .as_ref()
-            .map(|(a, b)| vec![a.clone(), b.clone()]),
-        template_name: if config.template_name.is_empty() {
-            None
-        } else {
-            Some(config.template_name.clone())
-        },
-        template_str: if config.template_str.is_empty() {
-            None
-        } else {
-            Some(config.template_str.clone())
-        },
-        user_variables: config.user_variables.cl
+        en
 ```
 
 ### Core Architecture Module: `crates/code2prompt-core/src/entity_map.rs`
@@ -880,6 +1190,8 @@ pub fn export_config_to_toml(config: &Code2PromptConfig) -> Result<String, toml:
 //! sem-core is offline and emits no telemetry, so enabling this does not change
 //! code2prompt's privacy posture.
 
+#[cfg(feature = "entity-map")]
+use sem_core::model::entity::SemanticEntity;
 use serde::{Deserialize, Serialize};
 
 /// A single structural entity (function, class, method, ...) within a file.
@@ -897,7 +1209,7 @@ pub struct EntitySummary {
     pub start_line: usize,
     /// 1-based last line of the entity.
     pub end_line: usize,
-    /// First line of the entity's source (its signature/declaration), trimmed.
+    /// Trimmed first source line, or the body-free header when compressing.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub signature: Option<String>,
     /// Name of the enclosing entity (e.g. the class a method belongs to), if any.
@@ -920,54 +1232,57 @@ pub struct FileCodeMap {
 /// parse, so it is safe to call on every file.
 #[cfg(feature = "entity-map")]
 pub fn extract_entities(file_path: &str, content: &str) -> Vec<EntitySummary> {
-    use sem_core::parser::plugins::create_default_registry;
-    use sem_core::parser::registry::ParserRegistry;
-    use std::cell::RefCell;
-    use std::collections::HashMap;
-
-    // One registry per worker thread: building it registers every language
-    // plugin, so we amortize that across files rather than paying it per file,
-    // while staying thread-safe inside code2prompt's rayon file pipeline.
-    // NOTE: `ParserRegistry::new()` is empty; `create_default_registry()` is the
-    // populated one the sem CLI uses.
-    thread_local! {
-        static REGISTRY: RefCell<ParserRegistry> = RefCell::new(create_default_registry());
-    }
-
-    REGISTRY.with(|cell| {
-        let registry = cell.borrow();
-        let entities = registry.extract_entities(file_path, content);
-
-        // Resolve parent_id -> parent name so methods can show their class.
-        let name_by_id: HashMap<&str, &str> = entities
-            .iter()
-            .map(|e| (e.id.as_str(), e.name.as_str()))
-            .collect();
-
-        entities
-            .iter()
-            .map(|e| {
-                let signature = e
-                    .content
-                    .lines()
-                    .next()
-                    .map(|l| l.trim().to_string())
-                    .filter(|s| !s.is_empty());
-                let parent = e
-                    .parent_id
-                    .as_deref()
-                    .and_then(|pid| name_by_id.get(pid).map(|n| n.to_string()));
-                EntitySummary {
-                    name: e.name.clone(),
-                    kind: e.entity_type.clone(),
-                    start_line: e.start_line,
-                    end_line: e.end_line,
-                    signature,
-                    parent,
-                }
-            })
-            .collect()
+    let (entities, _) = parse(file_path, content);
+    summarize(&entities, |e| {
+        e.content
+            .lines()
+            .next()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
     })
+}
+
+#[cfg(feature = "entity-map")]
+pub(crate) fn parse(
+    file_path: &str,
+    content: &str,
+) -> (Vec<SemanticEntity>, Option<tree_sitter::Tree>) {
+    use sem_core::parser::{plugins::create_default_registry, registry::ParserRegistry};
+
+    // Reuse sem-core's plugins across files handled by the same Rayon worker.
+    thread_local! {
+        static REGISTRY: ParserRegistry = create_default_registry();
+    }
+    REGISTRY.with(|registry| {
+        registry
+            .extract_entities_with_tree(file_path, content)
+            .unwrap_or_default()
+    })
+}
+
+#[cfg(feature = "entity-map")]
+pub(crate) fn summarize(
+    entities: &[SemanticEntity],
+    signature: impl Fn(&SemanticEntity) -> Option<String>,
+) -> Vec<EntitySummary> {
+    let names: std::collections::HashMap<_, _> =
+        entities.iter().map(|e| (&e.id, &e.name)).collect();
+    entities
+        .iter()
+        .map(|e| EntitySummary {
+            name: e.name.clone(),
+            kind: e.entity_type.clone(),
+            start_line: e.start_line,
+            end_line: e.end_line,
+            signature: signature(e),
+            parent: e
+                .parent_id
+                .as_ref()
+                .and_then(|id| names.get(id))
+                .map(|name| (*name).clone()),
+        })
+        .collect()
 }
 
 /// No-op when the `entity-map` feature is disabled, so the rest of the codebase
@@ -1537,45 +1852,6 @@ pub fn get_processor_for_extension(
 
 ```
 
-### Core Architecture Module: `crates/code2prompt-core/src/file_processor/tsv.rs`
-```
-//! TSV (Tab-Separated Values) file processor.
-//!
-//! This processor is a thin wrapper around the CSV processor with tab delimiter.
-//! It extracts headers and one sample row from TSV files.
-
-use super::{CsvProcessor, FileProcessor};
-use anyhow::Result;
-use std::path::Path;
-
-/// TSV processor that reuses CSV logic with tab delimiter.
-pub struct TsvProcessor;
-
-impl FileProcessor for TsvProcessor {
-    fn process(&self, content: &[u8], path: &Path) -> Result<String> {
-        let csv_processor = CsvProcessor;
-        match csv_processor.process_with_delimiter(content, b'\t', path) {
-            Ok(mut result) => {
-                // Replace "CSV" with "TSV" in the output
-                result = result.replace("CSV Schema", "TSV Schema");
-                Ok(result)
-            }
-            Err(e) => {
-                log::warn!(
-                    "TSV parsing failed for {:?}: {}. Using raw text fallback.",
-                    path,
-                    e
-                );
-                // Fallback to raw text
-                let fallback = super::DefaultTextProcessor;
-                fallback.process(content, path)
-            }
-        }
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1605,169 +1881,593 @@ impl FileProcessor for TsvProcessor {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c7b42042` (2026-10-30)
-**Commit Message**: build(deps): bump astral-sh/setup-uv from 9.0.0 to 10.3.2
+### Incident Patch 1: `ffbd813e` (2026-12-14)
+**Commit Message**: fix(core): find the declaration after a multi-line attribute
 
-Bumps [astral-sh/setup-uv](https://github.com/astral-sh/setup-uv) from 9.0.0 to 10.3.2.
-- [Release notes](https://github.com/astral-sh/setup-uv/releases)
-- [Commits](https://github.com/astral-sh/setup-uv/compare/c771a70e6277c0a99b617c7a806ffedaca235ff9...07a047e608db84b3d8c06cd9a7c7dcc9c355c18e)
+The header search took the first non-annotation line as the declaration and
+kept the header only if it named the entity. A pyo3 attribute that spans
+lines broke this: `#[pyo3(signature = (` is skipped as an annotation, but
+its inner `path,` is not, does not name `new`, and so the header fell back
+to `#[new]`. The `fn new(` line and its parameters were lost from
+--compress output for PyCode2PromptConfig.
 
----
-updated-dependencies:
-- dependency-name: astral-sh/setup-uv
-  dependency-version: 10.3.2
-  dependency-type: direct:production
-  update-type: version-update:semver-major
-...
+The declaration is now the first non-annotation line within 64 lines of the
+entity start that names it as a whole word. The header still starts at the
+entity's first line, so the whole multi-line attribute is kept with the
+declaration. That is a deliberate trade: the attribute's inner lines are
+emitted too, which is acceptable for keeping the signature intact. The
+bracket rule and the fallback to the start line are unchanged.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/ci.yml` (modified, +1/-1)
+**File**: `crates/code2prompt-core/src/entity_map.rs` (modified, +40/-5)
 ```diff
-@@ -29,7 +29,7 @@ jobs:
-     steps:
-     - uses: actions/checkout@v6
-     - name: Install uv and Python
--      uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
-+      uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
-       with:
-         version: "0.12.10"
-         python-version: ${{ matrix.python-version }}
+@@ -250,10 +250,18 @@ pub fn compress_to_signatures(
+ /// parameter list is unusually long or a count goes wrong.
+ const MAX_HEADER_EXTRA_LINES: usize = 24;
+ 
++/// Most lines past the entity start searched for its naming line. Bounds the
++/// scan so a long annotation block cannot pull in unrelated code.
++const MAX_DECLARATION_SEARCH_LINES: usize = 64;
++
+ /// The last line of an entity's header. Finds the naming line: the first
+-/// non-annotation line at or after the entity start, when it names the entity.
+-/// Annotations (`#[..]`, `@..`, `//`) are skipped, so `#[tokio::main]` does not
+-/// end the header on its own word `main`. From the naming line the header keeps
++/// non-annotation line, within `MAX_DECLARATION_SEARCH_LINES` of the entity
++/// start and `end_line`, that names the entity as a whole word. Annotations
++/// (`#[..]`, `@..`, `//`) are skipped, so `#[tokio::main]` does not end the
++/// header on its own word `main`, and a line inside a multi-line attribute
++/// (`#[pyo3(signature = (` then `path,`) is passed over when it does not name
++/// the entity. The header still starts at the entity's first line, so
++/// attributes stay with the declaration. From the naming line the header keeps
+ /// extending while `(` and `[` opened in the header are still unclosed, so a
+ /// multi-line parameter list and its return type stay together. It never runs
+ /// past `end_line` or `MAX_HEADER_EXTRA_LINES` lines past the naming line, and
+@@ -262,8 +270,10 @@ const MAX_HEADER_EXTRA_LINES: usize = 24;
+ /// body lines into the header.
+ fn header_last_line(lines: &[&str], e: &EntitySummary) -> usize {
+     let end = e.end_line.min(lines.len());
+-    let decl = (e.start_line..=end).find(|&l| !is_annotation(lines[l - 1]));
+-    let Some(named) = decl.filter(|&l| contains_word(lines[l - 1], &e.name)) else {
++    let search_end = end.min(e.start_line + MAX_DECLARATION_SEARCH_LINES);
++    let named = (e.start_line..=search_end)
++        .find(|&l| !is_annotation(lines[l - 1]) && contains_word(lines[l - 1], &e.name));
++    let Some(named) = named else {
+         return e.start_line;
+     };
+     let mut open: i64 = (e.start_line..=named)
+@@ -458,6 +468,31 @@ mod compress_tests {
+         );
+     }
+ 
++    #[test]
++    fn declaration_after_multiline_attribute_keeps_its_signature() {
++        // pyo3's `#[pyo3(signature = (` spans lines; its inner `path,` does not
++        // name the entity, so the declaration is the first later line that does.
++        let src = "#[new]\n#[pyo3(signature = (\n    path,\n    *,\n    include_patterns=None,\n))]\n#[allow(clippy::too_many_arguments)]\nfn new(\n    path: PathBuf,\n    include_patterns: Option<Vec<String>>,\n) -> PyResult<Self> {\n    todo!()\n}\n";
++        let got = compress_to_signatures(src, &[entity("new", 1, 13)]).unwrap();
++        assert_eq!(
++            texts(&got),
++            vec![
++                "#[new]",
++                "#[pyo3(signature = (",
++                "path,",
++                "*,",
++                "include_patterns=None,",
++                "))]",
++                "#[allow(clippy::too_many_arguments)]",
++                "fn new(",
++                "path: PathBuf,",
++                "include_patterns: Option<Vec<String>>,",
++                ") -> PyResult<Self> {",
++                "    …",
++            ]
++        );
++    }
++
+     #[test]
+     fn name_match_requires_whole_word() {
+         assert!(contains_word("pub fn new(x: i32)", "new"));
 ```
 
 ---
 
-### Incident Patch 2: `782d16a4` (2026-10-16)
-**Commit Message**: fix(git): synthesize diff line sigils in patches
+### Incident Patch 2: `a49ab18e` (2026-12-22)
+**Commit Message**: fix(core): derive compressed signatures from sem-core's syntax tree
 
-`git2`'s `DiffLine::content()` omits the `+`/`-`/space origin
-prefix, so generated patches were missing line markers. Add a
-`write_diff_line` helper that prepends the appropriate sigil for
-content lines while leaving file headers, hunk headers, binary
-notices, and EOF markers untouched, and use it for staged,
-unstaged, and branch-to-branch diffs.
+Keep entity IDs through rendering, share body-free headers with the code map, and track nesting with an active range stack. Validate parser availability for session and direct traversal callers. Replace scanner-specific tests with real parser regressions.
 
-Add unit tests covering content lines, headers, binary notices,
-and `\ No newline at end of file` markers.
-
-**File**: `crates/code2prompt-core/src/git.rs` (modified, +72/-3)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -11,6 +11,28 @@ use log::info;
- use std::collections::HashSet;
- use std::path::{Path, PathBuf};
+@@ -449,6 +449,7 @@ dependencies = [
+  "termtree 1.0.0",
+  "tiktoken-rs",
+  "toml 1.2.3+spec-1.1.0",
++ "tree-sitter",
+ ]
  
-+/// Synthesize a diff-line sigil (`+`/`-`/` `) for added/removed/context lines.
-+///
-+/// `git2`'s `DiffFormat::Patch` splits the sigil from the line content:
-+/// - `origin()` returns `'+'` / `'-'` / `' '` for added/removed/context lines
-+/// - `content()` returns ONLY the raw line text WITHOUT the sigil
-+/// - file headers (`'F'`), hunk headers (`'H'`), binary notices (`'B'`) and the
-+///   end-of-file markers (`'='/'>'/'<'`) already contain their full text in
-+///   `content()`, so they get no synthesized sigil.
-+///
-+/// `content()` is appended unconditionally, so binary notices and the
-+/// `\ No newline at end of file` markers are preserved rather than dropped.
-+fn write_diff_line(buf: &mut Vec<u8>, origin: char, content: &[u8]) {
-+    match origin {
-+        '+' => buf.push(b'+'),
-+        '-' => buf.push(b'-'),
-+        ' ' => buf.push(b' '),
-+        'F' | 'H' | 'B' | '=' | '>' | '<' => {} // full text already in content()
-+        _ => {}
-+    }
-+    buf.extend_from_slice(content);
-+}
+ [[package]]
+```
+
+**File**: `crates/code2prompt-core/Cargo.toml` (modified, +3/-1)
+```diff
+@@ -21,13 +21,15 @@ default = []
+ # Entity-level code map via sem-core (functions/classes with line ranges and
+ # signatures). Optional because sem-core pulls in tree-sitter grammars for many
+ # languages; users who don't need the code map pay no build cost.
+-entity-map = ["dep:sem-core"]
++entity-map = ["dep:sem-core", "dep:tree-sitter"]
+ 
+ [dependencies]
+ # Optional: only compiled with the `entity-map` feature. sem-core is offline and
+ # carries no telemetry (that lives in the sem CLI, not the library), so this keeps
+ # code2prompt fully air-gapped.
+ sem-core = { version = "0.13", optional = true }
++# Name the node types returned by sem-core without loading another grammar.
++tree-sitter = { version = "0.26", optional = true }
+ anyhow = { workspace = true }
+ bracoxide = { workspace = true }
+ colored = { workspace = true }
+```
+
+**File**: `crates/code2prompt-core/src/compression.rs` (modified, +238/-491)
+```diff
+@@ -1,538 +1,285 @@
+-//! Render source outlines with original line numbers and elision markers.
+-
+-use crate::entity_map::EntitySummary;
+-
+-/// Marker for a run of source lines left out of a compressed file. `…` cannot
+-/// start a statement in any supported language, so it is not mistaken for code.
+-const ELISION_MARKER: &str = "…";
+-
+-/// Entity kind sem-core assigns to its fallback text chunks (unsupported languages).
+-const CHUNK_KIND: &str = "chunk";
+-
+-/// Indentation per nesting level in a compressed file.
+-const COMPRESSED_INDENT: &str = "    ";
+-
+-/// Extensions whose sem-core entities are document or data structure (headings,
+-/// keys, table rows), not code declarations. Such files keep their full contents
+-/// even when `compress` is on, because their outline would drop the content.
+-const NON_CODE_EXTENSIONS: &[&str] = &[
+-    "md", "mdx", "json", "toml", "yaml", "yml", "csv", "tsv", "tex", "latex", "cls", "sty",
+-];
+-
+-/// Whether `compress` applies to files with this extension (case-insensitive,
+-/// no leading dot).
+-pub(crate) fn is_compressible_extension(extension: &str) -> bool {
+-    !NON_CODE_EXTENSIONS
+-        .iter()
+-        .any(|ext| ext.eq_ignore_ascii_case(extension))
+-}
+-
+-/// One output line of a compressed file.
+-#[derive(Debug, Clone, PartialEq, Eq)]
+-pub(crate) struct CompressedLine {
+-    /// 1-based source line this text came from; `None` for elision markers.
+-    line: Option<usize>,
+-    /// Rendered text, already indented by nesting depth.
+-    text: String,
++//! Render declaration spans from the same syntax tree used for entity extraction.
 +
- /// Extract git diff for staged changes in repository.
- /// 
- /// Generates diff between HEAD and index to show staged changes, with additional
-@@ -50,7 +72,7 @@ pub fn get_git_diff(repo_path: &Path) -> Result<String> {
-     let mut staged_diff_text = Vec::new();
-     staged_diff
-         .print(git2::DiffFormat::Patch, |_delta, _hunk, line| {
--            staged_diff_text.extend_from_slice(line.content());
-+            write_diff_line(&mut staged_diff_text, line.origin(), line.content());
-             true
-         })
-         .context("Failed to print staged diff")?;
-@@ -70,7 +92,7 @@ pub fn get_git_diff(repo_path: &Path) -> Result<String> {
-     let mut unstaged_diff_text = Vec::new();
-     unstaged_diff
-         .print(git2::DiffFormat::Patch, |_delta, _hunk, line| {
--            unstaged_diff_text.extend_from_slice(line.content());
-+            write_diff_line(&mut unstaged_diff_text, line.origin(), line.content());
-             true
-         })
-         .context("Failed to print unstaged diff")?;
-@@ -127,7 +149,7 @@ pub fn get_git_diff_between_branches(
- 
-     let mut diff_text = Vec::new();
-     diff.print(git2::DiffFormat::Patch, |_delta, _hunk, line| {
--        diff_text.extend_from_slice(line.content());
-+        write_diff_line(&mut diff_text, line.origin(), line.content());
-         true
-     })
-     .context("Failed to print diff")?;
-@@ -266,3 +288,50 @@ pub fn get_git_log(repo_path: &Path, branch1: &str, branch2: &str) -> Result<Str
- fn branch_exists(repo: &Repository, branch_name: &str) -> bool {
-     repo.revparse_single(branch_name).is_ok()
++use crate::entity_map::{EntitySummary, summarize};
++use sem_core::model::entity::SemanticEntity;
++use std::collections::HashMap;
++use std::fmt::Write;
++use std::path::Path;
++use tree_sitter::{Node, Tree};
++
++const INDENT: &str = "    ";
++
++// Document and data plugins describe sections or keys, not declarations.
++pub(crate) fn is_compressible(path: &str) -> bool {
++    let extension = Path::new(path)
++        .extension()
++        .and_then(|s| s.to_str())
++        .unwrap_or("");
++    ![
++        "md", "mdx", "json", "toml", "yaml", "yml", "csv", "tsv", "tex", "latex", "cls", "sty",
++    ]
++    .iter()
++    .any(|ext| extension.eq_ignore_ascii_case(ext))
  }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::write_diff_line;
-+
-+    #[test]
-+    fn write_diff_line_synthesizes_sigils_for_content_lines() {
-+        let mut buf = Vec::new();
-+        write_diff_line(&mut buf, '+', b"hello\n");
-+        assert_eq!(buf, b"+hello\n");
-+
-+        buf.clear();
-+        write_diff_line(&mut buf, '-', b"world\n");
-+        assert_eq!(buf, b"-world\n");
-+
-+        buf.clear();
-+        write_diff_line(&mut buf, ' ', b"ctx\n");
-+        assert_eq!(buf, b" ctx\n");
+ 
+ struct Header {
+-    /// First source line of the entity (may be a decorator or attribute).
+     start: usize,
+-    /// Last source line of the header: the line naming the entity, extended over
+-    /// any parameter list that is still open there.
+-    last: usize,
+-    /// Last source line of the entity.
++    line: usize,
++    header_end: usize,
+     end: usize,
+-    depth: usize,
+ }
+ 
+-/// Reduces a file to the header lines of its entities, in source order.
+-///
+-/// A header runs from the entity's first line through the line that names it,
+-/// plus any following lines that close a parameter list opened there, so
+-/// `@property` / `def total(self):` and `#[derive(..)]` / `pub(crate) struct X` stay
+-/// together, and a multi-line `fn parse(` keeps its parameters and return type. Headers are indented by nesting, derived from line-range
+-/// containment, so a method sits under the class that holds it. Any run of
+-/// non-blank source lines not emitted (bodies, imports, top-level statements)
+-/// becomes one `…` marker, indented one level below the innermost entity that
+-/// contains the run's first line. Blank runs produce no marker.
+-///
+-/// Returns `None` when there are no entities, so the caller keeps the full file.
+-pub(crate) fn compress_to_signatures(
+-    content: &str,
+-    entities: &[EntitySummary],
+-) -> Option<Vec<CompressedLine>> {
+-    let lines: Vec<&str> = content.lines().collect();
+-    let total = lines.len();
+-
+-    // sem-core emits `chunk` entities as a fallback for languages it has no
+-    // grammar for (blank-line-separated text blocks), so they are not declarations.
+-    let mut sorted: Vec<&EntitySummary> = entities
+-        .iter()
+-        .filter(|e| e.kind != CHUNK_KIND)
+-        .filter(|e| 1 <= e.start_line && e.start_line <= e.end_line && e.start_line <= total)
+-        .collect();
+-    // Outer entities first when they start on the same line, so nesting survives.
+-    sorted.sort_by(|a, b| {
+-        a.start_line
+-            .cmp(&b.start_line)
+-            .then(b.end_line.cmp(&a.end_line))
++pub(crate) fn render(
++    source: &str,
++    entities: &[SemanticEntity],
++    tree: Option<&Tree>,
++    line_numbers: bool,
++    include_map: bool,
++) -> (Option<String>, Vec<EntitySummary>) {
++    // A missing grammar or an unrecognized file must retain the original text.
++    let mut signatures = HashMap::new();
++    let code = tree.and_then(|tree| {
++        let headers = collect_headers(
++            source,
++            entities,
++            tree,
++            include_map.then_some(&mut signatures),
++        );
++        (!headers.is_empty()).then(|| render_headers(source, headers, line_numbers))
+     });
++    let summaries = if include_map 
+```
+
+**File**: `crates/code2prompt-core/src/configuration.rs` (modified, +13/-5)
+```diff
+@@ -64,11 +64,9 @@ pub struct Code2PromptConfig {
+     /// Default: `false`
+     pub entity_map: bool,
+ 
+-    /// If true, each file that has entities is replaced in the prompt by its
+-    /// signature lines (nested by containment, `…` for elided bodies); files
+-    /// without entities keep their full contents. Token counts reflect the
+-    /// compressed text. Requires the `entity-map` build feature: without it,
+-    /// `Code2PromptSession::load_codebase` returns an error.
++    /// Replace supported source bodies with signature outlines before counting tokens.
++    /// Files without usable declarations keep their processed content. Requires
++    /// the `entity-map` build feature, even when the separate code map is disabled.
+     ///
+     /// Default: `false`
+     pub compress: bool,
+@@ -142,6 +140,16 @@ pub struct Code2PromptConfig {
+ }
+ 
+ impl Code2PromptConfig {
++    pub(crate) fn validate_features(&self) -> anyhow::Result<()> {
++        if self.compress && !cfg!(feature = "entity-map") {
++            anyhow::bail!(
++                "`compress` needs code2prompt built with the `entity-map` feature \
++                 (rebuild with `--features entity-map`)"
++            );
++        }
++        Ok(())
 +    }
 +
-+    #[test]
-+    fn write_diff_line_does_not_synthesize_sigil_for_headers_and_eof_markers() {
-+        let mut buf = Vec::new();
-+        write_diff_line(&mut buf, 'F', b"diff --git a/x b/x\n");
-+        assert_eq!(buf, b"diff --git a/x b/x\n");
-+
-+        buf.clear();
-+        write_diff_line(&mut buf, '=', b"\\ No newline at end of file\n");
-+        assert_eq!(buf, b"\\ No newline at end of file\n");
-+
-+        buf.clear();
-+        write_diff_line(&mut buf, 'H', b"@@ -1,3 +1,4 @@\n");
-+        assert_eq!(buf, b"@@ -1,3 +1,4 @@\n");
-+
-+        buf.clear();
-+        write_diff_line(&mut buf, '>', b"old filename\n");
-+        assert_eq!(buf, b"old filename\n");
-+
-+        buf.clear();
-+        write_diff_line(&mut buf, '<', b"new filename\n");
-+        assert_eq!(buf, b"new filename\n");
-+
-+        buf.clear();
-+        write_diff_line(&mut buf, 'B', b"Binary files a/x and b/x differ\n");
-+        assert_eq!(buf, b"Binary files a/x and b/x differ\n");
-+    }
+     pub fn builder() -> Code2PromptConfigBuilder {
+         Code2PromptConfigBuilder::default()
+     }
+```
+
+**File**: `crates/code2prompt-core/src/entity_map.rs` (modified, +50/-45)
+```diff
+@@ -10,6 +10,8 @@
+ //! sem-core is offline and emits no telemetry, so enabling this does not change
+ //! code2prompt's privacy posture.
+ 
++#[cfg(feature = "entity-map")]
++use sem_core::model::entity::SemanticEntity;
+ use serde::{Deserialize, Serialize};
+ 
+ /// A single structural entity (function, class, method, ...) within a file.
+@@ -27,7 +29,7 @@ pub struct EntitySummary {
+     pub start_line: usize,
+     /// 1-based last line of the entity.
+     pub end_line: usize,
+-    /// First line of the entity's source (its signature/declaration), trimmed.
++    /// Trimmed first source line, or the body-free header when compressing.
+     #[serde(skip_serializing_if = "Option::is_none")]
+     pub signature: Option<String>,
+     /// Name of the enclosing entity (e.g. the class a method belongs to), if any.
+@@ -50,56 +52,59 @@ pub struct FileCodeMap {
+ /// parse, so it is safe to call on every file.
+ #[cfg(feature = "entity-map")]
+ pub fn extract_entities(file_path: &str, content: &str) -> Vec<EntitySummary> {
+-    use sem_core::parser::plugins::create_default_registry;
+-    use sem_core::parser::registry::ParserRegistry;
+-    use std::cell::RefCell;
+-    use std::collections::HashMap;
++    let (entities, _) = parse(file_path, content);
++    summarize(&entities, |e| {
++        e.content
++            .lines()
++            .next()
++            .map(str::trim)
++            .filter(|s| !s.is_empty())
++            .map(str::to_owned)
++    })
 +}
+ 
+-    // One registry per worker thread: building it registers every language
+-    // plugin, so we amortize that across files rather than paying it per file,
+-    // while staying thread-safe inside code2prompt's rayon file pipeline.
+-    // NOTE: `ParserRegistry::new()` is empty; `create_default_registry()` is the
+-    // populated one the sem CLI uses.
++#[cfg(feature = "entity-map")]
++pub(crate) fn parse(
++    file_path: &str,
++    content: &str,
++) -> (Vec<SemanticEntity>, Option<tree_sitter::Tree>) {
++    use sem_core::parser::{plugins::create_default_registry, registry::ParserRegistry};
++
++    // Reuse sem-core's plugins across files handled by the same Rayon worker.
+     thread_local! {
+-        static REGISTRY: RefCell<ParserRegistry> = RefCell::new(create_default_registry());
++        static REGISTRY: ParserRegistry = create_default_registry();
+     }
+-
+-    REGISTRY.with(|cell| {
+-        let registry = cell.borrow();
+-        let entities = registry.extract_entities(file_path, content);
+-
+-        // Resolve parent_id -> parent name so methods can show their class.
+-        let name_by_id: HashMap<&str, &str> = entities
+-            .iter()
+-            .map(|e| (e.id.as_str(), e.name.as_str()))
+-            .collect();
+-
+-        entities
+-            .iter()
+-            .map(|e| {
+-                let signature = e
+-                    .content
+-                    .lines()
+-                    .next()
+-                    .map(|l| l.trim().to_string())
+-                    .filter(|s| !s.is_empty());
+-                let parent = e
+-                    .parent_id
+-                    .as_deref()
+-                    .and_then(|pid| name_by_id.get(pid).map(|n| n.to_string()));
+-                EntitySummary {
+-                    name: e.name.clone(),
+-                    kind: e.entity_type.clone(),
+-                    start_line: e.start_line,
+-                    end_line: e.end_line,
+-                    signature,
+-                    parent,
+-                }
+-            })
+-            .collect()
++    REGISTRY.with(|registry| {
++        registry
++            .extract_entities_with_tree(file_path, content)
++            .unwrap_or_default()
+     })
+ }
+ 
++#[cfg(feature = "entity-map")]
++pub(crate) fn summarize(
++    entities: &[SemanticEntity],
++    signature: impl Fn(&SemanticEntity) -> Option<String>,
++) -> Vec<EntitySummary> {
++    let names: std::collections::HashMap<_, _> =
++        entities.iter().map(|e| (&e.id, &e.name)).collect();
++    entities
++        .iter()
++        .map(|e| EntitySummary {
++            name: e.name.clone(),
++            kind: e.entity_type.clone(),
++            start_line: e.start_line,
++            end_line: e.end_line,
++            signature: signature(e),
++            parent: e
++                .parent_id
++                .as_ref()
++                .and_then(|id| names.get(id))
++                .map(|name| (*name).clone()),
++        })
++        .collect()
++}
++
+ /// No-op when the `entity-map` feature is disabled, so the rest of the codebase
+ /// compiles and runs identically without the sem-core dependency.
+ #[cfg(not(feature = "entity-map"))]
+```
+
+**File**: `crates/code2prompt-core/src/lib.rs` (modified, +1/-0)
+```diff
+@@ -45,6 +45,7 @@
+ 
+ pub mod analysis;
+ pub mod builtin_templates;
++#[cfg(feature = "entity-map")]
+ mod compression;
+ pub mod configuration;
+ pub mod entity_map;
+```
+
+**File**: `crates/code2prompt-core/src/path.rs` (modified, +30/-27)
+```diff
+@@ -1,5 +1,4 @@
+ //! This module contains the functions for traversing the directory and processing the files.
+-use crate::compression::{compress_to_signatures, is_compressible_extension, render_compressed};
+ use crate::configuration::Code2PromptConfig;
+ use crate::entity_map::{EntitySummary, extract_entities};
+ use crate::file_processor;
+@@ -80,6 +79,8 @@ pub fn traverse_directory(
+     config: &Code2PromptConfig,
+     selection_engine: Option<&mut crate::selection::SelectionEngine>,
+ ) -> Result<(String, Vec<FileEntry>)> {
++    config.validate_features()?;
++
+     // Phase 1: Discovery - Build tree and collect files to process
+     let (tree, files_to_process) = discover_files(config, selection_engine)?;
+ 
+@@ -285,28 +286,11 @@ fn process_single_file(file_info: &FileToProcess, config: &Code2PromptConfig) ->
+         relative_path.to_string_lossy().to_string()
+     };
+ 
+-    // Entities come from the unwrapped source, before any compression or line
+-    // numbering. Extraction is a no-op without the `entity-map` feature.
+-    let compress_file = config.compress && is_compressible_extension(extension);
+-    let entities = if config.entity_map || compress_file {
+-        extract_entities(&file_path, &code)
+-    } else {
+-        Vec::new()
+-    };
+-
+-    // Wrap code block. A compressible file with entities is replaced by its
+-    // signatures; line numbers stay tied to the original source lines.
+-    let compressed = compress_file
+-        .then(|| compress_to_signatures(&code, &entities))
+-        .flatten();
+-    let code_block = match compressed {
+-        Some(lines) => render_compressed(&lines, config.line_numbers),
+-        None => wrap_code_block(&code, config.line_numbers),
+-    };
++    let (compressed, entities) = prepare_source(&file_path, &code, config);
++    let code_block = compressed.unwrap_or_else(|| wrap_code_block(&code, config.line_numbers));
+ 
+     // Cache the formatted content's tokens during parallel file processing so
+     // prompt estimates include line numbers without tokenizing the full output.
+-    // This counts the compressed text when `compress` applied.
+     let token_count = count_tokens(&code_block, &config.encoding);
+ 
+     // Get modification time if date sorting is requested
+@@ -333,16 +317,35 @@ fn process_single_file(file_info: &FileToProcess, config: &Code2PromptConfig) ->
+         token_count,
+         metadata: EntryMetadata::from(metadata),
+         mod_time,
+-        // Entities feed the `code_map` outline only when requested; with just
+-        // `compress` they were used for the signatures and are not kept.
+-        entities: if config.entity_map {
+-            entities
+-        } else {
+-            Vec::new()
+-        },
++        entities,
+     })
+ }
+ 
++fn prepare_source(
++    path: &str,
++    source: &str,
++    config: &Code2PromptConfig,
++) -> (Option<String>, Vec<EntitySummary>) {
++    #[cfg(feature = "entity-map")]
++    if config.compress && crate::compression::is_compressible(path) {
++        let (entities, tree) = crate::entity_map::parse(path, source);
++        return crate::compression::render(
++            source,
++            &entities,
++            tree.as_ref(),
++            config.line_numbers,
++            config.entity_map,
++        );
++    }
++
++    let entities = if config.entity_map {
++        extract_entities(path, source)
++    } else {
++        Vec::new()
++    };
++    (None, entities)
++}
++
+ /// Phase 3: Assembly - Sort results and return
+ fn assemble_results(
+     mut tree: Tree<String>,
+```
+
+**File**: `crates/code2prompt-core/src/session.rs` (modified, +2/-9)
+```diff
+@@ -262,15 +262,7 @@ impl Code2PromptSession {
+ 
+     /// Loads the codebase data (source tree and file list) into the session.
+     pub fn load_codebase(&mut self) -> Result<()> {
+-        // Checked here rather than in traversal: without the feature, entity
+-        // extraction is a silent no-op, which would ship full files where the
+-        // caller asked for signatures.
+-        if self.config.compress && !cfg!(feature = "entity-map") {
+-            anyhow::bail!(
+-                "`compress` needs code2prompt built with the `entity-map` feature \
+-                 (rebuild with `--features entity-map`)"
+-            );
+-        }
++        self.config.validate_features()?;
+ 
+         // When comparing two branches, restrict both the source tree and the
+         // file content to only the files that actually changed, mirroring
+@@ -399,6 +391,7 @@ impl Code2PromptSession {
+     /// Renders the final prompt given a template context. Returns both
+     /// the rendered prompt and its estimated token count.
+     pub fn render_prompt(&self, template_context: &TemplateContext) -> Result<RenderedPrompt> {
++        self.config.validate_features()?;
+         // ~~~ Template selection ~~~
+         let mut template_str = self.config.template_str.clone();
+         let mut template_name = self.config.template_name.clone();
+```
+
+---
+
+### Incident Patch 3: `8418417a` (2026-12-22)
+**Commit Message**: test(core): harden symlink regression tests
+
+**File**: `crates/code2prompt-core/tests/path_test.rs` (modified, +3/-2)
+```diff
+@@ -276,7 +276,8 @@ mod tests {
+         // Issue #354: a link inside the root to a file outside it
+         let outside = tempdir().unwrap();
+         let canary = outside.path().join("canary.txt");
+-        fs::write(&canary, "OUTSIDE_CANARY_SECRET_CONTENT").unwrap();
++        let content = "OUTSIDE_CANARY_SECRET_CONTENT".repeat(512);
++        fs::write(&canary, content).unwrap();
+         let root = tempdir().unwrap();
+         fs::write(root.path().join("inside.txt"), "inside").unwrap();
+         std::os::unix::fs::symlink(&canary, root.path().join("link.txt")).unwrap();
+@@ -309,7 +310,7 @@ mod tests {
+             .unwrap();
+         let (_, files) = traverse_directory(&config, None).unwrap();
+ 
+-        let link = files.iter().find(|file| file.path.contains("link.txt"));
++        let link = files.iter().find(|file| file.path == "link.txt");
+         assert!(link.is_some_and(|file| file.code.contains("FOLLOWED_TARGET_CONTENT")));
+     }
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #347** (2026-11-03): build(deps): bump astral-sh/setup-uv from 9.0.0 to 10.3.2 (@dependabot[bot])
-- **PR #346** (2026-11-03): docs: drop removed --include-priority from the filter tutorial (@dcadolph)
-- **PR #344** (closed): build(deps): bump astral-sh/setup-uv from 9.0.0 to 10.3.0 (@dependabot[bot])
-- **PR #343** (2026-11-03): fix(git): synthesize diff line sigils in patches (@linbingquan)
-- **PR #342** (closed): build(deps): bump astral-sh/setup-uv from 9.0.0 to 10.2.0 (@dependabot[bot])
-- **PR #341** (closed): build(deps): bump astral-sh/setup-uv from 9.0.0 to 10.1.0 (@dependabot[bot])
+- **PR #366** (2026-12-22): Integration/pr 364 compress (@ODAncona)
+- **PR #364** (2026-12-22): feat: add --compress to replace file bodies with signatures (@cameronaaron)
+- **PR #363** (2026-12-22): fix(core): make --no-ignore also drop global and exclude ignores (@cameronaaron)
+- **PR #362** (2026-12-22): fix(core): keep valid UTF-8 files that contain U+FFFD (@v3rysp3d)
+- **PR #361** (closed): Fix the template catalog links in the Spanish README (@dchaudhari7177)
+- **PR #360** (2026-12-22): build(deps): bump astral-sh/setup-uv from 10.3.2 to 10.4.2 (@dependabot[bot])
 
 ---
 
@@ -1787,31 +2487,53 @@ and `\ No newline at end of file` markers.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump astral-sh/setup-uv from 9.0.0 to 10.3.2
+## X. core): find the declaration after a multi-line attribute
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mufeedvh/code2prompt. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/code2prompt-core/src/entity_map.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mufeedvh/code2prompt. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c7b42042`: build(deps): bump astral-sh/setup-uv from 9.0.0 to 10.3.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ffbd813e`: core): find the declaration after a multi-line attribute. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/code2prompt-core/src/entity_map.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+/// Most lines past the entity start searched for its naming line. Bounds the
+/// scan so a long annotation block cannot pull in unrelated code.
+const MAX_DECLARATION_SEARCH_LINES: usize = 64;
+
+/// non-annotation line, within `MAX_DECLARATION_SEARCH_LINES` of the entity
+/// start and `end_line`, that names the entity as a whole word. Annotations
+/// (`#[..]`, `@..`, `//`) are skipped, so `#[tokio::main]` does not end the
+/// header on its own word `main`, and a line inside a multi-line attribute
+/// (`#[pyo3(signature = (` then `path,`) is passed over when it does not name
+/// the entity. The header still starts at the entity's first line, so
+/// attributes stay with the declaration. From the naming line the header keeps
+    let search_end = end.min(e.start_line + MAX_DECLARATION_SEARCH_LINES);
+    let named = (e.start_line..=search_end)
+        .find(|&l| !is_annotation(lines[l - 1]) && contains_word(lines[l - 1], &e.name));
+    let Some(named) = named else {
+    #[test]
+    fn declaration_after_multiline_attribute_keeps_its_signature() {
+        // pyo3's `#[pyo3(signature = (` spans lines; its inner `path,` does not
+        // name the entity, so the declaration is the first lat
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
-// Anti-pattern to NEVER write (induced failure mode):
-      uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+// Induced defect failure mode:
+/// non-annotation line at or after the entity start, when it names the entity.
+/// Annotations (`#[..]`, `@..`, `//`) are skipped, so `#[tokio::main]` does not
+/// end the header on its own word `main`. From the naming line the header keeps
+    let decl = (e.start_line..=end).find(|&l| !is_annotation(lines[l - 1]));
+    let Some(named) = decl.filter(|&l| contains_word(lines[l - 1], &e.name)) else {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c7b42042` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ffbd813e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

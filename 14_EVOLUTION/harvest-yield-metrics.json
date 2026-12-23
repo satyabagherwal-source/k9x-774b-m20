@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T14:43:28.346Z",
-  "total_cycles_completed": 20020,
-  "total_learnings_persisted": 20020,
-  "total_rules_promoted": 16904,
+  "last_updated": "2026-12-23T14:58:20.330Z",
+  "total_cycles_completed": 20025,
+  "total_learnings_persisted": 20025,
+  "total_rules_promoted": 16908,
   "history": [
-    {
-      "timestamp": "2026-12-22T21:38:36.481Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T21:38:39.934Z",
-      "repository": "etcd-io/etcd",
-      "learningId": "learn-github-etcd-io-etcd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T21:55:23.270Z",
-      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T21:55:27.419Z",
-      "repository": "tuist/tuist",
-      "learningId": "learn-github-tuist-tuist",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T22:11:19.948Z",
-      "repository": "PrunaAI/P-Image-OSS-Comfy",
-      "learningId": "learn-huggingface-prunaai-p-h3-image-comfy",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T22:11:31.717Z",
       "repository": "dosco/deeporg",
@@ -1403,6 +1368,41 @@
       "repository": "maotoumao/MusicFree",
       "learningId": "learn-github-maotoumao-musicfree",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T14:58:01.763Z",
+      "repository": "inworld/voice-isolator",
+      "learningId": "learn-huggingface-inworld-voice-isolator",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T14:58:05.978Z",
+      "repository": "mufeedvh/code2prompt",
+      "learningId": "learn-github-mufeedvh-code2prompt",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T14:58:11.609Z",
+      "repository": "zulip/zulip",
+      "learningId": "learn-github-zulip-zulip",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T14:58:17.323Z",
+      "repository": "alibaba/zvec",
+      "learningId": "learn-github-alibaba-zvec",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T14:58:20.330Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

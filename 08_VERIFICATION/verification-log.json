@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-0KC5",
-    "timestamp": "2026-12-21T16:37:50.453Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "637d8b6e4335c002f1efa216c621b43924b15909c8565ffb2ce2d98fe38e6019",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-I0JR",
-    "timestamp": "2026-12-21T16:51:24.615Z",
-    "repository": "vitejs/vite",
-    "learningId": "learn-github-vitejs-vite",
-    "contentHash": "a12a64dd81fdaf9d58a916a94da8c9655ef6fb64c806cd1d6f1ffb458cd4d728",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-I93W",
-    "timestamp": "2026-12-21T16:51:35.708Z",
-    "repository": "yugabyte/yugabyte-db",
-    "learningId": "learn-github-yugabyte-yugabyte-db",
-    "contentHash": "7f744e4691280c8293c125cd8e9c08aff5b9023cbac73380c62e546a2a386529",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-1S0Z",
-    "timestamp": "2026-12-21T17:06:46.691Z",
-    "repository": "ClementTsang/bottom",
-    "learningId": "learn-github-clementtsang-bottom",
-    "contentHash": "e6269ff00785b47c7db12d59455aec8f5256123bf3ab1e6f074c4327dbca96c9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-1V4O",
-    "timestamp": "2026-12-21T17:06:50.712Z",
-    "repository": "webpack/webpack",
-    "learningId": "learn-github-webpack-webpack",
-    "contentHash": "34238cf5204511e843f07c003f01c7249850e5f6ce453fb494559a1f62d03217",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-1WRL",
     "timestamp": "2026-12-21T17:06:52.833Z",
     "repository": "nsh07/Tomato",
@@ -7492,6 +7417,81 @@
     "contentHash": "3aa3e5b644cb82f1a245ab1a15283e277c4b3a8138c77d98b00bfc79809147f6",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-BWR9",
+    "timestamp": "2026-12-23T14:58:01.749Z",
+    "repository": "inworld/voice-isolator",
+    "learningId": "learn-huggingface-inworld-voice-isolator",
+    "contentHash": "9fe67c0436b63d7458f0aff89df2f202df06af726bf92a1477c8bbc3fcb63d84",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-C00D",
+    "timestamp": "2026-12-23T14:58:05.965Z",
+    "repository": "mufeedvh/code2prompt",
+    "learningId": "learn-github-mufeedvh-code2prompt",
+    "contentHash": "5c0c20d21408b5328f151a1409b329f719523bcfe2669a852d4ee8a6c2f12a5f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-C4CP",
+    "timestamp": "2026-12-23T14:58:11.593Z",
+    "repository": "zulip/zulip",
+    "learningId": "learn-github-zulip-zulip",
+    "contentHash": "1729d24497dd281a0e25af7869883f0668803d42380a15637ec2811a10cf68e1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-C8RH",
+    "timestamp": "2026-12-23T14:58:17.309Z",
+    "repository": "alibaba/zvec",
+    "learningId": "learn-github-alibaba-zvec",
+    "contentHash": "451fe0522f4b6231db9fadcfb5640bd751cc93c28ea291f1719f4a51f282595a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-CB31",
+    "timestamp": "2026-12-23T14:58:20.317Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "87fd76425a30972cddc5a537a39af56d687f7ad6ffdfeed24789fad2d3a2eda6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

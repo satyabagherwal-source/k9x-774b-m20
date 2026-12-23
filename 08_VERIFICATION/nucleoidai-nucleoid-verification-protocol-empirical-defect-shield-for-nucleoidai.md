@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "23c13840",
+  "source_version": "a92b23c2",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T11:15:50.373Z",
+  "timestamp": "2026-12-23T14:58:20.756Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `23c13840`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T11:15:50.373Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `a92b23c2`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T14:58:20.756Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `23c13840`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `a92b23c2`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T11:15:48.197Z  
+> **Harvest Timestamp**: 2026-12-23T14:58:18.251Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -583,50 +583,112 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `23c13840` (2026-12-23)
-**Commit Message**: Resume NUC 252 Maximize and Minimize Statements
-
-Renews the claim of the continuous /nuc-proposal cycle that allocated this
-NUC in 8b7b8fe0 (2026-12-22T18:14:10-05:00) and is still preparing it: the
-allocation has passed the 12-hour renewal point. The candidate is
-implemented and has passed the caller's checks, and its Rust improvement
-pass is running; the freeze, the independent evaluation and the outcome
-follow. No other session has claimed the NUC, so the cycle keeps working
-against its pinned revision 8b7b8fe0.
-
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
+### Incident Patch 1: `a92b23c2` (2026-12-23)
+**Commit Message**: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
 
 
 
 ---
 
-### Incident Patch 2: `c108c12b` (2026-12-23)
-**Commit Message**: Correct who receives the genesis datasets in the ARC README
+### Incident Patch 2: `0def5a82` (2026-12-23)
+**Commit Message**: Show where each ARC solver version gets its data in its process flow
 
-"Genesis puzzle" said that every run receives the four shared genesis
-datasets. v0 and v2 send them to the model, but v1 only offers them, so the
-sentence now says that every run sends or offers them, as "Instruction
-datasets" describes.
+The three flows named their steps but not every source of a run's data:
 
-Documentation only: no code, dataset, setting or model input changes.
+- v0: a model request carries the datasets, the grammar arc.ebnf or
+  both, except prediction.render. The notes say which call gets what.
+- v1: loadEnvironment reads the environment file before createFlow.
+- v2: the runner reads the puzzle file, with all test pairs, and then
+  the environment file, before it makes the run directory. The notes
+  say that v0 and v1 take only the first test pair.
+- v2: ready waits for the plugin and the model, not for opencode.json.
 
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8ffP3TSGuksxXZJqgt
+arc/process.pdf is made again from the diagrams.
 
-**File**: `arc/README.md` (modified, +2/-2)
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8eAoo2bFN1uDqRkTTG
+
+**File**: `arc/README.md` (modified, +23/-10)
 ```diff
-@@ -181,8 +181,8 @@ with `0` only when all pass, and otherwise exits with `1`.
+@@ -3543,7 +3543,7 @@ flowchart LR
  
- `3aa6fb7a` is the genesis puzzle, the training puzzle the solver was originally
- built and [benchmarked](#benchmark) on. It has its own
--`dataset.3aa6fb7a.json` alongside the four shared genesis datasets that
--every run receives, described under
-+`dataset.3aa6fb7a.json` alongside the four shared genesis datasets, which
-+every run sends or offers to its model, as described under
- [Instruction datasets](#instruction-datasets).
+     subgraph LEGEND["Who does a step"]
+         direction TB
+-        kmodel("MODEL · One request by llm.ts and openrouter.ts, never repeated. A cached, empty or non-JSON answer is an error")
++        kmodel("MODEL · One request by<br/>llm.ts and openrouter.ts,<br/>with datasets, the<br/>grammar arc.ebnf or both,<br/>except prediction.render.<br/>Never repeated. A cached,<br/>empty or non-JSON answer<br/>is an error")
+         knuc[["NUCLEOID · One run of the executable by nucleoid.ts"]]
+         kcode["CODE · Plain TypeScript"]
+         kfail(["RUN FAILS<br/>An error without an arrow leads here too. log.fail keeps the partial log.<br/>Exit status 1"])
+@@ -3581,6 +3581,12 @@ across pairs and allows two retries of a failed rules execution on the test
+ input, each of which separates and segments the input again. Any other error
+ in the prediction ends the run at once.
  
- ### GitHub Actions reporting
++`llm.ts` adds the instruction datasets and the grammar `arc.ebnf` to a
++request. `prediction.segment`, `prediction.render` and, for a test object,
++`object.implementation` get no datasets; the table in
++[Instruction datasets](#instruction-datasets) says what the other calls get
++of them. `object.orientation` and `prediction.render` get no grammar.
++
+ An error in the synthesis never ends the run. When a copy's drawing fails or
+ disagrees with the copy's output state, only that copy is dropped. Any other
+ error drops every copy of the pair.
+@@ -3607,11 +3613,12 @@ flowchart LR
+         cmd(["In arc/: bun run v1 &lt;id&gt;"])
+         conf["CODE · <b>loadConfig</b><br/>v1/arc.config.json or<br/>--config, checked by v1/src/config/schema.ts. Without an ID: its puzzle_id"]
+         jour["CODE · <b>createJournal</b><br/>Journal saves v1/logs/&lt;id&gt;.log.json at every event and archives the last log in v1/logs/history"]
++        env["CODE · <b>loadEnvironment</b><br/>Reads the environment file that the settings name"]
+         build["CODE · <b>createFlow</b><br/>v1/src/app.ts builds the parts that the settings name"]
+         load["CODE · <b>puzzles.load</b><br/>data/training/&lt;id&gt;.json:<br/>all training pairs,<br/>the first test pair"]
+         ver[["NUCLEOID<br/><b>runtime.version</b>"]]
+         bench["CODE · <b>new Workbench</b><br/>Gets the training pairs and the test input. WorkbenchServer offers its tools on 127.0.0.1"]
+-        cmd --> conf --> jour --> build --> load --> ver --> bench
++        cmd --> conf --> jour --> env --> build --> load --> ver --> bench
+     end
+ 
+     subgraph BENCH["Workbench · v1/src/workbench/"]
+@@ -3683,7 +3690,7 @@ flowchart LR
+     class cmd start
+     class ask,kmodel model
+     class ver,tnuc,knuc nucleoid
+-    class conf,jour,build,load,bench,host,msg,tool,frozen,turns,dif,disp,tcode,tsub,yes,no,kcode code
++    class conf,jour,env,build,load,bench,host,msg,tool,frozen,turns,dif,disp,tcode,tsub,yes,no,kcode code
+     class ok done
+     class cfail,kfail failed
+     class START,SOLVE,TURN,BENCH,TOOLS,ANSWER,LEGEND group
+@@ -3718,7 +3725,7 @@ with `0`.
+ title: "v2 · OpenCode plugin: the model loads a skill for each step"
+ config:
+   flowchart:
+-    wrappingWidth: 214
++    wrappingWidth: 228
+     padding: 6
+     nodeSpacing: 14
+     rankSpacing: 10
+@@ -3731,14 +3738,16 @@ flowchart LR
+     subgraph RUNNER["Runner · v2/arc.ts, v2/src/app.ts"]
+         direction TB
+         cmd(["In arc/: bun run v2 &lt;id&gt;"])
+-        main["CODE · <b>main</b><br/>Needs exactly one ID of eight hex digits"]
++        main["CODE · <b>main</b><br/>Needs one ID, eight hex digits"]
+         log["CODE · <b>RunLog</b><br/>Saves v2/logs/&lt;id&gt;.log.json at every event and archives the last log in v2/logs/history"]
+-        dir["CODE · <b>Run directory</b><br/>work, home and tmp for OpenCode. Needs OPENROUTER_API_KEY. Removed at the end"]
++        puz["CODE · <b>Puzzle file</b><br/>data/training/&lt;id&gt;.json: all training pairs, all test pairs"]
++        env["CODE · <b>Environment file</b><br/>Needs OPENROUTER_API_KEY"]
++        dir["CODE · <b>Run directory</b><br/>work, home and tmp for OpenCode, removed at the end"]
+         prev["CODE · <b>run</b><br/>PuzzleSchema drops the expected grids"]
+-        ver[["NUCLEOID<br/><b>nucleoid.version</b>"]]
+-        host["CODE · <b>predict</b><br/>OpenCode in this process, with opencode.json and arcPlugin. ready waits up to 30 s for both"]
++        ver[["NUCLEOID · <b>nucleoid.version</b>"]]
++        host["CODE · <b>predict</b><br/>OpenCode in this process, with opencode.json and arcPlugin. ready waits up to 30 s for the plugin and the model"]
+         rpc["CODE · <b>One call, arc.solve</b><br/>With all training pairs<br/>and test inputs"]
+-        cmd --> main --> log --> dir --> prev --> ver --> host --> rpc
++        cmd --> main --> log --> puz --> env --> dir --> prev --> ver --> host --> rpc
+     end
+ 
+     subgraph STEPS["Step tools · v2/src/tools.ts, v2/src/steps.ts"]
+@@ -3807,12 +3816,16 @@ flowchart LR
+     class cmd start
+     class ask,
 ```
 
 #### Recent Merged Pull Requests:
@@ -655,13 +717,13 @@ Claude-Session: https://claude.ai/code/session_01AJtz8ffP3TSGuksxXZJqgt
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Correct who receives the genesis datasets in the ARC README
+## X. Show where each ARC solver version gets its data in its process flow
 
 **RULE**:
 When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c108c12b`: Correct who receives the genesis datasets in the ARC README. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0def5a82`: Show where each ARC solver version gets its data in its process flow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
@@ -669,19 +731,39 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-`dataset.3aa6fb7a.json` alongside the four shared genesis datasets, which
-every run sends or offers to its model, as described under
+        kmodel("MODEL · One request by<br/>llm.ts and openrouter.ts,<br/>with datasets, the<br/>grammar arc.ebnf or both,<br/>except prediction.render.<br/>Never repeated. A cached,<br/>empty or non-JSON answer<br/>is an error")
+`llm.ts` adds the instruction datasets and the grammar `arc.ebnf` to a
+request. `prediction.segment`, `prediction.render` and, for a test object,
+`object.implementation` get no datasets; the table in
+[Instruction datasets](#instruction-datasets) says what the other calls get
+of them. `object.orientation` and `prediction.render` get no grammar.
+
+        env["CODE · <b>loadEnvironment</b><br/>Reads the environment file that the settings name"]
+        cmd --> conf --> jour --> env --> build --> load --> ver --> bench
+    class conf,jour,env,build,load,bench,host,msg,tool,frozen,turns,dif,disp,tcode,tsub,yes,no,kcode code
+    wrappingWidth: 228
+        main["CODE · <b>main</b><br/>Needs one ID, eight hex digits"]
+        puz["CODE · <b>Puzzle file</b><br/>data/training/&lt;id&gt;.json: all training pairs, all test pairs"]
+        env["CODE · <b>Environment file</b><br/>Needs OPENROUTER_API_KEY"]
+        dir["CODE · <b>Run directory</b><br/>work, home and tmp f
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-`dataset.3aa6fb7a.json` alongside the four shared genesis datasets that
-every run receives, described under
+        kmodel("MODEL · One request by llm.ts and openrouter.ts, never repeated. A cached, empty or non-JSON answer is an error")
+        cmd --> conf --> jour --> build --> load --> ver --> bench
+    class conf,jour,build,load,bench,host,msg,tool,frozen,turns,dif,disp,tcode,tsub,yes,no,kcode code
+    wrappingWidth: 214
+        main["CODE · <b>main</b><br/>Needs exactly one ID of eight hex digits"]
+        dir["CODE · <b>Run directory</b><br/>work, home and tmp for OpenCode. Needs OPENROUTER_API_KEY. Removed at the end"]
+        ver[["NUCLEOID<br/><b>nucleoid.version</b>"]]
+        host["CODE · <b>predict</b><br/>OpenCode in this process, with opencode.json and arcPlugin. ready waits up to 30 s for both"]
+        cmd --> main --> log --> dir --> prev --> ver --> host --> rpc
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c108c12b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0def5a82` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

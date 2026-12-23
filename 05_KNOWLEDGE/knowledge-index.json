@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T14:43:42.760Z",
-  "total_verified_learnings": 9392,
+  "last_updated": "2026-12-23T14:58:30.712Z",
+  "total_verified_learnings": 9393,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40134,
+  "total_items": 40148,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "076f02d3e4e95678c3886ccf5c66c5c18662857a7f062f842a766cce276ac456",
+      "content_hash": "8d7e1c615551e0cc3b8acc17bcd14bbf5be24e6da6e9dc0617847c4d99a9d9d5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T00:56:32.469Z"
+      "persisted_at": "2026-12-23T14:58:30.712Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -217025,8 +217025,8 @@
       "slug": "zulip-zulip",
       "platform": "github",
       "source_url": "https://github.com/zulip/zulip",
-      "source_version": "195f9789",
-      "content_hash": "9062c4d794ab0c9cd3a902319884b91e8afa3e49709c6714b2dd9c4a8fe3f769",
+      "source_version": "9498c7d6",
+      "content_hash": "1729d24497dd281a0e25af7869883f0668803d42380a15637ec2811a10cf68e1",
       "dossier_path": "07_PROJECT_LEARNING/zulip-zulip-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zulip-zulip-learnings.md",
       "promoted_rules": [
@@ -217094,6 +217094,11 @@
           "number": 15069,
           "title": "Fix 500 for test notifications with invalid base_payload.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15635,
+          "title": "importer/slack: Fix crash and misplaced replies when converting threads.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217101,7 +217106,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T00:52:20.508Z",
+      "verified_at": "2026-12-23T14:58:11.033Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217155,10 +217160,10 @@
       "relative_path": "08_VERIFICATION/zulip-zulip-verification-protocol-empirical-defect-shield-for-zulip-zulip.md",
       "title": "Verification Protocol: Empirical Defect Shield for zulip/zulip",
       "repository": "zulip/zulip",
-      "source_version": "195f9789",
-      "content_hash": "146406d9d9222e3c05c65049c17bcfbde0edd8708190c96509c726b87020e0c7",
+      "source_version": "9498c7d6",
+      "content_hash": "0868d4da1887fdd273eb96e05df681e6eb64202fb870bd780e4edae6982d0ead",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T00:52:21.934Z"
+      "persisted_at": "2026-12-23T14:58:12.894Z"
     },
     "learn-github-opentofu-opentofu": {
       "learning_id": "learn-github-opentofu-opentofu",
@@ -217698,8 +217703,8 @@
       "slug": "alibaba-zvec",
       "platform": "github",
       "source_url": "https://github.com/alibaba/zvec",
-      "source_version": "77cb6a06",
-      "content_hash": "504a69af74e571b6a44531b27fd609dc9049e776491db0dfca23bf8f24f64106",
+      "source_version": "e134b7a9",
+      "content_hash": "451fe0522f4b6231db9fadcfb5640bd751cc93c28ea291f1719f4a51f282595a",
       "dossier_path": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "promoted_rules": [
@@ -217822,6 +217827,11 @@
           "number": 15397,
           "title": "harden FTS/segment concurrency, DDL scan, and GroupBy validation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15636,
+          "title": "align pre-commit secret scanning with CI",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217829,7 +217839,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T05:12:35.943Z",
+      "verified_at": "2026-12-23T14:58:16.743Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217883,10 +217893,10 @@
       "relative_path": "08_VERIFICATION/alibaba-zvec-verification-protocol-empirical-defect-shield-for-alibaba-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for alibaba/zvec",
       "repository": "alibaba/zvec",
-      "source_version": "77cb6a06",
-      "content_hash": "420962d00ba23617df9062430f1b0af5d8b9056a758f036200ff6db7895ff930",
+      "source_version": "e134b7a9",
+      "content_hash": "464e7b1a31065ed2858dd1f180e8d0de3fbdab7f299b815c46da429c3eea74eb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T05:12:37.392Z"
+      "persisted_at": "2026-12-23T14:58:18.617Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
@@ -239041,8 +239051,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "23c13840",
-      "content_hash": "3ebb867b3c3de7f632f75bc576b102441f63cc7afb61c9cba45e28d0da64282b",
+      "source_version": "a92b23c2",
+      "content_hash": "87fd76425a30972cddc5a537a39af56d687f7ad6ffdfeed24789fad2d3a2eda6",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -239900,6 +239910,11 @@
           "number": 15607,
           "title": "Correct who receives the genesis datasets in the ARC README",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15637,
+          "title": "Show where each ARC solver version gets its data in its process flow",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239907,7 +239922,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T11:15:49.638Z",
+      "verified_at": "2026-12-23T14:58:19.836Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239961,10 +239976,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "23c13840",
-      "content_hash": "0e717c6b279c7bb3f0c03d48dd62689b0fff8543506a94b771cc30481eec90ce",
+      "source_version": "a92b23c2",
+      "content_hash": "586739bfcd8334dedcd899a0d5e9134708b1f1132f08a02a2f5e5eee91da1404",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T11:15:51.304Z"
+      "persisted_at": "2026-12-23T14:58:22.083Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242180,10 +242195,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "05650013",
-      "content_hash": "2a89516bd5611d6f14ae2b10e29e4d28168b96ac9c9236e9b358913979c32bcf",
+      "source_version": "a92b23c2",
+      "content_hash": "c02f749991bf2bbf45efda5e80f6f0e5c5eddc0e99f69b02ce14fe0e542bcaa9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T13:55:54.701Z"
+      "persisted_at": "2026-12-23T14:58:21.230Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -282126,10 +282141,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "repository": "alibaba/zvec",
-      "source_version": "77cb6a06",
-      "content_hash": "2fabcc59698a21b61a285e22fb948c9602b0b8e6246f67cbc84be9a4f5c70c6a",
+      "source_version": "e134b7a9",
+      "content_hash": "5664349a7d76d921861e18a96ef3cbb8e4d0e23115bcbbc7039b3788ba5c039c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T05:12:37.044Z"
+      "persisted_at": "2026-12-23T14:58:18.131Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -296618,10 +296633,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-human-need-intelligence-zulip-zulip-core-invariants.md",
       "title": "Human & Need Intelligence: zulip/zulip Core Invariants",
       "repository": "zulip/zulip",
-      "source_version": "2d436719",
-      "content_hash": "73f1c6d82060435dc98063ac570858b80f01a58d2d0dedd3786cc063652efa96",
+      "source_version": "9498c7d6",
+      "content_hash": "1580c52970d1c0be0d544e2f4e64ec7a62fd44a88a754f8ed85d49cd3a7f87ad",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T00:00:48.226Z"
+      "persisted_at": "2026-12-23T14:58:12.498Z"
     },
     "rule-8956": {
       "learning_id": "rule-8956",
@@ -296669,9 +296684,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a54b882c64e52d5969a157c36d6245b7e3736134336f2d8cf0705b03d9ac3d25",
+      "content_hash": "120916d1c7f55710cfcec9377ec904b0f504e30d4bedd95ebcac3bb4083498e5",
       "domain_letter": "A",
-      "persisted_at": "2026-11-30T02:45:37.757Z"
+      "persisted_at": "2026-12-23T14:58:30.293Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -319535,7 +319550,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/inworld/voice-isolator",
       "source_version": "hf-inworld-voice-isolator",
-      "content_hash": "bc508acd9c8f05afa011f18ca8d142b05d91d9b7b4926b8d50750a698e1f060f",
+      "content_hash": "9fe67c0436b63d7458f0aff89df2f202df06af726bf92a1477c8bbc3fcb63d84",
       "dossier_path": "07_PROJECT_LEARNING/hf-inworld-voice-isolator-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-inworld-voice-isolator-learnings.md",
       "promoted_rules": [],
@@ -319544,7 +319559,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T15:27:10.646Z",
+      "verified_at": "2026-12-23T14:58:01.214Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -319561,9 +319576,9 @@
       "title": "Research & Knowledge Intelligence: inworld/voice-isolator Core Invariants",
       "repository": "inworld/voice-isolator",
       "source_version": "hf-inworld-voice-isolator",
-      "content_hash": "51d95d8df06c71ca8e90d7fc097115d227a1286a76005f57876d4a00c88a1bbd",
+      "content_hash": "9e0d66a231cb47b874899ff00efbc062b9631986082ede4e47179da016798720",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T15:27:11.605Z"
+      "persisted_at": "2026-12-23T14:58:02.203Z"
     },
     "rule-9327": {
       "learning_id": "rule-9327",
@@ -319625,9 +319640,9 @@
       "title": "Research & Knowledge Intelligence: hf-inworld-voice-isolator-learnings Core Invariants",
       "repository": "hf-inworld-voice-isolator-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5e1519c28e769e6287f60ca79e3f265a005b277d3830570e50c046e475ec1f6",
+      "content_hash": "4bdc09fe9eb34474497c0e2519490ec2ea4a44e9479b016fa078d34665c53eb3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T15:27:31.023Z"
+      "persisted_at": "2026-12-23T14:58:27.873Z"
     },
     "candidate_directive-fix-typos": {
       "item_id": "candidate_directive-fix-typos",
@@ -374347,10 +374362,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "05650013",
-      "content_hash": "0804d75da028f6ffc213994f47049f6de707237f81f5d8e990467099e598d72b",
+      "source_version": "a92b23c2",
+      "content_hash": "0d2e193d5f81a45141b984f02b959ace6081e189a9256da08a3fa9b1c2d15693",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T13:55:54.962Z"
+      "persisted_at": "2026-12-23T14:58:21.697Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -564549,6 +564564,203 @@
       "content_hash": "284c2ac2b006aeaec61a7d665df54e52011e54cbbcd2d73b358106b8aaca0d1d",
       "domain_letter": "H",
       "persisted_at": "2026-12-23T14:43:37.598Z"
+    },
+    "learn-github-mufeedvh-code2prompt": {
+      "learning_id": "learn-github-mufeedvh-code2prompt",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "mufeedvh/code2prompt",
+      "repository": "mufeedvh/code2prompt",
+      "slug": "mufeedvh-code2prompt",
+      "platform": "github",
+      "source_url": "https://github.com/mufeedvh/code2prompt",
+      "source_version": "adf342cd",
+      "content_hash": "5c0c20d21408b5328f151a1409b329f719523bcfe2669a852d4ee8a6c2f12a5f",
+      "dossier_path": "07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 15634,
+          "title": "find the declaration after a multi-line attribute",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-23T14:58:05.418Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-15634": {
+      "learning_id": "rule-15634",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15634,
+      "title": "find the declaration after a multi-line attribute",
+      "source_url": "https://github.com/mufeedvh/code2prompt",
+      "source_version": "adf342cd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T14:58:05.418Z"
+    },
+    "candidate_directive-find-the-declaration-after-a-multi-line-attribute": {
+      "item_id": "candidate_directive-find-the-declaration-after-a-multi-line-attribute",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C0D1-find-the-declaration-after-a-multi-line-attribute.md",
+      "title": "find the declaration after a multi-line attribute",
+      "repository": "mufeedvh/code2prompt",
+      "source_version": "adf342cd",
+      "content_hash": "7d2e5ab7edb5dd996ce2a4a8a857161e42633fe822b1f9822db8bfae29e95b43",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-23T14:58:06.423Z"
+    },
+    "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mufeedvh-code2prompt-content-information-intelligence-mufeedvh-code2prompt-core-.md",
+      "title": "Content & Information Intelligence: mufeedvh/code2prompt Core Invariants",
+      "repository": "mufeedvh/code2prompt",
+      "source_version": "adf342cd",
+      "content_hash": "1ed816165f1f4113e8c7499fefc4480b70bcc9352d274534c4c9048f2c9a9900",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-23T14:58:06.848Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-mufeedvh-code2prompt": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mufeedvh-code2prompt",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/mufeedvh-code2prompt-verification-protocol-empirical-defect-shield-for-mufeedvh-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for mufeedvh/code2prompt",
+      "repository": "mufeedvh/code2prompt",
+      "source_version": "adf342cd",
+      "content_hash": "5dec526742265c0d50415a62d7695c532109c2d17d956ed8b54cca04456f090e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-23T14:58:07.282Z"
+    },
+    "rule-15635": {
+      "learning_id": "rule-15635",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15635,
+      "title": "importer/slack: Fix crash and misplaced replies when converting threads.",
+      "source_url": "https://github.com/zulip/zulip",
+      "source_version": "9498c7d6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T14:58:11.033Z"
+    },
+    "candidate_directive-importer-slack-fix-crash-and-misplaced-replies-when-converting-threads": {
+      "item_id": "candidate_directive-importer-slack-fix-crash-and-misplaced-replies-when-converting-threads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CIGR-importer-slack-fix-crash-and-misplaced-replies-when-converting-threads.md",
+      "title": "importer/slack: Fix crash and misplaced replies when converting threads.",
+      "repository": "zulip-zulip-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ab9dc28d608f6084b830125b8482916135a59e970207aab41addbda357fd2d79",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-23T14:58:29.883Z"
+    },
+    "rule-15636": {
+      "learning_id": "rule-15636",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15636,
+      "title": "align pre-commit secret scanning with CI",
+      "source_url": "https://github.com/alibaba/zvec",
+      "source_version": "e134b7a9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T14:58:16.743Z"
+    },
+    "candidate_directive-align-pre-commit-secret-scanning-with-ci": {
+      "item_id": "candidate_directive-align-pre-commit-secret-scanning-with-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C934-align-pre-commit-secret-scanning-with-ci.md",
+      "title": "align pre-commit secret scanning with CI",
+      "repository": "alibaba/zvec",
+      "source_version": "e134b7a9",
+      "content_hash": "0f8d3bedcef54a548a2c1348a73fb746a84d97e101a58867f44e00031b0de76a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T14:58:17.730Z"
+    },
+    "rule-15637": {
+      "learning_id": "rule-15637",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15637,
+      "title": "Show where each ARC solver version gets its data in its process flow",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "a92b23c2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T14:58:19.836Z"
+    },
+    "candidate_directive-show-where-each-arc-solver-version-gets-its-data-in-its-process-flow": {
+      "item_id": "candidate_directive-show-where-each-arc-solver-version-gets-its-data-in-its-process-flow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CBF7-show-where-each-arc-solver-version-gets-its-data-in-its-process-flow.md",
+      "title": "Show where each ARC solver version gets its data in its process flow",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "a92b23c2",
+      "content_hash": "4e87348a440dba3bb941a46ec2bfb849b02e9a360764d4afe9eec96d98083078",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T14:58:20.757Z"
+    },
+    "candidate_directive-core-find-the-declaration-after-a-multi-line-attribute": {
+      "item_id": "candidate_directive-core-find-the-declaration-after-a-multi-line-attribute",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CFJ4-core-find-the-declaration-after-a-multi-line-attribute.md",
+      "title": "core): find the declaration after a multi-line attribute",
+      "repository": "mufeedvh-code2prompt-learnings",
+      "source_version": "HEAD",
+      "content_hash": "088554a9f035d7487cf792e14c9b3d7db07dd113aa8df30be43b6a06d4e19205",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-23T14:58:26.081Z"
+    },
+    "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mufeedvh-code2prompt-learnings-content-information-intelligence-mufeedvh-code2pr.md",
+      "title": "Content & Information Intelligence: mufeedvh-code2prompt-learnings Core Invariants",
+      "repository": "mufeedvh-code2prompt-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2c75f587233dff7c0cfcc71b5fc3addda3a15a3d1e32b980d9bab67c61955c35",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-23T14:58:26.527Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-mufeedvh-code2prompt-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mufeedvh-code2prompt-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/mufeedvh-code2prompt-learnings-verification-protocol-empirical-defect-shield-for.md",
+      "title": "Verification Protocol: Empirical Defect Shield for mufeedvh-code2prompt-learnings",
+      "repository": "mufeedvh-code2prompt-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d4118fa07da97ebdb1a967d615e03da0a1ddaaf6cd0dff276c3fb408cb105c0a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-23T14:58:26.951Z"
     }
   },
   "ai-builder-brain": {

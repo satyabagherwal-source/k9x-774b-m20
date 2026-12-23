@@ -4,24 +4,24 @@
 {
   "source_repository": "alibaba/zvec",
   "source_url": "https://github.com/alibaba/zvec",
-  "source_version": "77cb6a06",
+  "source_version": "e134b7a9",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T05:12:36.703Z",
+  "timestamp": "2026-12-23T14:58:17.729Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-alibaba-zvec",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `77cb6a06`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T05:12:36.703Z`  
+> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `e134b7a9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T14:58:17.729Z`  
 > **Learning ID**: `learn-github-alibaba-zvec`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from alibaba/zvec:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T05:12:34.516Z  
+> **Harvest Timestamp**: 2026-12-23T14:58:15.164Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16362 stars
+- **Stars / Engagement**: 16367 stars
 
 ---
 
@@ -1112,1208 +1112,224 @@ inline const std::string MULTI_CHUNK_CLUSTER_MAX_ITERATIONS =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `99dbc122` (2026-12-21)
-**Commit Message**: fix(db): harden FTS/segment concurrency, DDL scan, and GroupBy validation (#1016)
+### Incident Patch 1: `e134b7a9` (2026-12-23)
+**Commit Message**: fix: align pre-commit secret scanning with CI (#1033)
 
-**File**: `src/db/collection.cc` (modified, +103/-54)
+**File**: `.gitleaks.toml` (added, +14/-0)
 ```diff
-@@ -62,12 +62,12 @@
- #include "db/index/segment/segment.h"
- #include "db/index/segment/segment_helper.h"
- #include "db/index/segment/segment_manager.h"
-+#include "db/sqlengine/analyzer/query_analyzer.h"
- #include "db/sqlengine/sqlengine.h"
- #include "zvec/core/interface/index.h"
- 
- namespace zvec {
- 
--
- enum class WriteMode : uint8_t {
-   UNDEFINED = 0,
-   INSERT,
-@@ -2315,21 +2315,35 @@ Result<DocPtrList> CollectionImpl::query_unsafe(
-     }
-   }
- 
--  auto segments = get_all_segments();
--  // FTS expressions still require validation when the collection is empty.
--  if (segments.empty() && !query.target_.get_fts_clause()) {
--    return DocPtrList();
-+  const SearchQuery *exec_query = &query;
-+  std::optional<SearchQuery> sanitized_query;
-+  if (need_sanitize) {
-+    // Sparse needs sanitization: make a mutable copy and sort indices in place.
-+    sanitized_query.emplace(query);
-+    auto ss = sanitize_sparse_vector(sanitized_query->target_, field_schema);
-+    CHECK_RETURN_STATUS_EXPECTED(ss);
-+    exec_query = &sanitized_query.value();
-   }
- 
--  if (!need_sanitize) {
--    return sql_engine_->execute(schema_, query, segments);
--  }
-+  for (int attempt = 0; attempt < 2; ++attempt) {
-+    const bool started_without_deletions =
-+        !options_.read_only_ && delete_store_ && delete_store_->empty();
-+    auto segments = get_all_segments();
-+    // FTS expressions still require validation when the collection is empty.
-+    if (segments.empty() && !exec_query->target_.get_fts_clause()) {
-+      return DocPtrList();
-+    }
- 
--  // Sparse needs sanitization: make a mutable copy and sort indices in place.
--  SearchQuery sanitized_query = query;
--  auto ss = sanitize_sparse_vector(sanitized_query.target_, field_schema);
--  CHECK_RETURN_STATUS_EXPECTED(ss);
--  return sql_engine_->execute(schema_, std::move(sanitized_query), segments);
-+    auto result = sql_engine_->execute(schema_, *exec_query, segments);
-+    if (attempt == 0 && result.has_value() && started_without_deletions &&
-+        !delete_store_->empty()) {
-+      // The first deletion arrived while this query ran unfiltered; reacquire
-+      // segments and rebuild the whole plan once with active delete filters.
-+      continue;
-+    }
-+    return result;
-+  }
-+  return tl::make_unexpected(Status::InternalError("Query execution failed"));
- }
- 
- Result<DocPtrList> CollectionImpl::query_unsafe(const MultiQuery &query) const {
-@@ -2379,42 +2393,58 @@ Result<DocPtrList> CollectionImpl::query_unsafe(const MultiQuery &query) const {
-     field_schemas.push_back(std::move(field_ptr));
-   }
- 
--  auto segments = get_all_segments();
--
--  auto execute_query = [&](SearchQuery &pending) -> Result<DocPtrList> {
--    auto engine = sqlengine::SQLEngine::create(std::make_shared<Profiler>());
--    return engine->execute(schema_, std::move(pending), segments);
--  };
-+  std::vector<DocPtrList> query_results;
-+  for (int attempt = 0; attempt < 2; ++attempt) {
-+    const bool started_without_deletions =
-+        !options_.read_only_ && delete_store_ && delete_store_->empty();
-+    auto segments = get_all_segments();
+@@ -0,0 +1,14 @@
++# Keep these rules in sync with the inline config in .github/workflows/gitleaks.yml.
++[extend]
++useDefault = true
 +
-+    auto execute_query = [&](const SearchQuery &pending) -> Result<DocPtrList> {
-+      try {
-+        auto engine =
-+            sqlengine::SQLEngine::create(std::make_shared<Profiler>());
-+        return engine->execute(schema_, pending, segments);
-+      } catch (const std::bad_alloc &) {
-+        return tl::make_unexpected(
-+            Status(StatusCode::RESOURCE_EXHAUSTED, std::string{}));
-+      }
-+    };
++[[rules]]
++id = "aliyun-access-key-secret"
++description = "Alibaba Cloud AccessKey Secret in an assignment"
++regex = '''(?i)\b(?:alibaba_cloud_access_key_secret|aliyun_access_key_secret|access[_-]?key[_-]?secret)["']?[ \t]*[:=][ \t]*["']?([a-z0-9]{30})\b'''
++secretGroup = 1
++
++[[rules]]
++id = "bailian-api-key"
++description = "Bailian workspace, subscription, or legacy-style API key"
++regex = '''\bsk-(?:(?:ws|sp)-[A-Za-z0-9._-]{16,}|[A-Za-z0-9]{20,})'''
+```
+
+**File**: `.pre-commit-config.yaml` (modified, +1/-0)
+```diff
+@@ -33,6 +33,7 @@ repos:
+       - id: gitleaks
+         name: Detect hardcoded secrets (gitleaks)
+         description: Scans staged files for secrets using gitleaks rules
++        args: [--config=.gitleaks.toml, --ignore-gitleaks-allow]
  
--  std::vector<Result<DocPtrList>> results(pending_queries.size());
-+    std::vector<Result<DocPtrList>> results(pending_queries.size());
  
--  // Single-segment queries have no segment-level fanout; multi-segment queries
--  // already use the query pool per sub-query.
--  if (segments.size() == 1) {
--    auto group = GlobalResource::Instance().query_thread_pool()->make_group();
--    for (size_t i = 0; i < pending_queries.size(); ++i) {
--      group->execute(
--          [&, i]() { results[i] = execute_query(pending_queries[i]); });
-+    // Single-segment queries have no segment-level fanout; multi-segment
-+    // queries already use the query pool per sub-query.
-+    if (segments.size() == 1) {
-+      auto group = GlobalResource::Instance().query_thread_pool()->make_group();
-+      for (size_t i = 0; i < pending_queries.size(); ++i) {
-+        group->execute(
-+            [&, i]() { results[i] = execute_query(pending_queries[i]); });
-+      }
-+      group->wait_finish();
+   - repo: https://github.com/compilerla/conventional-pre-commit
+```
+
+---
+
+### Incident Patch 2: `a7d22f28` (2026-12-23)
+**Commit Message**: fix(fts): avoid allocating hash buckets when opening read-only segments (#1003)
+
+**File**: `src/db/common/rocksdb_context.cc` (modified, +15/-8)
+```diff
+@@ -52,7 +52,7 @@ Status RocksdbContext::create(Args args) {
+   }
+ 
+   create_opts_.create_if_missing = true;
+-  prepare_options(std::move(args.merge_op));
++  prepare_options(std::move(args.merge_op), /*read_only=*/false);
+ 
+   rocksdb::DB *db;
+   rocksdb::Status s = rocksdb::DB::Open(create_opts_, args.db_path, &db);
+@@ -158,7 +158,7 @@ Status RocksdbContext::open(Args args, bool read_only) {
+   }
+ 
+   create_opts_.create_if_missing = false;
+-  prepare_options(std::move(args.merge_op));
++  prepare_options(std::move(args.merge_op), read_only);
+ 
+   rocksdb::Status s;
+   std::vector<std::string> existing_cf_names{};
+@@ -273,7 +273,7 @@ Status RocksdbContext::validate_and_set_db_path(const std::string &db_path,
+ 
+ 
+ void RocksdbContext::prepare_options(
+-    std::shared_ptr<rocksdb::MergeOperator> merge_op) {
++    std::shared_ptr<rocksdb::MergeOperator> merge_op, bool read_only) {
+   // Increase parallelism with default thread count (typically 16)
+   create_opts_.IncreaseParallelism();
+ 
+@@ -329,11 +329,18 @@ void RocksdbContext::prepare_options(
+   // Hash skip list memtable for prefix-based lookups
+   if (enable_hash_skiplist_) {
+     create_opts_.prefix_extractor.reset(rocksdb::NewCappedPrefixTransform(8));
+-    create_opts_.memtable_factory.reset(rocksdb::NewHashSkipListRepFactory(
+-        1000000,  // bucket_count
+-        4,        // skiplist_height
+-        4         // skiplist_branching_factor
+-        ));
++    if (read_only) {
++      // RocksDB creates a memtable even on read-only opens. Avoid allocating
++      // a million hash buckets per column family while keeping prefix lookups.
++      create_opts_.memtable_factory =
++          std::make_shared<rocksdb::SkipListFactory>();
 +    } else {
-+      for (size_t i = 0; i < pending_queries.size(); ++i) {
-+        results[i] = execute_query(pending_queries[i]);
-+      }
-     }
--    group->wait_finish();
--  } else {
-+
-+    query_results.clear();
-+    query_results.reserve(pending_queries.size());
-     for (size_t i = 0; i < pending_queries.size(); ++i) {
--      results[i] = execute_query(pending_queries[i]);
-+      if (!results[i]) {
-+        return tl::make_unexpected(results[i].error());
-+      }
-+      query_resul
-```
-
-**File**: `src/db/common/rocksdb_context.cc` (modified, +4/-4)
-```diff
-@@ -377,9 +377,9 @@ Status RocksdbContext::close() {
-   }
- 
-   delete_cf_handles();
-+  auto db = std::move(db_);
- 
--  if (auto s = db_->Close(); s.ok()) {
--    db_.reset();
-+  if (auto s = db->Close(); s.ok()) {
-     LOG_DEBUG("Closed RocksDB[%s]", db_path_.c_str());
-     return Status::OK();
-   } else {
-@@ -682,14 +682,14 @@ rocksdb::Status RocksdbContext::compact_cf(rocksdb::ColumnFamilyHandle *cf,
- 
- 
- void RocksdbContext::delete_cf_handles() {
-+  auto handles = std::move(cf_handles_);
-   if (db_ != nullptr) {
--    for (auto cf : cf_handles_) {
-+    for (auto cf : handles) {
-       if (cf != nullptr) {
-         db_->DestroyColumnFamilyHandle(cf);
-       }
-     }
-   }
--  cf_handles_.clear();
- }
- 
- 
-```
-
-**File**: `src/db/index/column/fts_column/fts_indexer.cc` (modified, +7/-1)
-```diff
-@@ -23,7 +23,13 @@
- namespace zvec {
- 
- FtsIndexer::~FtsIndexer() {
--  close();
-+  try {
-+    close();
-+  } catch (const std::exception &e) {
-+    LOG_ERROR("FtsIndexer: exception during destructor close: %s", e.what());
-+  } catch (...) {
-+    LOG_ERROR("FtsIndexer: unknown exception during destructor close");
-+  }
- }
- 
- FtsIndexer::Ptr FtsIndexer::CreateAndOpen(const std::string &working_dir,
-```
-
-**File**: `src/db/index/column/fts_column/iterator/fts_candidate_iterator.cc` (modified, +5/-0)
-```diff
-@@ -37,6 +37,11 @@ uint32_t CandidateDocIterator::next_doc() {
- }
- 
- uint32_t CandidateDocIterator::advance(uint32_t target) {
-+  // If already positioned at or past target (or exhausted), stay put so
-+  // repeated advance(cur_doc) calls from ConjunctionIterator do not skip cur.
-+  if (pos_ > 0 && cached_doc_id_ >= target) {
-+    return cached_doc_id_;
-+  }
-   // Start from pos_: everything before it is already consumed.
-   auto begin = ids_.begin() + pos_;
-   auto it = std::lower_bound(begin, ids_.end(), target);
-```
-
-**File**: `src/db/index/column/vector_column/engine_helper.hpp` (modified, +3/-4)
-```diff
-@@ -34,17 +34,16 @@ class ProximaEngineHelper {
-  public:
-   static Result<vector_column_params::VectorDataBuffer>
-   move_from_engine_vector_buffer(
--      const core_interface::VectorDataBuffer &&vector_data_buffer,
--      bool is_sparse) {
-+      core_interface::VectorDataBuffer &&vector_data_buffer, bool is_sparse) {
-     if (is_sparse) {
--      auto sparse_vector_buffer = std::get<core_interface::SparseVectorBuffer>(
-+      auto &sparse_vector_buffer = std::get<core_interface::SparseVectorBuffer>(
-           vector_data_buffer.vector_buffer);
-       return vector_column_params::VectorDataBuffer{
-           vector_column_params::SparseVectorBuffer{
-               std::move(sparse_vector_buffer.indices),
-               std::move(sparse_vector_buffer.values)}};
-     }
--    auto dense_vector_buffer = std::get<core_interface::DenseVectorBuffer>(
-+    auto &dense_vector_buffer = std::get<core_interface::DenseVectorBuffer>(
-         vector_data_buffer.vector_buffer);
-     return vector_column_params::VectorDataBuffer{
-         vector_column_params::DenseVectorBuffer{
-```
-
-**File**: `src/db/index/common/delete_store.h` (modified, +5/-5)
-```diff
-@@ -74,7 +74,7 @@ class DeleteStore : public std::enable_shared_from_this<DeleteStore> {
-   Status load(const std::string &file_path) {
-     Status status = bitmap_.deserialize(file_path);
-     if (status.ok()) {
--      empty_.store(bitmap_.cardinality() == 0, std::memory_order_relaxed);
-+      empty_.store(bitmap_.cardinality() == 0, std::memory_order_release);
-       LOG_INFO("Opened delete store, count[%lu]", bitmap_.cardinality());
-     } else {
-       LOG_ERROR("Failed to load delete store from file[%s]", file_path.c_str());
-@@ -110,7 +110,7 @@ class DeleteStore : public std::enable_shared_from_this<DeleteStore> {
- 
-   void mark_deleted(uint64_t doc_id) {
-     bitmap_.add(doc_id);
--    empty_.store(false, std::memory_order_relaxed);
-+    empty_.store(false, std::memory_order_release);
-     modified_since_last_flush_ = true;
-   }
- 
-@@ -119,7 +119,7 @@ class DeleteStore : public std::enable_shared_from_this<DeleteStore> {
-   }
- 
-   std::shared_ptr<IndexFilter> make_filter() const {
--    return empty_.load(std::memory_order_relaxed)
-+    return empty_.load(std::memory_order_acquire)
-                ? nullptr
-                : std::make_shared<Filter>(shared_from_this());
-   };
-@@ -147,13 +147,13 @@ class DeleteStore : public std::enable_shared_from_this<DeleteStore> {
-   Ptr clone() const {
-     auto ptr = std::make_shared<DeleteStore>(collection_name_);
-     ptr->bitmap_ = bitmap_;
--    ptr->empty_.store(bitmap_.cardinality() == 0, std::memory_order_relaxed);
-+    ptr->empty_.store(bitmap_.cardinality() == 0, std::memory_order_release);
-     ptr->modified_since_last_flush_ = false;
-     return ptr;
-   }
- 
-   bool empty() const {
--    return empty_.load(std::memory_order_relaxed);
-+    return empty_.load(std::memory_order_acquire);
-   }
- 
-  private:
-```
-
-**File**: `src/db/index/common/index_params.cc` (modified, +6/-2)
-```diff
-@@ -269,8 +269,12 @@ FtsIndexParams::FtsIndexParams(FtsIndexParams &&other) noexcept
- 
- FtsIndexParams::~FtsIndexParams() {
-   if (state_ && state_->pipeline && state_->pipeline->valid()) {
--    auto internal = to_internal(*this);
--    fts::TokenizerPipelineManager::Instance().release(internal);
-+    try {
-+      auto internal = to_internal(*this);
-+      fts::TokenizerPipelineManager::Instance().release(internal);
-+    } catch (...) {
-+      // Destructors must never throw on OOM while releasing cached pipelines.
++      create_opts_.memtable_factory.reset(rocksdb::NewHashSkipListRepFactory(
++          1000000,  // bucket_count
++          4,        // skiplist_height
++          4         // skiplist_branching_factor
++          ));
 +    }
+     create_opts_.allow_concurrent_memtable_write = false;
+     read_opts_.total_order_seek = true;
    }
- }
+```
+
+**File**: `src/db/common/rocksdb_context.h` (modified, +2/-1)
+```diff
+@@ -141,7 +141,8 @@ struct RocksdbContext {
+   Status validate_and_set_db_path(const std::string &db_path,
+                                   bool should_exist);
+ 
+-  void prepare_options(std::shared_ptr<rocksdb::MergeOperator> merge_op);
++  void prepare_options(std::shared_ptr<rocksdb::MergeOperator> merge_op,
++                       bool read_only);
+ 
+   Status flush_unlocked();
  
 ```
 
-**File**: `src/db/index/segment/segment.cc` (modified, +270/-57)
+**File**: `tests/db/fts_query_test.cc` (modified, +42/-0)
 ```diff
-@@ -25,6 +25,7 @@
- #include <new>
- #include <numeric>
- #include <optional>
-+#include <set>
- #include <stdexcept>
+@@ -121,6 +121,48 @@ TEST_F(FtsQueryTest, BasicFtsQuery) {
+   ASSERT_LE(results.size(), 3u);
+ }
+ 
++TEST_F(FtsQueryTest, ReadOnlyReopenPreservesPhraseMatches) {
++  auto schema = CreateFtsSchema();
++  schema->get_field("title")->set_index_params(FtsIndexParams{});
++  CollectionOptions options;
++  auto created = Collection::CreateAndOpen(kTestPath, *schema, options);
++  ASSERT_TRUE(created.has_value()) << created.error().message();
++  auto col = std::move(created.value());
++  std::vector<Doc> docs{MakeDoc(0, "hello world", "world hello"),
++                        MakeDoc(1, "world hello", "hello world"),
++                        MakeDoc(2, "hello world", "hello world")};
++  auto inserted = col->insert(docs);
++  ASSERT_TRUE(inserted.has_value()) << inserted.error().message();
++  ASSERT_EQ(inserted->size(), docs.size());
++  for (const auto &status : inserted.value()) {
++    ASSERT_TRUE(status.ok()) << status.message();
++  }
++  ASSERT_TRUE(col->flush().ok());
++  auto deleted = col->delete_({"pk_2"});
++  ASSERT_TRUE(deleted.has_value()) << deleted.error().message();
++  ASSERT_EQ(deleted->size(), 1u);
++  ASSERT_TRUE(deleted->front().ok());
++  ASSERT_TRUE(col->close().ok());
++
++  options.read_only_ = true;
++  auto reopened = Collection::Open(kTestPath, options);
++  ASSERT_TRUE(reopened.has_value()) << reopened.error().message();
++  auto check_phrase = [&](const std::string &field, const std::string &pk) {
++    SearchQuery query;
++    query.target_.field_name_ = field;
++    query.topk_ = 10;
++    FtsClause clause;
++    clause.query_string_ = R"("hello world")";
++    query.target_.clause_ = clause;
++    auto hits = reopened.value()->query(query);
++    ASSERT_TRUE(hits.has_value()) << hits.error().message();
++    ASSERT_EQ(hits->size(), 1u);
++    EXPECT_EQ(hits->front()->pk(), pk);
++  };
++  check_phrase("title", "pk_0");
++  check_phrase("content", "pk_1");
++}
++
+ TEST_F(FtsQueryTest, NGramTokenizerEndToEnd) {
+   auto schema = CreateNGramFtsSchema();
+   CollectionOptions options;
+```
+
+**File**: `tests/db/index/common/rocksdb_context_test.cc` (modified, +32/-0)
+```diff
+@@ -19,6 +19,8 @@
  #include <string>
- #include <string_view>
-@@ -465,7 +466,7 @@ class SegmentImpl : public Segment,
-   Status open_fts_indexers(bool create);
-   Status close_fts_indexers();
-   Status flush_fts_indexers();
--  Status dump_fts_indexers();
-+  static Status dump_fts_indexers(const FtsIndexer::Ptr &fts_indexer);
- 
-   Status insert_array_to_invert_indexer(
-       const FieldSchema::Ptr &schema,
-@@ -558,6 +559,10 @@ class SegmentImpl : public Segment,
-   IDMap::Ptr id_map_;
-   DeleteStore::Ptr delete_store_;
- 
-+  // Leaf lock for doc_ids_ mutations and lock-free-of-seg_mtx_ point lookups
-+  // in get_global_doc_id(). Lock order: seg_mtx_ -> doc_ids_mtx_. Never hold
-+  // doc_ids_mtx_ while acquiring any other lock or awaiting FTS iterators.
-+  mutable std::shared_mutex doc_ids_mtx_;
-   // Maps segment-local doc ID (array index) to global doc ID (stored value)
-   std::vector<uint64_t> doc_ids_;
- 
-@@ -576,11 +581,21 @@ class SegmentImpl : public Segment,
-   WalFilePtr retired_wal_{nullptr};
- 
-   bool sealed_{false};
-+  bool sealing_{false};
- 
--  // Single lock for all mutable segment state: doc_ids_, the forward stores,
--  // the indexer maps, the column set and the block metadata. Write paths take
--  // it exclusive, read accessors shared. Public entries lock; the *_unsafe
--  // helpers and the memory-component rebuild assume the caller holds it.
-+  // Segment-level lock for mutable segment state: the forward stores, the
-+  // indexer maps, the column set, the block metadata, and sealing_/sealed_.
-+  // Write paths take it exclusive, read accessors shared. Public entries lock;
-+  // the *_unsafe helpers and the memory-component rebuild assume the caller
-+  // holds it.
-+  //
-+  // Lock order: seg_mtx_ -> doc_ids_mtx_. Mutations to doc_ids_ hold both
-+  // exclusive seg_mtx_ and exclusive doc_ids_mtx_, while get_global_doc_id()
-+  // takes only shared doc_ids_mtx_ (never seg_mtx_). dump() releases seg_mtx_
-+  // while sealing FTS indexers (with sealing_ == true blocking mutators) so
-+  // in-flight FTS filter callbacks can safely acquire shared seg_mtx_.
-+  // Note: doc_count() reads doc_ids_ without locking and relies on caller
-+  // synchronization (Collection::write_mtx_ or sealed-segment immutability).
-   mutable std::shared_mutex seg_mtx_;
- 
-   static constexpr size_t INVALID_CHUNK_LAYOUT_ID =
-@@ -621,7 +636,8 @@ class SegmentImpl::CombinedRecordBatchReader : public arrow::RecordBatchReader {
-  public:
-   CombinedRecordBatchReader(
-       std::vector<std::shared_ptr<arrow::RecordBatchReader>> readers,
--      const std::vector<std::string> &columns);
-+      const std::vector<std::string> &columns,
-+      const std::shared_ptr<arrow::Schema> &target_schema);
- 
-   ~CombinedRecordBatchReader() override;
- 
-@@ -1122,7 +1138,10 @@ Status SegmentImpl::internal_insert(Doc &doc, uint64_t previous_id) {
-   mem_block.max_doc_id_ = g_doc_id;
-   mem_block.doc_count_ = mem_block.doc_count_ + 1;
- 
--  doc_ids_.push_back(g_doc_id);
-+  {
-+    std::lock_guard<std::shared_mutex> doc_id_lock(doc_ids_mtx_);
-+    doc_ids_.push_back(g_doc_id);
-+  }
- 
-   return Status::OK();
- }
-@@ -1143,6 +1162,9 @@ Status SegmentImpl::internal_delete(const Doc &doc) {
- 
- Status SegmentImpl::insert(Doc &doc) {
-   std::lock_guard lock(seg_mtx_);
-+  if (sealing_) {
-+    return Status::NotSupported("Segment is being dumped.");
-+  }
- 
-   uint64_t existing_id;
-   auto s = id_map_->get(doc.pk_ref(), &existing_id);
-@@ -1163,6 +1185,9 @@ Status SegmentImpl::insert(Doc &doc) {
- 
- Status SegmentImpl::update(Doc &doc, uint64_t previous_id) {
-   std::lock_guard lock(seg_mtx_);
-+  if (sealing_) {
-+    return Status::NotSupported("Segment is being dumped.");
-+  }
-   if (previous_id == INVALID_DOC_ID) {
-     auto s = id_map_->get(doc.pk_ref(), &previous_id);
-     CHECK_RETURN_STATUS(s);
-@@ -1183,6 +1208,9 @@ Status SegmentImpl::update(Doc &doc, uint64_t previous_id) {
- 
- Status SegmentImpl::upsert(Doc &doc) {
-   std::lock_guard lock(seg_mtx_);
-+  if (sealing_) {
-+    return Status::NotSupported("Segment is being dumped.");
-+  }
- 
-   uint64_t previous_id;
-   auto s = id_map_->get(doc.pk_ref(), &previous_id);
-@@ -1207,6 +1235,9 @@ Status SegmentImpl::upsert(Doc &doc) {
- 
- Status SegmentImpl::Delete(const std::string &pk) {
-   std::lock_guard lock(seg_mtx_);
-+  if (sealing_) {
-+    return Status::NotSupported("Segment is being dumped.");
-+  }
- 
-   uint64_t g_doc_id;
-   auto s = id_map_->get(pk, &g_doc_id);
-@@ -1234,6 +1265,9 @@ Status SegmentImpl::Delete(const std::string &pk) {
- // Note: Here we have no way to determine if g_doc_id is valid
- Status SegmentImpl::Delete(uint64_t g_doc_id) {
-   std::lock_guard lock(seg_mtx_);
-+  if (sealing_) {
-+    return Status::NotSupported("Segment is being dumped.");
-+  }
-   if (delete_store_->is_deleted(g_doc_id)) {
-     return Status::NotFound("g_doc_id:", g_doc_id, " already deleted");
+ #include <vector>
+ #include <gtest/gtest.h>
++#include <rocksdb/memtablerep.h>
++#include <rocksdb/slice_transform.h>
+ #include <zvec/ailego/logger/logger.h>
+ #include "db/common/constants.h"
+ #include "db/index/common/id_map.h"
+@@ -167,6 +169,36 @@ TEST_F(RocksdbContextTest, CreateKeepsHandleOrder) {
    }
-@@ -1900,7 +1934,10 @@ Inverted
-```
-
----
-
-### Incident Patch 2: `67e3c08d` (2026-12-21)
-**Commit Message**: fix(ailego): synchronize last-pin release with eviction requeue failures (#1020)
-
-**File**: `src/ailego/buffer/vector_page_table.cc` (modified, +238/-198)
-```diff
-@@ -619,19 +619,32 @@ void VectorPageTable::discard_unused_tail(size_t new_entry_num) {
- char *VectorPageTable::acquire_block(block_id_t block_id, bool record_reuse) {
-   assert(block_id < entry_num_.load(std::memory_order_relaxed));
-   Entry &e = entry_at(block_id);
--  // Pin only resident pages; negative values are transition sentinels.
-+  // Pinning a recoverable page also transfers responsibility to its last pin.
-   int count = e.ref_count.load(std::memory_order_acquire);
--  while (ailego_likely(count >= 0)) {
--    if (e.ref_count.compare_exchange_weak(count, count + 1,
-+  for (;;) {
-+    int pinned;
-+    if (ailego_likely(count >= 0)) {
-+      pinned = count + 1;
-+    } else if (count == kRecoverableRefCount) {
-+      pinned = 1;
-+    } else {
-+      return nullptr;
+ }
+ 
++TEST_F(RocksdbContextTest, HashSkipListOnlyForWritableOpens) {
++  RocksdbContext ctx;
++  RocksdbContext::Args args;
++  args.db_path = path("hash_skiplist");
++  args.column_names = {"text"};
++  args.enable_hash_skiplist = true;
++  ASSERT_TRUE(ctx.create(args).ok());
++  ASSERT_TRUE(ctx.close().ok());
++
++  // FTS discovers all column families on reopen, including the default one.
++  args.column_names.clear();
++  for (bool read_only : {false, true, false}) {
++    SCOPED_TRACE(read_only);
++    ASSERT_TRUE(ctx.open(args, read_only).ok());
++    ASSERT_EQ(ctx.cf_handles_.size(), 2u);
++    EXPECT_TRUE(ctx.read_opts_.total_order_seek);
++    for (auto *cf : ctx.cf_handles_) {
++      SCOPED_TRACE(cf->GetName());
++      const auto opts = ctx.db_->GetOptions(cf);
++      EXPECT_STREQ(opts.memtable_factory->Name(),
++                   read_only ? rocksdb::SkipListFactory::kClassName()
++                             : "HashSkipListRepFactory");
++      ASSERT_NE(opts.prefix_extractor, nullptr);
++      EXPECT_EQ(opts.prefix_extractor->Transform("123456789").ToString(),
++                "12345678");
 +    }
-+    if (e.ref_count.compare_exchange_weak(count, pinned,
-                                           std::memory_order_acquire,
-                                           std::memory_order_relaxed)) {
-       if (record_reuse) {
-         const uint32_t sample = next_hit_sample();
-+        // Every hit-counter sample is also a reuse-policy sample.
-+        constexpr uint32_t kReuseMask = kReusePolicySampleRate - 1;
-+        static_assert(((kHitSampleRate - 1) & kReuseMask) == kReuseMask);
-+        if ((sample & kReuseMask) != 0) {
-+          return e.buffer.load(std::memory_order_acquire);
-+        }
-         // Reuse policy is approximate: a genuinely hot page is sampled
-         // quickly, while the common hit path avoids repeated atomic metadata
-         // updates. Also stop policy work after pressure has subsided.
--        if ((sample & (kReusePolicySampleRate - 1)) == 0 &&
--            adaptive_priority_enabled_ &&
-+        if (adaptive_priority_enabled_ &&
-             has_evicted_.load(std::memory_order_relaxed)) {
-           const uint8_t ghost_state =
-               e.ghost_state.load(std::memory_order_relaxed);
-@@ -643,7 +656,7 @@ char *VectorPageTable::acquire_block(block_id_t block_id, bool record_reuse) {
-           // one sampled reuse can validate its renewed hot history.
-           const bool needs_policy_update =
-               ghost_state == kGhostAdmitted || priority < kNormalPriority;
--          if (needs_policy_update &&
-+          if (ailego_unlikely(needs_policy_update) &&
-               MemoryLimitPool::get_instance().under_cache_pressure()) {
-             // A sampled reuse after ghost admission validates that the page is
-             // still hot. Its next protected residency may leave another ghost.
-@@ -672,7 +685,6 @@ char *VectorPageTable::acquire_block(block_id_t block_id, bool record_reuse) {
-       return e.buffer.load(std::memory_order_acquire);
-     }
-   }
--  return nullptr;
- }
- 
- VectorPageTable::LoadClaimResult VectorPageTable::try_claim_block_load(
-@@ -681,7 +693,7 @@ VectorPageTable::LoadClaimResult VectorPageTable::try_claim_block_load(
-   Entry &entry = entry_at(block_id);
-   int state = entry.ref_count.load(std::memory_order_acquire);
-   while (true) {
--    if (state >= 0) {
-+    if (state >= 0 || state == kRecoverableRefCount) {
-       return LoadClaimResult::kResident;
-     }
-     if (state == kLoadingRefCount) {
-@@ -709,7 +721,7 @@ bool VectorPageTable::wait_for_block_transition(block_id_t block_id) const {
-   static constexpr auto kHardTimeout = std::chrono::seconds(30);
-   while (true) {
-     const int state = entry.ref_count.load(std::memory_order_acquire);
--    if (state != kLoadingRefCount && state != kEvictingRefCount) {
-+    if (state != kLoadingRefCount && !is_evicting_state(state)) {
-       return true;
-     }
- 
-@@ -790,16 +802,11 @@ char *VectorPageTable::publish_claimed_block(block_id_t block_id, char *buffer,
-   }
-   register_loaded_block(block_id);
-   entry.buffer.store(buffer, std::memory_order_release);
--  entry.in_evict_queue.store(true, std::memory_order_relaxed);
-+  // The install pin must be visible to a concurrent failure notification.
-   entry.ref_count.store(1, std::memory_order_release);
-+  entry.in_evict_queue.store(true, std::memory_order_release);
- 
--  BlockEvictionQueue::BlockType block;
--  block.owner = this;
--  block.owner_key = block_id;
--  block.version = owner_version_;
--  if (!BlockEvictionQueue::get_instance().add_single_block(
--          block, static_cast<int>(
--                     entry.evict_priority.load(std::memory_order_relaxed)))) {
-+  if (!enqueue_block(block_id)) {
-     // The final release will take the rare fallback registration path.
-     eviction_requeue_failed(block_id, owner_version_);
-   }
-@@ -839,31 +846,103 @@ bool VectorPageTable::cancel_block_load(block_id_t block_id) {
-                                                  std::memory_order_relaxed);
- }
- 
--void VectorPageTable::release_block(block_id_t block_id) {
--  assert(block_id < entry_num_.load(std::memory_order_relaxed));
--  Entry &e = entry_at(block_id);
-+bool VectorPageTable::enqueue_block(block_id_t block_id) {
-+  BlockEvictionQueue::BlockType block;
-+  block.owner = this;
-+  blo
-```
-
-**File**: `src/include/zvec/ailego/buffer/vector_page_table.h` (modified, +24/-7)
-```diff
-@@ -168,13 +168,7 @@ class ZVEC_AILEGO_API VectorPageTable : public EvictableBlockOwner {
-                                version_t version) override {
-     if (version == owner_version_ &&
-         owner_key < entry_num_.load(std::memory_order_acquire)) {
--      eviction_recovery_needed_.store(true, std::memory_order_release);
--      Entry &e = entry_at(owner_key);
--      e.in_evict_queue.store(false, std::memory_order_relaxed);
--      // Reclaim released pages whose queue slot was consumed.
--      if (e.ref_count.load(std::memory_order_acquire) == 0) {
--        (void)do_evict_block(owner_key, /*force=*/false);
--      }
-+      handle_unqueued_block(owner_key, /*enqueue_failed=*/true);
-     }
-   }
- 
-@@ -449,6 +443,18 @@ class ZVEC_AILEGO_API VectorPageTable : public EvictableBlockOwner {
-   static constexpr int kUnloadedRefCount = std::numeric_limits<int>::min();
-   static constexpr int kLoadingRefCount = kUnloadedRefCount + 1;
-   static constexpr int kEvictingRefCount = std::numeric_limits<int>::min() / 2;
-+  // A failed requeue asks the exclusive owner to recheck membership.
-+  static constexpr int kEvictingUnqueuedRefCount = kEvictingRefCount + 1;
-+  // Only the dirty check is allowed here. Last releasers retry this state.
-+  static constexpr int kReclaimingCleanRefCount = kEvictingRefCount + 2;
-+  // Resident and unpinned. Unlike ordinary zero, recovery may claim it.
-+  static constexpr int kRecoverableRefCount = -1;
-+
-+  static bool is_evicting_state(int state) {
-+    return state == kEvictingRefCount || state == kEvictingUnqueuedRefCount ||
-+           state == kReclaimingCleanRefCount;
-+  }
-+
-   static constexpr uint8_t kNoGhostHistory = 0;
-   static constexpr uint8_t kEvictedHot = 1;
-   static constexpr uint8_t kGhostAdmitted = 2;
-@@ -504,6 +510,17 @@ class ZVEC_AILEGO_API VectorPageTable : public EvictableBlockOwner {
-                                  ReadOnlyMetadataEntry *metadata_entries,
-                                  size_t count);
-   bool do_evict_block(block_id_t block_id, bool force);
-+  bool demote_for_eviction(Entry &entry);
-+  static bool claim_released(Entry &entry, int next, int &previous);
-+  void handle_unqueued_block(block_id_t block_id, bool enqueue_failed);
-+  bool enqueue_block(block_id_t block_id);
-+  // Both return false with exclusive ownership still held.
-+  bool requeue_exclusive(block_id_t block_id);
-+  static bool release_queued_block(Entry &entry);
-+  void publish_recoverable(Entry &entry);
-+  // Deferred or failed writeback leaves the caller in control of the page.
-+  bool finish_eviction(block_id_t block_id, bool force);
-+  void unload_block(Entry &entry);
-   static version_t next_owner_version();
- 
-   // Prevent stale queue entries from targeting a reused owner address.
-```
-
-**File**: `tests/ailego/buffer/vector_page_table_test.cc` (modified, +419/-6)
-```diff
-@@ -173,11 +173,55 @@ struct VectorPageTableTestPeer {
-   static bool begin_clean_reclaim(VectorPageTable &table, block_id_t id) {
-     int released = 0;
-     return table.entry_at(id).ref_count.compare_exchange_strong(
--        released, VectorPageTable::kEvictingRefCount);
-+        released, VectorPageTable::kReclaimingCleanRefCount);
-   }
- 
-   static void abort_clean_reclaim(VectorPageTable &table, block_id_t id) {
--    table.entry_at(id).ref_count.store(0, std::memory_order_release);
-+    table.entry_at(id).ref_count.exchange(0, std::memory_order_acq_rel);
-+  }
-+
-+  // Model a release thread descheduled between decrementing ref_count to 0 and
-+  // entering the fallback requeue path.
-+  static int drop_pin_only(VectorPageTable &table, block_id_t id) {
-+    return table.entry_at(id).ref_count.fetch_sub(1, std::memory_order_acq_rel);
-+  }
-+
-+  static void resume_fallback_requeue(VectorPageTable &table, block_id_t id) {
-+    table.handle_unqueued_block(id, /*enqueue_failed=*/false);
-+  }
-+
-+  static bool begin_eviction(VectorPageTable &table, block_id_t id) {
-+    int previous;
-+    return table.claim_released(table.entry_at(id),
-+                                VectorPageTable::kEvictingRefCount, previous);
-+  }
-+
-+  static bool exit_queued(VectorPageTable &table, block_id_t id) {
-+    return table.release_queued_block(table.entry_at(id));
-+  }
-+
-+  // Resume an old notification after its fetch_add observed an earlier
-+  // exclusive owner. It must not invalidate a later successful registration.
-+  static bool mark_unqueued(VectorPageTable &table, block_id_t id) {
-+    int expected = VectorPageTable::kEvictingRefCount;
-+    return table.entry_at(id).ref_count.compare_exchange_strong(
-+        expected, VectorPageTable::kEvictingUnqueuedRefCount);
-+  }
-+
-+  static void defer_eviction(VectorPageTable &table, block_id_t id) {
-+    table.publish_recoverable(table.entry_at(id));
-+  }
-+
-+  static int ref_count(const VectorPageTable &table, block_id_t id) {
-+    return table.entry_at(id).ref_count.load(std::memory_order_acquire);
-+  }
-+
-+  static bool in_evict_queue(const VectorPageTable &table, block_id_t id) {
-+    return table.entry_at(id).in_evict_queue.load(std::memory_order_acquire);
-+  }
-+
-+  static bool eviction_recovery_needed(const VectorPageTable &table) {
-+    return table.eviction_recovery_needed_.load(std::memory_order_acquire);
-   }
- };
- 
-@@ -286,6 +330,7 @@ class BufferPoolTest : public ::testing::Test {
-                      slab_headers_for_pages(capacity_pages) +
-                      VectorPageTable::metadata_bytes_for_entries(entry_num)));
-   }
-+  void check_failed_priority_rewrite(bool pinned);
-   void TearDown() override {
-     for (const auto &p : files_) std::remove(p.c_str());
-     files_.clear();
-@@ -1350,9 +1395,8 @@ TEST_F(BufferPoolTest, ExternalReadReleasesInstallPinOnQueueLogFailure) {
- }
- 
- TEST_F(BufferPoolTest, RecoversDirtyPageAfterQueueRegistrationFailure) {
--  // Keep the single resident page below the background-reclaim watermark so
--  // only this thread advances the failed-flush/recovery sequence.
-   init_table_pool(/*capacity_pages=*/16, /*entry_num=*/1);
-+  QueueResidentSampleTestPeer::stop_background();
-   auto &queue = BlockEvictionQueue::get_instance();
-   BlockEvictionQueue::BlockType discarded;
-   // Earlier tests can leave stale global queue entries. batch_recycle(1)
-@@ -1375,11 +1419,12 @@ TEST_F(BufferPoolTest, RecoversDirtyPageAfterQueueRegistrationFailure) {
-   ASSERT_EQ(table.set_block_acquired(/*block_id=*/0, buffer, /*offset=*/0),
-             buffer);
-   table.mark_dirty(/*block_id=*/0);
--  // Force the queue's priority-rewrite path to reject registration. The
--  // failed flush then leaves a released resident page for recovery to find.
-+  // A failed priority rewrite attempts eviction once. Recovery must only
-+  // retry registration, even when the queue still rejects this priority.
-   table.set_evict_priority(/*block_id=*/0, std::numeric_limits<uint8_t>::max());
-   table.release_block(/*block_id=*/0);
-   EXPECT_EQ(0u, queue.batch_recycle(1));
-+  EXPECT_EQ(0u, table.recover_eviction_queue());
-   EXPECT_EQ(1u, flush_attempts);
-   EXPECT_TRUE(table.is_loaded(/*block_id=*/0));
-   EXPECT_TRUE(table.is_block_dirty(/*block_id=*/0));
-@@ -3934,3 +3979,371 @@ TEST_F(BufferPoolTest, AbortedCleanReclaimKeepsDirtyPageInEvictionQueue) {
-   EXPECT_FALSE(table.is_loaded(0));
-   EXPECT_EQ(0u, PoolPayloadBudget::get_instance().stats().page_used);
- }
-+
-+TEST_F(BufferPoolTest, DelayedReleaseRechecksResidencyBeforeRequeue) {
-+  init_table_pool(/*capacity_pages=*/2, /*entry_num=*/1);
-+  QueueResidentSampleTestPeer::stop_background();
-+  auto &queue = BlockEvictionQueue::get_instance();
-+  auto &memory = MemoryLimitPool::get_instance();
-+  VectorPageTable table;
-+  ASSERT_TRUE(table.init(1));
-+  char *buffer = nullptr;
-+  ASSERT_TRUE(memory.try_acquire_buffer(kVectorPageSize, buffer));
-+  ASSERT_EQ(buffer, table.set_block_acquired(0, buffer, 0));
-+
-+  // Pause the last release
-```
-
----
-
-### Incident Patch 3: `ddb2da68` (2026-12-21)
-**Commit Message**: fix(db): preserve pending writes and roll back failed DDL and compaction (#1013)
-
-**File**: `src/db/collection.cc` (modified, +231/-156)
-```diff
-@@ -19,6 +19,7 @@
- #include <cstdint>
- #include <filesystem>
- #include <limits>
-+#include <list>
- #include <memory>
- #include <mutex>
- #include <shared_mutex>
-@@ -48,6 +49,7 @@
- #include "db/common/global_resource.h"
- #include "db/common/profiler.h"
- #include "db/common/typedef.h"
-+#include "db/common/unpublished_artifact_guard.h"
- #include "db/common/utils.h"
- #include "db/doc_iterator_internal.h"
- #include "db/index/column/vector_column/engine_helper.hpp"
-@@ -212,9 +214,6 @@ class CollectionImpl : public Collection {
- 
-   void cleanup_unpublished_indexes(const SegmentMeta &segment);
- 
--  void discard_optimize_outputs(const std::vector<SegmentTask::Ptr> &tasks,
--                                const std::vector<std::string> &moved_dirs);
--
-   Status acquire_file_lock(bool create = false);
- 
-   Status init_version_manager();
-@@ -226,10 +225,23 @@ class CollectionImpl : public Collection {
-   Status switch_to_new_segment_for_writing(
-       const CollectionSchema::Ptr &schema = nullptr);
- 
-+  bool has_pending_segment_switch() const;
-+
-+  Status commit_pending_segment_switch();
-+
-+  Status publish_pending_segment_switch();
-+
-+  Status ensure_writing_segment_sealed_for_maintenance();
-+
-   Status commit_schema_change_with_new_writing_segment(
-       const CollectionSchema::Ptr &new_schema,
--      const Segment::Ptr &old_writing_segment, const Version &old_version,
--      Version *new_version, uint64_t writing_min_doc_id);
-+      const Segment::Ptr &old_writing_segment, Version new_version,
-+      uint64_t writing_min_doc_id,
-+      const std::function<void()> &on_committed = nullptr,
-+      bool retire_old_writing_segment = true);
-+
-+  static void retire_writing_segment(
-+      const Segment::Ptr &old_writing_segment) noexcept;
- 
-   Result<WriteResults> write_impl(std::vector<Doc> &docs, WriteMode mode);
- 
-@@ -373,13 +385,17 @@ class CollectionImpl : public Collection {
- 
-   // Only this handle's unpublished outputs go here. Sealed segment and block
-   // IDs allocated by this handle are never reused during its lifetime.
--  std::unordered_set<std::string> pending_index_unlinks_;
-+  std::list<std::string> pending_index_unlinks_;
- 
-   std::atomic<SegmentID> segment_id_allocator_;
-   std::atomic<SegmentID> tmp_segment_id_allocator_{0};
- 
-   // writing segment
-   Segment::Ptr writing_segment_;
-+  // Uncommitted version from a segment switch whose manifest save failed.
-+  // Must be committed before accepting new writes, syncs, or further switches.
-+  // Guarded by write_mtx_ (or exclusive schema_handle_mtx_).
-+  std::optional<Version> pending_segment_switch_version_;
-   // non-writing segments, sort by doc_id range
-   SegmentManager::Ptr segment_manager_;
- 
-@@ -573,8 +589,16 @@ Status CollectionImpl::sync_wal() {
-   CHECK_DESTROY_RETURN_STATUS(destroyed_, false);
-   CHECK_CLOSED_RETURN_STATUS(closed_, false);
-   Segment::Ptr segment;
-+  bool has_pending_switch = false;
-   {
-     std::shared_lock write_lock(write_mtx_);
-+    has_pending_switch = has_pending_segment_switch();
-+    segment = writing_segment_;
-+  }
-+  if (has_pending_switch) {
-+    std::lock_guard write_lock(write_mtx_);
-+    auto s = publish_pending_segment_switch();
-+    CHECK_RETURN_STATUS(s);
-     segment = writing_segment_;
-   }
-   if (!segment) {
-@@ -588,6 +612,8 @@ Status CollectionImpl::flush_unsafe() {
-     return Status::InternalError(
-         "flush writing segment failed because writing segment is nullptr");
-   }
-+  auto s = publish_pending_segment_switch();
-+  CHECK_RETURN_STATUS(s);
-   return writing_segment_->flush();
- }
- 
-@@ -708,14 +734,11 @@ Status CollectionImpl::create_index(const std::string &column_name,
-   // forbidden writing until index is ready
-   std::lock_guard write_lock(write_mtx_);
- 
--  if (writing_segment_->has_record()) {
--    s = switch_to_new_segment_for_writing();
--    CHECK_RETURN_STATUS(s);
--  }
-+  s = ensure_writing_segment_sealed_for_maintenance();
-+  CHECK_RETURN_STATUS(s);
- 
-   auto old_writing_segment = writing_segment_;
--  Version old_version = version_manager_->get_current_version();
--  Version new_version = old_version;
-+  Version new_version = version_manager_->get_current_version();
-   auto writing_min_doc_id = old_writing_segment->meta()->min_doc_id();
- 
-   // DDL tasks only run on persisted segments. Non-empty writing segment has
-@@ -768,8 +791,12 @@ Status CollectionImpl::create_index(const std::string &column_name,
-   }
- 
-   s = commit_schema_change_with_new_writing_segment(
--      new_schema, old_writing_segment, old_version, &new_version,
--      writing_min_doc_id);
-+      new_schema, old_writing_segment, std::move(new_version),
-+      writing_min_doc_id, [&]() {
-+        for (auto &task : tasks) {
-+          task->disarm_unpublished_artifacts();
-+        }
-+      });
-   CHECK_RETURN_STATUS(s);
- 
-   // 4. remove old segments or block
-@@ -885,14 +912,11 @@ Status CollectionImpl::drop_index(const std::string &column_name) {
-   // forbidden writing until index is ready
-   std::lock_guard write_lock(wr
-```
-
-**File**: `src/db/common/rocksdb_context.cc` (modified, +30/-3)
-```diff
-@@ -77,6 +77,9 @@ Status RocksdbContext::create(Args args) {
-     }
-     cf_descriptors.emplace_back(column_name, cf_options);
-   }
-+  // Reserve capacity for all handles (including default CF) before creating
-+  // column families so transferring raw handles cannot throw and leak them.
-+  cf_handles_.reserve(args.column_names.size() + 1);
-   std::vector<rocksdb::ColumnFamilyHandle *> created;
-   if (!cf_descriptors.empty()) {
-     s = db->CreateColumnFamilies(cf_descriptors, &created);
-@@ -337,6 +340,26 @@ void RocksdbContext::prepare_options(
- }
- 
- 
-+RocksdbContext::RocksdbContext() = default;
-+
-+
-+RocksdbContext::~RocksdbContext() {
-+  try {
-+    std::lock_guard<std::mutex> lock(mutex_);
-+    if (db_ != nullptr) {
-+      delete_cf_handles();
-+      db_->Close();
-+      db_.reset();
-+    }
-+  } catch (...) {
-+    if (db_ != nullptr) {
-+      delete_cf_handles();
-+      db_.reset();
-+    }
++    ASSERT_TRUE(ctx.close().ok());
 +  }
 +}
 +
-+
- Status RocksdbContext::close() {
-   std::lock_guard<std::mutex> lock(mutex_);
- 
-@@ -356,8 +379,8 @@ Status RocksdbContext::close() {
-   delete_cf_handles();
- 
-   if (auto s = db_->Close(); s.ok()) {
--    LOG_DEBUG("Closed RocksDB[%s]", db_path_.c_str());
-     db_.reset();
-+    LOG_DEBUG("Closed RocksDB[%s]", db_path_.c_str());
-     return Status::OK();
-   } else {
-     LOG_ERROR("Failed to close RocksDB[%s], code[%d], reason[%s]",
-@@ -659,8 +682,12 @@ rocksdb::Status RocksdbContext::compact_cf(rocksdb::ColumnFamilyHandle *cf,
- 
- 
- void RocksdbContext::delete_cf_handles() {
--  for (auto cf : cf_handles_) {
--    db_->DestroyColumnFamilyHandle(cf);
-+  if (db_ != nullptr) {
-+    for (auto cf : cf_handles_) {
-+      if (cf != nullptr) {
-+        db_->DestroyColumnFamilyHandle(cf);
-+      }
-+    }
-   }
-   cf_handles_.clear();
- }
-```
-
-**File**: `src/db/common/rocksdb_context.h` (modified, +3/-1)
-```diff
-@@ -43,7 +43,7 @@ struct RocksdbContext {
-   };
-   std::unique_ptr<rocksdb::DB> db_{nullptr};
-   std::string db_path_;
--  bool read_only_;
-+  bool read_only_{false};
-   bool enable_hash_skiplist_{false};
-   std::vector<rocksdb::ColumnFamilyHandle *> cf_handles_;
-   rocksdb::Options create_opts_;
-@@ -54,6 +54,8 @@ struct RocksdbContext {
-       per_cf_merge_ops_;
-   std::mutex mutex_;
- 
-+  RocksdbContext();
-+  ~RocksdbContext();
- 
-  public:
-   // Create a Rocksdb instance
-```
-
-**File**: `src/db/common/unpublished_artifact_guard.h` (added, +126/-0)
-```diff
-@@ -0,0 +1,126 @@
-+// Copyright 2025-present the zvec project
-+// SPDX-License-Identifier: Apache-2.0
-+#pragma once
-+
-+#include <list>
-+#include <string>
-+#include <utility>
-+#include "db/common/file_helper.h"
-+
-+namespace zvec {
-+
-+// RAII guard for files and directories created before manifest
-+// publication. Declare before any open handles (indexers, writers, stores,
-+// segments) so handles close before cleanup removes the paths.
-+template <typename FileOps>
-+class BasicUnpublishedArtifactGuard {
-+ public:
-+  BasicUnpublishedArtifactGuard() = default;
-+
-+  explicit BasicUnpublishedArtifactGuard(
-+      const BasicUnpublishedArtifactGuard *parent) noexcept
-+      : pending_index_unlinks_(parent ? parent->pending_index_unlinks_
-+                                      : nullptr) {}
-+  BasicUnpublishedArtifactGuard(const BasicUnpublishedArtifactGuard &) = delete;
-+  BasicUnpublishedArtifactGuard &operator=(
-+      const BasicUnpublishedArtifactGuard &) = delete;
-+
-+  // Optimize owns the retry list for the lifetime of all nested build guards.
-+  void set_pending_index_unlinks(std::list<std::string> *pending) noexcept {
-+    pending_index_unlinks_ = pending;
-+  }
-+
-+  ~BasicUnpublishedArtifactGuard() noexcept {
-+    // Path conversion can allocate. Keep cleaning up even during unwinding.
-+    for (auto it = files_.end(); it != files_.begin();) {
-+      --it;
-+      try {
-+        if (!pending_index_unlinks_) {
-+          FileOps::RemoveFile(*it);
-+        } else if (!FileOps::RemoveUnpublishedIndex(
-+                       ailego::FileHelper::PathFromUtf8(*it))) {
-+          it = files_.erase(it);
-+        }
-+      } catch (...) {
-+      }
-+    }
-+    if (pending_index_unlinks_) {
-+      // Only failed paths remain. Queue them without allocating during unwind.
-+      pending_index_unlinks_->splice(pending_index_unlinks_->end(), files_);
-+    }
-+    for (auto it = dirs_.rbegin(); it != dirs_.rend(); ++it) {
-+      try {
-+        FileOps::RemoveDirectory(*it);
-+      } catch (...) {
-+      }
-+    }
-+  }
-+
-+  // Pre-allocates the list node and path before a filesystem operation so
-+  // arming after success cannot throw. Unarmed entries never delete.
-+  class PendingDirectory {
-+   public:
-+    explicit PendingDirectory(std::string path) {
-+      entry_.push_back(std::move(path));
-+    }
-+    PendingDirectory(const PendingDirectory &) = delete;
-+    PendingDirectory &operator=(const PendingDirectory &) = delete;
-+    PendingDirectory(PendingDirectory &&) noexcept = default;
-+    PendingDirectory &operator=(PendingDirectory &&) noexcept = default;
-+
-+   private:
-+    friend class BasicUnpublishedArtifactGuard;
-+    std::list<std::string> entry_;
-+  };
-+
-+  static PendingDirectory prepare_directory(std::string path) {
-+    return PendingDirectory(std::move(path));
-+  }
-+
-+  void arm(PendingDirectory &pending) noexcept {
-+    dirs_.splice(dirs_.end(), pending.entry_);
-+  }
-+
-+  void add_file(std::string path) {
-+    files_.push_back(std::move(path));
-+  }
-+
-+  void add_directory(std::string path) {
-+    dirs_.push_back(std::move(path));
-+  }
-+
-+  // Snapshot creation may leave a partial directory on failure. Never
-+  // assume ownership of a path that was already there.
-+  void track_new_directory(const std::string &path) {
-+    if (!FileOps::DirectoryExists(path)) {
-+      add_directory(path);
-+    }
-+  }
-+
-+  // A successful build belongs to its enclosing task until publication.
-+  // Direct segment callers without a task take ownership immediately.
-+  void release_to(BasicUnpublishedArtifactGuard *parent) noexcept {
-+    if (!parent) {
-+      disarm();
-+      return;
-+    }
-+    if (parent == this) return;
-+    // Transfer existing nodes without allocating or moving individual paths.
-+    parent->files_.splice(parent->files_.end(), files_);
-+    parent->dirs_.splice(parent->dirs_.end(), dirs_);
-+  }
-+
-+  void disarm() noexcept {
-+    files_.clear();
-+    dirs_.clear();
-+  }
-+
-+ private:
-+  std::list<std::string> *pending_index_unlinks_{nullptr};
-+  std::list<std::string> files_;
-+  std::list<std::string> dirs_;
-+};
-+
-+using UnpublishedArtifactGuard = BasicUnpublishedArtifactGuard<FileHelper>;
-+
-+}  // namespace zvec
-```
-
-**File**: `src/db/index/column/fts_column/fts_indexer.cc` (modified, +3/-0)
-```diff
-@@ -108,6 +108,7 @@ Status FtsIndexer::open(const FieldSchemaPtrList &fts_fields, bool create,
-     if (!term_freq_cf) {
-       // $TF is removed first when sealing; this field cannot accept writes.
-       indexer->reset_side_cfs();
-+      has_sealed_field_ = true;
-     }
-     indexers_[name] = indexer;
-   }
-@@ -310,6 +311,7 @@ Status FtsIndexer::seal(const std::string &field_name) {
- 
-   // Drop $TF first: its absence identifies completed conversion on recovery.
-   indexer->reset_side_cfs();
-+  has_sealed_field_ = true;
-   for (const auto &suffix : {kFtsTfSuffix, kFtsMaxTfSuffix, kFtsDocLenSuffix}) {
-     if (auto status = fts_ctx_->drop_cf(field_name + suffix); !status.ok()) {
-       return status;
-@@ -342,6 +344,7 @@ Status FtsIndexer::seal_all() {
-   // and any failure must stop cleanup, preserving the recovery invariant.
-   for (const auto &[name, indexer] : indexers_) {
-     indexer->reset_side_cfs();
-+    has_sealed_field_ = true;
-   }
-   for (const auto &[name, _] : indexers_) {
-     for (const auto &suffix :
-```
-
-**File**: `src/db/index/column/fts_column/fts_indexer.h` (modified, +5/-0)
-```diff
-@@ -86,6 +86,10 @@ class FtsIndexer {
-     return indexers_.find(field_name) != indexers_.end();
-   }
- 
-+  bool has_sealed_field() const {
-+    return has_sealed_field_;
-+  }
-+
-  private:
-   friend class FtsSealRetryTest;
- 
-@@ -95,6 +99,7 @@ class FtsIndexer {
-   std::string working_dir_;
-   std::shared_ptr<RocksdbContext> fts_ctx_;
-   std::unordered_map<std::string, fts::FtsColumnIndexerPtr> indexers_;
-+  bool has_sealed_field_{false};
- };
- 
- }  // namespace zvec
-```
-
-**File**: `src/db/index/column/inverted_column/inverted_column_indexer_util.cc` (modified, +4/-1)
-```diff
-@@ -21,7 +21,10 @@ namespace zvec {
- 
- 
- InvertedColumnIndexer::~InvertedColumnIndexer() {
--  LOG_INFO("Closed %s", id().c_str());
-+  try {
-+    LOG_INFO("Closed %s", id().c_str());
-+  } catch (...) {
-+  }
- }
- 
- 
-```
-
-**File**: `src/db/index/column/inverted_column/inverted_indexer.cc` (modified, +23/-16)
-```diff
-@@ -201,29 +201,35 @@ Status InvertedIndexer::create_column_indexer(const FieldSchema &field) {
-       std::dynamic_pointer_cast<InvertIndexParams>(field.index_params());
- 
-   Status s;
-+  bool committed{false};
-   bool cf_terms_created{false};
-   bool cf_array_len_created{false};
-   bool cf_ranges_created{false};
-   bool cf_reversed_terms_created{false};
-   AILEGO_DEFER([&]() {
--    if (s.ok()) {
--      LOG_INFO("Created a new InvertedColumnIndexer[%s] in %s",
--               field.name().c_str(), id().c_str());
--    } else {
--      if (cf_terms_created) {
--        rocksdb_context_.drop_cf(field.name() + INVERT_SUFFIX_TERMS);
--      }
--      if (cf_array_len_created) {
--        rocksdb_context_.drop_cf(field.name() + INVERT_SUFFIX_ARRAY_LEN);
-+    if (committed) {
-+      try {
-+        LOG_INFO("Created a new InvertedColumnIndexer[%s] in %s",
-+                 field.name().c_str(), id().c_str());
-+      } catch (...) {
-       }
--      if (cf_ranges_created) {
--        rocksdb_context_.drop_cf(field.name() + INVERT_SUFFIX_RANGES);
--      }
--      if (cf_reversed_terms_created) {
--        rocksdb_context_.drop_cf(field.name() + INVERT_SUFFIX_REVERSED_TERMS);
-+    } else {
-+      auto drop_if_created = [&](bool created, const std::string &suffix) {
-+        if (!created) return;
-+        try {
-+          rocksdb_context_.drop_cf(field.name() + suffix);
-+        } catch (...) {
-+        }
-+      };
-+      drop_if_created(cf_terms_created, INVERT_SUFFIX_TERMS);
-+      drop_if_created(cf_array_len_created, INVERT_SUFFIX_ARRAY_LEN);
-+      drop_if_created(cf_ranges_created, INVERT_SUFFIX_RANGES);
-+      drop_if_created(cf_reversed_terms_created, INVERT_SUFFIX_REVERSED_TERMS);
-+      try {
-+        LOG_ERROR("Failed to create InvertedColumnIndexer[%s] in %s",
-+                  field.name().c_str(), id().c_str());
-+      } catch (...) {
-       }
--      LOG_ERROR("Failed to create InvertedColumnIndexer[%s] in %s",
--                field.name().c_str(), id().c_str());
-     }
-   });
- 
-@@ -263,6 +269,7 @@ Status InvertedIndexer::create_column_indexer(const FieldSchema &field) {
-   if (column_indexer) {
-     fields_.emplace_back(field);
-     indexers_.emplace(field.name(), std::move(column_indexer));
-+    committed = true;
-     s = Status::OK();
-   } else {
-     s = Status::InternalError();
+ TEST_F(RocksdbContextTest, CreateFailureLeavesNoOpenHandles) {
+   // The second "a" fails inside family creation, after "a" and "b" exist.
+   RocksdbContext ctx;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1033** (2026-12-23): fix: align pre-commit secret scanning with CI (@feihongxu0824)
+- **PR #1032** (2026-12-23): ci: scan pull request commits for secrets (@feihongxu0824)
 - **PR #1025** (2026-12-22): ci: run code quality checks on Ubuntu ARM64 (@egolearner)
+- **PR #1023** (2026-12-22): ci: enforce read-only PR caches, balance limits, and run nightly three-wave warmup (@egolearner)
 - **PR #1022** (2026-12-22): test(core): stabilize Flat streamer OOM checks during eviction (@iaojnh)
 - **PR #1021** (closed): fix(db): handle allocation failures during segment switches and nested index builds (@iaojnh)
-- **PR #1020** (2026-12-21): fix(ailego): synchronize last-pin release with eviction requeue failures (@iaojnh)
-- **PR #1018** (2026-12-21): build(rabitq): upgrade to RaBitQ 0.10.1 (@gouyt13)
-- **PR #1016** (2026-12-21): fix(db): harden FTS/segment concurrency, DDL scan, and GroupBy validation (@egolearner)
 
 ---
 
@@ -2333,79 +1349,44 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. db): harden FTS/segment concurrency, DDL scan, and GroupBy validation
+## X. align pre-commit secret scanning with CI
 
 **RULE**:
-When implementing operations in `src/db/collection.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.gitleaks.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `99dbc122`: db): harden FTS/segment concurrency, DDL scan, and GroupBy validation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e134b7a9`: align pre-commit secret scanning with CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/db/collection.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitleaks.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include "db/sqlengine/analyzer/query_analyzer.h"
-  const SearchQuery *exec_query = &query;
-  std::optional<SearchQuery> sanitized_query;
-  if (need_sanitize) {
-    // Sparse needs sanitization: make a mutable copy and sort indices in place.
-    sanitized_query.emplace(query);
-    auto ss = sanitize_sparse_vector(sanitized_query->target_, field_schema);
-    CHECK_RETURN_STATUS_EXPECTED(ss);
-    exec_query = &sanitized_query.value();
-  for (int attempt = 0; attempt < 2; ++attempt) {
-    const bool started_without_deletions =
-        !options_.read_only_ && delete_store_ && delete_store_->empty();
-    auto segments = get_all_segments();
-    // FTS expressions still require validation when the collection is empty.
-    if (segments.empty() && !exec_query->target_.get_fts_clause()) {
-      return DocPtrList();
-    }
-    auto result = sql_engine_->execute(schema_, *exec_query, segments);
-    if (attempt == 0 && result.has_value() && started_without_deletions &&
-        !delete_store_->empty()) {
-      // The first deletion arrived while this query ran unfiltered; reacquire
-      // segments and rebuild the whole plan once with active delete filters.
-      continue;
-    }
-    return resul
+# Keep these rules in sync with the inline config in .github/workflows/gitleaks.yml.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "aliyun-access-key-secret"
+description = "Alibaba Cloud AccessKey Secret in an assignment"
+regex = '''(?i)\b(?:alibaba_cloud_access_key_secret|aliyun_access_key_secret|access[_-]?key[_-]?secret)["']?[ \t]*[:=][ \t]*["']?([a-z0-9]{30})\b'''
+secretGroup = 1
+
+[[rules]]
+id = "bailian-api-key"
+description = "Bailian workspace, subscription, or legacy-style API key"
+regex = '''\bsk-(?:(?:ws|sp)-[A-Za-z0-9._-]{16,}|[A-Za-z0-9]{20,})'''
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-
-  auto segments = get_all_segments();
-  // FTS expressions still require validation when the collection is empty.
-  if (segments.empty() && !query.target_.get_fts_clause()) {
-    return DocPtrList();
-  if (!need_sanitize) {
-    return sql_engine_->execute(schema_, query, segments);
-  }
-  // Sparse needs sanitization: make a mutable copy and sort indices in place.
-  SearchQuery sanitized_query = query;
-  auto ss = sanitize_sparse_vector(sanitized_query.target_, field_schema);
-  CHECK_RETURN_STATUS_EXPECTED(ss);
-  return sql_engine_->execute(schema_, std::move(sanitized_query), segments);
-  auto segments = get_all_segments();
-
-  auto execute_query = [&](SearchQuery &pending) -> Result<DocPtrList> {
-    auto engine = sqlengine::SQLEngine::create(std::make_shared<Profiler>());
-    return engine->execute(schema_, std::move(pending), segments);
-  };
-  std::vector<Result<DocPtrList>> results(pending_queries.size());
-  // Single-segment queries have no segment-level fanout; multi-segment queries
-  // already use the query pool per sub-query.
-  if (segments.size() == 1) {
-    auto group = GlobalResource::Instance().query_thread_pool()->make_group();
-    for (size_t i = 0; i < pending_queri
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `99dbc122` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e134b7a9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

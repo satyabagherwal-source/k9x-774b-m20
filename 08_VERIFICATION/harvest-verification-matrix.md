@@ -21331,3 +21331,8 @@
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T14:27:27.117Z` | `dosco-deeporg` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-41548F99` [Domain D] | Yes (`a527bc62...`) |
 | `CYCLE-20261223-T3P4` | `2026-12-23T14:43:24.280Z` | `svenstaro/miniserve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`33b4a7f4...`) |
 | `CYCLE-20261223-T6OB` | `2026-12-23T14:43:28.139Z` | `maotoumao/MusicFree` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md` | Yes (`3aa3e5b6...`) |
+| `CYCLE-20261223-BWR9` | `2026-12-23T14:58:01.749Z` | `inworld/voice-isolator` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inworld-voice-isolator-learnings.md` | Yes (`9fe67c04...`) |
+| `CYCLE-20261223-C00D` | `2026-12-23T14:58:05.965Z` | `mufeedvh/code2prompt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15634` | Yes (`5c0c20d2...`) |
+| `CYCLE-20261223-C4CP` | `2026-12-23T14:58:11.593Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15635` | Yes (`1729d244...`) |
+| `CYCLE-20261223-C8RH` | `2026-12-23T14:58:17.309Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15636` | Yes (`451fe052...`) |
+| `CYCLE-20261223-CB31` | `2026-12-23T14:58:20.317Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15637` | Yes (`87fd7642...`) |

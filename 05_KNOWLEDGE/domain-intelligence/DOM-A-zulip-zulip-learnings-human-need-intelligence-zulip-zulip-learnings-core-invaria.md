@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T02:45:37.256Z",
+  "timestamp": "2026-12-23T14:58:29.691Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zulip-zulip-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zulip-zulip-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T02:45:37.256Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T14:58:29.691Z`  
 > **Learning ID**: `LEARN-EVO-zulip-zulip-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain A (Human & Need Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zulip-zulip-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source**: github ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
-> **Source Version**: `2d436719`  
+> **Source Version**: `9498c7d6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T00:00:46.150Z  
+> **Timestamp**: 2026-12-23T14:58:09.474Z  
 > **Learning ID**: `learn-github-zulip-zulip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T00:00:46.144Z  
+> **Harvest Timestamp**: 2026-12-23T14:58:09.468Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26325 stars
+- **Stars / Engagement**: 26541 stars
 
 ---
 
@@ -1238,14 +1238,11 @@ def check_rabbitmq_queues() -> None:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40737** (2026-11-17): **Vagrant 2.4 on macOS fails with false forwarded port 9991 collision**
-  *Symptoms*: ### Describe the bug When running `vagrant up --provider=docker` on macOS using modern Vagrant (v2.4.x, which embeds Ruby 3.3), provisioning fails immediately due to a false `ForwardPortCollision`:  ```text Vagrant cannot forward the specified ports on this VM, since they would collide with some other application that is already listening on these ports. The forwarded port to 9991 is already in use on the host machine. ```  No service or process is listening on port 9991 (verified via `lsof -nP -iTCP:9991`).  ### Environment - **Host OS**: macOS (Apple Silicon / Intel) - **Vagrant Version**: 2.4.9 (embedded Ruby 3.3.0) - **Provider**: Docker (Docker Desktop on macOS)  ### Steps to reproduce 1. Clone the Zulip repository on macOS. 2. Install Docker Desktop and Vagrant via Homebrew (`brew install hashicorp/tap/hashicorp-vagrant`). 3. Ensure no local service is listening on port 9991. 4. Run `vagrant up --provider=docker`. 5. Observe the false port collision failure on port 9991.  ### Root Cause Vagrant checks whether a port is open in `lib/vagrant/util/is_port_open.rb` by executing: ```ruby Socket.tcp(host, port, connect_timeout: 0.1).close ``` expecting an `Errno::ECONNREFUSED` exception if the port is closed.  On Darwin with Ruby 3.3, a non-blocking connect (`connect_timeout`) to an unused port does not raise `Errno::ECONNREFUSED`. Instead, `IO.select` marks the socket writable, and the error code is held in the socket option `SO_ERROR: 61 (ECONNREFUSED)`.   Because no except
+- **Issue #41104** (2026-12-22): **puppeteer: Avoid requiring DNS for zulipdev.com during tests.**
+  *Symptoms*: This allows the Puppeteer test runner and Chromium tests to resolve `zulipdev.com` and its subdomains locally when running without internet access, without needing to modify `/etc/hosts` or run setup scripts as root.  - Connects directly to `127.0.0.1:9981` with explicit `Host` headers in `server_is_up()` (`tools/lib/test_server.py`) and the `/flush_caches` request (`tools/test-js-with-puppeteer`) so startup and cache resets no longer block on public DNS. - Passes `--host-resolver-rules=MAP zulipdev.com 127.0.0.1,MAP *.zulipdev.com 127.0.0.1` to Chromium in `ensure_browser()` (`web/e2e-tests/lib/common.ts`), guarded by `!is_firefox`.  Difference from the earlier discussion on the issue: instead of adding a root-only script to edit `/etc/hosts` in Vagrant/Droplets, this keeps DNS resolution self-contained inside the test runner and Chromium, so it works in any environment (including developer laptops offline).  Note: Firefox still uses system DNS resolution because `--host-resolver-rules` is Chromium-specific.  Fixes: #12599  **How changes were tested:**  - Ran `python -m py_compile tools/lib/test_server.py tools/test-js-with-puppeteer` (exit code 0). - Full Puppeteer/TypeScript E2E suite was not run locally in this environment; relying on CI to verify the full Puppeteer run.  **Screenshots and screen captures:**  Not applicable (test runner tooling only).  <details> <summary>Self-review checklist</summary>  - [x] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contribu
 
-- **Issue #40704** (2026-11-17): **Update 12.4 to 13.2**
-  *Symptoms*: Following an update from 12.4 to 13.2, the following issues have appeared on Windows 7 clients using Firefox 115.26: 1. Status indicators have turned white. 2. The `message_feed_container` header overlaps with the main window.  <img width="1366" height="452" alt="zulip" src="https://github.com/user-attachments/assets/92a03a3e-31aa-4ca9-b3d4-937ff6b6c628" />  I also noticed that there are long-running requests leading up to these events:  <img width="1262" height="335" alt="events_1" src="https://github.com/user-attachments/assets/997b752a-28df-4ba3-a42b-3705af83a81d" /> 
-  **Post-Mortem & Fix Analysis**:
-  > A couple preliminary things to try on your end while I chat with folks here: - Are your users able to update to a more recent version of Firefox ESR 115? It looks like 115.45 was just released. - Can they try Zulip Desktop https://zulip.com/apps/?
-  > Update: the oldest Firefox that we support in Zulip 13 is ESR 126. However, our team is not able to think of any changes between 12 and 13 that would cause the display issues you're seeing. Wondering if there could be something cached on the user's system that’s causing this?  Please feel welcome to come chat about it in the [production help](https://chat.zulip.org/#narrow/channel/31-production-help) channel of the [Zulip Development Community](https://zulip.com/development-community/)! Folks with more helpful context are active there.
+- **Issue #41098** (2026-12-20): **[ai] markdown: Don't autolink invalid email-like strings.**
+  *Symptoms*: Fixes: #14518  The bare-email autolinker accepted any final dot-separated component, so strings like `core-js@2.6.11` and `test@1.0` rendered as `mailto:` links. An explicit `mailto:` prefix was also left as plain text in front of the linked address.  Require the email domain to end in a valid TLD, matching how bare domain URLs are autolinked, and include an optional `mailto:` prefix in the link.  **How changes were tested:**  - [x] `./tools/test-backend zerver.tests.test_markdown` (182 tests passed) - [x] `ruff check` and `ruff format --check` on the changed file  <details> <summary>Self-review checklist</summary>  - [x] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code) the changes for clarity and maintainability       (variable names, code reuse, readability, etc.). - [x] Followed the [AI use policy](https://zulip.readthedocs.io/en/latest/contributing/contributing.html#ai-use-policy-and-guidelines).  Communicate decisions, questions, and potential concerns.  - [x] Explains differences from previous plans (e.g., issue description). - [x] Highlights technical choices and bugs encountered. - [x] Calls out remaining decisions and concerns. - [x] Automated tests verify logic where appropriate.  Individual commits are ready for review (see [commit discipline](https://zulip.readthedocs.io/en/latest/contributing/commit-discipline.html)).  - [x] Each commit is a coherent idea. - [x] Commit message(s) explain reasoning and mot
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1262,232 +1259,372 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f00d1929` (2026-11-27)
-**Commit Message**: soft_deactivation: Fix interrupted catch-ups losing their progress.
+### Incident Patch 1: `ed7ce2db` (2026-12-15)
+**Commit Message**: importer/slack: Fix crash and misplaced replies when converting threads.
 
-Since 1b859382e0, a returning long-term-idle user's catch-up runs
-in a single transaction. If it takes longer than the request
-timeout, the request is killed and the whole catch-up is rolled
-back, so the next page load starts over and fails the same way.
+We identified a thread by its timestamp and the user who started it.
+Slack doesn't always include that user in a reply, so we fell back to
+the bot that sent the reply, and then to a cache of who sent each
+parent message.
 
-Fix this by committing each batch on its own, as before that
-commit. Concurrent catch-ups of the same user, including the
-nightly one, each compute which messages are missing, but take
-turns saving batches under the user's row lock. Each skips
-messages another has saved in the meantime, and stops once the
-user has been reactivated. Before starting, reactivation re-reads
-the flag and progress, so that a stale copy of the user doesn't
-look again for messages that another caller has already saved.
+The import crashed with a KeyError if neither was available, such as
+for a user's reply when only part of the chat history was exported.
+It also crashed on a thread started by a shared file, if only the
+file's metadata had the user who shared it. Replies by bots to another
+bot's message could end up in the "No channel message" topic, even
+though the parent message was imported.
 
-No caller runs the catch-up inside a transaction, which would roll
-the batches back together, and durable=True now enforces that.
-This adds a query per saved batch, for the lock, and one per
-reactivation, for the re-read.
+Identify threads by their channel and timestamp instead. Timestamps
+are unique within a channel, so we no longer need to know who started
+the thread:
+https://docs.slack.dev/messaging/retrieving-messages/#individual_messages
 
-Tested manually with two threads reactivating the same user at
-once, which took turns saving batches with none saved twice, and
-by killing a catch-up p
+This also keeps threads in different channels apart if they have the
+same timestamp. One test fixture had two threads with the same
+timestamp in a single channel, which can't happen in Slack, so give
+them different timestamps.
 
-**File**: `zerver/lib/soft_deactivation.py` (modified, +38/-16)
+Fixes part of #39650.
+
+Co-Authored-By: Aman Agrawal <[REDACTED_EMAIL]
+
+**File**: `zerver/data_import/slack.py` (modified, +5/-58)
 ```diff
-@@ -1,14 +1,14 @@
- # Documented in https://zulip.readthedocs.io/en/latest/subsystems/sending-messages.html#soft-deactivation
- import logging
-+from bisect import bisect_right
- from collections import defaultdict
- from collections.abc import Sequence
- from typing import Any, TypedDict
- 
- import sentry_sdk
- from django.conf import settings
- from django.db import transaction
--from django.db.models import Exists, F, Max, OuterRef, QuerySet
--from django.db.models.functions import Greatest
-+from django.db.models import Exists, Max, OuterRef, QuerySet
- from django.utils.timezone import now as timezone_now
- 
- from zerver.lib.logging_util import log_to_file
-@@ -239,16 +239,33 @@ def add_missing_messages(user_profile: UserProfile) -> None:
-         user_profile, stream_messages, all_stream_subscription_logs
-     )
- 
--    # Doing a bulk create for all the UserMessage objects stored for creation.
-+    # Each batch is committed on its own, so that a catch-up which is
-+    # interrupted partway through keeps the batches it has saved.
-     while len(message_ids_to_insert) > 0:
--        message_ids, message_ids_to_insert = (
--            message_ids_to_insert[0:BULK_CREATE_BATCH_SIZE],
--            message_ids_to_insert[BULK_CREATE_BATCH_SIZE:],
--        )
--        bulk_insert_all_ums(user_ids=[user_profile.id], message_ids=message_ids, flags=0)
--        UserProfile.objects.filter(id=user_profile.id).update(
--            last_active_message_id=Greatest(F("last_active_message_id"), message_ids[-1])
--        )
-+        with transaction.atomic(durable=True):
-+            # Concurrent catch-ups of the same user take turns saving
-+            # batches, each skipping what the others have saved.
-+            locked_user = (
-+                UserProfile.objects.select_for_update(no_key=True)
-+                .only("id", "long_term_idle", "last_active_message_id")
-+                .get(id=user_profile.id)
-+            )
-+            if not locked_user.long_term_idle:
-+                return
-+            assert locked_user.last_active_message_id is not None
-+            message_ids_to_insert = message_ids_to_insert[
-+                bisect_right(message_ids_to_insert, locked_user.last_active_message_id) :
-+            ]
-+            if len(message_ids_to_insert) == 0:
-+                return
-+            message_ids, message_ids_to_insert = (
-+                message_ids_to_insert[0:BULK_CREATE_BATCH_SIZE],
-+                message_ids_to_insert[BULK_CREATE_BATCH_SIZE:],
-+            )
-+            bulk_insert_all_ums(user_ids=[user_profile.id], message_ids=message_ids, flags=0)
-+            UserProfile.objects.filter(id=user_profile.id).update(
-+                last_active_message_id=message_ids[-1]
-+            )
+@@ -926,52 +926,6 @@ def get_messages_iterator(
+         yield from sorted(messages_for_one_day, key=get_timestamp_from_message)
  
  
- def do_soft_deactivate_user(user_profile: UserProfile) -> None:
-@@ -322,20 +339,25 @@ def reactivate_user_if_soft_deactivated(user_profile: UserProfile) -> UserProfil
-     if not user_profile.long_term_idle:
-         return None
+-# This is cached globally so that thread parent lookup works across multiple calls to
+-# channel_message_to_zerver_message, and across multiple message JSON files (e.g.
+-# for responses posted on a date after the thread root was created).
+-# The keys for this map are thread_ts values (timestamps) - as that's what appears to
+-# be the most sensible "thread identifier" for our purposes; Slack doesn't provide
+-# a thread ID.
+-thread_parent_map: dict[str, str] = {}
+-
+-
+-def reset_import_state() -> None:
+-    thread_parent_map.clear()
+-
+-
+-def get_parent_user_id_from_thread_message(thread_message: ZerverFieldsT, subtype: str) -> str:
+-    """
+-    This retrieves the user id of the sender of the original thread
+-    message.
+-    """
+-
+-    # Some messages posted by bots don't have a user key, but only a bot_id (namely, ones with
+-    # subtype bot_message). For those, use bot_id as fallback when the user field doesn't exist.
+-    try:
+-        if subtype == "thread_broadcast":
+-            try:
+-                return thread_message["root"]["user"]
+-            except KeyError:
+-                return thread_message["root"]["bot_id"]
+-        elif is_thread_parent_message(thread_message):
+-            try:
+-                ret = thread_message["user"]
+-            except KeyError:
+-                ret = thread_message["bot_id"]
+-            # Cache the thread parent's user/bot ID for later use. This will allow us to determine
+-            # the parent user id for thread replies.
+-            thread_parent_map[thread_message["thread_ts"]] = ret
+-            return ret
+-        else:
+-            try:
+-                return thread_message["parent_user_id"]
+-            except KeyError:
+-                return thread_message["bot_id"]
+-    except KeyError:
+-        # If Slack doesn't specify the parent user/bot ID in this message, use the cached one.
+-        return thread_parent_map[thread_message["thread_ts"]]
+-
+-
+ def get_zulip_thread_topic_name(
+     message_content: str, thread_ts: datetime, thread_counter: dict[str, int]
+ ) -> str:
+@@ -1055,9 +1009,10 @@ def is_thread_parent_message(message: ZerverFieldsT) -> bool:
  
--    with transaction.atomic(savepoint=False):
--        # Lock the row and re-read the flag so concurrent reactivations of the
--        # same user run the expensive backfill at most once.
-+    # Our copy may be stale: since it was loaded, another caller may
-+    # have reactivated this user, or saved part of the catch-up.
-+    user_profile.refresh_from_db(fields=["long_term_idle", "last_active_message_id"])
-+    if user_profile.long_term_idle:
-+        add_missing_messages(user_profile)
-+
-+    with transaction.atomic(durable=True):
-+        # Lock the row and re-read the flag, so that the reactivation
-+        # is recorded only once even if several run concurrently.
-         locked_user = (
-             UserProfile.objects.select_for_update(no_key=True)
-             .only("id", "long_term_idle")
-             .get(id=user_profile.id)
-         )
-         if not locked_user.long_term_idle:
--            # Another caller reactivated this user while we waited; sync our copy.
-+            # Another caller has reactivated this user; sync our copy.
-             user_profile.long_term_idle = False
-             return None
  
--        add_missing_messages(user_profile)
-         user_profile.long_term_idle = False
-         user_profile.save(update_fields=["long_term_idle"])
-         RealmAuditLog.objects.create(
+ def get_thread_key(message: ZerverFieldsT) -> str:
+-    subtype = message.get("subtype", False)
+-    parent_user_id = get_parent_user_id_from_thread_message(message, subtype)
+-    return f"{message['thread_ts']}-{parent_user_id}"
++    # Slack timestamps are only unique within a channel. Direct messages
++    # have no channel_name, but they don't need a unique key, since their
++    # threads aren't converted into topics.
++    return f"{message.get('channel_name')}-{message['thread_ts']}"
+ 
+ 
+ def is_slack_thread_message(convert_slack_threads: bool, message: ZerverFieldsT) -> bool:
+@@ -1087,12 +1042,8 @@ def count_thread_replies(
+         if is_message_skipped_during_conversion(message):
+             continue
+ 
+-        # Compute the key on every thread message so the thread parent's
+-        # user id is cached in thread_parent_map before its replies (which
+-        # may omit parent_user_id) look it up; see get_thread_key.
+-        thread_key = get_thread_key(message)
+         if not is_thread_parent_message(message):
+-            thread_reply_counts[thread_key] += 1
++            thread_reply_counts[get_thread_key(message)] += 1
+ 
+     return thread_reply_counts
+ 
+@@ -1825,10 +1776,6 @@ def do_convert_directory(
+     processes: int = 6,
+     convert_slack_threads: bool = False,
+ ) -> None:
+-    # Start from a clean slate: the module-level id maps below persist across
+-    # Slack imports in a long-lived worker, so reset them before touching
+-    # anything.
+-    reset_import_state()
+     check_slack_token_access(token, SLACK_IMPORT_TOKEN_SCOPES)
+ 
+     os.makedirs(output_dir, exist_ok=True)
 ```
 
-**File**: `zerver/tests/test_soft_deactivation.py` (modified, +205/-8)
+**File**: `zerver/tests/fixtures/slack_fixtures/exported_messages_fixtures/thread_with_long_topic_name.json` (modified, +3/-3)
 ```diff
-@@ -1,18 +1,24 @@
-+from collections import defaultdict
-+from collections.abc import Callable, Iterator
- from collections.abc import Set as AbstractSet
-+from contextlib import contextmanager
- from unittest import mock
+@@ -17,16 +17,16 @@
+     {
+         "text": "random message but it is too long for the thread two electric boogaloo",
+         "user": "U061A1R2R",
+-        "ts": "1439868294.000008",
+-        "thread_ts": "1439868294.000008",
++        "ts": "1439868294.000009",
++        "thread_ts": "1439868294.000009",
+         "channel_name": "random"
+     },
+     {
+         "text": "second thread",
+         "user": "U061A5N1G",
+         "ts": "1439869294.000008",
+         "parent_user_id": "U061A1R2R",
+-        "thread_ts": "1439868294.000008",
++        "thread_ts": "1439868294.000009",
+         "channel_name": "random"
+     }
+ ]
+```
+
+**File**: `zerver/tests/test_slack_importer.py` (modified, +148/-7)
+```diff
+@@ -71,7 +71,6 @@
+     process_message_files,
+     slack_emoji_name_to_codepoint,
+     slack_workspace_to_realm,
+-    thread_parent_map,
+     users_to_zerver_userprofile,
+ )
+ from zerver.lib.exceptions import InvalidEmailsInImportError, SlackImportInvalidFileError
+@@ -1719,6 +1718,154 @@ def test_thread_cross_link_skipped_for_direct_messages(self) -> None:
+         self.assertEqual(conversion_result.zerver_message[1]["content"], "dm thread reply")
+         self.assertEqual(conversion_result.zerver_message[1][EXPORT_TOPIC_NAME], Message.DM_TOPIC)
  
-+from django.db import OperationalError
- from django.test import override_settings
- from django.utils.timezone import now as timezone_now
++    def test_thread_reply_without_imported_parent_message(self) -> None:
++        # The parent message can be missing, for example when only part of
++        # the chat history is exported.
++        reply_without_parent_message = {
++            "text": "orphaned reply",
++            "user": "U061A5N1G",
++            "ts": "1439868294.000007",
++            "thread_ts": "1434052702.000002",
++            "channel_name": "random",
++        }
++        conversion_result = self.run_channel_message_to_zerver_message_with_fixtures(
++            [], all_messages=[reply_without_parent_message]
++        )
++
++        self.assert_length(conversion_result.zerver_message, 1)
++        self.assertEqual(conversion_result.zerver_message[0]["content"], "orphaned reply")
++        self.assertEqual(
++            conversion_result.zerver_message[0][EXPORT_TOPIC_NAME],
++            "2015/06/11 19:58:22 No channel message",
++        )
++
++    def test_thread_with_parent_message_sent_by_file_user(self) -> None:
++        # Some file_share messages only identify their sender in the
++        # shared file's metadata.
++        parent_message = {
++            "text": "shared a file",
++            "subtype": "file_share",
++            "file": {
++                "user": "U061A5N1G",
++                "title": "notes",
++                "url_private": "https://docs.example.com/notes",
++            },
++            "ts": "1434139102.000002",
++            "thread_ts": "1434139102.000002",
++            "channel_name": "random",
++        }
++        reply_message = {
++            "text": "thanks",
++            "user": "U061A1R2R",
++            "ts": "1439868294.000007",
++            "parent_user_id": "U061A5N1G",
++            "thread_ts": "1434139102.000002",
++            "channel_name": "random",
++        }
++        conversion_result = self.run_channel_message_to_zerver_message_with_fixtures(
++            [], all_messages=[parent_message, reply_message]
++        )
++
++        self.assert_length(conversion_result.zerver_message, 2)
++        self.assertEqual(
++            conversion_result.zerver_message[0][EXPORT_TOPIC_NAME], MAIN_SLACK_IMPORT_TOPIC
++        )
++        self.assertEqual(
++            conversion_result.zerver_message[1][EXPORT_TOPIC_NAME], "2015-06-12 shared a file"
++        )
++
++    def test_thread_replies_to_bot_message(self) -> None:
++        # Messages sent by bots can have a bot_id instead of a user, in
++        # which case the replies to them may not have a parent_user_id.
++        parent_message = {
++            "text": "Vote in this poll",
++            "subtype": "bot_message",
++            "bot_id": "B1",
++            "ts": "1434139102.000002",
++            "thread_ts": "1434139102.000002",
++            "channel_name": "random",
++        }
++        reply_messages = [
++            {
++                "text": "reply by a user",
++                "user": "U061A1R2R",
++                "ts": "1439868294.000007",
++                "thread_ts": "1434139102.000002",
++                "channel_name": "random",
++            },
++            {
++                "text": "reply by another bot",
++                "subtype": "bot_message",
++                "bot_id": "B2",
++                "ts": "1439868295.000007",
++                "thread_ts": "1434139102.000002",
++                "channel_name": "random",
++            },
++            {
++                "text": "reply also sent to the channel",
++                "subtype": "thread_broadcast",
++                "user": "U061A1R2R",
++                "root": parent_message,
++                "ts": "1439868296.000007",
++                "thread_ts": "1434139102.000002",
++                "channel_name": "random",
++            },
++        ]
++        conversion_result = self.run_channel_message_to_zerver_message_with_fixtures(
++            [],
++            all_messages=[parent_message, *reply_messages],
++            slack_user_id_to_zulip_user_id={"U061A1R2R": 43, "B1": 6, "B2": 7},
++        )
++
++        zerver_message = conversion_result.zerver_message
++        self.assert_length(zerver_message, 4)
++        expected_topic_name = "2015-06-12 Vote in this poll"
++        topic_link_syntax = get_stream_topic_link_syntax(2, "random", expected_topic_name)
++        self.assertEqual(
++            zerver_message[0]["content"],
++            f"Vote in this poll\n\n*3 replies in {topic_link_syntax}*",
++        )
++        self.assertEqual(zerver_message[0][EXPORT_TOPIC_NAME], 
+```
+
+---
+
+### Incident Patch 2: `c436feca` (2026-12-22)
+**Commit Message**: commit-message: Name the commit that introduced a bug.
+
+Some bug fixes already do this, with a sentence like "Since
+62093ee37d, ...". It tells a reviewer how long the bug has existed
+and which change to compare the fix with. It also makes it possible
+to find the changes that caused bugs by searching the Git log.
+
+This only applies when Git history shows such a commit, so that
+agents don't guess at one.
+
+I ran the skill's evals on 20 of the commits, 16 of them fixes. The
+mean score was 6.9 with the old skill and 6.7 with the new one,
+which is within noise, and messages were about the same length. No
+message named a commit, as the diff alone doesn't show one.
+
+I also tried 4 fixes with the commit that caused the bug included
+in the prompt. The new skill named it in 3 of them, and the old one
+in 2. With only unrelated history, on 2 more fixes, neither blamed a
+commit.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `.claude/skills/commit-message/SKILL.md` (modified, +2/-0)
+```diff
+@@ -31,6 +31,8 @@ body.
+ Common shapes:
  
- from zerver.actions.alert_words import do_add_alert_words
- from zerver.lib.mention import stream_wildcards
- from zerver.lib.soft_deactivation import (
-+    MissingMessageDict,
-     add_missing_messages,
-     do_auto_soft_deactivate_users,
-     do_catch_up_soft_deactivated_users,
-     do_soft_activate_users,
-     do_soft_deactivate_user,
-     do_soft_deactivate_users,
-+    filter_by_subscription_history,
-     get_soft_deactivated_users_for_catch_up,
-     get_users_for_soft_deactivation,
-     queue_soft_reactivation,
-@@ -21,6 +27,7 @@
- from zerver.lib.stream_subscription import get_subscriptions_for_send_message
- from zerver.lib.test_classes import ZulipTestCase
- from zerver.lib.test_helpers import get_subscription, get_user_messages, make_client
-+from zerver.lib.user_message import bulk_insert_all_ums
- from zerver.models import (
-     AlertWord,
-     Client,
-@@ -362,7 +369,7 @@ def last_realm_audit_log_entry(event_type: int) -> RealmAuditLog:
-         idle_user_msg_list = get_user_messages(long_term_idle_user)
-         idle_user_msg_count = len(idle_user_msg_list)
-         self.assertNotEqual(idle_user_msg_list[-1].content, message)
--        with self.assert_database_query_count(8):
-+        with self.assert_database_query_count(10):
-             reactivate_user_if_soft_deactivated(long_term_idle_user)
-         self.assertFalse(long_term_idle_user.long_term_idle)
-         self.assertEqual(
-@@ -377,7 +384,7 @@ def last_realm_audit_log_entry(event_type: int) -> RealmAuditLog:
+ - Bug fix: what was wrong, and in what case. What the user saw.
++  If git history shows that a commit introduced the bug, name it:
++  "Since 62093ee37d, ...".
+   Add "Fix this by ..." only if the fix isn't obvious from the
+   summary. Then anything else that changed.
+ - Refactor: why it's better, and why behavior stays the same.
+```
+
+---
+
+### Incident Patch 3: `910a728a` (2026-12-22)
+**Commit Message**: claude: Tell agents when to stop testing and fixing.
+
+Newer models check their own work more by default. They re-run tests
+that already passed, and fix unrelated problems they notice along the
+way, which makes a PR slower to write and harder to review.
+
+The section on separate PRs read as if fixing any bug you find was
+fine as long as it got its own PR. It now covers only the fixes that
+the work needs.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `AGENTS.md` (modified, +9/-6)
+```diff
+@@ -218,12 +218,14 @@ coherent idea."** This is non-negotiable.
  
-     def test_reactivate_user_skips_backfill_if_already_reactivated(self) -> None:
-         # A stale in-memory long_term_idle must not trigger a second backfill:
--        # the lock re-read sees the flag already cleared and bails out.
-+        # re-reading the flag finds it already cleared.
-         user = self.example_user("hamlet")
-         self.subscribe(user, "Denmark")
-         self.send_stream_message(user, "Denmark")
-@@ -457,7 +464,7 @@ def send_fake_message(message_content: str, stream: Stream) -> Message:
-         idle_user_msg_list = get_user_messages(long_term_idle_user)
-         idle_user_msg_count = len(idle_user_msg_list)
-         self.assertNotEqual(idle_user_msg_list[-1], sent_message)
--        with self.assert_database_query_count(5):
-+        with self.assert_database_query_count(6):
-             add_missing_messages(long_term_idle_user)
-         idle_user_msg_list = get_user_messages(long_term_idle_user)
-         self.assert_length(idle_user_msg_list, idle_user_msg_count + 1)
-@@ -473,7 +480,7 @@ def send_fake_message(message_content: str, stream: Stream) -> Message:
-         idle_user_msg_list = get_user_messages(long_term_idle_user)
-         idle_user_msg_count = len(idle_user_msg_list)
-         self.assertNotEqual(idle_user_msg_list[-1], sent_message)
--        with self.assert_database_query_count(5):
-+        with self.assert_database_query_count(6):
-             add_missing_messages(long_term_idle_user)
-         idle_user_msg_list = get_user_messages(long_term_idle_user)
-         self.assert_length(idle_user_msg_list, idle_user_msg_count + 1)
-@@ -497,7 +504,7 @@ def send_fake_message(message_content: str, stream: Stream) -> Message:
-         idle_user_msg_count = len(idle_user_msg_list)
-         for sent_message in sent_message_list:
-             self.assertNotEqual(idle_user_msg_list.pop(), sent_message)
--        with self.assert_database_query_count(5):
-+        with self.assert_database_query_count(6):
-             add_missing_messages(long_term_idle_user)
-         idle_user_msg_list = get_user_messages(long_term_idle_user)
-         self.assert_length(idle_user_msg_list, idle_user_msg_count + 2)
-@@ -528,7 +535,7 @@ def send_fake_message(message_content: str, stream: Stream) -> Message:
-         idle_user_msg_count = len(idle_user_msg_list)
-         for sent_message in sent_message_list:
-             self.assertNotEqual(idle_user_msg_list.pop(), sent_message)
--        with self.assert_database_query_count(5):
-+        with self.assert_database_query_count(6):
-             add_missing_messages(long_term_idle_user)
-         idle_user_msg_list = get_user_messages(long_term_idle_user)
-         self.assert_length(idle_user_msg_list, idle_user_msg_count + 2)
-@@ -588,7 +595,7 @@ def send_fake_message(message_content: str, stream: Stream) -> Message:
-         idle_user_msg_count = len(idle_user_msg_list)
-         for sent_message in sent_message_list:
-             self.assertNotEqual(idle_user_msg_list.pop(), sent_message)
--        with self.assert_database_query_count(5):
-+        with self.assert_database_query_count(6):
-             add_missing_messages(long_term
+ ### Open Independently Useful Fixes as Separate PRs
+ 
+-If, while building a feature, you find and fix a pre-existing bug or
+-make a refactor that would be worth merging even if the feature never
+-lands, split this into its own PR. A small isolated PR gets more
+-scrutiny than the same change as part of a large PR. Prep commits
+-that mainly make sense in the context of the feature PR should stay
+-in the feature's PR.
++If you notice a problem that is unrelated to your task, don't fix it.
++List it when you report on your work, and let the user decide.
++
++If your work needs a bug fix or refactor that would be worth merging
++even if the feature never lands, split this into its own PR. A small
++isolated PR gets more scrutiny than the same change as part of a large
++PR. Prep commits that mainly make sense in the context of the feature
++PR should stay in the feature's PR.
+ 
+ ### Commit Message Format
+ 
+@@ -241,6 +243,7 @@ test files).
+ 
+ Manage your time by running specific backend test collections, not
+ the entire suite; the node suite is fast enough to run in full.
++Once they pass, don't run them again unless the code has changed.
+ 
+ ```bash
+ # Includes mypy and typescript checkers
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40825** (2026-11-27): soft_deactivation: Fix interrupted catch-ups losing their progress. (@amanagr)
-- **PR #40824** (closed): gitlab: Handle emoji awards on commits without AssertionError. (@shubham5080)
-- **PR #40815** (2026-11-26): message_send: Skip querying reactions and submessages of new messages. (@amanagr)
-- **PR #40811** (closed): [ai] search: Apply name-length tiebreaker to person suggestions while typing. (@Parasjain1234)
-- **PR #40810** (closed): jotform: Escape brackets in uploaded file link text. (@shubham5080)
-- **PR #40800** (closed): [ai] teams import: Preserve messages sent by applications. (@sdivyanshu90)
+- **PR #41127** (2026-12-23): [ai] self-review: Add eval results for Opus 5.6. (@amanagr)
+- **PR #41124** (2026-12-23): [ai] claude: Tell agents when to stop testing and fixing. (@amanagr)
+- **PR #41121** (2026-12-23): topic: Avoid querying UserProfile to fetch topic participants. (@prakhar1144)
+- **PR #41118** (2026-12-22): [ai] Add guidance and a check for reviewing outside PRs with AI agents. (@amanagr)
+- **PR #41117** (2026-12-22): [ai] commit-message: Name the commit that introduced a bug. (@amanagr)
+- **PR #41113** (2026-12-22): docs: Fix PostgreSQL upgrade instructions for Docker. (@maltokyo)
 
 ---
 
@@ -1507,70 +1644,64 @@ by killing a catch-up p
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. soft_deactivation: Fix interrupted catch-ups losing their progress.
+## X. importer/slack: Fix crash and misplaced replies when converting threads.
 
 **RULE**:
-When implementing operations in `zerver/lib/soft_deactivation.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `zerver/data_import/slack.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f00d1929`: soft_deactivation: Fix interrupted catch-ups losing their progress.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ed7ce2db`: importer/slack: Fix crash and misplaced replies when converting threads.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `zerver/lib/soft_deactivation.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `zerver/data_import/slack.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-from bisect import bisect_right
-from django.db.models import Exists, Max, OuterRef, QuerySet
-    # Each batch is committed on its own, so that a catch-up which is
-    # interrupted partway through keeps the batches it has saved.
-        with transaction.atomic(durable=True):
-            # Concurrent catch-ups of the same user take turns saving
-            # batches, each skipping what the others have saved.
-            locked_user = (
-                UserProfile.objects.select_for_update(no_key=True)
-                .only("id", "long_term_idle", "last_active_message_id")
-                .get(id=user_profile.id)
-            )
-            if not locked_user.long_term_idle:
-                return
-            assert locked_user.last_active_message_id is not None
-            message_ids_to_insert = message_ids_to_insert[
-                bisect_right(message_ids_to_insert, locked_user.last_active_message_id) :
-            ]
-            if len(message_ids_to_insert) == 0:
-                return
-            message_ids, message_ids_to_insert = (
-                message_ids_to_insert[0:BULK_CREATE_BATCH_SIZE],
-                message_ids_to_insert[BULK_CREATE_BATCH_SIZE:],
-            )
-   
+    # Slack timestamps are only unique within a channel. Direct messages
+    # have no channel_name, but they don't need a unique key, since their
+    # threads aren't converted into topics.
+    return f"{message.get('channel_name')}-{message['thread_ts']}"
+            thread_reply_counts[get_thread_key(message)] += 1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-from django.db.models import Exists, F, Max, OuterRef, QuerySet
-from django.db.models.functions import Greatest
-    # Doing a bulk create for all the UserMessage objects stored for creation.
-        message_ids, message_ids_to_insert = (
-            message_ids_to_insert[0:BULK_CREATE_BATCH_SIZE],
-            message_ids_to_insert[BULK_CREATE_BATCH_SIZE:],
-        )
-        bulk_insert_all_ums(user_ids=[user_profile.id], message_ids=message_ids, flags=0)
-        UserProfile.objects.filter(id=user_profile.id).update(
-            last_active_message_id=Greatest(F("last_active_message_id"), message_ids[-1])
-        )
-    with transaction.atomic(savepoint=False):
-        # Lock the row and re-read the flag so concurrent reactivations of the
-        # same user run the expensive backfill at most once.
-            # Another caller reactivated this user while we waited; sync our copy.
-        add_missing_messages(user_profile)
+# This is cached globally so that thread parent lookup works across multiple calls to
+# channel_message_to_zerver_message, and across multiple message JSON files (e.g.
+# for responses posted on a date after the thread root was created).
+# The keys for this map are thread_ts values (timestamps) - as that's what appears to
+# be the most sensible "thread identifier" for our purposes; Slack doesn't provide
+# a thread ID.
+thread_parent_map: dict[str, str] = {}
+
+
+def reset_import_state() -> None:
+    thread_parent_map.clear()
+
+
+def get_parent_user_id_from_thread_message(thread_message: ZerverFieldsT, subtype: str) -> str:
+    """
+    This retrieves the user id of the sender of the original thread
+    message.
+    """
+
+    # Some messages posted by bots don't have a user key, but only a bot_id (namely, ones with
+    # subtype bot_message). For those, use bot_id as fallback when the user field doesn't exist.
+    try:
+        if subtype == "thread_broadcast":
+            try:
+                return thread_message["root"]["user"]
+            except KeyError:
+                return thread_message["root"]["bot_id"]
+        elif is_thread_parent_message(thread_message):
+            try:
+       
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f00d1929` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ed7ce2db` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

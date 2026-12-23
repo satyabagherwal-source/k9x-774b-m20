@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T14:43:28.351Z",
+  "last_updated": "2026-12-23T14:58:20.335Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "00b62a427cb741f93abaac5524c8f03ab80a2a989aace04047d4fa8599b3e9c7",
-      "verified_at": "2026-12-23T13:55:54.366Z",
+      "content_hash": "87fd76425a30972cddc5a537a39af56d687f7ad6ffdfeed24789fad2d3a2eda6",
+      "verified_at": "2026-12-23T14:58:20.334Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T13:55:54.366Z"
+      "last_updated": "2026-12-23T14:58:20.334Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4056,14 +4056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zulip-zulip",
-      "content_hash": "9062c4d794ab0c9cd3a902319884b91e8afa3e49709c6714b2dd9c4a8fe3f769",
-      "verified_at": "2026-12-20T00:52:20.982Z",
+      "content_hash": "1729d24497dd281a0e25af7869883f0668803d42380a15637ec2811a10cf68e1",
+      "verified_at": "2026-12-23T14:58:11.612Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T00:52:20.982Z"
+      "last_updated": "2026-12-23T14:58:11.612Z"
     },
     "goodrain/rainbond": {
       "repository": "goodrain/rainbond",
@@ -7011,14 +7011,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mufeedvh-code2prompt",
-      "content_hash": "5b5f08a7346ef79ac207d2c487e80029b8f2be0b42875e4b004e87d1c4d2449f",
-      "verified_at": "2026-11-04T03:23:53.526Z",
+      "content_hash": "5c0c20d21408b5328f151a1409b329f719523bcfe2669a852d4ee8a6c2f12a5f",
+      "verified_at": "2026-12-23T14:58:05.982Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-04T03:23:53.526Z"
+      "last_updated": "2026-12-23T14:58:05.982Z"
     },
     "react-native-image-picker/react-native-image-picker": {
       "repository": "react-native-image-picker/react-native-image-picker",
@@ -10986,14 +10986,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-alibaba-zvec",
-      "content_hash": "504a69af74e571b6a44531b27fd609dc9049e776491db0dfca23bf8f24f64106",
-      "verified_at": "2026-12-22T05:12:36.341Z",
+      "content_hash": "451fe0522f4b6231db9fadcfb5640bd751cc93c28ea291f1719f4a51f282595a",
+      "verified_at": "2026-12-23T14:58:17.326Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T05:12:36.341Z"
+      "last_updated": "2026-12-23T14:58:17.326Z"
     },
     "zenbu-labs/terminal-browser": {
       "repository": "zenbu-labs/terminal-browser",
@@ -19491,14 +19491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-inworld-voice-isolator",
-      "content_hash": "bc508acd9c8f05afa011f18ca8d142b05d91d9b7b4926b8d50750a698e1f060f",
-      "verified_at": "2026-12-17T15:27:11.180Z",
+      "content_hash": "9fe67c0436b63d7458f0aff89df2f202df06af726bf92a1477c8bbc3fcb63d84",
+      "verified_at": "2026-12-23T14:58:01.766Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T15:27:11.180Z"
+      "last_updated": "2026-12-23T14:58:01.766Z"
     },
     "Reson8/Rumble-2-Flash": {
       "repository": "Reson8/Rumble-2-Flash",

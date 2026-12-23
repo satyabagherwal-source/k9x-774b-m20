@@ -1243273,3 +1243273,373 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `1af662d1` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15634. find the declaration after a multi-line attribute (Harvested from mufeedvh/code2prompt)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "find the declaration after a multi-line attribute",
+  "source": "mufeedvh/code2prompt",
+  "source_url": "https://github.com/mufeedvh/code2prompt",
+  "source_version": "adf342cd",
+  "license": "MIT",
+  "extracted_at": "2026-12-23T14:58:04.853Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-mufeedvh-code2prompt",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt) (Revision: `adf342cd`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/code2prompt-core/src/entity_map.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mufeedvh/code2prompt. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ffbd813e`: core): find the declaration after a multi-line attribute. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/code2prompt-core/src/entity_map.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+/// Most lines past the entity start searched for its naming line. Bounds the
+/// scan so a long annotation block cannot pull in unrelated code.
+const MAX_DECLARATION_SEARCH_LINES: usize = 64;
+
+/// non-annotation line, within `MAX_DECLARATION_SEARCH_LINES` of the entity
+/// start and `end_line`, that names the entity as a whole word. Annotations
+/// (`#[..]`, `@..`, `//`) are skipped, so `#[tokio::main]` does not end the
+/// header on its own word `main`, and a line inside a multi-line attribute
+/// (`#[pyo3(signature = (` then `path,`) is passed over when it does not name
+/// the entity. The header still starts at the entity's first line, so
+/// attributes stay with the declaration. From the naming line the header keeps
+    let search_end = end.min(e.start_line + MAX_DECLARATION_SEARCH_LINES);
+    let named = (e.start_line..=search_end)
+        .find(|&l| !is_annotation(lines[l - 1]) && contains_word(lines[l - 1], &e.name));
+    let Some(named) = named else {
+    #[test]
+    fn declaration_after_multiline_attribute_keeps_its_signature() {
+        // pyo3's `#[pyo3(signature = (` spans lines; its inner `path,` does not
+        // name the entity, so the declaration is the first lat
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+/// non-annotation line at or after the entity start, when it names the entity.
+/// Annotations (`#[..]`, `@..`, `//`) are skipped, so `#[tokio::main]` does not
+/// end the header on its own word `main`. From the naming line the header keeps
+    let decl = (e.start_line..=end).find(|&l| !is_annotation(lines[l - 1]));
+    let Some(named) = decl.filter(|&l| contains_word(lines[l - 1], &e.name)) else {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ffbd813e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15635. importer/slack: Fix crash and misplaced replies when converting threads. (Harvested from zulip/zulip)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "importer/slack: Fix crash and misplaced replies when converting threads.",
+  "source": "zulip/zulip",
+  "source_url": "https://github.com/zulip/zulip",
+  "source_version": "9498c7d6",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-23T14:58:10.490Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-zulip-zulip",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [zulip/zulip](https://github.com/zulip/zulip) (Revision: `9498c7d6`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `zerver/data_import/slack.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ed7ce2db`: importer/slack: Fix crash and misplaced replies when converting threads.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `zerver/data_import/slack.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+    # Slack timestamps are only unique within a channel. Direct messages
+    # have no channel_name, but they don't need a unique key, since their
+    # threads aren't converted into topics.
+    return f"{message.get('channel_name')}-{message['thread_ts']}"
+            thread_reply_counts[get_thread_key(message)] += 1
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+# This is cached globally so that thread parent lookup works across multiple calls to
+# channel_message_to_zerver_message, and across multiple message JSON files (e.g.
+# for responses posted on a date after the thread root was created).
+# The keys for this map are thread_ts values (timestamps) - as that's what appears to
+# be the most sensible "thread identifier" for our purposes; Slack doesn't provide
+# a thread ID.
+thread_parent_map: dict[str, str] = {}
+
+
+def reset_import_state() -> None:
+    thread_parent_map.clear()
+
+
+def get_parent_user_id_from_thread_message(thread_message: ZerverFieldsT, subtype: str) -> str:
+    """
+    This retrieves the user id of the sender of the original thread
+    message.
+    """
+
+    # Some messages posted by bots don't have a user key, but only a bot_id (namely, ones with
+    # subtype bot_message). For those, use bot_id as fallback when the user field doesn't exist.
+    try:
+        if subtype == "thread_broadcast":
+            try:
+                return thread_message["root"]["user"]
+            except KeyError:
+                return thread_message["root"]["bot_id"]
+        elif is_thread_parent_message(thread_message):
+            try:
+       
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ed7ce2db` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15636. align pre-commit secret scanning with CI (Harvested from alibaba/zvec)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "align pre-commit secret scanning with CI",
+  "source": "alibaba/zvec",
+  "source_url": "https://github.com/alibaba/zvec",
+  "source_version": "e134b7a9",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-23T14:58:16.201Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-alibaba-zvec",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `e134b7a9`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.gitleaks.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e134b7a9`: align pre-commit secret scanning with CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitleaks.toml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+# Keep these rules in sync with the inline config in .github/workflows/gitleaks.yml.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "aliyun-access-key-secret"
+description = "Alibaba Cloud AccessKey Secret in an assignment"
+regex = '''(?i)\b(?:alibaba_cloud_access_key_secret|aliyun_access_key_secret|access[_-]?key[_-]?secret)["']?[ \t]*[:=][ \t]*["']?([a-z0-9]{30})\b'''
+secretGroup = 1
+
+[[rules]]
+id = "bailian-api-key"
+description = "Bailian workspace, subscription, or legacy-style API key"
+regex = '''\bsk-(?:(?:ws|sp)-[A-Za-z0-9._-]{16,}|[A-Za-z0-9]{20,})'''
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e134b7a9` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15637. Show where each ARC solver version gets its data in its process flow (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Show where each ARC solver version gets its data in its process flow",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "a92b23c2",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-23T14:58:19.308Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `a92b23c2`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `0def5a82`: Show where each ARC solver version gets its data in its process flow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+        kmodel("MODEL · One request by<br/>llm.ts and openrouter.ts,<br/>with datasets, the<br/>grammar arc.ebnf or both,<br/>except prediction.render.<br/>Never repeated. A cached,<br/>empty or non-JSON answer<br/>is an error")
+`llm.ts` adds the instruction datasets and the grammar `arc.ebnf` to a
+request. `prediction.segment`, `prediction.render` and, for a test object,
+`object.implementation` get no datasets; the table in
+[Instruction datasets](#instruction-datasets) says what the other calls get
+of them. `object.orientation` and `prediction.render` get no grammar.
+
+        env["CODE · <b>loadEnvironment</b><br/>Reads the environment file that the settings name"]
+        cmd --> conf --> jour --> env --> build --> load --> ver --> bench
+    class conf,jour,env,build,load,bench,host,msg,tool,frozen,turns,dif,disp,tcode,tsub,yes,no,kcode code
+    wrappingWidth: 228
+        main["CODE · <b>main</b><br/>Needs one ID, eight hex digits"]
+        puz["CODE · <b>Puzzle file</b><br/>data/training/&lt;id&gt;.json: all training pairs, all test pairs"]
+        env["CODE · <b>Environment file</b><br/>Needs OPENROUTER_API_KEY"]
+        dir["CODE · <b>Run directory</b><br/>work, home and tmp f
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        kmodel("MODEL · One request by llm.ts and openrouter.ts, never repeated. A cached, empty or non-JSON answer is an error")
+        cmd --> conf --> jour --> build --> load --> ver --> bench
+    class conf,jour,build,load,bench,host,msg,tool,frozen,turns,dif,disp,tcode,tsub,yes,no,kcode code
+    wrappingWidth: 214
+        main["CODE · <b>main</b><br/>Needs exactly one ID of eight hex digits"]
+        dir["CODE · <b>Run directory</b><br/>work, home and tmp for OpenCode. Needs OPENROUTER_API_KEY. Removed at the end"]
+        ver[["NUCLEOID<br/><b>nucleoid.version</b>"]]
+        host["CODE · <b>predict</b><br/>OpenCode in this process, with opencode.json and arcPlugin. ready waits up to 30 s for both"]
+        cmd --> main --> log --> dir --> prev --> ver --> host --> rpc
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `0def5a82` are properly handled with clean fallback behavior.

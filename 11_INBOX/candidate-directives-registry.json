@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T14:43:39.091Z",
+  "last_updated": "2026-12-23T14:58:29.883Z",
   "directives": [
     {
       "id": "CD-001",
@@ -183480,6 +183480,70 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8707A2-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-C0D1",
+      "directive_title": "find the declaration after a multi-line attribute",
+      "source_repo": "mufeedvh/code2prompt",
+      "source_commit": "adf342cd",
+      "staged_file": "11_INBOX/candidate-directives/CD-C0D1-find-the-declaration-after-a-multi-line-attribute.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-CIGR",
+      "directive_title": "importer/slack: Fix crash and misplaced replies when converting threads.",
+      "source_repo": "zulip-zulip-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CIGR-importer-slack-fix-crash-and-misplaced-replies-when-converting-threads.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-C934",
+      "directive_title": "align pre-commit secret scanning with CI",
+      "source_repo": "alibaba/zvec",
+      "source_commit": "e134b7a9",
+      "staged_file": "11_INBOX/candidate-directives/CD-C934-align-pre-commit-secret-scanning-with-ci.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-CBF7",
+      "directive_title": "Show where each ARC solver version gets its data in its process flow",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "a92b23c2",
+      "staged_file": "11_INBOX/candidate-directives/CD-CBF7-show-where-each-arc-solver-version-gets-its-data-in-its-process-flow.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-CFJ4",
+      "directive_title": "core): find the declaration after a multi-line attribute",
+      "source_repo": "mufeedvh-code2prompt-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CFJ4-core-find-the-declaration-after-a-multi-line-attribute.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-3CC579",
+      "directive_title": "importer/slack: Fix crash and misplaced replies when converting threads.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3CC579-importer-slack-fix-crash-and-misplaced-r.md",
       "staged_date": "2026-12-23"
     }
   ]

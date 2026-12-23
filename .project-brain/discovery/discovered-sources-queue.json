@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T14:43:34.558Z",
+  "updated_at": "2026-12-23T14:58:29.385Z",
   "stats": {
-    "total_discovered": 22117,
-    "approved_pending_harvest": 21039,
+    "total_discovered": 22121,
+    "approved_pending_harvest": 21043,
     "harvested_count": 0,
     "rejected_count": 1078,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20990,
-      "OFFICIAL_DOCUMENTATION": 670,
+      "COMMUNITY_AND_EXPERT": 20991,
+      "OFFICIAL_DOCUMENTATION": 673,
       "STANDARDS_AND_SPECIFICATIONS": 255,
       "ENGINEERING_BLOGS": 12,
       "SECURITY_ADVISORIES": 168,
@@ -479060,6 +479060,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/svenstaro-miniserve-learnings.md",
         "fileName": "svenstaro-miniserve-learnings.md"
+      }
+    },
+    "SRC-2014B1CDB62B": {
+      "id": "SRC-2014B1CDB62B",
+      "url": "https://github.com/mufeedvh/code2prompt",
+      "title": "https://github.com/mufeedvh/code2prompt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T14:58:25.463Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md",
+        "fileName": "mufeedvh-code2prompt-learnings.md"
+      }
+    },
+    "SRC-CE03CF0EAE3D": {
+      "id": "SRC-CE03CF0EAE3D",
+      "url": "https://zulip.readthedocs.io/en/latest/contribu",
+      "title": "https://zulip.readthedocs.io/en/latest/contribu",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T14:58:28.577Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
+        "fileName": "zulip-zulip-learnings.md"
+      }
+    },
+    "SRC-B3DAEB509FFC": {
+      "id": "SRC-B3DAEB509FFC",
+      "url": "https://docs.slack.dev/messaging/retrieving-messages",
+      "title": "https://docs.slack.dev/messaging/retrieving-messages",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T14:58:29.088Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
+        "fileName": "zulip-zulip-learnings.md"
+      }
+    },
+    "SRC-D9D171320BF3": {
+      "id": "SRC-D9D171320BF3",
+      "url": "https://docs.example.com/notes",
+      "title": "https://docs.example.com/notes",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T14:58:29.385Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
+        "fileName": "zulip-zulip-learnings.md"
       }
     }
   }

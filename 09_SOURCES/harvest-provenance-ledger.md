@@ -21364,3 +21364,8 @@ Every entry in this ledger must capture:
 | `learn-dom-d-41548f99` | `project://dosco-deeporg` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dosco-deeporg-learnings.md` | 2026-12-23T14:27:27.117Z |
 | `learn-github-svenstaro-miniserve` | `https://github.com/svenstaro/miniserve` | `5a3544d0` | Multi-dimensional audit evidence | 2026-12-23T14:43:24.288Z |
 | `learn-github-maotoumao-musicfree` | `https://github.com/maotoumao/MusicFree` | `e9ae6fe5` | Multi-dimensional audit evidence | 2026-12-23T14:43:28.148Z |
+| `learn-huggingface-inworld-voice-isolator` | `https://huggingface.co/inworld/voice-isolator` | `hf-inworld` | Multi-dimensional audit evidence | 2026-12-23T14:58:01.756Z |
+| `learn-github-mufeedvh-code2prompt` | `https://github.com/mufeedvh/code2prompt` | `adf342cd` | Multi-dimensional audit evidence | 2026-12-23T14:58:05.971Z |
+| `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `9498c7d6` | Multi-dimensional audit evidence | 2026-12-23T14:58:11.600Z |
+| `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `e134b7a9` | Multi-dimensional audit evidence | 2026-12-23T14:58:17.316Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a92b23c2` | Multi-dimensional audit evidence | 2026-12-23T14:58:20.323Z |
