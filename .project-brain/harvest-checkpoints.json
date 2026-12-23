@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T12:01:53.671Z",
+  "last_updated": "2026-12-23T12:22:57.680Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "f0accea029a7a22a5b5698f6610cb33e34299c5e86d7bbf711b93bede339eb83",
-      "verified_at": "2026-12-23T03:50:27.425Z",
+      "content_hash": "4e4314316bac31218f03912fd80e72ecd41b8627b515d7a794620ffc2a00f250",
+      "verified_at": "2026-12-23T12:22:57.679Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T03:50:27.425Z"
+      "last_updated": "2026-12-23T12:22:57.679Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -9636,14 +9636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-opentofu-opentofu",
-      "content_hash": "41344646a3110260384dc247dd36c08b4fc6b2abe827588fb42fd6ec3ac3bd57",
-      "verified_at": "2026-12-22T05:40:54.812Z",
+      "content_hash": "e600edccc269864e261b141801d7eac5df2acfb359cf566d9c4941704f43a19f",
+      "verified_at": "2026-12-23T12:22:53.560Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T05:40:54.812Z"
+      "last_updated": "2026-12-23T12:22:53.560Z"
     },
     "surrealdb/surrealdb": {
       "repository": "surrealdb/surrealdb",
@@ -15516,14 +15516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-expo-expo",
-      "content_hash": "2e0816f1328eec6980aa72f912ebe5b9bae03f6cf47692d235c2dc5fb41f7f14",
-      "verified_at": "2026-12-19T22:45:03.486Z",
+      "content_hash": "385c5dbcfb1e3377cf7ec9a625786fed693ba110de3a557ca1872b113408243b",
+      "verified_at": "2026-12-23T12:22:53.306Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T22:45:03.486Z"
+      "last_updated": "2026-12-23T12:22:53.306Z"
     },
     "vercel/swr": {
       "repository": "vercel/swr",
@@ -19296,14 +19296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sensenova-sensenova-loop-9b",
-      "content_hash": "5abc7a915d26bf7a2d7dc970447ec334f550d7b4da7db9957af4116094e268eb",
-      "verified_at": "2026-12-17T12:29:32.230Z",
+      "content_hash": "19af3564fbaad334a04c083f30f2cd83e4c8cbb0d03bb9fe443803badd841eb5",
+      "verified_at": "2026-12-23T12:22:43.231Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T12:29:32.230Z"
+      "last_updated": "2026-12-23T12:22:43.231Z"
     },
     "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored": {
       "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",

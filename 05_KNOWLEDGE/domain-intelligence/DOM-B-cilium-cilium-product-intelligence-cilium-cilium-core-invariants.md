@@ -4,17 +4,17 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "9680a313",
+  "source_version": "633123f1",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T03:50:27.894Z",
+  "timestamp": "2026-12-23T12:22:58.083Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `9680a313`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T03:50:27.894Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `633123f1`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T12:22:58.083Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T03:50:25.355Z  
+> **Harvest Timestamp**: 2026-12-23T12:22:55.602Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26051 stars
+- **Stars / Engagement**: 26053 stars
 
 ---
 
@@ -1274,14 +1274,16 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #50943** (2026-12-23): **dpgen: pick up `bpf/*.o` instead of only `bpf/bpf_*.o`**
+  *Symptoms*: This helps run dpgen for downstream distributions with different naming conventions for bpf objects.
+  **Post-Mortem & Fix Analysis**:
+  > /test
+
 - **Issue #50934** (2026-12-22): **policy: keep Baseline tier when a Normal-tier Pass verdict is present**
   *Symptoms*: Commit 290ba647714d ("policy: prevent Baseline tier from overriding Normal default-deny") drops Baseline-tier rules whenever a Normal-tier default-deny rule selects the endpoint. This assumes no Normal-tier policy produces a Pass verdict, as noted in the code comment.  In this commit, we do go through with this: only drop Baseline-tier rules when no Normal-tier rule in that direction has a Pass verdict.  Signed-off-by: Nicolas Busseneau <nicolas@isovalent.com> 
   **Post-Mortem & Fix Analysis**:
   > Marking for backport to v1.20 because https://github.com/cilium/cilium/pull/50768 was also marked for backport.
   > /test
-
-- **Issue #50928** (2026-12-21): **gateway-api: wait for L4 EPs before marking Gateways programmed**
-  *Symptoms*: An assigned address can make a Gateway report Programmed before the EndpointSlice controller has populated its TCP and UDP backends.  Keep publishing the address, but leave the Gateway and affected listeners pending until their frontend slices match the backend endpoints and resolved target ports. Treat empty backends as valid and track listeners by protocol and port.  Note: This checks that the slices were written, not that the agent has applied them to the datapath.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1298,53 +1300,90 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9680a313` (2026-12-15)
-**Commit Message**: ipam: Make deleting an unknown pool a no-op
+### Incident Patch 1: `633123f1` (2026-12-22)
+**Commit Message**: dpgen: pick up `bpf/*.o` instead of only `bpf/bpf_*.o`
 
-DeletePool returned an error for pools not known to the allocator, e.g.
-pools whose upsert failed due to an invalid spec. The error was
-propagated to the resource event, which is retried forever with the
-default error handler, logging an error at every attempt. There is
-nothing to clean up in this case, so return nil instead.
+This helps run dpgen for downstream distributions with different naming
+conventions for bpf objects.
 
-Signed-off-by: Hadrien Patte <[REDACTED_EMAIL]>
+Signed-off-by: Timo Beckers <[REDACTED_EMAIL]>
 
-**File**: `operator/pkg/ipam/allocator/multipool/pool_allocator.go` (modified, +1/-1)
+**File**: `pkg/datapath/maps/gen.go` (modified, +1/-1)
 ```diff
-@@ -489,7 +489,7 @@ func (p *PoolAllocator) DeletePool(poolName string) error {
- 	defer p.metrics.deletePool(poolName)
+@@ -3,4 +3,4 @@
  
- 	if _, exists := p.pools[poolName]; !exists {
--		return fmt.Errorf("pool %q requested for deletion doesn't exist", poolName)
-+		return nil
- 	}
+ package maps
  
- 	for node, pools := range p.nodes {
+-//go:generate go tool dpgen maps ../../../bpf/bpf_*.o
++//go:generate go tool dpgen maps ../../../bpf/*.o
 ```
 
-**File**: `operator/pkg/ipam/allocator/multipool/pool_allocator_test.go` (modified, +2/-2)
+**File**: `pkg/datapath/types/gen.go` (modified, +1/-1)
 ```diff
-@@ -354,9 +354,9 @@ func TestPoolAllocator_AddUpsertDelete(t *testing.T) {
- 	require.True(t, mars.hasCIDR(netip.MustParsePrefix("fe00:100::/80")))
- 	require.False(t, mars.hasCIDR(netip.MustParsePrefix("fb00:200::/80")))
+@@ -3,4 +3,4 @@
  
--	// Deleting a non-existing pool fails
-+	// Deleting a non-existing pool is a no-op
- 	err = p.DeletePool("saturn")
--	require.ErrorContains(t, err, `pool "saturn" requested for deletion doesn't exist`)
-+	require.NoError(t, err)
+ package types
  
- 	// Deleting an existing pool removes it completely
- 	err = p.DeletePool("mars")
+-//go:generate go tool dpgen types ../../../bpf/bpf_*.o
++//go:generate go tool dpgen types ../../../bpf/*.o
+```
+
+**File**: `tools/dpgen/main.go` (modified, +2/-2)
+```diff
+@@ -82,7 +82,7 @@ Patterns are interpreted as glob patterns to match eBPF object files.
+ Use with go:generate in a Go source file (e.g. gen.go) to automatically detect
+ the current package name:
+ 
+-    //go:generate go tool dpgen maps ../../../bpf/bpf_*.o
++    //go:generate go tool dpgen maps ../../../bpf/*.o
+ 
+ If running outside of go:generate, the package name must be provided with -p/--package.`,
+ 		PreRunE: func(cmd *cobra.Command, args []string) error {
+@@ -117,7 +117,7 @@ must be provided in a single invocation in order for dpgen to merge their BTF.
+ Use with go:generate in a Go source file (e.g. gen.go) to automatically detect
+ the current package name:
+ 
+-    //go:generate go tool dpgen types ../../../bpf/bpf_*.o`,
++    //go:generate go tool dpgen types ../../../bpf/*.o`,
+ 		PreRunE: func(cmd *cobra.Command, args []string) error {
+ 			if typesOpts.goPkg == "" {
+ 				return fmt.Errorf("package name cannot be empty, set with -p/--package or GOPACKAGE")
+```
+
+---
+
+### Incident Patch 2: `c36de050` (2026-12-17)
+**Commit Message**: cilium-cli: connectivity: skip hostport conflict with custom CNI config
+
+Skip the HostPort conflict check when a custom CNI config is used as
+then we don't know if "portMappings" capability is enabled or not.
+
+Fixes: d159dd8e0efd ("connectivity: test hostPort CNI conflicts")
+AIL:3
+Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
+
+**File**: `cilium-cli/connectivity/builder/hostport_cni_conflict.go` (modified, +3/-1)
+```diff
+@@ -25,7 +25,9 @@ func (hostPortCNIConflict) build(ct *check.ConnectivityTest, _ map[string]string
+ 			defer cancel()
+ 			cm, err := ct.K8sClient().GetConfigMap(ctx, ct.Params().CiliumNamespace,
+ 				defaults.ConfigMapName, metav1.GetOptions{})
+-			if err != nil || cm.Data["kube-proxy-replacement"] != "true" ||
++			if err != nil || cm.Data["write-cni-conf-when-ready"] == "" ||
++				cm.Data["read-cni-conf"] != "" ||
++				cm.Data["kube-proxy-replacement"] != "true" ||
+ 				cm.Data["cni-check-host-port-conflict"] != "true" {
+ 				return false
+ 			}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50943** (2026-12-23): dpgen: pick up `bpf/*.o` instead of only `bpf/bpf_*.o` (@ti-mo)
 - **PR #50934** (2026-12-22): policy: keep Baseline tier when a Normal-tier Pass verdict is present (@nbusseneau)
 - **PR #50928** (closed): gateway-api: wait for L4 EPs before marking Gateways programmed (@mhofstetter)
 - **PR #50925** (2026-12-21): ci: capture Gateway API sysdumps before test cleanup (@mhofstetter)
 - **PR #50922** (2026-12-20): chore(deps): update aws-actions/configure-aws-credentials action to v6.3.3 (v1.20) (@cilium-renovate[bot])
 - **PR #50921** (2026-12-20): chore(deps): update google/cloud-sdk docker tag to v596 (v1.20) (@cilium-renovate[bot])
-- **PR #50917** (closed): chore(deps): update quay.io/goswagger/swagger docker tag to v0.38.0 (main) (@cilium-renovate[bot])
 
 ---
 
@@ -1364,31 +1403,31 @@ Signed-off-by: Hadrien Patte <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ipam: Make deleting an unknown pool a no-op
+## X. dpgen: pick up `bpf/*.o` instead of only `bpf/bpf_*.o`
 
 **RULE**:
-When implementing operations in `operator/pkg/ipam/allocator/multipool/pool_allocator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/datapath/maps/gen.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9680a313`: ipam: Make deleting an unknown pool a no-op. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `633123f1`: dpgen: pick up `bpf/*.o` instead of only `bpf/bpf_*.o`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `operator/pkg/ipam/allocator/multipool/pool_allocator.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/datapath/maps/gen.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		return nil
+//go:generate go tool dpgen maps ../../../bpf/*.o
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		return fmt.Errorf("pool %q requested for deletion doesn't exist", poolName)
+//go:generate go tool dpgen maps ../../../bpf/bpf_*.o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9680a313` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `633123f1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

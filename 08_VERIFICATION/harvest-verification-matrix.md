@@ -21297,3 +21297,7 @@
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T12:02:35.386Z` | `hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-3FCB3500` [Domain I] | Yes (`9b23f864...`) |
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T12:03:24.422Z` | `laurent22-joplin` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-5A35B881` [Domain K] | Yes (`79a28b50...`) |
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T12:04:27.375Z` | `linkerd-linkerd2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-7E62502D` [Domain B] | Yes (`4e5f0db3...`) |
+| `CYCLE-20261223-S6J0` | `2026-12-23T12:22:43.212Z` | `sensenova/SenseNova-Loop-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-learnings.md` | Yes (`19af3564...`) |
+| `CYCLE-20261223-SE93` | `2026-12-23T12:22:53.223Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15618` | Yes (`385c5dbc...`) |
+| `CYCLE-20261223-SEHA` | `2026-12-23T12:22:53.518Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15619` | Yes (`e600edcc...`) |
+| `CYCLE-20261223-SHOC` | `2026-12-23T12:22:57.660Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15620` | Yes (`4e431431...`) |

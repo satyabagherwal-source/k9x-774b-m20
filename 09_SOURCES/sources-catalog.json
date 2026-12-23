@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "9680a313",
+    "sourceVersion": "633123f1",
     "license": "Apache-2.0",
-    "contentHash": "f0accea029a7a22a5b5698f6610cb33e34299c5e86d7bbf711b93bede339eb83",
-    "lastHarvestedAt": "2026-12-23T03:50:27.413Z",
+    "contentHash": "4e4314316bac31218f03912fd80e72ecd41b8627b515d7a794620ffc2a00f250",
+    "lastHarvestedAt": "2026-12-23T12:22:57.668Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -6363,10 +6363,10 @@
     "repository": "opentofu/opentofu",
     "platform": "github",
     "sourceUrl": "https://github.com/opentofu/opentofu",
-    "sourceVersion": "923192f4",
+    "sourceVersion": "4a6a490e",
     "license": "MPL-2.0",
-    "contentHash": "41344646a3110260384dc247dd36c08b4fc6b2abe827588fb42fd6ec3ac3bd57",
-    "lastHarvestedAt": "2026-12-22T05:40:54.802Z",
+    "contentHash": "e600edccc269864e261b141801d7eac5df2acfb359cf566d9c4941704f43a19f",
+    "lastHarvestedAt": "2026-12-23T12:22:53.549Z",
     "learningId": "learn-github-opentofu-opentofu"
   },
   "surrealdb-surrealdb": {
@@ -10333,10 +10333,10 @@
     "repository": "expo/expo",
     "platform": "github",
     "sourceUrl": "https://github.com/expo/expo",
-    "sourceVersion": "62b034e3",
+    "sourceVersion": "6c77f163",
     "license": "MIT",
-    "contentHash": "2e0816f1328eec6980aa72f912ebe5b9bae03f6cf47692d235c2dc5fb41f7f14",
-    "lastHarvestedAt": "2026-12-19T22:45:03.475Z",
+    "contentHash": "385c5dbcfb1e3377cf7ec9a625786fed693ba110de3a557ca1872b113408243b",
+    "lastHarvestedAt": "2026-12-23T12:22:53.231Z",
     "learningId": "learn-github-expo-expo"
   },
   "vercel-swr": {
@@ -12805,8 +12805,8 @@
     "sourceUrl": "https://huggingface.co/sensenova/SenseNova-Loop-9B",
     "sourceVersion": "hf-sensenova-sensenova-loop-9b",
     "license": "Open-Source",
-    "contentHash": "5abc7a915d26bf7a2d7dc970447ec334f550d7b4da7db9957af4116094e268eb",
-    "lastHarvestedAt": "2026-12-17T12:29:32.214Z",
+    "contentHash": "19af3564fbaad334a04c083f30f2cd83e4c8cbb0d03bb9fe443803badd841eb5",
+    "lastHarvestedAt": "2026-12-23T12:22:43.220Z",
     "learningId": "learn-huggingface-sensenova-sensenova-loop-9b"
   },
   "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored": {

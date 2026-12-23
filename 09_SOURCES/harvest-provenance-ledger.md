@@ -21330,3 +21330,7 @@ Every entry in this ledger must capture:
 | `learn-dom-i-3fcb3500` | `project://hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings.md` | 2026-12-23T12:02:35.386Z |
 | `learn-dom-k-5a35b881` | `project://laurent22-joplin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/laurent22-joplin-learnings.md` | 2026-12-23T12:03:24.422Z |
 | `learn-dom-b-7e62502d` | `project://linkerd-linkerd2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md` | 2026-12-23T12:04:27.375Z |
+| `learn-huggingface-sensenova-sensenova-loop-9b` | `https://huggingface.co/sensenova/SenseNova-Loop-9B` | `hf-senseno` | Multi-dimensional audit evidence | 2026-12-23T12:22:43.220Z |
+| `learn-github-expo-expo` | `https://github.com/expo/expo` | `6c77f163` | Multi-dimensional audit evidence | 2026-12-23T12:22:53.231Z |
+| `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `4a6a490e` | Multi-dimensional audit evidence | 2026-12-23T12:22:53.549Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `633123f1` | Multi-dimensional audit evidence | 2026-12-23T12:22:57.668Z |

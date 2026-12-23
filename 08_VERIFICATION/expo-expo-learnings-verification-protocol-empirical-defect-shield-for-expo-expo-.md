@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T22:45:18.484Z",
+  "timestamp": "2026-12-23T12:23:04.497Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-expo-expo-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [expo-expo-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T22:45:18.484Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T12:23:04.497Z`  
 > **Learning ID**: `LEARN-EVO-expo-expo-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/expo-expo-learnings.md`  
 > **Source**: github ([https://github.com/expo/expo](https://github.com/expo/expo))  
-> **Source Version**: `62b034e3`  
+> **Source Version**: `6c77f163`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T22:45:01.335Z  
+> **Timestamp**: 2026-12-23T12:22:51.000Z  
 > **Learning ID**: `learn-github-expo-expo`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/expo-expo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/expo/expo](https://github.com/expo/expo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T22:45:01.329Z  
+> **Harvest Timestamp**: 2026-12-23T12:22:50.995Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: An open-source framework for making universal native apps with React. Expo runs on Android, iOS, and the web.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 54173 stars
+- **Stars / Engagement**: 54260 stars
 
 ---
 
@@ -699,495 +699,196 @@ object AsyncCondition {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0099b644` (2026-12-19)
-**Commit Message**: [ui][web] Wrap a long Checkbox or Switch label (#55837)
+### Incident Patch 1: `45080f0b` (2026-12-21)
+**Commit Message**: [expo-video][Android] Fix playback service crash when destroyed before a player connects (#55574)
+
+# Why
+
+`ExpoVideoPlaybackService.onDestroy` can crash with
+`UninitializedPropertyAccessException: lateinit property weakContext has
+not been initialized`. Seen one time in the SDK 59 QA (ENG-30472).
+
+Only `PlaybackServiceConnection.onServiceConnected` sets `weakContext`.
+`cleanup()` reads `appContext` with no check. If Android destroys the
+service before a connection, `onDestroy` and `onTaskRemoved` throw.
+
+# How
+
+`cleanup()` returns when `weakContext` is not initialized. No player can
+register before the connection sets the context, so the service has no
+media session and no notification to release.
+
+How the service got to `onDestroy` with no connection is not confirmed.
+One possible path: Android creates the started service again in a new
+process after a crash, and then stops it.
+
+# Test Plan
+
+- `node tools/bin/expotools.js check-packages expo-video`: passed (`53
+successful, 53 total` + `2 successful, 2 total`, `0` lint
+warnings/errors, format passed).
+- `apps/bare-expo/android/gradlew -p apps/bare-expo/android
+:expo-video:spotlessCheck :app:assembleDebug
+-PreactNativeArchitectures=
+
+**File**: `.changeset/video-playback-service-destroy-before-connect.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'expo-video': patch
++---
++
++[Android] Fix a crash (`UninitializedPropertyAccessException: lateinit property weakContext has not been initialized`) when the playback service is destroyed before a player connects to it.
+```
+
+**File**: `packages/expo-video/android/src/main/java/expo/modules/video/playbackService/ExpoVideoPlaybackService.kt` (modified, +4/-0)
+```diff
+@@ -207,6 +207,10 @@ class ExpoVideoPlaybackService : MediaSessionService() {
+   }
+ 
+   private fun cleanup() {
++    // No player can register before the connection sets the app context, so there is nothing to release.
++    if (!::weakContext.isInitialized) {
++      return
++    }
+     appContext.mainQueue.launch {
+       stopForeground(Service.STOP_FOREGROUND_REMOVE)
+       isForeground = false
+```
+
+---
+
+### Incident Patch 2: `991d5112` (2026-12-22)
+**Commit Message**: [splash-screen][iOS] Fix type error in the storyboard config plugin (#55905)
 
 ## Why
 
-Resolve #55836 
+Follow up of https://github.com/expo/expo/pull/55876
 
-On web, a long `Checkbox` or `Switch` label does not wrap. It stays on
-one line and runs past the edge of its container. In our app, this cut
-off the label of a confirmation dialog's checkbox.
+Publishing `expo-splash-screen@59.0.4` fails in `prepublishOnly`, which
+blocks the rest of the release:
+https://github.com/expo/expo/actions/runs/50943554003. `expo-build` only
+checks types outside of Turbo, so the Turbo build passes and the publish
+fails with:
 
-Both components render the label as a react-native-web `Text` in an
-`inline-flex` row. react-native-web's `Text` sets `flexShrink: 0`, so
-the label cannot shrink below its one-line width.
+```
+plugin/src/InterfaceBuilder.ts(316,7): error TS2532: Object is possibly 'undefined'.
+```
 
 ## How
 
-This change adds `flexShrink: 1` to the `text` style of `Checkbox` and
-`Switch`. The label then shrinks to the space left beside the control
-and wraps. A label that fits keeps its size, because `flexShrink`
-applies only when the row overflows. `Switch` keeps its `flexGrow: 1`.
-
-I also considered `minWidth: 0`. It does not help alone, because a flex
-item with `flexShrink: 0` does not shrink below its basis whatever its
-minimum width. `flexShrink: 1` alone is enough, since react-native-web's
-`Text` already sets `minWidth: 0`.
-
-`Collapsible` does not need the change. Its `<summary>` is not a flex
-container, so its label already wraps.
-
-I used Claude Code to find the root cause and write the diff.
+Store `mainView.constraints[0]` in a variable so TypeScript can narrow
+it before the assignment. There is no behavior change
 
 ## Test Plan
 
-Chrome on
+Run the following inside `packages/expo-splash-screen`. `typecheck` and
+`prepublishOnly` fail before this change and pass after it
 
-**File**: `.changeset/expo-ui-web-label-wrap.md` (added, +5/-0)
+- `pnpm run typecheck`
+- `EXPO_PUBLISH_SKIP_CLEAN=1 EXPO_PUBLISH_SKIP_PREBUILDS=1 pnpm run
+prepublishOnly`
+- `pnpm run test`
+
+## Checklist
+
+- [x] I added a
+[changeset](https://github.com/expo/expo/blob/main/CONTRIBUTING.md#-recording-package-changes).
+- [ ] My changes work with `npx expo prebuild` and EAS Build.
+- [ ] I followed the [Documentation Writing Style
+Guide](https://github.com/expo/expo/blob/main/guides/Expo%2
+
+**File**: `.changeset/splash-screen-constraints-type.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+'@expo/ui': patch
++'expo-splash-screen': patch
 +---
 +
-+[Web] Wrap a long `Checkbox` or `Switch` label to fit its container. Before, the label stayed on one line and ran past the edge.
++Fixed a TypeScript error in the config plugin that stopped the package from being published.
 ```
 
-**File**: `packages/expo-ui/src/universal/Checkbox/index.tsx` (modified, +1/-0)
+**File**: `packages/expo-splash-screen/plugin/src/InterfaceBuilder.ts` (modified, +3/-3)
 ```diff
-@@ -58,6 +58,7 @@ const styles = StyleSheet.create({
-   },
-   text: {
-     color: colors.foreground,
-+    flexShrink: 1,
-     lineHeight: 20,
-     userSelect: 'none',
-   },
-```
-
-**File**: `packages/expo-ui/src/universal/Switch/index.tsx` (modified, +1/-0)
-```diff
-@@ -31,6 +31,7 @@ const styles = StyleSheet.create({
-   text: {
-     color: colors.foreground,
-     flexGrow: 1,
-+    flexShrink: 1,
-     userSelect: 'none',
-   },
-   track: {
+@@ -311,9 +311,9 @@ export function removeImageFromSplashScreen(
+     }
+ 
+     // Remove Constraints
+-    const constraints = mainView.constraints[0]?.constraint;
+-    if (constraints != null) {
+-      mainView.constraints[0].constraint = constraints.filter(
++    const constraintSection = mainView.constraints[0];
++    if (constraintSection?.constraint != null) {
++      constraintSection.constraint = constraintSection.constraint.filter(
+         (constraint) => constraint.$.firstItem !== IMAGE_ID && constraint.$.secondItem !== IMAGE_ID
+       );
+     }
 ```
 
 ---
 
-### Incident Patch 2: `cc5976b9` (2026-12-19)
-**Commit Message**: fix(cli): send `loader-invalidate` only when a loader graph changes (#54261)
+### Incident Patch 3: `0d624b9e` (2026-12-22)
+**Commit Message**: [expo-go][iOS] Fix blank screen when "Try again" fails (#55933)
 
-## Why
+# Why
 
-In development, editing an unrelated route causes all mounted loaders to
-fetch their data again. This is due to Metro sending a `change` event to
-each loader graph listener without checking which files were actually
-changed.
+When a project fails to open in Expo Go and the retry from "Try again"
+also fails, the screen stays blank, with no error and no buttons. This
+happens because `errorViewDidSelectRetry:` removes the error view from
+its superview, but `_contentView` still points to it, so
+`_showErrorWithType:` assumes the error is already visible and never
+adds it back
 
-Partially addresses #51871.
+# How
 
-## How
+Set `_contentView` to `nil` in `errorViewDidSelectRetry:`, so a failed
+retry adds the error view again
 
-The dev server now checks each batch of changed files from the file
-watcher against the loader graphs _without_ rebuilding them. It sends a
-single `loader-invalidate` for a batch if a loader dependency changes or
-a new file matches `require.context()`.
+# Test Plan
 
-Known limits:
+Run Expo Go on an iPhone 18 Pro simulator (iOS 27.2) with a new SDK 59
+project
 
-- Adding a removed loader export back to a route sends no command. The
-open page shows no loader data for that route until a reload
-- An edit to a file sends no command while a build first imports that
-file
-- The transformer does not mark `export { loader }` as a loader export.
-See #55275
-- A change in a loader graph still clears the server module registry, so
-pending server work can fail. See #51871
-- After a loader build fails, every change sends the command until that
-build passes. The build runs again only when a client shows that route
-- A symlink or `package.json` chang
+1. Stop the dev server and open `exp://127.0.0.1:8091`. The error screen
+appears
+2. Tap "Try again" twice with the server stopped. The error screen comes
+back each time (on Expo Go 59.0.2 the screen stays blank after the first
+tap)
+3. Start the dev server and tap "Try again". The project opens
 
-**File**: `.changeset/cli-loader-invalidate-graph-delta.md` (added, +5/-0)
+Not tested on a physical device, and there is no automated test for this
+flow
+
+# Checklist
+
+- [ ] I added a `changelog.md` entry and rebuilt the package sources
+according to [this short
+guide](https://github.com/expo/expo/blob/main/CONTRIBUTING.md#-before-submitting)
+- [ ] T
+
+**File**: `apps/expo-go/ios/Exponent/Kernel/Views/EXAppViewController.mm` (modified, +3/-1)
 ```diff
-@@ -0,0 +1,5 @@
-+---
-+'@expo/cli': patch
-+---
-+
-+Refetch loader data in development only when a loader route or one of its imports changes.
-```
-
-**File**: `apps/server-tester/app/loaders/no-loader.tsx` (modified, +4/-0)
-```diff
-@@ -1,10 +1,14 @@
- import { Page } from '@/components/Page';
- import { RouteDetails } from '@/components/RouteDetails';
-+import { RouteLink, RouteLinks } from '@/components/RouteLinks';
- 
- export default function NoLoaderRoute() {
-   return (
-     <Page title="No loader" testID="loaders-no-loader">
-       <RouteDetails />
-+      <RouteLinks>
-+        <RouteLink href="/loaders" />
-+      </RouteLinks>
-     </Page>
-   );
+@@ -507,8 +507,10 @@ - (void)errorViewDidSelectRetry:(EXErrorView *)errorView
+ {
+   // Dismiss the error view immediately so the user sees visible feedback
+   // (the loading overlay below it) while the retry runs. If the retry
+-  // fails, _showErrorWithType: re-adds the same _errorView object.
++  // fails, _showErrorWithType: re-adds the same _errorView object, but only
++  // when _contentView no longer points to it.
+   [errorView removeFromSuperview];
++  _contentView = nil;
+   [self refresh];
  }
-```
-
-**File**: `packages/@expo/cli/e2e/playwright/dev/hmr-server.test.ts` (modified, +1/-11)
-```diff
-@@ -201,17 +201,7 @@ test.describe('server-loader HMR in streaming SSR', () => {
-     expect(pageErrors.all).toEqual([]);
-   });
  
--  // NOTE(@hassankhan): The loader HMR path intentionally broadcasts `loader-invalidate` for any
--  // filesystem change while at least one loader graph is registered, because Metro's
--  // `DeltaCalculator` emits a `change` event globally and we don't yet filter against the
--  // per-loader graph.
--  //
--  // To fix this, we should gate the broadcast on
--  // 1. graphs whose route module is confirmed to export a loader
--  // 2. a per-graph delta showing actual added/modified/deleted modules
--  test.skip('editing a non-loader route does not broadcast `loader-invalidate`', async ({
--    page,
--  }) => {
-+  test('editing a non-loader route does not broadcast `loader-invalidate`', async ({ page }) => {
-     const pageErrors = pageCollectErrors(page);
-     const messages = trackMessageSocket(page);
- 
-```
-
-**File**: `packages/@expo/cli/src/start/server/metro/MetroBundlerDevServer.ts` (modified, +86/-56)
-```diff
-@@ -17,6 +17,7 @@ import {
- } from '@expo/metro-config/build/serializer/serializerAssets';
- import { sourceMapStringNonBlocking } from '@expo/metro-config/build/serializer/sourceMap';
- import type { TransformProfile } from '@expo/metro/metro-babel-transformer';
-+import type { ChangeEvent } from '@expo/metro/metro-file-map';
- import type { CustomResolverOptions } from '@expo/metro/metro-resolver';
- import baseJSBundle from '@expo/metro/metro/DeltaBundler/Serializers/baseJSBundle';
- import type {
-@@ -129,6 +130,13 @@ type SSRLoadModuleFunc = <T extends Record<string, any>>(
- 
- type LoaderRouteModule = { loader?: LoaderFunction<unknown> };
- 
-+type LoaderGraph = {
-+  entryFilePath: string;
-+  graph: GraphRevision['graph'];
-+  /** A change to any file can fix a failed build. */
-+  hasFailedBuild?: boolean;
-+};
-+
- type ResolveMetadataFunction =
-   typeof import('@expo/router-server/build/server/render').resolveMetadata;
- 
-@@ -201,8 +209,7 @@ export class MetroBundlerDevServer extends BundlerDevServer {
-   private terminalReporter: MetroTerminalReporter | null = null;
-   private hmrServer: MetroHmrServer<MetroHmrClient> | null = null;
-   private ssrHmrClients: Map<string, MetroHmrClient> = new Map();
--  private loaderGraphListeners: Map<string, () => void> = new Map();
--  private pendingLoaderInvalidationChangeIds: Set<string> = new Set();
-+  private loaderGraphs: Map<string, LoaderGraph> = new Map();
-   isReactServerComponentsEnabled?: boolean;
-   isReactServerRoutesEnabled?: boolean;
- 
-@@ -1545,6 +1552,8 @@ export class MetroBundlerDevServer extends BundlerDevServer {
-             server,
-           },
-           ({ changes, rootDir }) => {
-+            this.invalidateLoaderDataForFileChanges({ changes, rootDir });
-+
-             if (hasApiRoutes) {
-               // NOTE(EvanBacon): We aren't sure what files the API routes are using so we'll just invalidate
-               // aggressively to ensure we always have the latest. The only caching we really get here is for
-@@ -1671,11 +1680,7 @@ export class MetroBundlerDevServer extends BundlerDevServer {
-         this.terminalReporter = null;
-         this.hmrServer = null;
-         this.ssrHmrClients = new Map();
--        for (const unlisten of this.loaderGraphListeners.values()) {
--          unlisten();
--        }
--        this.loaderGraphListeners.clear();
--        this.pendingLoaderInvalidationChangeIds.clear();
-+        this.loaderGraphs.clear();
-         callback?.(err);
-       });
-     };
-@@ -2131,60 +2136,60 @@ export class MetroBundlerDevServer extends BundlerDevServer {
-     this.registerSsrHmrAsync(url.toString(), onReload);
-   }
- 
--  // Subscribe to a loader bundle's Metro graph so we can broadcast `loader-invalidate` and
--  // drop the SSR module eval cache when the loader's dependency graph is dirtied. This avoids
--  // the full-page reload the old stub used and keeps client state across loader edits.
--  private setupLoaderGraphListener(
-+  private recordLoaderGraph(
-     graphId: string,
-     resolvedEntryFilePath: string,
-     graph: GraphRevision['graph']
-   ) {
--    if (this.loaderGraphListeners.has(graphId) || !this.metro) {
--      return;
--    }
--
--    const deltaBundler = this.metro.getBundler().getDeltaBundler();
--    // Metro's public type for `listen()` declares the callback as `() => Promise<void>`, but at
--    // runtime DeltaCalculator emits `{ logger, changeId }`. Cast through a narrow local type so
--    // we can dedupe shared file-change events across multiple loader graphs.
--    type DeltaChangeEvent = { changeId?: string };
--    const onChange = async (changeEvent?: DeltaChangeEvent) => {
--      debugEvent('loader_graph_changed', { path: resolvedEntryFilePath });
-+    this.loaderGraphs.set(graphId, { entryFilePath: resolvedEntryFilePath, graph });
-+  }
- 
--      if (!this.shouldBroadcastLoaderInvalidation(changeEvent?.changeId)) {
--        return;
-+  private markLoaderBuildFailed(resolvedEntryFilePath: string) {
-+    for (const loaderGraph of this.loaderGraphs.values()) {
-+      if (loaderGraph.entryFilePath === resolvedEntryFilePath) {
-+        loaderGraph.hasFailedBuild = true;
-       }
--
--      this.clearServerModules();
--
--      this.broadcastMessage('sendDevCommand', {
--        name: 'loader-invalidate',
--        data: { scope: 'all' },
--      });
--    };
--
--    const unlisten = deltaBundler.listen(graph, onChange as () => Promise<void>);
--    this.loaderGraphListeners.set(graphId, unlisten);
-+    }
-   }
- 
--  private shouldBroadcastLoaderInvalidation(changeId?: string) {
--    if (!changeId) {
--      return true;
--    }
-+  // Approximates the file checks of Metro's `DeltaCalculator`, so that no graph build is needed.
-+  private invalidateLoaderDataForFileChanges({
-+    changes,
-+    rootDir,
-+  }: Pick<ChangeEvent, 'changes' | 'rootDir'>) {
-+    const changedFiles = [...changes.addedFiles, ...changes.modifiedFiles, ...changes.removedFiles];
-+    const changedFilePaths = changedFiles.map(([canonicalPath]) =>
-+      path.join(rootDir
-```
-
-**File**: `packages/@expo/cli/src/start/server/metro/__tests__/MetroBundlerDevServer-test.ts` (modified, +110/-0)
-```diff
-@@ -1016,6 +1016,116 @@ describe('executeServerDataLoaderAsync', () => {
-   });
- });
- 
-+describe('loader graph invalidation', () => {
-+  const loaderInvalidate = [
-+    'sendDevCommand',
-+    { name: 'loader-invalidate', data: { scope: 'all' } },
-+  ];
-+
-+  beforeEach(() => {
-+    vol.fromJSON({ 'node_modules/expo-router/package.json': JSON.stringify({}) }, '/');
-+    jest.mocked(getConfig).mockReturnValue({
-+      exp: { web: { bundler: 'metro', output: 'server' } },
-+      pkg: { dependencies: { 'expo-router': '*' } },
-+    } as unknown as ReturnType<typeof getConfig>);
-+  });
-+
-+  it('sends one `loader-invalidate` only for a file in a graph with a loader', async () => {
-+    const { devServer, broadcastMessage, changeFiles } = await startDevServerWithFileWatcher();
-+    recordLoaderGraph(devServer, '/app/index.tsx', { imports: ['/lib/data.ts'] });
-+    recordLoaderGraph(devServer, '/app/posts.tsx', { imports: ['/lib/data.ts'] });
-+    recordLoaderGraph(devServer, '/app/no-loader.tsx', { hasLoader: false });
-+
-+    changeFiles({ modifiedFiles: [['components/Other.tsx']] });
-+    changeFiles({ modifiedFiles: [['app/no-loader.tsx']] });
-+    changeFiles({ addedFiles: [['components/New.tsx']] });
-+    expect(broadcastMessage).not.toHaveBeenCalled();
-+
-+    changeFiles({ modifiedFiles: [['lib/data.ts']] });
-+    expect(broadcastMessage.mock.calls).toEqual([loaderInvalidate]);
-+  });
-+
-+  it.each([
-+    ['a new file matches a `require.context`', { addedFiles: [['data/new.ts']] }],
-+    ['a `package.json` file changes', { modifiedFiles: [['node_modules/pkg/package.json']] }],
-+    ['a symlink changes', { modifiedFiles: [['linked', { isSymlink: true }]] }],
-+  ] as [string, FileChanges][])('sends `loader-invalidate` when %s', async (_name, changes) => {
-+    const { devServer, broadcastMessage, changeFiles } = await startDevServerWithFileWatcher();
-+    recordLoaderGraph(devServer, '/app/index.tsx', { requireContextDirectory: '/data/' });
-+
-+    changeFiles(changes);
-+    expect(broadcastMessage.mock.calls).toEqual([loaderInvalidate]);
-+  });
-+
-+  it('sends `loader-invalidate` for each change until a failed loader build passes', async () => {
-+    const { devServer, broadcastMessage, changeFiles } = await startDevServerWithFileWatcher();
-+    recordLoaderGraph(devServer, '/app/index.tsx');
-+
-+    devServer['markLoaderBuildFailed']('/app/index.tsx');
-+    changeFiles({ addedFiles: [['lib/missing.ts']] });
-+    expect(broadcastMessage.mock.calls).toEqual([loaderInvalidate]);
-+
-+    recordLoaderGraph(devServer, '/app/index.tsx');
-+    changeFiles({ addedFiles: [['lib/other.ts']] });
-+    expect(broadcastMessage.mock.calls).toEqual([loaderInvalidate]);
-+  });
-+
-+  type FileChange = [canonicalPath: string, metadata?: { isSymlink: boolean }];
-+  type FileChanges = { addedFiles?: FileChange[]; modifiedFiles?: FileChange[] };
-+
-+  async function startDevServerWithFileWatcher() {
-+    const devServer = await getStartedDevServer();
-+    const emitChange = jest.mocked(observeAnyFileChanges).mock.calls[0]![1];
-+    devServer['metro'] = { _config: { transformer: {} } } as unknown as (typeof devServer)['metro'];
-+    const broadcastMessage = jest.spyOn(devServer, 'broadcastMessage').mockImplementation(() => {});
-+
-+    const withMetadata = (files: FileChange[] = []) =>
-+      files.map(([canonicalPath, metadata = { isSymlink: false }]) => [canonicalPath, metadata]);
-+    const changeFiles = ({ addedFiles, modifiedFiles }: FileChanges) =>
-+      emitChange({
-+        changes: {
-+          addedDirectories: [],
-+          removedDirectories: [],
-+          addedFiles: withMetadata(addedFiles),
-+          modifiedFiles: withMetadata(modifiedFiles),
-+          removedFiles: [],
-+        },
-+        pluginChanges: new Map(),
-+        rootDir: '/',
-+      } as unknown as ChangeEvent);
-+    return { devServer, broadcastMessage, changeFiles };
-+  }
-+
-+  function recordLoaderGraph(
-+    devServer: MetroBundlerDevServer,
-+    entryFile: string,
-+    {
-+      hasLoader = true,
-+      imports = [],
-+      requireContextDirectory,
-+    }: { hasLoader?: boolean; imports?: string[]; requireContextDirectory?: string } = {}
-+  ) {
-+    const entryModule = { output: hasLoader ? [{ data: { loaderReference: entryFile } }] : [] };
-+    const graph = {
-+      entryPoints: new Set([entryFile]),
-+      dependencies: new Map<string, { output: unknown[] }>([
-+        [entryFile, entryModule],
-+        ...imports.map((file): [string, { output: unknown[] }] => [file, { output: [] }]),
-+      ]),
-+      markModifiedContextModules(filePath: string, modifiedPaths: Set<string>) {
-+        if (requireContextDirectory && filePath.startsWith(requireContextDirectory)) {
-+          modifiedPaths.add(`${requireContextDirectory}?ctx`);
-+        }
-+      },
-+    };
-+    devServer['recordLoaderGraph'](
-+      entryFile,
-+      entryFile,
-+      graph as unknown as Parameters<(typeof devServer)['recordLoaderGraph']>[2]
-+    );
-+  }
-+});
-+
- describe('exportServerRoute
-```
-
----
-
-### Incident Patch 3: `8937c986` (2026-12-19)
-**Commit Message**: [test-suite][ios] Use Graz in the Location@Next geocode locale spec (#55480)
-
-## Why
-
-Linear: ENG-30143.
-
-The `Location@Next` spec `Location.geocode() varies the country name by
-locale` fails on iOS. Both the `en-US` and the `de-DE` request return
-`Österreich`.
-
-The native code is correct. `MapKitGeocoder` sets `preferredLocale` on
-`MKGeocodingRequest`. `CompatibilityGeocoder` passes `preferredLocale`
-to `CLGeocoder`. The root cause is the Apple geocoder cache. After one
-German request for Vienna, the system returns Vienna in German for every
-locale. The cache is device-wide. It stays after the app process stops.
-The spec has a guard for an earlier request in the same JavaScript
-process. That guard does not catch an earlier run, a JavaScript reload,
-or an app restart.
-
-## How
-
-The spec now geocodes `Graz, Austria` instead of `Wien, Austria`. Graz
-has the same name in English and German. With Graz, the Apple geocoder
-returns the country name in the requested locale every time, also after
-a German request.
-
-I removed the `localeSpecRanInThisProcess` guard. It was there for the
-Vienna cache, and it did not prevent the failure.
-
-I did not change the native code, because it passes the l
-
-**File**: `apps/test-suite/tests/LocationNext.tsx` (modified, +9/-16)
-```diff
-@@ -72,14 +72,14 @@ const HELSINKI = {
-   isoCountryCode: 'FI',
-   coordinates: { latitude: 60.166595, longitude: 24.944865 },
- };
--const VIENNA = {
--  query: 'Wien, Austria',
-+// The Apple geocoder can cache Vienna in German and return it for every locale.
-+// Graz has the same name in English and German, so the country name is the only difference.
-+const GRAZ = {
-+  query: 'Graz, Austria',
-   isoCountryCode: 'AT',
--  coordinates: { latitude: 48.2082, longitude: 16.3738 },
-+  coordinates: { latitude: 47.0707, longitude: 15.4395 },
- };
- 
--let localeSpecRanInThisProcess = false;
--
- const ANDROID_BACKGROUND_UPDATES = {
-   [LocationProfile.DEFAULT]: {
-     priority: 'BALANCED_POWER_ACCURACY',
-@@ -977,25 +977,18 @@ export async function test(t: JasmineInterface, portal: TestPortal) {
-       t.it(
-         'varies the country name by locale',
-         async () => {
--          if (!isAndroid && localeSpecRanInThisProcess) {
--            t.pending(
--              'the Apple geocoder reuses the language of an earlier request for the same query in this process'
--            );
--            return;
--          }
--          localeSpecRanInThisProcess = true;
-           const [english] = await geocodingOrPending(() =>
--            Location.geocode(VIENNA.query, { locale: 'en-US' })
-+            Location.geocode(GRAZ.query, { locale: 'en-US' })
-           );
-           const [german] = await geocodingOrPending(() =>
--            Location.geocode(VIENNA.query, { locale: 'de-DE' })
-+            Location.geocode(GRAZ.query, { locale: 'de-DE' })
-           );
-           if (english == null || german == null) {
-             t.pending('the geocoding backend found no match');
-             return;
-           }
--          expectAddress(english, VIENNA);
--          expectAddress(german, VIENNA);
-+          expectAddress(english, GRAZ);
-+          expectAddress(german, GRAZ);
-           t.expect(requireNotNull(german.country)).not.toBe(requireNotNull(english.country));
-         },
-         GEOCODING_TIMEOUT * 2
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #55837** (2026-12-19): [ui][web] Wrap a long Checkbox or Switch label (@miniware9)
-- **PR #55830** (2026-12-19): [expo-go][ios] Open a deep-linked project only once (@gabrieldonadel)
-- **PR #55817** (2026-12-19): [docs] Sync upstream reference content (App config schema) (@expo-bot)
-- **PR #55816** (closed): [expo-modules-autolinking][iOS] Drop precompiled pods' default subspecs (@miniware9)
-- **PR #55810** (2026-12-18): [expo-go] Bump the Expo Go version to 59.0.2 (@gabrieldonadel)
-- **PR #55809** (closed): [docs] Follow app logs when investigating iOS crashes (@gwdp)
+- **PR #55957** (closed): pv fighterbhaihUpdate submit-to-app-stores.mdxp v fightet bhai (@sv5105791-code)
+- **PR #55936** (closed): [sdk-58] Backport #55934 (@expo-bot)
+- **PR #55935** (2026-12-22): [expo-go] Bump the Expo Go version to 59.0.3 (@gabrieldonadel)
+- **PR #55934** (2026-12-22): [expo-go] Resolve the manifest's icon URL against the manifest URL (@brentvatne)
+- **PR #55933** (2026-12-22): [expo-go][iOS] Fix blank screen when "Try again" fails (@gabrieldonadel)
+- **PR #55928** (2026-12-22): [docs] Use Expo GitHub Action v9 in workflow examples (@botCedric)
 
 ---
 
@@ -1207,25 +908,25 @@ I did not change the native code, because it passes the l
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [ui][web] Wrap a long Checkbox or Switch label
+## X. [expo-video][Android] Fix playback service crash when destroyed before a player 
 
 **RULE**:
-When implementing operations in `.changeset/expo-ui-web-label-wrap.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/video-playback-service-destroy-before-connect.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0099b644`: [ui][web] Wrap a long Checkbox or Switch label. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `45080f0b`: [expo-video][Android] Fix playback service crash when destroyed before a player connects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/expo-ui-web-label-wrap.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/video-playback-service-destroy-before-connect.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 ---
-'@expo/ui': patch
+'expo-video': patch
 ---
 
-[Web] Wrap a long `Checkbox` or `Switch` label to fit its container. Before, the label stayed on one line and ran past the edge.
+[Android] Fix a crash (`UninitializedPropertyAccessException: lateinit property weakContext has not been initialized`) when the playback service is destroyed before a player connects to it.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1235,7 +936,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0099b644` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `45080f0b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

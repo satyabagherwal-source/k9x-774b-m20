@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T12:04:31.424Z",
+  "last_updated": "2026-12-23T12:23:08.042Z",
   "total_records": 4677,
   "domains": {
     "A": {
@@ -10420,8 +10420,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "a4f36aa9c360e2cf6c48d0cd41acf5a74bdebe4cfa8e6e09bca5c17adb277332",
-      "created_at": "2026-12-23T03:50:28.326Z"
+      "content_hash": "088504e2a8733b30510c84391cb2c8ea0649151f11e8f90db796bd9f55d676b3",
+      "created_at": "2026-12-23T12:22:58.562Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -12148,8 +12148,8 @@
       "title": "Technical Construction Intelligence: expo/expo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-technical-construction-intelligence-expo-expo-core-invariants.md",
       "repository": "expo/expo",
-      "content_hash": "26a560f022a72954ecb15433fa4544ab61a0a5407aae7e8da6d5e752bbfb8907",
-      "created_at": "2026-12-19T22:45:04.418Z"
+      "content_hash": "adb7b1bb0d625efa15e0c4e16ffba28f2db0f45a34032575970a81704c244606",
+      "created_at": "2026-12-23T12:22:54.305Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants",
@@ -12175,8 +12175,8 @@
       "title": "Technical Construction Intelligence: expo-expo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-learnings-technical-construction-intelligence-expo-expo-learnings-core.md",
       "repository": "expo-expo-learnings",
-      "content_hash": "1add2bf63c21d0baef80fff9504933be69dc83fc54b9ab46ccc39c934c9c9e92",
-      "created_at": "2026-12-19T22:45:19.140Z"
+      "content_hash": "e267c284d6ed9973ccca81c8254533f5ca0ccc62e225b9bf065c54bc63611177",
+      "created_at": "2026-12-23T12:23:05.126Z"
     },
     "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants",
@@ -12988,8 +12988,8 @@
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "repository": "opentofu/opentofu",
-      "content_hash": "8fe74e2f31ce72fc4b792125bebf0e83e7afb5fb30fa9db9e7899d8e8ceffa33",
-      "created_at": "2026-12-22T05:40:55.746Z"
+      "content_hash": "91399d1ef9a9b7eddaf3ed2b4ce9a4198ecf3fd7efd24a918ff4deb3e63d3680",
+      "created_at": "2026-12-23T12:22:54.538Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -30594,8 +30594,8 @@
       "title": "Architecture Intelligence: opentofu-opentofu-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-learnings-architecture-intelligence-opentofu-opentofu-learning.md",
       "repository": "opentofu-opentofu-learnings",
-      "content_hash": "2a91673b0f782d30c0955e9cb1e9cd381db459df727f77b63a4cc08216d8c0c3",
-      "created_at": "2026-12-22T05:41:01.905Z"
+      "content_hash": "2598cc6e5611018a847b4a5799194f2768088fc0f4a00f5b022b70cf6635b50f",
+      "created_at": "2026-12-23T12:23:08.042Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core",
@@ -30702,8 +30702,8 @@
       "title": "Research & Knowledge Intelligence: sensenova/SenseNova-Loop-9B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sensenova-sensenova-loop-9b-research-knowledge-intelligence-sensenova-senseno.md",
       "repository": "sensenova/SenseNova-Loop-9B",
-      "content_hash": "49358c7cc8bce40aa08bdb69132c8e9f73536002063904e521223b8c793f9557",
-      "created_at": "2026-12-17T12:29:32.572Z"
+      "content_hash": "75f0330a4c4a8dd354e0232f53222a48c58675d1232f65a9fa5542189d97f6b9",
+      "created_at": "2026-12-23T12:22:43.657Z"
     },
     "domain_intelligence-research-knowledge-intelligence-internscience-sage-a1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-internscience-sage-a1-5-core-invariants",
@@ -30771,8 +30771,8 @@
       "title": "Research & Knowledge Intelligence: hf-sensenova-sensenova-loop-9b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sensenova-sensenova-loop-9b-learnings-research-knowledge-intelligence-hf-sens.md",
       "repository": "hf-sensenova-sensenova-loop-9b-learnings",
-      "content_hash": "9b0d9a93593a67749ca7f89117998c599a8290abfba974fbd1a81f6ed8417592",
-      "created_at": "2026-12-17T12:29:54.185Z"
+      "content_hash": "113343d1f19b59fe4e5761e48de994c0747f3ed07b83724c2e5a57fbd5bd2016",
+      "created_at": "2026-12-23T12:23:02.669Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-internscience-sage-a1-5-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-internscience-sage-a1-5-learnings-core-invari",

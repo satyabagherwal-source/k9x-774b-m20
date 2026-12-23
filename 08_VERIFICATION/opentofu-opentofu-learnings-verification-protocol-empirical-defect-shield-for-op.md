@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T05:41:01.220Z",
+  "timestamp": "2026-12-23T12:23:07.420Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-opentofu-opentofu-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [opentofu-opentofu-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T05:41:01.220Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T12:23:07.420Z`  
 > **Learning ID**: `LEARN-EVO-opentofu-opentofu-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source**: github ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
-> **Source Version**: `923192f4`  
+> **Source Version**: `4a6a490e`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T05:40:52.805Z  
+> **Timestamp**: 2026-12-23T12:22:51.272Z  
 > **Learning ID**: `learn-github-opentofu-opentofu`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T05:40:52.800Z  
+> **Harvest Timestamp**: 2026-12-23T12:22:51.267Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: OpenTofu lets you declaratively manage your cloud infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 31316 stars
+- **Stars / Engagement**: 31332 stars
 
 ---
 
@@ -1444,78 +1444,285 @@ func consolidateFileAndValue(value, fileName, fieldName string, acceptEmpty bool
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `923192f4` (2026-12-19)
-**Commit Message**: initwd: Avoid some test TempDir problems on Windows
+### Incident Patch 1: `4a6a490e` (2026-12-21)
+**Commit Message**: Sanitize absolute module sources with subdirs when remote
 
-Our recent addition of os.Root objects in modules means that we can now
-potentially still have a directory handle open when a test ends, which
-upsets temporary directory cleanup on Windows.
+This prevents `/proc/` path traversal from remote modules as
+detailed in
+https://github.com/opentofu/opentofu/security/advisories/GHSA-3mc8-9hxh-qf8w
 
-initwd is already having problems with this, so this is an attempt to
-surgically fix those specific problems. We may wish to try for a broader
-version of this at some point so that we're less likely to encounter
-similar problems elsewhere, but keeping this narrow at first makes it
-easier to backport to the v1.12 and v1.13 maintenance branches. (and it's
-also possible that the equivalent of the package root constraints for the
-new runtime will work in a different way that avoids this problem anyway.)
+Ideally, we'd be able to keep the path the same and detect the jiggery
+pokery as with
+https://github.com/opentofu/opentofu/security/advisories/GHSA-6v8p-grxf-g7q5.
 
-Signed-off-by: Martin Atkins <[REDACTED_EMAIL]>
+However, due to quirks in the module installation process and trying
+to make this backport friendly, the safest thing to do is prevent
+these class of attacks from making it out of the configs package in the
+first place. By re-writing the module source early on, we ensure that
+we hit the same protections as the intended path of the initial fix.
 
-**File**: `internal/initwd/from_module.go` (modified, +8/-0)
+Overall there is a *very small* chance that is triggered by someone's
+real-world workflow, but the people who use module sources in this way
+is vanishingly small and are unlikely to be materially impacted by these
+changes.
+
+Co-Authored-By: Andrei Ciobanu <[REDACTED_EMAIL]>
+Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
+
+**File**: `internal/configs/config_build.go` (modified, +3/-1)
 ```diff
-@@ -280,6 +280,14 @@ func DirFromModule(ctx context.Context, loader configload.Loader, rootDir, modul
- 						continue
- 					}
- 				}
-+
-+				// We know we're not retaining mod after we've done this work,
-+				// so we might as well close its PackageRoot proactively:
-+				// nothing could use it after this point anyway.
-+				if mod.PackageRoot != nil {
-+					// this is just best-effort, so we ignore errors
-+					_ = mod.PackageRoot.Close()
-+				}
- 			}
+@@ -80,7 +80,9 @@ func symbolLoader(ctx context.Context, parentPath addrs.Module, walker ModuleWal
+ 		// Decode source
+ 		var sourceAddrRaw string
+ 		diags := gohcl.DecodeExpression(call.Source, nil, &sourceAddrRaw)
+-		sourceAddr, moreDiags := decodeSourceAddrRaw("symbol", sourceAddrRaw, call.VersionAttr != nil, call.Source.Range())
++		// NOTE: The sanitizeDir argument is intentionally nil here as symbol libraries do not allow static evaluation
++		// for module package sources.
++		sourceAddr, moreDiags := decodeSourceAddrRaw("symbol", sourceAddrRaw, call.VersionAttr != nil, call.Source.Range(), nil)
+ 		diags = diags.Extend(moreDiags)
  
- 			retManifest[""] = modsdir.Record{
+ 		// Decode version
 ```
 
-**File**: `internal/initwd/from_module_test.go` (modified, +14/-0)
+**File**: `internal/configs/module_call.go` (modified, +92/-2)
 ```diff
-@@ -205,6 +205,7 @@ func TestDirFromModule_submodules(t *testing.T) {
- 	if assertNoDiagnostics(t, tfdiags.Diagnostics{}.Append(loadDiags)) {
- 		return
+@@ -9,6 +9,9 @@ import (
+ 	"context"
+ 	"errors"
+ 	"fmt"
++	"log"
++	"path/filepath"
++	"strings"
+ 
+ 	"github.com/hashicorp/hcl/v2"
+ 	"github.com/hashicorp/hcl/v2/hclsyntax"
+@@ -199,21 +202,108 @@ func (mc *ModuleCall) decodeStaticSource(ctx context.Context, eval *StaticEvalua
+ 	if !diags.HasErrors() {
+ 		// NOTE: This code was originally executed as part of decodeModuleBlock and is now deferred until we have the config merged and static context built
+ 		var moreDiags hcl.Diagnostics
+-		mc.SourceAddr, moreDiags = decodeSourceAddrRaw("module", mc.SourceAddrRaw, mc.VersionAttr != nil, mc.Source.Range())
++		var sanitizeDir *string
++		if eval.cfg != nil && eval.cfg.PackageRoot != nil {
++			// If we are under a remote package root, we may need to apply additional refinements based
++			// on the caller's source dir.
++			sanitizeDir = new(eval.cfg.SourceDir)
++		}
++		mc.SourceAddr, moreDiags = decodeSourceAddrRaw("module", mc.SourceAddrRaw, mc.VersionAttr != nil, mc.Source.Range(), sanitizeDir)
+ 		diags = diags.Extend(moreDiags)
  	}
-+	defer closeAllRoots(t, config) // to make sure the TempDir can be cleaned up on Windows systems
- 	wantTraces := map[string]string{
- 		"":                "in root module",
- 		"child_a":         "in child_a module",
-@@ -384,3 +385,16 @@ func TestDirFromModule_rel_submodules(t *testing.T) {
- 	})
- 	assertResultDeepEqual(t, gotTraces, wantTraces)
+ 
+ 	return diags
+ }
+ 
+-func decodeSourceAddrRaw(blockName string, sourceAddrRaw string, hasVersion bool, rng hcl.Range) (addrs.ModuleSource, hcl.Diagnostics) {
++func sanitizeSource(sourceAddr addrs.ModuleSource, fullPath, sanitizeDir string) (addrs.ModuleSource, error) {
++	givenPath, err := filepath.EvalSymlinks(fullPath)
++	if err != nil {
++		log.Printf("[DEBUG] Unable to follow module source %s: %s", fullPath, err.Error())
++		return sourceAddr, nil
++	}
++
++	rootPath, err := filepath.Abs(sanitizeDir)
++	if err != nil {
++		log.Printf("[DEBUG] Unable to determine absolute path %s: %s", sanitizeDir, err.Error())
++		return sourceAddr, nil
++	}
++	rootRelPath, err := filepath.Rel(rootPath, givenPath)
++	if err != nil {
++		log.Printf("[DEBUG] Unable to determine relative path %s -> %s: %s", rootPath, givenPath, err.Error())
++		return sourceAddr, nil
++	}
++	source := "./" + rootRelPath
++	log.Printf("[WARN] Rewriting module source path from %s to %s", sourceAddr.String(), source)
++	return addrs.ParseModuleSource(source)
++}
++
++func sanitizeRemoteSource(sourceAddr addrs.ModuleSource, sanitizeDir string) (addrs.ModuleSource, error) {
++	addr, ok := sourceAddr.(addrs.ModuleSourceRemote)
++	if !ok || addr.Subdir == "" {
++		// Not a remote module (local or registry), nothing to manipulate
++		// We intentionally have the Subdir check in here to limit the blast radius of
++		// the santiziation.  As this is chained with sanitizeLocalSource, any
++		// potential symlink outside of the the expected locations is handled via that path.
++		return sourceAddr, nil
++	}
++	packageAddr := addr.Package
++	pkgLoc := packageAddr.String()
++
++	filePrefix := "file://"
++	pkgLoc, hasPrefix := strings.CutPrefix(pkgLoc, filePrefix)
++	if !hasPrefix {
++		filePrefix = "file::" + filePrefix
++		pkgLoc, hasPrefix = strings.CutPrefix(pkgLoc, filePrefix)
++	}
++	if !hasPrefix {
++		return sourceAddr, nil
++	}
++
++	// If we have made it through the above checks, the only
++	// possible module source is a remote "file://" path with a Subdir.
++	// In practice we *DO NOT* expect anyone to be using this pattern
++	// where a remote module pulls in a "file://" remote module.
++	//
++	// In this scenario, we need to try to turn this into a proper relative path
++	// in order for the filepathForRoot security fix to hook it correctly.
++	//
++	// This has a small chance to break or confuse users that may hit this pattern,
++	// but in practice we think that this potential minor breakage is a valid
++	// trade off for the security we gain.
++	//
++	// Example source we are trying to manipulate:
++	// source = "/proc/self/root//proc/self/cwd/.terraform/modules/a/stage2"
++	// source = "file::/proc/self/root//proc/self/cwd/.terraform/modules/a/stage2"
++
++	log.Printf("[WARN] Detected absolute module source path from remote module caller %s", sourceAddr.String())
++
++	fullPath := filepath.Join(pkgLoc, addr.Subdir)
++	return sanitizeSource(sourceAddr, fullPath, sanitizeDir)
++}
++
++func sanitizeLocalSource(sourceAddr addrs.ModuleSource, sanitizeDir string) (addrs.ModuleSource, error) {
++	addr, ok := sourceAddr.(addrs.ModuleSourceLocal)
++	if !ok {
++		return sourceAddr, nil
++	}
++	return sanitizeSource(sourceAddr, filepath.Join(sanitizeDir, addr.String()), sanitizeDir)
++}
++
++func decodeSourceAddrRaw(blockName string, sourceAddrRaw string, hasVersion bool, rng hcl.Range, sanitizeDir *string) (addrs.ModuleSource, hcl.Diagnostics) {
+ 	var diags hcl.Diagnostics
+ 	var sourceAddr addrs.ModuleSource
+ 	var err error
+ 	if hasVersion {
+ 		sourceAddr, err = addrs.ParseModuleSourceRegistry(sourceAddrRaw)
+ 	} else {
+ 		sourceAddr, err = addrs.ParseModuleSource(sourceAddrRaw)
++
++		if err == nil && sanitizeDir != nil {
++			sourceAddr, err = sanitizeRemoteSource(sourceAddr, *sanitizeDir)
++			if err != nil {
++				sourceAddr, err = sanitizeLocalSource(sourceAddr, *sanitizeDir)
++			}
++		}
+ 	}
+ 	if err != nil {
+ 		// NOTE: We leave SourceAddr as nil for any situation where the
+```
+
+**File**: `internal/configs/module_call_test.go` (modified, +92/-0)
+```diff
+@@ -7,6 +7,7 @@ package configs
+ 
+ import (
+ 	"os"
++	"path/filepath"
+ 	"runtime"
+ 	"strings"
+ 	"testing"
+@@ -442,3 +443,94 @@ variable "path" {
+ 		})
+ 	}
  }
 +
-+func closeAllRoots(t *testing.T, cfg *configs.Config) {
-+	t.Helper()
-+	if root := cfg.Module.PackageRoot; root != nil {
-+		err := root.Close()
-+		if err != nil {
-+			t.Errorf("failed to close %s: %s", root.Name(), err)
-+		}
++// Ensure that any remote absolute module source packages
++// with subdirs are relativeized where possible.  This is for
++// https://github.com/opentofu/opentofu/security/advisories/GHSA-7v4f-q534-2332
++// and ensures remote modules can't fake a remote module as local to bypass
++// security protections.
++func Test_sanitizeRemoteSource(t *testing.T) {
++	localDir := t.TempDir()
++	modulesDir := t.TempDir()
++
++	if runtime.GOOS == "windows" {
++		t.Skip("symlinks are handled differently on windows systems")
 +	}
-+	for _, child := range cfg.Children {
-+		closeAllRoots(t, child)
++
++	other := "other"
++	otherInModules := filepath.Join(modulesDir, other)
++	if err := os.Mkdir(otherInModules, 0755); err != nil {
++		t.Fatal(err)
++	}
++
++	cases := []struct {
++		name   string
++		source string
++		local  string
++		remote string
++	}{{
++		name:   "dir passthrough",
++		source: "./local",
++		local:  "./local",
++		remote: "./local",
++	}, {
++		name:   "abs dir passthrough",
++		source: localDir,
++		local:  "file://" + localDir,
++		remote: "file://" + localDir,
++	}, {
++		name:   "abs dir with subdir",
++		source: modulesDir + "//" + other,
++		// When part of a local module chain, we don't perform these module source rewrites
++		local: "file://" + modulesDir + "//" + other,
++		// When part of a remote module chain, we perform these module source rewrites
++		remote: "./" + other,
++	}, {
++		name:   "file1 abs dir with subdir",
++		source: "file://" + modulesDir + "//" + other,
++		// When part of a local module chain, we don't perform these module source rewrites
++		local: "file://" + modulesDir + "//" + other,
++		// When part of a remote module chain, we perform these module source rewrites
++		remote: "./" + other,
++	}, {
++		name:   "file2 abs dir with subdir",
++		source: "file::" + modulesDir + "//" + other,
++		// When part of a local module chain, we don't perform these module source rewrites
++		local: "file::file://" + modulesDir + "//" + other,
++		// When part of a remote module chain, we perform these module source rewrites
++		remote: "./" + other,
++	}, {
++		name:   "file3 abs dir with subdir",
++		source: "file::file://" + modulesDir + "//" + other,
++		// When part of a local module chain, we don't perform these module source rewrites
++		local: "file::file://" + modulesDir + "//" + other,
++		// When part of a remote module chain, we perform these module source rewrites
++		remote: "./" + other,
++	}, {
++		name:   "remote passthrough",
++		source: "s3://foo/bar//baz",
++		local:  "s3://foo/bar//baz",
++		remote: "s3://foo/bar//baz",
++	}}
++
++	for _, tc := range cases {
++		t.Run(tc.name+"(local)", func(t *testing.T) {
++			src, err := decodeSourceAddrRaw("module", tc.source, false, hcl.Range{}, nil)
++			if err != nil {
++				t.Fatal(err)
++			}
++			if src.String() != tc.local {
++				t.Errorf("Expected %q, got %q", tc.local, src.String())
++			}
++		})
++		t.Run(tc.name+"(remote)", func(t *testing.T) {
++			src, err := decodeSourceAddrRaw("module", tc.source, false, hcl.Range{}, &modulesDir)
++			if err != nil {
++				t.Fatal(err)
++			}
++			if src.String() != tc.remote {
++				t.Errorf("Expected %q, got %q", tc.remote, src.String())
++			}
++		})
 +	}
 +}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4985** (2026-12-22): [backport][v1.12] Sanitize absolute module sources with subdirs when remote (@cam72cam)
+- **PR #4984** (2026-12-22): [backport][1.13] Sanitize absolute module sources with subdirs when remote and release (@cam72cam)
+- **PR #4983** (2026-12-22): Sanitize absolute module sources with subdirs when remote (@cam72cam)
 - **PR #4981** (2026-12-21): [backport][v1.12]oss: use V4 signature in auth header (@lbordowitz)
 - **PR #4980** (2026-12-21): [backport][1.12] initwd: Avoid some test TempDir problems on Windows (@cam72cam)
 - **PR #4979** (2026-12-21): [backport][1.13] initwd: Avoid some test TempDir problems on Windows (@cam72cam)
-- **PR #4974** (2026-12-21): initwd: Avoid some test TempDir problems on Windows (@apparentlymart)
-- **PR #4971** (2026-12-21): [Backport][1.13] oss: use V4 signature in auth header (@lbordowitz)
-- **PR #4969** (2026-12-17): Version 1.13.12 (@cam72cam)
 
 ---
 
@@ -1535,38 +1742,33 @@ Signed-off-by: Martin Atkins <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. initwd: Avoid some test TempDir problems on Windows
+## X. Sanitize absolute module sources with subdirs when remote
 
 **RULE**:
-When implementing operations in `internal/initwd/from_module.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/configs/config_build.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `923192f4`: initwd: Avoid some test TempDir problems on Windows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4a6a490e`: Sanitize absolute module sources with subdirs when remote. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/initwd/from_module.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/configs/config_build.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-
-				// We know we're not retaining mod after we've done this work,
-				// so we might as well close its PackageRoot proactively:
-				// nothing could use it after this point anyway.
-				if mod.PackageRoot != nil {
-					// this is just best-effort, so we ignore errors
-					_ = mod.PackageRoot.Close()
-				}
+		// NOTE: The sanitizeDir argument is intentionally nil here as symbol libraries do not allow static evaluation
+		// for module package sources.
+		sourceAddr, moreDiags := decodeSourceAddrRaw("symbol", sourceAddrRaw, call.VersionAttr != nil, call.Source.Range(), nil)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+		sourceAddr, moreDiags := decodeSourceAddrRaw("symbol", sourceAddrRaw, call.VersionAttr != nil, call.Source.Range())
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `923192f4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4a6a490e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

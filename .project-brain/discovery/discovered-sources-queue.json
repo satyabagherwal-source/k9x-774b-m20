@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T12:04:28.689Z",
+  "updated_at": "2026-12-23T12:23:07.135Z",
   "stats": {
-    "total_discovered": 21995,
-    "approved_pending_harvest": 20917,
+    "total_discovered": 22001,
+    "approved_pending_harvest": 20923,
     "harvested_count": 0,
     "rejected_count": 1078,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20869,
+      "COMMUNITY_AND_EXPERT": 20875,
       "OFFICIAL_DOCUMENTATION": 669,
       "STANDARDS_AND_SPECIFICATIONS": 255,
       "ENGINEERING_BLOGS": 12,
@@ -476376,6 +476376,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
         "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-DD27F3D5A7AA": {
+      "id": "SRC-DD27F3D5A7AA",
+      "url": "https://github.com/expo/expo/pull/55876",
+      "title": "https://github.com/expo/expo/pull/55876",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T12:23:03.605Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expo-expo-learnings.md",
+        "fileName": "expo-expo-learnings.md"
+      }
+    },
+    "SRC-8985D6689F21": {
+      "id": "SRC-8985D6689F21",
+      "url": "https://github.com/expo/expo/actions/runs/50943554003",
+      "title": "https://github.com/expo/expo/actions/runs/50943554003",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T12:23:03.842Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expo-expo-learnings.md",
+        "fileName": "expo-expo-learnings.md"
+      }
+    },
+    "SRC-115534C20A6A": {
+      "id": "SRC-115534C20A6A",
+      "url": "https://github.com/expo/expo/blob/main/guides/Expo%2",
+      "title": "https://github.com/expo/expo/blob/main/guides/Expo%2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T12:23:04.214Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expo-expo-learnings.md",
+        "fileName": "expo-expo-learnings.md"
+      }
+    },
+    "SRC-680761E4CF34": {
+      "id": "SRC-680761E4CF34",
+      "url": "https://github.com/opentofu/opentofu/security/advisories/GHSA-3mc8-9hxh-qf8w",
+      "title": "https://github.com/opentofu/opentofu/security/advisories/GHSA-3mc8-9hxh-qf8w",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T12:23:06.686Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
+        "fileName": "opentofu-opentofu-learnings.md"
+      }
+    },
+    "SRC-80D137103B31": {
+      "id": "SRC-80D137103B31",
+      "url": "https://github.com/opentofu/opentofu/security/advisories/GHSA-6v8p-grxf-g7q5",
+      "title": "https://github.com/opentofu/opentofu/security/advisories/GHSA-6v8p-grxf-g7q5",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T12:23:06.917Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
+        "fileName": "opentofu-opentofu-learnings.md"
+      }
+    },
+    "SRC-3D31064E2059": {
+      "id": "SRC-3D31064E2059",
+      "url": "https://github.com/opentofu/opentofu/security/advisories/GHSA-7v4f-q534-2332",
+      "title": "https://github.com/opentofu/opentofu/security/advisories/GHSA-7v4f-q534-2332",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T12:23:07.135Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
+        "fileName": "opentofu-opentofu-learnings.md"
       }
     }
   }
