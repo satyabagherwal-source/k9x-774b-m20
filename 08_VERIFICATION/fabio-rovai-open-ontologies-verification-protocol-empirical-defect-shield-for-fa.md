@@ -4,22 +4,22 @@
 {
   "source_repository": "fabio-rovai/open-ontologies",
   "source_url": "https://github.com/fabio-rovai/open-ontologies",
-  "source_version": "b4cf8549",
+  "source_version": "8f10ad6f",
   "license": "MIT",
-  "timestamp": "2026-12-22T06:52:52.996Z",
+  "timestamp": "2026-12-23T13:55:47.230Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-fabio-rovai-open-ontologies",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) (Revision: `b4cf8549`).  
-> **License**: MIT | **Timestamp**: `2026-12-22T06:52:52.996Z`  
+> **Provenance**: Harvested from [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) (Revision: `8f10ad6f`).  
+> **License**: MIT | **Timestamp**: `2026-12-23T13:55:47.230Z`  
 > **Learning ID**: `learn-github-fabio-rovai-open-ontologies`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `fabio-rovai/open-ontologies` (Commit: `b4cf8549`)
+- **Target Repository**: `fabio-rovai/open-ontologies` (Commit: `8f10ad6f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T06:52:50.722Z  
+> **Harvest Timestamp**: 2026-12-23T13:55:45.139Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Plan, apply and roll back changes to a production ontology, with a blast radius report and a proof an auditor can re-check.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 3493 stars
+- **Stars / Engagement**: 3557 stars
 
 ---
 
@@ -500,6 +500,13 @@ No compilation, no native build step: pyoxigraph ships the Oxigraph engine as a
 prebuilt wheel, so everything here is pure Python glue around it. This module is
 deliberately MCP-free so it can be unit-tested in isolation; server.py wires it
 to the MCP transport.
+
+A pyoxigraph store respells a literal of an XSD value type when it is inserted
+(`"01"^^xsd:nonNegativeInteger` comes back as `"1"^^xsd:integer`), so the engine
+loads through `AsWrittenStore` and reads terms back through it: what is reasoned
+over, counted, dumped, saved and converted is what the document wrote (#515).
+SPARQL goes to the pyoxigraph store underneath and has that store's spelling;
+`as_written.py` says why that part cannot be changed here.
 """
 
 from __future__ import annotations
@@ -508,6 +515,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import pyoxigraph as ox
+
+from .as_written import AsWrittenStore
 
 # Map friendly format names to Oxigraph RdfFormat values.
 _FORMATS = {
@@ -571,7 +580,10 @@ class OntologyEngine:
     """A single in-memory ontology store with the core lifecycle operations."""
 
     def __init__(self) -> None:
-        self.store = ox.Store()
+        # `written` is what every read of a term goes through. `store` is the
+        # pyoxigraph store inside it, which SPARQL runs against.
+        self.written = AsWrittenStore()
+        self.store = self.written.store
 
     # ---- validation -------------------------------------------------------
     @staticmethod
@@ -587,16 +599,16 @@ class OntologyEngine:
     # ---- load / clear -----------------------------------------------------
     def load(self, data: str, fmt: str = "turtle") -> int:
         """Load RDF text into the store; return total triple count afterwards."""
-        self.store.load(data.encode("utf-8"), format=resolve_format(fmt))
-        return len(self.store)
+        self.written.load(data.encode("utf-8"), resolve_format(fmt))
+        return len(self.written)
 
     def load_path(self, path: str, fmt: str | None = None) -> int:
         p = Path(path)
         rdf_format = resolve_format(fmt) if fmt else ox.RdfFormat.from_extension(p.suffix.lstrip("."))
         if rdf_format is None:
             raise ValueError(f"cannot infer format from {path!r}; pass fmt explicitly")
-        self.store.load(path=str(p), format=rdf_format)
-        return len(self.store)
+        self.written.load(path=str(p), format=rdf_format)
+        return len(self.written)
 
     def load_rows(
         self,
@@ -614,12 +626,12 @@ class OntologyEngine:
         return self.load(ntriples, "ntriples")
 
     def clear(self) -> None:
-        self.store.clear()
+        self.written.clear()
 
     # ---- stats ------------------------------------------------------------
     def stats(self) -> dict[str, int]:
         return {
-            "triples": len(self.store),
+            "triples": len(self.written),
             "classes": self._count(
                 f"SELECT (COUNT(DISTINCT ?c) AS ?n) WHERE {{ ?c a ?t "
                 f"VALUES ?t {{ <{OWL_CLASS}> <{RDFS_CLASS}> }} }}"
@@ -641,7 +653,11 @@ class OntologyEngine:
 
     # ---- query ------------------------------------------------------------
     def query(self, sparql: str) -> dict:
-        """Run SPARQL. Returns a typed dict for SELECT / ASK / CONSTRUCT/DESCRIBE."""
+        """Run SPARQL. Returns a typed dict for SELECT / ASK / CONSTRUCT/DESCRIBE.
+
+        The pyoxigraph store answers, so a literal is matched by value and comes
+        back in that store's spelling, not always the document's.
+        """
         result = self.store.query(sparql)
         if isinstance(result, ox.QueryBoolean):
             return {"type": "boolean", "boolean": bool(result)}
@@ -670,25 +686,24 @@ class OntologyEngine:
         rdf_format = resolve_format(fmt) if fmt else ox.RdfFormat.from_extension(p.suffix.lstrip("."))
         if rdf_format is None:
             raise ValueError(f"cannot infer format from {path!r}; pass fmt explicitly")
-        _dump(self.store, str(p), rdf_format)
+        _dump(self.written, str(p), rdf_format)
         return str(p)
 
     def dump(self, fmt: str = "turtle") -> str:
         """Serialize the loaded store, using the default graph for triple formats."""
-        out = _dump(self.store, None, resolve_format(fmt))
+        out = _dump(self.written, None, resolve_format(fmt))
         return out.decode("utf-8") if isinstance(out, (bytes, bytearray)) else str(out)
 
     def dump_union(self) -> str:
         """Serialize the union of the default and named graphs as Turtle."""
-        triples = self.store.query(
-            "CONSTRUCT WHERE { ?s ?p ?o }", use_default_graph_as_union=True
-        )
-        return triples.serialize(format=ox.RdfFormat.TURTLE).decode("utf-8")
+        # A triple held in two graphs is one triple of the union.
+        triples = dict.fromkeys(quad.triple for quad in self.written)
+        return ox.serialize(triples, format=ox.RdfFormat.TURTLE).decode("utf-8")
 
     @staticmethod
     def convert(data: str, from_fmt: str, to_fmt: str) -> str:
-        tmp = ox.Store()
-        tmp.load(data.encode("utf-8"), format=resolve_format(from_fmt))
+        tmp = AsWrittenStore()
+        tmp.load(data.encode("utf-8"), resolve_format(from_fmt))
         out = _dump(tmp, None, resolve_format(to_fmt))
         return out.decode("utf-8") if isinstance(out, (bytes, bytearray)) else str(out)
 
@@ -712,22 +727,7 @@ class OntologyEngine:
 
     # ---- lint -------------------------------------------------------------
     def lint(self) -> dict:
-        """Cheap structural hygiene checks: missing labels, domains, ranges."""
-        missing_labels = self._terms(
-            f"SELECT DISTINCT ?c WHERE {{ ?c a ?t VALUES ?t {{ <{OWL_CLASS}> <{RDFS_CLASS}> }} "
-            "FILTER NOT EXISTS {{ ?c <http://www.w3.org/2000/01/rdf-schema#label> ?l }} }"
-        )
-        missing_domain = self._terms(
-            f"SELECT DISTINCT ?p WHERE {{ ?p a ?t VALUES ?t {{ {_PROPERTY_VALUES} }} "
-            "FILTER NOT EXISTS {{ ?p <http://www.w3.org/2000/01/rdf-schema#domain> ?d }} }"
-        )
-        missing_range = self._terms(
-            f"SELECT DISTINCT ?p WHERE {{ ?p a ?t VALUES ?t {{ {_PROPERTY_VALUES} }} "
-            "FILTER NOT EXISTS {{ ?p <http://www.w3.org/2000/01/rdf-schema#range> ?r }} }"
-        )
-        issues = (
-            [{"rule": "missing-label", "term": t} for t in missing_labels]
-            + [{"rule": "missing-domain", "te
+        """Cheap structural hygiene 
 ```
 
 ### Core Architecture Module: `src/borderline_loop.rs`
@@ -1812,11 +1812,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #510** (2026-12-21): **is_daemon_alive reads a pid above i32::MAX as a process group, so a pid that cannot exist can read as alive**
-  *Symptoms*: Seen on v2.2.0 (commit fa0a10f2), unix.  `is_daemon_alive` in `src/daemon.rs` takes a `u32` and calls `libc::kill(pid as libc::pid_t, 0)`. A pid above `i32::MAX` wraps to a negative `pid_t`, and `kill` with a negative pid asks about a process group, or about every process the user may signal when it is `-1`. The function rejects `0` only, though its comment says a non-positive pid is rejected.  Case: `is_daemon_alive(u32::MAX)`.  Expected: `false`. No process has that pid.  Actual: `true`. The cast gives `-1` and `kill(-1, 0)` returns 0.  Two tests depend on this. `daemon::tests::a_pid_that_cannot_exist_is_not_alive` and `daemon::tests::a_stale_daemon_file_is_detectable_as_stale` use `u32::MAX - 1`, which the cast turns into `-2`, process group 2. They pass where no process group 2 exists (macOS, the hosted runners) and fail where one does. #500 reports both failing in a Debian container, which fits this; I have not reproduced that environment.  In use, a `daemon.json` holding a pid above `i32::MAX` can read as a live daemon, so the stale file is kept and a command is proxied to it. `daemon stop` is not affected: it checks the command line of the pid with `ps` before it signals, and signals through `kill <pid>` in decimal. 
+- **Issue #541** (2026-12-23): **The tool count test does not read N-tool, a count split over a line end, or more than one word before tools**
+  *Symptoms*: ## What happens  `no_file_states_a_tool_count_this_build_cannot_justify` in `tests/readme_claims_test.rs` fails when a file states a tool total the server does not have. It reads a number followed by the word `tools`, with a qualifier such as `MCP` allowed between them. Three other ways of writing the same total go unread.  ## Reproduce  Append one sentence to `docs/reasoning.md`, run the test, remove the sentence. The server registers 124 tools and a default build advertises 116, so 113 is wrong in every case.  | sentence appended | result | |---|---| | `A sentence with a planted count: 113 MCP tools here.` | FAILED, as it should | | `... the full 113-tool engine here.` | ok | | `... 113 registered tools here.` | ok | | `... 113 MCP` then a line break, then `tools here.` | ok |  ```sh cargo test --test readme_claims_test no_file_states_a_tool_count ```  The first form in the wild: `python/README.md` said "the full 100-tool engine" until it was corrected by hand, and the test had been passing.  A smaller fault in the same test: the failure message quotes the line after the qualifier has been taken out. For the first sentence above it prints  ``` docs/reasoning.md:233: "113 tool" (A sentence with a planted count: 113 tools here.) ```  and the file says `113 MCP tools here.`, so searching the file for the quoted text finds nothing. The line number is right.  ## Why it matters  Three files stated totals the server had outgrown (110, 109 and 113) before the test was extended to r
 
-- **Issue #509** (2026-12-21): **oo-cert rejects the engine's own certificate when owl:sameAs touches an owl:intersectionOf or owl:unionOf list (cls-int1, cls-int2, cls-uni)**
-  *Symptoms*: Seen on v2.2.0 (commit fa0a10f2, release binary aarch64-apple-darwin).  Case:  ```turtle @prefix : <http://example.org/> . @prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . :C owl:intersectionOf ( :A :B ) . :Sub rdfs:subClassOf :A . :x a :Sub , :B . :A owl:sameAs :A2 . ```  then `batch`: `load`, `reason --profile owl-rl-ext --certificate cert`, then `oo-cert cert/asserted.tsv cert/derivations.tsv`.  Expected: `"ok":true`. The checker accepts the certificate the engine wrote.  Actual: `"ok":false`, `"first_rejected":5`, `"rule":"cls-int1"`, conclusion `:x rdf:type :C`. The step cites `_:cell rdf:first :A2`, which eq-rep-o concluded from `:A owl:sameAs :A2`, and the checker reads list cells from the asserted graph only. The conclusion is entailed; the derivation recorded for it cannot be checked.  The same happens on three more paths, each with `owl-rl-ext` and each rejected by `oo-cert`:  - `cls-int1` through the axiom triple: `:C owl:intersectionOf ( :A :B ) . :C owl:sameAs :C2 . :Sub rdfs:subClassOf :A . :x a :Sub , :B .` The step for `:x a :C2` cites `:C2 owl:intersectionOf _:l`, which eq-rep-s concluded. - `cls-int2`: `:C owl:intersectionOf ( :A :B ) . :A owl:sameAs :A2 . :Sub rdfs:subClassOf :C . :x a :Sub .` The step for `:x a :A2` cites the rewritten cell. - `cls-uni`: `:C owl:unionOf ( :A :B ) . :A owl:sameAs :A2 . :Sub rdfs:subClassOf :A . :x a :Sub .` The step for `:x a :C` cites the rewritten cell.  Cause: the fi
+- **Issue #539** (2026-12-23): **workflow_guidance_test reads a skill file as one text and misses a workflow that drops onto_defects**
+  *Symptoms*: ## What happens  `tests/workflow_guidance_test.rs` is meant to fail when a guide reaches `onto_reason` without naming `onto_defects` first. For a skill file it compares the first mention of each name in the whole file. A skill file holds several workflows, so once one of them names `onto_defects` early, the others can lose the step and the test still passes.  ## Reproduce  Delete the data pipeline step in `SKILL.md` that names the check:  ``` 4. `onto_defects`, then `onto_dlp_boundary` -- look for declarations that contradict each other, and learn which axioms the rules cannot see ```  ```sh cargo test --test workflow_guidance_test # test result: ok. 2 passed ```  The pipeline now goes from `onto_shacl` straight to `onto_reason`, and the test passes because the Verify section further up names `onto_defects` before any `onto_reason`.  ## Why  ```rust fn assert_checks_first(name: &str, text: &str) {     let Some(reason) = first_reason(text) else { return };     let defects = text.find("onto_defects") ...     assert!(defects < reason, ...); } ```  is called once per skill file with the whole file as `text`. For the prompts the test is sound, because each prompt is cut out and checked on its own.  ## What would fix it  Check each numbered workflow of a skill file on its own, the way the prompts are split. Or say in the test header that a skill file is checked as one text and what that cannot see. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1833,233 +1833,374 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b4cf8549` (2026-12-21)
-**Commit Message**: Merge pull request #511 from fabio-rovai/land/dec21-fixes
+### Incident Patch 1: `a04e5415` (2026-12-23)
+**Commit Message**: Debug and test builds keep line tables only
 
-prp-spo2, list-rule certificates, cls-int1 over the empty list, daemon pid check, vite advisory, evidence-receipts skill
+Every file under tests/ is its own test binary, and each one carried full
+debug information. With debug = "line-tables-only" in [profile.dev], a
+panic's backtrace still names the file and line, and release builds are
+unchanged.
 
-**File**: `.github/workflows/ci.yml` (modified, +4/-0)
+Measured on macOS aarch64 with a fresh target directory and one full
+cargo test --no-run each way: the target directory went from 17.9 GiB to
+16.6 GiB (7.3% smaller), target/debug/deps from 14.0 GiB to 12.6 GiB
+(9.9% smaller), and the build took 114 s against 144 s. The full suite
+passes on the new setting: 295 test binaries, 2,755 tests, 0 failed.
+
+**File**: `Cargo.toml` (modified, +7/-0)
 ```diff
-@@ -717,6 +717,10 @@ jobs:
-           save-if: ${{ github.ref == 'refs/heads/main' }}
-       - name: Certify every shipped ontology through the proved checker
-         run: OO_REQUIRE_FIXTURES=1 cargo test --test lean_certificate_test -- --nocapture
-+      - name: Check the property-chain rule through the proved checker
-+        # prp-spo2 (#504). Four of its tests run `oo-cert` over certificates the
-+        # engine wrote and over forged ones, and would skip without lake.
-+        run: OO_REQUIRE_FIXTURES=1 cargo test --test prp_spo2_test -- --nocapture
-       - name: Check the verified SHACL Core evaluator against the W3C suite
-         # This job used to run a bare `lake build` while `Shacl` was not a
-         # default target, so the SHACL proofs did not compile at the commit
+@@ -183,3 +183,10 @@ proptest = "1"
+ # `[dependencies]` then moves to that release.
+ [patch.crates-io]
+ oxigraph = { git = "https://github.com/fabio-rovai/oxigraph.git", rev = "0a5c00d21c239f9d5e4d4df767d120f458a11630" }
++
++# Debug and test builds keep line tables and nothing more, so a panic's
++# backtrace still names the file and line, while each test binary (every file
++# under tests/ is one) stops carrying full debug information. Release builds
++# are unchanged.
++[profile.dev]
++debug = "line-tables-only"
 ```
 
-**File**: `CHANGELOG.md` (modified, +52/-0)
-```diff
-@@ -4,6 +4,58 @@ All notable changes to Open Ontologies are documented here.
- 
- ## [Unreleased]
- 
-+### Added
-+
-+- **The reasoner now evaluates `prp-spo2` (#504).** The OWL 2 RL rule for
-+  `owl:propertyChainAxiom` is now evaluated at `owl-rl` and `owl-rl-ext`.
-+  Before this change, the reasoner did not evaluate `prp-spo2`: from
-+  `:t owl:propertyChainAxiom ( :r :s )`, `:a :r :b` and `:b :s :c` it
-+  concluded nothing, and now it concludes `:a :t :c`. The rule table is now
-+  34 of OWL 2 RL's 78 rules.
-+
-+  In the case of `prp-spo2`, the certificate cites the axiom triple, the list
-+  cells and the path, and `oo-cert` checks them. The axiom and its list are
-+  read from the asserted triples only. If the chain is empty, then it
-+  concludes nothing. If the chain has an inverse property as a member, then
-+  it also concludes nothing (see #512). `onto_reason_incremental` hands a
-+  store that states a chain to the full reasoner.
-+- **The first community skill in `skills/community` is `evidence-receipts`
-+  (#500).** This skill was contributed by bayfitt. The purpose of this skill
-+  is to verify whether the verification receipts support an outcome for a
-+  task and an artifact version. The skill checks whether the receipt's
-+  structure is correct according to SHACL. Additionally, it uses a SPARQL
-+  query to find the receipts that match the task and version. The results
-+  are then classified as verified, failed, conflict, or unverified. The
-+  source IDs of the receipts are also reported.
-+
-+### Security
-+
-+- **Studio and its agent sidecar now install a vite past
-+  GHSA-p4f5-76q4-ffq7** (CVE-2026-140097, rated critical): a vite dev server
-+  exposed to the network ran code sent to it in a request.
-+  `studio/package-lock.json` moves vite from 7.3.7 to 7.3.8, and
-+  `studio/src-tauri/sidecars/agent/package-lock.json` moves vite from 8.3.5
-+  to 8.3.8 and rolldown from 1.2.16 to 1.2.18, which holds the vite 8 fix.
-+
-+### Fixed
-+
-+- **The `oo-cert` checker now refuses a `cls-int1` step over an empty list
-+  (#507).** This step was accepted in the past: from
-+  `C owl:intersectionOf rdf:nil` alone it gave `x rdf:type C` for any `x`.
-+  OWL 2 RL states the rule for a list with at least one member. The engine
-+  never wrote the step because it skips empty lists.
-+- **`oo-cert` now accepts the engine's certificate when an `owl:sameAs`
-+  names a class in an `owl:intersectionOf` or `owl:unionOf` list (#509).** In
-+  the past, with `owl-rl-ext`, the engine's certificate was rejected in that
-+  case: a step cited a list cell that `eq-rep-o` had concluded. The list
-+  rules `cls-int1`, `cls-int2`, `cls-uni` and `cls-oo` were changed to read
-+  lists from the asserted triples only. The closure is the same.
-+- **The daemon liveness check now refuses a pid that is not a positive
-+  `pid_t` (#510).** This is because the daemon liveness check read a pid
-+  greater than `i32::MAX` as a process group, and the cast to `pid_t` gave a
-+  negative number. This could result in a pid that cannot exist being read as
-+  a live daemon.
-+
- ## [2.2.0] - 2026-12-20
- 
- ### Added
-```
+---
 
-**File**: `CLAUDE.md` (modified, +3/-3)
+### Incident Patch 2: `04d49a48` (2026-12-23)
+**Commit Message**: Every data pipeline guide checks the ontology before any data is mapped
+
+The ingest_data prompt and the data pipelines in SKILL.md and
+skills/ontology-engineering/SKILL.md ran onto_defects after onto_ingest and
+onto_shacl, so a defect fixed at that point changed the ontology the mapping,
+the ingest and the SHACL result had all been made against. onto_defects and
+onto_dlp_boundary now come first, before onto_map. The repository's own
+CLAUDE.md had the same pipeline with no check at all, and now has the same
+first step.
+
+onto_extend reasons without running onto_defects. Every line that offers it
+as a shortcut, and its tool description, now say to run onto_defects first.
+
+tests/workflow_guidance_test.rs checked only that onto_defects came before
+onto_reason, which the old order passed. It now also checks that wherever a
+guide names onto_defects it comes before the first data step, and that every
+line offering onto_extend names the check. It reads CLAUDE.md as well as the
+three skill files. Against the guides on main it fails three ways.
+
+Closes #540
+
+**File**: `CLAUDE.md` (modified, +14/-10)
 ```diff
-@@ -18,9 +18,9 @@ When building or modifying ontologies, follow this workflow. Claude decides whic
+@@ -163,30 +163,34 @@ When evolving an ontology in production, follow this Terraform-style cycle. Clau
+ 
+ When applying an ontology to external data:
+ 
++### Check the ontology first
++
++1. Call `onto_defects`, then `onto_dlp_boundary`. Before we map any data, we need to look for any declarations that contradict each other. We also need to understand which axioms the rules cannot see. This is because a defect that is fixed later will change the ontology that the mapping, the ingest and the SHACL result were all made against.
++
+ ### Inspect and Map
+ 
+-1. Call `onto_map` with the data file — it returns field names, ontology classes/properties, and a suggested mapping
+-2. Review the mapping — adjust predicates, set the class, mark lookup fields
+-3. Optionally save the mapping to a file for reuse
++2. Call `onto_map` with the data file — it returns field names, ontology classes/properties, and a suggested mapping
++3. Review the mapping — adjust predicates, set the class, mark lookup fields
++4. Optionally save the mapping to a file for reuse
+ 
+ ### Ingest
+ 
+-4. Call `onto_ingest` with the data file and mapping — it generates RDF triples and loads them into the store
+-5. Call `onto_stats` to verify triple counts match expectations
++5. Call `onto_ingest` with the data file and mapping — it generates RDF triples and loads them into the store
++6. Call `onto_stats` to verify triple counts match expectations
+ 
+ ### Validate
+ 
+-6. Call `onto_shacl` with SHACL shapes to validate the data against constraints
+-7. Fix any violations (adjust mapping or data), re-ingest if needed
++7. Call `onto_shacl` with SHACL shapes to validate the data against constraints
++8. Fix any violations (adjust mapping or data), re-ingest if needed
+ 
  ### Reason
  
- 6. Call `onto_defects` FIRST. A reasoner amplifies whatever the declarations say, so a self-contradicting ontology makes every inference suspect. Fix what it reports before materializing anything
--7. Call `onto_dlp_boundary` SECOND, and read it before trusting anything `onto_reason` returns. `onto_defects` asks whether the declarations contradict each other; this asks a different question the rest of the pipeline never answers: **which of your axioms the rule table can actually see**. A certificate from `onto_reason` is a sound proof about the axioms the rules read and says nothing at all about the ones no rule fires on, so a green certificate over an ontology whose TBox is half invisible is true and misleading at once. The report keeps three failures apart and you act on each differently, because they are fixed in three different places. An axiom `outside_the_fragment` (a disjunction in the consequent, an existential in the head, a cardinality restriction, a negation in the antecedent) is not Horn, and only a rewrite of the ontology helps. An axiom `inside_the_fragment_but_a_rule_is_not_implemented` (`owl:hasKey`, `owl:propertyChainAxiom`, `owl:FunctionalProperty`) is Horn, has an OWL 2 RL rule, and is invisible only because this engine does not run it, so nothing about the ontology is wrong. And an axiom `partially_inside_the_fragment` is half seen, and the question is which half you needed. `not_fully_seen_by_the_rule_table` carries all three counts and never adds them
-+7. Call `onto_dlp_boundary` SECOND, and read it before trusting anything `onto_reason` returns. `onto_defects` asks whether the declarations contradict each other; this asks a different question the rest of the pipeline never answers: **which of your axioms the rule table can actually see**. A certificate from `onto_reason` is a sound proof about the axioms the rules read and says nothing at all about the ones no rule fires on, so a green certificate over an ontology whose TBox is half invisible is true and misleading at once. The report keeps three failures apart and you act on each differently, because they are fixed in three different places. An axiom `outside_the_fragment` (a disjunction in the consequent, an existential in the head, a cardinality restriction, a negation in the antecedent) is not Horn, and only a rewrite of the ontology helps. An axiom `inside_the_fragment_but_a_rule_is_not_implemented` (`owl:hasKey`, `owl:FunctionalProperty`) is Horn, has an OWL 2 RL rule, and is invisible only because this engine does not run it, so nothing about the ontology is wrong. And an axiom `partially_inside_the_fragment` is half seen, and the question is which half you needed. `not_fully_seen_by_the_rule_table` carries all three counts and never adds them
- 7a. `onto_dlp_boundary` answers that question for the ONTOLOGY. `onto_trace_label` answers it for one TRACE: hand it a reasoning trace that claims inference steps and each step comes back `entailed`, `not_entailed` or `outside_the_fragment`, with the same two dimensions kept apart, so a step nobody could ever derive is never reported as a step this graph happens not to support. It also reports the LOCAL answer separately, over the premises the step itself cited, so a step whose reasoning is valid over triples the graph does not hold is visible as exactly that rather than as sound. Over a rule table YOU supply, a checked step earns `entailed_under_supplied_rules_checked` and the family word carries the same qualification, never the bare word, and the report carries the table digest
--8. Call `onto_reason` with profile `rdfs` or `owl-rl` to materialize inferred triples (transitive subclass chains, domain/range propagation, equivalentClass expansion). The profile decides how much of the rule table runs: `rdfs` evaluates 6 of the 29 rules, `owl-rl` 17 and `owl-rl-ext` all 29, and `onto_dlp_boundary` reports which
-+8. Call `onto_reason` with profile `rdfs` or `owl-rl` to materialize inferred triples (transitive subclass chains, domain/range propagation, equivalentClass expansion). The profile decides how much of the rule table runs: `rdfs` evaluates 6 of the 34 rules, `owl-rl` 22 and `owl-rl-ext` all 34, and `onto_dlp_boundary` reports which
- 9. Call `onto_stats` again to verify inferred triple counts are reasonable
+-8. Call `onto_reason` with profile `rdfs` or `owl-rl` to infer new triples
+-9. Call `onto_query` to verify inferred knowledge is correct
++9. Call `onto_reason` with profile `rdfs` or `owl-rl` to infer new triples
++10. Call `onto_query` to verify inferred knowledge is correct
  
- ### Verify
-@@ -78,7 +78,7 @@ Claude dynamically decides the next tool call based on what the previous tool re
- | `onto_vocab_check` | To closed-world-check generated DATA: flags any predicate/class used that is not declared in the loaded ontology (hallucinated terms). Catches what open-world SHACL silently passes. Run on LLM-generated Turtle before `onto_load` |
- | `onto_defects` | BEFORE trusting any fact-level result, and on every marketplace pack before adopting it. Checks the ONTOLOGY against itself with no data present: `transitive_and_functional`, `symmetric_and
+ ### Or use the convenience pipeline
+ 
+-10. Call `onto_extend` to run ingest → SHACL → reason in one call
++11. Call `onto_extend` to run ingest → SHACL → reason in one call. It does not check the ontology first, so run `onto_defects` before it
+ 
+ ## Semantic Search & Embedding Workflow
+ 
 ```
 
-**File**: `docs/assets/claims/crosswalk.json` (modified, +1/-1)
+**File**: `SKILL.md` (modified, +5/-5)
 ```diff
-@@ -1 +1 @@
--{"command":"crosswalk-certify","result":{"checked":4,"downgraded":2,"gaps":1,"means":"each side was reasoned INDEPENDENTLY under OWL 2 RL and the entailed named ancestors were compared through the mapping itself. What this checks is the POSITION of the two terms in their hierarchies, not what they mean: a downgrade is a refutation (the subject sits under a mapped concept the object does not, or the reverse), and an upheld row means only that nothing this engine can see refutes it. Two siblings under one mapped parent have identical translated ancestors, so a row pairing the wrong sibling is upheld exactly as the right one is, which is why the predicate column never strengthens a claim. Only ancestors both sides can name are compared: an ancestor with no counterpart through the mapping is a coverage gap, named on the row and never counted as a disagreement, and a row with nothing comparable, including a term with no hierarchy at all, is not_refuted_nothing_compared and is NOT certified. A SKOS scheme's hierarchy is its skos:broader closure. It is NOT a proof: the comparison is over 33 of OWL 2 RL's 78 rules, and an axiom no rule fires on contributes to neither side. Run onto_dlp_boundary to see which of your axioms were invisible. No Lean checker has a theorem about SKOS match types, so nothing here is certified in this repository's sense of that word.","rows":[{"because":"the subject is under every ancestor the object is under, and more, so the subject is the MORE SPECIFIC concept and the object is the broader one.","certification":"downgraded","claimed":"http://www.w3.org/2004/02/skos/core#exactMatch","downgraded":true,"object":"http://hqdm.example/Person","object_ancestors":["http://hqdm.example/Thing"],"object_uncovered":[],"subject":"http://ies.example/Person","subject_ancestors":["http://ies.example/Entity","http://ies.example/ResponsibleActor"],"supported":"http://www.w3.org/2004/02/skos/core#broadMatch","untranslatable":[]},{"because":"the subject is under every ancestor the object is under, and more, so the subject is the MORE SPECIFIC concept and the object is the broader one.","certification":"downgraded","claimed":"http://www.w3.org/2004/02/skos/core#exactMatch","downgraded":true,"object":"http://hqdm.example/Organisation","object_ancestors":["http://hqdm.example/Thing"],"object_uncovered":[],"subject":"http://ies.example/Organisation","subject_ancestors":["http://ies.example/Entity","http://ies.example/ResponsibleActor"],"supported":"http://www.w3.org/2004/02/skos/core#broadMatch","untranslatable":[]},{"because":"nothing to compare: neither term has an ancestor the mapping carries across, so the hierarchy can neither support nor refute this row and it is NOT certified.","certification":"not_refuted_nothing_compared","claimed":"http://www.w3.org/2004/02/skos/core#exactMatch","downgraded":false,"object":"http://hqdm.example/Thing","object_ancestors":[],"object_uncovered":[],"subject":"http://ies.example/Entity","subject_ancestors":[],"supported":"http://www.w3.org/2004/02/skos/core#exactMatch","untranslatable":[]},{"because":"both sides entail the same ancestors once translated, over every ancestor the mapping lets the two compare.","certification":"upheld","claimed":"http://www.w3.org/2004/02/skos/core#exactMatch","downgraded":false,"object":"http://hqdm.example/ResponsibleActor","object_ancestors":["http://hqdm.example/Thing"],"object_uncovered":[],"subject":"http://ies.example/ResponsibleActor","subject_ancestors":["http://ies.example/Entity"],"supported":"http://www.w3.org/2004/02/skos/core#exactMatch","untranslatable":[]}],"unmapped":[{"reason":"the crosswalk carries no row for this term, so a reader cannot tell whether it was considered and rejected or never looked at","side":"source","term":"http://ies.example/Event"}],"verdict":"checked_by_this_engine"},"seq":0}
-+{"command":"crosswalk-certify","result":{"checked":4,"downgraded":2,"gaps":1,"means":"each side was reasoned INDEPENDENTLY under OWL 2 RL and the entailed named ancestors were compared through the mapping itself. What this checks is the POSITION of the two terms in their hierarchies, not what they mean: a downgrade is a refutation (the subject sits under a mapped concept the object does not, or the reverse), and an upheld row means only that nothing this engine can see refutes it. Two siblings under one mapped parent have identical translated ancestors, so a row pairing the wrong sibling is upheld exactly as the right one is, which is why the predicate column never strengthens a claim. Only ancestors both sides can name are compared: an ancestor with no counterpart through the mapping is a coverage gap, named on the row and never counted as a disagreement, and a row with nothing comparable, including a term with no hierarchy at all, is not_refuted_nothing_compared and is NOT certified. A SKOS scheme's hierarchy is its skos:broader closure. It is NOT a proof: the comparison is over 34 of OWL 2 RL's 78 rules, and an axi
+@@ -122,12 +122,12 @@ For evolving ontologies in production:
+ 
+ When applying an ontology to external data:
+ 
+-1. `onto_map` -- generate mapping config from data schema + loaded ontology
+-2. `onto_ingest` -- parse structured data (CSV, JSON, NDJSON, XML, YAML, XLSX, Parquet) into RDF
+-3. `onto_shacl` -- validate against SHACL shapes (cardinality, datatypes, classes)
+-4. `onto_defects`, then `onto_dlp_boundary` -- look for declarations that contradict each other, and learn which axioms the rules cannot see
++1. `onto_defects`, then `onto_dlp_boundary` -- Before we map any data, we need to look for any declarations that contradict each other. We also need to understand which axioms the rules cannot see. This is because a defect that is fixed later will change the ontology that the mapping, the ingest and the SHACL result were all made against.
++2. `onto_map` -- generate mapping config from data schema + loaded ontology
++3. `onto_ingest` -- parse structured data (CSV, JSON, NDJSON, XML, YAML, XLSX, Parquet) into RDF
++4. `onto_shacl` -- validate against SHACL shapes (cardinality, datatypes, classes)
+ 5. `onto_reason` -- run RDFS or OWL-RL inference, materializing inferred triples
+-6. Or use `onto_extend` to run the full pipeline: ingest, SHACL validate, reason in one call
++6. Or use `onto_extend` to ingest, validate with SHACL and reason in one call. It does not check the ontology first, so run `onto_defects` before it
+ 
+ ## Clinical Terminology Support
+ 
 ```
 
-**File**: `docs/ci-gates.md` (modified, +1/-0)
+**File**: `skills/ontology-engineer.md` (modified, +1/-1)
 ```diff
-@@ -64,6 +64,7 @@ job invokes the file at all.
- | test file | needs | provided by | in CI |
- |---|---|---|---|
- | `lean_certificate_test.rs` | lake | `lean` job | **strict** |
-+| `prp_spo2_test.rs` | lake | `lean` job | **strict** |
- | `justify_test.rs` | `benchmark/reference/pizza-reference.owl`, which ships with the repository | `lean` job | **strict** |
- | `repair_certificate_test.rs` | picosat with trace support + `oo-lrat`, for the one leg that refutes a cheaper repair; the other two need nothing | `lean` job builds picosat 965 from the upstream tarball with `--trace` (Ubuntu's `picosat.trace` is built without it) and points `OO_SAT_SOLVER` at it | **strict** |
- | `provenance_test.rs` | the same shipped ontology | `lean` job | **strict** |
+@@ -66,7 +66,7 @@ onto_ingest     →  file-based: CSV/JSON/NDJSON/XML/YAML/XLSX/Parquet → RDF
+ onto_sql_ingest →  SQL-based: SELECT against Postgres or DuckDB → RDF
+ onto_shacl      →  validate ingested data against shapes
+ onto_reason     →  materialise inferred triples (rdfs / owl-rl)
+-onto_extend     →  file-based shortcut: ingest + SHACL + reason in one call
++onto_extend     →  file-based shortcut: ingest + SHACL + reason in one call; run onto_defects before it
+ ```
+ 
+ ### Phase 6: Persist + Govern
 ```
 
-**File**: `docs/explanation.md` (modified, +1/-1)
+**File**: `skills/ontology-engineering/SKILL.md` (modified, +7/-7)
 ```diff
-@@ -170,7 +170,7 @@ reports what those runs showed. When they disagree the re-runs win, which is why
- ## What neither tool claims
+@@ -68,14 +68,14 @@ For evolving ontologies in production:
  
- Neither makes an ontology correct, and neither is a statement about OWL 2 RL. The rule table is
--this engine's 33 of the profile's 78 rules, so a justification is a claim about what THIS engine
-+this engine's 34 of the profile's 78 rules, so a justification is a claim about what THIS engine
- derives from the graph as loaded. A set that stops yielding the conclusion under this table may
- still yield it under the full profile, and a conclusion this engine never reaches is not a
- non-entailment result.
+ When applying an ontology to external data:
+ 
+-1. `onto_map` — generate mapping config from data schema + loaded ontology
+-2. `onto_ingest` — parse a structured *file* (CSV, JSON, NDJSON, XML, YAML, XLSX, Parquet) into RDF
+-3. `onto_sql_ingest` — run a SQL query against PostgreSQL or DuckDB (via `postgres://`, `duckdb:///path.duckdb`, `:memory:`, or a `*.duckdb` file path) and ingest result rows. Use this when the source data lives in a database, or when you want to use DuckDB as a federation layer over remote Parquet/CSV/JSON via the `httpfs`, `postgres_scanner`, `iceberg`, etc. extensions.
+-4. `onto_import_schema` — introspect a PostgreSQL or DuckDB schema and generate OWL classes/properties/cardinality from tables/columns/PKs/FKs.
+-5. `onto_shacl` — validate against SHACL shapes
+-6. `onto_defects`, then `onto_dlp_boundary` — look for declarations that contradict each other, and learn which axioms the rules cannot see
++1. `onto_defects`, then `onto_dlp_boundary` — Before we map any data, we need to look for any declarations that contradict each other. We also need to understand which axioms the rules cannot see. This is because a defect that is fixed later will change the ontology that the mapping, the ingest and the SHACL result were all made against.
++2. `onto_map` — generate mapping config from data schema + loaded ontology
++3. `onto_ingest` — parse a structured *file* (CSV, JSON, NDJSON, XML, YAML, XLSX, Parquet) into RDF
++4. `onto_sql_ingest` — run a SQL query against PostgreSQL or DuckDB (via `postgres://`, `duckdb:///path.duckdb`, `:memory:`, or a `*.duckdb` file path) and ingest result rows. Use this when the source data lives in a database, or when you want to use DuckDB as a federation layer over remote Parquet/CSV/JSON via the `httpfs`, `postgres_scanner`, `iceberg`, etc. extensions.
++5. `onto_import_schema` — introspect a PostgreSQL or DuckDB schema and generate OWL classes/properties/cardinality from tables/columns/PKs/FKs.
++6. `onto_shacl` — validate against SHACL shapes
+ 7. `onto_reason` — run RDFS or OWL-RL inference
+-8. Or use `onto_extend` to run the full file-based pipeline (ingest + SHACL + reason) in one call
++8. Or use `onto_extend` to ingest, validate with SHACL and reason in one call. It does not check the ontology first, so run `onto_defects` before it
+ 
+ ## Reasoning and DL Explanation
+ 
 ```
 
-**File**: `docs/lean-certificates.md` (modified, +12/-12)
+**File**: `src/server.rs` (modified, +8/-8)
 ```diff
-@@ -195,7 +195,7 @@ from that subset. Minimality is not in the theorem and is re-run instead.
- > if `checkCert G steps = true` then for every step, `G ⊨ step.conclusion`
+@@ -2894,7 +2894,7 @@ impl OpenOntologiesServer {
+         }).to_string()
+     }
  
- where `G ⊨ t` is truth in every model of `G` under the semantics in `lean/OOCert/Semantics.lean`:
--the RDF-based reading of the thirty-three rules' vocabulary, with each semantic condition the *if*
-+the RDF-based reading of the thirty-four rules' vocabulary, with each semantic condition the *if*
- direction of the W3C condition or a consequence of it, never more.
- 
- Weaker conditions admit more interpretations, so the result carries outward, and that transfer is
-@@ -287,10 +287,10 @@ conclusion occurs in the asserted graph, so that in any model of the graph every
- Nobody has written it.
- 
- One reading of a cell is load-bearing and is flagged at the field: RBS Table 5.4 at `n = 0`, where
--`ICEXT(c1) ∩ … ∩ ICEXT(cn)` is read as `IR`. `Rules.lean`'s `takeChain` accepts an empty chain, so
--`cls-int1` fires on `c owl:intersectionOf rdf:nil` and concludes `x rdf:type c` for every `x`, and
--`Model.int` quantifies over the whole domain, so the engine and the existing Lean already depend on
--that reading.
-+`ICEXT(c1) ∩ … ∩ ICEXT(cn)` is read as `IR`. `Model.int` quantifies over the whole domain, so the
-+existing Lean already depends on that reading. No certificate step does: `cls-int1` used to accept a
-+step over `c owl:intersectionOf rdf:nil` and conclude `x rdf:type c` for every `x`, and since #507
-+it refuses one.
- 
- `lean/OOCert/ConformingWitness.lean` exhibits an interpretation satisfying every stated condition,
- plus every RDF and RDFS axiomatic triple in both tables and three identity rows of RBS Table 5.2
-@@ -602,7 +602,7 @@ emitted from it, and the obstruction is precise rather than a matter of effort:
- 
- - `oo-refute/1` can express the twelve contradiction shapes `OOCert.RefuteConditions` carries, and
-   the producer reaches ten of them. Each shape's premises must be asserted or concluded by a step of
--  the 33-rule forward-chaining prefix. A clash the tableau reaches through `∃`/`∀` expansion, node
-+  the 34-rule forward-chaining prefix. A clash the tableau reaches through `∃`/`∀` expansion, node
-   merging or a cardinality bound above zero is outside that prefix, so there is no derivation the
-   format can carry; a TBox-only clash with no individual is the same boundary. The zero bounds are
-   inside it: `cls-maxc1` and `cls-maxqc1`/`cls-maxqc2` are among the twelve shapes.
-@@ -650,12 +650,12 @@ inference and never the premises. The report carries a digest of the table that
- runs can be compared, and `tests/lean_horn_certificate_test.rs` fails if a user-rule run ever
- reports the absolute verdict.
- 
--Twenty-nine of the engine's thirty-three rules are Horn rules and appear in the built-in table,
-+Twenty-nine of the engine's thirty-four rules are Horn rules and appear in the built-in table,
- which has thirty-one entries because `scm-eqc1` and `scm-eqp1` each license two conclusions;
--thirty-one is the count `the_built_in_rules_are_emitted_as_data` pins. Four are not: `cls-int1`,
--`cls-int2`, `cls-uni` and `cls-oo` each read an RDF list off the graph, so the LIST is a premise and
--the premise count is data rather than fixed by the rule. They remain hardcoded arms. A user rule
--language stops at the same boundary.
-+thirty-one is the count `the_built_in_rules_are_emitted_as_data` pins. Five are not: `cls-int1`,
-+`cls-int2`, `cls-uni`, `cls-oo` and `prp-spo2` each read an RDF list off the graph, so the LIST is a
-+premise and the premise count is data rather than fixed by the rule. They remain hardcoded arms. A
-+user rule language stops at the same boundary.
- 
- ### What a binding must look like
- 
-@@ -921,7 +921,7 @@ The verdict table follows the one above.
- | `preserved_under_supplied_rules_checked` | `OOCert.horn_certificate_sound` | true in every model of the projection that **also satisfies** your rules. Carries the table's digest. Never shortened |
- | `preserved_asserted` | none | the claim is literally in the slice. A lookup, not a theorem |
- | `preserved_unchecked` | none | the ENGINE derived it and no checker looked |
--| `lost_under_profile_unchecked` | none | not derivable from the slice under this profile, bounded by a rule table covering 33 of the profile's 78 rules |
-+| `lost_under_profile_unchecked` | none | not derivable from the slice under this profile, bounded by a rule table covering 34 of the profile's 78 rules |
- | `ungrounded_in_source` | none | NEITHER graph derives it, so the generator invented it and a better retriever will not help |
- 
- Every run also checks monotonicity: OWL RL is monotone and a projection is a subset, so anything the
+-    #[tool(name = "onto_extend", description = "Convenience pipeline: ingest data → validate with SHACL → run OWL reasoning, all in one call. Combines onto_ingest + onto_shacl + onto_reason. It takes no temporal scope arguments and inherits the refusal from the two tools it chains: over a store that describes its named graphs with the temporal vocabulary (https://open-ontologies.org/temporal#), this returns the error rather than a pipeline report, and the snapshot has to be run through onto_shacl and onto_reason directly with valid_at / as_of.")]
++    #[tool(name = "onto_extend", description = "Convenience pipeline: ingest data → validate with SHACL → run OWL reasoning, all in one call. Combines onto_ingest + onto_shacl + onto_reason. It does not run onto_defects, so call that first: it reasons over whatever the ontology declares. It takes no temporal scope arguments and inherits the refusal from the two tools it chains: over a store that describes its named graphs with the temporal vocabulary (https://open-ontologies.org/temporal#), this returns the error rather than a pipeline report, and the snapshot has to be run through onto_shacl and onto_reason directly with valid_at / as_of.")]
+     async fn onto_extend(&self, Parameters(input): Parameters<OntoExtendInput>) -> String {
+         use crate::ingest::DataIngester;
+         use crate::mapping::MappingConfig;
+@@ -3633,13 +3633,13 @@ impl OpenOntologiesServer {
+         let msg = format!(
+             "Ingest data from {} into the currently loaded ontology.\n\n\
+             Steps:\n\
+-            1. Call onto_map to inspect the data and suggest a mapping\n\
+-            2. Review and adjust the mapping\n\
+-            3. Call onto_ingest with the mapping to generate RDF triples\n\
+-            4. Call onto_stats to verify triple counts\n\
+-            5. Call onto_shacl to validate against SHACL shapes\n\
+-            6. Call onto_defects, and fix what it reports before reasoning\n\
+-            7. Call onto_dlp_boundary to see which axioms onto_reason cannot read\n\
++            1. Call onto_defects, and fix what it reports before mapping any data: a defect fixed later changes the ontology every later step was made against\n\
++            2. Call onto_dlp_boundary to see which axioms onto_reason cannot read\n\
++            3. Call onto_map to inspect the data and suggest a mapping\n\
++            4. Review and adjust the mapping\n\
++            5. Call onto_ingest with the mapping to generate RDF triples\n\
++            6. Call onto_stats to verify triple counts\n\
++            7. Call onto_shacl to validate against SHACL shapes\n\
+             8. Call onto_reason to infer additional triples. Pass profile owl-rl-ext to run every rule onto_dlp_boundary reports on; the default profile, rdfs, runs fewer rules\n\
+             9. Call onto_query to verify the ingested data",
+             input.data_path
 ```
 
-**File**: `docs/projection-entailment.md` (modified, +2/-2)
+**File**: `tests/workflow_guidance_test.rs` (modified, +113/-10)
 ```diff
-@@ -111,7 +111,7 @@ Three kinds of word, never collapsed.
- | `preserved_under_supplied_rules_checked` | the same, over a SUPPLIED Horn table, pronounced by `oo-horn check` | `OOCert.horn_certificate_sound` | true in every model of `P` that **also satisfies** the supplied rules. The rules are assumed and never checked. Carries the table's sha256. Never shortened |
- | `preserved_asserted` | the goal is in `P`'s `asserted.tsv` by exact string | none, and none is required | the goal is literally in the slice. Set membership over the canonical spelling. Not a theorem and it does not pretend to be |
- | `preserved_unchecked` | the goal is derived and no checker ran | none | the ENGINE derived it. Its opinion about its own output, which is what the certificate layer exists to stop being trusted. The report carries the install line and the exact `lake exe oo-cert` command |
--| `lost_under_profile_unchecked` | in `G`'s certificate and in neither part of `P`'s | none | not derivable from `P` under this profile. The engine implements 33 of OWL 2 RL's 78 rules, so this is bounded by the rule table and is not "`P` does not entail it" |
-+| `lost_under_profile_unchecked` | in `G`'s certificate and in neither part of `P`'s | none | not derivable from `P` under this profile. The engine implements 34 of OWL 2 RL's 78 rules, so this is bounded by the rule table and is not "`P` does not entail it" |
- | `ungrounded_in_source` | in NEITHER certificate | none | the source does not derive it either, so the projection did not lose it. The fix is in the generator and not the retriever. Open-world: this is not "false" |
- | `projection_only` | in `P`'s certificate and not in `G`'s | none, and it is a defect report | see the differential below |
- | `certificate_rejected` | the checker REJECTED the sub-certificate this code assembled | none | a defect HERE or in the emitter. It downgrades to nothing, exits 2, and never becomes `preserved_unchecked` |
-@@ -230,7 +230,7 @@ denominator.
-   goals, and a `preserved_checked` on one says nothing about the other.
- - A `lost_*` verdict is an engine opinion about a negative and carries no certificate in this layer,
-   ever.
--- The rule table is this engine's, not W3C's: 33 of OWL 2 RL's 78 rules.
-+- The rule table is this engine's, not W3C's: 34 of OWL 2 RL's 78 rules.
- - The coverage proxy is subject-only, so an inbound-edge loss is invisible to it, and its SPARQL
-   carries `LIMIT 1000`, so a seed with more than a thousand outbound triples has its ratio computed
-   against a truncated source. Seeds in that position are listed in `truncated_seeds`.
+@@ -8,6 +8,12 @@
+ //! reads the guide it was given. Three skill files and the `ingest_data` prompt
+ //! reached `onto_reason` without naming the check, so these tests read each
+ //! guide on its own.
++//!
++//! A guide that applies an ontology to data checks it before the first data
++//! step, not merely before reasoning (#540): a defect fixed after the ingest
++//! changes the ontology the mapping, the ingest and the SHACL run were made
++//! against, so all three have to be done again. And the one-call pipeline,
++//! `onto_extend`, does not run the check, so every line that offers it says to.
+ 
+ use std::path::PathBuf;
+ 
+@@ -16,6 +22,15 @@ fn read(p: &str) -> String {
+     std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{p}: {e}"))
+ }
+ 
++/// The guides an agent may be given: the repository's own instructions and
++/// the three skill files.
++const GUIDES: [&str; 4] = [
++    "CLAUDE.md",
++    "SKILL.md",
++    "skills/ontology-engineer.md",
++    "skills/ontology-engineering/SKILL.md",
++];
++
+ /// The `##` sections of a skill file. Each holds one workflow at most, so the
+ /// check named in one does not stand in for another.
+ fn sections(text: &str) -> impl Iterator<Item = &str> {
+@@ -29,19 +44,98 @@ fn first_reason(text: &str) -> Option<usize> {
+         .map(|(i, _)| i)
+ }
+ 
++/// The first mention of `tool` as a whole name.
++fn first(text: &str, tool: &str) -> Option<usize> {
++    text.match_indices(tool)
++        .find(|(i, m)| {
++            !text[i + m.len()..].starts_with(|c: char| c == '_' || c.is_ascii_alphanumeric())
++        })
++        .map(|(i, _)| i)
++}
++
++/// The tools that put data into the store or prepare its mapping.
++/// `onto_import_schema` is not one: it builds the ontology itself from a
++/// database schema, so the check rightly comes after it.
++const DATA_STEPS: [&str; 4] = ["onto_map", "onto_ingest", "onto_sql_ingest", "onto_extend"];
++
++/// Where the first data step is named, outside reference tables: a table lists
++/// tools in no order, so its rows are not steps.
++fn first_data_step(text: &str) -> Option<usize> {
++    let mut offset = 0;
++    for line in text.split_inclusive('\n') {
++        if !line.trim_start().starts_with('|') {
++            if let Some(i) = DATA_STEPS.iter().filter_map(|t| first(line, t)).min() {
++                return Some(offset + i);
++            }
++        }
++        offset += line.len();
++    }
++    None
++}
++
++/// A guide that reasons, or offers the one-call pipeline that does, names the
++/// check; and wherever the check is named, it comes before the first data step
++/// and before reasoning. A section that only names an ingest tool, such as a
++/// note on connection strings, is not a pipeline and needs no check.
+ fn assert_checks_first(name: &str, text: &str) {
+-    let Some(reason) = first_reason(text) else { return };
+-    let defects = text
+-        .find("onto_defects")
+-        .unwrap_or_else(|| panic!("{name} reaches onto_reason and never names onto_defects"));
+-    assert!(defects < reason, "{name} names onto_defects only after onto_reason");
++    let reason = first_reason(text);
++    let reasons = reason.is_some() || first(text, "onto_extend").is_some();
++    let Some(defects) = text.find("onto_defects") else {
++        assert!(!reasons, "{name} reasons and never names onto_defects");
++        return;
++    };
++    if let Some(reason) = reason {
++        assert!(
++            defects < reason,
++            "{name} names onto_defects only after onto_reason"
++        );
++    }
++    if let Some(data) = first_data_step(text) {
++        assert!(
++            defects <= data,
++            "{name} names onto_defects only after a data step: check the ontology before any \
++             data is mapped or ingested"
++        );
++    }
++}
++
++#[test]
++fn every_line_that_offers_onto_extend_says_to_check_first() {
++    for p in GUIDES {
++        for line in read(p)
++            .lines()
++            .filter(|l| first(l, "onto_extend").is_some())
++        {
++            // A table row names the tool and what it does; the line that
++            // offers it as a shortcut is the one that has to say so.
++            if line.trim_start().starts_with('|') {
++                continue;
++            }
++            assert!(
++                line.contains("onto_defects"),
++                "{p} offers onto_extend without saying to run onto_defects first: {line}"
++            );
++        }
++    }
++    let src = read("src/server.rs");
++    let at = src
++        .find("name = \"onto_extend\"")
++        .expect("onto_extend is a tool");
++    let description = &src[at..at + src[at..].find("\")]").expect("a closed attribute")];
++    assert!(
++        description.contains("onto_defects"),
++        "onto_extend's description does not say to run onto_defects first"
++    );
+ }
+ 
+ #[test]
+ fn every_skill_file_checks_before_it_reasons() {
+-    for p in ["SKILL.md", "skills/ontology-engineer.md", "skills/ontology-engineering/SKILL.md"] {
++    for p in GUIDES {
+         let text =
+```
+
+---
+
+### Incident Patch 3: `5ad78d1e` (2026-12-23)
+**Commit Message**: The changelog records the support, version count and FLORA class fixes
+
+It adds entries for #526, #530 and #551.
+
+**File**: `CHANGELOG.md` (modified, +15/-0)
+```diff
+@@ -139,6 +139,21 @@ All notable changes to Open Ontologies are documented here.
+   true for `reason --profile owl-dl`. However, the library can write a closed
+   tableau that Lean checks, and only the tests call it. Both docs say this now.
+   `docs/assurance-architecture.md` no longer says there is no Aeneas.
++- **The support tools read every claim (#526).** `onto_support_check` and
++  `onto_support_report` now read every claim and every source link, so the
++  totals and the unsourced rate cover the whole graph. Before, they stopped at
++  5,000 without saying so, and could list a claim as unsourced while it cited a
++  source.
++- **`onto_version` counts what it stores (#530).** A saved version reads its
++  content and its count from the same moment. In the history, the count of the
++  version will always match what is restored with `onto_rollback`. In the past,
++  a write that was done during the save could result in a version being listed
++  with 2,000 triples that restored none.
++- **`onto_align_flora` compares every class (#551).** The alignment now
++  compares every class of both ontologies. In the old version of the
++  alignment, it would read up to 5,000 classes per ontology. It would not put
++  the classes in any order and would report 5,000 as the class count. It would
++  not say that the remaining classes were left out of the alignment.
+ 
+ - **The `owl-dl` tableau no longer misses entailments HermiT proves.** The
+   `owl-dl` tableau could answer satisfiable, consistent or not subsumed where
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #511** (2026-12-21): prp-spo2, list-rule certificates, cls-int1 over the empty list, daemon pid check, vite advisory, evidence-receipts skill (@fabio-rovai)
-- **PR #502** (2026-12-20): Release 2.2.0 (@fabio-rovai)
-- **PR #500** (2026-12-21): docs: add a community skill for verification receipts (@bayfitt)
-- **PR #499** (2026-12-14): Fix #494-#497: one digest minor, SHACL-SPARQL pre-binding by substitution, parse once (@fabio-rovai)
-- **PR #498** (2026-12-14): Land #483-#493; fix #475-#482, five review findings in the SHACL stack, and the audit advisories (@fabio-rovai)
-- **PR #493** (2026-12-14): shacl: pre-bind $this and the shapes graph inside nested groups (@MatthewYe)
+- **PR #552** (2026-12-23): Support, version and FLORA tools read the whole graph; lands #549 and #550 (@fabio-rovai)
+- **PR #550** (2026-12-23): test: read tool counts split across lines, hyphenated or qualified (@fazal-bhinder)
+- **PR #549** (2026-12-23): fix(studio): keep the version when Undo cannot save the project file (@fazal-bhinder)
+- **PR #548** (2026-12-23): Graphiti memories can be built from an ontology and checked by date (@fabio-rovai)
+- **PR #547** (2026-12-23): Debug and test builds keep line tables only (@fabio-rovai)
+- **PR #546** (2026-12-23): The README's prose is rewritten in plain words (@fabio-rovai)
 
 ---
 
@@ -2079,24 +2220,27 @@ prp-spo2, list-rule certificates, cls-int1 over the empty list, daemon pid check
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in ci.yml
+## X. Debug and test builds keep line tables only
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b4cf8549`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a04e5415`: Debug and test builds keep line tables only. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      - name: Check the property-chain rule through the proved checker
-        # prp-spo2 (#504). Four of its tests run `oo-cert` over certificates the
-        # engine wrote and over forged ones, and would skip without lake.
-        run: OO_REQUIRE_FIXTURES=1 cargo test --test prp_spo2_test -- --nocapture
+
+# Debug and test builds keep line tables and nothing more, so a panic's
+# backtrace still names the file and line, while each test binary (every file
+# under tests/ is one) stops carrying full debug information. Release builds
+# are unchanged.
+[profile.dev]
+debug = "line-tables-only"
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2106,7 +2250,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b4cf8549` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a04e5415` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

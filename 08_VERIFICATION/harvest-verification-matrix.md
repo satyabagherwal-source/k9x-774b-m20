@@ -21317,3 +21317,8 @@
 | `CYCLE-20261223-OT54` | `2026-12-23T13:44:04.744Z` | `tencent/Hy4-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy4-flash-learnings.md` | Yes (`8a34ca25...`) |
 | `CYCLE-20261223-P011` | `2026-12-23T13:44:13.669Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15627` | Yes (`a75ca274...`) |
 | `CYCLE-20261223-P225` | `2026-12-23T13:44:16.301Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15628` | Yes (`f1562fca...`) |
+| `CYCLE-20261223-3N7B` | `2026-12-23T13:55:36.887Z` | `KORMo-VL/KORMo-Web-11B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-kormo-vl-kormo-web-11b-learnings.md` | Yes (`ac3b63ed...`) |
+| `CYCLE-20261223-3SW6` | `2026-12-23T13:55:44.262Z` | `NervJS/taro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15629` | Yes (`a4df62b6...`) |
+| `CYCLE-20261223-3UWG` | `2026-12-23T13:55:46.864Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15630` | Yes (`7be0735f...`) |
+| `CYCLE-20261223-3ZKQ` | `2026-12-23T13:55:52.922Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15631` | Yes (`51586d6d...`) |
+| `CYCLE-20261223-40OI` | `2026-12-23T13:55:54.354Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`00b62a42...`) |

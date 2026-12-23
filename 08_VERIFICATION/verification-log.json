@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-KUON",
-    "timestamp": "2026-12-21T15:57:37.751Z",
-    "repository": "scrapinghub/dateparser",
-    "learningId": "learn-github-scrapinghub-dateparser",
-    "contentHash": "b2bbfb1d5641b2719dfb87e5864cd17f0a86b446460f3e9021152cb98c4a0c1c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-L2XL",
-    "timestamp": "2026-12-21T15:57:48.441Z",
-    "repository": "trinodb/trino",
-    "learningId": "learn-github-trinodb-trino",
-    "contentHash": "abf0ebabc7a7f9f300f877361e148d1bbbed8338bf10ba3340986e8e6d9dae25",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-2YZ9",
-    "timestamp": "2026-12-21T16:11:43.125Z",
-    "repository": "google/closure-compiler",
-    "learningId": "learn-github-google-closure-compiler",
-    "contentHash": "78e2df4ec8199f8135d8f78c415231846364ef79334294020d294210f0f4f8a1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-30AV",
-    "timestamp": "2026-12-21T16:11:44.839Z",
-    "repository": "igorescodro/alkaa",
-    "learningId": "learn-github-igorescodro-alkaa",
-    "contentHash": "f106f881750ebb953a13ff958790e646cb555850a4127e6c1df66cb9d33b81f2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-33ET",
-    "timestamp": "2026-12-21T16:11:48.869Z",
-    "repository": "kumahq/kuma",
-    "learningId": "learn-github-kumahq-kuma",
-    "contentHash": "6b644b7ca2ccaac1701c649fde60c1b5b683db51f92d9bc1cb9479620e3fadf0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-33MX",
     "timestamp": "2026-12-21T16:11:49.161Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7492,6 +7417,81 @@
     "contentHash": "f1562fca5944c0091406f783674cdf418432ee561c49d37dfd5c404ad4c1c02a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-3N7B",
+    "timestamp": "2026-12-23T13:55:36.887Z",
+    "repository": "KORMo-VL/KORMo-Web-11B",
+    "learningId": "learn-huggingface-kormo-vl-kormo-web-11b",
+    "contentHash": "ac3b63edcf94e0bed68d42d3bb5fbf2f20a1e0fe7dcb5d7bc8383bbdd480c861",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-3SW6",
+    "timestamp": "2026-12-23T13:55:44.262Z",
+    "repository": "NervJS/taro",
+    "learningId": "learn-github-nervjs-taro",
+    "contentHash": "a4df62b6591aabeea300f3fb524288cfa1de2d9f00129824b30590f1dea17dda",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-3UWG",
+    "timestamp": "2026-12-23T13:55:46.864Z",
+    "repository": "fabio-rovai/open-ontologies",
+    "learningId": "learn-github-fabio-rovai-open-ontologies",
+    "contentHash": "7be0735f2bc92d27bc75e8a965c3f72ac0cd20ee4b5793aa0e6729706dd24dd6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-3ZKQ",
+    "timestamp": "2026-12-23T13:55:52.922Z",
+    "repository": "t8y2/dbx",
+    "learningId": "learn-github-t8y2-dbx",
+    "contentHash": "51586d6ddde56e2ce51bfc6220a6e4fac16605c9e2cae987dcaa9901928f9611",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-40OI",
+    "timestamp": "2026-12-23T13:55:54.354Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "00b62a427cb741f93abaac5524c8f03ab80a2a989aace04047d4fa8599b3e9c7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

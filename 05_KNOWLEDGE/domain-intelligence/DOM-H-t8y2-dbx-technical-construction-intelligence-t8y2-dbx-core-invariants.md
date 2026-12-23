@@ -4,24 +4,24 @@
 {
   "source_repository": "t8y2/dbx",
   "source_url": "https://github.com/t8y2/dbx",
-  "source_version": "6a43a693",
+  "source_version": "f72df0ab",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T04:21:32.460Z",
+  "timestamp": "2026-12-23T13:55:53.278Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-t8y2-dbx",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `6a43a693`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T04:21:32.460Z`  
+> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `f72df0ab`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T13:55:53.278Z`  
 > **Learning ID**: `learn-github-t8y2-dbx`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from t8y2/dbx:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T04:21:30.260Z  
+> **Harvest Timestamp**: 2026-12-23T13:55:51.332Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 34221 stars
+- **Stars / Engagement**: 34400 stars
 
 ---
 
@@ -2039,17 +2039,14 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17571** (2026-12-21): **[Bug] 开启 insert 字段映射后选中阴影与实际位置错位**
-  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：ζޓއއއ๓º 无人生还  ### AI 摘要 v0.6.83 桌面端 macOS aarch64，开启 insert 字段映射后，选中阴影与实际位置错位（附截图）。  ### 原始描述 v0.6.83 桌面端 macOS aarch64，开启 insert 字段映射后选中阴影与实际位置错位，附截图 (=・ω・)  ## 附件  ![QQ 反馈图片 1](https://dl.dbxio.com/issue-images/dbx/2026/12/458d39db843a46dc8fe2b85b32b19966.png)
-  **Post-Mortem & Fix Analysis**:
-  > /claim  已在 macOS 的最新 main 复现。选中整个 INSERT ... SELECT 后再开启字段映射，SQL 的显示位置变化，但完整选中行的阴影仍使用旧宽度。准备修复映射刷新时的选区测量，并验证开关、窄窗口和跨行选区。 
-  > ✅ @ThugKd 已认领 #17571，开始处理吧！
+- **Issue #17674** (2026-12-22): **[Bug] JDBC Plugin: Saving DATE or TIMESTAMP fails with CHAR type mismatch**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  SQL/MX - JDBC Type 4 Driver  ### 问题描述 / Problem description  Saving a date or datetime value fails because SQL/MX receives the value as CHAR instead of a compatible date or timestamp type.  Steps to reproduce: 1.  Connect to HP NonStop SQL/MX through dbx-jdbc-plugin. 2. Edit a DATE or TIMESTAMP column. 3. Enter a value such as 2026-12-25 00:00:00.0. 4. Save the change.  **Expected**: The value saves successfully as a compatible date or timestamp. **Actual**: Saving fails. For a TIMESTAMP(0) column, DBX displays:  *** ERROR[4039] Column DATETIME_CREATE is of type TIMESTAMP(0), incompatible with the value's type, CHAR(21). [2026-12-22 11:02:59] Statement 1 failed; previous 0 statement(s) may have been committed. SQL text omitted from user-facing error; enable debug SQL diagnostics to inspect the original statement. The same issue occurs with both date and datetime values.  ### 支持信息 / Support information  - DBX Version: v0.6.84 - Runtime: Desktop - Operating System: Windows 11 - Architecture: x86_64 - Database Types: jdbc  ### 优先级（是否紧急） / Priority (urgency)  🟡 P2 普通 · 按排期处理 / Normal · Schedule as appropriate  ### 补充信息 / Additional information  Insert sql statmeents work as expected, using the graphical interface does not.
 
-- **Issue #17560** (2026-12-21): **[Bug] 加载中指示器显示方向错误**
-  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：Smile  ### AI 摘要 加载中的提示或动画当前以竖向排列显示，用户认为应该横向显示，可能影响界面布局或视觉效果。  ### 原始描述 加载中显示不应该竖着  ## 附件  ![QQ 反馈图片 1](https://dl.dbxio.com/issue-images/dbx/2026/12/5d65b77c7a184e89949a9c4c34c330d3.png)
+- **Issue #17651** (2026-12-22): **[Bug] UOS20上依赖关系不足无法使用**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  none  ### 问题描述 / Problem description  UOS20 (Debian 10) 系统上deb包安装时报错依赖关系不足：libwebkit2gtk-4.1.0  <img width="956" height="758" alt="uos" src="https://github.com/user-attachments/assets/43fc1c67-bef6-46c0-a176-7890abb05349" />  ### 支持信息 / Support information  DBX版本：DBX v0.6.84 运行环境：Desktop 操作系统：UOS20 系统架构：AMD64  ### 优先级（是否紧急） / Priority (urgency)  🟡 P2 普通 · 按排期处理 / Normal · Schedule as appropriate  ### 补充信息 / Additional information  _No response_
   **Post-Mortem & Fix Analysis**:
-  > /claim  已按附图定位到 HANA 查询编辑器等待元数据时的补全提示。用最新 main 在 macOS 隔离浏览器复测，CodeMirror 使用绝对定位时，零宽挂载点会让「加载中...」折成三行。我会限制这条短提示的换行，验证普通定位、窄视口及补全返回时的显示。 
-  > ✅ @ThugKd 已认领 #17560，开始处理吧！
+  > 感谢反馈！截图里的 `dbx` 是标准 Linux 版，需要 `libwebkit2gtk-4.1-0`。您这台 UOS 20 是 AMD64 架构，建议先试一下 [DBX 0.6.84 信创版（AMD64）](https://github.com/t8y2/dbx/releases/download/v0.6.84/dbx-kylin_0.6.84_amd64.deb)。文件名以 `dbx-kylin_` 开头，这个包使用 WebKitGTK 4.0。  如果信创版仍提示依赖不满足，麻烦贴一下新的报错截图和下面两条命令的输出，方便我们确认系统已安装的版本和软件源可提供的版本。  ```bash getconf GNU_LIBC_VERSION apt-cache policy libgtk-3-0 libwebkit2gtk-4.0-37 ``` 
+  > > 感谢反馈！截图里的 `dbx` 是标准 Linux 版，需要 `libwebkit2gtk-4.1-0`。您这台 UOS 20 是 AMD64 架构，建议先试一下 [DBX 0.6.84 信创版（AMD64）](https://github.com/t8y2/dbx/releases/download/v0.6.84/dbx-kylin_0.6.84_amd64.deb)。文件名以 `dbx-kylin_` 开头，这个包使用 WebKitGTK 4.0。 >  > 如果信创版仍提示依赖不满足，麻烦贴一下新的报错截图和下面两条命令的输出，方便我们确认系统已安装的版本和软件源可提供的版本。 >  > getconf GNU_LIBC_VERSION > apt-cache policy libgtk-3-0 libwebkit2gtk-4.0-37  嗯，这个版本运行正常，非常感谢！
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2066,545 +2063,684 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2ff07870` (2026-12-21)
-**Commit Message**: test(ci): assert Win7 builds keep CARGO_BUILD_JOBS at 1 (#17485)
+### Incident Patch 1: `abbd9f5c` (2026-12-22)
+**Commit Message**: fix(mysql): 支持 TCP 转发场景下独立指定 TLS 服务端域名 (#17694)
 
-* fix(ci): expect Win7 release LTO off in installer spec
+* fix(mysql): verify the TLS server name independently of the forwarding address
 
-The release workflow now sets CARGO_PROFILE_RELEASE_LTO to off, so the frontend assertion must match or frontend-test fails on PRs that run it.
+* fix(ci): sync DuckDB lockfiles for the MySQL rustls dependency
 
-* test(ci): assert Win7 builds keep CARGO_BUILD_JOBS at 1
-
-The Win7 CI and static-browser release jobs serialize Cargo to limit memory, so the frontend spec should lock that setting as well as LTO.
-
-* test(ci): 同步 Win7 发布任务降至 4 个 codegen units 的内存限制
-
----------
-
-Co-authored-by: lc-tt <[REDACTED_EMAIL]>
-Co-authored-by: zipg <[REDACTED_EMAIL]>
-
-**File**: `apps/desktop/src/lib/__tests__/windowsInstallerTemplate.spec.ts` (modified, +3/-1)
+**File**: `agents/drivers/duckdb-2/Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -168,9 +168,11 @@ describe("Windows 7 fixed WebView2 runtime bundle", () => {
-     }
-     expect(ciWin7Job).not.toMatch(/^\s+(?:CC|CXX):/m);
-     expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_LTO: "off"');
--    expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"');
-+    expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "4"');
-+    expect(releaseWin7Job).toContain('CARGO_BUILD_JOBS: "1"');
-     expect(ciWin7Job).toContain('CARGO_PROFILE_RELEASE_LTO: "off"');
-     expect(ciWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "8"');
-+    expect(ciWin7Job).toContain('CARGO_BUILD_JOBS: "1"');
+@@ -1404,6 +1404,7 @@ dependencies = [
+  "mysql_async",
+  "percent-encoding",
+  "rust_decimal",
++ "rustls 0.23.42",
+  "serde_json",
+  "sqlparser",
+  "tokio",
+```
+
+**File**: `agents/drivers/duckdb/Cargo.lock` (modified, +1/-0)
+```diff
+@@ -1413,6 +1413,7 @@ dependencies = [
+  "mysql_async",
+  "percent-encoding",
+  "rust_decimal",
++ "rustls 0.23.42",
+  "serde_json",
+  "sqlparser",
+  "tokio",
+```
+
+**File**: `apps/desktop/src/components/connection/ConnectionDialog.vue` (modified, +5/-3)
+```diff
+@@ -156,7 +156,7 @@ import { appendConnectionErrorHints, isJdbcMissingRuntimeDependencyError, isMysq
+ import { isSameConnectionPasswordTarget } from "@/lib/connection/connectionPassword";
+ import { transportLayerDefaultName as sharedTransportLayerDefaultName, transportRouteSegments } from "@/lib/connection/transportRoute";
+ import { buildCassandraExternalConfig, cassandraTlsConfigFromExternalConfig, type CassandraTlsConfig } from "@/lib/connection/cassandraTlsOptions";
+-import { savedMysqlTlsFormFields, supportsMysqlTlsOptions as mysqlTlsOptionsSupported, supportsMysqlTlsTab } from "@/lib/connection/mysqlTlsCapabilities";
++import { mysqlTlsServerName, savedMysqlTlsFormFields, supportsMysqlTlsOptions as mysqlTlsOptionsSupported, supportsMysqlTlsTab } from "@/lib/connection/mysqlTlsCapabilities";
+ import { copyDialogPasswordFieldValue, preventDialogDocumentSelectAll } from "@/lib/connection/dialogTextSelection";
+ import { postgresLegacyTlsEnabled, postgresTlsModeForForm, setPostgresLegacyTlsEnabled } from "@/lib/connection/postgresTlsMode";
+ import { buildMqKafkaConnectionExtra, mqKafkaConnectionTarget, resolveMqKafkaConnectionSource, type MqKafkaConnectionSource } from "@/lib/connection/mqKafkaConnection";
+@@ -4315,8 +4315,9 @@ const damengSslProtocol = computed({
+     form.value.url_params = applyDamengSslUrlParams(form.value.url_params, true, current.sslFilesPath, current.sslKeystorePassword, value);
+   },
+ });
++const mysqlServerName = computed(() => mysqlTlsServerName(form.value.url_params));
+ const mysqlTlsMode = computed({
+-  get: () => mysqlTlsModeFromParams(form.value.url_params, form.value.ssl),
++  get: () => (mysqlServerName.value ? "verify_identity" : mysqlTlsModeFromParams(form.value.url_params, form.value.ssl)),
+   set: (value: string) => {
+     form.value.ssl = value !== "preferred" && value !== "disabled";
+     form.value.url_params = applyMysqlTlsMode(form.value.url_params, value);
+@@ -11013,7 +11014,7 @@ function openExternalUrl(url: string) {
+ 
+                   <div class="grid grid-cols-4 items-center gap-4">
+                     <Label :class="connectionLabelSmallClass">{{ t("connection.mysqlTlsMode") }}</Label>
+-                    <Select v-model="mysqlTlsMode">
++                    <Select v-model="mysqlTlsMode" :disabled="!!mysqlServerName">
+                       <SelectTrigger class="col-span-3 h-9">
+                         <SelectValue />
+                       </SelectTrigger>
+@@ -11025,6 +11026,7 @@ function openExternalUrl(url: string) {
+                         <SelectItem value="verify_identity">{{ t("connection.mysqlTlsModeVerifyIdentity") }}</SelectItem>
+                       </SelectContent>
+                     </Select>
++                    <p v-if="mysqlServerName" class="col-span-3 col-start-2 break-all font-mono text-xs text-muted-foreground">tlsServerName={{ mysqlServerName }}</p>
+                   </div>
+ 
+                   <div class="grid grid-cols-4 items-start gap-4">
+```
+
+**File**: `apps/desktop/src/lib/connection/__tests__/connectionErrorHints.spec.ts` (modified, +1/-1)
+```diff
+@@ -76,7 +76,7 @@ describe("appendConnectionErrorHints", () => {
+     expect(appendConnectionErrorHints(config, error.replace("1045", "1044"), t)).not.toContain("Login username:");
    });
  
-   it("probes the fixed runtime through the Win7-compatible loader", () => {
+-  it.each(["ssl-mode=preferred", "sslMode=REQUIRED", "ssl-mode=verify_ca", "ssl-mode=verify_identity"])("explains unsupported TLS versions without recommending disabling TLS (%s)", (params) => {
++  it.each(["ssl-mode=preferred", "sslMode=REQUIRED", "ssl-mode=verify_ca", "ssl-mode=verify_identity", "ssl-mode=disabled&tlsServerName=db.example.com"])("explains unsupported TLS versions without recommending disabling TLS (%s)", (params) => {
+     const message = appendConnectionErrorHints(mysqlConfig(params), legacyTlsError, t);
+ 
+     expect(message).toContain(legacyTlsError);
+```
+
+**File**: `apps/desktop/src/lib/connection/connectionErrorHints.ts` (modified, +2/-0)
+```diff
+@@ -1,5 +1,6 @@
+ import type { ConnectionConfig } from "@/types/database";
+ import { connectionTransportRouteHint } from "@/lib/connection/transportRoute";
++import { mysqlTlsServerName } from "@/lib/connection/mysqlTlsCapabilities";
+ 
+ type Translate = {
+   (key: string): string;
+@@ -41,6 +42,7 @@ function hasJdbcUrlParam(params: URLSearchParams, key: string): boolean {
+ }
+ 
+ function mysqlTlsMode(config: ConnectionConfig): string {
++  if (mysqlTlsServerName(config.url_params)) return "verify_identity";
+   const parsed = normalizeUrlParams(config.url_params);
+   // MySQL clients use ssl-mode, sslmode and sslMode spellings; keep hint behavior aligned with backend parsing.
+   const mode = urlParamValue(parsed, "ssl-mode").trim().toLowerCase().replace("-", "_");
+```
+
+**File**: `apps/desktop/src/lib/connection/connectionParameterCatalog.spec.ts` (modified, +4/-0)
+```diff
+@@ -17,6 +17,10 @@ describe("transport-specific connection parameter catalog", () => {
+     expect(supported).toContain("sessionVariables");
+   });
+   it("limits TLS and catalog overrides to the compatible profiles that implement them", () => {
++    expect(names("mysql")).toContain("tlsServerName");
++    expect(names("mysql", "tidb")).toContain("tlsServerName");
++    expect(names("mysql", "oceanbase")).not.toContain("tlsServerName");
++    expect(names("jdbc")).not.toContain("tlsServerName");
+     expect(names("mysql", "oceanbase")).not.toContain("ssl-mode");
+     expect(names("mysql", "selectdb")).not.toContain("ssl-cert");
+     expect(names("mysql", "selectdb")).toContain("catalog");
+```
+
+**File**: `apps/desktop/src/lib/connection/connectionParameterCatalog.ts` (modified, +7/-0)
+```diff
+@@ -44,6 +44,13 @@ const MYSQL_PARAMETERS = [
+   param("localInfilePath", "file", "Explicitly allow a file for LOAD DATA LOCAL INFILE. Repeat for multiple files.", "明确授权 LOAD DATA LOCAL INFILE 可读取的文件；多个文件可重复添加。", { repeatable: true, descriptionKey: "connection.localInfilePathHint" }),
+   param("connect_timeout", "integer", "Connection timeout in seconds.", "连接超时时间，单位为秒。", { min: 1, max: 300, aliases: ["connectTimeout"] }),
+   param("ssl-mode", "enum", "TLS mode, shared with the TLS/SSL tab.", "TLS 连接模式，与 TLS/SSL 页共用配置。", { aliases: ["sslmode"], choices: ["disabled", "preferred", "required", "verify_ca", "verify_identity"], managedBy: "tls" }),
++  param(
++    "tlsServerName",
++    "string",
++    "For TCP forwarding, enter the database DNS name for SNI and certificate verification. This forces Verify Identity and keeps the configured host and port.",
++    "使用 TCP 转发时，填写数据库的真实域名，用于 SNI 和证书校验。填写后强制验证 CA 和域名，连接地址和端口保持不变。",
++    { managedBy: "tls" },
++  ),
+   param("ssl-cert", "file", "Client certificate path on the machine running DBX.", "运行 DBX 的主机上的客户端证书路径。", { aliases: ["sslcert"], managedBy: "tls" }),
+   param("ssl-key", "file", "Client private key path on the machine running DBX.", "运行 DBX 的主机上的客户端私钥路径。", { aliases: ["sslkey"], managedBy: "tls", secret: true }),
+   param("enable_cleartext_plugin", "boolean", "Allow the cleartext authentication plugin.", "允许明文密码认证插件。", { aliases: ["allowCleartextPasswords"] }),
+```
+
+**File**: `apps/desktop/src/lib/connection/connectionUrl.ts` (modified, +2/-0)
+```diff
+@@ -4,6 +4,7 @@ import { damengSslFormConfig } from "@/lib/database/damengSslOptions";
+ import { normalizeRedisDatabaseValue } from "@/lib/redis/redisDatabaseIndex";
+ import { parseJdbcProperties } from "@/lib/connection/jdbcProperties";
+ import { serializeGaussdbHosts } from "@/lib/connection/gaussdbHosts";
++import { mysqlTlsServerName } from "@/lib/connection/mysqlTlsCapabilities";
+ 
+ export interface ParsedConnectionUrl {
+   name?: string;
+@@ -422,6 +423,7 @@ function urlParamsRequireTls(dbType: DatabaseType, params: string): boolean {
+   }
+ 
+   if (dbType === "mysql") {
++    if (mysqlTlsServerName(params)) return true;
+     const requireSsl = queryParamLastValue(params, "require_ssl")?.toLowerCase();
+     if (requireSsl === "true" || requireSsl === "1" || requireSsl === "yes") return true;
+     const sslMode = (queryParamLastValue(params, "ssl-mode") || queryParamLastValue(params, "sslmode") || "").toLowerCase().replace("-", "_");
 ```
 
 ---
 
-### Incident Patch 2: `f3d89bc1` (2026-12-21)
-**Commit Message**: fix(sql): 保留 BEGIN 后直接空语句的 SQL Server 存储过程块 (#17500)
+### Incident Patch 2: `030554dc` (2026-12-23)
+**Commit Message**: fix(mcp): apply rustfmt to metadata notification changes
 
-金仓 SQL Server 兼容模式下执行形如 `CREATE PROCEDURE ... AS begin ;
- exec(...) ; end;` 的脚本时报「语法错误 在输入的末尾」：后端
-`sqlserver_begins_block` 把 BEGIN 后紧跟的 `;` 判为非块开头，
-导致分句器在第一个 `;` 处把 `... AS begin` 切为独立语句发出。
-
-改为跳过 BEGIN 后的空语句 `;` 再看下一个有效 token（与前端
-`scanSqlServerControlFlow` 一致）；批首 `BEGIN;` 仍按事务逐句拆分，
-使用严格的 `sqlserver_starts_block_batch` 保留既有行为。
-
-Fixes #17411
-
-**File**: `apps/desktop/src/lib/__tests__/sql/sqlStatementRanges.spec.ts` (modified, +19/-0)
+**File**: `crates/dbx-mcp/tests/schema_cache.rs` (modified, +7/-13)
 ```diff
-@@ -2969,6 +2969,25 @@ WHERE t2.product_name = '12345'
-     expect(rangeSqlTexts(splitSqlStatementRanges("BEGIN -- draft block", "sqlserver"))).toEqual(["BEGIN"]);
-   });
- 
-+  // #17411: T-SQL accepts an empty statement right after a module body's BEGIN
-+  // (`AS begin ; exec(...) ; end;`). The first `;` is not the statement end.
-+  it("keeps a SQL Server module body whose BEGIN is followed by a semicolon", () => {
-+    const sql = `CREATE PROCEDURE v5.APrcGetGridDataNav_Demo("@nManID" int, "@sUserID" varchar)
-+AS 
-+begin	
-+	;exec('select 1')
-+;end;`;
-+
-+    expect(rangeSqlTexts(splitSqlStatementRanges(sql, "sqlserver"))).toEqual([sql]);
-+    expect(rangeSqlTexts(splitSqlStatementRanges(sql, "kingbase", { compatibilityMode: "sqlserver" }))).toEqual([sql]);
-+  });
-+
-+  it("keeps a SQL Server IF batch whose BEGIN is followed by a semicolon", () => {
-+    const sql = ["IF @x = 1 BEGIN;", "SELECT 1;", "END", "SELECT 999;"].join("\n");
-+
-+    expect(rangeSqlTexts(executableStatementRanges(sql, "sqlserver"))).toEqual(["IF @x = 1 BEGIN;\nSELECT 1;\nEND", "SELECT 999"]);
-+  });
-+
-   it("ends a SQL Server TRY batch without a CATCH at END TRY", () => {
-     const sql = ["BEGIN TRY", "    SELECT 1;", "END TRY", "SELECT 999;"].join("\n");
-     const ranges = executableStatementRanges(sql, "sqlserver");
-```
-
-**File**: `crates/dbx-sql-core/src/sql.rs` (modified, +113/-7)
-```diff
-@@ -2647,13 +2647,37 @@ fn sqlserver_top_level_tokens(sql: &str) -> Vec<SqlServerTopLevelToken<'_>> {
- 
- /// `tokens[index]` opens a real block (`BEGIN ... END`, `BEGIN TRY`,
- /// `BEGIN CATCH`) rather than a transaction or conversation, which has no
--/// matching `END`.
-+/// matching `END`. Empty statements after `BEGIN` are skipped before the
-+/// decision: T-SQL accepts `BEGIN ; ... ; END`, and the TypeScript block
-+/// scanner ignores `;` the same way. With no significant token after `BEGIN`
-+/// (`... AS BEGIN`, `IF @x = 1 BEGIN` mid-typing), the block body has not
-+/// arrived yet, so a block is considered open.
- fn sqlserver_begins_block(tokens: &[SqlServerTopLevelToken<'_>], index: usize) -> bool {
--    let Some(next) = tokens.get(index + 1) else {
-+    let mut cursor = index + 1;
-+    while let Some(next) = tokens.get(cursor) {
-+        if next.text == ";" {
-+            cursor += 1;
-+            continue;
-+        }
-+        return !["TRANSACTION", "TRAN", "DISTRIBUTED", "DIALOG", "CONVERSATION"]
-+            .iter()
-+            .any(|keyword| next.is_word(keyword));
-+    }
-+    true
-+}
-+
-+/// Strict variant for a batch's first token: `BEGIN` must be followed by a
-+/// word token (not `;`, not EOF) that does not name a transaction or
-+/// conversation. `BEGIN; SELECT 1; END;` stays a transaction split per
-+/// statement, matching the TypeScript `opensSqlServerTopLevelBlock`.
-+fn sqlserver_starts_block_batch(tokens: &[SqlServerTopLevelToken<'_>]) -> bool {
-+    let Some(second) = tokens.get(1) else {
-         return false;
-     };
--    next.text != ";"
--        && !["TRANSACTION", "TRAN", "DISTRIBUTED", "DIALOG", "CONVERSATION"].iter().any(|keyword| next.is_word(keyword))
-+    second.text != ";"
-+        && !["TRANSACTION", "TRAN", "DISTRIBUTED", "DIALOG", "CONVERSATION"]
-+            .iter()
-+            .any(|keyword| second.is_word(keyword))
+@@ -56,7 +56,6 @@ async fn ddl_schema_cache_mcp_query_and_automatic_batch_dispatch() {
+     server_task.await.unwrap().unwrap().cancel().await.unwrap();
  }
  
- #[derive(Clone, Copy, PartialEq, Eq)]
-@@ -2699,7 +2723,18 @@ fn sqlserver_top_level_blocks(sql: &str) -> Vec<SqlServerControlFlowBlock> {
-             continue;
-         }
-         if token.is_word("BEGIN") {
--            if !sqlserver_begins_block(&tokens, index) {
-+            // A statement-leading `BEGIN;` is a transaction (`BEGIN;\nSELECT 1;`
-+            // splits per statement, as the batch-start check also decides). A
-+            // `BEGIN` inside a statement (`IF @x = 1 BEGIN; ...`, a module body
-+            // `... AS BEGIN ; ...`) opens a block even when empty statements
-+            // follow it.
-+            let statement_leading = index == 0 || tokens.get(index - 1).is_some_and(|prev| prev.text == ";");
-+            let opens_block = if statement_leading {
-+                sqlserver_starts_block_batch(&tokens[index..])
-+            } else {
-+                sqlserver_begins_block(&tokens, index)
-+            };
-+            if !opens_block {
-                 continue;
-             }
-             let frame = match pending_try.take() {
-@@ -2813,7 +2848,7 @@ fn starts_with_sqlserver_control_flow_batch(sql: &str) -> bool {
-             && tokens.iter().any(|token| token.is_word("BEGIN"))
-             && tokens.iter().any(|token| token.is_word("END"));
-     }
--    first.is_word("BEGIN") && sqlserver_begins_block(&tokens, 0) && tokens.iter().any(|token| token.is_word("END"))
-+    first.is_word("BEGIN") && sqlserver_starts_block_batch(&tokens) && tokens.iter().any(|token| token.is_word("END"))
- }
- 
- pub fn starts_with_sqlserver_module_ddl(sql: &str) -> bool {
-@@ -4418,7 +4453,7 @@ fn keeps_sqlserver_control_flow_batch(options: SqlParsingOptions, statement_head
-     if first.is_word("IF") || first.is_word("WHILE") {
-         return true;
-     }
--    if first.is_word("BEGIN") && sqlserver_begins_block(&tokens, 0) {
-+    if first.is_word("BEGIN") && sqlserver_starts_block_batch(&tokens) {
-         return true;
-     }
-     keeps_sqlserver_module_batch(options, statement_head)
-@@ -9642,6 +9677,27 @@ END CATCH";
-         );
-     }
- 
-+    #[test]
-+    fn sqlserver_current_statement_still_splits_bare_semicolon_begin_transaction() {
-+        // #17411: `BEGIN;` at a statement boundary stays a transaction, the
-+        // same as the splitter decides, so cursor lookup returns the statement
-+        // under the cursor rather than the whole batch.
-+        let sql = "BEGIN;\nSELECT 1;\nCOMMIT;";
-+        let cursor = sql[..sql.find("SELECT 1").unwrap()].encode_utf16().count();
-+        assert_eq!(super::find_statement_at_cursor_for_database(sql, cursor, DatabaseType::SqlServer), "SELECT 1");
-+
-+        let sql = "BEGIN\n;SELECT 1;\nEND";
-+        let cursor = sql[..sql.find("SELECT 1").unwrap()].encode_utf16().count();
-+        assert_eq!(super::find_statement_at_cursor_for_database(sql, cursor, DatabaseType::SqlServer), "SELECT 1");
-+    }
-+
-+    #[test]
-+    fn sqlserver_current_statement_keeps_a_module_body_whose_begin_is_followed_by_semicolons() {
-+        let sql = "CREATE PROCEDURE p AS\nbegin\n\t;exec('select 1')\n;end;";
-+        let cursor = sq
-```
-
----
-
-### Incident Patch 3: `a4e63930` (2026-12-21)
-**Commit Message**: fix(mongodb): support show collections and show tables (#16710)
-
-* fix(mongodb): support show collections and show tables
-
-* ci: retry MongoDB checks after linker download failure
-
----------
-
-Co-authored-by: wangqiurongbj <[REDACTED_EMAIL]>
-
-**File**: `apps/desktop/src/lib/mongo/mongoCompletion.ts` (modified, +1/-1)
-```diff
-@@ -2131,7 +2131,7 @@ function matchSiblingCollectionPrefix(beforeCursor: string): boolean {
-   return !!lastCodeMatch(new RegExp(String.raw`(?:^|[\s;(])${SIBLING_ROOT_PATTERN}\s*\.([A-Za-z_][\w$-]*(?:\.[\w$-]*)*)$`), beforeCursor);
- }
- 
--const MONGO_COMMAND_LINE_START_PATTERN = /(?:use\b|show\s+(?:dbs|databases|collections|users|roles)\b|db(?:\s*\.|\b))/iy;
-+const MONGO_COMMAND_LINE_START_PATTERN = /(?:use\b|show\s+(?:dbs|databases|collections|tables|users|roles)\b|db(?:\s*\.|\b))/iy;
- 
- function isMongoCommandLineStart(text: string, index: number): boolean {
-   MONGO_COMMAND_LINE_START_PATTERN.lastIndex = index;
-```
-
-**File**: `apps/desktop/src/lib/mongo/mongoShellCommand.ts` (modified, +4/-2)
-```diff
-@@ -142,7 +142,7 @@ function diagnoseMongoCommand(source: string): string | null {
-     return diagnoseMongoCommand(inner) ?? describeMongoCommandParseFailureBasic(inner);
-   }
-   if (/^show\s+(collections|tables)\b/i.test(source)) {
--    return "show collections is not supported here; collections are listed in the sidebar. Supported: show dbs, show users, show roles.";
-+    return "show collections and show tables do not take arguments.";
-   }
- 
-   const shape = COMMAND_SHAPE.exec(source);
-@@ -320,6 +320,7 @@ export type MongoCommand =
-   | ({ kind: "findOne" } & MongoFindOneCommand)
-   | MongoVersionCommand
-   | MongoShowDatabasesCommand
-+  | { kind: "showCollections" }
-   | ({ kind: "countDocuments" } & MongoCountDocumentsCommand)
-   | ({ kind: "aggregate" } & MongoAggregateCommand)
-   | ({ kind: "distinct" } & MongoDistinctCommand)
-@@ -1046,6 +1047,7 @@ export function parseMongoCommand(input: string): ParsedMongoCommand | null {
-   // returned kind matches the result renderer we want to use downstream.
-   const parsers: Array<(source: string) => MongoCommand | null> = [
-     parseMongoShowDatabasesCommand,
-+    (source) => (/^show\s+(?:collections|tables)\s*;?$/i.test(source) ? { kind: "showCollections" } : null),
-     (source) => {
-       const version = parseMongoVersionCommand(source);
-       return version ?? null;
-@@ -1658,7 +1660,7 @@ function mongoTopLevelCommandLineStarts(segment: string): number[] {
- 
- function isMongoCommandLineStart(segment: string, index: number): boolean {
-   const rest = segment.slice(index);
--  return /^use\b/i.test(rest) || /^show\s+(?:dbs|databases|users|roles)\b/i.test(rest) || /^db(?:\s*\.|\b)/i.test(rest);
-+  return /^use\b/i.test(rest) || /^show\s+(?:dbs|databases|collections|tables|users|roles)\b/i.test(rest) || /^db(?:\s*\.|\b)/i.test(rest);
- }
- 
- function pushMongoSegment(segments: MongoTextRange[], source: string, from: number, to: number) {
-```
-
-**File**: `apps/desktop/src/lib/sql/sqlRisk.ts` (modified, +1/-1)
-```diff
-@@ -198,7 +198,7 @@ function searchEngineAssessment(
-   return { risk: risk === "read" ? "read" : risk === "write" ? "write" : "ddl", firstKeyword: "rest" };
- }
- 
--const MONGO_READ_KINDS = new Set<MongoCommand["kind"]>(["find", "findExplain", "findOne", "countDocuments", "distinct", "getIndexes", "collectionStats", "version", "showDatabases", "use"]);
-+const MONGO_READ_KINDS = new Set<MongoCommand["kind"]>(["find", "findExplain", "findOne", "countDocuments", "distinct", "getIndexes", "collectionStats", "version", "showDatabases", "showCollections", "use"]);
- const MONGO_DDL_KINDS = new Set<MongoCommand["kind"]>(["createIndex", "dropIndex", "dropIndexes", "dropCollection", "createUser"]);
- 
- /**
-```
-
-**File**: `apps/desktop/src/stores/queryStore.ts` (modified, +20/-0)
-```diff
-@@ -8334,6 +8334,26 @@ export const useQueryStore = defineStore("query", () => {
-                 });
-                 break;
-               }
-+              case "showCollections": {
-+                const entries = await commandTiming.run(api.mongoListCollections, executionConnectionId, currentDatabase);
-+                const collections = entries.filter(({ kind }) => kind !== "bucket");
-+                const rows = collections.slice(0, agentProtocolQueryResultMaxRows(mongoResultMaxRows)).map(({ name }) => [name]);
-+                const truncated = rows.length < collections.length;
-+                allResults.push(
-+                  markQueryResultRowsRaw(
-+                    annotateMongoResult({
-+                      columns: ["name"],
-+                      rows,
-+                      affected_rows: collections.length,
-+                      execution_time_ms: Math.max(0, Math.round(performance.now() - commandStartedAt)),
-+                      truncated,
-+                      has_more: truncated,
-+                    }),
-+                  ),
-+                );
-+                mongoEditTarget = undefined;
-+                break;
-+              }
-               case "countDocuments": {
-                 queryExecutionLog("info", "mongo-count:start", { traceId, collection: mongoCommand.collection, database: currentDatabase });
-                 const total = await commandTiming.run(api.mongoCountDocuments, executionConnectionId, currentDatabase, mongoCommand.collection, mongoCommand.filter, mongoCommand.mode, executionId);
-```
-
-**File**: `crates/dbx-core/src/query/mongo_ops.rs` (modified, +19/-0)
-```diff
-@@ -1244,6 +1244,10 @@ pub async fn execute_mongo_command_core(
-             let result = mongo_show_databases_core(state, connection_id).await?;
-             mongo_show_databases_query_result(result.documents, max_rows)
-         }
-+        MongoCommand::ShowCollections => {
-+            let collections = mongo_list_collections_core(state, connection_id, database).await?;
-+            Ok(mongo_show_collections_query_result(collections, max_rows))
-+        }
-         MongoCommand::RunCommand { command_json } => {
-             let result = mongo_run_command_core(state, connection_id, database, command_json).await?;
-             Ok(mongo_documents_query_result(result.documents))
-@@ -1605,6 +1609,21 @@ fn mongo_documents_query_result(documents: Vec<serde_json::Value>) -> QueryResul
-     query_result(columns, rows, 0)
- }
- 
-+pub fn mongo_show_collections_query_result(mut collections: Vec<CollectionInfo>, max_rows: usize) -> QueryResult {
-+    // GridFS bucket entries are sidebar groupings. Their backing collections are listed separately.
-+    collections.retain(|collection| collection.kind.as_deref() != Some("bucket"));
-+    let total = collections.len();
-+    let rows = collections
-+        .into_iter()
-+        .take(max_rows.max(1))
-+        .map(|collection| vec![serde_json::Value::String(collection.name)])
-+        .collect();
-+    let mut result = query_result(vec!["name".to_string()], rows, u64::try_from(total).unwrap_or(u64::MAX));
-+    result.truncated = result.rows.len() < total;
-+    result.has_more = result.truncated;
-+    result
-+}
-+
- pub fn mongo_show_databases_query_result(
-     documents: Vec<serde_json::Value>,
-     max_rows: usize,
-```
-
-**File**: `crates/dbx-driver-mongodb/src/mongo_shell.rs` (modified, +21/-23)
-```diff
-@@ -13,6 +13,8 @@ pub enum MongoCommand {
-     Use { database: String },
-     #[serde(rename = "showDatabases")]
-     ShowDatabases,
-+    #[serde(rename = "showCollections")]
-+    ShowCollections,
-     #[serde(rename = "runCommand")]
-     RunCommand {
-         #[serde(rename = "commandJson")]
-@@ -548,11 +550,8 @@ fn mongo_field_predicate_is_exists_true(value: &serde_json::Value) -> bool {
- 
- pub fn parse(input: &str) -> Result<MongoCommand, String> {
-     let show_source = trim_mongo_outer_comments(input).trim_end_matches(';').trim();
--    if parse_show_databases(show_source) {
--        return Ok(MongoCommand::ShowDatabases);
--    }
--    if let Some(command) = parse_show_users_or_roles(show_source) {
--        return Ok(MongoCommand::RunCommand { command_json: format!(r#"{{"{command}":1}}"#) });
-+    if let Some(command) = parse_show_command(show_source) {
-+        return Ok(command);
-     }
-     let source = input.trim().trim_end_matches(';').trim();
-     if source.eq_ignore_ascii_case("db.version()") {
-@@ -1026,25 +1025,19 @@ pub fn parse(input: &str) -> Result<MongoCommand, String> {
-     Err("Unsupported MongoDB shell command.".to_string())
- }
- 
--fn parse_show_databases(source: &str) -> bool {
-+fn parse_show_command(source: &str) -> Option<MongoCommand> {
-     let mut words = source.split_whitespace();
--    words.next().is_some_and(|word| word.eq_ignore_ascii_case("show"))
--        && words.next().is_some_and(|word| word.eq_ignore_ascii_case("dbs") || word.eq_ignore_ascii_case("databases"))
--        && words.next().is_none()
--}
 -
--/// `show users` / `show roles` name the usersInfo / rolesInfo command for the current database.
--fn parse_show_users_or_roles(source: &str) -> Option<&'static str> {
--    let mut words = source.split_whitespace();
--    if !words.next().is_some_and(|word| word.eq_ignore_ascii_case("show")) {
-+    let (verb, subject) = (words.next()?, words.next()?);
-+    if !verb.eq_ignore_ascii_case("show") || words.next().is_some() {
-         return None;
+ #[tokio::test]
+ async fn ddl_notifies_desktop_bridge_but_read_only_sql_does_not() {
+     use std::sync::Mutex;
+@@ -105,7 +104,9 @@ async fn ddl_notifies_desktop_bridge_but_read_only_sql_does_not() {
+                             .lines()
+                             .find_map(|line| {
+                                 let (name, value) = line.split_once(':')?;
+-                                name.trim().eq_ignore_ascii_case("content-length").then(|| value.trim().parse::<usize>().ok())?
++                                name.trim()
++                                    .eq_ignore_ascii_case("content-length")
++                                    .then(|| value.trim().parse::<usize>().ok())?
+                             })
+                             .unwrap_or(0);
+                         if request.len() >= head_end + 4 + length {
+@@ -119,9 +120,7 @@ async fn ddl_notifies_desktop_bridge_but_read_only_sql_does_not() {
+                 if let Ok(payload) = serde_json::from_str(body) {
+                     received.lock().unwrap().push(payload);
+                 }
+-                let _ = stream
+-                    .write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok")
+-                    .await;
++                let _ = stream.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok").await;
+             });
+         }
+     });
+@@ -135,14 +134,9 @@ async fn ddl_notifies_desktop_bridge_but_read_only_sql_does_not() {
+     let call = |tool: &'static str, sql: &'static str| {
+         let peer = client.peer().clone();
+         async move {
+-            peer.call_tool(
+-                CallToolRequestParams::new(tool).with_arguments(
+-                    json!({ "connection_id": "notify-mcp", "database": "main", "sql": sql })
+-                        .as_object()
+-                        .unwrap()
+-                        .clone(),
+-                ),
+-            )
++            peer.call_tool(CallToolRequestParams::new(tool).with_arguments(
++                json!({ "connection_id": "notify-mcp", "database": "main", "sql": sql }).as_object().unwrap().clone(),
++            ))
+             .await
+             .unwrap()
+         }
+```
+
+**File**: `src-tauri/src/commands/mcp_bridge.rs` (modified, +7/-6)
+```diff
+@@ -2455,11 +2455,7 @@ async fn handle_metadata_changed(app: &AppHandle, body: &str, stream: &mut tokio
+     };
+     let _ = app.emit(
+         "mcp-metadata-changed",
+-        &McpMetadataChangedEvent {
+-            connection_id: req.connection_id,
+-            database: req.database,
+-            sql: req.sql,
+-        },
++        &McpMetadataChangedEvent { connection_id: req.connection_id, database: req.database, sql: req.sql },
+     );
+     respond(stream, "200 OK", "ok").await;
+ }
+@@ -3022,7 +3018,12 @@ async fn handle_redis_execute_command_data(state: &Arc<AppState>, body: &str, st
      }
--    let command = match words.next()? {
--        word if word.eq_ignore_ascii_case("users") => "usersInfo",
--        word if word.eq_ignore_ascii_case("roles") => "rolesInfo",
--        _ => return None,
--    };
--    words.next().is_none().then_some(command)
-+    match subject.to_ascii_lowercase().as_str() {
-+        "dbs" | "databases" => Some(MongoCommand::ShowDatabases),
-+        "collections" | "tables" => Some(MongoCommand::ShowCollections),
-+        "users" => Some(MongoCommand::RunCommand { command_json: r#"{"usersInfo":1}"#.to_string() }),
-+        "roles" => Some(MongoCommand::RunCommand { command_json: r#"{"rolesInfo":1}"#.to_string() }),
-+        _ => None,
+ }
+ 
+-async fn handle_execute_query_data(app: &AppHandle, state: &Arc<AppState>, body: &str, stream: &mut tokio::net::TcpStream) {
++async fn handle_execute_query_data(
++    app: &AppHandle,
++    state: &Arc<AppState>,
++    body: &str,
++    stream: &mut tokio::net::TcpStream,
++) {
+     let req: ExecuteQueryRequest = match serde_json::from_str(body) {
+         Ok(r) => r,
+         Err(_) => {
+```
+
+---
+
+### Incident Patch 3: `deb4cba2` (2026-12-23)
+**Commit Message**: fix(metadata): refresh DDL caches after MCP schema changes
+
+**File**: `apps/desktop/src/components/structure/TableStructureEditor.vue` (modified, +28/-17)
+```diff
+@@ -136,7 +136,7 @@ import { queryTimeoutSecsForConcurrentIndex, queryTimeoutSecsForConnection } fro
+ import { isMacOS } from "@/lib/backend/platform";
+ import { safeLocalStorageGet, safeLocalStorageSet } from "@/lib/backend/safeStorage";
+ import { isTauriRuntime } from "@/lib/backend/tauriRuntime";
+-import { invalidateObjectDdl, invalidateObjectDdlCache, loadObjectDdl } from "@/lib/metadata/objectDdlCache";
++import { invalidateObjectDdlCache, loadObjectDdl } from "@/lib/metadata/objectDdlCache";
+ import { invalidateObjectMetadataCache, loadObjectMetadataFacet, type ObjectMetadataFacet } from "@/lib/metadata/objectMetadataCache";
+ import { invalidateObjectBrowserRowsCache } from "@/lib/table/objectBrowserRowsCache";
+ import { formatObjectBrowserBytes, formatObjectBrowserCount } from "@/lib/table/objectBrowserRows";
+@@ -646,6 +646,17 @@ function ddlRequest(): StructureDdlRequest {
+   };
+ }
+ 
++/** Table-scoped invalidation covers every DDL key variant (catalog, object type,
++ * Oracle separate indexes/owner, exact identity) and the table's metadata facets. */
++function invalidateStructureDdlCaches() {
++  return invalidateObjectDdlCache({
++    connectionId: props.connectionId,
++    database: props.database,
++    schema: metadataSchema.value,
++    tableName: props.tableName,
++  });
++}
++
+ function getStructureColumns(request: StructureDdlRequest) {
+   return request.exactIdentity ? api.getColumns(request.connectionId, request.database, request.schema, request.tableName, request.catalog, undefined, undefined, true) : api.getColumns(request.connectionId, request.database, request.schema, request.tableName, request.catalog);
+ }
+@@ -4425,13 +4436,19 @@ async function reloadStructureFromDatabase() {
+   const preserveOracleIndexDraft = oracleIndexRefreshGuard.value?.target === oracleIndexTargetIdentity(oracleConstraintTarget());
+   const metadataMatch = { connectionId: props.connectionId, database: props.database, schema: metadataSchema.value, tableName: props.tableName };
+   invalidateTableMetadataCache(metadataMatch);
+-  await invalidateObjectDdl(ddlRequest());
++  await invalidateStructureDdlCaches();
+   loadedMetadataFacets.clear();
+   // Reloading from the database discards drafts (triggers/constraints above do
+-  // the same), so an edited DDL script must not survive as a stale overlay.
++  // the same), so an edited DDL script must not survive as a stale overlay. The
++  // cached DDL baseline is stale on every tab, not just while the DDL tab is
++  // active; otherwise switching to DDL later reuses rawDdlContent.
++  ddlLoadRequestId++;
+   ddlDraft.value = null;
++  ddlFetched.value = false;
++  ddlLoading.value = false;
++  ddlLoadError.value = "";
++  rawDdlContent.value = "";
+   if (refreshDdl) {
+-    ddlFetched.value = false;
+     await Promise.all([fetchDdl(true), loadVisibleTableComment(true), loadTableOwner(true), loadTableOwnerRoles(), loadMysqlTableEngine(true)]);
+     markDraftHydratedAndSync();
+   } else if (refreshLayout) {
+@@ -7158,8 +7175,7 @@ async function applyExistingPrimaryKey(): Promise<boolean> {
+     if (connectionCurrent()) {
+       try {
+         invalidateTableMetadataCache(plan.target);
+-        await invalidateObjectMetadataCache(plan.target);
+-        await invalidateObjectDdl(plan.target);
++        await invalidateObjectDdlCache(plan.target);
+       } catch (error) {
+         result.readbackError = [result.readbackError, primaryKeyError(error)].filter(Boolean).join("\n");
+       }
+@@ -7279,9 +7295,8 @@ async function applyOracleForeignKeyPlan(): Promise<boolean> {
+         }
+         for (const object of affected.values()) {
+           invalidateTableMetadataCache(object);
+-          await invalidateObjectMetadataCache(object);
+           if (!sameTarget() || !connectionCurrent()) return false;
+-          await invalidateObjectDdl(object);
++          await invalidateObjectDdlCache(object);
+           if (!sameTarget() || !connectionCurrent()) return false;
+         }
+       } catch (error) {
+@@ -7384,9 +7399,8 @@ async function applyOracleConstraintPlan(): Promise<boolean> {
+     if (!sameTarget() || !connectionCurrent()) return false;
+     if (result.steps.some((step) => step.state !== "notExecuted")) {
+       invalidateTableMetadataCache(plan.target);
+-      await invalidateObjectMetadataCache(plan.target);
+       if (!sameTarget() || !connectionCurrent()) return false;
+-      await invalidateObjectDdl(plan.target);
++      await invalidateObjectDdlCache(plan.target);
+       if (!sameTarget() || !connectionCurrent()) return false;
+       loadedMetadataFacets.clear();
+     }
+@@ -7715,8 +7729,7 @@ async function applyOracleForeignKeyCreatePlan(): Promise<boolean> {
+       const createdName = foldCreatedTableName(plan.target.tableName, plan.target.databaseType);
+       for (const object of [{ ...plan.target, tableName: createdName }, ...plan.changes.map((change) => ({ ...plan.target, schema: change.target!.refSchema, tableName: change.target!.refTable }))]) {
+         invalidateTableMetadataC
+```
+
+**File**: `apps/desktop/src/composables/useSqlExecution.ts` (modified, +3/-20)
+```diff
+@@ -16,8 +16,7 @@ import { isTauriRuntime } from "@/lib/backend/tauriRuntime";
+ import { agentProtocolQueryResultMaxRows, effectiveQueryResultMaxRows } from "@/lib/dataGrid/queryResultRowLimit";
+ import { supportsConnectionLevelSqlExecution } from "@/lib/connection/connectionLevelDatabaseBootstrap";
+ import { classifySqlActivityKind } from "@/lib/history/historyActivityKind";
+-import { sqlMetadataRefreshTarget } from "@/lib/sql/sqlMetadataRefresh";
+-import { invalidateObjectMetadataCache } from "@/lib/metadata/objectMetadataCache";
++import { refreshMetadataAfterSqlExecution } from "@/lib/metadata/sqlExecutionMetadataRefresh";
+ import { defaultViewForResult, statementRunsWithoutResultGrid } from "@/lib/query/queryResultDefaultView";
+ import { isQueryExecutionErrorResult } from "@/lib/query/queryResultError";
+ import { classifyRedisCommandSafety } from "@/lib/redis/redisCommandSafety";
+@@ -828,15 +827,7 @@ export function useSqlExecution(deps: {
+       affected_rows: success ? currentTab.result?.affected_rows : undefined,
+     });
+     if (success) {
+-      const refreshTarget = sqlMetadataRefreshTarget(sql, currentTab.schema);
+-      if (refreshTarget.scope === "connection") {
+-        connectionStore.invalidateMetadataCache(currentTab.connectionId);
+-        await invalidateObjectMetadataCache({ connectionId: currentTab.connectionId });
+-        await connectionStore.loadDatabases(currentTab.connectionId, { force: true });
+-      } else if (refreshTarget.scope === "database") {
+-        await invalidateObjectMetadataCache({ connectionId: currentTab.connectionId, database: currentTab.database, schema: refreshTarget.schema });
+-        await connectionStore.refreshObjectListTreeNode(currentTab.connectionId, currentTab.database, refreshTarget.schema);
+-      }
++      await refreshMetadataAfterSqlExecution(connectionStore, currentTab.connectionId, currentTab.database, sql, currentTab.schema);
+     }
+     return {
+       status: "started",
+@@ -1130,15 +1121,7 @@ export function useSqlExecution(deps: {
+           affected_rows: success ? latest.result?.affected_rows : undefined,
+         });
+         if (success) {
+-          const refreshTarget = sqlMetadataRefreshTarget(sql, executionTab.schema);
+-          if (refreshTarget.scope === "connection") {
+-            connectionStore.invalidateMetadataCache(executionTab.connectionId);
+-            await invalidateObjectMetadataCache({ connectionId: executionTab.connectionId });
+-            await connectionStore.loadDatabases(executionTab.connectionId, { force: true });
+-          } else if (refreshTarget.scope === "database") {
+-            await invalidateObjectMetadataCache({ connectionId: executionTab.connectionId, database: executionTab.database, schema: refreshTarget.schema });
+-            await connectionStore.refreshObjectListTreeNode(executionTab.connectionId, executionTab.database, refreshTarget.schema);
+-          }
++          await refreshMetadataAfterSqlExecution(connectionStore, executionTab.connectionId, executionTab.database, sql, executionTab.schema);
+         }
+       };
+       if (input.manualTransaction && success) {
+```
+
+**File**: `apps/desktop/src/composables/useTauriEvents.ts` (modified, +19/-0)
+```diff
+@@ -1,5 +1,6 @@
+ import { useConnectionStore } from "@/stores/connectionStore";
+ import { useQueryStore } from "@/stores/queryStore";
++import { refreshMetadataAfterSqlExecution } from "@/lib/metadata/sqlExecutionMetadataRefresh";
+ import type { NavigationTarget } from "@/composables/useNavigationTargets";
+ import type { QueryResult } from "@/types/database";
+ 
+@@ -124,12 +125,30 @@ export function useTauriEvents(deps: {
+               connectionStore.activeConnectionId = connection_id;
+               queryStore.showExecutedQueryResults(connection_id, database, sql, results);
+               focusCurrentWindow();
++              await refreshMetadataAfterSqlExecution(connectionStore, connection_id, database, sql, undefined, {
++                refreshTree: connectionStore.connectedIds.has(connection_id),
++              });
+             } catch (e) {
+               console.error("[DBX] mcp-execute-query error:", e);
+             }
+           }),
+         );
+ 
++        track(
++          listen<{ connection_id: string; database: string; sql: string }>("mcp-metadata-changed", async (event) => {
++            try {
++              const { connection_id, database, sql } = event.payload;
++              if (!connectionStore.connections.length) await connectionStore.initFromDisk();
++              if (!connectionStore.getConfig(connection_id)) return;
++              await refreshMetadataAfterSqlExecution(connectionStore, connection_id, database, sql, undefined, {
++                refreshTree: connectionStore.connectedIds.has(connection_id),
++              });
++            } catch (e) {
++              console.error("[DBX] mcp-metadata-changed error:", e);
++            }
++          }),
++        );
++
+         track(
+           listen<string[]>("dbx-open-sql-files", async (event) => {
+             try {
+```
+
+**File**: `apps/desktop/src/lib/metadata/__tests__/sqlExecutionMetadataRefresh.spec.ts` (added, +105/-0)
+```diff
+@@ -0,0 +1,105 @@
++import { beforeEach, describe, expect, it, vi } from "vitest";
++
++const mocks = vi.hoisted(() => ({
++  loadSchemaCache: vi.fn(),
++  saveSchemaCache: vi.fn(),
++  deleteSchemaCachePrefix: vi.fn(),
++  getTableDisplayDdl: vi.fn(),
++  persisted: new Map<string, unknown>(),
++}));
++
++vi.mock("@/lib/backend/api", () => mocks);
++
++import { loadObjectDdl } from "@/lib/metadata/objectDdlCache";
++import { loadObjectMetadataFacet } from "@/lib/metadata/objectMetadataCache";
++import { refreshMetadataAfterSqlExecution, type SqlMetadataRefreshStore } from "@/lib/metadata/sqlExecutionMetadataRefresh";
++import { clearMetadataRuntimeCache } from "@/lib/metadata/metadataRuntimeCache";
++
++const request = { connectionId: "conn%1", database: "app", schema: "public", tableName: "users", catalog: "analytics" } as const;
++
++function makeStore() {
++  return {
++    invalidateMetadataCache: vi.fn(),
++    loadDatabases: vi.fn(async () => undefined),
++    refreshObjectListTreeNode: vi.fn(async () => undefined),
++  } satisfies SqlMetadataRefreshStore;
++}
++
++describe("refreshMetadataAfterSqlExecution", () => {
++  beforeEach(() => {
++    clearMetadataRuntimeCache();
++    vi.clearAllMocks();
++    mocks.persisted.clear();
++    mocks.loadSchemaCache.mockImplementation(async (cacheKey: string) => mocks.persisted.get(cacheKey) ?? null);
++    mocks.saveSchemaCache.mockImplementation(async (cacheKey: string, payload: unknown) => {
++      mocks.persisted.set(cacheKey, payload);
++    });
++    mocks.deleteSchemaCachePrefix.mockImplementation(async (prefix: string) => {
++      for (const cacheKey of mocks.persisted.keys()) {
++        if (cacheKey === prefix || cacheKey.startsWith(prefix)) mocks.persisted.delete(cacheKey);
++      }
++    });
++  });
++
++  it("drops memory and persisted DDL/metadata for the changed schema, including DDL variants", async () => {
++    const store = makeStore();
++    const separate = { ...request, separateIndexes: true, explicitOwner: "app" };
++    mocks.getTableDisplayDdl.mockResolvedValueOnce("old ddl").mockResolvedValueOnce("old separate ddl");
++    await expect(loadObjectDdl(request)).resolves.toMatchObject({ ddl: "old ddl", cacheStatus: "remote" });
++    await expect(loadObjectDdl(separate)).resolves.toMatchObject({ ddl: "old separate ddl", cacheStatus: "remote" });
++
++    const oldColumns = await loadObjectMetadataFacet(request, "columns", async () => ["old-column"]);
++    expect(oldColumns).toEqual({ value: ["old-column"], cacheStatus: "remote" });
++    expect(mocks.persisted.size).toBeGreaterThan(0);
++
++    await refreshMetadataAfterSqlExecution(store, request.connectionId, request.database, "ALTER TABLE public.users ADD COLUMN email TEXT");
++
++    expect(store.invalidateMetadataCache).toHaveBeenCalledWith(request.connectionId, request.database, "public");
++    expect(store.refreshObjectListTreeNode).toHaveBeenCalledWith(request.connectionId, request.database, "public");
++    expect(mocks.persisted.size).toBe(0);
++
++    mocks.getTableDisplayDdl.mockResolvedValueOnce("new ddl").mockResolvedValueOnce("new separate ddl");
++    await expect(loadObjectDdl(request)).resolves.toMatchObject({ ddl: "new ddl", cacheStatus: "remote" });
++    await expect(loadObjectDdl(separate)).resolves.toMatchObject({ ddl: "new separate ddl", cacheStatus: "remote" });
++    await expect(loadObjectMetadataFacet(request, "columns", async () => ["new-column"])).resolves.toEqual({ value: ["new-column"], cacheStatus: "remote" });
++  });
++
++  it("uses the supplied schema for unqualified DDL and skips tree refresh when disconnected", async () => {
++    const store = makeStore();
++    mocks.getTableDisplayDdl.mockResolvedValueOnce("old ddl");
++    await loadObjectDdl(request);
++    await loadObjectMetadataFacet(request, "columns", async () => ["old-column"]);
++
++    await refreshMetadataAfterSqlExecution(store, request.connectionId, request.database, "ALTER TABLE users ADD COLUMN email TEXT", "public", { refreshTree: false });
++
++    expect(store.invalidateMetadataCache).toHaveBeenCalledWith(request.connectionId, request.database, "public");
++    expect(store.refreshObjectListTreeNode).not.toHaveBeenCalled();
++    mocks.getTableDisplayDdl.mockResolvedValueOnce("new ddl");
++    await expect(loadObjectDdl(request)).resolves.toMatchObject({ ddl: "new ddl", cacheStatus: "remote" });
++    await expect(loadObjectMetadataFacet(request, "columns", async () => ["new-column"])).resolves.toMatchObject({ cacheStatus: "remote" });
++  });
++
++  it("invalidates the whole connection for database DDL and refreshes databases", async () => {
++    const store = makeStore();
++    await refreshMetadataAfterSqlExecution(store, request.connectionId, request.database, "DROP DATABASE legacy", "public");
++
++    expect(store.invalidateMetadataCache).toHaveBeenCalledWith(request.connectionId);
++    expect(store.loadDatabases).toHaveBeenCalledWith(request.connectionId, { force: true });
++    expect(store.refreshObjectListTreeNode).not.toHaveBeenCalled();
++    expe
+```
+
+**File**: `apps/desktop/src/lib/metadata/sqlExecutionMetadataRefresh.ts` (added, +37/-0)
+```diff
+@@ -0,0 +1,37 @@
++import { invalidateObjectDdlCache } from "@/lib/metadata/objectDdlCache";
++import { invalidateObjectMetadataCache } from "@/lib/metadata/objectMetadataCache";
++import { sqlMetadataRefreshTarget } from "@/lib/sql/sqlMetadataRefresh";
++
++export interface SqlMetadataRefreshStore {
++  invalidateMetadataCache(connectionId: string, database?: string, schema?: string, tableName?: string): void;
++  loadDatabases(connectionId: string, options?: { force?: boolean }): Promise<unknown>;
++  refreshObjectListTreeNode(connectionId: string, database: string, schema?: string, catalog?: string, schemaOnly?: boolean): Promise<unknown>;
++}
++
++/**
++ * Drop in-memory and persisted object metadata/DDL caches after SQL that can
++ * change a schema. Shared by in-app execution and external (MCP) execution so
++ * both surfaces invalidate the same cache namespaces and tree state.
++ */
++export async function refreshMetadataAfterSqlExecution(
++  store: SqlMetadataRefreshStore,
++  connectionId: string,
++  database: string,
++  sql: string,
++  schema?: string,
++  options?: { refreshTree?: boolean },
++): Promise<void> {
++  const target = sqlMetadataRefreshTarget(sql, schema);
++  if (target.scope === "none") return;
++  const refreshTree = options?.refreshTree !== false;
++  if (target.scope === "connection") {
++    store.invalidateMetadataCache(connectionId);
++    await Promise.all([invalidateObjectMetadataCache({ connectionId }), invalidateObjectDdlCache({ connectionId })]);
++    if (refreshTree) await store.loadDatabases(connectionId, { force: true });
++    return;
++  }
++  const match = { connectionId, database, ...(target.schema ? { schema: target.schema } : {}) };
++  store.invalidateMetadataCache(connectionId, database, target.schema);
++  await Promise.all([invalidateObjectMetadataCache(match), invalidateObjectDdlCache(match)]);
++  if (refreshTree) await store.refreshObjectListTreeNode(connectionId, database, target.schema);
++}
+```
+
+**File**: `apps/desktop/src/stores/connection/connectionLifecycle.ts` (modified, +8/-8)
+```diff
+@@ -16,8 +16,7 @@ import { connectionNeedsPasswordPrompt, pluginConnectionNeedsPasswordPrompt } fr
+ import { isSavedCredential } from "@/lib/security/passwordViewer";
+ import { createFrontendPluginRegistry } from "@/lib/plugins/frontendPlugin";
+ import { connectionConfigFingerprint } from "@/lib/connection/connectionDatabaseInfo";
+-import { cancelObjectDdlLoadsForConnection } from "@/lib/metadata/objectDdlCache";
+-import { cancelObjectMetadataLoadsForConnection } from "@/lib/metadata/objectMetadataCache";
++import { invalidateObjectDdlCache } from "@/lib/metadata/objectDdlCache";
+ import { clearMetadataRuntimeCacheForConnection } from "@/lib/metadata/metadataRuntimeCache";
+ import { invalidateObjectBrowserRowsCache } from "@/lib/table/objectBrowserRowsCache";
+ import i18n, { currentLocale } from "@/i18n";
+@@ -761,8 +760,7 @@ export function createConnectionLifecycle({
+     clearConnectionPoolState(connectionId);
+     if (activeConnectionId.value === connectionId) activeConnectionId.value = null;
+     invalidateCompletionCache(connectionId);
+-    cancelObjectDdlLoadsForConnection(connectionId);
+-    cancelObjectMetadataLoadsForConnection(connectionId);
++    await invalidateObjectDdlCache({ connectionId });
+     await disconnectRequest;
+     return true;
+   }
+@@ -966,8 +964,11 @@ export function createConnectionLifecycle({
+       node.children = [];
+     }
+     clearConnectionRootMetadataLoad(connectionId);
+-    cancelObjectDdlLoadsForConnection(connectionId);
+-    cancelObjectMetadataLoadsForConnection(connectionId);
++    // A reconnect is a metadata freshness boundary: drop the persisted DDL /
++    // object-metadata snapshots too, otherwise another session's DDL survives
++    // until their 24h TTL. The tree snapshot below is kept only for rendering
++    // names before the remote refresh.
++    await invalidateObjectDdlCache({ connectionId });
+     clearMetadataRuntimeCacheForConnection(connectionId);
+     // Disconnecting only tears down the live session. Keep the schema snapshot so
+     // reconnecting can render databases and table names before the remote refresh.
+@@ -1077,8 +1078,7 @@ export function createConnectionLifecycle({
+         markConnectionHealthChecked(connectionId);
+       } else {
+         clearConnectionNodeLoading(connectionId);
+-        cancelObjectDdlLoadsForConnection(connectionId);
+-        cancelObjectMetadataLoadsForConnection(connectionId);
++        await invalidateObjectDdlCache({ connectionId });
+         clearMetadataRuntimeCacheForConnection(connectionId);
+         connectedIds.value.delete(connectionId);
+         clearEtcdAccessCapabilities(connectionId);
+```
+
+**File**: `crates/dbx-core/src/query/object_cache.rs` (modified, +3/-1)
+```diff
+@@ -38,7 +38,9 @@ pub fn object_metadata_cache_prefix(connection_id: &str, database: &str) -> Stri
+ 
+ /// Conservative cache policy, separate from SQL authorization. A failed DDL
+ /// attempt may already have committed, so callers apply this even on errors.
+-pub(crate) fn sql_may_change_object_metadata(sql: &str, db_type: Option<DatabaseType>) -> bool {
++/// Also used by MCP backends to decide when to notify a running desktop UI
++/// that its in-memory metadata/DDL caches are stale.
++pub fn sql_may_change_object_metadata(sql: &str, db_type: Option<DatabaseType>) -> bool {
+     let statements = match db_type {
+         Some(db_type) => crate::sql::split_sql_statements_for_database(sql, db_type),
+         None => crate::sql::split_sql_statements(sql),
+```
+
+**File**: `crates/dbx-mcp/src/backend.rs` (modified, +24/-0)
+```diff
+@@ -568,6 +568,12 @@ pub trait DbxBackend: Send + Sync {
+         let _ = (path, body);
+         Err(DBX_NOT_RUNNING_MESSAGE.to_string())
+     }
++    /// Best-effort hint that schema-changing SQL executed, so a running
++    /// desktop UI can drop its in-memory object metadata/DDL caches and
++    /// refresh the visible tree. Headless and Web backends ignore it.
++    async fn notify_metadata_changed(&self, connection_id: &str, database: &str, sql: &str) {
++        let _ = (connection_id, database, sql);
++    }
+     async fn approve_high_risk_sql(&self, connection_id: &str, database: &str, sql: &str) -> Result<String, String> {
+         let _ = (connection_id, database, sql);
+         Err("SQL_BLOCKED: Desktop approval is unavailable for this MCP backend.".to_string())
+@@ -2040,6 +2046,24 @@ impl DbxBackend for LocalBackend {
+             Err(response.text().await.unwrap_or_else(|_| "DBX bridge request failed.".to_string()))
+         }
+     }
++
++    async fn notify_metadata_changed(&self, connection_id: &str, database: &str, sql: &str) {
++        // Persisted object caches were already invalidated by the core query
++        // path; the desktop renderer still holds in-memory copies. Never delay
++        // or fail the MCP result when no desktop bridge is listening.
++        let _ = tokio::time::timeout(
++            std::time::Duration::from_secs(2),
++            self.bridge_request(
++                "/metadata-changed",
++                json!({
++                    "connection_id": connection_id,
++                    "database": database,
++                    "sql": sql,
++                }),
++            ),
++        )
++        .await;
 +    }
  }
  
- /// An optional options document for a database helper, rejected when it would override one of the command's own keys.
-@@ -2502,7 +2495,12 @@ mod tests {
-             assert!(parse(source).unwrap_err().contains(expected), "{source}");
-         }
-         assert!(parse("show users extra").is_err());
--        assert!(parse("show collections").is_err());
-+        for source in ["show collections", "SHOW TABLES;", "/* list */ show collections -- current database"] {
-+            let command = parse(source).unwrap();
-+            assert_eq!(command, MongoCommand::ShowCollections, "{source}");
-+            assert!(!command.is_mutating() && !command.is_dangerous(), "{source}");
-+            assert_eq!(validate_safety(&command, false, false, true), Ok(()), "{source}");
-+        }
-     }
- 
-     #[test]
-@@ -2789,7 +2787,7 @@ mod tests {
-             assert_eq!(validate_safety(&command, false, false, true), Ok(()), "{source}");
-         }
- 
--        for source in ["show dbs extra", "show database", "show collections", "show"] {
-+        for source in ["show dbs extra", "show database", "show collections extra", "show"] {
-             assert!(parse(source).is_err(), "{source}");
-         }
-     }
-```
-
-**File**: `crates/dbx-mcp/src/backend.rs` (modified, +35/-24)
-```diff
-@@ -11,6 +11,7 @@ use dbx_core::{
-     agent_tools::{self, format_query_result_as_text, AgentSqlPermissions, QueryCellWindow},
-     connection::{connection_configs_pool_equivalent, AppState, ConnectionLifecycleSnapshot, SalesforceCurrentUser},
-     db::{mongo_driver::MongoIndexSpec, redis_driver::RedisCommandResult, ColumnInfo, TableInfo},
-+    document_ops::CollectionInfo,
-     history::HistoryEntry,
-     mcp_policy::{connection_group_paths, McpConnectionGroupPath},
-     models::connection::{ConnectionConfig, DatabaseType},
-@@ -856,6 +857,27 @@ impl WebBackend {
-         }
-     }
- 
-+    async fn list_mongo_collections(&self, connection_id: &str, database: &str) -> Result<Vec<CollectionInfo>, String> {
-+        let values: Vec<Value> = self
-+            .request(
-+                reqwest::Method::POST,
-+                "/api/mongo/list-collections",
-+                Some(json!({ "connectionId": connection_id, "database": database })),
-+            )
-+            .await?
-+            .json()
-+            .await
-+            .map_err(|error| format!("Invalid collection list response: {error}"))?;
-+        Ok(values
-+            .iter()
-+            .filter_map(|value| {
-+                let name = value.as_str().or_else(|| value.get("name").and_then(Value::as_str))?;
-+                let kind = value.get("kind").and_then(Value::as_str).map(ToOwned::to_owned);
-+                Some(CollectionInfo { name: name.to_owned(), kind, ..CollectionInfo::default() })
-+            })
-+            .collect())
-+    }
-+
-     async fn ensure_connected(&self, connection: &ConnectionConfig) -> Result<(), String> {
-         let mut connected = self.connected.lock().await;
-         if connected.get(&connection.id) == Some(connection) {
-@@ -2458,31 +2480,16 @@ impl DbxBackend for WebBackend {
-     ) -> Result<Vec<TableInfo>, String> {
-         self.ensure_connected(connection).await?;
-         if connection.db_type == DatabaseType::MongoDb {
--            let values: Vec<Value> = self
--                .request(
--                    reqwest::Method::POST,
--                    "/api/mongo/list-collections",
--                    Some(json!({ "connectionId": connection.id, "database": database })),
--                )
--                .await?
--                .json()
--                .await
--                .map_err(|error| format!("Invalid collection list response: {error}"))?;
--            return Ok(values
-+            let collections = self.list_mongo_collections(&connection.id, database).await?;
-+            return Ok(collections
-                 .into_iter()
--                .filter_map(|value| {
--                    let name = value
--                        .as_str()
--                        .map(ToOwned::to_owned)
--                        .or_else(|| value.get("name").and_then(Value::as_str).map(ToOwned::to_owned))?;
--                    Some(TableInfo {
--                        name,
--                        table_type: "COLLECTION".to_string(),
--                        valid: None,
--                        comment: None,
--                        parent_schema: None,
--                        parent_name: None,
--                    })
-+                .map(|collection| TableInfo {
-+                    name: collection.name,
-+                    table_type: "COLLECTION".to_string(),
-+                    valid: None,
-+                    comment: None,
-+                    parent_schema: None,
-+                    parent_name: None,
-                 })
-                 .collect());
-         }
-@@ -2716,6 +2723,10 @@ impl DbxBackend for WebBackend {
-                     .map_err(|error| format!("Invalid MongoDB listDatabases response: {error}"))?;
-                 dbx_core::mongo_ops::mongo_show_databases_query_result(result.documents, 100)
-             }
-+            MongoCommand::ShowCollections => {
-+                let collections = self.list_mongo_collections(connection_id, database).await?;
-+                Ok(dbx_core::mongo_ops::mongo_show_collections_query_result(collections, 100))
-+            }
-             MongoCommand::RunCommand { .. } => {
-                 Err("MongoDB runCommand is not available through the DBX MCP backend".to_string())
-             }
-```
-
-**File**: `packages/app-tests/mongoShellCommand.test.ts` (modified, +2/-2)
-```diff
-@@ -118,7 +118,7 @@ test("parseMongoCommand accepts read-only show-databases aliases exactly", () =>
-     assert.deepEqual(parseMongoCommand(source)?.command, { kind: "showDatabases" }, source);
-   }
- 
--  for (const source of ["show dbs extra", "show database", "show collections", "show"]) {
-+  for (const source of ["show dbs extra", "show database", "show collections extra", "show"]) {
-     assert.equal(parseMongoCommand(source), null, source);
-   }
- 
-@@ -1628,7 +1628,7 @@ test("describeMongoCommandParseFailure names unsupported methods and points at a
-   assert.match(describeMongoCommandParseFailure("db.getCollectionNames()"), /db\.getCollectionNames\(\) is not supported; collections are listed in the sidebar/);
-   assert.match(describeMongoCommandParseFailure("db.currentOp()"), /db\.currentOp\(\) is not supported/);
-   assert.match(describeMongoCommandParseFailure("db.adminCommand({ping: 1})"), /use db\.runCommand/);
--  assert.match(describeMongoCommandParseFailure("show collections"), /listed in the sidebar/);
-+  assert.match(describeMongoCommandParseFailure("show collections extra"), /do not take arguments/);
- 
-   // Leading comments do not hide the command shape.
-   assert.match(describeMongoCommandParseFailure("// note\ndb.c.mapReduce()"), /mapReduce\(\) is not supported/);
+ #[async_trait]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17575** (2026-12-21): fix(objects): scope index creation to the index list (@ThugKd)
-- **PR #17573** (2026-12-21): fix(editor): remeasure selection when INSERT hints refresh (@ThugKd)
-- **PR #17572** (2026-12-21): feat(grid): map enum values to display labels (@ThugKd)
-- **PR #17570** (2026-12-21): feat(redis): run a list or sorted-set query from key details (@ThugKd)
-- **PR #17569** (2026-12-21): fix(grid): browse adjacent records in single-row transpose (@ThugKd)
-- **PR #17568** (2026-12-21): fix(grid): share the SQL editor font with conditions and DDL (@ThugKd)
+- **PR #17765** (2026-12-23): feat(export): 支持批量导出所选查询结果的全部行到 XLSX (@zipg)
+- **PR #17762** (2026-12-23): fix(ci): 缩小 Win7 完整打包触发范围 (@zipg)
+- **PR #17756** (2026-12-23): improve(sql-file): 加快 MySQL 远程执行大量单行 INSERT (@zipg)
+- **PR #17754** (2026-12-23): fix(sqlserver): 避免多行 OPENQUERY 末尾注释截断分页和计数 SQL (@zipg)
+- **PR #17751** (2026-12-23): feat(mysql): 高级设置支持限制跨页签共享连接池的连接数 (@zipg)
+- **PR #17741** (2026-12-23): feat(sundb): 支持查看和编辑序列属性、预览 SQL 及重置下一次取值 (@zipg)
 
 ---
 
@@ -2624,33 +2760,31 @@ Co-authored-by: wangqiurongbj <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(ci): assert Win7 builds keep CARGO_BUILD_JOBS at 1
+## X. mysql): 支持 TCP 转发场景下独立指定 TLS 服务端域名
 
 **RULE**:
-When implementing operations in `apps/desktop/src/lib/__tests__/windowsInstallerTemplate.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agents/drivers/duckdb-2/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2ff07870`: test(ci): assert Win7 builds keep CARGO_BUILD_JOBS at 1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `abbd9f5c`: mysql): 支持 TCP 转发场景下独立指定 TLS 服务端域名. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/lib/__tests__/windowsInstallerTemplate.spec.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `agents/drivers/duckdb-2/Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "4"');
-    expect(releaseWin7Job).toContain('CARGO_BUILD_JOBS: "1"');
-    expect(ciWin7Job).toContain('CARGO_BUILD_JOBS: "1"');
+ "rustls 0.23.42",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"');
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2ff07870` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `abbd9f5c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

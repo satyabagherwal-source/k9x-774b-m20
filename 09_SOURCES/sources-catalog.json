@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "23c13840",
+    "sourceVersion": "05650013",
     "license": "Apache-2.0",
-    "contentHash": "3ebb867b3c3de7f632f75bc576b102441f63cc7afb61c9cba45e28d0da64282b",
-    "lastHarvestedAt": "2026-12-23T11:15:50.006Z",
+    "contentHash": "00b62a427cb741f93abaac5524c8f03ab80a2a989aace04047d4fa8599b3e9c7",
+    "lastHarvestedAt": "2026-12-23T13:55:54.358Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2393,10 +2393,10 @@
     "repository": "NervJS/taro",
     "platform": "github",
     "sourceUrl": "https://github.com/NervJS/taro",
-    "sourceVersion": "1f60c5f6",
+    "sourceVersion": "ddfeba21",
     "license": "NOASSERTION",
-    "contentHash": "93eac6ac56019780d5ee937fa937208318140985a87fa87d8c7a25cbebd60bd1",
-    "lastHarvestedAt": "2026-12-20T00:00:12.010Z",
+    "contentHash": "a4df62b6591aabeea300f3fb524288cfa1de2d9f00129824b30590f1dea17dda",
+    "lastHarvestedAt": "2026-12-23T13:55:44.267Z",
     "learningId": "learn-github-nervjs-taro"
   },
   "kubeedge-kubeedge": {
@@ -7163,10 +7163,10 @@
     "repository": "t8y2/dbx",
     "platform": "github",
     "sourceUrl": "https://github.com/t8y2/dbx",
-    "sourceVersion": "6a43a693",
+    "sourceVersion": "f72df0ab",
     "license": "Apache-2.0",
-    "contentHash": "708362c126c0822256d56c6b3452cc4628fae8395181da31f892c8e4faeb6636",
-    "lastHarvestedAt": "2026-12-22T04:21:32.075Z",
+    "contentHash": "51586d6ddde56e2ce51bfc6220a6e4fac16605c9e2cae987dcaa9901928f9611",
+    "lastHarvestedAt": "2026-12-23T13:55:52.926Z",
     "learningId": "learn-github-t8y2-dbx"
   },
   "ouch-org-ouch": {
@@ -11443,10 +11443,10 @@
     "repository": "fabio-rovai/open-ontologies",
     "platform": "github",
     "sourceUrl": "https://github.com/fabio-rovai/open-ontologies",
-    "sourceVersion": "b4cf8549",
+    "sourceVersion": "8f10ad6f",
     "license": "MIT",
-    "contentHash": "d54e7ae648051f87813298538a0c9a7a5a399bd2a50998fb6b94d07172f32820",
-    "lastHarvestedAt": "2026-12-22T06:52:52.508Z",
+    "contentHash": "7be0735f2bc92d27bc75e8a965c3f72ac0cd20ee4b5793aa0e6729706dd24dd6",
+    "lastHarvestedAt": "2026-12-23T13:55:46.869Z",
     "learningId": "learn-github-fabio-rovai-open-ontologies"
   },
   "hf-liquidai-lfm3-vl-2b": {
@@ -12875,8 +12875,8 @@
     "sourceUrl": "https://huggingface.co/KORMo-VL/KORMo-Web-11B",
     "sourceVersion": "hf-kormo-vl-kormo-web-11b",
     "license": "Open-Source",
-    "contentHash": "764fd887209949d6cefb95ddc4778d6560dc14c3b58f77d698c6c6d107d899ee",
-    "lastHarvestedAt": "2026-12-17T14:11:34.624Z",
+    "contentHash": "ac3b63edcf94e0bed68d42d3bb5fbf2f20a1e0fe7dcb5d7bc8383bbdd480c861",
+    "lastHarvestedAt": "2026-12-23T13:55:36.891Z",
     "learningId": "learn-huggingface-kormo-vl-kormo-web-11b"
   },
   "software-mansion-argent": {

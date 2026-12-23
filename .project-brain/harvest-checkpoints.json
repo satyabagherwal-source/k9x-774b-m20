@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T13:44:16.325Z",
+  "last_updated": "2026-12-23T13:55:54.367Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "3ebb867b3c3de7f632f75bc576b102441f63cc7afb61c9cba45e28d0da64282b",
-      "verified_at": "2026-12-23T11:15:50.015Z",
+      "content_hash": "00b62a427cb741f93abaac5524c8f03ab80a2a989aace04047d4fa8599b3e9c7",
+      "verified_at": "2026-12-23T13:55:54.366Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T11:15:50.015Z"
+      "last_updated": "2026-12-23T13:55:54.366Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -3726,14 +3726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nervjs-taro",
-      "content_hash": "93eac6ac56019780d5ee937fa937208318140985a87fa87d8c7a25cbebd60bd1",
-      "verified_at": "2026-12-20T00:00:12.021Z",
+      "content_hash": "a4df62b6591aabeea300f3fb524288cfa1de2d9f00129824b30590f1dea17dda",
+      "verified_at": "2026-12-23T13:55:44.274Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T00:00:12.021Z"
+      "last_updated": "2026-12-23T13:55:44.274Z"
     },
     "kubeedge/kubeedge": {
       "repository": "kubeedge/kubeedge",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "708362c126c0822256d56c6b3452cc4628fae8395181da31f892c8e4faeb6636",
-      "verified_at": "2026-12-22T04:21:32.084Z",
+      "content_hash": "51586d6ddde56e2ce51bfc6220a6e4fac16605c9e2cae987dcaa9901928f9611",
+      "verified_at": "2026-12-23T13:55:52.933Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T04:21:32.084Z"
+      "last_updated": "2026-12-23T13:55:52.933Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",
@@ -17211,14 +17211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fabio-rovai-open-ontologies",
-      "content_hash": "d54e7ae648051f87813298538a0c9a7a5a399bd2a50998fb6b94d07172f32820",
-      "verified_at": "2026-12-22T06:52:52.523Z",
+      "content_hash": "7be0735f2bc92d27bc75e8a965c3f72ac0cd20ee4b5793aa0e6729706dd24dd6",
+      "verified_at": "2026-12-23T13:55:46.876Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T06:52:52.523Z"
+      "last_updated": "2026-12-23T13:55:46.876Z"
     },
     "LiquidAI/LFM3-VL-2B": {
       "repository": "LiquidAI/LFM3-VL-2B",
@@ -19401,14 +19401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-kormo-vl-kormo-web-11b",
-      "content_hash": "764fd887209949d6cefb95ddc4778d6560dc14c3b58f77d698c6c6d107d899ee",
-      "verified_at": "2026-12-17T14:11:34.646Z",
+      "content_hash": "ac3b63edcf94e0bed68d42d3bb5fbf2f20a1e0fe7dcb5d7bc8383bbdd480c861",
+      "verified_at": "2026-12-23T13:55:36.899Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T14:11:34.646Z"
+      "last_updated": "2026-12-23T13:55:36.899Z"
     },
     "software-mansion/argent": {
       "repository": "software-mansion/argent",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T13:44:28.479Z",
+  "last_updated": "2026-12-23T13:56:01.826Z",
   "total_verified_learnings": 9392,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40120,
+  "total_items": 40127,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213819,8 +213819,8 @@
       "slug": "nervjs-taro",
       "platform": "github",
       "source_url": "https://github.com/NervJS/taro",
-      "source_version": "1f60c5f6",
-      "content_hash": "93eac6ac56019780d5ee937fa937208318140985a87fa87d8c7a25cbebd60bd1",
+      "source_version": "ddfeba21",
+      "content_hash": "a4df62b6591aabeea300f3fb524288cfa1de2d9f00129824b30590f1dea17dda",
       "dossier_path": "07_PROJECT_LEARNING/nervjs-taro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nervjs-taro-learnings.md",
       "promoted_rules": [
@@ -213918,6 +213918,11 @@
           "number": 15063,
           "title": "保持微信小程序 WebView 中 dangerouslySetInnerHTML 的 span 行内布局",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15629,
+          "title": "persist reactMeta across HMR factory re-execution",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213925,7 +213930,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T00:00:11.524Z",
+      "verified_at": "2026-12-23T13:55:43.888Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213967,10 +213972,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-technical-construction-intelligence-nervjs-taro-core-invariants.md",
       "title": "Technical Construction Intelligence: NervJS/taro Core Invariants",
       "repository": "NervJS/taro",
-      "source_version": "1f60c5f6",
-      "content_hash": "773da2abcf91a00f89bed0b6405e014b64f98d12a5324c2993cac891dc65397d",
+      "source_version": "ddfeba21",
+      "content_hash": "09f4f98d4ca45ee251c967712be9653dd688571ec55ac4baf3e98432e8ebe1c7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T00:00:12.958Z"
+      "persisted_at": "2026-12-23T13:55:44.994Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro",
@@ -213979,10 +213984,10 @@
       "relative_path": "08_VERIFICATION/nervjs-taro-verification-protocol-empirical-defect-shield-for-nervjs-taro.md",
       "title": "Verification Protocol: Empirical Defect Shield for NervJS/taro",
       "repository": "NervJS/taro",
-      "source_version": "1f60c5f6",
-      "content_hash": "fd54795e2dd46591edcd031ccdd6d3e6e0e15a7e510704585996e66c24815bdc",
+      "source_version": "ddfeba21",
+      "content_hash": "02487727144dbbadcf2340890c1590205b2b38f305bf24964a1388060ea29c08",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T00:00:13.467Z"
+      "persisted_at": "2026-12-23T13:55:45.446Z"
     },
     "learn-github-rook-rook": {
       "learning_id": "learn-github-rook-rook",
@@ -214907,9 +214912,9 @@
       "title": "Technical Construction Intelligence: nervjs-taro-learnings Core Invariants",
       "repository": "nervjs-taro-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ba26ff43dc2829560dc17003ad8205dade224c0209feeaa5d09887d74971bcc",
+      "content_hash": "acb867bcf41bb7c5bf00cef218400687135950c839c0752f73c1436e5c7144fe",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T00:01:03.125Z"
+      "persisted_at": "2026-12-23T13:55:59.635Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro-learnings",
@@ -214919,9 +214924,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nervjs-taro-learnings",
       "repository": "nervjs-taro-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a31775cf35848aa62f937effb54d0a8505d728308dcc141f98ca5ce48527a36",
+      "content_hash": "7bea6b33e972d56c002725a5d87808811fe053b448b7540af91b4843d5bd08f5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T00:01:03.577Z"
+      "persisted_at": "2026-12-23T13:56:00.007Z"
     },
     "learn-github-krishhgg-insomnia": {
       "learning_id": "learn-github-krishhgg-insomnia",
@@ -215988,8 +215993,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "6a43a693",
-      "content_hash": "708362c126c0822256d56c6b3452cc4628fae8395181da31f892c8e4faeb6636",
+      "source_version": "f72df0ab",
+      "content_hash": "51586d6ddde56e2ce51bfc6220a6e4fac16605c9e2cae987dcaa9901928f9611",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -216187,6 +216192,11 @@
           "number": 15390,
           "title": "test(ci): assert Win7 builds keep CARGO_BUILD_JOBS at 1",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15631,
+          "title": "支持 TCP 转发场景下独立指定 TLS 服务端域名",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216194,7 +216204,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T04:21:31.683Z",
+      "verified_at": "2026-12-23T13:55:52.530Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216236,10 +216246,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "6a43a693",
-      "content_hash": "c641614f4723f47d9d095d7d04e848903db6674b10de73c4983178f042fe7e06",
+      "source_version": "f72df0ab",
+      "content_hash": "eb4d711a270a017443e6c782ba8e75bfbdd99a836e733034affe5fe05c022ddd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T04:21:32.804Z"
+      "persisted_at": "2026-12-23T13:55:53.573Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx",
@@ -216248,10 +216258,10 @@
       "relative_path": "08_VERIFICATION/t8y2-dbx-verification-protocol-empirical-defect-shield-for-t8y2-dbx.md",
       "title": "Verification Protocol: Empirical Defect Shield for t8y2/dbx",
       "repository": "t8y2/dbx",
-      "source_version": "6a43a693",
-      "content_hash": "00038c8bc35c7258f3aa6368221e08cbeea7fbe5fb3b9a65d13c502c676e4664",
+      "source_version": "f72df0ab",
+      "content_hash": "0b265e53007012779021dacc4ecb74c8d5703accbc35c3fa1709159a4696737d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T04:21:33.426Z"
+      "persisted_at": "2026-12-23T13:55:53.932Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar",
@@ -242165,10 +242175,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "23c13840",
-      "content_hash": "0ab7e5469e64abaa625577e4e1c68264e13619654cebc3ab4234328cc42e8e63",
+      "source_version": "05650013",
+      "content_hash": "2a89516bd5611d6f14ae2b10e29e4d28168b96ac9c9236e9b358913979c32bcf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T11:15:50.702Z"
+      "persisted_at": "2026-12-23T13:55:54.701Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -270292,8 +270302,8 @@
       "slug": "fabio-rovai-open-ontologies",
       "platform": "github",
       "source_url": "https://github.com/fabio-rovai/open-ontologies",
-      "source_version": "b4cf8549",
-      "content_hash": "d54e7ae648051f87813298538a0c9a7a5a399bd2a50998fb6b94d07172f32820",
+      "source_version": "8f10ad6f",
+      "content_hash": "7be0735f2bc92d27bc75e8a965c3f72ac0cd20ee4b5793aa0e6729706dd24dd6",
       "dossier_path": "07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
       "promoted_rules": [
@@ -270351,6 +270361,11 @@
           "number": 15210,
           "title": "Release 2.2.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15630,
+          "title": "Debug and test builds keep line tables only",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -270358,7 +270373,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T06:52:51.823Z",
+      "verified_at": "2026-12-23T13:55:46.366Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270412,10 +270427,10 @@
       "relative_path": "08_VERIFICATION/fabio-rovai-open-ontologies-verification-protocol-empirical-defect-shield-for-fa.md",
       "title": "Verification Protocol: Empirical Defect Shield for fabio-rovai/open-ontologies",
       "repository": "fabio-rovai/open-ontologies",
-      "source_version": "b4cf8549",
-      "content_hash": "0bb3959ad501315a974f6667534bb7a4b59ecefd135b5b4ffd8d518482dc5d4a",
+      "source_version": "8f10ad6f",
+      "content_hash": "4aa1e14c2dda876dbb2e641270c34ba2efbe7fb8c419db9faede00361d642b79",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T06:52:53.937Z"
+      "persisted_at": "2026-12-23T13:55:47.888Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-conwayresearch-underdog-woof-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-conwayresearch-underdog-woof-learnings-core-i",
@@ -270449,9 +270464,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fabio-rovai-open-ontologies-learnings",
       "repository": "fabio-rovai-open-ontologies-learnings",
       "source_version": "HEAD",
-      "content_hash": "295f7c664c7226279f7e0dd170e0d3e0977d01370ba8ccd0e39164f7d6fd6a51",
+      "content_hash": "d25e91e9ed330cc482e38555962daf95e72f6af7629c80d2b59e756d31f91a80",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T06:53:10.449Z"
+      "persisted_at": "2026-12-23T13:56:01.826Z"
     },
     "learn-huggingface-cactus-compute-mirage": {
       "learning_id": "learn-huggingface-cactus-compute-mirage",
@@ -313805,7 +313820,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/KORMo-VL/KORMo-Web-11B",
       "source_version": "hf-kormo-vl-kormo-web-11b",
-      "content_hash": "764fd887209949d6cefb95ddc4778d6560dc14c3b58f77d698c6c6d107d899ee",
+      "content_hash": "ac3b63edcf94e0bed68d42d3bb5fbf2f20a1e0fe7dcb5d7bc8383bbdd480c861",
       "dossier_path": "07_PROJECT_LEARNING/hf-kormo-vl-kormo-web-11b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-kormo-vl-kormo-web-11b-learnings.md",
       "promoted_rules": [],
@@ -313814,7 +313829,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T14:11:34.097Z",
+      "verified_at": "2026-12-23T13:55:36.469Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -313831,9 +313846,9 @@
       "title": "Research & Knowledge Intelligence: KORMo-VL/KORMo-Web-11B Core Invariants",
       "repository": "KORMo-VL/KORMo-Web-11B",
       "source_version": "hf-kormo-vl-kormo-web-11b",
-      "content_hash": "1064cfe5eee005a74377d197fb2b36b92d5fa60c8065363b88c49da39fd97015",
+      "content_hash": "27df731c0476630e16cb33ec3e68c9d5ac892f24b1064eb63292f73cc955ccb6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T14:11:35.108Z"
+      "persisted_at": "2026-12-23T13:55:37.260Z"
     },
     "candidate_directive-bump-the-all-dependencies-group-with-5-updates": {
       "item_id": "candidate_directive-bump-the-all-dependencies-group-with-5-updates",
@@ -313881,9 +313896,9 @@
       "title": "Research & Knowledge Intelligence: hf-kormo-vl-kormo-web-11b-learnings Core Invariants",
       "repository": "hf-kormo-vl-kormo-web-11b-learnings",
       "source_version": "HEAD",
-      "content_hash": "a849b05dc6bbf967a7cb2513a3fb966407988e414a603222ee0eba40333833a9",
+      "content_hash": "b4a5788599ff0231caa01f9ceb0328c48453730866710d228c6d4cb7b7c76bee",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T14:11:55.323Z"
+      "persisted_at": "2026-12-23T13:55:58.333Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-core-invariants",
@@ -330054,10 +330069,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fabio-rovai-open-ontologies-quality-verification-intelligence-fabio-rovai-open-o.md",
       "title": "Quality & Verification Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "repository": "fabio-rovai/open-ontologies",
-      "source_version": "520c7ec9",
-      "content_hash": "aafaf29c4b0d12846a2877a51495dea7af89ea126a49a0c64727f71fe84d13d9",
+      "source_version": "8f10ad6f",
+      "content_hash": "776be92f72a4b4a02a11e3c7bdb01fab4cbd5d75bdc1aaabb54aa018b138c308",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T07:37:04.729Z"
+      "persisted_at": "2026-12-23T13:55:47.590Z"
     },
     "rule-9561": {
       "learning_id": "rule-9561",
@@ -360894,9 +360909,9 @@
       "title": "Quality & Verification Intelligence: fabio-rovai-open-ontologies-learnings Core Invariants",
       "repository": "fabio-rovai-open-ontologies-learnings",
       "source_version": "HEAD",
-      "content_hash": "43d8e57efb5b6ca3aa6aeab6667fc1cf85cab5e4413e633f0cf74b153af87e51",
+      "content_hash": "c3656721c93bce40a91996e808dcc2081448316f852b0ec7f635e1047ade0e38",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T07:37:16.511Z"
+      "persisted_at": "2026-12-23T13:56:01.562Z"
     },
     "rule-10267": {
       "learning_id": "rule-10267",
@@ -374327,10 +374342,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "23c13840",
-      "content_hash": "bcbd1c9d199c79d97126605eadc0ceb0e9db394cbe102e068e2d1d470b2ea9ed",
+      "source_version": "05650013",
+      "content_hash": "0804d75da028f6ffc213994f47049f6de707237f81f5d8e990467099e598d72b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T11:15:51.047Z"
+      "persisted_at": "2026-12-23T13:55:54.962Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -564348,6 +564363,96 @@
       "content_hash": "b921f3c544e65b13aba288abbefb745abeabaa44b6342db6c42170c71b54a39e",
       "domain_letter": "D",
       "persisted_at": "2026-12-23T13:44:27.326Z"
+    },
+    "rule-15629": {
+      "learning_id": "rule-15629",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15629,
+      "title": "persist reactMeta across HMR factory re-execution",
+      "source_url": "https://github.com/NervJS/taro",
+      "source_version": "ddfeba21",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T13:55:43.888Z"
+    },
+    "candidate_directive-persist-reactmeta-across-hmr-factory-re-execution": {
+      "item_id": "candidate_directive-persist-reactmeta-across-hmr-factory-re-execution",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3T61-persist-reactmeta-across-hmr-factory-re-execution.md",
+      "title": "persist reactMeta across HMR factory re-execution",
+      "repository": "NervJS/taro",
+      "source_version": "ddfeba21",
+      "content_hash": "6bab1b5cebc6d8778119b060bbeda753a690910ea68103b492de44f2e6657717",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T13:55:44.618Z"
+    },
+    "rule-15630": {
+      "learning_id": "rule-15630",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15630,
+      "title": "Debug and test builds keep line tables only",
+      "source_url": "https://github.com/fabio-rovai/open-ontologies",
+      "source_version": "8f10ad6f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T13:55:46.366Z"
+    },
+    "candidate_directive-debug-and-test-builds-keep-line-tables-only": {
+      "item_id": "candidate_directive-debug-and-test-builds-keep-line-tables-only",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-460S-debug-and-test-builds-keep-line-tables-only.md",
+      "title": "Debug and test builds keep line tables only",
+      "repository": "fabio-rovai-open-ontologies-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c496d4eb355d84db9c1ed348fb2ebb67da7bce5f528172e12c18ad8c68a2c414",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-23T13:56:01.277Z"
+    },
+    "rule-15631": {
+      "learning_id": "rule-15631",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15631,
+      "title": "支持 TCP 转发场景下独立指定 TLS 服务端域名",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "f72df0ab",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T13:55:52.530Z"
+    },
+    "candidate_directive-tcp-tls": {
+      "item_id": "candidate_directive-tcp-tls",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3ZUL-tcp-tls.md",
+      "title": "支持 TCP 转发场景下独立指定 TLS 服务端域名",
+      "repository": "t8y2/dbx",
+      "source_version": "f72df0ab",
+      "content_hash": "5deacfc7900baf34feffe111662075236669394f514eac9edf969162162b22f1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T13:55:53.279Z"
+    },
+    "candidate_directive-h5-persist-reactmeta-across-hmr-factory-re-execution": {
+      "item_id": "candidate_directive-h5-persist-reactmeta-across-hmr-factory-re-execution",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-44HK-h5-persist-reactmeta-across-hmr-factory-re-execution.md",
+      "title": "h5): persist reactMeta across HMR factory re-execution",
+      "repository": "nervjs-taro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c4645bf15d17fc605d8e0f4847d069700f22171aab6c424fe0e7e6a7ebe81225",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T13:55:59.288Z"
     }
   },
   "ai-builder-brain": {

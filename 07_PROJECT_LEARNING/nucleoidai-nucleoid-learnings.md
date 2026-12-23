@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `23c13840`  
+> **Source Version**: `05650013`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T11:15:48.202Z  
+> **Timestamp**: 2026-12-23T13:55:53.485Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T11:15:48.197Z  
+> **Harvest Timestamp**: 2026-12-23T13:55:53.481Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -572,51 +572,18 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `23c13840` (2026-12-23)
-**Commit Message**: Resume NUC 252 Maximize and Minimize Statements
+### Incident Patch 1: `05650013` (2026-12-23)
+**Commit Message**: Resume NUC 251 Consecutive Quantifiers
 
 Renews the claim of the continuous /nuc-proposal cycle that allocated this
-NUC in 8b7b8fe0 (2026-12-22T18:14:10-05:00) and is still preparing it: the
-allocation has passed the 12-hour renewal point. The candidate is
-implemented and has passed the caller's checks, and its Rust improvement
-pass is running; the freeze, the independent evaluation and the outcome
-follow. No other session has claimed the NUC, so the cycle keeps working
-against its pinned revision 8b7b8fe0.
-
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
+NUC in 016e7189 (2026-12-22T22:30:25Z) and is still preparing it: the
+allocation is 14.5 hours old, past the 12-hour renewal point. The candidate
+is implemented and has passed the proposer's checks, and its Rust
+improvement pass is under way; the freeze, the independent evaluation and
+the outcome follow. No other session has claimed the NUC, so the cycle
+keeps working against its pinned revision 016e7189.
 
 
-
----
-
-### Incident Patch 2: `c108c12b` (2026-12-23)
-**Commit Message**: Correct who receives the genesis datasets in the ARC README
-
-"Genesis puzzle" said that every run receives the four shared genesis
-datasets. v0 and v2 send them to the model, but v1 only offers them, so the
-sentence now says that every run sends or offers them, as "Instruction
-datasets" describes.
-
-Documentation only: no code, dataset, setting or model input changes.
-
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8ffP3TSGuksxXZJqgt
-
-**File**: `arc/README.md` (modified, +2/-2)
-```diff
-@@ -181,8 +181,8 @@ with `0` only when all pass, and otherwise exits with `1`.
- 
- `3aa6fb7a` is the genesis puzzle, the training puzzle the solver was originally
- built and [benchmarked](#benchmark) on. It has its own
--`dataset.3aa6fb7a.json` alongside the four shared genesis datasets that
--every run receives, described under
-+`dataset.3aa6fb7a.json` alongside the four shared genesis datasets, which
-+every run sends or offers to its model, as described under
- [Instruction datasets](#instruction-datasets).
- 
- ### GitHub Actions reporting
-```
 
 #### Recent Merged Pull Requests:
 - **PR #74** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/ref in the npm_and_yarn group across 1 directory (@dependabot[bot])
@@ -638,36 +605,3 @@ Claude-Session: https://claude.ai/code/session_01AJtz8ffP3TSGuksxXZJqgt
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Correct who receives the genesis datasets in the ARC README
-
-**RULE**:
-When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `c108c12b`: Correct who receives the genesis datasets in the ARC README. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-`dataset.3aa6fb7a.json` alongside the four shared genesis datasets, which
-every run sends or offers to its model, as described under
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-`dataset.3aa6fb7a.json` alongside the four shared genesis datasets that
-every run receives, described under
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c108c12b` are properly handled with clean fallback behavior.

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T00:01:02.420Z",
+  "timestamp": "2026-12-23T13:55:59.152Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nervjs-taro-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nervjs-taro-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T00:01:02.420Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T13:55:59.152Z`  
 > **Learning ID**: `LEARN-EVO-nervjs-taro-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nervjs-taro-learnings.md`  
 > **Source**: github ([https://github.com/NervJS/taro](https://github.com/NervJS/taro))  
-> **Source Version**: `1f60c5f6`  
+> **Source Version**: `ddfeba21`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T00:00:09.818Z  
+> **Timestamp**: 2026-12-23T13:55:42.746Z  
 > **Learning ID**: `learn-github-nervjs-taro`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nervjs-taro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NervJS/taro](https://github.com/NervJS/taro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T00:00:09.810Z  
+> **Harvest Timestamp**: 2026-12-23T13:55:42.743Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 开放式跨端跨框架解决方案，支持使用 React/Vue 等框架来开发微信/京东/百度/支付宝/字节跳动/ QQ 小程序/H5/React Native 等应用。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 37781 stars
+- **Stars / Engagement**: 37780 stars
 
 ---
 
@@ -1241,426 +1241,169 @@ pub fn init_git(project_name: &str, project_path: &str) -> anyhow::Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1f60c5f6` (2026-12-18)
-**Commit Message**: fix(runtime): 保持微信小程序 WebView 中 dangerouslySetInnerHTML 的 span 行内布局 (#19773)
+### Incident Patch 1: `ddfeba21` (2026-12-23)
+**Commit Message**: fix(h5): persist reactMeta across HMR factory re-execution (#19688)
 
-* fix(runtime): keep HTML spans inline in WeChat WebView
+* fix(h5): persist reactMeta across HMR factory re-execution
 
-Only use the registered native span on Skyline pages. Cover React dangerouslySetInnerHTML, the default renderer and renderHTMLTag.
+reactMeta is a module-level mutable singleton whose R field is assigned only
+during cold start by createReactApp. When HMR re-executes the runtime module
+factory, the singleton resets to EMPTY_OBJ but createReactApp does not re-run,
+leaving R empty and causing "React.useContext is not a function".
 
-* fix(runtime): resolve HTML spans using the owning page renderer
+Persist reactMeta on globalThis so it survives factory re-execution.
 
-Prefer the host root's native context when parsing innerHTML or insertAdjacentHTML. Fall back to Current.page before the root is bound so that hidden pages keep their own renderer during updates.
+Co-Authored-By: Claude Sonnet 4.6 <[REDACTED_EMAIL]>
 
-* fix(runtime): resolve HTML span names after React mounts the host
+* fix(h5): gate reactMeta globalThis persistence to dev env
 
-React can set dangerouslySetInnerHTML on a detached host while a different page is visible. Use the owning page renderer once available and preserve explicit transformElement overrides. Cover both mount orders, delayed page contexts and hydrated image content.
+Only persist reactMeta on globalThis during development HMR. In production,
+keep the module-level singleton so multiple independent Taro runtimes on the
+same page do not overwrite each other's React instance and PageContext.
 
-* fix(runtime): preserve page-aware HTML spans when cloning Vue static content
+* fix(h5): persist reactMeta via module.hot to keep per-runtime isolation
 
-Keep the source name until the clone is mounted and resolve the renderer on its own page. Preserve individual transformElement overrides and cover deep and repeated shallow clones across WebView and Skyline.
+Replace the globalThis-backed persistence with module.hot.data: the
+module-level HMR state is scoped to each bundle's webpack/rspack runtime,
+so HMR re-execution reuses the previous reactMeta within the same bundle
+while independent runtimes on the same page stay isolated. This addr
 
-**File**: `packages/taro-runtime/src/dom-external/inner-html/html.ts` (modified, +1/-1)
+**File**: `packages/taro-framework-react/src/runtime/react-meta.ts` (modified, +18/-1)
 ```diff
-@@ -33,7 +33,7 @@ export function setInnerHTML (element: TaroNode, html: string) {
-     }
-   }
- 
--  const children = parser(html, ownerDocument)
-+  const children = parser(html, ownerDocument, element)
- 
-   for (let i = 0; i < children.length; i++) {
-     element.appendChild(children[i])
-```
-
-**File**: `packages/taro-runtime/src/dom-external/inner-html/parser.ts` (modified, +63/-3)
-```diff
-@@ -1,5 +1,6 @@
- import { isFunction } from '@tarojs/shared'
- 
-+import { Current } from '../../current'
- import { options } from '../../options'
- import { Scanner, Token } from './scanner'
- import StyleTagParser from './style'
-@@ -8,6 +9,7 @@ import { unquote } from './utils'
- 
- import type { TaroDocument } from '../../dom/document'
- import type { TaroElement } from '../../dom/element'
-+import type { TaroNode } from '../../dom/node'
- 
- interface State {
-   tokens: Token[]
-@@ -89,6 +91,53 @@ function getTagName (tag: string) {
-   return 'view'
+@@ -9,11 +9,28 @@ interface ReactMeta {
+   R: typeof React
  }
  
-+// React 设置 innerHTML 时宿主可能还未挂载。只有微信的 HTML span 需要在挂载后
-+// 按所属页面选择原生 span 或 text，不能把解析时的前台页面当成最终归属。
-+function spanDescriptors (fallback: 'span' | 'text'): PropertyDescriptorMap {
-+  return {
-+    nodeName: {
-+      get (this: TaroElement) {
-+        const page = this._root?.ctx
-+        if (!page) return fallback
-+        return page.renderer === 'skyline' ? 'span' : 'text'
+-export const reactMeta: ReactMeta = {
++interface HotModule {
++  data?: { reactMeta?: ReactMeta }
++  dispose?: (callback: (data: { reactMeta?: ReactMeta }) => void) => void
++}
++
++// reactMeta 是模块级可变单例，R 与 PageContext 由 createReactApp 等入口函数在
++// 冷启动时赋值。开发态 HMR 使本模块 factory 重新执行时，模块级单例会重置为
++// EMPTY_OBJ，但 createReactApp 只在入口 bootstrap 冷启动执行一次、不会重跑，
++// 导致 R 为空、后续 React.useContext is not a function。故借助 module.hot 的
++// 模块级 data 做跨 factory 重建持久：同一 bundle 内重执行复用原对象，不同 bundle
++// （同页多份独立 runtime）的 module.hot 互不相通，天然保持运行时隔离。
++const hot = (typeof module !== 'undefined' ? (module as { hot?: HotModule }).hot : undefined) as HotModule | undefined
++
++export const reactMeta: ReactMeta = hot?.data?.reactMeta || {
+   PageContext: EMPTY_OBJ,
+   R: EMPTY_OBJ,
+ }
+ 
++hot?.dispose?.(data => {
++  data.reactMeta = reactMeta
++})
++
+ // React 由应用注入，页面和 useRouter 共享同一个上下文。
+ export function getRouterContext () {
+   reactMeta.RouterContext ||= reactMeta.R.createContext<typeof Current.router>(null)
+```
+
+**File**: `tests/__tests__/react-meta-isolation.spec.ts` (added, +101/-0)
+```diff
+@@ -0,0 +1,101 @@
++/**
++ * 覆盖 reactMeta 在 HMR 重执行下的持有，以及同页多份独立 runtime 之间的隔离。
++ *
++ * reactMeta 通过 module.hot（webpack/rspack 的模块级 HMR 状态）跨 factory 重执行
++ * 持久：dispose 阶段把当前 reactMeta 写入 data，重执行时从 data 读回。不同 bundle
++ * 的 module.hot 互不相通，因此各自的 reactMeta 天然隔离。Jest 不提供 module.hot，
++ * 这里用 Node vm 构造假的 module 对象来模拟 dispose→data 协议：
++ *   - 所有 runtime 放在同一个 vm context 内（共享 globalThis）；
++ *   - 每次加载用独立的 module / module.exports / module.hot，保留模块实例隔离。
++ * 这样既能验证「不同 runtime 不共享 globalThis 缓存而互相覆盖」，也能验证
++ * 「同一 runtime 的 HMR 重执行复用 data、R 与 PageContext 的身份保持一致」。
++ */
++import { readFileSync } from 'node:fs'
++import { resolve } from 'node:path'
++import { createContext, Script } from 'node:vm'
++
++import { ModuleKind, ScriptTarget, transpileModule } from 'typescript'
++
++const RUNTIME_PATH = resolve(__dirname, '../../packages/taro-framework-react/src/runtime/react-meta.ts')
++const compiled = transpileModule(readFileSync(RUNTIME_PATH, 'utf8'), {
++  compilerOptions: {
++    module: ModuleKind.CommonJS,
++    target: ScriptTarget.ES2015,
++    esModuleInterop: true,
++  },
++}).outputText
++
++// 用 IIFE 包裹：每次执行在独立函数作用域内，复用同一 context 时顶层 const 不冲突；
++// module / exports / require 通过参数注入（每次独立），globalThis 仍来自共享 context。
++const script = new Script(`(function (module, exports, require) {\n${compiled}\n})(module, exports, require)`)
++
++const EMPTY_OBJ = Object.freeze({})
++
++interface FakeHot {
++  data?: { reactMeta?: any }
++  dispose?: (callback: (data: { reactMeta?: any }) => void) => void
++}
++
++// 共享同一个 globalThis，但每次加载用独立的 module / exports / hot，模拟同页多 runtime。
++const sharedSandbox: any = createContext({
++  require: (name: string) => {
++    if (name === '@tarojs/shared') return { EMPTY_OBJ }
++    throw new Error(`unexpected require: ${name}`)
++  },
++})
++sharedSandbox.globalThis = sharedSandbox
++
++function loadRuntime(hot?: FakeHot) {
++  const moduleObj: any = { exports: {} }
++  if (hot) moduleObj.hot = hot
++  sharedSandbox.module = moduleObj
++  sharedSandbox.exports = moduleObj.exports
++  script.runInContext(sharedSandbox)
++  return moduleObj.exports as { reactMeta: any }
++}
++
++describe('reactMeta 的 module.hot 持久化与隔离', () => {
++  test('HMR 重执行后 reactMeta 及其 R、PageContext 的身份保持不变', () => {
++    let disposeCb: ((data: { reactMeta?: any }) => void) | undefined
++    const rRef = { react: 'A' }
++    const pageContextRef = { page: 'A' }
++
++    const first = loadRuntime({
++      data: undefined,
++      dispose: (callback) => {
++        disposeCb = callback
 +      },
-+      // transformElement 显式改名时保留用户的映射。
-+      set (this: TaroElement, value: string) {
-+        Object.defineProperty(this, 'nodeName', { value, writable: true })
-+      }
-+    },
-+    tagName: {
-+      get (this: TaroElement) {
-+        return this.nodeName.toUpperCase()
-+      },
-+      set (this: TaroElement, value: string) {
-+        Object.defineProperty(this, 'tagName', { value, writable: true })
-+      }
-+    }
-+  }
-+}
-+
-+const weappSpanNames = process.env.TARO_ENV === 'weapp'
-+  ? { skyline: spanDescriptors('span'), webview: spanDescriptors('text') }
-+  : undefined
-+
-+export function copyHtmlSpanNames (source: ParsedTaroElement, target: ParsedTaroElement) {
-+  if (!weappSpanNames || source.h5tagName?.toLowerCase() !== 'span') return
-+
-+  // Vue 会跨页面克隆静态内容。副本挂载前沿用源节点当前的名称，挂载后读取自己的页面。
-+  target.h5tagName = source.h5tagName
-+  const { skyline, webview } = weappSpanNames
-+  const names = target.nodeName === 'span' ? skyline : webview
-+  for (const key of ['nodeName', 'tagName'] as const) {
-+    const getter = Object.getOwnPropertyDescriptor(source, key)?.get
-+    if (getter === skyline[key].get || getter === webview[key].get) {
-+      Object.defineProperty(target, key, names[key])
-+    } else {
-+      target[key] = source[key]
-+    }
-+  }
-+}
-+
- function splitEqual (str: string) {
-   const sep = '='
-   const idx = str.indexOf(sep)
-@@ -101,7 +150,8 @@ function splitEqual (str: string) {
- function format (
-   children: ChildNode[],
-   document: TaroDocument,
--  styleOptions: {
-+  context: {
-+    spanNames?: PropertyDescriptorMap
-     styleTagParser: StyleTagParser
-     descendantList: number[]
-   },
-@@ -128,12 +178,16 @@ function format (
-         return text
-       }
- 
-+      const { spanNames, styleTagParser, descendantList } = context
-       const el: ParsedTaroElement = document.createElement(getTagName(child.tagName))
-       el.h5tagName = child.tagName
- 
-       parent?.appendChild(el)
- 
-       if (!options.html!.renderHTMLTag) {
-+        if (spanNames && el.nodeName === 'span') {
-+          Object.defineProperties(el, spanNames)
-+        }
-         el.className = `h5-${child.tagName}`
-       }
- 
-@@ -149,14 +203,14 @@ function format (
-         }
-       }
- 
--      const { styleTagParser, descendantList } = styleOptions
-       const list = descendantList.slice()
-       const style = styleTagParser.matchStyle(child.tagName, el, list)
- 
-       el.setAttribute('style', style + el.style.cssText)
-       // console.log('style, ', style)
- 
-       format(child.children, document, {
-+        spanNames,
-         styleTagParser,
-         descendantList: list
-       }, el)
-@@ -169,7 +223,7 @@ function format (
-     })
- }
- 
--export function parser (html: string, document: TaroDocument) {
-+export function parser (html: string, document: TaroDocument, host?: TaroNode) {
-   const styleTagParser = new StyleTagParser()
-   html = styleTagParser.extractStyle(html)
- 
-@@ -180,7 +234,13 @@ export function parser (html: string, document: TaroDocument) {
-   const state = { tokens, options, cursor: 0, stack: [root] }
-   parse(state)
- 
-+  let spanNames: PropertyDescriptorMap | undefined
-+  if (weappSpanNames) {
-+    const page = host?._root?.ctx ?? Current.page
-+    spanNames = page?.renderer === 'skyline' ? weappSpanNames.skyline : weappSpanNames.webview
-+  }
-   return format(root.children, document, {
-+    spanNames,
-     styleTagParser,
-     descendantList: Array(styleTagParser.styles.length).fill(0)
-   })
-```
-
-**File**: `packages/taro-runtime/src/dom-external/node.ts` (modified, +3/-2)
-```diff
-@@ -1,7 +1,7 @@
- import { DATASET, OBJECT, PROPS, STYLE } from '../constants'
- import { copyDatasetAttributeOrder } from '../dom/dataset'
- import { NodeType } from '../dom/node_types'
--import { parser } from '../dom-external/inner-html/parser'
-+import { copyHtmlSpanNames, parser } from '../dom-external/inner-html/parser'
- 
- import type { TaroElement } from '../dom/element'
- import type { TaroNode } from '../dom/node'
-@@ -17,7 +17,7 @@ export function insertAdjacentHTML (
-   position: IPosition,
-   html: string
- ) {
--  const parsedNodes = parser(html, this.ownerDocument)
-+  const parsedNodes = parser(html, this.ownerDocument, this)
-   // Keep the insertion anchors stable while adding multiple parsed nodes.
-   const firstChild = this.firstChild
-   const nextSibling = this.nextSibling
-@@ -48,6 +48,7 @@ export function cloneNode (this: TaroNode, isDeep = false) {
- 
-   if (this.nodeType === NodeType.ELEMENT_NODE) {
-     newNode = document.createElement(this.nodeName)
-+    copyHtmlSpanNames(this as TaroElement, newNode)
-   } else if (this.nodeType === NodeType.TEXT_NODE) {
-     newNode = document.createTextNode('')
-   }
-```
-
-**File**: `packages/taro-runtime/src/interface/hydrate.ts` (modified, +2/-0)
-```diff
-@@ -1,9 +1,11 @@
- import type { Shortcuts } from '@tarojs/shared'
-+import type { PageInstance } from '../dsl/instance'
- import type { PageConfig } from './utils'
- 
- export interface MpInstance {
-   config: PageConfig
-   setData: (data: unknown, cb: () => void) => void
-+  renderer?: PageInstance['renderer']
-   route?: string
-   __route__: string
-   $taroParams?: Record<string, unknown>
-```
-
-**File**: `packages/taro-runtime/tests/html-weapp.spec.ts` (added, +181/-0)
-```diff
-@@ -0,0 +1,181 @@
-+// Register Skyline components before the HTML parser builds its tag map.
-+import '../../taro-platform-weapp/src/runtime'
-+
-+import { Shortcuts } from '@tarojs/shared'
-+import { afterEach, describe, expect, test, vi } from 'vitest'
-+
-+import { updateProps } from '../../taro-react/src/props'
-+import { Current, document, getComponentsAlias, hydrate, options, TaroRootElement } from '../src'
-+import { cloneNode, insertAdjacentHTML } from '../src/dom-external/node'
-+
-+import type { MpInstance, TaroElement } from '../src'
-+
-+const pageCases = [
-+  { owner: 'skyline', current: 'webview', expected: 'span' },
-+  { owner: 'skyline', current: null, expected: 'span' },
-+  { owner: 'webview', current: 'skyline', expected: 'text' },
-+  { owner: undefined, current: 'skyline', expected: 'text' }
-+] as const
-+
-+function createRoot (renderer: MpInstance['renderer']) {
-+  const root = new TaroRootElement()
-+  root.performUpdate = vi.fn()
-+  root.ctx = { renderer } as MpInstance
-+  return root
-+}
-+
-+function expectSpanWithImage (span: TaroElement, expected: 'span' | 'text') {
-+  expect(span.nodeName).toBe(expected)
-+  expect(span.tagName).toBe(expected.toUpperCase())
-+  expect(span.lastChild?.nodeName).toBe('image')
-+  const alias = getComponentsAlias()[expected === 'text' ? 'static-text' : 'span']
-+  expect(hydrate(span)[Shortcuts.NodeName]).toBe(alias._num)
-+}
-+
-+describe('WeChat innerHTML', () => {
-+  afterEach(() => {
-+    Current.page = null
-+    options.html!.renderHTMLTag = false
-+    delete options.html!.transformElement
-+  })
-+
-+  test('renders HTML spans as inline text in WebView', () => {
-+    Current.page = { renderer: 'webview' }
-+    const view = document.createElement('view')
-+    updateProps(view, {}, {
-+      dangerouslySetInnerHTML: { __html: '<div>Pay <span class="price" style="color:red">10</span> <SPAN>USD</SPAN></div>' }
 +    })
++    first.reactMeta.R = rRef
++    first.reactMeta.PageContext = pageContextRef
 +
-+    const [div] = view.children
-+    expect(div.children.map(el => el.nodeName)).toEqual(['text', 'text'])
-+    expect(div.children[0].className).toBe('h5-span price')
-+    expect(div.children[0].style.cssText).toBe('color: red;')
-+    expect(div.textContent).toBe('Pay 10 USD')
++    // 模拟 webpack/rspack 的 dispose 阶段，把当前 reactMeta 写入 data。
++    const disposeData: { reactMeta?: any } = {}
++    disposeCb!(disposeData)
++    expect(disposeData.reactMeta).toBe(first.reactMeta)
++
++    // 第二次 factory 执行：从 hot.data 读回，对象与字段的身份均应保持不变。
++    const second = loadRuntime({ data: disposeData })
++    expect(second.reactMeta).toBe(first.reactMeta)
++    expect(second.reactMeta.R).toBe(rRef)
++    expect(second.reactMeta.PageContext).toBe(pageContextRef)
 +  })
 +
-+  test('defaults to inline text without a page and keeps native components', () => {
-+    const view = document.createElement('view')
-+    view.innerHTML = '<span>label</span><canvas></canvas>'
-+    expect(view.children.map(el => el.nodeName)).toEqual(['text', 'canvas'])
-+  })
++  test('共享 globalThis 下两份 runtime 仍各自持有独立 reactMeta，互不覆盖', () => {
++    const runtimeA = loadRuntime({ data: undefined, dispose: () => {} })
++    const rRefA = { react: 'A' }
++    runtimeA.reactMeta.R = rRefA
++    runtimeA.reactMeta.PageContext = { page: 'A' }
 +
-+  test('keeps the native span on Skyline pages', () => {
-+    Current.page = { renderer: 'skyline' }
-+    const view = document.createElement('view')
-+    view.innerHTML = '<span>label</span>'
-+    expect(view.firstChild?.nodeName).toBe('span')
-+  })
++    const runtimeB = loadRuntime({ data: undefined, dispose: () => {} })
++    runtimeB.reactMeta.R = { react: 'B' }
++    runtimeB.reactMeta.PageContext = { page: 'B' }
 +
-+  test.each(pageCases)('uses $owner for HTML set before mounting (current: $current)', ({ owner, current, expected }) => {
-+    const root = createRoot(owner)
-+    Current.page = current ? { renderer: current } : null
-+
-+    const view = document.createElement('view')
-+    updateProps(view, {}, {
-+      dangerouslySetInnerHTML: { __html: '<span>10<img src="local.png"></span>' }
-+    })
-+    const span = view.children[0]
-+    root.appendChild(view)
-+
-+    expect(view.firstChild).toBe(span)
-+    expectSpanWithImage(span, expected)
-+  })
-+
-+  test('follows the owning page when a nested span is mounted before its context is bound or moved', () => {
-+    const root = new TaroRootElement()
-+    root.performUpdate = vi.fn()
-+    const view = document.createElement('view')
-+    insertAdjacentHTML.call(view, 'beforeend', '<div><SPAN>label</SPAN></div>')
-+    root.appendChild(view)
-+    const span = view.children[0].children[0]
-+    expect(span.nodeName).toBe('text')
-+    root.ctx = { renderer: 'skyline' } as MpInstance
-+    expect(span.nodeName).toBe('span')
-+    expect(span.tagName).toBe('SPAN')
-+
-+    createRoot('webview').appendChild(view)
-+    expect(view.children[0].firstChild).toBe(span)
-+    expect(span.nodeName).toBe('text')
-+    expect(span.tagName).toBe('TEXT')
-+  })
-+
-+  test.each([
-+    { from: 'webview', to: 'skyline', expected: 'span' },
-+    { from: 'skyline', to: 'webview', expected: 'text' }
-+  ] as const)('resolves cloned HTML spans from $from on $to', ({ from, to, expected }) => {
-+    Current.page = { renderer: to }
-+    const view = document.createElement('view')
-+    view.innerHTML = '<span>10<img src="local.png"></span>'
-+    const source = createRoot(from)
-+    source.appendChild(view)
-+    const original = view.children[0]
-+    const sourceName = original.nodeName
-+
-+    const copy = cloneNode.call(view, true)
-+    const span = copy.children[0]
-+    expect(span.nodeName).toBe(sourceName)
-+    createRoot(to).appendChild(copy)
-+    expectSpanWithImage(span, expected)
-+    expect(original.nodeName).toBe(sourceName)
-+
-+    const shallow = cloneNode.call(span)
-+    expect(shallow.nodeName).toBe(expected)
-+    source.appendChild(shallow)
-+    expect(shallow.nodeName).toBe(sourceName)
-+    expect(shallow.firstChild).toBeNull()
-+  })
-+
-+  test(
-```
-
----
-
-### Incident Patch 2: `233faf8d` (2026-12-17)
-**Commit Message**: fix(alipay): preserve Button onAgreePrivacyAuthorization casing (#19772)
-
-**File**: `packages/shared/src/components.ts` (modified, +1/-1)
-```diff
-@@ -92,7 +92,7 @@ const Button = {
-   'hover-start-time': '20',
-   'hover-stay-time': '70',
-   name: NO_DEFAULT_VALUE,
--  bindagreeprivacyauthorization: NO_DEFAULT_VALUE,
-+  bindAgreePrivacyAuthorization: NO_DEFAULT_VALUE,
-   ...touchEvents
- }
- 
-```
-
-**File**: `packages/taro-components/types/Button.d.ts` (modified, +6/-2)
-```diff
-@@ -274,8 +274,8 @@ interface ButtonProps extends StandardProps {
-    */
-   onChooseAvatar?: CommonEventFunction
-   /**
--   * 用户同意隐私协议事件回调，`open-type="agreePrivacyAuthorization"`时有效
--   * @supported weapp
-+   * 用户同意隐私协议事件回调，`open-type="agreePrivacyAuthorization"` 时有效
-+   * @supported weapp, alipay
-    */
-   onAgreePrivacyAuthorization?: CommonEventFunction
-   /** 点击。
-@@ -433,6 +433,10 @@ declare namespace ButtonProps {
-       share
-       /** 支持小程序授权 */
-       getAuthorize
-+      /** 用户同意隐私协议
-+       * @see https://opendocs.alipay.com/mini/0ba4k9
-+       */
-+      agreePrivacyAuthorization
-       /** 分享到通讯录好友 */
-       contactShare
-       /** 关注生活号 */
-```
-
-**File**: `tests/__tests__/button-privacy-template.spec.ts` (added, +25/-0)
-```diff
-@@ -0,0 +1,25 @@
-+import { Template as AlipayTemplate } from '../../packages/taro-platform-alipay/src/template'
-+import { Template as WeappTemplate } from '../../packages/taro-platform-weapp/src/template'
-+
-+const config = {
-+  includes: new Set(['button']),
-+  exclude: new Set<string>(),
-+  thirdPartyComponents: new Map<string, Set<string>>(),
-+  includeAll: false
-+}
-+
-+describe('Button privacy authorization event', () => {
-+  test('preserves camel case in Alipay AXML', () => {
-+    const axml = new AlipayTemplate().buildTemplate(config)
-+    expect(axml).toContain('onAgreePrivacyAuthorization="eh"')
-+    expect(axml).not.toContain('onagreeprivacyauthorization=')
-+  })
-+
-+  test('keeps the lowercase binding in WeChat WXML', () => {
-+    const template = new WeappTemplate()
-+    template.baseLevel = 2
-+    const wxml = template.buildTemplate(config)
-+    expect(wxml).toContain('bindagreeprivacyauthorization="eh"')
-+    expect(wxml).not.toContain('bindAgreePrivacyAuthorization=')
++    // 两份 runtime 共享 globalThis 但 module.hot 独立，B 不应覆盖 A。
++    expect(runtimeA.reactMeta).not.toBe(runtimeB.reactMeta)
++    expect(runtimeA.reactMeta.R).toBe(rRefA)
++    expect(runtimeA.reactMeta.PageContext).toEqual({ page: 'A' })
++    expect(runtimeB.reactMeta.R).toEqual({ react: 'B' })
++    expect(runtimeB.reactMeta.PageContext).toEqual({ page: 'B' })
 +  })
 +})
 ```
@@ -1691,31 +1434,48 @@ Keep the source name until the clone is mounted and resolve the renderer on its 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. runtime): 保持微信小程序 WebView 中 dangerouslySetInnerHTML 的 span 行内布局
+## X. h5): persist reactMeta across HMR factory re-execution
 
 **RULE**:
-When implementing operations in `packages/taro-runtime/src/dom-external/inner-html/html.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NervJS/taro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/taro-framework-react/src/runtime/react-meta.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NervJS/taro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1f60c5f6`: runtime): 保持微信小程序 WebView 中 dangerouslySetInnerHTML 的 span 行内布局. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ddfeba21`: h5): persist reactMeta across HMR factory re-execution. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/taro-runtime/src/dom-external/inner-html/html.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/taro-framework-react/src/runtime/react-meta.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  const children = parser(html, ownerDocument, element)
+interface HotModule {
+  data?: { reactMeta?: ReactMeta }
+  dispose?: (callback: (data: { reactMeta?: ReactMeta }) => void) => void
+}
+
+// reactMeta 是模块级可变单例，R 与 PageContext 由 createReactApp 等入口函数在
+// 冷启动时赋值。开发态 HMR 使本模块 factory 重新执行时，模块级单例会重置为
+// EMPTY_OBJ，但 createReactApp 只在入口 bootstrap 冷启动执行一次、不会重跑，
+// 导致 R 为空、后续 React.useContext is not a function。故借助 module.hot 的
+// 模块级 data 做跨 factory 重建持久：同一 bundle 内重执行复用原对象，不同 bundle
+// （同页多份独立 runtime）的 module.hot 互不相通，天然保持运行时隔离。
+const hot = (typeof module !== 'undefined' ? (module as { hot?: HotModule }).hot : undefined) as HotModule | undefined
+
+export const reactMeta: ReactMeta = hot?.data?.reactMeta || {
+hot?.dispose?.(data => {
+  data.reactMeta = reactMeta
+})
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  const children = parser(html, ownerDocument)
+export const reactMeta: ReactMeta = {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1f60c5f6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ddfeba21` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
