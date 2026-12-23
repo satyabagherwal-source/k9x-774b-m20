@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T06:04:33.695Z",
+  "last_updated": "2026-12-23T06:29:30.382Z",
   "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39999,
+  "total_items": 40002,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -237116,7 +237116,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
       "source_version": "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
-      "content_hash": "79a2f89a181de72ec4dd84380fe2214a18a85f80b9b9f4c5bdf151bdf99ade39",
+      "content_hash": "38720fe343eea5d48e817f00a2564b1f8a95dd07e6e40fc4cd9823fa7543c20d",
       "dossier_path": "07_PROJECT_LEARNING/hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings.md",
       "promoted_rules": [
@@ -237156,7 +237156,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T07:08:29.703Z",
+      "verified_at": "2026-12-23T06:29:13.073Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259436,8 +259436,8 @@
       "slug": "flox-flox",
       "platform": "github",
       "source_url": "https://github.com/flox/flox",
-      "source_version": "e80b31d9",
-      "content_hash": "97eb2bb0be2d8c07a44b4440af635d952a5002465e9128699e47482338991b3a",
+      "source_version": "bcd64cfc",
+      "content_hash": "cf9ee3595e191f67f849c1b5ab7212d0141bdad3a869828c67e4a97ba22bd68e",
       "dossier_path": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "promoted_rules": [
@@ -259555,6 +259555,11 @@
           "number": 15275,
           "title": "build(nix): bump nixpkgs and nix to 2.36.1, port plugins",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15580,
+          "title": "adjust prefetch and path-info calls for Nix 2.35",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259562,7 +259567,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T14:13:55.534Z",
+      "verified_at": "2026-12-23T06:29:16.114Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259604,10 +259609,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "repository": "flox/flox",
-      "source_version": "e80b31d9",
-      "content_hash": "ed3b809110021b83e69577c48cdf69a5f3dbe0b1b04ca51c81b291692d5b96bf",
+      "source_version": "bcd64cfc",
+      "content_hash": "0eda35a935b63a3784a830a895400b5e6742071cc5ea9af70365a33aa8feafa4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T14:13:57.091Z"
+      "persisted_at": "2026-12-23T06:29:17.730Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox",
@@ -259616,10 +259621,10 @@
       "relative_path": "08_VERIFICATION/flox-flox-verification-protocol-empirical-defect-shield-for-flox-flox.md",
       "title": "Verification Protocol: Empirical Defect Shield for flox/flox",
       "repository": "flox/flox",
-      "source_version": "e80b31d9",
-      "content_hash": "0e6fde9322d2fa647d4c5dd30f2ac208a38a9fabe5094ddba672de607107fe2e",
+      "source_version": "bcd64cfc",
+      "content_hash": "36baa17f7349c2bdb039702a8fd2d71a044f9aeb48e78031331428af6a61064b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T14:13:57.501Z"
+      "persisted_at": "2026-12-23T06:29:18.198Z"
     },
     "rule-8572": {
       "learning_id": "rule-8572",
@@ -259667,9 +259672,9 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "141279f7a50bc14060c4819a24e3b12b42636a620b988b27850534d28f927bb9",
+      "content_hash": "025772f9274d04db985a5bd6a22376ca56efa4f9b6dedce0c66c6d66b1d61a1d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T14:14:07.185Z"
+      "persisted_at": "2026-12-23T06:29:26.214Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings",
@@ -259679,9 +259684,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for flox-flox-learnings",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6c940fa88d2a67c18acf6a1aa3f284424d342feb6b3067d792eb059ace9135c",
+      "content_hash": "d150bed04deb239910dd1a1c6858f146ac76bdb76ba098e82cec869c17957a4d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T14:14:07.593Z"
+      "persisted_at": "2026-12-23T06:29:26.669Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear",
@@ -345889,9 +345894,9 @@
       "title": "Research & Knowledge Intelligence: DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF Core Invariants",
       "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
       "source_version": "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
-      "content_hash": "8824ce495f95bf302e3927406b8cef10c585e987f75142dda5b0301bae97ea2d",
+      "content_hash": "cb7240691762154709256a390ab3be5c29754c08f698a1a082b28eb60c1ccc16",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T07:08:30.389Z"
+      "persisted_at": "2026-12-23T06:29:14.073Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensor",
@@ -345901,9 +345906,9 @@
       "title": "Research & Knowledge Intelligence: hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings Core Invariants",
       "repository": "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "21b1e0c3ad0de3b55653cae980d45a9354c8f52dcee0c731ff58794b94720410",
+      "content_hash": "4c09dced283e4bd7bd9c6acfe9aa2917db81a09c849d02a6818705cbd7798fa2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T07:08:42.862Z"
+      "persisted_at": "2026-12-23T06:29:27.680Z"
     },
     "candidate_directive-nuc-132-rust-string-boundary-method-aliases": {
       "item_id": "candidate_directive-nuc-132-rust-string-boundary-method-aliases",
@@ -544441,13 +544446,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3EEW-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5XB8-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa5fbc075f06e56661dc6c5d5bdb378819d880b8b4ac05a658405db3e62eb4ea",
+      "content_hash": "1631c69eee38d563b06a049bc4b9af2b4069d7e8bb77dd16e44144b753d6718b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T01:19:35.865Z"
+      "persisted_at": "2026-12-23T06:29:29.445Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -544457,9 +544462,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4cf1c747cbad3ab9f251ad97fc78cdfac0d8b7d181d4aa741141802900f6e46",
+      "content_hash": "d41a7f3b65bc750758f7b5fb1c75284a2228437e24bdec346b95edbb53ef02da",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T01:19:36.337Z"
+      "persisted_at": "2026-12-23T06:29:29.946Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -544469,9 +544474,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd4fed553a272cd36f9779de40b7c7370ec7b73a2df97701e363fd09e144dfe8",
+      "content_hash": "c4cceaedafc3eea2f190994a7c422df754e045e1ef32a49a3e05bd615fe5e1a2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T01:19:36.763Z"
+      "persisted_at": "2026-12-23T06:29:30.382Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -562533,6 +562538,44 @@
       "content_hash": "86bc5969baab6064563eb452c330f9c0b8709613e9e73dadce5c84b575ce441a",
       "domain_letter": "G",
       "persisted_at": "2026-12-23T06:04:30.192Z"
+    },
+    "rule-15580": {
+      "learning_id": "rule-15580",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15580,
+      "title": "adjust prefetch and path-info calls for Nix 2.35",
+      "source_url": "https://github.com/flox/flox",
+      "source_version": "bcd64cfc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T06:29:16.114Z"
+    },
+    "candidate_directive-adjust-prefetch-and-path-info-calls-for-nix-2-35": {
+      "item_id": "candidate_directive-adjust-prefetch-and-path-info-calls-for-nix-2-35",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5NWB-adjust-prefetch-and-path-info-calls-for-nix-2-35.md",
+      "title": "adjust prefetch and path-info calls for Nix 2.35",
+      "repository": "flox/flox",
+      "source_version": "bcd64cfc",
+      "content_hash": "8cfff2c15bda826dac4b99168f09b9b5d75e3b7f00cd3e0f21f25c4d4c840501",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T06:29:17.245Z"
+    },
+    "candidate_directive-nix-adjust-prefetch-and-path-info-calls-for-nix-2-35": {
+      "item_id": "candidate_directive-nix-adjust-prefetch-and-path-info-calls-for-nix-2-35",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5UGE-nix-adjust-prefetch-and-path-info-calls-for-nix-2-35.md",
+      "title": "nix): adjust prefetch and path-info calls for Nix 2.35",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a2fbc9dd51bacb3092ccab14171a49dd55c1cd5430828a80894804fbf74981f1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T06:29:25.744Z"
     }
   },
   "ai-builder-brain": {

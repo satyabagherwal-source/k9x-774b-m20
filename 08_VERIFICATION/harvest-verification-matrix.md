@@ -21240,3 +21240,5 @@
 | `CYCLE-20261223-9G46` | `2026-12-23T06:04:14.166Z` | `NihilDigit/piko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15577` | Yes (`0fbb7989...`) |
 | `CYCLE-20261223-9L5P` | `2026-12-23T06:04:20.701Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15578` | Yes (`9c45896b...`) |
 | `CYCLE-20261223-9MPZ` | `2026-12-23T06:04:22.727Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15579` | Yes (`09826eb6...`) |
+| `CYCLE-20261223-5L3G` | `2026-12-23T06:29:13.612Z` | `DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings.md` | Yes (`38720fe3...`) |
+| `CYCLE-20261223-5NIV` | `2026-12-23T06:29:16.759Z` | `flox/flox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15580` | Yes (`cf9ee359...`) |

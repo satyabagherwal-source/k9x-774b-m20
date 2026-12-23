@@ -21273,3 +21273,5 @@ Every entry in this ledger must capture:
 | `learn-github-nihildigit-piko` | `https://github.com/NihilDigit/piko` | `4fa9b249` | Multi-dimensional audit evidence | 2026-12-23T06:04:14.172Z |
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `38b15d8c` | Multi-dimensional audit evidence | 2026-12-23T06:04:20.708Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `5d7651de` | Multi-dimensional audit evidence | 2026-12-23T06:04:22.734Z |
+| `learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-12-23T06:29:13.617Z |
+| `learn-github-flox-flox` | `https://github.com/flox/flox` | `bcd64cfc` | Multi-dimensional audit evidence | 2026-12-23T06:29:16.764Z |

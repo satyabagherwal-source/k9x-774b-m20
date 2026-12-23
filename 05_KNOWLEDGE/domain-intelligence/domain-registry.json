@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T06:04:33.290Z",
+  "last_updated": "2026-12-23T06:29:29.946Z",
   "total_records": 4666,
   "domains": {
     "A": {
@@ -21934,8 +21934,8 @@
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "repository": "flox/flox",
-      "content_hash": "ed3b809110021b83e69577c48cdf69a5f3dbe0b1b04ca51c81b291692d5b96bf",
-      "created_at": "2026-12-21T14:13:57.091Z"
+      "content_hash": "0eda35a935b63a3784a830a895400b5e6742071cc5ea9af70365a33aa8feafa4",
+      "created_at": "2026-12-23T06:29:17.730Z"
     },
     "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants",
@@ -21943,8 +21943,8 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-learnings-architecture-intelligence-flox-flox-learnings-core-invariant.md",
       "repository": "flox-flox-learnings",
-      "content_hash": "141279f7a50bc14060c4819a24e3b12b42636a620b988b27850534d28f927bb9",
-      "created_at": "2026-12-21T14:14:07.185Z"
+      "content_hash": "025772f9274d04db985a5bd6a22376ca56efa4f9b6dedce0c66c6d66b1d61a1d",
+      "created_at": "2026-12-23T06:29:26.214Z"
     },
     "DOM-D-8240E8AC": {
       "record_id": "DOM-D-8240E8AC",
@@ -41839,8 +41839,8 @@
       "title": "Research & Knowledge Intelligence: DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-g.md",
       "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
-      "content_hash": "8824ce495f95bf302e3927406b8cef10c585e987f75142dda5b0301bae97ea2d",
-      "created_at": "2026-12-17T07:08:30.389Z"
+      "content_hash": "cb7240691762154709256a390ab3be5c29754c08f698a1a082b28eb60c1ccc16",
+      "created_at": "2026-12-23T06:29:14.073Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensor",
@@ -41848,8 +41848,8 @@
       "title": "Research & Knowledge Intelligence: hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-g.md",
       "repository": "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings",
-      "content_hash": "21b1e0c3ad0de3b55653cae980d45a9354c8f52dcee0c731ff58794b94720410",
-      "created_at": "2026-12-17T07:08:42.862Z"
+      "content_hash": "4c09dced283e4bd7bd9c6acfe9aa2917db81a09c849d02a6818705cbd7798fa2",
+      "created_at": "2026-12-23T06:29:27.680Z"
     },
     "domain_intelligence-architecture-intelligence-xevrion-hatchzip-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xevrion-hatchzip-core-invariants",
@@ -81073,8 +81073,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "c4cf1c747cbad3ab9f251ad97fc78cdfac0d8b7d181d4aa741141802900f6e46",
-      "created_at": "2026-12-23T01:19:36.337Z"
+      "content_hash": "d41a7f3b65bc750758f7b5fb1c75284a2228437e24bdec346b95edbb53ef02da",
+      "created_at": "2026-12-23T06:29:29.946Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

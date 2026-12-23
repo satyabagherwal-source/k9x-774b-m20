@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T06:04:22.743Z",
-  "total_cycles_completed": 19938,
-  "total_learnings_persisted": 19938,
-  "total_rules_promoted": 16846,
+  "last_updated": "2026-12-23T06:29:16.772Z",
+  "total_cycles_completed": 19940,
+  "total_learnings_persisted": 19940,
+  "total_rules_promoted": 16847,
   "history": [
-    {
-      "timestamp": "2026-12-22T14:59:40.958Z",
-      "repository": "Pika-Labs/Pika-H3-Flex",
-      "learningId": "learn-huggingface-pika-labs-pika-h3-flex",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T14:59:54.097Z",
-      "repository": "siderolabs/talos",
-      "learningId": "learn-github-siderolabs-talos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T15:14:43.026Z",
       "repository": "LiquidAI/LFM3-Audio-2B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-23T06:04:22.743Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T06:29:13.625Z",
+      "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
+      "learningId": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T06:29:16.772Z",
+      "repository": "flox/flox",
+      "learningId": "learn-github-flox-flox",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

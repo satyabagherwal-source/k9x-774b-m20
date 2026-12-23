@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-5H09",
-    "timestamp": "2026-12-21T05:29:48.633Z",
-    "repository": "projectcontour/contour",
-    "learningId": "learn-github-projectcontour-contour",
-    "contentHash": "45cc30af94c6974d4e1014ecb7e3662f4c83478c4ecc325632ae953ace16b809",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-5JIZ",
-    "timestamp": "2026-12-21T05:29:51.899Z",
-    "repository": "doobidoo/mcp-memory-service",
-    "learningId": "learn-github-doobidoo-mcp-memory-service",
-    "contentHash": "4883be1f9705dffd409a6f888b825ef3320b5029afefd7dadfbfc31a9794e7f4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-MSP0",
     "timestamp": "2026-12-21T05:43:16.932Z",
     "repository": "NeuralNomadsAI/CodeNomad",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "09826eb6d5daa7a5031fe85e9c3509634ad4ad26756bf9b6112808abeebedd09",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-5L3G",
+    "timestamp": "2026-12-23T06:29:13.612Z",
+    "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
+    "learningId": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
+    "contentHash": "38720fe343eea5d48e817f00a2564b1f8a95dd07e6e40fc4cd9823fa7543c20d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-5NIV",
+    "timestamp": "2026-12-23T06:29:16.759Z",
+    "repository": "flox/flox",
+    "learningId": "learn-github-flox-flox",
+    "contentHash": "cf9ee3595e191f67f849c1b5ab7212d0141bdad3a869828c67e4a97ba22bd68e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

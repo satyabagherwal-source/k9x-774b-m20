@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-23T05:20:59.946Z",
-    "lastVerified": "2026-12-23T05:20:59.946Z",
+    "lastChecked": "2026-12-23T06:29:24.565Z",
+    "lastVerified": "2026-12-23T06:29:24.565Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T06:04:27.475Z",
-    "lastVerified": "2026-12-23T06:04:27.475Z",
+    "lastChecked": "2026-12-23T06:29:24.577Z",
+    "lastVerified": "2026-12-23T06:29:24.577Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -505,8 +505,8 @@
     "officialUrl": "https://github.com/smallstep/cli",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-22T23:24:59.662Z",
-    "lastVerified": "2026-12-22T23:24:59.662Z",
+    "lastChecked": "2026-12-23T06:29:19.749Z",
+    "lastVerified": "2026-12-23T06:29:19.749Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-smallstep-cli",
@@ -2206,14 +2206,14 @@
     "officialUrl": "https://github.com/flox/flox",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T14:13:53.613Z",
-    "lastVerified": "2026-12-21T14:13:53.613Z",
+    "lastChecked": "2026-12-23T06:29:14.631Z",
+    "lastVerified": "2026-12-23T06:29:14.631Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-flox-flox",
-    "contentHash": "97eb2bb0be2d8c07a44b4440af635d952a5002465e9128699e47482338991b3a",
+    "contentHash": "cf9ee3595e191f67f849c1b5ab7212d0141bdad3a869828c67e4a97ba22bd68e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 9,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5931,9 +5931,9 @@
   "decodingai-magazine-llm-twin-course": {
     "name": "llm-twin-course",
     "officialUrl": "https://github.com/decodingai-magazine/llm-twin-course",
-    "lastChecked": "2026-12-22T01:25:35.281Z",
+    "lastChecked": "2026-12-23T06:29:17.300Z",
     "revisionIdentifier": "04e12f37",
-    "lastVerified": "2026-12-22T01:25:35.281Z"
+    "lastVerified": "2026-12-23T06:29:17.300Z"
   },
   "trinodb-trino": {
     "name": "trinodb/trino",
@@ -7860,9 +7860,9 @@
   "vcaesar-riot": {
     "name": "riot",
     "officialUrl": "https://github.com/vcaesar/riot",
-    "lastChecked": "2026-12-21T22:49:48.873Z",
+    "lastChecked": "2026-12-23T06:29:22.015Z",
     "revisionIdentifier": "72d4da36",
-    "lastVerified": "2026-12-21T22:49:48.873Z"
+    "lastVerified": "2026-12-23T06:29:22.015Z"
   },
   "bahdotsh-wrkflw": {
     "name": "wrkflw",
@@ -13004,12 +13004,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "alejandrobujan-tendedero": {
-    "name": "alejandrobujan/tendedero",
+    "name": "tendedero",
     "officialUrl": "https://github.com/alejandrobujan/tendedero",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-19T18:39:33.351Z",
-    "lastVerified": "2026-12-19T18:39:33.351Z",
+    "lastChecked": "2026-12-23T06:29:14.763Z",
+    "lastVerified": "2026-12-23T06:29:14.763Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-alejandrobujan-tendedero",
@@ -13018,7 +13018,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e22a63f7"
   },
   "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf": {
     "name": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
@@ -14832,12 +14833,12 @@
     "officialUrl": "https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-17T07:08:29.105Z",
-    "lastVerified": "2026-12-17T07:08:29.105Z",
+    "lastChecked": "2026-12-23T06:29:12.357Z",
+    "lastVerified": "2026-12-23T06:29:12.357Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
-    "contentHash": "79a2f89a181de72ec4dd84380fe2214a18a85f80b9b9f4c5bdf151bdf99ade39",
+    "contentHash": "38720fe343eea5d48e817f00a2564b1f8a95dd07e6e40fc4cd9823fa7543c20d",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
