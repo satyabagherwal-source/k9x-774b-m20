@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T07:11:20.685Z",
+  "last_updated": "2026-12-23T07:31:42.370Z",
   "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40013,
+  "total_items": 40015,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -242988,7 +242988,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/higurashi-ai/Haru-4B",
       "source_version": "hf-higurashi-ai-haru-4b",
-      "content_hash": "e3d901017f2b9252be54ed58c2929f350d48958239f36864fbaf65835f2f82a4",
+      "content_hash": "dfa41a105b325791f3ff411bf74ff43825fbd7cdd238ae9f8bbf57168a840624",
       "dossier_path": "07_PROJECT_LEARNING/hf-higurashi-ai-haru-4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-higurashi-ai-haru-4b-learnings.md",
       "promoted_rules": [
@@ -243013,7 +243013,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T08:04:50.702Z",
+      "verified_at": "2026-12-23T07:31:13.206Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243030,9 +243030,9 @@
       "title": "Research & Knowledge Intelligence: higurashi-ai/Haru-4B Core Invariants",
       "repository": "higurashi-ai/Haru-4B",
       "source_version": "hf-higurashi-ai-haru-4b",
-      "content_hash": "b42ea46ff12f62c4cd5b70a9cfee8359a4d9ff54da4a7473730c6c9b802b0830",
+      "content_hash": "9caf2b89010096fed0e75f2bf7110738f83aa4260b7e5a7a132f3950776959b8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T13:06:26.327Z"
+      "persisted_at": "2026-12-23T07:31:14.299Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-higurashi-ai-haru-4b-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-higurashi-ai-haru-4b-learnings-core-invariant",
@@ -243042,9 +243042,9 @@
       "title": "Research & Knowledge Intelligence: hf-higurashi-ai-haru-4b-learnings Core Invariants",
       "repository": "hf-higurashi-ai-haru-4b-learnings",
       "source_version": "HEAD",
-      "content_hash": "74459b03af43d779c89276e42506e78309b62a1e68b9e330460dddf08615ae48",
+      "content_hash": "5a1a662515b0e707af7dbc3c9ca6a0575191806dc5ae88ebfa1e6bc0ec9218ca",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T03:30:14.296Z"
+      "persisted_at": "2026-12-23T07:31:36.161Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-bingsu-adetailer-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-bingsu-adetailer-learnings-core-invariants",
@@ -465412,8 +465412,8 @@
       "slug": "rerun-io-rerun",
       "platform": "github",
       "source_url": "https://github.com/rerun-io/rerun",
-      "source_version": "74d0ec43",
-      "content_hash": "06adad9bd3ce3e21a91d4180a8ea0f9fcd5050a5d038976bfe0de56dad304eac",
+      "source_version": "16d5c90a",
+      "content_hash": "1ff23887c3d6517bf8078165beee535fc2e8691c7350aa5936896a71ee917bf5",
       "dossier_path": "07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
       "promoted_rules": [
@@ -465486,6 +465486,11 @@
           "number": 15358,
           "title": "flaky `internal_catalog_revealed_by_catalog_api` test",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15585,
+          "title": "Python SDK: Linux build ID and `release-symbols` profile",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -465493,7 +465498,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T23:45:04.997Z",
+      "verified_at": "2026-12-23T07:31:30.246Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -465547,10 +465552,10 @@
       "relative_path": "08_VERIFICATION/rerun-io-rerun-verification-protocol-empirical-defect-shield-for-rerun-io-rerun.md",
       "title": "Verification Protocol: Empirical Defect Shield for rerun-io/rerun",
       "repository": "rerun-io/rerun",
-      "source_version": "74d0ec43",
-      "content_hash": "9cdd9fc89ed1b0396b98f6b6a70f32e888ab3d7720379c8d339a4a613489a54c",
+      "source_version": "16d5c90a",
+      "content_hash": "d4efe67ea1e6566c7c4fcbffefdf1dbd40178dfa98525d1fd63669f50450820c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T23:45:06.891Z"
+      "persisted_at": "2026-12-23T07:31:32.249Z"
     },
     "rule-12979": {
       "learning_id": "rule-12979",
@@ -465598,9 +465603,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rerun-io-rerun-learnings",
       "repository": "rerun-io-rerun-learnings",
       "source_version": "HEAD",
-      "content_hash": "0cedc12c96b65ee0cf9cb1129f0069d7380b14bd6282a409f9aee7b407baeb6f",
+      "content_hash": "55e78295db1ab6777c706af9cbc5f6c5d4b0a41c1e16343c5ea1c0acb6d5e149",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T08:35:24.124Z"
+      "persisted_at": "2026-12-23T07:31:39.552Z"
     },
     "candidate_directive-deps-dev-update-uvicorn-requirement": {
       "item_id": "candidate_directive-deps-dev-update-uvicorn-requirement",
@@ -474500,10 +474505,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-research-knowledge-intelligence-rerun-io-rerun-core-invariants.md",
       "title": "Research & Knowledge Intelligence: rerun-io/rerun Core Invariants",
       "repository": "rerun-io/rerun",
-      "source_version": "74d0ec43",
-      "content_hash": "10662189cf79a4e420c2de061195211929d73bf9d29620575507a94baa0e1a00",
+      "source_version": "16d5c90a",
+      "content_hash": "e9b8aadae89a999bb7415f640c3bbe5f7a4184a83262a4c739b89d1f0f093f1f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T23:45:06.386Z"
+      "persisted_at": "2026-12-23T07:31:31.821Z"
     },
     "candidate_directive-docs-fix-typos-in-installation-web-and-text-pages": {
       "item_id": "candidate_directive-docs-fix-typos-in-installation-web-and-text-pages",
@@ -474525,9 +474530,9 @@
       "title": "Research & Knowledge Intelligence: rerun-io-rerun-learnings Core Invariants",
       "repository": "rerun-io-rerun-learnings",
       "source_version": "HEAD",
-      "content_hash": "148b8ec29f7a4c326919deacb722f3b54b94ce2ed94dd63a8553fbbc072c2eb7",
+      "content_hash": "2b57abca7473d967453487a3982ff0271754675eab8cda07e0189fbb7de62f81",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T08:35:23.781Z"
+      "persisted_at": "2026-12-23T07:31:39.132Z"
     },
     "rule-13226": {
       "learning_id": "rule-13226",
@@ -544466,13 +544471,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5XB8-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DWZ3-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "1631c69eee38d563b06a049bc4b9af2b4069d7e8bb77dd16e44144b753d6718b",
+      "content_hash": "6146d8f6588ca8d09a1f480e8496477cbc1d41a131eee73c22a88490850aaf7f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T06:29:29.445Z"
+      "persisted_at": "2026-12-23T07:31:41.488Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -544482,9 +544487,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "d41a7f3b65bc750758f7b5fb1c75284a2228437e24bdec346b95edbb53ef02da",
+      "content_hash": "29f21d1892a9e8d786889b3838e39683229f877326855b8cc88e5767280c380b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T06:29:29.946Z"
+      "persisted_at": "2026-12-23T07:31:41.959Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -544494,9 +544499,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4cceaedafc3eea2f190994a7c422df754e045e1ef32a49a3e05bd615fe5e1a2",
+      "content_hash": "b168d7113b2403721d1d5850f09856c00ba30d553459144a426b8bf698cdcad7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T06:29:30.382Z"
+      "persisted_at": "2026-12-23T07:31:42.370Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -562736,6 +562741,32 @@
       "content_hash": "5e1f1914af63083af060b8807b6fd39e1ff9f7bf331779746c1d658ff77b28bb",
       "domain_letter": "K",
       "persisted_at": "2026-12-23T07:11:19.860Z"
+    },
+    "rule-15585": {
+      "learning_id": "rule-15585",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15585,
+      "title": "Python SDK: Linux build ID and `release-symbols` profile",
+      "source_url": "https://github.com/rerun-io/rerun",
+      "source_version": "16d5c90a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T07:31:30.246Z"
+    },
+    "candidate_directive-python-sdk-linux-build-id-and-release-symbols-profile": {
+      "item_id": "candidate_directive-python-sdk-linux-build-id-and-release-symbols-profile",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DUSJ-python-sdk-linux-build-id-and-release-symbols-profile.md",
+      "title": "Python SDK: Linux build ID and `release-symbols` profile",
+      "repository": "rerun-io-rerun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2b0175255aed263fa679b4929d17f334e4a70a4684adc32f1cbb2cacc2040c9e",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-23T07:31:38.662Z"
     }
   },
   "ai-builder-brain": {

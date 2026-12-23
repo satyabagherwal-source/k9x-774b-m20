@@ -21283,3 +21283,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-deepseek-ai-deepseek-v3-2` | `https://huggingface.co/deepseek-ai/DeepSeek-V3.2` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-23T07:11:04.183Z |
 | `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `1b961e63` | Multi-dimensional audit evidence | 2026-12-23T07:11:05.950Z |
 | `learn-github-erkamyaman-unslop-anything` | `https://github.com/erkamyaman/unslop-anything` | `048f9c5c` | Multi-dimensional audit evidence | 2026-12-23T07:11:11.241Z |
+| `learn-huggingface-higurashi-ai-haru-4b` | `https://huggingface.co/higurashi-ai/Haru-4B` | `hf-higuras` | Multi-dimensional audit evidence | 2026-12-23T07:31:13.729Z |
+| `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `16d5c90a` | Multi-dimensional audit evidence | 2026-12-23T07:31:30.817Z |

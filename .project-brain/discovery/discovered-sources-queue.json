@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T07:11:16.491Z",
+  "updated_at": "2026-12-23T07:31:37.857Z",
   "stats": {
-    "total_discovered": 21948,
-    "approved_pending_harvest": 20876,
+    "total_discovered": 21951,
+    "approved_pending_harvest": 20879,
     "harvested_count": 0,
     "rejected_count": 1072,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20824,
+      "COMMUNITY_AND_EXPERT": 20827,
       "OFFICIAL_DOCUMENTATION": 668,
       "STANDARDS_AND_SPECIFICATIONS": 254,
       "ENGINEERING_BLOGS": 12,
@@ -475384,6 +475384,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zeronsh-zeron-learnings.md",
         "fileName": "zeronsh-zeron-learnings.md"
+      }
+    },
+    "SRC-762215D8BCA1": {
+      "id": "SRC-762215D8BCA1",
+      "url": "https://pyo3.rs/main/building-and-distribution",
+      "title": "https://pyo3.rs/main/building-and-distribution",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T07:31:37.306Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
+        "fileName": "rerun-io-rerun-learnings.md"
+      }
+    },
+    "SRC-EAC3A844D2CB": {
+      "id": "SRC-EAC3A844D2CB",
+      "url": "https://github.com/rerun-io/reality/blob/main/rerun/docs/content/rerun-db/object-stores.md",
+      "title": "https://github.com/rerun-io/reality/blob/main/rerun/docs/content/rerun-db/object-stores.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T07:31:37.571Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
+        "fileName": "rerun-io-rerun-learnings.md"
+      }
+    },
+    "SRC-CF91FAFD1760": {
+      "id": "SRC-CF91FAFD1760",
+      "url": "https://rerun.io/docs/visualize/extend",
+      "title": "https://rerun.io/docs/visualize/extend",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T07:31:37.856Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
+        "fileName": "rerun-io-rerun-learnings.md"
       }
     }
   }

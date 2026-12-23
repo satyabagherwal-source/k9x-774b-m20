@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T07:11:11.252Z",
+  "last_updated": "2026-12-23T07:31:30.830Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -18921,14 +18921,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-higurashi-ai-haru-4b",
-      "content_hash": "e3d901017f2b9252be54ed58c2929f350d48958239f36864fbaf65835f2f82a4",
-      "verified_at": "2026-12-17T08:04:51.163Z",
+      "content_hash": "dfa41a105b325791f3ff411bf74ff43825fbd7cdd238ae9f8bbf57168a840624",
+      "verified_at": "2026-12-23T07:31:13.743Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T08:04:51.163Z"
+      "last_updated": "2026-12-23T07:31:13.743Z"
     },
     "jithin-sabu/purge-app": {
       "repository": "jithin-sabu/purge-app",
@@ -21936,14 +21936,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rerun-io-rerun",
-      "content_hash": "06adad9bd3ce3e21a91d4180a8ea0f9fcd5050a5d038976bfe0de56dad304eac",
-      "verified_at": "2026-12-21T23:45:05.510Z",
+      "content_hash": "1ff23887c3d6517bf8078165beee535fc2e8691c7350aa5936896a71ee917bf5",
+      "verified_at": "2026-12-23T07:31:30.829Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T23:45:05.510Z"
+      "last_updated": "2026-12-23T07:31:30.829Z"
     },
     "jesdga/Qwen4-35B-A3B-Basalt": {
       "repository": "jesdga/Qwen4-35B-A3B-Basalt",

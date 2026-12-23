@@ -21250,3 +21250,5 @@
 | `CYCLE-20261223-NE9D` | `2026-12-23T07:11:04.177Z` | `deepseek-ai/DeepSeek-V3.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3.2-learnings.md` | Yes (`e25fb56e...`) |
 | `CYCLE-20261223-NFMH` | `2026-12-23T07:11:05.945Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15583` | Yes (`5049f28c...`) |
 | `CYCLE-20261223-NJPF` | `2026-12-23T07:11:11.235Z` | `erkamyaman/unslop-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15584` | Yes (`d71cec60...`) |
+| `CYCLE-20261223-DBJU` | `2026-12-23T07:31:13.722Z` | `higurashi-ai/Haru-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-higurashi-ai-haru-4b-learnings.md` | Yes (`dfa41a10...`) |
+| `CYCLE-20261223-DOQJ` | `2026-12-23T07:31:30.811Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15585` | Yes (`1ff23887...`) |

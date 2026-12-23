@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-447A",
-    "timestamp": "2026-12-21T06:24:44.614Z",
-    "repository": "inikulin/parse5",
-    "learningId": "learn-github-inikulin-parse5",
-    "contentHash": "e7b13c0e59ad4dff25a25223180d70a9472c840cb46b1703993fa3076f972247",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-QTVH",
-    "timestamp": "2026-12-21T06:42:24.317Z",
-    "repository": "sxyazi/yazi",
-    "learningId": "learn-github-sxyazi-yazi",
-    "contentHash": "265763d2ea8b5e1df40f3eb130c8e66a9a74cac1f2631033a6fa370e09b42be8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-QVKZ",
     "timestamp": "2026-12-21T06:42:26.531Z",
     "repository": "fb55/css-select",
@@ -7490,6 +7460,36 @@
     "repository": "erkamyaman/unslop-anything",
     "learningId": "learn-github-erkamyaman-unslop-anything",
     "contentHash": "d71cec60ee6e8fe67188bc25570c2c10309e5288d16b925745e01575aa142013",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-DBJU",
+    "timestamp": "2026-12-23T07:31:13.722Z",
+    "repository": "higurashi-ai/Haru-4B",
+    "learningId": "learn-huggingface-higurashi-ai-haru-4b",
+    "contentHash": "dfa41a105b325791f3ff411bf74ff43825fbd7cdd238ae9f8bbf57168a840624",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-DOQJ",
+    "timestamp": "2026-12-23T07:31:30.811Z",
+    "repository": "rerun-io/rerun",
+    "learningId": "learn-github-rerun-io-rerun",
+    "contentHash": "1ff23887c3d6517bf8078165beee535fc2e8691c7350aa5936896a71ee917bf5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

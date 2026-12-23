@@ -12575,8 +12575,8 @@
     "sourceUrl": "https://huggingface.co/higurashi-ai/Haru-4B",
     "sourceVersion": "hf-higurashi-ai-haru-4b",
     "license": "Open-Source",
-    "contentHash": "e3d901017f2b9252be54ed58c2929f350d48958239f36864fbaf65835f2f82a4",
-    "lastHarvestedAt": "2026-12-17T08:04:51.151Z",
+    "contentHash": "dfa41a105b325791f3ff411bf74ff43825fbd7cdd238ae9f8bbf57168a840624",
+    "lastHarvestedAt": "2026-12-23T07:31:13.729Z",
     "learningId": "learn-huggingface-higurashi-ai-haru-4b"
   },
   "jithin-sabu-purge-app": {
@@ -14493,10 +14493,10 @@
     "repository": "rerun-io/rerun",
     "platform": "github",
     "sourceUrl": "https://github.com/rerun-io/rerun",
-    "sourceVersion": "74d0ec43",
+    "sourceVersion": "16d5c90a",
     "license": "Apache-2.0",
-    "contentHash": "06adad9bd3ce3e21a91d4180a8ea0f9fcd5050a5d038976bfe0de56dad304eac",
-    "lastHarvestedAt": "2026-12-21T23:45:05.498Z",
+    "contentHash": "1ff23887c3d6517bf8078165beee535fc2e8691c7350aa5936896a71ee917bf5",
+    "lastHarvestedAt": "2026-12-23T07:31:30.817Z",
     "learningId": "learn-github-rerun-io-rerun"
   },
   "hf-jesdga-qwen4-35b-a3b-basalt": {

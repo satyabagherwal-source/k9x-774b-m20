@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T07:11:11.248Z",
-  "total_cycles_completed": 19948,
-  "total_learnings_persisted": 19948,
-  "total_rules_promoted": 16851,
+  "last_updated": "2026-12-23T07:31:30.826Z",
+  "total_cycles_completed": 19950,
+  "total_learnings_persisted": 19950,
+  "total_rules_promoted": 16852,
   "history": [
-    {
-      "timestamp": "2026-12-22T16:01:33.902Z",
-      "repository": "speridlabs/idol",
-      "learningId": "learn-huggingface-speridlabs-idol",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T16:01:38.519Z",
-      "repository": "pamburus/hl",
-      "learningId": "learn-github-pamburus-hl",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T16:01:45.010Z",
       "repository": "iPlug2/iPlug2",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-23T07:11:11.248Z",
       "repository": "erkamyaman/unslop-anything",
       "learningId": "learn-github-erkamyaman-unslop-anything",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T07:31:13.739Z",
+      "repository": "higurashi-ai/Haru-4B",
+      "learningId": "learn-huggingface-higurashi-ai-haru-4b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T07:31:30.826Z",
+      "repository": "rerun-io/rerun",
+      "learningId": "learn-github-rerun-io-rerun",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
