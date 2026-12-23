@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T03:37:05.397Z",
+  "last_updated": "2026-12-23T03:50:40.392Z",
   "total_records": 4658,
   "domains": {
     "A": {
@@ -10401,8 +10401,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "c39a4a62f14de80a9629ac467e02cac41645f9f6a39fd4f9d810f86b27fccfff",
-      "created_at": "2026-12-22T12:55:12.242Z"
+      "content_hash": "a4f36aa9c360e2cf6c48d0cd41acf5a74bdebe4cfa8e6e09bca5c17adb277332",
+      "created_at": "2026-12-23T03:50:28.326Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -10419,8 +10419,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "8e9f210b5c894866832976ee3d0502134ac8f961aa7cdb53edc3823e0cc8a83c",
-      "created_at": "2026-12-21T21:38:54.538Z"
+      "content_hash": "f37fa18fd1249e41d8d4c13fd21a92d614a0e476b4cbf9a29f6d06c806e1fe65",
+      "created_at": "2026-12-23T03:50:40.392Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -10491,8 +10491,8 @@
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "repository": "dragonflydb/dragonfly",
-      "content_hash": "3c8992147f365bbca6b3b36f605d3cdef79c33013619ae6420c6ded02a83fdfb",
-      "created_at": "2026-12-21T20:30:37.208Z"
+      "content_hash": "8632469ffbe29e76f18d9955037d2de2cceba8ef9eeee9dd0e5f8aa25b276976",
+      "created_at": "2026-12-23T03:50:30.383Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -25643,8 +25643,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/RelayVSR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-relayvsr-research-knowledge-intelligence-comfy-org-relayvsr-core-in.md",
       "repository": "Comfy-Org/RelayVSR",
-      "content_hash": "cc86c309aa6fd3883b217988e167fe00ec8fdfaf75c9911a8f4e089a9ee0a84e",
-      "created_at": "2026-12-17T05:11:08.298Z"
+      "content_hash": "0641c4792d1fb0d1678237885e492a849476b1e6dc846870bb71ca81174c4d34",
+      "created_at": "2026-12-23T03:50:14.898Z"
     },
     "domain_intelligence-technical-construction-intelligence-medialab-xan-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-medialab-xan-core-invariants",
@@ -25679,8 +25679,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-relayvsr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-relayvsr-learnings-research-knowledge-intelligence-hf-comfy-org-rel.md",
       "repository": "hf-comfy-org-relayvsr-learnings",
-      "content_hash": "86c2bd603ee1265b8c3ce666fd2426f5626e0787db58a4563a5995d7d2c1031d",
-      "created_at": "2026-12-17T05:11:22.857Z"
+      "content_hash": "4baa21786b151ce312bcbd6869be82698a159af44eaae9df5a215349e5f7e6fd",
+      "created_at": "2026-12-23T03:50:34.511Z"
     },
     "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-learnings-core-invari": {
       "record_id": "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-learnings-core-invari",
@@ -74766,8 +74766,8 @@
       "title": "Technical Construction Intelligence: sceneview/sceneview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sceneview-sceneview-technical-construction-intelligence-sceneview-sceneview-core.md",
       "repository": "sceneview/sceneview",
-      "content_hash": "aaeee159a5c62b3ba396f4fae04011a8a0c1f4670986b88d07ef24e5356e8264",
-      "created_at": "2026-12-16T04:53:45.338Z"
+      "content_hash": "cb51358fe5b15a325dac37d24a69618872ebadccf74129c58cb6eda9bba014ec",
+      "created_at": "2026-12-23T03:50:22.778Z"
     },
     "domain_intelligence-technical-construction-intelligence-sceneview-sceneview-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-sceneview-sceneview-learnings-core-invariant",
@@ -74775,8 +74775,8 @@
       "title": "Technical Construction Intelligence: sceneview-sceneview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sceneview-sceneview-learnings-technical-construction-intelligence-sceneview-scen.md",
       "repository": "sceneview-sceneview-learnings",
-      "content_hash": "673326892c097f55664adfbbf336be87a24c330a65e629801011f33fe108a720",
-      "created_at": "2026-12-16T04:53:59.334Z"
+      "content_hash": "d5f9c8431a999fb7684b8d6830a5d454b38f6725cd589c274d48dcd34cdcdcdf",
+      "created_at": "2026-12-23T03:50:38.410Z"
     },
     "DOM-L-A5DBB6B6": {
       "record_id": "DOM-L-A5DBB6B6",

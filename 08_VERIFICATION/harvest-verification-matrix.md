@@ -21198,3 +21198,7 @@
 | `CYCLE-20261223-ZVGH` | `2026-12-23T03:36:49.409Z` | `Mahmud0808/TeleDrive` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15553` | Yes (`8292be38...`) |
 | `CYCLE-20261223-ZY4V` | `2026-12-23T03:36:52.879Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15554` | Yes (`e010d4f9...`) |
 | `CYCLE-20261223-01C6` | `2026-12-23T03:36:57.030Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15555` | Yes (`dfd257e1...`) |
+| `CYCLE-20261223-H4M6` | `2026-12-23T03:50:14.430Z` | `Comfy-Org/RelayVSR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-relayvsr-learnings.md` | Yes (`56c0d02a...`) |
+| `CYCLE-20261223-HAEE` | `2026-12-23T03:50:21.926Z` | `sceneview/sceneview` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15556` | Yes (`e054b917...`) |
+| `CYCLE-20261223-HEMO` | `2026-12-23T03:50:27.408Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15557` | Yes (`f0accea0...`) |
+| `CYCLE-20261223-HG8C` | `2026-12-23T03:50:29.484Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15558` | Yes (`1c1d9b6d...`) |

@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-DZEJ",
-    "timestamp": "2026-12-21T00:28:29.947Z",
-    "repository": "react/react-native-web",
-    "learningId": "learn-github-react-react-native-web",
-    "contentHash": "aabe0e2b3d32b6b3942f7fba5eebb840d6653cce7c9840f36ffa10f06466c040",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-TRKN",
-    "timestamp": "2026-12-21T00:40:46.295Z",
-    "repository": "oven-sh/bun",
-    "learningId": "learn-github-oven-sh-bun",
-    "contentHash": "b0b22f6fa4e0dd180169fd71b8798ecb73e58c777ff08cd3dacd8c3c574444c1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-TXIY",
-    "timestamp": "2026-12-21T00:40:54.010Z",
-    "repository": "microsoft/agent-governance-toolkit",
-    "learningId": "learn-github-microsoft-agent-governance-toolkit",
-    "contentHash": "eb457eb8f66e20ca94915c156b7e44364fae5d45b723768424b78c388fb34c19",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-9S8L",
-    "timestamp": "2026-12-21T00:53:13.653Z",
-    "repository": "astral-sh/uv",
-    "learningId": "learn-github-astral-sh-uv",
-    "contentHash": "a7876bd3e362f32dc7805b326f378fcdfb6fd924ea3e4abfa13bd433577dcff3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-9W0F",
     "timestamp": "2026-12-21T00:53:18.543Z",
     "repository": "Tencent-TDS/KuiklyUI",
@@ -7490,6 +7430,66 @@
     "repository": "RediSearch/RediSearch",
     "learningId": "learn-github-redisearch-redisearch",
     "contentHash": "dfd257e18557f4b368d0081e49580ffd07acff6394626f2dc4fe21bc36a53228",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-H4M6",
+    "timestamp": "2026-12-23T03:50:14.430Z",
+    "repository": "Comfy-Org/RelayVSR",
+    "learningId": "learn-huggingface-comfy-org-relayvsr",
+    "contentHash": "56c0d02a414102e5b589e062bb4d231a1ded189f61b66abf6b90c91357a46676",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-HAEE",
+    "timestamp": "2026-12-23T03:50:21.926Z",
+    "repository": "sceneview/sceneview",
+    "learningId": "learn-github-sceneview-sceneview",
+    "contentHash": "e054b91746849bb818883b7d75e52b0a0ae38b11583da729e642bc660aee8c29",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-HEMO",
+    "timestamp": "2026-12-23T03:50:27.408Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "f0accea029a7a22a5b5698f6610cb33e34299c5e86d7bbf711b93bede339eb83",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-HG8C",
+    "timestamp": "2026-12-23T03:50:29.484Z",
+    "repository": "dragonflydb/dragonfly",
+    "learningId": "learn-github-dragonflydb-dragonfly",
+    "contentHash": "1c1d9b6d1b8a9cd248fb5bcf7c33341c5af73aa13e068767fd278813cf701914",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

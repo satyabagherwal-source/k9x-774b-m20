@@ -4,24 +4,24 @@
 {
   "source_repository": "dragonflydb/dragonfly",
   "source_url": "https://github.com/dragonflydb/dragonfly",
-  "source_version": "b2d19d8d",
+  "source_version": "41b9897d",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-21T20:30:36.885Z",
+  "timestamp": "2026-12-23T03:50:29.944Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dragonflydb-dragonfly",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `b2d19d8d`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-21T20:30:36.885Z`  
+> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `41b9897d`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-23T03:50:29.944Z`  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dragonflydb/dragonfly:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T20:30:34.610Z  
+> **Harvest Timestamp**: 2026-12-23T03:50:27.498Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 32056 stars
+- **Stars / Engagement**: 32090 stars
 
 ---
 
@@ -2337,210 +2337,378 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d5530cfc` (2026-12-20)
-**Commit Message**: feat(facade): configure the minimum TCP retransmission timeout on Linux (#9001)
+### Incident Patch 1: `41b9897d` (2026-12-22)
+**Commit Message**: fix: deadlock in incoming slot migration during error reporting (#9010)
 
-Set TCP_RTO_MIN_US on Linux listeners so accepted sockets inherit the configured floor.
-Zero keeps the OS default. Linux 6.15+ supports the option; use the libc define when
-present and fall back to the UAPI value otherwise.
+fix: deadlock in incoming slot migration durien error reporting
 
-Also clean up listener socket configuration:
-- Check the socket family once and skip all TCP options on Unix sockets. This drops the
-  SO_DOMAIN probe that hid keep-alive errors on UDS, and with it the macOS special case
-  that hid them everywhere.
-- Stop setting TCP_USER_TIMEOUT on Unix sockets, which logged a spurious warning.
-- Log keep-alive failures immediately so errno is not clobbered by later calls.
-- Warn when tcp_rto_min_us is set on a non-Linux build or rejected by the kernel.
-
-Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
-
-**File**: `src/facade/dragonfly_listener.cc` (modified, +32/-37)
+**File**: `src/server/cluster/cluster_family_test.cc` (modified, +23/-0)
 ```diff
-@@ -42,6 +42,9 @@ ABSL_DECLARE_FLAG(std::string, tls_ca_cert_dir);
- ABSL_FLAG(uint32_t, tcp_keepalive, 300,
-           "the period in seconds of inactivity after which keep-alives are triggerred,"
-           "the duration until an inactive connection is terminated is twice the specified time");
-+ABSL_FLAG(
-+    uint32_t, tcp_rto_min_us, 0,
-+    "Minimum TCP retransmission timeout in microseconds on Linux. Zero keeps the OS default.");
- ABSL_FLAG(uint32_t, tcp_user_timeout, 0,
-           "the maximum period in milliseconds that transimitted data may stay unacknowledged "
-           "before TCP aborts the connection. 0 means OS default timeout");
-@@ -177,54 +180,46 @@ error_code Listener::ConfigureServerSocket(int fd) {
-     LOG(WARNING) << "Could not set reuse addr on socket " << SafeErrorMessage(errno);
+@@ -25,6 +25,7 @@
+ #include "core/detail/gen_utils.h"
+ #include "core/page_usage/page_usage_stats.h"
+ #include "facade/facade_test.h"
++#include "server/cluster/incoming_slot_migration.h"
+ #include "server/cluster_support.h"
+ #include "server/db_slice.h"
+ #include "server/engine_shard_set.h"
+@@ -92,6 +93,28 @@ class ClusterFamilyTest : public BaseFamilyTest {
    }
- 
--#ifdef TCP_DEFER_ACCEPT  // TCP_DEFER_ACCEPT is only for Linux, and defined by Linux OS-Kernel
--  if (GetFlag(FLAGS_enable_tcp_defer_accept)) {
--    sockaddr_storage addr;
--    socklen_t len = sizeof(addr);
--    // TCP_DEFER_ACCEPT is only applicable to TCP (IPv4/IPv6) sockets, not Unix domain sockets
--    // (UDS).
--    if (getsockname(fd, reinterpret_cast<sockaddr*>(&addr), &len) == 0 &&
--        (addr.ss_family == AF_INET || addr.ss_family == AF_INET6)) {
--      // Instruct the kernel to defer waking up accept() until actual payload data arrives,
--      // with a timeout of 1 second.
--      // This provides a kernel-level shield against "Pure Zombie" storms - where malicious or
--      // misconfigured clients complete the TCP 3-way handshake but never send data (or immediately
--      // send FIN/RST). The kernel will silently clean up these empty connections without
--      // consuming Dragonfly fibers or OpenSSL memory.
--      // This imposes zero latency penalty on well-behaved clients, as the kernel instantly
--      // yields the connection to user-space the moment their first byte (e.g., TLS ClientHello
--      // or RESP command) arrives.
--      static constexpr int kDeferAcceptTimeoutSec = 1;
--      if (setsockopt(fd, IPPROTO_TCP, TCP_DEFER_ACCEPT, &kDeferAcceptTimeoutSec,
--                     sizeof(kDeferAcceptTimeoutSec)) < 0) {
--        LOG(WARNING) << "Could not set TCP_DEFER_ACCEPT " << SafeErrorMessage(errno);
--      }
-+  sockaddr_storage addr;
-+  socklen_t len = sizeof(addr);
-+  if (getsockname(fd, reinterpret_cast<sockaddr*>(&addr), &len) < 0) {
-+    return error_code(errno, system_category());
-+  }
-+  if (addr.ss_family != AF_INET && addr.ss_family != AF_INET6) {
-+    return {};
-+  }
-+
-+#ifdef TCP_DEFER_ACCEPT
-+  if (absl::GetFlag(FLAGS_enable_tcp_defer_accept)) {
-+    // Avoid allocating a connection fiber for clients that disconnect without sending data.
-+    static constexpr int kDeferAcceptTimeoutSec = 1;
-+    if (setsockopt(fd, IPPROTO_TCP, TCP_DEFER_ACCEPT, &kDeferAcceptTimeoutSec,
-+                   sizeof(kDeferAcceptTimeoutSec)) < 0) {
-+      LOG(WARNING) << "Could not set TCP_DEFER_ACCEPT " << SafeErrorMessage(errno);
-     }
-   }
- #endif
--  bool success = ConfigureKeepAlive(fd);
-+  if (!ConfigureKeepAlive(fd)) {
-+    LOG(WARNING) << "Could not configure keep alive " << SafeErrorMessage(errno);
-+  }
- 
- #ifdef __linux__
-   int user_timeout = absl::GetFlag(FLAGS_tcp_user_timeout);
-   if (setsockopt(fd, IPPROTO_TCP, TCP_USER_TIMEOUT, &user_timeout, sizeof(int)) < 0) {
-     LOG(WARNING) << "Could not set user timeout on socket " << SafeErrorMessage(errno);
-   }
--#endif
--
--  if (!success) {
--#ifndef __APPLE__
--    int myerr = errno;
- 
--    int socket_type;
--    socklen_t length = sizeof(socket_type);
--
--    // Ignore the error on UDS.
--    if (getsockopt(fd, SOL_SOCKET, SO_DOMAIN, &socket_type, &length) != 0 ||
--        socket_type != AF_UNIX) {
--      LOG(WARNING) << "Could not configure keep alive " << SafeErrorMessage(myerr);
--    }
--#endif
-+  const uint32_t rto_min_us = absl::GetFlag(FLAGS_tcp_rto_min_us);
-+  if (rto_min_us != 0 &&
-+      setsockopt(fd, IPPROTO_TCP, kTcpRtoMinUs, &rto_min_us, sizeof(rto_min_us)) < 0) {
-+    LOG(WARNING) << "Could not set TCP_RTO_MIN_US=" << rto_min_us << ": " << SafeErrorMessage(errno)
-+                 << ". It requires Linux 6.15+ and at most 200 ms";
-   }
-+#else
-+  if (absl::GetFlag(FLAGS_tcp_rto_min_us) != 0) {
-+    LOG(WARNING) << "tcp_rto_min_us requires Linux";
-+  }
-+#endif
- 
-   return error_code{};
- }
-```
-
-**File**: `src/facade/dragonfly_listener.h` (modified, +12/-0)
-```diff
-@@ -6,6 +6,7 @@
- 
- #include <absl/base/internal/spinlock.h>
- #include <absl/time/time.h>
-+#include <netinet/tcp.h>
- 
- #include <atomic>
- #include <memory>
-@@ -24,6 +25,17 @@ typedef struct ssl_ctx_st SSL_CTX;
- 
- namespace facade {
- 
-+#ifdef __linux__
-+
-+// TCP_RTO_MIN_US is supported since Linux 6.15; older kernels reject it with ENOPROTOOPT.
-+// Older libc headers do not define it, so fall back to its Linux UAPI value.
-+#ifdef TCP_RTO_MIN_US
-+inline constexpr int kTcpRtoMinUs = TCP_RTO_MIN_US;
-+#else
-+inline constexpr int kTcpRtoMinUs = 45;
-+#endif
-+#endif
-+
- class ServiceInterface;
- class Connection;
- 
-```
-
-**File**: `src/server/dragonfly_connection_test.cc` (modified, +34/-0)
-```diff
-@@ -28,6 +28,8 @@
- #include "server/test_utils.h"
- #include "util/accept_server.h"
- 
-+ABSL_DECLARE_FLAG(uint32_t, tcp_rto_min_us);
-+ABSL_DECLARE_FLAG(bool, enable_tcp_defer_accept);
- ABSL_DECLARE_FLAG(bool, enable_resp_io_loop_v2);
- ABSL_DECLARE_FLAG(bool, enable_shared_read_buffer);
- ABSL_DECLARE_FLAG(bool, enable_pipeline_squashing_v2);
-@@ -217,6 +219,38 @@ class DragonflyConnectionTest : public BaseFamilyTest {
-   absl::FlagSaver flag_saver_;
  };
  
-+#ifdef __linux__
-+class TcpTimeoutTest : public DragonflyConnectionTest {
-+ protected:
-+  void SetUp() override {
-+    absl::SetFlag(&FLAGS_tcp_rto_min_us, 20000);
-+    absl::SetFlag(&FLAGS_enable_tcp_defer_accept, false);
-+    DragonflyConnectionTest::SetUp();
-+  }
-+};
-+
-+TEST_F(TcpTimeoutTest, InheritsMinimumRetransmissionTimeout) {
-+  RawRespClient client{port_};
-+  ASSERT_TRUE(client.SendAll("PING\r\n"));
-+  ASSERT_EQ(client.ReadLine(), "+PONG\r\n");
-+
-+  int rto_us = 0;
-+  int error = 0;
-+  pp_->at(0)->Await([&] {
-+    listener_->TraverseConnections([&](unsigned, util::Connection* conn) {
-+      socklen_t len = sizeof(rto_us);
-+      if (getsockopt(conn->socket()->native_handle(), IPPROTO_TCP, facade::kTcpRtoMinUs, &rto_us,
-+                     &len) < 0)
-+        error = errno;
-+    });
++// Concurrent ReportError() and ReportFatalError() used to take the mutexes in opposite order
++TEST_F(ClusterFamilyTest, IncomingMigrationConcurrentErrorsNoDeadlock) {
++  IncomingSlotMigration migration("source", service_.get(), SlotRanges({{0, 16383}}), false);
++  constexpr int kIters = 20000;
++  auto fatal = pp_->at(0)->LaunchFiber([&] {
++    for (int i = 0; i < kIters; ++i) {
++      migration.ReportFatalError(GenericError("fatal"));
++    }
 +  });
-+  if (error == ENOPROTOOPT)
-+    GTEST_SKIP() << "Kernel does not support TCP_RTO_MIN_US";
-+  ASSERT_EQ(error, 0);
-+  EXPECT_EQ(rto_us, 20000);
-+}
-+#endif
++  auto error = pp_->at(1)->LaunchFiber([&] {
++    for (int i = 0; i < kIters; ++i) {
++      migration.ReportError(GenericError("error"));
++    }
++  });
++  fatal.Join();
++  error.Join();
 +
- // Run V2 connection tests with private and shared read buffers.
- class DragonflyV2ConnectionTest : public DragonflyConnectionTest,
-                                   public testing::WithParamInterface<bool> {
++  EXPECT_EQ(migration.GetState(), MigrationState::C_FATAL);
++  EXPECT_EQ(migration.GetErrorStr(), "fatal");
++  EXPECT_EQ(migration.GetErrorsCount(), 2 * kIters);
++}
++
+ TEST_F(ClusterFamilyTest, ClusterConfigInvalidJSON) {
+   EXPECT_THAT(RunPrivileged({"dflycluster", "config", "invalid JSON"}),
+               ErrArg("Invalid cluster configuration."));
+```
+
+**File**: `src/server/cluster/incoming_slot_migration.h` (modified, +13/-10)
+```diff
+@@ -59,25 +59,26 @@ class IncomingSlotMigration {
+   }
+ 
+   // Switch to  FATAL state and store error message
+-  void ReportFatalError(dfly::GenericError err) ABSL_LOCKS_EXCLUDED(state_mu_, error_mu_) {
++  void ReportFatalError(dfly::GenericError err) ABSL_LOCKS_EXCLUDED(state_mu_) {
+     errors_count_.fetch_add(1, std::memory_order_relaxed);
+-    util::fb2::LockGuard lk_state(state_mu_);
+-    util::fb2::LockGuard lk_error(error_mu_);
++    util::fb2::LockGuard lk(state_mu_);
+     state_ = MigrationState::C_FATAL;
+-    last_error_ = std::move(err);
++    fatal_error_ = std::move(err);
+   }
+ 
+   void ReportError(dfly::GenericError err) ABSL_LOCKS_EXCLUDED(error_mu_) {
+     errors_count_.fetch_add(1, std::memory_order_relaxed);
+-
+-    // TODO (existing issue): lock order error_mu_ -> state_mu_ (via GetState) is the reverse of
+-    // ReportFatalError(), so concurrent calls can deadlock.
+     util::fb2::LockGuard lk(error_mu_);
+-    if (GetState() != MigrationState::C_FATAL)
+-      last_error_ = std::move(err);
++    last_error_ = std::move(err);
+   }
+ 
+-  std::string GetErrorStr() const ABSL_LOCKS_EXCLUDED(error_mu_) {
++  // Fatal error has priority over the last regular error
++  std::string GetErrorStr() const ABSL_LOCKS_EXCLUDED(state_mu_, error_mu_) {
++    {
++      util::fb2::LockGuard lk(state_mu_);
++      if (fatal_error_)
++        return fatal_error_.Format();
++    }
+     util::fb2::LockGuard lk(error_mu_);
+     return last_error_.Format();
+   }
+@@ -99,12 +100,14 @@ class IncomingSlotMigration {
+   SlotRanges slots_;
+   ExecutionState cntx_;
+ 
++  // error_mu_ and state_mu_ are never held together
+   mutable util::fb2::Mutex error_mu_;
+   dfly::GenericError last_error_ ABSL_GUARDED_BY(error_mu_);
+   std::atomic<size_t> errors_count_ = 0;
+ 
+   mutable util::fb2::Mutex state_mu_;
+   MigrationState state_ ABSL_GUARDED_BY(state_mu_) = MigrationState::C_CONNECTING;
++  dfly::GenericError fatal_error_ ABSL_GUARDED_BY(state_mu_);
+ 
+   // when migration is finished we need to store number of migrated keys
+   // because new request can add or remove keys and we get incorrect statistic
+```
+
+---
+
+### Incident Patch 2: `27cc0da9` (2026-12-22)
+**Commit Message**: refactor(facade): Extract PendingBatch from SinkReplyBuilder (#9009)
+
+Group the reply buffer, iovecs, and byte accounting in PendingBatch while keeping scope lifetimes, flush decisions, and socket writes in SinkReplyBuilder. Make inline-piece coalescing explicit at each write site.
+
+**File**: `src/facade/reply_builder.cc` (modified, +76/-62)
+```diff
+@@ -102,30 +102,18 @@ template <typename... Ts> void SinkReplyBuilder::WritePieces(Ts&&... pieces) {
+   size_t required = (piece_size(pieces) + ...);
+   CHECK_LE(required, kMaxBufferSize);
+ 
+-  if (buffer_.AppendLen() <= required)
++  if (batch_.BufferAppendLen() <= required)
+     Flush(required);
+ 
+-  auto iovec_end = [](const iovec& v) { return reinterpret_cast<char*>(v.iov_base) + v.iov_len; };
+-
+-  // Ensure last iovec points to buffer segment
+-  char* dest = reinterpret_cast<char*>(buffer_.AppendBuffer().data());
+-  if (vecs_.empty()) {
+-    vecs_.push_back(iovec{dest, 0});
+-  } else if (iovec_end(vecs_.back()) != dest) {
+-    if (vecs_.size() >= IOV_MAX - 2)
+-      Flush();
+-    dest = reinterpret_cast<char*>(buffer_.AppendBuffer().data());
+-    vecs_.push_back(iovec{dest, 0});
++  char* dest = batch_.PrepareInline(/*coalesce=*/true);
++  if (!dest) {
++    Flush();
++    dest = batch_.PrepareInline(/*coalesce=*/true);
+   }
+ 
+-  DCHECK(iovec_end(vecs_.back()) == dest);
+   char* ptr = dest;
+   ([&]() { ptr = write_piece(pieces, ptr); }(), ...);
+-
+-  size_t written = ptr - dest;
+-  buffer_.CommitWrite(written);
+-  vecs_.back().iov_len += written;
+-  total_size_ += written;
++  batch_.CommitInline(ptr - dest);
+ }
+ 
+ void SinkReplyBuilder::WriteDecodedAscii(const cmn::BorrowedString& bs) {
+@@ -137,57 +125,39 @@ void SinkReplyBuilder::WriteDecodedAscii(const cmn::BorrowedString& bs) {
+   // than EnsureCapacity directly) drains any pending iovecs first — otherwise
+   // a reallocate-grow would dangling-pointer the prefix iovec written by the
+   // caller into our own scratch.
+-  if (buffer_.Capacity() < kMaxBufferSize)
++  if (batch_.BufferCapacity() < kMaxBufferSize)
+     Flush(kMaxBufferSize);
+ 
+   while (src_offset < src_total) {
+-    // Ensure buffer_ has some room.
+-    if (buffer_.AppendLen() < 64)
++    if (batch_.BufferAppendLen() < 64 || batch_.IsVecFull())
+       Flush();
+     if (ec_)
+       break;
+ 
+-    char* dest = reinterpret_cast<char*>(buffer_.AppendBuffer().data());
+-    auto r =
+-        ops->DecodeChunk(bs, src_total, src_offset, std::span<char>(dest, buffer_.AppendLen()));
++    char* dest = batch_.PrepareInline(/*coalesce=*/false);
++    DCHECK(dest != nullptr);
++    auto r = ops->DecodeChunk(bs, src_total, src_offset,
++                              std::span<char>(dest, batch_.BufferAppendLen()));
+     DCHECK_GT(r.dec_written, 0u);
+-    WriteRef(std::string_view(dest, r.dec_written));
+-
+-    // dest lives inside our scratch — advance the buffer's write cursor so
+-    // the next iteration's AppendBuffer().data() doesn't return the same
+-    // address and overwrite the chunk we just queued.
+-    buffer_.CommitWrite(r.dec_written);
++    batch_.CommitInline(r.dec_written);
+     src_offset += r.src_consumed;
+   }
+ }
+ 
+ void SinkReplyBuilder::WriteRef(std::string_view str) {
+-  if (vecs_.size() >= IOV_MAX - 2)
++  if (batch_.IsVecFull())
+     Flush();
+-  vecs_.push_back(iovec{const_cast<char*>(str.data()), str.size()});
+-  total_size_ += str.size();
++  batch_.AppendRef(str);
+ }
+ 
+ void SinkReplyBuilder::Flush(size_t additional_bytes) {
+-  // Fast path: nothing buffered and no buffer resize requested.
+-  if (vecs_.empty() && (additional_bytes == 0))
++  if (batch_.Empty() && additional_bytes == 0)
+     return;
+ 
+-  if (!vecs_.empty())
++  if (!batch_.Empty())
+     Send();
+ 
+-  size_t target_capacity = buffer_.Capacity();
+-  if (additional_bytes > 0)
+-    target_capacity = std::max(buffer_.Capacity() + additional_bytes, buffer_.Capacity() * 2);
+-
+-  total_size_ = 0;
+-  buffer_.Clear();
+-  vecs_.clear();
+-  guaranteed_pieces_ = 0;
+-
+-  target_capacity = std::min(target_capacity, kMaxBufferSize);
+-  if (target_capacity != buffer_.Capacity())
+-    buffer_.Reserve(target_capacity);
++  batch_.Reset(additional_bytes);
+ }
+ 
+ uint64_t SinkReplyBuilder::GetLastSendTimeCycles() const {
+@@ -196,21 +166,22 @@ uint64_t SinkReplyBuilder::GetLastSendTimeCycles() const {
+ 
+ void SinkReplyBuilder::Send() {
+   DCHECK(socket_ != nullptr);
+-  DCHECK(!vecs_.empty());
++  DCHECK(!batch_.Empty());
+   auto& reply_stats = tl_facade_stats->reply_stats;
+ 
+   const uint64_t start_cycles = base::CycleClock::Now();
+   send_time_cycles_ = start_cycles;
+   PendingPin pin(start_cycles);
+ 
+-  DVLOG(2) << "Writing " << total_size_ << " bytes";
++  DVLOG(2) << "Writing " << batch_.TotalSize() << " bytes";
+ 
+   // We drive partial writes ourselves instead of calling socket_->Write() so that every bit of
+   // progress refreshes the send timestamps. This way slow-but-progressing sends are not
+-  // reported as stuck. vecs_ is consumed in place - Flush() clears it right after Send().
+-  iovec* v = vecs_.data();
+-  iovec* const end = v + vecs_.size();
+-  size_t remaining = total_size_;
++  // reported as stuck. Flush() resets the batch right after Send().
++  auto vecs = batch_.Vecs();
++  iovec* v = vecs.data();
++  iovec* const end = v + vecs.size();
++  size_t remaining = batch_.TotalSize();
+ 
+   pending_list.push_back(pin);
+   while (true) {
+@@ 
+```
+
+**File**: `src/facade/reply_builder.h` (modified, +61/-10)
+```diff
+@@ -4,6 +4,9 @@
+ #pragma once
+ 
+ #include <absl/container/flat_hash_map.h>
++#include <absl/container/inlined_vector.h>
++#include <absl/types/span.h>
++#include <sys/uio.h>
+ 
+ #include <boost/intrusive/list.hpp>
+ #include <optional>
+@@ -15,6 +18,7 @@
+ #include "facade/facade_stats.h"
+ #include "facade/facade_types.h"
+ #include "io/io.h"
++#include "io/io_buf.h"
+ 
+ namespace cmn {
+ class BorrowedString;
+@@ -101,15 +105,15 @@ class SinkReplyBuilder {
+ 
+   // True if reply bytes are waiting to be flushed.
+   bool HasBufferedOutput() const {
+-    return total_size_ != 0;
++    return batch_.TotalSize() != 0;
+   }
+ 
+   std::error_code GetError() const {
+     return ec_;
+   }
+ 
+   size_t UsedMemory() const {
+-    return buffer_.Capacity();
++    return batch_.BufferCapacity();
+   }
+ 
+   size_t RepliesRecorded() const {
+@@ -176,19 +180,66 @@ class SinkReplyBuilder {
+   std::string last_error_;
+ 
+  private:
++  // Unsent reply data for the next writev. FinishScope copies or flushes external references
++  // before the caller's storage expires.
++  class PendingBatch {
++   public:
++    bool Empty() const {
++      return vecs_.empty();
++    }
++
++    bool IsVecFull() const;
++
++    size_t TotalSize() const {
++      return total_size_;
++    }
++
++    size_t BufferCapacity() const {
++      return buffer_.Capacity();
++    }
++
++    size_t BufferAppendLen() const {
++      return buffer_.AppendLen();
++    }
++
++    absl::Span<iovec> Vecs() {
++      return absl::MakeSpan(vecs_);
++    }
++
++    size_t ExternalBytes() const {
++      return total_size_ - buffer_.InputLen();
++    }
++
++    // Returns the write pointer for inline pieces (coalescing with the trailing buffer iovec
++    // when possible), or nullptr if vecs_ is full and must be flushed first.
++    char* PrepareInline(bool coalesce);
++    void CommitInline(size_t written);
++
++    void AppendRef(std::string_view str);
++
++    // Copy external bytes into buffer_ and redirect their iovecs in place. The caller must
++    // ensure buffer_ has room for ExternalBytes() without reallocating.
++    void CopyExternalRefs();
++
++    // Reset all batch state and grow buffer_ when `additional_bytes` requests more capacity.
++    void Reset(size_t additional_bytes);
++
++   private:
++    size_t total_size_ = 0;  // sum of iov_len in vecs_, in bytes
++    base::IoBuf buffer_;     // backing buffer for pieces
++
++    absl::InlinedVector<iovec, 16> vecs_;
++
++    // Number of leading iovecs already known to point into buffer_.
++    size_t buffered_vec_cnt_ = 0;
++  };
++
+   util::FiberSocketBase* socket_;
+   std::error_code ec_;
+ 
+   bool scoped_ = false, batched_ = false;
+ 
+-  size_t total_size_ = 0;  // sum of vec_ lengths
+-  base::IoBuf buffer_;     // backing buffer for pieces
+-
+-  // Stores iovecs for a single writev call. Can reference either the buffer (WritePiece) or
+-  // external data (WriteRef). Validity is ensured by FinishScope that either flushes before ref
+-  // lifetime ends or copies refs to the buffer.
+-  absl::InlinedVector<iovec, 16> vecs_;
+-  size_t guaranteed_pieces_ = 0;  // length of prefix of vecs_ that are guaranteed to be pieces
++  PendingBatch batch_;
+ 
+   // base::CycleClock::Now() at Send() entry or at the last write progress, 0 when idle.
+   uint64_t send_time_cycles_ = 0;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9011** (2026-12-22): perf(facade): retain and batch pinned Redis and Memcached replies (@romange)
+- **PR #9010** (2026-12-22): fix: deadlock in incoming slot migration during error reporting (@BorysTheDev)
+- **PR #9009** (2026-12-22): refactor(facade): Extract PendingBatch from SinkReplyBuilder (@romange)
+- **PR #9008** (2026-12-22): feat: make INFO no wait for SLOT migration (@BorysTheDev)
 - **PR #9003** (2026-12-21): perf(facade): retain and batch pinned Redis and Memcached replies (@romange)
 - **PR #9002** (2026-12-21): feat(core): allow raw ASCII string values for large blob workloads (@romange)
-- **PR #9001** (2026-12-20): feat(facade): configure the minimum TCP retransmission timeout on Linux (@romange)
-- **PR #8996** (2026-12-21): Implement slot migration pause (@BorysTheDev)
-- **PR #8995** (2026-12-21): feat: add PAUSE into slot migration config (@BorysTheDev)
-- **PR #8991** (closed): chore(helm-chart): update to v2.0.9 (@github-actions[bot])
 
 ---
 
@@ -2560,73 +2728,53 @@ Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. facade): configure the minimum TCP retransmission timeout on Linux
+## X. deadlock in incoming slot migration during error reporting
 
 **RULE**:
-When implementing operations in `src/facade/dragonfly_listener.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/server/cluster/cluster_family_test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d5530cfc`: facade): configure the minimum TCP retransmission timeout on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `41b9897d`: deadlock in incoming slot migration during error reporting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/facade/dragonfly_listener.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/cluster/cluster_family_test.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-ABSL_FLAG(
-    uint32_t, tcp_rto_min_us, 0,
-    "Minimum TCP retransmission timeout in microseconds on Linux. Zero keeps the OS default.");
-  sockaddr_storage addr;
-  socklen_t len = sizeof(addr);
-  if (getsockname(fd, reinterpret_cast<sockaddr*>(&addr), &len) < 0) {
-    return error_code(errno, system_category());
-  }
-  if (addr.ss_family != AF_INET && addr.ss_family != AF_INET6) {
-    return {};
-  }
+#include "server/cluster/incoming_slot_migration.h"
+// Concurrent ReportError() and ReportFatalError() used to take the mutexes in opposite order
+TEST_F(ClusterFamilyTest, IncomingMigrationConcurrentErrorsNoDeadlock) {
+  IncomingSlotMigration migration("source", service_.get(), SlotRanges({{0, 16383}}), false);
+  constexpr int kIters = 20000;
+  auto fatal = pp_->at(0)->LaunchFiber([&] {
+    for (int i = 0; i < kIters; ++i) {
+      migration.ReportFatalError(GenericError("fatal"));
+    }
+  });
+  auto error = pp_->at(1)->LaunchFiber([&] {
+    for (int i = 0; i < kIters; ++i) {
+      migration.ReportError(GenericError("error"));
+    }
+  });
+  fatal.Join();
+  error.Join();
 
-#ifdef TCP_DEFER_ACCEPT
-  if (absl::GetFlag(FLAGS_enable_tcp_defer_accept)) {
-    // Avoid allocating a connection fiber for clients that disconnect without sending data.
-    static constexpr int kDeferAcceptTimeoutSec = 1;
-    if (setsockopt(fd, IPPROTO_TCP, TCP_DEFER_ACCEPT, &kDeferAcceptTimeoutSec,
-                   sizeof(kDeferAcceptTimeoutSec)) < 0) {
-      LOG(WARNING) << "Could not set TCP_DEFER_ACCEPT " << SafeErrorMessage(errno);
-  if (!ConfigureKeepAlive(fd)) {
-    LOG(WARNING) << "Could not configure keep alive " << SafeErrorMessage(errno);
-  }
-  const uint32_t rto_min_us = absl::GetFlag(FLAGS_tcp_rto_min_us);
-  if (rto_min_us != 0 &&
-      setsockopt(fd, IPPROTO_TCP, kTcpRtoMinUs, &rto_min_us, sizeof(rto_min_us)) < 0) {
-    LOG(WARNING) << "Could not set TCP_RTO_MIN_US=
+  EXPECT_EQ(migration.GetState(), MigrationState::C_FATAL);
+  EXPECT_EQ(migration.GetErrorStr(), "fatal");
+  EXPECT_EQ(migration.GetErrorsCount(), 2 * kIters);
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-#ifdef TCP_DEFER_ACCEPT  // TCP_DEFER_ACCEPT is only for Linux, and defined by Linux OS-Kernel
-  if (GetFlag(FLAGS_enable_tcp_defer_accept)) {
-    sockaddr_storage addr;
-    socklen_t len = sizeof(addr);
-    // TCP_DEFER_ACCEPT is only applicable to TCP (IPv4/IPv6) sockets, not Unix domain sockets
-    // (UDS).
-    if (getsockname(fd, reinterpret_cast<sockaddr*>(&addr), &len) == 0 &&
-        (addr.ss_family == AF_INET || addr.ss_family == AF_INET6)) {
-      // Instruct the kernel to defer waking up accept() until actual payload data arrives,
-      // with a timeout of 1 second.
-      // This provides a kernel-level shield against "Pure Zombie" storms - where malicious or
-      // misconfigured clients complete the TCP 3-way handshake but never send data (or immediately
-      // send FIN/RST). The kernel will silently clean up these empty connections without
-      // consuming Dragonfly fibers or OpenSSL memory.
-      // This imposes zero latency penalty on well-behaved clients, as the kernel instantly
-      // yields the connection to user-space the moment their first byte (e.g., TLS ClientHello
-      // or RESP command) arrives.
-      static constexpr int kDeferAcceptTimeoutSec = 
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d5530cfc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `41b9897d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

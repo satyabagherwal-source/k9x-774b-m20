@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "1741f0c3",
+    "sourceVersion": "9680a313",
     "license": "Apache-2.0",
-    "contentHash": "7c36e699e22d10f53eab10af89dc29fb456b0b8ebf52daf37de0ca3140fdc420",
-    "lastHarvestedAt": "2026-12-22T12:55:11.344Z",
+    "contentHash": "f0accea029a7a22a5b5698f6610cb33e34299c5e86d7bbf711b93bede339eb83",
+    "lastHarvestedAt": "2026-12-23T03:50:27.413Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -6123,10 +6123,10 @@
     "repository": "dragonflydb/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflydb/dragonfly",
-    "sourceVersion": "b2d19d8d",
+    "sourceVersion": "41b9897d",
     "license": "NOASSERTION",
-    "contentHash": "b51151296a9a008672e8af85f2bf029097af733c01c3df12ed8c59119456dfd8",
-    "lastHarvestedAt": "2026-12-21T20:30:36.535Z",
+    "contentHash": "1c1d9b6d1b8a9cd248fb5bcf7c33341c5af73aa13e068767fd278813cf701914",
+    "lastHarvestedAt": "2026-12-23T03:50:29.489Z",
     "learningId": "learn-github-dragonflydb-dragonfly"
   },
   "danielpetho-fancy": {
@@ -12253,10 +12253,10 @@
     "repository": "sceneview/sceneview",
     "platform": "github",
     "sourceUrl": "https://github.com/sceneview/sceneview",
-    "sourceVersion": "c540ee6b",
+    "sourceVersion": "23631bd2",
     "license": "Apache-2.0",
-    "contentHash": "5a3145090b7c4561aeaf7935a0e25a4042ec16f892a94411f0cccb0440b0361b",
-    "lastHarvestedAt": "2026-12-19T16:11:45.360Z",
+    "contentHash": "e054b91746849bb818883b7d75e52b0a0ae38b11583da729e642bc660aee8c29",
+    "lastHarvestedAt": "2026-12-23T03:50:21.931Z",
     "learningId": "learn-github-sceneview-sceneview"
   },
   "hf-tencent-qwen3.8-27b-dspine-b16": {
@@ -12365,8 +12365,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/RelayVSR",
     "sourceVersion": "hf-comfy-org-relayvsr",
     "license": "Open-Source",
-    "contentHash": "0c74597df454fe20f21110ff3c18feba4e3ffaac2b35beecc576d28ba21d1f32",
-    "lastHarvestedAt": "2026-12-17T05:11:07.929Z",
+    "contentHash": "56c0d02a414102e5b589e062bb4d231a1ded189f61b66abf6b90c91357a46676",
+    "lastHarvestedAt": "2026-12-23T03:50:14.435Z",
     "learningId": "learn-huggingface-comfy-org-relayvsr"
   },
   "hf-zyphra-zonos3-mini": {

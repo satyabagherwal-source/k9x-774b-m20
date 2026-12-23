@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T03:37:05.048Z",
+  "last_updated": "2026-12-23T03:50:39.905Z",
   "directives": [
     {
       "id": "CD-001",
@@ -181845,6 +181845,61 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-437314-skip-dependabot-checks-for-locally-built.md",
       "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-HARA",
+      "directive_title": "the hosted server lists only tools it can run",
+      "source_repo": "sceneview/sceneview",
+      "source_commit": "23631bd2",
+      "staged_file": "11_INBOX/candidate-directives/CD-HARA-the-hosted-server-lists-only-tools-it-can-run.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-HF05",
+      "directive_title": "Make deleting an unknown pool a no-op",
+      "source_repo": "cilium/cilium",
+      "source_commit": "9680a313",
+      "staged_file": "11_INBOX/candidate-directives/CD-HF05-make-deleting-an-unknown-pool-a-no-op.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-HGL4",
+      "directive_title": "deadlock in incoming slot migration during error reporting",
+      "source_repo": "dragonflydb/dragonfly",
+      "source_commit": "41b9897d",
+      "staged_file": "11_INBOX/candidate-directives/CD-HGL4-deadlock-in-incoming-slot-migration-during-error-reporting.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-HMSI",
+      "directive_title": "mcp): the hosted server lists only tools it can run",
+      "source_repo": "sceneview-sceneview-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HMSI-mcp-the-hosted-server-lists-only-tools-it-can-run.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-HO9T",
+      "directive_title": "ipam: Make deleting an unknown pool a no-op",
+      "source_repo": "cilium-cilium-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HO9T-ipam-make-deleting-an-unknown-pool-a-no-op.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "B"
     }
   ]
 }

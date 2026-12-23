@@ -4,22 +4,22 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "1741f0c3",
+  "source_version": "9680a313",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T12:55:11.799Z",
+  "timestamp": "2026-12-23T03:50:27.894Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `1741f0c3`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T12:55:11.799Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `9680a313`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T03:50:27.894Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `cilium/cilium` (Commit: `1741f0c3`)
+- **Target Repository**: `cilium/cilium` (Commit: `9680a313`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T12:55:09.288Z  
+> **Harvest Timestamp**: 2026-12-23T03:50:25.355Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26047 stars
+- **Stars / Engagement**: 26051 stars
 
 ---
 
@@ -1295,241 +1295,44 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1741f0c3` (2026-10-19)
-**Commit Message**: ci: gateway-api: test the Gateway API CRDs installed by the operator
+### Incident Patch 1: `9680a313` (2026-12-15)
+**Commit Message**: ipam: Make deleting an unknown pool a no-op
 
-Add a matrix entry installing Cilium with gatewayAPI.installCRDs=true
-instead of installing the CRDs beforehand. It checks the CRDs and the
-default GatewayClass, that restarting the operator doesn't rewrite the
-CRDs, that Helm adopts the GatewayClass, and runs a core conformance
-test against the standard channel CRDs.
+DeletePool returned an error for pools not known to the allocator, e.g.
+pools whose upsert failed due to an invalid spec. The error was
+propagated to the resource event, which is retried forever with the
+default error handler, logging an error at every attempt. There is
+nothing to clean up in this case, so return nil instead.
 
-Signed-off-by: Joseph Ligier <[REDACTED_EMAIL]>
+Signed-off-by: Hadrien Patte <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/conformance-gateway-api.yaml` (modified, +77/-3)
+**File**: `operator/pkg/ipam/allocator/multipool/pool_allocator.go` (modified, +1/-1)
 ```diff
-@@ -132,6 +132,11 @@ jobs:
-                 "crd-channel": "experimental",
-                 "conformance-profile": false,
-                 "split": true
-+              },
-+              {
-+                "crd-install": "operator",
-+                "conformance-profile": false,
-+                "default": true
-               }
-             ]
-           }'
-@@ -220,11 +225,18 @@ jobs:
-             CILIUM_INSTALL_DEFAULTS="${CILIUM_INSTALL_DEFAULTS} --helm-set=envoy.xdsMode=split"
-           fi
+@@ -489,7 +489,7 @@ func (p *PoolAllocator) DeletePool(poolName string) error {
+ 	defer p.metrics.deletePool(poolName)
  
-+          if [ "${{ matrix.crd-install }}" == "operator" ]; then
-+            CILIUM_INSTALL_DEFAULTS="${CILIUM_INSTALL_DEFAULTS} --helm-set=gatewayAPI.installCRDs=true"
-+          fi
-+
-           echo cilium_install_defaults=${CILIUM_INSTALL_DEFAULTS} >> $GITHUB_OUTPUT
-           echo skipped_tests=${SKIPPED_TESTS} >> $GITHUB_OUTPUT
-           echo skipped_tests_regex=${SKIPPED_TESTS_REGEX} >> $GITHUB_OUTPUT
-           echo exempt-features=${EXEMPT_FEATURES} >> $GITHUB_OUTPUT
+ 	if _, exists := p.pools[poolName]; !exists {
+-		return fmt.Errorf("pool %q requested for deletion doesn't exist", poolName)
++		return nil
+ 	}
  
-+          gateway_api_version=$(grep -m 1 "sigs.k8s.io/gateway-api" go.mod | awk '{print $2}' | awk -F'-' '{print (NF>2)?$NF:$0}')
-+          echo gateway_api_version=${gateway_api_version} >> $GITHUB_OUTPUT
-+
-       # Warning: since this is a privileged workflow, subsequent workflow job
-       # steps must take care not to execute untrusted code.
-       - name: Checkout pull request branch (NOT TRUSTED)
-@@ -273,14 +285,15 @@ jobs:
-           go-version: 1.27.5
+ 	for node, pools := range p.nodes {
+```
+
+**File**: `operator/pkg/ipam/allocator/multipool/pool_allocator_test.go` (modified, +2/-2)
+```diff
+@@ -354,9 +354,9 @@ func TestPoolAllocator_AddUpsertDelete(t *testing.T) {
+ 	require.True(t, mars.hasCIDR(netip.MustParsePrefix("fe00:100::/80")))
+ 	require.False(t, mars.hasCIDR(netip.MustParsePrefix("fb00:200::/80")))
  
-       - name: Install Gateway API CRDs
-+        # The CRDs are installed by the Cilium Operator in this case.
-+        if: ${{ matrix.crd-install != 'operator' }}
-         run: |
-           # Install Gateway CRDs
--          gateway_api_version=$(grep -m 1 "sigs.k8s.io/gateway-api" go.mod | awk '{print $2}' | awk -F'-' '{print (NF>2)?$NF:$0}')
-           # Set this to "standard" to use the standard CRDs instead
-           GW_CHANNEL="experimental"
+-	// Deleting a non-existing pool fails
++	// Deleting a non-existing pool is a no-op
+ 	err = p.DeletePool("saturn")
+-	require.ErrorContains(t, err, `pool "saturn" requested for deletion doesn't exist`)
++	require.NoError(t, err)
  
-           GW_CHANNEL="$GW_CHANNEL" \
--          GW_VERSION="$gateway_api_version" \
-+          GW_VERSION="${{ steps.vars.outputs.gateway_api_version }}" \
-           make kind-servicemesh-prereqs
- 
-           # To make sure that Gateway API CRDs are available
-@@ -311,6 +324,62 @@ jobs:
-           cilium status --wait --interactive=false
-           kubectl -n kube-system get pods
- 
-+      - name: Check Gateway API CRDs installed by the Cilium Operator
-+        if: ${{ matrix.crd-install == 'operator' }}
-+        run: |
-+          set -euo pipefail
-+
-+          # The standard channel CRDs are installed, established and labeled
-+          # as managed by the Cilium Operator.
-+          for crd in backendtlspolicies gatewayclasses gateways grpcroutes httproutes listenersets referencegrants tcproutes tlsroutes udproutes; do
-+            name="${crd}.gateway.networking.k8s.io"
-+            kubectl wait --for condition=Established "crd/${name}" --timeout=${{ env.timeout }}
-+            meta=$(kubectl get crd "${name}" -o jsonpath='{.metadata.labels.app\.kubernetes\.io/managed-by} {.metadata.annotations.gateway\.networking\.k8s\.io/bundle-version} {.metadata.annotations.gateway\.networking\.k8s\.io/channel}')
-+            if [ "${meta}" != "cilium-operator ${{ steps.vars.outputs.gateway_api_version }} standard" ]; then
-+              echo "::error::Unexpected metadata for CRD ${name}: ${meta}"
-+              exit 1
-+            fi
-+          done
-+
-+          # The default GatewayClass is created by the operator, owned by the
-+          # Helm release, and accepted.
-+          kubectl wait --for=condition=Accepted gatewayclass/cilium --timeout=${{ env.timeout }}
-+          owner=$(kubectl get gatewayclass cilium -o jsonpath='{.metadata.annotations.meta\.helm\.sh/release-namespace}/{.metadata.annotations.meta\.helm\.sh/release-name}')
-+          if [ "${owner}" != "kube-system/cilium" ]; then
-+            echo "::error::Unexpected Helm owner for GatewayClass cilium: ${owner}"
-+            exit 1
-+          fi
-+
-+      - name: Restart the Cilium Operator and upgrade Cilium
-+        if: ${{ matrix.crd-install == 'operator' }}
-+        run: |
-+          set -euo pipefail
-+
-+          # Restarting the operator doesn't write the CRDs again.
-+          list_crds() {
-+            kubectl get crd -l app.kubernetes.io/managed-by=cilium-operator \
-+              -o jsonpath='{range .items[*]}{.metadata.name}={.metadata.resourceVersion}{"\n"}{end}'
-+          }
-+          before=$(list_crds)
-+          kubectl -n kube-system rollout restart deployment/cilium-operator
-+          kubectl -n kube-system rollout status deployment/cilium-operator --timeout=${{ env.timeout }}
-+          after=$(list_crds)
-+          if [ "${before}" != "${after}" ]; then
-+            echo "::error::Gateway API CRDs were modified by an operator restart"
-+            diff <(echo "${before}") <(echo "${after}") || true
-+            exit 1
-+          fi
-+
-+          # Now that the CRDs exist, Helm renders the GatewayClass and adopts
-+          # the one created by the operator.
-+  
-```
-
----
-
-### Incident Patch 2: `c3918b2b` (2026-10-19)
-**Commit Message**: gateway-api: create the default GatewayClass when installing the CRDs
-
-When the Gateway API CRDs are installed by the Cilium Operator, Helm
-cannot render the default GatewayClass on a fresh installation, as its
-CRD doesn't exist yet. Let the operator create it if it is missing,
-labelled as owned by the Helm release so that Helm adopts it on the
-next upgrade. An existing GatewayClass is never modified.
-
-Also render the Gateway ValidatingAdmissionPolicy in that case, as it
-doesn't depend on the CRDs.
-
-Signed-off-by: Joseph Ligier <[REDACTED_EMAIL]>
-
-**File**: `Documentation/cmdref/cilium-operator-alibabacloud.md` (modified, +2/-0)
-```diff
-@@ -73,6 +73,8 @@ cilium-operator-alibabacloud [flags]
-       --enable-ztunnel[=true|false]                                Use zTunnel as Cilium's encryption infrastructure
-       --enforce-ingress-https[=true|false]                         Enforces https for host having matching TLS host in Ingress. Incoming traffic to http listener will return 308 http error code with respective location in header. (default true)
-       --excess-ip-release-delay int                                Number of seconds operator would wait before it releases an IP previously marked as excess (default 1800)
-+      --gateway-api-create-gateway-class[=true|false]              Create the default Cilium GatewayClass if it doesn't exist. An existing GatewayClass is never modified.
-+      --gateway-api-gateway-class-helm-release string              Helm release (<namespace>/<name>) set as owner of the default GatewayClass created by the operator, so that Helm can adopt it.
-       --gateway-api-hostnetwork-enabled[=true|false]               Exposes Gateway listeners on the host network.
-       --gateway-api-hostnetwork-nodelabelselector string           Label selector that matches the nodes where the gateway listeners should be exposed. It's a list of comma-separated key-value label pairs. e.g. 'kubernetes.io/os=linux,kubernetes.io/hostname=kind-worker'
-       --gateway-api-inference-extension-enabled[=true|false]       Enables the use Gateway API Inference Extension
-```
-
-**File**: `Documentation/cmdref/cilium-operator-alibabacloud_hive.md` (modified, +2/-0)
-```diff
-@@ -63,6 +63,8 @@ cilium-operator-alibabacloud hive [flags]
-       --enable-ztunnel[=true|false]                                Use zTunnel as Cilium's encryption infrastructure
-       --enforce-ingress-https[=true|false]                         Enforces https for host having matching TLS host in Ingress. Incoming traffic to http listener will return 308 http error code with respective location in header. (default true)
-       --excess-ip-release-delay int                                Number of seconds operator would wait before it releases an IP previously marked as excess (default 1800)
-+      --gateway-api-create-gateway-class[=true|false]              Create the default Cilium GatewayClass if it doesn't exist. An existing GatewayClass is never modified.
-+      --gateway-api-gateway-class-helm-release string              Helm release (<namespace>/<name>) set as owner of the default GatewayClass created by the operator, so that Helm can adopt it.
-       --gateway-api-hostnetwork-enabled[=true|false]               Exposes Gateway listeners on the host network.
-       --gateway-api-hostnetwork-nodelabelselector string           Label selector that matches the nodes where the gateway listeners should be exposed. It's a list of comma-separated key-value label pairs. e.g. 'kubernetes.io/os=linux,kubernetes.io/hostname=kind-worker'
-       --gateway-api-inference-extension-enabled[=true|false]       Enables the use Gateway API Inference Extension
-```
-
-**File**: `Documentation/cmdref/cilium-operator-alibabacloud_hive_dot-graph.md` (modified, +2/-0)
-```diff
-@@ -69,6 +69,8 @@ cilium-operator-alibabacloud hive dot-graph [flags]
-       --enable-ztunnel[=true|false]                                Use zTunnel as Cilium's encryption infrastructure
-       --enforce-ingress-https[=true|false]                         Enforces https for host having matching TLS host in Ingress. Incoming traffic to http listener will return 308 http error code with respective location in header. (default true)
-       --excess-ip-release-delay int                                Number of seconds operator would wait before it releases an IP previously marked as excess (default 1800)
-+      --gateway-api-create-gateway-class[=true|false]              Create the default Cilium GatewayClass if it doesn't exist. An existing GatewayClass is never modified.
-+      --gateway-api-gateway-class-helm-release string              Helm release (<namespace>/<name>) set as owner of the default GatewayClass created by the operator, so that Helm can adopt it.
-       --gateway-api-hostnetwork-enabled[=true|false]               Exposes Gateway listeners on the host network.
-       --gateway-api-hostnetwork-nodelabelselector string           Label selector that matches the nodes where the gateway listeners should be exposed. It's a list of comma-separated key-value label pairs. e.g. 'kubernetes.io/os=linux,kubernetes.io/hostname=kind-worker'
-       --gateway-api-inference-extension-enabled[=true|false]       Enables the use Gateway API Inference Extension
-```
-
-**File**: `Documentation/cmdref/cilium-operator-aws.md` (modified, +2/-0)
-```diff
-@@ -78,6 +78,8 @@ cilium-operator-aws [flags]
-       --eni-gc-tags stringToString                                 Additional tags attached to ENIs created by Cilium. Dangling ENIs with this tag will be garbage collected (default [])
-       --eni-tags stringToString                                    ENI tags in the form of k1=v1 (multiple k/v pairs can be passed by repeating the CLI flag) (default [])
-       --excess-ip-release-delay int                                Number of seconds operator would wait before it releases an IP previously marked as excess (default 1800)
-+      --gateway-api-create-gateway-class[=true|false]              Create the default Cilium GatewayClass if it doesn't exist. An existing GatewayClass is never modified.
-+      --gateway-api-gateway-class-helm-release string              Helm release (<namespace>/<name>) set as owner of the default GatewayClass created by the operator, so that Helm can adopt it.
-       --gateway-api-hostnetwork-enabled[=true|false]               Exposes Gateway listeners on the host network.
-       --gateway-api-hostnetwork-nodelabelselector string           Label selector that matches the nodes where the gateway listeners should be exposed. It's a list of comma-separated key-value label pairs. e.g. 'kubernetes.io/os=linux,kubernetes.io/hostname=kind-worker'
-       --gateway-api-inference-extension-enabled[=true|false]       Enables the use Gateway API Inference Extension
-```
-
-**File**: `Documentation/cmdref/cilium-operator-aws_hive.md` (modified, +2/-0)
-```diff
-@@ -68,6 +68,8 @@ cilium-operator-aws hive [flags]
-       --eni-gc-tags stringToString                                 Additional tags attached to ENIs created by Cilium. Dangling ENIs with this tag will be garbage collected (default [])
-       --eni-tags stringToString                                    ENI tags in the form of k1=v1 (multiple k/v pairs can be passed by repeating the CLI flag) (default [])
-       --excess-ip-release-delay int                                Number of seconds operator would wait before it releases an IP previously marked as excess (default 1800)
-+      --gateway-api-create-gateway-class[=true|false]              Create the default Cilium GatewayClass if it doesn't exist. An existing GatewayClass is never modified.
-+      --gateway-api-gateway-class-helm-release string              Helm release (<namespace>/<name>) set as owner of the default GatewayClass created by the operator, so that Helm can adopt it.
-       --gateway-api-hostnetwork-enabled[=true|false]               Exposes Gateway listeners on the host network.
-       --gateway-api-hostnetwork-nodelabelselector string           Label selector that matches the nodes where the gateway listeners should be exposed. It's a list of comma-separated key-value label pairs. e.g. 'kubernetes.io/os=linux,kubernetes.io/hostname=kind-worker'
-       --gateway-api-inference-extension-enabled[=true|false]       Enables the use Gateway API Inference Extension
-```
-
-**File**: `Documentation/cmdref/cilium-operator-aws_hive_dot-graph.md` (modified, +2/-0)
-```diff
-@@ -74,6 +74,8 @@ cilium-operator-aws hive dot-graph [flags]
-       --eni-gc-tags stringToString                                 Additional tags attached to ENIs created by Cilium. Dangling ENIs with this tag will be garbage collected (default [])
-       --eni-tags stringToString                                    ENI tags in the form of k1=v1 (multiple k/v pairs can be passed by repeating the CLI flag) (default [])
-       --excess-ip-release-delay int                                Number of seconds operator would wait before it releases an IP previously marked as excess (default 1800)
-+      --gateway-api-create-gateway-class[=true|false]              Create the default Cilium GatewayClass if it doesn't exist. An existing GatewayClass is never modified.
-+      --gateway-api-gateway-class-helm-release string              Helm release (<namespace>/<name>) set as owner of the default GatewayClass created by the operator, so that Helm can adopt it.
-       --gateway-api-hostnetwork-enabled[=true|false]               Exposes Gateway listeners on the host network.
-       --gateway-api-hostnetwork-nodelabelselector string           Label selector that matches the nodes where the gateway listeners should be exposed. It's a list of comma-separated key-value label pairs. e.g. 'kubernetes.io/os=linux,kubernetes.io/hostname=kind-worker'
-       --gateway-api-inference-extension-enabled[=true|false]       Enables the use Gateway API Inference Extension
-```
-
-**File**: `Documentation/cmdref/cilium-operator-azure.md` (modified, +2/-0)
-```diff
-@@ -76,6 +76,8 @@ cilium-operator-azure [flags]
-       --enable-ztunnel[=true|false]                                Use zTunnel as Cilium's encryption infrastructure
-       --enforce-ingress-https[=true|false]                         Enforces https for host having matching TLS host in Ingress. Incoming traffic to http listener will return 308 http error code with respective location in header. (default true)
-       --excess-ip-release-delay int                                Number of seconds operator would wait before it releases an IP previously marked as excess (default 1800)
-+      --gateway-api-create-gateway-class[=true|false]              Create the default Cilium GatewayClass if it doesn't exist. An existing GatewayClass is never modified.
-+      --gateway-api-gateway-class-helm-release string              Helm release (<namespace>/<name>) set as owner of the default GatewayClass created by the operator, so that Helm can adopt it.
-       --gateway-api-hostnetwork-enabled[=true|false]               Exposes Gateway listeners on the host network.
-       --gateway-api-hostnetwork-nodelabelselector string           Label selector that matches the nodes where the gateway listeners should be exposed. It's a list of comma-separated key-value label pairs. e.g. 'kubernetes.io/os=linux,kubernetes.io/hostname=kind-worker'
-       --gateway-api-inference-extension-enabled[=true|false]       Enables the use Gateway API Inference Extension
-```
-
-**File**: `Documentation/cmdref/cilium-operator-azure_hive.md` (modified, +2/-0)
-```diff
-@@ -66,6 +66,8 @@ cilium-operator-azure hive [flags]
-       --enable-ztunnel[=true|false]                                Use zTunnel as Cilium's encryption infrastructure
-       --enforce-ingress-https[=true|false]                         Enforces https for host having matching TLS host in Ingress. Incoming traffic to http listener will return 308 http error code with respective location in header. (default true)
-       --excess-ip-release-delay int                                Number of seconds operator would wait before it releases an IP previously marked as excess (default 1800)
-+      --gateway-api-create-gateway-class[=true|false]              Create the default Cilium GatewayClass if it doesn't exist. An existing GatewayClass is never modified.
-+      --gateway-api-gateway-class-helm-release string              Helm release (<namespace>/<name>) set as owner of the default GatewayClass created by the operator, so that Helm can adopt it.
-       --gateway-api-hostnetwork-enabled[=true|false]               Exposes Gateway listeners on the host network.
-       --gateway-api-hostnetwork-nodelabelselector string           Label selector that matches the nodes where the gateway listeners should be exposed. It's a list of comma-separated key-value label pairs. e.g. 'kubernetes.io/os=linux,kubernetes.io/hostname=kind-worker'
-       --gateway-api-inference-extension-enabled[=true|false]       Enables the use Gateway API Inference Extension
+ 	// Deleting an existing pool removes it completely
+ 	err = p.DeletePool("mars")
 ```
 
 #### Recent Merged Pull Requests:
@@ -1558,55 +1361,31 @@ Signed-off-by: Joseph Ligier <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: gateway-api: test the Gateway API CRDs installed by the operator
+## X. ipam: Make deleting an unknown pool a no-op
 
 **RULE**:
-When implementing operations in `.github/workflows/conformance-gateway-api.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `operator/pkg/ipam/allocator/multipool/pool_allocator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1741f0c3`: ci: gateway-api: test the Gateway API CRDs installed by the operator. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9680a313`: ipam: Make deleting an unknown pool a no-op. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/conformance-gateway-api.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `operator/pkg/ipam/allocator/multipool/pool_allocator.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-              },
-              {
-                "crd-install": "operator",
-                "conformance-profile": false,
-                "default": true
-          if [ "${{ matrix.crd-install }}" == "operator" ]; then
-            CILIUM_INSTALL_DEFAULTS="${CILIUM_INSTALL_DEFAULTS} --helm-set=gatewayAPI.installCRDs=true"
-          fi
-
-          gateway_api_version=$(grep -m 1 "sigs.k8s.io/gateway-api" go.mod | awk '{print $2}' | awk -F'-' '{print (NF>2)?$NF:$0}')
-          echo gateway_api_version=${gateway_api_version} >> $GITHUB_OUTPUT
-
-        # The CRDs are installed by the Cilium Operator in this case.
-        if: ${{ matrix.crd-install != 'operator' }}
-          GW_VERSION="${{ steps.vars.outputs.gateway_api_version }}" \
-      - name: Check Gateway API CRDs installed by the Cilium Operator
-        if: ${{ matrix.crd-install == 'operator' }}
-        run: |
-          set -euo pipefail
-
-          # The standard channel CRDs are installed, established and labeled
-          # as managed by the Cilium Operator.
-          for crd in backendtlspolicies gatewayclasses gateways grpcroutes httproutes listenersets referencegrants tcproutes tlsroutes udproutes; do
-            name="${crd
+		return nil
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-          gateway_api_version=$(grep -m 1 "sigs.k8s.io/gateway-api" go.mod | awk '{print $2}' | awk -F'-' '{print (NF>2)?$NF:$0}')
-          GW_VERSION="$gateway_api_version" \
+		return fmt.Errorf("pool %q requested for deletion doesn't exist", poolName)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1741f0c3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9680a313` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

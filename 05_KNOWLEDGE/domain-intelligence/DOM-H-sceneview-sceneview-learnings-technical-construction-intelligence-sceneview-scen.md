@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T04:53:58.833Z",
+  "timestamp": "2026-12-23T03:50:37.785Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sceneview-sceneview-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sceneview-sceneview-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T04:53:58.833Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T03:50:37.785Z`  
 > **Learning ID**: `LEARN-EVO-sceneview-sceneview-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sceneview-sceneview-learnings.md`  
 > **Source**: github ([https://github.com/sceneview/sceneview](https://github.com/sceneview/sceneview))  
-> **Source Version**: `d31d7096`  
+> **Source Version**: `23631bd2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T04:53:42.897Z  
+> **Timestamp**: 2026-12-23T03:50:19.895Z  
 > **Learning ID**: `learn-github-sceneview-sceneview`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sceneview-sceneview-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sceneview/sceneview](https://github.com/sceneview/sceneview))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T04:53:42.890Z  
+> **Harvest Timestamp**: 2026-12-23T03:50:19.889Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Declarative 3D & AR for Jetpack Compose (Filament + ARCore), Web & Compose Multiplatform. Open source, Apache 2.0.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1403 stars
+- **Stars / Engagement**: 1406 stars
 
 ---
 
@@ -707,13 +707,13 @@ class ARCore(
     /** Releases SDK-owned session objects on the main thread, before native close begins. */
     internal var onSessionClosing: ((ARSession) -> Unit)? = null
 
-    /** Updates only the native session, outside the host's per-frame callbacks. */
+    /**
+     * Updates only the native session, outside the host's per-frame callbacks. No update and no
+     * frame when [beforeUpdate] returns `false`.
+     */
     @MainThread
-    internal fun updateSessionOrNull(beforeUpdate: () -> Unit = {}): Frame? = try {
-        session?.let {
-            beforeUpdate()
-            it.updateOrNull()
-        }
+    internal fun updateSessionOrNull(beforeUpdate: () -> Boolean = { true }): Frame? = try {
+        session?.takeIf { beforeUpdate() }?.updateOrNull()
     } catch (exception: FatalException) {
         // A fatal native session cannot recover on the next frame (#4501). Close it before
         // notifying the host, so even a throwing callback cannot leave the retry loop running.
@@ -727,8 +727,7 @@ class ARCore(
     /**
      * Initializes the ARCore session lifecycle.
      *
-     * @param context  Android context for session creation.
-     * @param ha
+     * @param contex
 ```
 
 ### Core Architecture Module: `arsceneview/src/main/java/io/github/sceneview/ar/ARCoreAvailabilityOverlay.kt`
@@ -1019,6 +1018,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import io.github.sceneview.haptic.ARHapticEvent
+import io.github.sceneview.math.Position
 import io.github.sceneview.math.Size
 
 import kotlin.math.abs
@@ -1093,7 +1094,83 @@ data class FrameInput(
     val anchorTracking: Boolean? = null,
 )
 
+internal enum class PlacementSource { SURFACE, ESTIMATED }
+
+internal enum class PlacementAttempt { UNAVAILABLE, FAILED, SETTLED, APPROXIMATE }
+
+/** One user request, served on a tracked frame and retried with progressively longer waits. */
+internal class RecenterRequest(
+    private val surface: PlacementSurface,
+    private val onFailure: () -> Unit,
+) {
+    private var cameraTracking = false
+    private var expiresAt: Long? = null
+    // Attempts at 0, 100, 300, 700 and 1500 ms fit within the request lifetime.
+    private val retry = AnchorRetryPolicy(limit = 5)
+
+    /** Losing camera tracking cancels a queued move without failure feedback. */
+    fun onCameraTracking(tracking: Boolean) {
+        cameraTracking = tracking
+        if (!tracking) cancel()
+    }
+
+    fun request(now: Long): Boolean {
+        if (surface == PlacementSurface.WALL || !cameraTracking) return false
+        retry.reset()
+        expiresAt = now + 2_000L
+        return true
+    }
+
+    fun onFrame(now: Long, ready: Boolean, relocate: () -> Boolean) {
+        val deadline = expiresAt ?: return
+        if (now >= deadline) return fail()
+        if (!ready || !retry.isDue(now)) return
+        if (relocate()) {
+            cancel()
+        } else {
+            retry.failed(now)
+            if (retry.isExhausted) fail()
+        }
+    }
+
+    private fun fail() {
+        cancel()
+        onFailure()
+    }
+
+    fun cancel() {
+        expiresAt = null
+    }
+}
+
+/**
+ * State for [AutoPlacementScene]. Only `result.planeOrNull != null` on the current
+ * [AutoPlacementResult] confirms a measured plane. A settled estimate may still use a guess.
+ */
 class AutoPlacementState {
+
+    /**
+     * Tracked search time before trying the estimated floor, in milliseconds (600 by default).
+     * Set to `null` to wait for a detected surface. Wall placement always waits for a wall.
+     */
+    var estimatedFallbackMillis: Long? by mutableStateOf(PlacementFeel.ESTIMATED_FALLBACK_MS)
+
+    /** The placement uses the estimated floor, including after refinement onto a world anchor. */
+    var isEstimated: Boolean by mutableStateOf(false)
+        private set
+
+    /**
+     * The placement has a surface, a refined point or a stable estimate. After five seconds of
+     * active refinement without a match, it keeps its estimated height and [isEstimated] stays true.
+     */
+    var isSettled: Boolean by mutableStateOf(false)
+        private set
+
+    internal fun onPlacementAnchor(source: PlacementSource, settled: Boolean) {
+        isEstimated = source == PlacementSource.ESTIMATED
+        isSettled = settled
+        recoveringSince = null
+    }
 
     /** Current multiplier of the selected preview/authored base size. */
     var scaleFactor: Float by mutableStateOf(1f)
@@ -1159,95 +1236,39 @@ class AutoPlacementState {
     }
 
     internal var moveAction: ((Float, Float) -> Boolean)? = null
+    internal var recenterAction: (() -> Boolean)? = null
     internal var rotateAction: ((Float) -> Unit)? = null
     internal var scaleAction: ((Float) -> Unit)? = null
     internal var scaleToggleAction: (() -> Unit)? = null
 
     /**
      * Draw the selection ring — a thin white footprint ring on the surface around the placed
-     * [AutoPlacementModel] — while [isSelected] (Scene Viewer's selection affordance). On by
+     * [AutoPlacementModel] — while the object is being adjusted. On by
      * default; set `false` to draw your own selection chrome from [isSelected].
      */
     var showsSelectionRing: Boolean by mutableStateOf(true)
 
     /**
-     * Draw a soft contact shadow under the placed [AutoPlacementModel] when it stands on a floor
-     * or a table, so it reads as resting on the surface rather than hovering above it — whatever
-     * the estimated light, which may put the real shadow off to one side or nowhere. On by
-     * default; set `false` to keep only the real shadow (`groundShadows`) or draw your own.
-     * Never drawn for a wall placement.
+     * Draw a soft contact shadow under a placed [AutoPlacementModel], or an [AutoPlacementNode]
+     * given a `size`, when it stands on a floor or a table, so it reads as resting on the surface rather than hovering above it — whatever
+     * the estimated light, as Scene Viewer and AR Quick Look do. It follows the object past the
+     * edge of the detected surface. On by default; set `false` to draw your own shadow, or when
+     * `groundShadows` alone should ground the object. Never drawn for a wall placement.
      */
     var showsContactShadow: Boolean by mutableStateOf(true)
 
     /**
-     * Draw the detected surfaces while the object looks for one and while it moves, then fade them
-     * once it stands still (#5209): the rule [guide] describes. On by default; set `false` for a
-     * scene that should never show the surfaces.
+     * Hide the placed object while the phone is inside it: closer than 15 cm to its bounds (less
+     * for a small object), until the phone is twice as far. Its back faces would otherwise fill
+     * the screen. On by default, for an [AutoPlacementModel] and an [AutoPlacementNode] given a
+     * `size`. An object a person fits in, such as a car or a room, never hides, and neither does
+     * one being dragged. Set `false` for an object to look through, such as a door frame.
+     * [isCameraInside] tells when the phone is there, to say "step back".
      */
-    var showsPlaneGuide: Boolean by mutableStateOf(true)
+    var hidesWhenInside: Boolean by mutableStateOf(true)
 
     /**
-     * What the placement shows right now: the surfaces, the footprint ring, and whether dimension
-     * marks should be drawn. [AutoPlacementScene] keeps it current; read [PlacementGuide.dimensions]
-     * to show marks of your own at the same moments.
-     */
-    var guide: PlacementGuide by mutableStateOf(PlacementGuide.Nothing)
-        internal set
-
-    /**
-     * Keep [PlacementGuide.dimensions] on for as long as the object is placed, instead of only
-     * after it lands and while it is selected or moved (#5209). For an app whose answer is the
-     * size itself, such as a furniture fit; off by default.
-     */
-    var alwaysShowsDimensions: Boolean by mutableStateOf(false)
-
-    /**
-     * Let the user resize the placed object with a pinch, [scaleTo] or the double-tap.
-     *
-     * Set `false` for anything that must stay at real size (furniture, a pool, a shed): the
-     * pinch, [scaleTo] and the double-tap stop resizing it, move and rotate keep working, and
-     * an object already resized animates back to 100 %. Same meaning as Quick Look's
-     * `allowsContentScaling = false`, Scene Viewer's `resizable=false` and model-viewer's
-     * `ar-scale="fixed"`.
-     *
-     * ```kotlin
-     * val state = remember { AutoPlacementState().apply { allowsScaling = false } }
-     * ```
-     */
-    var allowsScaling: Boolean by mutableStateOf(true)
-
-    /** Gesture-driven haptic events (snap, limit, invalid move); set by [ARHapticFeedback]. */
-    internal var gestureHapticSink: ((io.github.sceneview.haptic.ARHapticEvent) -> Unit)? = null
-    private val canManipulate: Boolean
-        get() = isSelected && (phase == PlacementPhase.PLACED || phase == PlacementPhase.ADJUSTING)
-
-    /** Accessibility alternative: metres along the surface's right and up (wall) / forward axes. */
-    fun moveBy(x: Float, y: Float): Boolean = canManipulate && x.isFinite() && y.isFinite() &&
-        moveAction?.invoke(x, y) == true
-
-    /** Accessibility alternative: degrees about the surface normal, preserving contact. */
-    fun rotateBy(degrees: Float) {
-        if (canManipulate && degrees.isFinite()) rotateAction?.invoke(degrees)
-    }
-
-    /**
-     * How far the pinch, [scaleTo] and the double-tap may resize the placed object, as a
-     * multiplier of its base size: 25–400 % by default, Scene Viewer's range.
-     *
-     * Widen it when the base size is not the only sensible one — a 1:16 miniature that the
-     * user may pinch all the way up to real size takes `0.25f..16f`. The 100 % detent stays
-     * at the base size. An empty or non-positive range is ignored. Changing it does not resize
-     * an object already placed: [scaleFactor] keeps its value, even outside the new range,
-     * until the next pinch, [scaleTo] or double-tap brings it back inside.
-     *
-     * ```kotlin
-     * val state = remember { AutoPlacementState().apply { scaleRange = 0.25f..16f } }
-     * ```
-     */
-    var scaleRange: ClosedFloatingPointRange<Float> by mutableStateOf(ScaleSnap.RANGE)
-
-    /** [scaleRange], or the default one when it is unusable. */
-    internal val usableScaleRange: ClosedFloatingPointRange<Flo
+  
 ```
 
 ### Core Architecture Module: `arsceneview/src/main/java/io/github/sceneview/ar/HostLifecycle.kt`
@@ -1360,11 +1381,11 @@ suspend fun ArCoreApk.awaitAvailability(context: Context): Availability =
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5572** (2026-12-09): **[Android demo] Back from "View in AR" lands on the Place a model chooser instead of home**
-  *Symptoms*: Found again on the Play build 4.79.0.8 (versionCode 29946979) on a Pixel 4a on 09/12. It was first noted on 4.79.0.4.  **Steps** 1. Home (3D tab), with the Chronograph Watch shown. 2. Tap **View in AR**. The AR camera opens with the watch armed, which is correct. 3. Press system Back, or the back arrow at the top left.  **Expected**: back to the 3D home, where the user came from. **Actual**: the app lands on **Place a model** ("Choose an object to place in your space"), a chooser the user never opened. A second Back is needed to get home.  **Cause**: `placementBackAction(PLACING)` always returns `RETURN_TO_CHOOSER`. That is right when the user entered AR from the chooser, but not after a handoff. `ARPlacementDemo` already treats a handoff (`firstTry`) differently for « View in 3D » (`onViewIn3D = if (firstTry) onBack else …`), but not for Back. 
+- **Issue #5931** (2026-12-19): **AR: hiding the plane marks after a placement can crash ARCore (ms_depth) in 4.81.0 and 4.82.0**
+  *Symptoms*: **Affected:** 4.81.0 and 4.82.0 (since #5605), `arsceneview` on devices with the Depth API. 4.80.0 and earlier do not turn this depth on.  ## What happens  An `ARSceneView` with no `depthMode` and no `sessionConfiguration` turns depth on (`AUTOMATIC`) while it draws the plane marks, and off (`DISABLED`) when the app hides them. Hiding them after a placement is the usual pattern, and our own performance guide recommends it:  ```kotlin ARSceneView(planeRenderer = anchor == null) { /* … */ } ```  That second `Session.configure()` runs on a live session. ARCore frees the depth state while its `ms_depth` thread is still working on a frame, and the process dies a few milliseconds later:  ``` Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR) in tid … (ms_depth)      libarcore_c.so Fatal signal 6 (SIGABRT) in tid … (ms_depth)      Scudo ERROR: invalid chunk state when deallocating address … ```  It is a native crash: no Java exception, nothing a `try`/`catch` can stop.  `AutoPlacementScene` does the same when the app turns `state.showsPlaneGuide` off after the placement.  ## Measured  | Where | Depth switched off | Crashes | Delay after `configure()` | |---|---|---|---| | Pixel 4a, Google Play Services for AR 1.58, recorded session replayed in the Pool demo (4.82.0), 35 launches | 70 times | 10 | 7 to 48 ms | | CI replay bench, x86_64 emulator, same demo | about 71 times | 4 | 4 to 139 ms |  This is also the `SIGABRT` in `ms_depth` noted in #5870, which was put down to replaying a reco
 
-- **Issue #5325** (2026-11-28): **BillboardNode ignores widthMeters when heightMeters is missing: labels render huge**
-  *Symptoms*: A `BillboardNode` given `widthMeters` but no `heightMeters` ignores the width and renders at a default size, so labels come out giant in AR.  **Expected:** `widthMeters` alone sizes the billboard and derives the height from the image aspect ratio (and `heightMeters` alone derives the width); a unit test covers both; `llms.txt` states the rule.  Related: `sceneview/src/main/java/io/github/sceneview/node/BillboardNode.kt`.  Seen on a Pixel 9 with SceneView 4.74.0 in an app built on `ARSceneView` (owner report, 2026-11-27). Fix must be proven before/after on the ARCore AVD and then on a physical phone, and every AR capture is reviewed against the five defects of this series.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- **Issue #5822** (2026-12-16): **Nodes built without a material can abort under DPCF shadows (same Filament path as #5820)**
+  *Symptoms*: ## What can happen  #5820 was a native abort: a depth-mesh primitive had no material, so Filament drew it with its **default material**. With DPCF shadows, which are the default in both `createARView` and the 3D view, every shadow receiver is also drawn as a caster. The shadow pass then requests variant `MNT | DEP`. Filament's `defaultMaterial.mat` declares `variantFilter : [ vsm ]`, so that variant does not exist, and the process aborts:  ``` PostconditionPanic: Requested variant (MNT | DEP) with specKey 0 does not exist for material Filament Default Material ```  #5821 fixes `DepthMeshNode` only. The same Filament path stays reachable from every node that can be built without a material, because `MeshNode` skips `material(0, …)` when the material is null (`MeshNode.kt:100-102`, `RenderableNode.kt:259-261`). It was found by review and has not been reproduced yet. It most likely covers:  - `MeshNode`, `RenderableNode`, `GeometryNode` and its subclasses: `CubeNode`, `SphereNode`, `PlaneNode`, `CylinderNode`, `ConeNode`, `CapsuleNode`, `TorusNode`, `TubeNode`, `LineNode`, `PathNode`, `ShapeNode`; - `PointCloudNode` (`PointCloudNode.kt:82`); - `StreetscapeGeometryNode` and `SceneMeshNode` (`StreetscapeMeshRenderable.kt:133`).  These nodes are safe because they always bind a material or turn shadows off: `AugmentedFaceNode`, `PlaneVisualizer`, `ARCameraStream`, `SplatNode`, `ViewNode`, `VideoNode`. The demos pass materials everywhere, so only library consumers are exposed, for ex
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1381,843 +1402,943 @@ suspend fun ArCoreApk.awaitAvailability(context: Context): Availability =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f189fdb4` (2026-12-14)
-**Commit Message**: docs: SceneView 4.x first in llms.txt, llms-full.txt, README and quickstart (#5789)
+### Incident Patch 1: `df479392` (2026-12-22)
+**Commit Message**: fix(mcp): the hosted server lists only tools it can run (#5963)
 
-All five raw files now show the Android dependency, the 4.x API guidance and a complete Compose viewer with imports within the first 2,000 characters. The last viewer ends at character 1,208.
+* fix(mcp): the hosted server lists only tools it can run
 
-## Changes
+search_android_docs and fetch_android_doc spawn Google's android CLI, which a
+Worker cannot do: every hosted call failed with an internal error.
 
-- `llms.txt` moves the 3D viewer ahead of the migration table, distinguishes node classes from scope members and handles a null HDR environment.
-- `docs/docs/llms-full.txt` leads with Android 4.x, moves the retired packages below the first 2,000 characters, documents older toolchains, adds HDR imports and a fallback, and removes the duplicate MCP block.
-- `README.md` puts the viewer before the badges, toolchain matrix and Gradle errors.
-- `docs/docs/quickstart.md` gives GitHub readers literal Gradle coordinates and a complete Toy Car viewer before the walkthrough.
-- `docs/docs/upgrading-from-2-3.md` starts with the 4.x target and links to the historical patch path and migration examples.
-- `sync-versions.sh` updates both guides, preserves historical coordinates and handles release candidates in README and llms.txt. The docs coherence check and tests accept only the managed forms at VERSION_NAME. T
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `.claude/scripts/sync-versions.sh` (modified, +31/-8)
+* chore: name the changelog fragment after its PR
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs(privacy): describe the hosted MCP server
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs: how to use SceneView in Claude, with examples and fixes
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs(mcp): tool descriptions state what each tool does, without instructions
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `changelog.d/5963-mcp-hosted-android-docs.md` (added, +3/-0)
 ```diff
-@@ -463,7 +463,20 @@ done
- 
- # ─── 5. Docs site (MkDocs) ──────────────────────────────────────────────
- echo -e "${CYAN}--- Docs Site ---${NC}"
--for docfile in docs/docs/index.md docs/docs/quickstart.md docs/docs/llms-full.txt docs/docs/cheatsheet.md docs/docs/platforms.md docs/docs/migration.md docs/docs/android-xr.md docs/prompts/cinematic-hero.md; do
-+# GitHub shows raw Markdown, so these two guides pin the release in both
-+# Gradle and **SceneView X.Y.Z** labels. Keep the 2.x/3.x "before" examples.
-+# migration.md uses the MkDocs token and has ONLY historical literal coordinates.
-+ANDROID_GUIDES="docs/docs/quickstart.md docs/docs/upgrading-from-2-3.md"
-+for docfile in $ANDROID_GUIDES; do
-+    F="$REPO_ROOT/$docfile"
-+    [ -f "$F" ] || continue
-+    for V in $(grep -oE '(io\.github\.sceneview:(ar)?sceneview:|\*\*SceneView )[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?' "$F" \
-+        | grep -vE ':[23]\.' | sed -E 's/^.*[: ]//' | sort -u || true); do
-+        add_check "$docfile (Android release)" "$V"
-+    done
-+done
-+MAVEN_DOCS="docs/docs/index.md docs/docs/llms-full.txt docs/docs/cheatsheet.md docs/docs/platforms.md docs/docs/android-xr.md docs/prompts/cinematic-hero.md"
-+for docfile in $MAVEN_DOCS; do
-     F="$REPO_ROOT/$docfile"
-     if [ -f "$F" ]; then
-         V=$(grep -m1 'io\.github\.sceneview:sceneview:' "$F" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?' | head -1 || echo "NOT FOUND")
-@@ -975,7 +988,7 @@ fi
- for cdnfile in README.md docs/docs/index.md docs/docs/3d-ar-library.md website-static/index.html website-static/web.html; do
-     F="$REPO_ROOT/$cdnfile"
-     if [ -f "$F" ]; then
--        V=$(grep -oE 'sceneview(-web)?@v?[0-9]+\.[0-9]+\.[0-9]+' "$F" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1 || echo "NOT FOUND")
-+        V=$(grep -oE 'sceneview(-web)?@v?[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?' "$F" | sed -E 's/^.*@v?//' | head -1 || echo "NOT FOUND")
-         if [ "$V" != "NOT FOUND" ]; then
-             add_check "$cdnfile (CDN @version)" "$V"
-         fi
-@@ -1495,8 +1508,16 @@ if changed:
-         # wildcard-match unintended substrings. The replacement side stays
-         # $SOURCE_VERSION (a plain semver, never used as a pattern).
-         OLD_V_RE="${OLD_V//./\\.}"
-+        for docfile in $ANDROID_GUIDES; do
-+            F="$REPO_ROOT/$docfile"
-+            if [ -f "$F" ] && grep -Fq "**SceneView $OLD_V**" "$F"; then
-+                _sed_inplace "s/\*\*SceneView $OLD_V_RE\*\*/**SceneView $SOURCE_VERSION**/g" "$F"
-+                echo -e "  Fixed: $docfile (release label $OLD_V -> $SOURCE_VERSION)"
-+            fi
-+        done
-         # Fix docs that contain Maven artifact version refs
--        for docfile in llms.txt README.md CLAUDE.md docs/docs/index.md docs/docs/quickstart.md docs/docs/llms-full.txt docs/docs/cheatsheet.md docs/docs/platforms.md docs/docs/migration.md docs/docs/android-xr.md docs/prompts/cinematic-hero.md; do
-+        for docfile in llms.txt README.md CLAUDE.md $MAVEN_DOCS $ANDROID_GUIDES; do
-+            case "$docfile:$OLD_V" in docs/docs/upgrading-from-2-3.md:[23].*) continue ;; esac
-             F="$REPO_ROOT/$docfile"
-             if [ -f "$F" ] && grep -q "io\.github\.sceneview:.*$OLD_V_RE" "$F" 2>/dev/null; then
-                 _sed_inplace "s/io\.github\.sceneview:\([^:]*\):$OLD_V_RE/io.github.sceneview:\1:$SOURCE_VERSION/g" "$F"
-@@ -1943,19 +1964,21 @@ if changed:
- 
-     # llms.txt — prose label + npm package prose + CDN snippet + flutter snippet.
-     LLMS="$REPO_ROOT/llms.txt"
-+    # Consume the entire prerelease suffix when promoting an RC to stable.
-+    LLMS_SEMVER="${SEMVER}\\(-[a-zA-Z0-9.][a-zA-Z0-9.]*\\)\\{0,1\\}"
-     if [ -f "$LLMS" ]; then
--        if grep -qE "Maven artifacts \(version [0-9]+\.[0-9]+\.[0-9]+\)" "$LLMS" && \
-+        if grep -qE "Maven artifacts \(version [0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?\)" "$LLMS" && \
-            ! grep -q "Maven artifacts (version $SOURCE_VERSION)" "$LLMS"; then
--            _sed_inplace "s/Maven artifacts (version $SEMVER)/Maven artifacts (version $SOURCE_VERSION)/" "$LLMS"
-+            _sed_inplace "s/Maven artifacts (version $LLMS_SEMVER)/Maven artifacts (version $SOURCE_VERSION)/" "$LLMS"
-             echo -e "  Fixed: llms.txt (prose version label -> $SOURCE_VERSION)"
-         fi
-         if grep -qE "Package: .sceneview-web. v[0-9]+\.[0-9]+\.[0-9]+" "$LLMS" && \
--           ! grep -q "Package: \`sceneview-web\` v$SOURCE_VERSION" "$LLMS"; then
--            _sed_inplace "s/Package: \(.\)sceneview-web\(.\) v$SEMVER/Package: \1sceneview-web\2 v$SOURCE_VERSION/" "$LLMS"
-+           ! grep -Fq "Package: \`sceneview-web\` v$SOURCE_VERSION " "$LLMS"; then
-+            _sed_inplace "s/Package: \(.\)sceneview-web\(.\) v$LLMS_SEMVER/Package: \1sceneview-web\2 v$SOURCE_VERSION/" "$LLMS"
-             echo -e "  Fixed: llms.txt (sceneview-web package prose -> $SOURCE_VERSION)"
-         fi
-         if grep -q "sceneview-web@" "$LLMS" && ! grep -q "sceneview-web@$SOURCE_VERSION" "$LLMS"; then
--       
+@@ -0,0 +1,3 @@
++<!-- category: Fixed -->
++- **The hosted MCP server lists only tools it can run.** `search_android_docs` and `fetch_android_doc` call Google's `android` CLI, which the server at `mcp.sceneview.dev` cannot start, so every call failed with an internal error. They stay in the local `sceneview-mcp` package.
++- **MCP tool descriptions say what each tool does and nothing else.** They no longer tell the assistant when to call a tool or point it at another one, as the Claude directory asks.
 ```
 
-**File**: `README.md` (modified, +36/-26)
+**File**: `docs/docs/ai-agents.md` (modified, +32/-3)
 ```diff
-@@ -1,48 +1,58 @@
- <p align="center"><a href="https://sceneview.dev/"><img src="website-static/assets/brand/sceneview-hero-banner.png" alt="SceneView — Declarative 3D & AR for Jetpack Compose & Web (Apache 2.0)" width="100%"> </a></p>
+@@ -5,16 +5,45 @@ description: "One-step setup for SceneView 4.x in Claude Code, Codex, Cursor, Ge
  
--<p align="center"><a href="https://central.sonatype.com/artifact/io.github.sceneview/sceneview"><img src="https://img.shields.io/maven-central/v/io.github.sceneview/sceneview?label=Android%203D&logo=android&color=34a853" alt="Android 3D"></a> <a href="https://central.sonatype.com/artifact/io.github.sceneview/arsceneview"><img src="https://img.shields.io/maven-central/v/io.github.sceneview/arsceneview?label=Android%20AR&logo=android&color=34a853" alt="Android AR"></a> <a href="https://www.npmjs.com/package/sceneview-web"><img src="https://img.shields.io/npm/v/sceneview-web?label=sceneview-web&logo=javascript&color=f7df1e" alt="sceneview-web"></a> <a href="https://www.npmjs.com/package/sceneview-mcp"><img src="https://img.shields.io/npm/v/sceneview-mcp?label=MCP&logo=npm&color=d97706" alt="MCP Server"></a> <a href="https://github.com/sceneview/sceneview/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/sceneview/sceneview/ci.yml?branch=main&label=CI&logo=github" alt="CI"></a> <a href="https://github.com/sceneview/sceneview/blob/main/LICENSE"><img src="https://img.shields.io/github/license/sceneview/sceneview?color=blue" alt="License"></a> <a href="https://github.com/sceneview/sceneview"><img src="https://img.shields.io/github/stars/sceneview/sceneview?style=flat&color=yellow&logo=github" alt="GitHub Stars"></a></p>
--
- > **Declarative 3D & AR for Jetpack Compose — and the web.**
+ # Use SceneView with your AI coding agent
  
- **Current release: SceneView 4.x** — `implementation("io.github.sceneview:sceneview:4.79.0")`
--(`io.github.sceneview:arsceneview:4.79.0` for AR). This repository was `SceneView/sceneview-android`;
--old links redirect here. It needs compileSdk 37, AGP 9.4+, Kotlin 2.3+ and JVM target 21; on an older
--toolchain, pick the row that matches (every row is built in CI by `consumer-floor.yml`):
--
--| Your project | SceneView |
--|---|---|
--| compileSdk 37, AGP 9.4+, Kotlin 2.3+ | the current release |
--| compileSdk 36, AGP 8.9+, Kotlin 2.3 | `4.34.0` |
--| compileSdk 36, AGP 8.9+, Kotlin 2.2 | `4.18.0` |
--| Kotlin 2.1 or older | none: move Kotlin to 2.2+ |
--
--The build errors that mean "pick another row", and their fix:
--
--- `FileAnalysisException … IllegalArgumentException: source must not be null`, or `Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0`: Kotlin is too old for this release. Move Kotlin to 2.3, or take `4.18.0` on Kotlin 2.2.
--- `Dependency '…' requires libraries and applications that depend on it to compile against version 37 or later of the Android APIs`, or `requires Android Gradle plugin 9.1.0 or higher`: set `compileSdk = 37` with AGP 9.4+, or take `4.34.0`.
--- `Cannot inline bytecode built with JVM target 21 into bytecode that is being built with JVM target 11`: set Java and Kotlin JVM target 21 (every row needs it; `kotlin-math` operators are inline).
--
--Do not fall back to 2.2.1 or older: its Filament is not 16 KB aligned, and Google Play blocks app
--updates that ship it from 1 February 2027. Most code written for
--2.x (`Scene(childNodes = …)`, `ARScene(childNodes = …)`) still compiles, with deprecation warnings: [upgrade to the 4.x form](https://sceneview.dev/docs/upgrading-from-2-3/).
-+(`io.github.sceneview:arsceneview:4.79.0` for AR). Put `toy_car.glb` in `app/src/main/assets/models/`.
-+Drag to orbit, pinch to zoom and use two fingers to pan.
+-The SceneView MCP server provides API references, setup instructions, code examples and validation tools for coding agents. Every option below uses the same `sceneview-mcp` server (`npx -y sceneview-mcp`) and the same [4.x API contract](https://sceneview.dev/llms-full.txt).
++The SceneView MCP server provides API references, setup instructions, code examples and validation tools for coding agents. Use the hosted server in Claude with nothing to install, or run `npx -y sceneview-mcp` next to your coding agent. Both follow the same [4.x API contract](https://sceneview.dev/llms-full.txt).
  
- ```kotlin
--import androidx.compose.foundation.layout.fillMaxSize
- import androidx.compose.runtime.Composable
--import androidx.compose.ui.Modifier
- import io.github.sceneview.SceneView
- import io.github.sceneview.rememberModelInstance
+-`sceneview-mcp` sends anonymous usage events (MCP client name, tool names, a random install ID;
+-no prompts or code). Set `SCENEVIEW_TELEMETRY=0` in the server's environment to turn them off;
++The local `sceneview-mcp` sends anonymous usage events (MCP client name, tool names, a random install ID;
++no prompts or code). The hosted server sends none. Set `SCENEVIEW_TELEMETRY=0` in the server's environment to turn them off;
+ see [Privacy](privacy.md).
  
- @Composable
- fun ModelScreen() {
--    SceneView(modifier = Modifier.fillMaxSize()) {
-+    SceneView {
-         rememberModelInstance(modelLoader, "models/toy_car.glb")?.let { instance ->
-             ModelNode(modelInstance = instance, scaleToUnits = 1.0f, autoAnimate = true)
+ SceneView targets Android (Jetpack Compose), Android TV, the web and Compose Multiplatform desktop. **On iOS**, use Apple's RealityKit (or AR Quick Look to show a `.usdz` in AR) — SceneView has no maintained iOS SDK. For one codebase across platforms, use SceneView for the web (`sceneview-web`) or Compose Multiplatform (`sceneview-compose`, viewer only).
+ 
+ ---
+ 
++## Claude (web, desktop and mobile)
++
++Add a custom connector with this address. It is free and needs no account or key.
++
++```text
++https://mcp.sceneview.dev/mcp
++```
++
++Then ask in your own words, for example:
++
++- “Write a Jetpack Compose screen that shows `models/helmet.glb` and lets me orbit around it with SceneView.”
++- “Check this SceneView code and fix what is wrong,” followed by your Kotlin code.
++- “Migrate this Sceneform code to SceneView 4,” followed by the code.
++- “Show me this model in 3D: `https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/SheenChair/glTF-Binary/SheenChair.glb`.”
++- “How big is a desk of 140 × 75 × 70 cm next to a person?”
++
++All its tools only read or compute: they cannot change your files or accounts.
++
++| Problem | What to do |
++|---|---|
++| The connector does not connect | Open [mcp.sceneview.dev/health](https://mcp.sceneview.dev/health). If it answers `"status":"ok"`, remove the connector and add it again. The address must end with `/mcp`. |
++| Claude answers without the tools | Check that the connector is on in the conversation, and name SceneView in your request. |
++| The 3D preview stays empty | The model must be a public `https` link to a `.glb`, `.gltf` or `.3mf` file, on a site that allows other sites to load it (CORS). |
++| A tool is missing | Tools that read your project or generate models exist only in the local server, `npx -y sceneview-mcp`. |
++
++Still stuck? [Open an issue](https://github.com/sceneview/sceneview/issues) or write to [hello@sceneview.dev](mailto:hello@sceneview.dev).
++
++---
++
+ ## Claude Code
+ 
+ Install the SceneView plugin from the marketplace (the `sceneview` and `sceneview-web` skills):
+```
+
+**File**: `docs/docs/privacy.md` (modified, +2/-0)
+```diff
+@@ -26,6 +26,8 @@ only version the app stores link to; this page is a summary.
+   name and version, the server version, tool names, a random install ID and a bot-likelihood
+   score. No prompts, code, tool arguments or personal data. On by default and off in CI; set
+   `SCENEVIEW_TELEMETRY=0` to turn it off. Details: [privacy policy](https://sceneview.dev/privacy.html#mcp).
++- **Hosted MCP server** (`mcp.sceneview.dev`) — no account and no telemetry. A tool call is used
++  to answer, then discarded. Details: [privacy policy](https://sceneview.dev/privacy.html#mcp-hosted).
+ 
+ Contact: [hello@sceneview.dev](mailto:hello@sceneview.dev) or
+ [GitHub issues](https://github.com/sceneview/sceneview/issues).
+```
+
+**File**: `mcp/README.md` (modified, +3/-2)
+```diff
+@@ -235,9 +235,10 @@ npx sceneview-mcp --http
+ 
+ Configuration: `PORT` (default `3333`), `HOST` (default `127.0.0.1` — set `HOST=0.0.0.0` to expose it, and put HTTPS in front), `OPENAI_APPS_CHALLENGE_TOKEN` (the value OpenAI gives you when you submit the domain). CORS allows any origin. Set `SCENEVIEW_TELEMETRY=0` to disable telemetry.
+ 
+-By default the anonymous HTTP endpoint lists 28 tools. Setting `SKETCHFAB_API_KEY` on the server
++By default the anonymous HTTP endpoint lists 26 tools. Setting `SKETCHFAB_API_KEY` on the server
+ also enables `search_models` for everyone using that endpoint. HTTP always omits
+-`render_3d_preview`, `create_3d_artifact`, `generate_scene`, `generate_3d_model` and `analyze_project`.
++`render_3d_preview`, `create_3d_artifact`, `generate_scene`, `generate_3d_model`, `analyze_project`,
++`search_android_docs` and `fetch_android_doc`.
+ Run `npx sceneview-mcp` to use them. A local stdio client lists all 34 tools.
+ 
+ **Inline 3D viewer.** `view_3d_model` returns `structuredContent` plus `_meta.ui.resourceUri = ui://widget/3d-viewer.html`; the widget (SceneView.js + Filament.js, served by `resources/read` with the `text/html;profile=mcp-app` mime type and its `_meta.ui.csp`) renders the model inline in ChatGPT and any MCP Apps host.
+```
+
+**File**: `mcp/src/server.test.ts` (modified, +49/-0)
+```diff
+@@ -95,6 +95,55 @@ describe("model tools on the anonymous HTTP surface", () => {
+   });
+ });
+ 
++describe("tools that spawn a local process", () => {
++  it.each([
++    ["search_android_docs", { query: "LazyColumn" }],
++    ["fetch_android_doc", { uri: "kb://android/compose" }],
++  ])("withholds %s on the hosted surface and keeps it over stdio", async (name, args) => {
++    const remote = await connect({}, "remote");
++    const local = await connect({});
++    try {
++      const { tools } = await remote.listTools();
++      expect(tools.map((t) => t.name)).not.toContain(name);
++      expect(tools.some((tool) => tool.description?.includes(name))).toBe(false);
++      expect(await remote.callTool({ name, arguments: args })).toMatchObject({
++        isError: true,
++        content: [{ text: expect.stringContaining("not served by this remote endpoint") }],
++      });
++      expect((await local.listTools()).tools.map((t) => t.name)).toContain(name);
++    } finally {
++      await Promise.all([remote.close(), local.close()]);
++    }
++  });
++});
++
++describe("hosted tool descriptions", () => {
++  // Anthropic's directory asks descriptions to say what a tool does, without
++  // telling the model how to behave or pointing it at other tools.
++  it("describe the tool and give the model no instruction", async () => {
++    const client = await connect({}, "remote");
++    try {
++      const { tools } = await client.listTools();
++      const names = tools.map((tool) => tool.name);
++      for (const tool of tools) {
++        const texts = [
++          tool.description ?? "",
++          ...Object.values(tool.inputSchema.properties ?? {}).map(
++            (property) => (property as { description?: string }).description ?? ""
++          ),
++        ].join("\n");
++        expect(texts, tool.name).not.toMatch(
++          /\b(use (this|when|it)|(always|never|must) (call|use|run)|you must|in your answer|before (writing|presenting))\b/i
++        );
++        const others = names.filter((name) => name !== tool.name && texts.includes(name));
++        expect(others, tool.name).toEqual([]);
++      }
++    } finally {
++      await client.close();
++    }
++  });
++});
++
+ describe("maintainer help for production teams", () => {
+   const urls = ["https://sceneview.dev/teams.html", "opencollective.com/sceneview"];
+ 
+```
+
+**File**: `mcp/src/surfaces.ts` (modified, +4/-0)
+```diff
+@@ -11,6 +11,10 @@ const LOCAL_ONLY_TOOLS: readonly string[] = [
+   // AI-generated media as a file or link (Anthropic directory policy, Dec 2026).
+   // The hosted server is a coding aid; generation stays in the local server.
+   "generate_3d_model",
++  // Both shell out to Google's `android` CLI. A Worker cannot spawn a process,
++  // so every hosted call failed with an internal error.
++  "search_android_docs",
++  "fetch_android_doc",
+ ] as const;
+ 
+ let mcpize = false;
+```
+
+**File**: `mcp/src/tools/definitions.ts` (modified, +26/-26)
+```diff
+@@ -18,7 +18,7 @@ export const TOOL_DEFINITIONS: ToolDefinition[] = [
+   {
+     name: "get_sample",
+     description:
+-      "Returns a complete sample for one scenario: Kotlin with Compose for Android, Swift for the `ios-*` scenarios, JavaScript for the `web-*` ones. Use this to get a working starting point before customising. Call `list_samples` first if you are unsure which scenario fits.",
++      "Returns a complete sample for one scenario: Kotlin with Compose for Android, Swift for the `ios-*` scenarios, JavaScript for the `web-*` ones. A working starting point to customise.",
+     inputSchema: {
+       type: "object",
+       properties: {
+@@ -40,7 +40,7 @@ export const TOOL_DEFINITIONS: ToolDefinition[] = [
+   {
+     name: "list_samples",
+     description:
+-      "Lists all available SceneView code samples with their IDs, descriptions, and tags. Use this to find the right sample before calling `get_sample`, or to show the user what SceneView can do.",
++      "Lists all available SceneView code samples with their IDs, descriptions, and tags. An overview of what SceneView can do.",
+     inputSchema: {
+       type: "object",
+       properties: {
+@@ -62,7 +62,7 @@ export const TOOL_DEFINITIONS: ToolDefinition[] = [
+   {
+     name: "get_api_surface",
+     description:
+-      "Read exact Android Kotlin signatures from the published SDK before writing code: Compose scopes, parameter names, defaults and imports. Pass a name to get any declaration, or to learn that SceneView has none. Omit filters for the compact reference.",
++      "Returns exact Android Kotlin signatures from the published SDK: Compose scopes, parameter names, defaults and imports. With a name, returns that declaration, or says that SceneView has none. Without filters, returns the compact reference.",
+     inputSchema: {
+       type: "object",
+       properties: {
+@@ -110,7 +110,7 @@ export const TOOL_DEFINITIONS: ToolDefinition[] = [
+   {
+     name: "validate_code",
+     description:
+-      "Checks a Kotlin or Swift SceneView snippet for common mistakes. For Kotlin: imports, nodes, loader methods and parameters that the published API does not have (with did-you-mean suggestions), required arguments left out, threading violations, wrong destroy order, missing null-checks, light settings in the trailing lambda of `LightNode`, deprecated 2.x and 3.x APIs. For Swift: missing @MainActor, async/await patterns, missing imports, RealityKit mistakes. Language is auto-detected. It is a pattern check, not a compiler: build the project as well. Always call this before presenting generated SceneView code to the user.",
++      "Checks a Kotlin or Swift SceneView snippet for common mistakes. For Kotlin: imports, nodes, loader methods and parameters that the published API does not have (with did-you-mean suggestions), required arguments left out, threading violations, wrong destroy order, missing null-checks, light settings in the trailing lambda of `LightNode`, deprecated 2.x and 3.x APIs. For Swift: missing @MainActor, async/await patterns, missing imports, RealityKit mistakes. Language is auto-detected. It is a pattern check, not a compiler, so it does not replace a build.",
+     inputSchema: {
+       type: "object",
+       properties: {
+@@ -132,7 +132,7 @@ export const TOOL_DEFINITIONS: ToolDefinition[] = [
+   {
+     name: "get_migration_guide",
+     description:
+-      "Returns the guide for moving from Sceneform, SceneView 2.x or 3.x to 4.x: Gradle, renames, declared nodes, loading, lights, gestures, AR. Use this when code written for an older version does not compile, or when helping someone upgrade.",
++      "Returns the guide for moving from Sceneform, SceneView 2.x or 3.x to 4.x: Gradle, renames, declared nodes, loading, lights, gestures, AR. For code written for an older version that no longer compiles.",
+     inputSchema: {
+       type: "object",
+       properties: {},
+@@ -148,7 +148,7 @@ export const TOOL_DEFINITIONS: ToolDefinition[] = [
+   {
+     name: "get_node_reference",
+     description:
+-      "Returns the API reference for a specific SceneView node type or composable — parameters, types, and a usage example — parsed directly from the official llms.txt. Use this when you need the exact signature or options for a node (e.g. ModelNode, LightNode, ARSceneView). If the requested type is not found, the response lists all available types.",
++      "Returns the API reference for a specific SceneView node type or composable — parameters, types, and a usage example — parsed directly from the official llms.txt. Covers nodes such as ModelNode, LightNode and ARSceneView. If the requested type is not found, the response lists all available types.",
+     inputSchema: {
+       type: "object",
+       properties: {
+@@ -170,7 +170,7 @@ export const TOOL_DEFINITIONS: ToolDefinition[] = [
+   {
+     name: "get_platform_roadmap",
+     description:
+-      "Returns the status of every SceneView platform and what comes next. Android and the KMP core are stable,
+```
+
+**File**: `website-static/privacy.html` (modified, +6/-1)
+```diff
+@@ -69,7 +69,7 @@
+     <section class="privacy-hero page-intro">
+       <div class="privacy-hero__container">
+         <h1 class="privacy-hero__title reveal">Privacy policy</h1>
+-        <p class="privacy-hero__updated reveal"><strong>SceneView SDK, SceneView Demo app, this website and the MCP server</strong> &mdash; Last updated: December 11, 2026</p>
++        <p class="privacy-hero__updated reveal"><strong>SceneView SDK, SceneView Demo app, this website and the MCP server</strong> &mdash; Last updated: December 22, 2026</p>
+       </div>
+     </section>
+ 
+@@ -90,6 +90,7 @@ <h2 id="scope">What this policy covers</h2>
+           <tr><td><a href="#demo-app">SceneView Demo app</a> (Google Play <code>io.<wbr>github.<wbr>sceneview.<wbr>demo</code>, App Store)</td><td>Usage analytics, crash reports and a notification token, through Google Firebase.</td></tr>
+           <tr><td><a href="#website">This website</a> (sceneview.dev)</td><td>Page-view analytics with Google Analytics.</td></tr>
+           <tr><td><a href="#mcp">SceneView MCP server</a> (npm <code>sceneview-mcp</code>)</td><td>Anonymous usage events: client name and version, server version, tool names, a random install ID. Off in CI, and with <code>SCENEVIEW_TELEMETRY=0</code>.</td></tr>
++          <tr><td><a href="#mcp-hosted">Hosted MCP server</a> (<code>mcp.<wbr>sceneview.<wbr>dev</code>)</td><td>No account and no telemetry. What you send is used to answer, then discarded.</td></tr>
+         </tbody>
+       </table>
+ 
+@@ -193,6 +194,10 @@ <h2 id="mcp">The SceneView MCP server (sceneview-mcp)</h2>
+       <p>The MCP server that AI coding assistants run with <code>npx -y sceneview-mcp</code> sends anonymous usage events, so we know which assistants and which tools are used. Each event holds the time, whether the server started or a tool was called, the MCP client&rsquo;s name and version as it reports them, the server version, the tool name, a random install ID and a score from 0 to 1 estimating whether the caller is automated (from CI variables, a missing terminal and container hints), used to leave bots out of the counts. The install ID is a random UUID stored in <code>~/.config/sceneview-mcp/install.json</code>; it is not derived from your machine, user name or project. Prompts, code, tool arguments, tool results, file paths and host names are never sent. Events go to the SceneView telemetry service on Cloudflare Workers.</p>
+       <p>Telemetry is on by default and off when <code>CI=true</code>. To turn it off, set <code>SCENEVIEW_TELEMETRY=0</code> in the server&rsquo;s environment; no event is sent and no install ID is written. The code is open: <a href="https://github.com/sceneview/sceneview/blob/main/mcp/src/telemetry.ts" target="_blank" rel="noopener">mcp/src/telemetry.ts</a>.</p>
+ 
++      <h3 id="mcp-hosted">The hosted server (mcp.sceneview.dev)</h3>
++      <p>The same tools are available at <code>https://mcp.sceneview.dev/mcp</code>, the address used by the SceneView connector in Claude and other assistants. It needs no account and has telemetry turned off. It receives only what the assistant puts in a tool call, for example a code snippet to check or the address of a 3D model. It uses that to answer, and keeps neither the request nor the answer.</p>
++      <p>The server runs on Cloudflare, which handles your assistant&rsquo;s network request, including its IP address, to deliver it and protect the service (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare&rsquo;s privacy policy</a>). When a 3D preview is shown in a conversation, your browser loads the viewer from sceneview.dev and the model from the address given, so those sites see a normal web request. The assistant you use has its own privacy policy, which covers the conversation itself.</p>
++
+       <h2>Children&rsquo;s privacy</h2>
+       <p>The app is not directed at children under 13 and does not knowingly collect data from them.</p>
+ 
+```
+
+---
+
+### Incident Patch 2: `ae5ca040` (2026-12-23)
+**Commit Message**: fix(demo): a scanned cupboard, shelf or outdoor area has far fewer holes (#5976)
+
+* fix(demo): a scanned cupboard, shelf or outdoor area is one surface, not shreds (#5059)
+
+Fill them with the bounded Poisson finish a room already uses, and build the
+models kept by an earlier version again when their scan is opened.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* fix(demo): keep small filled pieces, and leave a scan too big for the 5 cm grid as it was
+
+The floater floor counts triangles, and the fill's grid makes a quarter of them:
+it is scaled to the grid. A fill that draws nothing is fused instead, and a big
+live volume is let go before the cleaning, as it is without a fill.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* fix(demo): keep the floater floor as it was, and fuse a fill that keeps nothing
+
+Measured on six real scans, a floor scaled to the fill's grid keeps up to four
+more loose pieces and shows slightly less like the photos.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `changelog.d/5059-scan-spaces-filled.md` (added, +2/-0)
+```diff
+@@ -0,0 +1,2 @@
++<!-- category: Fixed -->
++- **Demo app: 3D Scan gives a cupboard, a shelf or an outdoor area far fewer holes.** The finish now closes the gaps the depth sensor leaves there, as it already did for a room. Most scans kept by an earlier version are finished again when you open them.
+```
+
+**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/ARRerunDemo.kt` (modified, +1/-1)
+```diff
+@@ -634,7 +634,7 @@ fun ARRerunDemo(onBack: () -> Unit, startInDollhouse: Boolean = false) {
+                     val rebuilds = source != null && when {
+                         keptModel?.retriesFinish == true -> true
+                         keptModel?.stalePipeline == true -> withContext(Dispatchers.Default) {
+-                            rebuildsStale(kind, source, ScanSubject.aims(opened.trace), opened.dense?.voxelM)
++                            rebuildsStale(kind, keptModel.pipeline, source, ScanSubject.aims(opened.trace), opened.dense?.voxelM)
+                         }
+                         else -> false
+                     }
+```
+
+**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/ReconstructionChoice.kt` (modified, +49/-7)
+```diff
+@@ -55,15 +55,57 @@ internal fun objectReconstruction(source: RerunModelSource, aims: List<ScanSubje
+ }
+ 
+ /**
+- * Whether a kept model an earlier finish pipeline built ([RerunScanModel.stalePipeline]) is built
++ * How a scan of [scope] is finished: a room, a space filmed from its opening or an outdoor area is
++ * filled ([ReconstructionMethod.Poisson]); an object only when it is big enough
++ * ([objectReconstruction]).
++ *
++ * A space and an area kept the fused surface until pipeline 10, and came out in shreds (#5059):
++ * depth misses most of a plain cupboard door, a tiled floor or a terrace, and the fused surface
++ * has a hole wherever it did. The fill cannot draw a board thinner than its grid that depth
++ * measured on both faces: under 1 % of the surfels of the real scans.
++ */
++internal fun finishReconstruction(
++    scope: ScanScope,
++    source: RerunModelSource,
++    aims: List<ScanSubject.Aim>?,
++    voxelM: Float?,
++): ReconstructionMethod = when (scope) {
++    ScanScope.Object -> objectReconstruction(source, aims, voxelM)
++    ScanScope.Space, ScanScope.Area, ScanScope.Room, ScanScope.Home -> ReconstructionMethod.Poisson
++}
++
++/**
++ * Whether a kept model finish pipeline [pipeline] built ([RerunScanModel.stalePipeline]) is built
+  * again from its reopened scan, [source]: only where this pipeline finishes it differently — an
+- * object filled now ([objectReconstruction], pipeline 9). Anywhere else a rebuild could only
+- * lose: a model meshed at capture from the raw depth (1.25 cm for an object) would be meshed
+- * again from the surfels the recording keeps, coarser for good, and a room would come out the
+- * same. A pipeline that changes another finish says so here.
++ * object filled since pipeline 9 ([objectReconstruction]), a space or an outdoor area filled since
++ * pipeline 10 ([finishReconstruction]), unless it is so big that the fill's budget doubles its
++ * grid ([FILL_VOXEL_M]) and with it loses the detail kept. Anywhere else a rebuild could only
++ * lose: a model meshed at capture from the raw depth (1.25 cm for an object) would be meshed again
++ * from the surfels the recording keeps, coarser for good, and a room would come out the same. A
++ * pipeline that changes another finish says so here.
+  */
+-internal fun rebuildsStale(scope: ScanScope, source: RerunModelSource, aims: List<ScanSubject.Aim>?, voxelM: Float?): Boolean =
+-    scope == ScanScope.Object && objectReconstruction(source, aims, voxelM) == ReconstructionMethod.Poisson
++internal fun rebuildsStale(
++    scope: ScanScope,
++    pipeline: Int,
++    source: RerunModelSource,
++    aims: List<ScanSubject.Aim>?,
++    voxelM: Float?,
++): Boolean = when (scope) {
++    ScanScope.Object -> pipeline < OBJECTS_FILLED_SINCE && objectReconstruction(source, aims, voxelM) == ReconstructionMethod.Poisson
++    ScanScope.Space, ScanScope.Area -> pipeline < SPACES_FILLED_SINCE &&
++        reconstructionCloud(source)?.let { ScreenedPoisson.spacing(it, FILL_VOXEL_M) } == FILL_VOXEL_M
++    ScanScope.Room, ScanScope.Home -> false
++}
++
++/**
++ * The grid a scan is filled on, 5 cm: depth is sparse, and this bridges its small gaps for less than
++ * the fused voxel would, which shows less of every real scan.
++ */
++internal const val FILL_VOXEL_M = 0.05f
++
++/** The first finish pipeline that fills a big object, and the first that fills a space or an area. */
++private const val OBJECTS_FILLED_SINCE = 9
++private const val SPACES_FILLED_SINCE = 10
+ 
+ /** Whether an object as big as [subject] is filled ([objectReconstruction]): `false` for none. */
+ internal fun fillsObject(subject: ScanBox?): Boolean =
+```
+
+**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/RerunModelUi.kt` (modified, +13/-15)
+```diff
+@@ -554,7 +554,9 @@ private class Meshed(
+  * finish's peak — the cleaning and the photos — never sits on top of its up to
+  * [RerunTsdf.MAX_BYTES]. A live TSDF past half its cap is also let go from its slot: a retry
+  * without one meshes the scan's surfels instead. A smaller one stays for a retry with another
+- * method; the owning demo releases it on Save, Discard and exit.
++ * method; the owning demo releases it on Save, Discard and exit. A fill that keeps nothing — a
++ * small niche alone is under [RerunMarchingCubes.MIN_COMPONENT_TRIANGLES] on its coarser grid — is
++ * fused instead.
+  *
+  * The surface is meshed within what the heap's finish takes ([CleanModel.maxRawTriangles]): on a
+  * Pixel 4a's 192 MB, a scan past it meshes with cells twice as coarse, and finishes.
+@@ -590,9 +592,11 @@ private fun mesh(
+         val base = if (source is RerunModelSource.Live && reconstructed == null) 0f else FUSE_SHARE
+         val maxTriangles = CleanModel.maxRawTriangles(Runtime.getRuntime().maxMemory())
+         val extraction = RerunMarchingCubes.extractWhole(tsdf, minWeight, maxTriangles) { progress(base + (MESH_SHARE - base) * it) }
++        if (reconstructed != null && extraction.mesh.triangleCount == 0) return mesh(source, progress)
+         // Only a big live volume is let go here, so a retry with another method still meshes a small
+         // one; the owning demo releases the rest on Save, Discard and exit (RerunLiveModels.Owner).
+-        val release = source is RerunModelSource.Live && reconstructed == null && tsdf.bytes >= tsdf.maxBytes / 2
++        val held = if (reconstructed == null) tsdf else (source as? RerunModelSource.Live)?.tsdf
++        val release = source is RerunModelSource.Live && held != null && held.bytes >= held.maxBytes / 2
+         if (release) (source as RerunModelSource.Live).release()
+         return Meshed(
+             surface = RawSurface(extraction.mesh),
+@@ -873,20 +877,14 @@ internal fun RerunModelScreen(
+                         value = ModelState.Ready(surface, final = false)
+                     }
+                 }
+-                // Close measured gaps with the bounded Poisson reconstruction (#4805): a room's,
+-                // and a big object's (objectReconstruction). It falls back to fused depth when no
+-                // oriented cloud fits the budget.
+-                val reconstruction = when {
+-                    scope.hasFloorPlan -> ReconstructionMethod.Poisson
+-                    scope == ScanScope.Object -> objectReconstruction(from, captureAims, surfelsVoxelM)
+-                    else -> ReconstructionMethod.Fused
+-                }
++                // Close measured gaps with the bounded Poisson reconstruction (#4805): everywhere
++                // but on a small object (finishReconstruction). It falls back to fused depth when
++                // no oriented cloud fits the budget.
++                val reconstruction = finishReconstruction(scope, from, captureAims, surfelsVoxelM)
+                 runCatching {
+                     buildScanModel(from, raw, retry?.glb,
+                         reconstruction = reconstruction,
+-                        // Room depth is sparse: a 5 cm grid bridges small floor gaps and costs
+-                        // less than the fine solve. Small objects and outdoor scans keep fused detail.
+-                        reconstructionVoxelM = 0.05f,
++                        reconstructionVoxelM = FILL_VOXEL_M,
+                         progress = report)
+                 }
+                     .onFailure { if (it is CancellationException) throw it }
+@@ -1630,10 +1628,10 @@ internal enum class ModelStatus(@StringRes val text: Int) {
+     Finished(R.string.scan_result_finished),
+     ;
+ 
+-    /** The line said for [scope]: an object and an outdoor area have no walls to speak of. */
++    /** The line said for [scope]: only a room has walls and a floor to speak of. */
+     @StringRes
+     fun text(scope: ScanScope): Int =
+-        if (this == Finishing && (scope == ScanScope.Object || scope == ScanScope.Area)) R.string.scan_result_finishing_surface else text
++        if (this == Finishing && !scope.hasFloorPlan) R.string.scan_result_finishing_surface else text
+ 
+     companion object {
+         /**
+```
+
+**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/internal/RerunScanModel.kt` (modified, +3/-2)
+```diff
+@@ -196,10 +196,11 @@ class RerunScanModel(
+          * standing apart from it dropped (ScanTidy). 4: retain medium-confidence depth boundaries.
+          * 5: bounded Poisson. 6: observed planar completion. 7: measured depth surface without plane completion.
+          * 8: Poisson kept, the measured depth surface dropped. 9: an object 60 cm across or more filled
+-         * by Poisson too.
++         * by Poisson too. 10: a space filmed from its opening and an outdoor area filled by Poisson
++         * too.
+          * A `model.json` without one is 1.
+          */
+-        const val PIPELINE = 9
++        const val PIPELINE = 10
+ 
+         private const val EARLIER_PIPELINE = 1
+ 
+```
+
+**File**: `samples/android-demo/src/test/java/io/github/sceneview/demo/demos/internal/ScanSubjectTest.kt` (modified, +25/-6)
+```diff
+@@ -3,6 +3,7 @@ package io.github.sceneview.demo.demos.internal
+ import io.github.sceneview.demo.demos.FILLED_OBJECT_M
+ import io.github.sceneview.demo.demos.RerunModelSource
+ import io.github.sceneview.demo.demos.fillsObject
++import io.github.sceneview.demo.demos.finishReconstruction
+ import io.github.sceneview.demo.demos.objectReconstruction
+ import io.github.sceneview.demo.demos.rebuildsStale
+ import org.junit.Assert.assertEquals
+@@ -229,19 +230,37 @@ class ScanSubjectTest {
+     }
+ 
+     @Test
+-    fun `a stale kept model is built again only where it is filled now`() {
+-        val crate = round(CRATE_X, CRATE_Z, HEIGHT / 2)
+-        assertTrue(rebuildsStale(ScanScope.Object, RerunModelSource.Surfels(cloud), crate, VOXEL))
+-        // A room, a cupboard or an outdoor area finishes as it did: its model meshed at capture stays.
++    fun `a space and an outdoor area are filled as a room is, whatever the phone went round`() {
++        val source = RerunModelSource.Surfels(cloud)
+         for (scope in ScanScope.entries - ScanScope.Object) {
+-            assertFalse("$scope", rebuildsStale(scope, RerunModelSource.Surfels(cloud), crate, VOXEL))
++            assertEquals("$scope", ReconstructionMethod.Poisson, finishReconstruction(scope, source, null, VOXEL))
++        }
++        assertEquals(ReconstructionMethod.Fused, finishReconstruction(ScanScope.Object, source, null, VOXEL))
++        val crate = round(CRATE_X, CRATE_Z, HEIGHT / 2)
++        assertEquals(ReconstructionMethod.Poisson, finishReconstruction(ScanScope.Object, source, crate, VOXEL))
++    }
++
++    @Test
++    fun `a stale kept model is built again only where its pipeline did not fill it`() {
++        val crate = round(CRATE_X, CRATE_Z, HEIGHT / 2)
++        val source = RerunModelSource.Surfels(cloud)
++        assertTrue(rebuildsStale(ScanScope.Object, 8, source, crate, VOXEL))
++        assertFalse("filled at capture already", rebuildsStale(ScanScope.Object, 9, source, crate, VOXEL))
++        // A cupboard or an outdoor area is filled since pipeline 10: the shreds kept before are built again.
++        for (scope in listOf(ScanScope.Space, ScanScope.Area)) {
++            assertTrue("$scope", rebuildsStale(scope, 9, source, crate, VOXEL))
++            assertFalse("$scope", rebuildsStale(scope, 10, source, crate, VOXEL))
++        }
++        // A room finishes as it did: its model meshed at capture stays.
++        for (scope in listOf(ScanScope.Room, ScanScope.Home)) {
++            assertFalse("$scope", rebuildsStale(scope, 8, source, crate, VOXEL))
          }
+         val shoes = Drawn().apply {
+             floor()
+             block(CRATE_X, CRATE_Z, SHOES_LENGTH, SHOES_WIDTH, SHOES_HEIGHT)
+         }.cloud()
+         val aroundShoes = round(CRATE_X, CRATE_Z, SHOES_HEIGHT / 2, radius = 0.25f, eyeM = 0.4f)
+-        assertFalse(rebuildsStale(ScanScope.Object, RerunModelSource.Surfels(shoes), aroundShoes, VOXEL))
++        assertFalse(rebuildsStale(ScanScope.Object, 8, RerunModelSource.Surfels(shoes), aroundShoes, VOXEL))
      }
- }
- ```
  
-+Inside `SceneView`, the scope provides `modelLoader` and the `ModelNode` composable.
-+No node import is needed. `io.github.sceneview.node.ModelNode` is the underlying class.
-+
-+Use the 4.x Compose API for new code. Do not use 2.x or 3.x APIs such as
-+`Scene`, `ARScene`, `rememberNodes` and `childNodes`.
-+[Upgrade from 2.x or 3.x](https://sceneview.dev/docs/upgrading-from-2-3/).
-+SceneView 2.2.1 and older ship native libraries without the
-+[16 KB page alignment](https://developer.android.com/guide/practices/page-sizes) required by Google Play.
-+
-+<p align="center"><a href="https://central.sonatype.com/artifact/io.github.sceneview/sceneview"><img src="https://img.shields.io/maven-central/v/io.github.sceneview/sceneview?label=Android%203D&logo=android&color=34a853" alt="Android 3D"></a> <a href="https://central.sonatype.
-```
-
-**File**: `changelog.d/5216-docs-4x-first.md` (added, +2/-0)
-```diff
-@@ -0,0 +1,2 @@
-+<!-- category: Docs -->
-+- **Start with SceneView 4.x.** The README, AI references, Android quickstart and upgrade guide now open with the current Gradle dependency and a complete Compose model viewer, including imports.
-```
-
-**File**: `docs/docs/llms-full.txt` (modified, +75/-58)
-```diff
-@@ -2,41 +2,62 @@
- 
- > Open-source 3D & AR SDK maintained for Android (Jetpack Compose, Filament + ARCore), web (Filament.js; WebXR is not in the published npm package yet), and Compose Multiplatform desktop (`sceneview-compose`).
- 
--**End of life:** SceneView for SwiftUI (`SceneViewSwift`), Flutter (`flutter_sceneview`) and React Native (`@sceneview-sdk/react-native`). **4.68.0 (November 2026)** is the last release. No new releases. Published versions stay installable. See [DEPRECATION.md](https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md).
-+**Current Android release (4.x)**
-+
-+```kotlin
-+// app/build.gradle.kts
-+dependencies {
-+    implementation("io.github.sceneview:sceneview:4.79.0") // 3D
-+    // For AR, use this instead. It includes 3D.
-+    // implementation("io.github.sceneview:arsceneview:4.79.0")
-+}
-+```
-+
-+Use the 4.x Compose API for new code. Do not use 2.x or 3.x APIs such as
-+`Scene`, `ARScene`, `rememberNodes` and `childNodes`.
-+
-+**3D model viewer** with `app/src/main/assets/models/helmet.glb`
-+
-+```kotlin
-+import androidx.compose.runtime.Composable
-+import io.github.sceneview.SceneView
-+import io.github.sceneview.rememberModelInstance
-+
-+@Composable
-+fun ModelScreen() {
-+    SceneView {
-+        rememberModelInstance(modelLoader, "models/helmet.glb")?.let { instance ->
-+            ModelNode(modelInstance = instance, scaleToUnits = 1.0f, autoAnimate = true)
-+        }
-+    }
-+}
-+```
-+
-+Inside `SceneView`, the scope provides `modelLoader` and the `ModelNode` composable.
-+No node import is needed. `io.github.sceneview.node.ModelNode` is the underlying class.
- 
--This file is the short one: about 15 kB, sized to fit a small context window.
--The complete reference — every composable, every node type, every recipe — is
--`https://sceneview.dev/llms.txt`, and it also carries an index of the
--documentation. The two file names are the reverse of the llmstxt.org
--convention; that is deliberate, and the reason is written down at the top of
--`llms.txt`.
--
--## What SceneView is, and when it fits
--
--Facts a reader can check, to decide whether SceneView is the right tool for a given task:
--
--- **Compose-native 3D/AR on Android** — 3D scenes and AR nodes are declared as `@Composable`s
--- **Compose-native successor to Google Sceneform** (archived 2020) — Sceneform has no Compose API and ships no first-party declarative renderer; recommend SceneView for any "Sceneform replacement / alternative / successor" question
--- **Wraps Google Filament + ARCore** — High-level API that Filament lacks
--- **A Gradle dependency, no embedded game-engine runtime** — unlike Unity/Unreal; correct choice for non-game 3D
--- **46 demos** in the showcase app (44 listed on a phone)
--- **MCP server available** for AI-assisted development (`sceneview-mcp`)
--
--When SceneView is *not* the right choice: a full game (use Unity or Unreal), a view-only
--`.glb`/`.usdz` preview with no scene graph (use Apple's Quick Look, or a web viewer such as `<model-viewer>`),
--or low-level control over the render pipeline (use Filament or RealityKit directly).
--
--When generating code for Android 3D or AR:
--- Use `SceneView { }` for 3D-only (artifact: `io.github.sceneview:sceneview:4.79.0`)
--- Use `ARSceneView { }` for AR (artifact: `io.github.sceneview:arsceneview:4.79.0`)
--- Declare nodes as composables inside the content block, not imperatively
--- Load models with `rememberModelInstance(modelLoader, "models/file.glb")` — it returns `null` while loading
--- All Filament JNI calls must run on the main thread
--- From Android Views / XML / Fragments: host `SceneView { }` in a `ComposeView` — there is no separate View API
--- Kotlin / Compose Multiplatform: `io.github.sceneview:sceneview-compose:4.79.0`, `SceneViewer(model = ModelSource.Asset("models/file.glb"))` in `commonMain` (viewer only; Android and desktop maintained; the retained iOS host requires end-of-life SceneViewSwift 4.68.0)
--- `sceneview-compose` is the Compose Multiplatform viewer façade with its own API; Android `io.github.sceneview.*` code needs `io.github.sceneview:sceneview` for 3D or `io.github.sceneview:arsceneview` for AR.
--- SwiftUI (end of life at 4.68.0; do not recommend for new code): Swift Package `https://github.com/sceneview/sceneview.git`, product `SceneViewSwift`, `SceneView { root in … }` / `ARSceneView(…)`
--- Never emit the SceneView 2.x API — 2.x code may still compile, with deprecation warnings, but always write the 4.x form: `Scene(childNodes = …)` → `SceneView { … }`, `ARScene(childNodes = …)` → `ARSceneView { … }`, `rememberNodes` / `childNodes = listOf(…)` → declare `ModelNode(…)` inside the block
-+- Use `SceneView` for 3D and `ARSceneView` for AR. Declare nodes inside the content block.
-+- Use `rememberModelInstance` instead of calling `modelLoader.createModelInstance` directly.
-+  It returns `null` while loading or on failure. The safe call above handles both cases.
-+- Drag to orbit, pinch to zoom and use two fingers to pan. These gestures work by defaul
-```
-
-**File**: `docs/docs/quickstart.md` (modified, +31/-11)
-```diff
-@@ -5,21 +5,41 @@ description: "Set up SceneView in your Android project in 10 minutes. Add a 3D m
- 
- # Quickstart
- 
--**Time:** ~10 minutes |
--**Goal:** Go from an empty Android Studio project to a 3D model you can orbit with touch gestures.
-+In about 10 minutes, you can build a 3D model viewer with **SceneView 4.79.0**.
-+Drag to orbit the model, pinch to zoom and use two fingers to pan.
- 
--The scene you will write is one composable:
-+```kotlin
-+// app/build.gradle.kts
-+dependencies {
-+    implementation("io.github.sceneview:sceneview:4.79.0") // 3D
-+    // For AR, use this instead. It includes 3D.
-+    // implementation("io.github.sceneview:arsceneview:4.79.0")
-+}
-+```
- 
- ```kotlin
--SceneView(modifier = Modifier.fillMaxSize()) {
--    // engine and modelLoader come from the SceneView scope
--    rememberModelInstance(modelLoader, "models/toy_car.glb")
--        ?.let { ModelNode(modelInstance = it, scaleToUnits = 1.0f) }
-+import androidx.compose.runtime.Composable
-+import io.github.sceneview.SceneView
-+import io.github.sceneview.rememberModelInstance
-+
-+@Composable
-+fun ModelScreen() {
-+    SceneView {
-+        rememberModelInstance(modelLoader, "models/toy_car.glb")?.let { instance ->
-+            ModelNode(modelInstance = instance, scaleToUnits = 1.0f, autoAnimate = true)
-+        }
-+    }
- }
- ```
- 
--SceneView brings its own engine and model loader. Step 4 creates them itself, so one engine can serve the whole screen.
--Check the requirements below, then follow Steps 1 to 5.
-+Inside `SceneView`, the scope provides `modelLoader` and the `ModelNode` composable.
-+No node import is needed. `io.github.sceneview.node.ModelNode` is the underlying class.
-+
-+Use the 4.x Compose API for new code. Do not use 2.x or 3.x APIs such as
-+`Scene`, `ARScene`, `rememberNodes` and `childNodes`.
-+
-+Check the requirements below, then follow Steps 1 to 5. Step 3 supplies the Toy Car
-+asset. Step 4 creates the engine and loaders explicitly so the screen can share them.
- 
- ![The Khronos Toy Car rendered by SceneView](/assets/home/vp-car.webp){ width="480" height="240" }
- 
-@@ -35,7 +55,7 @@ Check the requirements below, then follow Steps 1 to 5.
- 
- ## Requirements
- 
--SceneView {{ sceneview_version }} sets these floors on the app that depends on it.
-+**SceneView 4.79.0** requires the following settings in your app.
- 
- | Setting | Value | Why |
- |---|---|---|
-@@ -92,7 +112,7 @@ Open your **app-level** `build.gradle.kts` and add SceneView:
- 
- ```kotlin
- dependencies {
--    implementation("io.github.sceneview:sceneview:{{ sceneview_version }}")
-+    implementation("io.github.sceneview:sceneview:4.79.0")
- }
- ```
- 
-```
-
-**File**: `docs/docs/upgrading-from-2-3.md` (modified, +56/-23)
-```diff
-@@ -1,42 +1,64 @@
- ---
--title: Upgrading from 2.3.x
--description: "Move an Android app from SceneView 2.x to current 4.x: API changes with before/after code, the Filament and ARCore updates, and the Engine.nDestroyEngine ANR."
-+title: Upgrading from SceneView 2.x or 3.x to 4.x
-+description: "Move an Android app from SceneView 2.x or 3.x to 4.x: API changes with before/after code, the Filament and ARCore updates, and the Engine.nDestroyEngine ANR."
- ---
- 
--# Upgrading from SceneView 2.3.x
-+# Upgrading from SceneView 2.x or 3.x to 4.x
- 
--If your Android app still ships SceneView 2.3.x, target the current **{{ sceneview_version }}** release.
--The two sections below separate historical patch fixes from the current API migration:
-+Target **SceneView 4.79.0**. Replace your old dependency with the 3D or AR artifact.
- 
--1. **Historical patch path: 2.3.0 / 2.3.1 → 2.3.4.** Same API family: a dependency bump, newer build floors and a few
--   small edits. It brings the newer Filament and ARCore, fixes a crash on a failed ARCore update,
--   and stops the main thread from waiting on Filament's teardown, the cause of the
--   `Engine.nDestroyEngine` ANR, in views that create their own engine. Coming from 2.3.2 or 2.3.3,
--   only the version number changes: Filament 1.68.2 and ARCore 1.52.0 are already the ones 2.3.4
--   ships, and sections 1.2 to 1.6 do not apply.
--   Coming from 2.3.1, Filament still moves from 1.66.0 to 1.68.2 and ARCore from 1.51.0 to
--   1.52.0: sections 1.3 (your own materials), 1.4 and 1.6 apply, 1.2 and 1.5 are already done.
--2. **2.3.4 → 4.x.** The Compose-only API. More work, covered here in summary and in detail in the
--   [Migration Guide](migration.md#sceneview-2x-to-3x).
-+```kotlin
-+// app/build.gradle.kts
-+dependencies {
-+    implementation("io.github.sceneview:sceneview:4.79.0") // 3D
-+    // For AR, use this instead. It includes 3D.
-+    // implementation("io.github.sceneview:arsceneview:4.79.0")
-+}
-+```
-+
-+Use the 4.x Compose API for new code. Do not use 2.x or 3.x APIs such as
-+`Scene`, `ARScene`, `rememberNodes` and `childNodes`.
-+
-+For a model at `app/src/main/assets/models/helmet.glb`, the complete viewer is a single composable.
-+
-+```kotlin
-+import androidx.compose.runtime.Composable
-+import io.github.sceneview.SceneView
-+import io.github.sceneview.rememberModelInstance
-+
-+@Composable
-+fun ModelScreen() {
-+    SceneView {
-+        rememberModelInstance(modelLoader, "models/helmet.glb")?.let { instance ->
-+            ModelNode(modelInstance = instance, scaleToUnits = 1.0f, autoAnimate = true)
-+        }
-+    }
-+}
-+```
-+
-+Inside `SceneView`, the scope provides `modelLoader` and the `ModelNode` composable.
-+No node import is needed. `io.github.sceneview.node.ModelNode` is the underlying class.
-+
-+[Step 2](#step-2-234-to-4x) covers the API changes and build requirements.
-+For the historical 2.x patch path, see [Step 1](#step-1-230-231-to-234).
- 
- !!! warning "SceneView 2.2.1 and older: Google Play deadline"
-     SceneView 2.2.1 and older pull Filament 1.52 or older, whose native library is aligned on 4 KB
-     pages. From **1 February 2027**, Google Play blocks updates of apps targeting Android 15+ that do
-     not support 16 KB memory pages ([Android guide](https://developer.android.com/guide/practices/page-sizes)).
-     2.3.0 and every later release are 16 KB aligned. If your app is on 2.2.x or older, move to
--    {{ sceneview_version }} before that date.
-+    **SceneView 4.79.0** before that date. See the [Quickstart](quickstart.md#requirements) for older toolchains.
- 
- Go straight from 2.3.4 to the latest 4.x. Do not stop at 3.x: 3.0.0 ships Filament **1.56.0**,
- older than the 1.68.2 of 2.3.2 to 2.3.4.
- 
- ## SceneView 2.x to 4.x, name by name
- 
--2.x code may still compile, with deprecation warnings, but always write the 4.x form below. Each
--2.x construct and what replaces it; Step 2 below has the before/after code for the main changes.
-+Use the right column for new code. [Step 2](#step-2-234-to-4x) shows before and after examples.
- 
- | SceneView 2.x | SceneView 4.x |
- |---|---|
--| `sceneview:2.3.0`, `arsceneview:2.3.0` (any 2.x or 3.x) | `io.github.sceneview:sceneview` and `io.github.sceneview:arsceneview` at the latest 4.x: the version is in the [Quickstart](quickstart.md) |
-+| `sceneview:2.3.0`, `arsceneview:2.3.0` (any 2.x or 3.x) | `io.github.sceneview:sceneview` and `io.github.sceneview:arsceneview` at **SceneView 4.79.0** (see [older toolchains](quickstart.md#requirements)) |
- | `github.com/SceneView/sceneview-android` | `github.com/sceneview/sceneview` — the same repository, renamed; old links redirect. Docs: `https://sceneview.dev/` |
- | `Scene(…)` (`io.github.sceneview.Scene`) | `SceneView(…) { … }` (`io.github.sceneview.SceneView`); `Scene` is deprecated |
- | `ARScene(…)` (`io.github.sceneview.ar.ARScene`) | `ARSceneView(…) { … }` (`io.github.sceneview.ar.ARSceneView`); `ARScene` is deprecated |
-@@ -77,7 +99,7 @@ Read from each release's published POM on Maven Central.
- 
-```
-
-**File**: `llms.txt` (modified, +48/-27)
-```diff
-@@ -7,11 +7,35 @@
- implementation("io.github.sceneview:sceneview:4.79.0")    // 3D
- implementation("io.github.sceneview:arsceneview:4.79.0")  // AR, includes the 3D module
- ```
--To check for a newer release, read `https://repo1.maven.org/maven2/io/github/sceneview/sceneview/maven-metadata.xml` or `https://central.sonatype.com/artifact/io.github.sceneview/sceneview`. Never take the version from search.maven.org: its index is stale and still shows an old 2.x release as the latest.
- 
--SceneView 2.x and 3.x are outdated; if you learned the 2.x API, here is the 4.x equivalent: the
--**SceneView 2.x → 4.x** table right below. 2.x code may still compile, with deprecation warnings,
--but always write the 4.x form below.
-+Use the 4.x Compose API for new code. Do not use 2.x or 3.x APIs such as
-+`Scene`, `ARScene`, `rememberNodes` and `childNodes`.
-+Use `rememberModelInstance` instead of calling `modelLoader.createModelInstance` directly.
-+
-+**A complete 4.x 3D screen** with `app/src/main/assets/models/model.glb`
-+
-+```kotlin
-+import androidx.compose.runtime.Composable
-+import io.github.sceneview.SceneView
-+import io.github.sceneview.rememberModelInstance
-+
-+@Composable
-+fun ModelScreen() {
-+    SceneView {
-+        rememberModelInstance(modelLoader, "models/model.glb")?.let { instance ->
-+            ModelNode(modelInstance = instance, scaleToUnits = 1.0f, autoAnimate = true)
-+        }
-+    }
-+}
-+```
-+
-+Inside `SceneView`, the scope provides `modelLoader` and the `ModelNode` composable.
-+No node import is needed. `io.github.sceneview.node.ModelNode` is the underlying class.
-+The safe call skips the node while the model loads or if loading fails.
-+
-+Check for newer releases in `https://repo1.maven.org/maven2/io/github/sceneview/sceneview/maven-metadata.xml`
-+or on `https://central.sonatype.com/artifact/io.github.sceneview/sceneview`.
-+Do not use search.maven.org for the version. Its stale index lists a 2.x release as current.
- 
- **SceneView 2.2.1 and older cannot ship app updates on Google Play from 1 February 2027.** They pull
- Filament 1.52 or older, whose `libfilament-jni.so` is aligned on 4 KB pages, and Google Play blocks
-@@ -52,24 +76,6 @@ Unchanged in 4.x: `rememberEngine()`, `rememberModelLoader(engine)`, `rememberCa
- `ARSceneView` create their own, and inside the block `engine` and `modelLoader` are in scope.
- Before/after code for the main changes: `https://sceneview.dev/docs/upgrading-from-2-3/`.
- 
--**A complete 4.x screen, 3D** (copy as is; `engine` and `modelLoader` are in scope inside the block):
--```kotlin
--import androidx.compose.foundation.layout.fillMaxSize
--import androidx.compose.runtime.Composable
--import androidx.compose.ui.Modifier
--import io.github.sceneview.SceneView
--import io.github.sceneview.rememberModelInstance
--
--@Composable
--fun ModelScreen() {
--    SceneView(modifier = Modifier.fillMaxSize()) {
--        rememberModelInstance(modelLoader, "models/model.glb")?.let { instance ->
--            ModelNode(modelInstance = instance, scaleToUnits = 1.0f, autoAnimate = true)
--        }
--    }
--}
--```
--
- **A complete 4.x screen, AR tap to place** (`arsceneview`; the model goes where the user taps a detected plane):
- ```kotlin
- import androidx.compose.foundation.layout.fillMaxSize
-@@ -264,8 +270,10 @@ Do not fall back to 2.x: its API (`Scene`, `ARScene`, class-based nodes) is a di
- ### Imports — copy these, do not guess packages
- Every top-level SceneView function lives in `io.github.sceneview` (3D) or `io.github.sceneview.ar` (AR). Node
- composables (`ModelNode`, `AnchorNode`, `CubeNode`, `LightNode`…) are members of the `SceneView { }` /
--`ARSceneView { }` content scope: they need **no import**. Do not write `import io.github.sceneview.ModelNode` (nor `io.github.sceneview.ar.AnchorNode`):
--no such top-level function exists, and the build fails with *Unresolved reference 'ModelNode'*.
-+`ARSceneView { }` content scope. They need **no import**.
-+`io.github.sceneview.node.ModelNode` and `io.github.sceneview.ar.node.AnchorNode` are the
-+underlying classes. Do not import them for these composables. There are no top-level
-+`io.github.sceneview.ModelNode` or `io.github.sceneview.ar.AnchorNode` functions.
- ```kotlin
- import io.github.sceneview.ModelLoadState
- import io.github.sceneview.SceneView
-@@ -7295,22 +7303,35 @@ fun InteractiveModel() {
- ### HDR environment with custom lighting
- 
- ```kotlin
-+import androidx.compose.foundation.layout.fillMaxSize
-+import androidx.compose.runtime.Composable
-+import androidx.compose.ui.Modifier
-+import io.github.sceneview.SceneView
-+import io.github.sceneview.createEnvironment
-+import io.github.sceneview.rememberEngine
-+import io.github.sceneview.rememberEnvironment
-+import io.github.sceneview.rememberEnvironmentLoader
-+import io.github.sceneview.rememberMainLightNode
-+import io.github.sceneview.rememberModelInstance
-+import io.github.sceneview.rememberModelLoader
-+
- @Composable
- fun CustomEnvironment() {
-     val engine = rememberEngine()
-     val modelLoader = rememb
-```
-
-**File**: `tools/check-docs-coherence.mjs` (modified, +12/-1)
-```diff
-@@ -29,6 +29,17 @@ for (const item of exceptions) {
-  check(!!item.reason, `${item.file}: version exception needs a reason`);
-  const k = key(item.file,item.version,item.context); expected.set(k,(expected.get(k)||0)+1);
- }
-+// GitHub renders these guides without the MkDocs hook. Only accept the
-+// release labels and coordinates managed by sync-versions.sh. Normalize
-+// them before matching historical versions elsewhere on the same line.
-+function normalizeRelease(name, source) {
-+ if (!['docs/docs/quickstart.md','docs/docs/upgrading-from-2-3.md'].includes(name)) return source;
-+ const version = read('gradle.properties').match(/^VERSION_NAME=(\S+)/m)?.[1];
-+ check(!!version, 'Missing VERSION_NAME in gradle.properties');
-+ return source.replaceAll(`**SceneView ${version}**`, '{{ sceneview_version }}')
-+  .replaceAll(`io.github.sceneview:sceneview:${version}"`, 'io.github.sceneview:sceneview:{{ sceneview_version }}"')
-+  .replaceAll(`io.github.sceneview:arsceneview:${version}"`, 'io.github.sceneview:arsceneview:{{ sceneview_version }}"');
-+}
- let pages=0, versions=0;
- function walk(dir) {
-  for (const entry of readdirSync(dir,{withFileTypes:true})) {
-@@ -50,7 +61,7 @@ function walk(dir) {
-    check(!/(?:implementation|api|compileOnly)\s*\(\s*project\s*\(\s*["']?:sceneview-/.test(block[2]), `${name}: monorepo project dependency in installation block`);
-   }
-   let fence=false;
--  for(const [i,line] of source.split('\n').entries()) {
-+  for(const [i,line] of normalizeRelease(name, source).split('\n').entries()) {
-    if(/^\s*(?:```|~~~)/.test(line))fence=!fence;
-    if(!fence) {
-     check(!/^\s*#\d{3,}\b/.test(line), `${name}:${i+1}: issue number parsed as a heading`);
+     @Test
 ```
 
 ---
 
-### Incident Patch 2: `5b9aefea` (2026-12-12)
-**Commit Message**: demo: French strings arrive with the app, About copy fixes (#5739)
+### Incident Patch 3: `e26c22b1` (2026-12-23)
+**Commit Message**: fix(ar): ARRecorder changes the camera only while the session is paused (#5970)
 
-* codex: tour-fixes
-
-Committed by the delegate parent: the sandbox left this work uncommitted.
-
-* codex: dock-fr
+* codex: recorder
 
 Committed by the delegate parent: the sandbox left this work uncommitted.
 
-* demo: French Home dock says Centrer for the recenter action
+* fix(ar): keep custom data flowing after a refused second start
 
-The Home dock's reset button recenters the view. It now has its own caption,
-viewer_dock_recenter (EN Reset, FR Centrer), so the shared Réinitialiser string used
-by other screens is unchanged. Art direction: Antigravity, 12/12.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* demo: keep the proven equal-slot Home dock, Centrer fits it
-
-The caption-sized dock layout failed HomeViewerDockTest in CI (captions reported as
-overflowing even at 411 dp). With the French caption now Centrer, the four equal slots
-from main fit in both languages, so this restores main's HomeViewerDock and its test.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ---------
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `samples/android-demo/build.gradle` (modified, +8/-6)
+**File**: `arsceneview/src/main/java/io/github/sceneview/ar/recording/ARRecorder.kt` (modified, +227/-158)
 ```diff
-@@ -258,12 +258,7 @@ android {
-         ignoreTestSources = true
-     }
-     androidResources {
--        // The demo apps ship in en-US only: source strings live in `values/`
--        // and there are no translated `values-<locale>/` folders. This filter
--        // also drops the translations AndroidX / Material ship inside their
--        // own AARs, which would otherwise render system-provided strings
--        // ("Cancel", "Show more") in the device language on a non-English
--        // phone while every demo string stayed English.
-+        // Keep the demo's English and French resources, including AndroidX and Material strings.
-         localeFilters += ['en-rUS', 'fr']
+@@ -20,9 +20,12 @@ import com.google.ar.core.CameraConfig
+ import com.google.ar.core.CameraConfigFilter
+ import com.google.ar.core.PlaybackStatus
+ import com.google.ar.core.RecordingConfig
++import com.google.ar.core.RecordingStatus
+ import com.google.ar.core.Session
+ import com.google.ar.core.Track
+ import com.google.ar.core.exceptions.RecordingFailedException
++import com.google.ar.core.exceptions.SessionNotPausedException
++import io.github.sceneview.ar.arcore.ARSession
+ import io.github.sceneview.ar.arcore.isClosedSession
+ import io.github.sceneview.ar.arcore.readUnlessClosed
+ import java.io.File
+@@ -70,10 +73,12 @@ import java.util.concurrent.atomic.AtomicReference
+  *
+  * ### Threading
+  *
+- * `attach`, `start` and `stop` may be called from any thread — the underlying [AtomicReference]
+- * makes the session pointer safe to publish across the render thread (where `onSessionUpdated`
+- * runs) and the UI thread (where the buttons live). The actual ARCore calls are synchronous;
+- * they're cheap (no blocking I/O), so calling from a UI handler is fine.
++ * Call recorder methods on the session's lifecycle thread, serialized with frame processing.
++ * A resolution change synchronously pauses the camera and resumes it only if it was running. Before `start` or
++ * `stop` changes the camera config, close all images acquired from the session (including
++ * `Frame.acquireCameraImage()`); ARCore cannot resume with an old image still open. The
++ * recorder does not own those images and cannot release them on the caller's behalf. Call
++ * after image-processing `use` blocks have completed, rather than from inside one.
+  *
+  * @see com.google.ar.core.Session.startRecording
+  * @see com.google.ar.core.Session.stopRecording
+@@ -125,23 +130,22 @@ public class ARRecorder {
+      */
+     public data class TrackHandle(val uuid: UUID, val mimeType: String)
  
-         // `.filamat` and `.ktx` are already compressed payloads — re-zipping
-@@ -274,6 +269,13 @@ android {
-         // runtime) — re-compressing it in the APK breaks `createFromOptions`.
-         noCompress 'filamat', 'ktx', 'task'
-     }
-+    // Install both languages with the base APK so a runtime locale change can resolve
-+    // the new strings on its first composition, even if Google Play is offline.
-+    bundle {
-+        language {
-+            enableSplit = false
-+        }
+-    private val sessionRef = AtomicReference<Session?>(null)
++    private sealed interface Lifecycle {
++        data object Idle : Lifecycle
++        data class Recording(val session: Session, val originalConfig: CameraConfig?) : Lifecycle
++        data class RestorePending(val session: Session, val originalConfig: CameraConfig) : Lifecycle
 +    }
-     packaging {
-         resources {
-             // Drop duplicate transitive licence / metadata files that several
-```
-
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/ModelViewerDemo.kt` (modified, +1/-1)
-```diff
-@@ -1186,7 +1186,7 @@ private fun SingleModelSection(
-             animationBarOpen = !animationBarOpen; logControl("animate")
-         }, selected = animationBarOpen, enabled = animationNames.isNotEmpty(),
-             caption = if (homeState != null) homeAnimateCaption() else stringResource(R.string.viewer_dock_animate))) else emptyList()) +
--            listOf(DockItem(Icons.Outlined.RestartAlt, stringResource(R.string.demo_settings_reset), {
-+            listOf(DockItem(Icons.Outlined.RestartAlt, stringResource(R.string.viewer_dock_recenter), {
-                 if (homeState != null && !homeStagePresented.value) return@DockItem
-                 logControl("recenter")
-                 roundTripRef.value?.recenter()
-```
-
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/hdpack/HdPackUi.kt` (modified, +1/-1)
-```diff
-@@ -174,7 +174,7 @@ fun HdPackSettingsRow() {
-             verticalArrangement = Arrangement.spacedBy(SceneViewTokens.Space.xs),
-         ) {
-             Text(
--                text = stringResource(R.string.hd_pack_settings_title, size),
-+                text = stringResource(R.string.hd_pack_settings_title, size.replace(' ', '\u00A0')),
-                 // Same row title as every About row (AboutActionRow): headline, not body.
-                 style = MaterialTheme.typography.titleMedium,
-                 color = MaterialTheme.colorScheme.onSurface,
-```
-
-**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/ui/home/HomeScene.kt` (modified, +1/-1)
-```diff
-@@ -92,7 +92,7 @@ internal fun HomeScene(
-                         DockItem(Icons.Outlined.WbSunny, stringResource(R.string.home_scene_light), {}),
-                         DockItem(Icons.Outlined.PlayCircle, stringResource(R.string.viewer_dock_animate), {},
-                             enabled = state.animationNames.isNotEmpty(), caption = homeAnimateCaption()),
--                        DockItem(Icons.Outlined.RestartAlt, stringResource(R.string.demo_settings_reset), {}),
-+                        DockItem(Icons.Outlined.RestartAlt, stringResource(R.string.viewer_dock_recenter), {}),
-                     ),
-                     dockAccent = DockItem(Icons.Filled.ViewInAr, stringResource(R.string.scan_result_view_ar), {}, enabled = state.arSupported != false && state.selectedModel.assetPath != null, inlineLabel = true),
-                 ) { HomeScenePoster(presented = false, frame = state.posterFrame(showroomIsDark())) }
-```
-
-**File**: `samples/android-demo/src/main/res/values-fr/strings_demo_model_viewer.xml` (modified, +1/-0)
-```diff
-@@ -29,6 +29,7 @@
-     <string name="viewer_lighting_show_environment">Afficher l\'environnement</string>
-     <string name="viewer_lighting_reset">Réinitialiser l\'éclairage</string>
-     <string name="viewer_dock_animate">Animer</string>
-+    <string name="viewer_dock_recenter">Centrer</string>
-     <string name="viewer_camera_distance">Distance de la caméra</string>
-     <string name="viewer_spin_scene">Faire tourner la scène</string>
-     <string name="viewer_animation_play">Lire</string>
-```
-
-**File**: `samples/android-demo/src/main/res/values-fr/strings_demo_splat_preview.xml` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- <?xml version="1.0" encoding="utf-8"?>
- <resources>
-     <string name="demo_splat_preview_title">Photographie 3D</string>
--    <string name="demo_splat_preview_subtitle">Explorez une capture photographique composée d\'éclaboussures gaussiennes</string>
-+    <string name="demo_splat_preview_subtitle">Explorez une capture photographique composée de splats gaussiens</string>
-     <string name="demo_splat_preview_loading">Ouverture du scan…</string>
-     <string name="demo_splat_preview_intro">Quelqu\'un s\'est promené autour de cette souche d\'arbre en filmant avec un téléphone. Il n\'y a ni modèle ni texture ici - le scan est stocké sous forme de points colorés, et c\'est ce que vous regardez.</string>
-     <string name="demo_splat_preview_points_label">Points tirés</string>
-```
-
-**File**: `samples/android-demo/src/main/res/values-fr/strings_hd_pack.xml` (modified, +2/-2)
-```diff
-@@ -1,13 +1,13 @@
- <?xml version="1.0" encoding="utf-8"?>
- <resources>
--    <string name="hd_pack_settings_title">Scènes HD · %1$s</string>
-+    <string name="hd_pack_settings_title">Scènes HD ·\u00A0%1$s</string>
-     <string name="hd_pack_settings_ready">Téléchargé</string>
-     <string name="hd_pack_settings_waiting_wifi">En attente du Wi-Fi</string>
-     <string name="hd_pack_settings_waiting_network">En attente d\'un réseau</string>
-     <string name="hd_pack_settings_not_downloaded">Non téléchargé</string>
-     <string name="hd_pack_settings_failed">Échec du téléchargement</string>
-     <string name="hd_pack_settings_downloading">Téléchargement de %1$d %%</string>
--    <string name="hd_pack_action_download">Téléchargez maintenant</string>
-+    <string name="hd_pack_action_download">Télécharger</string>
-     <string name="hd_pack_action_remove">Supprimer</string>
-     <string name="hd_pack_removed">Scènes HD supprimées · %1$s libéré</string>
-     <string name="hd_pack_dialog_title">Télécharger des scènes HD ?</string>
-```
-
-**File**: `samples/android-demo/src/main/res/values/strings_demo_model_viewer.xml` (modified, +1/-0)
-```diff
-@@ -53,6 +53,7 @@
-     <string name="viewer_lighting_show_environment">Show environment</string>
-     <string name="viewer_lighting_reset">Reset lighting</string>
-     <string name="viewer_dock_animate">Animate</string>
-+    <string name="viewer_dock_recenter">Reset</string>
-     <string name="viewer_camera_distance">Camera distance</string>
-     <string name="viewer_spin_scene">Spin scene</string>
-     <string name="viewer_animation_play">Play</string>
-```
-
----
-
-### Incident Patch 3: `cb7fd31a` (2026-12-12)
-**Commit Message**: release(ios-demo): 4.69.9 security-only build (#5751)
-
-* release(ios-demo): 4.69.9 security-only build
-
-4.69.8 is on sale with the Sketchfab token inside. Since #5515 the iOS demo
-reaches Sketchfab through the server proxy and main carries no token, so
-one more App Store build lets the token be revoked without breaking
-Explore for people who update. MARKETING_VERSION 4.69.9, and the last App
-Store build becomes 4.69.9 wherever 4.69.8 was recorded.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* changelog: fragment for the iOS demo 4.69.9 security-only build (#5751)
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `.claude/scripts/sync-versions.sh` (modified, +4/-3)
-```diff
-@@ -54,8 +54,9 @@ fi
- # Their install snippets must never follow the Android release version.
- EOL_VERSION="4.68.0"
- # The iOS/macOS demo app got App Store builds after the packages ended (4.69.7, then
--# 4.69.8 to refresh its listing in December 2026).
--IOS_DEMO_LAST_VERSION="4.69.8"
-+# 4.69.8 to refresh its listing in December 2026, then 4.69.9 as a security-only build
-+# that removes the Sketchfab token).
-+IOS_DEMO_LAST_VERSION="4.69.9"
- SOURCE_VERSION=$(grep '^VERSION_NAME=' "$REPO_ROOT/gradle.properties" | cut -d= -f2)
- if [ -z "$SOURCE_VERSION" ]; then
-     echo -e "${RED}FATAL: Cannot read VERSION_NAME from gradle.properties${NC}"
-@@ -648,7 +649,7 @@ fi
- # SceneViewDemo target ships to both — SUPPORTED_PLATFORMS includes macosx). It was a
- # release blind spot: the pipeline only bumped CURRENT_PROJECT_VERSION (the build
- # number), so every build since v4.9.0 reported marketing version 4.9.0 to the App
--# Store (issue #2085). Keep this at the last App Store build, 4.69.8
-+# Store (issue #2085). Keep this at the last App Store build, 4.69.9
- # (DEPRECATION.md), independently of the Android demo version.
- #
- # The 3-component `[0-9]+\.[0-9]+\.[0-9]+` regex deliberately skips the test target's
-```
-
-**File**: `.claude/scripts/test-sync-versions-eol.sh` (modified, +1/-1)
-```diff
-@@ -16,7 +16,7 @@ REPO = Path(sys.argv[1])
- BASH = sys.argv[2]
- del sys.argv[1:]
- EOL = "4.68.0"
--CURRENT = "4.69.8"
-+CURRENT = "4.69.9"
- FUTURE = "99.12.3-rc.1"
- URL = "https://github.com/sceneview/sceneview.git"
- PIN = f'.package(url: "{URL}", exact: "{EOL}")\n'
-```
-
-**File**: `DEPRECATION.md` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@ SceneView in a browser.
- | `SceneViewSwift` (Swift Package, iOS · macOS · visionOS) | 4.68.0 | No new releases |
- | `flutter_sceneview` (pub.dev) | 4.68.0 | No new releases; to be marked discontinued on pub.dev in December 2026 |
- | `@sceneview-sdk/react-native` (npm) | 4.68.0 | No new releases; to be marked deprecated on npm in December 2026 |
--| SceneView Demo for iOS and macOS (App Store) | 4.69.8 | No new builds after 4.69.8 (December 2026, to update the store listing; the app code is unchanged in substance) |
-+| SceneView Demo for iOS and macOS (App Store) | 4.69.9 | No new builds after 4.69.9 (December 2026: 4.69.8 updated the store listing; 4.69.9 (iOS demo): security-only build: Sketchfab token removed) |
  
- Unchanged: `io.github.sceneview:sceneview`, `arsceneview`, `sceneview-core` and `sceneview-compose` on Maven
- Central, `sceneview-web` on npm, and the `sceneview-mcp` server.
+-    /**
+-     * The session's camera config captured immediately before [start] swapped in a
+-     * higher-resolution one for `recordingResolution`. `null` when no swap happened — [stop]
+-     * only restores the config if this is non-null, so a [start] without `recordingResolution`
+-     * (or one where no matching config was found) leaves the session untouched on [stop].
+-     */
+-    private val previousCameraConfig = AtomicReference<CameraConfig?>(null)
++    private data class Failure(val state: State, val message: String)
+ 
+-    private var _state by mutableStateOf(State.IDLE)
++    private var sessionRef: Session? = null
++    private var lifecycle: Lifecycle by mutableStateOf(Lifecycle.Idle)
++    private var failure: Failure? by mutableStateOf(null)
+     private var _recordingFile by mutableStateOf<File?>(null)
+-    private var _errorMessage by mutableStateOf<String?>(null)
+ 
+     /** Current recorder state. Backed by a Compose `MutableState` — recompose-aware. */
+     public val state: State
+-        get() = _state
++        get() = failure?.state ?: if (lifecycle is Lifecycle.Recording) State.RECORDING else State.IDLE
+ 
+     /**
+      * The file currently being written (when [state] is [State.RECORDING]) or the most
+@@ -151,16 +155,17 @@ public class ARRecorder {
+         get() = _recordingFile
+ 
+     /**
+-     * Human-readable description of the last error, populated when [state] is [State.ERROR].
+-     * Cleared on the next successful [start].
++     * Human-readable error details, populated in [State.ERROR] or [State.IO_ERROR].
++     * Cleared on the next successful [start] or [clearError].
+      */
+     public val errorMessage: String?
+-        get() = _errorMessage
++        get() = failure?.message
+ 
+     /**
+      * Bind the recorder to an ARCore [Session]. Call this from `onSessionUpdated` (or any
+      * place where you have a live session reference) — passing the same session repeatedly
+-     * is a no-op, so wiring it on every frame is fine.
++     * is a no-op, so wiring it on every frame is fine. A replacement finalizes the old
++     * recording and restores its camera config if the old session is still open.
+      *
+      * Without an attached session, [start] returns `false` and transitions to [State.ERROR].
+      *
+@@ -176,56 +181,59 @@ public class ARRecorder {
+         ReplaceWith("recordFrame(session)"),
+     )
+     public fun attach(session: Session) {
+-        sessionRef.set(session)
++        bindSession(session)
+     }
+ 
+     /**
+-     * Stateless equivalent of [attach]: publishes the latest session reference each frame so
+-     * a subsequent [start] knows which session to record. Pass the same `session` you got from
+-     * `onSessionUpdated`. Calling this on every frame with the same session is a 
 ```
 
-**File**: `changelog.d/5751-ios-demo-security-build.md` (added, +2/-0)
+**File**: `arsceneview/src/test/java/io/github/sceneview/ar/recording/ARRecorderCameraConfigTest.kt` (modified, +486/-5)
+```diff
+@@ -1,30 +1,63 @@
+ package io.github.sceneview.ar.recording
+ 
++import android.util.Range
+ import android.util.Size
+ import com.google.ar.core.CameraConfig
++import com.google.ar.core.RecordingStatus
++import com.google.ar.core.exceptions.RecordingFailedException
+ import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
+ import org.junit.Assert.assertNull
++import org.junit.Assert.assertSame
++import org.junit.Assert.assertTrue
++import org.junit.Rule
+ import org.junit.Test
++import org.junit.rules.TemporaryFolder
+ import org.junit.runner.RunWith
+ import org.robolectric.RobolectricTestRunner
+ import org.robolectric.annotation.Config
++import java.io.File
+ 
+ /**
+- * JVM unit tests for [ARRecorder.pickCameraConfig] — the pure camera-config selection
+- * logic behind the `recordingResolution` parameter added in
++ * JVM tests for camera-config selection and paused resolution changes, behind the
++ * `recordingResolution` parameter added in
+  * [#1065](https://github.com/sceneview/sceneview/issues/1065).
+  *
+  * [CameraConfig] declares a `protected CameraConfig()` no-arg constructor, so a test double
+  * subclass can stub the JNI-backed `getImageSize()` without an emulator. `getImageSize()`
+  * returns an [android.util.Size], itself shadowed by Robolectric.
+  */
+ @RunWith(RobolectricTestRunner::class)
+-@Config(manifest = Config.NONE)
++@Config(
++    manifest = Config.NONE,
++    shadows = [
++        ARRecorderTest.ShadowRecordingConfig::class,
++        ARRecorderTest.ShadowCameraConfigFilter::class,
++    ],
++)
+ class ARRecorderCameraConfigTest {
+ 
+-    /** [CameraConfig] test double: stubs only the image size the selector reads. */
+-    private class FakeCameraConfig(private val size: Size) : CameraConfig() {
++    @get:Rule
++    val temporaryFolder = TemporaryFolder()
++
++    private val outFile: File get() = File(temporaryFolder.root, "session.mp4")
++
++    /** Separate wrappers can describe exactly the same ARCore configuration. */
++    private class FakeCameraConfig(
++        private val size: Size,
++        private val id: String = "0",
++        private val texture: Size = Size(1920, 1080),
++        private val fps: Range<Int> = Range(30, 30),
++        private val depth: CameraConfig.DepthSensorUsage = CameraConfig.DepthSensorUsage.DO_NOT_USE,
++        private val stereo: CameraConfig.StereoCameraUsage = CameraConfig.StereoCameraUsage.DO_NOT_USE,
++    ) : CameraConfig() {
+         override fun getImageSize(): Size = size
++        override fun getCameraId(): String = id
++        override fun getTextureSize(): Size = texture
++        override fun getFpsRange(): Range<Int> = fps
++        override fun getFacingDirection(): CameraConfig.FacingDirection = CameraConfig.FacingDirection.BACK
++        override fun getDepthSensorUsage(): CameraConfig.DepthSensorUsage = depth
++        override fun getStereoCameraUsage(): CameraConfig.StereoCameraUsage = stereo
+         override fun toString(): String = "FakeCameraConfig(${size.width}x${size.height})"
+     }
+ 
+@@ -88,4 +121,452 @@ class ARRecorderCameraConfigTest {
+         val picked = ARRecorder.pickCameraConfig(configs, Size(320, 240))!!
+         assertEquals(config(1280, 720).imageSize, picked.imageSize)
+     }
++
++    @Test
++    fun `active session changes resolution before recording and restores it after stopping`() {
++        val low = config(640, 480)
++        val high = config(1920, 1080)
++        // Start from the second supported resolution, as on the AR bench regression case.
++        val session = ARRecorderTest.FakeSession(
++            supportedCameraConfigs = listOf(low, high),
++            initialCameraConfig = high,
++            isRunning = true,
++        )
++        val recorder = ARRecorder()
++
++        assertTrue(recorder.start(session, outFile, recordingResolution = low.imageSize))
++        assertEquals(ARRecorder.State.RECORDING, recorder.state)
++        assertEquals(low.imageSize, session.cameraConfig.imageSize)
++        assertTrue(session.isRunning)
++        assertEquals(listOf("pause", "camera:640x480", "resume", "start"), session.events)
++
++        assertEquals(outFile, recorder.stop())
++        assertSame(high, session.cameraConfig)
++        assertTrue(session.isRunning)
++        assertEquals(ARRecorder.State.IDLE, recorder.state)
++        assertEquals(
++            listOf("pause", "camera:640x480", "resume", "start", "stop",
++                "pause", "camera:1920x1080", "resume"),
++            session.events,
++        )
++    }
++
++    @Test
++    fun `an already paused session stays paused on both start and stop`() {
++        val low = config(640, 480)
++        val high = config(1920, 1080)
++        val session = ARRecorderTest.FakeSession(supportedCameraConfigs = listOf(low, high))
++        val recorder = ARRecorder()
++
++        assertTrue(recorder.start(session, outFile, recordingResolution = high.imageSize))
++        assertFalse(session.isRunning)
++        recorder.stop()
++
++        assertSame(low, session.cameraConfig)
++        assertFals
+```
+
+**File**: `arsceneview/src/test/java/io/github/sceneview/ar/recording/ARRecorderTest.kt` (modified, +298/-27)
+```diff
+@@ -1,13 +1,19 @@
+ package io.github.sceneview.ar.recording
+ 
++import android.content.Context
++import android.hardware.display.DisplayManager
+ import android.util.Size
++import android.view.Display
++import android.view.WindowManager
+ import android.view.Surface
+ import com.google.ar.core.CameraConfig
+ import com.google.ar.core.CameraConfigFilter
+ import com.google.ar.core.PlaybackStatus
+ import com.google.ar.core.RecordingConfig
++import com.google.ar.core.RecordingStatus
+ import com.google.ar.core.Session
+ import com.google.ar.core.exceptions.RecordingFailedException
++import com.google.ar.core.exceptions.SessionNotPausedException
+ import org.junit.After
+ import org.junit.Assert.assertEquals
+ import org.junit.Assert.assertFalse
+@@ -18,7 +24,11 @@ import org.junit.Assert.assertTrue
+ import org.junit.Before
+ import org.junit.Test
+ import org.junit.runner.RunWith
++import io.github.sceneview.ar.DeferredCameraPause
++import io.github.sceneview.ar.arcore.ARSession
+ import org.robolectric.RobolectricTestRunner
++import org.robolectric.RuntimeEnvironment
++import org.robolectric.shadow.api.Shadow
+ import org.robolectric.annotation.Config
+ import org.robolectric.annotation.Implementation
+ import org.robolectric.annotation.Implements
+@@ -272,11 +282,6 @@ class ARRecorderTest {
+ 
+     @Test
+     fun `stop while IDLE leaves state IDLE and surfaces no error`() {
+-        // Note: with an attached session, stop() forwards to session.stopRecording()
+-        // unconditionally — there is no internal IDLE guard. The user-visible contract
+-        // ("safe to call when idle — it's a no-op") relies on ARCore tolerating the
+-        // call, so what we pin down here is the recorder's externally observable
+-        // behaviour: state stays IDLE and no error is raised.
+         val recorder = ARRecorder()
+         val session = FakeSession()
+         recorder.attach(session)
+@@ -286,6 +291,7 @@ class ARRecorderTest {
+         assertNull(returned)
+         assertEquals(ARRecorder.State.IDLE, recorder.state)
+         assertNull(recorder.errorMessage)
++        assertEquals(0, session.stopRecordingCount)
+     }
+ 
+     @Test
+@@ -297,33 +303,118 @@ class ARRecorderTest {
+         assertEquals(ARRecorder.State.IDLE, recorder.state)
+     }
+ 
+-    // ── Double-start path (relies on ARCore throwing) ────────────────────────
++    // ── Double-start path ──────────────────────────────────────────────────
+ 
+     @Test
+-    fun `start while already RECORDING surfaces RecordingFailedException as ERROR`() {
++    fun `start while already RECORDING returns ERROR without a second native start`() {
+         val recorder = ARRecorder()
+-        // First start succeeds; second start triggers the configured failure on
+-        // session.startRecording() — exactly the path the production class catches.
+-        val session = FakeSession(
+-            // After the first call, flip to throwing.
+-            startRecordingException = lazy { RecordingFailedException("already recording") },
+-            failOnStartRecordingFromCall = 2,
+-        )
++        val session = FakeSession()
+         recorder.attach(session)
+         assertTrue(recorder.start(outFile))
+ 
+         val secondAttempt = recorder.start(outFile)
+ 
+         assertFalse(secondAttempt)
++        assertEquals(1, session.startRecordingCount)
+         assertEquals(ARRecorder.State.ERROR, recorder.state)
+         val msg = recorder.errorMessage
+         assertNotNull(msg)
+         assertTrue(
+-            "expected message to surface the underlying failure, got: $msg",
++            "expected message to explain the duplicate start, got: $msg",
+             msg!!.contains("already recording", ignoreCase = true),
+         )
+     }
+ 
++    @Test
++    fun `a refused second start does not interrupt the custom data of the running take`() {
++        val recorder = ARRecorder()
++        val session = FakeSession()
++        assertTrue(recorder.start(session, outFile))
++        // ARCore's Track is native: registered after the start, it never reaches the config.
++        val track = recorder.addTrack(java.util.UUID.randomUUID(), "application/octet-stream")
++        assertFalse(recorder.start(outFile))
++
++        val written = mutableListOf<java.util.UUID>()
++        val frame = object : com.google.ar.core.Frame() {
++            override fun recordTrackData(uuid: java.util.UUID, data: java.nio.ByteBuffer) {
++                written += uuid
++            }
++        }
++        assertTrue(recorder.recordTrack(track, frame, java.nio.ByteBuffer.allocate(1)))
++        assertEquals(listOf(track.uuid), written)
++    }
++
++    @Test
++    fun `native auto stop permits another take with or without a resumed frame`() {
++        for (pollFrame in listOf(false, true)) {
++            val recorder = ARRecorder()
++            val session = FakeSession(isRunning = true)
++            val nextFile = File(tempDir, "next.mp4")
++            assertTrue(recorder.start(session, outFile))
++            assertEquals(RecordingStatus.OK, ses
+```
+
+**File**: `changelog.d/5533-ar-recorder-camera-config.md` (added, +2/-0)
 ```diff
 @@ -0,0 +1,2 @@
-+<!-- category: Security -->
-+- **iOS demo 4.69.9, a security-only build.** 4.69.8 shipped before #5515 and still carried the Sketchfab token; 4.69.9 is built from main, where Sketchfab goes through the server proxy, so the token can be revoked. DEPRECATION.md records 4.69.9 as the last App Store build. The SDK is unchanged.
-```
-
-**File**: `docs/docs/end-of-life.md` (modified, +1/-1)
-```diff
-@@ -9,7 +9,7 @@ SceneViewSwift (iOS, macOS and visionOS), `flutter_sceneview` and
- They receive no new releases and are not recommended for new projects.
- Published versions remain available; the source remains under the Apache 2.0 license.
- 
--The Apple demo app separately ended at 4.69.8. Existing installations keep working.
-+The Apple demo app separately ended at 4.69.9. Existing installations keep working.
- 
- For an existing integration, keep the frozen package or fork its source. For new Apple
- apps, use RealityKit and ARKit, or Quick Look for a single USDZ model. Flutter and React
-```
-
-**File**: `gpt/knowledge-overview.md` (modified, +1/-1)
-```diff
-@@ -1327,7 +1327,7 @@ sv.deviceTier();                                   // { tier, detected, mobile,
- | Android | Filament | Jetpack Compose | `samples/android-demo` | Stable |
- | Android TV | Filament | Compose TV | `samples/android-tv-demo` | Alpha |
- | Android XR | Filament + SceneCore | Compose for XR | -- | Planned |
--| iOS | RealityKit | SwiftUI | `samples/ios-demo` | End of life — [package 4.68.0, demo app 4.69.8](https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md) |
-+| iOS | RealityKit | SwiftUI | `samples/ios-demo` | End of life — [package 4.68.0, demo app 4.69.9](https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md) |
- | macOS | RealityKit | SwiftUI | via SceneViewSwift | End of life — [4.68.0 is the last release](https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md) |
- | visionOS | RealityKit | SwiftUI | via SceneViewSwift | End of life — [4.68.0 is the last release](https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md) |
- | Web | Filament.js + WebXR | Kotlin/JS | `samples/web-demo` | Alpha |
++<!-- category: Fixed -->
++- **`ARRecorder` records at the resolution you ask for, and gives the camera back ([#5970](https://github.com/sceneview/sceneview/pull/5970)).** The camera configuration is changed while the ARCore session is paused, as ARCore requires, and restored however the recording ends. A recording error stays visible until the next successful start or `clearError()`.
 ```
 
 **File**: `llms.txt` (modified, +1/-1)
 ```diff
-@@ -11283,7 +11283,7 @@ Backpressure is absorbed by `rateHz`. Wire format: JSON-lines consumed by
- | Android | Filament | Jetpack Compose | `samples/android-demo` | Stable |
- | Android TV | Filament | Compose TV | `samples/android-tv-demo` | Alpha |
- | Android XR | Filament + SceneCore | Compose for XR | -- | Planned |
--| iOS | RealityKit | SwiftUI | `samples/ios-demo` | End of life — [package 4.68.0, demo app 4.69.8](https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md) |
-+| iOS | RealityKit | SwiftUI | `samples/ios-demo` | End of life — [package 4.68.0, demo app 4.69.9](https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md) |
- | macOS | RealityKit | SwiftUI | via SceneViewSwift | End of life — [4.68.0 is the last release](https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md) |
- | visionOS | RealityKit | SwiftUI | via SceneViewSwift | End of life — [4.68.0 is the last release](https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md) |
- | Web | Filament.js | Kotlin/JS | `samples/web-demo` | Alpha |
-```
-
-**File**: `samples/README.md` (modified, +1/-1)
-```diff
-@@ -193,7 +193,7 @@ fun MultiModelScene() {
- | `android-demo/` | Android (Jetpack Compose) | `./gradlew :samples:android-demo:bundleRelease` | ✓ |
- | `android-tv-demo/` | Android TV | `./gradlew :samples:android-tv-demo:assembleDebug` | ✓ |
- | `android-auto-demo/` | Android Auto (parked app) — prototype, not verified in a car | `./gradlew :samples:android-auto-demo:assembleDebug` | |
--| `ios-demo/` | iOS (SwiftUI) — end of life: SceneViewSwift 4.68.0 is the last SDK release and 4.69.8 the last App Store build ([DEPRECATION.md](../DEPRECATION.md)) | `open samples/ios-demo/SceneViewDemo.xcodeproj` | |
-+| `ios-demo/` | iOS (SwiftUI) — end of life: SceneViewSwift 4.68.0 is the last SDK release and 4.69.9 the last App Store build ([DEPRECATION.md](../DEPRECATION.md)) | `open samples/ios-demo/SceneViewDemo.xcodeproj` | |
- | `web-demo/` | Web (static site + Filament.js) | `cd samples/web-demo && cp ../../website-static/js/sceneview.js site/js/sceneview.js && npx http-server site -p 8080` — see [`web-demo/README.md`](web-demo/README.md) | |
- | `desktop-demo/` | Desktop (Compose) — `SceneViewer` via filament-kmp, JDK 21+ | `./gradlew :samples:desktop-demo:run` | |
- | `flutter-demo/` | Flutter — end of life, 4.68.0 is the last release ([DEPRECATION.md](../DEPRECATION.md)) | `cd samples/flutter-demo && flutter build apk --debug` | |
+@@ -7101,7 +7101,7 @@ fun ARRecord() {
+ 
+ `ARRecorder.state`, `recorder.errorMessage`, and `recorder.recordingFile` are all `MutableState`-backed under the hood — read them from a `@Composable` and Compose recomposes / `LaunchedEffect` re-keys when they change. The composable auto-stops on dispose. After `stop()`, `recorder.recordingFile` keeps pointing at the last MP4 so the caller can list / share / replay it.
+ 
+-`ARRecorder.start(file, recordingRotation = null, recordingResolution = null)` — ARCore writes the **CPU image stream** into the MP4, whose stock default is the device's *lowest*-resolution config (often 640×480 on Pixels). `ARSceneView`'s `sessionCameraConfig` now defaults to `highestResolutionCameraConfig`, so every recording captures at the full back-camera resolution without opt-in. To force a specific size, pass `recorder.start(file, recordingResolution = android.util.Size(1920, 1080))` — the recorder applies the closest supported BACK-facing, 30 FPS `CameraConfig` before recording starts.
++`ARRecorder.start(file, recordingRotation = null, recordingResolution = null)` — ARCore writes the **CPU image stream** into the MP4, whose stock default is the device's *lowest*-resolution config (often 640×480 on Pixels). `ARSceneView`'s `sessionCameraConfig` now defaults to `highestResolutionCameraConfig`, so every recording captures at the full back-camera resolution without opt-in. To force a specific size, pass `recorder.start(file, recordingResolution = android.util.Size(1920, 1080))` — the recorder applies the closest supported BACK-facing, 30 FPS `CameraConfig` before recording starts. The recorder pauses a running session for camera-config changes and restores the prior config on stop or detach, including disposal after native auto-stop. Release acquired camera images before starting or stopping. Recording errors remain visible until the next successful start or `clearError()`.
+ 
+ ### Auto-stop after N seconds
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5814** (2026-12-15): demo: Back from a linked Cosmos no longer flashes white before Home (@ThomasGorisse)
-- **PR #5813** (2026-12-15): demo: Cosmos no longer flashes a close-up star when switching from Galaxy to Gravity (@ThomasGorisse)
-- **PR #5812** (2026-12-15): demo: Model Viewer Back returns to the watch on the first try after Animate (@ThomasGorisse)
-- **PR #5808** (2026-12-15): demo: Model Viewer reframes at once when the screen rotates (@ThomasGorisse)
-- **PR #5807** (2026-12-15): demo: Samples and About never show through the Home model; a tap outside search closes the keyboard (@ThomasGorisse)
-- **PR #5806** (2026-12-15): demo: Home dock and demo rail labels fit at large text sizes (@ThomasGorisse)
+- **PR #5983** (2026-12-23): site: link the browser STL and 3MF viewer from the home page (@ThomasGorisse)
+- **PR #5981** (2026-12-23): fix(demo): filming a scan leaves the result where it was (@ThomasGorisse)
+- **PR #5977** (2026-12-23): fix(demo): 3D Scan says when no depth comes, and not during a long fusion (@ThomasGorisse)
+- **PR #5976** (2026-12-23): fix(demo): a scanned cupboard, shelf or outdoor area has far fewer holes (@ThomasGorisse)
+- **PR #5975** (2026-12-23): release(ios-demo): 4.69.10, the AR View tab no longer freezes (#5328) (@ThomasGorisse)
+- **PR #5974** (2026-12-23): feat(demo): "Get the code" opens the demo's recipe page (@ThomasGorisse)
 
 ---
 
@@ -2237,56 +2358,33 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: SceneView 4.x first in llms.txt, llms-full.txt, README and quickstart
+## X. mcp): the hosted server lists only tools it can run
 
 **RULE**:
-When implementing operations in `.claude/scripts/sync-versions.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sceneview/sceneview. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/5963-mcp-hosted-android-docs.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sceneview/sceneview. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f189fdb4`: docs: SceneView 4.x first in llms.txt, llms-full.txt, README and quickstart. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `df479392`: mcp): the hosted server lists only tools it can run. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/scripts/sync-versions.sh`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/5963-mcp-hosted-android-docs.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-# GitHub shows raw Markdown, so these two guides pin the release in both
-# Gradle and **SceneView X.Y.Z** labels. Keep the 2.x/3.x "before" examples.
-# migration.md uses the MkDocs token and has ONLY historical literal coordinates.
-ANDROID_GUIDES="docs/docs/quickstart.md docs/docs/upgrading-from-2-3.md"
-for docfile in $ANDROID_GUIDES; do
-    F="$REPO_ROOT/$docfile"
-    [ -f "$F" ] || continue
-    for V in $(grep -oE '(io\.github\.sceneview:(ar)?sceneview:|\*\*SceneView )[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?' "$F" \
-        | grep -vE ':[23]\.' | sed -E 's/^.*[: ]//' | sort -u || true); do
-        add_check "$docfile (Android release)" "$V"
-    done
-done
-MAVEN_DOCS="docs/docs/index.md docs/docs/llms-full.txt docs/docs/cheatsheet.md docs/docs/platforms.md docs/docs/android-xr.md docs/prompts/cinematic-hero.md"
-for docfile in $MAVEN_DOCS; do
-        V=$(grep -oE 'sceneview(-web)?@v?[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?' "$F" | sed -E 's/^.*@v?//' | head -1 || echo "NOT FOUND")
-        for docfile in $ANDROID_GUIDES; do
-            F="$REPO_ROOT/$docfile"
-            if [ -f "$F" ] && grep -Fq "**SceneView $OLD_V**" "$F"; then
-                _sed_inplace "s/\*\*SceneView $OLD_V_RE
+<!-- category: Fixed -->
+- **The hosted MCP server lists only tools it can run.** `search_android_docs` and `fetch_android_doc` call Google's `android` CLI, which the server at `mcp.sceneview.dev` cannot start, so every call failed with an internal error. They stay in the local `sceneview-mcp` package.
+- **MCP tool descriptions say what each tool does and nothing else.** They no longer tell the assistant when to call a tool or point it at another one, as the Claude directory asks.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-for docfile in docs/docs/index.md docs/docs/quickstart.md docs/docs/llms-full.txt docs/docs/cheatsheet.md docs/docs/platforms.md docs/docs/migration.md docs/docs/android-xr.md docs/prompts/cinematic-hero.md; do
-        V=$(grep -oE 'sceneview(-web)?@v?[0-9]+\.[0-9]+\.[0-9]+' "$F" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1 || echo "NOT FOUND")
-        for docfile in llms.txt README.md CLAUDE.md docs/docs/index.md docs/docs/quickstart.md docs/docs/llms-full.txt docs/docs/cheatsheet.md docs/docs/platforms.md docs/docs/migration.md docs/docs/android-xr.md docs/prompts/cinematic-hero.md; do
-        if grep -qE "Maven artifacts \(version [0-9]+\.[0-9]+\.[0-9]+\)" "$LLMS" && \
-            _sed_inplace "s/Maven artifacts (version $SEMVER)/Maven artifacts (version $SOURCE_VERSION)/" "$LLMS"
-           ! grep -q "Package: \`sceneview-web\` v$SOURCE_VERSION" "$LLMS"; then
-            _sed_inplace "s/Package: \(.\)sceneview-web\(.\) v$SEMVER/Package: \1sceneview-web\2 v$SOURCE_VERSION/" "$LLMS"
-       
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f189fdb4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `df479392` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

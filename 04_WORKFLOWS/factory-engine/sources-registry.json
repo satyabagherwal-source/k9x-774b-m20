@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T03:37:00.909Z",
-    "lastVerified": "2026-12-23T03:37:00.909Z",
+    "lastChecked": "2026-12-23T03:50:33.728Z",
+    "lastVerified": "2026-12-23T03:50:33.729Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -244,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-23T02:58:44.563Z",
+    "lastChecked": "2026-12-23T03:50:25.915Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-23T02:58:44.563Z"
+    "lastVerified": "2026-12-23T03:50:25.915Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1348,9 +1348,9 @@
   "ajeetdsouza-zoxide": {
     "name": "zoxide",
     "officialUrl": "https://github.com/ajeetdsouza/zoxide",
-    "lastChecked": "2026-12-21T10:52:10.066Z",
+    "lastChecked": "2026-12-23T03:50:10.690Z",
     "revisionIdentifier": "155acd3c",
-    "lastVerified": "2026-12-21T10:52:10.066Z"
+    "lastVerified": "2026-12-23T03:50:10.690Z"
   },
   "hf-contrastive-lm-clm-v0.1-8b": {
     "name": "Contrastive-LM/CLM-v0.1-8B",
@@ -2015,22 +2015,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "cilium-cilium": {
-    "name": "cilium",
+    "name": "cilium/cilium",
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-22T20:57:13.752Z",
-    "lastVerified": "2026-12-22T20:57:13.752Z",
+    "lastChecked": "2026-12-23T03:50:25.355Z",
+    "lastVerified": "2026-12-23T03:50:25.355Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "7c36e699e22d10f53eab10af89dc29fb456b0b8ebf52daf37de0ca3140fdc420",
+    "contentHash": "f0accea029a7a22a5b5698f6610cb33e34299c5e86d7bbf711b93bede339eb83",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "1741f0c3"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "zilliztech-claude-context": {
     "name": "claude-context",
@@ -5264,12 +5263,12 @@
     "lastVerified": "2026-12-20T15:59:19.160Z"
   },
   "infracost-infracost": {
-    "name": "infracost/infracost",
+    "name": "infracost",
     "officialUrl": "https://github.com/infracost/infracost",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-21T23:05:18.267Z",
-    "lastVerified": "2026-12-21T23:05:18.267Z",
+    "lastChecked": "2026-12-23T03:50:18.210Z",
+    "lastVerified": "2026-12-23T03:50:18.210Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-infracost-infracost",
@@ -5278,7 +5277,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "5179e435"
   },
   "orbitinghail-sqlsync": {
     "name": "sqlsync",
@@ -7207,14 +7207,14 @@
     "officialUrl": "https://github.com/dragonflydb/dragonfly",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-21T20:30:34.610Z",
-    "lastVerified": "2026-12-21T20:30:34.610Z",
+    "lastChecked": "2026-12-23T03:50:27.498Z",
+    "lastVerified": "2026-12-23T03:50:27.498Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dragonflydb-dragonfly",
-    "contentHash": "b51151296a9a008672e8af85f2bf029097af733c01c3df12ed8c59119456dfd8",
+    "contentHash": "1c1d9b6d1b8a9cd248fb5bcf7c33341c5af73aa13e068767fd278813cf701914",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12678,14 +12678,14 @@
     "officialUrl": "https://github.com/sceneview/sceneview",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-19T16:11:43.719Z",
-    "lastVerified": "2026-12-19T16:11:43.719Z",
+    "lastChecked": "2026-12-23T03:50:19.889Z",
+    "lastVerified": "2026-12-23T03:50:19.889Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sceneview-sceneview",
-    "contentHash": "5a3145090b7c4561aeaf7935a0e25a4042ec16f892a94411f0cccb0440b0361b",
+    "contentHash": "e054b91746849bb818883b7d75e52b0a0ae38b11583da729e642bc660aee8c29",
     "promotedRulesCount": 1,
-    "recentFixesCount": 11,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14664,12 +14664,12 @@
     "officialUrl": "https://huggingface.co/Comfy-Org/RelayVSR",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-17T05:11:06.970Z",
-    "lastVerified": "2026-12-17T05:11:06.970Z",
+    "lastChecked": "2026-12-23T03:50:13.275Z",
+    "lastVerified": "2026-12-23T03:50:13.275Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-comfy-org-relayvsr",
-    "contentHash": "0c74597df454fe20f21110ff3c18feba4e3ffaac2b35beecc576d28ba21d1f32",
+    "contentHash": "56c0d02a414102e5b589e062bb4d231a1ded189f61b66abf6b90c91357a46676",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

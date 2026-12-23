@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T03:36:57.047Z",
+  "last_updated": "2026-12-23T03:50:29.501Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "7c36e699e22d10f53eab10af89dc29fb456b0b8ebf52daf37de0ca3140fdc420",
-      "verified_at": "2026-12-22T12:55:11.355Z",
+      "content_hash": "f0accea029a7a22a5b5698f6610cb33e34299c5e86d7bbf711b93bede339eb83",
+      "verified_at": "2026-12-23T03:50:27.425Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T12:55:11.355Z"
+      "last_updated": "2026-12-23T03:50:27.425Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -9306,14 +9306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflydb-dragonfly",
-      "content_hash": "b51151296a9a008672e8af85f2bf029097af733c01c3df12ed8c59119456dfd8",
-      "verified_at": "2026-12-21T20:30:36.544Z",
+      "content_hash": "1c1d9b6d1b8a9cd248fb5bcf7c33341c5af73aa13e068767fd278813cf701914",
+      "verified_at": "2026-12-23T03:50:29.501Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T20:30:36.544Z"
+      "last_updated": "2026-12-23T03:50:29.501Z"
     },
     "danielpetho/fancy": {
       "repository": "danielpetho/fancy",
@@ -18441,14 +18441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sceneview-sceneview",
-      "content_hash": "5a3145090b7c4561aeaf7935a0e25a4042ec16f892a94411f0cccb0440b0361b",
-      "verified_at": "2026-12-19T16:11:45.371Z",
+      "content_hash": "e054b91746849bb818883b7d75e52b0a0ae38b11583da729e642bc660aee8c29",
+      "verified_at": "2026-12-23T03:50:21.942Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T16:11:45.371Z"
+      "last_updated": "2026-12-23T03:50:21.942Z"
     },
     "tencent/Qwen3.8-27B-DSpine-b16": {
       "repository": "tencent/Qwen3.8-27B-DSpine-b16",
@@ -18606,14 +18606,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-relayvsr",
-      "content_hash": "0c74597df454fe20f21110ff3c18feba4e3ffaac2b35beecc576d28ba21d1f32",
-      "verified_at": "2026-12-17T05:11:07.946Z",
+      "content_hash": "56c0d02a414102e5b589e062bb4d231a1ded189f61b66abf6b90c91357a46676",
+      "verified_at": "2026-12-23T03:50:14.446Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T05:11:07.946Z"
+      "last_updated": "2026-12-23T03:50:14.446Z"
     },
     "Zyphra/ZONOS3-Mini": {
       "repository": "Zyphra/ZONOS3-Mini",

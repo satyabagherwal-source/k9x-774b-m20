@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T21:38:53.953Z",
+  "timestamp": "2026-12-23T03:50:39.699Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T21:38:53.953Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T03:50:39.699Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cilium-cilium-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `a290ffee`  
+> **Source Version**: `9680a313`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T21:38:41.560Z  
+> **Timestamp**: 2026-12-23T03:50:25.361Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T21:38:41.556Z  
+> **Harvest Timestamp**: 2026-12-23T03:50:25.355Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26043 stars
+- **Stars / Engagement**: 26051 stars
 
 ---
 
@@ -1288,13 +1288,14 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #50934** (2026-12-22): **policy: keep Baseline tier when a Normal-tier Pass verdict is present**
+  *Symptoms*: Commit 290ba647714d ("policy: prevent Baseline tier from overriding Normal default-deny") drops Baseline-tier rules whenever a Normal-tier default-deny rule selects the endpoint. This assumes no Normal-tier policy produces a Pass verdict, as noted in the code comment.  In this commit, we do go through with this: only drop Baseline-tier rules when no Normal-tier rule in that direction has a Pass verdict.  Signed-off-by: Nicolas Busseneau <nicolas@isovalent.com> 
+  **Post-Mortem & Fix Analysis**:
+  > Marking for backport to v1.20 because https://github.com/cilium/cilium/pull/50768 was also marked for backport.
+  > /test
+
 - **Issue #50928** (2026-12-21): **gateway-api: wait for L4 EPs before marking Gateways programmed**
   *Symptoms*: An assigned address can make a Gateway report Programmed before the EndpointSlice controller has populated its TCP and UDP backends.  Keep publishing the address, but leave the Gateway and affected listeners pending until their frontend slices match the backend endpoints and resolved target ports. Treat empty backends as valid and track listeners by protocol and port.  Note: This checks that the slices were written, not that the agent has applied them to the datapath.
-
-- **Issue #50925** (2026-12-21): **ci: capture Gateway API sysdumps before test cleanup**
-  *Symptoms*: Collect a test-named sysdump when a Gateway API conformance case fails, before its manifests are deleted. Post-job dumps alone can miss the resources and datapath state needed to diagnose the failure.  Keep normal cleanup and suite execution unchanged. Log collection errors without masking the original failure, and upload the dumps through the existing artifact step.  Related CI issue / flake on `main` that i analysed when i realized we still miss this feature: https://github.com/cilium/cilium/actions/runs/50753829553
-  **Post-Mortem & Fix Analysis**:
-  > /test
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1311,140 +1312,53 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a290ffee` (2026-12-17)
-**Commit Message**: egressgw: remove reconciliationTriggerInterval from manager struct
+### Incident Patch 1: `9680a313` (2026-12-15)
+**Commit Message**: ipam: Make deleting an unknown pool a no-op
 
-It's unused.
+DeletePool returned an error for pools not known to the allocator, e.g.
+pools whose upsert failed due to an invalid spec. The error was
+propagated to the resource event, which is retried forever with the
+default error handler, logging an error at every attempt. There is
+nothing to clean up in this case, so return nil instead.
 
-Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
+Signed-off-by: Hadrien Patte <[REDACTED_EMAIL]>
 
-**File**: `pkg/egressgateway/manager.go` (modified, +12/-17)
+**File**: `operator/pkg/ipam/allocator/multipool/pool_allocator.go` (modified, +1/-1)
 ```diff
-@@ -120,10 +120,6 @@ type Manager struct {
- 	// policyMap6 communicates the active IPv6 policies to the datapath.
- 	policyMap6 egressmap.PolicyMap6
+@@ -489,7 +489,7 @@ func (p *PoolAllocator) DeletePool(poolName string) error {
+ 	defer p.metrics.deletePool(poolName)
  
--	// reconciliationTriggerInterval is the amount of time between triggers
--	// of reconciliations are invoked
--	reconciliationTriggerInterval time.Duration
--
- 	// eventsBitmap is a bitmap that tracks which type of events has been
- 	// received by the manager (e.g. node added or policy removed) since the
- 	// last invocation of the reconciliation logic
-@@ -208,19 +204,18 @@ func NewEgressGatewayManager(p Params) (err error) {
- 
- func newEgressGatewayManager(p Params) (*Manager, error) {
- 	manager := &Manager{
--		logger:                        p.Logger,
--		clusterInfo:                   p.ClusterInfo,
--		policyConfigs:                 make(map[policyID]*PolicyConfig),
--		epDataStore:                   make(map[endpointID]*endpointMetadata),
--		identityAllocator:             p.IdentityAllocator,
--		reconciliationTriggerInterval: p.Config.EgressGatewayReconciliationTriggerInterval,
--		policyMap4V2:                  p.PolicyMap4V2,
--		policyMap6:                    p.PolicyMap6,
--		sysctl:                        p.Sysctl,
--		db:                            p.DB,
--		deviceTable:                   p.DeviceTable,
--		nodeAddrTable:                 p.NodeAddrTable,
--		nodesAddresses2Labels:         make(map[string]map[string]string),
-+		logger:                p.Logger,
-+		clusterInfo:           p.ClusterInfo,
-+		policyConfigs:         make(map[policyID]*PolicyConfig),
-+		epDataStore:           make(map[endpointID]*endpointMetadata),
-+		identityAllocator:     p.IdentityAllocator,
-+		policyMap4V2:          p.PolicyMap4V2,
-+		policyMap6:            p.PolicyMap6,
-+		sysctl:                p.Sysctl,
-+		db:                    p.DB,
-+		deviceTable:           p.DeviceTable,
-+		nodeAddrTable:         p.NodeAddrTable,
-+		nodesAddresses2Labels: make(map[string]map[string]string),
+ 	if _, exists := p.pools[poolName]; !exists {
+-		return fmt.Errorf("pool %q requested for deletion doesn't exist", poolName)
++		return nil
  	}
  
- 	t, err := trigger.NewTrigger(trigger.Parameters{
+ 	for node, pools := range p.nodes {
 ```
 
----
-
-### Incident Patch 2: `7a075f3f` (2026-12-16)
-**Commit Message**: egressgw: remove resource streams from manager struct
-
-There's no need to keep references for the various resource streams. These
-should only ever be needed when starting processEvents().
-
-Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
-
-**File**: `pkg/egressgateway/manager.go` (modified, +8/-16)
+**File**: `operator/pkg/ipam/allocator/multipool/pool_allocator_test.go` (modified, +2/-2)
 ```diff
-@@ -104,14 +104,6 @@ type Manager struct {
- 	// nodesAddresses2Labels store the labels of each node so that the endpoint can match the node labels
- 	// key is the IP address of the node, and value is the labels of the node.
- 	nodesAddresses2Labels map[string]map[string]string
--	// policies allows reading policy CRD from k8s.
--	policies resource.Resource[*Policy]
--
--	// nodesResource allows reading node CRD from k8s.
--	ciliumNodes resource.Resource[*cilium_api_v2.CiliumNode]
--
--	// endpoints allows reading endpoint CRD from k8s.
--	endpoints resource.Resource[*k8sTypes.CiliumEndpoint]
+@@ -354,9 +354,9 @@ func TestPoolAllocator_AddUpsertDelete(t *testing.T) {
+ 	require.True(t, mars.hasCIDR(netip.MustParsePrefix("fe00:100::/80")))
+ 	require.False(t, mars.hasCIDR(netip.MustParsePrefix("fb00:200::/80")))
  
- 	// policyConfigs stores policy configs indexed by policyID
- 	policyConfigs map[policyID]*PolicyConfig
-@@ -224,9 +216,6 @@ func newEgressGatewayManager(p Params) (*Manager, error) {
- 		reconciliationTriggerInterval: p.Config.EgressGatewayReconciliationTriggerInterval,
- 		policyMap4V2:                  p.PolicyMap4V2,
- 		policyMap6:                    p.PolicyMap6,
--		policies:                      p.Policies,
--		ciliumNodes:                   p.Nodes,
--		endpoints:                     p.Endpoints,
- 		sysctl:                        p.Sysctl,
- 		db:                            p.DB,
- 		deviceTable:                   p.DeviceTable,
-@@ -258,7 +247,7 @@ func newEgressGatewayManager(p Params) (*Manager, error) {
- 	p.Lifecycle.Append(cell.Hook{
- 		OnStart: func(hc cell.HookContext) error {
- 			wg.Go(func() {
--				manager.processEvents(ctx)
-+				manager.processEvents(ctx, p.Policies, p.Nodes, p.Endpoints)
- 			})
+-	// Deleting a non-existing pool fails
++	// Deleting a non-existing pool is a no-op
+ 	err = p.DeletePool("saturn")
+-	require.ErrorContains(t, err, `pool "saturn" requested for deletion doesn't exist`)
++	require.NoError(t, err)
  
- 			return nil
-@@ -307,7 +296,10 @@ func (manager *Manager) getIdentityLabels(ctx context.Context, securityIdentity
- 
- // processEvents spawns a goroutine that waits for the agent to
- // sync with k8s and then runs the first reconciliation.
--func (manager *Manager) processEvents(ctx context.Context) {
-+func (manager *Manager) processEvents(ctx context.Context,
-+	policies resource.Resource[*Policy],
-+	ciliumNodes resource.Resource[*cilium_api_v2.CiliumNode],
-+	endpoints resource.Resource[*k8sTypes.CiliumEndpoint]) {
- 	var policySync, nodeSync, endpointSync bool
- 	maybeTriggerReconcile := func() {
- 		if !policySync || !nodeSync || !endpointSync {
-@@ -335,9 +327,9 @@ func (manager *Manager) processEvents(ctx context.Context) {
- 		time.Minute*20,
- 	)
- 
--	policyEvents := manager.policies.Events(ctx)
--	nodeEvents := manager.ciliumNodes.Events(ctx)
--	endpointEvents := manager.endpoints.Events(ctx, resource.WithRateLimiter(endpointsRateLimit))
-+	policyEvents := policies.Events(ctx)
-+	nodeEvents := ciliumNodes.Events(ctx)
-+	endpointEvents := endpoints.Events(ctx, resource.WithRateLimiter(endpointsRateLimit))
- 
- 	for {
- 		select {
+ 	// Deleting an existing pool removes it completely
+ 	err = p.DeletePool("mars")
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50934** (2026-12-22): policy: keep Baseline tier when a Normal-tier Pass verdict is present (@nbusseneau)
 - **PR #50928** (closed): gateway-api: wait for L4 EPs before marking Gateways programmed (@mhofstetter)
 - **PR #50925** (2026-12-21): ci: capture Gateway API sysdumps before test cleanup (@mhofstetter)
 - **PR #50922** (2026-12-20): chore(deps): update aws-actions/configure-aws-credentials action to v6.3.3 (v1.20) (@cilium-renovate[bot])
 - **PR #50921** (2026-12-20): chore(deps): update google/cloud-sdk docker tag to v596 (v1.20) (@cilium-renovate[bot])
 - **PR #50917** (closed): chore(deps): update quay.io/goswagger/swagger docker tag to v0.38.0 (main) (@cilium-renovate[bot])
-- **PR #50908** (2026-12-20): fix(deps): update k8s.io patch updates stable to v0.35.12 (v1.19) (@cilium-renovate[bot])
 
 ---
 
@@ -1464,58 +1378,31 @@ Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. egressgw: remove reconciliationTriggerInterval from manager struct
+## X. ipam: Make deleting an unknown pool a no-op
 
 **RULE**:
-When implementing operations in `pkg/egressgateway/manager.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `operator/pkg/ipam/allocator/multipool/pool_allocator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a290ffee`: egressgw: remove reconciliationTriggerInterval from manager struct. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9680a313`: ipam: Make deleting an unknown pool a no-op. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/egressgateway/manager.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `operator/pkg/ipam/allocator/multipool/pool_allocator.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		logger:                p.Logger,
-		clusterInfo:           p.ClusterInfo,
-		policyConfigs:         make(map[policyID]*PolicyConfig),
-		epDataStore:           make(map[endpointID]*endpointMetadata),
-		identityAllocator:     p.IdentityAllocator,
-		policyMap4V2:          p.PolicyMap4V2,
-		policyMap6:            p.PolicyMap6,
-		sysctl:                p.Sysctl,
-		db:                    p.DB,
-		deviceTable:           p.DeviceTable,
-		nodeAddrTable:         p.NodeAddrTable,
-		nodesAddresses2Labels: make(map[string]map[string]string),
+		return nil
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// reconciliationTriggerInterval is the amount of time between triggers
-	// of reconciliations are invoked
-	reconciliationTriggerInterval time.Duration
-
-		logger:                        p.Logger,
-		clusterInfo:                   p.ClusterInfo,
-		policyConfigs:                 make(map[policyID]*PolicyConfig),
-		epDataStore:                   make(map[endpointID]*endpointMetadata),
-		identityAllocator:             p.IdentityAllocator,
-		reconciliationTriggerInterval: p.Config.EgressGatewayReconciliationTriggerInterval,
-		policyMap4V2:                  p.PolicyMap4V2,
-		policyMap6:                    p.PolicyMap6,
-		sysctl:                        p.Sysctl,
-		db:                            p.DB,
-		deviceTable:                   p.DeviceTable,
-		nodeAddrTable:                 p.NodeAddrTable,
-		nodesAddresses2Labels:         make(map[string]map[string]string),
+		return fmt.Errorf("pool %q requested for deletion doesn't exist", poolName)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a290ffee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9680a313` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

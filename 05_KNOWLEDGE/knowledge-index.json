@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T03:37:05.711Z",
+  "last_updated": "2026-12-23T03:50:40.858Z",
   "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39937,
+  "total_items": 39945,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "1741f0c3",
-      "content_hash": "c39a4a62f14de80a9629ac467e02cac41645f9f6a39fd4f9d810f86b27fccfff",
+      "source_version": "9680a313",
+      "content_hash": "a4f36aa9c360e2cf6c48d0cd41acf5a74bdebe4cfa8e6e09bca5c17adb277332",
       "domain_letter": "B",
-      "persisted_at": "2026-12-22T12:55:12.242Z"
+      "persisted_at": "2026-12-23T03:50:28.326Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "8e9f210b5c894866832976ee3d0502134ac8f961aa7cdb53edc3823e0cc8a83c",
+      "content_hash": "f37fa18fd1249e41d8d4c13fd21a92d614a0e476b4cbf9a29f6d06c806e1fe65",
       "domain_letter": "B",
-      "persisted_at": "2026-12-21T21:38:54.538Z"
+      "persisted_at": "2026-12-23T03:50:40.392Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "97a6225fa5d65ed10d9e4f21220df9fb351b01f9ec18be3174ae855e77f7ba99",
+      "content_hash": "2ba70507989d85c6b2f1e53fd7aaa0800bda7881905ec79c5e7516aa3229f2dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T21:38:54.846Z"
+      "persisted_at": "2026-12-23T03:50:40.858Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -112250,10 +112250,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "repository": "dragonflydb/dragonfly",
-      "source_version": "b2d19d8d",
-      "content_hash": "3c8992147f365bbca6b3b36f605d3cdef79c33013619ae6420c6ded02a83fdfb",
+      "source_version": "41b9897d",
+      "content_hash": "8632469ffbe29e76f18d9955037d2de2cceba8ef9eeee9dd0e5f8aa25b276976",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T20:30:37.208Z"
+      "persisted_at": "2026-12-23T03:50:30.383Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly",
@@ -112262,10 +112262,10 @@
       "relative_path": "08_VERIFICATION/dragonflydb-dragonfly-verification-protocol-empirical-defect-shield-for-dragonfl.md",
       "title": "Verification Protocol: Empirical Defect Shield for dragonflydb/dragonfly",
       "repository": "dragonflydb/dragonfly",
-      "source_version": "b2d19d8d",
-      "content_hash": "8431cc3b62f2d22418f469de1ea28e62a0cadd2eed71c39a37828f83fc67db06",
+      "source_version": "41b9897d",
+      "content_hash": "a51a3eefda24672c4590b05aa6497b85dbc9c46db984fafad1da72bdc78a85a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T20:30:37.560Z"
+      "persisted_at": "2026-12-23T03:50:30.799Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -215474,8 +215474,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "1741f0c3",
-      "content_hash": "7c36e699e22d10f53eab10af89dc29fb456b0b8ebf52daf37de0ca3140fdc420",
+      "source_version": "9680a313",
+      "content_hash": "f0accea029a7a22a5b5698f6610cb33e34299c5e86d7bbf711b93bede339eb83",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215898,6 +215898,11 @@
           "number": 15445,
           "title": "gateway-api: test the Gateway API CRDs installed by the operator",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15557,
+          "title": "Make deleting an unknown pool a no-op",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215905,7 +215910,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T12:55:10.831Z",
+      "verified_at": "2026-12-23T03:50:26.849Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230751,8 +230756,8 @@
       "slug": "sceneview-sceneview",
       "platform": "github",
       "source_url": "https://github.com/sceneview/sceneview",
-      "source_version": "c540ee6b",
-      "content_hash": "5a3145090b7c4561aeaf7935a0e25a4042ec16f892a94411f0cccb0440b0361b",
+      "source_version": "23631bd2",
+      "content_hash": "e054b91746849bb818883b7d75e52b0a0ae38b11583da729e642bc660aee8c29",
       "dossier_path": "07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
       "promoted_rules": [
@@ -230810,6 +230815,11 @@
           "number": 15003,
           "title": "changing depthMode on a running session no longer crashes ARCore",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15556,
+          "title": "the hosted server lists only tools it can run",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230817,7 +230827,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T16:11:44.864Z",
+      "verified_at": "2026-12-23T03:50:21.398Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230871,10 +230881,10 @@
       "relative_path": "08_VERIFICATION/sceneview-sceneview-verification-protocol-empirical-defect-shield-for-sceneview-.md",
       "title": "Verification Protocol: Empirical Defect Shield for sceneview/sceneview",
       "repository": "sceneview/sceneview",
-      "source_version": "c540ee6b",
-      "content_hash": "7597aac10c72e6bae544014d745a6f224f266303173c21014f17cd7f97c8ff3d",
+      "source_version": "23631bd2",
+      "content_hash": "85b66a09ffd2a3800a23038be2d8e4b74aa4175ca3d2989f8974291a8824ff61",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T16:11:46.306Z"
+      "persisted_at": "2026-12-23T03:50:23.140Z"
     },
     "learn-github-higress-group-higress": {
       "learning_id": "learn-github-higress-group-higress",
@@ -231467,9 +231477,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sceneview-sceneview-learnings",
       "repository": "sceneview-sceneview-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa07cf198c30f276a78777e07f22b2b5bc53cf9a560f066b5894d2b12460fe2b",
+      "content_hash": "51fb3a7971cf6cc2d6bfaf06c95cb5441b81a73470c306d970aa5c5865656525",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T16:12:03.925Z"
+      "persisted_at": "2026-12-23T03:50:38.755Z"
     },
     "candidate_directive-mcp-server-preserve-proxy-tool-input-schemas": {
       "item_id": "candidate_directive-mcp-server-preserve-proxy-tool-input-schemas",
@@ -253706,8 +253716,8 @@
       "slug": "dragonflydb-dragonfly",
       "platform": "github",
       "source_url": "https://github.com/dragonflydb/dragonfly",
-      "source_version": "b2d19d8d",
-      "content_hash": "b51151296a9a008672e8af85f2bf029097af733c01c3df12ed8c59119456dfd8",
+      "source_version": "41b9897d",
+      "content_hash": "1c1d9b6d1b8a9cd248fb5bcf7c33341c5af73aa13e068767fd278813cf701914",
       "dossier_path": "07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
       "promoted_rules": [
@@ -253840,6 +253850,11 @@
           "number": 15328,
           "title": "configure the minimum TCP retransmission timeout on Linux",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15558,
+          "title": "deadlock in incoming slot migration during error reporting",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253847,7 +253862,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T20:30:36.170Z",
+      "verified_at": "2026-12-23T03:50:29.019Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273175,7 +273190,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/RelayVSR",
       "source_version": "hf-comfy-org-relayvsr",
-      "content_hash": "0c74597df454fe20f21110ff3c18feba4e3ffaac2b35beecc576d28ba21d1f32",
+      "content_hash": "56c0d02a414102e5b589e062bb4d231a1ded189f61b66abf6b90c91357a46676",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-relayvsr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-relayvsr-learnings.md",
       "promoted_rules": [],
@@ -273184,7 +273199,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T05:11:07.554Z",
+      "verified_at": "2026-12-23T03:50:13.935Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273201,9 +273216,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/RelayVSR Core Invariants",
       "repository": "Comfy-Org/RelayVSR",
       "source_version": "hf-comfy-org-relayvsr",
-      "content_hash": "cc86c309aa6fd3883b217988e167fe00ec8fdfaf75c9911a8f4e089a9ee0a84e",
+      "content_hash": "0641c4792d1fb0d1678237885e492a849476b1e6dc846870bb71ca81174c4d34",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T05:11:08.298Z"
+      "persisted_at": "2026-12-23T03:50:14.898Z"
     },
     "learn-github-medialab-xan": {
       "learning_id": "learn-github-medialab-xan",
@@ -273519,9 +273534,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-relayvsr-learnings Core Invariants",
       "repository": "hf-comfy-org-relayvsr-learnings",
       "source_version": "HEAD",
-      "content_hash": "86c2bd603ee1265b8c3ce666fd2426f5626e0787db58a4563a5995d7d2c1031d",
+      "content_hash": "4baa21786b151ce312bcbd6869be82698a159af44eaae9df5a215349e5f7e6fd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T05:11:22.857Z"
+      "persisted_at": "2026-12-23T03:50:34.511Z"
     },
     "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-learnings-core-invari": {
       "item_id": "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-learnings-core-invari",
@@ -515609,10 +515624,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sceneview-sceneview-technical-construction-intelligence-sceneview-sceneview-core.md",
       "title": "Technical Construction Intelligence: sceneview/sceneview Core Invariants",
       "repository": "sceneview/sceneview",
-      "source_version": "d31d7096",
-      "content_hash": "aaeee159a5c62b3ba396f4fae04011a8a0c1f4670986b88d07ef24e5356e8264",
+      "source_version": "23631bd2",
+      "content_hash": "cb51358fe5b15a325dac37d24a69618872ebadccf74129c58cb6eda9bba014ec",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T04:53:45.338Z"
+      "persisted_at": "2026-12-23T03:50:22.778Z"
     },
     "candidate_directive-mdx-loader-report-invalid-markdown-link-and-image-urls-instead-of-crashing": {
       "item_id": "candidate_directive-mdx-loader-report-invalid-markdown-link-and-image-urls-instead-of-crashing",
@@ -515646,9 +515661,9 @@
       "title": "Technical Construction Intelligence: sceneview-sceneview-learnings Core Invariants",
       "repository": "sceneview-sceneview-learnings",
       "source_version": "HEAD",
-      "content_hash": "673326892c097f55664adfbbf336be87a24c330a65e629801011f33fe108a720",
+      "content_hash": "d5f9c8431a999fb7684b8d6830a5d454b38f6725cd589c274d48dcd34cdcdcdf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T04:53:59.334Z"
+      "persisted_at": "2026-12-23T03:50:38.410Z"
     },
     "rule-14316": {
       "learning_id": "rule-14316",
@@ -561631,6 +561646,108 @@
       "content_hash": "6aed3ef608d4c471f6556a1eefbf0cde64788456987bc8f15607067e3e289d5a",
       "domain_letter": "G",
       "persisted_at": "2026-12-23T03:37:05.397Z"
+    },
+    "rule-15556": {
+      "learning_id": "rule-15556",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15556,
+      "title": "the hosted server lists only tools it can run",
+      "source_url": "https://github.com/sceneview/sceneview",
+      "source_version": "23631bd2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T03:50:21.398Z"
+    },
+    "candidate_directive-the-hosted-server-lists-only-tools-it-can-run": {
+      "item_id": "candidate_directive-the-hosted-server-lists-only-tools-it-can-run",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HARA-the-hosted-server-lists-only-tools-it-can-run.md",
+      "title": "the hosted server lists only tools it can run",
+      "repository": "sceneview/sceneview",
+      "source_version": "23631bd2",
+      "content_hash": "1fc1d78c949434e05ad586952faceb57827446646873352232fde0cc0cf400f9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T03:50:22.392Z"
+    },
+    "rule-15557": {
+      "learning_id": "rule-15557",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15557,
+      "title": "Make deleting an unknown pool a no-op",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "9680a313",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T03:50:26.849Z"
+    },
+    "candidate_directive-make-deleting-an-unknown-pool-a-no-op": {
+      "item_id": "candidate_directive-make-deleting-an-unknown-pool-a-no-op",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HF05-make-deleting-an-unknown-pool-a-no-op.md",
+      "title": "Make deleting an unknown pool a no-op",
+      "repository": "cilium/cilium",
+      "source_version": "9680a313",
+      "content_hash": "469c651007e013dabb16818071d50e667a0e638a61b30a77196ef887f11a8a81",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-23T03:50:27.894Z"
+    },
+    "rule-15558": {
+      "learning_id": "rule-15558",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15558,
+      "title": "deadlock in incoming slot migration during error reporting",
+      "source_url": "https://github.com/dragonflydb/dragonfly",
+      "source_version": "41b9897d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T03:50:29.019Z"
+    },
+    "candidate_directive-deadlock-in-incoming-slot-migration-during-error-reporting": {
+      "item_id": "candidate_directive-deadlock-in-incoming-slot-migration-during-error-reporting",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HGL4-deadlock-in-incoming-slot-migration-during-error-reporting.md",
+      "title": "deadlock in incoming slot migration during error reporting",
+      "repository": "dragonflydb/dragonfly",
+      "source_version": "41b9897d",
+      "content_hash": "b376ea8c522d968dfc5bc8a6079c44e4e6680fab3b41b122c48d036bfa184449",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T03:50:29.945Z"
+    },
+    "candidate_directive-mcp-the-hosted-server-lists-only-tools-it-can-run": {
+      "item_id": "candidate_directive-mcp-the-hosted-server-lists-only-tools-it-can-run",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HMSI-mcp-the-hosted-server-lists-only-tools-it-can-run.md",
+      "title": "mcp): the hosted server lists only tools it can run",
+      "repository": "sceneview-sceneview-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1dddbbd7c454ace33f34c7bd01bcf2d76955b0ae191ecf2e29f0954171d1f225",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T03:50:37.987Z"
+    },
+    "candidate_directive-ipam-make-deleting-an-unknown-pool-a-no-op": {
+      "item_id": "candidate_directive-ipam-make-deleting-an-unknown-pool-a-no-op",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HO9T-ipam-make-deleting-an-unknown-pool-a-no-op.md",
+      "title": "ipam: Make deleting an unknown pool a no-op",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4464cd45e00e634dcc51874db3e8466b2ce91ffeb2d9e22f0b369865e8d0964d",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-23T03:50:39.905Z"
     }
   },
   "ai-builder-brain": {

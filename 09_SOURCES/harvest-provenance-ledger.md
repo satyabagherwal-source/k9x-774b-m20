@@ -21231,3 +21231,7 @@ Every entry in this ledger must capture:
 | `learn-github-mahmud0808-teledrive` | `https://github.com/Mahmud0808/TeleDrive` | `f86f99c4` | Multi-dimensional audit evidence | 2026-12-23T03:36:49.416Z |
 | `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `400e7063` | Multi-dimensional audit evidence | 2026-12-23T03:36:52.885Z |
 | `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `1dfb3e45` | Multi-dimensional audit evidence | 2026-12-23T03:36:57.037Z |
+| `learn-huggingface-comfy-org-relayvsr` | `https://huggingface.co/Comfy-Org/RelayVSR` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-23T03:50:14.435Z |
+| `learn-github-sceneview-sceneview` | `https://github.com/sceneview/sceneview` | `23631bd2` | Multi-dimensional audit evidence | 2026-12-23T03:50:21.931Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `9680a313` | Multi-dimensional audit evidence | 2026-12-23T03:50:27.413Z |
+| `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `41b9897d` | Multi-dimensional audit evidence | 2026-12-23T03:50:29.489Z |
