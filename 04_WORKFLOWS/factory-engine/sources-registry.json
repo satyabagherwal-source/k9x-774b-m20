@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-23T18:00:09.136Z",
+    "lastChecked": "2026-12-23T19:02:45.619Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-23T18:00:09.136Z"
+    "lastVerified": "2026-12-23T19:02:45.619Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T18:44:54.427Z",
-    "lastVerified": "2026-12-23T18:44:54.427Z",
+    "lastChecked": "2026-12-23T19:02:50.198Z",
+    "lastVerified": "2026-12-23T19:02:50.198Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -819,5 +819,77 @@
     "lastChecked": "2026-12-23T18:44:46.111Z",
     "revisionIdentifier": "185688a5",
     "lastVerified": "2026-12-23T18:44:46.111Z"
+  },
+  "burntsushi-ripgrep": {
+    "name": "BurntSushi/ripgrep",
+    "officialUrl": "https://github.com/BurntSushi/ripgrep",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-23T19:02:33.867Z",
+    "lastVerified": "2026-12-23T19:02:33.867Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-burntsushi-ripgrep",
+    "contentHash": "3c7c3e6250aa844b9422239f4ac864aa1e2fa1ef045f4fc5f9e7673333cffa14",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-meta-llama-llama-3.1-8b-instruct": {
+    "name": "meta-llama/Llama-3.1-8B-Instruct",
+    "officialUrl": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-23T19:02:33.161Z",
+    "lastVerified": "2026-12-23T19:02:33.161Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
+    "contentHash": "b91db0c42caa1d4faa48856fbc40e55b8827f1b05a2cd057b0419f6628d75763",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nervjs-taro": {
+    "name": "taro",
+    "officialUrl": "https://github.com/NervJS/taro",
+    "lastChecked": "2026-12-23T19:02:36.173Z",
+    "revisionIdentifier": "ddfeba21",
+    "lastVerified": "2026-12-23T19:02:36.173Z"
+  },
+  "flux-iac-tofu-controller": {
+    "name": "flux-iac/tofu-controller",
+    "officialUrl": "https://github.com/flux-iac/tofu-controller",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-23T19:02:43.159Z",
+    "lastVerified": "2026-12-23T19:02:43.159Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-flux-iac-tofu-controller",
+    "contentHash": "c392a84a9a5875f1c6c1ce31a611ea80ef696c89a97173710db1ad126653ecaa",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mimblewimble-grin": {
+    "name": "grin",
+    "officialUrl": "https://github.com/mimblewimble/grin",
+    "lastChecked": "2026-12-23T19:02:40.849Z",
+    "revisionIdentifier": "dbaff34f",
+    "lastVerified": "2026-12-23T19:02:40.849Z"
+  },
+  "chroma-core-chroma": {
+    "name": "chroma",
+    "officialUrl": "https://github.com/chroma-core/chroma",
+    "lastChecked": "2026-12-23T19:02:43.186Z",
+    "revisionIdentifier": "de23e663",
+    "lastVerified": "2026-12-23T19:02:43.186Z"
   }
 }

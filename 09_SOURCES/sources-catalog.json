@@ -295,8 +295,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
     "sourceVersion": "hf-meta-llama-llama-3.1-8b-instruct",
     "license": "Open-Source",
-    "contentHash": "fa043a91cbf466c1f031ace0da8d12b896245b203678b1c639106f1799bf7adc",
-    "lastHarvestedAt": "2026-12-18T21:46:45.227Z",
+    "contentHash": "b91db0c42caa1d4faa48856fbc40e55b8827f1b05a2cd057b0419f6628d75763",
+    "lastHarvestedAt": "2026-12-23T19:02:34.668Z",
     "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct"
   },
   "hf-xingchen-agi-teleocr": {
@@ -2463,10 +2463,10 @@
     "repository": "BurntSushi/ripgrep",
     "platform": "github",
     "sourceUrl": "https://github.com/BurntSushi/ripgrep",
-    "sourceVersion": "3e85c6c1",
+    "sourceVersion": "496a9db8",
     "license": "Unlicense",
-    "contentHash": "8576ca5e570dabf4fabcb6e627b8acdc537aa6dd391c741652c9ac2460c5eb5a",
-    "lastHarvestedAt": "2026-11-25T06:21:06.177Z",
+    "contentHash": "3c7c3e6250aa844b9422239f4ac864aa1e2fa1ef045f4fc5f9e7673333cffa14",
+    "lastHarvestedAt": "2026-12-23T19:02:36.853Z",
     "learningId": "learn-github-burntsushi-ripgrep"
   },
   "cosscom-coss": {
@@ -7043,10 +7043,10 @@
     "repository": "flux-iac/tofu-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/flux-iac/tofu-controller",
-    "sourceVersion": "f471af39",
+    "sourceVersion": "35544ff7",
     "license": "Apache-2.0",
-    "contentHash": "20f2eac3bc3ad97227d6d4700360f9d21c077707740a29dcca0386f032438d2c",
-    "lastHarvestedAt": "2026-12-18T23:17:38.968Z",
+    "contentHash": "c392a84a9a5875f1c6c1ce31a611ea80ef696c89a97173710db1ad126653ecaa",
+    "lastHarvestedAt": "2026-12-23T19:02:45.581Z",
     "learningId": "learn-github-flux-iac-tofu-controller"
   },
   "clockworklabs-spacetimedb": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-25T06:21:23.221Z",
+  "timestamp": "2026-12-23T19:02:51.473Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-burntsushi-ripgrep-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [burntsushi-ripgrep-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-25T06:21:23.221Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T19:02:51.473Z`  
 > **Learning ID**: `LEARN-EVO-burntsushi-ripgrep-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/burntsushi-ripgrep-learnings.md`  
 > **Source**: github ([https://github.com/BurntSushi/ripgrep](https://github.com/BurntSushi/ripgrep))  
-> **Source Version**: `3e85c6c1`  
+> **Source Version**: `496a9db8`  
 > **License**: Unlicense  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-25T06:21:04.933Z  
+> **Timestamp**: 2026-12-23T19:02:33.874Z  
 > **Learning ID**: `learn-github-burntsushi-ripgrep`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/burntsushi-ripgrep-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/BurntSushi/ripgrep](https://github.com/BurntSushi/ripgrep))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T06:21:04.820Z  
+> **Harvest Timestamp**: 2026-12-23T19:02:33.867Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: ripgrep recursively searches directories for a regex pattern while respecting your gitignore
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 70295 stars
+- **Stars / Engagement**: 71229 stars
 
 ---
 
@@ -706,7 +706,7 @@ use super::CompletionType;
 /// The order of these flags matter. It determines the order of the flags in
 /// the generated documentation (`-h`, `--help` and the man page) within each
 /// category. (This is why the deprecated flags are last.)
-pub(super) const FLAGS: &[&dyn Flag] = &[
+pub(super) static FLAGS: &[&dyn Flag] = &[
     // -e/--regexp and -f/--file should come before anything else in the
     // same category.
     &Regexp,
@@ -1026,7 +1026,7 @@ impl Flag for BeforeContext {
         Category::Output
     }
     fn doc_short(&self) -> &'static str {
-        "Show NUM lines bef
+        "Show NUM lines be
 ```
 
 ### Core Architecture Module: `crates/core/flags/doc/help.rs`
@@ -1438,88 +1438,37 @@ fn generate_flag(flag: &'static dyn Flag, out: &mut String) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3e85c6c1` (2026-11-24)
-**Commit Message**: fix: clear trailing backgrounds after colored matches (#3630)
+### Incident Patch 1: `496a9db8` (2026-12-23)
+**Commit Message**: fix: switch to global for better inlining size (#3680)
 
-When a background-colored match wraps while the terminal scrolls, the
-newly exposed row inherits that background. Resetting SGR leaves the
-unused cells colored after the match. Emit erase-to-end-of-line after
-the reset, matching GNU grep's behavior.
+Benchmarking locally showed this to have a pretty big improvement in
+binary size and mildly improved perf (on some simple examples, e.g.
+basic regexes on files) and build times. Tested on linux x86. This was
+found by Astra 6.3 as part of unrelated work.
 
-Only emit the escape for a background color and an ANSI-capable writer, and
-bypass the byte counter for this control sequence.
+On my machine, a stripped build of ripgrep went down almost 15% (~5.4mb
+to ~4.6)
 
-**File**: `crates/printer/src/standard.rs` (modified, +17/-0)
+**File**: `crates/core/flags/defs.rs` (modified, +1/-1)
 ```diff
-@@ -1504,6 +1504,23 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
-         } else {
-             self.wtr().borrow_mut().reset()?;
-         }
-+        let bg = self.config().colors.matched().bg().is_some();
-+        let mut wtr = self.wtr().borrow_mut();
-+        // When a match wraps and scrolls the terminal, newly exposed cells can
-+        // inherit its background color. Resetting the color leaves those cells
-+        // unchanged, so \x1b[K (erase to end of line) clears them.
-+        // See https://bugzilla.gnome.org/show_bug.cgi?id=754596
-+        //
-+        // Unlike termcolor's set_color/reset methods, this raw escape requires
-+        // an ANSI writer. For termcolor's writers, supports_hyperlinks() is
-+        // true for ANSI and false for no-color and legacy Windows writers.
-+        //
-+        // Write directly to the underlying writer so the escape isn't counted
-+        // as printed text.
-+        if bg && wtr.supports_hyperlinks() {
-+            const ERASE_IN_LINE: &[u8] = b"\x1b[K";
-+            wtr.get_mut().write_all(ERASE_IN_LINE)?;
-+        }
-         self.in_color_match.set(false);
-         Ok(())
-     }
-```
-
-**File**: `tests/feature.rs` (modified, +28/-0)
-```diff
-@@ -1203,3 +1203,31 @@ rgtest!(stop_on_nonmatch, |dir: Dir, mut cmd: TestCommand| {
-     cmd.args(&["--stop-on-nonmatch", "[235]"]);
-     eqnice!("test:line2\ntest:line3\n", cmd.stdout());
- });
-+
-+// See: https://github.com/BurntSushi/ripgrep/pull/3630
-+rgtest!(color_background_cleanup, |dir: Dir, _: TestCommand| {
-+    dir.create("one", "before me after\n");
-+    dir.create("two", "before me after\n");
-+    for threads in ["1", "2"] {
-+        for (color, spec, should_clear) in [
-+            ("ansi", "match:bg:blue", true),
-+            ("ansi", "match:fg:white", false),
-+            ("never", "match:bg:blue", false),
-+        ] {
-+            let mut cmd = dir.command();
-+            cmd.args(&[
-+                "--threads",
-+                threads,
-+                "--color",
-+                color,
-+                "--colors=match:none",
-+                "--colors",
-+                spec,
-+                "me",
-+                ".",
-+            ]);
-+            let output = cmd.stdout();
-+            assert_eq!(output.contains("\x1b[K"), should_clear);
-+        }
-+    }
-+});
+@@ -41,7 +41,7 @@ use super::CompletionType;
+ /// The order of these flags matter. It determines the order of the flags in
+ /// the generated documentation (`-h`, `--help` and the man page) within each
+ /// category. (This is why the deprecated flags are last.)
+-pub(super) const FLAGS: &[&dyn Flag] = &[
++pub(super) static FLAGS: &[&dyn Flag] = &[
+     // -e/--regexp and -f/--file should come before anything else in the
+     // same category.
+     &Regexp,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3680** (2026-12-23): core/flags: switch `FLAGS` to global for better inlining (@nia-e)
+- **PR #3673** (closed): matcher: use is_some_and instead of map_or(false, ..) (@sherifmanga)
+- **PR #3672** (closed): searcher: make BinaryDetection matches exhaustive (@sherifmanga)
+- **PR #3670** (closed): globset: handle backslash escapes inside bracket expressions (@nishant-iith)
+- **PR #3657** (closed): Honor --ignore-file when current directory cannot be determined (@Bloby22)
 - **PR #3630** (2026-11-24): printer: Clear trailing backgrounds after colored matches (@nhooyr)
-- **PR #3629** (closed): Fix trailing background colors after wrapped matches (@nhooyr)
-- **PR #3628** (2026-11-22): chore(release): 16.0.0 (@BurntSushi)
-- **PR #3627** (2026-11-22): feat: support RIPGREP_THREADS environment variable (#3317) (@BurntSushi)
-- **PR #3626** (2026-11-22): printer: retry multiline match discovery without the lookahead cap (@DrSkyle)
-- **PR #3625** (2026-11-22): chore: fix release (@BurntSushi)
 
 ---
 
@@ -1539,47 +1488,31 @@ bypass the byte counter for this control sequence.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. clear trailing backgrounds after colored matches
+## X. switch to global for better inlining size
 
 **RULE**:
-When implementing operations in `crates/printer/src/standard.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in BurntSushi/ripgrep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/flags/defs.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in BurntSushi/ripgrep. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3e85c6c1`: clear trailing backgrounds after colored matches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `496a9db8`: switch to global for better inlining size. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/printer/src/standard.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/flags/defs.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let bg = self.config().colors.matched().bg().is_some();
-        let mut wtr = self.wtr().borrow_mut();
-        // When a match wraps and scrolls the terminal, newly exposed cells can
-        // inherit its background color. Resetting the color leaves those cells
-        // unchanged, so \x1b[K (erase to end of line) clears them.
-        // See https://bugzilla.gnome.org/show_bug.cgi?id=754596
-        //
-        // Unlike termcolor's set_color/reset methods, this raw escape requires
-        // an ANSI writer. For termcolor's writers, supports_hyperlinks() is
-        // true for ANSI and false for no-color and legacy Windows writers.
-        //
-        // Write directly to the underlying writer so the escape isn't counted
-        // as printed text.
-        if bg && wtr.supports_hyperlinks() {
-            const ERASE_IN_LINE: &[u8] = b"\x1b[K";
-            wtr.get_mut().write_all(ERASE_IN_LINE)?;
-        }
+pub(super) static FLAGS: &[&dyn Flag] = &[
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+pub(super) const FLAGS: &[&dyn Flag] = &[
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3e85c6c1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `496a9db8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

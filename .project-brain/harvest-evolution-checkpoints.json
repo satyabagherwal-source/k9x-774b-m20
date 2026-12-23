@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T18:45:02.196Z",
+  "last_updated": "2026-12-23T19:02:57.611Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-23T18:00:20.318Z",
@@ -313,7 +313,7 @@
       "staged_for_review": 0
     },
     "burntsushi-ripgrep-learnings.md": {
-      "processed_at": "2026-11-25T06:21:22.774Z",
+      "processed_at": "2026-12-23T19:02:50.560Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -388,7 +388,7 @@
       "staged_for_review": 1
     },
     "flux-iac-tofu-controller-learnings.md": {
-      "processed_at": "2026-12-18T23:17:52.134Z",
+      "processed_at": "2026-12-23T19:02:54.337Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1803,7 +1803,7 @@
       "staged_for_review": 0
     },
     "hf-meta-llama-llama-3.1-8b-instruct-learnings.md": {
-      "processed_at": "2026-12-18T21:47:04.801Z",
+      "processed_at": "2026-12-23T19:02:53.197Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5248,7 +5248,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13254,
+  "total_dossiers_evaluated": 13257,
   "total_canonical_promoted": 1180,
-  "total_staged_for_review": 9799
+  "total_staged_for_review": 9801
 }

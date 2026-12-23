@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T18:45:01.180Z",
+  "last_updated": "2026-12-23T19:02:56.112Z",
   "directives": [
     {
       "id": "CD-001",
@@ -183998,6 +183998,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7F2CF8-broken-oauth-provider-anchors-in-authent.md",
       "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-2RLS",
+      "directive_title": "switch to global for better inlining size",
+      "source_repo": "burntsushi-ripgrep-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2RLS-switch-to-global-for-better-inlining-size.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-2N9R",
+      "directive_title": "bump Go to 1.27.5 and golang.org/x/net to 0.64.0",
+      "source_repo": "flux-iac/tofu-controller",
+      "source_commit": "35544ff7",
+      "staged_file": "11_INBOX/candidate-directives/CD-2N9R-bump-go-to-1-27-5-and-golang-org-x-net-to-0-64-0.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-FF1E63",
+      "directive_title": "switch to global for better inlining size",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "burntsushi-ripgrep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FF1E63-switch-to-global-for-better-inlining-siz.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-2UZZ",
+      "directive_title": "deps): bump Go to 1.27.5 and golang.org/x/net to 0.64.0",
+      "source_repo": "flux-iac-tofu-controller-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2UZZ-deps-bump-go-to-1-27-5-and-golang-org-x-net-to-0-64-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "G"
     }
   ]
 }

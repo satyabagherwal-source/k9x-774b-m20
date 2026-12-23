@@ -4,24 +4,24 @@
 {
   "source_repository": "flux-iac/tofu-controller",
   "source_url": "https://github.com/flux-iac/tofu-controller",
-  "source_version": "2cd1f3fa",
+  "source_version": "35544ff7",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T16:07:11.857Z",
+  "timestamp": "2026-12-23T19:02:46.095Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-flux-iac-tofu-controller",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [flux-iac/tofu-controller](https://github.com/flux-iac/tofu-controller) (Revision: `2cd1f3fa`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T16:07:11.857Z`  
+> **Provenance**: Harvested from [flux-iac/tofu-controller](https://github.com/flux-iac/tofu-controller) (Revision: `35544ff7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T19:02:46.095Z`  
 > **Learning ID**: `learn-github-flux-iac-tofu-controller`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from flux-iac/tofu-controller:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/flux-iac/tofu-controller](https://github.com/flux-iac/tofu-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T16:07:10.316Z  
+> **Harvest Timestamp**: 2026-12-23T19:02:43.159Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A GitOps OpenTofu and Terraform controller for Flux
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 1733 stars
+- **Stars / Engagement**: 1747 stars
 
 ---
 
@@ -1095,11 +1095,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1956** (2026-11-25): **chore(deps): bump the go-patch group across 2 directories with 5 updates**
-  *Symptoms*: Bumps the go-patch group with 5 updates in the / directory:  | Package | From | To | | --- | --- | --- | | [github.com/aws/aws-sdk-go-v2/config](https://github.com/aws/aws-sdk-go-v2) | `1.33.15` | `1.33.21` | | [github.com/elgohr/go-localstack](https://github.com/elgohr/go-localstack) | `1.0.173` | `1.0.174` | | [github.com/fluxcd/source-controller/api](https://github.com/fluxcd/source-controller) | `1.10.1` | `1.10.2` | | [github.com/jenkins-x/go-scm](https://github.com/jenkins-x/go-scm) | `1.17.1` | `1.17.2` | | [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) | `0.25.2` | `0.25.3` | | [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) | `0.25.2` | `0.25.3` |  Bumps the go-patch group with 1 update in the /tfctl directory: [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime).  Updates `github.com/aws/aws-sdk-go-v2/config` from 1.33.15 to 1.33.21 <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/aws/aws-sdk-go-v2/commit/b260587e158655c930bbe98087f7386e3c3f4331"><code>b260587</code></a> Release 2026-11-19</li> <li><a href="https://github.com/aws/aws-sdk-go-v2/commit/e258524597b0485a798d3fb5731607221612d78f"><code>e258524</code></a> Regenerated Clients</li> <li><a href="https://github.com/aws/aws-sdk-go-v2/commit/0cdd946367d581341a08e25d99d6bc42ad2a93ad"><code>0cdd946</code></a> Update endpoints model</li> <li><a href="https://github.com/aws/aw
+- **Issue #1969** (2026-12-22): **fix(deps): bump Go to 1.27.5 and golang.org/x/net to 0.64.0**
+  *Symptoms*: ## What  The Trivy job in the `scan` workflow is failing on `main` (and therefore on every open PR, e.g. [this run](https://github.com/flux-iac/tofu-controller/actions/runs/50732750610/job/156550206024)) with 8 HIGH findings in the controller binary.  | Library | CVEs | Installed | Fixed in | | --- | --- | --- | --- | | stdlib | CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049, CVE-2026-97050, CVE-2026-97053 | 1.27.3 | 1.27.5 | | `golang.org/x/net` | CVE-2026-97044, CVE-2026-97047 | 0.63.0 | 0.64.0 |  ## Changes  - Go 1.27.3 → 1.27.5 in `go.mod`, `api/go.mod`, `tfctl/go.mod`, `.go-version`, and the `GO_VERSION` build arg in `Dockerfile`, `planner.Dockerfile` and `runner-base.Dockerfile` - `golang.org/x/net` 0.63.0 → 0.64.0 in all three modules - `golang.org/x/crypto` 0.59.0 → 0.60.0 in the root module (required by x/net 0.64.0)  ## Verification  - `go build ./...` and `go vet ./...` pass in all three modules with Go 1.27.5 - Linux binaries for `manager`, `runner`, `branch-planner` and `tfctl` built with Go 1.27.5 and scanned with `trivy rootfs --severity HIGH,CRITICAL --ignore-unfixed`: 0 findings  The container images and test suites were not run locally; CI covers those.
 
-- **Issue #1954** (2026-11-24): **chore(deps): bump the go-patch group across 2 directories with 5 updates**
-  *Symptoms*: Bumps the go-patch group with 5 updates in the / directory:  | Package | From | To | | --- | --- | --- | | [github.com/aws/aws-sdk-go-v2/config](https://github.com/aws/aws-sdk-go-v2) | `1.33.15` | `1.33.21` | | [github.com/elgohr/go-localstack](https://github.com/elgohr/go-localstack) | `1.0.173` | `1.0.174` | | [github.com/jenkins-x/go-scm](https://github.com/jenkins-x/go-scm) | `1.17.1` | `1.17.2` | | [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) | `0.25.2` | `0.25.3` | | [sigs.k8s.io/kustomize/kyaml](https://github.com/kubernetes-sigs/kustomize) | `0.21.2` | `0.21.3` | | [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) | `0.25.2` | `0.25.3` | | [sigs.k8s.io/kustomize/kyaml](https://github.com/kubernetes-sigs/kustomize) | `0.21.2` | `0.21.3` |  Bumps the go-patch group with 2 updates in the /tfctl directory: [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) and [sigs.k8s.io/kustomize/kyaml](https://github.com/kubernetes-sigs/kustomize).  Updates `github.com/aws/aws-sdk-go-v2/config` from 1.33.15 to 1.33.21 <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/aws/aws-sdk-go-v2/commit/b260587e158655c930bbe98087f7386e3c3f4331"><code>b260587</code></a> Release 2026-11-19</li> <li><a href="https://github.com/aws/aws-sdk-go-v2/commit/e258524597b0485a798d3fb5731607221612d78f"><code>e258524</code></a> Regenerated Clients</li> <li><a href="https
+- **Issue #1967** (2026-12-23): **fix(controllers): honour break-the-glass when a deletion destroys**
+  *Symptoms*: Setting break-the-glass on a Terraform that is being deleted now keeps its resources: the destroy plan no longer runs.  A destroying deletion runs its destroy plan without the break-the-glass check. The normal pass has it: a break-the-glass request replaces the rest of the pass. Not allowed, the deletion stops with an error and the object stays. Allowed, the session starts.  Testing: two new deletion tests in controllers/finalize_test.go.  Fixes #1782  AI-assisted. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1116,231 +1116,243 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2cd1f3fa` (2026-11-29)
-**Commit Message**: chore(deps): bump the gh-minor group with 4 updates (#1952)
+### Incident Patch 1: `15ab18ec` (2026-12-22)
+**Commit Message**: fix(deps): bump Go to 1.27.5 and golang.org/x/net to 0.64.0 (#1969)
 
-Bumps the gh-minor group with 4 updates: [actions/setup-go](https://github.com/actions/setup-go), [fluxcd/pkg/actions/kustomize](https://github.com/fluxcd/pkg), [fluxcd/pkg/actions/kubectl](https://github.com/fluxcd/pkg) and [ossf/scorecard-action](https://github.com/ossf/scorecard-action).
+Resolves the HIGH severity findings failing the Trivy scan:
 
+- stdlib (fixed in Go 1.27.5): CVE-2026-97044, CVE-2026-97047,
+  CVE-2026-97048, CVE-2026-97049, CVE-2026-97050, CVE-2026-97053
+- golang.org/x/net (fixed in 0.64.0): CVE-2026-97044, CVE-2026-97047
 
-Updates `actions/setup-go` from 7.0.0 to 7.1.0
-- [Release notes](https://github.com/actions/setup-go/releases)
-- [Commits](https://github.com/actions/setup-go/compare/b7ad1dad31e06c5925ef5d2fc7ad053ef454303e...d8cbb8045d7f43706b9177cceb36c1f91a6644d5)
+golang.org/x/crypto moves to 0.60.0 in the root module as a
+requirement of x/net 0.64.0.
 
-Updates `fluxcd/pkg/actions/kustomize` from 1.44.0 to 1.45.0
-- [Commits](https://github.com/fluxcd/pkg/compare/4bf3ea935541baf8b254aa52aeff62335b563113...5e6f942cdd300f4092c0be92c7ef54c72af65476)
+Signed-off-by: Alexander Marston <[REDACTED_EMAIL]>
 
-Updates `fluxcd/pkg/actions/kubectl` from 1.44.0 to 1.45.0
-- [Commits](https://github.com/fluxcd/pkg/compare/4bf3ea935541baf8b254aa52aeff62335b563113...5e6f942cdd300f4092c0be92c7ef54c72af65476)
-
-Updates `ossf/scorecard-action` from 2.5.0 to 2.6.0
-- [Release notes](https://github.com/ossf/scorecard-action/releases)
-- [Changelog](https://github.com/ossf/scorecard-action/blob/main/RELEASE.md)
-- 
-
-**File**: `.github/workflows/build-and-publish.yaml` (modified, +2/-2)
+**File**: `.go-version` (modified, +1/-1)
 ```diff
-@@ -22,7 +22,7 @@ jobs:
-       - name: Checkout
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
-       - name: Setup Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version-file: go.mod
-       - name: Setup OpenTofu
-@@ -37,7 +37,7 @@ jobs:
-         with:
-           version: 4.14.1
-       - name: Setup Kustomize
--        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
-+        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
-       - name: Get branch names
-         id: branch-name
-         uses: tj-actions/branch-names@5250492686b253f06fa55861556d1027b067aeb5 # v9.0.2
+@@ -1 +1 @@
+-1.27.3
++1.27.5
 ```
 
-**File**: `.github/workflows/e2e.yaml` (modified, +3/-3)
+**File**: `Dockerfile` (modified, +1/-1)
 ```diff
-@@ -27,7 +27,7 @@ jobs:
-         with:
-           version: 4.14.2
-       - name: Setup Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version-file: go.mod
-           cache-dependency-path: |
-@@ -48,9 +48,9 @@ jobs:
-           node_image: kindest/node:v1.32.5@sha256:5d5a4d793d2a3d9727013b8b0cf6c95008c71abeb547759a273ef27e9c564984
-           cluster_name: kind
-       - name: Setup Kustomize
--        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
-+        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
-       - name: Setup Kubectl
--        uses: fluxcd/pkg/actions/kubectl@4bf3ea935541baf8b254aa52aeff62335b563113 # main
-+        uses: fluxcd/pkg/actions/kubectl@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
-       - name: Check if working tree is dirty
-         run: |
-           if [[ $(git diff --stat) != '' ]]; then
-```
-
-**File**: `.github/workflows/ossf.yaml` (modified, +1/-1)
-```diff
-@@ -25,7 +25,7 @@ jobs:
-           persist-credentials: false
+@@ -1,4 +1,4 @@
+-ARG GO_VERSION=1.27.3
++ARG GO_VERSION=1.27.5
+ FROM --platform=$BUILDPLATFORM golang:${GO_VERSION} AS builder
  
-       - name: "Run analysis"
--        uses: ossf/scorecard-action@fa7117db83c52d787ae5a89f350999701505d78e # v2.5.0
-+        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
-         with:
-           results_file: results.sarif
-           results_format: sarif
+ WORKDIR /build
 ```
 
-**File**: `.github/workflows/release.yaml` (modified, +2/-2)
+**File**: `api/go.mod` (modified, +2/-2)
 ```diff
-@@ -34,7 +34,7 @@ jobs:
-         with:
-           version: 4.14.1
-       - name: Setup Kustomize
--        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
-+        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
-       - name: Setup Cosign
-         uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
-       - name: Setup Syft
-@@ -192,7 +192,7 @@ jobs:
-           kustomize build ./config/package > ./config/release/${{ env.CONTROLLER }}.packages.yaml
-           echo '[CHANGELOG](${{ github.server_url }}/${{ github.repository }}/blob/main/CHANGELOG.md)' > ./config/release/notes.md
-       - name: Setup Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version-file: go.mod
-       - name: Create release
+@@ -1,6 +1,6 @@
+ module github.com/flux-iac/tofu-controller/api
+ 
+-go 1.27.3
++go 1.27.5
+ 
+ require (
+ 	github.com/fluxcd/pkg/apis/meta v1.40.0
+@@ -52,7 +52,7 @@ require (
+ 	github.com/x448/float16 v0.8.4 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.4 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.6 // indirect
+-	golang.org/x/net v0.63.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/oauth2 v0.38.0 // indirect
+ 	golang.org/x/sys v0.50.0 // indirect
+ 	golang.org/x/term v0.48.0 // indirect
 ```
 
-**File**: `.github/workflows/scan.yaml` (modified, +1/-1)
+**File**: `api/go.sum` (modified, +2/-2)
 ```diff
-@@ -32,7 +32,7 @@ jobs:
-       - name: Checkout repository
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
-       - name: Setup Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version-file: go.mod
-           cache-dependency-path: |
+@@ -122,8 +122,8 @@ go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
+ go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+ golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
+ golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
+-golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
+-golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
+ golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+ golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
 ```
 
-**File**: `.github/workflows/targeted-test.yaml` (modified, +2/-2)
+**File**: `go.mod` (modified, +3/-3)
 ```diff
-@@ -22,7 +22,7 @@ jobs:
-       - name: Checkout
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
-       - name: Setup Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version-file: go.mod
-           cache-dependency-path: |
-@@ -37,7 +37,7 @@ jobs:
-           tofu --version
-       - name: Setup Kustomize
-         if: "!github.event.pull_request.head.repo.fork"
--        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
-+        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
-       - name: Run tests
-         run: |
-           make install-envtest
+@@ -1,6 +1,6 @@
+ module github.com/flux-iac/tofu-controller
+ 
+-go 1.27.3
++go 1.27.5
+ 
+ replace github.com/flux-iac/tofu-controller/api => ./api
+ 
+@@ -226,9 +226,9 @@ require (
+ 	go.uber.org/zap v1.28.0 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.4 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.6 // indirect
+-	golang.org/x/crypto v0.59.0 // indirect
++	golang.org/x/crypto v0.60.0 // indirect
+ 	golang.org/x/mod v0.42.0 // indirect
+-	golang.org/x/net v0.63.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/oauth2 v0.38.0 // indirect
+ 	golang.org/x/sync v0.25.0 // indirect
+ 	golang.org/x/sys v0.50.0 // indirect
 ```
 
-**File**: `.github/workflows/test.yaml` (modified, +7/-7)
+**File**: `go.sum` (modified, +4/-4)
 ```diff
-@@ -72,7 +72,7 @@ jobs:
-       - name: Checkout
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
-       - name: Setup Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version-file: go.mod
-           cache-dependency-path: |
-@@ -87,7 +87,7 @@ jobs:
-           tofu --version
-       - name: Setup Kustomize
-         if: "!github.event.pull_request.head.repo.fork"
--        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
-+        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
-       - name: Run tests
-         run: |
-           make install-envtest
-@@ -99,7 +99,7 @@ jobs:
-       - name: Checkout
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
-       - name: Setup Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version-file: go.mod
-           cache-dependency-path: |
-@@ -114,7 +114,7 @@ jobs:
-           tofu --version
-       - name: Setup Kustomize
-         if: "!github.event.pull_request.head.repo.fork"
--        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
-+        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
-       - name: Run tests
-         run: |
-           make install-envtest
-@@ -126,7 +126,7 @@ jobs:
-       - name: Checkout
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
-       - name: Setup Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version-file: go.mod
-           cache-dependency-path: |
-@@ -141,7 +141,7 @@ jobs:
-           tofu --version
-       - name: Setup Kustomize
-         if: "!github.event.pull_request.head.repo.fork"
--        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
-+        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
-       - name: Run tests
-         run: |
-           make install-envtest
-@@ -153,7 +153,7 @@ jobs:
-       - name: Checkout
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
-       - name: Setup Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version-file: go.mod
-           cache-dependency-path: |
+@@ -535,8 +535,8 @@ golang.org/x/crypto v0.0.0-20190426145343-a29dc8fdc734/go.mod h1:yigFU9vqHzYiE8U
+ golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
+ golang.org/x/crypto v0.0.0-20210513164829-c07d793c2f9a/go.mod h1:P+XmwS30IXTQdn5tA2iutPOUgjI07+tq3H3K9MVA1s8=
+ golang.org/x/crypto v0.0.0-20220622213112-05595931fe9d/go.mod h1:IxCIyHEi3zRg3s0A5j5BB6A9Jmi73HwBIUl50j+osU4=
+-golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+-golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
++golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
++golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
+ golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
+ golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
+ golang.org/x/net v0.0.0-20180811021610-c39426892332/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+@@ -545,8 +545,8 @@ golang.org/x/net v0.0.0-20190404232315-eb5bcb51f2a3/go.mod h1:t9HGtf8HONx5eT2rtn
+ golang.org/x/net v0.0.0-20190502183928-7f726cade0ab/go.mod h1:t9HGtf8HONx5eT2rtn7q6eTqICYqUVnKs3thJo3Qplg=
+ golang.org/x/net v0.0.0-20210226172049-e18ecbb05110/go.mod h1:m0MpNAwzfU5UDzcl9v0D8zg8gWTRqZa9RBIspLL5mdg=
+ golang.org/x/net v0.0.0-20211112202133-69e39bad7dc2/go.mod h1:9nx3DQGgdP8bBQD5qxJ1jj9UTztislL4KSBs9R2vV5Y=
+-golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
+-golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
+ golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+ golang.org/x/sync v0.0.0-20180314180146-1d60e4601c6f/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
 ```
 
-**File**: `.github/workflows/verify.yaml` (modified, +1/-1)
+**File**: `planner.Dockerfile` (modified, +1/-1)
 ```diff
-@@ -21,7 +21,7 @@ jobs:
-       - name: Checkout
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
-       - name: Setup Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version-file: go.mod
-           cache-dependency-path: |
+@@ -1,4 +1,4 @@
+-ARG GO_VERSION=1.27.3
++ARG GO_VERSION=1.27.5
+ FROM --platform=$BUILDPLATFORM golang:${GO_VERSION} AS builder
+ 
+ WORKDIR /build
+```
+
+**File**: `runner-base.Dockerfile` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ # Build the manager binary
+-ARG GO_VERSION=1.27.3
++ARG GO_VERSION=1.27.5
+ FROM --platform=$BUILDPLATFORM golang:${GO_VERSION} AS builder
+ 
+ ARG BUILD_SHA
+```
+
+---
+
+### Incident Patch 2: `35544ff7` (2026-12-23)
+**Commit Message**: fix(controllers): honour break-the-glass when a deletion destroys (#1967)
+
+A deletion that destroys resources ran the destroy plan without checking
+spec.breakTheGlass, so a break-the-glass request was ignored. The deletion
+pass now starts the break-the-glass session first, as a normal pass does.
+
+
+Agent: claude
+
+Signed-off-by: Terry <[REDACTED_EMAIL]>
+Co-authored-by: Alex Marston <[REDACTED_EMAIL]>
+
+**File**: `controllers/finalize.go` (modified, +8/-1)
+```diff
+@@ -82,7 +82,8 @@ func (r *TerraformReconciler) reconcileDelete(ctx context.Context, patcher *patc
+ }
+ 
+ // finalize runs the runner side of a deletion: destroy when
+-// destroy is true (setup, destroy plan, apply unless there is nothing to
++// destroy is true (setup, then a break-the-glass session if one is requested,
++// else destroy plan, apply unless there is nothing to
+ // destroy), finalize the runner's secrets, and remove the dependant and own
+ // finalizers. On error it patches status before returning.
+ func (r *TerraformReconciler) finalize(ctx context.Context, s *runnerSession, obj *infrav1.Terraform, src sourcev1.Source, destroy bool) (result ctrl.Result, retErr error) {
+@@ -106,6 +107,12 @@ func (r *TerraformReconciler) finalize(ctx context.Context, s *runnerSession, ob
+ 			return ctrl.Result{}, err
+ 		}
+ 
++		// A break-the-glass request replaces the destroy, as it replaces the
++		// rest of a normal pass (see reconcileNormal).
++		if breakGlassRequested(obj) {
++			return ctrl.Result{}, r.breakGlass(ctx, s, obj)
++		}
++
+ 		// This will create the "destroy" plan because deletion timestamp is set.
+ 		if err := r.plan(ctx, s, obj); err != nil {
+ 			return ctrl.Result{}, err
+```
+
+**File**: `controllers/finalize_test.go` (modified, +39/-0)
+```diff
+@@ -124,6 +124,45 @@ func TestReconcileDeleteSuspendedSkipsDestroy(t *testing.T) {
+ 	g.Expect(recorded[0]).To(ContainSubstring(infrav1.DestroySkippedReason))
+ }
+ 
++// TestReconcileDeleteBreakGlassNotAllowedBlocksDestroy checks that a destroying
++// deletion honours spec.breakTheGlass: not allowed, it stops before the destroy plan.
++func TestReconcileDeleteBreakGlassNotAllowedBlocksDestroy(t *testing.T) {
++	g := NewWithT(t)
++	src := helloWorldSource(newArtifactServer(t))
++	obj := fakeTerraform("delete-break-glass-not-allowed")
++	obj.Spec.DestroyResourcesOnDeletion = true
++	obj.Spec.BreakTheGlass = true
++	f := newDeleteFixture(t, obj, src)
++
++	_, err := f.reconcile(t, obj)
++	g.Expect(err).To(MatchError(ContainSubstring("break the glass is not allowed")))
++	g.Expect(f.fr.Calls()).NotTo(ContainElement("Plan"))
++	g.Expect(f.fr.Calls()).NotTo(ContainElement("FinalizeSecrets"))
++	g.Expect(f.gone(t, obj)).To(BeFalse())
++	g.Expect(stored(t, f.c, obj).Finalizers).To(ContainElement(infrav1.TerraformFinalizer))
++}
++
++// TestReconcileDeleteBreakGlassSessionBeforeDestroy checks that, when allowed, the
++// annotation starts a session instead of the destroy plan (done-check fails to end it).
++func TestReconcileDeleteBreakGlassSessionBeforeDestroy(t *testing.T) {
++	g := NewWithT(t)
++	src := helloWorldSource(newArtifactServer(t))
++	obj := fakeTerraform("delete-break-glass-session")
++	obj.Spec.DestroyResourcesOnDeletion = true
++	obj.Annotations = map[string]string{infrav1.BreakTheGlassAnnotation: "now"}
++	f := newDeleteFixture(t, obj, src)
++	f.r.AllowBreakTheGlass = true
++	f.fr.errs["HasBreakTheGlassSessionDone"] = errors.New("runner went away")
++
++	_, err := f.reconcile(t, obj)
++	g.Expect(err).To(HaveOccurred())
++	g.Expect(f.fr.Calls()).To(ContainElements("StartBreakTheGlassSession", "HasBreakTheGlassSessionDone"))
++	g.Expect(f.fr.Calls()).NotTo(ContainElement("Plan"))
++	g.Expect(f.fr.Calls()).NotTo(ContainElement("FinalizeSecrets"))
++	g.Expect(f.gone(t, obj)).To(BeFalse())
++	g.Expect(stored(t, f.c, obj).Finalizers).To(ContainElement(infrav1.TerraformFinalizer))
++}
++
+ // TestReconcileDeleteWithoutSourceSkipsDestroyWhenNotRequested checks that
+ // without destroyResourcesOnDeletion a missing source does not block
+ // deletion, and the runner session carries no source revision.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1956** (2026-11-25): chore(deps): bump the go-patch group across 2 directories with 5 updates (@dependabot[bot])
-- **PR #1954** (closed): chore(deps): bump the go-patch group across 2 directories with 5 updates (@dependabot[bot])
-- **PR #1953** (2026-11-23): chore(deps): bump the go-minor group across 2 directories with 10 updates (@dependabot[bot])
-- **PR #1952** (2026-11-29): chore(deps): bump the gh-minor group with 4 updates (@dependabot[bot])
-- **PR #1951** (closed): chore(deps): bump the go-patch group across 2 directories with 7 updates (@dependabot[bot])
-- **PR #1950** (2026-11-18): build(tfctl): add Windows builds to goreleaser (@yuminn-k)
+- **PR #1969** (2026-12-22): fix(deps): bump Go to 1.27.5 and golang.org/x/net to 0.64.0 (@alexandermarston)
+- **PR #1967** (2026-12-23): fix(controllers): honour break-the-glass when a deletion destroys (@tlq5l)
+- **PR #1966** (closed): chore(deps): bump the go-patch group across 3 directories with 10 updates (@dependabot[bot])
+- **PR #1965** (2026-12-18): chore(deps): bump the go-minor group across 3 directories with 18 updates (@dependabot[bot])
+- **PR #1964** (closed): chore(deps): bump the go-patch group across 3 directories with 15 updates (@dependabot[bot])
+- **PR #1962** (closed): chore(deps): bump the go-patch group across 3 directories with 14 updates (@dependabot[bot])
 
 ---
 
@@ -1360,33 +1372,31 @@ Updates `ossf/scorecard-action` from 2.5.0 to 2.6.0
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump the gh-minor group with 4 updates
+## X. deps): bump Go to 1.27.5 and golang.org/x/net to 0.64.0
 
 **RULE**:
-When implementing operations in `.github/workflows/build-and-publish.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flux-iac/tofu-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flux-iac/tofu-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2cd1f3fa`: deps): bump the gh-minor group with 4 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `15ab18ec`: deps): bump Go to 1.27.5 and golang.org/x/net to 0.64.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-and-publish.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
+ARG GO_VERSION=1.27.5
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
+ARG GO_VERSION=1.27.3
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2cd1f3fa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `15ab18ec` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

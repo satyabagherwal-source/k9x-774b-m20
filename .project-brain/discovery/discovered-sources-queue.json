@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T18:44:56.682Z",
+  "updated_at": "2026-12-23T19:02:54.695Z",
   "stats": {
-    "total_discovered": 22211,
-    "approved_pending_harvest": 21131,
+    "total_discovered": 22212,
+    "approved_pending_harvest": 21132,
     "harvested_count": 0,
     "rejected_count": 1080,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21079,
+      "COMMUNITY_AND_EXPERT": 21080,
       "OFFICIAL_DOCUMENTATION": 673,
       "STANDARDS_AND_SPECIFICATIONS": 256,
       "ENGINEERING_BLOGS": 12,
@@ -481114,6 +481114,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
         "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-553BB34F1851": {
+      "id": "SRC-553BB34F1851",
+      "url": "https://github.com/flux-iac/tofu-controller/actions/runs/50732750610/job/156550206024",
+      "title": "https://github.com/flux-iac/tofu-controller/actions/runs/50732750610/job/156550206024",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T19:02:54.695Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md",
+        "fileName": "flux-iac-tofu-controller-learnings.md"
       }
     }
   }

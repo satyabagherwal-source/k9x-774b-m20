@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T18:45:01.860Z",
+  "last_updated": "2026-12-23T19:02:57.145Z",
   "total_verified_learnings": 9395,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40201,
+  "total_items": 40206,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -226349,8 +226349,8 @@
       "slug": "flux-iac-tofu-controller",
       "platform": "github",
       "source_url": "https://github.com/flux-iac/tofu-controller",
-      "source_version": "f471af39",
-      "content_hash": "20f2eac3bc3ad97227d6d4700360f9d21c077707740a29dcca0386f032438d2c",
+      "source_version": "35544ff7",
+      "content_hash": "c392a84a9a5875f1c6c1ce31a611ea80ef696c89a97173710db1ad126653ecaa",
       "dossier_path": "07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md",
       "promoted_rules": [
@@ -226388,6 +226388,11 @@
           "number": 14855,
           "title": "bump the go-minor group across 3 directories with 18 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15660,
+          "title": "bump Go to 1.27.5 and golang.org/x/net to 0.64.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226395,7 +226400,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T23:17:38.512Z",
+      "verified_at": "2026-12-23T19:02:44.978Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226437,10 +226442,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flux-iac-tofu-controller-architecture-intelligence-flux-iac-tofu-controller-core.md",
       "title": "Architecture Intelligence: flux-iac/tofu-controller Core Invariants",
       "repository": "flux-iac/tofu-controller",
-      "source_version": "2cd1f3fa",
-      "content_hash": "3c3ea61e48d7b5ec856f9ca5bba1e8ec11cd3b5fb687d731a53af81584118ac1",
+      "source_version": "35544ff7",
+      "content_hash": "19d32d4f2b56208368553459b012819d41ba684a493dcaf994a041aa72b1bf19",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T16:07:12.075Z"
+      "persisted_at": "2026-12-23T19:02:46.689Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flux-iac-tofu-controller": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flux-iac-tofu-controller",
@@ -226449,10 +226454,10 @@
       "relative_path": "08_VERIFICATION/flux-iac-tofu-controller-verification-protocol-empirical-defect-shield-for-flux-.md",
       "title": "Verification Protocol: Empirical Defect Shield for flux-iac/tofu-controller",
       "repository": "flux-iac/tofu-controller",
-      "source_version": "f471af39",
-      "content_hash": "af7aca1b7a988cd003fe40deadf84e72fbd0bf3d253e8dd8d8f6fecf7fdc27a6",
+      "source_version": "35544ff7",
+      "content_hash": "43e696261e6a98a517b4f47806aff6fd01cb6e74b3f090427eda3a61eea90c94",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T23:17:40.129Z"
+      "persisted_at": "2026-12-23T19:02:47.221Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-schnell-learnings-co": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-schnell-learnings-co",
@@ -226486,9 +226491,9 @@
       "title": "Architecture Intelligence: flux-iac-tofu-controller-learnings Core Invariants",
       "repository": "flux-iac-tofu-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "23f44f50175f7bb588d1d91aad9007283a062bbbd27db24c7672b02becd40f03",
+      "content_hash": "6266d8775d22b82042df6a14bc90fda69370f58fba8a1ae820a5550f04d095ad",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T16:07:21.978Z"
+      "persisted_at": "2026-12-23T19:02:56.640Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flux-iac-tofu-controller-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flux-iac-tofu-controller-learn",
@@ -226498,9 +226503,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for flux-iac-tofu-controller-learnings",
       "repository": "flux-iac-tofu-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "9caceb25cb5c6385fb9b92385692ed61325a797f21783d42b77d0b3d639c3681",
+      "content_hash": "8dbb146115c3224e5bf063a8ff4e288d18f596964c660e9d18bf3225d195004e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T23:17:55.034Z"
+      "persisted_at": "2026-12-23T19:02:57.145Z"
     },
     "learn-huggingface-scantist-glm-5-3-slim-gguf": {
       "learning_id": "learn-huggingface-scantist-glm-5-3-slim-gguf",
@@ -306242,7 +306247,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
       "source_version": "hf-meta-llama-llama-3.1-8b-instruct",
-      "content_hash": "fa043a91cbf466c1f031ace0da8d12b896245b203678b1c639106f1799bf7adc",
+      "content_hash": "b91db0c42caa1d4faa48856fbc40e55b8827f1b05a2cd057b0419f6628d75763",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md",
       "promoted_rules": [
@@ -306262,7 +306267,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T21:46:44.758Z",
+      "verified_at": "2026-12-23T19:02:33.933Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -306279,9 +306284,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-3.1-8B-Instruct Core Invariants",
       "repository": "meta-llama/Llama-3.1-8B-Instruct",
       "source_version": "hf-meta-llama-llama-3.1-8b-instruct",
-      "content_hash": "d26f42f3f29637f0bc4fe5174db0456d0e68c5e65eba7247f6bc8b9272354516",
+      "content_hash": "03940f8a4b44227378dc6c2af69f44c232fff87a75aef1f82baef61f5863ccb3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T21:46:45.749Z"
+      "persisted_at": "2026-12-23T19:02:35.438Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co",
@@ -306291,9 +306296,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-3.1-8b-instruct-learnings Core Invariants",
       "repository": "hf-meta-llama-llama-3.1-8b-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "7cf648b7f649413bdd6cbf09e87504564e6f41a83d2127dc16dbaf28894acdbc",
+      "content_hash": "84a6dc8c1cfd70fc84311d3fa0a2749090e53582a7b2961d4e8aea56ccf239dd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T21:47:05.410Z"
+      "persisted_at": "2026-12-23T19:02:53.791Z"
     },
     "learn-huggingface-xingchen-agi-teleocr": {
       "learning_id": "learn-huggingface-xingchen-agi-teleocr",
@@ -325557,8 +325562,8 @@
       "slug": "burntsushi-ripgrep",
       "platform": "github",
       "source_url": "https://github.com/BurntSushi/ripgrep",
-      "source_version": "3e85c6c1",
-      "content_hash": "8576ca5e570dabf4fabcb6e627b8acdc537aa6dd391c741652c9ac2460c5eb5a",
+      "source_version": "496a9db8",
+      "content_hash": "3c7c3e6250aa844b9422239f4ac864aa1e2fa1ef045f4fc5f9e7673333cffa14",
       "dossier_path": "07_PROJECT_LEARNING/burntsushi-ripgrep-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/burntsushi-ripgrep-learnings.md",
       "promoted_rules": [
@@ -325586,6 +325591,11 @@
           "number": 10469,
           "title": "clear trailing backgrounds after colored matches",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15659,
+          "title": "switch to global for better inlining size",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -325593,7 +325603,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T06:21:05.926Z",
+      "verified_at": "2026-12-23T19:02:36.189Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -325635,10 +325645,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-burntsushi-ripgrep-architecture-intelligence-burntsushi-ripgrep-core-invariants.md",
       "title": "Architecture Intelligence: BurntSushi/ripgrep Core Invariants",
       "repository": "BurntSushi/ripgrep",
-      "source_version": "3e85c6c1",
-      "content_hash": "30cdcd9ae178e2040521538ba109d6d1b6c2f148a58b494e2d575991398f9f31",
+      "source_version": "496a9db8",
+      "content_hash": "4e5b9d8a5f317b6d142ffb5883aa81d20aecb28fe655a7649a7d71e0a31ab712",
       "domain_letter": "G",
-      "persisted_at": "2026-11-25T06:21:06.642Z"
+      "persisted_at": "2026-12-23T19:02:37.870Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-burntsushi-ripgrep": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-burntsushi-ripgrep",
@@ -325647,10 +325657,10 @@
       "relative_path": "08_VERIFICATION/burntsushi-ripgrep-verification-protocol-empirical-defect-shield-for-burntsushi-.md",
       "title": "Verification Protocol: Empirical Defect Shield for BurntSushi/ripgrep",
       "repository": "BurntSushi/ripgrep",
-      "source_version": "3e85c6c1",
-      "content_hash": "33942dc28a9e679d33b2e2a2a74e1df2e16cbe4cdd419a6d106c3aeaff319ad1",
+      "source_version": "496a9db8",
+      "content_hash": "c94c7f43114d384a720049651e72be60692c340c8f862d610ec83645ba7223fb",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T06:21:06.833Z"
+      "persisted_at": "2026-12-23T19:02:38.375Z"
     },
     "rule-9465": {
       "learning_id": "rule-9465",
@@ -325686,9 +325696,9 @@
       "title": "Architecture Intelligence: burntsushi-ripgrep-learnings Core Invariants",
       "repository": "burntsushi-ripgrep-learnings",
       "source_version": "HEAD",
-      "content_hash": "63d6b892b72ae9ca40f5f46fb9c396e5fb16b828f1a13140336d3e7dd34cb130",
+      "content_hash": "acf0c1ebbca5a6d4a1f811b89e317568970e71748dd83f8df186ae7f40b435b0",
       "domain_letter": "G",
-      "persisted_at": "2026-11-25T06:21:23.555Z"
+      "persisted_at": "2026-12-23T19:02:52.237Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-burntsushi-ripgrep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-burntsushi-ripgrep-learnings",
@@ -325698,9 +325708,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for burntsushi-ripgrep-learnings",
       "repository": "burntsushi-ripgrep-learnings",
       "source_version": "HEAD",
-      "content_hash": "cbacee0855cd93f10b3d8e0e382b3ef0fc10727a9a2479dbeeb16c373c830401",
+      "content_hash": "1ec0542c0ca2a0bf4b2e5545d167f430e95b5f77b4e23b7a50ac4257731e3c6f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T06:21:23.742Z"
+      "persisted_at": "2026-12-23T19:02:52.748Z"
     },
     "rule-9466": {
       "learning_id": "rule-9466",
@@ -565580,6 +565590,70 @@
       "content_hash": "d1236bd570235152a377c90e855ec7db645d598e64719b67cfaa2d626a28a869",
       "domain_letter": "H",
       "persisted_at": "2026-12-23T18:44:50.789Z"
+    },
+    "rule-15659": {
+      "learning_id": "rule-15659",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15659,
+      "title": "switch to global for better inlining size",
+      "source_url": "https://github.com/BurntSushi/ripgrep",
+      "source_version": "496a9db8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T19:02:36.189Z"
+    },
+    "candidate_directive-switch-to-global-for-better-inlining-size": {
+      "item_id": "candidate_directive-switch-to-global-for-better-inlining-size",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2RLS-switch-to-global-for-better-inlining-size.md",
+      "title": "switch to global for better inlining size",
+      "repository": "burntsushi-ripgrep-learnings",
+      "source_version": "HEAD",
+      "content_hash": "354e518672ae23edaa08ad36d14eb968f2253a449b2074ce9803f7571741d880",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T19:02:51.713Z"
+    },
+    "rule-15660": {
+      "learning_id": "rule-15660",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15660,
+      "title": "bump Go to 1.27.5 and golang.org/x/net to 0.64.0",
+      "source_url": "https://github.com/flux-iac/tofu-controller",
+      "source_version": "35544ff7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T19:02:44.978Z"
+    },
+    "candidate_directive-bump-go-to-1-27-5-and-golang-org-x-net-to-0-64-0": {
+      "item_id": "candidate_directive-bump-go-to-1-27-5-and-golang-org-x-net-to-0-64-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2N9R-bump-go-to-1-27-5-and-golang-org-x-net-to-0-64-0.md",
+      "title": "bump Go to 1.27.5 and golang.org/x/net to 0.64.0",
+      "repository": "flux-iac/tofu-controller",
+      "source_version": "35544ff7",
+      "content_hash": "7440121d9e172340ab2521fe7e1fe1344e13ef7745c21bc0334aeefbec51e0a3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T19:02:46.096Z"
+    },
+    "candidate_directive-deps-bump-go-to-1-27-5-and-golang-org-x-net-to-0-64-0": {
+      "item_id": "candidate_directive-deps-bump-go-to-1-27-5-and-golang-org-x-net-to-0-64-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2UZZ-deps-bump-go-to-1-27-5-and-golang-org-x-net-to-0-64-0.md",
+      "title": "deps): bump Go to 1.27.5 and golang.org/x/net to 0.64.0",
+      "repository": "flux-iac-tofu-controller-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a2e47409d58aca77ea0e99b54dbeff895e4a5352750ec86c5ebed629bce4e093",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T19:02:56.112Z"
     }
   },
   "ai-builder-brain": {

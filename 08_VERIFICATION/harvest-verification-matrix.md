@@ -21381,3 +21381,6 @@
 | `CYCLE-20261223-FCIL` | `2026-12-23T18:44:39.069Z` | `ducaale/xh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`166777b0...`) |
 | `CYCLE-20261223-FH4I` | `2026-12-23T18:44:45.042Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15657` | Yes (`f6fd522c...`) |
 | `CYCLE-20261223-FL96` | `2026-12-23T18:44:50.394Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15658` | Yes (`479745c7...`) |
+| `CYCLE-20261223-2EG3` | `2026-12-23T19:02:34.659Z` | `meta-llama/Llama-3.1-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md` | Yes (`b91db0c4...`) |
+| `CYCLE-20261223-2G4T` | `2026-12-23T19:02:36.845Z` | `BurntSushi/ripgrep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15659` | Yes (`3c7c3e62...`) |
+| `CYCLE-20261223-2MVA` | `2026-12-23T19:02:45.574Z` | `flux-iac/tofu-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15660` | Yes (`c392a84a...`) |

@@ -21414,3 +21414,6 @@ Every entry in this ledger must capture:
 | `learn-github-ducaale-xh` | `https://github.com/ducaale/xh` | `f852dcfd` | Multi-dimensional audit evidence | 2026-12-23T18:44:39.077Z |
 | `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `2b8ad742` | Multi-dimensional audit evidence | 2026-12-23T18:44:45.049Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `e3b09eeb` | Multi-dimensional audit evidence | 2026-12-23T18:44:50.401Z |
+| `learn-huggingface-meta-llama-llama-3-1-8b-instruct` | `https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-23T19:02:34.668Z |
+| `learn-github-burntsushi-ripgrep` | `https://github.com/BurntSushi/ripgrep` | `496a9db8` | Multi-dimensional audit evidence | 2026-12-23T19:02:36.853Z |
+| `learn-github-flux-iac-tofu-controller` | `https://github.com/flux-iac/tofu-controller` | `35544ff7` | Multi-dimensional audit evidence | 2026-12-23T19:02:45.581Z |

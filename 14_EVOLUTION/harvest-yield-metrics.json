@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T18:44:50.408Z",
-  "total_cycles_completed": 20065,
-  "total_learnings_persisted": 20065,
-  "total_rules_promoted": 16932,
+  "last_updated": "2026-12-23T19:02:45.590Z",
+  "total_cycles_completed": 20068,
+  "total_learnings_persisted": 20068,
+  "total_rules_promoted": 16934,
   "history": [
-    {
-      "timestamp": "2026-12-23T01:19:26.782Z",
-      "repository": "olric-data/olric",
-      "learningId": "learn-github-olric-data-olric",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T01:34:20.300Z",
-      "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
-      "learningId": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T01:34:21.513Z",
-      "repository": "lapce/lapce",
-      "learningId": "learn-github-lapce-lapce",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T01:34:29.337Z",
       "repository": "makecindy/cindy",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-23T18:44:50.408Z",
       "repository": "rustls/rustls",
       "learningId": "learn-github-rustls-rustls",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T19:02:34.681Z",
+      "repository": "meta-llama/Llama-3.1-8B-Instruct",
+      "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T19:02:36.862Z",
+      "repository": "BurntSushi/ripgrep",
+      "learningId": "learn-github-burntsushi-ripgrep",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T19:02:45.590Z",
+      "repository": "flux-iac/tofu-controller",
+      "learningId": "learn-github-flux-iac-tofu-controller",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

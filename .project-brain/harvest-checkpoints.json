@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T18:44:50.412Z",
+  "last_updated": "2026-12-23T19:02:45.595Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -335,14 +335,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
-      "content_hash": "fa043a91cbf466c1f031ace0da8d12b896245b203678b1c639106f1799bf7adc",
-      "verified_at": "2026-12-18T21:46:45.247Z",
+      "content_hash": "b91db0c42caa1d4faa48856fbc40e55b8827f1b05a2cd057b0419f6628d75763",
+      "verified_at": "2026-12-23T19:02:34.687Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T21:46:45.247Z"
+      "last_updated": "2026-12-23T19:02:34.687Z"
     },
     "XingChen-AGI/TeleOCR": {
       "repository": "XingChen-AGI/TeleOCR",
@@ -3831,14 +3831,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-burntsushi-ripgrep",
-      "content_hash": "8576ca5e570dabf4fabcb6e627b8acdc537aa6dd391c741652c9ac2460c5eb5a",
-      "verified_at": "2026-11-25T06:21:06.194Z",
+      "content_hash": "3c7c3e6250aa844b9422239f4ac864aa1e2fa1ef045f4fc5f9e7673333cffa14",
+      "verified_at": "2026-12-23T19:02:36.866Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T06:21:06.194Z"
+      "last_updated": "2026-12-23T19:02:36.866Z"
     },
     "cosscom/coss": {
       "repository": "cosscom/coss",
@@ -10611,14 +10611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-flux-iac-tofu-controller",
-      "content_hash": "20f2eac3bc3ad97227d6d4700360f9d21c077707740a29dcca0386f032438d2c",
-      "verified_at": "2026-12-18T23:17:38.979Z",
+      "content_hash": "c392a84a9a5875f1c6c1ce31a611ea80ef696c89a97173710db1ad126653ecaa",
+      "verified_at": "2026-12-23T19:02:45.594Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T23:17:38.979Z"
+      "last_updated": "2026-12-23T19:02:45.594Z"
     },
     "clockworklabs/SpacetimeDB": {
       "repository": "clockworklabs/SpacetimeDB",
