@@ -2893,10 +2893,10 @@
     "repository": "FalkorDB/FalkorDB",
     "platform": "github",
     "sourceUrl": "https://github.com/FalkorDB/FalkorDB",
-    "sourceVersion": "83b23318",
+    "sourceVersion": "cb23f0ca",
     "license": "NOASSERTION",
-    "contentHash": "5810ed64ee272e699d504d59517f9eb73fc6f506174b5939e8d8e069f917ef2b",
-    "lastHarvestedAt": "2026-12-21T12:31:00.970Z",
+    "contentHash": "fe18272f597b7bba2d74457b82fd73c805996e0ca8e4ba2039bbaddf011a8991",
+    "lastHarvestedAt": "2026-12-23T04:51:48.876Z",
     "learningId": "learn-github-falkordb-falkordb"
   },
   "feathersjs-feathers": {
@@ -6263,10 +6263,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/limbo",
-    "sourceVersion": "6fedf4f5",
+    "sourceVersion": "2c412492",
     "license": "MIT",
-    "contentHash": "686b4308e1b73b355bc02fcdd9e4f92c360aeae07466dbff6795f3b1d9fedc49",
-    "lastHarvestedAt": "2026-12-21T21:26:06.988Z",
+    "contentHash": "4eb669c08428829b8daf10d07140ff9d67252715526cf5e871f9aa03cdf2968e",
+    "lastHarvestedAt": "2026-12-23T04:52:02.390Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "carbon-design-system-carbon": {
@@ -12435,8 +12435,8 @@
     "sourceUrl": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
     "sourceVersion": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "8b8754c92c9f094d379f7af9d62a586217c9c68986bafd5a941108980d3fa462",
-    "lastHarvestedAt": "2026-12-17T06:07:02.239Z",
+    "contentHash": "d434069ef8c65fad674605f864f0f2560e03316ac703a69c43eb2b1a8ed04ee7",
+    "lastHarvestedAt": "2026-12-23T04:51:46.226Z",
     "learningId": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf"
   },
   "hf-thinkingmachines-inkling-2-small": {
@@ -12663,10 +12663,10 @@
     "repository": "MetrolistGroup/Metrolist",
     "platform": "github",
     "sourceUrl": "https://github.com/MetrolistGroup/Metrolist",
-    "sourceVersion": "9a4b4f62",
+    "sourceVersion": "59287faa",
     "license": "GPL-3.0",
-    "contentHash": "9794cbcef6ecc22b44abacee0d9235cf775e18e4cd8b55b79c0d974fc501d09e",
-    "lastHarvestedAt": "2026-12-19T17:12:00.980Z",
+    "contentHash": "4c3079b2c1f986307ce36b0a0b77b3b18260e87c59d0ca9ba8c7fe3841cd1678",
+    "lastHarvestedAt": "2026-12-23T04:51:53.526Z",
     "learningId": "learn-github-metrolistgroup-metrolist"
   },
   "ganymedenil-document.ai": {

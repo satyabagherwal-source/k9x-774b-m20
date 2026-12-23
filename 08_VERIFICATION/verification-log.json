@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-3EQY",
-    "timestamp": "2026-12-21T03:08:14.314Z",
-    "repository": "scrapy/scrapy",
-    "learningId": "learn-github-scrapy-scrapy",
-    "contentHash": "aa082d69c23090a3c14468be0114deec985d9ac57457bc46ab7c0269def23adf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-3GXV",
-    "timestamp": "2026-12-21T03:08:17.155Z",
-    "repository": "NativeScript/NativeScript",
-    "learningId": "learn-github-nativescript-nativescript",
-    "contentHash": "c874d0d5d9e3d9a0e08f86c2c2ae922368b58dac24a5f955f0fdfac450ff183e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-LDEK",
-    "timestamp": "2026-12-21T03:22:12.380Z",
-    "repository": "vercel-labs/agent-desktop",
-    "learningId": "learn-github-vercel-labs-agent-desktop",
-    "contentHash": "fbcae135826bbb120f2a458c5c98afb18aca8bd786137a51f073ff2d511b23c9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-LGBT",
-    "timestamp": "2026-12-21T03:22:16.169Z",
-    "repository": "linkwarden/linkwarden",
-    "learningId": "learn-github-linkwarden-linkwarden",
-    "contentHash": "c51352b67dc0927496ae2f1892f0670f8155adf2e2f5611896a55fbd82e47552",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-LIQQ",
     "timestamp": "2026-12-21T03:22:19.298Z",
     "repository": "fabio-rovai/open-ontologies",
@@ -7490,6 +7430,66 @@
     "repository": "tailscale/tailscale",
     "learningId": "learn-github-tailscale-tailscale",
     "contentHash": "26de0df1fbfa52b3b2d6a94ecf8a95f0ca667c03c9f409dbf5b356a4654cb649",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-O97U",
+    "timestamp": "2026-12-23T04:51:46.218Z",
+    "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+    "learningId": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
+    "contentHash": "d434069ef8c65fad674605f864f0f2560e03316ac703a69c43eb2b1a8ed04ee7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-OB9H",
+    "timestamp": "2026-12-23T04:51:48.869Z",
+    "repository": "FalkorDB/FalkorDB",
+    "learningId": "learn-github-falkordb-falkordb",
+    "contentHash": "fe18272f597b7bba2d74457b82fd73c805996e0ca8e4ba2039bbaddf011a8991",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-OEUM",
+    "timestamp": "2026-12-23T04:51:53.518Z",
+    "repository": "MetrolistGroup/Metrolist",
+    "learningId": "learn-github-metrolistgroup-metrolist",
+    "contentHash": "4c3079b2c1f986307ce36b0a0b77b3b18260e87c59d0ca9ba8c7fe3841cd1678",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-OLOV",
+    "timestamp": "2026-12-23T04:52:02.383Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "4eb669c08428829b8daf10d07140ff9d67252715526cf5e871f9aa03cdf2968e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

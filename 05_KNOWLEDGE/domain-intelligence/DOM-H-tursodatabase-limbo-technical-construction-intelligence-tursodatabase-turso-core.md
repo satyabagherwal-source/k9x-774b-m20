@@ -4,24 +4,24 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/limbo",
-  "source_version": "6fedf4f5",
+  "source_version": "2c412492",
   "license": "MIT",
-  "timestamp": "2026-12-21T21:26:07.375Z",
+  "timestamp": "2026-12-23T04:52:02.778Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `6fedf4f5`).  
-> **License**: MIT | **Timestamp**: `2026-12-21T21:26:07.375Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `2c412492`).  
+> **License**: MIT | **Timestamp**: `2026-12-23T04:52:02.778Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tursodatabase/turso:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T21:26:05.212Z  
+> **Harvest Timestamp**: 2026-12-23T04:52:00.298Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25641 stars
+- **Stars / Engagement**: 25649 stars
 
 ---
 
@@ -1447,11 +1447,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14074** (2026-12-21): **postgres: serve pg_parameter_acl from a stored table**
-  *Symptoms*: ## Background  The PostgreSQL frontend serves some catalogs of `pg_catalog` from a stored table with an overlay. The stored table holds the rows that statements wrote. The overlay is a virtual table of the same name that returns the built-in rows of the binary and the rows of the stored table. `CATALOG_TABLES` in `postgres/frontend/catalog_table.rs` lists these catalogs, and `BUILTIN_CATALOGS` in `postgres/frontend/catalog.rs` gives each one its row in `pg_class`.  `pg_parameter_acl` is the catalog of PostgreSQL that holds the privileges on configuration parameters. `GRANT ... ON PARAMETER` writes it. A new database has no row in it.  ## Problem  The frontend did not register `pg_parameter_acl` at all. `SELECT * FROM pg_parameter_acl` failed with `no such table: pg_parameter_acl`, where PostgreSQL returns no rows. `pg_class` and `pg_attribute` had no rows for the catalog, and `'pg_parameter_acl'::regclass` did not give a relation that `pg_class` lists.  ## Solution  `pg_parameter_acl` is now a catalog of `CATALOG_TABLES`, so it is a stored table with the overlay, as `pg_namespace` and `pg_policy` are. The catalog has no built-in rows and no statement writes it yet, so a query returns no rows. `pg_class` lists it with oid 6243 as a shared catalog (`relisshared = true`), as PostgreSQL does. The name is also in `is_catalog_table_name`, so a query finds the catalog with an empty `search_path`.  `postgres/COMPAT.md` describes the catalog.  This pull request is only the conversion.
+- **Issue #14163** (2026-12-23): **postgres/catalog: unify catalog row types with StoredRow trait**
+  *Symptoms*: ## Background  The PostgreSQL catalog code generates struct types for each catalog table (like `PgClass`, `PgType`). Text fields in these structs are parameterized by a type parameter `S` to allow both owned strings (`String`) and borrowed strings (`&str`). This design was inconsistent across catalogs—some had the type parameter while others did not—and required special handling in the frontend code when constructing and reading rows.  ## Problem  The existing code had ad-hoc column position lookups and inconsistent patterns for creating and reading catalog rows. The `PgClass` and related row types lacked a unified interface for converting between their struct representation and the stored column values. This made the code harder to maintain and prone to errors when working with different catalog types.  ## Solution  This change introduces a new `StoredRow` trait that all catalog structs implement. The trait provides:  - `write_values()`: Writes the row's field values in column order to a `RowSink`, matching the built-in row format - `from_values()`: Constructs a row from column values in order - `Ref<'a>` associated type: Represents the borrowed version of the row (e.g., `PgClass<&str>` for `PgClass<String>`)  The catalog generator now consistently produces this trait for all catalogs. Text columns are uniformly handled as a type parameter `S` for catalogs that have them; catalogs without text columns have a single struct form.  Column position lookups now use the centralize
 
-- **Issue #14066** (2026-12-21): **postgres: store a pg_constraint row for each NOT NULL constraint**
-  *Symptoms*: ## Background  The PostgreSQL frontend stores the constraints of a table in `pg_constraint` (`postgres/frontend/constraints.rs`). It had rows for PRIMARY KEY, UNIQUE, FOREIGN KEY and CHECK constraints. A NOT NULL column was only visible in `pg_attribute.attnotnull`.  PostgreSQL 18 also has a row with `contype = 'n'` for each NOT NULL constraint. For a server of version 18, pg_dump 18 reads NOT NULL from these rows (the join in `getTableAttrs`), and not from `attnotnull`.  ## Problem  #14065 changes the reported server version to 18.7. With that version, pg_dump 18 finds no `contype = 'n'` rows, so each dump loses every NOT NULL. In CI on #14065, the test `dump_of_serial_and_sequence_tables_restores_into_postgres` fails with `column "id" of relation "ident" must be declared NOT NULL before identity can be added`.  #14065 depends on this pull request.  ## Solution  CREATE TABLE and ALTER TABLE ADD COLUMN write a row with `contype = 'n'` for each NOT NULL column: a column with NOT NULL, a column of a PRIMARY KEY, a serial column and an identity column. The rows follow PostgreSQL 18.7:  - The name is `<table>_<column>_not_null`, cut to the identifier length, with a number when the schema or the table uses the name. `CONSTRAINT name NOT NULL` gives the name. - The oids are after the CHECK constraints and before the indexes. The columns of a PRIMARY KEY table constraint come last, in the order of the key. - `connoinherit` is false, `pg_depend` has an automatic dependency on the col
+- **Issue #14162** (2026-12-22): **postgres: refactor pg_class row construction to use generated struct**
+  *Symptoms*: ## Background  The PostgreSQL frontend code for creating and updating `pg_class` catalog rows previously used a manual list of column names (`CLASS_COLUMNS`) and a custom `ClassValue` enum to represent row values. The catalog generator already produces a `PgClass` struct with type parameters for owned strings, but the frontend code was not using it for constructed rows.  ## Problem  The existing approach had several issues: - Manual column name lists were duplicated between this module and the catalog generator - Helper functions like `column_position` and text comparison utilities were reimplemented locally - The `ClassValue` enum and `emit_class_value` function duplicated value emission logic that exists in the catalog infrastructure - `relkind_letter` returned `&str` when it should return `char` to match the struct field type - No type safety when constructing rows—errors in field types or values were not caught at compile time  ## Solution  This change refactors the code to use the generated `PgClass<String>` struct and infrastructure:  1. **Use generated struct fields**: Replace manual `ClassValue` construction with direct field assignment in a `PgClass<String>` row, leveraging the type system to ensure correctness.  2. **Add `PgClass::write_values` method**: Implement serialization in the `PgClass<String>` impl to convert a row to stored table values in column order, following the pattern established for `PgType<String>` and `PgAttribute<String>`.  3. **Simplify constan
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1468,1144 +1468,86 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6f816741` (2026-12-21)
-**Commit Message**: Merge 'differential-fuzzer: accept subquery overflow gap' from Jordan McQueen
+### Incident Patch 1: `733744e9` (2026-12-22)
+**Commit Message**: ci: do not save a shared cache entry when its build script fails
 
-## Background
+Such an entry misses dependencies. Later runs find it and do not run the
+script again until the key changes.
 
-The differential fuzzer runs each generated statement on Turso and on
-SQLite and compares the results. `sql_gen/src/known_gap.rs` lists the
-known differences. For each one, the generator does not write the SQL
-that shows it, or the oracle accepts the difference, so that a run
-reports only new bugs.
+The Windows simulator suites use the shared action too. Their builds are in
+a script, so a change to the list gives a new entry.
 
-Turso runs an uncorrelated subquery one time, before the loops of the
-outer query (#9851). SQLite runs it only when an expression reads its
-result. So Turso also runs the subquery when the outer query reads no
-row, or when the subquery is in a CASE branch that SQLite does not take.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-## Problem
-
-When such a subquery raises an error, Turso fails and SQLite succeeds.
-The fuzzer's minimized reproduction of seed 1306412122875360169
-(#13937):
-
-```sql
-ATTACH ':memory:' AS aux;
-CREATE TABLE aux.tbl_humorous_archet (col_relaxed_pugnale INTEGER PRIMARY KEY, col_wondrous_corlu DECIMAL(10,2) UNIQUE, col_patient_weir BLOB, col_dynamic_libertarias TEXT GENERATED ALWAYS AS (NOT 931948 > col_wondrous_corlu) STORED, col_helpful_tendency DECIMAL(10,2) NOT NULL DEFAULT (-163188.3522670248), col_gorgeous_mehling T
-
-**File**: `testing/differential-oracle/fuzzer/generate.rs` (modified, +11/-0)
+**File**: `.github/shared/shared-rust-cache/action.yml` (modified, +3/-1)
 ```diff
-@@ -25,6 +25,11 @@ pub struct GeneratedStatement {
-     /// of an INSERT, UPDATE or DELETE, or the table of a DROP TABLE. The
-     /// foreign key coverage report counts these writes.
-     pub written_table: Option<String>,
-+    /// The known gap that explains an "integer overflow" error of Turso
-+    /// alone: [`KnownGap::SubqueryRunsWhereSqliteSkipsIt`] when the statement
-+    /// contains a subquery expression and the run avoids that gap. The oracle
-+    /// then accepts the error and does not run the statement on SQLite.
-+    pub turso_overflow_gap: Option<KnownGap>,
- }
- 
- impl std::fmt::Display for GeneratedStatement {
-@@ -522,6 +527,10 @@ impl SqlGenerator for SqlGenBackend {
-             .or_else(|| stmt.non_unique_order_by_reason(schema))
-             .map(str::to_string);
-         let check_unnesting_invariant = self.ctx.take_generated_correlated_subquery();
-+        let has_expression_subquery = self.ctx.take_generated_expression_subquery();
-+        let gap = KnownGap::SubqueryRunsWhereSqliteSkipsIt;
-+        let turso_overflow_gap =
-+            (has_expression_subquery && self.policy.avoids(gap)).then_some(gap);
-         Ok(GeneratedStatement {
-             sql,
-             is_ddl,
-@@ -530,6 +539,7 @@ impl SqlGenerator for SqlGenBackend {
-             unordered_limit_reason,
-             check_unnesting_invariant,
-             written_table: stmt.written_table().map(str::to_string),
-+            turso_overflow_gap,
-         })
-     }
- 
-@@ -655,6 +665,7 @@ impl SqlGenerator for PropTestBackend {
-             unordered_limit_reason: None,
-             check_unnesting_invariant: false,
-             written_table: None,
-+            turso_overflow_gap: None,
-         })
-     }
- }
+@@ -31,7 +31,9 @@ runs:
+         prefix-key: "v2-rust"
+         # The hash is empty when no script fills the entry.
+         shared-key: ${{ inputs.name }}-${{ hashFiles(format('.github/shared/shared-rust-cache/build-{0}.sh', inputs.name)) }}
+-        cache-on-failure: true
++        # If a script fails, the entry misses dependencies, and later runs would
++        # find it and not run the script again.
++        cache-on-failure: ${{ hashFiles(format('.github/shared/shared-rust-cache/build-{0}.sh', inputs.name)) == '' }}
+         save-if: ${{ inputs.save }}
+       # The key contains each variable whose name starts with CARGO, CC, CXX or
+       # RUST. These do not change the dependencies, but workflows set them to
 ```
 
-**File**: `testing/differential-oracle/fuzzer/oracle.rs` (modified, +80/-0)
+**File**: `.github/shared/shared-rust-cache/build-windows-simulator.sh` (added, +12/-0)
 ```diff
-@@ -36,6 +36,9 @@ pub enum OracleResult {
-     PassWithUnnestingInvariant,
-     /// EXPLAIN failed in at least one engine, so neither engine ran the statement.
-     Skipped(String),
-+    /// Turso failed in a way that the known gap explains. SQLite did not run
-+    /// the statement, so that both databases stay the same.
-+    AcceptedGap(KnownGap),
-     /// The oracle check passed but with a warning (e.g., LIMIT without ORDER BY).
-     Warning(String),
-     /// The oracle check failed with a reason.
-@@ -659,6 +662,11 @@ fn check_differential_inner(
- 
-     let transaction_was_open = !turso_conn.get_auto_commit();
-     let turso_result = DifferentialOracle::execute_turso(turso_conn, &stmt.sql);
-+    if let (QueryResult::Error(turso_error), Some(gap)) = (&turso_result, stmt.turso_overflow_gap) {
-+        if *turso_error == turso_core::LimboError::IntegerOverflow.to_string() {
-+            return OracleResult::AcceptedGap(gap);
-+        }
-+    }
-     let (sqlite_result, sqlite_invalid_utf8) =
-         DifferentialOracle::execute_sqlite_reporting_invalid_utf8(sqlite_conn, &stmt.sql);
- 
-@@ -1799,6 +1807,7 @@ mod tests {
-             unordered_limit_reason: Some("limit_order_by_scalar_subquery".to_string()),
-             check_unnesting_invariant: false,
-             written_table: None,
-+            turso_overflow_gap: None,
-         };
-         let turso =
-             QueryResult::Rows(ResultSet::new(1, vec![Row(vec![QueryValue::Integer(1)])]).unwrap());
-@@ -1830,6 +1839,7 @@ mod tests {
-             unordered_limit_reason: None,
-             check_unnesting_invariant: false,
-             written_table: None,
-+            turso_overflow_gap: None,
-         };
-         let oracle = DifferentialOracle;
- 
-@@ -1912,6 +1922,7 @@ mod tests {
-             unordered_limit_reason: None,
-             check_unnesting_invariant: false,
-             written_table: None,
-+            turso_overflow_gap: None,
-         };
- 
-         let result = check_differential(
-@@ -1955,6 +1966,7 @@ mod tests {
-             unordered_limit_reason: None,
-             check_unnesting_invariant: false,
-             written_table: None,
-+            turso_overflow_gap: None,
-         }
-     }
- 
-@@ -1992,6 +2004,7 @@ mod tests {
-             unordered_limit_reason: None,
-             check_unnesting_invariant: false,
-             written_table: None,
-+            turso_overflow_gap: None,
-         };
-         let check =
-             |rowids| check_differential(&turso_conn, &sqlite_conn, &schema, &write, false, rowids);
-@@ -2003,6 +2016,69 @@ mod tests {
-         assert!(!violations_differ(HiddenRowids::Ignore));
-     }
- 
-+    #[test]
-+    fn an_overflow_in_a_subquery_that_sqlite_skips_is_accepted_without_the_write() {
-+        let (turso_conn, sqlite_conn) = engine_pair("oracle-subquery-overflow.db");
-+        let schema = SchemaBuilder::new()
-+            .table(Table::new(
-+                "t",
-+                vec![ColumnDef::new("a", DataType::Integer).primary_key()],
-+            ))
-+            .table(Table::new(
-+                "s",
-+                vec![ColumnDef::new("x", DataType::Integer)],
-+            ))
-+            .build();
-+        let setup = [
-+            "CREATE TABLE t(a INTEGER PRIMARY KEY)",
-+            "CREATE TABLE s(x INTEGER)",
-+            "INSERT INTO t VALUES (1)",
-+            "INSERT INTO s VALUES (-9223372036854775808)",
-+        ];
-+        for sql in setup {
-+            DifferentialOracle::execute_turso(&turso_conn, sql);
-+            DifferentialOracle::execute_sqlite(&sqlite_conn, sql);
-+        }
-+        // SQLite never runs the subquery, so it updates the row. Turso runs
-+        // the subquery, and abs() of the smallest integer overflows.
-+        let mut write = GeneratedStatement {
-+            sql: "UPDATE t SET a = 2 WHERE CASE WHEN 1 THEN 1 \
-+                  ELSE 1 IN (SELECT 1 FROM s WHERE abs(x)) END"
-+                .to_string(),
-+            is_ddl: false,
-+            mutates_data: true,
-+            has_unordered_limit: false,
-+            unordered_limit_reason: None,
-+            check_unnesting_invariant: false,
-+            written_table: None,
-+            turso_overflow_gap: Some(KnownGap::SubqueryRunsWhereSqliteSkipsIt),
-+        };
-+        let check = |stmt: &GeneratedStatement| {
-+            check_differential(
-+                &turso_conn,
-+                &sqlite_conn,
-+                &schema,
-+                stmt,
-+                false,
-+                HiddenRowids::Compare,
-+            )
-+        };
+@@ -0,0 +1,12 @@
++#!/usr/bin/env bash
++# Builds the dependencies of all suites of the concurrent-simulator-windows job,
++# which restore the "windows-simulator" cache entry.
++set -euo pipefail
 +
-+        assert!(matches!(
-+            check(&write),
-+            OracleResult::AcceptedGap(KnownGap::SubqueryRunsWhereSqliteSkipsIt)
-+        ));
-+        let unchanged =
-+            QueryResult::Rows(ResultSet::new(1, vec![Row(vec![QueryValue::Integer(1)])]).unwrap());
-+        assert_eq!(
-+            DifferentialOracle::execute_sqlite(&sqlite_conn, "SELECT a FROM t"),
-+            unchanged
-+        );
-+
-+        write.turso_overflow_gap = None;
-+        asse
++# simulator
++cargo test --no-run -p turso_whopper
++# cli
++cargo test --no-run -p turso_cli
++# core
++cargo test --no-run -p turso_core --features "fs experimental_win_iocp"
++cargo test --no-run -p core_tester --test integration_tests --features win_iocp
 ```
 
-**File**: `testing/differential-oracle/fuzzer/pg/runner.rs` (modified, +1/-0)
+**File**: `.github/workflows/rust.yml` (modified, +7/-9)
 ```diff
-@@ -261,6 +261,7 @@ fn recovery_statement(rng: &mut ChaCha8Rng, savepoints: &[String]) -> GeneratedS
-         unordered_limit_reason: None,
-         check_unnesting_invariant: false,
-         written_table: None,
-+        turso_overflow_gap: None,
-     }
- }
- 
-```
-
-**File**: `testing/differential-oracle/fuzzer/runner.rs` (modified, +15/-0)
-```diff
-@@ -663,6 +663,7 @@ impl Fuzzer {
-             unordered_limit_reason: None,
-             check_unnesting_invariant: false,
-             written_table: None,
-+            turso_overflow_gap: None,
-         };
-         match check_differential(
-             &self.turso_conn,
-@@ -681,6 +682,11 @@ impl Fuzzer {
-                 executed_sql.push(format!("-- {label} SKIPPED ({reason}): {sql}"));
-                 return Ok(());
-             }
-+            OracleResult::AcceptedGap(gap) => {
-+                unreachable!(
-+                    "the statement has no turso_overflow_gap, so the oracle cannot accept {gap:?}"
-+                )
-+            }
-             OracleResult::Pass
-             | OracleResult::PassWithUnnestingInvariant
-             | OracleResult::Warning(_) => {}
-@@ -996,6 +1002,15 @@ impl Fuzzer {
-                     tracing::debug!("Skipped generated statement {i}: {reason}");
-                     continue;
-                 }
-+                OracleResult::AcceptedGap(gap) => {
-+                    stats.statements_executed += 1;
-+                    *stats.accepted_gap_differences.entry(gap).or_default() += 1;
-+                    // SQLite did not run the statement, so a replay of the
-+                    // history must not run it either.
-+                    executed_sql.push(format!("-- KNOWN GAP {gap:?}: {}", stmt.sql));
-+                    tracing::debug!("Accepted known gap {gap:?} at statement {i}");
-+                    continue;
-+                }
-                 OracleResult::Warning(reason) => {
-                     stats.statements_executed += 1;
-                     stats.warnings += 1;
-```
-
-**File**: `testing/differential-oracle/fuzzer/tests/pg_smoke.rs` (modified, +1/-0)
-```diff
-@@ -41,6 +41,7 @@ fn statement(sql: &str, kind: Kind) -> GeneratedStatement {
-         unordered_limit_reason: None,
-         check_unnesting_invariant: false,
-         written_table: None,
-+        turso_overflow_gap: None,
-     }
- }
- 
-```
-
-**File**: `testing/differential-oracle/sql_gen/src/ast.rs` (modified, +3/-0)
-```diff
-@@ -1941,6 +1941,7 @@ impl Expr {
-     /// Create a subquery (records to context).
-     pub(crate) fn subquery(ctx: &mut Context, select: SelectStmt) -> Self {
-         ctx.record(ExprKind::Subquery);
-+        ctx.record_expression_subquery();
-         Expr::Subquery(Box::new(select))
-     }
- 
-@@ -2021,6 +2022,7 @@ impl Expr {
-     /// Create an EXISTS expression (records to context).
-     pub(crate) fn exists(ctx: &mut Context, subquery: SelectStmt, negated: bool) -> Self {
-         ctx.record(ExprKind::Exists);
-+        ctx.record_expression_subquery();
-         Expr::Exists(Box::new(ExistsExpr { subquery, negated }))
-     }
- 
-@@ -2032,6 +2034,7 @@ impl Expr {
-         negated: bool,
-     ) -> Self {
-         ctx.record(ExprKind::InSubquery);
-+        ctx.record_expression_subquery();
-         Expr::InSubquery(Box::new(InSubqueryExpr {
-             expr,
-             subquery,
-```
-
-**File**: `testing/differential-oracle/sql_gen/src/context.rs` (modified, +12/-0)
-```diff
-@@ -155,6 +155,9 @@ pub struct Context {
-     /// Counter for generating unique table aliases (t0, t1, t2, ...).
-     alias_counter: usize,
-     generated_correlated_subquery: bool,
-+    /// A subquery expression (scalar, EXISTS or IN) was generated since the
-+    /// last `take_generated_expression_subquery`.
-+    generated_expression_subquery: bool,
-     transaction: TransactionState,
-     /// The most recent literals that INSERT values and UPDATE SET clauses
-     /// wrote to each column, keyed by table name and column name, newest
-@@ -195,6 +198,7 @@ impl Context {
-             table_scope: Vec::new(),
-             alias_counter: 0,
-             generated_correlated_subquery: false,
-+            generated_expression_subquery: false,
-             trigger_insert_targets: HashSet::new(),
-             transaction: TransactionState::default(),
-             stored_literals: HashMap::new(),
-@@ -392,6 +396,14 @@ impl Context {
-         std::mem::take(&mut self.generated_correlated_subquery)
-     }
- 
-+    pub(crate) fn record_expression_subquery(&mut self) {
-+        self.generated_expression_subquery = true;
-+    }
-+
-+    pub fn take_generated_expression_subquery(&mut self) -> bool {
-+        std::mem::take(&mut self.generated_expression_subquery)
-+    }
-+
-     pub(crate) fn transaction(&self) -> &TransactionState {
-         &self.transaction
-     }
-```
-
-**File**: `testing/differential-oracle/sql_gen/src/edge_values.rs` (modified, +2/-1)
-```diff
-@@ -10,7 +10,8 @@
- /// overflow, and Turso evaluates some uncorrelated subqueries that SQLite never
- /// evaluates: in a select-list column of a query that returns no rows, in a
- /// CASE branch that is not taken, and in the FILTER clause of an aggregate over
--/// no rows. Turso then fails with "integer overflow" where SQLite succeeds.
-+/// no rows. Turso then fails with "integer overflow" where SQLite succeeds
-+/// ([`crate::KnownGap::SubqueryRunsWhereSqliteSkipsIt`]).
- pub const INTEGERS: &[i64] = &[0, 1, -1, i32::MAX as i64 + 1, i32::MIN as i64 - 1];
- 
- /// Zero of both signs, the extremes of the f64 range, the smallest normal and
-```
-
----
-
-### Incident Patch 2: `db35d3ef` (2026-12-21)
-**Commit Message**: Merge 'Automated CPU Optimization: fewer allocations and less memory for statements, cursors and databases' from Mikaël Francoeur
-
-Each pull request of this automated optimization task has a title that
-starts with "Automated CPU Optimization". This run reduces heap
-allocations and memory, not CPU instructions.
-
-## Background
-
-The `CodSpeed Memory` workflow runs the benchmarks of
-`perf/memory/codspeed/`, and reports the peak heap, the allocated bytes
-and the number of allocations of each one. The memory profiles run SQL
-workloads in WAL and MVCC mode. The `footprint` benchmarks keep 1, 8 or
-32 databases, connections or prepared statements open.
-
-## Problem
-
-Statements, cursors, connections and schemas kept state that most of
-them do not use, and the translation of each statement allocated such
-state too:
-
-- Translation: a list of required privileges, an `Rc` for the settings
-of trigger bodies and a layer for planned subqueries in each resolver,
-two column lists for each INSERT, a second join order for each SELECT,
-five empty maps in each program builder (160 bytes), four ON CONFLICT
-lists in each bound INSERT (120 bytes), and two lists of rare records in
-each `TableReferences` (48 b
-
-**File**: `core/connection.rs` (modified, +43/-12)
-```diff
-@@ -521,8 +521,9 @@ pub struct Connection {
-     /// off; see `start_explicit_transaction`.
-     explicit_transaction_start: RwLock<Option<WallClockInstant>>,
-     /// The times of the client command being executed, set by a server that
--    /// receives commands. See `Connection::set_command_times`.
--    command_times: RwLock<Option<crate::dialect::StatementTimes>>,
-+    /// receives commands. See `Connection::set_command_times`. Boxed because
-+    /// most connections never set them.
-+    command_times: RwLock<Option<Box<crate::dialect::StatementTimes>>>,
-     pub(super) transaction_state: AtomicTransactionState,
-     /// True when an unfinished write statement inside an explicit transaction
-     /// was reset or dropped and there was no statement savepoint to undo only
-@@ -649,7 +650,9 @@ pub struct Connection {
-     /// while it runs (see `op_program`), but other triggers on the same table
-     /// fire.
-     pub executing_triggers: TriggerStack,
--    pub(crate) encryption_key: Option<EncryptionKey>,
-+    /// Boxed, because only the connections of an encrypted database have a
-+    /// key, and inline it takes 33 bytes.
-+    pub(crate) encryption_key: Option<Box<EncryptionKey>>,
-     sync_mode: AtomicSyncMode,
-     temp_store: AtomicTempStore,
-     data_sync_retry: AtomicBool,
-@@ -668,8 +671,8 @@ pub struct Connection {
-     /// Whether pragma foreign_keys=ON for this connection
-     fk_pragma: CompiledFlag,
-     /// What the statements that this connection prepares remove together
--    /// with their targets.
--    removal_scope: RwLock<Option<RemovalScope>>,
-+    /// with their targets. Boxed because most connections never set it.
-+    removal_scope: RwLock<Option<Box<RemovalScope>>>,
-     /// Whether pragma defer_foreign_keys=ON for this connection
-     defer_fk_pragma: CompiledFlag,
-     /// The count of [DeferredFkCounter::DeferredKeys].
-@@ -907,7 +910,7 @@ impl Connection {
-             metrics: RwLock::new(ConnectionMetrics::new()),
-             nestedness: AtomicI32::new(0),
-             executing_triggers: crate::connection::TriggerStack::new(),
--            encryption_key,
-+            encryption_key: encryption_key.map(Box::new),
-             sync_mode: AtomicSyncMode::new(SyncMode::Full),
-             temp_store: AtomicTempStore::new(crate::TempStore::Default),
-             data_sync_retry: AtomicBool::new(false),
-@@ -1937,11 +1940,11 @@ impl Connection {
-     /// scope runs with another, and a `TRUNCATE` of several tables does not
-     /// make every prepared statement of the connection prepare again.
-     pub fn set_removal_scope(&self, scope: Option<RemovalScope>) {
--        *self.removal_scope.write() = scope;
-+        *self.removal_scope.write() = scope.map(Box::new);
-     }
- 
-     pub(crate) fn removal_scope(&self) -> Option<RemovalScope> {
--        self.removal_scope.read().clone()
-+        self.removal_scope.read().as_deref().cloned()
-     }
- 
-     /// Turns non-TEMP triggers on or off for statements prepared from now on.
-@@ -2717,7 +2720,7 @@ impl Connection {
- 
-     #[cfg(feature = "conn_raw_api")]
-     pub fn reload_wal_after_external_restore(&self) -> Result<()> {
--        let encryption_key = self.encryption_key.clone();
-+        let encryption_key = self.encryption_key.as_deref().cloned();
-         self.db
-             .reload_wal_after_external_restore_with_encryption_key(encryption_key)
-     }
-@@ -3005,12 +3008,12 @@ impl Connection {
-     /// of the time at which the statement starts. A server calls this when
-     /// it receives a command message that holds several statements.
-     pub fn set_command_times(&self, times: Option<crate::dialect::StatementTimes>) {
--        *self.command_times.write() = times;
-+        *self.command_times.write() = times.map(Box::new);
-     }
- 
-     /// The times set by `set_command_times`.
-     pub(crate) fn command_times(&self) -> Option<crate::dialect::StatementTimes> {
--        *self.command_times.read()
-+        self.command_times.read().as_deref().copied()
-     }
- 
-     /// The wall clock now.
-@@ -5662,7 +5665,7 @@ pub type StepResult = vdbe::StepResult;
- /// Each map is in an [Arc], so that a connection shares the maps of the
- /// built-in symbols of its database. A change to a map copies it first, with
- /// [Arc::make_mut], so that the change is visible only to its owner.
--#[derive(Default, Clone)]
-+#[derive(Clone)]
- pub struct SymbolTable {
-     pub functions: Arc<HashMap<String, Arc<function::ExternalFunc>>>,
-     /// The functions that typed calls run, by the id the dialect registered
-@@ -5679,6 +5682,34 @@ pub struct SymbolTable {
-     pub(crate) table_overlays: Arc<HashMap<String, Arc<VirtualTable>>>,
- }
- 
-+/// An [Arc] of the empty map of type `$map`, which all the callers share.
-+/// [Arc::make_mut] copies the map before the first change of a caller.
-+macro_rules! shared_empty_map {
-+    ($map:ty) => {{
-+        static EMPTY: std::sync::LazyLock<Arc<$map>> = std::sync::LazyLock::new(Arc::default);
-+        Arc::clone(&EMPTY)
-+    }
-```
-
-**File**: `core/incremental/vdbe_maintenance.rs` (modified, +9/-2)
-```diff
-@@ -100,16 +100,21 @@ struct MaintenanceProgramCacheKey {
-     input: MaintenanceInput,
- }
- 
-+/// The prepared maintenance programs of a connection, by their cache key.
-+type MaintenancePrograms = FxHashMap<MaintenanceProgramCacheKey, Arc<PreparedProgram>>;
-+
- /// Per-connection prepared maintenance programs, invalidated by the schema
- /// cookie and normal prepared-statement context generation.
- pub(crate) struct MaintenanceProgramCache {
--    entries: crate::sync::RwLock<FxHashMap<MaintenanceProgramCacheKey, Arc<PreparedProgram>>>,
-+    /// Made at the first insert, because only a connection that maintains
-+    /// a materialized view uses the cache.
-+    entries: crate::sync::RwLock<Option<Box<MaintenancePrograms>>>,
- }
- 
- impl MaintenanceProgramCache {
-     pub(crate) fn new() -> Self {
-         Self {
--            entries: crate::sync::RwLock::new(FxHashMap::default()),
-+            entries: crate::sync::RwLock::new(None),
-         }
-     }
- 
-@@ -120,13 +125,15 @@ impl MaintenanceProgramCache {
-     ) -> Option<Arc<PreparedProgram>> {
-         self.entries
-             .read()
-+            .as_deref()?
-             .get(key)
-             .filter(|program| program.is_compatible_with(connection))
-             .cloned()
-     }
- 
-     fn insert(&self, key: MaintenanceProgramCacheKey, program: Arc<PreparedProgram>) {
-         let mut entries = self.entries.write();
-+        let entries = entries.get_or_insert_with(Box::default);
-         entries.retain(|existing, _| existing.schema_version == key.schema_version);
-         entries.insert(key, program);
-     }
-```
-
-**File**: `core/io/clock.rs` (modified, +6/-0)
-```diff
-@@ -2,7 +2,13 @@ use std::sync::LazyLock;
- use std::time::{Duration, SystemTime, UNIX_EPOCH};
- 
- /// A monotonic instant in time, backed by `std::time::Instant`.
-+///
-+/// A `u128` has an alignment of 16 bytes, which a struct that keeps an
-+/// instant gets too: each prepared statement keeps an optional deadline, and
-+/// its state had 14 bytes of padding. Packed to 8 bytes, the instant keeps
-+/// the same value and the same order.
- #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-+#[repr(Rust, packed(8))]
- pub struct MonotonicInstant(u128);
- 
- impl MonotonicInstant {
-```
-
-**File**: `core/schema.rs` (modified, +144/-53)
-```diff
-@@ -1343,7 +1343,9 @@ pub struct Schema {
-     /// The views met before the names of the namespaces were
-     /// loaded, built once they are. A view body names tables by their
-     /// namespace, so a view cannot be built until the names are known.
--    pending_views: Option<UnbuiltViews>,
-+    /// Boxed because few schemas have such views, and each database and
-+    /// each copy of its schema keeps this field.
-+    pending_views: Option<Box<UnbuiltViews>>,
- 
-     /// What the dialect loaded from its own tables, such as the classes and
-     /// roles of the PostgreSQL frontend. The steps of
-@@ -1371,11 +1373,6 @@ struct NamespaceSchema {
-     name: Option<String>,
-     tables: HashMap<Arc<str>, Arc<Table>>,
- 
--    /// The materialized views, by name, with the definitions that
--    /// the compiled incremental view maintenance programs use. Each one is
--    /// also in `tables`.
--    incremental_views: HashMap<String, Arc<Mutex<IncrementalView>>>,
--
-     views: ViewsMap,
-     /// The names of `views` in the order in which they were added. The schema
-     /// load of a SQLite database adds the views in the order of their rows in
-@@ -1390,6 +1387,25 @@ struct NamespaceSchema {
-     /// The indexes, by table and by name.
-     indexes: indexes::NamespaceIndexes,
- 
-+    /// The maps of the materialized views and of the views that the schema
-+    /// cannot build. None until the first insert: see [ViewMaps].
-+    view_maps: Option<Box<ViewMaps>>,
-+
-+    /// Named sequences (CREATE SEQUENCE)
-+    sequences: HashMap<String, Arc<Sequence>>,
-+}
-+
-+/// The maps of a namespace that only materialized views, and views that the
-+/// schema cannot build, fill. Most namespaces have none of these views, and
-+/// each namespace of each copy of a schema has the maps, so a namespace makes
-+/// them at the first insert. Until then, [NO_VIEW_MAPS] stands for them.
-+#[derive(Debug, Default)]
-+struct ViewMaps {
-+    /// The materialized views, by name, with the definitions that
-+    /// the compiled incremental view maintenance programs use. Each one is
-+    /// also in `tables`.
-+    incremental_views: HashMap<String, Arc<Mutex<IncrementalView>>>,
-+
-     /// Mapping from table names to the materialized views that depend on them
-     table_to_materialized_views: HashMap<String, Vec<String>>,
- 
-@@ -1405,11 +1421,17 @@ struct NamespaceSchema {
-     /// The rows are tolerated at load time so the database stays usable;
-     /// tracking the names lets DROP VIEW remove them.
-     broken_views: HashSet<String>,
--
--    /// Named sequences (CREATE SEQUENCE)
--    sequences: HashMap<String, Arc<Sequence>>,
- }
- 
-+/// The view maps of a namespace that has none of these views.
-+static NO_VIEW_MAPS: ViewMaps = ViewMaps {
-+    incremental_views: HashMap::with_hasher(rustc_hash::FxBuildHasher),
-+    table_to_materialized_views: HashMap::with_hasher(rustc_hash::FxBuildHasher),
-+    incompatible_views: HashSet::with_hasher(rustc_hash::FxBuildHasher),
-+    incompatible_materialized_view_roots: HashMap::with_hasher(rustc_hash::FxBuildHasher),
-+    broken_views: HashSet::with_hasher(rustc_hash::FxBuildHasher),
-+};
-+
- impl Default for Schema {
-     fn default() -> Self {
-         Self::new()
-@@ -1753,7 +1775,7 @@ impl Schema {
-         }
-         self.namespace_names_loaded = true;
-         if let Some(pending) = self.pending_views.take() {
--            self.populate_views(dialect, pending)?;
-+            self.populate_views(dialect, *pending)?;
-         }
-         Ok(())
-     }
-@@ -1796,7 +1818,7 @@ impl Schema {
-         let mut relations = vec![];
-         for (namespace, objects) in &self.namespaces {
-             for (name, table) in &objects.tables {
--                let kind = if objects.incremental_views.contains_key(&**name) {
-+                let kind = if objects.view_maps().incremental_views.contains_key(&**name) {
-                     RelationKind::MaterializedView
-                 } else {
-                     RelationKind::Table
-@@ -1977,12 +1999,16 @@ impl Schema {
- 
-     pub(crate) fn is_incompatible_view(&self, namespace: NamespaceId, name: &str) -> bool {
-         self.namespace(namespace)
-+            .view_maps()
-             .incompatible_views
-             .contains(&normalize_ident(self.ident_rules, name))
-     }
- 
-     pub(crate) fn is_broken_view(&self, namespace: NamespaceId, name: &str) -> bool {
--        self.namespace(namespace).broken_views.contains(name)
-+        self.namespace(namespace)
-+            .view_maps()
-+            .broken_views
-+            .contains(name)
-     }
- 
-     /// The name of a B-tree table as the CREATE TABLE statement wrote it,
-@@ -1995,7 +2021,10 @@ impl Schema {
-     }
- 
-     pub(crate) fn remove_broken_view(&mut self, namespace: NamespaceId, name: &str) -> bool {
--        self.namespace_mut(namespace).broken_views.remove(name)
-+        self.namespace_mut(namespace)
-+            .view_maps
-+            .as_deref_mut()
-+            .is_some_and(|maps| maps.broken_views.remove(name))
-     }
- 
-   
-```
-
-**File**: `core/security/permission.rs` (modified, +50/-13)
-```diff
-@@ -304,7 +304,8 @@ pub(crate) enum ColumnUse {
- /// range table entry.
- #[derive(Debug, Clone)]
- pub(crate) struct RecordedPermissions {
--    permissions: RequiredPermissions,
-+    /// The list of [`RequiredPermissions`] that has the record.
-+    permissions: Arc<Mutex<RequiredPermissionsState>>,
-     /// The position of the record in the list. Records keep their positions
-     /// until the statement takes them out.
-     record: usize,
-@@ -319,7 +320,7 @@ impl RecordedPermissions {
-     /// (`markRTEForSelectPriv`): an UPDATE or DELETE needs SELECT on its
-     /// table only when it reads a column of it.
-     pub(crate) fn use_column(&self, column_use: ColumnUse, name: Option<&str>) {
--        let mut state = self.permissions.0.lock();
-+        let mut state = self.permissions.lock();
-         let permissions = &mut state
-             .relations
-             .get_mut(self.record)
-@@ -353,8 +354,14 @@ impl RecordedPermissions {
- /// plans, which add the columns that the statement reads. A plan can go to
- /// another thread, so the list is behind a mutex. Only the thread that
- /// translates the statement uses it.
-+///
-+/// Only a statement that a role that is not a superuser compiles needs
-+/// privileges, so the list is `None` until
-+/// [`RequiredPermissions::start_recording`] makes it. Without the list, the
-+/// statement records nothing, and the translation of each statement of a
-+/// superuser does not allocate a list.
- #[derive(Debug, Clone, Default)]
--pub(crate) struct RequiredPermissions(Arc<Mutex<RequiredPermissionsState>>);
-+pub(crate) struct RequiredPermissions(Option<Arc<Mutex<RequiredPermissionsState>>>);
- 
- #[derive(Debug, Default)]
- struct RequiredPermissionsState {
-@@ -378,6 +385,16 @@ struct RecordedRelation {
- }
- 
- impl RequiredPermissions {
-+    /// Makes the list, if it is not made, so that the statement records the
-+    /// privileges that it needs. The resolver of a statement calls this
-+    /// before it records a privilege, when the role that compiles the
-+    /// statement is not a superuser.
-+    pub(crate) fn start_recording(&mut self) {
-+        if self.0.is_none() {
-+            self.0 = Some(Arc::default());
-+        }
-+    }
-+
-     /// Records that the statement needs `privilege` on relation `name` of
-     /// `namespace` for the role that `check_as_user` says. `is_target` says
-     /// that the relation is the table that the statement writes. Returns the
-@@ -391,7 +408,11 @@ impl RequiredPermissions {
-         privilege: Privilege,
-         is_target: bool,
-     ) -> RecordedPermissions {
--        let mut state = self.0.lock();
-+        let list = self
-+            .0
-+            .as_ref()
-+            .expect("a statement records privileges only after start_recording");
-+        let mut state = list.lock();
-         let query_path = if is_target {
-             smallvec::SmallVec::new()
-         } else {
-@@ -431,7 +452,7 @@ impl RequiredPermissions {
-             }
-         };
-         RecordedPermissions {
--            permissions: self.clone(),
-+            permissions: list.clone(),
-             record,
-         }
-     }
-@@ -447,7 +468,10 @@ impl RequiredPermissions {
-     /// Starts the planning of a query inside the query that is being
-     /// planned. [`RequiredPermissions::leave_query`] ends it.
-     pub(crate) fn enter_query(&self) {
--        let mut state = self.0.lock();
-+        let Some(list) = &self.0 else {
-+            return;
-+        };
-+        let mut state = list.lock();
-         state.queries += 1;
-         let query = state.queries;
-         state.query_path.push(query);
-@@ -456,7 +480,9 @@ impl RequiredPermissions {
-     /// Ends the planning of the query that the last
-     /// [`RequiredPermissions::enter_query`] started.
-     pub(crate) fn leave_query(&self) {
--        self.0.lock().query_path.pop();
-+        if let Some(list) = &self.0 {
-+            list.lock().query_path.pop();
-+        }
-     }
- 
-     /// Takes the records out, in the order that the statement checks them.
-@@ -469,7 +495,10 @@ impl RequiredPermissions {
-     /// a path comes before the paths that it starts, and queries have
-     /// numbers in the order that they were planned.
-     pub(crate) fn take(&self) -> Vec<RelationPermissions> {
--        let mut relations = std::mem::take(&mut self.0.lock().relations);
-+        let Some(list) = &self.0 else {
-+            return Vec::new();
-+        };
-+        let mut relations = std::mem::take(&mut list.lock().relations);
-         relations.sort_by(|a, b| {
-             b.is_target
-                 .cmp(&a.is_target)
-@@ -520,7 +549,7 @@ mod tests {
- 
-     #[test]
-     fn relations_of_a_query_come_before_the_relations_of_the_queries_inside_it() {
--        let permissions = RequiredPermissions::default();
-+        let permissions = recording();
-         // SELECT ... FROM (SELECT ... FROM (SELECT ... FROM a), b), c
-         permissions.enter_query();
-         permissions.enter_query();
-@@ -537,7 +566,7 @@ mod tests {
- 
-     #[test]
-     
-```
-
-**File**: `core/statement.rs` (modified, +38/-1)
-```diff
-@@ -73,6 +73,15 @@ pub(crate) enum SqlText {
- /// Such a statement is a top-level statement like a root statement, so it
- /// runs in its own read transaction, but its names are looked up like in a
- /// helper statement: in every database, whatever the search path says.
-+///
-+/// A statement in normal mode makes its registers and cursor slots in
-+/// `Statement::prepare_step`, which its first step goes through. Only a
-+/// [`StatementOrigin::Subprogram`] makes them at the prepare, because its
-+/// steps go through `Statement::step_subprogram` and not `prepare_step`.
-+/// `Statement::new_with_origin` names each origin, so a new origin does not
-+/// compile before it chooses. An origin whose steps do not go through
-+/// `prepare_step` must make them at the prepare: else its first step panics
-+/// on an index out of the registers.
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub(crate) enum StatementOrigin {
-     Root,
-@@ -347,7 +356,22 @@ impl Statement {
-         nested_guard_active: bool,
-     ) -> Result<Self> {
-         let (max_registers, cursor_count) = match query_mode {
--            QueryMode::Normal => (program.max_registers, program.cursor_ref.len()),
-+            // This match names each origin, so that a new origin does not
-+            // compile before it chooses where it makes its registers.
-+            QueryMode::Normal => match origin {
-+                // The steps of a subprogram do not go through `prepare_step`,
-+                // and a subprogram runs when it is made, so it makes its
-+                // registers and cursor slots here.
-+                StatementOrigin::Subprogram => (program.max_registers, program.cursor_ref.len()),
-+                // The first step of these statements goes through
-+                // `prepare_step`, which makes the registers and the cursor
-+                // slots, so that a statement that is prepared and not run, as
-+                // in a cache of statements, does not keep them.
-+                StatementOrigin::Root
-+                | StatementOrigin::InternalHelper
-+                | StatementOrigin::EngineMetadataRead
-+                | StatementOrigin::EngineSchemaWrite => (0, 0),
-+            },
-             QueryMode::Explain => (EXPLAIN_COLUMNS.len(), 0),
-             QueryMode::ExplainQueryPlan {
-                 format: EqpFormat::Text,
-@@ -745,6 +769,19 @@ impl Statement {
-                 }
-             }
-         }
-+        // A statement in normal mode makes its registers and cursor slots at
-+        // its first step (see `new_with_origin`). The first step of each
-+        // statement gets here, because the statement does not count as an
-+        // active root before it, also when its state is not `Init`: an
-+        // interrupt before the first step sets it to `Interrupted`. The steps
-+        // in the middle of a run of a root statement do not get here, so they
-+        // do not pay for this check.
-+        if self.query_mode == QueryMode::Normal {
-+            self.state.make_registers_and_cursors(
-+                self.program.max_registers,
-+                self.program.cursor_ref.len(),
-+            );
-+        }
- 
-         self.arm_query_timeout_if_needed();
- 
-```
-
-**File**: `core/storage/btree.rs` (modified, +156/-77)
-```diff
-@@ -411,6 +411,11 @@ impl YieldPointMarker for BTreeWriteYieldPoint {
- /// pages.
- const OVERFLOW_READ_MAX_RESERVE: usize = 16 * 1024 * 1024;
- 
-+/// The room of a new record buffer of a cursor, which holds the record that
-+/// the cursor reads. Most rows are smaller than this, while a page is
-+/// usually 4096 bytes. A cursor that reads a larger record grows its buffer.
-+const NEW_RECORD_BUF_CAPACITY: usize = 256;
-+
- struct ReadPayloadOverflow {
-     payload: crate::alloc::Vec<u8>,
-     next_page: u32,
-@@ -908,8 +913,11 @@ pub struct BTreeCursor {
-     going_upwards: bool,
-     /// Information maintained across execution attempts when an operation yields due to I/O.
-     state: CursorState,
--    /// State machine for balancing.
--    balance_state: BalanceState,
-+    /// State machine for balancing. None until the first balance of the
-+    /// cursor, because most cursors only read, and inline the state makes
-+    /// each cursor about 300 bytes larger. The cursor then keeps it until it
-+    /// is dropped, with the buffers that later balances reuse.
-+    balance_state: Option<Box<BalanceState>>,
-     /// Information maintained while freeing overflow pages. Maintained separately from cursor state since
-     /// any method could require freeing overflow pages
-     overflow_state: OverflowState,
-@@ -970,8 +978,11 @@ pub struct BTreeCursor {
-     /// overflow chain — turning each access into an O(1) page lookup. Marked
-     /// invalid on every cursor move, like SQLite's BTCF_ValidOvfl, and reset before
-     /// every write through the cursor and when its position is saved. The on-disk
--    /// format is unchanged; this index lives only in RAM.
--    blob_cache: BlobCellCache,
-+    /// format is unchanged; this index lives only in RAM. None until the cursor
-+    /// first reads an overflowing record or does blob I/O, because most cursors
-+    /// do neither: inline, the cache makes each cursor 224 bytes larger. The
-+    /// cursor then keeps it until it is dropped.
-+    blob_cache: Option<Box<BlobCellCache>>,
-     /// Rowid the incremental-blob machinery last addressed. Unlike `blob_cache` it
-     /// survives position saves: it is what `note_external_row_write` compares against
-     /// to decide whether a peer's write hit *this* handle's row (expire, like SQLite's
-@@ -1327,7 +1338,7 @@ impl BTreeCursor {
-             null_flag: false,
-             going_upwards: false,
-             state: CursorState::None,
--            balance_state: BalanceState::default(),
-+            balance_state: None,
-             overflow_state: OverflowState::Start,
-             stack: PageStack {
-                 current_page: -1,
-@@ -1352,7 +1363,7 @@ impl BTreeCursor {
-             move_to_state: MoveToState::Start,
-             skip_advance: false,
-             reusable_cell_payload: crate::alloc::vec![],
--            blob_cache: BlobCellCache::default(),
-+            blob_cache: None,
-             blob_pinned_rowid: None,
-             blob_expired: false,
-             iteration_pending_descent: None,
-@@ -3401,7 +3412,7 @@ impl BTreeCursor {
- 
-                     if overflows {
-                         *write_state = WriteState::Balancing;
--                        turso_assert!(matches!(self.balance_state.sub_state, BalanceSubState::Start), "no balancing operation should be in progress during insert", { "state": self.state, "sub_state": self.balance_state.sub_state });
-+                        turso_assert!(Self::balance_is_idle(self.balance_state.as_deref()), "no balancing operation should be in progress during insert", { "state": self.state, "sub_state": self.balance_state.as_deref().map(|balance_state| &balance_state.sub_state) });
-                         // If we balance, we must save the cursor position and seek to it later.
-                         self.save_context(CursorContext::seek_eq_only(bkey));
-                         inject_io_yield!(
-@@ -3448,7 +3459,7 @@ impl BTreeCursor {
-                     };
-                     if overflows || underflows {
-                         *write_state = WriteState::Balancing;
--                        turso_assert!(matches!(self.balance_state.sub_state, BalanceSubState::Start), "no balancing operation should be in progress during overwrite", { "state": self.state, "sub_state": self.balance_state.sub_state });
-+                        turso_assert!(Self::balance_is_idle(self.balance_state.as_deref()), "no balancing operation should be in progress during overwrite", { "state": self.state, "sub_state": self.balance_state.as_deref().map(|balance_state| &balance_state.sub_state) });
-                         // If we balance, we must save the cursor position and seek to it later.
-                         self.save_context(CursorContext::seek_eq_only(bkey));
-                     } else {
-@@ -3561,6 +3572,15 @@ impl BTreeCursor {
-         sorted && at_key
-     }
- 
-+    /// Whether no balance is in progress, from the balance state of a cursor:
-+    /// the cursor has no balance state, or i
-```
-
-**File**: `core/translate/emitter/mod.rs` (modified, +46/-14)
-```diff
-@@ -63,7 +63,7 @@ use compact_str::CompactString;
- use rustc_hash::FxHashMap as HashMap;
- use smallvec::SmallVec;
- use std::borrow::Cow;
--use std::cell::{Cell, RefCell};
-+use std::cell::{Cell, OnceCell, RefCell};
- use std::rc::Rc;
- use turso_macros::turso_assert;
- 
-@@ -162,7 +162,7 @@ pub struct Resolver<'a> {
-     pub(super) register_columns: HashMap<usize, RegisterColumn>,
-     /// The planned subqueries that give one row, and the types of the result
-     /// columns of the planned IN subqueries.
--    pub(super) subqueries: Rc<PlannedSubqueries>,
-+    pub(super) subqueries: PlannedSubqueries,
-     /// Context and metadata for resolving Expr::Column values that use
-     /// [TableInternalId::SELF_TABLE] as a placeholder. It is boxed because
-     /// few expressions set it, for example the keys of expression indexes
-@@ -271,9 +271,22 @@ impl RegisterColumn {
- /// can compile a separate program (a trigger or a foreign key action) whose
- /// internal IDs repeat the parent's. A fork forks both kinds, so one layer
- /// holds both.
-+///
-+/// The layer of a resolver is made at its first entry, or when a fork needs
-+/// it as its parent. Thus a resolver that plans no subquery and is not
-+/// forked, as the resolver of most INSERTs, allocates no layer.
- #[derive(Default)]
- pub(super) struct PlannedSubqueries {
--    parent: Option<Rc<PlannedSubqueries>>,
-+    /// The layer of the resolver that this resolver is a fork of.
-+    parent: Option<Rc<SubqueryLayer>>,
-+    /// The layer of this resolver, once it is made.
-+    layer: OnceCell<Rc<SubqueryLayer>>,
-+}
-+
-+/// One layer of [PlannedSubqueries].
-+#[derive(Default)]
-+struct SubqueryLayer {
-+    parent: Option<Rc<SubqueryLayer>>,
-     row_values: RefCell<HashMap<TableInternalId, Rc<RowValueSubquery>>>,
-     in_column_types: RefCell<HashMap<TableInternalId, Rc<Vec<ExprType>>>>,
- }
-@@ -284,7 +297,8 @@ impl PlannedSubqueries {
-         subquery_id: TableInternalId,
-         subquery: RowValueSubquery,
-     ) {
--        self.row_values
-+        self.layer()
-+            .row_values
-             .borrow_mut()
-             .insert(subquery_id, Rc::new(subquery));
-     }
-@@ -299,7 +313,8 @@ impl PlannedSubqueries {
-         subquery_id: TableInternalId,
-         types: Vec<ExprType>,
-     ) {
--        self.in_column_types
-+        self.layer()
-+            .in_column_types
-             .borrow_mut()
-             .insert(subquery_id, Rc::new(types));
-     }
-@@ -312,21 +327,38 @@ impl PlannedSubqueries {
-         self.find(|layer| &layer.in_column_types, subquery_id)
-     }
- 
--    fn fork(self: &Rc<Self>) -> Rc<Self> {
--        Rc::new(Self {
--            parent: Some(self.clone()),
--            ..Self::default()
-+    /// The subqueries of a fork of the resolver. The layer of the fork is
-+    /// made at its first entry. Its parent is the layer of this resolver,
-+    /// which is made now, so that the fork also finds what this resolver
-+    /// adds later.
-+    fn fork(&self) -> Self {
-+        Self {
-+            parent: Some(Rc::clone(self.layer())),
-+            layer: OnceCell::new(),
-+        }
-+    }
-+
-+    /// The layer of this resolver. Makes it if it is not made.
-+    fn layer(&self) -> &Rc<SubqueryLayer> {
-+        self.layer.get_or_init(|| {
-+            Rc::new(SubqueryLayer {
-+                parent: self.parent.clone(),
-+                ..SubqueryLayer::default()
-+            })
-         })
-     }
- 
--    /// The entry `subquery_id` of the map that `map` selects, from this layer
--    /// or the nearest parent layer that has it.
-+    /// The entry `subquery_id` of the map that `map` selects, from the layer
-+    /// of this resolver or the nearest parent layer that has it.
-     fn find<T>(
-         &self,
--        map: impl Fn(&Self) -> &RefCell<HashMap<TableInternalId, Rc<T>>>,
-+        map: impl Fn(&SubqueryLayer) -> &RefCell<HashMap<TableInternalId, Rc<T>>>,
-         subquery_id: TableInternalId,
-     ) -> Option<Rc<T>> {
--        let mut layer = self;
-+        let mut layer = match self.layer.get() {
-+            Some(layer) => layer.as_ref(),
-+            None => self.parent.as_deref()?,
-+        };
-         loop {
-             if let Some(entry) = map(layer).borrow().get(&subquery_id) {
-                 return Some(entry.clone());
-@@ -489,7 +521,7 @@ impl<'a> Resolver<'a> {
-             expr_to_reg_cache: Vec::new(),
-             query_level: 0,
-             register_columns: HashMap::default(),
--            subqueries: Rc::default(),
-+            subqueries: PlannedSubqueries::default(),
-             self_table_scope: RefCell::new(None),
-             dqs_dml,
-             automatic_index: true,
-```
-
----
-
-### Incident Patch 3: `1ab420ed` (2026-12-17)
-**Commit Message**: core/translate: keep BitSet overflow None when a reservation fails
-
-set_overflow_bit and union_overflow_with put an empty vector in overflow
-before they reserve memory. When try_reserve failed, overflow stayed
-Some(empty). This broke the invariant that overflow is None iff no bit
-at or above 64 is set: is_empty returned false for an empty set, and
-equality with an empty set failed. Reserve memory first, then store the
-vector.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `core/translate/plan.rs` (modified, +30/-2)
-```diff
-@@ -3030,7 +3030,16 @@ where
-     fn set_overflow_bit(&mut self, index: usize) -> Result<(), alloc::TryReserveError> {
-         let overflow_idx = (index - Self::INLINE_BITS) / 64;
-         let bit = (index - Self::INLINE_BITS) % 64;
--        let overflow = self.overflow.get_or_insert_with(|| alloc::vec![]);
-+        // Reserve before `overflow` becomes `Some`, so that a failed
-+        // reservation does not leave `Some(empty)`.
-+        let overflow = match &mut self.overflow {
-+            Some(overflow) => overflow,
-+            None => {
-+                let mut overflow = alloc::vec![];
-+                overflow.try_reserve(overflow_idx + 1)?;
-+                self.overflow.insert(overflow)
-+            }
-+        };
-         if overflow_idx >= overflow.len() {
-             overflow.try_reserve(overflow_idx + 1 - overflow.len())?;
-             overflow.resize(overflow_idx + 1, 0);
-@@ -3148,7 +3157,16 @@ where
-     #[cold]
-     #[inline(never)]
-     fn union_overflow_with(&mut self, other_ov: &[u64]) -> Result<(), alloc::TryReserveError> {
--        let self_ov = self.overflow.get_or_insert_with(|| alloc::vec![]);
-+        // Reserve before `overflow` becomes `Some`, so that a failed
-+        // reservation does not leave `Some(empty)`.
-+        let self_ov = match &mut self.overflow {
-+            Some(self_ov) => self_ov,
-+            None => {
-+                let mut self_ov = alloc::vec![];
-+                self_ov.try_reserve(other_ov.len())?;
-+                self.overflow.insert(self_ov)
-+            }
-+        };
-         if self_ov.len() < other_ov.len() {
-             self_ov.try_reserve(other_ov.len() - self_ov.len())?;
-             self_ov.resize(other_ov.len(), 0);
-@@ -6239,6 +6257,16 @@ mod tests {
-         Ok(())
-     }
- 
-+    /// A failed reservation must leave the set unchanged. The index `usize::MAX`
-+    /// needs about 2^61 bytes of overflow words, so the allocator refuses it.
-+    #[test]
-+    fn test_bitset_failed_set_keeps_set_empty() {
-+        let mut mask: BitSet = BitSet::default();
-+        assert!(mask.set(usize::MAX).is_err());
-+        assert!(mask.is_empty());
-+        assert_eq!(mask, BitSet::default());
-+    }
-+
-     #[test]
-     fn test_bitset_with_table_internal_id() -> TestResult {
-         let a = TableInternalId::from(3);
+@@ -1407,18 +1407,16 @@ jobs:
+       - name: Setup MSVC
+         uses: "./.github/shared/setup-msvc"
+       # The suites restore the same entry. Only one of them saves it, and that
+-      # one also builds the dependencies of the others.
+-      - uses: Swatinem/rust-cache@v2
++      # one builds the dependencies of all suites first.
++      - uses: "./.github/shared/shared-rust-cache"
+         id: cache
+         with:
+-          prefix-key: "v2-rust"
+-          cache-on-failure: true
+-          save-if: ${{ github.ref == 'refs/heads/main' && matrix.suite == 'core' }}
+-      - name: Build the dependencies of the other suites
++          name: windows-simulator
++          save: ${{ github.ref == 'refs/heads/main' && matrix.suite == 'core' }}
++      - name: Build the dependencies of all suites
+         if: github.ref == 'refs/heads/main' && matrix.suite == 'core' && steps.cache.outputs.cache-hit != 'true'
+-        run: |
+-          cargo test --no-run -p turso_whopper
+-          cargo test --no-run -p turso_cli
++        shell: bash
++        run: .github/shared/shared-rust-cache/build-windows-simulator.sh
+       - name: Run Windows concurrent simulator multiprocess regressions
+         if: matrix.suite == 'simulator'
+         run: cargo test -q -p turso_whopper --test regression_tests
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14074** (2026-12-21): postgres: serve pg_parameter_acl from a stored table (@pedrocarlo)
-- **PR #14066** (2026-12-21): postgres: store a pg_constraint row for each NOT NULL constraint (@pedrocarlo)
-- **PR #14065** (2026-12-21): postgres: report PostgreSQL 18.7 as the server version (@pedrocarlo)
-- **PR #14025** (2026-12-21): postgres: PostgreSQL's rule for the ORDER BY of a set operation (@jussisaurio)
-- **PR #14024** (2026-12-21): postgres: 0A000 for RETURNING of a FROM table in UPDATE ... FROM (@jussisaurio)
-- **PR #14023** (2026-12-21): postgres: error for a column in LIMIT or OFFSET (@jussisaurio)
+- **PR #14163** (2026-12-23): postgres/catalog: unify catalog row types with StoredRow trait (@pedrocarlo)
+- **PR #14162** (closed): postgres: refactor pg_class row construction to use generated struct (@pedrocarlo)
+- **PR #14160** (2026-12-22): postgres: assign permanent column numbers like PostgreSQL (@pedrocarlo)
+- **PR #14158** (2026-12-22): postgres: refuse a repeated key column in the order of PostgreSQL (@pedrocarlo)
+- **PR #14149** (2026-12-22): core/dialect: keep the constant answers of a dialect in one struct (@jussisaurio)
+- **PR #14126** (2026-12-22): postgres: implement pg_attribute as a stored catalog table (@pedrocarlo)
 
 ---
 
@@ -2625,41 +1567,33 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'differential-fuzzer: accept subquery overflow gap' from Jordan McQueen
+## X. ci: do not save a shared cache entry when its build script fails
 
 **RULE**:
-When implementing operations in `testing/differential-oracle/fuzzer/generate.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/shared/shared-rust-cache/action.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6f816741`: Merge 'differential-fuzzer: accept subquery overflow gap' from Jordan McQueen. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `733744e9`: ci: do not save a shared cache entry when its build script fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `testing/differential-oracle/fuzzer/generate.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/shared/shared-rust-cache/action.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// The known gap that explains an "integer overflow" error of Turso
-    /// alone: [`KnownGap::SubqueryRunsWhereSqliteSkipsIt`] when the statement
-    /// contains a subquery expression and the run avoids that gap. The oracle
-    /// then accepts the error and does not run the statement on SQLite.
-    pub turso_overflow_gap: Option<KnownGap>,
-        let has_expression_subquery = self.ctx.take_generated_expression_subquery();
-        let gap = KnownGap::SubqueryRunsWhereSqliteSkipsIt;
-        let turso_overflow_gap =
-            (has_expression_subquery && self.policy.avoids(gap)).then_some(gap);
-            turso_overflow_gap,
-            turso_overflow_gap: None,
+        # If a script fails, the entry misses dependencies, and later runs would
+        # find it and not run the script again.
+        cache-on-failure: ${{ hashFiles(format('.github/shared/shared-rust-cache/build-{0}.sh', inputs.name)) == '' }}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        cache-on-failure: true
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6f816741` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `733744e9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

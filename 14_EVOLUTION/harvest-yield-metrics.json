@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T04:35:51.914Z",
-  "total_cycles_completed": 19915,
-  "total_learnings_persisted": 19915,
-  "total_rules_promoted": 16832,
+  "last_updated": "2026-12-23T04:52:02.397Z",
+  "total_cycles_completed": 19919,
+  "total_learnings_persisted": 19919,
+  "total_rules_promoted": 16835,
   "history": [
-    {
-      "timestamp": "2026-12-22T12:24:09.559Z",
-      "repository": "ouch-org/ouch",
-      "learningId": "learn-github-ouch-org-ouch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T12:24:18.394Z",
-      "repository": "pingcap/tidb",
-      "learningId": "learn-github-pingcap-tidb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T12:54:56.175Z",
-      "repository": "LiquidAI/LFM3-VL-2B",
-      "learningId": "learn-huggingface-liquidai-lfm3-vl-2b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T12:54:59.458Z",
-      "repository": "xingkongliang/skills-manager",
-      "learningId": "learn-github-xingkongliang-skills-manager",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T12:55:07.822Z",
       "repository": "zeromicro/go-zero",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-23T04:35:51.914Z",
       "repository": "tailscale/tailscale",
       "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T04:51:46.234Z",
+      "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+      "learningId": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T04:51:48.884Z",
+      "repository": "FalkorDB/FalkorDB",
+      "learningId": "learn-github-falkordb-falkordb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T04:51:53.654Z",
+      "repository": "MetrolistGroup/Metrolist",
+      "learningId": "learn-github-metrolistgroup-metrolist",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T04:52:02.397Z",
+      "repository": "tursodatabase/turso",
+      "learningId": "learn-github-tursodatabase-turso",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

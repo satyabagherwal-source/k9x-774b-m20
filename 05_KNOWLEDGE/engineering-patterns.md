@@ -1237603,3 +1237603,180 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `71dd0c84` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15570. replicate a write that only registers names (Harvested from FalkorDB/FalkorDB)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "replicate a write that only registers names",
+  "source": "FalkorDB/FalkorDB",
+  "source_url": "https://github.com/FalkorDB/FalkorDB",
+  "source_version": "cb23f0ca",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-23T04:51:47.801Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-falkordb-falkordb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) (Revision: `cb23f0ca`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `graph/src/runtime/ops/commit.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `18b5429c`: replicate a write that only registers names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `graph/src/runtime/ops/commit.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+                if self.runtime.build_effects.get() {
+                    // Not gated on `effects_count`. The emitter is the only
+                    // thing that knows what a commit implies: a write that
+                    // only registers a name (`OPTIONAL MATCH (n:Nope) SET
+                    // n:L`) counts zero there, yet moves the schema, and a
+                    // replica that is not told refuses the next payload
+                    // (cancelled entities are counted, but the names they
+                    // register are schema additions the count cannot see).
+                    // What the emitter wrote is the answer; a buffer left
+                    // empty is dropped by `take_effects_buffer`.
+                    let mut buf_ref = self.runtime.effects_buffer.borrow_mut();
+                    let buf = buf_ref.get_or_insert_with(EffectsBuffer::new);
+                    // A refusal here means the emitter built a record this
+                    // buffer cannot carry. Failing the write is the point:
+                    // the alternative is a commit that succeeded locally
+                    // and shipped a payload the replica reads differently.
+                 
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+                let estimated = pending.effects_count();
+                if estimated > 0 {
+                    if self.runtime.build_effects.get() {
+                        let mut buf_ref = self.runtime.effects_buffer.borrow_mut();
+                        let buf = buf_ref.get_or_insert_with(EffectsBuffer::new);
+                        // A refusal here means the emitter built a record this
+                        // buffer cannot carry. Failing the write is the point:
+                        // the alternative is a commit that succeeded locally
+                        // and shipped a payload the replica reads differently.
+                        let n_effects = match buf.build(&pending, &self.runtime.graph()) {
+                            Ok(n) => n,
+                            Err(e) => return Some(Err(e)),
+                        };
+                        self.runtime
+                            .effects_count
+                            .set(self.runtime.effects_count.get() + n_effects);
+                    } else {
+                        // Keep the count accurate for `modified` bookkeeping
+                        // even when the buffer itself is not needed.
+            
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `18b5429c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15571. do not save a shared cache entry when its build script fails (Harvested from tursodatabase/turso)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "do not save a shared cache entry when its build script fails",
+  "source": "tursodatabase/turso",
+  "source_url": "https://github.com/tursodatabase/limbo",
+  "source_version": "2c412492",
+  "license": "MIT",
+  "extracted_at": "2026-12-23T04:52:01.243Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tursodatabase-turso",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `2c412492`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/shared/shared-rust-cache/action.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `733744e9`: ci: do not save a shared cache entry when its build script fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/shared/shared-rust-cache/action.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+        # If a script fails, the entry misses dependencies, and later runs would
+        # find it and not run the script again.
+        cache-on-failure: ${{ hashFiles(format('.github/shared/shared-rust-cache/build-{0}.sh', inputs.name)) == '' }}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        cache-on-failure: true
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `733744e9` are properly handled with clean fallback behavior.

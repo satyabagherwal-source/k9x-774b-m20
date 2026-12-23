@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T04:35:59.957Z",
+  "last_updated": "2026-12-23T04:52:12.181Z",
   "directives": [
     {
       "id": "CD-001",
@@ -29117,14 +29117,14 @@
     },
     {
       "id": "CD-OPRU",
-      "directive_title": "br: fix cdc changefeed conflicts error message",
-      "source_repo": "pingcap-tidb-learnings",
+      "directive_title": "replicate a write that only registers names",
+      "source_repo": "falkordb-falkordb-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-OPRU-br-fix-cdc-changefeed-conflicts-error-message.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-OPRU-replicate-a-write-that-only-registers-names.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-18",
-      "domain_letter": "I"
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
     },
     {
       "id": "CD-REV-CCA300",
@@ -182095,6 +182095,68 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5172D7--helm-require-an-adapter-account-when-th.md",
       "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-OBM3",
+      "directive_title": "replicate a write that only registers names",
+      "source_repo": "FalkorDB/FalkorDB",
+      "source_commit": "cb23f0ca",
+      "staged_file": "11_INBOX/candidate-directives/CD-OBM3-replicate-a-write-that-only-registers-names.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-OF9I",
+      "directive_title": "keep credentials available while the Keychain is locked",
+      "source_repo": "MetrolistGroup/Metrolist",
+      "source_commit": "59287faa",
+      "staged_file": "11_INBOX/candidate-directives/CD-OF9I-keep-credentials-available-while-the-keychain-is-locked.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: DIRECTIVE_OPPOSITION: Contradicts canonical rule RULE-CANON-001 (Untrusted External Input Boundary Invariant): Opposing directive on 'treat': candidate forbids action ('never treat') while canonical Rule CANON-001 prescribes it ('always treat'); CONTRADICTORY_CLAIM: Directly opposes canonical rule RULE-CANON-001 (Untrusted External Input Boundary Invariant)",
+      "date_staged": "2026-12-23",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-OLZU",
+      "directive_title": "do not save a shared cache entry when its build script fails",
+      "source_repo": "tursodatabase/turso",
+      "source_commit": "2c412492",
+      "staged_file": "11_INBOX/candidate-directives/CD-OLZU-do-not-save-a-shared-cache-entry-when-its-build-script-fails.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-6B12AF",
+      "directive_title": "replicate a write that only registers names",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "falkordb-falkordb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6B12AF-replicate-a-write-that-only-registers-na.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-REV-D34DAA",
+      "directive_title": "Forensic Learning Record (Deep Inspection): huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D34DAA-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-OT91",
+      "directive_title": "ios): keep credentials available while the Keychain is locked",
+      "source_repo": "metrolistgroup-metrolist-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OT91-ios-keep-credentials-available-while-the-keychain-is-locked.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records; DIRECTIVE_OPPOSITION: Contradicts canonical rule RULE-CANON-001 (Untrusted External Input Boundary Invariant): Opposing directive on 'treat': candidate forbids action ('never treat') while canonical Rule CANON-001 prescribes it ('always treat'); CONTRADICTORY_CLAIM: Directly opposes canonical rule RULE-CANON-001 (Untrusted External Input Boundary Invariant)",
+      "date_staged": "2026-12-23",
+      "domain_letter": "G"
     }
   ]
 }

@@ -21247,3 +21247,7 @@ Every entry in this ledger must capture:
 | `learn-github-chocoford-excalidrawz` | `https://github.com/chocoford/ExcalidrawZ` | `6323a8a3` | Multi-dimensional audit evidence | 2026-12-23T04:35:46.426Z |
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `665115bb` | Multi-dimensional audit evidence | 2026-12-23T04:35:50.671Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `71dd0c84` | Multi-dimensional audit evidence | 2026-12-23T04:35:51.908Z |
+| `learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf` | `https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF` | `hf-huihui-` | Multi-dimensional audit evidence | 2026-12-23T04:51:46.226Z |
+| `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `cb23f0ca` | Multi-dimensional audit evidence | 2026-12-23T04:51:48.876Z |
+| `learn-github-metrolistgroup-metrolist` | `https://github.com/MetrolistGroup/Metrolist` | `59287faa` | Multi-dimensional audit evidence | 2026-12-23T04:51:53.526Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `2c412492` | Multi-dimensional audit evidence | 2026-12-23T04:52:02.390Z |

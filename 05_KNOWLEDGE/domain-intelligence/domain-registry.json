@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T04:36:00.282Z",
+  "last_updated": "2026-12-23T04:52:12.557Z",
   "total_records": 4663,
   "domains": {
     "A": {
@@ -10872,10 +10872,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "dc02c8a803fad425d4d3d1422fb441c907fefa30ca4937b16392b987aa6a1898",
-      "created_at": "2026-12-22T03:50:14.554Z"
+      "content_hash": "fbb7678e0ae61180c4eb2a5fe57aae56280db5a8ed0264067ca52cab67f891bc",
+      "created_at": "2026-12-23T04:52:03.211Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -21487,8 +21487,8 @@
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "repository": "FalkorDB/FalkorDB",
-      "content_hash": "ac190197868ebe53b18392c62d779d8a15db3f85e70082b20be62a221ec55d1a",
-      "created_at": "2026-12-21T12:31:02.533Z"
+      "content_hash": "2758a3473a0fb3906e65bc5bbabcd389aa0c04251ee768e470abf9586c08f20b",
+      "created_at": "2026-12-23T04:51:49.782Z"
     },
     "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants",
@@ -21505,8 +21505,8 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-learnings-technical-construction-intelligence-falkordb-falkord.md",
       "repository": "falkordb-falkordb-learnings",
-      "content_hash": "13248a1be800f2754e42954274f7fa313bfb3484eee20cd1b88ff4b856eeb6d1",
-      "created_at": "2026-12-21T12:31:07.701Z"
+      "content_hash": "92503e00eab435c14573afbf8f00f9c92e3d7f9c78957d911f92b5493b490224",
+      "created_at": "2026-12-23T04:52:08.101Z"
     },
     "DOM-D-04368044": {
       "record_id": "DOM-D-04368044",
@@ -25408,8 +25408,8 @@
       "title": "Architecture Intelligence: MetrolistGroup/Metrolist Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-metrolistgroup-metrolist-architecture-intelligence-metrolistgroup-metrolist-core.md",
       "repository": "MetrolistGroup/Metrolist",
-      "content_hash": "9d7c570723db255b6fa4832ad8f5c9bace1558a25ccd03e61eabd95abe06d68a",
-      "created_at": "2026-12-19T17:12:01.642Z"
+      "content_hash": "32e9f33700a72a94d9d485931638a35d47b8ae54a6f10f9bfd6e5d77f78ec4f8",
+      "created_at": "2026-12-23T04:51:54.469Z"
     },
     "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-core-invariants",
@@ -25435,8 +25435,8 @@
       "title": "Architecture Intelligence: metrolistgroup-metrolist-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-metrolistgroup-metrolist-learnings-architecture-intelligence-metrolistgroup-metr.md",
       "repository": "metrolistgroup-metrolist-learnings",
-      "content_hash": "460ff36251c6f553ad57890b36386424f193573c5850c9cdc4f49c04451657a7",
-      "created_at": "2026-12-19T17:12:42.640Z"
+      "content_hash": "4060017e9717ba71449825eddb1b479afe429406d13a5e74b08490949b88a84a",
+      "created_at": "2026-12-23T04:52:12.557Z"
     },
     "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants",
@@ -30991,8 +30991,8 @@
       "title": "Research & Knowledge Intelligence: huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-research-knowledge-intelligence.md",
       "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
-      "content_hash": "00731215c688e607c98a4dc5112d5b75cae8b843f17b6609c854cce8a580677e",
-      "created_at": "2026-12-17T06:07:02.592Z"
+      "content_hash": "f208c9afcf11e395114d75e9b59cb9c4d61712e212e5d469b55e6114c62df5ea",
+      "created_at": "2026-12-23T04:51:46.666Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
@@ -31000,8 +31000,8 @@
       "title": "Research & Knowledge Intelligence: hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-learnings-research-knowledge-in.md",
       "repository": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings",
-      "content_hash": "2f9558cadc104de0587775783967129d364d267a17618301fe90a3d38022e6a2",
-      "created_at": "2026-12-17T06:07:16.699Z"
+      "content_hash": "012726dc5a9569c53769abb9c79bfa728526546b6366ce7084ce1283ce06fa64",
+      "created_at": "2026-12-23T04:52:09.513Z"
     },
     "domain_intelligence-research-knowledge-intelligence-moonmath-ai-deepseek-v4-1-flash-1017-uncensored-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-moonmath-ai-deepseek-v4-1-flash-1017-uncensored-",

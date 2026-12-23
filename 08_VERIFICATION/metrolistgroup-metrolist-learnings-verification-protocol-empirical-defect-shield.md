@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T17:12:42.169Z",
+  "timestamp": "2026-12-23T04:52:11.978Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-metrolistgroup-metrolist-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [metrolistgroup-metrolist-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T17:12:42.169Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T04:52:11.978Z`  
 > **Learning ID**: `LEARN-EVO-metrolistgroup-metrolist-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md`  
 > **Source**: github ([https://github.com/MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist))  
-> **Source Version**: `9a4b4f62`  
+> **Source Version**: `59287faa`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T17:11:59.484Z  
+> **Timestamp**: 2026-12-23T04:51:52.112Z  
 > **Learning ID**: `learn-github-metrolistgroup-metrolist`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T17:11:59.480Z  
+> **Harvest Timestamp**: 2026-12-23T04:51:52.105Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Material Design YouTube Music client for Android, iOS and desktop
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 16411 stars
+- **Stars / Engagement**: 16537 stars
 
 ---
 
@@ -98,10 +98,14 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import com.metrolist.android.App
 import com.metrolist.shared.backup.AutoBackupFrequency
 import com.metrolist.shared.backup.defaultBackupFilename
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.settings.Settings
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.koin.core.context.GlobalContext
@@ -112,7 +116,24 @@ class AutomaticBackupWorker(
     context: Context,
     parameters: WorkerParameters,
 ) : CoroutineWorker(context, parameters) {
-    override suspend fun doWork(): Result = backupMutex.withLock { doWorkLocked() }
+    override suspend fun doWork(): Result {
+        if (!inputData.getBoolean(PRUNE_ONLY_KEY, false) && !awaitStartup()) return Result.retry()
+        return backupMutex.withLock { doWorkLocked() }
+    }
+
+    // A scheduled run can start the process; settings and Koin are prepared off the main thread. Crash recovery skips
+    // startup, so it never completes, and a failed startup cancels it. Both retry later without holding the mutex.
+    private suspend fun awaitStartup(): Boolean {
+        val app = applicationContext as App
+        if (app.recovery.isRecovering) return false
+        return try {
+            app.startup.await()
+            true
+        } catch (error: CancellationException) {
+            currentCoroutineContext().ensureActive()
+            false
+        }
+    }
 
     private suspend fun doWorkLocked(): Result {
         if (inputData.getBoolean(PRUNE_ONLY_KEY, false)) {
@@ -204,9 +225,16 @@ import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.playback.MusicQueueSnapshot
 import com.metrolist.shared.playback.StoredQueueSnapshotSerializer
 import com.metrolist.shared.playback.hasSameStructure
+import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.settings.readPlaybackState
+import com.metrolist.shared.settings.writePlaybackState
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.decodeFromStream
+import kotlinx.serialization.json.encodeToStream
 import java.util.UUID
+import java.util.concurrent.ExecutionException
 import java.util.concurrent.atomic.AtomicLong
 
 internal val playbackPersistenceJson =
@@ -255,7 +283,7 @@ data class PersistPlayerState(
 
 internal class PlaybackPersistenceWriter(
     private val writePosition: (String) -> Unit,
-    private val writeStoredValue: (String) -> Unit,
+    private val writeStoredValue: (PersistPlayerState?) -> Unit,
 ) {
     class Request internal constructor(
         internal val revision: Long,
@@ -279,18 +307,19 @@ internal class PlaybackPersistenceWriter(
     fun consumePlayWhenReady(
         expectedWriterRevision: Long,
         expectedStateRevision: String?,
-        readState: () -> String,
+        readState: () -> PersistPlayerState?,
         readPosition: () -> String,
         shouldCommit: () -> Boolean = { true },
     ): Boolean {
         synchronized(lock) {
             if (revision.get() != expectedWriterRevision || !shouldCommit()) return false
-            val rawState = readState()
-            if (rawState.isBlank()) return true
             val state =
-                runCatching {
-                    playbackPersistenceJson.decodeFromString(PersistPlayerState.serializer(), rawState)
-                }.getOrNull() ?: return true
+                try {
+                    readState() ?: return true
+                } catch (error: ExecutionException) {
+                    if (error.cause !is IllegalArgumentException && error.cause !is IndexOutOfBoundsException) throw error
+                    return true
+                }
             if (state.revision != expectedStateRevision) return true
             val checkpoint = state.validCheckpointOrNull(readPosition())
             if (checkpoint != null) {
@@ -301,7 +330,7 @@ internal class PlaybackPersistenceWriter(
                 }
             } else if (state.playWhenReady) {
                 val updated = state.copy(playWhenReady = false, playbackState = 1)
-                writeStoredValue(playbackPersistenceJson.encodeToString(PersistPlayerState.serializer(), updated))
+                writeStoredValue(updated)
                 if (lastState == state) lastState = updated
             }
             return true
@@ -312,7 +341,7 @@ internal class PlaybackPersistenceWriter(
         synchronized(lock) {
             if (request.revision != revision.get()) return
             if (request.clear) {
-                writeStoredValue("")
+                writeStoredValue(null)
                 writePosition("")
                 lastState = null
                 lastCheckpoint = null
@@ -343,7 +372,7 @@ internal class PlaybackPersistenceWriter(
                     checkNotNull(previous)
                 } else {
                     val next = state.copy(revision = UUID.randomUUID().toString())
-                    writeStoredValue(playbackPersistenceJson.encodeToString(PersistPlayerState.serializer(), next))
+                    writeStoredValue(next)
                     lastState = next
                     next
                 }
@@ -388,11 +417,20 @@ private fun PersistPlayerState.validCheckpointOrNull(position: String): PlayerPo
             it.currentIndex in (queueSnapshot?.displayedItems ?: queueSongs).indices
     }
 
-internal fun decodePersistPlayerState(
-    raw: String,
-    position: String,
-): PersistPlayerState {
-    val state = playbackPersistenceJson.decodeFromString(PersistPlayerState.serializer(), raw)
+@OptIn(ExperimentalSerializationApi::class)
+internal fun readPersistPlayerState(): PersistPlayerState? =
+    Settings.shared.readPlaybackState { playbackPersistenceJson.decodeFromStream(PersistPlayerState.serializer(), it) }
+
+@OptIn(ExperimentalSerializationApi::class)
+internal fun writePersistPlayerState(state: PersistPlayerState?) {
+    Settings.shared.writePlaybackState { output ->
+        if (state != null) playbackPersistenceJson.encodeToStream(PersistPlayerState.serializer(), state, output)
+    }
+}
+
+internal fun restorePlayerState(): PersistPlayerState? {
+    val state = readPersistPlayerState() ?: return null
+    val position = Settings.shared.persistentPlaybackPosition
     val checkpoint = state.validCheckpointOrNull(position) ?: return state
     return state.copy(
         currentPosition = checkpoint.positionMs,
@@ -663,7 +701,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.media3.common.Player
 import com.metrolist.android.deviceconnect.AndroidDeviceConnect
 import com.metrolist.android.listentogether.AndroidListenTogetherManager
-import com.metrolist.innertubex.extraction.AudioQuality
 import com.metrolist.innertubex.extraction.strategy.PlaybackClientCatalog
 import com.metrolist.shared.api.musicvideo.MusicVideoResolver
 import com.metrolist.shared.model.SongItem
@@ -675,6 +712,7 @@ import com.metrolist.shared.playback.PLAYBACK_PRE_CACHE_DELAY_MS
 import com.metrolist.shared.playback.PlaybackCrossfadeController
 import com.metrolist.shared.playback.PlaybackCrossfadeSkip
 import com.metrolist.shared.playback.SleepTimerController
+import com.metrolist.shared.playback.audioQualityOf
 import com.metrolist.shared.playback.ffmpeg.DirectPlaybackCache
 import com.metrolist.shared.playback.playbackCrossfadeDurationMs
 import com.metrolist.shared.playback.playbackCrossfadeGains
@@ -862,7 +900,7 @@ internal class AndroidQueueTransitions(
         }
 
         scope.launch {
-            var previousFad
+            var previousFadingO
 ```
 
 ### Core Architecture Module: `androidApp/src/main/kotlin/com/metrolist/android/playback/AutomotiveQueuePolicy.kt`
@@ -1113,6 +1151,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import timber.log.Timber
+import java.io.IOException
+import java.util.concurrent.ExecutionException
 import java.util.concurrent.atomic.AtomicReference
 
 internal class DownloadQueuePersistence(
@@ -1128,7 +1168,7 @@ internal class DownloadQueuePersistence(
             for (change in changes) {
                 delay(250)
                 try {
-                    flush()
+                    persistPending()
                 } catch (e: Exception) {
                     Timber.w(e, "Failed to persist download queue")
                     delay(1_000)
@@ -1144,6 +1184,16 @@ internal class DownloadQueuePersistence(
     }
 
     suspend fun flush() {
+        try {
+            persistPending()
+        } catch (e: ExecutionException) {
+            // AndroidFileSettings reports failed writes through Future.get().
+            if (e.cause !is IOException) throw e
+            changes.trySend(Unit)
+        }
+    }
+
+    private suspend fun persistPending() {
         writer.withLock {
             val snapshot = pending.getAndSet(null) ?: return
             try {
@@ -1248,7 +1298,6 @@ internal fun enqueueSongs(
 ```
 package com.metrolist.android.playback
 
-import com.metrolist.shared.playback.PlaybackRecoveryBudget
 import kotlinx.coroutines.withTimeoutOrNull
 
 internal suspend fun <T : Any> withQueuePlaybackResolveDeadline(
@@ -1261,15 +1310,6 @@ internal suspend fun <T : Any> withQueuePlaybackResolveDeadline(
     return withTimeoutOrNull(remainingMs) { block() }
 }
 
-internal fun queuePlaybackResolveBudget(
-    nowMs: Long,
-    clientOverrideId: String?,
-): PlaybackRecoveryBudget {
-    val budget = PlaybackRecoveryBudget.starting(nowMs)
-    // Samsung can spend 30 seconds waiting for pre-roll before preparation starts.
-    return if (clientOverrideId == "TVHTML5_SAMSUNG") budget.copy(deadlineAtMs = nowMs + 55_000L) else budget
-}
-
 ```
 
 
@@ -1278,14 +1318,14 @@ internal fun queuePlaybackResolveBudget(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6491** (2026-12-19): **Music stopping 2 sec before end on AirPlay**
-  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Platform  iOS  ### Metrolist app version  14.1.0  ### Device model and operating system version  iPhone 14 Pro, iOS 27.0.1  ### Issue  The title says it all  ### Logs  ```shell  ```
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  MetrolistGroup/Metrolist#6345 - fix(ios): play sound and crossfade over AirPlay [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`: ```yaml issue_enrichment:   auto_enrich:     enabled: false ``` </dd> </dl> </details>  💬 Have feedback or qu
-  > Update the app
+- **Issue #6688** (2026-12-23): **Desktop crash on video playback: LookaheadDelegate not measured in SuffixedSubtitle**
+  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Platform  Windows  ### Metrolist app version  Not stated exactly (Possibly 14.1.0 or 14.2.0)  ### Device model and operating system version  MSI Thin 15 B12UC, Windows 11 (amd64)  ### Issue  App crashes on Windows 11 right after starting video playback.  The crash is an `IllegalStateException: LookaheadDelegate has not been measured yet when measureResult is requested` triggered during placement in `YTItemCardsKt$SuffixedSubtitle` (`YTItemCards.kt:1049`) inside a `LazyList` / `AnimatedContent` transition.  **Source: reported on Discord**  (account logged in, region: Netherlands).  [message-5.txt](https://github.com/user-attachments/files/36730990/message-5.txt)  ### Logs  ```shell  ```
 
-- **Issue #6485** (2026-12-19): **bug: app crashes in full screen in windows 11**
-  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Platform  Windows  ### Metrolist app version  14.2.0  ### Device model and operating system version  Windows 11, Dell Latitude 5300  ### Issue  The app crashes instantly when I click on fullscreen button in the player.  ### Logs  ```shell 2026-12-19T09:11:34.596Z 14.2.0 Windows 11 10.0 amd64 / AWT-EventQueue-0  java.lang.IllegalArgumentException: Corner size in Px can't be negative(topStart = -0.64501524, topEnd = -0.64501524, bottomEnd = -0.64501524, bottomStart = -0.64501524)! 	at androidx.compose.foundation.internal.InlineClassHelperKt.throwIllegalArgumentException(InlineClassHelper.kt:34) 	at androidx.compose.foundation.shape.CornerBasedShape.createOutline-Pq9zytI(CornerBasedShape.kt:125) 	at androidx.compose.material3.internal.AnimatedShapeKt$rememberAnimatedShape$1$1.createOutline-Pq9zytI(AnimatedShape.kt:137) 	at androidx.compose.ui.graphics.ReusableGraphicsLayerScope.updateOutline$org_jetbrains_compose_ui_ui(GraphicsLayerScope.kt:510) 	at androidx.compose.ui.node.NodeCoordinator.updateLayerParameters$lambda$1(NodeCoordinator.kt:640) 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:853) 	at androidx.compose.ui.node.NodeC
+- **Issue #6677** (2026-12-22): **In "not logged in mode", every song playes twice**
+  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Platform  Android  ### Metrolist app version  14.2.0  ### Device model and operating system version  Samsung Galaxy A32 5G, Android 13  ### Issue  Even with waiting song lists, every song juste playes twice before going to the next song. I put a song, it playes twice.  ### Logs  ```shell  ```
+  **Post-Mortem & Fix Analysis**:
+  > Hey! I am a first time contributor and I would like to take up this issue and solve it! I do not see a contributing.md so kindly guide me how to structure a PR.
+  > @kanoamenez-tech too little info to diagnose, come back when you have like anything (logs, screen recording)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1302,240 +1342,697 @@ internal fun queuePlaybackResolveBudget(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `46e8b5c5` (2026-12-18)
-**Commit Message**: fix(playback): keep CDN DNS failures from blocking recovery (#6471)
+### Incident Patch 1: `0e58b80c` (2026-12-22)
+**Commit Message**: fix(ios): keep credentials available while the Keychain is locked (#6681)
 
-**File**: `docs/playback.md` (modified, +2/-0)
+* fix(ios): keep credentials available while the Keychain is locked
+
+* fix(ios): restore Listen Together after credential recovery
+
+* fix(ios): keep a rejected sign-out across restarts
+
+* fix(ios): report secret changes the Keychain has not saved
+
+* refactor(ios): define the erased secrets key with the other preference keys
+
+* fix(ios): keep restores and pairing consistent when the Keychain rejects a change
+
+* fix(ios): keep the original credentials after a failed restore
+
+Undoing a rejected Keychain change left its erasure marker behind, so the next launch dropped a credential the Keychain still held. A failed Device Connect removal now shows an error instead of crashing.
+
+* fix(ios): save all credentials in one Keychain item
+
+Separate items let a restore or an account switch be saved in part. The item's revision also keeps an old sign-out marker from removing a newer credential. Listen Together no longer restores a room the user left while the credentials were locked.
+
+**File**: `docs/development.md` (modified, +2/-0)
 ```diff
-@@ -94,6 +94,8 @@ Finish current song arms an end-of-song stop when the countdown expires and canc
+@@ -102,6 +102,8 @@ Preserve duplicate queue occurrences and revision-bound checkpoints. Commit the
  
- Desktop samples interface addresses, JVM proxy properties and the playback host every two seconds while the main window is shown or network playback is requested. These samples do no DNS lookup or route probing. A changed sample triggers a full DNS and UDP route snapshot; otherwise it runs after 20 seconds. Interface and explicit JVM proxy switches trigger a probe on the next sample. Routing-only VPN changes reach a full probe within 22 seconds plus snapshot execution time. DNS resolution retains the JVM cache policy.
+ Backup restore must roll back to the exact prior settings, and exports must reject destinations that point at the live database or its SQLite sidecars. Restore validates the staged database against a fresh Room schema before writing anything; `BackupDatabaseValidationTest` covers this. `prepareRestoredDatabase` runs the version checks, conversion and migration for all three platforms. Legacy database conversion is also shared with Android onboarding.
  
-+When the current media host has no usable route, desktop checks the YouTube Music API host before marking the network offline. This lets playback request a fresh stream URL after a CDN DNS failure. Explicit JVM proxies still determine connectivity through their own hosts.
++iOS keeps every key in `secureSettingsKeys` in one Keychain item, so a restore or an account switch is saved completely or not at all. The item is readable after the first unlock that follows a restart. Until then secrets read as absent and `credentialsPending` is true, so do not treat a missing cookie as a sign-out.
 +
- Hidden, idle windows sample and probe every 60 seconds. Leaving the hidden, idle state triggers a full snapshot. Android keeps its connectivity callbacks.
+ Settings that describe one device, such as the update install method and automatic installs, belong in `nonPortableKeys`. They stay out of exports, and a restore ignores them.
  
- Google Cast uses [receiver-pushed media status](https://developers.google.com/cast/docs/media/messages) and receiver volume status, with media and receiver status requests every 15 seconds as a fallback. Status requests pause while a LOAD is pending, and LOAD waits up to 25 seconds. The sender pings the receiver every five seconds, so idle background connections stay open and socket EOF or the 30-second read timeout still detect connection loss. Local position estimates update once per second only while playing without buffering; they never mark playback ended. Missing pushed state changes are recovered by the next fallback request. If the Default Media Receiver app stops between tracks, the next track relaunches it; if it stops during playback, the session ends.
+ Restore skips settings that this version does not have, so removing a setting cannot break older backups. Add a removed key to `convertedPortableSettingTypes` only when `importSettings` converts it to a replacement.
 ```
 
-**File**: `shared/src/jvmSharedMain/kotlin/com/metrolist/shared/youtube/playback/JvmPlaybackNetworkMonitor.kt` (modified, +16/-3)
+**File**: `shared/src/commonMain/composeResources/values/strings.xml` (modified, +1/-0)
 ```diff
-@@ -21,6 +21,8 @@ import kotlin.time.Duration.Companion.milliseconds
- import kotlin.time.TimeMark
- import kotlin.time.TimeSource
- 
-+private const val YOUTUBE_MUSIC_HOST = "music.youtube.com"
+@@ -2039,6 +2039,7 @@
+     <string name="device_connect_pair_code_accessibility">Pairing code: %1$s</string>
+     <string name="device_connect_waiting_peer">Waiting for the other device…</string>
+     <string name="device_connect_forget">Forget</string>
++    <string name="device_connect_forget_failed">Could not save that the device was forgotten. Reopen Metrolist and check that it is no longer paired.</string>
+     <string name="device_connect_forget_message">This device must be paired again before it can reconnect.</string>
+     <string name="device_connect_offline">Offline</string>
+     <string name="device_connect_device_type_android_phone">Android phone</string>
+```
+
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/constants/PreferenceKeys.kt` (modified, +3/-0)
+```diff
+@@ -58,6 +58,9 @@ val IosCustomFontFileKey = "iosCustomFontFile"
+ val IosCustomFontNameKey = "iosCustomFontName"
+ val IosCustomFontRevisionKey = "iosCustomFontRevision"
+ val IosOnboardingCompleteKey = "iosOnboardingComplete"
 +
- class JvmPlaybackNetworkMonitor(
-     private val scope: CoroutineScope,
-     private val pollIntervalMs: Long = 2_000L,
-@@ -108,7 +110,13 @@ private data class PlaybackNetworkSignal(
-     val interfacesByAddress: Map<InetAddress, String>,
-     val proxyConfiguration: String,
- ) {
--    fun snapshot(): PlaybackNetworkState = playbackRouteState(hosts, interfacesByAddress, proxyConfiguration)
-+    fun snapshot(): PlaybackNetworkState =
-+        playbackRouteState(
-+            hosts,
-+            interfacesByAddress,
-+            proxyConfiguration,
-+            fallbackHosts = if (proxyConfiguration.isEmpty()) listOf(YOUTUBE_MUSIC_HOST).filterNot(hosts::contains) else emptyList(),
-+        )
- }
- 
- private fun snapshotNetworkSignal(playbackUrl: String?): PlaybackNetworkSignal {
-@@ -126,7 +134,7 @@ private fun snapshotNetworkSignal(playbackUrl: String?): PlaybackNetworkSignal {
++// Holds only the names of erased secrets, never their values.
++val IosErasedSecretsKey = "iosErasedSecrets"
+ val AndroidActiveFontIdKey = "androidActiveFontId"
+ val DensityScaleKey = "density_scale_factor"
+ val EnableLandscapeScalingKey = "enableLandscapeScaling"
+```
+
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/deviceconnect/DeviceConnectManager.kt` (modified, +6/-1)
+```diff
+@@ -141,6 +141,7 @@ class DeviceConnectManager
+             val serverFailed: Boolean = false,
+             val discoveryFailed: Boolean = false,
+             val directConnectionFailed: Boolean = false,
++            val forgetFailed: Boolean = false,
+             val serverPort: Int = 0,
+             val localAddress: String = "",
+             val requiresPermission: Boolean = false,
+@@ -382,6 +383,7 @@ class DeviceConnectManager
+                             serverFailed = false,
+                             discoveryFailed = false,
+                             directConnectionFailed = false,
++                            forgetFailed = false,
+                             serverPort = 0,
+                             localAddress = "",
+                             requiresPermission = false,
+@@ -513,8 +515,10 @@ class DeviceConnectManager
+             }
          }
-     val hosts =
-         proxies.map { it.first }.ifEmpty {
--            listOf(runCatching { playbackUrl?.let(::URI)?.host }.getOrNull() ?: "music.youtube.com")
-+            listOf(runCatching { playbackUrl?.let(::URI)?.host }.getOrNull() ?: YOUTUBE_MUSIC_HOST)
-         }
-     val addresses = interfaces.flatMap { network -> network.inetAddresses.toList().map { it to network.name } }.toMap()
-     return PlaybackNetworkSignal(hosts, addresses, proxies.joinToString())
-@@ -138,8 +146,13 @@ internal fun playbackRouteState(
-     proxyConfiguration: String = "",
-     resolve: (String) -> List<InetAddress> = { InetAddress.getAllByName(it).toList() },
-     routeAddress: (InetAddress) -> InetAddress = ::playbackRouteAddress,
-+    fallbackHosts: List<String> = emptyList(),
- ): PlaybackNetworkState {
--    val routes = playbackRouteAddresses(hosts, interfacesByAddress.keys, resolve, routeAddress)
-+    // A failed CDN host must not prevent the resolver from requesting a replacement through the API.
-+    val routes =
-+        playbackRouteAddresses(hosts, interfacesByAddress.keys, resolve, routeAddress).ifEmpty {
-+            playbackRouteAddresses(fallbackHosts, interfacesByAddress.keys, resolve, routeAddress)
-+        }
-     if (routes.isEmpty()) return PlaybackNetworkState(scope = "offline", connected = false)
-     val fingerprint = routes.map { "${interfacesByAddress[it]}:${it.hostAddress}" }.sorted().joinToString(";") + proxyConfiguration
-     val digest =
-```
-
----
-
-### Incident Patch 2: `9a4b4f62` (2026-12-19)
-**Commit Message**: fix(player): keep near-square covers in the fullscreen artwork style (#6371)
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/ui/player/PlayerArtworkBackground.kt` (modified, +5/-1)
-```diff
-@@ -419,7 +419,9 @@ internal fun FullscreenThumbnailBackground(
  
-         PlayerBackgroundArtwork(thumbnailUrl, artworkCrossfade, snapTransition = snapTransition) { currentUrl ->
-             val artworkBitmap = rememberFullscreenArtworkBitmap(currentUrl, artworkSize)
--            val fitWideArtwork = isStaticArtwork && artworkBitmap != null && artworkBitmap.width > artworkBitmap.height
-+            // A cover a few pixels wider than tall is still a square cover, so only clearly wide art gets the fitted layout.
-+            val fitWideArtwork =
-+                isStaticArtwork && artworkBitmap != null && artworkBitmap.width > artworkBitmap.height * WIDE_ARTWORK_MIN_ASPECT
-             if (isStaticArtwork && !fitWideArtwork) {
-                 FullscreenArtworkBleed(
-                     url = currentUrl,
-@@ -1028,6 +1030,8 @@ private const val LANDSCAPE_CONTROLS_SCRIM_ALPHA = 0.6f
- internal val PlayerArtworkCornerRadius = 12.dp
- val PlayerArtworkShape = RoundedCornerShape(PlayerArtworkCornerRadius)
- 
-+private const val WIDE_ARTWORK_MIN_ASPECT = 1.1f
-+
- // Even a white poster must leave enough contrast behind the controls after platform blur.
- private val WideArtworkScrimAlpha = lyricsContrastScrimAlpha(Color.White, listOf(Color.White))
- private val FullscreenBackdropBlurRadius = 48.dp
-```
-
----
-
-### Incident Patch 3: `7af1c9d0` (2026-12-19)
-**Commit Message**: fix(desktop): enlarge the logo in the app icon (#6503)
-
-* fix(desktop): enlarge the logo in the app icon
-
-* fix(desktop): keep the dynamic icon after startup
-
-**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/Main.kt` (modified, +6/-48)
-```diff
-@@ -288,7 +288,6 @@ import org.koin.core.context.stopKoin
- import sun.misc.Signal
- import sun.misc.SignalHandler
- import java.awt.Desktop
--import java.awt.Frame
- import java.awt.GraphicsEnvironment
- import java.awt.Toolkit
- import java.awt.desktop.AppReopenedListener
-@@ -302,7 +301,6 @@ import java.nio.file.Files
- import java.nio.file.Path
- import java.sql.DriverManager
- import java.util.concurrent.atomic.AtomicBoolean
--import javax.imageio.ImageIO
- import javax.swing.JOptionPane
- import javax.swing.SwingUtilities
- import kotlin.coroutines.resume
-@@ -1029,52 +1027,29 @@ private fun exitOnOmarchy(): Nothing {
-     exitProcess(1)
- }
- 
-+// Taskbars and the Dock show through translucent icon pixels, so the gradient blends toward white and black instead of fading.
- private fun iconGradient(
-     iconColor: Color,
-     start: Offset,
-     end: Offset,
--): Brush =
--    Brush.linearGradient(
--        colors = listOf(iconColor.copy(alpha = 0.8f), iconColor, iconColor.copy(alpha = 0.6f)),
--        start = start,
--        end = end,
--    )
--
--// The Dock shows through translucent icon pixels, so the macOS gradient blends toward white and black instead of fading.
--private fun macIconGradient(
--    iconColor: Color,
--    start: Offset,
--    end: Offset,
- ): Brush =
-     Brush.linearGradient(
-         colors = listOf(lerp(iconColor, Color.White, 0.15f), iconColor, lerp(iconColor, Color.Black, 0.25f)),
-         start = start,
-         end = end,
-     )
- 
--private fun DrawScope.drawIconForeground(
--    logoPainter: Painter,
--    iconColor: Color,
--    contentTopLeft: Offset,
--    contentSize: Size,
--) {
--    val center = contentTopLeft + Offset(contentSize.width / 2f, contentSize.height / 2f)
--    drawCircle(color = iconColor, radius = contentSize.minDimension / 2.5f, center = center)
--    drawIconLogo(logoPainter, iconColor, contentTopLeft, contentSize)
--}
--
- private fun DrawScope.drawIconLogo(
-     logoPainter: Painter,
-     iconColor: Color,
-     contentTopLeft: Offset,
-     contentSize: Size,
- ) {
-+    // The logo vector carries its own padding, so drawing it at full size matches the Android launcher glyph.
-     with(logoPainter) {
--        val logoSize = contentSize * 0.75f
--        val offset = contentTopLeft + Offset((contentSize.width - logoSize.width) / 2f, (contentSize.height - logoSize.height) / 2f)
--        translate(offset.x, offset.y) {
-+        translate(contentTopLeft.x, contentTopLeft.y) {
-             draw(
--                logoSize,
-+                contentSize,
-                 colorFilter =
-                     ColorFilter.tint(
-                         color =
-@@ -1558,7 +1533,7 @@ private fun runDesktopApp(args: Array<String>) {
-                             radius = size.minDimension / 2,
-                             center = center,
-                         )
--                        drawIconForeground(logoPainter, iconColor, Offset.Zero, size)
-+                        drawIconLogo(logoPainter, iconColor, Offset.Zero, size)
-                     }
++        /** Reports a storage failure through [State.forgetFailed]. */
+         suspend fun forget(deviceId: String) =
+             withContext(NonCancellable) {
++                stateMutex.withLock { _state.value = _state.value.copy(forgetFailed = false) }
+                 if (settings.deviceConnectDefaultDeviceId == deviceId) {
+                     remote.cancelPendingDefaultPlayback()
                  }
+@@ -549,7 +553,8 @@ class DeviceConnectManager
+                         "Could not revoke local Device Connect grant for $deviceId: ${finalDeleteFailure.message}",
+                         finalDeleteFailure,
+                     )
+-                    throw finalDeleteFailure
++                    stateMutex.withLock { _state.value = _state.value.copy(forgetFailed = true) }
++                    return@withContext
+                 }
+                 if (firstDeleteFailure != null) {
+                     logWarn("Initial local grant deletion failed but the post-close retry succeeded.")
+```
+
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/deviceconnect/DeviceConnectPairing.kt` (modified, +12/-1)
+```diff
+@@ -227,6 +227,13 @@ internal class DevicePairStore(
+                     it.anonymous == identity.anonymous
+             } + saved,
+         )
++        try {
++            settings.checkSecretsSaved()
++        } catch (error: IllegalStateException) {
++            // The peer is told that pairing failed, so the grant must not be saved later.
++            write(pairs)
++            throw error
++        }
+     }
+ 
+     fun forget(
+@@ -241,6 +248,7 @@ internal class DevicePairStore(
+                     it.anonymous == identity.anonymous
+             },
+         )
++        settings.checkSecretsSaved()
+     }
+ 
+     fun forgetIfSecret(
+@@ -260,7 +268,10 @@ internal class DevicePairStore(
+                 removed = removed || matches
+                 matches
              }
-@@ -1578,7 +1553,7 @@ private fun runDesktopApp(args: Array<String>) {
-                             val contentSize = Size(size.width - inset * 2, size.height - inset * 2)
-                             drawRoundRect(
-                                 brush =
--                                    macIconGradient(
-+                                    iconGradient(
-                                         iconColor,
-                                         contentTopLeft,
-                                         contentTopLeft + Offset(contentSize.width, contentSize.height),
-@@ -1587,7 +1562,6 @@ private fun runDesktopApp(args: Array<String>) {
-                                 size = contentSize,
-                                 cornerRadius = CornerRadius(contentSize.minDimension * 0.22f),
-                             )
--                            // The round icon's inner circle does not fit the squircle, so only the logo is drawn.
-                             drawIconLogo(logoPainter, iconColor, contentTopLeft, contentSize)
-                         }
-                     }
-@@ -1741,22 +1715,6 @@ private fun runDesktopApp(args: Array<String>) {
-                 return@DesktopWindow
+-        if (removed) write(kept)
++        if (removed) {
++            write(kept)
++            settings.checkSecretsSaved()
++        }
+         return removed
+     }
+ 
+```
+
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/listentogether/ListenTogetherManager.kt` (modified, +24/-1)
+```diff
+@@ -353,6 +353,7 @@ class ListenTogetherManager(
+ 
+     private var reconnectAttempts = 0
+     private var sessionReconnectRejected = false
++    private var sessionClearedWhileLocked = false
+     private var pingSequence = 0L
+     private var lastPongSequence = 0L
+     private val outstandingPings = LinkedHashMap<Long, OutstandingPing>()
+@@ -434,6 +435,25 @@ class ListenTogetherManager(
+         }
+     }
+ 
++    /** Reloads the saved servers and room after credentials that were locked at construction became readable. */
++    fun restoreAfterCredentialRecovery() {
++        synchronized(participationLock) {
++            _servers.value = buildServers()
++            if (closed || hasActiveOrPendingRoom || hasPersistedSession) return
++            _serverUrl.value =
++                Settings.shared.listenTogetherServerUrl.takeIf(::isAllowedListenTogetherServerUrl) ?: DEFAULT_SERVER_URL
++            if (!sessionPersistenceEnabled) return
++            if (sessionClearedWhileLocked || !Settings.shared.listenTogetherEnabled) {
++                // Clearing the session could not reach it while the credentials were locked.
++                sessionClearedWhileLocked = false
++                Settings.shared.listenTogetherDesktopSession = ""
++                return
++            }
++            restoreSession()
++        }
++        if (hasPersistedSession) connect()
++    }
++
+     fun setEnabled(enabled: Boolean) {
+         Settings.shared.listenTogetherEnabled = enabled
+         if (!enabled) disconnectIntegration()
+@@ -2588,7 +2608,10 @@ class ListenTogetherManager(
+                 playback.setPlaybackSpeedFromRemote(Settings.shared.playbackSpeed.coerceIn(0.5f, 2f))
              }
-             val appPlaybackController = playbackController ?: return@DesktopWindow
--            LaunchedEffect(awtFrame) {
--                val frame = awtFrame ?: return@LaunchedEffect
--                val _ =
--                    runCatching {
--                        val icon =
--                            withContext(Dispatchers.IO) {
--                                Thread
--                                    .currentThread()
--                                    .contextClassLoader
--                                    .getResourceAsStream("logo.png")
--                                    ?.use(ImageIO::read)
--                            }
--                        if (icon != null) (frame as? Frame)?.iconImage = icon
--            
+         }
+-        if (clearSession && sessionPersistenceEnabled) Settings.shared.listenTogetherDesktopSession = ""
++        if (clearSession && sessionPersistenceEnabled) {
++            if (Settings.shared.credentialsPending) sessionClearedWhileLocked = true
++            Settings.shared.listenTogetherDesktopSession = ""
++        }
+         if (clearSession) disconnectIfIdle()
+     }
+ 
+```
+
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/settings/PlatformSettings.kt` (modified, +6/-0)
+```diff
+@@ -34,6 +34,12 @@ internal interface DeferredSecretMigrationSettings {
+     val secretRecoveryPending: Boolean
+ }
+ 
++/** Settings that accept a secret in memory when secure storage rejects it. */
++internal interface DeferredSecretWriteSettings {
++    /** Throws while a secret change is not saved, for callers that must not report success before it is durable. */
++    fun checkSecretsSaved()
++}
++
+ internal fun migrateLargeSetting(
+     settings: MultiplatformSettings,
+     key: String,
+```
+
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/settings/Settings.kt` (modified, +4/-0)
+```diff
+@@ -1424,6 +1424,10 @@ class Settings(
+         credentialsPending = (settings as? DeferredSecretMigrationSettings)?.secretRecoveryPending == true
+     }
+ 
++    internal fun checkSecretsSaved() {
++        (settings as? DeferredSecretWriteSettings)?.checkSecretsSaved()
++    }
++
+     internal fun finishPendingSecretMigrations() {
+         migrateInitialSettings()
+     }
+```
+
+---
+
+### Incident Patch 2: `cd86f22e` (2026-12-22)
+**Commit Message**: fix(desktop): retry with XWayland without a blocking error dialog (#6678)
+
+Nucleus shows its own fatal error dialog before rethrowing, so the automatic XWayland retry waited until the user closed it.
+
+**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/Main.kt` (modified, +15/-5)
+```diff
+@@ -934,13 +934,18 @@ fun main() {
+ 
+ private val waylandFallbackAttempted = AtomicBoolean(false)
+ 
+-private fun retryWithXWayland(error: Throwable) {
+-    synchronized(shutdownRecoveryLock) {
+-        if (!OsUtil.isLinux || !WaylandScale.isNativeWaylandActive() || isShuttingDown.get()) return
+-        val hasX11Display =
++private fun canRetryWithXWayland(): Boolean =
++    OsUtil.isLinux &&
++        WaylandScale.isNativeWaylandActive() &&
++        (
+             !System.getenv("DISPLAY").isNullOrBlank() ||
+                 System.getenv("XDG_RUNTIME_DIR")?.let { File(it, "x11-display").isFile } == true
+-        if (!hasX11Display || !waylandFallbackAttempted.compareAndSet(false, true)) return
++        )
++
++private fun retryWithXWayland(error: Throwable) {
++    synchronized(shutdownRecoveryLock) {
++        if (isShuttingDown.get() || !canRetryWithXWayland()) return
++        if (!waylandFallbackAttempted.compareAndSet(false, true)) return
+         System.err.println("[Main] Wayland failed, retrying with XWayland: ${error.javaClass.simpleName}")
+         val recordedWaylandAttempt = System.getenv("METROLIST_WAYLAND_ATTEMPT_FILE")?.let { File(it).length() > 0 } == true
+         if (WaylandScale.hasLauncherSupervisor() && recordedWaylandAttempt) {
+@@ -1398,6 +1403,11 @@ private fun runDesktopApp(args: Array<String>) {
+     applicationScope.launch(Dispatchers.IO) { ThemeUtils.observeSystemTheme() }
+     startupJob = applicationScope.launch { initializeBackend() }
+ 
++    // Nucleus blocks on its own error dialog before rethrowing, which would hold up the automatic XWayland retry.
++    if (canRetryWithXWayland()) {
++        System.getProperties().putIfAbsent("nucleus.tao.fatalErrorDialog", "false")
++    }
++
+     desktopApplication {
+         if (!uiVisible) {
+             SideEffect { uiDisposed.complete(Unit) }
+```
+
+**File**: `docs/crash-recovery.md` (modified, +1/-1)
+```diff
+@@ -28,7 +28,7 @@ Background uncaught failures may be unable to open an activity immediately. The
+ 
+ The default handler covers uncaught thread, coroutine and AWT errors. It saves the report and offers Reload or Let it crash in Swing. Reload acknowledges and relaunches normally. Let it crash, closing or Escape keeps the report pending and launches a fresh recovery JVM with `--crash-report <id>`.
+ 
+-When native Wayland fails and an X11 display is available, the one-time XWayland retry saves the redacted Java crash report in history without making it pending. Existing pending reports remain pending. A failed report write prints the redacted stack before retrying. Packaged Linux restarts retain the wrapper path so extracted AppDirs keep native-failure supervision.
++When native Wayland fails and an X11 display is available, the one-time XWayland retry saves the redacted Java crash report in history without making it pending. Existing pending reports remain pending. Metrolist sets `nucleus.tao.fatalErrorDialog=false` for these sessions, because Nucleus otherwise blocks on its own error dialog before the retry can start. Without an X11 display the dialog stays enabled. A failed report write prints the redacted stack before retrying. Packaged Linux restarts retain the wrapper path so extracted AppDirs keep native-failure supervision.
+ 
+ Headless operation or prompt failure takes the recovery path. The damaged process halts without Compose/database cleanup. The recovery window does not initialize Room, Koin or settings. It initializes Compose only if Print Screen opens the shared screenshot alert. Restart strips recovery arguments and preserves the launcher path/JVM options needed for the installation.
+ 
+```
+
+---
+
+### Incident Patch 3: `89278425` (2026-12-22)
+**Commit Message**: fix(discord): update Rich Presence definitions and protect OAuth credentials (#6684)
+
+* fix(discord): update Rich Presence definitions and protect OAuth credentials
+
+* fix(discord): respect retry limits and share link filters with the preview
+
+* fix(discord): retry denied artwork after credentials change
+
+* fix(discord): stop retrying rejected payloads and back off across short sessions
+
+* fix(discord): honor gateway rejections and back off artwork requests
+
+* fix(discord): avoid login prompts while token refresh retries
+
+* fix(discord): retry malformed refresh responses and allow corrected activities
+
+* fix(discord): clear payload rejections when changing accounts
+
+* fix(discord): compare rejected activities before adding pause text
+
+* fix(discord): isolate refresh retries and track presence sent on each socket
+
+* fix(discord): preserve rotated credentials and recover corrected presence
+
+* fix(discord): isolate token rotation and guard the first presence after recovery
+
+**File**: `docs/dependencies.md` (modified, +8/-0)
+```diff
+@@ -41,3 +41,11 @@ The current ktlint engine embeds a Kotlin compiler that uses `sun.misc.Unsafe`.
+ ## Cast TLS
+ 
+ The current Cast sender accepts self-signed TLS certificates on the selected LAN connection without authenticating the receiver. Android lint reports two `TrustAllX509TrustManager` warnings for this shared code. These warnings remain visible. Receiver authentication needs a separate Cast protocol change and receiver testing.
++
++## Discord Rich Presence
++
++Metrolist implements OAuth2 with PKCE and Gateway v10 in shared Kotlin. The [Social SDK 1.11.25943 release notes](https://discord.com/developers/docs/social-sdk/release_notes.html) and [activity definitions](https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Activity.html) describe the reference client. Metrolist ships no native Discord library. Check the [Gateway activity fields](https://docs.discord.com/developers/events/gateway-events#activity-object) when updating the Kotlin payload.
++
++Discord documents `openid` and `sdk.social_layer_presence` as [Social SDK scopes](https://docs.discord.com/developers/discord-social-sdk/core-concepts/oauth2-scopes). Its public documentation does not confirm that a custom client can use the resulting bearer token directly on the Gateway or the `external-assets` endpoint. Account enforcement risk remains unresolved.
++
++Metrolist links song details to YouTube Music and uses the stream URL field only for streaming. Buttons accept HTTP and HTTPS links without credentials. Artwork registration accepts HTTPS links on the same image hosts as Listen Together.
+```
+
+**File**: `shared/src/androidMain/kotlin/com/metrolist/shared/discord/DiscordSuperProperties.android.kt` (modified, +0/-10)
+```diff
+@@ -1,13 +1,3 @@
+ package com.metrolist.shared.discord
+ 
+-import android.os.Build
+-import java.util.Locale
+-
+-actual fun getSystemLocale(): String = Locale.getDefault().toString()
+-
+ actual val platformOs: String = "Android"
+-actual val platformBrowser: String = "Discord Android"
+-actual val platformDevice: String = "Android"
+-actual val platformOsVersion: String = Build.VERSION.RELEASE
+-actual val platformOsSdkVersion: String = Build.VERSION.SDK_INT.toString()
+-actual val platformUserAgent: String = "Discord-Android/314013;RNA"
+```
+
+**File**: `shared/src/androidMain/kotlin/com/metrolist/shared/discord/DiscordTokenStore.android.kt` (modified, +0/-13)
+```diff
+@@ -10,7 +10,6 @@ import com.metrolist.shared.utils.Logger
+ import com.metrolist.shared.youtube.playback.AndroidContextProvider
+ import java.nio.charset.StandardCharsets
+ import java.security.KeyStore
+-import java.util.UUID
+ import javax.crypto.AEADBadTagException
+ import javax.crypto.Cipher
+ import javax.crypto.KeyGenerator
+@@ -88,18 +87,6 @@ actual object DiscordTokenStore {
+ 
+     actual fun getExpiresAt(): Long = Settings.shared.discordExpiresAt
+ 
+-    actual fun getDeviceVendorId(): String? =
+-        synchronized(this) {
+-            Settings.shared.discordDeviceVendorId.ifEmpty {
+-                UUID.randomUUID().toString().also { Settings.shared.discordDeviceVendorId = it }
+-            }
+-        }
+-
+-    actual fun getClientUuid(): String? =
+-        synchronized(this) {
+-            Settings.shared.discordClientUuid.ifEmpty { UUID.randomUUID().toString().also { Settings.shared.discordClientUuid = it } }
+-        }
+-
+     actual fun clear() {
+         check(legacyPreferences(AndroidContextProvider.applicationContext).edit().clear().commit()) {
+             "Could not remove legacy Discord credentials"
+```
+
+**File**: `shared/src/commonMain/composeResources/values/strings.xml` (modified, +1/-0)
+```diff
+@@ -5589,6 +5589,7 @@
+     <string name="youtube_request_failed">Could not load content from YouTube Music. Try again.</string>
+     <string name="youtube_request_failed_http">YouTube Music could not complete the request (HTTP %1$d). Try again later.</string>
+     <string name="search_load_more_failed">Could not load more results.</string>
++    <string name="discord_error_activity_rejected">Discord could not read this activity. Change your Rich Presence settings, then refresh.</string>
+     <string name="discord_error_gateway_configuration">Discord rejected the connection configuration. Update Metrolist before trying again.</string>
+     <string name="discord_preview_buttons_adjusted">Discord shortens long button labels and omits buttons whose links are too long. This preview shows the buttons that will be sent.</string>
+     <string name="discord_presence_status_warning">When enabled, rich presence sends Online status to Discord. It may override Invisible or Do Not Disturb, including when playback stops.</string>
+```
+
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/discord/DiscordActivity.kt` (modified, +1/-0)
+```diff
+@@ -18,6 +18,7 @@ data class DiscordActivity(
+     val button1Url: String?,
+     val button2Label: String?,
+     val button2Url: String?,
++    val songUrl: String? = null,
+ ) {
+     companion object {
+         const val TYPE_LISTENING = 2
+```
+
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/discord/DiscordActivityBuilder.kt` (modified, +30/-11)
+```diff
+@@ -1,7 +1,22 @@
+ package com.metrolist.shared.discord
+ 
++import com.metrolist.shared.backup.isYouTubeVideoId
+ import com.metrolist.shared.model.SongItem
+ 
++internal class DiscordTemplateIds(
++    song: SongItem?,
++) {
++    private val remote = song?.takeUnless { it.isLocal || it.id.startsWith("local_") }
++    val songId = remote?.id?.takeIf(::isYouTubeVideoId).orEmpty()
++    val artistId =
++        remote
++            ?.artists
++            ?.firstOrNull()
++            ?.id
++            .orEmpty()
++    val albumId = remote?.album?.id.orEmpty()
++}
++
+ object DiscordActivityBuilder {
+     fun build(
+         song: SongItem,
+@@ -34,8 +49,11 @@ object DiscordActivityBuilder {
+         val renderedBtn2Label: String?
+         val renderedBtn2Url: String?
+ 
+-        val artistId = song.artists.firstOrNull()?.id ?: ""
+-        val albumId = song.album?.id ?: ""
++        val ids = DiscordTemplateIds(song)
++        val songId = ids.songId
++        val songUrl = songId.takeIf { it.isNotEmpty() }?.let { "${DiscordDefaults.YOUTUBE_WATCH_URL}$it" }
++        val artistId = ids.artistId
++        val albumId = ids.albumId
+ 
+         if (advancedMode) {
+             state =
+@@ -44,7 +62,7 @@ object DiscordActivityBuilder {
+                     songTitle,
+                     artistName,
+                     albumName,
+-                    song.id,
++                    songId,
+                     artistId,
+                     albumId,
+                     unknownAlbum,
+@@ -55,7 +73,7 @@ object DiscordActivityBuilder {
+                     songTitle,
+                     artistName,
+                     albumName,
+-                    song.id,
++                    songId,
+                     artistId,
+                     albumId,
+                     unknownAlbum,
+@@ -67,7 +85,7 @@ object DiscordActivityBuilder {
+                         songTitle,
+                         artistName,
+                         albumName,
+-                        song.id,
++                        songId,
+                         artistId,
+                         albumId,
+                         unknownAlbum,
+@@ -82,7 +100,7 @@ object DiscordActivityBuilder {
+                         songTitle,
+                         artistName,
+                         albumName,
+-                        song.id,
++                        songId,
+                         artistId,
+                         albumId,
+                         unknownAlbum,
+@@ -97,7 +115,7 @@ object DiscordActivityBuilder {
+                         songTitle,
+                         artistName,
+                         albumName,
+-                        song.id,
++                        songId,
+                         artistId,
+                         albumId,
+                         unknownAlbum,
+@@ -112,7 +130,7 @@ object DiscordActivityBuilder {
+                         songTitle,
+                         artistName,
+                         albumName,
+-                        song.id,
++                        songId,
+                         artistId,
+                         albumId,
+                         unknownAlbum,
+@@ -124,7 +142,7 @@ object DiscordActivityBuilder {
+             state = artistName
+             details = songTitle
+             renderedBtn1Label = basicBtn1Label
+-            renderedBtn1Url = "${DiscordDefaults.YOUTUBE_WATCH_URL}${song.id}"
++            renderedBtn1Url = songUrl
+             renderedBtn2Label = basicBtn2Label
+             renderedBtn2Url = DiscordDefaults.BUTTON2_URL
+         }
+@@ -136,7 +154,7 @@ object DiscordActivityBuilder {
+                     songTitle,
+                     artistName,
+                     albumName,
+-                    song.id,
++                    songId,
+                     artistId,
+                     albumId,
+                     unknownAlbum,
+@@ -160,7 +178,7 @@ object DiscordActivityBuilder {
+                         songTitle,
+                         artistName,
+                         albumName,
+-                        song.id,
++                        songId,
+                         artistId,
+                         albumId,
+                         unknownAlbum,
+@@ -174,6 +192,7 @@ object DiscordActivityBuilder {
+             button1Url = renderedBtn1Url,
+             button2Label = renderedBtn2Label,
+             button2Url = renderedBtn2Url,
++            songUrl = songUrl,
+         )
+     }
+ }
+```
+
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/discord/DiscordAuth.kt` (modified, +93/-24)
+```diff
+@@ -1,9 +1,16 @@
+ package com.metrolist.shared.discord
+ 
+ import com.metrolist.shared.deviceconnect.DeviceCrypto
++import com.metrolist.shared.discord.DiscordDefaults.DISCORD_APP_ID
++import com.metrolist.shared.discord.DiscordDefaults.DISCORD_OAUTH_AUTHORIZE
++import com.metrolist.shared.discord.DiscordDefaults.DISCORD_OAUTH_TOKEN
++import com.metrolist.shared.discord.DiscordDefaults.DISCORD_REDIRECT_URI
++import com.metrolist.shared.discord.DiscordDefaults.DISCORD_SCOPES
+ import com.metrolist.shared.utils.Logger
+ import io.ktor.client.HttpClient
++import io.ktor.client.plugins.expectSuccess
+ import io.ktor.client.request.forms.submitForm
++import io.ktor.client.request.header
+ import io.ktor.client.statement.HttpResponse
+ import io.ktor.client.statement.bodyAsText
+ import io.ktor.http.HttpStatusCode
+@@ -12,10 +19,13 @@ import io.ktor.http.parameters
+ import kotlinx.coroutines.CancellationException
+ import kotlinx.serialization.Serializable
+ import kotlinx.serialization.json.Json
++import kotlinx.serialization.json.JsonPrimitive
++import kotlinx.serialization.json.doubleOrNull
+ import kotlinx.serialization.json.jsonObject
+ import kotlinx.serialization.json.jsonPrimitive
+-import kotlinx.serialization.json.long
++import kotlinx.serialization.json.longOrNull
+ import kotlin.io.encoding.Base64
++import kotlin.math.ceil
+ 
+ @Serializable
+ data class DiscordAuthResult(
+@@ -40,11 +50,21 @@ data class DiscordAuthSession(
+ 
+ sealed class DiscordAuthException(
+     message: String,
+-    cause: Throwable? = null,
+-) : Exception(message, cause) {
++    val retryable: Boolean = false,
++    val retryAfterMs: Long = 0L,
++) : Exception(message) {
+     class NetworkFailure(
+-        cause: Throwable,
+-    ) : DiscordAuthException("Network failure: ${cause.message}", cause)
++        status: Int? = null,
++        retryAfterMs: Long = 0L,
++    ) : DiscordAuthException(
++            if (status == null) "Token exchange failed" else "Token exchange failed: HTTP $status",
++            retryable = status == null || status == 408 || status == 429 || status >= 500,
++            retryAfterMs = retryAfterMs,
++        )
++
++    class InvalidResponse(
++        retryable: Boolean = true,
++    ) : DiscordAuthException("Invalid OAuth token response", retryable)
+ 
+     class InvalidGrant(
+         message: String = "Invalid or expired grant",
+@@ -65,7 +85,7 @@ class DiscordAuth(
+         val authorizeUrl =
+             URLBuilder(DISCORD_OAUTH_AUTHORIZE)
+                 .apply {
+-                    parameters.append("client_id", DISCORD_APP_ID.toString())
++                    parameters.append("client_id", DISCORD_APP_ID)
+                     parameters.append("response_type", "code")
+                     parameters.append("redirect_uri", redirectUri)
+                     parameters.append("scope", DISCORD_SCOPES)
+@@ -90,7 +110,7 @@ class DiscordAuth(
+         state: String,
+         expectedState: String,
+     ): DiscordAuthResult {
+-        if (state != expectedState) {
++        if (state.isBlank() || state != expectedState) {
+             Logger.w(TAG, "exchangeCode: state mismatch")
+             throw DiscordAuthException.StateMismatch()
+         }
+@@ -122,21 +142,22 @@ class DiscordAuth(
+                     url = DISCORD_OAUTH_TOKEN,
+                     formParameters =
+                         parameters {
+-                            append("client_id", DISCORD_APP_ID.toString())
++                            append("client_id", DISCORD_APP_ID)
+                             append("grant_type", grantType)
+                             extraParams.forEach { (name, value) -> append(name, value) }
+                         },
+-                )
++                ) {
++                    expectSuccess = false
++                    header("User-Agent", DiscordDefaults.userAgent)
++                }
+ 
+             val body = response.bodyAsText()
+             if (response.status.value in 200..299) {
+-                val json = Json.parseToJsonElement(body).jsonObject
+-                return DiscordAuthResult(
+-                    accessToken = json["access_token"]?.jsonPrimitive?.content ?: "",
+-                    refreshToken = json["refresh_token"]?.jsonPrimitive?.content ?: "",
+-                    expiresInSec = json["expires_in"]?.jsonPrimitive?.long ?: 0L,
+-                    scope = json["scope"]?.jsonPrimitive?.content ?: DISCORD_SCOPES,
+-                )
++                return parseDiscordTokenResponse(body, extraParams["refresh_token"])
++            }
++
++            if (response.status == HttpStatusCode.TooManyRequests) {
++                throw DiscordAuthException.NetworkFailure(response.status.value, discordRetryAfterMs(response.headers["Retry-After"], body))
+             }
+ 
+             val errorCode =
+@@ -151,23 +172,19 @@ class DiscordAuth(
+                 Logger.w(TAG, "token exchange: invalid_grant on $grantType")
+                 throw DiscordAuthException.InvalidGrant()
+             }
+-            throw DiscordAuthException.NetworkF
+```
+
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/discord/DiscordDefaults.kt` (modified, +11/-2)
+```diff
+@@ -1,5 +1,9 @@
+ package com.metrolist.shared.discord
+ 
++import com.metrolist.shared.BuildConfig
++
++expect val platformOs: String
++
+ fun resolveDiscordButtonLabel(
+     configured: String,
+     default: String,
+@@ -13,14 +17,19 @@ object DiscordDefaults {
+     const val BUTTON1_URL_TEMPLATE = "{song.url}"
+ 
+     const val BUTTON2_LABEL = "Visit Metrolist"
+-    const val BUTTON2_URL = "https://github.com/MetrolistGroup/Metrolist"
++    private const val PROJECT_URL = "https://github.com/MetrolistGroup/Metrolist"
++    const val BUTTON2_URL = PROJECT_URL
+ 
+     const val STATE_TEMPLATE = "{artist.name}"
+     const val DETAILS_TEMPLATE = "{song.name}"
+     const val ALBUM_TEMPLATE = "{album.name}"
+ 
++    internal const val DISCORD_APP_ID = "1447278780795064401"
++    internal const val API = "https://discord.com/api/v10"
++    internal val userAgent = "DiscordBot ($PROJECT_URL, ${BuildConfig.APP_VERSION})"
++
+     const val DISCORD_OAUTH_AUTHORIZE = "https://discord.com/oauth2/authorize"
+-    const val DISCORD_OAUTH_TOKEN = "https://discord.com/api/v10/oauth2/token"
++    const val DISCORD_OAUTH_TOKEN = "$API/oauth2/token"
+     const val DISCORD_REDIRECT_URI = "metrolist-auth://discord/callback"
+ 
+     const val DISCORD_SCOPES = "openid sdk.social_layer_presence"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6504** (closed): Feat/android voice search language (@a-chhiong)
-- **PR #6503** (2026-12-19): fix(desktop): enlarge the logo in the app icon (@nyxiereal)
-- **PR #6501** (2026-12-19): feat(home): reorder Speed Dial pins from item menus (@nyxiereal)
-- **PR #6500** (closed): Feat/android voice search language (@a-chhiong)
-- **PR #6498** (2026-12-19): fix(ui): drop hidden link hit areas from collapsed descriptions (@nyxiereal)
-- **PR #6495** (2026-12-19): fix(i18n): validate LOLCAT plurals from Crowdin (@nyxiereal)
+- **PR #6697** (2026-12-23): fix(settings): use theme colors for the global lyrics offset slider (@nyxiereal)
+- **PR #6695** (2026-12-22): chore(deps): upgrade libraries and build tools (@nyxiereal)
+- **PR #6694** (2026-12-22): fix(desktop): register the macOS run loop proxy in native images (@nyxiereal)
+- **PR #6693** (2026-12-22): ci: halve desktop native and iOS build times (@nyxiereal)
+- **PR #6691** (2026-12-22): fix(desktop): align navigation rail items to the top (@nyxiereal)
+- **PR #6690** (2026-12-22): fix(queue): keep the header and toolbar visible while scrolling (@nyxiereal)
 
 ---
 
@@ -1555,21 +2052,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. playback): keep CDN DNS failures from blocking recovery
+## X. ios): keep credentials available while the Keychain is locked
 
 **RULE**:
-When implementing operations in `docs/playback.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MetrolistGroup/Metrolist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/development.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MetrolistGroup/Metrolist. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `46e8b5c5`: playback): keep CDN DNS failures from blocking recovery. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0e58b80c`: ios): keep credentials available while the Keychain is locked. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/playback.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/development.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-When the current media host has no usable route, desktop checks the YouTube Music API host before marking the network offline. This lets playback request a fresh stream URL after a CDN DNS failure. Explicit JVM proxies still determine connectivity through their own hosts.
+iOS keeps every key in `secureSettingsKeys` in one Keychain item, so a restore or an account switch is saved completely or not at all. The item is readable after the first unlock that follows a restart. Until then secrets read as absent and `credentialsPending` is true, so do not treat a missing cookie as a sign-out.
 
 ```
 
@@ -1580,7 +2077,7 @@ When the current media host has no usable route, desktop checks the YouTube Musi
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `46e8b5c5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0e58b80c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

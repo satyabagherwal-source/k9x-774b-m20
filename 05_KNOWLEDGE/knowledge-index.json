@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T04:36:00.565Z",
+  "last_updated": "2026-12-23T04:52:12.965Z",
   "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39972,
+  "total_items": 39978,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113015,25 +113015,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "ef744746",
-      "content_hash": "dc02c8a803fad425d4d3d1422fb441c907fefa30ca4937b16392b987aa6a1898",
+      "source_version": "2c412492",
+      "content_hash": "fbb7678e0ae61180c4eb2a5fe57aae56280db5a8ed0264067ca52cab67f891bc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T03:50:14.554Z"
+      "persisted_at": "2026-12-23T04:52:03.211Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "ef744746",
-      "content_hash": "28888c1a04b671f32ec6547394af502d3cb4d7f750b82f1ca715040718028387",
+      "source_version": "2c412492",
+      "content_hash": "deae54e19608068377643621f8abb67437ceae75c95cd60c308b88649fa08ab0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T03:50:14.992Z"
+      "persisted_at": "2026-12-23T04:52:03.633Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -214522,13 +214522,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-turso",
+      "slug": "tursodatabase-limbo",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/turso",
-      "source_version": "ef744746",
-      "content_hash": "93faf56bb627a90ccd887c5f522bc3bd313ec86bc6e0cd0128c4f31be0bedad4",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "2c412492",
+      "content_hash": "4eb669c08428829b8daf10d07140ff9d67252715526cf5e871f9aa03cdf2968e",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214784,6 +214784,11 @@
           "number": 15385,
           "title": "give the columns of pg_subscription their built-in attacl",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15571,
+          "title": "do not save a shared cache entry when its build script fails",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214791,7 +214796,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T03:50:13.073Z",
+      "verified_at": "2026-12-23T04:52:01.817Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257171,8 +257176,8 @@
       "slug": "falkordb-falkordb",
       "platform": "github",
       "source_url": "https://github.com/FalkorDB/FalkorDB",
-      "source_version": "83b23318",
-      "content_hash": "5810ed64ee272e699d504d59517f9eb73fc6f506174b5939e8d8e069f917ef2b",
+      "source_version": "cb23f0ca",
+      "content_hash": "fe18272f597b7bba2d74457b82fd73c805996e0ca8e4ba2039bbaddf011a8991",
       "dossier_path": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "promoted_rules": [
@@ -257295,6 +257300,11 @@
           "number": 15266,
           "title": "Fail-Fast Binary Deserialization with Structural Invariant Gates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15570,
+          "title": "replicate a write that only registers names",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -257302,7 +257312,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T12:31:00.495Z",
+      "verified_at": "2026-12-23T04:51:48.357Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257344,10 +257354,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "repository": "FalkorDB/FalkorDB",
-      "source_version": "83b23318",
-      "content_hash": "ac190197868ebe53b18392c62d779d8a15db3f85e70082b20be62a221ec55d1a",
+      "source_version": "cb23f0ca",
+      "content_hash": "2758a3473a0fb3906e65bc5bbabcd389aa0c04251ee768e470abf9586c08f20b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T12:31:02.533Z"
+      "persisted_at": "2026-12-23T04:51:49.782Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb",
@@ -257356,10 +257366,10 @@
       "relative_path": "08_VERIFICATION/falkordb-falkordb-verification-protocol-empirical-defect-shield-for-falkordb-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for FalkorDB/FalkorDB",
       "repository": "FalkorDB/FalkorDB",
-      "source_version": "83b23318",
-      "content_hash": "550adc7255b3973ce536a81dc60615814dea16f0e41e55f3435d36e8513df2aa",
+      "source_version": "cb23f0ca",
+      "content_hash": "d8eac63a7f3163e17ebbbd03a5dc35275abd9499a17e47c2e423749bc8be23e8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T12:31:02.842Z"
+      "persisted_at": "2026-12-23T04:51:50.242Z"
     },
     "learn-github-tencent-tds-kuiklyui": {
       "learning_id": "learn-github-tencent-tds-kuiklyui",
@@ -257505,9 +257515,9 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "repository": "falkordb-falkordb-learnings",
       "source_version": "HEAD",
-      "content_hash": "13248a1be800f2754e42954274f7fa313bfb3484eee20cd1b88ff4b856eeb6d1",
+      "content_hash": "92503e00eab435c14573afbf8f00f9c92e3d7f9c78957d911f92b5493b490224",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T12:31:07.701Z"
+      "persisted_at": "2026-12-23T04:52:08.101Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb-learnings",
@@ -257517,9 +257527,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for falkordb-falkordb-learnings",
       "repository": "falkordb-falkordb-learnings",
       "source_version": "HEAD",
-      "content_hash": "97af9a4816d33f069a622cfd6586ecc844a0b8ebf39a489be7a18733e2125106",
+      "content_hash": "059bbb9f804c43973b9a684462de0413d06b85c63a51bdb25d0a131b543ccc5b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T12:31:08.013Z"
+      "persisted_at": "2026-12-23T04:52:08.538Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-invari",
@@ -271646,11 +271656,16 @@
       "slug": "metrolistgroup-metrolist",
       "platform": "github",
       "source_url": "https://github.com/MetrolistGroup/Metrolist",
-      "source_version": "9a4b4f62",
-      "content_hash": "9794cbcef6ecc22b44abacee0d9235cf775e18e4cd8b55b79c0d974fc501d09e",
+      "source_version": "59287faa",
+      "content_hash": "4c3079b2c1f986307ce36b0a0b77b3b18260e87c59d0ca9ba8c7fe3841cd1678",
       "dossier_path": "07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
       "promoted_rules": [
+        {
+          "number": null,
+          "title": "keep credentials available while the Keychain is locked",
+          "status": "WITHHELD_REJECT"
+        },
         {
           "number": 8670,
           "title": "register java.rmi.MarshalledObject for native clipboard reflection",
@@ -271707,7 +271722,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T17:12:00.564Z",
+      "verified_at": "2026-12-23T04:51:53.013Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271749,10 +271764,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-metrolistgroup-metrolist-architecture-intelligence-metrolistgroup-metrolist-core.md",
       "title": "Architecture Intelligence: MetrolistGroup/Metrolist Core Invariants",
       "repository": "MetrolistGroup/Metrolist",
-      "source_version": "9a4b4f62",
-      "content_hash": "9d7c570723db255b6fa4832ad8f5c9bace1558a25ccd03e61eabd95abe06d68a",
+      "source_version": "59287faa",
+      "content_hash": "32e9f33700a72a94d9d485931638a35d47b8ae54a6f10f9bfd6e5d77f78ec4f8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T17:12:01.642Z"
+      "persisted_at": "2026-12-23T04:51:54.469Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist",
@@ -271761,10 +271776,10 @@
       "relative_path": "08_VERIFICATION/metrolistgroup-metrolist-verification-protocol-empirical-defect-shield-for-metro.md",
       "title": "Verification Protocol: Empirical Defect Shield for MetrolistGroup/Metrolist",
       "repository": "MetrolistGroup/Metrolist",
-      "source_version": "9a4b4f62",
-      "content_hash": "68d72651740d0241cc906383477f85c9169b9dd1f5de05d743a9172eb9a47495",
+      "source_version": "59287faa",
+      "content_hash": "7b0eee84c592eb0461eaa46a64cc54b912b734638acd97b3d6aa7283c2338ae8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T17:12:02.036Z"
+      "persisted_at": "2026-12-23T04:51:54.939Z"
     },
     "learn-github-ehpanda-team-ehpanda": {
       "learning_id": "learn-github-ehpanda-team-ehpanda",
@@ -272122,9 +272137,9 @@
       "title": "Architecture Intelligence: metrolistgroup-metrolist-learnings Core Invariants",
       "repository": "metrolistgroup-metrolist-learnings",
       "source_version": "HEAD",
-      "content_hash": "460ff36251c6f553ad57890b36386424f193573c5850c9cdc4f49c04451657a7",
+      "content_hash": "4060017e9717ba71449825eddb1b479afe429406d13a5e74b08490949b88a84a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T17:12:42.640Z"
+      "persisted_at": "2026-12-23T04:52:12.557Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist-learn",
@@ -272134,9 +272149,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metrolistgroup-metrolist-learnings",
       "repository": "metrolistgroup-metrolist-learnings",
       "source_version": "HEAD",
-      "content_hash": "7eea6cc15b0b028e11d10cb9f40da9fcaa58b449a88ce21a46455c51f58ecc90",
+      "content_hash": "86f7b1dba23e75967d8943ee8716839d0d326f5fd6b29f2357316043602bd1b0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T17:12:42.975Z"
+      "persisted_at": "2026-12-23T04:52:12.965Z"
     },
     "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants",
@@ -302048,7 +302063,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
       "source_version": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf",
-      "content_hash": "8b8754c92c9f094d379f7af9d62a586217c9c68986bafd5a941108980d3fa462",
+      "content_hash": "d434069ef8c65fad674605f864f0f2560e03316ac703a69c43eb2b1a8ed04ee7",
       "dossier_path": "07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings.md",
       "promoted_rules": [
@@ -302073,7 +302088,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T06:07:01.905Z",
+      "verified_at": "2026-12-23T04:51:45.636Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302090,9 +302105,9 @@
       "title": "Research & Knowledge Intelligence: huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF Core Invariants",
       "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
       "source_version": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf",
-      "content_hash": "00731215c688e607c98a4dc5112d5b75cae8b843f17b6609c854cce8a580677e",
+      "content_hash": "f208c9afcf11e395114d75e9b59cb9c4d61712e212e5d469b55e6114c62df5ea",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T06:07:02.592Z"
+      "persisted_at": "2026-12-23T04:51:46.666Z"
     },
     "rule-9027": {
       "learning_id": "rule-9027",
@@ -302154,9 +302169,9 @@
       "title": "Research & Knowledge Intelligence: hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings Core Invariants",
       "repository": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f9558cadc104de0587775783967129d364d267a17618301fe90a3d38022e6a2",
+      "content_hash": "012726dc5a9569c53769abb9c79bfa728526546b6366ce7084ce1283ce06fa64",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T06:07:16.699Z"
+      "persisted_at": "2026-12-23T04:52:09.513Z"
     },
     "candidate_directive-sqlserver-keep-module-batches-whole-in-the-statement-splitter": {
       "item_id": "candidate_directive-sqlserver-keep-module-batches-whole-in-the-statement-splitter",
@@ -562129,6 +562144,82 @@
       "content_hash": "4ee9979a7bf232863d953b0be7a628276f0ecc7485fca58ab4dd972da6aa571f",
       "domain_letter": "I",
       "persisted_at": "2026-12-23T04:35:58.278Z"
+    },
+    "rule-15570": {
+      "learning_id": "rule-15570",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15570,
+      "title": "replicate a write that only registers names",
+      "source_url": "https://github.com/FalkorDB/FalkorDB",
+      "source_version": "cb23f0ca",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T04:51:48.357Z"
+    },
+    "candidate_directive-replicate-a-write-that-only-registers-names": {
+      "item_id": "candidate_directive-replicate-a-write-that-only-registers-names",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OPRU-replicate-a-write-that-only-registers-names.md",
+      "title": "replicate a write that only registers names",
+      "repository": "falkordb-falkordb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "72c7abd0a92a93a12dc242c90982bda229b9e9cdaedbca58e69fdbf734bfa8c0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T04:52:07.675Z"
+    },
+    "candidate_directive-keep-credentials-available-while-the-keychain-is-locked": {
+      "item_id": "candidate_directive-keep-credentials-available-while-the-keychain-is-locked",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OF9I-keep-credentials-available-while-the-keychain-is-locked.md",
+      "title": "keep credentials available while the Keychain is locked",
+      "repository": "MetrolistGroup/Metrolist",
+      "source_version": "59287faa",
+      "content_hash": "65de5a2f4663fe938cfab894d850cca2a2af3b4fc0bb802de892f44e6fd940b3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T04:51:54.056Z"
+    },
+    "rule-15571": {
+      "learning_id": "rule-15571",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15571,
+      "title": "do not save a shared cache entry when its build script fails",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "2c412492",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T04:52:01.817Z"
+    },
+    "candidate_directive-do-not-save-a-shared-cache-entry-when-its-build-script-fails": {
+      "item_id": "candidate_directive-do-not-save-a-shared-cache-entry-when-its-build-script-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OLZU-do-not-save-a-shared-cache-entry-when-its-build-script-fails.md",
+      "title": "do not save a shared cache entry when its build script fails",
+      "repository": "tursodatabase/turso",
+      "source_version": "2c412492",
+      "content_hash": "dbdf9b28e150f36d085d76e5b51b5303adc103241250d6cde82297cfd3014e78",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T04:52:02.779Z"
+    },
+    "candidate_directive-ios-keep-credentials-available-while-the-keychain-is-locked": {
+      "item_id": "candidate_directive-ios-keep-credentials-available-while-the-keychain-is-locked",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OT91-ios-keep-credentials-available-while-the-keychain-is-locked.md",
+      "title": "ios): keep credentials available while the Keychain is locked",
+      "repository": "metrolistgroup-metrolist-learnings",
+      "source_version": "HEAD",
+      "content_hash": "50c1a418f5d21bee54fe19dc47386046586eb25295cb403962f3afa2dc8a80a9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T04:52:12.181Z"
     }
   },
   "ai-builder-brain": {
