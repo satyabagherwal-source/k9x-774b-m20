@@ -315,8 +315,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
     "sourceVersion": "hf-qwen-qwen-image-2.1",
     "license": "Open-Source",
-    "contentHash": "54c8b854cb0608f6b8b4a350837627759c9e7689a4906a924975b20d58fadf03",
-    "lastHarvestedAt": "2026-12-18T22:17:13.012Z",
+    "contentHash": "9327553775a2ffa5b262d31f99d75ac8e794e30035974cb006388c4c4469211b",
+    "lastHarvestedAt": "2026-12-23T19:28:56.126Z",
     "learningId": "learn-huggingface-qwen-qwen-image-2-1"
   },
   "hf-contrastive-lm-clm-v0.1-8b": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "996e7d63",
+    "sourceVersion": "e472fc3d",
     "license": "NOASSERTION",
-    "contentHash": "4926de594e3e91a73d3f7beea314c995cba8a72c13485cf898a709c9f6596afd",
-    "lastHarvestedAt": "2026-12-23T09:33:39.851Z",
+    "contentHash": "6cd63d3fc745895b3941b63c7f205bb0763b7c8f0e4d3e4a9e888af209e25340",
+    "lastHarvestedAt": "2026-12-23T19:29:11.228Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "b6e13ccd",
+    "sourceVersion": "3f15bbdd",
     "license": "MIT",
-    "contentHash": "142ea954303a53da6315be72553e229efe5886939d7f7b6353fec4748b9d5c64",
-    "lastHarvestedAt": "2026-12-23T13:26:01.408Z",
+    "contentHash": "db99342ab8d36a96b6aa5b5c7df4e0351dd1491c0232227642246e8577907ab5",
+    "lastHarvestedAt": "2026-12-23T19:29:12.709Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "8c2eb8b4",
+    "sourceVersion": "d6835d83",
     "license": "Apache-2.0",
-    "contentHash": "ecf09cf6b24a8ffe922dc182df8050e76af748dcd1b9ced04a071b0b3defaf84",
-    "lastHarvestedAt": "2026-12-22T12:24:18.386Z",
+    "contentHash": "759ee2ab9870c7565df9c2993a53e00154bc9e50b186607e4cb2628fcdfd973e",
+    "lastHarvestedAt": "2026-12-23T19:29:08.406Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {

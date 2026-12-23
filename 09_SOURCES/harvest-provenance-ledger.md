@@ -21420,3 +21420,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-xingchen-agi-teleocr` | `https://huggingface.co/XingChen-AGI/TeleOCR` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-23T19:15:35.661Z |
 | `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `61398f03` | Multi-dimensional audit evidence | 2026-12-23T19:15:37.379Z |
 | `learn-github-emberstack-kubernetes-reflector` | `https://github.com/emberstack/kubernetes-reflector` | `584ff453` | Multi-dimensional audit evidence | 2026-12-23T19:15:43.921Z |
+| `learn-huggingface-qwen-qwen-image-2-1` | `https://huggingface.co/Qwen/Qwen-Image-2.1` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-23T19:28:56.126Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `d6835d83` | Multi-dimensional audit evidence | 2026-12-23T19:29:08.406Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `e472fc3d` | Multi-dimensional audit evidence | 2026-12-23T19:29:11.228Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `3f15bbdd` | Multi-dimensional audit evidence | 2026-12-23T19:29:12.709Z |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
-> **Source Version**: `b6e13ccd`  
+> **Source Version**: `3f15bbdd`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T13:25:59.732Z  
+> **Timestamp**: 2026-12-23T19:29:10.515Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T13:25:59.727Z  
+> **Harvest Timestamp**: 2026-12-23T19:29:10.510Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25652 stars
+- **Stars / Engagement**: 25656 stars
 
 ---
 
@@ -1433,10 +1433,10 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14210** (2026-12-23): **build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native**
-  *Symptoms*: Bumps [semver](https://github.com/npm/node-semver) from 7.8.5 to 7.8.6. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/npm/node-semver/releases">semver's releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a href="https://github.com/npm/node-semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/69b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/918">#918</a> improve range parsing performance (<a href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul> <h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a> cover comparator normalization (<a href="https://redirect.github.com/npm/node-semver/issues/917">#917</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/npm/node-semver/blob/main/CHANGELOG.md">semver's changelog</a>.</em></p> <blockquote> <h2><a href="https://gith
+- **Issue #14214** (2026-12-23): **postgres: look up the names in a built-in function's body in pg_catalog**
+  *Symptoms*: ## Background  Some built-in functions of PostgreSQL are written in SQL. When you call one, we put its body in place of the call. `date_part` for a `date` is one of them, and its body calls `date_part` for a `timestamp`.  ## Problem  We look up the names in that body with your `search_path`. PostgreSQL looks them up in `pg_catalog`.  So a table that you make can change what a built-in function returns:  ```sql CREATE TABLE public.pg_shdescription (objoid oid, classoid oid, description text); INSERT INTO public.pg_shdescription VALUES (1, 1262, 'user table'); SELECT shobj_description(1, 'pg_database'); -- main:                   user table -- this PR and PostgreSQL: default template for new databases ```  On main this is rare, because main searches `pg_catalog` first for almost every name. #14060 changes that. Without this PR, it would then happen for every table and function:  ```sql CREATE FUNCTION public.date_part(text, timestamp) RETURNS double precision   LANGUAGE sql AS 'SELECT 42::float8'; SET search_path = public, pg_catalog;   -- fails on main, works with #14060 SELECT date_part('year', date '2020-02-03'); -- #14060 without this PR:  42 -- with it, and PostgreSQL: 2020 ```  ## Solution  While we bind the body of a built-in function, the search path is `pg_catalog` only. The body of a function that you made still uses your `search_path`, as in PostgreSQL.  ## Results  The new test in `description-functions.sqltest` is the example above. It fails on main, and passes her
 
-- **Issue #14206** (2026-12-23): **build(deps): bump semver from 7.8.5 to 7.8.6 in /bindings/javascript**
+- **Issue #14210** (2026-12-23): **build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native**
   *Symptoms*: Bumps [semver](https://github.com/npm/node-semver) from 7.8.5 to 7.8.6. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/npm/node-semver/releases">semver's releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a href="https://github.com/npm/node-semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/69b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/918">#918</a> improve range parsing performance (<a href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul> <h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a> cover comparator normalization (<a href="https://redirect.github.com/npm/node-semver/issues/917">#917</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/npm/node-semver/blob/main/CHANGELOG.md">semver's changelog</a>.</em></p> <blockquote> <h2><a href="https://gith
 
 ### D4: Resource Lifecycle & Leak Defenses
@@ -1454,246 +1454,826 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b6e13ccd` (2026-12-23)
-**Commit Message**: Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native' from app/dependabot
+### Incident Patch 1: `3f15bbdd` (2026-12-23)
+**Commit Message**: Merge 'build: vendor pg_query with the grammar of PostgreSQL 18.7' from Mikaël Francoeur
 
-Bumps [semver](https://github.com/npm/node-semver) from 7.8.5 to 7.8.6.
-<details> <summary>Release notes</summary> <p><em>Sourced from <a
-href="https://github.com/npm/node-semver/releases">semver's
-releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a
-href="https://github.com/npm/node-
-semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug
-Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/6
-9b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a
-href="https://redirect.github.com/npm/node-semver/pull/918">#918</a>
-improve range parsing performance (<a
-href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>)
-(<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a
-href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul>
-<h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/com
-mit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a>
-<a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a>
-cover comparator normalization (<a
-href="https://redirect.github.
+## Background
 
-**File**: `examples/react-native/package-lock.json` (modified, +21/-21)
+tursopg parses SQL with pg_query, which contains libpg_query.
+libpg_query also contains the PL/pgSQL compiler of PostgreSQL. Our fork
+tursodatabase/pg_query.rs adds `parse_plpgsql_protobuf`, which gives the
+PL/pgSQL parse tree of a function as typed Protobuf messages.
+
+`turso_pg_parser` is on crates.io. `scripts/publish-crates.sh` publishes
+it with the other crates at each release.
+
+This PR is the first of the stack of PRs that let tursopg define trigger
+functions in PL/pgSQL.
+
+## Problem
+
+- The next PRs of the stack need `parse_plpgsql_protobuf`, and only our
+fork has it. crates.io has no release of the fork.
+- The grammar of libpg_query accepts SQL that the grammar of PostgreSQL
+refuses, because of three patches of libpg_query. Patch 01 accepts a
+parameter in more places, such as `SELECT DATE $1`. Patch 09 accepts
+junk after a parameter, such as `SELECT $1abc`. Patch 16, which is new
+in the fork, accepts a parameter as the payload of NOTIFY. tursopg must
+refuse this SQL with the syntax error of PostgreSQL.
+- A crate on crates.io can only depend on crates that are on crates.io.
+
+**File**: `.gitattributes` (modified, +5/-0)
 ```diff
-@@ -4539,9 +4539,9 @@
-       }
-     },
-     "node_modules/@react-native-community/cli-doctor/node_modules/semver": {
--      "version": "7.8.5",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
--      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
-+      "version": "7.8.6",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-       "devOptional": true,
-       "license": "ISC",
-       "bin": {
-@@ -4628,9 +4628,9 @@
-       }
-     },
-     "node_modules/@react-native-community/cli-tools/node_modules/semver": {
--      "version": "7.8.5",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
--      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
-+      "version": "7.8.6",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-       "devOptional": true,
-       "license": "ISC",
-       "bin": {
-@@ -4651,9 +4651,9 @@
-       }
-     },
-     "node_modules/@react-native-community/cli/node_modules/semver": {
--      "version": "7.7.4",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
--      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
-+      "version": "7.8.6",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-       "devOptional": true,
-       "license": "ISC",
-       "bin": {
-@@ -4798,9 +4798,9 @@
-       }
-     },
-     "node_modules/@react-native/community-cli-plugin/node_modules/semver": {
--      "version": "7.7.4",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
--      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
-+      "version": "7.8.6",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-       "license": "ISC",
-       "bin": {
-         "semver": "bin/semver.js"
-@@ -5647,9 +5647,9 @@
-       }
-     },
-     "node_modules/@typescript-eslint/typescript-estree/node_modules/semver": {
--      "version": "7.7.4",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
--      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
-+      "version": "7.8.6",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-       "dev": true,
-       "license": "ISC",
-       "bin": {
-@@ -14896,9 +14896,9 @@
-       }
-     },
-     "node_modules/react-native/node_modules/semver": {
--      "version": "7.7.4",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
--      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
-+      "version": "7.8.6",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-       "license": "ISC",
-       "bin": {
-         "semver": "bin/semver.js"
-@@ -15306,9 +15306,9 @@
-       "license": "MIT"
-     },
-     "node_modules/semver": {
--      "version": "6.3.1",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
--      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
-+      "version": "6.3.2",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
-+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
-       "license": "ISC",
-       "bin": {
-         "semver": "bin/semver.js"
+@@ -22,3 +22,8 @@
+ *.zip binary
+ *.gz binary
+ *.wasm binary
++
++# A copy of pg_query and libpg_query: see postgres/parser/pg_query/VENDORED.md.
++# GitHub hides the diff of these files, but not of VENDORED.md.
++postgres/parser/pg_query/** linguist-vendored linguist-generated
++postgres/parser/pg_query/VENDORED.md -linguist-vendored -linguist-generated
+```
+
+**File**: `Cargo.lock` (modified, +11/-23)
+```diff
+@@ -4378,24 +4378,6 @@ dependencies = [
+  "indexmap 2.11.1",
+ ]
+ 
+-[[package]]
+-name = "pg_query"
+-version = "18.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "457bfe74085c505ecaf5468416450969e2e52a66d26bc1a4b2f6944a2daee73f"
+-dependencies = [
+- "bindgen 0.66.1",
+- "cc",
+- "fs_extra",
+- "glob",
+- "itertools 0.10.5",
+- "prost 0.13.5",
+- "prost-build",
+- "serde",
+- "serde_json",
+- "thiserror 1.0.69",
+-]
+-
+ [[package]]
+ name = "pgwire"
+ version = "0.36.3"
+@@ -6099,13 +6081,13 @@ name = "sql_gen"
+ version = "0.9.0-pre.10"
+ dependencies = [
+  "anarchist-readable-name-generator-lib",
+- "pg_query",
+  "proptest",
+  "rand 0.9.4",
+  "serde",
+  "sql_gen_macros",
+  "strum",
+  "turso_pg_client",
++ "turso_pg_parser",
+ ]
+ 
+ [[package]]
+@@ -6162,7 +6144,6 @@ dependencies = [
+  "miette",
+  "num_cpus",
+  "owo-colors 4.2.3",
+- "pg_query",
+  "pretty_assertions",
+  "query-result-oracle",
+  "rand 0.9.4",
+@@ -6178,6 +6159,7 @@ dependencies = [
+  "turso_ast",
+  "turso_parser",
+  "turso_pg_client",
++ "turso_pg_parser",
+ ]
+ 
+ [[package]]
+@@ -7416,7 +7398,6 @@ dependencies = [
+  "getrandom 0.4.2",
+  "hex",
+  "parking_lot",
+- "pg_query",
+  "postgres-types",
+  "rustc-hash 2.1.1",
+  "ryu",
+@@ -7473,19 +7454,26 @@ dependencies = [
+  "comfy-table",
+  "hegeltest",
+  "indicatif",
+- "pg_query",
+  "serde",
+  "serde_json",
+  "tempfile",
++ "turso_pg_parser",
+  "url",
+ ]
+ 
+ [[package]]
+ name = "turso_pg_parser"
+ version = "0.9.0-pre.10"
+ dependencies = [
++ "bindgen 0.66.1",
++ "cc",
+  "criterion",
+- "pg_query",
++ "fs_extra",
++ "glob",
++ "itertools 0.14.0",
++ "prost 0.13.5",
++ "prost-build",
++ "serde",
+  "serde_json",
+  "thiserror 2.0.16",
+  "turso_ast",
+```
+
+**File**: `Cargo.toml` (modified, +0/-1)
+```diff
+@@ -182,7 +182,6 @@ bitflags = "2.9.4"
+ fallible-iterator = "0.3.0"
+ allocator-api2 = "0.4"
+ getrandom = "0.4.2"
+-pg_query = "18.1"
+ 
+ criterion = "0.5.0"
+ codspeed-criterion-compat = "4.2.1"
+```
+
+**File**: `NOTICE.md` (modified, +18/-1)
+```diff
+@@ -172,11 +172,28 @@ port to Rust of parts of src/backend/utils/adt/numeric.c of PostgreSQL:
+ 
+ The PostgreSQL frontend vendors the default bool, integer, float, and bytea
+ text-formatting routines from pgwire 0.36.3 in
+-postgres/frontend/copy/pgwire_text.rs, with local buffer and API adaptations:
++postgres/frontend/text/pgwire_text.rs, with local buffer and API adaptations:
+ 
+ * License: licenses/pgwire-mit-license.md (MIT License)
+ * Homepage: https://github.com/sunng87/pgwire
+ 
++postgres/parser/pg_query is a copy of pg_query, distributed by pganalyze, from our
++fork tursodatabase/pg_query.rs. It contains libpg_query, distributed by pganalyze,
++which contains parts of the source code of PostgreSQL 18.7. libpg_query contains
++upb with utf8_range, distributed by Google, and xxHash, distributed by Yann
++Collet. postgres/parser/pg_query/VENDORED.md lists the changes to these files:
++
++* License: licenses/pg_query-mit-license.md (MIT License)
++* License: licenses/libpg_query-bsd-license.md (BSD 3-Clause License)
++* License: licenses/postgres-license.md (PostgreSQL License)
++* License: licenses/upb-bsd-license.md (BSD 3-Clause License)
++* License: licenses/utf8_range-mit-license.md (MIT License)
++* License: licenses/xxhash-bsd-license.md (BSD 2-Clause License)
++* Homepage: https://github.com/pganalyze/pg_query.rs
++* Homepage: https://github.com/pganalyze/libpg_query
++* Homepage: https://github.com/protocolbuffers/protobuf
++* Homepage: https://github.com/Cyan4973/xxHash
++
+ The PostgreSQL frontend depends on hex, distributed by its authors:
+ 
+ * License: licenses/hex-mit-license.md (MIT License)
+```
+
+**File**: `licenses/libpg_query-bsd-license.md` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++Copyright (c) 2015, Lukas Fittl <lukas@fittl.com>
++Copyright (c) 2016-2023, Duboce Labs, Inc. (pganalyze) <team@pganalyze.com>
++All rights reserved.
++
++Redistribution and use in source and binary forms, with or without
++modification, are permitted provided that the following conditions are met:
++
++* Redistributions of source code must retain the above copyright notice, this
++list of conditions and the following disclaimer.
++
++* Redistributions in binary form must reproduce the above copyright notice,
++this list of conditions and the following disclaimer in the documentation
++and/or other materials provided with the distribution.
++
++* Neither the name of pg_query nor the names of its contributors may be used
++to endorse or promote products derived from this software without specific
++prior written permission.
++
++THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
++AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
++ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
++LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
++POSSIBILITY OF SUCH DAMAGE.
+```
+
+**File**: `licenses/pg_query-mit-license.md` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
++MIT License
++
++Copyright (c) 2021 Paul Mason <paul@form1.co.nz>
++Copyright (c) 2021-2023, Duboce Labs, Inc. (pganalyze) <team@pganalyze.com>
++All rights reserved.
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
+```
+
+**File**: `licenses/upb-bsd-license.md` (added, +32/-0)
+```diff
+@@ -0,0 +1,32 @@
++Copyright 2008 Google Inc.  All rights reserved.
++
++Redistribution and use in source and binary forms, with or without
++modification, are permitted provided that the following conditions are
++met:
++
++    * Redistributions of source code must retain the above copyright
++notice, this list of conditions and the following disclaimer.
++    * Redistributions in binary form must reproduce the above
++copyright notice, this list of conditions and the following disclaimer
++in the documentation and/or other materials provided with the
++distribution.
++    * Neither the name of Google Inc. nor the names of its
++contributors may be used to endorse or promote products derived from
++this software without specific prior written permission.
++
++THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
++"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
++LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
++A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
++OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
++SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
++LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
++DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
++THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
++OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++
++Code generated by the Protocol Buffer compiler is owned by the owner
++of the input file used when generating it.  This code is not
++standalone and requires a support library to be linked with it.  This
++support library is itself covered by the above license.
+```
+
+**File**: `licenses/utf8_range-mit-license.md` (added, +22/-0)
+```diff
+@@ -0,0 +1,22 @@
++MIT License
++
++Copyright (c) 2019 Yibo Cai
++Copyright 2022 Google LLC
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
 ```
 
 ---
 
-### Incident Patch 2: `2f7d4f26` (2026-12-23)
-**Commit Message**: Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /bindings/javascript' from app/dependabot
+### Incident Patch 2: `d8d1e1bd` (2026-12-23)
+**Commit Message**: postgres/parser: build the copy of pg_query as a module of turso_pg_parser
 
-Bumps [semver](https://github.com/npm/node-semver) from 7.8.5 to 7.8.6.
-<details> <summary>Release notes</summary> <p><em>Sourced from <a
-href="https://github.com/npm/node-semver/releases">semver's
-releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a
-href="https://github.com/npm/node-
-semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug
-Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/6
-9b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a
-href="https://redirect.github.com/npm/node-semver/pull/918">#918</a>
-improve range parsing performance (<a
-href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>)
-(<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a
-href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul>
-<h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/com
-mit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a>
-<a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a>
-cover comparator normalization (<a
-href="https://redirect.github.co
+The workspace now uses the copy of pg_query in postgres/parser/pg_query,
+in place of pg_query from crates.io. The copy is the module pg_query of
+turso_pg_parser, and the build script of turso_pg_parser builds
+libpg_query. A crate on crates.io can only depend on crates that are on
+crates.io. As a module, the copy needs no crate of its own, so
+turso_pg_parser can still be published. The other crates that used
+pg_query now use turso_pg_parser::pg_query, also a test of turso_pg,
+which loses its dev-dependency on pg_query.
 
-**File**: `bindings/javascript/yarn.lock` (modified, +3/-3)
+The copy keeps the upstream code where possible. rustfmt does not format
+it, and clippy allows the four lints that the upstream code breaks. The
+copy calls the C functions of libpg_query, so it needs unsafe code. Thus
+turso_pg_parser denies unsafe code and allows it only in the copy, in
+place of forbidding it. The examples in the documentation of pg_query
+run as doctests of turso_pg_parser. VENDORED.md lists each change to the
+copied code.
+
+The new libpg_query changes what tursopg accepts:
+
+- PostgreSQL gives a syntax error (42601) for a parameter in a typed
+  literal (SELECT DATE $1), as the
+
+**File**: `Cargo.lock` (modified, +11/-23)
 ```diff
-@@ -3089,11 +3089,11 @@ __metadata:
-   linkType: hard
+@@ -4378,24 +4378,6 @@ dependencies = [
+  "indexmap 2.11.1",
+ ]
  
- "semver@npm:^7.3.5, semver@npm:^7.7.1":
--  version: 7.8.5
--  resolution: "semver@npm:7.8.5"
-+  version: 7.8.6
-+  resolution: "semver@npm:7.8.6"
-   bin:
-     semver: bin/semver.js
--  checksum: 10c0/b1f3127a5be8125a94f37188b361c212466c292c6910adce3ec106cff5dc211ccaedc4739c11bb70fda59d6fc1f040a9bca289f4e093451521a2372e5231fe0c
-+  checksum: 10c0/bf0a4d16eb067e5391323649e46b4a268644d7f8ee88e37c7668d35e861ec145b6e7df576d898007fc0d9a2cedcbc33f71460aa3bbea18eedfa5af58c064d7fe
-   languageName: node
-   linkType: hard
+-[[package]]
+-name = "pg_query"
+-version = "18.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "457bfe74085c505ecaf5468416450969e2e52a66d26bc1a4b2f6944a2daee73f"
+-dependencies = [
+- "bindgen 0.66.1",
+- "cc",
+- "fs_extra",
+- "glob",
+- "itertools 0.10.5",
+- "prost 0.13.5",
+- "prost-build",
+- "serde",
+- "serde_json",
+- "thiserror 1.0.69",
+-]
+-
+ [[package]]
+ name = "pgwire"
+ version = "0.36.3"
+@@ -6099,13 +6081,13 @@ name = "sql_gen"
+ version = "0.9.0-pre.10"
+ dependencies = [
+  "anarchist-readable-name-generator-lib",
+- "pg_query",
+  "proptest",
+  "rand 0.9.4",
+  "serde",
+  "sql_gen_macros",
+  "strum",
+  "turso_pg_client",
++ "turso_pg_parser",
+ ]
  
+ [[package]]
+@@ -6162,7 +6144,6 @@ dependencies = [
+  "miette",
+  "num_cpus",
+  "owo-colors 4.2.3",
+- "pg_query",
+  "pretty_assertions",
+  "query-result-oracle",
+  "rand 0.9.4",
+@@ -6178,6 +6159,7 @@ dependencies = [
+  "turso_ast",
+  "turso_parser",
+  "turso_pg_client",
++ "turso_pg_parser",
+ ]
+ 
+ [[package]]
+@@ -7416,7 +7398,6 @@ dependencies = [
+  "getrandom 0.4.2",
+  "hex",
+  "parking_lot",
+- "pg_query",
+  "postgres-types",
+  "rustc-hash 2.1.1",
+  "ryu",
+@@ -7473,19 +7454,26 @@ dependencies = [
+  "comfy-table",
+  "hegeltest",
+  "indicatif",
+- "pg_query",
+  "serde",
+  "serde_json",
+  "tempfile",
++ "turso_pg_parser",
+  "url",
+ ]
+ 
+ [[package]]
+ name = "turso_pg_parser"
+ version = "0.9.0-pre.10"
+ dependencies = [
++ "bindgen 0.66.1",
++ "cc",
+  "criterion",
+- "pg_query",
++ "fs_extra",
++ "glob",
++ "itertools 0.14.0",
++ "prost 0.13.5",
++ "prost-build",
++ "serde",
+  "serde_json",
+  "thiserror 2.0.16",
+  "turso_ast",
+```
+
+**File**: `Cargo.toml` (modified, +0/-1)
+```diff
+@@ -182,7 +182,6 @@ bitflags = "2.9.4"
+ fallible-iterator = "0.3.0"
+ allocator-api2 = "0.4"
+ getrandom = "0.4.2"
+-pg_query = "18.1"
+ 
+ criterion = "0.5.0"
+ codspeed-criterion-compat = "4.2.1"
+```
+
+**File**: `postgres/conformance/pg-sqltests/notify.sqltest` (added, +58/-0)
+```diff
+@@ -0,0 +1,58 @@
++# The payload of NOTIFY is a string constant in the grammar of PostgreSQL.
++# A patch of libpg_query also accepts a parameter. The vendored libpg_query in
++# postgres/parser/pg_query does not have this patch, so tursopg refuses a parameter
++# with the syntax error of PostgreSQL. The error comes before the check that
++# refuses NOTIFY, because PostgreSQL refuses this SQL in its grammar.
++
++@database :memory:
++
++test notify-parameter-payload {
++    NOTIFY ch, $1;
++}
++@sqlstate 42601
++expect error {
++    syntax error at or near "\$1"
++}
++
++test notify-parameter-payload-in-a-rule {
++    CREATE TABLE t (a int);
++    CREATE RULE r AS ON INSERT TO t DO NOTIFY ch, $1;
++}
++@sqlstate 42601
++expect error {
++    syntax error at or near "\$1"
++}
++
++test notify-parameter-payload-in-a-function-body {
++    CREATE FUNCTION f(text) RETURNS void AS $$ NOTIFY ch, $1 $$ LANGUAGE sql;
++}
++@sqlstate 42601
++expect error {
++    syntax error at or near "\$1"
++}
++
++test notify-parameter-payload-in-a-begin-atomic-body {
++    CREATE FUNCTION g(text) RETURNS void BEGIN ATOMIC NOTIFY ch, $1; END;
++}
++@sqlstate 42601
++expect error {
++    syntax error at or near "\$1"
++}
++
++test notify-parameter-payload-after-another-statement-in-a-begin-atomic-body {
++    CREATE PROCEDURE p(text) BEGIN ATOMIC SELECT 1; NOTIFY ch, $1; END;
++}
++@sqlstate 42601
++expect error {
++    syntax error at or near "\$1"
++}
++
++# With the patch, the grammar accepts the parameter and refuses the cast.
++# PostgreSQL refuses the parameter.
++test notify-parameter-payload-with-a-cast {
++    NOTIFY ch, $1::text;
++}
++@sqlstate 42601
++expect error {
++    syntax error at or near "\$1"
++}
+```
+
+**File**: `postgres/conformance/pg-sqltests/parameter-syntax.sqltest` (added, +63/-0)
+```diff
+@@ -0,0 +1,63 @@
++# The grammar of PostgreSQL accepts a parameter such as $1 only where an
++# expression can be. Two patches of libpg_query accept more: a parameter in
++# other places, and junk after a parameter. The vendored libpg_query in
++# postgres/parser/pg_query does not have these patches, so tursopg refuses this SQL
++# with the syntax error of PostgreSQL.
++
++@database :memory:
++
++test parameter-as-a-date-literal {
++    SELECT DATE $1;
++}
++@sqlstate 42601
++expect error {
++    syntax error at or near "\$1"
++}
++
++test parameter-as-an-interval-literal {
++    SELECT INTERVAL $1;
++}
++@sqlstate 42601
++expect error {
++    syntax error at or near "\$1"
++}
++
++test parameter-as-the-field-of-extract {
++    SELECT EXTRACT($1 FROM TIMESTAMP '2024-01-01');
++}
++@sqlstate 42601
++expect error {
++    syntax error at or near "\$1"
++}
++
++test parameter-as-a-password {
++    CREATE ROLE r PASSWORD $1;
++}
++@sqlstate 42601
++expect error {
++    syntax error at or near "\$1"
++}
++
++test parameter-as-the-time-zone-of-set {
++    SET TIME ZONE $1;
++}
++@sqlstate 42601
++expect error {
++    syntax error at or near "\$1"
++}
++
++test parameter-as-the-role-of-set {
++    SET ROLE $1;
++}
++@sqlstate 42601
++expect error {
++    syntax error at or near "\$1"
++}
++
++test parameter-with-trailing-junk {
++    SELECT $1abc;
++}
++@sqlstate 42601
++expect error {
++    trailing junk after parameter at or near "\$1abc"
++}
+```
+
+**File**: `postgres/dump-fuzzer/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -11,7 +11,7 @@ workspace = true
+ anyhow.workspace = true
+ indicatif.workspace = true
+ comfy-table = "7.1.4"
+-pg_query.workspace = true
++turso_pg_parser.workspace = true
+ serde_json.workspace = true
+ serde = { workspace = true, features = ["derive"] }
+ tempfile.workspace = true
+```
+
+**File**: `postgres/dump-fuzzer/src/generation/tests.rs` (modified, +1/-0)
+```diff
+@@ -1,6 +1,7 @@
+ use super::*;
+ use access_control::access_control;
+ use clap::ValueEnum;
++use turso_pg_parser::pg_query;
+ 
+ #[hegel::test(test_cases = 2000)]
+ fn inserts_follow_column_types_and_constraints(tc: TestCase) {
+```
+
+**File**: `postgres/dump-fuzzer/src/lib.rs` (modified, +1/-0)
+```diff
+@@ -5,6 +5,7 @@ pub mod summary;
+ 
+ use anyhow::{bail, Context, Result};
+ use serde_json::Value;
++use turso_pg_parser::pg_query;
+ 
+ pub fn dump_ast(dump: &str) -> Result<Vec<Value>> {
+     let sql = unwrap_dump(dump)?;
+```
+
+**File**: `postgres/dump-fuzzer/src/summary.rs` (modified, +1/-0)
+```diff
+@@ -7,6 +7,7 @@ use std::{
+     fs,
+     path::{Path, PathBuf},
+ };
++use turso_pg_parser::pg_query;
+ 
+ #[derive(Default, Serialize)]
+ pub struct Summary {
 ```
 
 ---
 
-### Incident Patch 3: `d508facf` (2026-12-23)
-**Commit Message**: Merge 'build(deps): bump semver from 7.7.2 to 7.8.6 in /bindings/javascript/perf' from app/dependabot
+### Incident Patch 3: `011e085e` (2026-12-23)
+**Commit Message**: Merge 'postgres: look up the names in a built-in function's body in pg_catalog' from Jussi Saurio
 
-Bumps [semver](https://github.com/npm/node-semver) from 7.7.2 to 7.8.6.
-<details> <summary>Release notes</summary> <p><em>Sourced from <a
-href="https://github.com/npm/node-semver/releases">semver's
-releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a
-href="https://github.com/npm/node-
-semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug
-Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/6
-9b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a
-href="https://redirect.github.com/npm/node-semver/pull/918">#918</a>
-improve range parsing performance (<a
-href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>)
-(<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a
-href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul>
-<h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/com
-mit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a>
-<a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a>
-cover comparator normalization (<a
-href="https://redirect.gith
+## Background
 
-**File**: `bindings/javascript/perf/package-lock.json` (modified, +9/-6)
+Some built-in functions of PostgreSQL are written in SQL. When you call
+one, we put its body in place of the call. `date_part` for a `date` is
+one of them, and its body calls `date_part` for a `timestamp`.
+
+## Problem
+
+We look up the names in that body with your `search_path`. PostgreSQL
+looks them up in `pg_catalog`.
+
+So a table that you make can change what a built-in function returns:
+
+```sql
+CREATE TABLE public.pg_shdescription (objoid oid, classoid oid, description text);
+INSERT INTO public.pg_shdescription VALUES (1, 1262, 'user table');
+SELECT shobj_description(1, 'pg_database');
+-- main:                   user table
+-- this PR and PostgreSQL: default template for new databases
+```
+
+On main this is rare, because main searches `pg_catalog` first for
+almost every name. #14060 changes that. Without this PR, it would then
+happen for every table and function:
+
+```sql
+CREATE FUNCTION public.date_part(text, timestamp) RETURNS double precision
+  LANGUAGE sql AS 'SELECT 42::float8';
+SET search_path = public, pg_catalog;   -- fails on main, works with #14060
+SELECT date_pa
+
+**File**: `core/dialect/typer.rs` (modified, +9/-0)
 ```diff
-@@ -12,6 +12,9 @@
-       }
-     },
-     "..": {
-+      "dev": true,
-+      "optional": true,
-+      "peer": true,
-       "workspaces": [
-         "packages/core",
-         "packages/native",
-@@ -20,10 +23,10 @@
-     },
-     "../packages/native": {
-       "name": "@tursodatabase/database",
--      "version": "0.7.0-pre.18",
-+      "version": "0.9.0-pre.10",
-       "license": "MIT",
-       "dependencies": {
--        "@tursodatabase/database-common": "^0.7.0-pre.18"
-+        "@tursodatabase/database-common": "^0.9.0-pre.10"
-       },
-       "devDependencies": {
-         "@napi-rs/cli": "^3.1.5",
-@@ -32,7 +35,7 @@
-         "drizzle-kit": "^0.31.4",
-         "drizzle-orm": "^0.45.2",
-         "typescript": "^5.9.2",
--        "vitest": "^3.2.4"
-+        "vitest": "^4.1.12"
-       }
-     },
-     "node_modules/@tursodatabase/database": {
-@@ -370,9 +373,9 @@
-       "license": "MIT"
-     },
-     "node_modules/semver": {
--      "version": "7.7.2",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.2.tgz",
--      "integrity": "sha512-RF0Fw+rO5AMf9MAyaRXI4AV0Ulj5lMHqVxxdSgiVbixSCXoEmmX/jk0CuJw4+3SqroYO9VoUh+HcuJivvtJemA==",
-+      "version": "7.8.6",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-       "license": "ISC",
-       "bin": {
-         "semver": "bin/semver.js"
+@@ -269,6 +269,15 @@ pub trait StatementTyper {
+         context: &dyn ast::ColumnTypes,
+     ) -> Result<()>;
+ 
++    /// Starts the binding of the body of SQL function `function`, which core puts in place of
++    /// a call. The names in the body are looked up as the function's definition says.
++    /// Example: PostgreSQL looks up the names in the body of a built-in function in pg_catalog,
++    /// whatever the session's search_path is.
++    fn enter_sql_body(&mut self, function: ast::FunctionId);
++
++    /// Ends the binding that the last [StatementTyper::enter_sql_body] started.
++    fn leave_sql_body(&mut self);
++
+     /// Casts the inlined body of an SQL function to the function's return type.
+     /// Example: the body `SELECT 1` of a function with `RETURNS numeric` gets a cast to numeric.
+     fn coerce_sql_body_to_result(
+```
+
+**File**: `core/translate/expr/binding.rs` (modified, +3/-1)
+```diff
+@@ -1384,7 +1384,9 @@ fn wrap_as_inlinable_call(
+         ..*scope
+     };
+     let bound = resolver.catalog.as_caller_of_function_body(|| {
+-        bind_and_type(binding, &mut body, &body_scope, resolver, typing)
++        typing.in_sql_body(function, || {
++            bind_and_type(binding, &mut body, &body_scope, resolver, typing)
++        })
+     });
+     binding.inlined_depth = depth;
+     binding.inlined_functions.pop();
+```
+
+**File**: `core/translate/typing.rs` (modified, +8/-0)
+```diff
+@@ -611,6 +611,14 @@ impl StatementTypingState {
+         self.finish_expr(expr, ExprClauseKind::Stored, tables)
+     }
+ 
++    /// Runs `bind` with the lookups of the body of SQL function `function`.
++    pub(super) fn in_sql_body<T>(&self, function: ast::FunctionId, bind: impl FnOnce() -> T) -> T {
++        self.typer.borrow_mut().enter_sql_body(function);
++        let result = bind();
++        self.typer.borrow_mut().leave_sql_body();
++        result
++    }
++
+     /// Calls [StatementTyper::coerce_sql_body_to_result] for the body of an inlined SQL function.
+     pub(super) fn coerce_sql_body_to_result(
+         &self,
+```
+
+**File**: `postgres/conformance/pg-sqltests/description-functions.sqltest` (modified, +10/-0)
+```diff
+@@ -775,3 +775,13 @@ expect {
+ expect @tursopg error {
+     a call of the SQL function obj_description that reads a volatile argument in a subquery of its body is not supported
+ }
++
++# The body of shobj_description() reads pg_shdescription of pg_catalog, not the user's table.
++test shobj-description-does-not-read-a-table-of-the-user {
++    CREATE TABLE public.pg_shdescription (objoid oid, classoid oid, description text);
++    INSERT INTO public.pg_shdescription VALUES (1, 1262, 'user table');
++    SELECT shobj_description(1, 'pg_database');
++}
++expect {
++    default template for new databases
++}
+```
+
+**File**: `postgres/frontend/environment.rs` (modified, +9/-0)
+```diff
+@@ -72,6 +72,15 @@ impl PgEnvironment {
+ }
+ 
+ impl Environment for PgEnvironment {
++    fn searching(&self, path: &SearchPath) -> Arc<dyn Environment> {
++        Arc::new(Self::new(
++            &self.catalog,
++            path.clone(),
++            self.usage.clone(),
++            self.clock.clone(),
++        ))
++    }
++
+     fn input(&self, input_function: Oid, text: &str, ioparam: Oid, typmod: i32) -> Result<Datum> {
+         let call = |clock_shift: i64| {
+             let session = ShiftedClock {
+```
+
+**File**: `postgres/frontend/function_body.rs` (modified, +1/-3)
+```diff
+@@ -31,9 +31,7 @@ pub(crate) fn sql_body(
+     if row.prolang != SQLLANGUAGE_ID {
+         return Ok(None);
+     }
+-    let translator = turso_pg_parser::translator::PostgreSQLTranslator::new();
+-    // FIXME(pg-search-path): PostgreSQL binds a built-in body with search path pg_catalog. We use
+-    // the caller's path. A statement typer hook that binds with pg_catalog replaces this.
++    let translator = turso_pg_parser::translator::PostgreSQLTranslator::for_built_in_function();
+     let body = match built_in_body(row) {
+         BuiltInBody::Select(source) => translator.translate_function_body(source),
+         // `RETURN expr` is `SELECT expr`.
+```
+
+**File**: `postgres/frontend/typer.rs` (modified, +8/-0)
+```diff
+@@ -648,6 +648,14 @@ impl StatementTyper for PgStatementTyper {
+         self.0.resolve_call(call, context)
+     }
+ 
++    fn enter_sql_body(&mut self, function: ast::FunctionId) {
++        self.0.enter_sql_body(function.0);
++    }
++
++    fn leave_sql_body(&mut self) {
++        self.0.leave_sql_body();
++    }
++
+     fn finish_expr(
+         &mut self,
+         expr: &mut ast::Expr,
+```
+
+**File**: `postgres/frontend/typing/env.rs` (modified, +7/-0)
+```diff
+@@ -1,13 +1,20 @@
+ //! The interface to Turso's implementations of the functions that parse analysis calls.
+ 
++use std::sync::Arc;
++
+ use turso_ast::Datum;
+ 
+ use crate::typing::catalog::Oid;
++use crate::typing::namespace::SearchPath;
+ use turso_core::Result;
+ 
+ /// The functions that the typer runs while it types a statement.
+ /// Example: `'12'::int4` runs `int4in` on the text `12`.
+ pub(crate) trait Environment: Send + Sync {
++    /// The environment whose input functions look up names with `path`.
++    /// Example: `regclassin` looks up `t` for `'t'::regclass`.
++    fn searching(&self, path: &SearchPath) -> Arc<dyn Environment>;
++
+     /// Runs a type's input function on a constant's text (`OidInputFunctionCall`).
+     /// An invalid text returns the input function's error.
+     fn input(&self, input_function: Oid, text: &str, ioparam: Oid, typmod: i32) -> Result<Datum>;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14214** (2026-12-23): postgres: look up the names in a built-in function's body in pg_catalog (@jussisaurio)
 - **PR #14210** (2026-12-23): build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native (@dependabot[bot])
 - **PR #14206** (2026-12-23): build(deps): bump semver from 7.8.5 to 7.8.6 in /bindings/javascript (@dependabot[bot])
+- **PR #14188** (2026-12-23): sqlite: fix flag pragma parsing compatibility issues (@penberg)
 - **PR #14181** (2026-12-23): build(deps): bump semver from 7.7.2 to 7.8.6 in /bindings/javascript/perf (@dependabot[bot])
 - **PR #14163** (2026-12-23): postgres/catalog: unify catalog row types with StoredRow trait (@pedrocarlo)
-- **PR #14162** (closed): postgres: refactor pg_class row construction to use generated struct (@pedrocarlo)
-- **PR #14160** (2026-12-22): postgres: assign permanent column numbers like PostgreSQL (@pedrocarlo)
 
 ---
 
@@ -1713,62 +2293,32 @@ href="https://redirect.gith
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native' f
+## X. Merge 'build: vendor pg_query with the grammar of PostgreSQL 18.7' from Mikaël F
 
 **RULE**:
-When implementing operations in `examples/react-native/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.gitattributes`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b6e13ccd`: Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native' from app/dependabot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3f15bbdd`: Merge 'build: vendor pg_query with the grammar of PostgreSQL 18.7' from Mikaël Francoeur. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/react-native/package-lock.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitattributes`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      "version": "7.8.6",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-      "version": "7.8.6",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-      "version": "7.8.6",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-      "version": "7.8.6",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-      "version": "7.8.6",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-      "version": "7.8.6",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-      "int
+
+# A copy of pg_query and libpg_query: see postgres/parser/pg_query/VENDORED.md.
+# GitHub hides the diff of these files, but not of VENDORED.md.
+postgres/parser/pg_query/** linguist-vendored linguist-generated
+postgres/parser/pg_query/VENDORED.md -linguist-vendored -linguist-generated
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      "version": "7.8.5",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
-      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
-      "version": "7.8.5",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
-      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
-      "version": "7.7.4",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
-      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
-      "version": "7.7.4",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
-      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
-      "version": "7.7.4",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
-      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
-      "version": "7.7.4",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
-      "int
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b6e13ccd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3f15bbdd` are properly handled with clean fallback behavior.

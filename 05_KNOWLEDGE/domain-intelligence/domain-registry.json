@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T19:15:51.457Z",
+  "last_updated": "2026-12-23T19:29:21.851Z",
   "total_records": 4693,
   "domains": {
     "A": {
@@ -10904,8 +10904,8 @@
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "2b02e5ae2da8ca9d7e32725a162870839d32becea7c19f9d544ff22de7e72183",
-      "created_at": "2026-12-23T13:26:02.125Z"
+      "content_hash": "b515430f0439429db64e1381e8339e0bbe6b4b342454c56507d3e4bce7880481",
+      "created_at": "2026-12-23T19:29:13.704Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -12059,8 +12059,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "2d7be4669a398604f444915be296c88596a11e9b5056a14b9dc32a939693d8d1",
-      "created_at": "2026-12-23T09:33:40.865Z"
+      "content_hash": "61296f5b15eb96f724e54ca2db9bc12ac22e577cbc05c1787b431384c13fa018",
+      "created_at": "2026-12-23T19:29:12.186Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -12137,8 +12137,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "9e4dc9fd4be0d98f1e2a4dc76a06711a2c7c20743446e5d8c1f7404ab3bb23af",
-      "created_at": "2026-12-23T09:33:49.977Z"
+      "content_hash": "8cb51421e4a97556eb311c93a7414f35ab35a924552e28086e183197a691ac5c",
+      "created_at": "2026-12-23T19:29:21.851Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -14741,8 +14741,8 @@
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "944d20906329065a0ca2fe9909f49efc34c8c1d3f1e6f943bcc5c54d6c831c7a",
-      "created_at": "2026-12-21T07:16:27.274Z"
+      "content_hash": "2828be3d9a06025ee39fcdb11cd2b089d5b039261a702f7750fa1aefd02c0b69",
+      "created_at": "2026-12-23T19:29:09.283Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants",
@@ -14810,8 +14810,8 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-learnings-content-information-intelligence-pingcap-tidb-learnings-c.md",
       "repository": "pingcap-tidb-learnings",
-      "content_hash": "345917823757c1b69f6ac6663e40a3651da4254ee3cc80ab8ef5cb32c3a14d74",
-      "created_at": "2026-12-21T07:16:42.783Z"
+      "content_hash": "a0820aaf0dd7dcc290c1e9e30bea8c199b295ed8062b02497b84aa3936ee38ab",
+      "created_at": "2026-12-23T19:29:19.953Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants",
@@ -33726,8 +33726,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen-Image-2.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen-image-2-1-research-knowledge-intelligence-qwen-qwen-image-2-1-core-.md",
       "repository": "Qwen/Qwen-Image-2.1",
-      "content_hash": "38a41761473e209a54b3c77d7fb680861de5e645b60bf3c21ffdb55713899b85",
-      "created_at": "2026-12-18T22:17:13.459Z"
+      "content_hash": "d998401dac614a88d80a96a56d763722d852fe64d21dea71dfa7dd40e3f0e6dd",
+      "created_at": "2026-12-23T19:28:56.593Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen-image-2-1-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen-image-2-1-learnings-core-invariants",
@@ -33735,8 +33735,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen-image-2.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen-image-2-1-learnings-research-knowledge-intelligence-hf-qwen-qwen-im.md",
       "repository": "hf-qwen-qwen-image-2.1-learnings",
-      "content_hash": "74647688dec2fe1fdde542306cb3f5bbd74fe1aa0de7ff7dc817475792b0c517",
-      "created_at": "2026-12-18T22:17:25.123Z"
+      "content_hash": "324d5cd2c4719c3ec83700fcf75d7ab7befb429931fcfd49ce83597874adb673",
+      "created_at": "2026-12-23T19:29:17.860Z"
     },
     "domain_intelligence-quality-verification-intelligence-sharkdp-fd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sharkdp-fd-core-invariants",

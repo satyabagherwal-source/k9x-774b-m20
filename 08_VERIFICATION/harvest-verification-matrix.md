@@ -21387,3 +21387,7 @@
 | `CYCLE-20261223-J52F` | `2026-12-23T19:15:35.655Z` | `XingChen-AGI/TeleOCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md` | Yes (`66d3227e...`) |
 | `CYCLE-20261223-J6E5` | `2026-12-23T19:15:37.373Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`206d5370...`) |
 | `CYCLE-20261223-JBFV` | `2026-12-23T19:15:43.915Z` | `emberstack/kubernetes-reflector` | Commit diff / Patch analysis | `VERIFIED` | `Rule 6820` | Yes (`aea7b838...`) |
+| `CYCLE-20261223-0APL` | `2026-12-23T19:28:56.121Z` | `Qwen/Qwen-Image-2.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md` | Yes (`93275537...`) |
+| `CYCLE-20261223-0K6O` | `2026-12-23T19:29:08.400Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15661` | Yes (`759ee2ab...`) |
+| `CYCLE-20261223-0MD1` | `2026-12-23T19:29:11.221Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15662` | Yes (`6cd63d3f...`) |
+| `CYCLE-20261223-0NI5` | `2026-12-23T19:29:12.701Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15663` | Yes (`db99342a...`) |

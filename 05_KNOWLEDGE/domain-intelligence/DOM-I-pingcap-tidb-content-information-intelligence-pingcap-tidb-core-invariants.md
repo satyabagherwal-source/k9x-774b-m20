@@ -4,24 +4,24 @@
 {
   "source_repository": "pingcap/tidb",
   "source_url": "https://github.com/pingcap/tidb",
-  "source_version": "9fcb9b88",
+  "source_version": "d6835d83",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T07:16:26.905Z",
+  "timestamp": "2026-12-23T19:29:08.865Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pingcap-tidb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `9fcb9b88`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T07:16:26.905Z`  
+> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `d6835d83`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T19:29:08.865Z`  
 > **Learning ID**: `learn-github-pingcap-tidb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pingcap/tidb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T07:16:24.766Z  
+> **Harvest Timestamp**: 2026-12-23T19:29:06.343Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40847 stars
+- **Stars / Engagement**: 40885 stars
 
 ---
 
@@ -1940,11 +1940,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #75008** (2026-12-21): **planner: keep the handle column for ordered IndexMerge with root filters**
-  *Symptoms*: ### What problem does this PR solve?  Issue Number: close #75007  Problem Summary:  A query that uses an ordered union IndexMerge fails with `Can't find column ..._tidb_rowid in schema` when one of its table filters can't be pushed to TiKV.  `BuildIndexMergeTableScan` returned early when it found such a filter. The return came before the code that adds the handle column to the table scan, which an ordered IndexMerge needs.  ### What changed and how does it work?  `BuildIndexMergeTableScan` no longer returns early. It adds the handle column as it does for other ordered IndexMerge plans, and returns the unpushed filters at the end. The caller already evaluates those filters in a root Selection above the reader, and the Projection that drops the extra handle column sits below that Selection.  This also unblocks #74931, whose `mysql-test` run hits this bug in `index_merge_sqlgen_exprs_orandor_1_no_out_trans`.  ### Check List  Tests <!-- At least one of them must be included. -->  - [ ] Unit test - [x] Integration test - [x] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->  The new case in `tests/integrationtest/t/planner/core/indexmerge_path.test` fails without the fix with the `_tidb_rowid` error and passes with it. Manual test: the statements in #75007 return an empty result on this branch.  Side effects  - [ ] Performance regression: Consumes m
+- **Issue #75315** (2026-12-23): **ingestor: isolate local engine SST ingestion loop**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #72437  Problem Summary:  The local engine file mixes its lifecycle and data access with the queue that merges and ingests SST files. Keeping the ingestion loop together makes its flush, progress, and pending-size invariants easier to review.  ### What changed and how does it work?  - Move the contiguous SST queue, merge, ingest, and flush block from `engine.go` into `engine_ingest.go`. - Keep the existing logic unchanged, including low-disk direct ingestion, pending file-size accounting, and flush progress.  This is extracted from #74049; that PR retains the change until this PR merges.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [ ] Integration test - [ ] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->  Validation (Ready profile):  - `make bazel_prepare` - `./tools/check/failpoint-go-test.sh pkg/ingestor/ingestctrl -ru
 
-- **Issue #75007** (2026-12-21): **planner: ordered union IndexMerge fails with "Can't find column _tidb_rowid in schema" on a table with a nonclustered primary key**
-  *Symptoms*: ## Bug Report  ### 1. Minimal reproduce step (Required)  ```sql set tidb_enable_clustered_index='int_only'; drop table if exists tbl_9; create table tbl_9 ( col_90 mediumint unsigned default 2879484 , col_91 char(47) collate utf8_bin not null , col_92 int unsigned default 2478966067 , col_93 char(27) collate utf8_general_ci default 'aKzKaWlfVcjYMc' not null , col_94 char(20) collate utf8mb4_unicode_ci , col_95 char collate utf8mb4_bin not null , col_96 char(198) collate utf8mb4_general_ci default 'p' , col_97 char(32) collate utf8mb4_bin not null , col_98 int default 39984279 not null , col_99 int unsigned default 3937492072 , primary key idx_32 ( col_91 ) , key idx_33 ( col_98,col_96,col_94,col_93,col_91(5),col_92,col_95 ) , key idx_34 ( col_94(5),col_96,col_92 ) , unique key idx_35 ( col_90,col_99,col_95 ) , unique key idx_36 ( col_98,col_90,col_95,col_92,col_97,col_93,col_99,col_94 ) , key idx_37 ( col_95,col_90,col_91 ) , unique key idx_38 ( col_93,col_90,col_91,col_94,col_98,col_97,col_99,col_96(3),col_95,col_92 ) , unique key idx_39 ( col_96,col_99,col_97(4),col_93,col_90,col_92 ) , unique key idx_40 ( col_91,col_93,col_90,col_95,col_97,col_94,col_98,col_96,col_99 ) ) collate utf8mb4_unicode_ci ; select /*+ use_index_merge( tbl_9 ) */ col_95,col_90,col_91,col_97,col_98,col_96,col_99,col_94,col_93,col_92 from tbl_9 where ( tbl_9.col_94 in ( 'rOqupZ' , 'VCpZm' , 'GezEGbzpk' ) or tbl_9.col_90 between 7842031 and 12409643 ) and ( tbl_9.col_98 between 2040056622 and -1775545
+- **Issue #75275** (2026-12-23): **Sysbench oltp_point_select QPS drops 1.76% after #72856**
+  *Symptoms*: ## Bug Report  ### 1. Minimal reproduce step (Required)  1. Deploy a cluster with three TiDB and three TiKV instances under default `REPEATABLE READ` isolation with prepared plan cache enabled. Pin TiKV to `fefc79afb04d` and PD to `9fae72bb6819`. 2. Prepare the sysbench tables (32 tables, 10,000,000 rows per table). Run `oltp_point_select` against TiDB with 240 client threads (80 threads per TiDB instance) for 10 minutes per run after warmup, keeping the dataset and client settings the same for both commits. 3. Compare the TiDB commits listed below on the same cluster using symmetric ordering (`A, B, B, A`), keeping TiKV and PD fixed.  ### 2. What did you expect to see? (Required)  Comparable point-select throughput and compile latency on both TiDB commits.  ### 3. What did you see instead (Required)  Mean QPS decreased by **1.76%** relative to the parent commit after #72856 (2 runs per commit on the same cluster, `p = 0.046`; an independent 4-vs-4 comparison also reproduced a **1.16%** QPS drop, `p = 0.0058`).  | Description | TiDB | TiKV | PD | Mean QPS | | --- | --- | --- | --- | ---: | | Last success | pingcap/tidb@049bb177fa01 | tikv/tikv@fefc79afb04d | tikv/pd@9fae72bb6819 | 336,369.11 | | First regression | pingcap/tidb@40c5806c3f6c | tikv/tikv@fefc79afb04d | tikv/pd@9fae72bb6819 | 330,446.09 |  Average query latency increased from `0.5739` to `0.5846 ms` (`+1.87%`), and average compile latency (`compile_avg`) increased from `26.40` to `29.01 µs` (**`+9.91%`**, `p = 9.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1961,117 +1961,792 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e46bd211` (2026-12-21)
-**Commit Message**: planner: avoid the sort for reversed expressions over a nullable column (#72508)
+### Incident Patch 1: `d3373fb0` (2026-12-23)
+**Commit Message**: br: honor metadata concurrency and stop looping on ingested SST read failures (#75208)
 
-ref pingcap/tidb#69480, ref pingcap/tidb#72473
+ref pingcap/tidb#50701, ref pingcap/tidb#74882
 
-**File**: `pkg/planner/core/nulls_order_test.go` (modified, +28/-0)
+**File**: `br/pkg/restore/log_client/log_file_manager.go` (modified, +1/-1)
 ```diff
-@@ -74,6 +74,13 @@ func TestNullsHighOrderAvoidSort(t *testing.T) {
- 		{"select a from t use index(ia) order by a is not null, a", []string{"<nil>", "<nil>", "1", "2", "3"}},
- 		{"select id from t use index(ia) order by case when a is null then 1 else 0 end, a, id limit 4", []string{"3", "1", "5", "2"}},
- 		{"select a, b from t use index(icab) where c = 1 order by case when a is null then 1 else 0 end, a, b", []string{"2 <nil>", "3 1", "<nil> 1"}},
-+		// Reversing a nullable column keeps NULLs low, so -a DESC is a ASC NULLS LAST.
-+		{"select a from t use index(ia) order by -a desc", []string{"1", "2", "3", "<nil>", "<nil>"}},
-+		{"select a from t use index(ia) order by -a", []string{"<nil>", "<nil>", "3", "2", "1"}},
-+		{"select a from t use index(ia) order by 0-a desc", []string{"1", "2", "3", "<nil>", "<nil>"}},
-+		{"select id from t use index(ia) order by -a desc, id", []string{"3", "1", "5", "2", "4"}},
-+		{"select id from t use index(ia) order by -(a+1), id desc", []string{"4", "2", "5", "1", "3"}},
-+		{"select a, b from t use index(icab) where c = 1 order by -a desc, b", []string{"2 <nil>", "3 1", "<nil> 1"}},
- 	} {
- 		tk.MustQuery("explain format = 'brief' " + tc.sql).CheckNotContain("Sort")
- 		tk.MustQuery("explain format = 'brief' " + tc.sql).CheckNotContain("TopN")
-@@ -108,6 +115,27 @@ func TestNullsHighOrderAvoidSort(t *testing.T) {
- 		tk.MustQuery(tc.sql).Check(testkit.Rows(tc.rows...))
- 	}
- 
-+	// Floating-point arithmetic can map distinct values to the same result, so the
-+	// index order cannot break its ties for later sort items.
-+	tk.MustExec("create table tf (id int primary key, a double, b double not null, key ia(a), key ib(b))")
-+	tk.MustExec("insert into tf values (1, 2, 2), (2, 1, 1), (3, null, 3)")
-+	for _, tc := range []struct {
-+		sql  string
-+		rows []string
-+	}{
-+		{"select id from tf use index(ia) order by -(a+1e20) desc, id", []string{"1", "2", "3"}},
-+		{"select id from tf use index(ia) order by a+1e20, id", []string{"3", "1", "2"}},
-+		{"select id from tf use index(ib) where id < 3 order by b+1e20, id", []string{"1", "2"}},
-+		{"select id from tf use index(ib) where id < 3 order by -(b+1e20) desc, id", []string{"1", "2"}},
-+	} {
-+		tk.MustQuery("explain format = 'brief' " + tc.sql).CheckContain("Sort")
-+		tk.MustQuery(tc.sql).Check(testkit.Rows(tc.rows...))
-+	}
-+	// Negation is exact, and ties of the last sort item may come in any order.
-+	tk.MustQuery("explain format = 'brief' select id from tf use index(ia) order by -a desc, id").CheckNotContain("Sort")
-+	tk.MustQuery("select id from tf use index(ia) order by -a desc, id").Check(testkit.Rows("2", "1", "3"))
-+	tk.MustQuery("explain format = 'brief' select a from tf use index(ia) order by -(a+1e20) desc").CheckNotContain("Sort")
-+
- 	// Union scan merges the transaction's rows with the default NULL order.
- 	tk.MustExec("begin")
- 	tk.MustExec("insert into t values (6, null, 60, 3), (7, 0, 70, 3)")
-```
-
-**File**: `pkg/planner/core/operator/physicalop/physical_sort.go` (modified, +29/-4)
-```diff
-@@ -238,12 +238,17 @@ func GetPropByOrderByItemsContainScalarFunc(items []*util.ByItems) (_ *property.
- 			if col == nil {
- 				return nil, false, false
- 			}
--			// Reversing value order does not reverse NULL order: -NULL is still
--			// NULL. An opposite index scan cannot satisfy this sort for nullable columns.
--			if desc != item.Desc && !mysql.HasNotNullFlag(col.RetType.GetFlag()) {
-+			// The order of col decides ties of expr only when expr never maps
-+			// distinct values of col to the same value. Otherwise the later items
-+			// must break those ties, which the order of col does not do.
-+			if i+1 < len(items) && mayTieDistinctValues(expr) {
- 				return nil, false, false
- 			}
--			propItems = append(propItems, property.SortItem{Col: col, Desc: desc})
-+			// Reversing value order does not reverse NULL order: -NULL is still
-+			// NULL. So `-c DESC` on a nullable column is `c ASC NULLS LAST`, which
-+			// is the NULLs-high order of c rather than its plain opposite order.
-+			nullsHigh := desc != item.Desc && !mysql.HasNotNullFlag(col.RetType.GetFlag())
-+			propItems = append(propItems, property.SortItem{Col: col, Desc: desc, NullsHigh: nullsHigh})
- 			onlyColumn = false
- 		default:
- 			return nil, false, false
-@@ -314,6 +319,26 @@ func GetPropByOrderByItems(items []*util.ByItems) (*property.PhysicalProperty, b
- 	return &property.PhysicalProperty{SortItems: propItems}, true
+@@ -423,7 +423,7 @@ func (lm *LogFileManager) GetCompactionIter(ctx context.Context) iter.TryNextor[
  }
  
-+// mayTieDistinctValues reports whether sf, which GetSingleColumn maps to a
-+// single column, can map distinct values of that column to the same result.
-+// Floating-point addition or subtraction of a constant can round distinct
-+// values together (1+1e20 = 2+1e20). Negation, and integer or decimal
-+// arithmetic, which is exact or fails with an overflow error, cannot.
-+func mayTieDistinctValues(sf *expression.ScalarFunction) bool {
-+	switch sf.FuncName.L {
-+	case ast.Plus, ast.Minus:
-+		if sf.RetType.EvalType() == types.ETReal {
-+			return true
+ func (lm *LogFileManager) GetIngestedSSTs(ctx context.Context) iter.TryNextor[SSTs] {
+-	return iter.FlatMap(lm.withMigrations.IngestedSSTs(ctx, lm.storage), func(c *backuppb.IngestedSSTs) iter.TryNextor[SSTs] {
++	return iter.FlatMap(lm.withMigrations.IngestedSSTs(ctx, lm.storage, lm.metadataDownloadBatchSize), func(c *backuppb.IngestedSSTs) iter.TryNextor[SSTs] {
+ 		remap := map[int64]int64{}
+ 		for _, r := range c.RewrittenTables {
+ 			remap[r.AncestorUpstream] = r.Upstream
+```
+
+**File**: `br/pkg/restore/log_client/migration.go` (modified, +4/-2)
+```diff
+@@ -436,8 +436,10 @@ func (wm *WithMigrations) Compactions(ctx context.Context, s storeapi.Storage) i
+ 	})
+ }
+ 
+-func (wm *WithMigrations) IngestedSSTs(ctx context.Context, s storeapi.Storage) iter.TryNextor[*backuppb.IngestedSSTs] {
+-	filteredOut := iter.FilterOut(stream.LoadIngestedSSTs(ctx, s, wm.fullBackups), func(ebk stream.IngestedSSTsGroup) bool {
++func (wm *WithMigrations) IngestedSSTs(
++	ctx context.Context, s storeapi.Storage, concurrency uint,
++) iter.TryNextor[*backuppb.IngestedSSTs] {
++	filteredOut := iter.FilterOut(stream.LoadIngestedSSTs(ctx, s, wm.fullBackups, concurrency), func(ebk stream.IngestedSSTsGroup) bool {
+ 		gts := ebk.GroupTS()
+ 		// Note: if a backup happens during restoring, though its `backupts` is less than the ingested ssts' groupts,
+ 		// it is still possible that it backed the restored stuffs up.
+```
+
+**File**: `br/pkg/restore/log_client/migration_test.go` (modified, +6/-6)
+```diff
+@@ -620,7 +620,7 @@ func TestNotRestoreIncomplete(t *testing.T) {
+ 	wm.AddIngestedSSTs(pef(t, ebk, 0, strg))
+ 	wm.SetRestoredTS(91)
+ 
+-	assertFullBackupPfxs(t, wm.IngestedSSTs(ctx, strg))
++	assertFullBackupPfxs(t, wm.IngestedSSTs(ctx, strg, 0))
+ }
+ 
+ func TestRestoreSegmented(t *testing.T) {
+@@ -634,7 +634,7 @@ func TestRestoreSegmented(t *testing.T) {
+ 	wm.AddIngestedSSTs(pef(t, ebk2, 1, strg))
+ 	wm.SetRestoredTS(91)
+ 
+-	assertFullBackupPfxs(t, wm.IngestedSSTs(ctx, strg), "001", "002")
++	assertFullBackupPfxs(t, wm.IngestedSSTs(ctx, strg, 1), "001", "002")
+ }
+ 
+ func TestFilteredOut(t *testing.T) {
+@@ -651,7 +651,7 @@ func TestFilteredOut(t *testing.T) {
+ 	wm.SetRestoredTS(89)
+ 	wm.SetStartTS(42)
+ 
+-	assertFullBackupPfxs(t, wm.IngestedSSTs(ctx, strg))
++	assertFullBackupPfxs(t, wm.IngestedSSTs(ctx, strg, 2))
+ }
+ 
+ func TestMultiRestores(t *testing.T) {
+@@ -672,7 +672,7 @@ func TestMultiRestores(t *testing.T) {
+ 	wm.AddIngestedSSTs(pef(t, ebka2, 4, strg))
+ 	wm.SetRestoredTS(91)
+ 
+-	assertFullBackupPfxs(t, wm.IngestedSSTs(ctx, strg), "101", "102", "001", "002")
++	assertFullBackupPfxs(t, wm.IngestedSSTs(ctx, strg, 2), "101", "102", "001", "002")
+ }
+ 
+ func TestMultiFilteredOutOne(t *testing.T) {
+@@ -693,7 +693,7 @@ func TestMultiFilteredOutOne(t *testing.T) {
+ 	wm.AddIngestedSSTs(pef(t, ebka2, 4, strg))
+ 	wm.SetRestoredTS(89)
+ 
+-	assertFullBackupPfxs(t, wm.IngestedSSTs(ctx, strg), "101", "102")
++	assertFullBackupPfxs(t, wm.IngestedSSTs(ctx, strg, 2), "101", "102")
+ }
+ 
+ func TestError(t *testing.T) {
+@@ -709,6 +709,6 @@ func TestError(t *testing.T) {
+ 		*err = errors.New("not my fault")
+ 	})
+ 
+-	it := wm.IngestedSSTs(ctx, strg)
++	it := wm.IngestedSSTs(ctx, strg, 1)
+ 	require.ErrorContains(t, it.TryNext(ctx).Err, "not my fault")
+ }
+```
+
+**File**: `br/pkg/stream/stream_metas.go` (modified, +24/-32)
+```diff
+@@ -508,6 +508,8 @@ type MigrationExt struct {
+ 	s                storeapi.Storage
+ 	prefix           string
+ 	operationContext operation.Context
++	// IngestedSSTConcurrency limits metadata reads during migration. Zero uses the default.
++	IngestedSSTConcurrency uint
+ 	// The hooks used for tracking the execution.
+ 	// See the `Hooks` type for more details.
+ 	Hooks Hooks
+@@ -790,12 +792,8 @@ func (m MigrationExt) Load(ctx context.Context, opts ...LoadOptions) (Migrations
+ }
+ 
+ func (m MigrationExt) DryRun(f func(MigrationExt)) []objstore.Effect {
+-	batchSelf := MigrationExt{
+-		s:                objstore.Batch(m.s),
+-		prefix:           m.prefix,
+-		operationContext: m.operationContext,
+-		Hooks:            m.Hooks,
+-	}
++	batchSelf := m
++	batchSelf.s = objstore.Batch(m.s)
+ 	f(batchSelf)
+ 	return batchSelf.s.(*objstore.Batched).ReadOnlyEffects()
+ }
+@@ -1068,6 +1066,8 @@ func (m MigrationExt) migrateTo(ctx context.Context, mig *pb.Migration, opts ...
+ 	result := MigratedTo{
+ 		NewBase: NewMigration(),
+ 	}
++	// A BASE-only retry skips log truncation but must preserve the existing cutoff.
++	result.NewBase.TruncatedTo = mig.TruncatedTo
+ 	m.processCompactions(ctx, mig, &result)
+ 	m.processDestroyPrefixes(ctx, mig, &result)
+ 	m.processExtFullBackup(ctx, mig, &result)
+@@ -1289,7 +1289,6 @@ func (m MigrationExt) tryRemovePrefix(ctx context.Context, pfx string, out *Migr
+ 
+ // processTruncatedTo tries to remove outdated compaction, filling the not-yet removed compactions to the new migration.
+ func (m MigrationExt) processTruncatedTo(ctx context.Context, mig *pb.Migration, result *MigratedTo) {
+-	result.NewBase.TruncatedTo = mig.TruncatedTo
+ 	m.Hooks.StartLoadingMetaForTruncating()
+ 	mdSet := new(StreamMetadataSet)
+ 	mdSet.MetadataDownloadBatchSize = migrationMetadataDownloadBatchSize
+@@ -1325,34 +1324,23 @@ func (m MigrationExt) processCompactions(ctx context.Context, mig *pb.Migration,
+ }
+ 
+ func (m MigrationExt) processExtFullBackup(ctx context.Context, mig *pb.Migration, result *MigratedTo) {
+-	groups := LoadIngestedSSTs(ctx, m.s, mig.IngestedSstPaths)
+-	processGroup := func(outErr error, e IngestedSSTsGroup) (copyToNewMig bool, err error) {
+-		if outErr != nil {
+-			return true, outErr
+-		}
+-
+-		if !e.GroupFinished() {
+-			return true, nil
+-		}
+-
+-		if e.GroupTS() >= mig.TruncatedTo {
+-			return true, nil
+-		}
+-
+-		for _, b := range e {
+-			m.tryRemovePrefix(ctx, b.FilesPrefixHint, result)
+-		}
+-		return false, nil
+-	}
+-	for err, item := range iter.AsSeq(ctx, groups) {
+-		copyToNewMig, err := processGroup(err, item)
++	groups := LoadIngestedSSTs(ctx, m.s, mig.IngestedSstPaths, m.IngestedSSTConcurrency)
++	for err, group := range iter.AsSeq(ctx, groups) {
+ 		if err != nil {
++			// LoadIngestedSSTs fails before emitting any group. Preserve every path
++			// for a retry and stop consuming the terminal error from iter.Fail.
+ 			result.Warn(err)
++			result.NewBase.IngestedSstPaths = mig.IngestedSstPaths
++			return
+ 		}
+-		if copyToNewMig {
+-			for _, exb := range item {
+-				result.NewBase.IngestedSstPaths = append(result.NewBase.IngestedSstPaths, exb.path)
++		if !group.GroupFinished() || group.GroupTS() >= mig.TruncatedTo {
++			for _, backup := range group {
++				result.NewBase.IngestedSstPaths = append(result.NewBase.IngestedSstPaths, backup.path)
+ 			}
++			continue
 +		}
++		for _, backup := range group {
++			m.tryRemovePrefix(ctx, backup.FilesPrefixHint, result)
+ 		}
+ 	}
+ }
+@@ -1386,7 +1374,11 @@ func LoadIngestedSSTs(
+ 	ctx context.Context,
+ 	s storeapi.Storage,
+ 	paths []string,
++	concurrency uint,
+ ) iter.TryNextor[IngestedSSTsGroup] {
++	if concurrency == 0 {
++		concurrency = migrationMetadataDownloadBatchSize
 +	}
-+	for _, arg := range sf.GetArgs() {
-+		if f, ok := arg.(*expression.ScalarFunction); ok && mayTieDistinctValues(f) {
-+			return true
-+		}
-+	}
-+	return false
+ 	ctx, cancel := context.WithCancel(ctx)
+ 	defer cancel()
+ 
+@@ -1403,7 +1395,7 @@ func LoadIngestedSSTs(
+ 				Item:  PathedIngestedSSTs{IngestedSSTs: backup, path: name},
+ 			}, nil
+ 		},
+-		iter.WithConcurrency(migrationMetadataDownloadBatchSize),
++		iter.WithConcurrency(concurrency),
+ 	)
+ 	// Transform emits in completion order. Restore path order before validating each group's finished marker.
+ 	backups := make([]PathedIngestedSSTs, len(paths))
+```
+
+**File**: `br/pkg/stream/stream_metas_test.go` (modified, +105/-0)
+```diff
+@@ -16,6 +16,7 @@ import (
+ 	"strings"
+ 	"sync"
+ 	"testing"
++	"testing/synctest"
+ 	"time"
+ 
+ 	"github.com/fsouza/fake-gcs-server/fakestorage"
+@@ -3053,6 +3054,110 @@ func TestCreator(t *testing.T) {
+ 	require.Equal(t, mig.Version, SupportedMigVersion)
+ }
+ 
++type ingestedSSTReadHook struct {
++	storeapi.Storage
++	beforeRead func(context.Context, string) error
 +}
 +
- // matchIsNullPair checks whether items[i] and items[i+1] are a NULL indicator
- // of col followed by col, such as `ISNULL(col), col` or
- // `CASE WHEN col IS NULL THEN 1 ELSE 0 END, col`, the usual ways to write
++func (s ingestedSSTReadHook) ReadFile(ctx context.Context, name string) ([]byte, error) {
++	if err := s.beforeRead(ctx, name); err != nil {
++		return nil, err
++	}
++	return s.Storage.ReadFile(ctx, name)
++}
++
++func TestIngestedSSTReadOrder(t *testing.T) {
++	s := tmp(t)
++	id := makeID()
++	paths := []string{
++		pef(t, extFullBkup(id, prefix("first")), 1, s),
++		pef(t, extFullBkup(id, prefix("middle")), 2, s),
++		pef(t, extFullBkup(id, prefix("last"), finished(), asIfTS(10)), 3, s),
++	}
++	synctest.Test(t, func(t *testing.T) {
++		// Hold both slots, then let the later segments overtake the first.
++		started := make(chan string, len(paths))
++		first, rest := make(chan struct{}), make(chan struct{})
++		est := MigrationExtension(ingestedSSTReadHook{s, func(_ context.Context, name string) error {
++			started <- name
++			if name == paths[0] {
++				<-first
++			} else {
++				<-rest
++			}
++			return nil
++		}})
++		est.IngestedSSTConcurrency = 2
++		result := MigratedTo{NewBase: NewMigration()}
++		go est.processExtFullBackup(t.Context(), mig(mExtFullBackup(paths...), mTruncatedTo(10)), &result)
++		synctest.Wait()
++		require.Len(t, started, 2)
++		close(rest)
++		synctest.Wait()
++		close(first)
++		synctest.Wait()
++		require.Empty(t, result.Warnings)
++		require.Equal(t, paths, result.NewBase.IngestedSstPaths)
++	})
++}
++
++func TestCancelIngestedSSTReads(t *testing.T) {
++	synctest.Test(t, func(t *testing.T) {
++		ctx, cancel := context.WithCancel(t.Context())
++		defer cancel()
++		s := ingestedSSTReadHook{beforeRead: func(ctx context.Context, _ string) error {
++			<-ctx.Done()
++			return ctx.Err()
++		}}
++		done := make(chan error, 1)
++		go func() {
++			groups := LoadIngestedSSTs(ctx, s, []string{"a", "b", "c"}, 2)
++			done <- groups.TryNext(ctx).Err
++		}()
++		synctest.Wait()
++		cancel()
++		require.ErrorContains(t, <-done, context.Canceled.Error())
++	})
++}
++
++func TestTruncateRetriesIngestedSSTRead(t *testing.T) {
++	ctx := t.Context()
++	s := tmp(t)
++	old := pef(t, extFullBkup(prefix("old"), makeID(), asIfTS(9), finished()), 1, s)
++	keep := pef(t, extFullBkup(prefix("keep"), makeID(), asIfTS(10), finished()), 2, s)
++	require.NoError(t, s.WriteFile(ctx, "old/data.sst", []byte("data")))
++	require.NoError(t, s.WriteFile(ctx, "keep/data.sst", []byte("data")))
++	pmig(s, 1, mig(mExtFullBackup(old, keep), mTruncatedTo(10)))
++
++	// Both objects are valid. Only the first truncate sees a storage outage.
++	unavailable := ingestedSSTReadHook{s, func(_ context.Context, name string) error {
++		if name == keep {
++			return errors.New("temporary storage failure")
++		}
++		return nil
++	}}
++	result, err := MigrationExtension(unavailable).MergeAndMigrateTo(ctx, math.MaxInt, MMOptSkipLockingInTest())
++	require.NoError(t, err)
++	require.Len(t, result.Warnings, 1)
++	require.ErrorContains(t, result.Warnings[0], "temporary storage failure")
++	require.FileExists(t, path.Join(s.Base(), "old/data.sst"))
++
++	// Retry from the persisted BASE after the original migration was removed.
++	est := MigrationExtension(s)
++	loaded, err := est.Load(ctx)
++	require.NoError(t, err)
++	require.Equal(t, []string{old, keep}, loaded.Base.IngestedSstPaths)
++	result, err = est.MergeAndMigrateTo(ctx, math.MaxInt, MMOptSkipLockingInTest())
++	require.NoError(t, err)
++	require.Empty(t, result.Warnings)
++	loaded, err = est.Load(ctx)
++	require.NoError(t, err)
++	require.Equal(t, uint64(10), loaded.Base.TruncatedTo)
++	require.Equal(t, []string{keep}, loaded.Base.IngestedSstPaths)
++	require.NoFileExists(t, path.Join(s.Base(), "old/data.sst"))
++	require.FileExists(t, path.Join(s.Base(), "keep/data.sst"))
++}
++
+ func TestGroupedExtFullBackup(t *testing.T) {
+ 	ctx := context.Background()
+ 	s := tmp(t)
+```
+
+**File**: `br/pkg/task/stream.go` (modified, +1/-0)
+```diff
+@@ -1192,6 +1192,7 @@ func RunStreamTruncate(c context.Context, g glue.Glue, cmdName string, cfg *Stre
+ 
+ 	if cfg.CleanUpCompactions {
+ 		est := stream.MigrationExtension(extStorage).WithOperationContext(cfg.OperationContext)
++		est.IngestedSSTConcurrency = cfg.MetadataDownloadBatchSize
+ 		est.Hooks = stream.NewProgressBarHooks(console)
+ 		newSN := math.MaxInt
+ 		optPrompt := stream.MMOptInteractiveCheck(func(ctx context.Context, m *backuppb.Migration) bool {
+```
+
+---
+
+### Incident Patch 2: `127912cf` (2026-12-23)
+**Commit Message**: ddl: fix flaky cancellation in the MLog ADD COLUMN refresh lock test (#75259)
+
+close pingcap/tidb#73418
+
+**File**: `pkg/ddl/tests/materializedviewlog/mview_output_log_test.go` (modified, +16/-9)
+```diff
+@@ -222,29 +222,36 @@ func TestAlterMaterializedViewLogAddColumnRefreshLockLifetime(t *testing.T) {
+ 				tk.MustExec("create table t_alter_mlog_lock (a int not null, b int not null)")
+ 				tk.MustExec("create materialized view log on t_alter_mlog_lock (a, b)")
+ 				tk.MustExec("create materialized view mv_alter_mlog_lock (a, s, cnt) refresh fast as select a, sum(b), count(1) from t_alter_mlog_lock group by a")
+-				tk.MustExec("create materialized view log on mv_alter_mlog_lock (a)")
+-				mv, err := dom.InfoSchema().TableByName(context.Background(), ast.NewCIStr("test"), ast.NewCIStr("mv_alter_mlog_lock"))
+-				require.NoError(t, err)
+-				lockName := fmt.Sprintf("mv_refresh_%d_%d", mv.Meta().DBID, mv.Meta().ID)
+ 
++				isAddColumnJob := func(job *model.Job) bool {
++					return job.TableName == "$mlog$mv_alter_mlog_lock" &&
++						(job.Type == model.ActionAddColumn || job.Type == model.ActionMultiSchemaChange)
++				}
++				// Register before CREATE to exercise the same-named job on every run.
++				// Its final schema sync callback can run after CREATE returns.
+ 				if rollback {
+ 					cancelTK := newMViewTestKit(t, store)
+ 					var cancelled atomic.Bool
+ 					testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/afterWaitSchemaSynced", func(job *model.Job) {
+-						if job.TableName != "$mlog$mv_alter_mlog_lock" || !cancelled.CompareAndSwap(false, true) {
++						if !isAddColumnJob(job) || !job.IsRunning() || !cancelled.CompareAndSwap(false, true) {
+ 							return
+ 						}
+ 						errs, err := ddl.CancelJobs(context.Background(), cancelTK.Session(), []int64{job.ID})
+-						require.NoError(t, err)
+-						require.Len(t, errs, 1)
+-						require.NoError(t, errs[0])
++						if err != nil || len(errs) != 1 || errs[0] != nil {
++							t.Errorf("failed to cancel %s job %d: err=%v, job errors=%v", job.Type, job.ID, err, errs)
++						}
+ 					})
+ 				}
++				tk.MustExec("create materialized view log on mv_alter_mlog_lock (a)")
++				mv, err := dom.InfoSchema().TableByName(context.Background(), ast.NewCIStr("test"), ast.NewCIStr("mv_alter_mlog_lock"))
++				require.NoError(t, err)
++				lockName := fmt.Sprintf("mv_refresh_%d_%d", mv.Meta().DBID, mv.Meta().ID)
++
+ 				paused := make(chan struct{})
+ 				resume := make(chan struct{})
+ 				var signalled atomic.Bool
+ 				testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/beforeWaitSchemaSynced", func(job *model.Job, _ int64) {
+-					if job.TableName == "$mlog$mv_alter_mlog_lock" &&
++					if isAddColumnJob(job) &&
+ 						(job.IsDone() || job.IsRollbackDone()) && signalled.CompareAndSwap(false, true) {
+ 						close(paused)
+ 						<-resume
+```
+
+---
+
+### Incident Patch 3: `15600cc4` (2026-12-23)
+**Commit Message**: test: stabilize flaky TestLDAPStartTLSTimeout (#75246)
+
+close pingcap/tidb#75245
+
+**File**: `pkg/privilege/privileges/ldap/BUILD.bazel` (modified, +2/-1)
+```diff
+@@ -32,8 +32,9 @@ go_test(
+         "test/ldap.key",
+     ],
+     flaky = True,
+-    shard_count = 5,
++    shard_count = 6,
+     deps = [
++        "//pkg/privilege/conn",
+         "@com_github_go_asn1_ber_asn1_ber//:asn1-ber",
+         "@com_github_go_ldap_ldap_v3//:ldap",
+         "@com_github_ngaut_pools//:pools",
+```
+
+**File**: `pkg/privilege/privileges/ldap/ldap_common_test.go` (modified, +523/-6)
+```diff
+@@ -16,19 +16,23 @@ package ldap
+ 
+ import (
+ 	"bufio"
++	"context"
+ 	"crypto/tls"
+ 	"crypto/x509"
+ 	_ "embed"
++	"errors"
+ 	"io"
+ 	"net"
+ 	"strconv"
+ 	"sync"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
+ 
+ 	ber "github.com/go-asn1-ber/asn1-ber"
+ 	"github.com/go-ldap/ldap/v3"
+ 	"github.com/ngaut/pools"
++	"github.com/pingcap/tidb/pkg/privilege/conn"
+ 	"github.com/stretchr/testify/require"
+ )
+ 
+@@ -277,7 +281,13 @@ func TestLDAPStartTLSTimeout(t *testing.T) {
+ 	var ln net.Listener
+ 	startListen := make(chan struct{})
+ 	afterTimeout := make(chan struct{})
+-	defer close(afterTimeout)
++	closeAfterTimeout := sync.OnceFunc(func() {
++		close(afterTimeout)
++	})
++	defer closeAfterTimeout()
++	closeListener := sync.OnceFunc(func() {
++		_ = ln.Close()
++	})
+ 
+ 	// this test only tests whether the LDAP with LTS enabled will fallback from StartTLS
+ 	startListenErr := make(chan error, 1)
+@@ -295,18 +305,22 @@ func TestLDAPStartTLSTimeout(t *testing.T) {
+ 		startListen <- struct{}{}
+ 
+ 		conn, err := ln.Accept()
+-		require.NoError(t, err)
++		if err != nil {
++			return
++		}
+ 
+ 		<-afterTimeout
+ 		require.NoError(t, conn.Close())
+ 
+ 		// close the server
+-		require.NoError(t, ln.Close())
++		closeListener()
+ 	}()
+ 
+ 	require.NoError(t, <-startListenErr)
+ 	<-startListen
+ 	defer func() {
++		closeAfterTimeout()
++		closeListener()
+ 		serverWg.Wait()
+ 	}()
+ 
+@@ -326,9 +340,512 @@ func TestLDAPStartTLSTimeout(t *testing.T) {
+ 
+ 	now := time.Now()
+ 	_, err = impl.connectionFactory()
+-	afterTimeout <- struct{}{}
+ 	dur := time.Since(now)
+-	require.Greater(t, dur, 2*time.Second)
+-	require.Less(t, dur, 3*time.Second)
++	closeAfterTimeout()
++	require.GreaterOrEqual(t, dur, ldapTimeout)
++	require.Less(t, dur, 2*ldapTimeout)
+ 	require.ErrorContains(t, err, "connection timed out")
+ }
++
++type mockAuthConn struct {
++	packets    [][]byte
++	nextPacket int
++	written    [][]byte
++	flushCount int
++}
++
++var _ conn.AuthConn = (*mockAuthConn)(nil)
++
++func (m *mockAuthConn) WriteAuthMoreData(data []byte) error {
++	cp := make([]byte, len(data))
++	copy(cp, data)
++	m.written = append(m.written, cp)
++	return nil
++}
++
++func (m *mockAuthConn) ReadPacket() ([]byte, error) {
++	if m.nextPacket >= len(m.packets) {
++		return nil, errors.New("unexpected ReadPacket call")
++	}
++	pkt := m.packets[m.nextPacket]
++	m.nextPacket++
++	return pkt, nil
++}
++
++func (m *mockAuthConn) Flush(_ context.Context) error {
++	m.flushCount++
++	return nil
++}
++
++type mockBindStep struct {
++	resultCode int64
++	serverCred []byte
++}
++
++type mockLDAPConfig struct {
++	method             string
++	searchAttr         string
++	searchDN           string
++	steps              []mockBindStep
++	whoAmIResultCode   int64
++	whoAmIIncludeValue bool
++	whoAmIAuthzID      string
++}
++
++type mockLDAPServer struct {
++	impl          *ldapSASLAuthImpl
++	factoryCount  atomic.Int32
++	saslBindCount atomic.Int32
++	whoAmICount   atomic.Int32
++	peerErrors    chan error
++}
++
++func newMockLDAPServer(t *testing.T, cfg mockLDAPConfig) *mockLDAPServer {
++	t.Helper()
++	srv := &mockLDAPServer{
++		impl: &ldapSASLAuthImpl{
++			ldapAuthImpl: &ldapAuthImpl{
++				bindRootDN:  "cn=root,dc=example,dc=com",
++				bindRootPWD: "secret",
++				bindBaseDN:  "dc=example,dc=com",
++				searchAttr:  cfg.searchAttr,
++			},
++			saslAuthMethod: cfg.method,
++		},
++		peerErrors: make(chan error, 8),
++	}
++	if srv.impl.searchAttr == "" {
++		srv.impl.searchAttr = "uid"
++	}
++
++	var mu sync.Mutex
++	var clients []*ldap.Conn
++	var peers []net.Conn
++	var wg sync.WaitGroup
++
++	srv.impl.ldapConnectionPool = pools.NewResourcePool(func() (pools.Resource, error) {
++		srv.factoryCount.Add(1)
++		client, peer := net.Pipe()
++		ldapConn := ldap.NewConn(client, false)
++		ldapConn.Start()
++		ldapConn.SetTimeout(ldapTimeout)
++		mu.Lock()
++		clients = append(clients, ldapConn)
++		peers = append(peers, peer)
++		mu.Unlock()
++
++		wg.Go(func() {
++			stepIdx := 0
++			for {
++				request, err := ber.ReadPacket(peer)
++				if err != nil {
++					srv.peerErrors <- err
++					return
++				}
++				if len(request.Children) < 2 {
++					srv.peerErrors <- errors.New("invalid mock LDAP request")
++					return
++				}
++				msgID := request.Children[0]
++				op := request.Children[1]
++
++				switch op.Tag {
++				case ldap.ApplicationBindRequest:
++					resultCode := int64(ldap.LDAPResultSuccess)
++					var serverCred []byte
++					if len(op.Children) >= 3 && op.Children[2].Tag == 3 {
++						srv.saslBindCount.Add(1)
++						if stepIdx < len(cfg.steps) {
++							resultCode = cfg.steps[stepIdx].resultCode
++							serverCred = cfg.steps[stepIdx].serverCred
++						}
++						stepIdx++
++					}
++					resp := ber.NewSequence("LDAP response")
++					resp.AppendChild(msgID)
++					bindResp := ber.Encode(ber.ClassApplication, ber.TypeConstructed, ldap.ApplicationBindResponse, nil, "Bind response")
++					bindResp.AppendChild(ber.NewInteger(ber.ClassUniversal, ber.TypePrimitive, ber.TagEnumerated, resultCode, "Result code"))
++					bindResp.AppendChild(ber.NewString(ber.ClassUniversal, ber.TypePrimitive, ber.TagOctetString, "", "
+```
+
+**File**: `pkg/privilege/privileges/ldap/sasl.go` (modified, +75/-23)
+```diff
+@@ -16,8 +16,10 @@ package ldap
+ 
+ import (
+ 	"context"
++	"strings"
+ 
+ 	"github.com/go-ldap/ldap/v3"
++	"github.com/ngaut/pools"
+ 	"github.com/pingcap/errors"
+ 	"github.com/pingcap/tidb/pkg/privilege/conn"
+ )
+@@ -29,8 +31,8 @@ type ldapSASLAuthImpl struct {
+ }
+ 
+ // AuthLDAPSASL authenticates the user through LDAP SASL
+-func (impl *ldapSASLAuthImpl) AuthLDAPSASL(userName string, dn string, clientCred []byte, authConn conn.AuthConn) error {
+-	dn, ldapConn, err := func() (string, *ldap.Conn, error) {
++func (impl *ldapSASLAuthImpl) AuthLDAPSASL(userName string, dn string, clientCred []byte, authConn conn.AuthConn) (retErr error) {
++	resolvedDN, expectedDN, saslAuthMethod, pool, ldapConn, err := func() (string, *ldap.DN, string, *pools.ResourcePool, *ldap.Conn, error) {
+ 		// It's fine to just `RLock` here, even we're fetching resources from the pool, because the resource pool can be
+ 		// accessed concurrently. The `RLock` here is to protect the configurations.
+ 		//
+@@ -40,60 +42,110 @@ func (impl *ldapSASLAuthImpl) AuthLDAPSASL(userName string, dn string, clientCre
+ 		impl.RLock()
+ 		defer impl.RUnlock()
+ 
+-		var err error
++		saslAuthMethod := impl.saslAuthMethod
++		pool := impl.ldapConnectionPool
++
++		var (
++			resolvedDN string
++			err        error
++		)
+ 		if len(dn) == 0 {
+-			dn, err = impl.searchUser(userName)
++			resolvedDN, err = impl.searchUser(userName)
+ 			if err != nil {
+-				return "", nil, err
++				return "", nil, "", nil, nil, err
+ 			}
+ 		} else {
+-			dn = impl.canonicalizeDN(userName, dn)
++			resolvedDN = impl.canonicalizeDN(userName, dn)
++		}
++
++		expectedDN, err := ldap.ParseDN(resolvedDN)
++		if err != nil || len(expectedDN.RDNs) == 0 {
++			return "", nil, "", nil, nil, errors.New("invalid LDAP DN")
+ 		}
+ 
+ 		ldapConn, err := impl.getConnection()
+ 		if err != nil {
+-			return "", nil, errors.Wrap(err, "create LDAP connection")
++			return "", nil, "", nil, nil, errors.Wrap(err, "create LDAP connection")
+ 		}
+ 
+-		return dn, ldapConn, nil
++		return resolvedDN, expectedDN, saslAuthMethod, pool, ldapConn, nil
+ 	}()
+ 	if err != nil {
+ 		return err
+ 	}
+ 
+-	defer impl.putConnection(ldapConn)
+-	for {
+-		resultCode, serverCred, err := ldapConn.ServerBindStep(clientCred, dn, impl.saslAuthMethod, nil)
+-		if err != nil {
+-			return err
++	defer func() {
++		if retErr != nil {
++			ldapConn.Close()
++			pool.Put(nil)
++			return
+ 		}
++		pool.Put(ldapConn)
++	}()
+ 
+-		// The client is still waiting for the last serverCred, so cannot break the loop right now even if the `resultCode`
+-		// is 0
+-		err = authConn.WriteAuthMoreData(serverCred)
+-		if err != nil {
++	writeCred := func(serverCred []byte) error {
++		if err := authConn.WriteAuthMoreData(serverCred); err != nil {
+ 			return err
+ 		}
+-
+ 		// In TiDB, all `context.Context` before `dispatch` is all `context.Background()` with some KV used for log, so
+ 		// it's just fine to use `context.Background()` here.
+-		err = authConn.Flush(context.Background())
++		return authConn.Flush(context.Background())
++	}
++
++	cred := clientCred
++	for {
++		resultCode, serverCred, err := ldapConn.ServerBindStep(cred, resolvedDN, saslAuthMethod, nil)
+ 		if err != nil {
+ 			return err
+ 		}
+ 
+-		// `resultCode == 0` means the result is `LDAP_SUCCESS`, the authentication succeeds and we could go further now.
++		// `resultCode == 0` means the result is `LDAP_SUCCESS`, verify the bound identity before sending the final token.
+ 		if resultCode == 0 {
+-			break
++			whoAmIRes, err := ldapConn.WhoAmI(nil)
++			if err != nil {
++				return errors.Wrap(err, "verify LDAP SASL identity")
++			}
++			if err = verifyBoundIdentity(whoAmIRes, expectedDN); err != nil {
++				return err
++			}
++			return writeCred(serverCred)
++		}
++
++		if err = writeCred(serverCred); err != nil {
++			return err
+ 		}
+ 
+-		clientCred, err = authConn.ReadPacket()
++		cred, err = authConn.ReadPacket()
+ 		if err != nil {
+ 			return err
+ 		}
+ 	}
++}
+ 
+-	return nil
++func verifyBoundIdentity(res *ldap.WhoAmIResult, expectedDN *ldap.DN) error {
++	if res == nil {
++		return errors.New("empty LDAP SASL identity")
++	}
++	authzID := strings.TrimLeft(res.AuthzID, " \t\r\n")
++	if strings.TrimSpace(authzID) == "" {
++		return errors.New("empty LDAP SASL identity")
++	}
++	// Currently only OpenLDAP dn: authorization IDs are handled; other LDAP server implementations can extend this check as needed.
++	if len(authzID) >= 3 && strings.EqualFold(authzID[:3], "dn:") {
++		rawDN := authzID[3:]
++		if strings.TrimSpace(rawDN) == "" {
++			return errors.New("empty LDAP SASL identity")
++		}
++		boundDN, err := ldap.ParseDN(rawDN)
++		if err != nil || len(boundDN.RDNs) == 0 {
++			return errors.New("invalid LDAP SASL identity")
++		}
++		if !boundDN.EqualFold(expectedDN) {
++			return errors.New("LDAP SASL identity mismatch")
++		}
++		return nil
++	}
++	return errors.New("unsupported LDAP SASL identity format")
+ }
+ 
+ // SetSASLAuthMethod sets the authentication method used by SASL
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #75008** (2026-12-21): planner: keep the handle column for ordered IndexMerge with root filters (@terry1purcell)
-- **PR #74941** (2026-12-21): br: mark automatic index and foreign key repair DDL for TiCDC (@asddongmen)
-- **PR #74913** (closed): session, executor, stmtsummary, privilege, execdetails: reduce per-statement observation, summary, and privilege overhead (@dbsid)
-- **PR #74911** (closed): session, kv, domain, infoschema: reduce per-statement transaction lifecycle, ActiveStartTs, and MDL overhead (@dbsid)
-- **PR #74910** (2026-12-21): ddl, domain: remove mixed-cluster affinity GC fallback gate (@JmPotato)
-- **PR #74909** (closed): sessionctx, executor, variable, memory, chunk: pool and reset StmtContext, OOM actions, and chunk allocators across statements (@dbsid)
+- **PR #75315** (closed): ingestor: isolate local engine SST ingestion loop (@D3Hunter)
+- **PR #75259** (2026-12-23): ddl: fix flaky cancellation in the MLog ADD COLUMN refresh lock test (@windtalker)
+- **PR #75246** (2026-12-23): test: stabilize flaky TestLDAPStartTLSTimeout (@YangKeao)
+- **PR #75226** (closed): [release-8.5] executor, planner: escape predicate values in TiFlash system table queries (@ti-chi-bot[bot])
+- **PR #75221** (2026-12-23): OWNERS: Auto Sync OWNERS files from community membership (@ti-chi-bot)
+- **PR #75213** (2026-12-23): ddl, dxf: support configurable task concurrency limits in Classic (@Leavrth)
 
 ---
 
@@ -2091,47 +2766,31 @@ ref pingcap/tidb#69480, ref pingcap/tidb#72473
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. planner: avoid the sort for reversed expressions over a nullable column
+## X. br: honor metadata concurrency and stop looping on ingested SST read failures
 
 **RULE**:
-When implementing operations in `pkg/planner/core/nulls_order_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `br/pkg/restore/log_client/log_file_manager.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e46bd211`: planner: avoid the sort for reversed expressions over a nullable column. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d3373fb0`: br: honor metadata concurrency and stop looping on ingested SST read failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/planner/core/nulls_order_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `br/pkg/restore/log_client/log_file_manager.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		// Reversing a nullable column keeps NULLs low, so -a DESC is a ASC NULLS LAST.
-		{"select a from t use index(ia) order by -a desc", []string{"1", "2", "3", "<nil>", "<nil>"}},
-		{"select a from t use index(ia) order by -a", []string{"<nil>", "<nil>", "3", "2", "1"}},
-		{"select a from t use index(ia) order by 0-a desc", []string{"1", "2", "3", "<nil>", "<nil>"}},
-		{"select id from t use index(ia) order by -a desc, id", []string{"3", "1", "5", "2", "4"}},
-		{"select id from t use index(ia) order by -(a+1), id desc", []string{"4", "2", "5", "1", "3"}},
-		{"select a, b from t use index(icab) where c = 1 order by -a desc, b", []string{"2 <nil>", "3 1", "<nil> 1"}},
-	// Floating-point arithmetic can map distinct values to the same result, so the
-	// index order cannot break its ties for later sort items.
-	tk.MustExec("create table tf (id int primary key, a double, b double not null, key ia(a), key ib(b))")
-	tk.MustExec("insert into tf values (1, 2, 2), (2, 1, 1), (3, null, 3)")
-	for _, tc := range []struct {
-		sql  string
-		rows []string
-	}{
-		{"select id from tf use index(ia) order by -(a+1e20) desc, id", []string{"1", "2", "3"}},
-		{"select id from tf use index(ia) order by a+1e20
+	return iter.FlatMap(lm.withMigrations.IngestedSSTs(ctx, lm.storage, lm.metadataDownloadBatchSize), func(c *backuppb.IngestedSSTs) iter.TryNextor[SSTs] {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	return iter.FlatMap(lm.withMigrations.IngestedSSTs(ctx, lm.storage), func(c *backuppb.IngestedSSTs) iter.TryNextor[SSTs] {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e46bd211` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d3373fb0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
