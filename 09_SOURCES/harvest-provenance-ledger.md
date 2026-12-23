@@ -21261,3 +21261,6 @@ Every entry in this ledger must capture:
 | `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `61631b66` | Multi-dimensional audit evidence | 2026-12-23T05:21:04.206Z |
 | `learn-dom-d-d8aa1251` | `project://metalbear-co-mirrord` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md` | 2026-12-23T05:21:40.880Z |
 | `learn-dom-d-26603ed5` | `project://kianuni-erosion-cn` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md` | 2026-12-23T05:22:21.757Z |
+| `learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf` | `https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF` | `hf-ukisai-` | Multi-dimensional audit evidence | 2026-12-23T05:35:15.626Z |
+| `learn-github-unhappychoice-gitlogue` | `https://github.com/unhappychoice/gitlogue` | `40b4dcea` | Multi-dimensional audit evidence | 2026-12-23T05:35:18.143Z |
+| `learn-github-abue-ammar-tinycast` | `https://github.com/abue-ammar/tinycast` | `847f0606` | Multi-dimensional audit evidence | 2026-12-23T05:35:22.360Z |

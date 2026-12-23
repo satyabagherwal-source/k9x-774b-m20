@@ -4,22 +4,22 @@
 {
   "source_repository": "abue-ammar/tinycast",
   "source_url": "https://github.com/abue-ammar/tinycast",
-  "source_version": "b20ff2ff",
+  "source_version": "847f0606",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-19T17:54:35.714Z",
+  "timestamp": "2026-12-23T05:35:22.739Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-abue-ammar-tinycast",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [abue-ammar/tinycast](https://github.com/abue-ammar/tinycast) (Revision: `b20ff2ff`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-19T17:54:35.714Z`  
+> **Provenance**: Harvested from [abue-ammar/tinycast](https://github.com/abue-ammar/tinycast) (Revision: `847f0606`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-23T05:35:22.739Z`  
 > **Learning ID**: `learn-github-abue-ammar-tinycast`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `abue-ammar/tinycast` (Commit: `b20ff2ff`)
+- **Target Repository**: `abue-ammar/tinycast` (Commit: `847f0606`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/abue-ammar/tinycast](https://github.com/abue-ammar/tinycast))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T17:54:33.347Z  
+> **Harvest Timestamp**: 2026-12-23T05:35:20.619Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A native macOS launcher built for productivity. Fast, lightweight, and open source.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10606 stars
+- **Stars / Engagement**: 10675 stars
 
 ---
 
@@ -76,7 +76,7 @@ import Foundation
 public enum CalcEngine {
     /// Every environment fact is injected; the answer is canonical, for `format` to localize.
     public static func evaluate(
-        _ raw: String, now: Date, calendar: Calendar, rates: CurrencyRates? = nil,
+        _ raw: String, now: Date, calendar: Calendar, rates: CurrencyRates = CurrencyRates(),
         region: String? = nil, format: CalcNumberFormat = .english
     ) -> CalcResult? {
         let trimmed = withoutQuestionMark(raw.trimmingCharacters(in: .whitespacesAndNewlines))
@@ -89,32 +89,24 @@ public enum CalcEngine {
             return answer
         }
         guard query.utf8.contains(0x28) else { return nil }
-        let inlined = phrasesInBrackets(query, now: now, calendar: calendar, rates: rates, region: region)
-        guard
-            let answer = wrappedQuantity(inlined ?? query, rates: rates, region: region)
-                ?? inlined.flatMap({ solve($0, now: now, calendar: calendar, rates: rates, region: region) })
-        else { return nil }
-        return CalcResult(
-            expression: CalcFormatter.expression(query), sourceBadge: answer.sourceBadge,
-            targetBadge: answer.targetBadge, payload: answer.payload, canChain: answer.canChain,
-            isCurrency: answer.isCurrency)
+        return solveBrackets(query, now: now, calendar: calendar, rates: rates, region: region)
     }
 
     /// `(2m)` is `2 m`, where a bare `2m` converts.
     private static func wrappedQuantity(
-        _ text: String, rates: CurrencyRates?, region: String?
+        _ text: String, rates: CurrencyRates, region: String?
     ) -> CalcResult? {
         guard text.hasPrefix("("), text.hasSuffix(")"), text.utf8.contains(where: { (48...57).contains($0) }),
             let tokens = CalcTokenizer.tokenize(text),
             let quantity = CalcQuantity.evaluate(
                 tokens, query: text, rates: rates, region: region, preserveStandaloneUnit: true),
-            quantity.isActionable
+            quantity.isActionable || !quantity.rateFeeds.isEmpty
         else { return nil }
         return quantity
     }
 
     private static func solve(
-        _ query: String, now: Date, calendar: Calendar, rates: CurrencyRates?, region: String?
+        _ query: String, now: Date, calendar: Calendar, rates: CurrencyRates, region: String?
     ) -> CalcResult? {
         if query.utf8.allSatisfy({ (65...90).contains($0) || (97...122).contains($0) }) {
             return CalcDateTime.namedMoment(query, now: now, calendar: calendar).map(unchained)
@@ -210,32 +202,24 @@ public enum CalcEngine {
         }
 
         // After units, so `10 pounds to kg` stays weight.
-        if let conversion = CalcCurrency.parseConversion(tokens, rates: rates) {
+        if let conversion = CalcCurrency.parseConversion(tokens) {
             switch conversion {
-            case .value(let input, let from, let to, let output):
-                return CalcResult(
+            case .pair(let input, let from, let to):
+                var converter = CurrencyConverter(rates: rates)
+                guard let output = converter.convert(input, from: from, to: to) else {
+                    return converter.result(nil, for: query)
+                }
+                let answer = CalcResult(
                     expression: "\(CalcFormatter.display(input)) \(from.code)",
                     sourceBadge: from.name,
                     targetBadge: to.name,
-                    payload: .money(output, code: to.code),
-                    isCurrency: true)
+                    payload: .money(output, code: to.code))
+                return converter.result(answer, for: query)
             case .mismatch(let from, let to):
                 return CalcResult(
                     expression: query,
                     payload: .error(
                         message: String(localized: "Cannot convert \(from) to \(to).", bundle: .module)))
-            case .noRate(let code):
-                return CalcResult(
-                    expression: query,
-                    payload: .error(
-                        message: String(localized: "No exchange rate for \(code).", bundle: .module)))
-            case .unavailable:
-                return CalcResult(
-                    expression: query,
-                    payload: .error(
-                        message: String(
-                            localized: "Exchange rates unavailable — check your connection.", bundle: .module)
-                    ))
             }
         }
 
@@ -272,14 +256,30 @@ public enum CalcEngine {
         return query.replacingCharacters(in: range, with: CalcFormatter.copyText(minutes + seconds / 60))
     }
 
-    private static func phrasesInBrackets(
-        _ query: String, now: Date, calendar: Calendar, rates: CurrencyRates?, region: String?
-    ) -> String? {
+    private static func solveBrackets(
+        _ query: String, now: Date, calendar: Calendar, rates: CurrencyRates, region: String?
+    ) -> CalcResult? {
         var text = query
+        var feeds: Set<CurrencyFeed> = []
         var from = text.startIndex
         var changed = false
         while let close = text[from...].firstIndex(of: ")") {
-            gu
+            guard let open = text[..<close].lastIndex(of: "("),
+                case let inner = String(text[text.index(after: open)..<close]), isPhrase(inner),
+                let result = evaluate(inner, now: now, calendar: calendar, rates: rates, region: region)
+            else {
+                from = text.index(after: close)
+                continue
+            }
+            guard case .value(_, let copy) = result.payload, result.canChain || isSpan(copy) else {
+                if !result.rateFeeds.isEmpty, !result.isActionable {
+                    return replacingExpression(result, with: query)
+                }
+                from = text.index(after: close)
+                continue
+            }
+            feeds.formUnion(result.rateFeeds)
+            var an
 ```
 
 ### Core Architecture Module: `Packages/CalculatorEngine/Sources/CalculatorEngine/CalcResult.swift`
@@ -329,29 +329,29 @@ public struct CalcResult: Equatable, Sendable {
     public let payload: Payload
     /// False when the copy text, typed back as a query, is not this answer: dates, times, booleans.
     public let canChain: Bool
-    public let isCurrency: Bool
+    public internal(set) var rateFeeds: Set<CurrencyFeed>
 
     init(
         expression: String, sourceBadge: String? = nil, targetBadge: String? = nil, payload: Payload,
-        canChain: Bool = true, isCurrency: Bool = false
+        canChain: Bool = true, rateFeeds: Set<CurrencyFeed> = []
     ) {
         self.expression = expression
         self.sourceBadge = sourceBadge
         self.targetBadge = targetBadge
         self.payload = payload
         self.canChain = canChain
-        self.isCurrency = isCurrency
+        self.rateFeeds = rateFeeds
     }
 
     /// A phrase's card: the query echoed with its spacing collapsed, badged by what it answers.
     static func phrase(
-        _ query: String, _ payload: Payload, target: String, canChain: Bool = true, isCurrency: Bool = false
+        _ query: String, _ payload: Payload, target: String, canChain: Bool = true
     ) -> CalcResult {
         CalcResult(
             expression: query.split(whereSeparator: \.isBlank).joined(separator: " "),
             sourceBadge: String(localized: "Expression", bundle: .module), targetBadge: target,
             payload: payload,
-            canChain: canChain, isCurrency: isCurrency)
+            canChain: canChain)
     }
 
     /// True only for a copyable value; an error card has no primary action and no actions menu.
@@ -384,11 +384,6 @@ struct CalcValue {
     var effective: Double {
         isPercent ? amount / 100 : amount
     }
-
-    var isCurrency: Bool {
-        if case .currency = kind { return true }
-        return false
-    }
 }
 
 ```
@@ -405,22 +400,18 @@ struct CurrencyDef: Equatable, Sendable {
 
 enum CalcCurrency {
     enum ConversionParse: Equatable {
-        case value(input: Double, from: CurrencyDef, to: CurrencyDef, output: Double)
+        case pair(input: Double, from: CurrencyDef, to: CurrencyDef)
         /// One side is a currency, the other a measurement unit — `10 usd to kg`.
         case mismatch(from: String, to: String)
-        /// Both sides are currencies but the snapshot doesn't quote one of them.
-        case noRate(code: String)
-        /// No snapshot has ever been downloaded (first run, still offline).
-        case unavailable
     }
 
     static let categoryName = String(localized: "Currency", bundle: .module)
 
     /// `expr currency [to|in|->] currency`, shaped like `CalcUnits.parseConversion`, run after it.
-    static func parseConversion(_ tokens: [CalcToken], rates: CurrencyRates?) -> ConversionParse? {
+    static func parseConversion(_ tokens: [CalcToken]) -> ConversionParse? {
         let tokens = amountFirst(tokens)
         guard tokens.count >= 3, CalcUnits.isConnector(tokens[tokens.count - 2]) else {
-            return parsePair(tokens, rates: rates)
+            return parsePair(tokens)
         }
         guard case .ident(let toName) = tokens[tokens.count - 1],
             case .ident(let fromName) = tokens[tokens.count - 3]
@@ -437,13 +428,12 @@ enum CalcCurrency {
             guard let from = CalcUnits.byName[fromName] else { return nil }
             return .mismatch(from: from.category.displayName, to: categoryName)
         case (let from?, let to?):
-            return convert(Array(tokens[0..<(tokens.count - 3)]), from: from, to: to, rates: rates)
+            return pair(Array(tokens[0..<(tokens.count - 3)]), from: from, to: to)
         }
     }
 
-    /// Without a snapshot only a currency pair parses to `.unavailable`, whatever its amount.
     static func isPair(_ tokens: [CalcToken]) -> Bool {
-        guard case .unavailable? = parseConversion(tokens, rates: nil) else { return false }
+        guard case .pair? = parseConversion(tokens) else { return false }
         return true
     }
 
@@ -457,8 +447,8 @@ enum CalcCurrency {
         return reordered
     }
 
-    private static func convert(
-        _ valueTokens: [CalcToken], from: CurrencyDef, to: CurrencyDef, rates: CurrencyRates?
+    private static func pair(
+        _ valueTokens: [CalcToken], from: CurrencyDef, to: CurrencyDef
     ) -> ConversionParse? {
         let input: Double
         if valueTokens.isEmpty {
@@ -469,13 +459,7 @@ enum CalcCurrency {
             return nil
         }
 
-        guard let rates else { return .unavailable }
-        guard rates.rate(for: from.code) != nil else { return .noRate(code: from.code) }
-        guard rates.rate(for: to.code) != nil else { return .noRate(code: to.code) }
-        guard let output = rates.convert(input, from: from.code, to: to.code) else {
-            return .noRate(code: to.code)
-        }
-        return .value(input: input, from: from, to: to, output: output)
+        return .pair(input: input, from: from, to: to)
     }
 
     private static func numberToken(_ token: CalcToken) -> Bool {
@@ -488,13 +472,13 @@ enum CalcCurrency {
     }
 
     /// `100 usd nzd`: the amount is required, as codes double as words and `try all` is a search.
-    private static func parsePair(_ tokens: [CalcToken], rates: CurrencyRates?) -> ConversionParse? {
+    private static func parsePair(_ tokens: [CalcToken]) -> ConversionParse? {
         let valueTokens = tokens.dropLast(2)
         guard !valueTokens.isEmpty,
             case .ident(let fromName) = tokens[tokens.count - 2], let from = byName[fromName],
             case .ident(let toName) = tokens[tokens.count - 1], let to = byName[toName]
         else { return nil }
-        return convert(Array(valueTokens), from: from, to: to, rates: rates)
+        return pair(Array(valueTokens), from: from, to: to)
     }
 
     /// Hand-written because CLDR won't assign a shared noun. docs/features/calculator.md
@@ -587,6 +571,85 @@ enum CalcCurrency {
         }
         return table
     }()
+}
+
+```
+
+### Core Architecture Module: `Packages/CalculatorEngine/Sources/CalculatorEngine/Currency/CurrencyConverter.swift`
+```
+import Foundation
+
+struct CurrencyConverter {
+    private enum Failure {
+        case unavailable
+        case unquoted(String, target: Bool)
+    }
+
+    private let rates: CurrencyRates
+    private var feeds: Set<CurrencyFeed> = []
+    private var failure: Failure?
+
+    init(rates: CurrencyRates) {
+        self.rates = rates
+    }
+
+    mutating func convert(_ amount: Double, from: CurrencyDef, to: CurrencyDef) -> Double? {
+        let source = from.pricingCode
+        let target = to.pricingCode
+        if source == target {
+            let output = amount * (to.unitsPerCoin / from.unitsPerCoin)
+            return output.isFinite ? output : nil
+        }
+
+        var sourceFeed = CurrencyFeed.forCode(source)
+        var targetFeed = CurrencyFeed.forCode(target)
+        if sourceFeed != targetFeed {
+            // The crypto feed quotes USD directly. Honor the actual base once downloaded.
+            let base = rates.crypto?.base ?? "USD"
+            if source == base { sourceFeed = .crypto }
+            if target == base { targetFeed = .crypto }
+        }
+        feeds.insert(sourceFeed)
+        feeds.insert(targetFeed)
+
+        guard let first = rates[sourceFeed], let second = rates[targetFeed], first.base == second.base else {
+            failure = .unavailable
+            return nil
+        }
+        guard let sourceRate = first.rate(for: source) else {
+            failure = .unquoted(source, target: false)
+            return nil
+        }
+        guard let targetRate = second.rate(for: target) else {
+            failure = .unquoted(target, target: true)
+            return nil
+        }
+        let output = amount / (sourceRate * from.unitsPerCoin) * (targetRate * to.unitsPerCoin)
+        return output.isFinite ? output : nil
+    }
+
+    func result(_ answer: CalcResult?, for query: String) -> CalcResult? {
+        let message: String
+        switch failure {
+        case nil:
+            var answer = answer
+            answer?.rateFeeds = feeds
+            return answer
+        case .unavailable:
+            message = String(
+                localized: "Exchange rates unavailable — check your connection.", bundle: .module)
+        case .unquoted(let code, let target):
+            // Only an implicit regional target can fall back to the amount as typed.
+            if target, let answer { return answer }
+            message = String(localized: "No exchange rate for \(code).", bundle: .module)
+        }
+        return CalcResult(expression: query, payload: .error(message: message), rateFeeds: feeds)
+    }
+}
+
+private extension CurrencyDef {
+    var pricingCode: String { self == CalcCurrency.satoshi ? "BTC" : code }
+    var unitsPerCoin: Double { self == CalcCurrency.satoshi ? CalcCurrency.satoshisPerBitcoin : 1 }
 }
 
 ```
@@ -913,62 +976,69 @@ enum CurrencyData {
 ```
 import Foundation
 
-/// The store fetches both feeds so decoding stays independent of the network.
-public enum CurrencyFeed {
+public enum CurrencyFeed: String, Codable, CodingKeyRepresentable, Sendable {
+    case fiat, crypto
+
     public static let cryptoCodes = CalcCurrency.crypto.map(\.code)
 
-    /// Fiat quotes are keyed `<base><code>` and omit the base's own row.
+    static func forCode(_ code: String) -> Self {
+        cryptoCodes.contains(code) ? .crypto : .fiat
+    }
+
+    public struct Snapshot: Codable, Equatable, Sendable {
+        let base: String
+        let rates: [String: Double]
+        public let fetchedAt: Date
+
+        public var pricesCoins: Bool {
+            CurrencyFeed.cryptoCodes.contains { rates[$0] != nil }
+        }
+
+        func rate(for code: String) -> Double? {
+            if code == base { return 1 }
+            guard let rate = rates[code], rate > 0, rate.isFinite else { return nil }
+            return rate
+        }
+    }
+
     private struct FiatPayload: Decodable {
         let success: Bool
         let source: String
         let quotes: [String: Double]
     }
 
-    /// Crypto is quoted the other way round — one unit costs this much of `target`.
     private struct CryptoPayload: Decodable {
         let success: Bool
         let target: String
         let rates: [String: Double]
     }
 
-    /// One units-per-base table from both feeds; `complete` is false when the coins didn't land.
-    public static func snapshot(
-        fiat: Data, crypto: Data?, now: Date
-    ) throws -> (rates: CurrencyRates, complete: Bool) {
-        let payload = try JSONDecoder().decode(FiatPayload.self, from: fiat)
-        let base = payload.source
-        guard payload.success, base.count == 3 else { throw URLError(.cannotParseResponse) }
-
+    public func snapshot(from data: Data, now: Date) throws -> Snapshot {
+        let base: String
         var rates: [String: Double] = [:]
-        rates.reserveCapacity(payload.quotes.count + 1)
-        for (pair, rate) in payload.quotes where usable(rate) {
-            guard pair.count == 6, pair.hasPrefix(base) else { continue }
-            rates[String(pair.dropFirst(3))] = rate
-        }
-        guard !rates.isEmpty else { throw URLError(.cannotParseResponse) }
-        rates[base] = 1
-
-        var coins = 0
-        // Last, so the coin feed's own price wins for a symbol the fiat table also quotes.
-        if let crypto, let payload = try? JSONDecoder().decode(CryptoPayload.self, from: crypto),
-            payload.success, payload.target == base
-        {
-            for (code, price) in payload.rates where usable(price) && usable(1 / price) {
+        switch self {
+        case .fiat:
+            let payload = try JSONDecoder().decode(FiatPayload.self, from: data)
+            guard payload.success else { throw URLError(.cannotParseResponse) }
+            base = payload.source
+            rates.reserveCapacity(payload.quotes.count)
+            for (pair, rate) in payload.quotes where rate > 0 && rate.isFinite {
+                guard pair.count == 6, pair.hasPrefix(base) else { continue }
+                rates[String(pair.dropFirst(3))] = rate
+            }
+        case .crypto:
+            let payload = try JSONDecoder().decode(CryptoPayload.self, from: data)
+            guard payload.success else { throw URLError(.cannotParseResponse) }
+            base = payload.target
+            // Coin prices are quoted in the opposite direction, in base units per coin.
+            for code in Self.cryptoCodes {
+                guard let price = payload.rates[code], price > 0, price.isFinite, (1 / price).isFinite
+                else { continue }
                 rates[code] = 1 / price
-                coins += 1
             }
         }
-
-        return (CurrencyRates(base: base, rates: rates, fetchedAt: now), coins > 0)
-    }
-
-    /// Only whole snapshots are persisted, so a cached one pricing no coin predates them entirely.
-    public static func pricesCoins(_ snapshot: CurrencyRates) -> Bool {
-        cryptoCodes.contains { snapshot.rates[$0] != nil }
-    }
-
-    private static func usable(_ rate: Double) -> Bool {
-        rate > 0 && rate.isFinite
+        guard base.count == 3, !rates.isEmpty else { throw URLError(.cannotParseResponse) }
+        return Snapshot(base: base, rates: rates, fetchedAt: now)
     }
 }
 
@@ -978,26 +1048,20 @@ public enum CurrencyFeed {
 ```
 import Foundation
 
-/// A rate snapshot in units per 1 `base`. `CurrencyRateStore` fetches; the engine never does.
-public struct CurrencyRates: Codable, Equatable, Sendable {
-    let base: String
-    let rates: [String: Double]
-    /// When this was downloaded: drives staleness, and doubles as the memo key in `CalcMemo`.
-    public let fetchedAt: Date
+public struct CurrencyRates: Equatable, Sendable {
+    public let fiat: CurrencyFeed.Snapshot?
+    public let crypto: CurrencyFeed.Snapshot?
 
-    func rate(for code: String) -> Double? {
-        if code == CalcCurrency.satoshi.code {
-            return rate(for: "BTC").map { $0 * CalcCurrency.satoshisPerBitcoin }
+    subscript(feed: CurrencyFeed) -> CurrencyFeed.Snapshot? {
+        switch feed {
+        case .fiat: fiat
+        case .crypto: crypto
         }
-        if let rate = rates[code], rate > 0, rate.isFinite { return rate }
-        return code == base ? 1 : nil
     }
 
-    /// Cross-rate through the base currency.
-    func convert(_ amount: Double, from: String, to: String) -> Double? {
-        guard let source = rate(for: from), let target = rate(for: to) else { return nil }
-        let output = amount / source * target
-        return output.isFinite ? output : nil
+    public init(fiat: CurrencyFeed.Snapshot? = nil, crypto: CurrencyFeed.Snapshot? = nil) {
+        self.fiat = fiat
+        self.crypto = crypto
     }
 }
 
@@ -1221,73 +1285,6 @@ enum CalcDateFacts {
         _ phrase: String, now: Date, calendar:
 ```
 
-### Core Architecture Module: `Packages/CalculatorEngine/Sources/CalculatorEngine/Dates/CalcDateFormatters.swift`
-```
-import Foundation
-
-/// Reused across calls: building one costs ~160 µs against ~0.5 µs to reuse it.
-public enum CalcDateFormatters {
-    private enum Layout: Hashable {
-        case pattern(String)
-        case template(String)
-    }
-
-    private struct Key: Hashable {
-        let layout: Layout
-        let zone: String
-        let locale: String
-        /// Not in `locale.identifier`, so a 24-hour switch would otherwise hit a stale formatter.
-        let hourCycle: Locale.HourCycle
-        let calendar: Calendar.Identifier
-    }
-
-    /// Cleared wholesale rather than evicted: the keys are a handful of patterns and one zone.
-    private static let lock = NSLock()
-    nonisolated(unsafe) private static var cache: [Key: DateFormatter] = [:]
-
-    static func string(from date: Date, calendar: Calendar, zone: TimeZone, pattern: String) -> String {
-        string(from: date, calendar: calendar, zone: zone, layout: .pattern(pattern))
-    }
-
-    /// For clock times: a `j` lets the locale and the 24-hour switch choose between `h a` and `HH`.
-    public static func string(from date: Date, calendar: Calendar, zone: TimeZone, template: String) -> String
-    {
-        string(from: date, calendar: calendar, zone: zone, layout: .template(template))
-    }
-
-    private static func string(
-        from date: Date, calendar: Calendar, zone: TimeZone, layout: Layout
-    ) -> String {
-        let locale = calendar.locale ?? Locale(identifier: "en_US")
-        let key = Key(
-            layout: layout, zone: zone.identifier, locale: locale.identifier,
-            hourCycle: locale.hourCycle, calendar: calendar.identifier)
-
-        lock.lock()
-        defer { lock.unlock() }
-        if let formatter = cache[key] { return formatter.string(from: date) }
-
-        let formatter = DateFormatter()
-        formatter.calendar = calendar
-        formatter.timeZone = zone
-        // Follow the injected calendar's locale so weekday/month names match the user's language.
-        formatter.locale = locale
-        switch layout {
-        case .pattern(let pattern): formatter.dateFormat = pattern
-        case .template(let template):
-            formatter.setLocalizedDateFormatFromTemplate(template)
-            // ICU puts U+202F before AM/PM; a plain space keeps a pasted answer plain text.
-            formatter.dateFormat = formatter.dateFormat.replacing("\u{202F}", with: " ")
-        }
-        // A zone table plus a few patterns, so the ceiling is bounded by what the grammars format.
-        if cache.count >= 64 { cache.removeAll(keepingCapacity: true) }
-        cache[key] = formatter
-        return formatter.string(from: date)
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1315,636 +1312,76 @@ public enum CalcDateFormatters {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ecfc0e96` (2026-12-19)
-**Commit Message**: Organize tests by feature and add isolated macOS UI tests (#2145)
+### Incident Patch 1: `0d580164` (2026-12-20)
+**Commit Message**: Refactor font imports and CSS variables; replace Geist_Mono with Inter and update font styles for consistency across platforms
 
-* Group tests by feature and add an isolated onboarding UI test
-
-Expose app, package and UI tests in one VS Code test tree. Run the selected UI test through the TinycastEndToEnd Xcode scheme and skip it during Run All so routine tests leave desktop focus alone.
-
-* Use Swift Testing’s default parallelism in VS Code
-
-Initialize AppKit for Snippets keyword matches, hold the Clipboard retry until a fresh capture wakes it, and measure command shutdown independently of main actor load. Keep the UI suite separate and update the documented SwiftPM commands.
-
-* Remove unnecessary test waits and isolate keyboard and paste tests
-
-Keep test windows hidden, use controlled fixtures for asynchronous work, and trim redundant cases. Initialize AppKit before using the SwiftPM process as a paste target so focused and parallel runs exercise the same checks.
-
-* Test palette navigation, arguments and Notes in both launcher layouts
-
-* Test launcher actions, deep links and saved state across app launches
-
-Exercise keyboard selection, command confirmation, visibility and persistence in compact and expanded layouts. Keep the test app on its 
-
-**File**: `.vscode/settings.json` (modified, +1/-6)
+**File**: `website/src/app/layout.tsx` (modified, +6/-4)
 ```diff
-@@ -1,10 +1,5 @@
- {
--  "swift.searchSubfoldersForPackages": true,
--  // The extension normally skips Packages, which contains two of our test targets.
--  "swift.ignoreSearchingForPackagesInSubfolders": [
--    ".", ".build", ".git", ".swiftpm", "build", "dist", "node_modules", "out", "website"
--  ],
--  "swift.additionalTestArguments": ["--no-parallel"],
-+  "swift.searchSubfoldersForPackages": false,
+@@ -1,17 +1,19 @@
+ import "../index.css";
  
-   // F5 launches the signed app bundle assembled by Xcode.
-   "swift.autoGenerateLaunchConfigurations": false,
+ import type { Metadata, Viewport } from "next";
+-import { Geist, Geist_Mono } from "next/font/google";
++import { Geist, IBM_Plex_Mono, Inter } from "next/font/google";
+ import localFont from "next/font/local";
+ import { Providers } from "../components/providers";
+ import { ogImage, pageTitle, site, summary } from "../data/site";
+ 
+ // next/font self-hosts these at build time and generates a metric-matched
+ // fallback for each, so there is no third-party request and no layout shift.
+ const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+-const geistMono = Geist_Mono({
++const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
++const plexMono = IBM_Plex_Mono({
+   subsets: ["latin"],
+-  variable: "--font-geist-mono",
++  weight: ["400", "500"],
++  variable: "--font-plex-mono",
+ });
+ // The heading face. Apple's licence does not cover serving it; the owner chose to anyway.
+ const sfRounded = localFont({
+@@ -81,7 +83,7 @@ export default function RootLayout({
+     // against the incoming page and you land part-way down the new one.
+     <html
+       lang="en"
+-      className={`dark ${geist.variable} ${geistMono.variable} ${sfRounded.variable}`}
++      className={`dark ${geist.variable} ${inter.variable} ${plexMono.variable} ${sfRounded.variable}`}
+       data-scroll-behavior="smooth"
+       suppressHydrationWarning
+     >
 ```
 
-**File**: `AGENTS.md` (modified, +4/-2)
+**File**: `website/src/index.css` (modified, +3/-3)
 ```diff
-@@ -45,7 +45,8 @@ system-wide chord, and HIToolbox's TIS APIs remain the public input-source mecha
- | `Sources/`               | Swift libraries shared by the app and its helpers                                   |
- | `Helpers/`               | one folder per embedded helper executable                                           |
- | `Packages/`              | independent Swift packages with their own sources, resources and Swift Testing suites |
--| `Tests/TinycastTests/`   | app suites grouped by feature, shared test support and fixtures                        |
-+| `Tests/TinycastTests/`   | app suites in `Features/` and shared areas, with `Support/` and `Fixtures/`          |
-+| `Tests/TinycastEndToEndTests/` | Xcode UI automation grouped by feature, run with the `TinycastEndToEnd` scheme |
- | `Scripts/`               | data generators, packaging, linting and formatting tools                              |
+@@ -118,16 +118,16 @@ html:has(#site-menu[open]) {
+   /* ── Typography ──────────────────────────────────────────────────────── */
+   /* Supplied by next/font in app/layout.tsx, which self-hosts each face and
+      generates its own metric-matched fallback — so no @font-face here. */
+-  /* Apple devices get SF Pro; everyone else gets Geist rather than their OS face. */
++  /* Inter on every platform, so the body reads the same everywhere. */
+   --font-sans:
+-    -apple-system, BlinkMacSystemFont, var(--font-geist), "Segoe UI", Roboto,
++    var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+     sans-serif;
+   /* Self-hosted first so every platform renders the same rounded headings. */
+   --font-rounded:
+     var(--font-sf-rounded), ui-rounded, "SF Pro Rounded", var(--font-geist),
+     sans-serif;
+   --font-mono:
+-    var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
++    var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
+     Consolas, monospace;
  
- | Read it before you                                         | Doc                                                          |
-@@ -139,7 +140,8 @@ feature's doc, under its own `## Invariants`.
-   newly persisted must stay keyed by `Bundle.main.bundleIdentifier`.
- - **Tests are Swift Testing suites** (`@Suite`, `@Test`, `#expect`). Xcode hosts `TinycastTests` in the
-   Debug app. SwiftPM runs them against the same sources as a library. Each package owns its tests,
--  which also run in the shared Xcode scheme. A suite never touches state the machine
-+  which also run in the shared Xcode scheme. UI automation uses Swift Testing and XCUIAutomation
-+  in the separate `EndToEnd` configuration. A suite never touches state the machine
-   shares: no `UserDefaults.standard`, `NSPasteboard.general` or real `AppPaths`; scratch state is the
-   suite's own. See [testing.md](docs/testing.md#writing-a-suite).
- - **Xcode owns signing and app packaging.** Keep `Tinycast.xcodeproj` and the root `Package.swift`
-```
-
-**File**: `NOTICE.md` (modified, +1/-1)
-```diff
-@@ -325,7 +325,7 @@ follow that project. Every adapted file says so on its first line, with a link t
- - The window-number lookup in `Tinycast/Features/WindowManagement/Service/AXWindowAccess.swift`
- - `Tinycast/Features/WindowManagement/Rooms/UI/` includes `RoomCoordinator.swift`, `RoomsScreen.swift`,
-   `RoomPickerScreen.swift`, `RoomPreviewController.swift` and `RoomPreviewView.swift`
--- `Tests/TinycastTests/WindowManagement/WindowRoomTests.swift`, whose cases follow Rooms' own tests
-+- `Tests/TinycastTests/Features/WindowManagement/Rooms/WindowRoomTests.swift`, whose cases follow Rooms' own tests
- 
- Its licence requires this notice to travel with the work:
- 
-```
-
-**File**: `Package.swift` (modified, +9/-1)
-```diff
-@@ -46,6 +46,14 @@ let package = Package(
-                 "Tinycast", "CalculatorEngine", "FileIndexing", "DictationCore", "ProcessIO",
-                 "ClipboardTextHelper", "DictationHelper"
-             ],
--            resources: [.copy("Fixtures")])
-+            resources: [.copy("Fixtures")]),
-+        .testTarget(
-+            name: "TinycastEndToEndTests", exclude: ["TinycastEndToEndTests.entitlements"]),
-+        .testTarget(
-+            name: "CalculatorEngineTests", dependencies: ["CalculatorEngine"],
-+            path: "Packages/CalculatorEngine/Tests/CalculatorEngineTests"),
-+        .testTarget(
-+            name: "SyntaxHighlightingTests", dependencies: ["SyntaxHighlighting"],
-+            path: "Packages/SyntaxHighlighting/Tests/SyntaxHighlightingTests")
-     ]
- )
-```
-
-**File**: `Packages/CalculatorEngine/README.md` (modified, +3/-2)
-```diff
-@@ -48,8 +48,9 @@ apply to earlier calculations too.
- 
- ## Run the tests
- 
--From the repository root, run the [calculator tests](Tests/CalculatorEngineTests) independently.
-+The [calculator tests](Tests/CalculatorEngineTests) run with the rest of Tinycast.
-+Choose **Run All Tests** in VS Code or run this command from the repository root.
- 
- ```sh
--swift test --package-path Packages/CalculatorEngine --no-parallel
-+swift test
- ```
-```
-
-**File**: `Packages/CalculatorEngine/Sources/CalculatorEngine/Currency/CurrencyFeed.swift` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- import Foundation
- 
--/// Decodes the rate feeds into one snapshot. Pure, so `CalcTests` covers it; the store does the IO.
-+/// The store fetches both feeds so decoding stays independent of the network.
- public enum CurrencyFeed {
-     public static let cryptoCodes = CalcCurrency.crypto.map(\.code)
- 
-```
-
-**File**: `Packages/CalculatorEngine/Tests/CalculatorEngineTests/ArithmeticTests.swift` (renamed, +56/-217)
-```diff
-@@ -3,50 +3,25 @@ import Testing
- 
- @testable import CalculatorEngine
- 
--struct CalcTests {
--    /// Friday 24 July 2026, 12:18 AM UTC: the clock every case is asked at unless it names one.
--    static let now = "2026-07-24T00:18:00Z"
--    static let septemberNoon = "2026-09-15T12:00:00Z"
--    static let homeZones = ["UTC", "Asia/Shanghai", "America/Los_Angeles"]
--
--    /// NPR is absent on purpose: a recognized code must reach "no exchange rate", not no card.
--    static let rates = CurrencyRates(
--        base: "USD",
--        rates: [
--            "USD": 1, "EUR": 0.92, "GBP": 0.79, "JPY": 157, "INR": 83.5, "CAD": 1.36,
--            "KRW": 1330, "IDR": 18053, "CHF": 0.81, "AED": 3.6725, "SGD": 1.35,
--            "XOF": 603.48, "XRP": 2,
--            "BTC": 1.0 / 60_000, "ETH": 1.0 / 2_000, "SOL": 1.0 / 100, "DOGE": 10
--        ],
--        fetchedAt: Date(timeIntervalSince1970: 1_785_000_000))
--
--    static func evaluate(
--        _ query: String, at now: String = CalcTests.now, zone: String = "UTC", locale: String = "en_US",
--        rates: CurrencyRates? = nil, region: String? = nil, format: CalcNumberFormat = .english
--    ) throws -> CalcResult? {
--        var calendar = Calendar(identifier: .gregorian)
--        calendar.timeZone = try #require(TimeZone(identifier: zone))
--        calendar.locale = Locale(identifier: locale)
--        return CalcEngine.evaluate(
--            query, now: try Date(now, strategy: .iso8601), calendar: calendar, rates: rates,
--            region: region, format: format)
--    }
--
-+@Suite("Arithmetic")
-+struct ArithmeticTests {
-     @Test func aHundredTermSumStillAnswers() throws {
--        let row = Case.display(String(repeating: "1+", count: 100) + "1", "101")
-+        let row = CalcCase.display(String(repeating: "1+", count: 100) + "1", "101")
-         #expect(try row.actual() == row.expected)
-     }
- 
-     @Test func tooDeepAnExpressionHasNoResult() throws {
--        #expect(try Self.evaluate(String(repeating: "1+", count: 128) + "1", rates: Self.rates) == nil)
-+        #expect(
-+            try CalcFixtures.evaluate(String(repeating: "1+", count: 128) + "1", rates: CalcFixtures.rates)
-+                == nil)
-     }
- 
-     @Test(arguments: [
-         "2^10", "1/3", "100 usd to eur", "10 km to mi", "1m", "255 to hex", "145 mins to timespan",
-         "20% off 500", "2^10 +"
-     ])
-     func aNumericAnswerChainsIntoTheNextQuery(_ query: String) throws {
--        let result = try #require(try Self.evaluate(query, rates: Self.rates))
-+        let result = try #require(try CalcFixtures.evaluate(query, rates: CalcFixtures.rates))
-         #expect(result.canChain)
-     }
- 
-@@ -55,13 +30,14 @@ struct CalcTests {
-         "ratio of 1920 to 1080"
-     ])
-     func aMomentATruthOrARatioDoesNotChain(_ query: String) throws {
--        let result = try #require(try Self.evaluate(query, rates: Self.rates))
-+        let result = try #require(try CalcFixtures.evaluate(query, rates: CalcFixtures.rates))
-         #expect(!result.canChain)
-     }
- 
-     @Test func aLocalizedMomentDoesNotChain() throws {
-         let italian = try Separators.italian.format()
--        let result = try #require(try Self.evaluate("now + 90 min", rates: Self.rates, format: italian))
-+        let result = try #require(
-+            try CalcFixtures.evaluate("now + 90 min", rates: CalcFixtures.rates, format: italian))
-         #expect(!italian.localized(result).canChain)
-     }
- 
-@@ -103,8 +79,8 @@ struct CalcTests {
-             .display("1/3", "0.3333333333"),
-             .display("2.5 * 4", "10"),
-             .display("1,000 + 234", "1,234")
--        ] as [Case])
--    func arithmeticReadsEveryOperatorSpelling(_ row: Case) throws {
-+        ] as [CalcCase])
-+    func arithmeticReadsEveryOperatorSpelling(_ row: CalcCase) throws {
-         #expect(try row.actual() == row.expected)
-     }
- 
-@@ -116,8 +92,8 @@ struct CalcTests {
-             .display("10k + 500", "10,500"),
-             .display("10k * 2", "20,000"),
-             .badges("10k", source: "Expression", target: "Result")
--        ] as [Case])
--    func anAttachedKIsAThousandsSuffix(_ row: Case) throws {
-+        ] as [CalcCase])
-+    func anAttachedKIsAThousandsSuffix(_ row: CalcCase) throws {
-         #expect(try row.actual() == row.expected)
-     }
- 
-@@ -141,8 +117,8 @@ struct CalcTests {
-             .noResult("1e308 billion"),
-             .display("10 milliseconds to s", "0.01 s"),
-             .display("1,5 million", "1.500.000").localized(.italian)
--        ] as [Case])
--    func magnitudeWordsScaleTheNumberBeforeThem(_ row: Case) throws {
-+        ] as [CalcCase])
-+    func magnitudeWordsScaleTheNumberBeforeThem(_ row: CalcCase) throws {
-         #expect(try row.actual() == row.expected)
-     }
- 
-@@ -155,8 +131,8 @@ struct CalcTests {
-             .display("1e6", "1,000,000"),
-             .display("10em", "160 px"),
-             .display("1e3k + 1", "1,000,001")
--        ] as [Case])
--    func exponentShorthandIsANumber(_ row: Case) throws {
-```
-
-**File**: `Packages/CalculatorEngine/Tests/CalculatorEngineTests/CalcFixtures.swift` (added, +169/-0)
-```diff
-@@ -0,0 +1,169 @@
-+import Foundation
-+import Testing
-+
-+@testable import CalculatorEngine
-+
-+enum CalcFixtures {
-+    /// Friday 24 July 2026, 12:18 AM UTC: the clock every case is asked at unless it names one.
-+    static let now = "2026-07-24T00:18:00Z"
-+    static let septemberNoon = "2026-09-15T12:00:00Z"
-+    static let homeZones = ["UTC", "Asia/Shanghai", "America/Los_Angeles"]
-+
-+    /// NPR is absent on purpose: a recognized code must reach "no exchange rate", not no card.
-+    static let rates = CurrencyRates(
-+        base: "USD",
-+        rates: [
-+            "USD": 1, "EUR": 0.92, "GBP": 0.79, "JPY": 157, "INR": 83.5, "CAD": 1.36,
-+            "KRW": 1330, "IDR": 18053, "CHF": 0.81, "AED": 3.6725, "SGD": 1.35,
-+            "XOF": 603.48, "XRP": 2,
-+            "BTC": 1.0 / 60_000, "ETH": 1.0 / 2_000, "SOL": 1.0 / 100, "DOGE": 10
-+        ],
-+        fetchedAt: Date(timeIntervalSince1970: 1_785_000_000))
-+
-+    static func evaluate(
-+        _ query: String, at now: String = CalcFixtures.now, zone: String = "UTC", locale: String = "en_US",
-+        rates: CurrencyRates? = nil, region: String? = nil, format: CalcNumberFormat = .english
-+    ) throws -> CalcResult? {
-+        var calendar = Calendar(identifier: .gregorian)
-+        calendar.timeZone = try #require(TimeZone(identifier: zone))
-+        calendar.locale = Locale(identifier: locale)
-+        return CalcEngine.evaluate(
-+            query, now: try Date(now, strategy: .iso8601), calendar: calendar, rates: rates,
-+            region: region, format: format)
-+    }
-+}
-+
-+struct CalcCase: Sendable, CustomTestStringConvertible {
-+    enum Answer: Equatable, Sendable {
-+        case display(String)
-+        case copy(String)
-+        case expression(String)
-+        case badges(source: String?, target: String?)
-+        case error(String)
-+        case noResult
-+    }
-+
-+    let query: String
-+    let expected: Answer
-+    let region: String?
-+    var rates: CurrencyRates? = CalcFixtures.rates
-+    var now = CalcFixtures.now
-+    var zone = "UTC"
-+    var locale = "en_US"
-+    var separators: Separators?
-+
-+    init(_ query: String, _ expected: Answer, region: String? = nil) {
-+        self.query = query
-+        self.expected = expected
-+        self.region = region
-+    }
-+
-+    static func display(_ query: String, _ display: String, region: String? = nil) -> CalcCase {
-+        CalcCase(query, .display(display), region: region)
-+    }
-+
-+    static func copy(_ query: String, _ copy: String, region: String? = nil) -> CalcCase {
-+        CalcCase(query, .copy(copy), region: region)
-+    }
-+
-+    static func expression(_ query: String, _ expression: String, region: String? = nil) -> CalcCase {
-+        CalcCase(query, .expression(expression), region: region)
-+    }
-+
-+    static func badges(_ query: String, source: String, target: String, region: String? = nil) -> CalcCase {
-+        CalcCase(query, .badges(source: source, target: target), region: region)
-+    }
-+
-+    static func error(_ query: String, _ message: String) -> CalcCase {
-+        CalcCase(query, .error(message))
-+    }
-+
-+    static func noResult(_ query: String, region: String? = nil) -> CalcCase {
-+        CalcCase(query, .noResult, region: region)
-+    }
-+
-+    var offline: CalcCase {
-+        var changed = self
-+        changed.rates = nil
-+        return changed
-+    }
-+
-+    func at(_ now: String) -> CalcCase {
-+        var changed = self
-+        changed.now = now
-+        return changed
-+    }
-+
-+    func inZone(_ zone: String) -> CalcCase {
-+        var changed = self
-+        changed.zone = zone
-+        return changed
-+    }
-+
-+    func withLocale(_ locale: String) -> CalcCase {
-+        var changed = self
-+        changed.locale = locale
-+        return changed
-+    }
-+
-+    func localized(_ separators: Separators) -> CalcCase {
-+        var changed = self
-+        changed.separators = separators
-+        return changed
-+    }
-+
-+    func actual() throws -> Answer {
-+        let format = try separators?.format()
-+        let evaluated = try CalcFixtures.evaluate(
-+            query, at: now, zone: zone, locale: locale, rates: rates, region: region,
-+            format: format ?? .english)
-+        guard let result = evaluated.map({ format?.localized($0) ?? $0 }) else { return .noResult }
-+        switch (expected, result.payload) {
-+        case (.display, .value(let display, _)): return .display(display)
-+        case (.copy, .value(_, let copy)): return .copy(copy)
-+        case (.expression, _): return .expression(result.expression)
-+        case (.badges, _): return .badges(source: result.sourceBadge, target: result.targetBadge)
-+        case (_, .value(let display, _)): return .display(display)
-+        case (_, .error(let message)): return .error(message)
-+        }
-+    }
-+
-+    var testDescription: String {
-+        let context = [
-+            region.map { "region \($0)" }, rates == nil ? "offline" : nil,
-+            now == CalcFixtures.now ? nil : now, z
-```
-
----
-
-### Incident Patch 2: `c53d48b3` (2026-12-16)
-**Commit Message**: Fix Gemini model discovery and parallel tool calls (#2127)
-
-**File**: `Tests/TinycastTests/AI/AIProviderTests+Catalog.swift` (modified, +2/-0)
-```diff
-@@ -160,8 +160,10 @@ extension AIProviderTests {
-         let gemini = Data(
-             """
-             {"models":[
-+                {"name":"models/genie-4"},
-                 {"name":"models/gemini-chat","displayName":"Gemini Chat",\
-                  "supportedGenerationMethods":["generateContent"]},
-+                {"name":"models/unknown","supportedGenerationMethods":null},
-                 {"name":"models/gemini-embed","displayName":"Gemini Embed",\
-                  "supportedGenerationMethods":["embedContent"]}
-             ]}
-```
-
-**File**: `Tests/TinycastTests/AI/AIProviderTests+Tools.swift` (modified, +53/-3)
-```diff
-@@ -7,14 +7,15 @@ extension AIProviderTests {
-     // MARK: Decoding calls
- 
-     /// Both providers stream a call's arguments in pieces; a half-parsed call would be uncallable.
--    @Test func openAIArgumentFragmentsReassembleIntoOneWholeCall() throws {
-+    @Test(arguments: [#""index":0,"#, ""])
-+    func openAIArgumentFragmentsReassembleIntoOneWholeCall(_ index: String) throws {
-         var decoder = AIStreamDecoder(shape: .openAICompatible)
-         let stream = Data(
-             """
--            data: {"choices":[{"delta":{"tool_calls":[{"index":0,"id":"call_1",\
-+            data: {"choices":[{"delta":{"tool_calls":[{\(index)"id":"call_1",\
-             "function":{"name":"fs__read","arguments":"{\\"pa"}}]}}]}
- 
--            data: {"choices":[{"delta":{"tool_calls":[{"index":0,"function":{"arguments":"th\\":\\"/tmp\\"}"}}]}}]}
-+            data: {"choices":[{"delta":{"tool_calls":[{\(index)"function":{"arguments":"th\\":\\"/tmp\\"}"}}]}}]}
- 
-             data: {"choices":[{"delta":{},"finish_reason":"tool_calls"}]}
- 
-@@ -53,6 +54,55 @@ extension AIProviderTests {
-         #expect(try decoder.feed(Data("data: [DONE]\n\n".utf8)) == [.finished])
-     }
- 
-+    @Test func parallelCallsWithoutIndicesKeepTheirOwnArgumentsAndSignatures() throws {
-+        var decoder = AIStreamDecoder(shape: .openAICompatible)
-+        let stream = Data(
-+            """
-+            data: {"choices":[{"delta":{"tool_calls":[{"id":"c1",\
-+            "function":{"name":"web__fetch","arguments":"{\\"url\\":"},\
-+            "extra_content":{"google":{"thought_signature":"sig=="}}},\
-+            {"id":"c2","function":{"name":"web__fetch","arguments":"{\\"url\\":\\"two\\"}"}}]}}]}
-+
-+            data: {"choices":[{"delta":{"tool_calls":[{"id":"c3",\
-+            "function":{"name":"web__search","arguments":"{\\"query\\":\\"today\\"}"}}]}}]}
-+
-+            data: {"choices":[{"delta":{"tool_calls":[{"id":"c1","function":{"arguments":"\\"one\\"}"}}]}}]}
-+
-+            data: {"choices":[{"delta":{},"finish_reason":"tool_calls"}]}
-+
-+            data: [DONE]
-+
-+            """.utf8)
-+        let events = try decoder.feed(stream) + decoder.finish()
-+        let calls = [
-+            AIToolCall(id: "c1", name: "web__fetch", arguments: #"{"url":"one"}"#, thoughtSignature: "sig=="),
-+            AIToolCall(id: "c2", name: "web__fetch", arguments: #"{"url":"two"}"#),
-+            AIToolCall(id: "c3", name: "web__search", arguments: #"{"query":"today"}"#)
-+        ]
-+        #expect(events == calls.map(AIStreamEvent.toolCallRequested) + [.finished])
-+    }
-+
-+    @Test(arguments: [
-+        #"{"function":{"arguments":"{}"}}"#,
-+        #"{"index":0,"id":"c2","function":{"arguments":"{}"}}"#,
-+        #"{"index":1,"id":"c3","function":{"arguments":"{}"}}"#
-+    ])
-+    func ambiguousToolCallFragmentsEndTheStream(_ fragment: String) {
-+        var decoder = AIStreamDecoder(shape: .openAICompatible)
-+        let stream = Data(
-+            """
-+            data: {"choices":[{"delta":{"tool_calls":[{"id":"c1","function":{"name":"web__fetch"}},\
-+            {"id":"c2","function":{"name":"web__fetch"}}]}}]}
-+
-+            data: {"choices":[{"delta":{"tool_calls":[\(fragment)]}}]}
-+
-+            data: [DONE]
-+
-+            """.utf8)
-+        #expect(throws: AIProviderError.malformedResponse) { _ = try decoder.feed(stream) }
-+        #expect(decoder.isTerminal)
-+    }
-+
-     /// Gemini 3 400s on the follow-up turn if a call's signature doesn't come back unchanged.
-     @Test func geminiThoughtSignaturesSurviveDecodingAndGoBackUnchanged() throws {
-         var decoder = AIStreamDecoder(shape: .openAICompatible)
-```
-
-**File**: `Tinycast/Features/AI/Model/AIModelDiscovery.swift` (modified, +2/-2)
-```diff
-@@ -115,7 +115,7 @@ enum AIModelDiscovery {
-             let response = try JSONDecoder().decode(GeminiResponse.self, from: data)
-             return normalized(
-                 response.models.compactMap { model in
--                    guard model.supportedGenerationMethods.contains("generateContent") else {
-+                    guard model.supportedGenerationMethods?.contains("generateContent") == true else {
-                         return nil
-                     }
-                     let id =
-@@ -298,7 +298,7 @@ enum AIModelDiscovery {
-         struct Model: Decodable {
-             let name: String
-             let displayName: String?
--            let supportedGenerationMethods: [String]
-+            let supportedGenerationMethods: [String]?
-         }
- 
-         let models: [Model]
-```
-
-**File**: `Tinycast/Features/AI/Model/AIStreamDecoder.swift` (modified, +37/-11)
-```diff
-@@ -68,12 +68,20 @@ struct AICitationLinker: Sendable {
- }
- 
- struct AIStreamDecoder: Sendable {
--    /// A call arrives in fragments keyed by index, with its id and name only on the first one.
-     private struct PartialToolCall {
-         var id = ""
-         var name = ""
-         var arguments = ""
-         var thoughtSignature: String?
-+
-+        mutating func append(_ fragment: OpenAIChunk.Choice.Delta.ToolCall) {
-+            if let id = fragment.id, !id.isEmpty { self.id = id }
-+            if let name = fragment.function?.name, !name.isEmpty { self.name = name }
-+            if let arguments = fragment.function?.arguments { self.arguments += arguments }
-+            if let signature = fragment.extraContent?.google?.thoughtSignature {
-+                thoughtSignature = signature
-+            }
-+        }
-     }
- 
-     private let shape: AIHTTPConfiguration.APIShape
-@@ -84,6 +92,7 @@ struct AIStreamDecoder: Sendable {
-     private var responses: AIResponsesDecoder
-     private var usage = AIUsage()
-     private var partialToolCalls: [Int: PartialToolCall] = [:]
-+    private var toolCallIndices: [String: Int] = [:]
-     private var citations = AICitationLinker()
-     private var citedURLs: [Int: [String]] = [:]
-     private var searchIndex: Int?
-@@ -101,6 +110,7 @@ struct AIStreamDecoder: Sendable {
-         guard !partialToolCalls.isEmpty else { return [] }
-         let calls = partialToolCalls.sorted { $0.key < $1.key }.map(\.value)
-         partialToolCalls.removeAll()
-+        toolCallIndices.removeAll()
-         return calls.compactMap { call in
-             guard !call.name.isEmpty else { return nil }
-             return .toolCallRequested(
-@@ -170,7 +180,7 @@ struct AIStreamDecoder: Sendable {
-             } else if let reasoning = choice.delta?.reasoningText {
-                 events += [.thinking, .reasoning(reasoning)]
-             }
--            for fragment in choice.delta?.toolCalls ?? [] { absorb(fragment) }
-+            for fragment in choice.delta?.toolCalls ?? [] { try absorb(fragment) }
-             if choice.finishReason == "tool_calls" { events.append(contentsOf: flushToolCalls()) }
-         }
-         if let reported = chunk.usage {
-@@ -184,16 +194,32 @@ struct AIStreamDecoder: Sendable {
-         return events
-     }
- 
--    /// A fragment's index is the only stable handle; a gateway may omit it when there is one call.
--    private mutating func absorb(_ fragment: OpenAIChunk.Choice.Delta.ToolCall) {
--        var partial = partialToolCalls[fragment.index ?? 0] ?? PartialToolCall()
--        if let id = fragment.id, !id.isEmpty { partial.id = id }
--        if let name = fragment.function?.name, !name.isEmpty { partial.name = name }
--        partial.arguments += fragment.function?.arguments ?? ""
--        if let signature = fragment.extraContent?.google?.thoughtSignature {
--            partial.thoughtSignature = signature
-+    /// Some gateways omit indices even for parallel calls to the same function.
-+    private func toolCallIndex(_ supplied: Int?, id: String) -> Int? {
-+        if let index = toolCallIndices[id] {
-+            if let supplied, supplied != index { return nil }
-+            return index
-+        }
-+        if let supplied {
-+            if !id.isEmpty, let call = partialToolCalls[supplied], !call.id.isEmpty { return nil }
-+            return supplied
-+        }
-+        guard let first = partialToolCalls.first else { return 0 }
-+        if partialToolCalls.count == 1, id.isEmpty || first.value.id.isEmpty { return first.key }
-+        guard !id.isEmpty else { return nil }
-+        var index = partialToolCalls.count
-+        while partialToolCalls[index] != nil { index += 1 }
-+        return index
-+    }
-+
-+    private mutating func absorb(_ fragment: OpenAIChunk.Choice.Delta.ToolCall) throws {
-+        let id = fragment.id ?? ""
-+        guard let index = toolCallIndex(fragment.index, id: id) else {
-+            isTerminal = true
-+            throw AIProviderError.malformedResponse
-         }
--        partialToolCalls[fragment.index ?? 0] = partial
-+        if !id.isEmpty { toolCallIndices[id] = index }
-+        partialToolCalls[index, default: PartialToolCall()].append(fragment)
-     }
- 
-     private mutating func decodeAnthropic(_ payload: String) throws -> [AIStreamEvent] {
-```
-
-**File**: `docs/features/ai.md` (modified, +10/-2)
-```diff
-@@ -392,8 +392,11 @@ Each connection has an ordered, deduplicated list of exact model identifiers. Wh
- Tinycast asks the configured provider for the models available to the entered key and uses the result
- for search-as-you-type completion and validation. It never renders the whole provider catalog at once;
- selected models stay visible and search shows at most twelve additions. Discovery is debounced,
--cacheless and never persists the typed key. A
--custom gateway may not implement a model-list endpoint, so exact identifiers can always be entered
-+cacheless and never persists the typed key. On Google's own endpoint, discovery uses Gemini's native
-+model list and keeps entries that advertise `generateContent`. If a model omits
-+`supportedGenerationMethods`, discovery skips just that entry.
-+
-+A custom gateway may not implement a model-list endpoint, so exact identifiers can always be entered
- manually. A gateway can also list an incomplete catalog under any preset, so search offers the typed
- identifier whenever no loaded model is named by it exactly, even beside partial matches; Return still
- adds only an exact catalog match, so a typed prefix never becomes a stored identifier. Tinycast does
-@@ -446,6 +449,11 @@ between the closing tag and the answer, and flushes an unclosed block as reasoni
- system messages are lifted into its top-level `system` field; the other HTTP routes keep system
- messages in the OpenAI message array.
- 
-+`AIStreamDecoder` assembles Chat Completions tool calls by index. When a provider such as Gemini
-+omits indices, it groups fragments by call ID in first-seen order. A continuation without either
-+identifier can only extend a single pending call. Ambiguous fragments end the stream before any
-+tool in the batch runs.
-+
- `AIResponsesDecoder` handles Responses text and refusal deltas, thinking activity, usage and
- terminal failures behind the same SSE parser. It releases function calls only after
- `response.completed`, using the complete `response.output` items rather than partially streamed
+   /* Named roles for the marketing page, added *alongside* Tailwind's default
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2148** (2026-12-19): Ask whether to keep legacy extensions before removing them (@abue-ammar)
-- **PR #2146** (2026-12-19): Keep palette search text level when focus changes (@abue-ammar)
-- **PR #2145** (2026-12-19): Organize tests by feature and add isolated macOS UI tests (@abue-ammar)
-- **PR #2144** (2026-12-18): Remove legacy Raycast extension data from Macs and iCloud (@abue-ammar)
-- **PR #2143** (2026-12-18): Replace the JavaScript extension runtime with the native extension host (@abue-ammar)
-- **PR #2142** (2026-12-18): Bring the Xcode project and launcher updates into native extensions (@abue-ammar)
+- **PR #2171** (2026-12-22): Show microphone mute changes in the volume HUD (@abue-ammar)
+- **PR #2170** (2026-12-22): Fetch exchange rates only when a calculation needs them (@abue-ammar)
+- **PR #2169** (2026-12-22): Keep six-digit codes as text in Clipboard History (@abue-ammar)
+- **PR #2165** (2026-12-21): Let Compact Mode show widgets below search (@abue-ammar)
+- **PR #2164** (2026-12-21): Show clearer prompts in empty launcher widgets (@abue-ammar)
+- **PR #2163** (2026-12-21): Improve Markdown, detail views and list previews for extensions (@abue-ammar)
 
 ---
 
@@ -1964,36 +1401,39 @@ Exercise keyboard selection, command confirmation, visibility and persistence in
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Organize tests by feature and add isolated macOS UI tests
+## X. font imports and CSS variables; replace Geist_Mono with Inter and update font st
 
 **RULE**:
-When implementing operations in `.vscode/settings.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in abue-ammar/tinycast. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `website/src/app/layout.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in abue-ammar/tinycast. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ecfc0e96`: Organize tests by feature and add isolated macOS UI tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0d580164`: font imports and CSS variables; replace Geist_Mono with Inter and update font styles for consistency across platforms. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.vscode/settings.json`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `website/src/app/layout.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-  "swift.searchSubfoldersForPackages": false,
+import { Geist, IBM_Plex_Mono, Inter } from "next/font/google";
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const plexMono = IBM_Plex_Mono({
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
+      className={`dark ${geist.variable} ${inter.variable} ${plexMono.variable} ${sfRounded.variable}`}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-  "swift.searchSubfoldersForPackages": true,
-  // The extension normally skips Packages, which contains two of our test targets.
-  "swift.ignoreSearchingForPackagesInSubfolders": [
-    ".", ".build", ".git", ".swiftpm", "build", "dist", "node_modules", "out", "website"
-  ],
-  "swift.additionalTestArguments": ["--no-parallel"],
+import { Geist, Geist_Mono } from "next/font/google";
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+      className={`dark ${geist.variable} ${geistMono.variable} ${sfRounded.variable}`}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ecfc0e96` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0d580164` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

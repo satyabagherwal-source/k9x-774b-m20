@@ -21228,3 +21228,6 @@
 | `CYCLE-20261223-PXON` | `2026-12-23T05:21:04.199Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15573` | Yes (`c5238eea...`) |
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T05:21:40.880Z` | `metalbear-co-mirrord` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-D8AA1251` [Domain D] | Yes (`ab20f1ce...`) |
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T05:22:21.757Z` | `kianuni-erosion-cn` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-26603ED5` [Domain D] | Yes (`75f57b9f...`) |
+| `CYCLE-20261223-86N7` | `2026-12-23T05:35:15.619Z` | `ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings.md` | Yes (`6443f508...`) |
+| `CYCLE-20261223-88L5` | `2026-12-23T05:35:18.137Z` | `unhappychoice/gitlogue` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15574` | Yes (`5e5e7c02...`) |
+| `CYCLE-20261223-8BUA` | `2026-12-23T05:35:22.354Z` | `abue-ammar/tinycast` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15575` | Yes (`2c6f3556...`) |

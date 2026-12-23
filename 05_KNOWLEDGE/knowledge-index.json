@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T05:22:24.422Z",
+  "last_updated": "2026-12-23T05:35:31.453Z",
   "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39983,
+  "total_items": 39987,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -308922,8 +308922,8 @@
       "slug": "unhappychoice-gitlogue",
       "platform": "github",
       "source_url": "https://github.com/unhappychoice/gitlogue",
-      "source_version": "8901f30a",
-      "content_hash": "a1c4d8c71abb756803aa186f862f2ed3c5b02a1ca7d0c386b0f73feeb546c862",
+      "source_version": "40b4dcea",
+      "content_hash": "5e5e7c021e1cab7e064f4549e2d3ec7954d6224c5162fdcee500bf571d7ec02a",
       "dossier_path": "07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md",
       "promoted_rules": [
@@ -308931,6 +308931,11 @@
           "number": 8012,
           "title": "Empirical Invariant Guard in Cargo.lock",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 15574,
+          "title": "Empirical Invariant Guard in csharp_highlights.scm",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -308938,7 +308943,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T03:22:33.056Z",
+      "verified_at": "2026-12-23T05:35:17.729Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -308954,10 +308959,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-unhappychoice-gitlogue-design-intelligence-unhappychoice-gitlogue-core-invariant.md",
       "title": "Design Intelligence: unhappychoice/gitlogue Core Invariants",
       "repository": "unhappychoice/gitlogue",
-      "source_version": "8901f30a",
-      "content_hash": "35701c49e1e00c6af785b8bf13a9e002a808f774a3d4b73f0e65544d996cbc16",
+      "source_version": "40b4dcea",
+      "content_hash": "fd7b762514d9d881e237ef931c79589a573282747061293fc3fd5d07414a8595",
       "domain_letter": "F",
-      "persisted_at": "2026-12-18T03:22:34.479Z"
+      "persisted_at": "2026-12-23T05:35:18.824Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue",
@@ -308966,10 +308971,10 @@
       "relative_path": "08_VERIFICATION/unhappychoice-gitlogue-verification-protocol-empirical-defect-shield-for-unhappy.md",
       "title": "Verification Protocol: Empirical Defect Shield for unhappychoice/gitlogue",
       "repository": "unhappychoice/gitlogue",
-      "source_version": "8901f30a",
-      "content_hash": "42c3157a1959515f287503a2d8c7c7f7da426834357e538b901885293cab348a",
+      "source_version": "40b4dcea",
+      "content_hash": "9cc7a0b15a0fcb0fc95392e6946a391c5f14e54d50ee84f3bdda3e3bba7f077e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T03:22:34.862Z"
+      "persisted_at": "2026-12-23T05:35:19.139Z"
     },
     "rule-9126": {
       "learning_id": "rule-9126",
@@ -309031,9 +309036,9 @@
       "title": "Design Intelligence: unhappychoice-gitlogue-learnings Core Invariants",
       "repository": "unhappychoice-gitlogue-learnings",
       "source_version": "HEAD",
-      "content_hash": "c22e089b2b160699f915bbed313e65131a26d40e58b75db3467596110ade39b7",
+      "content_hash": "b39db0fe342d87165289771a6b836789db04afbff5a0dab317d9dbc25d453862",
       "domain_letter": "F",
-      "persisted_at": "2026-12-18T03:22:52.893Z"
+      "persisted_at": "2026-12-23T05:35:28.342Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue-learnin",
@@ -309043,9 +309048,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for unhappychoice-gitlogue-learnings",
       "repository": "unhappychoice-gitlogue-learnings",
       "source_version": "HEAD",
-      "content_hash": "5dd5e67fc7015e91bb08fcbc5e06c4be77fe3aebdda09602b66e15f6da6793d3",
+      "content_hash": "6adc4fd0606e505606c7460bd69f77d13d74fcf7ec0a39dbc5ecac3d4793c642",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T03:22:53.276Z"
+      "persisted_at": "2026-12-23T05:35:28.627Z"
     },
     "learn-huggingface-efficient-large-model-open-h3-regenerate-2k": {
       "learning_id": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
@@ -346130,8 +346135,8 @@
       "slug": "abue-ammar-tinycast",
       "platform": "github",
       "source_url": "https://github.com/abue-ammar/tinycast",
-      "source_version": "b20ff2ff",
-      "content_hash": "9095aa9f5bb0cef804858ca31912c94cfe94dcc8279ad98b39911c4d8f317a58",
+      "source_version": "847f0606",
+      "content_hash": "2c6f355678c386cc583e8cf8319f4800420f3b2aaf93f1e6a4d4154072a7d0f4",
       "dossier_path": "07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
       "promoted_rules": [
@@ -346179,6 +346184,11 @@
           "number": 15017,
           "title": "Organize tests by feature and add isolated macOS UI tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15575,
+          "title": "font imports and CSS variables; replace Geist_Mono with Inter and update font st",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -346186,7 +346196,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T17:54:34.785Z",
+      "verified_at": "2026-12-23T05:35:21.989Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -346228,10 +346238,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-abue-ammar-tinycast-design-intelligence-abue-ammar-tinycast-core-invariants.md",
       "title": "Design Intelligence: abue-ammar/tinycast Core Invariants",
       "repository": "abue-ammar/tinycast",
-      "source_version": "ec1dd17d",
-      "content_hash": "3bed5c3135d0772e6a76dfa5243efe73ad96f6652f5007421325b547eddb87e8",
+      "source_version": "847f0606",
+      "content_hash": "b94432f4e75539dd267964a27a4a9ea7ab434241d4bb74281a13f8249835085d",
       "domain_letter": "F",
-      "persisted_at": "2026-12-16T06:26:10.460Z"
+      "persisted_at": "2026-12-23T05:35:23.066Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-abue-ammar-tinycast": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-abue-ammar-tinycast",
@@ -346240,10 +346250,10 @@
       "relative_path": "08_VERIFICATION/abue-ammar-tinycast-verification-protocol-empirical-defect-shield-for-abue-ammar.md",
       "title": "Verification Protocol: Empirical Defect Shield for abue-ammar/tinycast",
       "repository": "abue-ammar/tinycast",
-      "source_version": "b20ff2ff",
-      "content_hash": "b064dde936c9679d73474e66e5a67739adcb8a0e7998c1c28ddf538c98a12cae",
+      "source_version": "847f0606",
+      "content_hash": "3f435a6533c2ba307cfd0970fc2cd735c374c35fb0d6517bb3f53240670abdec",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T17:54:36.584Z"
+      "persisted_at": "2026-12-23T05:35:23.401Z"
     },
     "candidate_directive-calendar-stop-re-checking-access-every-minute-without-a-grant": {
       "item_id": "candidate_directive-calendar-stop-re-checking-access-every-minute-without-a-grant",
@@ -346265,9 +346275,9 @@
       "title": "Design Intelligence: abue-ammar-tinycast-learnings Core Invariants",
       "repository": "abue-ammar-tinycast-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd5832869e95f993c19290e335ee6bc2e999f3732a6954e9e497b54f0daf80a0",
+      "content_hash": "d40027936c341fdeed3df4b6b671f0e72967727de91fce1f1308fb1bb20bf8b7",
       "domain_letter": "F",
-      "persisted_at": "2026-12-16T06:26:21.300Z"
+      "persisted_at": "2026-12-23T05:35:31.176Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-abue-ammar-tinycast-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-abue-ammar-tinycast-learnings",
@@ -346277,9 +346287,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for abue-ammar-tinycast-learnings",
       "repository": "abue-ammar-tinycast-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ee3f594b839f11d153635434038e7dd33013c2f30d61de657ccfa9842526e22",
+      "content_hash": "516033f0163b5755615e1bff9f42ece9cb3765c59b61439661c383d54bb50c5d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T17:54:51.035Z"
+      "persisted_at": "2026-12-23T05:35:31.453Z"
     },
     "rule-9924": {
       "learning_id": "rule-9924",
@@ -524390,7 +524400,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
       "source_version": "hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf",
-      "content_hash": "8b12a204092f78a063d92cfe9eb8381e641cd5d5102ae77d908fa056b5cb40c4",
+      "content_hash": "6443f508a219deea796154a3e8c953fda62e714498af7dd06b2957914a1ce197",
       "dossier_path": "07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings.md",
       "promoted_rules": [],
@@ -524399,7 +524409,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T06:43:34.808Z",
+      "verified_at": "2026-12-23T05:35:15.249Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -524416,9 +524426,9 @@
       "title": "Research & Knowledge Intelligence: ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF Core Invariants",
       "repository": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
       "source_version": "hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf",
-      "content_hash": "0fbd196f7621fe1fe06a5fcd61465b3d90454a177db65d5715f6c86af0ad4029",
+      "content_hash": "949a4e920eed60b5ed9e6d29bc9cf250c67dc58f0eaaa801f80ecda3f8d33b40",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T06:43:35.649Z"
+      "persisted_at": "2026-12-23T05:35:15.986Z"
     },
     "candidate_directive-allow-manual-debug-devnets-and-check-every-validator-log-for-panics": {
       "item_id": "candidate_directive-allow-manual-debug-devnets-and-check-every-validator-log-for-panics",
@@ -524440,9 +524450,9 @@
       "title": "Research & Knowledge Intelligence: hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "914abf1bd087f3310b7119ff35a82e34275ff256ed1d29ce72cb785cb2c8b2dd",
+      "content_hash": "e4429581d48258f5f78d8634f06f1a6ec8197fd2e3303584fc7c53a69aa831ec",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T06:44:27.936Z"
+      "persisted_at": "2026-12-23T05:35:29.343Z"
     },
     "rule-14550": {
       "learning_id": "rule-14550",
@@ -562294,6 +562304,58 @@
       "content_hash": "1c42f90f696d09bb1982548583e122bf4e453ab0155a2bdfd636ac4c31df5252",
       "domain_letter": "D",
       "persisted_at": "2026-12-23T05:21:04.596Z"
+    },
+    "rule-15574": {
+      "learning_id": "rule-15574",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15574,
+      "title": "Empirical Invariant Guard in csharp_highlights.scm",
+      "source_url": "https://github.com/unhappychoice/gitlogue",
+      "source_version": "40b4dcea",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T05:35:17.729Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-csharp_highlights-scm": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-csharp_highlights-scm",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8G77-empirical-invariant-guard-in-csharp_highlights-scm.md",
+      "title": "Empirical Invariant Guard in csharp_highlights.scm",
+      "repository": "unhappychoice-gitlogue-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8b5e898557ff54ae85ce7f6a3a265a2191b690b9bd53d02ca4e3b64c500c0256",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-23T05:35:28.004Z"
+    },
+    "rule-15575": {
+      "learning_id": "rule-15575",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15575,
+      "title": "font imports and CSS variables; replace Geist_Mono with Inter and update font st",
+      "source_url": "https://github.com/abue-ammar/tinycast",
+      "source_version": "847f0606",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T05:35:21.989Z"
+    },
+    "candidate_directive-font-imports-and-css-variables-replace-geist_mono-with-inter-and-update-font-st": {
+      "item_id": "candidate_directive-font-imports-and-css-variables-replace-geist_mono-with-inter-and-update-font-st",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8IEH-font-imports-and-css-variables-replace-geist_mono-with-inter-and-update-font-st.md",
+      "title": "font imports and CSS variables; replace Geist_Mono with Inter and update font st",
+      "repository": "abue-ammar-tinycast-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a7e868705183a6e68e660faf27f5378581853e067d1061d05f71afcd0a01e772",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-23T05:35:30.857Z"
     }
   },
   "ai-builder-brain": {

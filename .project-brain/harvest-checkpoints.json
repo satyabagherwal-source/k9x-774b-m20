@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T05:21:04.216Z",
+  "last_updated": "2026-12-23T05:35:22.370Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4731,14 +4731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-unhappychoice-gitlogue",
-      "content_hash": "a1c4d8c71abb756803aa186f862f2ed3c5b02a1ca7d0c386b0f73feeb546c862",
-      "verified_at": "2026-12-18T03:22:33.541Z",
+      "content_hash": "5e5e7c021e1cab7e064f4549e2d3ec7954d6224c5162fdcee500bf571d7ec02a",
+      "verified_at": "2026-12-23T05:35:18.152Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T03:22:33.541Z"
+      "last_updated": "2026-12-23T05:35:18.152Z"
     },
     "FaridSafi/react-native-gifted-chat": {
       "repository": "FaridSafi/react-native-gifted-chat",
@@ -19896,14 +19896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-abue-ammar-tinycast",
-      "content_hash": "9095aa9f5bb0cef804858ca31912c94cfe94dcc8279ad98b39911c4d8f317a58",
-      "verified_at": "2026-12-19T17:54:35.286Z",
+      "content_hash": "2c6f355678c386cc583e8cf8319f4800420f3b2aaf93f1e6a4d4154072a7d0f4",
+      "verified_at": "2026-12-23T05:35:22.369Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T17:54:35.286Z"
+      "last_updated": "2026-12-23T05:35:22.369Z"
     },
     "BaaRai/ARTEX": {
       "repository": "BaaRai/ARTEX",
@@ -22686,14 +22686,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf",
-      "content_hash": "8b12a204092f78a063d92cfe9eb8381e641cd5d5102ae77d908fa056b5cb40c4",
-      "verified_at": "2026-12-17T06:43:35.233Z",
+      "content_hash": "6443f508a219deea796154a3e8c953fda62e714498af7dd06b2957914a1ce197",
+      "verified_at": "2026-12-23T05:35:15.635Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T06:43:35.233Z"
+      "last_updated": "2026-12-23T05:35:15.635Z"
     },
     "Sandflow/dust-research-v1-9b": {
       "repository": "Sandflow/dust-research-v1-9b",

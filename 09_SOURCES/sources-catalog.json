@@ -3073,10 +3073,10 @@
     "repository": "unhappychoice/gitlogue",
     "platform": "github",
     "sourceUrl": "https://github.com/unhappychoice/gitlogue",
-    "sourceVersion": "8901f30a",
+    "sourceVersion": "40b4dcea",
     "license": "ISC",
-    "contentHash": "a1c4d8c71abb756803aa186f862f2ed3c5b02a1ca7d0c386b0f73feeb546c862",
-    "lastHarvestedAt": "2026-12-18T03:22:33.527Z",
+    "contentHash": "5e5e7c021e1cab7e064f4549e2d3ec7954d6224c5162fdcee500bf571d7ec02a",
+    "lastHarvestedAt": "2026-12-23T05:35:18.143Z",
     "learningId": "learn-github-unhappychoice-gitlogue"
   },
   "faridsafi-react-native-gifted-chat": {
@@ -13183,10 +13183,10 @@
     "repository": "abue-ammar/tinycast",
     "platform": "github",
     "sourceUrl": "https://github.com/abue-ammar/tinycast",
-    "sourceVersion": "b20ff2ff",
+    "sourceVersion": "847f0606",
     "license": "NOASSERTION",
-    "contentHash": "9095aa9f5bb0cef804858ca31912c94cfe94dcc8279ad98b39911c4d8f317a58",
-    "lastHarvestedAt": "2026-12-19T17:54:35.276Z",
+    "contentHash": "2c6f355678c386cc583e8cf8319f4800420f3b2aaf93f1e6a4d4154072a7d0f4",
+    "lastHarvestedAt": "2026-12-23T05:35:22.360Z",
     "learningId": "learn-github-abue-ammar-tinycast"
   },
   "baarai-artex": {
@@ -14985,8 +14985,8 @@
     "sourceUrl": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "8b12a204092f78a063d92cfe9eb8381e641cd5d5102ae77d908fa056b5cb40c4",
-    "lastHarvestedAt": "2026-12-17T06:43:35.213Z",
+    "contentHash": "6443f508a219deea796154a3e8c953fda62e714498af7dd06b2957914a1ce197",
+    "lastHarvestedAt": "2026-12-23T05:35:15.626Z",
     "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf"
   },
   "hf-sandflow-dust-research-v1-9b": {

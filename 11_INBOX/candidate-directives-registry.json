@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T05:21:04.596Z",
+  "last_updated": "2026-12-23T05:35:30.857Z",
   "directives": [
     {
       "id": "CD-001",
@@ -182199,6 +182199,46 @@
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
       "date_staged": "2026-12-23",
       "domain_letter": "D"
+    },
+    {
+      "id": "CD-8G77",
+      "directive_title": "Empirical Invariant Guard in csharp_highlights.scm",
+      "source_repo": "unhappychoice-gitlogue-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8G77-empirical-invariant-guard-in-csharp_highlights-scm.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-8IEH",
+      "directive_title": "font imports and CSS variables; replace Geist_Mono with Inter and update font st",
+      "source_repo": "abue-ammar-tinycast-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8IEH-font-imports-and-css-variables-replace-geist_mono-with-inter-and-update-font-st.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-CBA940",
+      "directive_title": "Empirical Invariant Guard in csharp_highlights.scm",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "unhappychoice-gitlogue",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CBA940-empirical-invariant-guard-in-csharp-high.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-REV-F3D28D",
+      "directive_title": "font imports and CSS variables; replace Geist_Mono with Inter and update font st",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "abue-ammar-tinycast",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F3D28D-font-imports-and-css-variables-replace-g.md",
+      "staged_date": "2026-12-23"
     }
   ]
 }

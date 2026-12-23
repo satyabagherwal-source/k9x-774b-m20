@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-5DK0",
-    "timestamp": "2026-12-21T04:33:44.928Z",
-    "repository": "erkamyaman/rust-anything",
-    "learningId": "learn-github-erkamyaman-rust-anything",
-    "contentHash": "d9801b7f81d27601ce63fcf5a59b14fe4c4e4fb97be9fba3f528489d5eb0a278",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-KC7C",
-    "timestamp": "2026-12-21T04:45:23.016Z",
-    "repository": "xevrion/hatchzip",
-    "learningId": "learn-github-xevrion-hatchzip",
-    "contentHash": "b1fb6624a5e4bd7fc4b8064d471acc093729a83d8fc53a5f9a741cfa292a9f0c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-KEA9",
-    "timestamp": "2026-12-21T04:45:25.713Z",
-    "repository": "webrecorder/pywb",
-    "learningId": "learn-github-webrecorder-pywb",
-    "contentHash": "dfca77726ed57f27cefd556e90d277f4b04808e2c2802af96d3682aa77314391",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-KFB0",
     "timestamp": "2026-12-21T04:45:27.036Z",
     "repository": "msasikanth/twine",
@@ -7490,6 +7445,51 @@
     "repository": "tickernelz/opencode-mem",
     "learningId": "learn-github-tickernelz-opencode-mem",
     "contentHash": "c5238eea9d0fb27d824f2de75f33ae21d1b5d6d52e827721264d04425ae17d21",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-86N7",
+    "timestamp": "2026-12-23T05:35:15.619Z",
+    "repository": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf",
+    "contentHash": "6443f508a219deea796154a3e8c953fda62e714498af7dd06b2957914a1ce197",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-88L5",
+    "timestamp": "2026-12-23T05:35:18.137Z",
+    "repository": "unhappychoice/gitlogue",
+    "learningId": "learn-github-unhappychoice-gitlogue",
+    "contentHash": "5e5e7c021e1cab7e064f4549e2d3ec7954d6224c5162fdcee500bf571d7ec02a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-8BUA",
+    "timestamp": "2026-12-23T05:35:22.354Z",
+    "repository": "abue-ammar/tinycast",
+    "learningId": "learn-github-abue-ammar-tinycast",
+    "contentHash": "2c6f355678c386cc583e8cf8319f4800420f3b2aaf93f1e6a4d4154072a7d0f4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

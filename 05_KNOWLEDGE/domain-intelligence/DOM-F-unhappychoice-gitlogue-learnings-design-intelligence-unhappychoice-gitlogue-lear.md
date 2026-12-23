@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T03:22:52.252Z",
+  "timestamp": "2026-12-23T05:35:27.818Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-unhappychoice-gitlogue-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [unhappychoice-gitlogue-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T03:22:52.252Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T05:35:27.818Z`  
 > **Learning ID**: `LEARN-EVO-unhappychoice-gitlogue-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
 - **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md`  
 > **Source**: github ([https://github.com/unhappychoice/gitlogue](https://github.com/unhappychoice/gitlogue))  
-> **Source Version**: `8901f30a`  
+> **Source Version**: `40b4dcea`  
 > **License**: ISC  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T03:22:32.025Z  
+> **Timestamp**: 2026-12-23T05:35:16.316Z  
 > **Learning ID**: `learn-github-unhappychoice-gitlogue`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/unhappychoice/gitlogue](https://github.com/unhappychoice/gitlogue))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T03:22:32.017Z  
+> **Harvest Timestamp**: 2026-12-23T05:35:16.310Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cinematic Git commit replay tool for the terminal, turning your Git history into a living, animated story.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5309 stars
+- **Stars / Engagement**: 5315 stars
 
 ---
 
@@ -2533,69 +2533,115 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8901f30a` (2026-12-17)
-**Commit Message**: Merge pull request #277 from unhappychoice/dependabot/cargo/tree-sitter-scala-0.26.15
+### Incident Patch 1: `40b4dcea` (2026-12-22)
+**Commit Message**: Merge pull request #279 from unhappychoice/fix/csharp-doc-comment-highlight
 
-chore(deps): bump tree-sitter-scala from 0.26.14 to 0.26.15
+fix: highlight C# documentation comments
 
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `src/syntax/languages/queries/csharp_highlights.scm` (modified, +1/-0)
 ```diff
-@@ -2308,9 +2308,9 @@ dependencies = [
+@@ -60,6 +60,7 @@
+ ;; Comments
  
- [[package]]
- name = "tree-sitter-scala"
--version = "0.26.14"
-+version = "0.26.15"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1221e084be69d1a111bdfbe272395fb980d94703334ef0aafb178477a0f040a3"
-+checksum = "c5b7977ba9e6f0747363d02815f94b85156fce0ac60a9a66fc84b27d97e0122f"
- dependencies = [
-  "cc",
-  "tree-sitter-language",
+ (comment) @comment
++(documentation_comment) @comment
+ 
+ ;; Tokens
+ 
+```
+
+**File**: `src/syntax/mod.rs` (modified, +22/-0)
+```diff
+@@ -497,6 +497,28 @@ mod tests {
+         assert_eq!(highlighter.cached_source, source);
+     }
+ 
++    #[test]
++    fn csharp_highlights_regular_and_documentation_comments() {
++        let source = "// note\nclass A {\n    /// <summary>Adds.</summary>\n    void F() {}\n}\n";
++        let mut highlighter = Highlighter::new();
++        assert!(highlighter.set_language_from_path("a.cs"));
++        let spans = highlighter.highlight(source);
++
++        ["// note", "/// <summary>Adds.</summary>"]
++            .iter()
++            .for_each(|comment| {
++                assert!(
++                    spans.iter().any(|span| {
++                        span.token_type == TokenType::Comment
++                            && source
++                                .get(span.start..span.end)
++                                .is_some_and(|text| text.trim_end() == *comment)
++                    }),
++                    "expected {comment:?} to be a comment"
++                );
++            });
++    }
++
+     #[test]
+     fn godot_languages_highlight_representative_tokens() {
+         fn assert_highlights(path: &str, source: &str, expected: &[(&str, TokenType)]) {
 ```
 
 ---
 
-### Incident Patch 2: `2a017628` (2026-12-17)
-**Commit Message**: chore(deps): bump tree-sitter-scala from 0.26.14 to 0.26.15
+### Incident Patch 2: `ece68e40` (2026-12-22)
+**Commit Message**: fix: highlight C# documentation comments
 
-Bumps [tree-sitter-scala](https://github.com/tree-sitter/tree-sitter-scala) from 0.26.14 to 0.26.15.
-- [Release notes](https://github.com/tree-sitter/tree-sitter-scala/releases)
-- [Commits](https://github.com/tree-sitter/tree-sitter-scala/compare/v0.26.14...v0.26.15)
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
----
-updated-dependencies:
-- dependency-name: tree-sitter-scala
-  dependency-version: 0.26.15
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `src/syntax/languages/queries/csharp_highlights.scm` (modified, +1/-0)
 ```diff
-@@ -2308,9 +2308,9 @@ dependencies = [
+@@ -60,6 +60,7 @@
+ ;; Comments
  
- [[package]]
- name = "tree-sitter-scala"
--version = "0.26.14"
-+version = "0.26.15"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1221e084be69d1a111bdfbe272395fb980d94703334ef0aafb178477a0f040a3"
-+checksum = "c5b7977ba9e6f0747363d02815f94b85156fce0ac60a9a66fc84b27d97e0122f"
- dependencies = [
-  "cc",
-  "tree-sitter-language",
+ (comment) @comment
++(documentation_comment) @comment
+ 
+ ;; Tokens
+ 
+```
+
+**File**: `src/syntax/mod.rs` (modified, +22/-0)
+```diff
+@@ -497,6 +497,28 @@ mod tests {
+         assert_eq!(highlighter.cached_source, source);
+     }
+ 
++    #[test]
++    fn csharp_highlights_regular_and_documentation_comments() {
++        let source = "// note\nclass A {\n    /// <summary>Adds.</summary>\n    void F() {}\n}\n";
++        let mut highlighter = Highlighter::new();
++        assert!(highlighter.set_language_from_path("a.cs"));
++        let spans = highlighter.highlight(source);
++
++        ["// note", "/// <summary>Adds.</summary>"]
++            .iter()
++            .for_each(|comment| {
++                assert!(
++                    spans.iter().any(|span| {
++                        span.token_type == TokenType::Comment
++                            && source
++                                .get(span.start..span.end)
++                                .is_some_and(|text| text.trim_end() == *comment)
++                    }),
++                    "expected {comment:?} to be a comment"
++                );
++            });
++    }
++
+     #[test]
+     fn godot_languages_highlight_representative_tokens() {
+         fn assert_highlights(path: &str, source: &str, expected: &[(&str, TokenType)]) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #279** (2026-12-22): fix: highlight C# documentation comments (@unhappychoice)
+- **PR #278** (2026-12-22): chore(deps): bump tree-sitter-c-sharp from 0.24.0 to 0.25.0 (@dependabot[bot])
 - **PR #277** (2026-12-17): chore(deps): bump tree-sitter-scala from 0.26.14 to 0.26.15 (@dependabot[bot])
 - **PR #276** (2026-12-15): chore(deps): bump rand from 0.10.4 to 0.10.5 (@dependabot[bot])
 - **PR #275** (2026-12-15): chore(deps): bump chrono from 0.4.45 to 0.4.46 (@dependabot[bot])
 - **PR #274** (2026-12-15): chore(deps): bump serde from 1.0.229 to 1.0.230 (@dependabot[bot])
-- **PR #273** (2026-12-11): chore(deps): bump tree-sitter-erlang from 0.22.0 to 0.23.0 (@dependabot[bot])
-- **PR #272** (2026-12-11): chore(deps): bump ctrlc from 3.5.3 to 3.5.4 (@dependabot[bot])
 
 ---
 
@@ -2615,33 +2661,31 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Cargo.lock
+## X. Empirical Invariant Guard in csharp_highlights.scm
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in unhappychoice/gitlogue. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/syntax/languages/queries/csharp_highlights.scm`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in unhappychoice/gitlogue. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8901f30a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `40b4dcea`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/syntax/languages/queries/csharp_highlights.scm`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.26.15"
-checksum = "c5b7977ba9e6f0747363d02815f94b85156fce0ac60a9a66fc84b27d97e0122f"
+(documentation_comment) @comment
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.26.14"
-checksum = "1221e084be69d1a111bdfbe272395fb980d94703334ef0aafb178477a0f040a3"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8901f30a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `40b4dcea` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

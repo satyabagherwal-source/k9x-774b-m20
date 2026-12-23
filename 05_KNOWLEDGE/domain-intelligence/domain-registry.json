@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T05:22:24.422Z",
+  "last_updated": "2026-12-23T05:35:31.176Z",
   "total_records": 4665,
   "domains": {
     "A": {
@@ -32362,8 +32362,8 @@
       "title": "Design Intelligence: unhappychoice/gitlogue Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-unhappychoice-gitlogue-design-intelligence-unhappychoice-gitlogue-core-invariant.md",
       "repository": "unhappychoice/gitlogue",
-      "content_hash": "35701c49e1e00c6af785b8bf13a9e002a808f774a3d4b73f0e65544d996cbc16",
-      "created_at": "2026-12-18T03:22:34.479Z"
+      "content_hash": "fd7b762514d9d881e237ef931c79589a573282747061293fc3fd5d07414a8595",
+      "created_at": "2026-12-23T05:35:18.824Z"
     },
     "domain_intelligence-design-intelligence-unhappychoice-gitlogue-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-unhappychoice-gitlogue-learnings-core-invariants",
@@ -32371,8 +32371,8 @@
       "title": "Design Intelligence: unhappychoice-gitlogue-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-unhappychoice-gitlogue-learnings-design-intelligence-unhappychoice-gitlogue-lear.md",
       "repository": "unhappychoice-gitlogue-learnings",
-      "content_hash": "c22e089b2b160699f915bbed313e65131a26d40e58b75db3467596110ade39b7",
-      "created_at": "2026-12-18T03:22:52.893Z"
+      "content_hash": "b39db0fe342d87165289771a6b836789db04afbff5a0dab317d9dbc25d453862",
+      "created_at": "2026-12-23T05:35:28.342Z"
     },
     "domain_intelligence-technical-construction-intelligence-spartan-ng-spartan-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-spartan-ng-spartan-core-invariants",
@@ -41874,8 +41874,8 @@
       "title": "Design Intelligence: abue-ammar/tinycast Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-abue-ammar-tinycast-design-intelligence-abue-ammar-tinycast-core-invariants.md",
       "repository": "abue-ammar/tinycast",
-      "content_hash": "3bed5c3135d0772e6a76dfa5243efe73ad96f6652f5007421325b547eddb87e8",
-      "created_at": "2026-12-16T06:26:10.460Z"
+      "content_hash": "b94432f4e75539dd267964a27a4a9ea7ab434241d4bb74281a13f8249835085d",
+      "created_at": "2026-12-23T05:35:23.066Z"
     },
     "domain_intelligence-design-intelligence-abue-ammar-tinycast-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-abue-ammar-tinycast-learnings-core-invariants",
@@ -41883,8 +41883,8 @@
       "title": "Design Intelligence: abue-ammar-tinycast-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-abue-ammar-tinycast-learnings-design-intelligence-abue-ammar-tinycast-learnings-.md",
       "repository": "abue-ammar-tinycast-learnings",
-      "content_hash": "dd5832869e95f993c19290e335ee6bc2e999f3732a6954e9e497b54f0daf80a0",
-      "created_at": "2026-12-16T06:26:21.300Z"
+      "content_hash": "d40027936c341fdeed3df4b6b671f0e72967727de91fce1f1308fb1bb20bf8b7",
+      "created_at": "2026-12-23T05:35:31.176Z"
     },
     "domain_intelligence-architecture-intelligence-sfu-db-connector-x-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sfu-db-connector-x-core-invariants",
@@ -76584,8 +76584,8 @@
       "title": "Research & Knowledge Intelligence: ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-research-knowledge-intelligence-ukisa.md",
       "repository": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
-      "content_hash": "0fbd196f7621fe1fe06a5fcd61465b3d90454a177db65d5715f6c86af0ad4029",
-      "created_at": "2026-12-17T06:43:35.649Z"
+      "content_hash": "949a4e920eed60b5ed9e6d29bc9cf250c67dc58f0eaaa801f80ecda3f8d33b40",
+      "created_at": "2026-12-23T05:35:15.986Z"
     },
     "DOM-D-FAF29C6C": {
       "record_id": "DOM-D-FAF29C6C",
@@ -76635,8 +76635,8 @@
       "title": "Research & Knowledge Intelligence: hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings-research-knowledge-intellig.md",
       "repository": "hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings",
-      "content_hash": "914abf1bd087f3310b7119ff35a82e34275ff256ed1d29ce72cb785cb2c8b2dd",
-      "created_at": "2026-12-17T06:44:27.936Z"
+      "content_hash": "e4429581d48258f5f78d8634f06f1a6ec8197fd2e3303584fc7c53a69aa831ec",
+      "created_at": "2026-12-23T05:35:29.343Z"
     },
     "domain_intelligence-content-information-intelligence-neuron-core-neuron-ai-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-neuron-core-neuron-ai-core-invariants",
