@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T02:07:24.928Z",
-  "total_cycles_completed": 20148,
-  "total_learnings_persisted": 20148,
+  "last_updated": "2026-12-24T02:20:45.471Z",
+  "total_cycles_completed": 20149,
+  "total_learnings_persisted": 20149,
   "total_rules_promoted": 16980,
   "history": [
-    {
-      "timestamp": "2026-12-23T07:31:13.739Z",
-      "repository": "higurashi-ai/Haru-4B",
-      "learningId": "learn-huggingface-higurashi-ai-haru-4b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T07:31:30.826Z",
       "repository": "rerun-io/rerun",
@@ -1403,6 +1396,13 @@
       "repository": "ClementTsang/bottom",
       "learningId": "learn-github-clementtsang-bottom",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T02:20:45.471Z",
+      "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T02:07:33.936Z",
-    "lastVerified": "2026-12-24T02:07:33.936Z",
+    "lastChecked": "2026-12-24T02:20:54.233Z",
+    "lastVerified": "2026-12-24T02:20:54.233Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -111,9 +111,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-24T01:24:39.706Z",
+    "lastChecked": "2026-12-24T02:20:54.225Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-24T01:24:39.706Z"
+    "lastVerified": "2026-12-24T02:20:54.225Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -973,9 +973,9 @@
   "provablehq-snarkos": {
     "name": "snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
-    "lastChecked": "2026-12-23T19:15:42.182Z",
+    "lastChecked": "2026-12-24T02:20:49.319Z",
     "revisionIdentifier": "7af8b57a",
-    "lastVerified": "2026-12-23T19:15:42.182Z"
+    "lastVerified": "2026-12-24T02:20:49.319Z"
   },
   "clockworklabs-spacetimedb": {
     "name": "SpacetimeDB",
@@ -2713,5 +2713,50 @@
     "lastChecked": "2026-12-24T02:07:31.448Z",
     "revisionIdentifier": "bae78b18",
     "lastVerified": "2026-12-24T02:07:31.448Z"
+  },
+  "orf-gping": {
+    "name": "gping",
+    "officialUrl": "https://github.com/orf/gping",
+    "lastChecked": "2026-12-24T02:20:39.230Z",
+    "revisionIdentifier": "32c80e01",
+    "lastVerified": "2026-12-24T02:20:39.230Z"
+  },
+  "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf": {
+    "name": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+    "officialUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T02:20:41.879Z",
+    "lastVerified": "2026-12-24T02:20:41.879Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
+    "contentHash": "23c8f3633985a52494d2912a09e21939374b1046264acab6c17db179df8885fc",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "devhubapp-devhub": {
+    "name": "devhub",
+    "officialUrl": "https://github.com/devhubapp/devhub",
+    "lastChecked": "2026-12-24T02:20:44.254Z",
+    "revisionIdentifier": "1d0d66a3",
+    "lastVerified": "2026-12-24T02:20:44.254Z"
+  },
+  "aliyuncontainerservice-pouch": {
+    "name": "pouch",
+    "officialUrl": "https://github.com/AliyunContainerService/pouch",
+    "lastChecked": "2026-12-24T02:20:46.949Z",
+    "revisionIdentifier": "ba854f2d",
+    "lastVerified": "2026-12-24T02:20:46.949Z"
+  },
+  "vasu-devs-justhireme": {
+    "name": "JustHireMe",
+    "officialUrl": "https://github.com/vasu-devs/JustHireMe",
+    "lastChecked": "2026-12-24T02:20:51.751Z",
+    "revisionIdentifier": "70d811de",
+    "lastVerified": "2026-12-24T02:20:51.751Z"
   }
 }

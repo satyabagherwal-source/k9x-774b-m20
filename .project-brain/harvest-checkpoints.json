@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T02:07:24.931Z",
+  "last_updated": "2026-12-24T02:20:45.475Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -770,14 +770,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
-      "content_hash": "5b3d49b4af7187e680941d25b9905682552c8e42a517c000ca5d829a1124de68",
-      "verified_at": "2026-12-19T04:31:25.020Z",
+      "content_hash": "23c8f3633985a52494d2912a09e21939374b1046264acab6c17db179df8885fc",
+      "verified_at": "2026-12-24T02:20:45.474Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T04:31:25.020Z"
+      "last_updated": "2026-12-24T02:20:45.474Z"
     },
     "unsloth/Qwen3.8-27B-GGUF": {
       "repository": "unsloth/Qwen3.8-27B-GGUF",

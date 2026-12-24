@@ -615,8 +615,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "5b3d49b4af7187e680941d25b9905682552c8e42a517c000ca5d829a1124de68",
-    "lastHarvestedAt": "2026-12-19T04:31:24.999Z",
+    "contentHash": "23c8f3633985a52494d2912a09e21939374b1046264acab6c17db179df8885fc",
+    "lastHarvestedAt": "2026-12-24T02:20:45.464Z",
     "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf"
   },
   "hf-facebook-sam3": {
