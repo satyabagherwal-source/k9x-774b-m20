@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T14:28:43.419Z",
-    "lastVerified": "2026-12-24T14:28:43.419Z",
+    "lastChecked": "2026-12-24T14:42:19.009Z",
+    "lastVerified": "2026-12-24T14:42:19.009Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -111,9 +111,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-24T13:23:38.743Z",
+    "lastChecked": "2026-12-24T14:42:18.486Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-24T13:23:38.743Z"
+    "lastVerified": "2026-12-24T14:42:18.486Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1820,9 +1820,9 @@
   "tailscale-tailscale": {
     "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
-    "lastChecked": "2026-12-24T05:16:43.826Z",
+    "lastChecked": "2026-12-24T14:42:13.193Z",
     "revisionIdentifier": "71dd0c84",
-    "lastVerified": "2026-12-24T05:16:43.826Z"
+    "lastVerified": "2026-12-24T14:42:13.193Z"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -5086,5 +5086,60 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mlua-rs-mlua": {
+    "name": "mlua",
+    "officialUrl": "https://github.com/mlua-rs/mlua",
+    "lastChecked": "2026-12-24T14:42:03.111Z",
+    "revisionIdentifier": "cbd45a79",
+    "lastVerified": "2026-12-24T14:42:03.111Z"
+  },
+  "hf-openai-clip-vit-base-patch32": {
+    "name": "openai/clip-vit-base-patch32",
+    "officialUrl": "https://huggingface.co/openai/clip-vit-base-patch32",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T14:42:06.054Z",
+    "lastVerified": "2026-12-24T14:42:06.054Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
+    "contentHash": "4a1f74be8fa520ee7ed937017e73cb9b887ba94cf9960b8993e513f7108fe69c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "shoutem-ui": {
+    "name": "shoutem/ui",
+    "officialUrl": "https://github.com/shoutem/ui",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-24T14:42:13.804Z",
+    "lastVerified": "2026-12-24T14:42:13.804Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-shoutem-ui",
+    "contentHash": "c86fdf03ee94aba9dc125e9f1291738451a93ac2105885022c4eef2058750dc1",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "decodingai-magazine-llm-twin-course": {
+    "name": "llm-twin-course",
+    "officialUrl": "https://github.com/decodingai-magazine/llm-twin-course",
+    "lastChecked": "2026-12-24T14:42:10.605Z",
+    "revisionIdentifier": "04e12f37",
+    "lastVerified": "2026-12-24T14:42:10.605Z"
+  },
+  "apache-zookeeper": {
+    "name": "zookeeper",
+    "officialUrl": "https://github.com/apache/zookeeper",
+    "lastChecked": "2026-12-24T14:42:15.905Z",
+    "revisionIdentifier": "2af57286",
+    "lastVerified": "2026-12-24T14:42:15.905Z"
   }
 }

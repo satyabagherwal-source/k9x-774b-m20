@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T14:28:52.962Z",
+  "last_updated": "2026-12-24T14:42:23.750Z",
   "total_records": 4731,
   "domains": {
     "A": {
@@ -17106,8 +17106,8 @@
       "title": "Research & Knowledge Intelligence: openai/clip-vit-base-patch32 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-clip-vit-base-patch32-research-knowledge-intelligence-openai-clip-vit-.md",
       "repository": "openai/clip-vit-base-patch32",
-      "content_hash": "24cbd656175b0fcfae3af76a3cf24b2fb878e600c909ad33a6af707cdb015a84",
-      "created_at": "2026-12-19T16:42:53.380Z"
+      "content_hash": "63496f0bb55e66026d73c6f12492efe11b4b4ff03f58e41c1de83a2b752b0c18",
+      "created_at": "2026-12-24T14:42:07.509Z"
     },
     "domain_intelligence-technical-construction-intelligence-beclab-olares-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-beclab-olares-core-invariants",
@@ -17166,8 +17166,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-clip-vit-base-patch32-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-clip-vit-base-patch32-learnings-research-knowledge-intelligence-hf-ope.md",
       "repository": "hf-openai-clip-vit-base-patch32-learnings",
-      "content_hash": "9c8e79c5a26ea5e20139ab330b4f1e611453fd3a82de6a3dfbd85e595a4d3b83",
-      "created_at": "2026-12-19T16:43:12.137Z"
+      "content_hash": "b4b0868589fb75fddd80e5c4a9eab61a2912df8f5bbb4b86c22fb0ea746318a5",
+      "created_at": "2026-12-24T14:42:19.677Z"
     },
     "domain_intelligence-technical-construction-intelligence-beclab-olares-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-beclab-olares-learnings-core-invariants",
@@ -32008,8 +32008,8 @@
       "title": "Technical Construction Intelligence: shoutem/ui Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shoutem-ui-technical-construction-intelligence-shoutem-ui-core-invariants.md",
       "repository": "shoutem/ui",
-      "content_hash": "e60e84f5119311bc39c00e36b83ad4484e47f0c669784c4487fd3e5ae2dc6fb9",
-      "created_at": "2026-11-18T01:02:34.872Z"
+      "content_hash": "5d23bc547016148527bbd60d4b3c727756851d3569826c691b488ab211840615",
+      "created_at": "2026-12-24T14:42:15.869Z"
     },
     "DOM-F-F03E14A5": {
       "record_id": "DOM-F-F03E14A5",
@@ -32128,8 +32128,8 @@
       "title": "Technical Construction Intelligence: shoutem-ui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shoutem-ui-learnings-technical-construction-intelligence-shoutem-ui-learnings-co.md",
       "repository": "shoutem-ui-learnings",
-      "content_hash": "ce079ccfcc440b19518577dbaea0962adaba1652b64d22165114325ec2cfc557",
-      "created_at": "2026-11-18T01:04:23.456Z"
+      "content_hash": "b5ee45671fe18d6cec07475077a294c2709e1a7523af428b8b865aefa105effd",
+      "created_at": "2026-12-24T14:42:21.628Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nemotron-3-diarization-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nemotron-3-diarization-core-invariants",
@@ -81138,8 +81138,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "8824869277e8500e511bcf4d1c4ade0c880be70943aae17492ee14eeec73953d",
-      "created_at": "2026-12-24T13:04:55.376Z"
+      "content_hash": "dcf4e23f2884d595c82df658f773ee72c8261780f1834f6e07f1f8e1ec240280",
+      "created_at": "2026-12-24T14:42:23.750Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

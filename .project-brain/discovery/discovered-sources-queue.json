@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T14:28:51.954Z",
+  "updated_at": "2026-12-24T14:42:20.837Z",
   "stats": {
-    "total_discovered": 22480,
-    "approved_pending_harvest": 21383,
+    "total_discovered": 22484,
+    "approved_pending_harvest": 21387,
     "harvested_count": 0,
     "rejected_count": 1097,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21317,
+      "COMMUNITY_AND_EXPERT": 21321,
       "OFFICIAL_DOCUMENTATION": 685,
       "STANDARDS_AND_SPECIFICATIONS": 261,
       "ENGINEERING_BLOGS": 16,
@@ -486913,6 +486913,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
         "fileName": "trufflesecurity-trufflehog-learnings.md"
+      }
+    },
+    "SRC-59FE6BF5A62A": {
+      "id": "SRC-59FE6BF5A62A",
+      "url": "https://registry.npmjs.org/react-native-svg/-/react-native-svg-15.11.2.tgz",
+      "title": "https://registry.npmjs.org/react-native-svg/-/react-native-svg-15.11.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T14:42:20.267Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shoutem-ui-learnings.md",
+        "fileName": "shoutem-ui-learnings.md"
+      }
+    },
+    "SRC-CCF5E4A47E7B": {
+      "id": "SRC-CCF5E4A47E7B",
+      "url": "https://registry.yarnpkg.com/react-native-svg/-/react-native-svg-15.16.1.tgz",
+      "title": "https://registry.yarnpkg.com/react-native-svg/-/react-native-svg-15.16.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T14:42:20.451Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shoutem-ui-learnings.md",
+        "fileName": "shoutem-ui-learnings.md"
+      }
+    },
+    "SRC-8F08EAB9C7F3": {
+      "id": "SRC-8F08EAB9C7F3",
+      "url": "https://registry.npmjs.org/warn-once/-/warn-once-0.1.1.tgz",
+      "title": "https://registry.npmjs.org/warn-once/-/warn-once-0.1.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T14:42:20.650Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shoutem-ui-learnings.md",
+        "fileName": "shoutem-ui-learnings.md"
+      }
+    },
+    "SRC-976BFD0B3311": {
+      "id": "SRC-976BFD0B3311",
+      "url": "https://registry.npmjs.org/whatwg-fetch/-/whatwg-fetch-3.6.20.tgz",
+      "title": "https://registry.npmjs.org/whatwg-fetch/-/whatwg-fetch-3.6.20.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T14:42:20.837Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shoutem-ui-learnings.md",
+        "fileName": "shoutem-ui-learnings.md"
       }
     }
   }

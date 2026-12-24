@@ -1095,8 +1095,8 @@
     "sourceUrl": "https://huggingface.co/openai/clip-vit-base-patch32",
     "sourceVersion": "hf-openai-clip-vit-base-patch32",
     "license": "Open-Source",
-    "contentHash": "973dddce88579eb320ccd8488c94eb1a4680e7b0445814abea76a57d5dca3c14",
-    "lastHarvestedAt": "2026-12-19T16:42:52.923Z",
+    "contentHash": "4a1f74be8fa520ee7ed937017e73cb9b887ba94cf9960b8993e513f7108fe69c",
+    "lastHarvestedAt": "2026-12-24T14:42:07.110Z",
     "learningId": "learn-huggingface-openai-clip-vit-base-patch32"
   },
   "hf-sentence-transformers-all-mpnet-base-v2": {
@@ -6053,10 +6053,10 @@
     "repository": "shoutem/ui",
     "platform": "github",
     "sourceUrl": "https://github.com/shoutem/ui",
-    "sourceVersion": "101f9805",
+    "sourceVersion": "0e7e547b",
     "license": "NOASSERTION",
-    "contentHash": "ae4a8d89db6dbebf97a990b5adf34fea80f19815d8b3af10bd3d7f6dd951e021",
-    "lastHarvestedAt": "2026-11-18T01:02:34.334Z",
+    "contentHash": "c86fdf03ee94aba9dc125e9f1291738451a93ac2105885022c4eef2058750dc1",
+    "lastHarvestedAt": "2026-12-24T14:42:15.118Z",
     "learningId": "learn-github-shoutem-ui"
   },
   "databricks-click": {

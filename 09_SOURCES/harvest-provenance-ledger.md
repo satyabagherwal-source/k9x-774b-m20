@@ -21620,3 +21620,5 @@ Every entry in this ledger must capture:
 | `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `92b68869` | Multi-dimensional audit evidence | 2026-12-24T14:28:25.935Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `de08ba54` | Multi-dimensional audit evidence | 2026-12-24T14:28:35.538Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `7168becd` | Multi-dimensional audit evidence | 2026-12-24T14:28:39.067Z |
+| `learn-huggingface-openai-clip-vit-base-patch32` | `https://huggingface.co/openai/clip-vit-base-patch32` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-24T14:42:07.110Z |
+| `learn-github-shoutem-ui` | `https://github.com/shoutem/ui` | `0e7e547b` | Multi-dimensional audit evidence | 2026-12-24T14:42:15.118Z |

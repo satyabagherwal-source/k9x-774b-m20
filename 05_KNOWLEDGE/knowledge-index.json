@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T14:28:53.391Z",
+  "last_updated": "2026-12-24T14:42:24.067Z",
   "total_verified_learnings": 9402,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -236691,7 +236691,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai/clip-vit-base-patch32",
       "source_version": "hf-openai-clip-vit-base-patch32",
-      "content_hash": "973dddce88579eb320ccd8488c94eb1a4680e7b0445814abea76a57d5dca3c14",
+      "content_hash": "4a1f74be8fa520ee7ed937017e73cb9b887ba94cf9960b8993e513f7108fe69c",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-clip-vit-base-patch32-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-clip-vit-base-patch32-learnings.md",
       "promoted_rules": [
@@ -236711,7 +236711,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T16:42:52.407Z",
+      "verified_at": "2026-12-24T14:42:06.695Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236728,9 +236728,9 @@
       "title": "Research & Knowledge Intelligence: openai/clip-vit-base-patch32 Core Invariants",
       "repository": "openai/clip-vit-base-patch32",
       "source_version": "hf-openai-clip-vit-base-patch32",
-      "content_hash": "24cbd656175b0fcfae3af76a3cf24b2fb878e600c909ad33a6af707cdb015a84",
+      "content_hash": "63496f0bb55e66026d73c6f12492efe11b4b4ff03f58e41c1de83a2b752b0c18",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T16:42:53.380Z"
+      "persisted_at": "2026-12-24T14:42:07.509Z"
     },
     "learn-github-beclab-olares": {
       "learning_id": "learn-github-beclab-olares",
@@ -236954,9 +236954,9 @@
       "title": "Research & Knowledge Intelligence: hf-openai-clip-vit-base-patch32-learnings Core Invariants",
       "repository": "hf-openai-clip-vit-base-patch32-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c8e79c5a26ea5e20139ab330b4f1e611453fd3a82de6a3dfbd85e595a4d3b83",
+      "content_hash": "b4b0868589fb75fddd80e5c4a9eab61a2912df8f5bbb4b86c22fb0ea746318a5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T16:43:12.137Z"
+      "persisted_at": "2026-12-24T14:42:19.677Z"
     },
     "candidate_directive-docs-clarify-1-12-8-upgrade-guide": {
       "item_id": "candidate_directive-docs-clarify-1-12-8-upgrade-guide",
@@ -307302,11 +307302,16 @@
       "slug": "shoutem-ui",
       "platform": "github",
       "source_url": "https://github.com/shoutem/ui",
-      "source_version": "101f9805",
-      "content_hash": "ae4a8d89db6dbebf97a990b5adf34fea80f19815d8b3af10bd3d7f6dd951e021",
+      "source_version": "0e7e547b",
+      "content_hash": "c86fdf03ee94aba9dc125e9f1291738451a93ac2105885022c4eef2058750dc1",
       "dossier_path": "07_PROJECT_LEARNING/shoutem-ui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/shoutem-ui-learnings.md",
       "promoted_rules": [
+        {
+          "number": 7973,
+          "title": "Empirical Invariant Guard in package.json",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
         {
           "number": 9097,
           "title": "Invariant Subtraction of Multi-Axis Box Constraints Under Loose Nullability",
@@ -307328,7 +307333,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-18T01:02:34.162Z",
+      "verified_at": "2026-12-24T14:42:14.713Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -307422,10 +307427,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shoutem-ui-technical-construction-intelligence-shoutem-ui-core-invariants.md",
       "title": "Technical Construction Intelligence: shoutem/ui Core Invariants",
       "repository": "shoutem/ui",
-      "source_version": "101f9805",
-      "content_hash": "e60e84f5119311bc39c00e36b83ad4484e47f0c669784c4487fd3e5ae2dc6fb9",
+      "source_version": "0e7e547b",
+      "content_hash": "5d23bc547016148527bbd60d4b3c727756851d3569826c691b488ab211840615",
       "domain_letter": "H",
-      "persisted_at": "2026-11-18T01:02:34.872Z"
+      "persisted_at": "2026-12-24T14:42:15.869Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-shoutem-ui": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-shoutem-ui",
@@ -307434,10 +307439,10 @@
       "relative_path": "08_VERIFICATION/shoutem-ui-verification-protocol-empirical-defect-shield-for-shoutem-ui.md",
       "title": "Verification Protocol: Empirical Defect Shield for shoutem/ui",
       "repository": "shoutem/ui",
-      "source_version": "101f9805",
-      "content_hash": "dd255a87d7a3a58d8af79f6d549dfcb3fdb1eee4c6f7c76561760fe1a485306a",
+      "source_version": "0e7e547b",
+      "content_hash": "c5c5297a3fa959b0d0c726697bc43d3ad8377f7bb54779dc65f9c7ef6805d09c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-18T01:02:35.001Z"
+      "persisted_at": "2026-12-24T14:42:16.191Z"
     },
     "candidate_directive-unified-quantization-metadata-and-output-tensor-guard": {
       "item_id": "candidate_directive-unified-quantization-metadata-and-output-tensor-guard",
@@ -307495,9 +307500,9 @@
       "title": "Technical Construction Intelligence: shoutem-ui-learnings Core Invariants",
       "repository": "shoutem-ui-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce079ccfcc440b19518577dbaea0962adaba1652b64d22165114325ec2cfc557",
+      "content_hash": "b5ee45671fe18d6cec07475077a294c2709e1a7523af428b8b865aefa105effd",
       "domain_letter": "H",
-      "persisted_at": "2026-11-18T01:04:23.456Z"
+      "persisted_at": "2026-12-24T14:42:21.628Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-shoutem-ui-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-shoutem-ui-learnings",
@@ -307507,9 +307512,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for shoutem-ui-learnings",
       "repository": "shoutem-ui-learnings",
       "source_version": "HEAD",
-      "content_hash": "04fd70162b0f525e8fe555338c5680222b39f5d24e2c69aa44951c5250c3de33",
+      "content_hash": "ff011cb47684e2051d5fc9db49d372e990f73bd6b96e533c562d4c61c1b00644",
       "domain_letter": "K",
-      "persisted_at": "2026-11-18T01:04:23.641Z"
+      "persisted_at": "2026-12-24T14:42:21.944Z"
     },
     "candidate_directive-proxy-forward-http-streamable-mcp": {
       "item_id": "candidate_directive-proxy-forward-http-streamable-mcp",
@@ -387591,26 +387596,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 7973,
       "title": "Empirical Invariant Guard in package.json",
-      "source_url": "https://github.com/architect/architect",
-      "source_version": "a2f53ff0",
+      "source_url": "https://github.com/shoutem/ui",
+      "source_version": "0e7e547b",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-22T02:40:46.712Z"
+      "verified_at": "2026-12-24T14:42:14.713Z"
     },
     "candidate_directive-empirical-invariant-guard-in-package-json": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-package-json",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-K540-empirical-invariant-guard-in-package-json.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7LR8-empirical-invariant-guard-in-package-json.md",
       "title": "Empirical Invariant Guard in package.json",
-      "repository": "architect-architect-learnings",
+      "repository": "shoutem-ui-learnings",
       "source_version": "HEAD",
-      "content_hash": "97d24e78eadcc956b20819a50c7a4753f3722f7838fd62f99f45dde03dcfc827",
+      "content_hash": "638abd6557e1611b258fc6118b483041823f1a93b5f61a3998755ce03a21cbef",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T02:40:55.777Z"
+      "persisted_at": "2026-12-24T14:42:21.285Z"
     },
     "domain_intelligence-quality-verification-intelligence-meshery-meshery-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-meshery-meshery-core-invariants",
@@ -545303,13 +545308,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QANB-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7NDV-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8bf3cab564f24d68c3a7be1ee93b403080a5eda350727c4d024ab95ff6b85b2",
+      "content_hash": "64569cdcb2729cb144fe213601acd20892060d7edecc4f262b6f24d588beaea1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T13:04:54.888Z"
+      "persisted_at": "2026-12-24T14:42:23.396Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -545319,9 +545324,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "8824869277e8500e511bcf4d1c4ade0c880be70943aae17492ee14eeec73953d",
+      "content_hash": "dcf4e23f2884d595c82df658f773ee72c8261780f1834f6e07f1f8e1ec240280",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T13:04:55.376Z"
+      "persisted_at": "2026-12-24T14:42:23.750Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -545331,9 +545336,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "dcc823441b733cf38cf6b7aaa46fca6d2b7e115d1998fdd1044665e093654563",
+      "content_hash": "c584c6d4d8a60868a08b020eba0aa6b01d45d549dad816a4a13464cd1ea0bdcf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T13:04:55.801Z"
+      "persisted_at": "2026-12-24T14:42:24.067Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
