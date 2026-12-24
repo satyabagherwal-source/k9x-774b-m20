@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T17:47:59.789Z",
+  "updated_at": "2026-12-24T18:03:13.658Z",
   "stats": {
-    "total_discovered": 22538,
-    "approved_pending_harvest": 21438,
+    "total_discovered": 22539,
+    "approved_pending_harvest": 21439,
     "harvested_count": 0,
     "rejected_count": 1100,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21374,
+      "COMMUNITY_AND_EXPERT": 21375,
       "OFFICIAL_DOCUMENTATION": 685,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -488168,6 +488168,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
         "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-729C613C320B": {
+      "id": "SRC-729C613C320B",
+      "url": "https://youtrack.jetbrains.com/issue/KT-77812",
+      "title": "https://youtrack.jetbrains.com/issue/KT-77812",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T18:03:13.658Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lysine-dev-okio-learnings.md",
+        "fileName": "lysine-dev-okio-learnings.md"
       }
     }
   }

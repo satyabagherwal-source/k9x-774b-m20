@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T17:48:01.317Z",
+  "last_updated": "2026-12-24T18:03:15.269Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-24T16:54:50.825Z",
@@ -1128,7 +1128,7 @@
       "staged_for_review": 1
     },
     "yvgude-lean-ctx-learnings.md": {
-      "processed_at": "2026-12-22T04:59:48.567Z",
+      "processed_at": "2026-12-24T18:03:10.558Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2593,7 +2593,7 @@
       "staged_for_review": 0
     },
     "hf-google-vit-base-patch16-224-learnings.md": {
-      "processed_at": "2026-12-19T19:35:11.704Z",
+      "processed_at": "2026-12-24T18:03:12.354Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4978,7 +4978,7 @@
       "staged_for_review": 1
     },
     "lysine-dev-okio-learnings.md": {
-      "processed_at": "2026-12-17T10:48:22.421Z",
+      "processed_at": "2026-12-24T18:03:13.204Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5293,7 +5293,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 13497,
+  "total_dossiers_evaluated": 13500,
   "total_canonical_promoted": 1195,
-  "total_staged_for_review": 9957
+  "total_staged_for_review": 9959
 }

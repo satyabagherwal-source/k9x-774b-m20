@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T17:47:49.388Z",
+  "last_updated": "2026-12-24T18:03:06.314Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1625,14 +1625,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-vit-base-patch16-224",
-      "content_hash": "5f9ed425eff20278741dec83f55f55c86930bfabbc7163cc6f1578e3eb9c8ac4",
-      "verified_at": "2026-12-19T19:34:59.831Z",
+      "content_hash": "4cca3ab0fc52505d1382fa703c77d90b422dec72b5a303d9b110d2dda00987e8",
+      "verified_at": "2026-12-24T18:02:51.953Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T19:34:59.831Z"
+      "last_updated": "2026-12-24T18:02:51.953Z"
     },
     "google/gemma-4-31B-it": {
       "repository": "google/gemma-4-31B-it",
@@ -8631,14 +8631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-startrail-org-leann",
-      "content_hash": "9b613040d3f39535abd0b34211f09e0821263f23270aaa6cb8655358cea31deb",
-      "verified_at": "2026-12-23T02:19:58.772Z",
+      "content_hash": "6386abf81c92658b4546adb98cf93c3e487a45f0685567ba14f5a6be1a964fdb",
+      "verified_at": "2026-12-24T18:03:06.313Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T02:19:58.772Z"
+      "last_updated": "2026-12-24T18:03:06.313Z"
     },
     "adonisjs/core": {
       "repository": "adonisjs/core",
@@ -9141,14 +9141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juicedata-juicefs",
-      "content_hash": "20f36838e0453b086ed8754212a21a7cf7270cf280b8c629e82f73dd0293ce33",
-      "verified_at": "2026-12-22T04:21:27.344Z",
+      "content_hash": "db7a588956846f3586cd79e0ebac79a339a97e1981ef5bf71987e367408ca604",
+      "verified_at": "2026-12-24T18:03:03.023Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T04:21:27.344Z"
+      "last_updated": "2026-12-24T18:03:03.023Z"
     },
     "RediSearch/RediSearch": {
       "repository": "RediSearch/RediSearch",
@@ -9471,14 +9471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yvgude-lean-ctx",
-      "content_hash": "f62b085a8e5cae4ff55ffcc03ec3fb2c8d0d42a9f12d34ba0c08b7f44e2725de",
-      "verified_at": "2026-12-22T04:59:35.620Z",
+      "content_hash": "ddd4e46ebd2dd81c33405428424f61ab34f8a88b3ee76f7db32cf7171197ec32",
+      "verified_at": "2026-12-24T18:02:53.750Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T04:59:35.620Z"
+      "last_updated": "2026-12-24T18:02:53.750Z"
     },
     "gkd-kit/gkd": {
       "repository": "gkd-kit/gkd",
@@ -10041,14 +10041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lysine-dev-okio",
-      "content_hash": "8223cb66850096ddf5baf1f39cc01deacd103debcc25e5a3a8f148f89b16eeda",
-      "verified_at": "2026-12-17T10:48:08.110Z",
+      "content_hash": "74a30d7aa03cd1c1d330553712a5baa8ea6d7c5633fce3101216552038df8ac6",
+      "verified_at": "2026-12-24T18:03:00.942Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T10:48:08.110Z"
+      "last_updated": "2026-12-24T18:03:00.942Z"
     },
     "nginx/kubernetes-ingress": {
       "repository": "nginx/kubernetes-ingress",

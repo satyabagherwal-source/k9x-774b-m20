@@ -21656,3 +21656,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-8b` | `https://huggingface.co/Qwen/Qwen3-8B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-24T17:47:39.282Z |
 | `learn-github-insertkoinio-koin` | `https://github.com/InsertKoinIO/koin` | `992804d6` | Multi-dimensional audit evidence | 2026-12-24T17:47:45.871Z |
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `c77d93ca` | Multi-dimensional audit evidence | 2026-12-24T17:47:49.377Z |
+| `learn-huggingface-google-vit-base-patch16-224` | `https://huggingface.co/google/vit-base-patch16-224` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-24T18:02:51.945Z |
+| `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `adaafa0f` | Multi-dimensional audit evidence | 2026-12-24T18:02:53.742Z |
+| `learn-github-lysine-dev-okio` | `https://github.com/lysine-dev/okio` | `0ad572ba` | Multi-dimensional audit evidence | 2026-12-24T18:03:00.933Z |
+| `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `fa6eb60d` | Multi-dimensional audit evidence | 2026-12-24T18:03:03.014Z |
+| `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `2008f9b2` | Multi-dimensional audit evidence | 2026-12-24T18:03:06.208Z |

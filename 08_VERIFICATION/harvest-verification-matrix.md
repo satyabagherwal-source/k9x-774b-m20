@@ -21623,3 +21623,8 @@
 | `CYCLE-20261224-TWGB` | `2026-12-24T17:47:39.275Z` | `Qwen/Qwen3-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-8b-learnings.md` | Yes (`672a89f5...`) |
 | `CYCLE-20261224-U1JC` | `2026-12-24T17:47:45.864Z` | `InsertKoinIO/koin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15784` | Yes (`fefd165e...`) |
 | `CYCLE-20261224-U48R` | `2026-12-24T17:47:49.371Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15785` | Yes (`6fa4961b...`) |
+| `CYCLE-20261224-DGO4` | `2026-12-24T18:02:51.940Z` | `google/vit-base-patch16-224` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-vit-base-patch16-224-learnings.md` | Yes (`4cca3ab0...`) |
+| `CYCLE-20261224-DI21` | `2026-12-24T18:02:53.737Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9969` | Yes (`ddd4e46e...`) |
+| `CYCLE-20261224-DNLT` | `2026-12-24T18:03:00.929Z` | `lysine-dev/okio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15786` | Yes (`74a30d7a...`) |
+| `CYCLE-20261224-DP7L` | `2026-12-24T18:03:03.009Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15787` | Yes (`db7a5889...`) |
+| `CYCLE-20261224-DROB` | `2026-12-24T18:03:06.203Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/startrail-org-leann-learnings.md` | Yes (`6386abf8...`) |

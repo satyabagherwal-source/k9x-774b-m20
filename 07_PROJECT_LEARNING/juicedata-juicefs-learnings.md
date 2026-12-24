@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source**: github ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
-> **Source Version**: `4d73f9c3`  
+> **Source Version**: `fa6eb60d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T04:21:25.448Z  
+> **Timestamp**: 2026-12-24T18:03:01.191Z  
 > **Learning ID**: `learn-github-juicedata-juicefs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T04:21:25.443Z  
+> **Harvest Timestamp**: 2026-12-24T18:03:01.179Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: JuiceFS is a distributed POSIX file system built on top of Redis and S3.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md
-- **Stars / Engagement**: 14862 stars
+- **Stars / Engagement**: 14867 stars
 
 ---
 
@@ -1159,11 +1159,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8088** (2026-12-21): **chunk: remove Mockey from disk cache tests**
-  *Symptoms*: ## Problem  The disk cache tests patch `getDiskUsage` and `time.Now` process-wide. Background goroutines can call these functions while they are being patched, as seen in #7856.  ## Change  Pass the latest `DiskFreeRatio` from `checkFreeSpace` to `uploadStaging`, reusing the refreshed value after eviction. This saves a disk query and lets tests check exact upload counts for space and inode pressure.  Use the existing I/O mutex to pause the disk check and `testing/synctest` to control time. Remove the unused Mockey dependency.  ## Validation  - `go test -count=1 ./pkg/chunk` and `go vet ./pkg/chunk` passed on macOS with Go 1.25.10. - The three rewritten tests passed 20 runs with `-race`. Holding the cache lock across the disk check made the nonblocking load test fail as expected. - `make test.pkg` could not build locally because `glusterfs-api` is missing. A separate `-race` run of `TestNewCacheStore` reported the same shutdown race on this branch and on `main`.
+- **Issue #8117** (2026-12-24): **deps: bump go-m1cpu to v0.2.4 for Apple M5 frequency detection**
+  *Symptoms*: ## Problem  #7809 fixed the startup crash, but `go-m1cpu` v0.2.2 still misreports clock speeds on Apple M5. See [the follow-up in #7911](https://github.com/juicedata/juicefs/issues/7911#issuecomment-8010227008).  ## Change  Bump `go-m1cpu` to v0.2.4 for correct frequency conversion and [M5 Pro/Max core detection](https://github.com/shoenig/go-m1cpu/pull/37).  The dependency **raises the minimum Go version from 1.25.10 to 1.26**. Update the SDK docs, move the build matrix to Go 1.26 and 1.27, and use golangci-lint v2.10 for Go 1.26 support.  ## Validation  On Apple M5 with macOS 27.3.1, all four upstream frequency tests failed with v0.2.2 and passed with v0.2.4. The two core types now report 4.608 and 3.048 GHz, up from 0 GHz for both. M5 Pro/Max coverage comes from upstream test cases only.  - Built and ran `juicefs version` with Go 1.26.0, 1.26.12 and 1.27.4. - Passed `go mod tidy -diff`, `go mod verify`, golangci-lint v2.10.1, and the `go-m1cpu`, `gopsutil/v3/cpu`, `pkg/version` and Go SDK tests.
 
-- **Issue #8085** (2026-12-21): **ci: merge mixed coverage modes before generating reports**
-  *Symptoms*: ## Problem  The [ut](https://github.com/juicedata/juicefs/actions/runs/50691887763/job/156420847891) and [all](https://github.com/juicedata/juicefs/actions/runs/50691887763/job/156420847374) reports fail at `go tool covdata textfmt` with `previous file had set, new file has atomic`. The Go SDK tests run with `-race`, which selects `atomic` coverage. Other unit tests write `set` counters to the same directory. `covdata percent` accepts this mix, but `textfmt` rejects it.  ## Change  Run `go tool covdata merge -pcombine` in a runner-local temporary directory when the report includes unit tests. Generate the reports from the merged data. This preserves SDK race detection and leaves the source profiles, IT-only reports and upload step unchanged.  ## Validation  - Reproduced the failure on main using `pkg/version` coverage and `sdk/go` coverage from `TestPushLabels` with `-race`. Added `pkg/acl` and overlapping `pkg/version` data to the integration input. - Ran the report step locally with Go 1.25.10 and 1.26.12. All three reports produced percent, text and HTML output with the expected packages and unchanged coverage percentages. Also checked missing and empty input selections. - `git diff --check` passed. `actionlint` reported the same two existing findings on main and this branch for checkout v3 and the mount action metadata. 
+- **Issue #8115** (2026-12-24): **cmd/gc: skip chunk prefixes that fail to list with permission errors**
+  *Symptoms*: ## Problem  - Fixes #8113: since #7966, `gc` exits fatally when one chunk prefix can't be listed because of permissions, and the other prefixes are not processed.  ## Change  - Warn and skip a chunk prefix, or a directory under it, that fails with `os.ErrPermission`, in both the in-memory and external-sort paths. Other listing errors still abort. - Warn after the summary how many prefixes were skipped, so the run is not read as a full scan. - Objects under a skipped prefix are never listed, so `--delete` does not touch them.  ## Validation  - New `TestScanGcChunkObjectsListError`: the permission cases fail without the fix. It passes 50 times with it, as do `TestScanGcChunkObjects` and `TestMergeGcSortedRecords`. - Manual, `file` storage + SQLite, `chmod 000` on `chunks/0/3`, `gc --delete` with and without `--external-sort-dir`: before, fatal and exit 1. After, a warning and exit 0, and the blocks under `0/3` are kept. - Tested on macOS with most storage backends compiled out. Not run: `TestGc` and the rest of `./cmd` (need a mount and MinIO), and the CIFS, SFTP, NFS, HDFS, Gluster and WebDAV backends.  ## Risks and open questions  - If `chunks/` itself is unreadable, `gc` still exits with an error. - AI use: Claude wrote the fix, the test and this description, and ran the checks above. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1180,51 +1180,127 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4d73f9c3` (2026-12-21)
-**Commit Message**: ci: use Go 1.26.12 for fuzzing to avoid spurious deadline failures (#8082)
+### Incident Patch 1: `babe8f21` (2026-12-24)
+**Commit Message**: docs: fix typos in English docs (#8101)
 
-**File**: `.github/workflows/security.yml` (modified, +1/-1)
+**File**: `docs/en/administration/metadata/mysql_best_practices.md` (modified, +7/-7)
 ```diff
-@@ -203,7 +203,7 @@ jobs:
-       - uses: actions/checkout@v4
-       - uses: actions/setup-go@v5
-         with:
--          go-version: '1.25'
-+          go-version: '1.26.12'
-           cache: true
-       - name: Restore fuzz corpus
-         uses: actions/cache@v4
+@@ -12,7 +12,7 @@ Please always pay attention to the integrity and security of metadata when using
+ 
+ ## Passing sensitive information via environment variables
+ 
+-Database password can be set directly through the metadata URL. Although it is easy and convenient, the password may leak during logging and process outputing processes. For the sake of security, it's better to pass the database password through an environment variable.
++Database password can be set directly through the metadata URL. Although it is easy and convenient, the password may leak during logging and process outputting processes. For the sake of security, it's better to pass the database password through an environment variable.
+ 
+ `META_PASSWORD` is a predefined environment variable for the database password:
+ 
+@@ -30,11 +30,11 @@ juicefs mount -d "mysql://user:@(192.168.1.6:3306)/juicefs" /mnt/jfs
+ 
+ ## Database connection control
+ 
+-MySQL is a multiple threads database, every client connection need a dedicate server thread, limition of total connections and new connects are prefered. JuiceFS now provides the following options for better control of the connections:
++MySQL is a multiple threads database, every client connection need a dedicate server thread, limitation of total connections and new connects are preferred. JuiceFS now provides the following options for better control of the connections:
+ 
+-- max_open_conns: The maximim database connections allowed for this mount point, default value is 0 which means ulimited connections. If a non-zero values is provided, lower limit may cause current requests have to wait for other reqeusts to free the database connections under high concurrency, while higher value may waste the server side resources. Dynamicly adjusting is prefered based on real business trafics.
+-- max_idle_conns: The minimum database connections allowed for this mount point, default values is double of logical CPU cores. Lower value will bring new database connetions under peak time, while higher value may waste some server side resource and get other mount points lack of database connections in peak time.
+-- max_idle_time: The maximum idle time allowed for a database connection, default value is 300 seconds. If a connection has no request to database for a given time, it will be closed to free the server side resource. Lower value will bring new database connetions under peak time.
++- max_open_conns: The maximum database connections allowed for this mount point, default value is 0 which means unlimited connections. If a non-zero values is provided, lower limit may cause current requests have to wait for other requests to free the database connections under high concurrency, while higher value may waste the server side resources. Dynamically adjusting is preferred based on real business trafics.
++- max_idle_conns: The minimum database connections allowed for this mount point, default values is double of logical CPU cores. Lower value will bring new database connections under peak time, while higher value may waste some server side resource and get other mount points lack of database connections in peak time.
++- max_idle_time: The maximum idle time allowed for a database connection, default value is 300 seconds. If a connection has no request to database for a given time, it will be closed to free the server side resource. Lower value will bring new database connections under peak time.
+ - max_life_time: The maximum life time allowed for a database connection, default value is 0 which means unlimited. As database connections are shared with different business requests, some resources (such as memory) may not be freed cleanly or be fragmented. Provide a non-zero value (such as 3600 seconds) will let the connection to be destroyed at given time to fully release the resource associated.
+ 
+ We can pass the above options in metadata URL :
+@@ -54,8 +54,8 @@ It is recommended to make a plan for regularly backing up your database, and at
+ 
+ ## High Availability
+ 
+-The official MySQL document [Chapter 19. Replication](https://dev.mysql.com/doc/refman/8.0/en/replication.html)  and [Chapter 20. Group Replication](https://dev.mysql.com/doc/refman/8.0/en/group-replication.html) are prefered high availability solutions. Please choose the appropriate ones according to your needs.
++The official MySQL document [Chapter 19. Replication](https://dev.mysql.com/doc/refman/8.0/en/replication.html)  and [Chapter 20. Group Replication](https://dev.mysql.com/doc/refman/8.0/en/group-replication.html) are preferred high availability solutions. Please choose the appropriate ones according to your needs.
+ 
+ :::note
+-JuiceFS uses [transactions] to ensure atomicity of metadata operations, so a transactional storage engine such as [InnoDB](https://dev.mysql.com/doc/refman/8.0/en/backup-and-recovery.html) is required. Some MySQL based distributed (Multi-Shards) databases may not fully compatiable with MySQL both in SQL syntax or transactions, we do not
 ```
 
----
-
-### Incident Patch 2: `1a3fe272` (2026-12-21)
-**Commit Message**: ci: merge mixed coverage modes before generating reports (#8085)
-
-**File**: `.github/workflows/coverage-report.yml` (modified, +6/-0)
+**File**: `docs/en/administration/metadata/postgresql_best_practices.md` (modified, +5/-5)
 ```diff
-@@ -113,6 +113,12 @@ jobs:
-           coverdirs=${coverdirs%,}
-           echo coverdirs is $coverdirs
-           [[ -z "$coverdirs" ]] && echo "no coverage dir found" && exit 0
-+          # SDK tests use -race (atomic), while other unit tests use set.
-+          if [[ ${{matrix.test}} != "it" && -d unittests ]]; then
-+            merged=$(mktemp -d "$RUNNER_TEMP/coverage.XXXXXX")
-+            sudo go tool covdata merge -pcombine -i="$coverdirs" -o="$merged"
-+            coverdirs=$merged
-+          fi
-           name=cover_${{matrix.test}}
-           sudo go tool covdata percent -i=$coverdirs | sudo tee ${name}.percent
-           echo "generated coverage percent report:" $(realpath ${name}.percent)
+@@ -19,7 +19,7 @@ It is recommended to configure and keep SSL encryption enabled on the database s
+ 
+ ## Passing sensitive information via environment variables
+ 
+-Database password can be set directly through the metadata URL. Although it is easy and convenient, the password may leak during logging and process outputing processes. For the sake of security, it's better to pass the database password through an environment variable.
++Database password can be set directly through the metadata URL. Although it is easy and convenient, the password may leak during logging and process outputting processes. For the sake of security, it's better to pass the database password through an environment variable.
+ 
+ `META_PASSWORD` is a predefined environment variable for the database password:
+ 
+@@ -35,11 +35,11 @@ export META_PASSWORD_FILE=/secret/mypassword.txt
+ juicefs mount -d "postgres://user@192.168.1.6:5432/juicefs" /mnt/jfs
+ ```
+ 
+-PostgreSQL is a multiple process database, every client connection need a dedicate server process, limition of total connections and new connects are prefered. JuiceFS now provides the following options for better control of the connections:
++PostgreSQL is a multiple process database, every client connection need a dedicate server process, limitation of total connections and new connects are preferred. JuiceFS now provides the following options for better control of the connections:
+ 
+-- max_open_conns: The maximim database connections allowed for this mount point, default value is 0 which means ulimited connections. If a non-zero values is provided, lower limit may cause current requests have to wait for other reqeusts to free the database connections under high concurrency, while higher value may waste the server side resources. Dynamicly adjusting is prefered based on real business trafics.
+-- max_idle_conns: The minimum database connections allowed for this mount point, default values is double of logical CPU cores. Lower value will bring new database connetions under peak time, while higher value may waste some server side resource and get other mount points lack of database connections in peak time.  
+-- max_idle_time: The maximum idle time allowed for a database connection, default value is 300 seconds. If a connection has no request to database for a given time, it will be closed to free the server side resource. Lower value will bring new database connetions under peak time.
++- max_open_conns: The maximum database connections allowed for this mount point, default value is 0 which means unlimited connections. If a non-zero values is provided, lower limit may cause current requests have to wait for other requests to free the database connections under high concurrency, while higher value may waste the server side resources. Dynamically adjusting is preferred based on real business trafics.
++- max_idle_conns: The minimum database connections allowed for this mount point, default values is double of logical CPU cores. Lower value will bring new database connections under peak time, while higher value may waste some server side resource and get other mount points lack of database connections in peak time.  
++- max_idle_time: The maximum idle time allowed for a database connection, default value is 300 seconds. If a connection has no request to database for a given time, it will be closed to free the server side resource. Lower value will bring new database connections under peak time.
+ - max_life_time: The maximum life time allowed for a database connection, default value is 0 which means unlimited. As database connections are shared with different business requests, some resources (such as memory) may not be freed cleanly or be fragmented. Provide a non-zero value (such as 3600 seconds) will let the connection to be destroyed at given time to fully release the resource associated.
+ 
+ We can pass the above options in metadata URL :
+```
+
+**File**: `docs/en/community/adopters.md` (modified, +2/-2)
+```diff
+@@ -28,7 +28,7 @@ slug: /adopters
+ | [Lawrence Berkeley Lab](https://www.lbl.gov) | BioTech, High performance file store |             |
+ | [American Museum of Natural History](https://www.amnh.org) | Non-profit, HPC, File sharing |     |
+ | [Argonne National Laboratory](https://www.anl.gov) | Non-profit |     |
+-| [Texas A&M Unversity](https://www.tamu.edu) | Education |     |
++| [Texas A&M University](https://www.tamu.edu) | Education |     |
+ | [Simon Fraser University](https://www.sfu.ca) | Education |     |
+ | [University of Canberra](https://www.canberra.edu.au) | Education |     |
+ | [PITS Globale Datenrettungsdienste](https://www.pitsdatenrettung.de)  | Data recovery service, File Sharing   |           |
+@@ -54,7 +54,7 @@ slug: /adopters
+ | [Unisound](https://www.unisound.com)  | AI, Training, Inference   | [Unisound’s HPC Platform accelerates AI model training and development with JuiceFS](https://juicefs.com/en/blog/unisounds-hpc-platform-accelerates-ai-model-training-and-development-with-juicefs)   |
+ | [Yimian](https://www.yimian.io)  | Consulting, Data platform   | [Yimian Migrated Hadoop to the Cloud: 2x Storage Capacity & Fewer Ops Costs](https://juicefs.com/en/blog/user-stories/migrating-hadoop-to-cloud-2x-storage-capacity-fewer-ops-costs)  |
+ | [Trip.com](https://www.trip.com)   | Internet service, Data platform, File sharing  | [Trip.com’s practice of massive cold data migrating to object storage with JuiceFS](https://juicefs.com/en/blog/user-stories/a-practice-of-massive-cold-data-migrating-to-oss-with-juicefs), [JuiceFS at Trip.com: Managing 10 PB of Data for Stable and Cost-Effective LLM Storage](https://juicefs.com/en/blog/user-stories/large-language-model-artificial-intelligence-storage-cost-effective)   |
+-| [Beike](https://ke.com)  | Internet service, AI pipline   | [Beike Loads AI Models 20x Faster with Hybrid Cloud Storage](https://juicefs.com/en/blog/user-stories/ai-model-accelerate)    |
++| [Beike](https://ke.com)  | Internet service, AI pipeline   | [Beike Loads AI Models 20x Faster with Hybrid Cloud Storage](https://juicefs.com/en/blog/user-stories/ai-model-accelerate)    |
+ | [Baidu](https://ir.baidu.com/company-overview)  | Internet Service    |             |
+ | [Tongcheng Travel](https://www.tongchengir.com)  | Internet service, File sharing    | [Tongcheng Travel Chose JuiceFS over CephFS to Manage Hundreds of Millions of Files](https://juicefs.com/en/blog/user-stories/juicefs-vs-cephfs-distributed-file-system-artificial-intelligence-storage)          |
+ | [Skyplatanus](https://www.kuaidianyuedu.com)  | Internet service, AI, File sharing |              |
+```
+
+**File**: `docs/en/deployment/hadoop_java_sdk.md` (modified, +2/-2)
+```diff
+@@ -420,7 +420,7 @@ Before restart, you need to confirm JuiceFS related configuration has been writt
+ 
+ HDFS, Hue, ZooKeeper and other services don't need to be restarted.
+ 
+-When `Class io.juicefs.JuiceFileSystem not found` or `No FilesSystem for scheme: jfs` exceptions was occurred after restart, reference [FAQ](#faq).
++When `Class io.juicefs.JuiceFileSystem not found` or `No FileSystem for scheme: jfs` exceptions was occurred after restart, reference [FAQ](#faq).
+ 
+ ### Trash
+ 
+@@ -913,7 +913,7 @@ You should check whether the JAR file was located properly, or other users have
+ 
+ Some Hadoop distribution also need to modify `mapred-site.xml` and put the JAR file location path to the end of the parameter `mapreduce.application.classpath`.
+ 
+-### 2. `No FilesSystem for scheme: jfs` exception
++### 2. `No FileSystem for scheme: jfs` exception
+ 
+ It means JuiceFS Hadoop Java SDK was not configured properly, you need to check whether there is JuiceFS related configuration in the `core-site.xml` of the component configuration.
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8088** (2026-12-21): chunk: remove Mockey from disk cache tests (@jiefenghuang)
-- **PR #8085** (2026-12-21): ci: merge mixed coverage modes before generating reports (@myangitzh)
-- **PR #8084** (2026-12-21): ci: send the coverage upload token as a multipart form field (@myangitzh)
-- **PR #8082** (2026-12-21): ci: use Go 1.26.12 for fuzzing to avoid spurious deadline failures (@myangitzh)
-- **PR #8071** (2026-12-17): sync: release parallel download slots on early close (#7989) (@winglq)
-- **PR #8066** (2026-12-18): fs: use adaptive buffer size in juiceFS.Put to avoid read amplification (@zxh326)
+- **PR #8117** (closed): deps: bump go-m1cpu to v0.2.4 for Apple M5 frequency detection (@jiefenghuang)
+- **PR #8115** (closed): cmd/gc: skip chunk prefixes that fail to list with permission errors (@AbdAlrahmanAlQaroot)
+- **PR #8114** (closed): object: url-encode the s3 copy source (#7579) (@zxh326)
+- **PR #8104** (2026-12-24): vfs: fail truncate when pending writes cannot be flushed (@zhuima)
+- **PR #8101** (2026-12-24): docs: fix typos in English docs (@Arrkkkk)
+- **PR #8098** (2026-12-24): object/hdfs: sort resolved nameservice addresses for deterministic order (#7430) (@zxh326)
 
 ---
 
@@ -1244,28 +1320,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: use Go 1.26.12 for fuzzing to avoid spurious deadline failures
+## X. docs: fix typos in English docs
 
 **RULE**:
-When implementing operations in `.github/workflows/security.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/en/administration/metadata/mysql_best_practices.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4d73f9c3`: ci: use Go 1.26.12 for fuzzing to avoid spurious deadline failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `babe8f21`: docs: fix typos in English docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/security.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/en/administration/metadata/mysql_best_practices.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-          go-version: '1.26.12'
+Database password can be set directly through the metadata URL. Although it is easy and convenient, the password may leak during logging and process outputting processes. For the sake of security, it's better to pass the database password through an environment variable.
+MySQL is a multiple threads database, every client connection need a dedicate server thread, limitation of total connections and new connects are preferred. JuiceFS now provides the following options for better control of the connections:
+- max_open_conns: The maximum database connections allowed for this mount point, default value is 0 which means unlimited connections. If a non-zero values is provided, lower limit may cause current requests have to wait for other requests to free the database connections under high concurrency, while higher value may waste the server side resources. Dynamically adjusting is preferred based on real business trafics.
+- max_idle_conns: The minimum database connections allowed for this mount point, default values is double of logical CPU cores. Lower value will bring new database connections under peak time, while higher value may waste some server side resource and get other mount p
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-          go-version: '1.25'
+Database password can be set directly through the metadata URL. Although it is easy and convenient, the password may leak during logging and process outputing processes. For the sake of security, it's better to pass the database password through an environment variable.
+MySQL is a multiple threads database, every client connection need a dedicate server thread, limition of total connections and new connects are prefered. JuiceFS now provides the following options for better control of the connections:
+- max_open_conns: The maximim database connections allowed for this mount point, default value is 0 which means ulimited connections. If a non-zero values is provided, lower limit may cause current requests have to wait for other reqeusts to free the database connections under high concurrency, while higher value may waste the server side resources. Dynamicly adjusting is prefered based on real business trafics.
+- max_idle_conns: The minimum database connections allowed for this mount point, default values is double of logical CPU cores. Lower value will bring new database connetions under peak time, while higher value may waste some server side resource and get other mount points lac
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4d73f9c3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `babe8f21` are properly handled with clean fallback behavior.

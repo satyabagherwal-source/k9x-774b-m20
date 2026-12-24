@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T17:48:00.719Z",
+  "last_updated": "2026-12-24T18:03:14.557Z",
   "total_records": 4739,
   "domains": {
     "A": {
@@ -12507,8 +12507,8 @@
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "repository": "juicedata/juicefs",
-      "content_hash": "6fa10780150b1085dee93cbe960a0291648e24f3a7f594e73f61046e3bc82a9f",
-      "created_at": "2026-12-22T04:21:28.060Z"
+      "content_hash": "b57c9ceb533099eceebeee8dc9281ecd78f2b550f19760b40b029ffcd143d300",
+      "created_at": "2026-12-24T18:03:03.837Z"
     },
     "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -18364,8 +18364,8 @@
       "title": "Research & Knowledge Intelligence: google/vit-base-patch16-224 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-vit-base-patch16-224-research-knowledge-intelligence-google-vit-base-p.md",
       "repository": "google/vit-base-patch16-224",
-      "content_hash": "9836e6738f6a70116f1109762a50ba1286f5ea3514da0babc786bc2d9037d71e",
-      "created_at": "2026-12-19T19:35:00.201Z"
+      "content_hash": "59da3393f48c6a3df1234c639d61fc43ab2775604d5ae4568b31a32920bd9437",
+      "created_at": "2026-12-24T18:02:52.348Z"
     },
     "DOM-D-D7AD2A79": {
       "record_id": "DOM-D-D7AD2A79",
@@ -18415,8 +18415,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-vit-base-patch16-224-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-vit-base-patch16-224-learnings-research-knowledge-intelligence-hf-goog.md",
       "repository": "hf-google-vit-base-patch16-224-learnings",
-      "content_hash": "1f49c5f47a071927dedf8f57599b8c5a1eeb0f9b00aeae19b89e4a00f0bc8b9f",
-      "created_at": "2026-12-19T19:35:12.118Z"
+      "content_hash": "3f86204c35c03f5e1b748c2e08ce153e1f1968aad7b9c6758b0ba5de34a83827",
+      "created_at": "2026-12-24T18:03:12.811Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-learnings-core-invariants",
@@ -43169,8 +43169,8 @@
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "repository": "yvgude/lean-ctx",
-      "content_hash": "5302af15bf75ce578af1bfe11a76c80827fb5067720848d6b48ad7e073d0c5fb",
-      "created_at": "2026-12-22T04:59:36.450Z"
+      "content_hash": "1dba31724790c03df9c5bd805e52930bdb0832fdbb8cd84e66f85112713a64c6",
+      "created_at": "2026-12-24T18:02:54.551Z"
     },
     "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants",
@@ -43178,8 +43178,8 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-learnings-technical-construction-intelligence-yvgude-lean-ctx-le.md",
       "repository": "yvgude-lean-ctx-learnings",
-      "content_hash": "0d4a6e3b1870eb1d46cfcbfd332448b9ff46fb9ee88cfe8e91df3aec4a5fce2d",
-      "created_at": "2026-12-22T04:59:49.968Z"
+      "content_hash": "7c1adf75739850ee7e94d763d3dd6b94d9844441b61305ef9addc1bf4d8ef4bb",
+      "created_at": "2026-12-24T18:03:11.664Z"
     },
     "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants",
@@ -46817,8 +46817,8 @@
       "title": "Search & Distribution Intelligence: StarTrail-org/LEANN Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-startrail-org-leann-search-distribution-intelligence-startrail-org-leann-core-in.md",
       "repository": "StarTrail-org/LEANN",
-      "content_hash": "6c7660972b43d1f62221585667fa1cf705fc1c83baecb7da16c3aaf831de9979",
-      "created_at": "2026-12-21T18:40:03.298Z"
+      "content_hash": "f029efe97930bac85945b4186e8baf7ecb6586ab02ad2877c7852a9e0ee86b32",
+      "created_at": "2026-12-24T18:03:07.107Z"
     },
     "domain_intelligence-search-distribution-intelligence-startrail-org-leann-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-startrail-org-leann-learnings-core-invariants",
@@ -77244,8 +77244,8 @@
       "title": "Content & Information Intelligence: lysine-dev/okio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lysine-dev-okio-content-information-intelligence-lysine-dev-okio-core-invariants.md",
       "repository": "lysine-dev/okio",
-      "content_hash": "ab838e49138590085049af2af6eb35b71f9a7ee0e762eccddb638ac0f8ea14d7",
-      "created_at": "2026-12-17T10:48:08.951Z"
+      "content_hash": "bad354f66b03412d2de221388fd4c425a1828c90ac8e6f5cb1da47c007dbabd3",
+      "created_at": "2026-12-24T18:03:01.780Z"
     },
     "domain_intelligence-content-information-intelligence-lysine-dev-okio-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lysine-dev-okio-learnings-core-invariants",
@@ -77253,8 +77253,8 @@
       "title": "Content & Information Intelligence: lysine-dev-okio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lysine-dev-okio-learnings-content-information-intelligence-lysine-dev-okio-learn.md",
       "repository": "lysine-dev-okio-learnings",
-      "content_hash": "b7400585457dd20579a82973cf747e8bd39e24b8af365a2150536c0135565283",
-      "created_at": "2026-12-17T10:48:27.484Z"
+      "content_hash": "2548df00770d78bf08b2f84fbb77b54da267e398e10d432e4a2f0ec1c839bfe5",
+      "created_at": "2026-12-24T18:03:14.557Z"
     },
     "DOM-H-21AA9CC9": {
       "record_id": "DOM-H-21AA9CC9",

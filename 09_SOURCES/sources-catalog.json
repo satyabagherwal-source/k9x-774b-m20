@@ -1235,8 +1235,8 @@
     "sourceUrl": "https://huggingface.co/google/vit-base-patch16-224",
     "sourceVersion": "hf-google-vit-base-patch16-224",
     "license": "Open-Source",
-    "contentHash": "5f9ed425eff20278741dec83f55f55c86930bfabbc7163cc6f1578e3eb9c8ac4",
-    "lastHarvestedAt": "2026-12-19T19:34:59.814Z",
+    "contentHash": "4cca3ab0fc52505d1382fa703c77d90b422dec72b5a303d9b110d2dda00987e8",
+    "lastHarvestedAt": "2026-12-24T18:02:51.945Z",
     "learningId": "learn-huggingface-google-vit-base-patch16-224"
   },
   "hf-google-gemma-4-31b-it": {
@@ -5673,10 +5673,10 @@
     "repository": "StarTrail-org/LEANN",
     "platform": "github",
     "sourceUrl": "https://github.com/StarTrail-org/LEANN",
-    "sourceVersion": "b013ea11",
+    "sourceVersion": "2008f9b2",
     "license": "MIT",
-    "contentHash": "9b613040d3f39535abd0b34211f09e0821263f23270aaa6cb8655358cea31deb",
-    "lastHarvestedAt": "2026-12-23T02:19:58.759Z",
+    "contentHash": "6386abf81c92658b4546adb98cf93c3e487a45f0685567ba14f5a6be1a964fdb",
+    "lastHarvestedAt": "2026-12-24T18:03:06.208Z",
     "learningId": "learn-github-startrail-org-leann"
   },
   "adonisjs-core": {
@@ -6013,10 +6013,10 @@
     "repository": "juicedata/juicefs",
     "platform": "github",
     "sourceUrl": "https://github.com/juicedata/juicefs",
-    "sourceVersion": "4d73f9c3",
+    "sourceVersion": "fa6eb60d",
     "license": "Apache-2.0",
-    "contentHash": "20f36838e0453b086ed8754212a21a7cf7270cf280b8c629e82f73dd0293ce33",
-    "lastHarvestedAt": "2026-12-22T04:21:27.335Z",
+    "contentHash": "db7a588956846f3586cd79e0ebac79a339a97e1981ef5bf71987e367408ca604",
+    "lastHarvestedAt": "2026-12-24T18:03:03.014Z",
     "learningId": "learn-github-juicedata-juicefs"
   },
   "redisearch-redisearch": {
@@ -6233,10 +6233,10 @@
     "repository": "yvgude/lean-ctx",
     "platform": "github",
     "sourceUrl": "https://github.com/yvgude/lean-ctx",
-    "sourceVersion": "3ed4bc65",
+    "sourceVersion": "adaafa0f",
     "license": "Apache-2.0",
-    "contentHash": "f62b085a8e5cae4ff55ffcc03ec3fb2c8d0d42a9f12d34ba0c08b7f44e2725de",
-    "lastHarvestedAt": "2026-12-22T04:59:35.517Z",
+    "contentHash": "ddd4e46ebd2dd81c33405428424f61ab34f8a88b3ee76f7db32cf7171197ec32",
+    "lastHarvestedAt": "2026-12-24T18:02:53.742Z",
     "learningId": "learn-github-yvgude-lean-ctx"
   },
   "gkd-kit-gkd": {
@@ -6653,10 +6653,10 @@
     "repository": "lysine-dev/okio",
     "platform": "github",
     "sourceUrl": "https://github.com/lysine-dev/okio",
-    "sourceVersion": "73e3bffa",
+    "sourceVersion": "0ad572ba",
     "license": "Apache-2.0",
-    "contentHash": "8223cb66850096ddf5baf1f39cc01deacd103debcc25e5a3a8f148f89b16eeda",
-    "lastHarvestedAt": "2026-12-17T10:48:08.100Z",
+    "contentHash": "74a30d7aa03cd1c1d330553712a5baa8ea6d7c5633fce3101216552038df8ac6",
+    "lastHarvestedAt": "2026-12-24T18:03:00.933Z",
     "learningId": "learn-github-lysine-dev-okio"
   },
   "nginx-kubernetes-ingress": {

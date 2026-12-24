@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source**: github ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
-> **Source Version**: `b013ea11`  
+> **Source Version**: `2008f9b2`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T02:19:56.543Z  
+> **Timestamp**: 2026-12-24T18:03:05.277Z  
 > **Learning ID**: `learn-github-startrail-org-leann`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T02:19:56.535Z  
+> **Harvest Timestamp**: 2026-12-24T18:03:05.272Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: [MLsys2026 Best Paper]: https://arxiv.org/abs/2506.08276. RAG on Everything with LEANN. Enjoy 97% storage savings while running a fast, accurate, and 100% private RAG application on your personal device.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 13878 stars
+- **Stars / Engagement**: 13881 stars
 
 ---
 
@@ -2216,372 +2216,319 @@ class EmbeddingServerManager:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `98f590e0` (2026-12-21)
-**Commit Message**: ci(security): scan pinned uv.lock with OSV-Scanner (#578)
+### Incident Patch 1: `8e8308e4` (2026-12-23)
+**Commit Message**: fix: add timeouts to web search and Ollama startup requests (#581)
 
-**File**: `.github/workflows/osv-scanner.yml` (added, +30/-0)
+Co-authored-by: ZeroTrustZein <[REDACTED_EMAIL]>
+
+**File**: `docs/changelog.d/2026-12-22-http-call-timeouts.md` (added, +12/-0)
 ```diff
-@@ -0,0 +1,30 @@
-+name: OSV Scanner
+@@ -0,0 +1,12 @@
++## 2026-12-22: HTTP calls for web search and Ollama startup time out instead of hanging
 +
-+on:
-+  push:
-+    branches: [ main, master ]
-+    paths:
-+      - uv.lock
-+      - .github/workflows/osv-scanner.yml
-+  pull_request:
-+    paths:
-+      - uv.lock
-+      - .github/workflows/osv-scanner.yml
-+  schedule:
-+    - cron: "0 4 * * 1"
-+  workflow_dispatch:
-+
-+permissions:
-+  contents: read
-+
-+jobs:
-+  scan-uv-lock:
-+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@v2.8.0
-+    permissions:
-+      actions: read
-+      contents: read
-+      security-events: write
-+    with:
-+      scan-args: "--lockfile=uv.lock"
-+      upload-sarif: false
-+      fail-on-vuln: false
++- `WebSearcher.search()` (Serper) and `WebSearcher.get_page_content()` (Jina Reader)
++  called `requests` with no timeout, so a stalled search or page fetch blocked the
++  calling process forever. `search()` now passes an 8-second timeout, matching the
++  remote HTTP calls in `chat.py`; `get_page_content()` passes `(5, 30)` — 5 seconds
++  to connect and 30 seconds between bytes — so slow-loading pages still finish. Both
++  report timeouts through their existing error results.
++- `OllamaChat.__init__()` checked the Ollama server with `requests.get(self.host)` and
++  no timeout, so starting a chat against an unresponsive host hung forever. The check
++  now passes a 5-second timeout, matching `check_ollama_models()`, and a timeout raises
++  `ConnectionError("Timed out connecting to Ollama at ...")` instead of going uncaught.
 ```
 
-**File**: `SECURITY.md` (modified, +12/-0)
+**File**: `packages/leann-core/src/leann/chat.py` (modified, +10/-1)
 ```diff
-@@ -46,6 +46,18 @@ internet), and vulnerabilities in third-party dependencies that are already
- public — please report those upstream, though we do want to know if LEANN
- pins an affected version.
+@@ -505,7 +505,7 @@ def __init__(self, model: str = "llama3:8b", host: Optional[str] = None):
  
-+## Pinned dependencies (`uv.lock`)
-+
-+`pyproject.toml` declares compatible version ranges for library consumers. The
-+canonical pinned dependency set (with exact versions and hashes) is
-+[`uv.lock`](uv.lock).
-+
-+- Install the exact locked environment: `uv sync --frozen`
-+- Export a pinned requirements file for external scanners or tooling:
-+  `uv export --frozen --no-emit-project -o requirements.lock.txt`
-+- Automated OSV vulnerability scans run against `uv.lock` via
-+  [`.github/workflows/osv-scanner.yml`](.github/workflows/osv-scanner.yml).
-+
- ## Supported versions
+             # Check if the Ollama server is responsive
+             if self.host:
+-                requests.get(self.host)
++                requests.get(self.host, timeout=5)
  
- Fixes land on `main` and ship in the next release. If you are on an older
+             # Pre-check model availability with helpful suggestions
+             model_error = validate_model_and_suggest(model, "ollama", self.host)
+@@ -516,6 +516,15 @@ def __init__(self, model: str = "llama3:8b", host: Optional[str] = None):
+             raise ImportError(
+                 "The 'requests' library is required for Ollama. Please install it with 'pip install requests'."
+             )
++        except requests.exceptions.Timeout:
++            logger.error(
++                f"Timed out connecting to Ollama at {self.host}. "
++                "Please ensure Ollama is running and responsive."
++            )
++            raise ConnectionError(
++                f"Timed out connecting to Ollama at {self.host}. "
++                "Please ensure Ollama is running and responsive."
++            )
+         except requests.exceptions.ConnectionError:
+             logger.error(
+                 f"Could not connect to Ollama at {self.host}. Please ensure Ollama is running."
 ```
 
----
-
-### Incident Patch 2: `2ef709c4` (2026-12-21)
-**Commit Message**: fix(core): chunk the text without reserving room for metadata (#523)
-
-* fix(core): chunk the text without reserving room for metadata
-
-`leann build` and `create_text_chunks()` split documents with
-`SentenceSplitter.get_nodes_from_documents`, which subtracts the token
-length of each document's metadata string from the chunk size so that
-text and metadata fit in one embedding. LEANN embeds only the chunk text
-and keeps the metadata beside it, so the file path (twice in `leann
-build`, as `file_path` and `source`) took room that never held text, and
-more of it the deeper the folder: the same 12 files gave 268 chunks
-under a short folder and 397 six folders deeper, and `--doc-chunk-size
-64` failed there with "Metadata length (86) is longer than chunk size
-(64)".
-
-Split the document text with `split_text` in both places, so every chunk
-can reach the configured size wherever the files are.
-
-* test(core): build the folder-path test from short paragraphs
-
-The test's one long paragraph made the splitter load NLTK's sentence
-tokenizer, whose stopwords file nltk 3.10 refuses to read when it is
-hard-linked (nltk/nltk#4034). uv installs packages by hard link on Linux
-and Windows, so the test sto
-
-**File**: `docs/changelog.d/2026-12-05-chunk-size-independent-of-path.md` (added, +6/-0)
+**File**: `packages/leann-core/src/leann/web_search.py` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,6 @@
-+## 2026-12-05: Chunk sizes no longer depend on where the files are
-+
-+- `leann build` and `create_text_chunks()` split documents with LlamaIndex's `get_nodes_from_documents`, which subtracts the token length of each document's metadata from the chunk size so that text and metadata can be embedded together. LEANN embeds only the chunk text and keeps the metadata beside it, so the file path (twice in `leann build`, as `file_path` and `source`) took room that never held text, and more of it the deeper the folder. With `all-MiniLM-L6-v2` (chunks capped at 179 tokens), the same 12 files gave 268 chunks of at most 136 tokens under a short folder and 397 chunks of at most 101 tokens six folders deeper; with `--doc-chunk-size 64`, the deeper build failed with "Metadata length (86) is longer than chunk size (64)".
-+- Both now split the document text alone (`split_text`), so a chunk holds up to the configured size wherever the files are: 180 chunks for those 12 files under any folder. With the defaults and MiniLM a chunk now holds up to 179 tokens of text, where a shallow folder used to leave about 130, so new indexes have fewer, longer chunks. On `leann-core`'s own sources a build gives 1,257 chunks instead of 1,850. On BEIR SciFact (MiniLM, 300 queries, exact search over the stored embeddings) it gives 16,300 chunks instead of 27,633, nDCG@10 0.675 instead of 0.694 and recall@100 0.919 instead of 0.910. `--doc-chunk-size 131 --doc-chunk-overlap 89 --code-chunk-size 179` gives back the earlier chunks for that folder; `--doc-chunk-size 131` alone does not, because the capped code chunk size also halves the overlap.
-+- Longer chunks mean a chunk can now exceed the embedding model's limit, since the splitter counts tiktoken tokens and #434's 70% cap leaves room for most but not all of the difference; the excess is truncated when the chunk is embedded. On `leann-core`'s own sources 2 of the 1,257 chunks exceed MiniLM's 256 tokens (0.01% of the text); on SciFact none does.
-+- Existing indexes are unchanged; rebuild with `--force` to re-chunk.
-```
-
-**File**: `packages/leann-core/src/leann/chunking_utils.py` (modified, +4/-4)
-```diff
-@@ -426,10 +426,10 @@ def create_traditional_chunks(
-         doc_metadata.setdefault("source", "")
+@@ -26,7 +26,7 @@ def search(self, query: str, top_k: int = 5) -> list[dict[str, Any]]:
+         headers = {"X-API-KEY": self.api_key, "Content-Type": "application/json"}
  
          try:
--            nodes = node_parser.get_nodes_from_documents([doc])
--            if nodes:
--                for node in nodes:
--                    result.append({"text": node.get_content(), "metadata": doc_metadata})
-+            # Only the text is embedded, so it gets the whole chunk size
-+            # (get_nodes_from_documents would reserve room for the metadata).
-+            for text in node_parser.split_text(doc.get_content()):
-+                result.append({"text": text, "metadata": doc_metadata})
+-            response = requests.request("POST", url, headers=headers, data=payload)
++            response = requests.request("POST", url, headers=headers, data=payload, timeout=8)
+             response.raise_for_status()
+             data = response.json()
+ 
+@@ -57,7 +57,7 @@ def get_page_content(self, url: str) -> str:
+ 
+         try:
+             logger.info(f"Fetching content from: {url}")
+-            response = requests.get(jina_url, headers=headers)
++            response = requests.get(jina_url, headers=headers, timeout=(5, 30))
+             response.raise_for_status()
+             return response.text
          except Exception as e:
-             logger.error(f"Traditional chunking failed for document: {e}")
-             content = doc.get_content()
 ```
 
-**File**: `packages/leann-core/src/leann/cli.py` (modified, +3/-3)
+**File**: `tests/test_http_timeouts.py` (added, +109/-0)
 ```diff
-@@ -2105,10 +2105,10 @@ def file_filter(
- 
-                 # Use appropriate parser based on file type
-                 parser = self.code_parser if is_code_file else self.node_parser
--                nodes = parser.get_nodes_from_documents([doc])
- 
--                for node in nodes:
--                    text = node.get_content()
-+                # Only the text is embedded, so it gets the whole chunk size
-+                # (get_nodes_from_documents would reserve room for the metadata).
-+                for text in parser.split_text(doc.get_content()):
-                     # For code chunks, trim a partial first line left by overlap
-                     # (a valid line starts with digits followed by '|')
-                     if is_code_file and text:
-```
-
-**File**: `tests/test_chunk_size_cap.py` (modified, +29/-2)
-```diff
-@@ -5,7 +5,8 @@
- import pytest
- from leann import chunking_utils, embedding_compute
- from leann.chunking_utils import cap_chunk_size, create_text_chunks
--from llama_index.core import Document
-+from leann.cli import LeannCLI
-+from llama_index.core import Document, SimpleDirectoryReader
- 
- 
- @pytest.fixture(autouse=True)
-@@ -39,7 +40,7 @@ class RecordingSplitter:
-         def __init__(self, chunk_size, chunk_overlap, **kwargs):
-             used.append((chunk_size, chunk_overlap))
- 
--        def get_nodes_from_documents(self, docs):
-+        def split_text(self, text):
-             return []
- 
-     monkeypatch.setattr(chunking_utils, "SentenceSplitter", RecordingSplitter)
-@@ -50,6 +51,32 @@ def get_nodes_from_documents(self, docs):
-     assert used == [expected]
- 
- 
-+def _chunks_from_leann_build(docs_dir):
-+    return [chunk["text"] for chunk in LeannCLI().load_documents([str(docs_dir)])]
+@@ -0,0 +1,109 @@
++"""HTTP calls in web search and Ollama startup must carry timeouts.
++
++Without a timeout, a stalled server leaves ``requests`` waiting forever. These
++tests run without LEANN's compiled backends and without network access.
++"""
++
++import os
++import sys
++from unittest.mock import MagicMock, patch
++
++import pytest
++
++_LEANN_SRC = os.path.join(os.path.dirname(__file__), "..", "packages", "leann-core", "src")
++if _LEANN_SRC not in sys.path:
++    sys.path.insert(0, os.path.abspath(_LEANN_SRC))
++
++if "leann" not in sys.modules:
++    import types
++
++    _stub = types.ModuleType("leann")
++    _stub.__path__ = [os.path.join(os.path.abspath(_LEANN_SRC), "leann")]
++    sys.modules["leann"] = _stub
++
++pytest.importorskip("requests")
++import requests  # noqa: E402
++from leann.chat import OllamaChat  # noqa: E402
++from leann.web_search import WebSearcher  # noqa: E402
 +
 +
-+def _chunks_from_create_text_chunks(docs_dir):
-+    docs = SimpleDirectoryReader(str(docs_dir)).load_data()
-+    return [chunk["text"] for chunk in create_text_chunks(docs)]
++def _ok_response():
++    response = MagicMock()
++    response.raise_for_status.return_value = None
++    response.json.return_value = {"organic": []}
++    response.text = "page content"
++    return response
 +
 +
-+@pytest.mark.parametrize("chunk", [_chunks_from_leann_build, _chunks_from_create_text_chunks])
-+def test_chunks_do_not_depend_on_the_folder_path(tmp_path, chunk):
-+    # The file's path is metadata: it is stored beside each chunk but never embedded,
-+    # so it must not take room from the chunk text.
-+    # Short paragraphs keep the splitter off NLTK's sentence tokenizer, whose data nltk 3.10
-+    # refuses to read when the installer hard-links it, as uv does (nltk/nltk#4034). They are
-+    # written with "\n" on every platform, since `leann build` reads the bytes as they are.
-+    text = "\n\n".join(f"Sentence {i} is about vector search." for i in range(300))
-+    short_dir = tmp_path / "a"
-+    deep_dir = tmp_path.joinpath(*["nested_folder"] * 12)
-+    for docs_dir in (short_dir, deep_dir):
-+        docs_dir.mkdir(parents=True)
-+        (docs_dir / "notes.txt").write_text(text, encoding="utf-8", newline="\n")
++def test_serper_search_sets_timeout():
++    searcher = WebSearcher(api_key="test-key")
 +
-+    assert chunk(deep_dir) == chunk(short_dir)
++    with patch("requests.request", return_value=_ok_response()) as mock_request:
++        assert searcher.search("query") == []
++
++    mock_request.assert_called_once()
++    assert mock_request.call_args.kwargs["timeout"] == 8
 +
 +
- def test_huggingface_seq_limit_discovery(monkeypatch, tmp_path):
-     config = tmp_path / "sentence_bert_config.json"
-     config.write_text(json.dumps({"max_seq_length": 256}))
++def test_serper_search_timeout_returns_error_message():
++    searcher = WebSearcher(api_key="test-key")
++
++    with patch(
++        "requests.request",
++        side_effect=requests.exceptions.ReadTimeout("Read timed out"),
++    ):
++        results = searcher.search("query")
++
++    assert results[0]["title"] == "Error"
++    assert "Read timed out" in results[0]["snippet"]
++
++
++def test_jina_page_fetch_sets_timeout():
++    searcher = WebSearcher(api_key="test-key")
++
++    with patch("requests.get", return_value=_ok_response()) as mock_get:
++        assert searcher.get_page_content("https://example.com") == "page content"
++
++    mock_get.assert_called_once()
++    assert mock_get.call_args.kwargs["timeout"] == (5, 30)
++
++
++def test_jina_page_fetch_timeout_returns_error_message():
++    searcher = WebSearcher(api_key="test-key")
++
++    with patch(
++        "requests.get",
++        side_effect=requests.exceptions.ReadTimeout("Read timed out"),
++    ):
++        result = searcher.get_page_content("https://example.com")
++
++    assert result.startswith("Error fetching content:")
++    assert "Read timed out" in result
++
++
++def test_ollama_host_check_sets_timeout():
++    host = "http://ollama.invalid"
++
++    with (
++        patch("requests.get", return_value=_ok_response()) as mock_get,
++        patch("leann.chat.validate_model_and_suggest", return_value=None),
++    ):
++        OllamaChat(model="llama3:8b", host=host)
++
++    mock_get.assert_called_once_with(host, timeout=5)
++
++
++@pytest.mark.parametrize(
++    "error",
++    [
++        requests.exceptions.ReadTimeout("Read timed out"),
++        requests.exceptions.ConnectTimeout("Connection timed out"),
++    ],
++)
++def test_ollama_host_check_timeout_raises_connection_error(error):
++    with (
++        patch("requests.get", side_effect=error),
++        patch("leann.chat.validate_model_and_suggest", return_value=None),
++        pytest.raises(ConnectionError, match="Timed out connecting to Ollama"),
++    ):
++        OllamaChat(model="llama3:8b", host="http://ollama.invalid")
 ```
 
 ---
 
-### Incident Patch 3: `f372d6e9` (2026-12-23)
-**Commit Message**: fix(metadata): make float/int equality agree with ordering (#577)
+### Incident Patch 2: `2008f9b2` (2026-12-23)
+**Commit Message**: fix(chat): warn when Ollama or Gemini truncates a reply (#582)
 
-* fix(metadata): make float/int equality agree with ordering
+Co-authored-by: ZeroTrustZein <[REDACTED_EMAIL]>
 
-_as_decimal read floats through Decimal(str(value)), which rounds
-1e30 to 10**30, so == matched while > also held. Read floats as
-their exact binary value, keep both-strings non-finite readings
-exact (ordering compares those lexicographically), and let pairs
-ordering routes through float() use that reading for equality.
-
-Branch built on the fork tip (fork sync via API is blocked by the
-workflow-scope limit); the _values_equal/_as_decimal hunks conflict
-with main's #564 versions of the same helpers - keep this branch's
-version of both hunks when resolving.
-
-Signed-off-by: Raphael Malikian <[REDACTED_EMAIL]>
-
-* fix(metadata): resolve conflict with #564 on current main
-
-Bring metadata_filter.py up to date with main after #564 merged:
-keep main's mixed-integer ordering and filter-spec guard, and apply
-this PR's exact-binary float reading, non-finite string exactness,
-and float/Decimal equality fallback on top. The test file now
-carries both #564's and this PR's regression tests (13 total).
-
-Signed-off-by: Raphael Malikian <[REDACTED_EMAIL]>
-
----------
-
-Signed
-
-**File**: `packages/leann-core/src/leann/metadata_filter.py` (modified, +41/-13)
+**File**: `docs/changelog.d/2026-12-22-chat-truncated-replies.md` (added, +8/-0)
 ```diff
-@@ -298,25 +298,49 @@ def _values_equal(self, field_value: Any, expected_value: Any) -> bool:
-         expected_decimal = self._as_decimal(expected_value)
-         if field_decimal is None or expected_decimal is None:
-             return False
+@@ -0,0 +1,8 @@
++## 2026-12-22: Warn when Ollama or Gemini truncates a reply
 +
-+        if isinstance(field_value, str) and isinstance(expected_value, str):
-+            # Ordering falls back to lexicographic comparison when a
-+            # string's Decimal reading is not finite ("inf" vs
-+            # "Infinity"), so equality stays exact for those readings;
-+            # identical strings already matched above.
-+            return (
-+                field_decimal.is_finite()
-+                and expected_decimal.is_finite()
-+                and field_decimal == expected_decimal
-+            )
-+
-+        if not (field_decimal.is_finite() and expected_decimal.is_finite()):
-+            return field_decimal == expected_decimal
-+
-         if field_decimal == expected_decimal:
-             return True
- 
--        # A float filter against a numeric string: also accept exact binary
--        # float equality (e.g. the decimal expansion of 0.1), which the
--        # Decimal(str(float)) reading above would miss. Finite values only,
--        # so "1e999" does not collapse into infinity.
--        if (isinstance(field_value, float) and isinstance(expected_value, str)) or (
--            isinstance(field_value, str) and isinstance(expected_value, float)
-+        # Pairs the ordering operators route through float() (anything
-+        # involving a float or a Decimal) also accept equality under
-+        # that same reading, e.g. "0.1" against the float 0.1, whose
-+        # exact binary value is not the Decimal 0.1. The conversion
-+        # mirrors _numeric_compare (int/float values pass through, so
-+        # int/float comparison stays exact). Finite values only, so
-+        # "1e999" does not collapse into infinity.
-+        if isinstance(field_value, (float, Decimal)) or isinstance(
-+            expected_value, (float, Decimal)
-         ):
-             try:
--                field_float = float(field_value)
--                expected_float = float(expected_value)
--            except (OverflowError, ValueError):
-+                field_num = (
-+                    field_value if isinstance(field_value, (int, float)) else float(field_value)
-+                )
-+                expected_num = (
-+                    expected_value
-+                    if isinstance(expected_value, (int, float))
-+                    else float(expected_value)
-+                )
-+            except (OverflowError, ValueError, TypeError):
-                 return False
-             return (
--                math.isfinite(field_float)
--                and math.isfinite(expected_float)
--                and field_float == expected_float
-+                math.isfinite(field_num)
-+                and math.isfinite(expected_num)
-+                and field_num == expected_num
-             )
-         return False
- 
-@@ -330,7 +354,11 @@ def _as_decimal(value: Any) -> Optional[Decimal]:
-         if isinstance(value, int):
-             return Decimal(value)
-         if isinstance(value, float):
--            return Decimal(str(value))
-+            # Exact binary value, not Decimal(str(value)): the str
-+            # reading rounds 1e30 to 10**30, which would call
-+            # 1e30 == 10**30 while the ordering operators (exact
-+            # int/float comparison) say 1e30 > 10**30.
-+            return Decimal(value)
-         if isinstance(value, str):
-             try:
-                 return Decimal(value)
++- `OllamaChat.ask()` ignored the `done_reason` field and `GeminiChat.ask()`
++  ignored `finish_reason`, so a reply cut off at the token limit was returned
++  as if it were complete.
++- Both now print the same "The query is exceeding the maximum allowed number
++  of tokens" warning as the other chat providers before returning the partial
++  text.
 ```
 
-**File**: `tests/test_metadata_filter_numeric_strings.py` (modified, +49/-0)
+**File**: `packages/leann-core/src/leann/chat.py` (modified, +6/-0)
 ```diff
-@@ -1,8 +1,57 @@
- """Regression tests for comparisons of metadata stored as strings."""
- 
-+from decimal import Decimal
+@@ -590,6 +590,8 @@ def ask(self, prompt: str, **kwargs) -> str:
+                     json_part = json.loads(part)
+                     full_response += json_part.get("response", "")
+                     if json_part.get("done"):
++                        if json_part.get("done_reason") == "length":
++                            print("The query is exceeding the maximum allowed number of tokens")
+                         break
+             return full_response
+         except requests.exceptions.RequestException as e:
+@@ -824,6 +826,10 @@ def ask(self, prompt: str, **kwargs) -> str:
+                 contents=prompt,
+                 config=generation_config,
+             )
++            candidates = getattr(response, "candidates", None)
++            finish_reason = getattr(candidates[0], "finish_reason", None) if candidates else None
++            if finish_reason == "MAX_TOKENS":
++                print("The query is exceeding the maximum allowed number of tokens")
+             # Handle potential None response text
+             response_text = response.text
+             if response_text is None:
+```
+
+**File**: `tests/test_chat_truncation.py` (added, +79/-0)
+```diff
+@@ -0,0 +1,79 @@
++"""Ollama and Gemini warn when the provider cuts a reply off at the token limit.
 +
- from leann.metadata_filter import MetadataFilterEngine
- 
- 
-+def _matches(metadata, spec):
-+    results = [{"id": "doc", "metadata": metadata}]
-+    return bool(MetadataFilterEngine().apply_filters(results, spec))
++The other providers in ``leann.chat`` print "The query is exceeding the maximum
++allowed number of tokens" before returning the partial text. Ollama's
++``done_reason`` and Gemini's ``finish_reason`` were ignored, so a truncated
++reply was returned as if it were complete.
++"""
++
++import json
++from types import SimpleNamespace
++from unittest.mock import Mock, patch
++
++import pytest
++from leann.chat import GeminiChat, OllamaChat
++
++_WARNING = "The query is exceeding the maximum allowed number of tokens"
 +
 +
-+def test_float_equality_agrees_with_ordering_against_ints():
-+    # 1e30 is exactly 1000000000000000019884624838656 as a float, so it
-+    # is greater than 10**30: == must be false while > is true.
-+    assert _matches({"score": 1e30}, {"score": {">": 10**30}})
-+    assert not _matches({"score": 1e30}, {"score": {"==": 10**30}})
-+    assert _matches({"score": 1e30}, {"score": {"!=": 10**30}})
-+
-+    # 1e23 is exactly 99999999999999991611392 as a float, below 10**23.
-+    assert _matches({"score": 1e23}, {"score": {"<": 10**23}})
-+    assert not _matches({"score": 1e23}, {"score": {"==": 10**23}})
-+
-+    # Symmetric: integer metadata against a float filter.
-+    assert _matches({"count": 10**30}, {"count": {"<": 1e30}})
-+    assert not _matches({"count": 10**30}, {"count": {"==": 1e30}})
++def _ollama_chat():
++    chat = object.__new__(OllamaChat)
++    chat.model = "test-model"
++    chat.host = "http://ollama.invalid"
++    return chat
 +
 +
-+def test_float_equality_against_ints_in_membership():
-+    assert not _matches({"score": 1e30}, {"score": {"in": [10**30]}})
-+    assert _matches({"score": 1e30}, {"score": {"not_in": [10**30]}})
-+    assert _matches({"score": 2.0}, {"score": {"in": [2]}})
++def _gemini_chat(response):
++    chat = object.__new__(GeminiChat)
++    chat.model = "test-model"
++    chat.client = Mock()
++    chat.client.models.generate_content.return_value = response
++    return chat
 +
 +
-+def test_non_finite_string_readings_keep_exact_equality():
-+    # Ordering compares "inf" and "Infinity" lexicographically, so
-+    # equality must not call them equal.
-+    assert _matches({"label": "Infinity"}, {"label": {"<": "inf"}})
-+    assert not _matches({"label": "Infinity"}, {"label": {"==": "inf"}})
-+    assert _matches({"label": "inf"}, {"label": {"==": "inf"}})
-+
-+
-+def test_decimal_metadata_agrees_with_ordering():
-+    assert _matches({"score": Decimal("0.1")}, {"score": {"==": 0.1}})
-+    assert _matches(
-+        {"timestamp": Decimal("9007199254740993")},
-+        {"timestamp": {"==": 9007199254740992}},
++def test_ollama_truncated_reply_warns_and_returns_text(capsys):
++    response = SimpleNamespace(
++        text=json.dumps({"response": " partial answer", "done": True, "done_reason": "length"}),
++        raise_for_status=Mock(),
 +    )
-+    assert not _matches(
-+        {"timestamp": Decimal("9007199254740992")},
-+        {"timestamp": {"==": 9007199254740993}},
++
++    with patch("requests.post", return_value=response):
++        assert _ollama_chat().ask("What is the answer?") == " partial answer"
++
++    assert _WARNING in capsys.readouterr().out
++
++
++def test_ollama_complete_reply_does_not_warn(capsys):
++    response = SimpleNamespace(
++        text=json.dumps({"response": " complete answer", "done": True, "done_reason": "stop"}),
++        raise_for_status=Mock(),
 +    )
 +
++    with patch("requests.post", return_value=response):
++        assert _ollama_chat().ask("What is the answer?") == " complete answer"
 +
- def test_numeric_strings_compare_by_value():
-     results = [
-         {"id": "ten", "metadata": {"chapter": "10"}},
++    assert _WARNING not in capsys.readouterr().out
++
++
++def test_gemini_truncated_reply_warns_and_returns_text(capsys):
++    types = pytest.importorskip("google.genai.types")
++    response = SimpleNamespace(
++        text=" partial answer ",
++        candidates=[SimpleNamespace(finish_reason=types.FinishReason.MAX_TOKENS)],
++    )
++
++    assert _gemini_chat(response).ask("What is the answer?") == "partial answer"
++
++    assert _WARNING in capsys.readouterr().out
++
++
++def test_gemini_complete_reply_does_not_warn(capsys):
++    types = pytest.importorskip("google.genai.types")
++    response = SimpleNamespace(
++        text=" complete answer ",
++        candidates=[SimpleNamespace(finish_reason=types.FinishReason.STOP)],
++    )
++
++    assert _gemini_chat(response).ask("What is the answer?") == "complete answer"
++
++    assert _WARNING not in capsys.readouterr().out
 ```
 
 #### Recent Merged Pull Requests:
@@ -2610,50 +2557,32 @@ Signed
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci(security): scan pinned uv.lock with OSV-Scanner
+## X. add timeouts to web search and Ollama startup requests
 
 **RULE**:
-When implementing operations in `.github/workflows/osv-scanner.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/changelog.d/2026-12-22-http-call-timeouts.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `98f590e0`: ci(security): scan pinned uv.lock with OSV-Scanner. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8e8308e4`: add timeouts to web search and Ollama startup requests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/osv-scanner.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/changelog.d/2026-12-22-http-call-timeouts.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-name: OSV Scanner
+## 2026-12-22: HTTP calls for web search and Ollama startup time out instead of hanging
 
-on:
-  push:
-    branches: [ main, master ]
-    paths:
-      - uv.lock
-      - .github/workflows/osv-scanner.yml
-  pull_request:
-    paths:
-      - uv.lock
-      - .github/workflows/osv-scanner.yml
-  schedule:
-    - cron: "0 4 * * 1"
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
-jobs:
-  scan-uv-lock:
-    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@v2.8.0
-    permissions:
-      actions: read
-      contents: read
-      security-events: write
-    with:
-      scan-args: "--lockfile=uv.lock"
-      upload-sarif: false
-      fail-on-vuln: false
+- `WebSearcher.search()` (Serper) and `WebSearcher.get_page_content()` (Jina Reader)
+  called `requests` with no timeout, so a stalled search or page fetch blocked the
+  calling process forever. `search()` now passes an 8-second timeout, matching the
+  remote HTTP calls in `chat.py`; `get_page_content()` passes `(5, 30)` — 5 seconds
+  to connect and 30 seconds between bytes — so slow-loading pages still finish. Both
+  report timeouts through their existing error results.
+- `OllamaChat.__init__()` checked the Ollama server with `requests.get(self.host)` and
+  no timeout, so starting a chat against an unresponsive host hung forever. The check
+  now passes a 5-second timeout, matching `check_ollama_models()`, and a timeout raises
+  `ConnectionError("Timed out connecting to Ollama at ...")` instead of going uncaught.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2663,4 +2592,4 @@ jobs:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `98f590e0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8e8308e4` are properly handled with clean fallback behavior.
