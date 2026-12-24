@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T03:48:42.716Z",
+  "last_updated": "2026-12-24T04:05:33.188Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-24T03:04:36.624Z",
@@ -2168,7 +2168,7 @@
       "staged_for_review": 0
     },
     "hf-google-bert-bert-base-uncased-learnings.md": {
-      "processed_at": "2026-12-19T06:04:56.436Z",
+      "processed_at": "2026-12-24T04:04:43.348Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2588,9 +2588,9 @@
       "staged_for_review": 0
     },
     "dosco-graphjin-learnings.md": {
-      "processed_at": "2026-12-22T22:11:44.932Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-24T04:05:27.004Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "hf-google-vit-base-patch16-224-learnings.md": {
       "processed_at": "2026-12-19T19:35:11.704Z",
@@ -5113,7 +5113,7 @@
       "staged_for_review": 0
     },
     "zseven-w-op-studio-learnings.md": {
-      "processed_at": "2026-12-24T02:20:57.881Z",
+      "processed_at": "2026-12-24T04:05:28.587Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5273,7 +5273,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13362,
-  "total_canonical_promoted": 1188,
-  "total_staged_for_review": 9869
+  "total_dossiers_evaluated": 13365,
+  "total_canonical_promoted": 1189,
+  "total_staged_for_review": 9870
 }

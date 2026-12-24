@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-M3M0",
-    "timestamp": "2026-12-22T06:26:24.072Z",
-    "repository": "k3s-io/k3s",
-    "learningId": "learn-github-k3s-io-k3s",
-    "contentHash": "96c47e2fec548ae54355761a4e4e7ae628b9b4fd827746b64cb3d6d96ce25e1e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-2NSU",
-    "timestamp": "2026-12-22T06:39:16.734Z",
-    "repository": "Comfy-Org/Fibo-2.0",
-    "learningId": "learn-huggingface-comfy-org-fibo-2-0",
-    "contentHash": "52fb31a411ec96900d8581e6d8a2e2f7e5888b75265e50fde36e0b592cf68e8b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-2Z2V",
     "timestamp": "2026-12-22T06:39:31.351Z",
     "repository": "databendlabs/databend",
@@ -7492,6 +7462,36 @@
     "contentHash": "4884085c8dfd92d44ecf4d9ba164516c063c0485826dd726ec83ad6c018cf96d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-FC2I",
+    "timestamp": "2026-12-24T04:04:30.810Z",
+    "repository": "google-bert/bert-base-uncased",
+    "learningId": "learn-huggingface-google-bert-bert-base-uncased",
+    "contentHash": "3677193894ae0d78d54c875d7b21f1e3d3187914bde39978d6eeec9a7b84202b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-FISL",
+    "timestamp": "2026-12-24T04:04:39.525Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "da968dd56029107379dc28e1b3e300e43664de0d47f78cd33da4cc0f64f6eaf6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

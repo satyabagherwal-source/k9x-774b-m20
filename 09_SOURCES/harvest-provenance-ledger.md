@@ -21526,3 +21526,6 @@ Every entry in this ledger must capture:
 | `learn-github-keybase-client` | `https://github.com/keybase/client` | `5004df86` | Multi-dimensional audit evidence | 2026-12-24T03:48:21.646Z |
 | `learn-github-koderover-zadig` | `https://github.com/koderover/zadig` | `363ef76d` | Multi-dimensional audit evidence | 2026-12-24T03:48:24.339Z |
 | `learn-github-seekstorm-seekstorm` | `https://github.com/SeekStorm/SeekStorm` | `cd224fa2` | Multi-dimensional audit evidence | 2026-12-24T03:48:29.356Z |
+| `learn-huggingface-google-bert-bert-base-uncased` | `https://huggingface.co/google-bert/bert-base-uncased` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-24T04:04:30.818Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `338caa96` | Multi-dimensional audit evidence | 2026-12-24T04:04:39.533Z |
+| `learn-dom-d-560f8f26` | `project://dosco-graphjin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dosco-graphjin-learnings.md` | 2026-12-24T04:05:27.004Z |

@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-24T03:16:36.235Z",
+  "updated_at": "2026-12-24T04:05:26.995Z",
   "statistics": {
-    "total_nodes": 1204,
+    "total_nodes": 1205,
     "total_edges": 422,
     "domain_distribution": {
-      "D": 573,
+      "D": 574,
       "M": 1,
       "H": 325,
       "J": 42,
@@ -26838,6 +26838,28 @@
       ],
       "created_at": "2026-12-24T03:16:36.235Z",
       "updated_at": "2026-12-24T03:16:36.235Z"
+    },
+    "DOM-D-560F8F26": {
+      "id": "DOM-D-560F8F26",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): dosco/deeporg",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  \n> **Source**: github ([https://github.com/dosco/graph -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  \n> **Source**: github ([https://github.com/dosco/graph",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://dosco-graphjin/dosco-graphjin-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-24T04:04:44.488Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dosco-graphjin)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-24T04:05:26.995Z",
+      "updated_at": "2026-12-24T04:05:26.995Z"
     }
   },
   "edges": [

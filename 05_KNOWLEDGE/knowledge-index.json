@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T03:48:42.349Z",
+  "last_updated": "2026-12-24T04:05:32.745Z",
   "total_verified_learnings": 9400,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -218974,7 +218974,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google-bert/bert-base-uncased",
       "source_version": "hf-google-bert-bert-base-uncased",
-      "content_hash": "b866c3965f229095d736316094d145f659e486892c41fcbae7a4209e39e6b562",
+      "content_hash": "3677193894ae0d78d54c875d7b21f1e3d3187914bde39978d6eeec9a7b84202b",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md",
       "promoted_rules": [],
@@ -218983,7 +218983,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T06:04:32.568Z",
+      "verified_at": "2026-12-24T04:04:30.184Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219000,9 +219000,9 @@
       "title": "Research & Knowledge Intelligence: google-bert/bert-base-uncased Core Invariants",
       "repository": "google-bert/bert-base-uncased",
       "source_version": "hf-google-bert-bert-base-uncased",
-      "content_hash": "fcd51f8e569285f1798c05156cd4f50f1ed58178d42d773b9f713c084005816a",
+      "content_hash": "973889ac80ed58f4d9ad21734862d8b1ad7b29b98cd923d1e09fc86ba5de836a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T06:04:33.317Z"
+      "persisted_at": "2026-12-24T04:04:31.339Z"
     },
     "learn-github-pubkey-rxdb": {
       "learning_id": "learn-github-pubkey-rxdb",
@@ -219340,9 +219340,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-bert-bert-base-uncased-learnings Core Invariants",
       "repository": "hf-google-bert-bert-base-uncased-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5ae466add37868d27a862af412d41ba049ab0c3daa33f2522e00249d7a86f07",
+      "content_hash": "fb54da441fb8ae434223e6a59a34f92a87c953c9dde86a6c1581ca5e5de8aa00",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T06:04:56.836Z"
+      "persisted_at": "2026-12-24T04:04:43.940Z"
     },
     "candidate_directive-ci-make-the-tauri-example-e2e-test-robust-against-a-lost-webdriver-session": {
       "item_id": "candidate_directive-ci-make-the-tauri-example-e2e-test-robust-against-a-lost-webdriver-session",
@@ -241977,9 +241977,9 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4af3ca3631bbe57359f4247a39decba37cfb461309fb6b4c1b5e7c0b391eeb7",
+      "content_hash": "4fba4f10ee6a25062cc25262e0bf0cc91d45385e068d2e0b53d0bf0cdc6242bc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T22:11:46.247Z"
+      "persisted_at": "2026-12-24T04:05:27.892Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings",
@@ -336496,13 +336496,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-deeporg",
+      "slug": "dosco-graphjin",
       "platform": "github",
-      "source_url": "https://github.com/dosco/deeporg",
+      "source_url": "https://github.com/dosco/graphjin",
       "source_version": "338caa96",
-      "content_hash": "ef7169fed9aeddad3ee70d3e34eb23de0b2aa3a5f4a3b9f8b14d0eba1b035d5c",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "content_hash": "da968dd56029107379dc28e1b3e300e43664de0d47f78cd33da4cc0f64f6eaf6",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -336685,7 +336685,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T14:26:27.391Z",
+      "verified_at": "2026-12-24T04:04:38.922Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -344719,10 +344719,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "0e710ff5",
-      "content_hash": "4aca9bce3a038003a4922a26f31c722da39acad0e321c2ccc486fc019f6de4d2",
+      "source_version": "338caa96",
+      "content_hash": "fbc01995ff8d5faa264c5c88409878b3697bdc6a6d124a28dc2548bd3e842b88",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T22:11:32.719Z"
+      "persisted_at": "2026-12-24T04:04:40.048Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -545067,13 +545067,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PTSG-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GMYR-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
-      "repository": "zseven-w-openpencil-learnings",
+      "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4d0a4e85d73fb4e038a941ec124c92af8746c1ab48cfdde04b31549d34d232b",
+      "content_hash": "ecd8187cf882a3414d63fd965e152888789ae798513f0181af356b590735eee6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T03:16:41.104Z"
+      "persisted_at": "2026-12-24T04:05:31.588Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -545083,9 +545083,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "1cac388502dad6367571150c614890e70fef9344db54e087140e7a7b6c4bb7dd",
+      "content_hash": "6a8115ca7a005a72d6f40ff1744db82a68e24cf4846bd0da8a066b11e25f0f38",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T02:20:59.632Z"
+      "persisted_at": "2026-12-24T04:05:32.195Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -545095,9 +545095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "b6001b406feb2c8424c55d5208b877d7203e2cf48e1317b99f11302353890325",
+      "content_hash": "ed1b3429124f74c0ba7da5c0757356554dc603a313f8702ee45889332b1df157",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T02:21:00.066Z"
+      "persisted_at": "2026-12-24T04:05:32.745Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",

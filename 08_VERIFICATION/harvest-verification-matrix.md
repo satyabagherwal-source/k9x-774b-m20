@@ -21493,3 +21493,6 @@
 | `CYCLE-20261224-UK93` | `2026-12-24T03:48:21.639Z` | `keybase/client` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15711` | Yes (`a9da8e1c...`) |
 | `CYCLE-20261224-UMBW` | `2026-12-24T03:48:24.332Z` | `koderover/zadig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15712` | Yes (`cfedff7e...`) |
 | `CYCLE-20261224-UQ7A` | `2026-12-24T03:48:29.350Z` | `SeekStorm/SeekStorm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15713` | Yes (`4884085c...`) |
+| `CYCLE-20261224-FC2I` | `2026-12-24T04:04:30.810Z` | `google-bert/bert-base-uncased` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md` | Yes (`36771938...`) |
+| `CYCLE-20261224-FISL` | `2026-12-24T04:04:39.525Z` | `dosco/deeporg` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dosco-graphjin-learnings.md` | Yes (`da968dd5...`) |
+| `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T04:05:27.004Z` | `dosco-graphjin` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-560F8F26` [Domain D] | Yes (`4b39d481...`) |

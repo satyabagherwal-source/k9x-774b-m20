@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T22:11:45.422Z",
+  "timestamp": "2026-12-24T04:05:27.637Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dosco-graphjin-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dosco-graphjin-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T22:11:45.422Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T04:05:27.637Z`  
 > **Learning ID**: `LEARN-EVO-dosco-graphjin-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dosco-graphjin-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source**: github ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
-> **Source Version**: `0e710ff5`  
+> **Source Version**: `338caa96`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T22:11:29.228Z  
+> **Timestamp**: 2026-12-24T04:04:38.234Z  
 > **Learning ID**: `learn-github-dosco-deeporg`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T22:11:29.220Z  
+> **Harvest Timestamp**: 2026-12-24T04:04:38.228Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DeepORG (formerly GraphJin) — one AI agent for your whole organization: databases, APIs, files, and code over MCP
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3266 stars
+- **Stars / Engagement**: 3267 stars
 
 ---
 
@@ -2581,568 +2581,81 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0e710ff5` (2026-12-22)
-**Commit Message**: chore: bump version to v3.28.58 [skip-release] [skip ci]
+### Incident Patch 1: `386e1eb1` (2026-12-23)
+**Commit Message**: fix(agent): draft explicit team decisions before dependent work
 
-**File**: `agent/go.mod` (modified, +1/-1)
+Give chat and unattended turns the same review guidance. Reserve requester clarification for the user and keep explicit team questions in editable drafts. Cover both code and reply stages.
+
+**File**: `agent/lead.go` (modified, +0/-2)
 ```diff
-@@ -5,7 +5,7 @@ go 1.25.0
- require (
- 	github.com/ax-llm/ax/packages/go v0.0.0-20261216195456-9425165766ef
- 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
--	github.com/dosco/graphjin/core/v3 v3.28.57
-+	github.com/dosco/graphjin/core/v3 v3.28.58
- 	github.com/gofrs/flock v0.13.0
- )
- 
+@@ -440,8 +440,6 @@ func (l *Lead) Run(ctx context.Context, req Request) (Response, error) {
+ 	if len(req.ReviewRoutes) != 0 {
+ 		if proposes {
+ 			instructions += "\nWhen a business decision is missing, set proposes_change to false and leave change_request empty. A routine can prepare a private question for its owner."
+-		} else {
+-			instructions += "\nWhen the user asks for a team ruling, draft the question now and wait for that decision before doing any work that depends on it. Set status to needs_clarification and fill review_question even if the answer text mentions the decision. For repeated questions preserve the scope, wording and order of choices."
+ 		}
+ 		routes, _ := json.Marshal(req.ReviewRoutes)
+ 		instructions += leadReviewInstructions + string(routes)
 ```
 
-**File**: `auth/go.mod` (modified, +1/-1)
+**File**: `agent/lead_test.go` (modified, +33/-0)
 ```diff
-@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/auth/v3
- go 1.25.0
- 
- require (
--	github.com/dosco/graphjin/core/v3 v3.28.57
-+	github.com/dosco/graphjin/core/v3 v3.28.58
- 	github.com/golang-jwt/jwt/v5 v5.3.1
- 	github.com/lestrrat-go/jwx v1.2.31
- 	github.com/stretchr/testify v1.11.1
-```
-
-**File**: `cmd/go.mod` (modified, +5/-5)
-```diff
-@@ -6,13 +6,13 @@ require (
- 	github.com/ax-llm/ax/packages/go v0.0.0-20261216195456-9425165766ef
- 	github.com/brianvoe/gofakeit/v6 v6.28.0
- 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
--	github.com/dosco/graphjin/agent/v3 v3.28.57
--	github.com/dosco/graphjin/auth/v3 v3.28.57
--	github.com/dosco/graphjin/core/v3 v3.28.57
-+	github.com/dosco/graphjin/agent/v3 v3.28.58
-+	github.com/dosco/graphjin/auth/v3 v3.28.58
-+	github.com/dosco/graphjin/core/v3 v3.28.58
- 	github.com/dosco/graphjin/examples v0.0.0
- 	github.com/dosco/graphjin/hostedemu v0.0.0
- 	github.com/dosco/graphjin/mongodriver v0.0.0
--	github.com/dosco/graphjin/serv/v3 v3.28.57
-+	github.com/dosco/graphjin/serv/v3 v3.28.58
- 	github.com/gosimple/slug v1.15.0
- 	github.com/jackc/pgx/v5 v5.7.6
- 	github.com/jvatic/goja-babel v0.0.0-20250906111304-06c40d6b931b
-@@ -111,7 +111,7 @@ require (
- 	github.com/docker/docker v28.5.2+incompatible // indirect
- 	github.com/docker/go-connections v0.6.0 // indirect
- 	github.com/docker/go-units v0.5.0 // indirect
--	github.com/dosco/graphjin/plugin/otel/v3 v3.28.57 // indirect
-+	github.com/dosco/graphjin/plugin/otel/v3 v3.28.58 // indirect
- 	github.com/duckdb/duckdb-go-bindings v0.10502.0 // indirect
- 	github.com/duckdb/duckdb-go-bindings/lib/darwin-amd64 v0.10502.0 // indirect
- 	github.com/duckdb/duckdb-go-bindings/lib/darwin-arm64 v0.10502.0 // indirect
-```
-
-**File**: `conf/go.mod` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/conf/v3
- go 1.25.0
- 
- require (
--	github.com/dosco/graphjin/core/v3 v3.28.57
-+	github.com/dosco/graphjin/core/v3 v3.28.58
- 	gopkg.in/yaml.v3 v3.0.1
- )
- 
-```
-
-**File**: `package-lock.json` (modified, +2/-2)
-```diff
-@@ -1,12 +1,12 @@
- {
-   "name": "deeporg",
--  "version": "3.28.57",
-+  "version": "3.28.58",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "deeporg",
--      "version": "3.28.57",
-+      "version": "3.28.58",
-       "hasInstallScript": true,
-       "license": "Apache-2.0",
-       "dependencies": {
-```
-
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "deeporg",
--  "version": "3.28.57",
-+  "version": "3.28.58",
-   "description": "DeepORG: one AI agent for your whole organization, across your databases, APIs, files and code. Formerly GraphJin.",
-   "bin": {
-     "deeporg": "bin/deeporg.js",
-```
-
-**File**: `plugin/otel/go.mod` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/plugin/otel/v3
- go 1.25.0
- 
- require (
--	github.com/dosco/graphjin/core/v3 v3.28.57
-+	github.com/dosco/graphjin/core/v3 v3.28.58
- 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.67.0
- 	go.opentelemetry.io/otel v1.43.0
- 	go.opentelemetry.io/otel/trace v1.43.0
-```
-
-**File**: `serv/go.mod` (modified, +4/-4)
-```diff
-@@ -8,15 +8,15 @@ require (
- 	github.com/ax-llm/ax/packages/go v0.0.0-20261216195456-9425165766ef
- 	github.com/coder/websocket v1.8.15
- 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
--	github.com/dosco/graphjin/agent/v3 v3.28.57
--	github.com/dosco/graphjin/auth/v3 v3.28.57
-+	github.com/dosco/graphjin/agent/v3 v3.28.58
-+	github.com/dosco/graphjin/auth/v3 v3.28.58
- 	github.com/dosco/graphjin/bigquerydriver v0.0.0
- 	github.com/dosco/graphjin/cassandradriver v0.0.0
- 	github.com/dosco/graphjin/clickhousedriver v0.0.0
- 	github.com/dosco/graphjin/codesql v0.0.0
--	github.com/dosco/graphjin/core/v3 v3.28.57
-+	github.com/dosco/graphjin/core/v3 v3.28.58
- 	github.com/dosco/graphjin/mongodriver v0.0.0
--	github.com/dosco/graphjin/plugin/otel/v3 v3.28.57
-+	github.com/dosco/graphjin/plugin/otel/v3 v3.28.58
- 	github.com/fsnotify/fsnotify v1.9.0
- 	github.com/go-http-utils/headers v0.0.0-20181008091004-fed159eddc2a
- 	github.com/go-pkgz/expirable-cache v1.0.0
-```
-
----
-
-### Incident Patch 2: `94ad0018` (2026-12-22)
-**Commit Message**: feat(agent): publish organization metric defaults through cross-team consensus
-
-Require independent publisher endorsements for matching team revisions. Recheck access and consensus on use, preserve personal and team precedence, and clarify missing team definitions in chat.
-
-Add Inbox and Memory reviews, documentation, website guidance and live Luna and Jev evaluation coverage.
-
-**File**: `AGENTIC.md` (modified, +70/-1)
-```diff
-@@ -1000,12 +1000,78 @@ chooses an answer. Guidance never selects a choice, resumes a workflow,
- or approves a write by itself. An expert can use `withdraw_rule` in
- Memory even when the source cases have gone away.
- 
-+### Cross-team consensus and organization defaults
-+
-+For each [configured metric](CONFIG.md#organization-defaults), the service
-+compares the named teams' **published** definitions within the account
-+and namespace. A team can start with a community suggestion or a reviewed
-+decision. A draft, an individual answer or a suggestion alone cannot
-+count as agreement. Reviewer guidance and approvals stay local.
-+
-+**Inbox → Organization proposals** shows each eligible publisher which
-+team they represent. **Memory** also includes published proposals.
-+One person may see both Finance and Sales cards. They can endorse for
-+only one team. A different authorized publisher must represent each
-+remaining team. Administrators and agents have no implicit vote.
-+
-+```graphql
-+query OrganizationProposals {
-+  gj_review(where: {kind: {eq: "consensus"}}) {
-+    id kind title status version actions detail
-+  }
-+}
-+```
-+
-+The response includes the represented `team`, participating `teams`,
-+`missing` and `endorsed` team names, and whether a prior publication is
-+`paused`. A missing definition yields `waiting`. Different calculations
-+yield `conflict`. Neither exposes another team's formula. Matching means
-+the same normalized name, data source, aggregate, typed filters, column
-+types and unit. Matching initials or today's totals are insufficient.
-+
-+Use the [review mutation](#decision-memory-and-team-rules) with the row ID
-+and an input such as `{"action":"endorse_organization","expected_version":"…"}`.
-+Re-read after every change. The server derives the team and formula.
-+A stale version or lost authority blocks the action.
-+
-+| Action | Effect |
-+| --- | --- |
-+| `validate_organization` | Replay the generated check with your access. Only you see the live amount in `detail.preview`. |
-+| `assist_organization` | Ask the lead to explain the calculation and flag an exception. The review selector checks the explanation. The models see the name and common formula, without votes, team lists or results. The response in `detail.draft` is advisory and private. |
-+| `endorse_organization` | Check the proposed definition and record one endorsement for your team. Every team must endorse to move from `proposed` to `ready`. |
-+| `retract_endorsement` | Remove your team's endorsement before publication. |
-+| `publish_organization` | A participating publisher rechecks a ready proposal and makes the default available in chat. |
-+| `withdraw_organization` | A participating publisher removes the shared default and all endorsements. Team definitions stay in place. |
-+
-+A new revision or withdrawal by a participating team invalidates the
-+agreement, even if the same formula is later restored. The service checks
-+the current policy, grants and source revisions on reads. Endorsements
-+are historical decisions. A publisher who loses access to the data
-+can still retract an endorsement or withdraw a default without seeing
-+the calculation. Removing a person from a group prevents new
-+actions and does not erase earlier decisions.
-+
-+In ordinary private web chat, a personal match wins, then an applicable
-+team default. A disagreement between teams prompts for a choice. An
-+explicit team request or blocked match never switches to the organization
-+default. If only the organization has published MRR and you ask for
-+“MRR for Support”, DeepORG tells you the team definition is missing.
-+Otherwise, DeepORG can answer using the organization calculation
-+with the caller's current data permissions and label it in `organization_metric`
-+evidence. The fallback works for someone outside the participating teams.
-+
-+**Memory → Organization defaults** shows the same accessible definitions
-+as `organization_defaults` on `GET /api/v1/agent/metrics`. To run the
-+saved check, POST `{"action":"check_organization","id":"<revision>"}` to
-+that endpoint. The result contains a verdict. Published definitions do
-+not include reviewers, underlying contributions or cached totals.
-+
- ### Live review evaluations
- 
- Run `scripts/agent-review-eval.sh` with `TYPESAFE_API_KEY` and
- `OPENAI_API_KEY` set in the shell or the repository's `.env`. It uses
- an isolated SQLite fixture and paid model calls. The default models are
--`jev-latest` for decisions and `gpt-4.1` for investigation and chat.
-+`jev-latest` for decisions and `gpt-6-luna` for investigation, drafting and chat.
- Set `GJ_REVIEW_SELECTOR=lead` to test the general model alone,
- `GJ_REVIEW_MODEL` to change the OpenAI model, or `GJ_REVIEW_REPEATS=3`
- to repeat every case. The script fails on any missed case.
-@@ -1033,6 +1099,9 @@ The rule case starts from two shared Finance decisions. It requires an
- editable draft that preserves the chosen status and asks about an exception.
- It checks that endorsement alone le
-```
-
-**File**: `CONFIG.md` (modified, +43/-0)
-```diff
-@@ -1610,6 +1610,7 @@ memory:
- | `memory.max_per_owner` | integer | `200` | Maximum memories per owner |
- | `memory.metric_teams` | string list | `[]` | Eligible verified groups for metric suggestions. Empty allows all verified groups. Names match exactly. |
- | `memory.metric_publishers` | list of team and group pairs | `[]` | Grants publishing authority to people in both the business team and its publisher group. No one can publish until you configure a grant. |
-+| `memory.organization_metrics` | list of names and teams | `[]` | Opt in to organization defaults for metrics that require agreement across two or more teams. |
- | `memory.metric_suggestion_threshold` | integer | `3` | Minimum distinct contributors per team and calculation. The minimum configurable threshold is 2. |
- 
- In source mode, set `identity.group_claims` to the claims your identity
-@@ -1716,6 +1717,48 @@ person from a group does not rewrite earlier decisions. See
- [decision memory](AGENTIC.md#decision-memory-and-team-rules) for withdrawal,
- the review API and limits on automatic calculations.
- 
-+### Organization defaults
-+
-+Name each metric and the teams that must agree. Keep memory, threads,
-+artifacts and the review inbox enabled. The example uses verified
-+`groups` claims. Merge the entries into your existing settings.
-+
-+```yaml
-+identity:
-+  group_claims: [groups]
-+memory:
-+  enabled: true
-+  metric_teams: [Finance, Sales]
-+  metric_publishers:
-+    - team: Finance
-+      group: Accountants
-+    - team: Sales
-+      group: Sales leads
-+  organization_metrics:
-+    - name: MRR
-+      teams: [Finance, Sales]
-+```
-+
-+Each named team must be eligible for metrics and have a publishing
-+grant. Use distinct team names and unambiguous metric names, including
-+initials. Omit `organization_metrics` to keep team definitions separate.
-+The [SaaS demo](examples/saas-ops/agentic.yml) includes this policy.
-+
-+The list defines who must agree and lets those teams' publishers see
-+one another's participation. It does not set a formula. A Finance
-+representative needs Finance and Accountants membership. A different
-+Sales representative needs Sales and Sales leads. They need permission
-+to read the calculation, update memory and use `gj_review`. Each team
-+publishes the same named metric and endorses the common calculation.
-+An explicit publication makes it available to users with data access
-+in that account and namespace, including users outside those teams.
-+
-+A change to the participating teams, publisher groups or published team
-+revisions prevents an old agreement from applying to the new setup.
-+Withdraw a default in Memory to clear its endorsements permanently.
-+See [the review process](AGENTIC.md#cross-team-consensus-and-organization-defaults)
-+for precedence, revalidation and withdrawal.
-+
- ### Task and routine reviews
- 
- For task reviews, enable `tasks.enabled` and allow the owner to read
-```
-
-**File**: `docs/proposals/human-review.md` (modified, +7/-0)
-```diff
-@@ -27,6 +27,12 @@ conflicting answers. Models can draft a note. An expert validates,
- endorses and publishes the choice. Supported calculations become team
- defaults. All other rules guide a person making the next decision.
- 
-+Increment 6 adds [cross-team consensus](../../AGENTIC.md#cross-team-consensus-and-organization-defaults).
-+For each configured metric, DeepORG compares published team calculations.
-+A different publisher must endorse for each team. A separate publication
-+makes the common calculation available when no personal or team definition
-+applies. A team revision or withdrawal pauses the shared default.
-+
- ## What a person should experience
- 
- > Prepare today's support escalation list. Ask Support how to prioritize
-@@ -309,6 +315,7 @@ still run without suspension.
- | 3. Agent-assisted routing | Rank multiple eligible groups, explain the route, support a pass or context request, and let a reviewer compare alternatives | Test ambiguous and unknown domains, misleading evidence, abstention and human overrides. Compare against deterministic routing on held-out cases |
- | 4. Longer work | Linked tasks, recurring routines, service delegations and explicit workflow boundaries | Restart before and after accepting an answer, compete across replicas, revoke access, change a workflow and retry a busy thread. Verify no missed answer or repeated effect |
- | 5. Decision memory | Shared evidence, assisted drafts, replay, endorsement and publication | Count different requesters, reject stale or divided evidence, validate the selected calculation and check a teammate's fresh answer. Require human confirmation for guidance. |
-+| 6. Organization defaults | Compare published calculations, gather independent team endorsements, publish or withdraw | Block disagreement, duplicate voters, stale revisions and unauthorized access. Check personal and team precedence and replay with current data. |
- 
- Every increment includes the web UI, API documentation, operator setup,
- and tests. Use scripted model responses for repeatable Go tests, actual
-```
-
-**File**: `examples/saas-ops/agentic.yml` (modified, +6/-1)
-```diff
-@@ -14,10 +14,15 @@ identity:
- 
- memory:
-   enabled: true
--  metric_teams: [Finance, Support]
-+  metric_teams: [Finance, Sales, Support]
-   metric_publishers:
-     - team: Finance
-       group: Accountants
-+    - team: Sales
-+      group: Sales leads
-+  organization_metrics:
-+    - name: MRR
-+      teams: [Finance, Sales]
- 
- review_routes:
-   - name: Support
-```
-
-**File**: `scripts/agent-review-eval.sh` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ for name in OPENAI_API_KEY TYPESAFE_API_KEY; do
-   fi
- done
- export GJ_REVIEW_LIVE=1
--export GJ_REVIEW_MODEL="${GJ_REVIEW_MODEL:-gpt-4.1}"
-+export GJ_REVIEW_MODEL="${GJ_REVIEW_MODEL:-gpt-6-luna}"
- export GJ_REVIEW_SELECTOR="${GJ_REVIEW_SELECTOR:-jev-latest}"
- : "${OPENAI_API_KEY:?Set OPENAI_API_KEY for the lead and worker}"
- if [[ "$GJ_REVIEW_SELECTOR" != lead ]]; then
-```
-
-**File**: `serv/config.go` (modified, +16/-6)
-```diff
-@@ -510,17 +510,24 @@ func (c DiscoveryCacheConfig) enabled() bool {
- 	return c.Enabled == nil || *c.Enabled
+@@ -1559,6 +1559,39 @@ func TestLeadDraftsReviewWithOptionalEligibleRoute(t *testing.T) {
+ 	}
  }
  
-+// OrganizationMetricConfig defines the approval scope, never a calculation.
-+type OrganizationMetricConfig struct {
-+	Name  string   `mapstructure:"name" jsonschema:"title=Shared metric name,required"`
-+	Teams []string `mapstructure:"teams" jsonschema:"title=Teams whose publishers must agree,required,minItems=2"`
-+}
-+
- // MemoryConfig configures agent memory: short personal or team facts stored as
- // memory artifacts and recalled into each agent run. Recall ranks with the
- // catalog_search.semantic embedder when it is enabled and falls back to
- // keyword overlap otherwise.
- type MemoryConfig struct {
--	MetricPublishers          []MetricPublisherConfig `mapstructure:"metric_publishers" jsonschema:"title=Groups allowed to publish metric defaults for their teams"`
--	MetricSuggestionThreshold int                     `mapstructure:"metric_suggestion_threshold" jsonschema:"title=Independent contributors per team suggestion,default=3,minimum=2"`
--	MetricTeams               []string                `mapstructure:"metric_teams" jsonschema:"title=Eligible group claims for metric contributions,description=An empty list allows all verified groups"`
--	Enabled                   bool                    `mapstructure:"enabled" jsonschema:"title=Enable Agent Memory,description=Parsed dev and agentic configs default to enabled when artifacts are enabled"`
--	RecallLimit               int                     `mapstructure:"recall_limit" jsonschema:"title=Recalled Memories Per Run,default=5"`
--	MaxPerOwner               int                     `mapstructure:"max_per_owner" jsonschema:"title=Max Memories Per Owner,default=200"`
-+	OrganizationMetrics       []OrganizationMetricConfig `mapstructure:"organization_metrics" jsonschema:"title=Metrics eligible for organization defaults"`
-+	MetricPublishers          []MetricPublisherConfig    `mapstructure:"metric_publishers" jsonschema:"title=Groups allowed to publish metric defaults for their teams"`
-+	MetricSuggestionThreshold int                        `mapstructure:"metric_suggestion_threshold" jsonschema:"title=Independent contributors per team suggestion,default=3,minimum=2"`
-+	MetricTeams               []string                   `mapstructure:"metric_teams" jsonschema:"title=Eligible group claims for metric contributions,description=An empty list allows all verified groups"`
-+	Enabled                   bool                       `mapstructure:"enabled" jsonschema:"title=Enable Agent Memory,description=Parsed dev and agentic configs default to enabled when artifacts are enabled"`
-+	RecallLimit               int                        `mapstructure:"recall_limit" jsonschema:"title=Recalled Memories Per Run,default=5"`
-+	MaxPerOwner               int                        `mapstructure:"max_per_owner" jsonschema:"title=Max Memories Per Owner,default=200"`
- }
- 
- // A publisher must belong to both groups. A business role or a matching
-@@ -1258,6 +1265,9 @@ func normalizeAgentConfig(c *Config) error {
- 			return fmt.Errorf("memory.metric_publishers[%d] needs distinct team and group names", i)
- 		}
- 	}
-+	if err := validateOrganizationMetrics(c.Memory); err != nil {
-+		return err
-+	}
- 	if err := gjagent.ValidateStructuredOutputMode(c.Agent.StructuredOutputMode, c.Agent.ResponseFormat); err != nil {
- 		return err
- 	}
-```
-
-**File**: `serv/config.schema.json` (modified, +30/-0)
-```diff
-@@ -1592,6 +1592,13 @@
- 		},
- 		"MemoryConfig": {
- 			"properties": {
-+				"organization_metrics": {
-+					"items": {
-+						"$ref": "#/$defs/OrganizationMetricConfig"
-+					},
-+					"type": "array",
-+					"title": "Metrics eligible for organization defaults"
-+				},
- 				"metric_publishers": {
- 					"items": {
- 						"$ref": "#/$defs/MetricPublisherConfig"
-@@ -1730,6 +1737,29 @@
- 			"type": "object",
- 			"description": "OperationOverride applies presentation, classification, and mutation-policy settings to an operation."
- 		},
-+		"OrganizationMetricConfig": {
-+			"properties": {
-+				"name": {
-+					"type": "string",
-+					"title": "Shared metric name"
-+				},
-+				"teams": {
-+					"items": {
-+						"type": "string"
-+					},
-+					"type": "array",
-+					"minItems": 2,
-+					"title": "Teams whose publishers must agree"
-+				}
-+			},
-+			"additionalProperties": false,
-+			"type": "object",
-+			"required": [
-+				"name",
-+				"teams"
-+			],
-+			"description": "OrganizationMetricConfig defines the approval scope, never a calculation."
-+		},
- 		"PartitionConfig": {
- 			"properties": {
- 				"column": {
-```
-
-**File**: `serv/metric_chat.go` (modified, +42/-9)
-```diff
-@@ -58,7 +58,7 @@ func (c metricChat) Run(ctx context.Context, req gjagent.Request) (gjagent.Respo
- 		if err != nil {
- 			return metricFailure(err), nil
- 		}
--		return metricAnswer(req, m, value, !value.Unchanged, ""), nil
-+		return metricAnswer(req, m, value, !value.Unchanged, metricOrigin{}), nil
- 	}
- 	if resp, ok := c.s.answerPersonalMetric(ctx, req); ok {
- 		return resp, nil
-@@ -261,7 +261,7 @@ func (s *graphjinService) answerScopedMetric(ctx context.Context, req gjagent.Re
- 			return metricFailure(err), true
- 		}
- 		if personal.revision.ID != "" {
--			return s.executeSelectedMetric(ctx, req, personal.revision, ""), true
-+			return s.executeSelectedMetric(ctx, req, personal.revision, metricOrigin{}), true
- 		}
- 	}
- 	states, err := s.metricPublications(ctx, req.Namespace, teams, subject)
-@@ -291,6 +291,26 @@ func (s *graphjinService) answerScopedMetric(ctx context.Context, req gjagent.Re
- 	if err != nil {
- 		return metricFailure(err), true
- 	}
-+	origin := metricOrigin{team: selection.source}
-+	// A published organization metric makes a request for a missing
-+	// team definition unambiguous. Never substitute the organization
-+	// calculation or let the general agent guess the requested formula.
-+	if selection.revision.ID == "" && expectedID == "" {
-+		org, err := s.organizationDefaults(ctx, req.Namespace, subject)
-+		if err != nil {
-+			return metricFailure(errMetricUnavailable), true
++// An explicit request for a team decision can finish without a lookup.
++// Both the code and reply stages need that instruction on a scheduled run.
++func TestLeadTeamDraftBeforeDependentWork(t *testing.T) {
++	for _, scheduled := range []bool{false, true} {
++		cfg := Config{}
++		req := Request{Instruction: "Ask Finance if trial accounts count. Report revenue after they answer.", ReviewRoutes: []string{"Finance"}}
++		var responses []ax.Value
++		fields := map[string]any{"status": StatusNeedsClarification, "answer": "Check this draft.", "review_route": "Finance", "review_question": "Do trial accounts count?"}
++		if scheduled {
++			cfg = unattendedConfig
++			req.Context = routineRequest.Context
++			fields["proposes_change"] = false
++			responses = append(responses, leadCode(`final("draft the question", {})`))
 +		}
-+		if len(org) > 0 {
-+			if team != "" {
-+				return missingTeamMetric(subject), true
++		reply, _ := json.Marshal(fields)
++		responses = append(responses, leadCode(`final()`), ax.Object("results", ax.Array(ax.Object("content", string(reply), "function_calls", ax.Array()))))
++		client := &scriptedLeadClient{responses: responses}
++		lead := newTestLead(t, cfg, client, func(context.Context, DelegateRequest) (Response, error) {
++			t.Fatal("dependent work began before the human decision")
++			return Response{}, nil
++		})
++		resp, err := lead.Run(context.Background(), req)
++		if err != nil || resp.Review == nil || resp.Review.Question != fields["review_question"] || resp.Review.Route != "Finance" || resp.Approval != nil {
++			t.Fatalf("scheduled=%t: draft %+v, err %v", scheduled, resp, err)
++		}
++		for i, request := range client.requests {
++			if !strings.Contains(request, "prepare the private draft first") || !strings.Contains(request, "fill review_question") {
++				t.Fatalf("scheduled=%t: stage %d lacks team draft instructions", scheduled, i)
 +			}
-+			selection, err = (metricChoices{organization: org}).selectMetric(req.Instruction, "", func(d metricDefinition) bool { return s.visibleMetricRule(ctx, d) })
-+			if err != nil {
-+				return metricFailure(err), true
-+			}
-+			origin = metricOrigin{organization: true}
 +		}
 +	}
- 	m := selection.revision
- 	if expectedID != "" && expectedID != m.ID {
- 		return metricFailure(errPublicationChanged), true
-@@ -302,7 +322,7 @@ func (s *graphjinService) answerScopedMetric(ctx context.Context, req gjagent.Re
- 			if personal, matchErr := matchMetric(b.Active, subject); len(states) == 0 && personal.ID == "" && matchErr == nil {
- 				return gjagent.Response{}, false
- 			}
--			return gjagent.Response{Status: gjagent.StatusNeedsClarification, Answer: "I couldn't find a published team definition for " + subject + "."}, true
-+			return missingTeamMetric(subject), true
- 		}
- 		if !s.canChangeMetric(ctx, systemActionInsert) {
- 			return gjagent.Response{}, false
-@@ -326,17 +346,27 @@ func (s *graphjinService) answerScopedMetric(ctx context.Context, req gjagent.Re
- 			Evidence: map[string]any{"metric_suggestions": ids},
- 		}, true
- 	}
--	return s.executeSelectedMetric(ctx, req, m, selection.source), true
-+	return s.executeSelectedMetric(ctx, req, m, origin), true
- }
- 
--func (s *graphjinService) executeSelectedMetric(ctx context.Context, req gjagent.Request, m metricRevision, team string) gjagent.Response {
-+func missingTeamMetric(subject string) gjagent.Response {
-+	return gjagent.Response{Status: gjagent.StatusNeedsClarification, Answer: "I couldn't find a published team definition for " + subject + "."}
 +}
 +
-+// A verified team can itself be named "organization".
-+type metricOrigin struct {
-+	team         string
-+	organization bool
-+}
-+
-+func (s *graphjinService) executeSelectedMetric(ctx context.Context, req gjagent.Request, m metricRevision, origin metricOrigin) gjagent.Response {
- 	d := m.Rule
- 	query, vars := d.query()
- 	value, err := s.readMetric(ctx, req.Namespace, query, vars, d.Table, d.Operation+"_"+d.Column)
- 	if err != nil {
- 		return metricFailure(err)
- 	}
--	return metricAnswer(req, m, value, false, team)
-+	return metricAnswer(req, m, value, false, origin)
+ func TestUnattendedReviewBlocksConflictingChange(t *testing.T) {
+ 	reply, _ := json.Marshal(map[string]any{"status": StatusNeedsClarification, "answer": "Which rule?", "review_question": "Which rule?", "review_route": "Support", "proposes_change": true, "change_request": "Close all tickets"})
+ 	client := &scriptedLeadClient{responses: []ax.Value{
+```
+
+**File**: `agent/review.go` (modified, +3/-1)
+```diff
+@@ -21,7 +21,9 @@ type ReviewProposal struct {
  }
  
- func metricDisplay(value, unit string) string {
-@@ -363,10 +393,13 @@ func metricDisplay(value, unit string) string {
- 	return "$" + whole + "." + fraction
- }
+ const leadReviewInstructions = `
+-If a business decision needs another team's judgment, first check the available guidance and data. Finish independent work. Use needs_clarification and draft exactly one short review_question, plus review_route from the list below. Give two to six distinct plain-language review_options when there are alternatives. Omit them for a factual reply. Describe the scope without private rows or conversation. The person can edit and send this draft. Never claim a team was contacted or a decision was approved. Missing access, failed queries, an ordinary clarification to the requester and permission to write do not call for a team review. Available destinations: `
++When the user explicitly asks for a team decision, prepare the private draft first, even on a scheduled run. If the request gives the question and scope, end the code with final() immediately so the reply can draft it. Reserve askClarification() for questions to the requester. Wait for the team decision before calculating dependent results or proposing a change.
++For other requests, first check available guidance and data. Finish independent work. Draft a review only if a business decision still needs another team's judgment. Missing access, failed queries and permission to write do not call for a team review.
++For a team draft set status to needs_clarification and fill review_question with one short question, even if the answer mentions it. Set review_route from the list below. Give two to six distinct plain-language review_options for alternatives. Omit them for a factual reply. For repeated questions preserve scope, wording and choice order. Leave out private rows and conversation. Only the person can send this draft. Never claim a team was contacted or a decision was approved. Available destinations: `
+ const leadReviewFields = `, review_route?:string "One available team for a missing business rule.", review_question?:string "The specific decision this work needs.", review_options?:string[] "Alternative answers for this case."`
  
--func metricAnswer(req gjagent.Request, m metricRevision, read metricExecution, saved bool, team string) gjagent.Response {
-+func metricAnswer(req gjagent.Request, m metricRevision, read metricExecution, saved bool, origin metricOrigin) gjagent.Response {
-+	team := origin.team
- 	amount := metricDisplay(read.Value, m.Rule.Unit)
- 	source, label := "personal_metric", "your personal definition"
--	if team != "" {
-+	if origin.organization {
-+		source, label = "organization_metric", "the organization default"
-+	} else if team != "" {
- 		source, label = "team_metric", "the "+team+" team default"
- 	}
- 	action := gjagent.ActionEvent{
-@@ -387,7 +420,7 @@ func metricAnswer(req gjagent.Request, m metricRevision, read metricExecution, s
- 	details := map[string]any{"revision": m.ID, "name": m.Rule.Name, "action": action.Index, "execution_id": read.ID}
- 	if team != "" {
- 		details["team"] = team
--	} else {
-+	} else if !origin.organization {
- 		details["saved"] = saved
- 	}
- 	return gjagent.Response{Status: gjagent.StatusAnswered, Answer: answer,
+ func canDraftReview(req Request, resp Response) bool {
 ```
 
 #### Recent Merged Pull Requests:
@@ -3165,37 +2678,6 @@ Add Inbox and Memory reviews, documentation, website guidance and live Luna and 
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. bump version to v3.28.58 [skip-release] [skip ci]
-
-**RULE**:
-When implementing operations in `agent/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `0e710ff5`: bump version to v3.28.58 [skip-release] [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/go.mod`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-	github.com/dosco/graphjin/core/v3 v3.28.58
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-	github.com/dosco/graphjin/core/v3 v3.28.57
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0e710ff5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

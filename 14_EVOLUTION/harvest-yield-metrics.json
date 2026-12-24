@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T03:48:29.364Z",
-  "total_cycles_completed": 20169,
-  "total_learnings_persisted": 20169,
+  "last_updated": "2026-12-24T04:04:39.541Z",
+  "total_cycles_completed": 20171,
+  "total_learnings_persisted": 20171,
   "total_rules_promoted": 16992,
   "history": [
-    {
-      "timestamp": "2026-12-23T10:01:05.270Z",
-      "repository": "pierridotite/mobile-agent-testers",
-      "learningId": "learn-github-pierridotite-mobile-agent-testers",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T10:15:18.502Z",
-      "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
-      "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T10:15:21.958Z",
       "repository": "ClementTsang/bottom",
@@ -1403,6 +1389,20 @@
       "repository": "SeekStorm/SeekStorm",
       "learningId": "learn-github-seekstorm-seekstorm",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T04:04:30.827Z",
+      "repository": "google-bert/bert-base-uncased",
+      "learningId": "learn-huggingface-google-bert-bert-base-uncased",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T04:04:39.541Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
