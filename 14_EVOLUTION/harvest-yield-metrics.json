@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T07:31:12.598Z",
-  "total_cycles_completed": 20202,
-  "total_learnings_persisted": 20202,
-  "total_rules_promoted": 17009,
+  "last_updated": "2026-12-24T07:44:07.297Z",
+  "total_cycles_completed": 20204,
+  "total_learnings_persisted": 20204,
+  "total_rules_promoted": 17010,
   "history": [
-    {
-      "timestamp": "2026-12-23T13:25:55.790Z",
-      "repository": "k3s-io/k3s",
-      "learningId": "learn-github-k3s-io-k3s",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T13:26:01.414Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T13:44:04.762Z",
       "repository": "tencent/Hy4-flash",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-24T07:31:12.598Z",
       "repository": "clastix/kamaji",
       "learningId": "learn-github-clastix-kamaji",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T07:44:05.305Z",
+      "repository": "Tongyi-MAI/Z-Image-Turbo",
+      "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T07:44:07.297Z",
+      "repository": "mtkennerly/ludusavi",
+      "learningId": "learn-github-mtkennerly-ludusavi",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

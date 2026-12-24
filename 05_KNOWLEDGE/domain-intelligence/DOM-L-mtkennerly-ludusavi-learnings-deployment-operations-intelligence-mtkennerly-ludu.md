@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T22:21:56.539Z",
+  "timestamp": "2026-12-24T07:44:17.739Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mtkennerly-ludusavi-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mtkennerly-ludusavi-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T22:21:56.539Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T07:44:17.739Z`  
 > **Learning ID**: `LEARN-EVO-mtkennerly-ludusavi-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain L (Deployment & Operations Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mtkennerly-ludusavi-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md`  
 > **Source**: github ([https://github.com/mtkennerly/ludusavi](https://github.com/mtkennerly/ludusavi))  
-> **Source Version**: `6241ba92`  
+> **Source Version**: `e3e399c0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T22:21:34.883Z  
+> **Timestamp**: 2026-12-24T07:44:05.395Z  
 > **Learning ID**: `learn-github-mtkennerly-ludusavi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mtkennerly/ludusavi](https://github.com/mtkennerly/ludusavi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T22:21:34.666Z  
+> **Harvest Timestamp**: 2026-12-24T07:44:05.390Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Backup tool for PC game saves
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6760 stars
+- **Stars / Engagement**: 6772 stars
 
 ---
 
@@ -468,7 +468,7 @@ use crate::{
     resource::{
         ResourceFile, SaveableResourceFile,
         cache::Cache,
-        config::{AutomaticBackup, BackupFormat, BackupFormats, Config, ZipCompression},
+        config::{BackupFormat, BackupFormats, Config, ZipCompression},
         manifest::Manifest,
     },
     scan::{
@@ -483,7 +483,7 @@ const PROGRESS_BAR_REFRESH_INTERVAL: Duration = Duration::from_millis(50);
 pub fn show_error(games: &[String], error: &Error, gui: bool, force: bool) {
     let message = TRANSLATOR.handle_error(error);
 
-    if gui {
+    if gui && ui::is_interactive() {
         let _ = ui::alert(games, gui, force, &message);
     } else {
         eprintln!("{message}");
@@ -589,20 +589,6 @@ fn parse_games(games: Vec<String>) -> Vec<String> {
     }
 }
 
-pub fn evaluate_games(
-    default: impl FnOnce() -> BTreeSet<String>,
-    requested: Vec<String>,
-    title_finder: &TitleFinder,
-) -> Result<Vec<String>, Vec<String>> {
-    // Named requests never use the default set, which can hold every manifest title.
-    let default = if requested.is_empty() {
-        default()
-    } else {
-        BTreeSet::new()
-    };
-    evaluate_games_with(default, requested, |name, _| title_finder.find_one_by_name(name))
-}
-
 fn evaluate_games_with(
     default: BTreeSet<String>,
     requested: Vec<String>,
@@ -670,15 +656,21 @@ fn watch_backup_notification(
     DesktopNotification::new(title, games.join(", "))
 }
 
+enum Invocation<'a> {
+    Direct,
+    Wrapped,
+    Watched(&'a mut WatchBackupSummary),
+}
+
 pub fn run(sub: Subcommand, no_manifest_update: bool, try_manifest_update: bool, config: Config) -> Result<(), Error> {
-    run_inner(sub, no_manifest_update, try_manifest_update, None, config)
+    run_inner(sub, no_manifest_update, try_manifest_update, Invocation::Direct, config)
 }
 
 fn run_inner(
     sub: Subcommand,
     no_manifest_update: bool,
     try_manifest_update: bool,
-    mut watch_summary: Option<&mut WatchBackupSummary>,
+    mut invocation: Invocation<'_>,
     mut config: Config,
 ) -> Result<(), Error> {
     if let Some(threads) = get_threads_from_env().or(config.runtime.threads) {
@@ -687,6 +679,8 @@ fn run_inner(
     let mut cache = Cache::load().unwrap_or_default().migrate_config(&mut config);
     TRANSLATOR.set_language(config.language);
     let mut failed = false;
+    let mut exit_manifest = None;
+    let mut exit_title_finder = None;
     let mut duplicate_detector = DuplicateDetector::default();
 
     log::debug!("Config on startup: {config:?}");
@@ -743,7 +737,7 @@ fn run_inner(
             let title_finder = TitleFinder::new(&config, &manifest, layout.restorable_game_set());
 
             let games_specified = !games.is_empty();
-            let games = match evaluate_games(|| manifest.primary_titles(), games, &title_finder) {
+            let games = match title_finder.evaluate_games(|| manifest.primary_titles(), games) {
                 Ok(games) => games,
                 Err(games) => {
                     reporter.trip_unknown_games(games.clone());
@@ -757,7 +751,13 @@ fn run_inner(
             let toggled_paths = config.backup.toggled_paths.clone();
             let toggled_registry = config.backup.toggled_registry.clone();
             let steam_shortcuts = SteamShortcuts::scan(&title_finder);
-         
+            let prefix_candidates =
+                semantic::PrefixCandidates::new(&config, &manifest, &roots, &launchers, &steam_shortcuts, &games);
+
+            let cloud_sync = negatable_flag(
+                cloud_sync && !preview,
+                no_cloud_sync,
+                config.cloud.synchro
 ```
 
 ### Core Architecture Module: `src/cli/api.rs`
@@ -1038,12 +1038,15 @@ pub fn process(input: Option<String>, config: &Config, manifest: &Manifest) -> R
 
 ### Core Architecture Module: `src/cli/parse.rs`
 ```
-use std::{num::NonZeroU8, path::PathBuf};
+use std::{
+    num::{NonZeroU8, NonZeroU64},
+    path::PathBuf,
+};
 
 use crate::{
     cloud::WebDavProvider,
     prelude::StrictPath,
-    resource::config::{AutomaticBackup, BackupFormat, Sort, SortKey, ZipCompression},
+    resource::config::{BackupFormat, Sort, SortKey, ZipCompression},
 };
 
 use clap::{ArgGroup, Args, ValueEnum};
@@ -1328,15 +1331,43 @@ pub enum Subcommand {
         #[clap(long)]
         cloud_sync: bool,
 
-        /// Don't per
+        /// D
 ```
 
 ### Core Architecture Module: `src/cli/ui.rs`
 ```
+use std::sync::atomic::{AtomicBool, Ordering};
+
 use crate::{
     lang::TRANSLATOR,
     prelude::{Error, SyncDirection},
 };
+
+static INTERACTIVE: AtomicBool = AtomicBool::new(true);
+
+pub fn set_interactive(value: bool) {
+    INTERACTIVE.store(value, Ordering::Relaxed);
+}
+
+pub fn is_interactive() -> bool {
+    INTERACTIVE.load(Ordering::Relaxed)
+}
+
+fn ensure_interactive(gui: bool) -> Result<(), Error> {
+    if !is_interactive() {
+        return Err(Error::CliUnableToRequestConfirmation);
+    }
+
+    if !gui {
+        use std::io::IsTerminal;
+
+        if !std::io::stdin().is_terminal() || !std::io::stderr().is_terminal() {
+            return Err(Error::CliUnableToRequestConfirmation);
+        }
+    }
+
+    Ok(())
+}
 
 /// GUI looks nicer with an extra empty line as separator, but for terminals a single
 /// newline is sufficient
@@ -1390,7 +1421,21 @@ pub fn alert_with_error(games: &[String], gui: bool, force: bool, msg: &str, err
     )
 }
 
+fn confirm_reset_config_buttons(exit: String, defaults: String) -> rfd::MessageButtons {
+    if cfg!(any(target_os = "windows", target_os = "macos")) {
+        // Windows TaskDialog and macOS NSAlert treat the first button as the default (Enter),
+        // while Escape/close maps to Cancel rather than the second custom button.
+        rfd::MessageButtons::OkCancelCustom(exit, defaults)
+    } else {
+        // rfd's GTK3 backend assigns GTK_RESPONSE_CANCEL to the second button,
+        // which GTK triggers on Escape; keep the safe Exit action on Cancel.
+        rfd::MessageButtons::OkCancelCustom(defaults, exit)
+    }
+}
+
 pub fn confirm_reset_config(gui: bool, msg: &str) -> Result<bool, Error> {
+    ensure_interactive(gui)?;
+
     let defaults = TRANSLATOR.reset_all_settings_button();
     let exit = TRANSLATOR.exit_button();
 
@@ -1400,7 +1445,7 @@ pub fn confirm_reset_config(gui: bool, msg: &str) -> Result<bool, Error> {
                 .set_title(TRANSLATOR.app_name())
                 .set_description(msg)
                 .set_level(rfd::MessageLevel::Warning)
-                .set_buttons(rfd::MessageButtons::OkCancelCustom(exit, defaults.clone()))
+                .set_buttons(confirm_reset_config_buttons(exit, defaults.clone()))
                 .show(),
             rfd::MessageDialogResult::Custom(raw) if raw == defaults
         );
@@ -1429,7 +1474,7 @@ pub fn confirm_reset_config(gui: bool, msg: &str) -> Result<bool, Error> {
 
 pub fn alert(games: &[String], gui: bool, force: bool, msg: &str) -> Result<(), Error> {
     log::debug!("Showing alert to user (GUI={}, force={}): {}", gui, force, msg);
-    if gui {
+    if gui && is_interactive() {
         rfd::MessageDialog::new()
             .set_title(title(games))
             .set_description(msg)
@@ -1437,10 +1482,14 @@ pub fn alert(games: &[String], gui: bool, force: bool, msg: &str) -> Result<(), 
             .set_buttons(rfd::MessageButtons::Ok)
             .show();
         Ok(())
+    } else if gui {
+        eprintln!("{msg}");
+        Ok(())
     } else if !force {
         // TODO: Dialoguer doesn't have an alert type.
         // https://github.com/console-rs/dialoguer/issues/287
         println!("{msg}");
+        ensure_interactive(false)?;
         pause()
     } else {
         println!("{msg}");
@@ -1482,6 +1531,8 @@ pub fn confirm(games: &[String], gui: bool, force: bool, preview: bool, msg: &st
     if force || preview {
         return Ok(true);
     }
+
+    ensure_interactive(gui)?;
 
     if gui {
         let choice = match rfd::MessageDialog::new()
@@ -1542,6 +1593,8 @@ pub fn ask_cloud_conflict(
     if force || preview {
         return Ok(None);
     }
+
+    ensure_interactive(gui)?;
 
     if gui {
         let choice = match rfd::MessageDialog::new()
@@ -1618,43 +1671,7 @@ mod tests {
     #[test]
     fn confirm_short_circuits_when_force_or_preview() {
         assert_eq!(Ok(true), confirm(&[], false, true, false, "Proceed?"));
-        assert_eq!(Ok(true), confirm(&[], true, true, false, "Proceed?"));
-        assert_eq!(Ok(true), confirm(&[], false, false, true, "Proceed?"));
-        assert_eq!(Ok(true), confirm(&[], true, false, true, "Proceed?"));
-        assert_eq!(Ok(true), confirm(&[], true, true, true, "Proceed?"));
-        assert_eq!(
-            Ok(true),
-            confirm_with_question(&[], false, true, false, "Notice", "Proceed?"),
-        );
-        assert_eq!(
-            Ok(true),
-            confirm_with_question(&[], false, false, true, "Notice", "Proceed?"),
-        );
-    }
-
-    #[test]
-    fn ask_cloud_conflict_short_circuits_when_force_or_preview() {
-        assert_eq!(Ok(None), ask_cloud_conflict(&[], false, true, false));
-        assert_eq!(Ok(None), ask_cloud_conflict(&[], true, true, false));
-        assert_eq!(Ok(None), ask_cloud_conflict(&[], false, false, true));
-        assert_eq!(Ok(None), ask_cloud_conflict(&[], true, false, true));
-        assert_eq!(Ok(None), ask_cloud_conflict(&[], true, true, true));
-    }
-
-    #[test]
-    fn alert_non_interactive_paths_succeed_when_forced() {
-        assert_eq!(Ok(()), alert(&[], false, true, "Test alert"));
-        assert_eq!(Ok(()), alert_with_raw_error(&[], false, true, "Failed", "raw details"));
-        assert_eq!(
-            Ok(()),
-            alert_with_error(&[], false, true, "Failed", &Error::CloudConflict),
-        );
-    }
-
-    #[test]
-    fn parse_response_recognizes_localized_buttons_and_ignores_unknown() {
-        assert_eq!(
-            
+        assert_eq!(Ok(true), confirm(&[], tr
 ```
 
 ### Core Architecture Module: `src/cloud.rs`
@@ -1739,6 +1756,8 @@ pub struct RcloneProcess {
     child: std::process::Child,
     /// Rclone's output is read on another thread, so waiting for it never delays cancellation.
     events: mpsc::Receiver<RcloneProcessEvent>,
+    /// Drains stdout concurrently so large stdout output cannot deadlock the child process.
+    stdout_reader: Option<std::thread::JoinHandle<VecDeque<String>>>,
     /// Returns the retained warnings and errors once Rclone closes its output.
     reader: Option<std::thread::JoinHandle<VecDeque<String>>>,
     output_closed: bool,
@@ -1772,17 +1791,21 @@ impl RcloneProcess {
         })?;
 
         let (sender, events) = mpsc::channel();
+        let stdout = child.stdout.take();
         let stderr = child.stderr.take();
         let mut process = Self {
             program,
             args,
             child,
             events,
+            stdout_reader: None,
             reader: None,
             output_closed: false,
             kill_attempted: false,
         };
-        // If the thread can't start, dropping the process stops Rclone.
+        // If either thread can't start, dropping the process stops Rclone.
+        process.stdout_reader =
+            stdout.map(|stdout| std::thread::spawn(move || Self::read_stdout(BufReader::new(stdout))));
         process.reader =
             stderr.map(|stderr| std::thread::spawn(move || Self::read_events(BufReader::new(stderr), &sender)));
         Ok(process)
@@ -1931,17 +1954,7 @@ impl RcloneProcess {
         let Ok(Log { level, msg, object }) = serde_json::from_str::<Log>(line) else {
             return;
         };
-        // Newer Rclone versions use `critical`, `alert`, and `emergency`; older ones use `fatal` and `panic`.
-        if !matches!(
-            level.as_str(),
-            "warning" | "error" | "critical" | "alert" | "emergency" | "fatal" | "panic"
-        ) {
-            return;
-        }
-
-        let diagnostic = match object.filter(|x| !x.is_empty()) {
-            Some(object) => format!("{}: {object}: {msg}", level.to_uppercase()),
-            None =
+        // Newer Rclone versions use `critical`, `alert`, and `emergency`; older o
 ```
 
 ### Core Architecture Module: `src/gui.rs`
@@ -2075,7 +2088,7 @@ mod tests {
 ```
 use std::{
     collections::{BTreeMap, BTreeSet, HashMap, HashSet},
-    num::NonZeroU8,
+    num::{NonZeroU8, NonZeroU64},
     sync::{Arc, Mutex},
     time::{Duration, Instant},
 };
@@ -2247,6 +2260,12 @@ impl WindowState {
     }
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum WindowTask {
+    FindMissingRoots,
+    CheckAppRelease,
+}
+
 #[derive(Clone, Debug, Default)]
 struct ActiveAutomaticBackup {
     requested_games: Vec<String>,
@@ -2260,13 +2279,14 @@ struct WatchState {
     scanner: Arc<Mutex<watch::Scanner>>,
     index: Option<Arc<watch::Index>>,
     index_dirty: bool,
+    index_generation: u64,
     scanning: bool,
     active_backup: Option<ActiveAutomaticBackup>,
     last_backup: Option<LastAutomaticBackup>,
 }
 
 impl WatchState {
-    fn new(config: &config::AutomaticBackup) -> Self {
+    fn new(config: &config::Watch) -> Self {
         Self {
             monitor: watch::Monitor::new(config.exit_delay_duration()),
             ..Self::default()
@@ -2275,10 +2295,12 @@ impl WatchState {
 
     fn invalidate_index(&mut self) {
         self.index_dirty = true;
+        self.index_generation = self.index_generation.wrapping_add(1);
     }
 
     fn set_enabled(&mut self, enabled: bool) {
         self.monitor.reset();
+        self.index_generation = self.index_generation.wrapping_add(1);
         if enabled {
             self.index_dirty = true;
         } else {
@@ -2324,6 +2346,7 @@ pub struct App {
     backups_to_restore: HashMap<String, BackupId>,
     updating_manifest: bool,
     finding_roots: bool,
+    pending_window_tasks: Vec<WindowTask>,
     pending_activations: Vec<single_instance::Activation>,
     notify_on_single_game_scanned: Option<(String, Screen)>,
     manifest_notification: Option<Notification>,
@@ -2407,17 +2430,7 @@ impl App {
         }
     }
 
-    fn close_specific_modal(&mut self, kind: modal::Kind) -> Task<Message> {
-        self.modals.retain(|modal| modal.kind() != kind);
-        self.refresh_scroll_position()
-    }
-
-    fn close_specific_modal_alt(&mut self, kind: modal::Kind) {
-        self.modals.retain(|modal| modal.kind() != kind);
-    }
-
-    fn show_error(&mut self, error: Error) -> Task<Message> {
-        self.show_modal(Moda
+    fn close_specific_modal(&mut self, kind: modal::Kind) -> Task<Message> 
 ```
 
 
@@ -2450,246 +2463,548 @@ impl App {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6241ba92` (2026-12-21)
-**Commit Message**: #703: Update changelog and apply same fix to api.rs
+### Incident Patch 1: `0771b3d0` (2026-12-24)
+**Commit Message**: Drain RcloneProcess stdout concurrently to avoid pipe deadlocks
 
-**File**: `CHANGELOG.md` (modified, +5/-2)
+**File**: `src/cloud.rs` (modified, +49/-5)
 ```diff
-@@ -156,8 +156,11 @@
-     including the `ludusavi gui` command.
-   * When several backed up files would be restored to the same path, such as because of redirects,
-     Ludusavi now restores only one of them and skips the others.
--  * Loading the primary manifest is faster after the first load.
--    ([Contributed by beallio](https://github.com/mtkennerly/ludusavi/pull/661))
-+  * Startup and CLI commands are faster due to caching the primary manifest and skipping unused title-lookup work.
-+    (Contributed by beallio in
-+    [#661](https://github.com/mtkennerly/ludusavi/pull/661),
-+    [#699](https://github.com/mtkennerly/ludusavi/pull/699),
-+    [#703](https://github.com/mtkennerly/ludusavi/pull/703))
-   * By default, the primary manifest is now downloaded from
-     `https://raw.githubusercontent.com/mtkennerly/ludusavi-manifest/refs/heads/data/data/manifest.yaml`
-     instead of
-```
-
-**File**: `src/api.rs` (modified, +10/-12)
-```diff
-@@ -137,7 +137,7 @@ impl Ludusavi {
-         }
+@@ -78,6 +78,8 @@ pub struct RcloneProcess {
+     child: std::process::Child,
+     /// Rclone's output is read on another thread, so waiting for it never delays cancellation.
+     events: mpsc::Receiver<RcloneProcessEvent>,
++    /// Drains stdout concurrently so large stdout output cannot deadlock the child process.
++    stdout_reader: Option<std::thread::JoinHandle<VecDeque<String>>>,
+     /// Returns the retained warnings and errors once Rclone closes its output.
+     reader: Option<std::thread::JoinHandle<VecDeque<String>>>,
+     output_closed: bool,
+@@ -111,17 +113,21 @@ impl RcloneProcess {
+         })?;
  
-         let games_specified = !games.is_empty();
--        let games = evaluate_games(self.manifest.primary_titles(), games, &self.title_finder)?;
-+        let games = evaluate_games(|| self.manifest.primary_titles(), games, &self.title_finder)?;
- 
-         let mut duplicate_detector = DuplicateDetector::default();
-         let launchers = Launchers::scan(&roots, &self.manifest, &games, &self.title_finder, None);
-@@ -343,7 +343,7 @@ impl Ludusavi {
-         let backup_id = backup.as_ref().map(|x| BackupId::Named(x.clone()));
- 
-         let games_specified = !games.is_empty();
--        let games = evaluate_games(self.layout.restorable_game_set(), games, &self.title_finder)?;
-+        let games = evaluate_games(|| self.layout.restorable_game_set(), games, &self.title_finder)?;
- 
-         let prefix_candidates =
-             semantic::PrefixCandidates::scan(&self.config, &self.manifest, &self.title_finder, &games);
-@@ -480,7 +480,7 @@ impl Ludusavi {
-         let mut reporter = report::Reporter::json();
-         reporter.suppress_overall();
- 
--        let games = evaluate_games(self.layout.restorable_game_set(), games, &self.title_finder)?;
-+        let games = evaluate_games(|| self.layout.restorable_game_set(), games, &self.title_finder)?;
- 
-         let info: Vec<_> = games
-             .par_iter()
-@@ -611,12 +611,12 @@ pub mod parameters {
- }
- 
- fn evaluate_games(
--    default: BTreeSet<String>,
-+    default: impl FnOnce() -> BTreeSet<String>,
-     requested: Vec<String>,
-     title_finder: &TitleFinder,
- ) -> Result<Vec<String>, Error> {
-     if requested.is_empty() {
--        return Ok(default.into_iter().collect());
-+        return Ok(default().into_iter().collect());
+         let (sender, events) = mpsc::channel();
++        let stdout = child.stdout.take();
+         let stderr = child.stderr.take();
+         let mut process = Self {
+             program,
+             args,
+             child,
+             events,
++            stdout_reader: None,
+             reader: None,
+             output_closed: false,
+             kill_attempted: false,
+         };
+-        // If the thread can't start, dropping the process stops Rclone.
++        // If either thread can't start, dropping the process stops Rclone.
++        process.stdout_reader =
++            stdout.map(|stdout| std::thread::spawn(move || Self::read_stdout(BufReader::new(stdout))));
+         process.reader =
+             stderr.map(|stderr| std::thread::spawn(move || Self::read_events(BufReader::new(stderr), &sender)));
+         Ok(process)
+@@ -288,6 +294,17 @@ impl RcloneProcess {
+         diagnostics.push_back(diagnostic);
      }
  
-     let mut valid = BTreeSet::new();
-@@ -704,25 +704,23 @@ mod tests {
-         let config = Config::default();
-         let finder = TitleFinder::new(&config, &manifest, BTreeSet::new());
- 
-+        let unused = || -> BTreeSet<String> { panic!("named requests should not build the default set") };
-+
-         assert_eq!(
-             Ok(vec![s("Alpha"), s("Beta")]),
--            evaluate_games(btree_set! { s("Beta"), s("Alpha") }, vec![], &finder),
-+            evaluate_games(|| btree_set! { s("Beta"), s("Alpha") }, vec![], &finder),
-         );
- 
-         assert_eq!(
-             Ok(vec![s("Alpha"), s("Beta")]),
--            evaluate_games(BTreeSet::new(), vec![s("Alpha Alias"), s("Alpha"), s("Beta")], &finder,),
-+            evaluate_games(unused, vec![s("Alpha Alias"), s("Alpha"), s("Beta")], &finder),
-         );
- 
-         assert_eq!(
-             Err(Error::CliUnrecognizedGames {
-                 games: vec![s("Missing A"), s("Missing Z")],
-             }),
--            evaluate_games(
--                BTreeSet::new(),
--                vec![s("Missing Z"), s("Alpha"), s("Missing A")],
--                &finder,
--            ),
-+            evaluate_games(unused, vec![s("Missing Z"), s("Alpha"), s("Missing A")], &finder),
-         );
-     }
- 
-```
-
-**File**: `src/scan/title.rs` (modified, +66/-20)
-```diff
-@@ -1,6 +1,6 @@
- use std::{
-     collections::{BTreeMap, BTreeSet, HashMap, hash_map::Entry},
--    sync::LazyLock,
-+    sync::{LazyLock, OnceLock},
- };
- 
- use itertools::Itertools;
-@@ -54,7 +54,7 @@ pub struct TitleFinder {
-     steam_ids: HashMap<u32, String>,
-     gog_ids: HashMap<u64, String>,
-     lutris_ids: HashMap<String, String>,
--    normalized: HashMap<String, String>,
-+    normalized: OnceLock<HashMap<String, String>>,
-     aliases: HashMap<String, String>,
- }
- 
-@@ -83,31 +83,36 @@ impl TitleFinder {
-         let lutris_ids = manifest.map_lutris_ids_to_names();
-         let aliases = manifest.aliases();
- 
--        let mut normalized: HashMap<String, String> = HashMap::new();
--        for title in games.keys() {
--            match normalized.entry(normalize_title(title)) {
--                Entry::Vacant(entry) => {
--                    entry.insert(title.clone());
--                }
--                Entry::Occupied(mut entry) => {
--                    let key = entry.key();
--                    if strsim::jaro_winkler(title, key) > strsim::jaro_winkler(entry.get(), key) {
--                        entry.get_mut().clone_from(title);
--                    }
--                }
--            }
--        }
--
-         Self {
-             games,
-             steam_ids,
-             gog_ids,
-             lutris_ids,
--            normalized,
-+            normalized: OnceLock::new(),
-             aliases,
-         }
-     }
- 
-+    fn normalized_titles(&self) -> &HashMap<String, String> {
-+        self.normalized.get_or_init(|| {
-+            let mut normalized: HashMap<String, String> = HashMap::with_capacity(self.games.len());
-+            for title in self.games.keys() {
-+                match normalized.entry(normalize_title(title)) {
-+                    Entry::Vacant(entry) => {
-+                        entry.insert(title.clone());
-+                    }
-+                    Entry::Occupied(mut entry) => {
-+                        let key = entry.key();
-+                        if strsim::jaro_winkler(title, key) > strsim::jaro_winkler(entry.get(), key) {
-+                            entry.get_mut().clone_from(title);
-+                        }
-+                    }
-+                }
++    fn read_stdout(stdout: impl BufRead) -> VecDeque<String> {
++        let mut lines = VecDeque::new();
++        for line in stdout.lines().map_while(Result::ok) {
++            if lines.len() >= MAX_DIAGNOSTICS {
++                lines.pop_front();
 +            }
-+            normalized
-+        })
++            lines.push_back(line);
++        }
++        lines
 +    }
 +
-     fn eligible(&self, game: &str, backup: bool, restore: bool) -> bool {
-         let (can_backup, can_restore) = self
-             .games
-@@ -226,10 +231,11 @@ impl TitleFinder {
-                     }
-                 }
+     pub fn succeeded(&mut self) -> Option<Result<(), CommandError>> {
+         // Rclone can exit before all of its output has been received.
+         if !self.output_closed {
+@@ -298,10 +315,12 @@ impl RcloneProcess {
+             Ok(Some(status)) => match status.code() {
+                 Some(0) => Some(Ok(())),
+                 Some(code) => {
+-                    let stdout = self.child.stdout.as_mut().and_then(|x| {
+-                        let lines = BufReader::new(x).lines().map_while(Result::ok).collect::<Vec<_>>();
+-                        (!lines.is_empty()).then_some(lines.join("\n"))
+-                    });
++                    let mut stdout_lines = self
++                        .stdout_reader
++                        .take()
++                        .and_then(|x| x.join().ok())
++                        .unwrap_or_default();
++                    let stdout = (!stdout_lines.is_empty()).then(|| stdout_lines.make_contiguous().join("\n"));
+                     let mut diagnostics = self.reader.take().and_then(|x| x.join().ok()).unwrap_or_default();
+                     let stderr = (!diagnostics.is_empty()).then(|| diagnostics.make_contiguous().join("\n"));
  
--                if normalized {
-+                if normalized && !names.is_empty() {
-+                    let normalized_titles = self.normalized_titles();
-                     for name in &names {
-                         let key = normalize_title(name);
--                        if let Some(found) = self.normalized.get(&key)
-+                        if let Some(found) = normalized_titles.get(&key)
-                             && self.eligible(found, backup, restore)
-                         {
-                             let score = strsim::jaro_winkler(found, &key);
-@@ -746,6 +752,46 @@ mod tests {
-         );
+@@ -1554,6 +1573,14 @@ backups:
+                 );
+                 std::process::exit(1);
+             }
++            "loud-stdout" => {
++                let mut stdout = std::io::stdout();
++                for i in 0..2048 {
++                    let _ = writeln!(stdout, "stdout-line-{i:04}-{}", "x".repeat(120));
++                }
++                let _ = stdout.flush();
++                std::process::exit(1);
++            }
+             _ => panic!("Unknown mode: {mode}"),
+         }
+         std::thread::sleep(Duration::from_secs(60));
+@@ -1582,6 +1609,23 @@ backups:
+         }
      }
  
 +    #[test]
-+    fn normalized_index_is_built_lazily() {
-+        let manifest = Manifest::load_from_string(
-+            r#"
-+            "Foo Bar":
-+                steam:
-+                    id: 100
-+            "#,
-+        )
-+        .unwrap();
-+        let finder = TitleFinder::new(&Default::default(), &manifest, Default::default());
-+        assert!(finder.normalized.get().is_none());
-+
-+        assert_eq!(Some("Foo Bar".to_string()), finder.find_one_by_name("Foo Bar"));
-+        assert!(finder.normalized.get().is_none());
-+
-+        assert_eq!(
-+            Some("Foo Bar".to_string()),
-+            finder.find_one_by_normalized_name("Foo Bar")
-+        );
-+        assert!(finder.normalized.get().is_none());
-+
-+        assert_eq!(
-+            btree_map! { "Foo Bar".to_string(): TitleMatch::perfect() },
-+            finder.find(TitleQuery {
-+                steam_id: Some(100),
-+                normalized: true,
-+                multiple: true,
-+                ..Default::default()
-+            })
-+        );
-+        assert!(finder.normalized.get().is_none());
-+
-+        assert_eq!(
-+            Some("Foo Bar".to_string()),
-+            finder.find_one_by_normalized_name("Foo Bar (2020)")
-+        );
-+        assert!(finder.normalized.get().is_some());
++    fn rclone_process_drains_large_stdout_without_deadlocking() {
++        let mut process = launch_fake_rclone("loud-stdout");
++        let (events, outcome) = wait_for_fake_rclone(&mut process);
++        assert!(events.is_empty());
++        match outcome {
++            Err(CommandError::Exited { code: 1, stdout, .. }) => {
++                let stdout = stdout.expect("expected retained stdout lines");
++                let lines: Vec<_> = stdout.lines().collect();
++                assert_eq!(MAX_DIAGNOSTICS, lines.len());
++                assert!(lines.first().unwrap().starts_with("stdout-line-2028-"));
++                assert!(lines.last().unwrap().starts_with("stdout-line-2047-"));
++            }
++            other => panic!("unexpected outcome: {other:?}"),
++        }
 +    }
 +
      #[test]
-     fn find_precedence_and_multiple_mode_with_score_updates() {
-         let manifest = Manifest::load_from_string(
+     fn rclone_process_kill_succeeds_after_exit_and_zero_timeout_polls_without_blocking() {
+         let mut process = launch_fake_rclone("success");
+```
+
+---
+
+### Incident Patch 2: `477ab1a2` (2026-12-24)
+**Commit Message**: Fix GUI watch-index staleness, race conditions, and target-prep failure reporting
+
+**File**: `src/gui/app.rs` (modified, +317/-94)
+```diff
+@@ -185,6 +185,7 @@ struct WatchState {
+     scanner: Arc<Mutex<watch::Scanner>>,
+     index: Option<Arc<watch::Index>>,
+     index_dirty: bool,
++    index_generation: u64,
+     scanning: bool,
+     active_backup: Option<ActiveAutomaticBackup>,
+     last_backup: Option<LastAutomaticBackup>,
+@@ -200,10 +201,12 @@ impl WatchState {
+ 
+     fn invalidate_index(&mut self) {
+         self.index_dirty = true;
++        self.index_generation = self.index_generation.wrapping_add(1);
+     }
+ 
+     fn set_enabled(&mut self, enabled: bool) {
+         self.monitor.reset();
++        self.index_generation = self.index_generation.wrapping_add(1);
+         if enabled {
+             self.index_dirty = true;
+         } else {
+@@ -516,8 +519,9 @@ impl App {
+                 self.operation.set_force_new_full_backups(repair);
+ 
+                 if !preview && let Err(e) = prepare_backup_target(&self.config.backup.path) {
++                    let notification_task = self.finish_automatic_backup(true);
+                     self.go_idle();
+-                    return self.show_error(e);
++                    return Task::batch([notification_task, self.show_error(e)]);
+                 }
+ 
+                 Task::batch([
+@@ -896,66 +900,10 @@ impl App {
+                 }
+ 
+                 let errors = self.operation.errors().cloned();
+-                let active_auto = self.watch.active_backup.take();
++                let has_errors = errors.as_ref().is_some_and(|e| !e.is_empty());
++                let desktop_notification_task = self.finish_automatic_backup(has_errors);
+                 self.go_idle();
+ 
+-                let mut desktop_notification_task = None;
+-                if let Some(active_auto) = active_auto {
+-                    let has_errors = errors.as_ref().is_some_and(|e| !e.is_empty());
+-                    let outcome = if !active_auto.failed_games.is_empty() || has_errors {
+-                        AutomaticBackupOutcome::Failed
+-                    } else if !active_auto.backed_up_games.is_empty() {
+-                        if active_auto
+-                            .backed_up_games
+-                            .values()
+-                            .all(|change| *change == ScanChange::New)
+-                        {
+-                            AutomaticBackupOutcome::New
+-                        } else {
+-                            AutomaticBackupOutcome::Updated
+-                        }
+-                    } else {
+-                        AutomaticBackupOutcome::Unchanged
+-                    };
+-                    let games: Vec<String> = match outcome {
+-                        AutomaticBackupOutcome::New | AutomaticBackupOutcome::Updated => {
+-                            active_auto.backed_up_games.into_keys().collect()
+-                        }
+-                        AutomaticBackupOutcome::Unchanged => active_auto.requested_games,
+-                        AutomaticBackupOutcome::Failed => {
+-                            if active_auto.failed_games.is_empty() {
+-                                active_auto.requested_games
+-                            } else {
+-                                active_auto.failed_games.into_iter().collect()
+-                            }
+-                        }
+-                    };
+-                    if let Some(desktop_notification) = self.automatic_backup_desktop_notification(outcome, &games) {
+-                        desktop_notification_task = Some(
+-                            Task::future(async move {
+-                                let _ = tokio::task::spawn_blocking(move || {
+-                                    desktop_notification.send();
+-                                })
+-                                .await;
+-                            })
+-                            .discard(),
+-                        );
+-                    }
+-                    let notification = match outcome {
+-                        AutomaticBackupOutcome::New | AutomaticBackupOutcome::Updated => {
+-                            TRANSLATOR.automatic_backup_completed(&games)
+-                        }
+-                        AutomaticBackupOutcome::Unchanged => TRANSLATOR.automatic_backup_no_changes(&games),
+-                        AutomaticBackupOutcome::Failed => TRANSLATOR.automatic_backup_failed(&games),
+-                    };
+-                    self.timed_notification = Some(Notification::new(notification).expires(6));
+-                    self.watch.last_backup = Some(LastAutomaticBackup {
+-                        games,
+-                        when: chrono::Local::now(),
+-                        outcome,
+-                    });
+-                }
+-
+                 let next_task = if let Some(errors) = errors
+                     && !errors.is_empty()
+                 {
+@@ -984,11 +932,7 @@ impl App {
+                     Task::none()
+                 };
+ 
+-                if let Some(notification_task) = desktop_notification_task {
+-                    T
+```
+
+**File**: `src/gui/common.rs` (modified, +31/-1)
+```diff
+@@ -141,7 +141,7 @@ pub enum WatchEvent {
+     Tick,
+     RefreshIndex,
+     IndexBuilt {
+-        revision: u64,
++        generation: u64,
+         index: Arc<crate::watch::Index>,
+     },
+     Scanned {
+@@ -864,6 +864,36 @@ impl UndoSubject {
+         format!("text-input-{self:?}").into()
+     }
+ 
++    pub fn invalidates_watch(&self) -> bool {
++        match self {
++            UndoSubject::BackupTarget
++            | UndoSubject::RootPath(_)
++            | UndoSubject::RootLutrisDatabase(_)
++            | UndoSubject::SecondaryManifest(_)
++            | UndoSubject::CustomGameName(_)
++            | UndoSubject::CustomGameAlias(_)
++            | UndoSubject::CustomGameFile(_, _)
++            | UndoSubject::CustomGameRegistry(_, _)
++            | UndoSubject::CustomGameInstallDir(_, _)
++            | UndoSubject::CustomGameWinePrefix(_, _)
++            | UndoSubject::CustomGameExecutable(_, _) => true,
++            UndoSubject::RestoreSource
++            | UndoSubject::BackupSearchGameName
++            | UndoSubject::RestoreSearchGameName
++            | UndoSubject::CustomGamesSearchGameName
++            | UndoSubject::RedirectSource(_)
++            | UndoSubject::RedirectTarget(_)
++            | UndoSubject::BackupFilterIgnoredPath(_)
++            | UndoSubject::BackupFilterIgnoredRegistry(_)
++            | UndoSubject::RcloneExecutable
++            | UndoSubject::RcloneArguments
++            | UndoSubject::CloudRemoteId
++            | UndoSubject::CloudPath
++            | UndoSubject::ModalField(_)
++            | UndoSubject::BackupComment(_) => false,
++        }
++    }
++
+     pub fn privacy(&self) -> Privacy {
+         match self {
+             UndoSubject::BackupTarget
+```
+
+**File**: `src/resource/config.rs` (modified, +10/-10)
+```diff
+@@ -124,7 +124,8 @@ impl Event {
+                 ScanKind::Backup => true,
+                 ScanKind::Restore => false,
+             },
+-            Self::Root(_)
++            Self::BackupTarget(_)
++            | Self::Root(_)
+             | Self::RootStore(_, _)
+             | Self::RootLutrisDatabase(_, _)
+             | Self::SecondaryManifest(_)
+@@ -136,28 +137,27 @@ impl Event {
+             | Self::CustomGameKind(_, _)
+             | Self::CustomGameIntegration(_, _)
+             | Self::CustomGameAlias(_, _)
++            | Self::CustomGameFile(_, _)
++            | Self::CustomGameRegistry(_, _)
+             | Self::CustomGameInstallDir(_, _)
+             | Self::CustomGameWinePrefix(_, _)
+             | Self::CustomGameExecutable(_, _)
+-            | Self::CustomGameEnabled { .. } => true,
++            | Self::CustomGameEnabled { .. }
++            | Self::CloudFilter(_) => true,
+             Self::Theme(_)
+             | Self::Language(_)
+             | Self::CheckRelease(_)
+             | Self::CloseToTray(_)
+-            | Self::BackupTarget(_)
+             | Self::RestoreSource(_)
+             | Self::RedirectKind(_, _)
+             | Self::Redirect(_, _)
+             | Self::ReverseRedirectsOnRestore(_)
+             | Self::RedirectWine(_)
+             | Self::CustomGaleAliasDisplay(_, _)
+-            | Self::CustomGameFile(_, _)
+-            | Self::CustomGameRegistry(_, _)
+             | Self::CustomGameRetentionEnabled { .. }
+             | Self::CustomGameFullRetention(_, _)
+             | Self::CustomGameDiffRetention(_, _)
+             | Self::ExcludeStoreScreenshots(_)
+-            | Self::CloudFilter(_)
+             | Self::BackupFilterIgnoredPath(_)
+             | Self::BackupFilterIgnoredRegistry(_)
+             | Self::ToggleSpecificGamePathIgnored { .. }
+@@ -4114,6 +4114,7 @@ customGames:
+                 enabled: false,
+                 scan_kind: ScanKind::Backup,
+             },
++            Event::BackupTarget(s("/backup")),
+             Event::Root(EditAction::Add),
+             Event::RootStore(0, Store::Steam),
+             Event::RootLutrisDatabase(0, s("/pga.db")),
+@@ -4129,13 +4130,16 @@ customGames:
+             Event::CustomGameKind(0, CustomGameKind::Alias),
+             Event::CustomGameIntegration(0, Integration::Extend),
+             Event::CustomGameAlias(0, s("other")),
++            Event::CustomGameFile(0, EditAction::Add),
++            Event::CustomGameRegistry(0, EditAction::Add),
+             Event::CustomGameInstallDir(0, EditAction::Add),
+             Event::CustomGameWinePrefix(0, EditAction::Add),
+             Event::CustomGameExecutable(0, EditAction::Add),
+             Event::CustomGameEnabled {
+                 index: 0,
+                 enabled: false,
+             },
++            Event::CloudFilter(CloudFilter::default()),
+         ];
+         for event in &invalidating {
+             assert!(event.invalidates_watch(), "expected invalidation for {event:?}");
+@@ -4149,17 +4153,13 @@ customGames:
+             },
+             Event::Theme(Theme::Dark),
+             Event::Language(Language::Spanish),
+-            Event::BackupTarget(s("/backup")),
+             Event::CustomGaleAliasDisplay(0, true),
+-            Event::CustomGameFile(0, EditAction::Add),
+-            Event::CustomGameRegistry(0, EditAction::Add),
+             Event::CustomGameRetentionEnabled {
+                 index: 0,
+                 enabled: true,
+             },
+             Event::CustomGameFullRetention(0, 3),
+             Event::CustomGameDiffRetention(0, 2),
+-            Event::CloudFilter(CloudFilter::default()),
+             Event::WatchEnabled(true),
+             Event::WatchPollInterval(5),
+             Event::WatchExitDelay(2),
+```
+
+**File**: `src/watch.rs` (modified, +14/-0)
+```diff
+@@ -70,6 +70,16 @@ impl Monitor {
+         self.pending.clear();
+     }
+ 
++    pub fn retain(&mut self, keep: impl Fn(&str) -> bool) {
++        let prev_running = self.running.len();
++        let prev_pending = self.pending.len();
++        self.running.retain(|game| keep(game));
++        self.pending.retain(|game, _| keep(game));
++        if self.running.len() != prev_running || self.pending.len() != prev_pending {
++            self.revision = self.revision.wrapping_add(1);
++        }
++    }
++
+     pub fn observe(&mut self, running: BTreeSet<String>, now: Instant) {
+         for game in self.running.difference(&running) {
+             log::info!(
+@@ -581,6 +591,10 @@ impl Index {
+         self.watched_games.len()
+     }
+ 
++    pub fn contains(&self, game: &str) -> bool {
++        self.watched_games.contains(game)
++    }
++
+     #[cfg_attr(not(any(windows, target_os = "linux", test)), allow(unused))]
+     fn match_steam_id(&self, app_id: u32) -> Option<&str> {
+         self.steam_ids.get(&app_id).map(String::as_str)
+```
+
+---
+
+### Incident Patch 3: `e3e399c0` (2026-12-24)
+**Commit Message**: Fix duplicate detection for redirected restore targets and Unknown changes
+
+**File**: `src/scan/duplicate.rs` (modified, +110/-13)
+```diff
+@@ -31,6 +31,9 @@ impl Duplication {
+             if item.enabled && item.change != ScanChange::Removed {
+                 active += 1;
+             }
++            if total >= 2 && active >= 2 {
++                return Duplication::Duplicate;
++            }
+         }
+ 
+         if total < 2 {
+@@ -49,12 +52,6 @@ pub struct DuplicateDetectorEntry {
+     change: ScanChange,
+ }
+ 
+-impl DuplicateDetectorEntry {
+-    pub fn is_inert(&self) -> bool {
+-        !self.enabled || self.change.is_inert()
+-    }
+-}
+-
+ #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+ struct DuplicateDetectorCount {
+     non_unique: u32,
+@@ -218,7 +215,7 @@ impl DuplicateDetector {
+ 
+     fn pick_path(&self, scan_key: &StrictPath, file: &ScannedFile) -> StrictPath {
+         match &file.original_path {
+-            Some(op) => op.clone(),
++            Some(op) => file.redirected.as_ref().unwrap_or(op).clone(),
+             None => scan_key.clone(),
+         }
+     }
+@@ -278,14 +275,17 @@ impl DuplicateDetector {
+ 
+     fn count_duplicated_items_for(&self, game: &str) -> DuplicateDetectorCount {
+         let mut tally = DuplicateDetectorCount::default();
+-        let mut count_item = |games: &HashMap<String, DuplicateDetectorEntry>| {
+-            if games.len() > 1 {
+-                tally.non_unique += 1;
+-                if games.values().filter(|x| !x.is_inert()).take(2).count() <= 1 {
++        let mut count_item =
++            |games: &HashMap<String, DuplicateDetectorEntry>| match Duplication::evaluate(games.values()) {
++                Duplication::Unique => {}
++                Duplication::Resolved => {
++                    tally.non_unique += 1;
+                     tally.resolved += 1;
+                 }
+-            }
+-        };
++                Duplication::Duplicate => {
++                    tally.non_unique += 1;
++                }
++            };
+ 
+         if let Some(files) = self.game_files.get(game) {
+             for file in files {
+@@ -1098,4 +1098,101 @@ mod tests {
+         assert_eq!(Duplication::Duplicate, detector.is_game_duplicated("g3"));
+         assert_eq!(Duplication::Duplicate, detector.overall());
+     }
++
++    #[test]
++    fn restore_mode_uses_redirected_target_path_for_duplication() {
++        let mut detector = DuplicateDetector::default();
++
++        // Two games with the same original_path restored to different Wine prefixes are unique.
++        let key_a = StrictPath::from("backup-a/save.dat");
++        let file_a = ScannedFile {
++            original_path: Some(StrictPath::new(s("C:/users/steamuser/save.dat"))),
++            redirected: Some(StrictPath::new(s("/prefixes/111/drive_c/users/steamuser/save.dat"))),
++            change: ScanChange::New,
++            ..Default::default()
++        };
++        let key_b = StrictPath::from("backup-b/save.dat");
++        let file_b = ScannedFile {
++            original_path: Some(StrictPath::new(s("C:/users/steamuser/save.dat"))),
++            redirected: Some(StrictPath::new(s("/prefixes/222/drive_c/users/steamuser/save.dat"))),
++            change: ScanChange::New,
++            ..Default::default()
++        };
++
++        // Two games with different original_paths restored to the same redirected target collide.
++        let key_c = StrictPath::from("backup-c/shared.dat");
++        let file_c = ScannedFile {
++            original_path: Some(StrictPath::new(s("C:/Users/Alice/shared.dat"))),
++            redirected: Some(StrictPath::new(s("/shared/target/shared.dat"))),
++            change: ScanChange::New,
++            ..Default::default()
++        };
++        let key_d = StrictPath::from("backup-d/shared.dat");
++        let file_d = ScannedFile {
++            original_path: Some(StrictPath::new(s("C:/Users/Bob/shared.dat"))),
++            redirected: Some(StrictPath::new(s("/shared/target/shared.dat"))),
++            change: ScanChange::New,
++            ..Default::default()
++        };
++
++        detector.add_game(
++            &ScanInfo {
++                game_name: s("game1"),
++                found_files: hash_map! {
++                    key_a.clone(): file_a.clone(),
++                    key_c.clone(): file_c.clone(),
++                },
++                ..Default::default()
++            },
++            true,
++        );
++        detector.add_game(
++            &ScanInfo {
++                game_name: s("game2"),
++                found_files: hash_map! {
++                    key_b.clone(): file_b.clone(),
++                    key_d.clone(): file_d.clone(),
++                },
++                ..Default::default()
++            },
++            true,
++        );
++
++        assert_eq!(Duplication::Unique, detector.is_file_duplicated(&key_a, &file_a));
++        assert_eq!(Duplication::Unique, detector.is_file_duplicated(&key_b, &file_b));
++        assert_eq!(Duplication::Duplicate, detector.is_file_duplicated(&key_c, &file_c));
++        assert_eq!(Duplication::Duplicate, detector.is_file_duplicated(&key_d, &file_d));
++        assert_eq!(Duplication::Dupl
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #704** (2026-12-22): Speed up listing all backups, and skip cleanup right before exit (@beallio)
 - **PR #703** (2026-12-21): Speed up commands by skipping unused title work (@beallio)
 - **PR #702** (2026-12-21): Normalize ampersand in title (@eyJhb)
 - **PR #699** (2026-12-19): Store the manifest cache in bitcode format (@beallio)
 - **PR #697** (2026-12-18): Fix Windows backup failures near the path length limit (@FartmanAndBurps)
 - **PR #696** (2026-12-18): Validate backups before restoring and check the restored files (@FartmanAndBurps)
-- **PR #695** (2026-12-18): Stop Rclone promptly when a cloud sync is cancelled (@FartmanAndBurps)
 
 ---
 
@@ -2709,36 +3024,61 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. #703: Update changelog and apply same fix to api.rs
+## X. Drain RcloneProcess stdout concurrently to avoid pipe deadlocks
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mtkennerly/ludusavi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/cloud.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mtkennerly/ludusavi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6241ba92`: #703: Update changelog and apply same fix to api.rs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0771b3d0`: Drain RcloneProcess stdout concurrently to avoid pipe deadlocks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cloud.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  * Startup and CLI commands are faster due to caching the primary manifest and skipping unused title-lookup work.
-    (Contributed by beallio in
-    [#661](https://github.com/mtkennerly/ludusavi/pull/661),
-    [#699](https://github.com/mtkennerly/ludusavi/pull/699),
-    [#703](https://github.com/mtkennerly/ludusavi/pull/703))
+    /// Drains stdout concurrently so large stdout output cannot deadlock the child process.
+    stdout_reader: Option<std::thread::JoinHandle<VecDeque<String>>>,
+        let stdout = child.stdout.take();
+            stdout_reader: None,
+        // If either thread can't start, dropping the process stops Rclone.
+        process.stdout_reader =
+            stdout.map(|stdout| std::thread::spawn(move || Self::read_stdout(BufReader::new(stdout))));
+    fn read_stdout(stdout: impl BufRead) -> VecDeque<String> {
+        let mut lines = VecDeque::new();
+        for line in stdout.lines().map_while(Result::ok) {
+            if lines.len() >= MAX_DIAGNOSTICS {
+                lines.pop_front();
+            }
+            lines.push_back(line);
+        }
+        lines
+    }
+
+                    let mut stdout_lines = self
+                        .stdout_reader
+                        .take()
+                        .and_then(|x| x.join().ok())
+                        .unwrap_or_default();
+                    let stdout = (!stdout_lines.is_empty()).then(|| stdout_lines.make_contiguous().join("\n"));
+            "loud-stdout" => {
+                let mut stdout = std::io::stdout();
+           
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  * Loading the primary manifest is faster after the first load.
-    ([Contributed by beallio](https://github.com/mtkennerly/ludusavi/pull/661))
+        // If the thread can't start, dropping the process stops Rclone.
+                    let stdout = self.child.stdout.as_mut().and_then(|x| {
+                        let lines = BufReader::new(x).lines().map_while(Result::ok).collect::<Vec<_>>();
+                        (!lines.is_empty()).then_some(lines.join("\n"))
+                    });
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6241ba92` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0771b3d0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

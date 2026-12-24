@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T07:31:16.548Z",
-    "lastVerified": "2026-12-24T07:31:16.548Z",
+    "lastChecked": "2026-12-24T07:44:16.819Z",
+    "lastVerified": "2026-12-24T07:44:16.819Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -248,12 +248,12 @@
     "lastVerified": "2026-12-23T16:33:49.481Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T06:42:38.996Z",
-    "lastVerified": "2026-12-24T06:42:38.996Z",
+    "lastChecked": "2026-12-24T07:44:16.812Z",
+    "lastVerified": "2026-12-24T07:44:16.812Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -262,7 +262,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "963f2313"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -543,9 +544,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-24T00:57:53.584Z",
+    "lastChecked": "2026-12-24T07:44:11.836Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-24T00:57:53.584Z"
+    "lastVerified": "2026-12-24T07:44:11.836Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -3966,5 +3967,60 @@
     "lastChecked": "2026-12-24T07:31:11.399Z",
     "revisionIdentifier": "5504db91",
     "lastVerified": "2026-12-24T07:31:11.399Z"
+  },
+  "mtkennerly-ludusavi": {
+    "name": "mtkennerly/ludusavi",
+    "officialUrl": "https://github.com/mtkennerly/ludusavi",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-24T07:44:05.390Z",
+    "lastVerified": "2026-12-24T07:44:05.390Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mtkennerly-ludusavi",
+    "contentHash": "5f2bf9e31f045ed6128a549ef5db3a07c20cd4859c788ca0e731a7f2da20001c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 17,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-tongyi-mai-z-image-turbo": {
+    "name": "Tongyi-MAI/Z-Image-Turbo",
+    "officialUrl": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T07:44:04.305Z",
+    "lastVerified": "2026-12-24T07:44:04.305Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
+    "contentHash": "32b7b31c0768da4e40ae5a62ddd2da14b861825985e51595b05d38f404f33234",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "react-native-device-info-react-native-device-info": {
+    "name": "react-native-device-info",
+    "officialUrl": "https://github.com/react-native-device-info/react-native-device-info",
+    "lastChecked": "2026-12-24T07:44:07.030Z",
+    "revisionIdentifier": "06a9ed6d",
+    "lastVerified": "2026-12-24T07:44:07.030Z"
+  },
+  "nitrictech-nitric": {
+    "name": "nitric",
+    "officialUrl": "https://github.com/nitrictech/nitric",
+    "lastChecked": "2026-12-24T07:44:09.512Z",
+    "revisionIdentifier": "f70d26d0",
+    "lastVerified": "2026-12-24T07:44:09.512Z"
+  },
+  "skyzh-mini-lsm": {
+    "name": "mini-lsm",
+    "officialUrl": "https://github.com/skyzh/mini-lsm",
+    "lastChecked": "2026-12-24T07:44:14.302Z",
+    "revisionIdentifier": "4c10ba4b",
+    "lastVerified": "2026-12-24T07:44:14.302Z"
   }
 }

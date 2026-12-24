@@ -21561,3 +21561,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-deepseek-ai-deepseek-v4-pro` | `https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-24T07:31:02.418Z |
 | `learn-github-software-mansion-react-native-gesture-handler` | `https://github.com/software-mansion/react-native-gesture-handler` | `64dc5f61` | Multi-dimensional audit evidence | 2026-12-24T07:31:10.307Z |
 | `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `a385a685` | Multi-dimensional audit evidence | 2026-12-24T07:31:12.592Z |
+| `learn-huggingface-tongyi-mai-z-image-turbo` | `https://huggingface.co/Tongyi-MAI/Z-Image-Turbo` | `hf-tongyi-` | Multi-dimensional audit evidence | 2026-12-24T07:44:05.299Z |
+| `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `e3e399c0` | Multi-dimensional audit evidence | 2026-12-24T07:44:07.290Z |

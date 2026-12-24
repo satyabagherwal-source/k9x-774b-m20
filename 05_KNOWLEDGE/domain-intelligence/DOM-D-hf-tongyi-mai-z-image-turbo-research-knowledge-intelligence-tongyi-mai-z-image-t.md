@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
   "source_version": "hf-tongyi-mai-z-image-turbo",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T10:47:57.000Z",
+  "timestamp": "2026-12-24T07:44:05.717Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-tongyi-mai-z-image-turbo",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Tongyi-MAI/Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) (Revision: `hf-tongyi-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T10:47:57.000Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T07:44:05.717Z`  
 > **Learning ID**: `learn-huggingface-tongyi-mai-z-image-turbo`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Tongyi-MAI/Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T10:47:55.109Z  
+> **Harvest Timestamp**: 2026-12-24T07:44:04.305Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-to-image
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 841878 downloads | 5429 likes
+- **Stars / Engagement**: 855528 downloads | 5448 likes
 
 ---
 

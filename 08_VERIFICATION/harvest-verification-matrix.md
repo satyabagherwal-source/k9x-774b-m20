@@ -21528,3 +21528,5 @@
 | `CYCLE-20261224-SXHN` | `2026-12-24T07:31:02.411Z` | `deepseek-ai/DeepSeek-V4-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md` | Yes (`f7019f42...`) |
 | `CYCLE-20261224-T3KS` | `2026-12-24T07:31:10.300Z` | `software-mansion/react-native-gesture-handler` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15726` | Yes (`b7e0cf7b...`) |
 | `CYCLE-20261224-T5C9` | `2026-12-24T07:31:12.585Z` | `clastix/kamaji` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15727` | Yes (`a01dae17...`) |
+| `CYCLE-20261224-9PKC` | `2026-12-24T07:44:05.292Z` | `Tongyi-MAI/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md` | Yes (`32b7b31c...`) |
+| `CYCLE-20261224-9R3O` | `2026-12-24T07:44:07.284Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15728` | Yes (`5f2bf9e3...`) |

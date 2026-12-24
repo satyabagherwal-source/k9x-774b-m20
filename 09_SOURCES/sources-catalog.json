@@ -895,8 +895,8 @@
     "sourceUrl": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
     "sourceVersion": "hf-tongyi-mai-z-image-turbo",
     "license": "Open-Source",
-    "contentHash": "1567ec98249933f857d37d85d538bc9c58604f842d2800e895d65c1682355489",
-    "lastHarvestedAt": "2026-12-19T10:47:56.491Z",
+    "contentHash": "32b7b31c0768da4e40ae5a62ddd2da14b861825985e51595b05d38f404f33234",
+    "lastHarvestedAt": "2026-12-24T07:44:05.299Z",
     "learningId": "learn-huggingface-tongyi-mai-z-image-turbo"
   },
   "hf-meta-llama-meta-llama-3-8b-instruct": {
@@ -4943,10 +4943,10 @@
     "repository": "mtkennerly/ludusavi",
     "platform": "github",
     "sourceUrl": "https://github.com/mtkennerly/ludusavi",
-    "sourceVersion": "6241ba92",
+    "sourceVersion": "e3e399c0",
     "license": "MIT",
-    "contentHash": "87b5e9986cdd8518433b162dc35b38a36bafb07f20c7a4f29721d76855b5a9f7",
-    "lastHarvestedAt": "2026-12-21T22:21:36.865Z",
+    "contentHash": "5f2bf9e31f045ed6128a549ef5db3a07c20cd4859c788ca0e731a7f2da20001c",
+    "lastHarvestedAt": "2026-12-24T07:44:07.290Z",
     "learningId": "learn-github-mtkennerly-ludusavi"
   },
   "nativewind-nativewind": {
