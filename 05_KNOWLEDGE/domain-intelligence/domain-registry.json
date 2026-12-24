@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T01:24:48.986Z",
+  "last_updated": "2026-12-24T01:38:31.570Z",
   "total_records": 4713,
   "domains": {
     "A": {
@@ -12307,8 +12307,8 @@
       "title": "Research & Knowledge Intelligence: ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-research-knowledge-intelligence-uki.md",
       "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
-      "content_hash": "725678d873b3d1ffa0d6bf3e1fca55579e3ed01e749a3ee97d2ede5ef1a8b757",
-      "created_at": "2026-12-19T03:48:51.769Z"
+      "content_hash": "632f66e4c3aca7e80cc0a0223f8e2cab376ec5011f2b832532ccc7b6c3a15c3f",
+      "created_at": "2026-12-24T01:38:01.328Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-hook-form-react-hook-form-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-hook-form-react-hook-form-core-invaria",
@@ -12367,8 +12367,8 @@
       "title": "Research & Knowledge Intelligence: hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-learnings-research-knowledge-intell.md",
       "repository": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings",
-      "content_hash": "fff56c9c334a1585a98e384d163ca535d3057b40cbf75803fe0db9ac954a29cf",
-      "created_at": "2026-12-19T03:49:09.859Z"
+      "content_hash": "243871180fb13ed66aa38e6b654490917534331492268767c845502e135f2de3",
+      "created_at": "2026-12-24T01:38:23.066Z"
     },
     "domain_intelligence-research-knowledge-intelligence-psrben-visionhope-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-psrben-visionhope-core-invariants",
@@ -14770,8 +14770,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "965dc20265147220092dd8de04ca853baeccbff45e7e51c28bd3e1e5c27e0950",
-      "created_at": "2026-12-23T17:27:01.568Z"
+      "content_hash": "97a543ebb5f06d6f6100ffdf758bf3411985fe12fd2fd323d5d5095f2988b7ae",
+      "created_at": "2026-12-24T01:38:18.853Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -14839,8 +14839,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "fd1912dca0fd460fb5328109ef9129587b034d9f8a55fe718dc112254c365e02",
-      "created_at": "2026-12-22T19:43:38.281Z"
+      "content_hash": "b4603a3d9b55b077797f07ecff593567411b8280aae238d46ff49a93541a49a4",
+      "created_at": "2026-12-24T01:38:31.570Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -82614,8 +82614,8 @@
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "repository": "bee-san/Ciphey",
-      "content_hash": "9c1cf93de0fd4cb5c98d4c49a955f94b4f9ea3d6c16dd399dafc28f1edd90b17",
-      "created_at": "2026-12-23T18:31:56.855Z"
+      "content_hash": "9ccd4372f7669093fd4e96e40c39a32213f5ae7941901b9bc412b0e5ad793800",
+      "created_at": "2026-12-24T01:38:13.372Z"
     },
     "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants",
@@ -82623,8 +82623,8 @@
       "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-learnings-architecture-intelligence-bee-san-ciphey-learnings-core.md",
       "repository": "bee-san-ciphey-learnings",
-      "content_hash": "d652f23b2b3f1bbecf00312e10ac5e15eccee584ad73ed69a2c2baf0a761839e",
-      "created_at": "2026-12-23T18:32:05.604Z"
+      "content_hash": "774a98fd06fa034e2e6bc37c5e1d84a379563285a2f33356fd5aeca43e9c0121",
+      "created_at": "2026-12-24T01:38:25.724Z"
     },
     "DOM-L-969D98A4": {
       "record_id": "DOM-L-969D98A4",

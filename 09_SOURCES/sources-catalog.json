@@ -575,8 +575,8 @@
     "sourceUrl": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "2ae151c90d07c76712b8e9bb024f0d7e4da7fa4ea5effc70ba22851f767d5ccd",
-    "lastHarvestedAt": "2026-12-19T03:48:51.232Z",
+    "contentHash": "1be3a8a3d75ad1765fe16b6d82fd268eea10cb68792e05a7a33b978b2cb89c8b",
+    "lastHarvestedAt": "2026-12-24T01:38:00.848Z",
     "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf"
   },
   "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "2363bb29",
+    "sourceVersion": "0d2e25e4",
     "license": "NOASSERTION",
-    "contentHash": "86ec462547db13b4a9a2b281a526622b0b23294260b87bfc11104de510518e15",
-    "lastHarvestedAt": "2026-12-23T17:27:00.864Z",
+    "contentHash": "e2c6a87a239b76bfe6d887dd41c243e72ee316d459f04894a66429aa836407ee",
+    "lastHarvestedAt": "2026-12-24T01:38:17.925Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -2633,10 +2633,10 @@
     "repository": "bee-san/Ciphey",
     "platform": "github",
     "sourceUrl": "https://github.com/bee-san/Ciphey",
-    "sourceVersion": "f45239e0",
+    "sourceVersion": "4610f1c1",
     "license": "MIT",
-    "contentHash": "e971fad84d6f343c5fd3e82f397e0d6127aec2eabc262ee07c07a2a4edcb5b62",
-    "lastHarvestedAt": "2026-12-23T18:31:56.113Z",
+    "contentHash": "f53d30ea086f1c38081e4b1e68e03d3ffbced4d5d576dbf1da8e403e811cc321",
+    "lastHarvestedAt": "2026-12-24T01:38:12.440Z",
     "learningId": "learn-github-bee-san-ciphey"
   },
   "pingcap-autoflow": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T01:24:49.298Z",
+  "last_updated": "2026-12-24T01:38:32.023Z",
   "total_verified_learnings": 9398,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40312,
+  "total_items": 40318,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "2363bb29",
-      "content_hash": "6bc75635d73707d75b5d4b77e395031994e7ae4ccc53abfec4bb4f3234031f84",
+      "source_version": "0d2e25e4",
+      "content_hash": "887ba0420801ad7706a8413fd7d48ef6d9e5800ae2f86ba4d17a585e3cf02bff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T17:27:01.833Z"
+      "persisted_at": "2026-12-24T01:38:19.295Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "efc3b8c1242f72db31884a281696ddecdcc3baf91e2f43d254d7bc7b1a62ed22",
+      "content_hash": "493eebbab7b6e2aa537af11f4c35d7636575adb9650dd009ea18df6eeff0ce06",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T19:43:38.703Z"
+      "persisted_at": "2026-12-24T01:38:32.023Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -115071,9 +115071,9 @@
       "title": "Research & Knowledge Intelligence: ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "725678d873b3d1ffa0d6bf3e1fca55579e3ed01e749a3ee97d2ede5ef1a8b757",
+      "content_hash": "632f66e4c3aca7e80cc0a0223f8e2cab376ec5011f2b832532ccc7b6c3a15c3f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T03:48:51.769Z"
+      "persisted_at": "2026-12-24T01:38:01.328Z"
     },
     "candidate_directive-fix-reset-keep-mounted-field-names-with-keepfieldsref-so-later-resets-resto": {
       "item_id": "candidate_directive-fix-reset-keep-mounted-field-names-with-keepfieldsref-so-later-resets-resto",
@@ -224593,8 +224593,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "2363bb29",
-      "content_hash": "86ec462547db13b4a9a2b281a526622b0b23294260b87bfc11104de510518e15",
+      "source_version": "0d2e25e4",
+      "content_hash": "e2c6a87a239b76bfe6d887dd41c243e72ee316d459f04894a66429aa836407ee",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -225212,6 +225212,11 @@
           "number": 15649,
           "title": "reject key and sort column indices that are out of range",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15699,
+          "title": "don't hang on headerless CSVs with one rayon thread",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225219,7 +225224,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T17:27:00.481Z",
+      "verified_at": "2026-12-24T01:38:17.374Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226987,10 +226992,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "2363bb29",
-      "content_hash": "965dc20265147220092dd8de04ca853baeccbff45e7e51c28bd3e1e5c27e0950",
+      "source_version": "0d2e25e4",
+      "content_hash": "97a543ebb5f06d6f6100ffdf758bf3411985fe12fd2fd323d5d5095f2988b7ae",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T17:27:01.568Z"
+      "persisted_at": "2026-12-24T01:38:18.853Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -227060,9 +227065,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd1912dca0fd460fb5328109ef9129587b034d9f8a55fe718dc112254c365e02",
+      "content_hash": "b4603a3d9b55b077797f07ecff593567411b8280aae238d46ff49a93541a49a4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T19:43:38.281Z"
+      "persisted_at": "2026-12-24T01:38:31.570Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -310311,7 +310316,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "2ae151c90d07c76712b8e9bb024f0d7e4da7fa4ea5effc70ba22851f767d5ccd",
+      "content_hash": "1be3a8a3d75ad1765fe16b6d82fd268eea10cb68792e05a7a33b978b2cb89c8b",
       "dossier_path": "07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "promoted_rules": [],
@@ -310320,7 +310325,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T03:48:50.765Z",
+      "verified_at": "2026-12-24T01:38:00.341Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -310337,9 +310342,9 @@
       "title": "Research & Knowledge Intelligence: hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "fff56c9c334a1585a98e384d163ca535d3057b40cbf75803fe0db9ac954a29cf",
+      "content_hash": "243871180fb13ed66aa38e6b654490917534331492268767c845502e135f2de3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T03:49:09.859Z"
+      "persisted_at": "2026-12-24T01:38:23.066Z"
     },
     "candidate_directive-move-the-calendar-widget-to-ratatui-calendar": {
       "item_id": "candidate_directive-move-the-calendar-widget-to-ratatui-calendar",
@@ -553681,8 +553686,8 @@
       "slug": "bee-san-ciphey",
       "platform": "github",
       "source_url": "https://github.com/bee-san/Ciphey",
-      "source_version": "f45239e0",
-      "content_hash": "e971fad84d6f343c5fd3e82f397e0d6127aec2eabc262ee07c07a2a4edcb5b62",
+      "source_version": "4610f1c1",
+      "content_hash": "f53d30ea086f1c38081e4b1e68e03d3ffbced4d5d576dbf1da8e403e811cc321",
       "dossier_path": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
       "promoted_rules": [
@@ -553705,6 +553710,11 @@
           "number": 15656,
           "title": "identify a format with whitespace around it",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15698,
+          "title": "explore in the same order whatever the thread timing",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -553712,7 +553722,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T18:31:55.648Z",
+      "verified_at": "2026-12-24T01:38:11.875Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -553754,10 +553764,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "repository": "bee-san/Ciphey",
-      "source_version": "f45239e0",
-      "content_hash": "9c1cf93de0fd4cb5c98d4c49a955f94b4f9ea3d6c16dd399dafc28f1edd90b17",
+      "source_version": "4610f1c1",
+      "content_hash": "9ccd4372f7669093fd4e96e40c39a32213f5ae7941901b9bc412b0e5ad793800",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T18:31:56.855Z"
+      "persisted_at": "2026-12-24T01:38:13.372Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey",
@@ -553766,10 +553776,10 @@
       "relative_path": "08_VERIFICATION/bee-san-ciphey-verification-protocol-empirical-defect-shield-for-bee-san-ciphey.md",
       "title": "Verification Protocol: Empirical Defect Shield for bee-san/Ciphey",
       "repository": "bee-san/Ciphey",
-      "source_version": "f45239e0",
-      "content_hash": "17716170b1dc0dde5b35c20ddb20dd09caaf78077a36803e661346cf65369bd1",
+      "source_version": "4610f1c1",
+      "content_hash": "d16a8e64ab66cd32fc9ceede849066ecc11de03790a669c4f5922d1ce3fc4147",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T18:31:57.179Z"
+      "persisted_at": "2026-12-24T01:38:13.825Z"
     },
     "rule-15318": {
       "learning_id": "rule-15318",
@@ -553817,9 +553827,9 @@
       "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
       "repository": "bee-san-ciphey-learnings",
       "source_version": "HEAD",
-      "content_hash": "d652f23b2b3f1bbecf00312e10ac5e15eccee584ad73ed69a2c2baf0a761839e",
+      "content_hash": "774a98fd06fa034e2e6bc37c5e1d84a379563285a2f33356fd5aeca43e9c0121",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T18:32:05.604Z"
+      "persisted_at": "2026-12-24T01:38:25.724Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey-learnings",
@@ -553829,9 +553839,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for bee-san-ciphey-learnings",
       "repository": "bee-san-ciphey-learnings",
       "source_version": "HEAD",
-      "content_hash": "7be7bc5e5424eb687164f02e662cd8d8b511954b2b3c9917d59cf85e469ab02d",
+      "content_hash": "912812d31e22df99f8bb04df4d4453d8ead5ca9003cdde0d1b0b2fdf78476cbb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T18:32:05.925Z"
+      "persisted_at": "2026-12-24T01:38:26.198Z"
     },
     "rule-15319": {
       "learning_id": "rule-15319",
@@ -567217,6 +567227,82 @@
       "content_hash": "85a958d0be9864cb8d7d379f02b56e137e5462031de1c2df4b0f21fc8f7c26c6",
       "domain_letter": "C",
       "persisted_at": "2026-12-24T01:24:46.556Z"
+    },
+    "rule-15698": {
+      "learning_id": "rule-15698",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15698,
+      "title": "explore in the same order whatever the thread timing",
+      "source_url": "https://github.com/bee-san/Ciphey",
+      "source_version": "4610f1c1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T01:38:11.875Z"
+    },
+    "candidate_directive-explore-in-the-same-order-whatever-the-thread-timing": {
+      "item_id": "candidate_directive-explore-in-the-same-order-whatever-the-thread-timing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7701-explore-in-the-same-order-whatever-the-thread-timing.md",
+      "title": "explore in the same order whatever the thread timing",
+      "repository": "bee-san/Ciphey",
+      "source_version": "4610f1c1",
+      "content_hash": "16b5977a5de8cb94412d69530cf3fa122f5f95e0e73783239e2ccd937c432a92",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T01:38:12.915Z"
+    },
+    "rule-15699": {
+      "learning_id": "rule-15699",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15699,
+      "title": "don't hang on headerless CSVs with one rayon thread",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "0d2e25e4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T01:38:17.374Z"
+    },
+    "candidate_directive-don-t-hang-on-headerless-csvs-with-one-rayon-thread": {
+      "item_id": "candidate_directive-don-t-hang-on-headerless-csvs-with-one-rayon-thread",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7B8F-don-t-hang-on-headerless-csvs-with-one-rayon-thread.md",
+      "title": "don't hang on headerless CSVs with one rayon thread",
+      "repository": "dathere/qsv",
+      "source_version": "0d2e25e4",
+      "content_hash": "2091aadfc6146bd327a2bf9f4a46c51dd06c77720759056bbf448ec8e102804f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T01:38:18.400Z"
+    },
+    "candidate_directive-search-explore-in-the-same-order-whatever-the-thread-timing": {
+      "item_id": "candidate_directive-search-explore-in-the-same-order-whatever-the-thread-timing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7GIS-search-explore-in-the-same-order-whatever-the-thread-timing.md",
+      "title": "search): explore in the same order whatever the thread timing",
+      "repository": "bee-san-ciphey-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d8b1b402bc20ede153cbdd5d028396b5ce439e5b7c5bb1f96c33a411248e039a",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-24T01:38:25.253Z"
+    },
+    "candidate_directive-diff-don-t-hang-on-headerless-csvs-with-one-rayon-thread": {
+      "item_id": "candidate_directive-diff-don-t-hang-on-headerless-csvs-with-one-rayon-thread",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7L2W-diff-don-t-hang-on-headerless-csvs-with-one-rayon-thread.md",
+      "title": "diff): don't hang on headerless CSVs with one rayon thread",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a0af55cd34a91740e58dcddadf28be09a29421737cefd018a6ecced6baf660ed",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T01:38:31.161Z"
     }
   },
   "ai-builder-brain": {

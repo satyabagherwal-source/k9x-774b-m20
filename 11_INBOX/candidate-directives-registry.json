@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T01:24:48.636Z",
+  "last_updated": "2026-12-24T01:38:31.161Z",
   "directives": [
     {
       "id": "CD-001",
@@ -184956,6 +184956,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3ABBB8-agent-give-the-darwin-x64-plugin-smoke-a.md",
       "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-7701",
+      "directive_title": "explore in the same order whatever the thread timing",
+      "source_repo": "bee-san/Ciphey",
+      "source_commit": "4610f1c1",
+      "staged_file": "11_INBOX/candidate-directives/CD-7701-explore-in-the-same-order-whatever-the-thread-timing.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-7B8F",
+      "directive_title": "don't hang on headerless CSVs with one rayon thread",
+      "source_repo": "dathere/qsv",
+      "source_commit": "0d2e25e4",
+      "staged_file": "11_INBOX/candidate-directives/CD-7B8F-don-t-hang-on-headerless-csvs-with-one-rayon-thread.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-7GIS",
+      "directive_title": "search): explore in the same order whatever the thread timing",
+      "source_repo": "bee-san-ciphey-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7GIS-search-explore-in-the-same-order-whatever-the-thread-timing.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-7L2W",
+      "directive_title": "diff): don't hang on headerless CSVs with one rayon thread",
+      "source_repo": "dathere-qsv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7L2W-diff-don-t-hang-on-headerless-csvs-with-one-rayon-thread.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "G"
     }
   ]
 }

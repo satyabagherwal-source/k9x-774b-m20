@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T01:24:38.815Z",
+  "last_updated": "2026-12-24T01:38:17.938Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -725,14 +725,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
-      "content_hash": "2ae151c90d07c76712b8e9bb024f0d7e4da7fa4ea5effc70ba22851f767d5ccd",
-      "verified_at": "2026-12-19T03:48:51.254Z",
+      "content_hash": "1be3a8a3d75ad1765fe16b6d82fd268eea10cb68792e05a7a33b978b2cb89c8b",
+      "verified_at": "2026-12-24T01:38:00.860Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T03:48:51.254Z"
+      "last_updated": "2026-12-24T01:38:00.860Z"
     },
     "PSRben/VisionHOPE": {
       "repository": "PSRben/VisionHOPE",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "86ec462547db13b4a9a2b281a526622b0b23294260b87bfc11104de510518e15",
-      "verified_at": "2026-12-23T17:27:00.872Z",
+      "content_hash": "e2c6a87a239b76bfe6d887dd41c243e72ee316d459f04894a66429aa836407ee",
+      "verified_at": "2026-12-24T01:38:17.937Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T17:27:00.872Z"
+      "last_updated": "2026-12-24T01:38:17.937Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -4086,14 +4086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bee-san-ciphey",
-      "content_hash": "e971fad84d6f343c5fd3e82f397e0d6127aec2eabc262ee07c07a2a4edcb5b62",
-      "verified_at": "2026-12-23T18:31:56.123Z",
+      "content_hash": "f53d30ea086f1c38081e4b1e68e03d3ffbced4d5d576dbf1da8e403e811cc321",
+      "verified_at": "2026-12-24T01:38:12.453Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T18:31:56.123Z"
+      "last_updated": "2026-12-24T01:38:12.453Z"
     },
     "pingcap/autoflow": {
       "repository": "pingcap/autoflow",

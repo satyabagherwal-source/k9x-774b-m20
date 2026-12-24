@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source**: github ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
-> **Source Version**: `f45239e0`  
+> **Source Version**: `4610f1c1`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T18:31:54.184Z  
+> **Timestamp**: 2026-12-24T01:38:10.307Z  
 > **Learning ID**: `learn-github-bee-san-ciphey`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T18:31:54.179Z  
+> **Harvest Timestamp**: 2026-12-24T01:38:10.302Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -26,15 +26,15 @@
 - **Repository / Resource**: `bee-san/Ciphey`
 - **Description**: ⚡ Automatically decrypt encryptions without knowing the key or cipher, decode encodings, and crack hashes ⚡
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 21856 stars
+- **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
+- **Stars / Engagement**: 21857 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: Cargo.toml, README.md, Dockerfile.
+- Entry configurations inspected via direct stream: pyproject.toml, Cargo.toml, README.md, Dockerfile.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `src/bin/ciphey-mcp/worker.rs`
@@ -56,7 +56,7 @@ use std::sync::{Mutex, PoisonError};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use ciphey::agent::{DecodeOutput, DecodeStatus};
+use ciphey::agent::{DecodeOutput, DecodeStatus, DecodeWithOutput, DetectOutput};
 use ciphey::config::Config;
 use ciphey::graph_svg::DecodeGraph;
 use serde::de::DeserializeOwned;
@@ -65,8 +65,8 @@ use serde_json::Value;
 use tokio::io::AsyncWriteExt;
 use tokio::sync::Semaphore;
 
-use crate::decode_with::{self, DecodeWithOutput, DecodeWithRequest};
-use crate::detect::{self, DetectOutput, DetectRequest};
+use crate::decode_with::{self, DecodeWithRequest};
+use crate::detect::{self, DetectRequest};
 use crate::graph::{self, Answer};
 use crate::server::{BoxFuture, DecodeAnswer, Runner};
 use crate::tools::ToolJob;
@@ -124,7 +124,7 @@ pub enum Job {
     DecodeWith(DecodeWithRequest),
     /// `detect_plaintext`: the plaintext checks.
     DetectPlaintext(DetectRequest),
-    /// `identify`, `extract`, `explain`, `encode` or `verify`, tagged by its own `tool`.
+    /// `identify`, `extract`, `guard`, `explain`, `encode` or `verify`, tagged by its own `tool`.
     #[serde(untagged)]
     Tool(ToolJob),
 }
@@ -282,7 +282,7 @@ fn respond<T: Serialize>(response: &WorkerResponse<T>) -> ExitCode {
 /// Prints `message` as the worker's error response. It reads as an error whatever result
 /// the server expects.
 fn fail(message: String) -> ExitCode {
-    respond(&WorkerResponse:
+    respond(&Worker
 ```
 
 ### Core Architecture Module: `src/decoders/core_socialist_values_decoder.rs`
@@ -1284,239 +1284,425 @@ criterion_main!(benches);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ce210d7d` (2026-12-23)
-**Commit Message**: fix(checkers): identify a format with whitespace around it (#1239)
+### Incident Patch 1: `3777a0cd` (2026-12-23)
+**Commit Message**: fix(search): explore in the same order whatever the thread timing (#1252)
+
+* fix(search): explore in the same order whatever the thread timing
+
+* test: the accented input's search is 71 nodes
+
+* perf(search): make nodes only of the texts that are kept
+
+* fix(wasm): into_par_iter on a Vec
+
+* perf(search): return only what decoders made
+
+* test(bench): the no-solution searches run out of candidates
+
+* perf(search): don't make the children of the batch that has the answer
+
+---------
 
 Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
 
-**File**: `docs/plaintext-detection.md` (modified, +3/-2)
+**File**: `benches/README.md` (modified, +6/-5)
 ```diff
-@@ -62,8 +62,9 @@ is the one that has to be fast.
- ### LemmeKnow and CTF flags
- 
- `src/checkers/lemmeknow_checker.rs`. [LemmeKnow](https://github.com/swanandx/lemmeknow) 0.8
--(the Rust port of pyWhat) matches the text against about 130 anchored regexes; those with
--a rarity below 0.1, which match by chance (timestamps, `key:value` pairs), are skipped.
-+(the Rust port of pyWhat) matches the text, without the whitespace around it, against about
-+130 anchored regexes; those with a rarity below 0.1, which match by chance (timestamps,
-+`key:value` pairs), are skipped.
- Many of the others only check which characters a string has and how long it is, so
- decoder junk matches them. Ignored:
+@@ -108,11 +108,12 @@ update the fixture. Search results are only checked in optimised builds: under
+   uses them in its edge costs. The search benchmarks clear them before every
+   iteration (`ciphey::reset_decoder_stats`), so each search explores in the same order
+   as in a fresh `ciphey` process instead of depending on how many searches ran before.
+-* The no-solution searches end when the decoders run out of candidates, when the
+-  search settles on a false positive, or at the timeout. Which one happens can depend on
+-  machine speed, so only the "exhausted" and "timeout" outcomes are checked. Before
+-  [#1031](https://github.com/bee-san/Ciphey/issues/1031) both gibberish inputs ended
+-  early on a false positive (rot47 → Vigenere); now they run until the timeout.
++* The no-solution searches end when nothing is left to try, which all four do since
++  [#1163](https://github.com/bee-san/Ciphey/pull/1163), or else on a false positive or at
++  the timeout. The search tries candidates in the same order on any number of threads
++  ([#1139](https://github.com/bee-san/Ciphey/issues/1139)), and the check before the
++  measurement has 60 seconds, so how a search ends doesn't depend on the machine. The
++  measured searches still stop after 1 second.
+ * The search runs on rayon's thread pool, so its numbers depend on core count and on
+   whatever else the machine is doing. Close other heavy work before comparing runs.
  
 ```
 
-**File**: `src/checkers/lemmeknow_checker.rs` (modified, +49/-3)
+**File**: `benches/data/search.toml` (modified, +9/-8)
 ```diff
-@@ -2,7 +2,7 @@ use super::checker_type::{Check, Checker};
- use crate::checkers::checker_result::CheckResult;
- use crate::checkers::english::is_known_word as is_english_word;
- use gibberish_or_not::Sensitivity;
--use lemmeknow::{Data, Identifier};
-+use lemmeknow::{Data, Identifier, Match};
- #[cfg(not(target_family = "wasm"))]
- use {rayon::prelude::*, std::sync::Once};
+@@ -6,7 +6,7 @@
+ #              (["caesar", "Base64"] means base64(rot13(plaintext)))
+ #   expected = the text perform_cracking returns today, checked before measuring.
+ #   outcome  = no_solution only. How the search ends today:
+-#                exhausted       Ok(None): every decoder rejects the input
++#                exhausted       Ok(None): nothing is left to try
+ #                false_positive  Ok(Some(..)): it settles on gibberish (before #1031 the two
+ #                                gibberish cases ended as rot47 -> Vigenere this way)
+ #                timeout         Err(Timeout): still searching when the 1 s timer fires
+@@ -1624,34 +1624,35 @@ expected = "a nice day"
+ [[case]]
+ kind = "no_solution"
+ name = "gibberish"
+-outcome = "timeout"
++outcome = "exhausted"
+ layers = []
+ input = "T00 l3= ox+#G WKyV pajU6j qxH@ %B4+a 5Pn^ 7p_v1q 9sLvu *+36i R5rL&3 mVJZI iO0 Ut8_m COTV"
+ expected = ""
  
-@@ -364,7 +364,17 @@ impl Check for Checker<LemmeKnow> {
+ [[case]]
+ kind = "no_solution"
+ name = "gibberish_long"
+-outcome = "timeout"
++outcome = "exhausted"
+ layers = []
+ input = "9HJJw TR!V H=cH Z&I2 X3J_@ Snyh _IP ~EoSLoS GYs XrRp0 t0Kx Ee~ qCAT O?7Hw 6mz# E9hEZ ?UM Tga% ZhL &&L7X 7Dzu E0i TTUr W%joc kGgj8 LVP=n 1?e Jb4Hz%c BXR5H KCH 8XbG #i!1 G?^i kh1_ b%NX BEaSR Fg!mt 79Fbf LA81ShT ZX8w EMB *@91 ccm# Qpso zOzEM 0ng KV986 lUHo O9uoR GrlpY iQ9R8+ 5uOZ6hf bQT# ^Kc j%^ KoiZYc9 m@_ EjBIi pCUT %pz xggxk7@ bk+ uU7u* T1*tc? zHd2rH fSA EzXfl 2jsl U0oso ^PV +nMqA 4v+j %4^_ !rBi H"
+ expected = ""
+ 
+ [[case]]
+-# Accented Latin letters. Every decoder used to reject them at once, so the search ran
+-# out of candidates; ASCII shift, railfence and others read them now, and the search
+-# runs until the timeout without accepting any of what they make.
++# Accented Latin letters. The name is from when ASCII shift, railfence and others had started
++# to read them and the search ran until the timeout, or ended on a false positive, depending
++# on thread timing (#1139). Since #1163 it runs out of paths to try after 71 nodes.
+ kind = "no_solution"
+ name = "unicode_times_out"
+-outcome = "timeout"
++outcome = "exhausted"
+ layers = []
+ input = "éèêëàâäôöûüçéèêëàâäôöûüçéèêëàâäôöûüçéèêëàâäôöûüç"
+ expected = ""
+ 
+ [[case]]
++# Ran until the timeout before #1163
+ kind = "no_solution"
+ name = "gibberish_timeout"
+-outcome = "timeout"
++outcome = "exhausted"
+ layers = []
+ input = "haQa CCyXT 4pT y^jAA GavTV oMb ^fZk ytDJ QnkU LaA4 MUXE z&H =QpAx? JHRT ~^o #KN nQZqf w8de6 zU*2 m4^&H eOPmz i079 kWe29 q%7O JFus t=3n f@gO xjiC 8CyI^ %=4! ~+y8k QVK8es M@or zaOHat 6hy6 l+BGK SKXcGU F5m*e s0V^ ^Fp h0Ydv 7cSjc aRcI ruFwE4 ^Y0I2 XY4~g6 J6F Ry* LH*k1 ms6X =u^b3 Kv6JDet &4hH jAKqD c^I&_8 v#^ZWuY G8?ro o4? CFoL Gm!0V 5H1+ NOs+9+ CAHu *?T#x8 SDmQ!& bqsd?PN _uQU A^Lw ~x@zR +iO 1cI0 ma?= G2D1%q Xd&qFO ?R04KA& Y%?! QNY8I Jqzy0 UmfOb P?Bot Ccht? I%e Dt=O%! JwFa Y4SVE XXuu E%m_r ~1#yg sLl PZu 4qlycH O!vP~ 3va27Vu CLHLF4 JVrzqA ys#ZPj ePx^ MoTrlO XG7z fGue hYY ZyDDp EAyT dMw=C 0XIY %uAB MR&Zq uv7? fdB& hKj2j kHocC% 4oxQ &O!HXQ *Io la^^ +tZclS %LpmF Nz+ d=pyKn GvQtdO PfXATO Z4d1Lb fh&y~ kVj= 9uWbce ?mn8 5vtC Njl8q9 ICpCKj !B5s fM1Jp pRZD rjeX Vvhm1L +t?_ E8= F@e8m j0?19jM !lV0e cZA&E nXb0 81tlF qL2rX f4Ca!A aDcIy w7&9 DUZAJl w675q cSPkK~ bMuyM hNO _3E KzO_l Gt4?! loc %!vp 6vdVfh #HDcHG KLjb O6WXoQs J%W kH^@ DWR xtb +Re fFJ%O N@s 5vt7N kjfrr buBTb L#bmP3 O7P0 Bad nb7y m~j?W ADIt%qr XLs IV~Y Y^4E IRcg bQAc4 ~8~9Iy SRkZ Olf1SW sJc vPjh TI4&m F#*b0 fK_z1 Ca6 jP0 B@hn f=Ic Z!pk^ ~sf9gw 5@&4 2?QKB 40d2 i7Y dSxb AtH~C wlw6k ms=I=Q wBmI52 l9I1c# D^^xh #B9xv o5Y9gv R=GsP iAvni 6&eAGz 238!% WQGa NQJUI %rR jEnP1R 2ipaui if1q RgpA# 7cPuf Zjo 0gbs 3M2t NL0XE BERkT ADG e*A4 U@tx meT1q= HFKoM7 HA%#=f ku702y Vc0v hZE dVkJ RCR?n haAlx J+4Xb 5@DCS W1oq?b 8+Ke SUK8v J@l 6ZYOM smZ C5O Ln?+ d~z 7?=6@ j_^ 77D& T_D4T 5EqhQZa 9@a 6VBC8 lmW+ buTq Y7ZUlk H*LNcg ?%_WXd 5IK yp52# cZL ZcD 0KNaT gKJ%T"
+ expected = ""
+```
+
+**File**: `benches/search.rs` (modified, +11/-2)
+```diff
+@@ -25,6 +25,10 @@ use std::time::Duration;
+ /// Search timeout. The timer counts whole seconds, so 1 is the smallest useful value.
+ const TIMEOUT_SECS: u32 = 1;
+ 
++/// Timeout of the check before the measurement. How a search ends mustn't depend on how fast
++/// the machine is or what else it is doing, and on one busy core the longest takes over 1 second.
++const VERIFY_TIMEOUT_SECS: u32 = 60;
++
+ /// Unoptimised builds (`cargo test --benches`) are too slow to finish some searches
+ /// within the timeout, so they only smoke-run the benchmarks without checking results.
+ const VERIFY: bool = !cfg!(debug_assertions);
+@@ -82,8 +86,13 @@ fn verify(case: &SearchCase) {
+     if !VERIFY {
+         return;
      }
+-    let result = perform_cracking(&case.input, setup());
+-    match (case.kind.as_str(), case.outcome.as_deref()) {
++    let outcome = case.outcome.as_deref();
++    let mut config = setup();
++    if outcome != Some("timeout") {
++        config.timeout = VERIFY_TIMEOUT_SECS;
++    }
++    let result = perform_cracking(&case.input, config);
++    match (case.kind.as_str(), outcome) {
+         ("no_solution", Some("exhausted")) => assert!(
+             matches!(result, Ok(None)),
+             "{}: expected the search to exhaust, got {result:?}",
+```
+
+**File**: `docs/wasm.md` (modified, +7/-6)
+```diff
+@@ -40,12 +40,13 @@ library needs it:
+ 
+ The answers are the same: on WebAssembly, `tests/wasm.rs` runs every decoder on its
+ benchmark inputs and every search of the benchmark corpus that has a plaintext, and gets
+-what native builds get. Searches of input that has no plaintext are the exception: where a
+-native search ends (which false positive, if any, it settles on) can depend on thread
+-timing. The WebAssembly search is sequential: it tries candidates in the same order as a
+-native search on one thread (`RAYON_NUM_THREADS=1`), except where two candidates' scores
+-differ only in the last bits of a logarithm or exponential, which WebAssembly's maths
+-library rounds differently. On the benchmark corpus the results are the same.
++what native builds get. The order is the same too: a native search tries candidates in the
++order of the sequential WebAssembly search on any number of threads
++([#1139](https://github.com/bee-san/Ciphey/issues/1139)). There are three exceptions. Two
++candidates' scores can differ only in the last bits of a logarithm or exponential, which
++WebAssembly's maths library rounds differently. A cracker with a time limit of its own, such
++as Playfair's, can run out of it on a slow machine. And a search that ends at the timeout
++gets further on a fast one.
+ 
+ ## The browser API
+ 
+```
+
+**File**: `src/decoders/substitution_generic_decoder.rs` (modified, +6/-4)
+```diff
+@@ -5,7 +5,7 @@ use crate::checkers::CheckerTypes;
+ use crate::decoders::binary_decoder::BinaryDecoder;
+ use crate::decoders::morse_code::MorseCodeDecoder;
+ use log::trace;
+-use std::collections::{HashMap, HashSet};
++use std::collections::HashMap;
+ 
+ /// Substitution Generic Decoder
+ pub struct SubstitutionGenericDecoder;
+@@ -53,7 +53,7 @@ impl Crack for Decoder<SubstitutionGenericDecoder> {
+ 
+         // Generate all possible symbol mappings
+         let permutations = generate_permutations(&target_symbols);
+-        let mut decoded_strings = HashSet::new();
++        let mut decoded_strings: Vec<String> = Vec::new();
+ 
+         for perm in permutations {
+             let mapping: HashMap<_, _> = unique_symbols
+@@ -90,14 +90,16 @@ impl Crack for Decoder<SubstitutionGenericDecoder> {
+             if let Some(texts) = decoder_result.unencrypted_text {
+                 for text in texts {
+                     trace!("Found potential decoded string: {}", text);
+-                    decoded_strings.insert(text);
++                    if !decoded_strings.contains(&text) {
++                        decoded_strings.push(text);
++                    }
+                 }
+             }
+         }
+ 
+         // Nothing was identified as plaintext; return the decodings for the search to try
+         if !decoded_strings.is_empty() {
+-            results.unencrypted_text = Some(decoded_strings.into_iter().collect());
++            results.unencrypted_text = Some(decoded_strings);
+         }
+ 
+         results
+```
+
+**File**: `src/parallel.rs` (modified, +22/-1)
+```diff
+@@ -31,7 +31,7 @@ mod sequential {
+         }
+     }
+ 
+-    /// `into_par_iter()` on a borrowed `Vec`: its `iter()`.
++    /// `into_par_iter()` on a borrowed `Vec`: its `iter()`, and on a `Vec`: its `into_iter()`.
+     pub(crate) trait IntoParallelIterator {
+         /// The iterator
+         type Iter: Iterator;
+@@ -46,6 +46,15 @@ mod sequential {
+         }
+     }
+ 
++    // `T: Send` as in rayon. Without it `into_par_iter()` on a `Vec` behind a reference would
++    // try to move the `Vec` if its items aren't `Send`, where rayon borrows it.
++    impl<T: Send> IntoParallelIterator for Vec<T> {
++        type Iter = std::vec::IntoIter<T>;
++        fn into_par_iter(self) -> Self::Iter {
++            self.into_iter()
++        }
++    }
++
+     /// The `ParallelIterator` methods the library uses that `Iterator` has no method of
+     /// the same name for.
+     pub(crate) trait ParallelIterator: Iterator + Sized {
+@@ -93,6 +102,10 @@ mod tests {
+             items.par_iter().flat_map_iter(|&n| [n, n * 10]).collect()
+         }
+ 
++        pub(super) fn into_par_iter(items: Vec<u32>) -> Vec<u32> {
++            items.into_par_iter().map(|n| n + 1).collect()
++        }
++
+         pub(super) fn find_map_first(items: &[u32]) -> Option<(usize, u32)> {
+             items
+                 .par_iter()
+@@ -125,6 +138,10 @@ mod tests {
+             items.par_iter().flat_map_iter(|&n| [n, n * 10]).collect()
+         }
+ 
++        pub(super) fn into_par_iter(items: Vec<u32>) -> Vec<u32> {
++            items.into_par_iter().map(|n| n + 1).collect()
++        }
++
+         pub(super) fn find_map_first(items: &[u32]) -> Option<(usize, u32)> {
+             items
+                 .par_iter()
+@@ -141,6 +158,10 @@ mod tests {
+             rayon::flat_map_iter(&items)
+         );
+         assert_eq!(sequential::flat_map_iter(&items)[..4], [1, 10, 2, 20]);
++        assert_eq!(
++            sequential::into_par_iter(items.clone()),
++            rayon::into_par_iter(items.clone())
++        );
+         // The first match in order, not just any match
+         assert_eq!(sequential::find_map_first(&items), Some((2, 3)));
+         assert_eq!(
+```
+
+**File**: `src/searchers/astar.rs` (modified, +199/-121)
+```diff
+@@ -8,6 +8,11 @@
+ //! `h` is [`generate_heuristic`]. Ties go to the deeper node. Up to `PARALLEL_BATCH_SIZE`
+ //! nodes are expanded concurrently per iteration, and within a node all decoders run
+ //! concurrently (on WebAssembly, one after another: see [`crate::parallel`]).
++//!
++//! The order of the search doesn't depend on which of them is done first. Expanding a batch
++//! only reads what the batches before it left behind: the texts seen and the decoders'
++//! success rates. When two decoders of a batch make the same text, the first in the order of
++//! the batch and the decoder list keeps it ([`AStar::keep_unseen`]).
+ 
+ use crate::cli_pretty_printing::decoded_how_many_times;
+ use crate::clock::Deadline;
+@@ -21,12 +26,11 @@ use crate::filtration_system::get_all_decoders;
+ 
+ use log::{debug, trace};
+ use std::cmp::Ordering;
+-use std::collections::BinaryHeap;
++use std::collections::{BinaryHeap, HashSet};
+ use std::sync::atomic::{AtomicBool, Ordering as AtomicOrdering};
+ use std::sync::{Arc, Mutex};
+ 
+ use crate::parallel::*;
+-use dashmap::DashSet;
+ 
+ use crate::checkers::athena::Athena;
+ use crate::checkers::checker_type::{Check, Checker};
+@@ -40,7 +44,7 @@ use crate::decoders::freedom::{counted_free_steps, freedom, is_dead_end, too_fre
+ use crate::detection::CheckerKind;
+ use crate::searchers::helper_functions::{
+     calculate_string_worth, check_if_string_cant_be_decoded, edge_cost, generate_heuristic,
+-    is_common_sequence, update_decoder_stats,
++    get_decoder_success_rate, is_common_sequence, update_decoder_stats,
+ };
+ use crate::storage::wait_athena_storage;
+ use crate::DecoderResult;
+@@ -97,8 +101,6 @@ struct AStarNode {
+     cost: f32,
+     /// f = g + h.
+     total_cost: f32,
+-    /// The last decoder's checker identified `state.text` as plaintext.
+-    is_result: bool,
+     /// Unique within the search, in the order nodes were made: the input is 0. Set when
+     /// the batch that made the node is collected. 32 bits keep the open set's nodes small;
+     /// a search makes a few million nodes a minute.
+@@ -458,16 +460,98 @@ fn result_passes_sanity(node: &AStarNode, input_is_flag: bool) -> bool {
+     true
  }
  
-+/// LemmeKnow's matches for `text`, leaving out the whitespace around it.
-+///
-+/// The patterns are anchored (`^...$`), so the line break at the end of a pasted line or a
-+/// file hid the format: `192.168.0.1\n` wasn't an IP address, and the search went on to
-+/// decode it into `a 3 cry a`.
-+pub(crate) fn matches(identifier: &Identifier, text: &str) -> Vec<Match> {
-+    identifier.identify(text.trim())
++/// A decoder and its success rate before the batch, for [`edge_cost`].
++type RatedDecoder = (Box<dyn Crack + Sync>, f32);
++
++/// What one decoder made of a node's text.
++struct Expansion<'a> {
++    /// The node.
++    parent: &'a AStarNode,
++    /// The decoder.
++    decoder: &'a (dyn Crack + Sync),
++    /// What the decoder returned. Its texts are moved to `texts`, unless one is a result.
++    step: crate::CrackResult,
++    /// The [`edge_cost`] of the step.
++    cost: f32,
++    /// The result if the decoder's checker accepted one, or else the texts to search on from,
++    /// each with its [`calculate_hash`]. Never empty.
++    texts: Vec<(u64, String)>,
++    /// The [`AStarNode::id`] of the first text's node, the others follow. Set by
++    /// [`AStar::keep_unseen`].
++    first_id: u32,
 +}
 +
- /// What `identifier` (LemmeKnow) or the CTF flag pattern identify `text` as, if anything.
-+/// Whitespace around the text doesn't count.
- ///
- /// Text with control characters other than tabs and line breaks isn't plaintext of any
- /// format, and is a fifth of what a search checks (wrong decoders' bytes), so it skips
-@@ -373,8 +383,7 @@ pub(crate) fn identify(identifier: &Identifier, text: &str) -> Option<String> {
-     if has_control_characters(text) {
-         return None;
-     }
--    identifier
--        .identify(text)
-+    matches(identifier, text)
-         .iter()
-         .map(|found| &found.data)
-         .find(|data| is_trusted_match(data, text))
-@@ -577,6 +586,43 @@ mod tests {
-         assert!(!checker.check("IP is 192.168.1.1").is_identified);
-     }
- 
-+    #[test]
-+    fn whitespace_around_a_format_is_ignored() {
-+        for (text, name) in [
-+            ("192.168.0.1", "Internet Protocol (IP) Address Version 4"),
-+            ("bee@skerritt.blog", EMAIL),
-+            ("https://google.com", URL),
-+            ("i-1234567890abcdef0", EC2_INSTANCE_ID),
-+            ("arn:aws:iam::123456789012:user/bee", ARN),
-+            ("flag{this_is_the_flag}", CTF_FLAG),
-+        ] {
-+            for (before, after) in [
-+                ("", ""),
-+                ("", "\n"),
-+                ("", "\r\n"),
-+                ("\n", ""),
-+                (" ", " "),
-+                ("\t", "\t"),
-+                ("\r\n  ", " \n\n"),
-+            ] {
-+                let padded = format!("{before}{text}{after}");
-+                let result = Checker::<LemmeKnow>::new().check(&padded);
-+                assert!(result.is_identified, "{padded:?}");
-+                assert_eq!(result.description, name, "{padded:?}");
-+                // The text itself is reported as it was
-+                assert_eq!(result.text, padded);
-+            }
-+        }
-+        // Only around it, and it still has to be the whole text
-+        for text in ["192.168.\n0.1", "192.168.0.1\nis up", "\n", " \t\r\n"] {
-+            assert_eq!(identify(text), None, "{text:?}");
-+        }
-+        // The junk that is dropped by name or tag is dropped with a line break too
-+        for junk in ["736563726574\n", "BYFFIQILFX\n", "uryyb@jbeyq.pbz\n"] {
-+            assert_eq!(identify(junk), None, "{junk:?}");
-+        }
++impl Expansion<'_> {
++    /// The result node, or a child node for each text.
++    fn into_nodes(self) -> Vec<AStarNode> {
++        let Expansion {
++            parent,
++            decoder,
++            step,
++            cost,
++            texts,
++            first_id,
++        } = self;
++        let is_result = step.success;
++        let cost = parent.cost + cost;
++        texts
++            .into_iter()
++            .enumerate()
++            .map(|(i, (_, text))| {
++                let mut step = step.clone();
++                if !is_result {
++                    step.unencrypted_text = Some(vec![text.clone()]);
++                }
++                let mut path = parent.state.path.clone();
++                path.push(step);
++                let total_cost = if is_result {
++                    f32::NEG_INFINITY
++                } else {
++                    cost + generate_heuristic(&text, &path, Some(decoder))
++                };
++                AStarNode {
++                    state: DecoderResult {
++                        text: vec![text],
++                        path,
++                    },
++                    depth: parent.depth + 1,
++                    cost,
++                    total_cost,
++                    id: first_id.saturating_add(i as u32),
++                    parent: parent.id,
++                }
++            })
++            .collect()
 +    }
++}
 +
-     #[test]
-     fn test_s3_path() {
-         let checker = Checker::<LemmeKnow>::new().with_sensitivity(Sensitivity::Low);
-```
-
-**File**: `src/decoders/t9_decoder.rs` (modified, +1/-0)
-```diff
-@@ -912,6 +912,7 @@ mod tests {
-             // Times, IP addresses, hexadecimal
-             "12:30:45",
-             "192.168.0.1",
-+            "192.168.0.1\n",
-             "4d656574",
-         ] {
-             assert_fails(text);
-```
-
-**File**: `src/detection.rs` (modified, +22/-6)
-```diff
-@@ -61,7 +61,7 @@ use crate::checkers::checker_type::{Check, Checker};
- use crate::checkers::code_checker::CodeChecker;
- use crate::checkers::english::EnglishChecker;
- use crate::checkers::json_checker::JsonChecker;
--use crate::checkers::lemmeknow_checker::LemmeKnow;
-+use crate::checkers::lemmeknow_checker::{self, LemmeKnow};
- use crate::checkers::password::PasswordChecker;
- use crate::checkers::regex_checker::RegexChecker;
- use crate::checkers::wordlist::WordlistChecker;
-@@ -90,8 +90,8 @@ pub enum CheckerKind {
-     /// [LemmeKnow](https://github.com/swanandx/lemmeknow), the Rust port of pyWhat: over
-     /// a hundred formats, such as IP and email addresses, URLs, API keys and crypto
-     /// wallet addresses, and CTF flags in any format (`picoCTF{...}`). The whole text has
--    /// to be the match. Patterns that only check which characters a text has and how
--    /// long it is (card and phone numbers) are ignored.
-+    /// to be the match, except for whitespace around it. Patterns that only check which
-+    /// characters a text has and how long it is (card and phone numbers) are ignored.
-     #[serde(rename = "lemmeknow")]
-     LemmeKnow,
-     /// A JSON object or array with at least one entry.
-@@ -541,9 +541,7 @@ pub(crate) fn for_accepted_decoding(
- 
- /// The pyWhat rarity of the format called `name` that LemmeKnow finds in `text`.
- fn lemmeknow_rarity(text: &str, name: &str) -> Option<f32> {
--    Checker::<LemmeKnow>::new()
--        .lemmeknow_config
--        .identify(text)
-+    lemmeknow_checker::matches(&Checker::<LemmeKnow>::new().lemmeknow_config, text)
-         .into_iter()
-         .find(|found| found.data.name == name)
-         .map(|found| found.data.rarity)
-@@ -574,6 +572,7 @@ mod tests {
-         "vjkrerkdnxhrfjekfdjexk",
-         "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaBabyShark",
-         "192.168.0.1",
-+        "192.168.0.1\n",
-         "https://github.com/bee-san/Ciphey",
-         "someone@example.com",
-         "1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2",
-@@ -675,6 +674,23 @@ mod tests {
-         assert!(is_plaintext("hello there general"));
-     }
- 
-+    #[test]
-+    fn whitespace_around_a_format_does_not_hide_it() {
-+        let options = DetectOptions::default();
-+        let expected = detect_plaintext("192.168.0.1", &options);
-+        assert!(expected.is_some());
-+        for text in [
-+            "192.168.0.1\n",
-+            "192.168.0.1\r\n",
-+            " 192.168.0.1 ",
-+            "\t192.168.0.1",
-+            "\n192.168.0.1\n\n",
-+        ] {
-+            // The same checker, description and confidence
-+            assert_eq!(detect_plaintext(text, &options), expected, "{text:?}");
-+        }
-+    }
++/// Every decoder, with the success rate it has now.
++fn rated_decoders() -> Vec<RatedDecoder> {
++    let decoders = get_all_decoders().components.into_iter();
++    decoders
++        .map(|decoder| {
++            let success_rate = get_decoder_success_rate(decoder.get_name());
++            (decoder, success_rate)
++        })
++        .collect()
++}
 +
-     #[test]
-     fn sensitivity_changes_only_the_english_checker() {
-         // English with typos: only High takes it for English
+ /// Run every applicable decoder on the node's text, with an Athena checker at
+-/// `sensitivity`, and return the children. Decoders that haven't started when the search
+-/// is stopped or `deadline` passes are skipped.
+-fn expand_node(
+-    current_node: &AStarNode,
+-    seen_stri
 ```
 
-**File**: `tests/search.rs` (modified, +23/-0)
+**File**: `src/searchers/helper_functions.rs` (modified, +4/-5)
 ```diff
-@@ -44,6 +44,7 @@ fn search_api() {
- 
-     layered_plaintext_is_found_and_the_tree_reported();
-     plaintext_input_is_found_in_the_first_step();
-+    a_format_is_found_despite_the_whitespace_around_it();
-     nothing_to_search_is_exhausted();
-     a_timeout_is_timed_out();
-     each_search_has_its_own_options();
-@@ -151,6 +152,28 @@ fn plaintext_input_is_found_in_the_first_step() {
-     assert!(again.found.is_empty() && again.expanded.is_empty());
+@@ -220,12 +220,11 @@ pub fn looks_like_known_encoding(text: &str) -> bool {
  }
  
-+fn a_format_is_found_despite_the_whitespace_around_it() {
-+    const IPV4: &str = "Internet Protocol (IP) Address Version 4";
-+    // Pasted with its line break, this was decoded to `a 3 cry a` (ROT47, then T9)
-+    for input in ["192.168.0.1\n", "192.168.0.1\r\n", " 192.168.0.1 "] {
-+        let (search, _) = steps(input, options(), Duration::from_secs(1));
-+        let found = search.result().unwrap();
-+        assert_eq!(found.plaintext, input, "the input as it was given");
-+        assert!(found.path.is_empty(), "{input:?}: {:?}", found.path);
-+        let detection = found.detection.as_ref().unwrap();
-+        assert_eq!(detection.checker, CheckerKind::LemmeKnow);
-+        assert_eq!(detection.description, IPV4);
-+        assert_eq!(detection.confidence, Some(0.7));
-+    }
-+    // What a decoder makes is checked the same way
-+    let (search, _) = steps(&base64("192.168.0.1\n"), options(), Duration::from_secs(1));
-+    let found = search.result().unwrap();
-+    assert_eq!(found.plaintext, "192.168.0.1\n");
-+    let path: Vec<&str> = found.path.iter().map(|step| step.decoder).collect();
-+    assert_eq!(path, ["Base64"]);
-+    assert_eq!(found.detection.as_ref().unwrap().description, IPV4);
-+}
-+
- fn nothing_to_search_is_exhausted() {
-     let (search, _) = steps("", options(), Duration::from_secs(1));
-     assert_eq!(search.state(), SearchState::Exhausted);
+ /// g increment for an edge produced by `decoder`. Unpopular decoders, decoders that have not
+-/// produced useful output this run, and decoders that return many candidates (Caesar 25,
+-/// railfence 72) all cost more; the `ln(n)` term is what keeps one railfence expansion from
+-/// flooding the frontier.
+-pub fn edge_cost(decoder: &(dyn Crack + Sync), num_candidates: usize) -> f32 {
++/// produced useful output this run (`success_rate`, see [`get_decoder_success_rate`]), and
++/// decoders that return many candidates (Caesar 25, railfence 72) all cost more; the `ln(n)`
++/// term is what keeps one railfence expansion from flooding the frontier.
++pub fn edge_cost(decoder: &(dyn Crack + Sync), num_candidates: usize, success_rate: f32) -> f32 {
+     let popularity = decoder.get_popularity().clamp(0.0, 1.0);
+-    let success_rate = get_decoder_success_rate(decoder.get_name());
+     1.0 + (1.0 - popularity) * 0.5
+         + (1.0 - success_rate) * 0.25
+         + (num_candidates.max(1) as f32).ln() * 0.5
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1249** (2026-12-23): feat(web): add a Lumon theme (@bee-san)
-- **PR #1248** (2026-12-23): feat(decoders): add Fractionated Morse cracker (@bee-san)
-- **PR #1247** (2026-12-23): feat(web): add a Barbie theme (@bee-san)
-- **PR #1246** (2026-12-23): feat(web): add a Hatsune Miku theme (@bee-san)
-- **PR #1245** (2026-12-23): feat(web): share links with a preview of the text (@bee-san)
-- **PR #1244** (2026-12-23): feat(web): add a Google Cloud key, five layers of Base64 and five different encodings to the examples (@bee-san)
+- **PR #1263** (2026-12-24): feat(web): give the default theme a look of its own (@bee-san)
+- **PR #1261** (2026-12-24): docs: the missing-decoders list is done (#1030) (@bee-san)
+- **PR #1260** (2026-12-24): Guardrail mode: flags on every answer and a guard for whole messages (#1162) (@bee-san)
+- **PR #1259** (2026-12-23): Add an agent skill and an MCP registry listing (@bee-san)
+- **PR #1258** (2026-12-24): Python package: ciphey 6 on PyPI (PyO3 and maturin wheels) (@bee-san)
+- **PR #1257** (2026-12-23): docs: current plaintext-detection and end-to-end numbers (#1031) (@bee-san)
 
 ---
 
@@ -1536,31 +1722,37 @@ Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. checkers): identify a format with whitespace around it
+## X. search): explore in the same order whatever the thread timing
 
 **RULE**:
-When implementing operations in `docs/plaintext-detection.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `benches/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ce210d7d`: checkers): identify a format with whitespace around it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3777a0cd`: search): explore in the same order whatever the thread timing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/plaintext-detection.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `benches/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-(the Rust port of pyWhat) matches the text, without the whitespace around it, against about
-130 anchored regexes; those with a rarity below 0.1, which match by chance (timestamps,
-`key:value` pairs), are skipped.
+* The no-solution searches end when nothing is left to try, which all four do since
+  [#1163](https://github.com/bee-san/Ciphey/pull/1163), or else on a false positive or at
+  the timeout. The search tries candidates in the same order on any number of threads
+  ([#1139](https://github.com/bee-san/Ciphey/issues/1139)), and the check before the
+  measurement has 60 seconds, so how a search ends doesn't depend on the machine. The
+  measured searches still stop after 1 second.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-(the Rust port of pyWhat) matches the text against about 130 anchored regexes; those with
-a rarity below 0.1, which match by chance (timestamps, `key:value` pairs), are skipped.
+* The no-solution searches end when the decoders run out of candidates, when the
+  search settles on a false positive, or at the timeout. Which one happens can depend on
+  machine speed, so only the "exhausted" and "timeout" outcomes are checked. Before
+  [#1031](https://github.com/bee-san/Ciphey/issues/1031) both gibberish inputs ended
+  early on a false positive (rot47 → Vigenere); now they run until the timeout.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ce210d7d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3777a0cd` are properly handled with clean fallback behavior.

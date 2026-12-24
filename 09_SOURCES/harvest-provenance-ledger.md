@@ -21495,3 +21495,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-0b368bda` | `project://hf-google-embeddinggemma-biomed` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-google-embeddinggemma-biomed-learnings.md` | 2026-12-24T01:11:39.582Z |
 | `learn-huggingface-alissonerdx-bfs-best-face-swap` | `https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap` | `hf-alisson` | Multi-dimensional audit evidence | 2026-12-24T01:24:28.027Z |
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `9f04e22e` | Multi-dimensional audit evidence | 2026-12-24T01:24:38.806Z |
+| `learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ukisai-` | Multi-dimensional audit evidence | 2026-12-24T01:38:00.848Z |
+| `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `4610f1c1` | Multi-dimensional audit evidence | 2026-12-24T01:38:12.440Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `0d2e25e4` | Multi-dimensional audit evidence | 2026-12-24T01:38:17.925Z |

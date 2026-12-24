@@ -21462,3 +21462,6 @@
 | `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T01:11:39.582Z` | `hf-google-embeddinggemma-biomed` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0B368BDA` [Domain D] | Yes (`57af883e...`) |
 | `CYCLE-20261224-PIIC` | `2026-12-24T01:24:28.020Z` | `Alissonerdx/BFS-Best-Face-Swap` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md` | Yes (`da4f77c7...`) |
 | `CYCLE-20261224-PQTR` | `2026-12-24T01:24:38.799Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15697` | Yes (`3d2a0805...`) |
+| `CYCLE-20261224-6XOQ` | `2026-12-24T01:38:00.842Z` | `ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`1be3a8a3...`) |
+| `CYCLE-20261224-76MQ` | `2026-12-24T01:38:12.434Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15698` | Yes (`f53d30ea...`) |
+| `CYCLE-20261224-7AV3` | `2026-12-24T01:38:17.919Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15699` | Yes (`e2c6a87a...`) |

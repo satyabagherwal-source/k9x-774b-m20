@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T01:24:42.699Z",
-    "lastVerified": "2026-12-24T01:24:42.699Z",
+    "lastChecked": "2026-12-24T01:38:22.259Z",
+    "lastVerified": "2026-12-24T01:38:22.259Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -168,22 +168,21 @@
     "lastVerified": "2026-12-23T16:12:33.945Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T00:40:56.828Z",
-    "lastVerified": "2026-12-24T00:40:56.828Z",
+    "lastChecked": "2026-12-24T01:38:15.846Z",
+    "lastVerified": "2026-12-24T01:38:15.846Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "86ec462547db13b4a9a2b281a526622b0b23294260b87bfc11104de510518e15",
+    "contentHash": "e2c6a87a239b76bfe6d887dd41c243e72ee316d459f04894a66429aa836407ee",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "2363bb29"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -739,12 +738,12 @@
     "officialUrl": "https://github.com/bee-san/Ciphey",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T18:31:54.179Z",
-    "lastVerified": "2026-12-23T18:31:54.179Z",
+    "lastChecked": "2026-12-24T01:38:10.302Z",
+    "lastVerified": "2026-12-24T01:38:10.302Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bee-san-ciphey",
-    "contentHash": "e971fad84d6f343c5fd3e82f397e0d6127aec2eabc262ee07c07a2a4edcb5b62",
+    "contentHash": "f53d30ea086f1c38081e4b1e68e03d3ffbced4d5d576dbf1da8e403e811cc321",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -2558,5 +2557,50 @@
     "lastChecked": "2026-12-24T01:24:36.972Z",
     "revisionIdentifier": "4206aa77",
     "lastVerified": "2026-12-24T01:24:36.972Z"
+  },
+  "asciinema-asciinema": {
+    "name": "asciinema",
+    "officialUrl": "https://github.com/asciinema/asciinema",
+    "lastChecked": "2026-12-24T01:37:56.997Z",
+    "revisionIdentifier": "563c3a05",
+    "lastVerified": "2026-12-24T01:37:56.997Z"
+  },
+  "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf": {
+    "name": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+    "officialUrl": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T01:37:59.666Z",
+    "lastVerified": "2026-12-24T01:37:59.666Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
+    "contentHash": "1be3a8a3d75ad1765fe16b6d82fd268eea10cb68792e05a7a33b978b2cb89c8b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "leecade-react-native-swiper": {
+    "name": "react-native-swiper",
+    "officialUrl": "https://github.com/leecade/react-native-swiper",
+    "lastChecked": "2026-12-24T01:38:02.407Z",
+    "revisionIdentifier": "98cc9060",
+    "lastVerified": "2026-12-24T01:38:02.407Z"
+  },
+  "taubyte-tau": {
+    "name": "tau",
+    "officialUrl": "https://github.com/taubyte/tau",
+    "lastChecked": "2026-12-24T01:38:04.484Z",
+    "revisionIdentifier": "59816f6f",
+    "lastVerified": "2026-12-24T01:38:04.484Z"
+  },
+  "milvus-io-bootcamp": {
+    "name": "bootcamp",
+    "officialUrl": "https://github.com/milvus-io/bootcamp",
+    "lastChecked": "2026-12-24T01:38:09.483Z",
+    "revisionIdentifier": "b2be8cc8",
+    "lastVerified": "2026-12-24T01:38:09.483Z"
   }
 }

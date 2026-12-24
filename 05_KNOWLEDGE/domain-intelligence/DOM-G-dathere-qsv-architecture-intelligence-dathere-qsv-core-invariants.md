@@ -4,17 +4,17 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "2363bb29",
+  "source_version": "0d2e25e4",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-23T17:27:01.219Z",
+  "timestamp": "2026-12-24T01:38:18.399Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `2363bb29`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-23T17:27:01.219Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `0d2e25e4`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-24T01:38:18.399Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T17:26:59.328Z  
+> **Harvest Timestamp**: 2026-12-24T01:38:15.846Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3932 stars
+- **Stars / Engagement**: 3934 stars
 
 ---
 
@@ -2239,33 +2239,35 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f71c08ae` (2026-12-23)
-**Commit Message**: fix(diff): reject key and sort column indices that are out of range (#5239)
+### Incident Patch 1: `591d9608` (2026-12-24)
+**Commit Message**: fix(diff): don't hang on headerless CSVs with one rayon thread (#5241)
 
-`diff -k 5` on a 2-column file ignored the key column, reported no
-differences and exited 0. `-k 0,5` matched on column 0 only, and panicked
-with --drop-equal-fields. An out-of-range --sort-columns index was ignored
-too.
+* fix(diff): don't hang on headerless CSVs with one rayon thread
 
-Check both against the header width, and move the csv-diff pin to a
-revision that returns an error for a key column missing from a record.
-csv-diff can't catch it in a file with only a header.
+Pin csv-diff to the merge of dathere/csv-diff#12. With
+RAYON_NUM_THREADS=1, the comparison took the pool's only thread while
+waiting for rows from parsers that never got to run.
 
-json_house_diff used -k 2 on a 2-column file, so it never compared
-anything. It now keys on the date column.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs(changelog): cite #5241 for the headerless diff hang
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+---------
 
 Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -76,6 +76,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `validate` handles more JavaScript (ECMA 262) regex syntax in `pattern` and `patternProperties`, with `jsonschema` 0.67 ([release notes](https://github.com/Stranger6667/jsonschema/releases/tag/rust-v0.67.0), [#5236](https://github.com/dathere/qsv/pull/5236)):
+@@ -79,6 +79,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
    - Schemas using `[^]` (any character), `[]` (no character) or surrogate escapes such as `\uD83D\uDE00` no longer fail to compile.
    - **Rows can change between valid and invalid** for a character class where a range ending in an escape is followed by a doubled hyphen, such as `[a-\x7A--a]`. The `--a` was read as a class difference instead of the range `-` to `a`, so values such as `_` were wrongly rejected.
-+- `diff` rejects a `--key` or `--sort-columns` index past the last column. An out-of-range `--key` index was ignored: `diff -k 5` on a 2-column file reported no differences and exited 0, `-k 0,5` matched rows on column 0 only, and adding `--drop-equal-fields` panicked. An out-of-range `--sort-columns` index was ignored too, leaving the output unsorted. qsv's patched `csv-diff` now also returns an error for a key column missing from a record ([csv-diff#3](https://github.com/dathere/csv-diff/pull/3), [#5239](https://github.com/dathere/qsv/pull/5239)).
+ - `sortcheck` and `extsort` no longer trust the stats cache of a file that differs only in extension. `data.tsv` and `data.tab` share a cache path, so with equal sizes one could be judged by the other's sort order ([#5240](https://github.com/dathere/qsv/pull/5240)).
++- `diff` no longer hangs when neither CSV has headers and `RAYON_NUM_THREADS=1` is set ([csv-diff#12](https://github.com/dathere/csv-diff/pull/12), [#5241](https://github.com/dathere/qsv/pull/5241)).
+ - `diff` rejects a `--key` or `--sort-columns` index past the last column. An out-of-range `--key` index was ignored: `diff -k 5` on a 2-column file reported no differences and exited 0, `-k 0,5` matched rows on column 0 only, and adding `--drop-equal-fields` panicked. An out-of-range `--sort-columns` index was ignored too, leaving the output unsorted. qsv's patched `csv-diff` now also returns an error for a key column missing from a record ([csv-diff#3](https://github.com/dathere/csv-diff/pull/3), [#5239](https://github.com/dathere/qsv/pull/5239)).
  - `diff` no longer misses a change that only moves the boundary between fields, such as `map,1,23` → `map,12,3`. It reported the rows as equal and printed only the header. `csv-diff` hashed each record's fields joined with no separator, so both rows hashed `map123`. Compound `--key` values (`1|23` vs `12|3`) collided the same way. qsv now uses a patched `csv-diff` that also hashes the field count and each field's length. `diff` now also rejects two CSVs with different column counts up front. It used to ignore an extra all-empty column, and with a non-empty one it hid the column under `--drop-equal-columns` or failed partway through the output ([#5231](https://github.com/dathere/qsv/pull/5231), fixes [#5221](https://github.com/dathere/qsv/issues/5221)).
  - `moarstats` and `pragmastat` now reject `--help`, `--weight` and cache-discarding `--cache-threshold` values in `--stats-options` when generating a baseline on disk. These options could leave an older stats CSV in place and cause both commands to report stale results ([#5234](https://github.com/dathere/qsv/pull/5234), fixes [#5222](https://github.com/dathere/qsv/issues/5222)).
- - `stats --weight --percentiles` no longer returns the value one rank too high when a percentile falls exactly on a cumulative-weight boundary. Float rounding made the target slightly too large (`0.07 × 100` is `7.000000000000001`), so with unit weights on 1..100, p7, p14, p28, p55 and p56 returned 8, 15, 29, 56 and 57. The target is now the smaller of `p / 100 × total` and `p × total / 100`, which is exact for integer weights, and p100 is the total weight itself. With fractional weights a percentile on an exact boundary can still land one rank late, because the running sum of the weights rounds too ([#5226](https://github.com/dathere/qsv/pull/5226), fixes [#5225](https://github.com/dathere/qsv/issues/5225)).
 ```
 
 **File**: `Cargo.lock` (modified, +1/-1)
@@ -2274,202 +2276,103 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
  [[package]]
  name = "csv-diff"
  version = "0.1.2"
--source = "git+https://github.com/dathere/csv-diff?rev=ef7a4f5c48361f6475faf7dd0a1db7676f36c25d#ef7a4f5c48361f6475faf7dd0a1db7676f36c25d"
-+source = "git+https://github.com/dathere/csv-diff?rev=95995ad1fbf369ec4f96fd5aeb1376cef3a79cd1#95995ad1fbf369ec4f96fd5aeb1376cef3a79cd1"
+-source = "git+https://github.com/dathere/csv-diff?rev=7c066d0d4b869ea7d886c0a853337ab308b8cc62#7c066d0d4b869ea7d886c0a853337ab308b8cc62"
++source = "git+https://github.com/dathere/csv-diff?rev=ce957512d348f0a46a009e976d882b1d66055f4b#ce957512d348f0a46a009e976d882b1d66055f4b"
  dependencies = [
   "ahash",
   "crossbeam-channel",
 ```
 
-**File**: `Cargo.toml` (modified, +2/-1)
+**File**: `Cargo.toml` (modified, +3/-2)
 ```diff
-@@ -559,7 +559,8 @@ serial_test = { version = "4.0", features = ["file_locks"] }
- # csv-diff 0.1.2 + field-boundary-aware hashing: `1,23` and `12,3` hashed the same,
+@@ -560,8 +560,9 @@ serial_test = { version = "4.0", features = ["file_locks"] }
  # so `diff` reported real changes as equal (#5221). Upstream MR:
  # https://gitlab.com/janriemer/csv-diff/-/merge_requests/42
--csv-diff = { git = "https://github.com/dathere/csv-diff", rev = "ef7a4f5c48361f6475faf7dd0a1db7676f36c25d" }
-+# Also returns an error for a key column missing from a record (dathere/csv-diff#3).
-+csv-diff = { git = "https://github.com/dathere/csv-diff", rev = "95995ad1fbf369ec4f96fd5aeb1376cef3a79cd1" }
+ # Also returns an error for a key column missing from a record (dathere/csv-diff#3),
+-# and can detect duplicate keys (dathere/csv-diff#4).
+-csv-diff = { git = "https://github.com/dathere/csv-diff", rev = "7c066d0d4b869ea7d886c0a853337ab308b8cc62" }
++# can detect duplicate keys (dathere/csv-diff#4), and doesn't hang on headerless CSVs
++# with one rayon thread (dathere/csv-diff#12).
++csv-diff = { git = "https://github.com/dathere/csv-diff", rev = "ce957512d348f0a46a009e976d882b1d66055f4b" }
  # polars-readstat-rs depends on these directly; redirect them onto the same git polars
  # revision qsv pins, otherwise a second, incompatible polars tree resolves from crates.io. (#5021)
  polars-core  = { git = "https://github.com/pola-rs/polars", rev = "fb0949a5fa9a057e08b95692af0e17594c4268a6" }
 ```
 
-**File**: `src/clitypes.rs` (modified, +12/-0)
+**File**: `tests/test_diff.rs` (modified, +36/-0)
 ```diff
-@@ -404,6 +404,18 @@ impl From<csv::Error> for CliError {
-     }
+@@ -1561,3 +1561,39 @@ fn diff_check_keys_on_does_not_trust_a_cache_that_says_unique() {
+     let got = wrk.stderr_on_error(&mut cmd);
+     assert!(got.contains("the key at line 3 repeats"), "{got}");
  }
- 
-+impl From<csv_diff::CsvDiffError> for CliError {
-+    fn from(err: csv_diff::CsvDiffError) -> CliError {
-+        match err {
-+            csv_diff::CsvDiffError::Csv(e) => From::from(e),
-+            csv_diff::CsvDiffError::KeyColumnOutOfRange { .. } => {
-+                CliError::IncorrectUsage(err.to_string())
-+            },
-+            _ => CliError::Other(err.to_string()),
++
++#[test]
++fn diff_no_headers_finishes_with_one_rayon_thread() {
++    let wrk = Workdir::new("diff_no_headers_finishes_with_one_rayon_thread");
++    wrk.create_from_string("left.csv", "1,a\n2,b\n");
++    wrk.create_from_string("right.csv", "1,a\n2,c\n");
++
++    let mut cmd = wrk.command("diff");
++    cmd.env("RAYON_NUM_THREADS", "1").args([
++        "left.csv",
++        "right.csv",
++        "--no-headers-left",
++        "--no-headers-right",
++        "-o",
++        "out.csv",
++    ]);
++
++    // it used to hang, so don't wait forever
++    let mut child = cmd.spawn().unwrap();
++    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);
++    let status = loop {
++        if let Some(status) = child.try_wait().unwrap() {
++            break status;
 +        }
-+    }
-+}
-+
- impl From<io::Error> for CliError {
-     fn from(err: io::Error) -> CliError {
-         CliError::Io(err)
-```
-
-**File**: `src/cmd/diff.rs` (modified, +18/-4)
-```diff
-@@ -184,8 +184,8 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-     let headers_left = csv_rdr_left.byte_headers()?;
-     let headers_right = csv_rdr_right.byte_headers()?;
- 
--    // csv-diff compares rows field by field only up to the shorter row, so a
--    // width mismatch would hide an extra column or fail mid-output
-+    // CsvDiffWriter needs rows of equal width: a width mismatch would fail
-+    // mid-output or index past the end of the shorter row
-     if !headers_left.is_empty()
-         && !headers_right.is_empty()
-         && headers_left.len() != headers_right.len()
-@@ -327,13 +327,27 @@ fn parse_indices_or_colnames(
-     kind: &str,
- ) -> Result<Vec<usize>, CliError> {
-     if s.chars().all(|c| c.is_ascii_digit() || c == ',') {
--        return s
-+        let indices = s
-             .split(',')
-             .map(str::parse::<usize>)
-             .collect::<Result<Vec<_>, _>>()
-             .map_err(|err| {
-                 CliError::IncorrectUsage(format!("Invalid {kind} column index list '{s}': {err}"))
--            });
-+            })?;
-+
-+        // an empty CSV has no columns to check against
-+        for num_cols in [headers_left.len(), headers_right.len()] {
-+            if num_cols > 0
-+                && let Some(idx) = indices.iter().find(|&&idx| idx >= num_cols)
-+            {
-+                return fail_incorrectusage_clierror!(
-+                    "The {kind} column index {idx} is out of range. Indices are 0-based, so the \
-+                     last column is {}.",
-+                    num_cols - 1
-+                );
-+            }
++        if std::time::Instant::now() > deadline {
++            child.kill().unwrap();
++            child.wait().unwrap();
++            panic!("diff did not finish");
 +        }
-+        return Ok(indices);
-     }
- 
-     let left_indices = s.col_names_to_indices(',', headers_left, "left")?;
-```
-
-**File**: `tests/test_diff.rs` (modified, +73/-0)
-```diff
-@@ -1138,3 +1138,76 @@ fn diff_different_column_counts_is_error() {
-         );
-     }
- }
++        std::thread::sleep(std::time::Duration::from_millis(50));
++    };
++    assert!(status.success());
 +
-+#[test]
-+fn diff_key_index_out_of_range_is_error() {
-+    for (i, key) in ["2", "5", "0,5"].into_iter().enumerate() {
-+        let wrk = Workdir::new(&format!("diff_key_index_out_of_range_is_error_{i}"));
-+        wrk.create("left.csv", vec![svec!["id", "v"], svec!["1", "a"]]);
-+        wrk.create("right.csv", vec![svec!["id", "v"], svec!["1", "b"]]);
-+
-+        let mut cmd = wrk.command("diff");
-+        cmd.args(["--key", key, "left.csv", "right.csv"]);
-+
-+        let got = wrk.stderr_on_error(&mut cmd);
-+        assert!(got.contains("out of range"), "key={key}: {got}");
-+    }
-+}
-+
-+// csv-diff only checks records, so it can't catch this without any
-+#[test]
-+fn diff_key_index_out_of_range_headers_only_is_error() {
-+    let wrk = Workdir::new("diff_key_index_out_of_range_headers_only_is_error");
-+    wrk.create("left.csv", vec![svec!["id", "v"]]);
-+    wrk.create("right.csv", vec![svec!["id", "v"]]);
-+
-+    let mut cmd = wrk.command("diff");
-+    cmd.args(["--key", "5", "left.csv", "right.csv"]);
-+
-+    let got = wrk.stderr_on_error(&mut cmd);
-+    assert!(got.contains("key column index 5 is out of range"), "{got}");
-+}
-+
-+#[test]
-+fn diff_sort_index_out_of_range_is_error() {
-+    let wrk = Workdir::new("diff_sort_index_out_of_range_is_error");
-+    wrk.create("left.csv", vec![svec!["id", "v"], svec!["1", "a"]]);
-+    wrk.create("right.csv", vec![svec!["id", "v"], svec!["1", "b"]]);
-+
-+    let mut cmd = wrk.command("diff");
-+    cmd.args(["--sort-columns", "2", "left.csv", "right.csv"]);
-+
-+    let got = wrk.stderr_on_error(&mut cmd);
-+    assert!(got.contains("sort column index 2 is out of range"), "{got}");
-+}
-+
-+#[test]
-+fn diff_last_column_index_is_in_range() {
-+    let wrk = Workdir::new("diff_last_column_index_is_in_range");
-+    wrk.create("left.csv", vec![svec!["v", "id"], svec!["a", "1"]]);
-+    wrk.create("right.csv", vec![svec!["v", "id"], svec!["b", "1"]]);
-+
-+    let mut cmd = wrk.command("diff");
-+    cmd.args(["--key", "1", "--sort-columns", "1", "left.csv", "right.csv"]);
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        svec!["diffresult", "v", "id"],
-+        svec!["-", "a", "1"],
-+        svec!["+", "b", "1"],
-+    ];
-+    assert_eq!(got, expected);
-+}
-+
-+#[test]
-+fn diff_explicit_key_index_with_empty_csvs() {
-+    let wrk = Workdir::new("diff_explicit_key_index_with_empty_csvs");
-+    wrk.create_from_string("left.csv", "");
-+    wrk.create_from_string("right.csv", "");
-+
-+    let mut cmd = wrk.command("diff");
-+    cmd.args(["--key", "0", "left.csv", "right.csv"]);
-+
-+    let got: String = wrk.stdout_on_success(&mut cmd);
-+    assert_eq!(got, "");
++    let got = wrk.read_to_string("out.csv").unwrap();
++    assert_eq!(dos2unix(&got), "diffresult,_col_1,_col_2\n-,2,b\n+,2,c\n");
 +}
 ```
 
-**File**: `tests/test_json.rs` (modified, +4/-3)
+---
+
+### Incident Patch 2: `8fd79d5c` (2026-12-24)
+**Commit Message**: ci: run Rustfmt on Linux (#5242)
+
+The check doesn't depend on the OS, and it kept failing because no macOS
+runner was available.
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/rustfmt.yml` (modified, +1/-1)
 ```diff
-@@ -259,10 +259,11 @@ fn json_house_diff() {
-     let enum2_output: String = wrk.stdout(&mut enum2_cmd);
-     wrk.create_from_string("House2_enum.csv", enum2_output.as_str());
+@@ -17,7 +17,7 @@ permissions:
+ jobs:
+   build:
  
--    // qsv diff House.csv House2.csv -k 2
-+    // qsv diff House.csv House2.csv -k 1
-+    // key on date (0-based index 1), as id has duplicates
-     let mut diff_cmd = wrk.command("diff");
--    diff_cmd.args(vec!["House.csv", "House2.csv", "-k", "2"]);
--    let diff_output: String = wrk.stdout(&mut diff_cmd);
-+    diff_cmd.args(vec!["House.csv", "House2.csv", "-k", "1"]);
-+    let diff_output: String = wrk.stdout_on_success(&mut diff_cmd);
+-    runs-on: macos-latest
++    runs-on: ubuntu-latest
  
-     assert!(diff_output.lines().count() == 1);
- }
+     steps:
+     - uses: actions/checkout@v7
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5243** (2026-12-24): perf(diff): pin csv-diff with batched streaming (@jqnatividad)
+- **PR #5242** (2026-12-24): ci: run Rustfmt on Linux (@jqnatividad)
+- **PR #5241** (2026-12-24): fix(diff): don't hang on headerless CSVs with one rayon thread (@jqnatividad)
 - **PR #5240** (2026-12-23): feat(diff)!: add --check-keys to detect duplicate keys (@jqnatividad)
 - **PR #5239** (2026-12-23): fix(diff): reject key and sort column indices that are out of range (@jqnatividad)
 - **PR #5238** (2026-12-23): build(deps): bump hono from 4.13.18 to 4.13.28 in /.claude/skills (@dependabot[bot])
-- **PR #5237** (2026-12-23): fix(stats): keep the stats cache from destroying data or serving wrong results (@jqnatividad)
-- **PR #5236** (2026-12-22): deps: bump jsonschema to 0.67 (@jqnatividad)
-- **PR #5235** (2026-12-22): docs(describegpt): list Rapid-MLX as a tested local LLM (@raullenchai)
 
 ---
 
@@ -2489,13 +2392,13 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. diff): reject key and sort column indices that are out of range
+## X. diff): don't hang on headerless CSVs with one rayon thread
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f71c08ae`: diff): reject key and sort column indices that are out of range. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `591d9608`: diff): don't hang on headerless CSVs with one rayon thread. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2503,7 +2406,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `diff` rejects a `--key` or `--sort-columns` index past the last column. An out-of-range `--key` index was ignored: `diff -k 5` on a 2-column file reported no differences and exited 0, `-k 0,5` matched rows on column 0 only, and adding `--drop-equal-fields` panicked. An out-of-range `--sort-columns` index was ignored too, leaving the output unsorted. qsv's patched `csv-diff` now also returns an error for a key column missing from a record ([csv-diff#3](https://github.com/dathere/csv-diff/pull/3), [#5239](https://github.com/dathere/qsv/pull/5239)).
+- `diff` no longer hangs when neither CSV has headers and `RAYON_NUM_THREADS=1` is set ([csv-diff#12](https://github.com/dathere/csv-diff/pull/12), [#5241](https://github.com/dathere/qsv/pull/5241)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2513,7 +2416,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f71c08ae` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `591d9608` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
