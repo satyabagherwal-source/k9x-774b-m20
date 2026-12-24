@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T15:30:33.513Z",
-  "total_cycles_completed": 20272,
-  "total_learnings_persisted": 20272,
-  "total_rules_promoted": 17061,
+  "last_updated": "2026-12-24T15:57:25.341Z",
+  "total_cycles_completed": 20274,
+  "total_learnings_persisted": 20274,
+  "total_rules_promoted": 17062,
   "history": [
-    {
-      "timestamp": "2026-12-23T19:29:08.413Z",
-      "repository": "pingcap/tidb",
-      "learningId": "learn-github-pingcap-tidb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T19:29:11.236Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T19:29:12.719Z",
       "repository": "tursodatabase/turso",
@@ -1403,6 +1389,20 @@
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
       "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T15:57:07.884Z",
+      "repository": "FacebookAI/xlm-roberta-base",
+      "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T15:57:25.341Z",
+      "repository": "yugabyte/yugabyte-db",
+      "learningId": "learn-github-yugabyte-yugabyte-db",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

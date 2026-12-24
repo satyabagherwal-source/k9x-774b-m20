@@ -1135,8 +1135,8 @@
     "sourceUrl": "https://huggingface.co/FacebookAI/xlm-roberta-base",
     "sourceVersion": "hf-facebookai-xlm-roberta-base",
     "license": "Open-Source",
-    "contentHash": "88afb9f9597cf84f9e1e0210a3c83c87caa7c0ab1dd194c698744f1a216c31cb",
-    "lastHarvestedAt": "2026-12-19T17:40:26.977Z",
+    "contentHash": "ce4fd837bd8dbe58afdda69e166e589e0d63fe4ad0bed78ed234cafcb0ad04ab",
+    "lastHarvestedAt": "2026-12-24T15:57:07.876Z",
     "learningId": "learn-huggingface-facebookai-xlm-roberta-base"
   },
   "hf-openai-community-gpt2": {
@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "d3c99502",
+    "sourceVersion": "b03fd8bd",
     "license": "NOASSERTION",
-    "contentHash": "e67fd077210a5887d241bee177d9b089a24644a7ac394d17651e71d7a4e01444",
-    "lastHarvestedAt": "2026-12-23T00:13:07.862Z",
+    "contentHash": "3076b0531bdedb090569ffb00693473fd3d082e842485bdeff38df53db95e90e",
+    "lastHarvestedAt": "2026-12-24T15:57:25.333Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {

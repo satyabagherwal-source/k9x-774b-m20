@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T00:13:21.465Z",
+  "timestamp": "2026-12-24T15:57:33.818Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yugabyte-yugabyte-db-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yugabyte-yugabyte-db-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T00:13:21.465Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T15:57:33.818Z`  
 > **Learning ID**: `LEARN-EVO-yugabyte-yugabyte-db-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yugabyte-yugabyte-db-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source**: github ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
-> **Source Version**: `d3c99502`  
+> **Source Version**: `b03fd8bd`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T00:13:04.743Z  
+> **Timestamp**: 2026-12-24T15:57:22.938Z  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T00:13:04.735Z  
+> **Harvest Timestamp**: 2026-12-24T15:57:22.930Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10705 stars
+- **Stars / Engagement**: 10708 stars
 
 ---
 
@@ -2269,14 +2269,17 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41532** (2026-12-22): **[PLAT-24547] YBA: Export DB node metrics to YugabyteDB Aeon for connected-mode universes**
-  *Symptoms*: ## Summary  **Draft, stacked on #41139 (PLAT-22905).** Until that merges, this PR's diff includes it. To review only the metrics changes, compare `PLAT-22905...PLAT-24547` on the fork: https://github.com/anmalysh-yb/yugabyte-db/compare/PLAT-22905...PLAT-24547  Perf Advisor connected mode needs the universe's DB node metrics in YugabyteDB Aeon. This adds a separate `metrics/aeon` pipeline to the DB node OpenTelemetry collector for universes registered through an Aeon integration. It is not part of the customer's metrics export: it doesn't appear in the metrics export config, its UI or its API.  Five commits, each a review step:  1. **Scrape interval.** The Aeon integration gets `metricsScrapeIntervalSec` (10–300 s, 30 by default). The universe gets `paMetricsScrapeIntervalSec`, the interval its nodes were last given. The v2 universe info carries it with `aeon_integration_uuid`, so YBM and Perf Advisor read it from the universe YBA pushes. 2. **The pipeline in the collector config** (VM and Kubernetes): its own Prometheus receiver scraping what YBA's Prometheus scrapes (master, tserver, YSQL, YCQL, node exporter on VMs) at the integration's interval, without HELP/TYPE; the node's identity attributes; an OTLP/HTTP exporter to the integration's ingest endpoint that reads the ingest key from a file the collector rereads when it changes. Behind the internal flag `yb.pa.aeon.db_node_metrics_export`, off by default. 3. **VM lifecycle.** Registering a universe through an integration r
+- **Issue #41723** (2026-12-24): **[BACKPORT 2026.1][PLAT-24702] YBA: Check the Kubernetes client CA certificate in /home/yugabyte/.yugabytedb (#41715)**
+  *Symptoms*: ## Summary  PLAT-23858 moved the client certificates in Kubernetes pods from `/root/.yugabytedb/` to `/home/yugabyte/.yugabytedb/`, but the health check still read the old path. It found no file and skipped the Client CA expiry check without a warning, so `ybp_health_check_client_ca_cert_validity_days` and the near-expiry error were lost for Kubernetes universes on the new charts.  - On Kubernetes, the Client CA check reads `/home/yugabyte/.yugabytedb/root.crt`. If only `/root/.yugabytedb/root.crt` exists (charts before 2026.1.3.1), it reads that instead. VM universes are unchanged. - The JDBC reference page gives the new path for a YB-TServer pod and notes the old one for earlier charts.  Original commit: d4056f8b8a4cf8f0077b30e308d03fdc78a1095c / #41715  ## Test plan  - [x] Cherry-picked from #41715 without conflicts (chained from the 2026.2 backport #41722) - [x] `build-support/lint.sh --rev origin/2026.1`: no errors - Tested on master in #41715 (`py_compile`, and `get_client_ca_certificate_path` against temp files); not run on a Kubernetes universe  ---------  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com> 
   **Post-Mortem & Fix Analysis**:
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/41532) <!-- Reviewable:end --> 
-  > Moved to a review PR on the fork (anmalysh-yb/yugabyte-db#1), based on PLAT-22905, so it shows only the metrics changes. This reopens against master once #41139 merges.
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/41723) <!-- Reviewable:end --> 
+  > ## Merge conflicts  ### 2026.2 --> 2026.1 No conflicts.  ### master --> 2026.2 No conflicts.  --- _automated · Claude Code (Opus 5.5)_ 
 
-- **Issue #41507** (2026-12-22): **[BACKPORT 2026.1][PLAT-23968] YBA: Give each ShellProcessHandlerTest test its own directory (#41335)**
-  *Symptoms*: ## Summary  `ShellProcessHandlerTest` kept its files in the fixed `/tmp/yugaware_tests/spht_certs`. sbt can run the class in two forks at the same time (on 2026.1 every `testOnly` of it does), and then one fork's files and `@After` cleanup land in the other's directory. The tests added with in-memory sensitive output (#38453) count the files in that directory, so they fail with `expected:<2> but was:<4>`; others fail with `NoSuchFileException` on a pid file the other fork deleted.  Each test now gets its own directory, `Files.createTempDirectory` under `/tmp/yugaware_tests`, deleted in `@After` as before. Test-only change.  Original commit: 282c7ce30182350d824414a1f7f118022780ca60 / #41335  ## Test plan  - [x] `ShellProcessHandlerTest` on 2026.1, two copies running at the same time, three rounds: 19/19 in every copy. - [x] No `spht_*` directories left under `/tmp/yugaware_tests` afterwards. - [x] `./build-support/lint.sh --rev origin/2026.1`: 0 errors.  ## Merge conflicts  ### 2026.2 --> 2026.1 No conflicts.  ### master --> 2026.2 No conflicts.  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+- **Issue #41722** (2026-12-24): **[BACKPORT 2026.2][PLAT-24702] YBA: Check the Kubernetes client CA certificate in /home/yugabyte/.yugabytedb (#41715)**
+  *Symptoms*: ## Summary  PLAT-23858 moved the client certificates in Kubernetes pods from `/root/.yugabytedb/` to `/home/yugabyte/.yugabytedb/`, but the health check still read the old path. It found no file and skipped the Client CA expiry check without a warning, so `ybp_health_check_client_ca_cert_validity_days` and the near-expiry error were lost for Kubernetes universes on the new charts.  - On Kubernetes, the Client CA check reads `/home/yugabyte/.yugabytedb/root.crt`. If only `/root/.yugabytedb/root.crt` exists (charts before 2026.1.3.1), it reads that instead. VM universes are unchanged. - The JDBC reference page gives the new path for a YB-TServer pod and notes the old one for earlier charts.  Original commit: d4056f8b8a4cf8f0077b30e308d03fdc78a1095c / #41715  ## Test plan  - [x] Cherry-picked from #41715 without conflicts - [x] `build-support/lint.sh --rev origin/2026.2`: no errors - Tested on master in #41715 (`py_compile`, and `get_client_ca_certificate_path` against temp files); not run on a Kubernetes universe  ---------  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com> 
+  **Post-Mortem & Fix Analysis**:
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/41722) <!-- Reviewable:end --> 
+  > ## Merge conflicts  ### master --> 2026.2 No conflicts.  --- _automated · Claude Code (Opus 5.5)_ 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2293,513 +2296,420 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d3c99502` (2026-12-22)
-**Commit Message**: [#41211] YSQL: Fix PgMiniTest.RegexRecursionLimit stack overflow crash in DocDB threads (#41212)
+### Incident Patch 1: `9d6a1087` (2026-12-24)
+**Commit Message**: [#39234] YSQL: ConnMgr - Make auth_msg_timeout and alter_guc_stale_backend_ttl_ms flags runtime (#39235)
 
 ## Summary
 
-In TSAN runs the test process died with `SIGSEGV` while evaluating the pushed down `regexp_count(c0, repeat('a', 10000))`; the crash left no stack trace, so the stack overflow is inferred from the code and from 100 TSAN iterations passing with the fix.
-`stack_is_too_deep()` never fires in DocDB threads because `stack_base_ptr` is not set there, so the regex code relied only on `yb_max_recursion_depth` (1500 in this test), a frame count that does not account for frame size or the 512 KB thread stack and so can overflow it with the larger TSAN frames.
-Make `stack_is_too_deep()` check the current thread's actual stack bounds in DocDB threads, keeping 64 KB free, and have `STACK_TOO_DEEP` use it in addition to the depth limit, so that such a regex fails with `regular expression is too complex` instead of crashing the tserver.
-Other pushed down expressions that call `check_stack_depth()` in these threads now also get an error instead of overflowing the stack.
+Today, `ysql_conn_mgr_auth_msg_timeout` and
+`ysql_conn_mgr_alter_guc_stale_backend_ttl_ms` can only be changed with
+a tserver restart, which drops every client connection on the node.
+Odyssey reads both when it uses them, so a config reload is enough.
+
+This diff makes both flags runtime. A runtime ConnMgr flag change
+rewrites the Odyssey config and sends it a SIGHUP, but Odyssey only
+picks up the fields `od_config_reload` copies. So:
+- `od_config_reload` copies `yb_alter_guc_stale_backend_ttl_ms`, and the
+reload loop copies the listen block's `client_login_timeout` next to
+`tls_mode`.
+- Both fields are `_Atomic`, like the other reloadable fields, since
+workers read them while the reload writes them.
+- `yb_od_router_expire_stale_lcv_servers` reads the TTL once per ALTER,
+so a reload in the middle of the expiry loop can't give servers
+different TTLs.
+
+What a runtime change does:
+- `ysql_conn_mgr_auth_msg_timeout`: also applies to logins in progress.
+From its next read on, a login is bounded by the new value, counted from
+when the client was accepted. A read already wa
+
+**File**: `java/yb-ysql-conn-mgr/src/test/java/org/yb/ysqlconnmgr/TestClientAuthTimeout.java` (modified, +48/-0)
+```diff
+@@ -116,6 +116,54 @@ public void testClientAuthTimeoutAP() throws Exception {
+     }
+   }
+ 
++  // Logs in with a client that waits 2.5 s before answering the password request. That fails
++  // with the 2 s timeout. After ysql_conn_mgr_auth_msg_timeout is raised to 10 s at runtime,
++  // the same login succeeds. After it is lowered back to 2 s, it fails again.
++  @Test
++  public void testClientAuthTimeoutRuntimeChange() throws Exception {
++    assertLoginFails();
++
++    setAuthMsgTimeout(10000);
++    try (Connection connection = delayedLoginBuilder().connect(delayedLoginProps())) {
++      LOG.info("Logged in after raising ysql_conn_mgr_auth_msg_timeout");
++    }
++
++    setAuthMsgTimeout(AUTH_MSG_TIMEOUT);
++    assertLoginFails();
++  }
++
++  private void setAuthMsgTimeout(int timeoutMs) throws Exception {
++    ConnMgrLogTailer tailer = ConnMgrLogTailer.create(miniCluster, 0);
++    setServerFlagOnAll("ysql_conn_mgr_auth_msg_timeout", String.valueOf(timeoutMs));
++    assertNotNull("Expected odyssey to reload its config",
++        tailer.waitForLogRegex("reconfigure rules", 10, TimeUnit.SECONDS));
++  }
++
++  private Properties delayedLoginProps() {
++    Properties props = new Properties();
++    props.setProperty("socketTimeout", String.valueOf(socketTimeout));
++    props.setProperty("socketFactory", "org.yb.ysqlconnmgr.CloseAfterAuthRequestSocketFactory");
++    props.setProperty("socketFactoryDelayMs", String.valueOf(driverSleepTime_ms));
++    props.setProperty("socketFactoryCloseAfterAuth", "false");
++    return props;
++  }
++
++  private ConnectionBuilder delayedLoginBuilder() {
++    return getConnectionBuilder().withConnectionEndpoint(ConnectionEndpoint.YSQL_CONN_MGR)
++        .withUser(USER)
++        .withPassword(PASS);
++  }
++
++  private void assertLoginFails() throws Exception {
++    ConnectionBuilder builder = delayedLoginBuilder();
++    builder.setMaxConnectionAttempts(1);
++    try (Connection connection = builder.connect(delayedLoginProps())) {
++      fail("Should not have been able to log in due to conn mgr auth timeout.");
++    } catch (SQLException e) {
++      LOG.info("Expected failure: " + e.getMessage());
++    }
++  }
++
+   // A client that connects and sends nothing is closed after the login timeout.
+   @Test
+   public void testIdleClientTimesOut() throws Exception {
+```
+
+**File**: `java/yb-ysql-conn-mgr/src/test/java/org/yb/ysqlconnmgr/TestLogicalClientVersion.java` (modified, +28/-0)
+```diff
+@@ -14,6 +14,7 @@
+ package org.yb.ysqlconnmgr;
+ 
+ import static org.yb.AssertionWrappers.assertNotEquals;
++import static org.yb.AssertionWrappers.assertNotNull;
+ import static org.yb.AssertionWrappers.assertEquals;
+ import static org.yb.AssertionWrappers.assertThrows;
+ import static org.yb.AssertionWrappers.assertTrue;
+@@ -25,6 +26,7 @@
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Properties;
++import java.util.concurrent.TimeUnit;
+ import java.util.stream.Collectors;
+ import org.junit.Test;
+ import org.junit.runner.RunWith;
+@@ -196,6 +198,32 @@ public void testNoVersionBumpOnFailedAlter() throws Exception {
+     }
+   }
+ 
++  // A runtime change of ysql_conn_mgr_alter_guc_stale_backend_ttl_ms applies to the next ALTER.
++  @Test
++  public void testStaleBackendTtlRuntimeChange() throws Exception {
++    Map<String, String> tsFlagMap = new HashMap<>();
++    tsFlagMap.put("ysql_conn_mgr_alter_guc_adoption_strategy", "connection_static");
++    tsFlagMap.put("ysql_conn_mgr_alter_guc_stale_backend_ttl_ms", "-1");
++    restartClusterWithAdditionalFlags(Collections.emptyMap(), tsFlagMap);
++
++    try (Connection connection = getConnectionBuilder()
++            .withConnectionEndpoint(ConnectionEndpoint.YSQL_CONN_MGR)
++            .connect();
++        Statement statement = connection.createStatement()) {
++
++      statement.execute("ALTER ROLE yugabyte SET timezone = 'GMT'");
++      statement.execute("SELECT 1");
++
++      ConnMgrLogTailer tailer = ConnMgrLogTailer.create(miniCluster, TSERVER_IDX);
++      setServerFlagOnAll("ysql_conn_mgr_alter_guc_stale_backend_ttl_ms", "0");
++      assertNotNull("Expected odyssey to reload its config",
++          tailer.waitForLogRegex("reconfigure rules", 10, TimeUnit.SECONDS));
++
++      statement.execute("ALTER ROLE yugabyte SET timezone = 'UTC'");
++      assertThrows(SQLException.class, () -> statement.execute("SELECT 1"));
++    }
++  }
++
+   // The version bump of an ALTER ... SET inside a transaction block happens at commit
+   // time, and not at all if the block is rolled back.
+   @Test
+```
+
+**File**: `src/odyssey/sources/config.c` (modified, +2/-0)
+```diff
+@@ -98,6 +98,8 @@ void od_config_reload(od_config_t *current_config, od_config_t *new_config)
+ 		new_config->yb_tcmalloc_gc_interval;
+ 	current_config->yb_backend_drain_timeout_ms =
+ 		new_config->yb_backend_drain_timeout_ms;
++	current_config->yb_alter_guc_stale_backend_ttl_ms =
++		new_config->yb_alter_guc_stale_backend_ttl_ms;
+ }
+ 
+ static void od_config_listen_free(od_config_listen_t *);
+```
+
+**File**: `src/odyssey/sources/config.h` (modified, +2/-2)
+```diff
+@@ -19,7 +19,7 @@ struct od_config_listen {
+ 	int backlog;
+ 
+ 	/* YB: Use uint32 as multiple APIs expect timeout value to be uint32_t*/
+-	uint32_t client_login_timeout;
++	_Atomic uint32_t client_login_timeout;
+ 	int compression;
+ 
+ 	od_list_t link;
+@@ -99,7 +99,7 @@ struct od_config {
+ 	int TEST_yb_auth_delay_ms;
+ 	int yb_wait_for_rfq_on_sync;
+ 	enum yb_od_alter_guc_adoption yb_alter_guc_adoption_strategy;
+-	int yb_alter_guc_stale_backend_ttl_ms;
++	_Atomic int yb_alter_guc_stale_backend_ttl_ms;
+ 	_Atomic int yb_max_prepared_statements;
+ 	_Atomic int yb_tcmalloc_gc_interval;
+ 	_Atomic int yb_backend_drain_timeout_ms;
+```
+
+**File**: `src/odyssey/sources/config_reader.c` (modified, +11/-7)
+```diff
+@@ -775,11 +775,14 @@ static int od_config_reader_listen(od_config_reader_t *reader)
+ 				return NOT_OK_RESPONSE;
+ 			continue;
+ 		/* client_login_timeout */
+-		case OD_LCLIENT_LOGIN_TIMEOUT:
+-			if (!yb_od_config_reader_number32(
+-				    reader, &listen->client_login_timeout))
++		case OD_LCLIENT_LOGIN_TIMEOUT: {
++			/* YB: First read uint32 and then assign to _Atomic uint32 */
++			uint32_t val;
++			if (!yb_od_config_reader_number32(reader, &val))
+ 				return NOT_OK_RESPONSE;
++			listen->client_login_timeout = val;
+ 			continue;
++		}
+ 		/* backlog */
+ 		case OD_LBACKLOG:
+ 			if (!od_config_reader_number(reader, &listen->backlog))
+@@ -2673,13 +2676,14 @@ static int od_config_reader_parse(od_config_reader_t *reader,
+ 			}
+ 			continue;
+ 		/* yb_alter_guc_stale_backend_ttl_ms */
+-		case OD_YB_ALTER_GUC_STALE_BACKEND_TTL_MS:
+-			if (!od_config_reader_number(
+-				    reader,
+-				    &config->yb_alter_guc_stale_backend_ttl_ms)) {
++		case OD_YB_ALTER_GUC_STALE_BACKEND_TTL_MS: {
++			int val;
++			if (!od_config_reader_number(reader, &val)) {
+ 				goto error;
+ 			}
++			config->yb_alter_guc_stale_backend_ttl_ms = val;
+ 			continue;
++		}
+ 		/* yb_max_prepared_statements */
+ 		case OD_YB_MAX_PREPARED_STATEMENTS: {
+ 			int val;
+```
+
+**File**: `src/odyssey/sources/router.c` (modified, +5/-3)
+```diff
+@@ -368,7 +368,7 @@ static inline int yb_od_router_expire_stale_lcv_server_cb(od_server_t *server,
+ 	} else if (server->yb_expiry_time_us == UINT64_MAX) {
+ 		/*
+ 		 * server could already have expiry time due to some previous ALTER's TTL so we
+-		 * don't modify that. The backend will expire before our TTL anyway.
++		 * don't modify that.
+ 		 */
+ 		server->yb_expiry_time_us = now_us + machine_lrand48() % ttl_us;
+ 		od_debug(
+@@ -422,8 +422,10 @@ void yb_od_router_expire_stale_lcv_servers(od_router_t *router,
+ 		break;
+ 	}
+ 
++	int ttl_ms = instance->config.yb_alter_guc_stale_backend_ttl_ms;
++
+ 	/* Early exit if we are not going to close older backends */
+-	if (instance->config.yb_alter_guc_stale_backend_ttl_ms == -1) {
++	if (ttl_ms == -1) {
+ 		od_debug(&instance->logger, "lcv check", NULL, NULL,
+ 			 "Skipping stale LCV server expiration, ttl_ms is -1");
+ 		return;
+@@ -432,7 +434,7 @@ void yb_od_router_expire_stale_lcv_servers(od_router_t *router,
+ 	uint64_t now_us = machine_time_us();
+ 	void *argv[] = {
+ 		&now_us,
+-		&instance->config.yb_alter_guc_stale_backend_ttl_ms,
++		&ttl_ms,
+ 		&new_logical_client_version,
+ 	};
+ 
+```
+
+**File**: `src/odyssey/sources/system.c` (modified, +5/-0)
+```diff
+@@ -776,6 +776,11 @@ void od_system_config_reload(od_system_t *system)
+ 				listen_config->tls_opts->tls_mode;
+ 		}
+ 
++		/* YB */
++		if (listen_config != NULL)
++			server->config->client_login_timeout =
++				listen_config->client_login_timeout;
++
+ 		if (server->config->tls_opts->tls_mode !=
+ 		    OD_CONFIG_TLS_DISABLE) {
+ 			machine_tls_t *tls = od_tls_frontend(server->config);
+```
+
+**File**: `src/yb/yql/pggate/ybc_gflags.cc` (modified, +4/-2)
+```diff
+@@ -141,12 +141,14 @@ DEFINE_NON_RUNTIME_CONN_MGR_FLAG(string, alter_guc_adoption_strategy, "gradual",
+     "existing sessions will never see new GUC settings. In 'gradual' and 'connection_static' "
+     "modes, new sessions will always see effects of ALTERs executed before they were created");
+ 
+-DEFINE_NON_RUNTIME_CONN_MGR_FLAG(int32, alter_guc_stale_backend_ttl_ms, 60000,
++DEFINE_RUNTIME_CONN_MGR_FLAG(int32, alter_guc_stale_backend_ttl_ms, 60000,
+     "TTL of backends which don't have latest settings of ALTER GUC commands. When set to a "
+     "positive value, stale backends will be terminated uniformly till the TTL period after "
+     "execution of ALTER. -1 means that no action is taken on stale backends. 0 means that stale "
+     "idle backends are destroyed immediately after execution of ALTER and stale active backends "
+-    "are destroyed when they get idle");
++    "are destroyed when they get idle. A runtime change applies to ALTERs executed after it; "
++    "backends already scheduled for termination by an earlier ALTER keep their termination time, "
++    "unless the new value is 0, which destroys them once idle as above.");
+ 
+ DEFINE_NON_RUNTIME_bool(ysql_block_dangerous_roles, false,
+     "Block roles that can potentially be used to escalate to superuser privileges. Intended to be "
+```
 
 ---
-_Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and veri
 
-**File**: `src/postgres/src/backend/utils/misc/stack_depth.c` (modified, +45/-0)
+### Incident Patch 2: `511dcdc7` (2026-12-24)
+**Commit Message**: [#40709] YSQL: Fix org.yb.ysqlconnmgr.TestAuthPassthrough#testInvalidStartupOptionKeepsControlBackend (#40710)
+
+## Summary
+
+When a login is rejected for a bad startup option, conn mgr sends the FATAL to the client first. It then keeps reading the control backend's remaining `ParameterStatus` and `ReadyForQuery` packets, and only after that does `yb_execute_on_control_connection` return the backend to the pool with `od_router_detach`.
+On slow builds such as TSAN, the test reconnects before that happens, so conn mgr opens a second control backend and the single-server-id assertion fails with `expected:<1> but was:<2>`.
+The test now waits, after each rejected login, for the `host based authentication rejected` log line, which conn mgr writes only after the backend is back in the pool. The timeout is scaled with `BuildTypeUtil.adjustTimeout`.
+Opening a second backend while the first is busy is normal pool behavior, not a product bug, and the assertion is unchanged.
+
+Introduced by 596c94f254b ([DB-25932] YSQL: Fail only the logical connection on a startup option error in auth passthrough (#37105)), which added this test: it has failed in CSI since its first run.
+
+---
+_Produced fully aut
+
+**File**: `java/yb-ysql-conn-mgr/src/test/java/org/yb/ysqlconnmgr/TestAuthPassthrough.java` (modified, +6/-0)
 ```diff
-@@ -21,6 +21,10 @@
- #include "miscadmin.h"
- #include "utils/guc_hooks.h"
+@@ -36,6 +36,7 @@
+ import org.junit.Test;
+ import org.junit.runner.RunWith;
+ import org.yb.YBTestRunner;
++import org.yb.util.BuildTypeUtil;
+ import org.yb.util.RequiresLinux;
+ import org.yb.minicluster.LogErrorListener;
+ import org.yb.minicluster.MiniYBClusterBuilder;
+@@ -882,6 +883,11 @@ public void testInvalidStartupOptionKeepsControlBackend() throws Exception {
+             error.getMessage().contains(testCase[1]));
+       }
+       serverIds.add(waitForAuthPassthroughServerId(tailer));
++      // The client gets the FATAL while conn mgr still drains the control backend; wait for the
++      // rejection, logged after the backend is back in the pool, so the next login can reuse it.
++      assertNotNull("Expected auth rejection log line for '" + testCase[0] + "'",
++          tailer.waitForLogRegex("host based authentication rejected",
++              BuildTypeUtil.adjustTimeout(10), TimeUnit.SECONDS));
+     }
  
-+/* YB includes */
-+#include "pg_yb_utils.h"
-+#include <pthread.h>
-+
+     tailer.skipToEnd();
+```
+
+---
+
+### Incident Patch 3: `f31ea47a` (2026-12-24)
+**Commit Message**: [#38887] YSQL: Fix org.yb.pgsql.TestPgRegressThirdPartyExtensionsHll#schedule under Connection Manager (#39764)
+
+## Summary
+
+The `hll` planner hook that enforces `hll.force_groupagg` (`create_upper_paths_hook`) is installed by `_PG_init` only in a backend that has loaded `hll.so`.
+Connection Manager can move a session to a pooled backend that has not loaded it.
+There the replayed `SET` is only a placeholder, so the query is planned without the hook, and `hll.so` loads only afterwards, in `ExecInitAgg`.
+As a result, `disable_hashagg` intermittently planned `HashAggregate` instead of the expected `GroupAggregate`.
+The logs don't show which backend ran the failing `EXPLAIN`, so this cause is inferred from which backends were alive at the time.
+
+Mark `hll.force_groupagg` as `GUC_YB_CONN_MGR_STICKY`, so a session that sets it on a backend with `hll` loaded stays there; other hll sessions stay poolable.
+Also clear the hook's cached aggregate OIDs from a syscache callback on `PROCOID`, because a pooled backend can outlive the 2.14 -> 2.15 extension upgrade that recreates the aggregates.
+
+### Why not make the client sticky when it loads `hll.so` (#39956)?
+
+- `hll.so` loads once per backend
+
+**File**: `src/postgres/third-party-extensions/postgresql-hll/src/hll.c` (modified, +20/-1)
+```diff
+@@ -69,6 +69,8 @@
+ #include "MurmurHash3.h"
  
- /* GUC variable for maximum stack depth (measured in kilobytes) */
- int			max_stack_depth = 100;
-@@ -34,6 +38,12 @@ static ssize_t max_stack_depth_bytes = 100 * (ssize_t) 1024;
-  */
- static char *stack_base_ptr = NULL;
+ /* YB includes */
++#include "utils/inval.h"
++#include "utils/syscache.h"
+ #include <stddef.h>
  
-+/* YB: stack a DocDB thread keeps free for calls below the last depth check. */
-+#define YB_THREAD_STACK_SLOP (64 * 1024)
-+
+ #ifdef PG_MODULE_MAGIC
+@@ -155,6 +157,9 @@ static bool HllAggregateOid(Oid aggregateOid);
+ void _PG_init(void);
+ void _PG_fini(void);
+ 
 +/* YB declarations */
-+static bool YbThreadStackIsTooDeep(const char *stack_address);
++static void yb_hll_reset_aggregate_oids(Datum arg, int cacheid, uint32 hashvalue);
 +
+ /* _PG_init is the shared library initialization function */
+ void _PG_init(void)
+ {
+@@ -165,6 +170,10 @@ void _PG_init(void)
+ 
+ 	previous_upper_path_hook = create_upper_paths_hook;
+ 	create_upper_paths_hook = hll_aggregation_restriction_hook;
++
++	/* YB: A pooled backend can outlive an upgrade that recreates the aggregates. */
++	CacheRegisterSyscacheCallback(PROCOID, yb_hll_reset_aggregate_oids,
++								  (Datum) 0);
+ }
  
  /*
-  * set_stack_base: set up reference point for stack depth checking
-@@ -127,6 +137,10 @@ stack_is_too_deep(void)
- 	stack_address = (char *) __builtin_frame_address(0);
- #endif
+@@ -440,7 +449,11 @@ RegisterConfigVariables(void)
+ 		&ForceGroupAgg,
+ 		false,
+ 		PGC_USERSET,
+-		0,
++		/*
++		 * YB: Only a backend that has loaded hll enforces this, so a
++		 * Connection Manager session that sets it there stays on it.
++		 */
++		GUC_YB_CONN_MGR_STICKY,
+ 		NULL, NULL, NULL);
+ }
  
-+	/* YB: stack_base_ptr is not set in DocDB threads. */
-+	if (IsMultiThreadedMode())
-+		return YbThreadStackIsTooDeep(stack_address);
-+
- 	/*
- 	 * Compute distance from reference point to my stack frame.
- 	 */
-@@ -215,3 +229,34 @@ get_stack_depth_rlimit(void)
- 	return WIN32_STACK_RLIMIT;
- #endif
+@@ -449,6 +462,12 @@ void _PG_fini(void)
+ {
+ 	create_upper_paths_hook = previous_upper_path_hook;
  }
 +
-+/*
-+ * YbThreadStackIsTooDeep: stack_is_too_deep() for DocDB threads
-+ *
-+ * DocDB evaluates pushed down expressions in threads whose stacks have their
-+ * own bounds, unrelated to max_stack_depth.
-+ */
-+static bool
-+YbThreadStackIsTooDeep(const char *stack_address)
++static void
++yb_hll_reset_aggregate_oids(Datum arg, int cacheid, uint32 hashvalue)
 +{
-+	/* lowest address of this thread's stack, looked up once */
-+	static YB_THREAD_LOCAL void *stack_limit = NULL;
-+
-+	if (stack_limit == NULL)
-+	{
-+#ifdef __APPLE__
-+		stack_limit = (char *) pthread_get_stackaddr_np(pthread_self()) -
-+			pthread_get_stacksize_np(pthread_self());
-+#else
-+		pthread_attr_t attr;
-+		size_t		stack_size;
-+
-+		if (pthread_getattr_np(pthread_self(), &attr) != 0)
-+			return false;
-+		pthread_attr_getstack(&attr, &stack_limit, &stack_size);
-+		pthread_attr_destroy(&attr);
-+#endif
-+	}
-+
-+	return stack_address - (char *) stack_limit < YB_THREAD_STACK_SLOP;
++	aggregateValuesInitialized = false;
 +}
-```
-
-**File**: `src/postgres/src/include/regex/regguts.h` (modified, +2/-1)
-```diff
-@@ -540,7 +540,8 @@ struct fns
- extern YB_THREAD_LOCAL int yb_regex_recursion_depth;
+ #endif
  
- #define STACK_TOO_DEEP(re)	(IsMultiThreadedMode() ? \
--	yb_regex_recursion_depth > *YBCGetGFlags()->yb_max_recursion_depth : \
-+	(yb_regex_recursion_depth > *YBCGetGFlags()->yb_max_recursion_depth || \
-+	 stack_is_too_deep()) : \
- 	(*((struct fns *) (re)->re_fns)->stack_too_deep) ())
- 
- /*
-```
-
----
-
-### Incident Patch 2: `3131f2bb` (2026-12-22)
-**Commit Message**: [PLAT-24437] Build: Move YBA and yugabyted Go modules to the newest golang.org/x releases (#41197)
-
-## Motivation
-
-#40708 moved the YBA and yugabyted Go components to Go 1.27.5 and the
-golang.org/x releases of 2026-12-08. Newer x releases are out since
-then; we keep these modules on the newest x releases so security fixes
-land as small, routine bumps.
-
-## Changes
-
-go.mod and go.sum in `managed/node-agent`, `managed/yba-cli`,
-`managed/yba-installer` and `yugabyted-ui/apiserver`:
-- golang.org/x/net 0.64.0 to 0.65.0
-- golang.org/x/crypto 0.60.0 to 0.62.0
-- golang.org/x/sys 0.50.0 to 0.51.0
-- golang.org/x/text 0.44.0 to 0.45.0
-- golang.org/x/term 0.48.0 to 0.49.0
-
-Only modules each go.mod already lists change; golang.org/x/exp and the
-Go version (1.27.5) stay as they are.
-
-## Test plan
-
-- `go build ./...` in `managed/yba-cli`: passes.
-- `go test -count=1 ./...` in yba-cli, yba-installer and the apiserver,
-and `go build`/`go test` in node-agent: the same packages pass and fail
-as on unmodified master in my checkout (the failures need generated
-protobuf code and embedded files that the full build creates).
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Co-authored-by: 
-
-**File**: `managed/node-agent/go.mod` (modified, +4/-4)
-```diff
-@@ -18,8 +18,8 @@ require (
- 	github.com/spf13/pflag v1.0.10
- 	github.com/spf13/viper v1.21.0
- 	github.com/thoas/go-funk v0.9.3
--	golang.org/x/crypto v0.60.0
--	golang.org/x/net v0.64.0
-+	golang.org/x/crypto v0.62.0
-+	golang.org/x/net v0.65.0
- 	google.golang.org/grpc v1.85.0
- 	google.golang.org/protobuf v1.36.12
- 	gopkg.in/ini.v1 v1.67.3
-@@ -66,7 +66,7 @@ require (
- 	github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78 // indirect
- 	go.yaml.in/yaml/v3 v3.0.5 // indirect
- 	golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e // indirect
--	golang.org/x/sys v0.50.0 // indirect
--	golang.org/x/text v0.44.0 // indirect
-+	golang.org/x/sys v0.51.0 // indirect
-+	golang.org/x/text v0.45.0 // indirect
- 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261026165753-2ffab32bce7e // indirect
- )
-```
-
-**File**: `managed/node-agent/go.sum` (modified, +10/-0)
-```diff
-@@ -205,6 +205,8 @@ golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
- golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
- golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
- golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
-+golang.org/x/crypto v0.62.0 h1:fnfBGeDTM7ALeYoo88VbAksoKfWscObCOiUvImAbwZo=
-+golang.org/x/crypto v0.62.0/go.mod h1:qywgRrkk8CUzHAezvsBJWGQjrBXHTAgebh8POubonFg=
- golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e h1:HgI6W1OolKK6tcV74is+rl9SMT0njsHlp0TbQiGXI/A=
- golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e/go.mod h1:DBoxwWhjaW8DJJw/YeM4zpeOKMC1FMXSblsYy+1mFSw=
- golang.org/x/net v0.0.0-20180906233101-161cd47e91fd/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
-@@ -214,6 +216,8 @@ golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
- golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
- golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
- golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
-+golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
-+golang.org/x/net v0.65.0/go.mod h1:ZX1VKpGHFtZWlJzoohc4zR6CQMLvEsAdDFWxAOLWRwQ=
- golang.org/x/sync v0.0.0-20180314180146-1d60e4601c6f/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sys v0.0.0-20180909124046-d0be0721c37e/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
- golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
-@@ -223,18 +227,24 @@ golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
- golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
- golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
- golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
-+golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
-+golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
- golang.org/x/term v0.47.0 h1:cpyOwQkr2Nzxe2p6KnrTG7Ei2wtzjsuSjhpXXepZ/BM=
- golang.org/x/term v0.47.0/go.mod h1:efAfAuG6RKABvg1ArGebRkvX6LXul14SM67o2e4mUCY=
- golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
-+golang.org/x/term v0.49.0 h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=
- golang.org/x/text v0.3.0/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ=
- golang.org/x/text v0.3.2/go.mod h1:bEr9sfX3Q8Zfm5fL9x+3itogRgK3+ptLWKqgva+5dAk=
- golang.org/x/text v0.43.0 h1:1QivrlhwAsnMOcqgOdl9my7s9OyZl8O5/UGUTJVXoWc=
- golang.org/x/text v0.43.0/go.mod h1:hbSIYA/amXcRXTFSZqh8tWHEoqRvvbKPJ2uz/KU+a+s=
- golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
- golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
-+golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
-+golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
- golang.org/x/tools v0.0.0-20180917221912-90fa682c2a6e/go.mod h1:n7NCudcB/nEzxVGmLbDWY5pfWTLqBcC2KZ6jyYvM4mQ=
- golang.org/x/tools v0.52.0 h1:ryxg4U63oaUYk7uOLTF37n43f4qgtGvqV4Ioit1BaEs=
- golang.org/x/tools v0.52.0/go.mod h1:ItcP5UNaVGG+Yc4eIYmaFLNJ4soEopkx5Y2d4lcEurs=
-+golang.org/x/tools v0.53.0 h1:T3bIVp3zjHG9/aEiFk6BXxFh5/Vcbk7JA5hRq1cG8IU=
- gonum.org/v1/gonum v0.17.0 h1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4=
- gonum.org/v1/gonum v0.17.0/go.mod h1:El3tOrEuMpv2UdMrbNlKEh9vd86bmQ6vqIcDwxEOc1E=
- google.golang.org/genproto/googleapis/rpc v0.0.0-20261026165753-2ffab32bce7e h1:w3fy/G8OrJHYexn+u5y7hFyc8YRRIr7DCevtIOwAcGY=
-```
-
-**File**: `managed/yba-cli/go.mod` (modified, +4/-4)
-```diff
-@@ -20,7 +20,7 @@ require (
- 	github.com/yugabyte/platform-go-client v0.0.0-20261202105859-dabd087c3140
- 	github.com/yugabyte/platform-go-client/v2 v2.0.0-20261202105859-dabd087c3140
- 	golang.org/x/exp v0.0.0-20230905200255-921286631fa9
--	golang.org/x/term v0.48.0
-+	golang.org/x/term v0.49.0
- 	gopkg.in/yaml.v2 v2.4.0
- 	gopkg.in/yaml.v3 v3.0.1
- 	gotest.tools/v3 v3.5.0
-@@ -54,7 +54,7 @@ require (
- 	github.com/spf13/cast v1.10.0 // indirect
- 	github.com/subosito/gotenv v1.6.0 // indirect
- 	go.yaml.in/yaml/v3 v3.0.4 // indirect
--	golang.org/x/crypto v0.60.0 // indirect
--	golang.org/x/sys v0.50.0 // indirect
--	golang.org/x/text v0.44.0 // indirect
-+	golang.org/x/crypto v0.62.0 // indirect
-+	golang.org/x/sys v0.51.0 // indirect
-+	golang.org/x/text v0.45.0 // indirect
- )
-```
-
-**File**: `managed/yba-cli/go.sum` (modified, +8/-8)
-```diff
-@@ -124,8 +124,8 @@ go.yaml.in/yaml/v3 v3.0.4/go.mod h1:DhzuOOF2ATzADvBadXxruRBLzYTpT36CKvDb3+aBEFg=
- golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACkg1iLfiJU5Ep61QUkGW8qpdssI0+w=
- golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
- golang.org/x/crypto v0.3.0/go.mod h1:hebNnKkNXi2UzZN1eVRvBB7co0a+JxK6XbPiWVs/3J4=
--golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
--golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
-+golang.org/x/crypto v0.62.0 h1:fnfBGeDTM7ALeYoo88VbAksoKfWscObCOiUvImAbwZo=
-+golang.org/x/crypto v0.62.0/go.mod h1:qywgRrkk8CUzHAezvsBJWGQjrBXHTAgebh8POubonFg=
- golang.org/x/exp v0.0.0-20230905200255-921286631fa9 h1:GoHiUyI/Tp2nVkLI2mCxVkOjsbSXD66ic0XW0js0R9g=
- golang.org/x/exp v0.0.0-20230905200255-921286631fa9/go.mod h1:S2oDrQGGwySpoQPVqRShND87VCbxmc6bL1Yd2oYrm6k=
- golang.org/x/mod v0.6.0-dev.0.20220419223038-86c51ed26bb4/go.mod h1:jJ57K6gSWd91VN4djpZkiMVwK6gcyfeH4XE8wZrZaV4=
-@@ -149,19 +149,19 @@ golang.org/x/sys v0.0.0-20220715151400-c0bba94af5f8/go.mod h1:oPkhp1MJrh7nUepCBc
- golang.org/x/sys v0.0.0-20220722155257-8c9f86f7a55f/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
- golang.org/x/sys v0.1.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
- golang.org/x/sys v0.2.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
--golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
--golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
-+golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
-+golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
- golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1/go.mod h1:bj7SfCRtBDWHUb9snDiAeCFNEtKQo2Wmx5Cou7ajbmo=
- golang.org/x/term v0.0.0-20210927222741-03fcf44c2211/go.mod h1:jbD1KX2456YbFQfuXm/mYQcufACuNUgVhRMnK/tPxf8=
- golang.org/x/term v0.2.0/go.mod h1:TVmDHMZPmdnySmBfhjOoOdhjzdE1h4u1VwSiw2l1Nuc=
--golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
--golang.org/x/term v0.48.0/go.mod h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=
-+golang.org/x/term v0.49.0 h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=
-+golang.org/x/term v0.49.0/go.mod h1:98Ti7e/jKtf56IfbLHjzwo63eyvRZGwnEtVJcqzstEM=
- golang.org/x/text v0.3.0/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ=
- golang.org/x/text v0.3.3/go.mod h1:5Zoc/QRtKVWzQhOtBMvqHzDpF6irO9z98xDceosuGiQ=
- golang.org/x/text v0.3.7/go.mod h1:u+2+/6zg+i71rQMx5EYifcz6MCKuco9NR6JIITiCfzQ=
- golang.org/x/text v0.4.0/go.mod h1:mrYo+phRRbMaCq/xk9113O4dZlRixOauAjOtrjsXDZ8=
--golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
--golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
-+golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
-+golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
- golang.org/x/tools v0.0.0-20180917221912-90fa682c2a6e/go.mod h1:n7NCudcB/nEzxVGmLbDWY5pfWTLqBcC2KZ6jyYvM4mQ=
- golang.org/x/tools v0.0.0-20191119224855-298f0cb1881e/go.mod h1:b+2E5dAYhXwXZwtnZ6UAqBI28+e2cm9otk0dWdXHAEo=
- golang.org/x/tools v0.1.12/go.mod h1:hNGJHUnrk76NpqgfD5Aqm5Crs+Hm0VOH/i9J2+nxYbc=
-```
-
-**File**: `managed/yba-installer/go.mod` (modified, +4/-4)
-```diff
-@@ -14,10 +14,10 @@ require (
- 	github.com/vmware-labs/yaml-jsonpath v0.3.2
- 	github.com/xeipuuv/gojsonschema v1.2.0
- 	go.etcd.io/etcd/client/pkg/v3 v3.5.35
--	golang.org/x/crypto v0.60.0
-+	golang.org/x/crypto v0.62.0
- 	golang.org/x/exp v0.0.0-20240506185415-9bf2ced13842
--	golang.org/x/sys v0.50.0
--	golang.org/x/term v0.48.0
-+	golang.org/x/sys v0.51.0
-+	golang.org/x/term v0.49.0
- 	gopkg.in/ini.v1 v1.67.0
- 	gopkg.in/yaml.v3 v3.0.1
- 	sigs.k8s.io/yaml v1.4.0
-@@ -45,5 +45,5 @@ require (
- 	github.com/xeipuuv/gojsonreference v0.0.0-20180127040603-bd5ef7bd5415 // indirect
- 	go.uber.org/multierr v1.11.0 // indirect
- 	go.uber.org/zap v1.27.0 // indirect
--	golang.org/x/text v0.44.0 // indirect
-+	golang.org/x/text v0.45.0 // indirect
- )
-```
-
-**File**: `managed/yba-installer/go.sum` (modified, +10/-10)
-```diff
-@@ -147,8 +147,8 @@ go.uber.org/zap v1.27.0/go.mod h1:GB2qFLM7cTU87MWRP2mPIjqfIDnGu+VIO4V/SdhGo2E=
- golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACkg1iLfiJU5Ep61QUkGW8qpdssI0+w=
- golang.org/x/crypto v0.0.0-20191011191535-87dc89f01550/go.mod h1:yigFU9vqHzYiE8UmvKecakEJjdnWj3jj499lnFckfCI=
- golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
--golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
--golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
-+golang.org/x/crypto v0.62.0 h1:fnfBGeDTM7ALeYoo88VbAksoKfWscObCOiUvImAbwZo=
-+golang.org/x/crypto v0.62.0/go.mod h1:qywgRrkk8CUzHAezvsBJWGQjrBXHTAgebh8POubonFg=
- golang.org/x/exp v0.0.0-20240506185415-9bf2ced13842 h1:vr/HnozRka3pE4EsMEg1lgkXJkTFJCVUX+S/ZT6wYzM=
- golang.org/x/exp v0.0.0-20240506185415-9bf2ced13842/go.mod h1:XtvwrStGgqGPLc4cjQfWqZHG1YFdYs6swckp8vpsjnc=
- golang.org/x/mod v0.3.0/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
-@@ -159,8 +159,8 @@ golang.org/x/net v0.0.0-20200520004742-59133d7f0dd7/go.mod h1:qpuaurCH72eLCgpAm/
- golang.org/x/net v0.0.0-20201021035429-f5854403a974/go.mod h1:sp8m0HH+o8qH0wwXwYZr8TS3Oi6o0r6Gce1SSxlDquU=
- golang.org/x/net v0.0.0-20210428140749-89ef3d95e781/go.mod h1:OJAsFXCWl8Ukc7SiCT/9KSuxbyM7479/AVlXFRxuMCk=
- golang.org/x/net v0.0.0-20220225172249-27dd8689420f/go.mod h1:CfG3xpIq0wQ8r1q4Su4UZFWDARRcnwPjda9FqA0JpMk=
--golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
--golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
-+golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
-+golang.org/x/net v0.65.0/go.mod h1:ZX1VKpGHFtZWlJzoohc4zR6CQMLvEsAdDFWxAOLWRwQ=
- golang.org/x/sync v0.0.0-20180314180146-1d60e4601c6f/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.0.0-20201020160332-67f06af15bc9/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
-@@ -179,18 +179,18 @@ golang.org/x/sys v0.0.0-20210423082822-04245dca01da/go.mod h1:h1NjWce9XRLGQEsW7w
- golang.org/x/sys v0.0.0-20210615035016-665e8c7367d1/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
- golang.org/x/sys v0.0.0-20211216021012-1d35b9e2eb4e/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
- golang.org/x/sys v0.0.0-20220715151400-c0bba94af5f8/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
--golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
--golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
-+golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
-+golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
- golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1/go.mod h1:bj7SfCRtBDWHUb9snDiAeCFNEtKQo2Wmx5Cou7ajbmo=
- golang.org/x/term v0.0.0-20210927222741-03fcf44c2211/go.mod h1:jbD1KX2456YbFQfuXm/mYQcufACuNUgVhRMnK/tPxf8=
--golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
--golang.org/x/term v0.48.0/go.mod h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=
-+golang.org/x/term v0.49.0 h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=
-+golang.org/x/term v0.49.0/go.mod h1:98Ti7e/jKtf56IfbLHjzwo63eyvRZGwnEtVJcqzstEM=
- golang.org/x/text v0.3.0/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ=
- golang.org/x/text v0.3.3/go.mod h1:5Zoc/QRtKVWzQhOtBMvqHzDpF6irO9z98xDceosuGiQ=
- golang.org/x/text v0.3.6/go.mod h1:5Zoc/QRtKVWzQhOtBMvqHzDpF6irO9z98xDceosuGiQ=
- golang.org/x/text v0.3.7/go.mod h1:u+2+/6zg+i71rQMx5EYifcz6MCKuco9NR6JIITiCfzQ=
--golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
--golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
-+golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
-+golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
- golang.org/x/tools v0.0.0-20180917221912-90fa682c2a6e/go.mod h1:n7NCudcB/nEzxVGmLbDWY5pfWTLqBcC2KZ6jyYvM4mQ=
- golang.org/x/tools v0.0.0-20191119224855-298f0cb1881e/go.mod h1:b+2E5dAYhXwXZwtnZ6UAqBI28+e2cm9otk0dWdXHAEo=
- golang.org/x/tools v0.0.0-20201224043029-2b0845dc783e/go.mod h1:emZCQorbCU4vsT4fOWvOPXz4eW1wZW4PmDk9uLelYpA=
-```
-
-**File**: `yugabyted-ui/apiserver/go.mod` (modified, +4/-4)
-```diff
-@@ -26,12 +26,12 @@ require (
- 	github.com/valyala/bytebufferpool v1.0.0 // indirect
- 	github.com/valyala/fasttemplate v1.2.2 // indirect
- 	go.uber.org/multierr v1.10.0 // indirect
--	golang.org/x/crypto v0.60.0 // indirect
-+	golang.org/x/crypto v0.62.0 // indirect
- 	golang.org/x/exp v0.0.0-20231110203233-9a3e6036ecaa // indirect
--	golang.org/x/net v0.64.0 // indirect
-+	golang.org/x/net v0.65.0 // indirect
- 	golang.org/x/sync v0.25.0 // indirect
--	golang.org/x/sys v0.50.0 // indirect
--	golang.org/x/text v0.44.0 // indirect
-+	golang.org/x/sys v0.51.0 // indirect
-+	golang.org/x/text v0.45.0 // indirect
- 	golang.org/x/time v0.16.0 // indirect
- 	gopkg.in/inf.v0 v0.9.1 // indirect
- )
-```
-
-**File**: `yugabyted-ui/apiserver/go.sum` (modified, +8/-8)
-```diff
-@@ -64,18 +64,18 @@ go.uber.org/zap v1.28.0 h1:IZzaP1Fv73/T/pBMLk4VutPl36uNC+OSUh3JLG3FIjo=
- go.uber.org/zap v1.28.0/go.mod h1:rDLpOi171uODNm/mxFcuYWxDsqWSAVkFdX4XojSKg/Q=
- go.yaml.in/yaml/v3 v3.0.4 h1:tfq32ie2Jv2UxXFdLJdh3jXuOzWiL1fo0bu/FbuKpbc=
- go.yaml.in/yaml/v3 v3.0.4/go.mod h1:DhzuOOF2ATzADvBadXxruRBLzYTpT36CKvDb3+aBEFg=
--golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
--golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
-+golang.org/x/crypto v0.62.0 h1:fnfBGeDTM7ALeYoo88VbAksoKfWscObCOiUvImAbwZo=
-+golang.org/x/crypto v0.62.0/go.mod h1:qywgRrkk8CUzHAezvsBJWGQjrBXHTAgebh8POubonFg=
- golang.org/x/exp v0.0.0-20231110203233-9a3e6036ecaa h1:FRnLl4eNAQl8hwxVVC17teOw8kdjVDVAiFMtgUdTSRQ=
- golang.org/x/exp v0.0.0-20231110203233-9a3e6036ecaa/go.mod h1:zk2irFbV9DP96SEBUUAy67IdHUaZuSnrz1n472HUCLE=
--golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
--golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
-+golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
-+golang.org/x/net v0.65.0/go.mod h1:ZX1VKpGHFtZWlJzoohc4zR6CQMLvEsAdDFWxAOLWRwQ=
- golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
- golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
--golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
--golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
--golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
--golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
-+golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
-+golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
-+golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
-+golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
- golang.org/x/time v0.16.0 h1:vMb6ptszcQMkcwiRTAuNNU50gom6++Q/6gY2hDM6VDE=
- golang.org/x/time v0.16.0/go.mod h1:rVKOqvZeKvrDKTQiAHJ7wmwP0RzleSphoEA9RcdLA0s=
- gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405/go.mod h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0=
-```
-
----
-
-### Incident Patch 3: `83aee3af` (2026-12-21)
-**Commit Message**: [#41372] DocDB: Fix ExternalObjectLockTestOneTS.TabletServerKillsSessionsWhenItsLeaseExpires on lease refusal (#41373)
-
-## Summary
-
-Since the fail-fast lease check from #34670, the tserver refuses a PG session's queries with `PG session was created under YSQL lease epoch` (`INVALID_YSQL_LEASE`) as soon as its YSQL lease stops being live, and only kills the session some time later. The test's wait loop treated that refusal as a hard error, so it failed before the kill it waits for. The new shared `WaitForPGSessionKilled` helper keeps polling through the refusal and still requires a session-killed error within the same `timeout`. `TabletServerKillsSessionsWhenItAcquiresNewLease`, which had the same loop, now uses the helper too.
-
----
-_Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._
-
-## Test plan
-
-./yb_build.sh tsan --clang21 --cxx-test object_lock-test --gtest-filter ExternalObjectLockTestOneTS.TabletServerKillsSessionsWhenItsLeaseExpires -n 100 --stop-at-failure -- -p 6
-./yb_build.sh tsan --clang21 --cxx-test object_lock-test --gtest-filter ExternalObjectLockTestOneTS.TabletServerKillsSessionsWhenIt
-
-**File**: `src/yb/integration-tests/object_lock-test.cc` (modified, +24/-24)
-```diff
-@@ -94,6 +94,10 @@ bool StatusContainsMessage(const Status& status, std::string_view s);
- 
- bool PGSessionKilledStatus(const Status& status);
- 
-+// Waits for the PG session of conn to be killed by its tserver, querying table meanwhile.
-+Status WaitForPGSessionKilled(
-+    pgwrapper::PGConn& conn, std::string_view table, MonoDelta timeout);
-+
- bool SameCodeAndMessage(const Status& lhs, const Status& rhs);
- 
- MATCHER_P(EqualsStatus, expected_status, "") {
-@@ -2392,18 +2396,7 @@ TEST_F(ExternalObjectLockTestOneTS, TabletServerKillsSessionsWhenItAcquiresNewLe
-   ASSERT_OK(WaitForTServerLeaseToExpire(ts_uuid, kTimeout));
-   ASSERT_OK(
-       cluster_->SetFlag(tablet_server(kTSIdx), kTServerYsqlLeaseRefreshFlagName, "true"));
--  ASSERT_OK(WaitFor(
--      [&conn, kTableName]() -> Result<bool> {
--        auto result = conn.FetchRow<int64_t>(Format("SELECT count(*) from $0", kTableName));
--        if (result.ok()) {
--          return false;
--        }
--        if (PGSessionKilledStatus(result.status())) {
--          return true;
--        }
--        return result.status();
--      },
--      timeout, "Wait for pg session to be killed"));
-+  ASSERT_OK(WaitForPGSessionKilled(conn, kTableName, timeout));
-   // Once re-acquiring the lease, the tserver should accept new sessions again.
-   ASSERT_OK(WaitFor(
-       [this, kTSIdx]() -> Result<bool> {
-@@ -2423,18 +2416,7 @@ TEST_F(ExternalObjectLockTestOneTS, TabletServerKillsSessionsWhenItsLeaseExpires
-   ASSERT_OK(cluster_->SetFlag(tablet_server(kTSIdx), kTServerYsqlLeaseRefreshFlagName, "false"));
-   auto cluster_client =
-       master::MasterClusterClient(cluster_->GetLeaderMasterProxy<master::MasterClusterProxy>());
--  ASSERT_OK(WaitFor(
--      [&conn, kTableName]() -> Result<bool> {
--        auto result = conn.FetchRow<int64_t>(Format("SELECT count(*) from $0", kTableName));
--        if (result.ok()) {
--          return false;
--        }
--        if (PGSessionKilledStatus(result.status())) {
--          return true;
--        }
--        return result.status();
--      },
--      timeout, "Wait for pg session to be killed"));
-+  ASSERT_OK(WaitForPGSessionKilled(conn, kTableName, timeout));
-   // At this point we shouldn't be able to start a new session.
-   ExternalClusterPGConnectionOptions conn_options;
-   conn_options.timeout_secs = 2;
-@@ -3256,6 +3238,24 @@ bool PGSessionKilledStatus(const Status& status) {
-                                      StatusContainsMessage(status, shutdown_message));
- }
- 
-+Status WaitForPGSessionKilled(
-+    pgwrapper::PGConn& conn, std::string_view table, MonoDelta timeout) {
-+  // Killing the session lags the lease loss; until then the tserver refuses the session's ops.
-+  return WaitFor(
-+      [&conn, table]() -> Result<bool> {
-+        auto result = conn.FetchRow<int64_t>(Format("SELECT count(*) from $0", table));
-+        if (result.ok() || StatusContainsMessage(
-+                               result.status(), "PG session was created under YSQL lease epoch")) {
-+          return false;
-+        }
-+        if (PGSessionKilledStatus(result.status())) {
-+          return true;
-+        }
-+        return result.status();
-+      },
-+      timeout, "Wait for pg session to be killed");
-+}
-+
- bool SameCodeAndMessage(const Status& lhs, const Status& rhs) {
-   return lhs.code() == rhs.code() && lhs.message() == rhs.message();
- }
+ static int32 typmod_log2m(int32 typmod)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41532** (closed): [PLAT-24547] YBA: Export DB node metrics to YugabyteDB Aeon for connected-mode universes (@anmalysh-yb)
-- **PR #41507** (2026-12-22): [BACKPORT 2026.1][PLAT-23968] YBA: Give each ShellProcessHandlerTest test its own directory (#41335) (@asc-073-yb)
-- **PR #41506** (2026-12-22): [BACKPORT 2026.2][PLAT-23968] YBA: Give each ShellProcessHandlerTest test its own directory (#41335) (@asc-073-yb)
-- **PR #41502** (2026-12-22): [BACKPORT 2026.2][PLAT-24164] YBA: Use the node's ports for YNP config during Edit Universe (#40978) (@shashwat-yb)
-- **PR #41490** (closed): [PLAT-23969] YBA: [DO NOT MERGE] Run UniversePerfLocalTest without the fix (@asc-073-yb)
-- **PR #41484** (2026-12-22): [BACKPORT 2026.2.0][#34560] YSQL: Turn off yb_tcmalloc_release_after_statement by default (#41465) (@iSignal)
+- **PR #41723** (2026-12-24): [BACKPORT 2026.1][PLAT-24702] YBA: Check the Kubernetes client CA certificate in /home/yugabyte/.yugabytedb (#41715) (@Arpit-yb)
+- **PR #41722** (2026-12-24): [BACKPORT 2026.2][PLAT-24702] YBA: Check the Kubernetes client CA certificate in /home/yugabyte/.yugabytedb (#41715) (@Arpit-yb)
+- **PR #41715** (2026-12-24): [PLAT-24702] YBA: Check the Kubernetes client CA certificate in /home/yugabyte/.yugabytedb (@Arpit-yb)
+- **PR #41713** (2026-12-24): [BACKPORT 2.31.0.8619][PLAT-24478] YBA: Allow deleting an access key that no universe uses (#40816) (@Arpit-yb)
+- **PR #41711** (2026-12-24): [BACKPORT 2026.1][#33312] CDC: Send the tables a publication DDL drops to the master (#40918) (@devansh5398)
+- **PR #41709** (2026-12-24): [BACKPORT 2026.2][#33312] CDC: Send the tables a publication DDL drops to the master (#40918) (@devansh5398)
 
 ---
 
@@ -2819,64 +2729,47 @@ _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the fail
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#41211] YSQL: Fix PgMiniTest.RegexRecursionLimit stack overflow crash in DocDB 
+## X. [#39234] YSQL: ConnMgr - Make auth_msg_timeout and alter_guc_stale_backend_ttl_m
 
 **RULE**:
-When implementing operations in `src/postgres/src/backend/utils/misc/stack_depth.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `java/yb-ysql-conn-mgr/src/test/java/org/yb/ysqlconnmgr/TestClientAuthTimeout.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d3c99502`: [#41211] YSQL: Fix PgMiniTest.RegexRecursionLimit stack overflow crash in DocDB threads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9d6a1087`: [#39234] YSQL: ConnMgr - Make auth_msg_timeout and alter_guc_stale_backend_ttl_ms flags runtime. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/utils/misc/stack_depth.c`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `java/yb-ysql-conn-mgr/src/test/java/org/yb/ysqlconnmgr/TestClientAuthTimeout.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-/* YB includes */
-#include "pg_yb_utils.h"
-#include <pthread.h>
+  // Logs in with a client that waits 2.5 s before answering the password request. That fails
+  // with the 2 s timeout. After ysql_conn_mgr_auth_msg_timeout is raised to 10 s at runtime,
+  // the same login succeeds. After it is lowered back to 2 s, it fails again.
+  @Test
+  public void testClientAuthTimeoutRuntimeChange() throws Exception {
+    assertLoginFails();
 
-/* YB: stack a DocDB thread keeps free for calls below the last depth check. */
-#define YB_THREAD_STACK_SLOP (64 * 1024)
+    setAuthMsgTimeout(10000);
+    try (Connection connection = delayedLoginBuilder().connect(delayedLoginProps())) {
+      LOG.info("Logged in after raising ysql_conn_mgr_auth_msg_timeout");
+    }
 
-/* YB declarations */
-static bool YbThreadStackIsTooDeep(const char *stack_address);
+    setAuthMsgTimeout(AUTH_MSG_TIMEOUT);
+    assertLoginFails();
+  }
 
-	/* YB: stack_base_ptr is not set in DocDB threads. */
-	if (IsMultiThreadedMode())
-		return YbThreadStackIsTooDeep(stack_address);
+  private void setAuthMsgTimeout(int timeoutMs) throws Exception {
+    ConnMgrLogTailer tailer = ConnMgrLogTailer.create(miniCluster, 0);
+    setServerFlagOnAll("ysql_conn_mgr_auth_msg_timeout", String.valueOf(timeoutMs));
+    assertNotNull("Expected odyssey to reload its config",
+        tailer.waitForLogRegex("reconfigure rules", 10, TimeUnit.SECONDS));
+  }
 
-
-/*
- * YbThreadStackIsTooDeep: stack_is_too_deep() for DocDB threads
- *
- * DocDB evaluates pushed down expressions in threads whose stacks have their
- * own bounds, unrelated to max_stack_depth.
- */
-static bool
-YbThreadStackIsTooDeep(const char *stack_address)
-{
-	/* lowest address of this thread's stack, looked up once */
-	static YB_THREAD_LOCAL void *stack_limit = NULL;
-
-	if (stack_limit == NULL)
-	{
-#ifdef __APPLE__
-		stack_limit = (char *) pthread_get_stackaddr_np(pthread_self()) -
-			pthread_get_stacksize_np(pthread_self());
-#else
-		pthread_attr_t attr;
-		size_t		stack_size;
-
-		if (pthread_getattr_np(pthread_self(), &attr) != 0)
-			return false;
-		pthread_attr_getstack(&attr, &stack_limit, &stack_size);
-		pthread_attr_destroy(&attr);
-#endif
-	}
-
-	return stack_address - (char *) stac
+  private Properties delayedLoginProps() {
+    Properties props = new Properties();
+    props.setProperty("socketTimeout", String.valueOf(socketTimeout));
+    props.setProperty("socketFactory", "org.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2886,7 +2779,7 @@ YbThreadStackIsTooDeep(const char *stack_address)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d3c99502` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9d6a1087` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

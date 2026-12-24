@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T15:31:24.410Z",
+  "last_updated": "2026-12-24T15:57:37.019Z",
   "directives": [
     {
       "id": "CD-001",
@@ -185870,11 +185870,11 @@
       "staged_date": "2026-12-24"
     },
     {
-      "id": "CD-YOOQ",
+      "id": "CD-WE4A",
       "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-YOOQ-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-WE4A-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-24",
@@ -186674,6 +186674,35 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-EB5AC0-agent-avoid-panicking-design-system-time.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-WBU9",
+      "directive_title": "[#39234] YSQL: ConnMgr - Make auth_msg_timeout and alter_guc_stale_backend_ttl_m",
+      "source_repo": "yugabyte-yugabyte-db-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WBU9-39234-ysql-connmgr-make-auth_msg_timeout-and-alter_guc_stale_backend_ttl_m.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-F49F5C",
+      "directive_title": "[#39234] YSQL: ConnMgr - Make auth_msg_timeout and alter_guc_stale_backend_ttl_m",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "yugabyte-yugabyte-db",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F49F5C--39234-ysql-connmgr-make-auth-msg-timeou.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-REV-03A0BA",
+      "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-03A0BA-agent-avoid-panicking-design-system-time.md",
       "staged_date": "2026-12-24"
     }
   ]
