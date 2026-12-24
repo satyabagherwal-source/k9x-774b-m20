@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T05:45:01.436Z",
+  "last_updated": "2026-12-24T05:58:12.922Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-24T03:04:36.624Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-24T05:03:51.936Z",
+      "processed_at": "2026-12-24T05:58:11.147Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2248,7 +2248,7 @@
       "staged_for_review": 0
     },
     "hf-hexgrad-kokoro-82m-learnings.md": {
-      "processed_at": "2026-12-19T07:50:51.075Z",
+      "processed_at": "2026-12-24T05:58:10.335Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5233,7 +5233,7 @@
       "staged_for_review": 0
     },
     "mufeedvh-code2prompt-learnings.md": {
-      "processed_at": "2026-12-23T14:58:25.331Z",
+      "processed_at": "2026-12-24T05:58:07.227Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5273,7 +5273,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13386,
+  "total_dossiers_evaluated": 13389,
   "total_canonical_promoted": 1190,
-  "total_staged_for_review": 9883
+  "total_staged_for_review": 9885
 }

@@ -835,8 +835,8 @@
     "sourceUrl": "https://huggingface.co/hexgrad/Kokoro-82M",
     "sourceVersion": "hf-hexgrad-kokoro-82m",
     "license": "Open-Source",
-    "contentHash": "11881eb7d7f505c7d35da5871b046d4c8ae2c34799f36a07a7c528dbb63ca91c",
-    "lastHarvestedAt": "2026-12-19T07:50:29.221Z",
+    "contentHash": "4b98e6b84ff11716952a5d7f0b536d51247f0ac7aefb9ea6dc2fd5eeb2ef5674",
+    "lastHarvestedAt": "2026-12-24T05:57:55.611Z",
     "learningId": "learn-huggingface-hexgrad-kokoro-82m"
   },
   "hf-openai-whisper-large-v3": {
@@ -4593,10 +4593,10 @@
     "repository": "mufeedvh/code2prompt",
     "platform": "github",
     "sourceUrl": "https://github.com/mufeedvh/code2prompt",
-    "sourceVersion": "adf342cd",
+    "sourceVersion": "8c6a6879",
     "license": "MIT",
-    "contentHash": "5c0c20d21408b5328f151a1409b329f719523bcfe2669a852d4ee8a6c2f12a5f",
-    "lastHarvestedAt": "2026-12-23T14:58:05.971Z",
+    "contentHash": "7fada61cac572e92a16a36ac44f4fe8c6e72c35e2c21cbd443ebff3c2cae73fe",
+    "lastHarvestedAt": "2026-12-24T05:57:58.673Z",
     "learningId": "learn-github-mufeedvh-code2prompt"
   },
   "react-native-image-picker-react-native-image-picker": {

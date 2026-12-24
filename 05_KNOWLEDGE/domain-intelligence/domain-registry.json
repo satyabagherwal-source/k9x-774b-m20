@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T05:45:00.257Z",
+  "last_updated": "2026-12-24T05:58:12.345Z",
   "total_records": 4721,
   "domains": {
     "A": {
@@ -14121,8 +14121,8 @@
       "title": "Research & Knowledge Intelligence: hexgrad/Kokoro-82M Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-hexgrad-kokoro-82m-research-knowledge-intelligence-hexgrad-kokoro-82m-core-in.md",
       "repository": "hexgrad/Kokoro-82M",
-      "content_hash": "83c144032c736da1449fddae2b9e217762c77f70659b872412cda2c30cb87928",
-      "created_at": "2026-12-19T07:50:29.562Z"
+      "content_hash": "93749ab81190cdc1679910442f432d1f81b1585d177cbbde3c81c154c90413db",
+      "created_at": "2026-12-24T05:57:55.999Z"
     },
     "domain_intelligence-technical-construction-intelligence-u-root-u-root-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-u-root-u-root-core-invariants",
@@ -14208,8 +14208,8 @@
       "title": "Research & Knowledge Intelligence: hf-hexgrad-kokoro-82m-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-hexgrad-kokoro-82m-learnings-research-knowledge-intelligence-hf-hexgrad-kokor.md",
       "repository": "hf-hexgrad-kokoro-82m-learnings",
-      "content_hash": "3b782f421d89c5a9b1283ff7799aa3046aad936134e0d9a9d26d8ea082c48925",
-      "created_at": "2026-12-19T07:50:51.465Z"
+      "content_hash": "b44db46f4b955de30cebf00f0139ac4ec5e3dc65693926a232bc800f6ec8c327",
+      "created_at": "2026-12-24T05:58:10.780Z"
     },
     "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria",
@@ -17512,8 +17512,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "8d16e66e2cbb8e2692f25ed2dffb02a05e1b8df349270a3bfd300baa00f6df3f",
-      "created_at": "2026-12-24T05:03:53.651Z"
+      "content_hash": "eca2374068d82aba41890a6cd0c2fc3d64e7cc212a2a3b78fcdedcb24a243da3",
+      "created_at": "2026-12-24T05:58:12.345Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -84958,8 +84958,8 @@
       "title": "Content & Information Intelligence: mufeedvh/code2prompt Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mufeedvh-code2prompt-content-information-intelligence-mufeedvh-code2prompt-core-.md",
       "repository": "mufeedvh/code2prompt",
-      "content_hash": "1ed816165f1f4113e8c7499fefc4480b70bcc9352d274534c4c9048f2c9a9900",
-      "created_at": "2026-12-23T14:58:06.848Z"
+      "content_hash": "5d7dc929c35313ddd88f9177c769ea17e5e9cebf6f300b044307fe882cf4e900",
+      "created_at": "2026-12-24T05:57:59.423Z"
     },
     "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-learnings-core-invariants",
@@ -84967,8 +84967,8 @@
       "title": "Content & Information Intelligence: mufeedvh-code2prompt-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mufeedvh-code2prompt-learnings-content-information-intelligence-mufeedvh-code2pr.md",
       "repository": "mufeedvh-code2prompt-learnings",
-      "content_hash": "2c75f587233dff7c0cfcc71b5fc3addda3a15a3d1e32b980d9bab67c61955c35",
-      "created_at": "2026-12-23T14:58:26.527Z"
+      "content_hash": "e1ba702cc6f0b71aa6e0c966479e7b6bd6b00b48447a0c17211d5f84e220cc1c",
+      "created_at": "2026-12-24T05:58:09.729Z"
     },
     "DOM-H-21156534": {
       "record_id": "DOM-H-21156534",

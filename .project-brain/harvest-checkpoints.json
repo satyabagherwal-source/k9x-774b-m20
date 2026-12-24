@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T05:44:48.294Z",
+  "last_updated": "2026-12-24T05:57:58.684Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1070,14 +1070,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
-      "content_hash": "11881eb7d7f505c7d35da5871b046d4c8ae2c34799f36a07a7c528dbb63ca91c",
-      "verified_at": "2026-12-19T07:50:29.236Z",
+      "content_hash": "4b98e6b84ff11716952a5d7f0b536d51247f0ac7aefb9ea6dc2fd5eeb2ef5674",
+      "verified_at": "2026-12-24T05:57:55.621Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T07:50:29.236Z"
+      "last_updated": "2026-12-24T05:57:55.621Z"
     },
     "openai/whisper-large-v3": {
       "repository": "openai/whisper-large-v3",
@@ -7011,14 +7011,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mufeedvh-code2prompt",
-      "content_hash": "5c0c20d21408b5328f151a1409b329f719523bcfe2669a852d4ee8a6c2f12a5f",
-      "verified_at": "2026-12-23T14:58:05.982Z",
+      "content_hash": "7fada61cac572e92a16a36ac44f4fe8c6e72c35e2c21cbd443ebff3c2cae73fe",
+      "verified_at": "2026-12-24T05:57:58.683Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T14:58:05.982Z"
+      "last_updated": "2026-12-24T05:57:58.683Z"
     },
     "react-native-image-picker/react-native-image-picker": {
       "repository": "react-native-image-picker/react-native-image-picker",

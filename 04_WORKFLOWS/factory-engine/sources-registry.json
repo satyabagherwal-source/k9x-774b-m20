@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-24T05:03:47.119Z",
+    "lastChecked": "2026-12-24T05:58:06.948Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-24T05:03:47.119Z"
+    "lastVerified": "2026-12-24T05:58:06.948Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T05:44:53.085Z",
-    "lastVerified": "2026-12-24T05:44:53.085Z",
+    "lastChecked": "2026-12-24T05:58:06.954Z",
+    "lastVerified": "2026-12-24T05:58:06.954Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2014,9 +2014,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-23T23:08:00.200Z",
+    "lastChecked": "2026-12-24T05:58:01.967Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-23T23:08:00.200Z"
+    "lastVerified": "2026-12-24T05:58:01.967Z"
   },
   "infiniflow-infinity": {
     "name": "infiniflow/infinity",
@@ -3599,5 +3599,60 @@
     "lastChecked": "2026-12-24T05:44:39.948Z",
     "revisionIdentifier": "e449d171",
     "lastVerified": "2026-12-24T05:44:39.948Z"
+  },
+  "mufeedvh-code2prompt": {
+    "name": "mufeedvh/code2prompt",
+    "officialUrl": "https://github.com/mufeedvh/code2prompt",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-24T05:57:56.827Z",
+    "lastVerified": "2026-12-24T05:57:56.827Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mufeedvh-code2prompt",
+    "contentHash": "7fada61cac572e92a16a36ac44f4fe8c6e72c35e2c21cbd443ebff3c2cae73fe",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-hexgrad-kokoro-82m": {
+    "name": "hexgrad/Kokoro-82M",
+    "officialUrl": "https://huggingface.co/hexgrad/Kokoro-82M",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T05:57:54.541Z",
+    "lastVerified": "2026-12-24T05:57:54.541Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-hexgrad-kokoro-82m",
+    "contentHash": "4b98e6b84ff11716952a5d7f0b536d51247f0ac7aefb9ea6dc2fd5eeb2ef5674",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nativewind-nativewind": {
+    "name": "nativewind",
+    "officialUrl": "https://github.com/nativewind/nativewind",
+    "lastChecked": "2026-12-24T05:57:57.036Z",
+    "revisionIdentifier": "90fc768e",
+    "lastVerified": "2026-12-24T05:57:57.036Z"
+  },
+  "agent-field-agentfield": {
+    "name": "agentfield",
+    "officialUrl": "https://github.com/Agent-Field/agentfield",
+    "lastChecked": "2026-12-24T05:57:59.471Z",
+    "revisionIdentifier": "dc2e68d9",
+    "lastVerified": "2026-12-24T05:57:59.471Z"
+  },
+  "erikgrinaker-toydb": {
+    "name": "toydb",
+    "officialUrl": "https://github.com/erikgrinaker/toydb",
+    "lastChecked": "2026-12-24T05:58:04.209Z",
+    "revisionIdentifier": "2d7cd32e",
+    "lastVerified": "2026-12-24T05:58:04.209Z"
   }
 }

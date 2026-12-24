@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T05:44:48.289Z",
-  "total_cycles_completed": 20189,
-  "total_learnings_persisted": 20189,
-  "total_rules_promoted": 17003,
+  "last_updated": "2026-12-24T05:57:58.680Z",
+  "total_cycles_completed": 20191,
+  "total_learnings_persisted": 20191,
+  "total_rules_promoted": 17004,
   "history": [
-    {
-      "timestamp": "2026-12-23T12:22:43.228Z",
-      "repository": "sensenova/SenseNova-Loop-9B",
-      "learningId": "learn-huggingface-sensenova-sensenova-loop-9b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T12:22:53.302Z",
-      "repository": "expo/expo",
-      "learningId": "learn-github-expo-expo",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T12:22:53.556Z",
       "repository": "opentofu/opentofu",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-24T05:44:48.289Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T05:57:55.618Z",
+      "repository": "hexgrad/Kokoro-82M",
+      "learningId": "learn-huggingface-hexgrad-kokoro-82m",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T05:57:58.680Z",
+      "repository": "mufeedvh/code2prompt",
+      "learningId": "learn-github-mufeedvh-code2prompt",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

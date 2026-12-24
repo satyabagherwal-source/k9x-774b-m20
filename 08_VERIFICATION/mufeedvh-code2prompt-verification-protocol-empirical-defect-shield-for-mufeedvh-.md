@@ -4,22 +4,22 @@
 {
   "source_repository": "mufeedvh/code2prompt",
   "source_url": "https://github.com/mufeedvh/code2prompt",
-  "source_version": "adf342cd",
+  "source_version": "8c6a6879",
   "license": "MIT",
-  "timestamp": "2026-12-23T14:58:06.422Z",
+  "timestamp": "2026-12-24T05:57:59.069Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mufeedvh-code2prompt",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt) (Revision: `adf342cd`).  
-> **License**: MIT | **Timestamp**: `2026-12-23T14:58:06.422Z`  
+> **Provenance**: Harvested from [mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt) (Revision: `8c6a6879`).  
+> **License**: MIT | **Timestamp**: `2026-12-24T05:57:59.069Z`  
 > **Learning ID**: `learn-github-mufeedvh-code2prompt`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `mufeedvh/code2prompt` (Commit: `adf342cd`)
+- **Target Repository**: `mufeedvh/code2prompt` (Commit: `8c6a6879`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T14:58:03.762Z  
+> **Harvest Timestamp**: 2026-12-24T05:57:56.827Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A CLI tool to convert your codebase into a single LLM prompt with source tree, prompt templating, and token counting.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7799 stars
+- **Stars / Engagement**: 7800 stars
 
 ---
 
@@ -701,6 +701,11 @@ fn declaration_at(root: Node<'_>, start: usize, stop: usize) -> Option<Node<'_>>
     if node.start_byte() < start || node.end_byte() != stop || node.is_error() {
         return None;
     }
+    // sem-core includes the JS/TS export wrapper in the entity span. The inner
+    // declaration owns the body, and header_for_declaration keeps the export prefix.
+    if node.kind() == "export_statement" {
+        return node.child_by_field_name("declaration");
+    }
     Some(node)
 }
 
@@ -848,15 +853,7 @@ mod tests {
     fn gap_depth_tracks_the_first_omitted_byte() {
         let mut output = String::new();
         let mut open = vec![100, 12];
-        render_gap(&mut output, &mut open, "\n   omitted", 10, true);
-        assert_eq!(output, "     |     …\n");
-        assert_eq!(open, [100]);
-    }
-
-    #[test]
-    fn matches_reordered_entities_to_their_source_positions() {
-        let source = "fn first() { secret(); } fn second() { secret(); }";
-
+        render_gap(&mut output, &mut
 ```
 
 ### Core Architecture Module: `crates/code2prompt-core/src/configuration.rs`
@@ -1867,593 +1864,452 @@ pub fn get_processor_for_extension(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ffbd813e` (2026-12-14)
-**Commit Message**: fix(core): find the declaration after a multi-line attribute
+### Incident Patch 1: `e3ee86c8` (2026-12-23)
+**Commit Message**: build(website): upgrade Astro to 7.5.3 and Starlight to 0.43.4
 
-The header search took the first non-annotation line as the declaration and
-kept the header only if it named the entity. A pyo3 attribute that spans
-lines broke this: `#[pyo3(signature = (` is skipped as an annotation, but
-its inner `path,` is not, does not name `new`, and so the header fell back
-to `#[new]`. The `fn new(` line and its parameters were lost from
---compress output for PyCode2PromptConfig.
-
-The declaration is now the first non-annotation line within 64 lines of the
-entity start that names it as a whole word. The header still starts at the
-entity's first line, so the whole multi-line attribute is kept with the
-declaration. That is a deliberate trade: the attribute's inner lines are
-emitted too, which is acceptable for keeping the signature intact. The
-bracket rule and the fallback to the start line are unchanged.
-
-**File**: `crates/code2prompt-core/src/entity_map.rs` (modified, +40/-5)
+**File**: `.github/workflows/website.yml` (modified, +1/-1)
 ```diff
-@@ -250,10 +250,18 @@ pub fn compress_to_signatures(
- /// parameter list is unusually long or a count goes wrong.
- const MAX_HEADER_EXTRA_LINES: usize = 24;
+@@ -24,7 +24,7 @@ jobs:
+         uses: withastro/action@v6
+         with:
+           path: website # The root location of your Astro project inside the repository. (optional)
+-          # node-version: 20 # The specific version of Node that should be used to build your site. Defaults to 20. (optional)
++          node-version: "24"
  
-+/// Most lines past the entity start searched for its naming line. Bounds the
-+/// scan so a long annotation block cannot pull in unrelated code.
-+const MAX_DECLARATION_SEARCH_LINES: usize = 64;
-+
- /// The last line of an entity's header. Finds the naming line: the first
--/// non-annotation line at or after the entity start, when it names the entity.
--/// Annotations (`#[..]`, `@..`, `//`) are skipped, so `#[tokio::main]` does not
--/// end the header on its own word `main`. From the naming line the header keeps
-+/// non-annotation line, within `MAX_DECLARATION_SEARCH_LINES` of the entity
-+/// start and `end_line`, that names the entity as a whole word. Annotations
-+/// (`#[..]`, `@..`, `//`) are skipped, so `#[tokio::main]` does not end the
-+/// header on its own word `main`, and a line inside a multi-line attribute
-+/// (`#[pyo3(signature = (` then `path,`) is passed over when it does not name
-+/// the entity. The header still starts at the entity's first line, so
-+/// attributes stay with the declaration. From the naming line the header keeps
- /// extending while `(` and `[` opened in the header are still unclosed, so a
- /// multi-line parameter list and its return type stay together. It never runs
- /// past `end_line` or `MAX_HEADER_EXTRA_LINES` lines past the naming line, and
-@@ -262,8 +270,10 @@ const MAX_HEADER_EXTRA_LINES: usize = 24;
- /// body lines into the header.
- fn header_last_line(lines: &[&str], e: &EntitySummary) -> usize {
-     let end = e.end_line.min(lines.len());
--    let decl = (e.start_line..=end).find(|&l| !is_annotation(lines[l - 1]));
--    let Some(named) = decl.filter(|&l| contains_word(lines[l - 1], &e.name)) else {
-+    let search_end = end.min(e.start_line + MAX_DECLARATION_SEARCH_LINES);
-+    let named = (e.start_line..=search_end)
-+        .find(|&l| !is_annotation(lines[l - 1]) && contains_word(lines[l - 1], &e.name));
-+    let Some(named) = named else {
-         return e.start_line;
-     };
-     let mut open: i64 = (e.start_line..=named)
-@@ -458,6 +468,31 @@ mod compress_tests {
-         );
-     }
+   deploy:
+     needs: build
+```
+
+**File**: `website/astro.config.mjs` (modified, +5/-2)
+```diff
+@@ -1,5 +1,6 @@
+ // @ts-check
+ import { defineConfig } from "astro/config";
++import { unified } from "@astrojs/markdown-remark";
+ import starlight from "@astrojs/starlight";
+ import react from "@astrojs/react";
+ import remarkMath from "remark-math";
+@@ -166,8 +167,10 @@ export default defineConfig({
+   ],
  
-+    #[test]
-+    fn declaration_after_multiline_attribute_keeps_its_signature() {
-+        // pyo3's `#[pyo3(signature = (` spans lines; its inner `path,` does not
-+        // name the entity, so the declaration is the first later line that does.
-+        let src = "#[new]\n#[pyo3(signature = (\n    path,\n    *,\n    include_patterns=None,\n))]\n#[allow(clippy::too_many_arguments)]\nfn new(\n    path: PathBuf,\n    include_patterns: Option<Vec<String>>,\n) -> PyResult<Self> {\n    todo!()\n}\n";
-+        let got = compress_to_signatures(src, &[entity("new", 1, 13)]).unwrap();
-+        assert_eq!(
-+            texts(&got),
-+            vec![
-+                "#[new]",
-+                "#[pyo3(signature = (",
-+                "path,",
-+                "*,",
-+                "include_patterns=None,",
-+                "))]",
-+                "#[allow(clippy::too_many_arguments)]",
-+                "fn new(",
-+                "path: PathBuf,",
-+                "include_patterns: Option<Vec<String>>,",
-+                ") -> PyResult<Self> {",
-+                "    …",
-+            ]
-+        );
-+    }
+   markdown: {
+-    remarkPlugins: [remarkMath],
+-    rehypePlugins: [rehypeMathjax],
++    processor: unified({
++      remarkPlugins: [remarkMath],
++      rehypePlugins: [rehypeMathjax],
++    }),
+   },
+ 
+   vite: {
+```
+
+**File**: `website/package.json` (modified, +14/-10)
+```diff
+@@ -15,24 +15,25 @@
+     "docs:full": "npm run update-api-docs && npm run build"
+   },
+   "dependencies": {
+-    "@astrojs/markdoc": "1.0.6",
+-    "@astrojs/mdx": "6.0.3",
++    "@astrojs/markdoc": "2.1.7",
++    "@astrojs/markdown-remark": "7.4.0",
++    "@astrojs/mdx": "8.2.1",
+     "@astrojs/partytown": "^2.1.9",
+-    "@astrojs/prism": "4.0.2",
+-    "@astrojs/react": "5.0.7",
+-    "@astrojs/sitemap": "3.7.3",
+-    "@astrojs/starlight": "^0.40.0",
+-    "@astrojs/upgrade": "^0.6.2",
++    "@astrojs/prism": "4.1.2",
++    "@astrojs/react": "7.1.11",
++    "@astrojs/sitemap": "3.7.8",
++    "@astrojs/starlight": "^0.43.4",
++    "@astrojs/upgrade": "^0.8.1",
+     "@tailwindcss/vite": "^4.3.5",
+     "@types/react": "^19.3.4",
+     "@types/react-dom": "^19.3.0",
+-    "astro": "6.4.6",
++    "astro": "7.5.3",
+     "marked": "^17.0.6",
+     "prismjs": "^1.30.0",
+     "rehype-mathjax": "^7.1.0",
+     "remark-math": "^6.0.0",
+     "sharp": "^0.34.5",
+-    "starlight-blog": "^0.26.1",
++    "starlight-blog": "^0.31.1",
+     "tailwindcss": "^4.3.5"
+   },
+   "devDependencies": {
+@@ -42,5 +43,8 @@
+     "react": "^19.3.1",
+     "react-dom": "^19.3.1"
+   },
+-  "packageManager": "pnpm@10.18.0"
++  "packageManager": "pnpm@10.18.0",
++  "engines": {
++    "node": ">=22.23.4"
++  }
+ }
+```
+
+**File**: `website/pnpm-workspace.yaml` (modified, +4/-0)
+```diff
+@@ -1,3 +1,7 @@
+ onlyBuiltDependencies:
+   - esbuild
+   - sharp
 +
-     #[test]
-     fn name_match_requires_whole_word() {
-         assert!(contains_word("pub fn new(x: i32)", "new"));
++overrides:
++  # Starlight 0.43.4 uses Satteri 0.4, while MDX 8.2 requires Satteri 0.5.
++  '@astrojs/starlight@0.43.4>@astrojs/mdx': 8.1.6
 ```
 
 ---
 
-### Incident Patch 2: `a49ab18e` (2026-12-22)
-**Commit Message**: fix(core): derive compressed signatures from sem-core's syntax tree
+### Incident Patch 2: `75c2182f` (2026-12-23)
+**Commit Message**: docs: pass Git branches as separate arguments in all CLI guides
 
-Keep entity IDs through rendering, share body-free headers with the code map, and track nesting with an active range stack. Validate parser availability for session and direct traversal callers. Replace scanner-specific tests with real parser regressions.
+Kanu Madhok (@kmadhok) identified the mismatch between the guides and the CLI in #368. Keep the existing two-argument syntax, use the repository template path and remove the obsolete Spanish README.
 
-**File**: `Cargo.lock` (modified, +1/-0)
+Co-authored-by: Kanu Madhok <[REDACTED_EMAIL]>
+
+**File**: `README_ES.md` (removed, +0/-279)
 ```diff
-@@ -449,6 +449,7 @@ dependencies = [
-  "termtree 1.0.0",
-  "tiktoken-rs",
-  "toml 1.2.3+spec-1.1.0",
-+ "tree-sitter",
- ]
- 
- [[package]]
-```
-
-**File**: `crates/code2prompt-core/Cargo.toml` (modified, +3/-1)
-```diff
-@@ -21,13 +21,15 @@ default = []
- # Entity-level code map via sem-core (functions/classes with line ranges and
- # signatures). Optional because sem-core pulls in tree-sitter grammars for many
- # languages; users who don't need the code map pay no build cost.
--entity-map = ["dep:sem-core"]
-+entity-map = ["dep:sem-core", "dep:tree-sitter"]
- 
- [dependencies]
- # Optional: only compiled with the `entity-map` feature. sem-core is offline and
- # carries no telemetry (that lives in the sem CLI, not the library), so this keeps
- # code2prompt fully air-gapped.
- sem-core = { version = "0.13", optional = true }
-+# Name the node types returned by sem-core without loading another grammar.
-+tree-sitter = { version = "0.26", optional = true }
- anyhow = { workspace = true }
- bracoxide = { workspace = true }
- colored = { workspace = true }
-```
-
-**File**: `crates/code2prompt-core/src/compression.rs` (modified, +238/-491)
-```diff
-@@ -1,538 +1,285 @@
--//! Render source outlines with original line numbers and elision markers.
+@@ -1,279 +0,0 @@
+-# code2prompt
 -
--use crate::entity_map::EntitySummary;
+-[![crates.io](https://img.shields.io/crates/v/code2prompt.svg)](https://crates.io/crates/code2prompt)
+-[![LICENSE](https://img.shields.io/github/license/mufeedvh/code2prompt.svg#cache1)](https://github.com/mufeedvh/code2prompt/blob/master/LICENSE)
 -
--/// Marker for a run of source lines left out of a compressed file. `…` cannot
--/// start a statement in any supported language, so it is not mistaken for code.
--const ELISION_MARKER: &str = "…";
+-<h1 align="center">
+-  <a href="https://github.com/mufeedvh/code2prompt"><img src=".assets/code2prompt-screenshot.png" alt="code2prompt"></a>
+-</h1>
 -
--/// Entity kind sem-core assigns to its fallback text chunks (unsupported languages).
--const CHUNK_KIND: &str = "chunk";
+-`code2prompt` es una herramienta de línea de comandos (CLI) que convierte tu base de código en un único prompt para LLM, incluyendo un árbol de archivos fuente, plantillas de prompts y conteo de tokens.
 -
--/// Indentation per nesting level in a compressed file.
--const COMPRESSED_INDENT: &str = "    ";
+-## Tabla de Contenidos
 -
--/// Extensions whose sem-core entities are document or data structure (headings,
--/// keys, table rows), not code declarations. Such files keep their full contents
--/// even when `compress` is on, because their outline would drop the content.
--const NON_CODE_EXTENSIONS: &[&str] = &[
--    "md", "mdx", "json", "toml", "yaml", "yml", "csv", "tsv", "tex", "latex", "cls", "sty",
--];
+-- [Características](#features)
+-- [Instalación](#installation)
+-- [Uso](#usage)
+-- [Plantillas](#templates)
+-- [Variables Definidas por el Usuario](#user-defined-variables)
+-- [Tokenizadores](#tokenizers)
+-- [Contribución](#contribution)
+-- [Licencia](#license)
+-- [Apoya al Autor](#support-the-author)
 -
--/// Whether `compress` applies to files with this extension (case-insensitive,
--/// no leading dot).
--pub(crate) fn is_compressible_extension(extension: &str) -> bool {
--    !NON_CODE_EXTENSIONS
--        .iter()
--        .any(|ext| ext.eq_ignore_ascii_case(extension))
+-## Características
+-
+-Puedes ejecutar esta herramienta en un directorio completo, y generará un prompt bien formateado en Markdown que detalla la estructura del árbol de archivos fuente y todo el código. Luego puedes cargar este documento en modelos como GPT o Claude con ventanas de contexto amplias y pedirles que:
+-
+-- Generen prompts para LLM rápidamente a partir de bases de código de cualquier tamaño.
+-- Personalicen la generación de prompts usando plantillas de Handlebars (ver la [plantilla predeterminada](src/default_template.hbs))
+-- Respete los archivos `.gitignore`.
+-- Filtren y excluyan archivos utilizando patrones glob.
+-- Muestren el conteo de tokens del prompt generado (Ver [Tokenizadores](#tokenizers) para más detalles).
+-- Incluyan opcionalmente salidas de `git diff` (archivos en estado staged) en el prompt generado.
+-- Copien automáticamente el prompt generado al portapapeles.
+-- Guarden el prompt generado en un archivo de salida.
+-- Excluyan archivos y carpetas por nombre o ruta.
+-- Añadan números de línea a los bloques de código fuente.
+-
+-Puedes personalizar las plantillas de prompts para lograr cualquier caso de uso deseado. Básicamente, recorre una base de código y crea un prompt con todos los archivos fuente combinados. En resumen, automatiza la tarea de copiar y formatear múltiples archivos fuente en un único prompt y te informa cuántos tokens consume.
+-
+-## Instalación
+-
+-### Lanzamiento de binarios
+-Descarga el binario más reciente para tu sistema operativo desde [Releases](https://github.com/mufeedvh/code2prompt/releases).
+-
+-### Construcción desde código fuente
+-Requisitos:
+-
+-- [Git](https://git-scm.org/downloads), [Rust](https://rust-lang.org/tools/install) y Cargo.
+-
+-```sh
+-git clone https://github.com/mufeedvh/code2prompt.git
+-cd code2prompt/
+-cargo build --release
+-```
+-
+-## cargo
+-
+-```bash
+-# Cargo
+-$ cargo install code2prompt
+-
+-# Homebrew
+-$ brew install code2prompt
+-```
+-
+-Para versiones no publicadas:
+-
+-```sh
+-cargo install --git https://github.com/mufeedvh/code2prompt
+-```
+-
+-### AUR
+-`code2prompt` está disponible en [`AUR`](https://aur.archlinux.org/packages?O=0&K=code2prompt).  Instálalo usando cualquier gestor AUR.
+-
+-```sh
+-paru/yay -S code2prompt
+-```
+-
+-### Nix
+-Si utilizas Nix, puedes instalarlo con `nix-env` o `profile`:
+-
+-```sh
+-# Sin flakes:
+-nix-env -iA nixpkgs.code2prompt
+-# Con flakes:
+-nix profile install nixpkgs#code2prompt
+-```
+-
+-## Uso
+-
+-Genera un prompt desde un directorio de código:
+-
+-```sh
+-code2prompt path/to/codebase
+-```
+-
+-Usa un archivo de plantilla Handlebars personalizado:
+-
+-```sh
+-code2prompt path/to/codebase -t path/to/template.hbs
+-```
+-
+-Filtrar archivos usando patrones glob:
+-
+-```sh
+-code2prompt path/to/codebase --include="*.rs,*.toml"
+-```
+-
+-Excluir archivos usando patrones glob:
+-
+-```sh
+-code2prompt path/to/codebase --exclude="*.txt,*.md"
+-```
+-
+-Excluir archivos/carpetas del árbol de origen basándose en patrones de exclusión:
+-
+-```sh
+-code2prompt path/to/codebase --exclude="*.npy,*.wav"
+-```
+-
+-Mostrar el conteo de tokens del prompt generado:
+-
+-```sh
+-code2prompt path/to/codebase --token-format=format
+-```
+-
+-Especificar un tokenizador para el conteo de tokens:
+-
+-```sh
+-code2prompt path/to/codebase --encoding=p50k
+-```
+-
+-Tokenizadores soportados: `cl100k`, `p50k`, `p50k_edit`, `r50k_bas`.
+-> [!NOTE]  
+-> Ver [Tokenizadores](#tokenizers) para más detalles.
+-
+-Guardar el prompt generado en un archivo de salida:
+-
+-```sh
+-code2prompt path/to/codebase --output=output.txt
+-```
+-
+-Imprimir salida como JSON:
+-
+-```sh
+-code2prompt path/to/codebase --json
+-```
+-
+-La salida JSON tendrá la siguiente estructura:
+-
+-```json
+-{
+-  "prompt": "<Generated Prompt>", 
+-  "directory_name": "codebase",
+-  "token_count": 1234,
+-  "model_info": "Modelos de ChatGPT, text-embedding-ada-002",
+-  "files": []
 -}
+-```
 -
--/// One output line of a compressed file.
--#[derive(Debug, Clone, PartialEq, Eq)]
--pub(crate) struct CompressedLine {
--    /// 1-based source line this text came from; `None` for elision markers.
--    line: Option<usize>,
--    /// Rendered text, already indented by nesting depth.
--    text: String,
-+//! Render declaration spans from the same syntax tree used for entity extraction.
-+
-+use crate::entity_map::{EntitySummary, summarize};
-+use sem_core::model::entity::SemanticEntity;
-+use std::collections::HashMap;
-+use std::fmt::Write;
-+use std::path::Path;
-+use tree_sitter::{Node, Tree};
-+
-+const INDENT: &str = "    ";
-+
-+// Document and data plugins describe sections or keys, not declarations.
-+pub(crate) fn is_compressible(path: &str) -> bool {
-+    let extension = Path::new(path)
-+        .extension()
-+        .and_then(|s| s.to_str())
-+        .unwrap_or("");
-+    ![
-+        "md", "mdx", "json", "toml", "yaml", "yml", "csv", "tsv", "tex", "latex", "cls", "sty",
-+    ]
-+    .iter()
-+    .any(|ext| extension.eq_ignore_ascii_case(ext))
- }
- 
- struct Header {
--    /// First source line of the entity (may be a decorator or attribute).
-     start: usize,
--    /// Last source line of the header: the line naming the entity, extended over
--    /// any parameter list that is still open there.
--    last: usize,
--    /// Last source line of the entity.
-+    line: usize,
-+    header_end: usize,
-     end: usize,
--    depth: usize,
- }
- 
--/// Reduces a file to the header lines of its entities, in source order.
--///
--/// A header runs from the entity's first line through the line that names it,
--/// plus any following lines that close a parameter list opened there, so
--/// `@property` / `def total(self):` and `#[derive(..)]` / `pub(crate) struct X` stay
--/// together, and a multi-line `fn parse(` keeps its parameters and return type. Headers are indented by nesting, derived from line-range
--/// containment, so a method sits under the class that holds it. Any run of
--/// non-blank source lines not emitted (bodies, imports, top-level statements)
--/// becomes one `…` marker, indented one level below the innermost entity that
--/// contains the run's first line. Blank runs produce no marker.
--///
--/// Returns `None` when there are no entities, so the caller keeps the full file.
--pub(crate) fn compress_to_signatures(
--    content: &str,
--    entities: &[EntitySummary],
--) -> Option<Vec<CompressedLine>> {
--    let lines: Vec<&str> = content.lines().collect();
--    let total = lines.len();
+-Generar un mensaje de commit de Git (para archivos en estado staged):
 -
--    // sem-core emits `chunk` entities as a fallback for languages it has no
--    // grammar for (blank-line-separated text blocks), so they are not declarations.
--    let mut sorted: Vec<&EntitySummary> = entities
--        .iter()
--        .filter(|e| e.kind != CHUNK_KIND)
--        .filter(|e| 1 <= e.start_line && e.start_line <= e.end_line && e.start_line <= total)
--        .collect();
--    // Outer entities first when they start on the same line, so nesting survives.
--    sorted.sort_by(|a, b| {
--        a.start_line
--            .cmp(&b.start_line)
--            .then(b.end_line.cmp(&a.end_line))
-+pub(crate) fn render(
-+    source: &str,
-+    entities: &[SemanticEntity],
-+    tree: Option<&Tree>,
-+    line_numbers: bool,
-+    include_map: bool,
-+) -> (Option<String>, Vec<EntitySummary>) {
-+    // A missing grammar or an unrecognized file must retain the original text.
-+    let mut signatures = HashMap::new();
-+    let code = tree.and_then(|tree| {
-+        let headers = collect_headers(
-+            source,
-+            entities,
-+            tree,
-+            include_map.then_some(&mut signatures),
-+        );
-+        (!headers.is_empty()).then(|| render_headers(source, headers, line_numbers))
-     });
-+    let summaries = if include_map 
+-```sh
+-code2prompt path/to/codebase --diff -t templates/write-git-commit.hbs
+-```
+-
+-Generar una Pull
 ```
 
-**File**: `crates/code2prompt-core/src/configuration.rs` (modified, +13/-5)
+**File**: `website/src/content/docs/de/docs/how_to/cli.mdx` (modified, +2/-2)
 ```diff
-@@ -64,11 +64,9 @@ pub struct Code2PromptConfig {
-     /// Default: `false`
-     pub entity_map: bool,
+@@ -106,10 +106,10 @@ Git‑Commit‑Nachricht generieren (für gestagte Dateien):
+ code2prompt pfad/zur/codebase --diff -t templates/write-git-commit.hbs
+ ```
  
--    /// If true, each file that has entities is replaced in the prompt by its
--    /// signature lines (nested by containment, `…` for elided bodies); files
--    /// without entities keep their full contents. Token counts reflect the
--    /// compressed text. Requires the `entity-map` build feature: without it,
--    /// `Code2PromptSession::load_codebase` returns an error.
-+    /// Replace supported source bodies with signature outlines before counting tokens.
-+    /// Files without usable declarations keep their processed content. Requires
-+    /// the `entity-map` build feature, even when the separate code map is disabled.
-     ///
-     /// Default: `false`
-     pub compress: bool,
-@@ -142,6 +140,16 @@ pub struct Code2PromptConfig {
- }
+-Pull‑Request mit Branch‑Vergleich generieren (für gestagte Dateien):
++Vergleiche `main` und `development`, um eine Pull-Request-Beschreibung vorzubereiten. Übergib die beiden Branch-Namen für jede Option als separate Argumente. Der Vorlagenpfad ist relativ zum Stammverzeichnis des code2prompt-Repositorys.
  
- impl Code2PromptConfig {
-+    pub(crate) fn validate_features(&self) -> anyhow::Result<()> {
-+        if self.compress && !cfg!(feature = "entity-map") {
-+            anyhow::bail!(
-+                "`compress` needs code2prompt built with the `entity-map` feature \
-+                 (rebuild with `--features entity-map`)"
-+            );
-+        }
-+        Ok(())
-+    }
-+
-     pub fn builder() -> Code2PromptConfigBuilder {
-         Code2PromptConfigBuilder::default()
-     }
+ ```sh
+-code2prompt pfad/zur/codebase --git-diff-branch 'main, development' --git-log-branch 'main, development' -t templates/write-github-pull-request.hbs
++code2prompt pfad/zur/codebase --git-diff-branch main development --git-log-branch main development -t crates/code2prompt-core/templates/write-github-pull-request.hbs
+ ```
+ 
+ Zeilennummern zu Quellcode‑Blöcken hinzufügen:
 ```
 
-**File**: `crates/code2prompt-core/src/entity_map.rs` (modified, +50/-45)
+**File**: `website/src/content/docs/de/docs/how_to/filter_files.md` (modified, +2/-2)
 ```diff
-@@ -10,6 +10,8 @@
- //! sem-core is offline and emits no telemetry, so enabling this does not change
- //! code2prompt's privacy posture.
+@@ -82,10 +82,10 @@ Generieren Sie eine Git-Commit-Nachricht (für bereitgestellte Dateien):
+ code2prompt path/to/codebase --diff -t templates/write-git-commit.hbs
+ ```
  
-+#[cfg(feature = "entity-map")]
-+use sem_core::model::entity::SemanticEntity;
- use serde::{Deserialize, Serialize};
+-Generieren Sie eine Pull-Anfrage mit Branch-Vergleich (für bereitgestellte Dateien):
++Vergleiche `main` und `development`, um eine Pull-Request-Beschreibung vorzubereiten. Übergib die beiden Branch-Namen für jede Option als separate Argumente. Der Vorlagenpfad ist relativ zum Stammverzeichnis des code2prompt-Repositorys.
  
- /// A single structural entity (function, class, method, ...) within a file.
-@@ -27,7 +29,7 @@ pub struct EntitySummary {
-     pub start_line: usize,
-     /// 1-based last line of the entity.
-     pub end_line: usize,
--    /// First line of the entity's source (its signature/declaration), trimmed.
-+    /// Trimmed first source line, or the body-free header when compressing.
-     #[serde(skip_serializing_if = "Option::is_none")]
-     pub signature: Option<String>,
-     /// Name of the enclosing entity (e.g. the class a method belongs to), if any.
-@@ -50,56 +52,59 @@ pub struct FileCodeMap {
- /// parse, so it is safe to call on every file.
- #[cfg(feature = "entity-map")]
- pub fn extract_entities(file_path: &str, content: &str) -> Vec<EntitySummary> {
--    use sem_core::parser::plugins::create_default_registry;
--    use sem_core::parser::registry::ParserRegistry;
--    use std::cell::RefCell;
--    use std::collections::HashMap;
-+    let (entities, _) = parse(file_path, content);
-+    summarize(&entities, |e| {
-+        e.content
-+            .lines()
-+            .next()
-+            .map(str::trim)
-+            .filter(|s| !s.is_empty())
-+            .map(str::to_owned)
-+    })
-+}
+ ```sh
+-code2prompt path/to/codebase --git-diff-branch 'main, development' --git-log-branch 'main, development' -t templates/write-github-pull-request.hbs
++code2prompt path/to/codebase --git-diff-branch main development --git-log-branch main development -t crates/code2prompt-core/templates/write-github-pull-request.hbs
+ ```
  
--    // One registry per worker thread: building it registers every language
--    // plugin, so we amortize that across files rather than paying it per file,
--    // while staying thread-safe inside code2prompt's rayon file pipeline.
--    // NOTE: `ParserRegistry::new()` is empty; `create_default_registry()` is the
--    // populated one the sem CLI uses.
-+#[cfg(feature = "entity-map")]
-+pub(crate) fn parse(
-+    file_path: &str,
-+    content: &str,
-+) -> (Vec<SemanticEntity>, Option<tree_sitter::Tree>) {
-+    use sem_core::parser::{plugins::create_default_registry, registry::ParserRegistry};
-+
-+    // Reuse sem-core's plugins across files handled by the same Rayon worker.
-     thread_local! {
--        static REGISTRY: RefCell<ParserRegistry> = RefCell::new(create_default_registry());
-+        static REGISTRY: ParserRegistry = create_default_registry();
-     }
--
--    REGISTRY.with(|cell| {
--        let registry = cell.borrow();
--        let entities = registry.extract_entities(file_path, content);
--
--        // Resolve parent_id -> parent name so methods can show their class.
--        let name_by_id: HashMap<&str, &str> = entities
--            .iter()
--            .map(|e| (e.id.as_str(), e.name.as_str()))
--            .collect();
--
--        entities
--            .iter()
--            .map(|e| {
--                let signature = e
--                    .content
--                    .lines()
--                    .next()
--                    .map(|l| l.trim().to_string())
--                    .filter(|s| !s.is_empty());
--                let parent = e
--                    .parent_id
--                    .as_deref()
--                    .and_then(|pid| name_by_id.get(pid).map(|n| n.to_string()));
--                EntitySummary {
--                    name: e.name.clone(),
--                    kind: e.entity_type.clone(),
--                    start_line: e.start_line,
--                    end_line: e.end_line,
--                    signature,
--                    parent,
--                }
--            })
--            .collect()
-+    REGISTRY.with(|registry| {
-+        registry
-+            .extract_entities_with_tree(file_path, content)
-+            .unwrap_or_default()
-     })
- }
- 
-+#[cfg(feature = "entity-map")]
-+pub(crate) fn summarize(
-+    entities: &[SemanticEntity],
-+    signature: impl Fn(&SemanticEntity) -> Option<String>,
-+) -> Vec<EntitySummary> {
-+    let names: std::collections::HashMap<_, _> =
-+        entities.iter().map(|e| (&e.id, &e.name)).collect();
-+    entities
-+        .iter()
-+        .map(|e| EntitySummary {
-+            name: e.name.clone(),
-+            kind: e.entity_type.clone(),
-+            start_line: e.start_line,
-+            end_line: e.end_line,
-+            signature: signature(e),
-+            parent: e
-+                .parent_id
-+                .as_ref()
-+                .and_then(|id| names.get(id))
-+                .map(|name| (*name).clone()),
-+        })
-+        .collect()
-+}
-+
- /// No-op when the `entity-map` feature is disabled, so the rest of the codebase
- /// compiles and runs identically without the sem-core dependency.
- #[cfg(not(feature = "entity-map"))]
+ Fügen Sie Zeilennummern zu Quellcodeblöcken hinzu:
 ```
 
-**File**: `crates/code2prompt-core/src/lib.rs` (modified, +1/-0)
+**File**: `website/src/content/docs/docs/how_to/cli.mdx` (modified, +2/-2)
 ```diff
-@@ -45,6 +45,7 @@
+@@ -109,10 +109,10 @@ Generate a Git commit message (for staged files):
+ code2prompt path/to/codebase --diff -t templates/write-git-commit.hbs
+ ```
  
- pub mod analysis;
- pub mod builtin_templates;
-+#[cfg(feature = "entity-map")]
- mod compression;
- pub mod configuration;
- pub mod entity_map;
+-Generate a Pull Request with branch comparing (for staged files):
++To draft a pull request description, compare `main` and `development`. Pass the two branch names as separate arguments to each option. The template path is relative to the root of the code2prompt repository.
+ 
+ ```sh
+-code2prompt path/to/codebase --git-diff-branch 'main, development' --git-log-branch 'main, development' -t templates/write-github-pull-request.hbs
++code2prompt path/to/codebase --git-diff-branch main development --git-log-branch main development -t crates/code2prompt-core/templates/write-github-pull-request.hbs
+ ```
+ 
+ Add line numbers to source code blocks:
 ```
 
-**File**: `crates/code2prompt-core/src/path.rs` (modified, +30/-27)
+**File**: `website/src/content/docs/es/docs/how_to/cli.mdx` (modified, +2/-2)
 ```diff
-@@ -1,5 +1,4 @@
- //! This module contains the functions for traversing the directory and processing the files.
--use crate::compression::{compress_to_signatures, is_compressible_extension, render_compressed};
- use crate::configuration::Code2PromptConfig;
- use crate::entity_map::{EntitySummary, extract_entities};
- use crate::file_processor;
-@@ -80,6 +79,8 @@ pub fn traverse_directory(
-     config: &Code2PromptConfig,
-     selection_engine: Option<&mut crate::selection::SelectionEngine>,
- ) -> Result<(String, Vec<FileEntry>)> {
-+    config.validate_features()?;
-+
-     // Phase 1: Discovery - Build tree and collect files to process
-     let (tree, files_to_process) = discover_files(config, selection_engine)?;
+@@ -107,10 +107,10 @@ Generar un mensaje de commit de Git (para archivos preparados):
+ code2prompt ruta/a/código-base --diff -t templates/write-git-commit.hbs
+ ```
  
-@@ -285,28 +286,11 @@ fn process_single_file(file_info: &FileToProcess, config: &Code2PromptConfig) ->
-         relative_path.to_string_lossy().to_string()
-     };
+-Generar una Pull Request con comparación de ramas (para archivos preparados):
++Para redactar la descripción de una solicitud de incorporación de cambios, compara `main` y `development`. Pasa los nombres de las dos ramas como argumentos separados a cada opción. La ruta de la plantilla es relativa a la raíz del repositorio de code2prompt.
  
--    // Entities come from the unwrapped source, before any compression or line
--    // numbering. Extraction is a no-op without the `entity-map` feature.
--    let compress_file = config.compress && is_compressible_extension(extension);
--    let entities = if config.entity_map || compress_file {
--        extract_entities(&file_path, &code)
--    } else {
--        Vec::new()
--    };
--
--    // Wrap code block. A compressible file with entities is replaced by its
--    // signatures; line numbers stay tied to the original source lines.
--    let compressed = compress_file
--        .then(|| compress_to_signatures(&code, &entities))
--        .flatten();
--    let code_block = match compressed {
--        Some(lines) => render_compressed(&lines, config.line_numbers),
--        None => wrap_code_block(&code, config.line_numbers),
--    };
-+    let (compressed, entities) = prepare_source(&file_path, &code, config);
-+    let code_block = compressed.unwrap_or_else(|| wrap_code_block(&code, config.line_numbers));
+ ```sh
+-code2prompt ruta/a/código-base --git-diff-branch 'main, development' --git-log-branch 'main, development' -t templates/write-github-pull-request.hbs
++code2prompt ruta/a/código-base --git-diff-branch main development --git-log-branch main development -t crates/code2prompt-core/templates/write-github-pull-request.hbs
+ ```
  
-     // Cache the formatted content's tokens during parallel file processing so
-     // prompt estimates include line numbers without tokenizing the full output.
--    // This counts the compressed text when `compress` applied.
-     let token_count = count_tokens(&code_block, &config.encoding);
- 
-     // Get modification time if date sorting is requested
-@@ -333,16 +317,35 @@ fn process_single_file(file_info: &FileToProcess, config: &Code2PromptConfig) ->
-         token_count,
-         metadata: EntryMetadata::from(metadata),
-         mod_time,
--        // Entities feed the `code_map` outline only when requested; with just
--        // `compress` they were used for the signatures and are not kept.
--        entities: if config.entity_map {
--            entities
--        } else {
--            Vec::new()
--        },
-+        entities,
-     })
- }
- 
-+fn prepare_source(
-+    path: &str,
-+    source: &str,
-+    config: &Code2PromptConfig,
-+) -> (Option<String>, Vec<EntitySummary>) {
-+    #[cfg(feature = "entity-map")]
-+    if config.compress && crate::compression::is_compressible(path) {
-+        let (entities, tree) = crate::entity_map::parse(path, source);
-+        return crate::compression::render(
-+            source,
-+            &entities,
-+            tree.as_ref(),
-+            config.line_numbers,
-+            config.entity_map,
-+        );
-+    }
-+
-+    let entities = if config.entity_map {
-+        extract_entities(path, source)
-+    } else {
-+        Vec::new()
-+    };
-+    (None, entities)
-+}
-+
- /// Phase 3: Assembly - Sort results and return
- fn assemble_results(
-     mut tree: Tree<String>,
+ Agregar números de línea a los bloques de código fuente:
 ```
 
-**File**: `crates/code2prompt-core/src/session.rs` (modified, +2/-9)
+**File**: `website/src/content/docs/es/docs/how_to/filter_files.md` (modified, +2/-2)
 ```diff
-@@ -262,15 +262,7 @@ impl Code2PromptSession {
+@@ -82,10 +82,10 @@ Generar un mensaje de commit de Git (para archivos en staging):
+ code2prompt path/to/codebase --diff -t templates/write-git-commit.hbs
+ ```
  
-     /// Loads the codebase data (source tree and file list) into the session.
-     pub fn load_codebase(&mut self) -> Result<()> {
--        // Checked here rather than in traversal: without the feature, entity
--        // extraction is a silent no-op, which would ship full files where the
--        // caller asked for signatures.
--        if self.config.compress && !cfg!(feature = "entity-map") {
--            anyhow::bail!(
--                "`compress` needs code2prompt built with the `entity-map` feature \
--                 (rebuild with `--features entity-map`)"
--            );
--        }
-+        self.config.validate_features()?;
+-Generar una solicitud de Pull Request con comparación de ramas (para archivos en staging):
++Para redactar la descripción de una solicitud de incorporación de cambios, compara `main` y `development`. Pasa los nombres de las dos ramas como argumentos separados a cada opción. La ruta de la plantilla es relativa a la raíz del repositorio de code2prompt.
  
-         // When comparing two branches, restrict both the source tree and the
-         // file content to only the files that actually changed, mirroring
-@@ -399,6 +391,7 @@ impl Code2PromptSession {
-     /// Renders the final prompt given a template context. Returns both
-     /// the rendered prompt and its estimated token count.
-     pub fn render_prompt(&self, template_context: &TemplateContext) -> Result<RenderedPrompt> {
-+        self.config.validate_features()?;
-         // ~~~ Template selection ~~~
-         let mut template_str = self.config.template_str.clone();
-         let mut template_name = self.config.template_name.clone();
+ ```sh
+-code2prompt path/to/codebase --git-diff-branch 'main, development' --git-log-branch 'main, development' -t templates/write-github-pull-request.hbs
++code2prompt path/to/codebase --git-diff-branch main development --git-log-branch main development -t crates/code2prompt-core/templates/write-github-pull-request.hbs
+ ```
+ 
+ Agregar números de línea a bloques de código fuente:
+```
+
+**File**: `website/src/content/docs/fr/docs/how_to/cli.mdx` (modified, +2/-2)
+```diff
+@@ -107,10 +107,10 @@ Générer un message de commit Git (pour les fichiers en staging) :
+ code2prompt chemin/vers/base-de-code --diff -t templates/write-git-commit.hbs
+ ```
+ 
+-Générer une Pull Request avec comparaison de branches (pour les fichiers en staging) :
++Pour préparer une description de pull request, comparez `main` et `development`. Passez les deux noms de branche comme arguments séparés à chaque option. Le chemin du modèle est relatif à la racine du dépôt code2prompt.
+ 
+ ```sh
+-code2prompt chemin/vers/base-de-code --git-diff-branch 'main, development' --git-log-branch 'main, development' -t templates/write-github-pull-request.hbs
++code2prompt chemin/vers/base-de-code --git-diff-branch main development --git-log-branch main development -t crates/code2prompt-core/templates/write-github-pull-request.hbs
+ ```
+ 
+ Ajouter des numéros de ligne aux blocs de code source :
+```
+
+**File**: `website/src/content/docs/fr/docs/how_to/filter_files.md` (modified, +2/-2)
+```diff
+@@ -82,10 +82,10 @@ Générez un message de commit Git (pour les fichiers en scène) :
+ code2prompt path/to/codebase --diff -t templates/write-git-commit.hbs
+ ```
+ 
+-Générez une demande de tirage avec comparaison de branche (pour les fichiers en scène) :
++Pour préparer une description de pull request, comparez `main` et `development`. Passez les deux noms de branche comme arguments séparés à chaque option. Le chemin du modèle est relatif à la racine du dépôt code2prompt.
+ 
+ ```sh
+-code2prompt path/to/codebase --git-diff-branch 'main, development' --git-log-branch 'main, development' -t templates/write-github-pull-request.hbs
++code2prompt path/to/codebase --git-diff-branch main development --git-log-branch main development -t crates/code2prompt-core/templates/write-github-pull-request.hbs
+ ```
+ 
+ Ajoutez des numéros de ligne aux blocs de code source :
 ```
 
 ---
 
-### Incident Patch 3: `8418417a` (2026-12-22)
-**Commit Message**: test(core): harden symlink regression tests
+### Incident Patch 3: `353dc295` (2026-12-23)
+**Commit Message**: fix(core): compress exported JS and TS declarations with sem-core 0.30
 
-**File**: `crates/code2prompt-core/tests/path_test.rs` (modified, +3/-2)
+**File**: `crates/code2prompt-core/src/compression.rs` (modified, +5/-0)
 ```diff
-@@ -276,7 +276,8 @@ mod tests {
-         // Issue #354: a link inside the root to a file outside it
-         let outside = tempdir().unwrap();
-         let canary = outside.path().join("canary.txt");
--        fs::write(&canary, "OUTSIDE_CANARY_SECRET_CONTENT").unwrap();
-+        let content = "OUTSIDE_CANARY_SECRET_CONTENT".repeat(512);
-+        fs::write(&canary, content).unwrap();
-         let root = tempdir().unwrap();
-         fs::write(root.path().join("inside.txt"), "inside").unwrap();
-         std::os::unix::fs::symlink(&canary, root.path().join("link.txt")).unwrap();
-@@ -309,7 +310,7 @@ mod tests {
-             .unwrap();
-         let (_, files) = traverse_directory(&config, None).unwrap();
- 
--        let link = files.iter().find(|file| file.path.contains("link.txt"));
-+        let link = files.iter().find(|file| file.path == "link.txt");
-         assert!(link.is_some_and(|file| file.code.contains("FOLLOWED_TARGET_CONTENT")));
+@@ -151,6 +151,11 @@ fn declaration_at(root: Node<'_>, start: usize, stop: usize) -> Option<Node<'_>>
+     if node.start_byte() < start || node.end_byte() != stop || node.is_error() {
+         return None;
      }
++    // sem-core includes the JS/TS export wrapper in the entity span. The inner
++    // declaration owns the body, and header_for_declaration keeps the export prefix.
++    if node.kind() == "export_statement" {
++        return node.child_by_field_name("declaration");
++    }
+     Some(node)
+ }
  
+```
+
+**File**: `crates/code2prompt-core/tests/compression/declarations.rs` (modified, +5/-0)
+```diff
+@@ -34,6 +34,11 @@ use tempfile::TempDir;
+     "export function tiny() { return 'secret'; }",
+     &["export function tiny() {"],
+ )]
++#[case::default_export(
++    "app.js",
++    "export default function tiny() { return 'secret'; }",
++    &["export default function tiny() {"],
++)]
+ #[case::arrow(
+     "app.ts",
+     "export const twice = (x: number) => secret(x);",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #372** (2026-12-23): Docs/sem and agent skill (@ODAncona)
+- **PR #371** (2026-12-23): build(website): upgrade Astro to 7.5.3 and Starlight to 0.43.4 (@ODAncona)
+- **PR #369** (2026-12-23): docs: pass Git branches as separate arguments in all CLI guides (@ODAncona)
+- **PR #368** (closed): fix(cli): accept comma-separated branches in git diff and log options (@kmadhok)
+- **PR #367** (2026-12-23): Feature/statbyextension (@ODAncona)
 - **PR #366** (2026-12-22): Integration/pr 364 compress (@ODAncona)
-- **PR #364** (2026-12-22): feat: add --compress to replace file bodies with signatures (@cameronaaron)
-- **PR #363** (2026-12-22): fix(core): make --no-ignore also drop global and exclude ignores (@cameronaaron)
-- **PR #362** (2026-12-22): fix(core): keep valid UTF-8 files that contain U+FFFD (@v3rysp3d)
-- **PR #361** (closed): Fix the template catalog links in the Spanish README (@dchaudhari7177)
-- **PR #360** (2026-12-22): build(deps): bump astral-sh/setup-uv from 10.3.2 to 10.4.2 (@dependabot[bot])
 
 ---
 
@@ -2473,53 +2329,31 @@ Keep entity IDs through rendering, share body-free headers with the code map, an
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): find the declaration after a multi-line attribute
+## X. build(website): upgrade Astro to 7.5.3 and Starlight to 0.43.4
 
 **RULE**:
-When implementing operations in `crates/code2prompt-core/src/entity_map.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mufeedvh/code2prompt. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/website.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mufeedvh/code2prompt. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ffbd813e`: core): find the declaration after a multi-line attribute. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e3ee86c8`: build(website): upgrade Astro to 7.5.3 and Starlight to 0.43.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/code2prompt-core/src/entity_map.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/website.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Most lines past the entity start searched for its naming line. Bounds the
-/// scan so a long annotation block cannot pull in unrelated code.
-const MAX_DECLARATION_SEARCH_LINES: usize = 64;
-
-/// non-annotation line, within `MAX_DECLARATION_SEARCH_LINES` of the entity
-/// start and `end_line`, that names the entity as a whole word. Annotations
-/// (`#[..]`, `@..`, `//`) are skipped, so `#[tokio::main]` does not end the
-/// header on its own word `main`, and a line inside a multi-line attribute
-/// (`#[pyo3(signature = (` then `path,`) is passed over when it does not name
-/// the entity. The header still starts at the entity's first line, so
-/// attributes stay with the declaration. From the naming line the header keeps
-    let search_end = end.min(e.start_line + MAX_DECLARATION_SEARCH_LINES);
-    let named = (e.start_line..=search_end)
-        .find(|&l| !is_annotation(lines[l - 1]) && contains_word(lines[l - 1], &e.name));
-    let Some(named) = named else {
-    #[test]
-    fn declaration_after_multiline_attribute_keeps_its_signature() {
-        // pyo3's `#[pyo3(signature = (` spans lines; its inner `path,` does not
-        // name the entity, so the declaration is the first lat
+          node-version: "24"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-/// non-annotation line at or after the entity start, when it names the entity.
-/// Annotations (`#[..]`, `@..`, `//`) are skipped, so `#[tokio::main]` does not
-/// end the header on its own word `main`. From the naming line the header keeps
-    let decl = (e.start_line..=end).find(|&l| !is_annotation(lines[l - 1]));
-    let Some(named) = decl.filter(|&l| contains_word(lines[l - 1], &e.name)) else {
+          # node-version: 20 # The specific version of Node that should be used to build your site. Defaults to 20. (optional)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ffbd813e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e3ee86c8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

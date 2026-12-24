@@ -21515,3 +21515,5 @@
 | `CYCLE-20261224-ZY20` | `2026-12-24T05:44:31.272Z` | `CompVis/stable-diffusion-v1-4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-compvis-stable-diffusion-v1-4-learnings.md` | Yes (`9c7e35a8...`) |
 | `CYCLE-20261224-06MZ` | `2026-12-24T05:44:42.395Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`405e6446...`) |
 | `CYCLE-20261224-0B6A` | `2026-12-24T05:44:48.274Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15721` | Yes (`ec3cf5e0...`) |
+| `CYCLE-20261224-H6OK` | `2026-12-24T05:57:55.604Z` | `hexgrad/Kokoro-82M` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hexgrad-kokoro-82m-learnings.md` | Yes (`4b98e6b8...`) |
+| `CYCLE-20261224-H91N` | `2026-12-24T05:57:58.667Z` | `mufeedvh/code2prompt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15722` | Yes (`7fada61c...`) |
