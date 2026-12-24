@@ -21665,3 +21665,4 @@ Every entry in this ledger must capture:
 | `learn-github-sqldelight-sqldelight` | `https://github.com/sqldelight/sqldelight` | `20a8d09f` | Multi-dimensional audit evidence | 2026-12-24T18:16:16.355Z |
 | `learn-github-rook-rook` | `https://github.com/rook/rook` | `0625b642` | Multi-dimensional audit evidence | 2026-12-24T18:16:18.450Z |
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `ed7c5a25` | Multi-dimensional audit evidence | 2026-12-24T18:16:20.605Z |
+| `learn-huggingface-google-gemma-4-31b-it` | `https://huggingface.co/google/gemma-4-31B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-24T18:32:17.803Z |

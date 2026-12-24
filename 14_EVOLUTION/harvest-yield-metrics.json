@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T18:16:20.612Z",
-  "total_cycles_completed": 20301,
-  "total_learnings_persisted": 20301,
+  "last_updated": "2026-12-24T18:32:17.810Z",
+  "total_cycles_completed": 20302,
+  "total_learnings_persisted": 20302,
   "total_rules_promoted": 17078,
   "history": [
-    {
-      "timestamp": "2026-12-23T22:24:29.599Z",
-      "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T22:24:41.642Z",
       "repository": "chaos-mesh/chaos-mesh",
@@ -1403,6 +1396,13 @@
       "repository": "bee-san/Ciphey",
       "learningId": "learn-github-bee-san-ciphey",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T18:32:17.810Z",
+      "repository": "google/gemma-4-31B-it",
+      "learningId": "learn-huggingface-google-gemma-4-31b-it",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

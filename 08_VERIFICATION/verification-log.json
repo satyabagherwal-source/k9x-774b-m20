@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-5BFT",
-    "timestamp": "2026-12-22T20:13:09.545Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "ff60eb38c76c652f6e6e1be3e46fde91f8712b6b82238f1d44275a337877e6d6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-OLTQ",
     "timestamp": "2026-12-22T20:28:09.470Z",
     "repository": "divagr1925/Qwen3.5-4B-Qwenputer",
@@ -7492,6 +7477,21 @@
     "contentHash": "c8fe6f62e97e4399c69d9dd34d03ff1a2bcf26d9b3a33fe0f6edc7d360ab850b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-FB7P",
+    "timestamp": "2026-12-24T18:32:17.797Z",
+    "repository": "google/gemma-4-31B-it",
+    "learningId": "learn-huggingface-google-gemma-4-31b-it",
+    "contentHash": "196052ae241379d4feadbc8aea37d8c68ed048325e3aa2425d22f585469b997e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T18:16:24.557Z",
-    "lastVerified": "2026-12-24T18:16:24.557Z",
+    "lastChecked": "2026-12-24T18:32:29.012Z",
+    "lastVerified": "2026-12-24T18:32:29.012Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -252,8 +252,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T17:33:45.363Z",
-    "lastVerified": "2026-12-24T17:33:45.363Z",
+    "lastChecked": "2026-12-24T18:32:29.003Z",
+    "lastVerified": "2026-12-24T18:32:29.003Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -824,8 +824,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T09:09:04.262Z",
-    "lastVerified": "2026-12-24T09:09:04.262Z",
+    "lastChecked": "2026-12-24T18:32:24.005Z",
+    "lastVerified": "2026-12-24T18:32:24.005Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -5968,5 +5968,50 @@
     "lastChecked": "2026-12-24T18:16:16.591Z",
     "revisionIdentifier": "f432041f",
     "lastVerified": "2026-12-24T18:16:16.591Z"
+  },
+  "ataraxy-labs-sem": {
+    "name": "sem",
+    "officialUrl": "https://github.com/Ataraxy-Labs/sem",
+    "lastChecked": "2026-12-24T18:32:13.990Z",
+    "revisionIdentifier": "099315b0",
+    "lastVerified": "2026-12-24T18:32:13.990Z"
+  },
+  "hf-google-gemma-4-31b-it": {
+    "name": "google/gemma-4-31B-it",
+    "officialUrl": "https://huggingface.co/google/gemma-4-31B-it",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T18:32:16.578Z",
+    "lastVerified": "2026-12-24T18:32:16.578Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-google-gemma-4-31b-it",
+    "contentHash": "196052ae241379d4feadbc8aea37d8c68ed048325e3aa2425d22f585469b997e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kizitonwose-calendar": {
+    "name": "Calendar",
+    "officialUrl": "https://github.com/kizitonwose/Calendar",
+    "lastChecked": "2026-12-24T18:32:19.391Z",
+    "revisionIdentifier": "c2711b3c",
+    "lastVerified": "2026-12-24T18:32:19.391Z"
+  },
+  "databricks-click": {
+    "name": "click",
+    "officialUrl": "https://github.com/databricks/click",
+    "lastChecked": "2026-12-24T18:32:21.469Z",
+    "revisionIdentifier": "47ff7d1b",
+    "lastVerified": "2026-12-24T18:32:21.469Z"
+  },
+  "mariadb-server": {
+    "name": "server",
+    "officialUrl": "https://github.com/MariaDB/server",
+    "lastChecked": "2026-12-24T18:32:26.516Z",
+    "revisionIdentifier": "d38f9793",
+    "lastVerified": "2026-12-24T18:32:26.516Z"
   }
 }
