@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T01:54:28.817Z",
-  "total_cycles_completed": 20146,
-  "total_learnings_persisted": 20146,
-  "total_rules_promoted": 16979,
+  "last_updated": "2026-12-24T02:07:24.928Z",
+  "total_cycles_completed": 20148,
+  "total_learnings_persisted": 20148,
+  "total_rules_promoted": 16980,
   "history": [
-    {
-      "timestamp": "2026-12-23T07:11:05.957Z",
-      "repository": "zeronsh/zeron",
-      "learningId": "learn-github-zeronsh-zeron",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T07:11:11.248Z",
-      "repository": "erkamyaman/unslop-anything",
-      "learningId": "learn-github-erkamyaman-unslop-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T07:31:13.739Z",
       "repository": "higurashi-ai/Haru-4B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-24T01:54:28.817Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T02:07:22.718Z",
+      "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T02:07:24.928Z",
+      "repository": "ClementTsang/bottom",
+      "learningId": "learn-github-clementtsang-bottom",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-5IQS",
-    "timestamp": "2026-12-22T04:21:32.068Z",
-    "repository": "t8y2/dbx",
-    "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "708362c126c0822256d56c6b3452cc4628fae8395181da31f892c8e4faeb6636",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-LS20",
-    "timestamp": "2026-12-22T04:34:10.632Z",
-    "repository": "RecursiveSI/flint",
-    "learningId": "learn-huggingface-recursivesi-flint",
-    "contentHash": "43a5a2327c3170e9acb9fcb34acd45f888e98a6d291b803dcb92a0d8aa2fb6ba",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-LU9T",
     "timestamp": "2026-12-22T04:34:13.505Z",
     "repository": "Dicklesworthstone/destructive_command_guard",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "93a2a5d975c9e25b5e196bc580941cb698c0d002d6d0abc98e9141eebdd36b53",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-8P5D",
+    "timestamp": "2026-12-24T02:07:22.705Z",
+    "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
+    "contentHash": "6317320bc7a2e4ba13fab695ec90bc4433cf5bf8d4b32266149ca540d8eb8170",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-8QUR",
+    "timestamp": "2026-12-24T02:07:24.915Z",
+    "repository": "ClementTsang/bottom",
+    "learningId": "learn-github-clementtsang-bottom",
+    "contentHash": "a0af392d3267bea2d7c78acf16a754f77994bc2e7f2cf79e1505d727646632e8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

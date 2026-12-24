@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T01:54:43.971Z",
+  "last_updated": "2026-12-24T02:07:38.605Z",
   "total_verified_learnings": 9398,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40321,
+  "total_items": 40324,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212677,7 +212677,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
-      "content_hash": "6812b7f7637b7ee0b70cc5cb96a7805b21f45a0e0371537be5aef4d4e59351d7",
+      "content_hash": "6317320bc7a2e4ba13fab695ec90bc4433cf5bf8d4b32266149ca540d8eb8170",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md",
       "promoted_rules": [],
@@ -212686,7 +212686,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T04:16:42.042Z",
+      "verified_at": "2026-12-24T02:07:22.316Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212703,9 +212703,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF Core Invariants",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
-      "content_hash": "8a6352fe54e231c3a067c080b858377bcc5c27aa4e6c133ad38a10e0d08f7d4e",
+      "content_hash": "82e177bff673be2ce7e9a8d56a9ba9f0504e193fab10a425eb57c8fb9b54a11d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T04:16:43.318Z"
+      "persisted_at": "2026-12-24T02:07:23.109Z"
     },
     "learn-github-grpc-grpc-rust": {
       "learning_id": "learn-github-grpc-grpc-rust",
@@ -213528,9 +213528,9 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings Core Invariants",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "f6f44a1fb242794a2650916c7c6daf1050ba1ec5e20825abfd1c81873f2c6881",
+      "content_hash": "c67c1c588b5830248252227e953249b5ea7753fa582be95cc1a33415d41f1331",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T04:17:06.524Z"
+      "persisted_at": "2026-12-24T02:07:36.851Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants",
@@ -223190,9 +223190,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d128e6df144bfc0a6b12c972d580f8c35e583870b3e2392785a94d99b5eec13",
+      "content_hash": "6054fc46f9ce44356aae529a54b9cff5e685edfe980926077d50a799235f8665",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T21:33:11.452Z"
+      "persisted_at": "2026-12-24T02:07:38.297Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -223202,9 +223202,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "9cff4e9e65546300b15a7a08de810cc58fa3fc7e7e501d19f3755fa2edc35912",
+      "content_hash": "e357466d05fa2937551dbf462e90d763093ef3766000d68d0cac2dfd1db5dfa7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T21:33:11.901Z"
+      "persisted_at": "2026-12-24T02:07:38.605Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -262555,8 +262555,8 @@
       "slug": "clementtsang-bottom",
       "platform": "github",
       "source_url": "https://github.com/ClementTsang/bottom",
-      "source_version": "2dcc8f09",
-      "content_hash": "dfcb2b25891d4915f21a94cda77ebfb444b7b5297e4a62a0a7c483984e1b3f43",
+      "source_version": "1181776d",
+      "content_hash": "a0af392d3267bea2d7c78acf16a754f77994bc2e7f2cf79e1505d727646632e8",
       "dossier_path": "07_PROJECT_LEARNING/clementtsang-bottom-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clementtsang-bottom-learnings.md",
       "promoted_rules": [
@@ -262664,6 +262664,11 @@
           "number": 15600,
           "title": "fix missing 0.15.0 doc update areas",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15702,
+          "title": "remove limit for natural string cmp",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -262671,7 +262676,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T10:15:21.417Z",
+      "verified_at": "2026-12-24T02:07:24.520Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262713,10 +262718,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-architecture-intelligence-clementtsang-bottom-core-invariant.md",
       "title": "Architecture Intelligence: ClementTsang/bottom Core Invariants",
       "repository": "ClementTsang/bottom",
-      "source_version": "2dcc8f09",
-      "content_hash": "b4c7f15fdea9fe0c74f7a14211c76a0b5dd5557d9702f80ea8bcfae80a10fa15",
+      "source_version": "1181776d",
+      "content_hash": "f69591d7769a77d6e47835ee3bb7d8129bbf67421a5c7d5bee3d35441d6e7484",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T10:15:22.653Z"
+      "persisted_at": "2026-12-24T02:07:25.654Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom",
@@ -262725,10 +262730,10 @@
       "relative_path": "08_VERIFICATION/clementtsang-bottom-verification-protocol-empirical-defect-shield-for-clementtsa.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClementTsang/bottom",
       "repository": "ClementTsang/bottom",
-      "source_version": "2dcc8f09",
-      "content_hash": "110bc6a8f78aeebac50ad447a700d5fb3be3ec880561b5d88388737cd4d9dea8",
+      "source_version": "1181776d",
+      "content_hash": "2246f0ba48c0acf945fa1956a06ef1c2c9778ad31394a89967c9a923d2c05b81",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T10:15:22.914Z"
+      "persisted_at": "2026-12-24T02:07:26.013Z"
     },
     "candidate_directive-other-set-unused_dependencies-lint-to-deny": {
       "item_id": "candidate_directive-other-set-unused_dependencies-lint-to-deny",
@@ -262750,9 +262755,9 @@
       "title": "Architecture Intelligence: clementtsang-bottom-learnings Core Invariants",
       "repository": "clementtsang-bottom-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd77032ed84561d7f38300154acf0df3fa4f343b128daef0d193919c8bf7d92c",
+      "content_hash": "8bb6f286ebad6b83f9f0a3a044263a2666175ed2bb68ecd61522d2f5fdc6f8e8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T10:15:36.758Z"
+      "persisted_at": "2026-12-24T02:07:35.748Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom-learnings",
@@ -262762,9 +262767,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clementtsang-bottom-learnings",
       "repository": "clementtsang-bottom-learnings",
       "source_version": "HEAD",
-      "content_hash": "df8a206a2066db73e48303c03cd3a87bf31ae9179c398c823af736e59f7e661f",
+      "content_hash": "e53bc37c82ea007e5a2e67979d5f7935f17fbafd3aa67b8252e67df2765ae6d6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T10:15:37.030Z"
+      "persisted_at": "2026-12-24T02:07:36.059Z"
     },
     "learn-huggingface-burner22-numbat": {
       "learning_id": "learn-huggingface-burner22-numbat",
@@ -484761,13 +484766,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-G2UY-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-90W9-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f2cbc32eabc4bd2695c971b3c88dc901042f377553217f1002236713ef3ca11",
+      "content_hash": "37880b8ef40397d403a1d263e7fd9f5ef16e4912be194fbaf3d87371b4f32df6",
       "domain_letter": "I",
-      "persisted_at": "2026-12-23T21:33:10.906Z"
+      "persisted_at": "2026-12-24T02:07:37.929Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -567346,6 +567351,44 @@
       "content_hash": "4941bac3cb2f0e47f199c5fbf06b83bcd840a2b123d0699d0bac96c2794cfb2d",
       "domain_letter": "H",
       "persisted_at": "2026-12-24T01:54:42.557Z"
+    },
+    "rule-15702": {
+      "learning_id": "rule-15702",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15702,
+      "title": "remove limit for natural string cmp",
+      "source_url": "https://github.com/ClementTsang/bottom",
+      "source_version": "1181776d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T02:07:24.520Z"
+    },
+    "candidate_directive-remove-limit-for-natural-string-cmp": {
+      "item_id": "candidate_directive-remove-limit-for-natural-string-cmp",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8R5P-remove-limit-for-natural-string-cmp.md",
+      "title": "remove limit for natural string cmp",
+      "repository": "ClementTsang/bottom",
+      "source_version": "1181776d",
+      "content_hash": "b9e6b9dc2de7dfea08b4d27fec54b448581827720bc8e98e5a40b987d804d3c7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T02:07:25.311Z"
+    },
+    "candidate_directive-other-remove-limit-for-natural-string-cmp": {
+      "item_id": "candidate_directive-other-remove-limit-for-natural-string-cmp",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8YXW-other-remove-limit-for-natural-string-cmp.md",
+      "title": "other: remove limit for natural string cmp",
+      "repository": "clementtsang-bottom-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e4a3065878c4a22c6e568c339e7fa74aa7ad6ace03449dc74a9effecfbe96175",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T02:07:35.397Z"
     }
   },
   "ai-builder-brain": {

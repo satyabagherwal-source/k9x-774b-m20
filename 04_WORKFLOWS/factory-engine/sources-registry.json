@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-24T01:11:04.929Z",
+    "lastChecked": "2026-12-24T02:07:33.929Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-24T01:11:04.929Z"
+    "lastVerified": "2026-12-24T02:07:33.929Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T01:54:33.728Z",
-    "lastVerified": "2026-12-24T01:54:33.728Z",
+    "lastChecked": "2026-12-24T02:07:33.936Z",
+    "lastVerified": "2026-12-24T02:07:33.936Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -901,9 +901,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-23T19:02:40.849Z",
+    "lastChecked": "2026-12-24T02:07:28.988Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-23T19:02:40.849Z"
+    "lastVerified": "2026-12-24T02:07:28.988Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -2658,5 +2658,60 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "clementtsang-bottom": {
+    "name": "ClementTsang/bottom",
+    "officialUrl": "https://github.com/ClementTsang/bottom",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-24T02:07:23.064Z",
+    "lastVerified": "2026-12-24T02:07:23.064Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-clementtsang-bottom",
+    "contentHash": "a0af392d3267bea2d7c78acf16a754f77994bc2e7f2cf79e1505d727646632e8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf": {
+    "name": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+    "officialUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T02:07:21.762Z",
+    "lastVerified": "2026-12-24T02:07:21.762Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
+    "contentHash": "6317320bc7a2e4ba13fab695ec90bc4433cf5bf8d4b32266149ca540d8eb8170",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "runanywhereai-runanywhere-sdks": {
+    "name": "runanywhere-sdks",
+    "officialUrl": "https://github.com/RunanywhereAI/runanywhere-sdks",
+    "lastChecked": "2026-12-24T02:07:24.151Z",
+    "revisionIdentifier": "87865ea8",
+    "lastVerified": "2026-12-24T02:07:24.151Z"
+  },
+  "cdk-team-cdk": {
+    "name": "CDK",
+    "officialUrl": "https://github.com/cdk-team/CDK",
+    "lastChecked": "2026-12-24T02:07:26.766Z",
+    "revisionIdentifier": "69da22ad",
+    "lastVerified": "2026-12-24T02:07:26.766Z"
+  },
+  "vearch-vearch": {
+    "name": "vearch",
+    "officialUrl": "https://github.com/vearch/vearch",
+    "lastChecked": "2026-12-24T02:07:31.448Z",
+    "revisionIdentifier": "bae78b18",
+    "lastVerified": "2026-12-24T02:07:31.448Z"
   }
 }

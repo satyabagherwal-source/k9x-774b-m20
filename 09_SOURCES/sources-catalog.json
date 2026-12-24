@@ -605,8 +605,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
     "sourceVersion": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
     "license": "Open-Source",
-    "contentHash": "6812b7f7637b7ee0b70cc5cb96a7805b21f45a0e0371537be5aef4d4e59351d7",
-    "lastHarvestedAt": "2026-12-19T04:16:42.498Z",
+    "contentHash": "6317320bc7a2e4ba13fab695ec90bc4433cf5bf8d4b32266149ca540d8eb8170",
+    "lastHarvestedAt": "2026-12-24T02:07:22.712Z",
     "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf": {
@@ -3893,10 +3893,10 @@
     "repository": "ClementTsang/bottom",
     "platform": "github",
     "sourceUrl": "https://github.com/ClementTsang/bottom",
-    "sourceVersion": "2dcc8f09",
+    "sourceVersion": "1181776d",
     "license": "MIT",
-    "contentHash": "dfcb2b25891d4915f21a94cda77ebfb444b7b5297e4a62a0a7c483984e1b3f43",
-    "lastHarvestedAt": "2026-12-23T10:15:21.952Z",
+    "contentHash": "a0af392d3267bea2d7c78acf16a754f77994bc2e7f2cf79e1505d727646632e8",
+    "lastHarvestedAt": "2026-12-24T02:07:24.921Z",
     "learningId": "learn-github-clementtsang-bottom"
   },
   "jhen0409-react-native-debugger": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T01:54:43.075Z",
+  "last_updated": "2026-12-24T02:07:38.297Z",
   "total_records": 4713,
   "domains": {
     "A": {
@@ -12454,8 +12454,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf-research-knowledge-intellig.md",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
-      "content_hash": "8a6352fe54e231c3a067c080b858377bcc5c27aa4e6c133ad38a10e0d08f7d4e",
-      "created_at": "2026-12-19T04:16:43.318Z"
+      "content_hash": "82e177bff673be2ce7e9a8d56a9ba9f0504e193fab10a425eb57c8fb9b54a11d",
+      "created_at": "2026-12-24T02:07:23.109Z"
     },
     "domain_intelligence-architecture-intelligence-grpc-grpc-rust-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-grpc-grpc-rust-core-invariants",
@@ -12508,8 +12508,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf-learnings-research-knowledg.md",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings",
-      "content_hash": "f6f44a1fb242794a2650916c7c6daf1050ba1ec5e20825abfd1c81873f2c6881",
-      "created_at": "2026-12-19T04:17:06.524Z"
+      "content_hash": "c67c1c588b5830248252227e953249b5ea7753fa582be95cc1a33415d41f1331",
+      "created_at": "2026-12-24T02:07:36.851Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants",
@@ -14104,8 +14104,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "9d128e6df144bfc0a6b12c972d580f8c35e583870b3e2392785a94d99b5eec13",
-      "created_at": "2026-12-23T21:33:11.452Z"
+      "content_hash": "6054fc46f9ce44356aae529a54b9cff5e685edfe980926077d50a799235f8665",
+      "created_at": "2026-12-24T02:07:38.297Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -22875,8 +22875,8 @@
       "title": "Architecture Intelligence: ClementTsang/bottom Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-architecture-intelligence-clementtsang-bottom-core-invariant.md",
       "repository": "ClementTsang/bottom",
-      "content_hash": "b4c7f15fdea9fe0c74f7a14211c76a0b5dd5557d9702f80ea8bcfae80a10fa15",
-      "created_at": "2026-12-23T10:15:22.653Z"
+      "content_hash": "f69591d7769a77d6e47835ee3bb7d8129bbf67421a5c7d5bee3d35441d6e7484",
+      "created_at": "2026-12-24T02:07:25.654Z"
     },
     "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants",
@@ -22884,8 +22884,8 @@
       "title": "Architecture Intelligence: clementtsang-bottom-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-learnings-architecture-intelligence-clementtsang-bottom-lear.md",
       "repository": "clementtsang-bottom-learnings",
-      "content_hash": "fd77032ed84561d7f38300154acf0df3fa4f343b128daef0d193919c8bf7d92c",
-      "created_at": "2026-12-23T10:15:36.758Z"
+      "content_hash": "8bb6f286ebad6b83f9f0a3a044263a2666175ed2bb68ecd61522d2f5fdc6f8e8",
+      "created_at": "2026-12-24T02:07:35.748Z"
     },
     "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants",

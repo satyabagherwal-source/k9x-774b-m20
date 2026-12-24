@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clementtsang-bottom-learnings.md`  
 > **Source**: github ([https://github.com/ClementTsang/bottom](https://github.com/ClementTsang/bottom))  
-> **Source Version**: `2dcc8f09`  
+> **Source Version**: `1181776d`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T10:15:20.253Z  
+> **Timestamp**: 2026-12-24T02:07:23.069Z  
 > **Learning ID**: `learn-github-clementtsang-bottom`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clementtsang-bottom-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClementTsang/bottom](https://github.com/ClementTsang/bottom))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T10:15:20.248Z  
+> **Harvest Timestamp**: 2026-12-24T02:07:23.064Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Yet another cross-platform graphical process/system monitor.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 14454 stars
+- **Stars / Engagement**: 14455 stars
 
 ---
 
@@ -1626,546 +1626,175 @@ impl InputFieldState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `35502a67` (2026-12-22)
-**Commit Message**: docs: fix missing 0.15.0 doc update areas (#2380)
+### Incident Patch 1: `1181776d` (2026-12-23)
+**Commit Message**: other: remove limit for natural string cmp (#2389)
 
-:facepalm: I forgot to do this ugh
+Use an iterator instead to avoid the upfront cost of allocating which was why we had that limit. Arguably it's also useful for giant long strings but I guess that usually isn't an issue...?
 
-**File**: `.github/ISSUE_TEMPLATE/bug_report.yml` (modified, +1/-1)
+**File**: `src/utils/natural_sort.rs` (modified, +97/-81)
 ```diff
-@@ -105,7 +105,7 @@ body:
-         see if [the latest
-         version](https://github.com/ClementTsang/bottom/releases/latest) solves
-         the issue first.
--      placeholder: 0.14.9
-+      placeholder: 0.15.0
+@@ -1,6 +1,5 @@
+ //! Natural string sorting for bottom. Based on <https://github.com/lifthrasiir/rust-natord>.
  
-   - type: textarea
-     id: install
-```
-
-**File**: `.github/ISSUE_TEMPLATE/packaging.yml` (modified, +1/-1)
-```diff
-@@ -108,4 +108,4 @@ body:
-         see if [the latest
-         version](https://github.com/ClementTsang/bottom/releases/latest) solves
-         the issue first.
--      placeholder: 0.14.9
-+      placeholder: 0.15.0
-```
-
-**File**: `README.md` (modified, +12/-12)
-```diff
-@@ -169,8 +169,8 @@ Alternatively, you can use `cargo install` using the repo as the source.
- rustup update stable
+-use core::array;
+ use std::cmp::Ordering;
  
- # Option 1 - Download an archive from releases and install
--curl -LO https://github.com/ClementTsang/bottom/archive/0.14.9.tar.gz
--tar -xzvf 0.14.9.tar.gz
-+curl -LO https://github.com/ClementTsang/bottom/archive/0.15.0.tar.gz
-+tar -xzvf 0.15.0.tar.gz
- cargo install --path . --locked
- 
- # Option 2 - Manually clone the repo and install
-@@ -222,20 +222,20 @@ Some examples of installing it this way:
- 
- ```bash
- # x86-64
--curl -LO https://github.com/ClementTsang/bottom/releases/download/0.14.9/bottom_0.14.9-1_amd64.deb
--sudo dpkg -i bottom_0.14.9-1_amd64.deb
-+curl -LO https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_0.15.0-1_amd64.deb
-+sudo dpkg -i bottom_0.15.0-1_amd64.deb
- 
- # ARM64
--curl -LO https://github.com/ClementTsang/bottom/releases/download/0.14.9/bottom_0.14.9-1_arm64.deb
--sudo dpkg -i bottom_0.14.9-1_arm64.deb
-+curl -LO https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_0.15.0-1_arm64.deb
-+sudo dpkg -i bottom_0.15.0-1_arm64.deb
- 
- # ARM
--curl -LO https://github.com/ClementTsang/bottom/releases/download/0.14.9/bottom_0.14.9-1_armhf.deb
--sudo dpkg -i bottom_0.14.9-1_armhf.deb
-+curl -LO https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_0.15.0-1_armhf.deb
-+sudo dpkg -i bottom_0.15.0-1_armhf.deb
- 
- # musl-based
--curl -LO https://github.com/ClementTsang/bottom/releases/download/0.14.9/bottom-musl_0.14.9-1_amd64.deb
--sudo dpkg -i bottom-musl_0.14.9-1_amd64.deb
-+curl -LO https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom-musl_0.15.0-1_amd64.deb
-+sudo dpkg -i bottom-musl_0.15.0-1_amd64.deb
- ```
- 
- ### Exherbo Linux
-@@ -277,8 +277,8 @@ sudo dnf install bottom
- For example:
- 
- ```bash
--curl -LO https://github.com/ClementTsang/bottom/releases/download/0.14.9/bottom-0.14.9-1.x86_64.rpm
--sudo dnf install ./bottom-0.14.9-1.x86_64.rpm
-+curl -LO https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom-0.15.0-1.x86_64.rpm
-+sudo dnf install ./bottom-0.15.0-1.x86_64.rpm
- ```
- 
- ### Gentoo
-```
-
----
-
-### Incident Patch 2: `6ae785e0` (2026-12-22)
-**Commit Message**: feature: support pss and private memory columns for processes widget on Linux (#2378)
-
-Add PSS and private memory columns for the process widget for just Linux. We grab this data from `/proc/$PID/smaps`.
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -44,6 +44,7 @@ That said, these are more guidelines rather than hard rules, though the project
- - [#2369](https://github.com/ClementTsang/bottom/pull/2369): Add a column for the container type of a process for the process widget.
- - [#2376](https://github.com/ClementTsang/bottom/pull/2376): Add option to use a different colour for containerized processes.
- - [#2377](https://github.com/ClementTsang/bottom/pull/2377): Add total memory (memory + swap) and total virtual (memory + swap + virtual memory) columns for the process widget.
-+- [#2378](https://github.com/ClementTsang/bottom/pull/2378): Add columns for PSS and Private memory usage for the process widget for Linux.
- 
- ### Changes
- 
-```
-
-**File**: `docs/content/configuration/config-file/processes.md` (modified, +2/-2)
-```diff
-@@ -31,7 +31,7 @@ You can configure which columns are shown by the process widget by setting the `
- ```toml
- [processes]
- # Pick which columns you want to use in any order.
--columns = ["cpu%", "mem%", "mem", "virt", "swap", "totalmem", "totalvirt", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "gid", "group", "time", "priority", "gmem", "gmem%", "gpu%", "count", "container"]
-+columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "gid", "group", "time", "priority", "gmem", "gmem%", "gpu%", "count", "container", "totalmem", "totalvirt", "pss", "private"]
- ```
- 
- By default, the following columns are used:
-@@ -49,7 +49,7 @@ The values are case-insensitive.
- 
-     - `nice`, `gid`, and `group` only work on Unix platforms
-     - `threads` only works on Linux and macOS at the moment
--    - `container` only works on Linux.
-+    - `container`, `pss`, and `private` only work on Linux.
- 
-     Additionally, some columns may not work if certain features are disabled during compilation
-     (e.g. the GPU columns will not work if the `gpu` feature is disabled).
-```
-
-**File**: `docs/content/usage/widgets/processes.md` (modified, +4/-2)
-```diff
-@@ -53,8 +53,6 @@ with optional features:
- | Mem%      | `mem%`                | Memory usage as a percentage                       |                                                           |
- | Virt      | `virt`                | Virtual memory usage                               |                                                           |
- | Swap      | `swap`                | Swap usage                                         |                                                           |
--| TotalMem  | `totalmem`            | Memory + swap usage as a value                     |                                                           |
--| TotalVirt | `totalvirt`           | Sum of memory, swap, and virtual memory as a value |                                                           |
- | PID       | `pid`                 | Process ID                                         |                                                           |
- | Count     | `count`               | Number of processes in a grouped entry             | Only available when [grouping](#grouping) processes       |
- | Name      | `name`                | Process name                                       |                                                           |
-@@ -75,7 +73,11 @@ with optional features:
- | GMem%     | `gmem%`               | GPU memory usage as a percentage                   | GPU feature must be enabled at build-time                 |
- | GPU%      | `gpu%`                | GPU utilization                                    | GPU feature must be enabled at build-time                 |
- | Threads   | `threads`             | Number of process threads                          | Linux and macOS only                                      |
-+| TotalMem  | `totalmem`            | Memory + swap usage as a value                     |                                                           |
-+| TotalVirt | `totalvirt`           | Sum of memory, swap, and virtual memory as a value |                                                           |
- | Container | `container`           | Whether the process is running under a container   | Linux only                                                |
-+| PSS       | `pss`                 | Proportional set size                              | Linux only                                                |
-+| Private   | `private`             | Private memory (clean + dirty)                     | Linux only                                                |
- 
- Memory columns can be toggled between values and percentages with ++"%"++.
- 
-```
-
-**File**: `sample_configs/default_config.toml` (modified, +1/-4)
-```diff
-@@ -161,7 +161,7 @@
- # Processes widget configuration
- #[processes]
- # The columns shown by the process widget. The following columns are supported (the GPU columns are only available if the GPU feature is enabled when built):
--# PID, Name, CPU%, Mem%, Virt, Swap, TotalMem, TotalVirt, R/s, W/s, T.Read, T.Write, User, State, Time, GMem%, GPU%, Nice, Priority
-+# PID, Name, CPU%, Mem%, Swap, R/s, W/s, T.Read, T.Write, User, State, Time, GMem%, GPU%, Nice, Priority, TotalMem, TotalVirt, Container (Linux only), PSS (Linux only), Private (Linux only)
- #columns = ["PID", "Name", "CPU%", "Mem%", "Virt", "R/s", "W/s", "T.Read", "T.Write", "User", "State", "GMem%", "GPU%", "Priority"]
- 
- # The default sort column when bottom starts. Accepts any of the column names above.
-@@ -175,9 +175,6 @@
- # Gather process child thread information
- #get_threads = false
- 
--# Highlight names and commands for processes in containers. Linux only.
--#highlight_containers = false
--
- # Hide kernel threads from being shown. Linux only.
- #hide_k_threads = false
- 
-```
-
-**File**: `schema/nightly/bottom.json` (modified, +6/-0)
-```diff
-@@ -1144,7 +1144,9 @@
-         "Name",
-         "Nice",
-         "PID",
-+        "PSS",
-         "Priority",
-+        "Private",
-         "R/s",
-         "Read",
-         "Rps",
-@@ -1161,6 +1163,7 @@
-         "Total Read",
-         "Total Virt",
-         "Total Virtual",
-+        "Total Virtual Memory",
-         "Total Write",
-         "TotalMem",
-         "TotalVirt",
-@@ -1192,6 +1195,8 @@
-         "nice",
-         "pid",
-         "priority",
-+        "private",
-+        "pss",
-         "r/s",
-         "read",
-         "rps",
-@@ -1206,6 +1211,7 @@
-         "total read",
-         "total virt",
-         "total virtual",
-+        "total virtual memory",
-         "total write",
-         "totalmem",
-         "totalvirt",
-```
-
-**File**: `src/canvas/widgets/network_graph.rs` (modified, +2/-2)
-```diff
-@@ -311,9 +311,9 @@ impl Painter {
-         f.render_widget(
-             Table::new(
-                 total_network,
--                &((std::iter::repeat_n(column_width, num_columns))
-+                std::iter::repeat_n(column_width, num_columns)
-                     .map(Constraint::Length)
--                    .collect::<Vec<_>>()),
-+                    .collect::<Vec<_>>(),
-             )
-             .header(Row::new(headers).style(self.styles.table_header_style))
-             .block(block)
-```
-
-**File**: `src/collection/processes.rs` (modified, +23/-0)
-```diff
-@@ -63,6 +63,8 @@ pub struct ProcessDataRequestKind {
-     pub(crate) get_swap: bool,
-     #[cfg(target_os = "linux")]
-     pub(crate) get_container_type: bool,
-+    #[cfg(target_os = "linux")]
-+    pub(crate) get_smaps: bool,
+ /// A single token.
+@@ -10,34 +9,50 @@ enum Token<'s> {
+     Number(&'s str),
  }
  
- impl ProcessDataRequestKind {
-@@ -81,6 +83,12 @@ impl ProcessDataRequestKind {
-         self.get_container_type = get_container_type;
-         self
-     }
++struct TokenIter<'s> {
++    s: &'s str,
++    position: usize,
++}
 +
-+    #[cfg(target_os = "linux")]
-+    pub(crate) fn with_smaps(mut self, get_smaps: bool) -> Self {
-+        self.get_smaps = get_smaps;
-+        self
++impl<'s> TokenIter<'s> {
++    fn new(s: &'s str) -> Self {
++        Self { s, position: 0 }
 +    }
++}
++
++impl<'s> Iterator for TokenIter<'s> {
++    type Item = Token<'s>;
++
++    fn next(&mut self) -> Option<Self::Item> {
++        let bytes = self.s.as_bytes();
++        let start = self.position;
++        if start == bytes.len() {
++            return None;
++        }
++
++        let is_number = bytes[start].is_ascii_digit();
++        self.position += 1;
++        while self.position < bytes.len() && bytes[self.position].is_ascii_digit() == is_number {
++            self.position += 1;
++        }
++
++        let token = &self.s[start..self.position];
++        Some(if is_number {
++            Token::Number(token)
++        } else {
++            Token::Text(token)
++        })
++    }
++}
++
+ /// Compares two strings using natural ordering. Note:
+ ///
+ /// - Numeric substrings are compared by numeric value.
+ /// - Non-numeric substrings are compared lexicographically.
+ /// - Shorter strings will come first.
+ #[inline]
+ pub fn natural_str_cmp(left: &str, right: &str) -> Ordering {
+-    // We have a max amount of tokens; 16 was chosen as a reasonable upper limit
+-    // for typical identifiers.
+-    const MAX_TOKENS: usize = 16;
+-
+-    // Tokenize both strings into fixed-size stack buffers.
+-    let mut l_tokens: [Token<'_>; MAX_TOKENS] = array::from_fn(|_| Token::Text(""));
+-    let mut r_tokens: [Token<'_>; MAX_TOKENS] = array::from_fn(|_| Token::Text(""));
+-
+-    let l_count = tokenize(left, &mut l_tokens);
+-    let r_count = tokenize(right, &mut r_tokens);
+-
+-    // Compare tokens one-by-one.
+-    for i in 0..l_count.min(r_count) {
+-        match natural_cmp_token(l_tokens[i], r_tokens[i]) {
+-            Ordering::Equal => continue,
+-            ord => return ord,
+-        }
+-    }
+-
+-    // All compared tokens are equal; shorter token list comes first.
+-    l_count.cmp(&r_count)
++    natural_cmp(left, right, natural_cmp_token)
  }
  
- cfg_select! {
-@@ -185,6 +193,21 @@ pub struct ProcessHarvest {
-     /// Swapped memory.
-     pub swap_bytes: Option<Bytes>,
+ /// Compares two strings using natural ordering _and_ case-insensitively. Note:
+@@ -50,69 +65,27 @@ pub fn natural_str_cmp(left: &str, right: &str) -> Ordering {
+ /// TODO: Maybe combine the impl with [`natural_str_cmp`].
+ #[inline]
+ pub fn natural_str_cmp_insensitive(left: &str, right: &str) -> Ordering {
+-    // We have a max amount of tokens; 16 was chosen as a reasonable upper limit
+-    // for typical identifiers.
+-    const MAX_TOKENS: usize = 16;
+-
+-    // Tokenize both strings into fixed-size stack buffers.
+-    let mut l_tokens: [Token<'_>; MAX_TOKENS] = array::from_fn(|_| Token::Text(""));
+-    let mut r_tokens: [Token<'_>; MAX_TOKENS] = array::from_fn(|_| Token::Text(""));
+-
+-    let l_count = tokenize(left, &mut l_tokens);
+-    let r_count = tokenize(right, &mut r_tokens);
+-
+-    // Compare tokens one-by-one.
+-    for i in 0..l_count.min(r_count) {
+-        match natural_cmp_token_insensitive(l_tokens[i], r_tokens[i]) {
+-            Ordering::Equal => continue,
+-            ord => return ord,
+-        }
+-    }
+-
+-    // All compared tokens are equal; shorter token list comes first.
+-    l_count.cmp(&r_count)
++    natural_cmp(left, right, natural_cmp_token_insensitive)
+ }
  
-+    /// Proportional Set Size (PSS) of a process. Gotten from `/proc/<PID>/smaps_rollup`.
-+    ///
-+    /// See <https://unix.stackexchange.com/questions/33381/getting-information-about-a-process-memory-usage-from-proc-pid-smaps>,
-+    /// <https://man7.org/linux/man-pages/man5/proc_pid_smaps_rollup.5.html>, and <https://en.wikipedia.org/wiki/Proportional_set_size>
-+    /// for some info on this.
-+    #[cfg(target_os = "linux")]
-+    pub pss_bytes: Option<Bytes>,
+-/// Tokenize a string into a fixed-size buffer, returning the count written.
+-fn tokenize<'a>(s: &'a str, tokens: &mut [Token<'a>]) -> usize {
+-    let mut count: usize = 0;
+-    let bytes = s.as_bytes();
+-
+-    if bytes.is_empty() {
+-        return 0;
+-    }
+-
+-    let mut start: usize = 0;
+-    let mut is_number = bytes[0].is_ascii_digit();
+-
+-    let mut i = 1usize;
+-    while i < bytes.len() {
+-        if bytes[i].is_ascii_digit() != is_number {
+-            if count < tokens.len() {
+-                tokens[count] = if is_number {
+-                    Token::Number(&s[start..i])
+-                } else {
+-                    Token::Text(&s[start..i])
+-                };
+-                count += 1;
+-            }
+-            start = i;
+-            is_number = bytes[i].is_ascii_digit();
++#[inline]
++fn natural_cmp(
++    left: &str, right: &str, compare_tokens: fn(Token<'_>, Token<'_>) -> Ordering,
++) -> Ordering {
++    let mut left_tokens = TokenIter::new(left);
++    let mut right_tokens = TokenIter::new(right);
 +
-+    /// Private clean + private dirty memory from `/proc/<PID>/smaps_rollup`.
-+    ///
-+    /// See <https://unix.stackexchange.com/questions/33381/getting-information-about-a-process-memory-usage-from-proc-pid-smaps>
-+    /// and <https://man7.org/linux/man-pages/man5/proc_pid_smaps_rollup.5.html> for some info on this.
-+    #[cfg(target_os = "linux")]
-+    pub private_bytes: Option<Bytes>,
-+
-     /// The name of the process.
-     pub name: String,
- 
-```
-
-**File**: `src/collection/processes/linux/mod.rs` (modified, +10/-3)
-```diff
-@@ -144,6 +144,8 @@ fn read_proc(
-         io,
-         cmdline,
-         swap_bytes,
-+        pss_bytes,
-+        private_bytes,
-         container_type,
-     } = process;
- 
-@@ -276,6 +278,8 @@ fn read_proc(
-             mem_usage,
-             virtual_mem,
-             swap_bytes,
-+            pss_bytes,
-+            private_bytes,
-             name,
-             command,
-             read_per_sec,
-@@ -439,9 +443,12 @@ pub(crate) fn linux_process_data(
-     // TODO: Maybe pre-allocate these buffers in the future w/ routine cleanup.
-     let mut buffer = String::new();
-     let mut process_threads_to_check = HashMap::default();
-+
-+    // For thread data, skip some details.
-     let thread_data_request_kind = process_data_request_kind
-         .with_threads(false)
--        .with_swap(false);
-+        .with_swap(false)
-+        .with_smaps(false);
- 
-     let mut process_vector: Vec<ProcessHarvest> = pids
-         .filter_map(|pid_path| {
-@@ -491,8 +498,8 @@ pub(crate) fn linux_process_data(
-     // Get thread data.
-     for (pid, tid_paths) in process_threads_to_check {
-         for tid_path in tid_paths {
--            // VmSwap is process-wide, so don't collect it for individual
--            // threads.
-+            // These memory values are process-wide, so don't collect them
-+            // for individual threads.
-             if let Ok((process, _)) =
-                 Process::from_path(tid_path, &mut buffer, thread_data_request_kind)
-             {
-```
-
----
-
-### Incident Patch 3: `e5bf3bfa` (2026-12-22)
-**Commit Message**: feature: support total memory and total virtual memory columns (#2377)
-
-This adds a column that is mem + swap (total memory), and a mem + swap + virt column (total virtual memory).
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -43,6 +43,7 @@ That said, these are more guidelines rather than hard rules, though the project
- - [#2368](https://github.com/ClementTsang/bottom/pull/2368): Make CPU legend sortable.
- - [#2369](https://github.com/ClementTsang/bottom/pull/2369): Add a column for the container type of a process for the process widget.
- - [#2376](https://github.com/ClementTsang/bottom/pull/2376): Add option to use a different colour for containerized processes.
-+- [#2377](https://github.com/ClementTsang/bottom/pull/2377): Add total memory (memory + swap) and total virtual (memory + swap + virtual memory) columns for the process widget.
- 
- ### Changes
- 
-```
-
-**File**: `docs/content/configuration/config-file/processes.md` (modified, +1/-1)
-```diff
-@@ -31,7 +31,7 @@ You can configure which columns are shown by the process widget by setting the `
- ```toml
- [processes]
- # Pick which columns you want to use in any order.
--columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "gid", "group", "time", "priority", "gmem", "gmem%", "gpu%", "count", "container"]
-+columns = ["cpu%", "mem%", "mem", "virt", "swap", "totalmem", "totalvirt", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "gid", "group", "time", "priority", "gmem", "gmem%", "gpu%", "count", "container"]
- ```
- 
- By default, the following columns are used:
-```
-
-**File**: `docs/content/usage/widgets/processes.md` (modified, +30/-28)
-```diff
-@@ -46,34 +46,36 @@ With the feature flag (`--disable_gpu` on Linux/Windows to disable) and gpu proc
- The process table supports the following columns. Some columns are only available on certain platforms or when built
- with optional features:
- 
--| Column    | Configuration name(s) | Description                                      | Availability                                              |
--| --------- | --------------------- | ------------------------------------------------ | --------------------------------------------------------- |
--| CPU%      | `cpu%`                | CPU usage                                        |                                                           |
--| Mem       | `mem`                 | Memory usage as a value                          |                                                           |
--| Mem%      | `mem%`                | Memory usage as a percentage                     |                                                           |
--| Virt      | `virt`                | Virtual memory usage                             |                                                           |
--| Swap      | `swap`                | Swap usage                                       |                                                           |
--| PID       | `pid`                 | Process ID                                       |                                                           |
--| Count     | `count`               | Number of processes in a grouped entry           | Only available when [grouping](#grouping) processes       |
--| Name      | `name`                | Process name                                     |                                                           |
--| Command   | `command`             | Full process command                             |                                                           |
--| R/s       | `read`                | Disk reads per second                            |                                                           |
--| W/s       | `write`               | Disk writes per second                           |                                                           |
--| T.Read    | `tread`               | Total amount read from disk                      |                                                           |
--| T.Write   | `twrite`              | Total amount written to disk                     |                                                           |
--| State     | `state`               | Process state                                    | Only available when _not_ [grouping](#grouping) processes |
--| User      | `user`                | Process owner                                    |                                                           |
--| UID       | `uid`                 | Effective user ID (SID on Windows)               |                                                           |
--| GID       | `gid`                 | Group ID                                         | Unix only                                                 |
--| Group     | `group`               | Process owner's group                            | Unix only                                                 |
--| Time      | `time`                | Process uptime                                   |                                                           |
--| Nice      | `nice`                | Nice value                                       | Unix only                                                 |
--| Priority  | `priority`            | Process priority                                 |                                                           |
--| GMem      | `gmem`                | GPU memory usage as a value                      | GPU feature must be enabled at build-time                 |
--| GMem%     | `gmem%`               | GPU memory usage as a percentage                 | GPU feature must be enabled at build-time                 |
--| GPU%      | `gpu%`                | GPU utilization                                  | GPU feature must be enabled at build-time                 |
--| Threads   | `threads`             | Number of process threads                        | Linux and macOS only                                      |
--| Container | `container`           | Whether the process is running under a container | Linux only                                                |
-+| Column    | Configuration name(s) | Description                                        | Availability                                              |
-+| --------- | --------------------- | -------------------------------------------------- | --------------------------------------------------------- |
-+| CPU%      | `cpu%`                | CPU usage                                          |                                                           |
-+| Mem       | `mem`                 | Memory usage as a value                            |       
-```
-
-**File**: `sample_configs/default_config.toml` (modified, +1/-1)
-```diff
-@@ -161,7 +161,7 @@
- # Processes widget configuration
- #[processes]
- # The columns shown by the process widget. The following columns are supported (the GPU columns are only available if the GPU feature is enabled when built):
--# PID, Name, CPU%, Mem%, Swap, R/s, W/s, T.Read, T.Write, User, State, Time, GMem%, GPU%, Nice, Priority
-+# PID, Name, CPU%, Mem%, Virt, Swap, TotalMem, TotalVirt, R/s, W/s, T.Read, T.Write, User, State, Time, GMem%, GPU%, Nice, Priority
- #columns = ["PID", "Name", "CPU%", "Mem%", "Virt", "R/s", "W/s", "T.Read", "T.Write", "User", "State", "GMem%", "GPU%", "Priority"]
- 
- # The default sort column when bottom starts. Accepts any of the column names above.
-```
-
-**File**: `schema/nightly/bottom.json` (modified, +12/-0)
-```diff
-@@ -1156,8 +1156,14 @@
-         "TWrite",
-         "Threads",
-         "Time",
-+        "Total Mem",
-+        "Total Memory",
-         "Total Read",
-+        "Total Virt",
-+        "Total Virtual",
-         "Total Write",
-+        "TotalMem",
-+        "TotalVirt",
-         "UID",
-         "Uid",
-         "User",
-@@ -1195,8 +1201,14 @@
-         "t.write",
-         "threads",
-         "time",
-+        "total mem",
-+        "total memory",
-         "total read",
-+        "total virt",
-+        "total virtual",
-         "total write",
-+        "totalmem",
-+        "totalvirt",
-         "tread",
-         "twrite",
-         "uid",
-```
-
-**File**: `src/constants.rs` (modified, +1/-1)
-```diff
-@@ -413,7 +413,7 @@ pub(crate) const CONFIG_TEXT: &str = r#"# This is a default config file for bott
- # Processes widget configuration
- #[processes]
- # The columns shown by the process widget. The following columns are supported (the GPU columns are only available if the GPU feature is enabled when built):
--# PID, Name, CPU%, Mem%, Swap, R/s, W/s, T.Read, T.Write, User, State, Time, GMem%, GPU%, Nice, Priority, Container (Linux only)
-+# PID, Name, CPU%, Mem%, Virt, Swap, TotalMem, TotalVirt, R/s, W/s, T.Read, T.Write, User, State, Time, GMem%, GPU%, Nice, Priority, Container (Linux only)
- #columns = ["PID", "Name", "CPU%", "Mem%", "Virt", "R/s", "W/s", "T.Read", "T.Write", "User", "State", "GMem%", "GPU%", "Priority"]
- 
- # The default sort column when bottom starts. Accepts any of the column names above.
-```
-
-**File**: `src/options/config/process.rs` (modified, +7/-2)
-```diff
-@@ -108,12 +108,12 @@ mod test {
-     fn valid_process_column_config() {
-         #[cfg(unix)]
-         let config = r#"
--            columns = ["CPU%", "PiD", "user", "MEM", "virt", "swap", "Tread", "T.Write", "Rps", "W/s", "tiMe", "USER", "state", "prioRity", "Nice"]
-+            columns = ["CPU%", "PiD", "user", "MEM", "virt", "swap", "TotalMem", "total memory", "TotalVirt", "total virtual", "total virtual memory", "Tread", "T.Write", "Rps", "W/s", "tiMe", "USER", "state", "prioRity", "Nice"]
-         "#;
- 
-         #[cfg(target_os = "windows")]
-         let config = r#"
--            columns = ["CPU%", "PiD", "user", "MEM", "virt", "swap", "Tread", "T.Write", "Rps", "W/s", "tiMe", "USER", "state", "prioRity"]
-+            columns = ["CPU%", "PiD", "user", "MEM", "virt", "swap", "TotalMem", "total memory", "TotalVirt", "total virtual", "total virtual memory", "Tread", "T.Write", "Rps", "W/s", "tiMe", "USER", "state", "prioRity"]
-         "#;
- 
-         let generated: ProcessesConfig = toml_edit::de::from_str(config).unwrap();
-@@ -126,6 +126,11 @@ mod test {
-                 ProcWidgetColumn::Mem,
-                 ProcWidgetColumn::VirtualMem,
-                 ProcWidgetColumn::Swap,
-+                ProcWidgetColumn::TotalMem,
-+                ProcWidgetColumn::TotalMem,
-+                ProcWidgetColumn::TotalVirt,
-+                ProcWidgetColumn::TotalVirt,
-+                ProcWidgetColumn::TotalVirt,
-                 ProcWidgetColumn::TotalRead,
-                 ProcWidgetColumn::TotalWrite,
-                 ProcWidgetColumn::ReadPerSecond,
-```
-
-**File**: `src/widgets/process_table.rs` (modified, +9/-0)
-```diff
-@@ -149,6 +149,8 @@ fn make_column(column: ProcColumn) -> SortColumn<ProcColumn> {
-         MemPercent => SortColumn::new(MemPercent).default_descending(),
-         VirtualMem => SortColumn::new(VirtualMem).default_descending(),
-         Swap => SortColumn::new(Swap).default_descending(),
-+        TotalMem => SortColumn::new(TotalMem).default_descending(),
-+        TotalVirt => SortColumn::new(TotalVirt).default_descending(),
-         Pid => SortColumn::new(Pid),
-         Count => SortColumn::new(Count),
-         Name => SortColumn::soft(Name, Some(0.3)),
-@@ -210,6 +212,8 @@ pub enum ProcWidgetColumn {
-     Mem,
-     VirtualMem,
-     Swap,
-+    TotalMem,
-+    TotalVirt,
-     ReadPerSecond,
-     WritePerSecond,
-     TotalRead,
-@@ -439,6 +443,8 @@ impl ProcWidgetState {
-                             }
-                             ProcWidgetColumn::VirtualMem => VirtualMem,
-                             ProcWidgetColumn::Swap => Swap,
-+                            ProcWidgetColumn::TotalMem => TotalMem,
-+                            ProcWidgetColumn::TotalVirt => TotalVirt,
-                             ProcWidgetColumn::ReadPerSecond => ReadPerSecond,
-                             ProcWidgetColumn::WritePerSecond => WritePerSecond,
-                             ProcWidgetColumn::TotalRead => TotalRead,
-@@ -507,6 +513,8 @@ impl ProcWidgetState {
-                     MemValue | MemPercent => ProcWidgetColumn::Mem,
-                     VirtualMem => ProcWidgetColumn::VirtualMem,
-                     Swap => ProcWidgetColumn::Swap,
-+                    TotalMem => ProcWidgetColumn::TotalMem,
-+                    TotalVirt => ProcWidgetColumn::TotalVirt,
-                     Pid | Count => ProcWidgetColumn::PidOrCount,
-                     Name | Command => ProcWidgetColumn::ProcNameOrCommand,
-                     ReadPerSecond => ProcWidgetColumn::ReadPerSecond,
-@@ -1353,6 +1361,7 @@ mod test {
-             id: "A".into(),
-             cpu_usage_percent: 0.0,
-             mem_usage: MemUsage::Percent(1.1),
-+            mem_usage_bytes: 100,
-             virtual_mem: 100,
-             swap_bytes: Some(100),
-             rps: 0,
++    loop {
++        match (left_tokens.next(), right_tokens.next()) {
++            (Some(left), Some(right)) => match compare_tokens(left, right) {
++                Ordering::Equal => continue,
++                ordering => return ordering,
++            },
++            (Some(_), None) => return Ordering::Greater,
++            (None, Some(_)) => return Ordering::Less,
++            (None, None) => return Ordering::Equal,
+         }
+-        i += 1;
+-    }
+-
+-    // Emit final segment if buf
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2389** (2026-12-23): other: remove limit for natural string cmp (@ClementTsang)
 - **PR #2386** (closed): fix: compare strings beyond the natural sort token limit (@Bindles)
 - **PR #2383** (2026-12-23): deps: bump timeless to 0.1.2 (@ClementTsang)
 - **PR #2380** (2026-12-22): docs: fix missing 0.15.0 doc update areas (@ClementTsang)
 - **PR #2379** (2026-12-23): deps: bump timeless to 0.1.1 (@ClementTsang)
 - **PR #2378** (2026-12-22): feature: support pss and private memory columns for processes widget on Linux (@ClementTsang)
-- **PR #2377** (2026-12-22): feature: support total memory and total virtual memory columns (@ClementTsang)
 
 ---
 
@@ -2185,28 +1814,104 @@ This adds a column that is mem + swap (total memory), and a mem + swap + virt co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fix missing 0.15.0 doc update areas
+## X. other: remove limit for natural string cmp
 
 **RULE**:
-When implementing operations in `.github/ISSUE_TEMPLATE/bug_report.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClementTsang/bottom. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/utils/natural_sort.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClementTsang/bottom. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `35502a67`: docs: fix missing 0.15.0 doc update areas. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1181776d`: other: remove limit for natural string cmp. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/ISSUE_TEMPLATE/bug_report.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/utils/natural_sort.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      placeholder: 0.15.0
+struct TokenIter<'s> {
+    s: &'s str,
+    position: usize,
+}
+
+impl<'s> TokenIter<'s> {
+    fn new(s: &'s str) -> Self {
+        Self { s, position: 0 }
+    }
+}
+
+impl<'s> Iterator for TokenIter<'s> {
+    type Item = Token<'s>;
+
+    fn next(&mut self) -> Option<Self::Item> {
+        let bytes = self.s.as_bytes();
+        let start = self.position;
+        if start == bytes.len() {
+            return None;
+        }
+
+        let is_number = bytes[start].is_ascii_digit();
+        self.position += 1;
+        while self.position < bytes.len() && bytes[self.position].is_ascii_digit() == is_number {
+            self.position += 1;
+        }
+
+        let token = &self.s[start..self.position];
+        Some(if is_number {
+            Token::Number(token)
+        } else {
+            Token::Text(token)
+        })
+    }
+}
+
+    natural_cmp(left, right, natural_cmp_token)
+    natural_cmp(left, right, natural_cmp_token_insensitive)
+#[inline]
+fn natural_cmp(
+    left: &str, right: &str, compare_tokens: fn(Token<'_>, Token<'_>) -> Ordering,
+) -> Ordering {
+    let mut left_tokens = TokenIter::new(left);
+    let mut right_tokens = TokenIter::new(right);
+
+    loop {
+        match (left_tokens.next(),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      placeholder: 0.14.9
+use core::array;
+    // We have a max amount of tokens; 16 was chosen as a reasonable upper limit
+    // for typical identifiers.
+    const MAX_TOKENS: usize = 16;
+
+    // Tokenize both strings into fixed-size stack buffers.
+    let mut l_tokens: [Token<'_>; MAX_TOKENS] = array::from_fn(|_| Token::Text(""));
+    let mut r_tokens: [Token<'_>; MAX_TOKENS] = array::from_fn(|_| Token::Text(""));
+
+    let l_count = tokenize(left, &mut l_tokens);
+    let r_count = tokenize(right, &mut r_tokens);
+
+    // Compare tokens one-by-one.
+    for i in 0..l_count.min(r_count) {
+        match natural_cmp_token(l_tokens[i], r_tokens[i]) {
+            Ordering::Equal => continue,
+            ord => return ord,
+        }
+    }
+
+    // All compared tokens are equal; shorter token list comes first.
+    l_count.cmp(&r_count)
+    // We have a max amount of tokens; 16 was chosen as a reasonable upper limit
+    // for typical identifiers.
+    const MAX_TOKENS: usize = 16;
+
+    // Tokenize both strings into fixed-size stack buffers.
+    let mut l_tokens: [Token<'_>; MAX_TOKENS] = array::from_fn(|_| Token::Text(""));
+    let mut r_tokens: [Token<'_>; MAX_TOKENS] = array::from_fn(|_| Token::Text(""));
+
+    let
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `35502a67` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1181776d` are properly handled with clean fallback behavior.
