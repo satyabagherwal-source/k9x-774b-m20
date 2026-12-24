@@ -21688,3 +21688,6 @@ Every entry in this ledger must capture:
 | `learn-github-mikepenz-aboutlibraries` | `https://github.com/mikepenz/AboutLibraries` | `836f0e52` | Multi-dimensional audit evidence | 2026-12-24T20:13:30.580Z |
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `f6c9fad8` | Multi-dimensional audit evidence | 2026-12-24T20:13:34.004Z |
 | `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `0a7e8df5` | Multi-dimensional audit evidence | 2026-12-24T20:13:39.706Z |
+| `learn-huggingface-jialinyyzz-humanizer` | `https://huggingface.co/jialinyyzz/humanizer` | `hf-jialiny` | Multi-dimensional audit evidence | 2026-12-24T20:25:00.590Z |
+| `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `e5d2c97f` | Multi-dimensional audit evidence | 2026-12-24T20:25:11.426Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `200685dc` | Multi-dimensional audit evidence | 2026-12-24T20:25:17.548Z |

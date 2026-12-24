@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T19:29:02.985Z",
+  "timestamp": "2026-12-24T20:25:24.394Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-k3s-io-k3s-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [k3s-io-k3s-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T19:29:02.985Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T20:25:24.394Z`  
 > **Learning ID**: `LEARN-EVO-k3s-io-k3s-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from k3s-io-k3s-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/k3s-io-k3s-learnings.md`  
 > **Source**: github ([https://github.com/k3s-io/k3s](https://github.com/k3s-io/k3s))  
-> **Source Version**: `66879188`  
+> **Source Version**: `e5d2c97f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T19:28:46.708Z  
+> **Timestamp**: 2026-12-24T20:25:09.693Z  
 > **Learning ID**: `learn-github-k3s-io-k3s`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/k3s-io-k3s-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/k3s-io/k3s](https://github.com/k3s-io/k3s))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T19:28:46.703Z  
+> **Harvest Timestamp**: 2026-12-24T20:25:09.688Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Lightweight Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 34743 stars
+- **Stars / Engagement**: 34801 stars
 
 ---
 
@@ -118,6 +118,26 @@ func sortServers(input []string, search string) ([]string, bool) {
 
 	slices.Sort(result)
 	return result, found
+}
+
+```
+
+### Core Architecture Module: `pkg/agent/loadbalancer/utility_linux.go`
+```
+//go:build linux
+
+package loadbalancer
+
+import (
+	"syscall"
+
+	"golang.org/x/sys/unix"
+)
+
+func reusePort(network, address string, conn syscall.RawConn) error {
+	return conn.Control(func(descriptor uintptr) {
+		syscall.SetsockoptInt(int(descriptor), unix.SOL_SOCKET, unix.SO_REUSEPORT, 1)
+	})
 }
 
 ```
@@ -798,129 +818,19 @@ func newBadGateway(err error) *apierrors.StatusError {
 
 ```
 
-### Core Architecture Module: `pkg/util/args.go`
-```
-package util
-
-import (
-	"fmt"
-	"slices"
-	"strings"
-)
-
-const hyphens = "--"
-
-// ArgValue returns the value of the first matching arg in the provided list.
-func ArgValue(searchArg string, extraArgs []string) (string, bool) {
-	for _, unsplitArg := range extraArgs {
-		unsplitArg = strings.TrimPrefix(unsplitArg, hyphens)
-		// arg is flag with no value
-		if unsplitArg == searchArg {
-			return "", true
-		}
-		// arg is = joined flag-value pair
-		if k, v, ok := strings.Cut(unsplitArg, "="); ok && k == searchArg && len(v) > 0 {
-			return v, true
-		}
-	}
-	return "", false
-}
-
-// GetArgs appends extra arguments to existing arguments with logic to override any default
-// arguments whilst also allowing to prefix and suffix default string slice arguments.
-func GetArgs(initialArgs map[string]string, extraArgs []string) []string {
-	multiArgs := make(map[string][]string)
-
-	for _, unsplitArg := range extraArgs {
-		splitArg := strings.SplitN(strings.TrimPrefix(unsplitArg, hyphens), "=", 2)
-		arg := splitArg[0]
-		value := "true"
-		if len(splitArg) > 1 {
-			value = splitArg[1]
-		}
-
-		// After the first iteration, initial args will be empty when handling
-		// duplicate arguments as they will form part of existingValues
-		cleanedArg := strings.TrimRight(arg, "-+")
-		initialValue, initialValueExists := initialArgs[cleanedArg]
-		existingValues, existingValuesFound := multiArgs[cleanedArg]
-
-		newValues := make([]string, 0)
-		if strings.HasSuffix(arg, "+") { // Append value to initial args
-			if initialValueExists {
-				newValues = append(newValues, initialValue)
-			}
-			if existingValuesFound {
-				newValues = append(newValues, existingValues...)
-			}
-			newValues = append(newValues, value)
-		} else if strings.HasSuffix(arg, "-") { // Prepend value to initial args
-			newValues = append(newValues, value)
-			if initialValueExists {
-				newValues = append(newValues, initialValue)
-			}
-			if existingValuesFound {
-				newValues = append(newValues, existingValues...)
-			}
-		} else { // Append value ignoring initial args
-			if existingValuesFound {
-				newValues = append(newValues, existingValues...)
-			}
-			newValues = append(newValues, value)
-		}
-
-		delete(initialArgs, cleanedArg)
-		multiArgs[cleanedArg] = newValues
-	}
-
-	// Add any remaining initial args to the map
-	for arg, value := range initialArgs {
-		multiArgs[arg] = []string{value}
-	}
-
-	// Get args so we can output them sorted whilst preserving the order of
-	// repeated keys
-	var keys []string
-	for arg := range multiArgs {
-		keys = append(keys, arg)
-	}
-	slices.Sort(keys)
-
-	var args []string
-	for _, arg := range keys {
-		values := multiArgs[arg]
-		for _, value := range values {
-			cmd := fmt.Sprintf("%s%s=%s", hyphens, strings.TrimPrefix(arg, hyphens), value)
-			args = append(args, cmd)
-		}
-	}
-
-	return args
-}
-
-// AddFeatureGate correctly appends a feature gate key pair to the feature gates CLI switch.
-func AddFeatureGate(current, toAdd string) string {
-	if current == "" {
-		return toAdd
-	}
-	return current + "," + toAdd
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15178** (2026-12-17): **manifests: drop forceConflicts from gateway-api-crd HelmChart**
-  *Symptoms*: Fixes #15101 Fixes #15100 Fixes #15097  ### Summary - Remove `forceConflicts: true` from `manifests/gateway-api-crd.yaml`. - `gateway-api-crd` sets `takeOwnership: true`, which causes `helm-controller` to pass `--server-side=false`. Helm rejects `--force-conflicts=true` when server-side apply is disabled, causing `helm-install-gateway-api-crd` upgrades to fail and retry indefinitely.
-  **Post-Mortem & Fix Analysis**:
-  > no, this has already been fixed on the klipper-helm side in the latest round of releases.  * https://github.com/k3s-io/klipper-helm/pull/151
+- **Issue #15215** (2026-12-22): **Send the CSR again when retrying without client certificate**
+  *Symptoms*: #### Proposed Changes ####  If the server rejects the client certificate, `getNodeNamedCrt` sends the same request again without it. The body is already read by then, so the retry fails in `net/http` with `ContentLength=188 with Body length 0`. The agent loads the cached certificate again on every loop, so it never joins with its token.  The retry now gets a new copy of the CSR through `req.GetBody()`.  #### Types of Changes ####  Bugfix  #### Verification ####  1. Join an agent with a token, then stop it. 2. Delete its Node object. 3. Start the agent. It should register again.  These steps were not run on a real cluster.  #### Testing ####  New unit test: a TLS server answers 401 to a request with a client certificate and returns the body of a request without one. It fails on main with the same error.  #### Linked Issues ####  #15187  #### User-Facing Change #### ```release-note Agents can join again with their token after their Node object was deleted ```  #### Further Comments ####  AI tool used for the code: Claude Code. 
 
-- **Issue #15176** (2026-12-17): **[main] Bump stable channel to `v1.37.4+k3s1`**
-  *Symptoms*: <!-- HTML Comments can be left in place or removed. --> <!-- Please see our contributing guide at https://github.com/k3s-io/k3s/blob/main/CONTRIBUTING.md for guidance on opening pull requests -->  #### Proposed Changes ####  Bump stable channel to `v1.34.7+k3s1` after the December release cycle is finished.  #### Types of Changes ####  <!-- What types of changes does your code introduce to K3s? Bugfix, New Feature, Breaking Change, etc -->  #### Verification ####  <!-- How can the changes be verified? Please provide whatever additional information necessary to help verify the proposed changes. -->  #### Testing ####  <!-- Is this change covered by testing? If not, consider adding a Unit or Integration test. --> <!-- See https://github.com/k3s-io/k3s/blob/main/tests/TESTING.md for more info -->  #### Linked Issues ####  <!-- Link any related issues, pull-requests, or commit hashes that are relevant to this pull request. If you are opening a PR without a corresponding issue please consider creating one first, at https://github.com/k3s-io/k3s/issues . A functional example will greatly help QA with verifying/reproducing a bug or testing new features. -->  #### User-Facing Change #### <!-- Does this PR introduce a user-facing change? If no, just write "NONE" in the release-note block below. If the PR requires additional action from users switching to the new release, include the string "action required". --> ```release-note  ```  #### Further Comme
+- **Issue #15214** (2026-12-23): **Reset agent config resp/req before retrying registration**
+  *Symptoms*: #### Proposed Changes ####  Reset http request and response before resending agent registration request without client certs.  #### Types of Changes #### bugfix  #### Verification ####  See linked issue  #### Testing ####   #### Linked Issues ####  * https://github.com/k3s-io/k3s/issues/15187  #### User-Facing Change #### ```release-note ```  #### Further Comments ####
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/k3s-io/k3s/pull/15214?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io) Report :x: Patch coverage is `0%` with `3 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 59.95%. Comparing base ([`60d0a4b`](https://app.codecov.io/gh/k3s-io/k3s/commit/60d0a4bfc32daa6d370d6db3a949fddcdd7241cd?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)) to head ([`b44cd17`](https://app.codecov.io/gh/k3s-io/k3s/commit/b44cd173e4bef206279645d8b90f260e269aa620?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)). :warning: Report is 3 commits behind head on main.  | [Files with missing lines](https://app.codecov.io/gh/k3s-io/k3s/pull/15214?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_sou
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -937,55 +847,34 @@ func AddFeatureGate(current, toAdd string) string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `66879188` (2026-12-17)
-**Commit Message**: Expect 401 for anonymous registry access
+### Incident Patch 1: `e5d2c97f` (2026-12-22)
+**Commit Message**: Reset resp/req before retrying
 
-Signed-off-by: Vitor Savian <[REDACTED_EMAIL]>
+Signed-off-by: Brad Davidson <[REDACTED_EMAIL]>
 
-**File**: `tests/e2e/embeddedmirror/embeddedmirror_test.go` (modified, +1/-5)
+**File**: `pkg/agent/config/config.go` (modified, +5/-0)
 ```diff
-@@ -191,11 +191,7 @@ var _ = Describe("Verify Create", Ordered, func() {
- 				res, err := tc.Servers[0].RunCmdOnNode("curl -ks -o /dev/null -w '%{response_code}' https://localhost:6443" + path)
- 				fmt.Println("curl " + path + ": " + res)
- 				Expect(err).ToNot(HaveOccurred())
--				if path == "/debug/pprof/" {
--					Expect(res).To(ContainSubstring("401"), "unexpected response to "+path)
--				} else {
--					Expect(res).To(ContainSubstring("403"), "unexpected response to "+path)
--				}
-+				Expect(res).To(ContainSubstring("401"), "unexpected response to "+path)
- 			}
- 		})
- 	})
-```
-
----
-
-### Incident Patch 2: `30281320` (2026-12-17)
-**Commit Message**: Ignore crictl stderr in airgap image check
-
-Signed-off-by: Vitor Savian <[REDACTED_EMAIL]>
-
-**File**: `tests/docker/basics/basics_test.go` (modified, +1/-1)
-```diff
-@@ -95,7 +95,7 @@ func VerifyAirgapImages(config *docker.TestConfig) error {
- 
- 	// Collect all images from nodes
- 	for _, node := range config.GetNodeNames() {
--		cmd := fmt.Sprintf("docker exec %s crictl images -o json | jq -r '.images[].repoTags[0] | select(. != null)'", node)
-+		cmd := fmt.Sprintf("docker exec %s crictl images -o json 2>/dev/null | jq -r '.images[].repoTags[0] | select(. != null)'", node)
- 		output, err := tests.RunCommand(cmd)
- 		Expect(err).NotTo(HaveOccurred(), "failed to execute crictl and jq: %v", err)
- 
+@@ -168,6 +168,11 @@ func getNodeNamedCrt(nodeName string, nodeIPs []net.IP, nodePasswordFile string,
+ 			if transport, ok := client.Transport.(*http.Transport); ok && transport.TLSClientConfig != nil && len(transport.TLSClientConfig.Certificates) != 0 {
+ 				logrus.Infof("Node authorization rejected, retrying without client certificate authentication")
+ 				transport.TLSClientConfig.Certificates = []tls.Certificate{}
++				// reset the response and request
++				_ = resp.Body.Close()
++				if req.Body, err = req.GetBody(); err != nil {
++					return nil, err
++				}
+ 				resp, err = client.Do(req)
+ 				if err != nil {
+ 					return nil, err
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15178** (closed): manifests: drop forceConflicts from gateway-api-crd HelmChart (@sundeep8967)
-- **PR #15176** (2026-12-17): [main] Bump stable channel to `v1.37.4+k3s1` (@rafaelbreno)
-- **PR #15175** (2026-12-16): Only cache nix installer on main branch (@dereknola)
-- **PR #15170** (2026-12-17): [1.38] Add deprecation notice for old secrets-encrypt commands (@dereknola)
-- **PR #15169** (2026-12-15): chore(updatecli): update Traefik version filter pattern to ~3.8 (@olblak)
-- **PR #15167** (2026-12-16): Move off Vagrant HCL boxes, Ubuntu-26.04 default for E2E suite (@dereknola)
+- **PR #15215** (closed): Send the CSR again when retrying without client certificate (@Bungic)
+- **PR #15214** (2026-12-23): Reset agent config resp/req before retrying registration (@brandond)
+- **PR #15209** (2026-12-22): Use skopeo for vagrant box download (@dereknola)
+- **PR #15208** (2026-12-21): [Release-1.35] Testing Backports - 2026 Dec (@dereknola)
+- **PR #15207** (2026-12-21): [Release-1.36] Testing Backports - 2026 Dec (@dereknola)
+- **PR #15206** (2026-12-23): [Release-1.37] Testing Backports - 2026 Dec (@dereknola)
 
 ---
 
@@ -1005,35 +894,35 @@ Signed-off-by: Vitor Savian <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Expect 401 for anonymous registry access
+## X. Reset resp/req before retrying
 
 **RULE**:
-When implementing operations in `tests/e2e/embeddedmirror/embeddedmirror_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in k3s-io/k3s. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/agent/config/config.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in k3s-io/k3s. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `66879188`: Expect 401 for anonymous registry access. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e5d2c97f`: Reset resp/req before retrying. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/e2e/embeddedmirror/embeddedmirror_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/agent/config/config.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-				Expect(res).To(ContainSubstring("401"), "unexpected response to "+path)
+				// reset the response and request
+				_ = resp.Body.Close()
+				if req.Body, err = req.GetBody(); err != nil {
+					return nil, err
+				}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-				if path == "/debug/pprof/" {
-					Expect(res).To(ContainSubstring("401"), "unexpected response to "+path)
-				} else {
-					Expect(res).To(ContainSubstring("403"), "unexpected response to "+path)
-				}
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `66879188` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e5d2c97f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -85,8 +85,8 @@
     "sourceUrl": "https://huggingface.co/jialinyyzz/humanizer",
     "sourceVersion": "hf-jialinyyzz-humanizer",
     "license": "Open-Source",
-    "contentHash": "0d64512960c546dcef09c71321a24d536390102b4d24e848c413ece165014c20",
-    "lastHarvestedAt": "2026-12-19T21:33:25.612Z",
+    "contentHash": "4f84630252593641f9e47bdbb34112fd9c391ba3139317adf52294d61287218b",
+    "lastHarvestedAt": "2026-12-24T20:25:00.590Z",
     "learningId": "learn-huggingface-jialinyyzz-humanizer"
   },
   "hf-autotrust-jev-27b-vl": {
@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "2da943a6",
+    "sourceVersion": "200685dc",
     "license": "Apache-2.0",
-    "contentHash": "7f60c7d9fdb2d9c8667571fd2b44ba20d2986fa4d73aa7683178a84263ed688b",
-    "lastHarvestedAt": "2026-12-23T04:21:06.122Z",
+    "contentHash": "43fa918c70f3e948312e2302d45ec672e3effbe307e689fccd7ff976f647fbee",
+    "lastHarvestedAt": "2026-12-24T20:25:17.548Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {
@@ -6313,10 +6313,10 @@
     "repository": "k3s-io/k3s",
     "platform": "github",
     "sourceUrl": "https://github.com/k3s-io/k3s",
-    "sourceVersion": "9c065849",
+    "sourceVersion": "e5d2c97f",
     "license": "Apache-2.0",
-    "contentHash": "0dbd12b43becbe3a4d0c05c6340b549c0a05f0cd3bf5345b39fd516fa28f1f98",
-    "lastHarvestedAt": "2026-12-23T13:25:55.785Z",
+    "contentHash": "0623f1a4f605b371a63351ec9fac9742695593a7b67894c13904ce2dd3df2731",
+    "lastHarvestedAt": "2026-12-24T20:25:11.426Z",
     "learningId": "learn-github-k3s-io-k3s"
   },
   "open-source-legal-opencontracts": {

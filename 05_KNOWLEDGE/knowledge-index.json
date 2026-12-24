@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T20:13:50.769Z",
+  "last_updated": "2026-12-24T20:25:27.322Z",
   "total_verified_learnings": 9405,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40599,
+  "total_items": 40603,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112658,10 +112658,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clickhouse-clickhouse-technical-construction-intelligence-clickhouse-clickhouse-.md",
       "title": "Technical Construction Intelligence: ClickHouse/ClickHouse Core Invariants",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "88ac4462",
-      "content_hash": "ce411e88cdd3e66a255d4fe0f923212f80297d2e39721c1bfb6d855db4e4d88d",
+      "source_version": "200685dc",
+      "content_hash": "39dea8231763805daad250b1d35d02310b09b304488c9d3a2f642db73c6080a3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T10:36:05.217Z"
+      "persisted_at": "2026-12-24T20:25:18.331Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clickhouse-clickhouse": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clickhouse-clickhouse",
@@ -112670,10 +112670,10 @@
       "relative_path": "08_VERIFICATION/clickhouse-clickhouse-verification-protocol-empirical-defect-shield-for-clickhou.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClickHouse/ClickHouse",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "2da943a6",
-      "content_hash": "c978fe1ec88802440ce3fd6360aa6d4964cc505e47aa7280c8254927bef89996",
+      "source_version": "200685dc",
+      "content_hash": "d4ee224187636aa08161dbb151fff1cdc84677c5350604eb0f82009f89ad47fc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T04:21:07.535Z"
+      "persisted_at": "2026-12-24T20:25:18.724Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants",
@@ -219227,8 +219227,8 @@
       "slug": "k3s-io-k3s",
       "platform": "github",
       "source_url": "https://github.com/k3s-io/k3s",
-      "source_version": "9c065849",
-      "content_hash": "0dbd12b43becbe3a4d0c05c6340b549c0a05f0cd3bf5345b39fd516fa28f1f98",
+      "source_version": "e5d2c97f",
+      "content_hash": "0623f1a4f605b371a63351ec9fac9742695593a7b67894c13904ce2dd3df2731",
       "dossier_path": "07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
       "promoted_rules": [
@@ -219311,6 +219311,11 @@
           "number": 15625,
           "title": "Warn when secrets are passed as install script arguments",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15804,
+          "title": "Reset resp/req before retrying",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219318,7 +219323,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T13:25:55.232Z",
+      "verified_at": "2026-12-24T20:25:10.977Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219360,10 +219365,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-k3s-io-k3s-architecture-intelligence-k3s-io-k3s-core-invariants.md",
       "title": "Architecture Intelligence: k3s-io/k3s Core Invariants",
       "repository": "k3s-io/k3s",
-      "source_version": "ba784a6f",
-      "content_hash": "d044e667ab77e936254734ee508eb85b78a922d9e73e41757ebd12db5351c80f",
+      "source_version": "e5d2c97f",
+      "content_hash": "f02530a58c2838313fe62dc5b5d76f9a3bfa185eadef2de7252ef5409d47a9bd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T10:58:51.638Z"
+      "persisted_at": "2026-12-24T20:25:12.214Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-k3s-io-k3s": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-k3s-io-k3s",
@@ -219372,10 +219377,10 @@
       "relative_path": "08_VERIFICATION/k3s-io-k3s-verification-protocol-empirical-defect-shield-for-k3s-io-k3s.md",
       "title": "Verification Protocol: Empirical Defect Shield for k3s-io/k3s",
       "repository": "k3s-io/k3s",
-      "source_version": "9c065849",
-      "content_hash": "a22c4ad7d2d1e8143f55d3b23bf78e226311ccbefbf168814d65ef02af335351",
+      "source_version": "e5d2c97f",
+      "content_hash": "cec4599e1f32cc020b23202391c448557b421da346d9e966f564fcac57013511",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T13:25:56.776Z"
+      "persisted_at": "2026-12-24T20:25:12.598Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-bert-bert-base-uncased-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-bert-bert-base-uncased-learnings-core-",
@@ -219445,9 +219450,9 @@
       "title": "Architecture Intelligence: k3s-io-k3s-learnings Core Invariants",
       "repository": "k3s-io-k3s-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba8c755971ac3dbd2389a00206c8ceccb2b4bc630fb2d0aa478cea8d384486f7",
+      "content_hash": "91c3057cf1c3ef62c9d83c83b058b5151088796126dd765144c395d43d7a366a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T19:29:03.609Z"
+      "persisted_at": "2026-12-24T20:25:24.923Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-k3s-io-k3s-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-k3s-io-k3s-learnings",
@@ -219457,9 +219462,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for k3s-io-k3s-learnings",
       "repository": "k3s-io-k3s-learnings",
       "source_version": "HEAD",
-      "content_hash": "af2934b2500b1ce8f8fc03cb5ee9a3881accba4932612cb886dd76e37e304459",
+      "content_hash": "9405faddfba59ab3c90519b358335b5d0eb6794269aa57a3aa84ab28af288d61",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T13:26:08.091Z"
+      "persisted_at": "2026-12-24T20:25:25.217Z"
     },
     "learn-huggingface-baai-bge-m3": {
       "learning_id": "learn-huggingface-baai-bge-m3",
@@ -245676,7 +245681,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/jialinyyzz/humanizer",
       "source_version": "hf-jialinyyzz-humanizer",
-      "content_hash": "0d64512960c546dcef09c71321a24d536390102b4d24e848c413ece165014c20",
+      "content_hash": "4f84630252593641f9e47bdbb34112fd9c391ba3139317adf52294d61287218b",
       "dossier_path": "07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md",
       "promoted_rules": [],
@@ -245685,7 +245690,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T21:33:25.230Z",
+      "verified_at": "2026-12-24T20:25:00.113Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245702,9 +245707,9 @@
       "title": "Research & Knowledge Intelligence: jialinyyzz/humanizer Core Invariants",
       "repository": "jialinyyzz/humanizer",
       "source_version": "hf-jialinyyzz-humanizer",
-      "content_hash": "5ad624cf5680b3e26cab0fb616d10b620277d2a9d62c4f535b718b4210db1c2b",
+      "content_hash": "e9203d7ba526532afb28ecaf0e5552a4f1c9cb6c34717ccbf5f9bc9c26758f2f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T21:33:25.987Z"
+      "persisted_at": "2026-12-24T20:25:01.002Z"
     },
     "learn-github-astral-sh-ruff": {
       "learning_id": "learn-github-astral-sh-ruff",
@@ -246029,9 +246034,9 @@
       "title": "Research & Knowledge Intelligence: hf-jialinyyzz-humanizer-learnings Core Invariants",
       "repository": "hf-jialinyyzz-humanizer-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b14ee04e5c611dd470f57d03626af4176987ca48f1d4050cd49f0dfb32cd589",
+      "content_hash": "fa2afe2c2c672c465901409ca471081fdc8cc2b6466a6b5b5425c37bfd85623b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T21:33:39.028Z"
+      "persisted_at": "2026-12-24T20:25:22.327Z"
     },
     "candidate_directive-ios-convert-degradationpreference-between-its-name-and-the-enum": {
       "item_id": "candidate_directive-ios-convert-degradationpreference-between-its-name-and-the-enum",
@@ -255021,8 +255026,8 @@
       "slug": "clickhouse-clickhouse",
       "platform": "github",
       "source_url": "https://github.com/ClickHouse/ClickHouse",
-      "source_version": "2da943a6",
-      "content_hash": "7f60c7d9fdb2d9c8667571fd2b44ba20d2986fa4d73aa7683178a84263ed688b",
+      "source_version": "200685dc",
+      "content_hash": "43fa918c70f3e948312e2302d45ec672e3effbe307e689fccd7ff976f647fbee",
       "dossier_path": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "promoted_rules": [
@@ -255185,6 +255190,11 @@
           "number": 15564,
           "title": "Empirical Invariant Guard in StorageReplicatedMergeTree.cpp",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15805,
+          "title": "Empirical Invariant Guard in InsertDependenciesBuilder.cpp",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255192,7 +255202,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T04:21:05.555Z",
+      "verified_at": "2026-12-24T20:25:17.037Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255286,9 +255296,9 @@
       "title": "Technical Construction Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "repository": "clickhouse-clickhouse-learnings",
       "source_version": "HEAD",
-      "content_hash": "74239263ae36edf992d2dc21cb51379dfa9499a1b62440958debb56dc944d8f6",
+      "content_hash": "7cdbae09ba50f89c295259b6ee2760458a720b14752a6f0de33f6173d9497928",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T00:07:01.969Z"
+      "persisted_at": "2026-12-24T20:25:26.933Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clickhouse-clickhouse-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clickhouse-clickhouse-learning",
@@ -255298,9 +255308,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clickhouse-clickhouse-learnings",
       "repository": "clickhouse-clickhouse-learnings",
       "source_version": "HEAD",
-      "content_hash": "b9ddb79f26ef2ef2002443938ebb36b20f7e79c6c157a22afbeb029eaf0f1b1c",
+      "content_hash": "30cf6e519781b3eb3d12241597ec9dd50e557be1a1342906385ff52f5172e63f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T04:22:11.066Z"
+      "persisted_at": "2026-12-24T20:25:27.322Z"
     },
     "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
@@ -571476,6 +571486,58 @@
       "content_hash": "adf41155d52bd9c412f217852a7b5f0436a84935030c65f8d3fb9aab0d57c814",
       "domain_letter": "G",
       "persisted_at": "2026-12-24T20:13:49.764Z"
+    },
+    "rule-15804": {
+      "learning_id": "rule-15804",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15804,
+      "title": "Reset resp/req before retrying",
+      "source_url": "https://github.com/k3s-io/k3s",
+      "source_version": "e5d2c97f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T20:25:10.977Z"
+    },
+    "candidate_directive-reset-resp-req-before-retrying": {
+      "item_id": "candidate_directive-reset-resp-req-before-retrying",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GRWO-reset-resp-req-before-retrying.md",
+      "title": "Reset resp/req before retrying",
+      "repository": "k3s-io-k3s-learnings",
+      "source_version": "HEAD",
+      "content_hash": "44aac3785a101d76f9253b0c3230cdd53e85b32f6b1b3c9547f9db58fd51e26c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T20:25:24.553Z"
+    },
+    "rule-15805": {
+      "learning_id": "rule-15805",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15805,
+      "title": "Empirical Invariant Guard in InsertDependenciesBuilder.cpp",
+      "source_url": "https://github.com/ClickHouse/ClickHouse",
+      "source_version": "200685dc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T20:25:17.037Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-insertdependenciesbuilder-cpp": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-insertdependenciesbuilder-cpp",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GTG3-empirical-invariant-guard-in-insertdependenciesbuilder-cpp.md",
+      "title": "Empirical Invariant Guard in InsertDependenciesBuilder.cpp",
+      "repository": "clickhouse-clickhouse-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ad1b97af5e7f89f2af06cfd7b909ebfe7058ef4177ab626025528800699d428d",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-24T20:25:26.547Z"
     }
   },
   "ai-builder-brain": {

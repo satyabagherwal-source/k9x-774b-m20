@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T20:13:39.722Z",
+  "last_updated": "2026-12-24T20:25:17.558Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1760,14 +1760,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-jialinyyzz-humanizer",
-      "content_hash": "0d64512960c546dcef09c71321a24d536390102b4d24e848c413ece165014c20",
-      "verified_at": "2026-12-19T21:33:25.628Z",
+      "content_hash": "4f84630252593641f9e47bdbb34112fd9c391ba3139317adf52294d61287218b",
+      "verified_at": "2026-12-24T20:25:00.599Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T21:33:25.628Z"
+      "last_updated": "2026-12-24T20:25:00.599Z"
     },
     "autotrust/JEV-27B-VL": {
       "repository": "autotrust/JEV-27B-VL",
@@ -9231,14 +9231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clickhouse-clickhouse",
-      "content_hash": "7f60c7d9fdb2d9c8667571fd2b44ba20d2986fa4d73aa7683178a84263ed688b",
-      "verified_at": "2026-12-23T04:21:06.134Z",
+      "content_hash": "43fa918c70f3e948312e2302d45ec672e3effbe307e689fccd7ff976f647fbee",
+      "verified_at": "2026-12-24T20:25:17.558Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T04:21:06.134Z"
+      "last_updated": "2026-12-24T20:25:17.558Z"
     },
     "dockview/dockview": {
       "repository": "dockview/dockview",
@@ -9591,14 +9591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-k3s-io-k3s",
-      "content_hash": "0dbd12b43becbe3a4d0c05c6340b549c0a05f0cd3bf5345b39fd516fa28f1f98",
-      "verified_at": "2026-12-23T13:25:55.793Z",
+      "content_hash": "0623f1a4f605b371a63351ec9fac9742695593a7b67894c13904ce2dd3df2731",
+      "verified_at": "2026-12-24T20:25:11.435Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T13:25:55.793Z"
+      "last_updated": "2026-12-24T20:25:11.435Z"
     },
     "Ataraxy-Labs/sem": {
       "repository": "Ataraxy-Labs/sem",

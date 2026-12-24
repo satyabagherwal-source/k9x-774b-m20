@@ -21655,3 +21655,6 @@
 | `CYCLE-20261224-1GZX` | `2026-12-24T20:13:30.573Z` | `mikepenz/AboutLibraries` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15801` | Yes (`f215c162...`) |
 | `CYCLE-20261224-1JN1` | `2026-12-24T20:13:33.997Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15802` | Yes (`36496734...`) |
 | `CYCLE-20261224-1O1E` | `2026-12-24T20:13:39.698Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15803` | Yes (`efa858ff...`) |
+| `CYCLE-20261224-G9EX` | `2026-12-24T20:25:00.585Z` | `jialinyyzz/humanizer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md` | Yes (`4f846302...`) |
+| `CYCLE-20261224-GHRX` | `2026-12-24T20:25:11.421Z` | `k3s-io/k3s` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15804` | Yes (`0623f1a4...`) |
+| `CYCLE-20261224-GMHZ` | `2026-12-24T20:25:17.543Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15805` | Yes (`43fa918c...`) |

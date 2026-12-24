@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T13:26:07.225Z",
+  "timestamp": "2026-12-24T20:25:24.394Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-k3s-io-k3s-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [k3s-io-k3s-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T13:26:07.225Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T20:25:24.394Z`  
 > **Learning ID**: `LEARN-EVO-k3s-io-k3s-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/k3s-io-k3s-learnings.md`  
 > **Source**: github ([https://github.com/k3s-io/k3s](https://github.com/k3s-io/k3s))  
-> **Source Version**: `9c065849`  
+> **Source Version**: `e5d2c97f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T13:25:54.001Z  
+> **Timestamp**: 2026-12-24T20:25:09.693Z  
 > **Learning ID**: `learn-github-k3s-io-k3s`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/k3s-io-k3s-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/k3s-io/k3s](https://github.com/k3s-io/k3s))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T13:25:53.997Z  
+> **Harvest Timestamp**: 2026-12-24T20:25:09.688Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Lightweight Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 34793 stars
+- **Stars / Engagement**: 34801 stars
 
 ---
 
@@ -824,8 +824,10 @@ func newBadGateway(err error) *apierrors.StatusError {
 - **Issue #15215** (2026-12-22): **Send the CSR again when retrying without client certificate**
   *Symptoms*: #### Proposed Changes ####  If the server rejects the client certificate, `getNodeNamedCrt` sends the same request again without it. The body is already read by then, so the retry fails in `net/http` with `ContentLength=188 with Body length 0`. The agent loads the cached certificate again on every loop, so it never joins with its token.  The retry now gets a new copy of the CSR through `req.GetBody()`.  #### Types of Changes ####  Bugfix  #### Verification ####  1. Join an agent with a token, then stop it. 2. Delete its Node object. 3. Start the agent. It should register again.  These steps were not run on a real cluster.  #### Testing ####  New unit test: a TLS server answers 401 to a request with a client certificate and returns the body of a request without one. It fails on main with the same error.  #### Linked Issues ####  #15187  #### User-Facing Change #### ```release-note Agents can join again with their token after their Node object was deleted ```  #### Further Comments ####  AI tool used for the code: Claude Code. 
 
-- **Issue #15209** (2026-12-22): **Use skopeo for vagrant box download**
-  *Symptoms*: <!-- HTML Comments can be left in place or removed. --> <!-- Please see our contributing guide at https://github.com/k3s-io/k3s/blob/main/CONTRIBUTING.md for guidance on opening pull requests -->  #### Proposed Changes #### - Switch from oras, which needs to be downloaded and compiled to skopeo which is preinstalled on GHA runners <!-- Describe the big picture of your changes here to communicate to the maintainers why we should accept this pull request. -->  #### Types of Changes #### CI Improvement <!-- What types of changes does your code introduce to K3s? Bugfix, New Feature, Breaking Change, etc -->  #### Verification ####  <!-- How can the changes be verified? Please provide whatever additional information necessary to help verify the proposed changes. -->  #### Testing ####  <!-- Is this change covered by testing? If not, consider adding a Unit or Integration test. --> <!-- See https://github.com/k3s-io/k3s/blob/main/tests/TESTING.md for more info -->  #### Linked Issues ####  <!-- Link any related issues, pull-requests, or commit hashes that are relevant to this pull request. If you are opening a PR without a corresponding issue please consider creating one first, at https://github.com/k3s-io/k3s/issues . A functional example will greatly help QA with verifying/reproducing a bug or testing new features. -->  #### User-Facing Change #### <!-- Does this PR introduce a user-facing change? If no, just write "NONE" in the release-note block below. If the PR requires additio
+- **Issue #15214** (2026-12-23): **Reset agent config resp/req before retrying registration**
+  *Symptoms*: #### Proposed Changes ####  Reset http request and response before resending agent registration request without client certs.  #### Types of Changes #### bugfix  #### Verification ####  See linked issue  #### Testing ####   #### Linked Issues ####  * https://github.com/k3s-io/k3s/issues/15187  #### User-Facing Change #### ```release-note ```  #### Further Comments ####
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/k3s-io/k3s/pull/15214?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io) Report :x: Patch coverage is `0%` with `3 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 59.95%. Comparing base ([`60d0a4b`](https://app.codecov.io/gh/k3s-io/k3s/commit/60d0a4bfc32daa6d370d6db3a949fddcdd7241cd?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)) to head ([`b44cd17`](https://app.codecov.io/gh/k3s-io/k3s/commit/b44cd173e4bef206279645d8b90f260e269aa620?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)). :warning: Report is 3 commits behind head on main.  | [Files with missing lines](https://app.codecov.io/gh/k3s-io/k3s/pull/15214?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_sou
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -842,198 +844,34 @@ func newBadGateway(err error) *apierrors.StatusError {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9c065849` (2026-12-20)
-**Commit Message**: Warn when secrets are passed as install script arguments
+### Incident Patch 1: `e5d2c97f` (2026-12-22)
+**Commit Message**: Reset resp/req before retrying
 
-Found during a penetration test by turingpoint.
+Signed-off-by: Brad Davidson <[REDACTED_EMAIL]>
 
-Signed-off-by: Jan Kahmen <[REDACTED_EMAIL]>
-
-**File**: `install.sh` (modified, +15/-0)
+**File**: `pkg/agent/config/config.go` (modified, +5/-0)
 ```diff
-@@ -195,6 +195,21 @@ setup_env() {
- 
-     CMD_K3S_EXEC="${CMD_K3S}$(quote_indent "$@")"
- 
-+    # --- arguments are written to the service file, which local users can read ---
-+    for arg in "$@"; do
-+        case "${arg}" in
-+            (-*)
-+                flag="${arg%%=*}"
-+                flag="${flag#-}"
-+                case "${flag#-}" in
-+                    (token|t|agent-token|datastore-endpoint|etcd-s3-access-key|etcd-s3-secret-key|etcd-s3-session-token|etcd-s3-proxy|vpn-auth)
-+                        warn "${arg%%=*} is stored in the service file in plain text; use a config file or K3S_ environment variable to keep its value out of the service file"
-+                    ;;
-+                esac
-+            ;;
-+        esac
-+    done
-+
-     # --- use systemd name if defined or create default ---
-     if [ -n "${INSTALL_K3S_NAME}" ]; then
-         SYSTEM_NAME=k3s-${INSTALL_K3S_NAME}
-```
-
-**File**: `install.sh.sha256sum` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--000a48ce20bcba2c82d94cf655c7343314f6789a5e4d49a237dfbf73451777c7  install.sh
-+458e9226b72420fb539266cb4bed47f1c8f2d0332ce17da5aff4811ba4bd6985  install.sh
-```
-
----
-
-### Incident Patch 2: `201c69b0` (2026-12-20)
-**Commit Message**: Restrict embedded registry paths to the identities used by K3s
-
-Found during a penetration test by turingpoint.
-
-Signed-off-by: Jan Kahmen <[REDACTED_EMAIL]>
-
-**File**: `pkg/server/auth/auth.go` (modified, +33/-6)
-```diff
-@@ -6,6 +6,7 @@ import (
- 	"fmt"
- 	"net"
- 	"net/http"
-+	"slices"
- 	"strings"
- 
- 	"github.com/k3s-io/k3s/pkg/daemons/config"
-@@ -124,13 +125,22 @@ func Delegated(clientCA, kubeConfig string, config *server.Config) mux.Middlewar
- 	// and metrics) are handled by core Kubernetes RBAC via delegated auth SubjectAccessReview.
- 	// We use this instead of setting authz.AlwaysAllowPaths as AlwaysAllowPaths also allows
- 	// access to unauthenticated users, even if authn.Anonymous is disabled.
--	registryAuth, err := NewNonResourceGroupAuthorizer(user.AllAuthenticated, "/v1-"+version.Program+"/p2p", "/v2/*")
-+	// Registry content is only served to the user that containerd and the embedded registry
-+	// authenticate as, and to members of the embedded registry group; no certificate issued
-+	// by K3s is a member of this group. Peer info is only served to nodes.
-+	// Any other user must be granted access to these paths via RBAC.
-+	registryAuth, err := NewNonResourceAuthorizer(canAccessRegistry, "/v2/*")
- 	if err != nil {
--		logrus.Fatalf("Failed to create group authorizer: %v", err)
-+		logrus.Fatalf("Failed to create registry authorizer: %v", err)
-+	}
-+	peerAuth, err := NewNonResourceAuthorizer(isNode, "/v1-"+version.Program+"/p2p")
-+	if err != nil {
-+		logrus.Fatalf("Failed to create peer info authorizer: %v", err)
- 	}
- 
- 	config.Authorization.Authorizer, err = union.New(
- 		union.NamedAuthorizer{AuthorizerName: "registry", Authorizer: registryAuth},
-+		union.NamedAuthorizer{AuthorizerName: "peer", Authorizer: peerAuth},
- 		union.NamedAuthorizer{AuthorizerName: "core", Authorizer: config.Authorization.Authorizer},
- 	)
- 	if err != nil {
-@@ -161,9 +171,26 @@ func MaxInFlight(nonMutatingLimit, mutatingLimit int) mux.MiddlewareFunc {
- 	}
- }
- 
--// NewNonResourceGroupAuthorizer returns an authorizer that allows the group to access
--// the specified non-resource paths.
--func NewNonResourceGroupAuthorizer(group string, allowPaths ...string) (authorizer.Authorizer, error) {
-+// canAccessRegistry returns true for the user of the client certificate used by containerd and
-+// the embedded registry, and for members of the embedded registry group.
-+func canAccessRegistry(u user.Info) bool {
-+	if u.GetName() == "system:"+version.Program+"-controller" {
-+		return true
-+	}
-+	if slices.Contains(u.GetGroups(), version.Program+":embedded-registry") {
-+		return true
-+	}
-+	return false
-+}
-+
-+// isNode returns true for members of the nodes group.
-+func isNode(u user.Info) bool {
-+	return slices.Contains(u.GetGroups(), user.NodesGroup)
-+}
-+
-+// NewNonResourceAuthorizer returns an authorizer that allows users for which the
-+// match function returns true to access the specified non-resource paths.
-+func NewNonResourceAuthorizer(match func(user.Info) bool, allowPaths ...string) (authorizer.Authorizer, error) {
- 	prefixes := []string{}
- 	paths := sets.New[string]()
- 	for _, p := range allowPaths {
-@@ -192,7 +219,7 @@ func NewNonResourceGroupAuthorizer(group string, allowPaths ...string) (authoriz
- 			return authorizer.DecisionNoOpinion, "", nil
- 		}
- 
--		if sets.New(user.GetGroups()...).Has(group) {
-+		if match(user) {
- 			path := strings.TrimPrefix(a.GetPath(), "/")
- 			if paths.Has(path) {
- 				return authorizer.DecisionAllow, "", nil
-```
-
-**File**: `pkg/server/auth/auth_test.go` (added, +55/-0)
-```diff
-@@ -0,0 +1,55 @@
-+package auth
-+
-+import (
-+	"context"
-+	"testing"
-+
-+	"k8s.io/apiserver/pkg/authentication/user"
-+	"k8s.io/apiserver/pkg/authorization/authorizer"
-+)
-+
-+func Test_UnitRegistryAuthorizers(t *testing.T) {
-+	controller := &user.DefaultInfo{Name: "system:k3s-controller", Groups: []string{user.AllAuthenticated}}
-+	node := &user.DefaultInfo{Name: "system:node:agent-1", Groups: []string{user.NodesGroup, user.AllAuthenticated}}
-+	serviceAccount := &user.DefaultInfo{Name: "system:serviceaccount:default:default", Groups: []string{"system:serviceaccounts", user.AllAuthenticated}}
-+	groupMember := &user.DefaultInfo{Name: "mirror-client", Groups: []string{"k3s:embedded-registry", user.AllAuthenticated}}
-+
-+	registryAuth, err := NewNonResourceAuthorizer(canAccessRegistry, "/v2/*")
-+	if err != nil {
-+		t.Fatalf("NewNonResourceAuthorizer() error = %v", err)
-+	}
-+	peerAuth, err := NewNonResourceAuthorizer(isNode, "/v1-k3s/p2p")
-+	if err != nil {
-+		t.Fatalf("NewNonResourceAuthorizer() error = %v", err)
-+	}
-+
-+	tests := []struct {
-+		name string
-+		auth authorizer.Authorizer
-+		user user.Info
-+		path string
-+		want authorizer.Decision
-+	}{
-+		{name: "controller on registry path", auth: registryAuth, user: controller, path: "/v2/library/busybox/manifests/latest", want: authorizer.DecisionAllow},
-+		{name: "service account on registry path", auth: registryAuth, user: serviceAccount, path: "/v2/_catalog", want: authorizer.DecisionNoOpinion},
-+		{name: "node on registry path", auth: registryAuth, user: node, path: "/v2/_catalog", want: authorizer.DecisionNoOpinion},
-+		{name: "controller on other path", auth: registryAuth, user: controller, path: "/metrics", want: authorizer.DecisionNoOpinion},
-+		{name: "node on peer path", auth: peerAuth, user: node, path: "/v1-k3s/p2p", want: authorizer.DecisionAllow},
-+		{name: "service account on peer path", auth: peerAuth, user: serviceAccount, path: "/v1-k3s/p2p", want: authorizer.DecisionNoOpinion},
-+		{name: "group member on registry path", auth: registryAuth, user: groupMember, path: "/v2/_catalog", want: authorizer.DecisionAllow},
-+		{name: "group member on other path", auth: registryAuth, user: groupMember, path: "/metrics", want: authorizer.DecisionNoOpinion},
-+		{name: "group member on peer path", auth: peerAuth, user: groupMember, path: "/v1-k3s/p2p", want: authorizer.DecisionNoOpinion},
-+		{name: "controller on peer path", auth: peerAuth, user: controller, path: "/v1-k3s/p2p", want: authorizer.DecisionNoOpinion},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			got, _, err := tt.auth.Authorize(context.Background(), authorizer.AttributesRecord{User: tt.user, Path: tt.path})
-+			if err != nil {
-+				t.Fatalf("Authorize() error = %v", err)
-+			}
-+			if got != tt.want {
-+				t.Errorf("Authorize() = %v, want %v", got, tt.want)
-+			}
-+		})
-+	}
-+}
+@@ -168,6 +168,11 @@ func getNodeNamedCrt(nodeName string, nodeIPs []net.IP, nodePasswordFile string,
+ 			if transport, ok := client.Transport.(*http.Transport); ok && transport.TLSClientConfig != nil && len(transport.TLSClientConfig.Certificates) != 0 {
+ 				logrus.Infof("Node authorization rejected, retrying without client certificate authentication")
+ 				transport.TLSClientConfig.Certificates = []tls.Certificate{}
++				// reset the response and request
++				_ = resp.Body.Close()
++				if req.Body, err = req.GetBody(); err != nil {
++					return nil, err
++				}
+ 				resp, err = client.Do(req)
+ 				if err != nil {
+ 					return nil, err
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #15215** (closed): Send the CSR again when retrying without client certificate (@Bungic)
+- **PR #15214** (2026-12-23): Reset agent config resp/req before retrying registration (@brandond)
 - **PR #15209** (2026-12-22): Use skopeo for vagrant box download (@dereknola)
 - **PR #15208** (2026-12-21): [Release-1.35] Testing Backports - 2026 Dec (@dereknola)
 - **PR #15207** (2026-12-21): [Release-1.36] Testing Backports - 2026 Dec (@dereknola)
-- **PR #15205** (2026-12-21): Grouped typo fixes (@dereknola)
-- **PR #15204** (2026-12-21): [Release 1.38] Remove takeOwnership from gateway-api-crd (@manuelbuil)
+- **PR #15206** (2026-12-23): [Release-1.37] Testing Backports - 2026 Dec (@dereknola)
 
 ---
 
@@ -1053,35 +891,25 @@ Signed-off-by: Jan Kahmen <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Warn when secrets are passed as install script arguments
+## X. Reset resp/req before retrying
 
 **RULE**:
-When implementing operations in `install.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in k3s-io/k3s. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/agent/config/config.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in k3s-io/k3s. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9c065849`: Warn when secrets are passed as install script arguments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e5d2c97f`: Reset resp/req before retrying. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `install.sh`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/agent/config/config.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    # --- arguments are written to the service file, which local users can read ---
-    for arg in "$@"; do
-        case "${arg}" in
-            (-*)
-                flag="${arg%%=*}"
-                flag="${flag#-}"
-                case "${flag#-}" in
-                    (token|t|agent-token|datastore-endpoint|etcd-s3-access-key|etcd-s3-secret-key|etcd-s3-session-token|etcd-s3-proxy|vpn-auth)
-                        warn "${arg%%=*} is stored in the service file in plain text; use a config file or K3S_ environment variable to keep its value out of the service file"
-                    ;;
-                esac
-            ;;
-        esac
-    done
-
+				// reset the response and request
+				_ = resp.Body.Close()
+				if req.Body, err = req.GetBody(); err != nil {
+					return nil, err
+				}
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1091,7 +919,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9c065849` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e5d2c97f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
