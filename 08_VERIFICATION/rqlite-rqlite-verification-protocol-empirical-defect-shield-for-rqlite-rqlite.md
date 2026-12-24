@@ -4,22 +4,22 @@
 {
   "source_repository": "rqlite/rqlite",
   "source_url": "https://github.com/rqlite/rqlite",
-  "source_version": "f026da0c",
+  "source_version": "198e9459",
   "license": "MIT",
-  "timestamp": "2026-12-22T22:28:22.378Z",
+  "timestamp": "2026-12-24T13:23:45.502Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rqlite-rqlite",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rqlite/rqlite](https://github.com/rqlite/rqlite) (Revision: `f026da0c`).  
-> **License**: MIT | **Timestamp**: `2026-12-22T22:28:22.378Z`  
+> **Provenance**: Harvested from [rqlite/rqlite](https://github.com/rqlite/rqlite) (Revision: `198e9459`).  
+> **License**: MIT | **Timestamp**: `2026-12-24T13:23:45.502Z`  
 > **Learning ID**: `learn-github-rqlite-rqlite`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `rqlite/rqlite` (Commit: `f026da0c`)
+- **Target Repository**: `rqlite/rqlite` (Commit: `198e9459`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T22:28:19.572Z  
+> **Harvest Timestamp**: 2026-12-24T13:23:42.814Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The lightweight, fault-tolerant database built on SQLite. Designed to keep your data highly available with minimal effort.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 18027 stars
+- **Stars / Engagement**: 18032 stars
 
 ---
 
@@ -1234,7 +1234,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/rqlite/rqlite/v10/internal/metrics"
+	"github.com/rqlite/rqlite/v10/metrics"
 )
 
 var (
@@ -2075,11 +2075,11 @@ func forbiddenUses(file *ast.File, path string) []violation {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3184** (2026-12-22): **Preserve node metrics history across restarts**
-  *Symptoms*: Save the full sample window as a gzip-compressed gob file after each collection and atomically rename it into place without syncing. Restore unexpired samples for the same node before collection starts. Keep sampling when persistence fails.  Assisted-by: OpenAI Codex  
+- **Issue #3193** (2026-12-23): **Validate TLS cert and key files at startup**
+  *Symptoms*: 
 
-- **Issue #3183** (2026-12-22): **Expose node metrics samples and metadata over HTTP**
-  *Symptoms*: Run the sampler with rqlited and serve retained samples and field definitions under the status permission. Support point-in-time lookups and incremental polling from the last sample timestamp.  Assisted-by: OpenAI Codex   
+- **Issue #3192** (2026-12-23): **Check command line filepaths**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2096,276 +2096,389 @@ func forbiddenUses(file *ast.File, path string) []violation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f817e7ac` (2026-12-22)
-**Commit Message**: Increase timeouts to account for slow CI
+### Incident Patch 1: `1ffc9375` (2026-12-23)
+**Commit Message**: Fix monitoring chart export, rate window and accessibility issues
 
-**File**: `store/store_test.go` (modified, +1/-1)
+Preserve leading gaps and skip uncomputable single baselines on rate charts, widen chart left padding and keep SVG overflow visible so wide Y-axis labels are not clipped on export, format SVG legend readings with tspan spacing, expose live readings in legend buttons without rebuilding their children on each poll, add focus outlines and dialog backdrop dismissal, and expand unit test coverage.
+
+**File**: `http/console/static/css/monitoring.css` (modified, +10/-0)
 ```diff
-@@ -25,7 +25,7 @@ import (
+@@ -214,6 +214,11 @@
+     color: var(--text);
+ }
  
- // testRaftTimeout is the Raft heartbeat, election, and leader-lease timeout
- // used by Stores created for testing.
--const testRaftTimeout = 100 * time.Millisecond
-+const testRaftTimeout = 150 * time.Millisecond
++.mon-chart-action:focus-visible {
++    outline: 2px solid var(--accent);
++    outline-offset: 2px;
++}
++
+ .mon-chart-menu {
+     position: fixed;
+     z-index: 100;
+@@ -248,6 +253,11 @@
+     color: var(--accent);
+ }
  
- // Test_NonOpenStore tests that a non-open Store handles public methods correctly.
- func Test_NonOpenStore(t *testing.T) {
++.mon-chart-menu button:focus-visible {
++    outline: 2px solid var(--accent);
++    outline-offset: -2px;
++}
++
+ .mon-chart-action svg,
+ .mon-chart-menu svg {
+     width: 1rem;
+```
+
+**File**: `http/console/static/js/monitoring-export.js` (modified, +10/-5)
+```diff
+@@ -52,11 +52,12 @@
+         var height = source.viewBox.baseVal.height;
+         var totalHeight = height + 60 + Math.ceil(card.plot.series.length / 2) * 17;
+         var output = document.createElementNS(source.namespaceURI, "svg");
+-        function add(tag, attrs, text) {
++        function add(tag, attrs, text, parent) {
+             var el = document.createElementNS(source.namespaceURI, tag);
+             Object.keys(attrs).forEach(function (key) { el.setAttribute(key, attrs[key]); });
+             if (text !== undefined) el.textContent = text;
+-            output.appendChild(el);
++            (parent || output).appendChild(el);
++            return el;
+         }
+         output.setAttribute("viewBox", "0 0 " + width + " " + totalHeight);
+         output.setAttribute("width", width * 2);
+@@ -69,19 +70,23 @@
+         var samples = card.plot.samples;
+         var latest = samples[samples.length - 1];
+         var label = nodeId ? "Node " + nodeId : "rqlite";
+-        if (latest) label += " · " + new Date(latest.t).toLocaleString() + " · " + Intl.DateTimeFormat().resolvedOptions().timeZone;
++        var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
++        if (latest) label += " · " + new Date(latest.t).toLocaleString() + (tz ? " · " + tz : "");
+         add("text", { x: 15, y: 36, "font-size": 10 }, label);
+         chart.setAttribute("y", 45);
+         chart.setAttribute("width", width);
+         chart.setAttribute("height", height);
++        chart.setAttribute("overflow", "visible");
+         output.appendChild(chart);
+         var swatches = card.legend.querySelectorAll('[aria-pressed="true"] .mon-swatch');
+         card.plot.series.forEach(function (s, i) {
+             var x = 15 + (i % 2) * width / 2;
+             var y = height + 62 + Math.floor(i / 2) * 17;
+             var value = latest ? format(s.points[s.points.length - 1].v) : "—";
+             add("rect", { x: x, y: y - 8, width: 8, height: 8, rx: 2, fill: getComputedStyle(swatches[i]).backgroundColor });
+-            add("text", { x: x + 13, y: y, "font-size": 11 }, s.def.label + "   " + value);
++            var entry = add("text", { x: x + 13, y: y, "font-size": 11 });
++            add("tspan", {}, s.def.label, entry);
++            add("tspan", { dx: 6, "font-weight": 600 }, value, entry);
+         });
+         return new Blob([new XMLSerializer().serializeToString(output)], { type: "image/svg+xml" });
+     }
+@@ -91,7 +96,7 @@
+         link.download = filename;
+         link.href = URL.createObjectURL(blob);
+         link.click();
+-        setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
++        setTimeout(function () { URL.revokeObjectURL(link.href); }, 60000);
+     }
+ 
+     async function png(blob) {
+```
+
+**File**: `http/console/static/js/monitoring.js` (modified, +42/-26)
+```diff
+@@ -835,7 +835,7 @@
+         var top = bounds.bottom + 4;
+         if (top + chartMenu.offsetHeight > window.innerHeight - 8) top = bounds.top - chartMenu.offsetHeight - 4;
+         chartMenu.style.top = Math.max(8, top) + "px";
+-        chartMenu.style.left = Math.max(8, bounds.right - chartMenu.offsetWidth) + "px";
++        chartMenu.style.left = Math.max(8, Math.min(bounds.right - chartMenu.offsetWidth, window.innerWidth - chartMenu.offsetWidth - 8)) + "px";
+         menuItems[0].focus();
+     }
+ 
+@@ -869,6 +869,7 @@
+         document.getElementById(id).addEventListener("click", function () {
+             var card = menuCard;
+             closeChartMenu(true);
++            if (!card) return;
+             if (id !== "mon-about" && !card.plot.series.length) {
+                 notify("Show a series in the legend before exporting.");
+                 return;
+@@ -959,6 +960,17 @@
+         render();
+     });
+ 
++    [chartDialog, infoDialog].forEach(function (dialog) {
++        var backdropPressed = false;
++        dialog.addEventListener("pointerdown", function (event) {
++            backdropPressed = event.target === dialog;
++        });
++        dialog.addEventListener("click", function (event) {
++            if (backdropPressed && event.target === dialog) dialog.close();
++            backdropPressed = false;
++        });
++    });
++
+     if (typeof ResizeObserver !== "undefined") {
+         new ResizeObserver(function () {
+             if (chartDialog.open) renderCharts();
+@@ -972,31 +984,39 @@
+             '<div class="mon-chart-desc">' + escapeHTML(def.desc) + '</div>';
+ 
+         card.legend.replaceChildren();
+-        def.series.forEach(function (series) {
++        card.legendValues = def.series.map(function (series) {
+             var button = document.createElement("button");
+             button.type = "button";
+             button.className = "mon-legend-item";
+-            button.setAttribute("aria-label", series.label);
++            var swatch = document.createElement("i");
++            swatch.className = "mon-swatch";
++            swatch.style.background = series.color;
++            swatch.setAttribute("aria-hidden", "true");
++            var label = document.createElement("span");
++            label.textContent = series.label;
++            var value = document.createElement("span");
++            value.className = "mon-legend-val";
++            button.appendChild(swatch);
++            button.appendChild(label);
++            button.appendChild(value);
+             button.addEventListener("click", function () {
+                 if (hiddenSeries.has(series)) hiddenSeries.delete(series);
+                 else hiddenSeries.add(series);
+                 renderCharts();
+             });
+             card.legend.appendChild(button);
++            return value;
+         });
+     }
+ 
+     // Keep controls in place across samples so polling preserves focus.
+     function createChartCard(el, def) {
+         var card = { el: el };
+-        ["header", "stage", "legend"].forEach(function (part) {
+-            card[part] = document.createElement("div");
+-            card[part].className = "mon-chart-" + part;
+-            el.appendChild(card[part]);
+-        });
++        card.header = document.createElement("div");
++        card.header.className = "mon-chart-header";
++        el.appendChild(card.header);
+         if (def) {
+             el.className = "mon-chart-card";
+-            setChartDefinition(card, def);
+ 
+             var maximize = document.createElement("button");
+             maximize.type = "button";
+@@ -1021,6 +1041,12 @@
+             el.appendChild(trigger);
+             card.trigger = trigger;
+         }
++        ["stage", "legend"].forEach(function (part) {
++            card[part] = document.createElement("div");
++            card[part].className = "mon-chart-" + part;
++            el.appendChild(card[part]);
++        });
++        if (def) setChartDefinition(card, def);
+         return card;
+     }
+ 
+@@ -1039,10 +1065,7 @@
+             button.setAttribute("aria-pressed", String(visible));
+             button.title = (visible ? "Hide " : "Show ") + s.label;
+             var val = points.length ? points[points.length - 1].v : null;
+-            button.innerHTML =
+-                '<i class="mon-swatch" style="background:' + s.color + '" aria-hidden="true"></i>' +
+-                '<span>' + escapeHTML(s.label) + '</span>' +
+-                '<span class="mon-legend-val">' + escapeHTML(val !== null ? fmt(val) : "—") + '</span>';
++            card.legendValues[i].textContent = val !== null ? fmt(val) : "—";
+         });
+         samples = samples.slice(start);
+ 
+@@ -1064,7 +1087,7 @@
+             W = stage.clientWidth / scale;
+             H = stage.clientHeight / scale;
+         }
+-        var pad = { top: 10, right: 12, bottom: 22, left: 54 };
++        var pad = { top: 10, right: 12, bottom: 22, left: 64 };
+         var plotW = W - pad.left - pad.right;
+         var plotH = H - pad.top - pad.bottom;
+
+```
+
+**File**: `http/console/tests/monitoring.test.js` (modified, +256/-50)
+```diff
+@@ -15,48 +15,83 @@ const response = (seconds, ...values) => ({
+ });
+ 
+ // Drive the real controller and inspect the rendered cards without a browser.
+-function element() {
+-    return {
++function element(tag, doc) {
++    const el = {
++        tagName: tag || "",
+         children: [], style: {}, events: {}, attributes: {},
+-        clientWidth: 1040, clientHeight: 520,
+-        focus() {},
+-        getBoundingClientRect() { return { top: 10, bottom: 40, right: 400 }; },
++        clientWidth: 1040, clientHeight: 520, offsetWidth: 160, offsetHeight: 140,
++        focus() { if (doc) doc.activeElement = el; },
++        getBoundingClientRect() { return { left: 0, width: 500, top: 10, bottom: 40, right: 400 }; },
+         showModal() { this.open = true; },
+-        close() { this.open = false; this.events.close(); },
++        close() { this.open = false; this.dispatch("close"); },
+         classList: { contains: () => true },
+-        addEventListener(type, fn) { this.events[type] = fn; },
++        addEventListener(type, fn) { (this.events[type] ||= []).push(fn); },
++        dispatch(type, event) { (this.events[type] || []).forEach(fn => fn(event)); },
+         querySelectorAll() { return []; },
+         setAttribute(key, value) { this.attributes[key] = value; },
++        removeAttribute(key) { delete this.attributes[key]; if (key === "src") this.src = ""; },
+         appendChild(child) { this.children.push(child); },
+         insertBefore(child) { this.children.unshift(child); },
+-        replaceChildren(fragment) { this.children = fragment ? fragment.children : []; }
++        replaceChildren(fragment) { this.children = fragment ? fragment.children : []; },
++        contains(target) { return target === el || el.children.some(c => c.contains && c.contains(target)); }
+     };
++    return el;
++}
++
++function legendText(button) {
++    return button.children.map(child => child.textContent || "").filter(Boolean).join(" ");
+ }
+ 
+-async function dashboard(initial, group = "rqlite") {
++async function dashboard(initial, group = "rqlite", opts = {}) {
++    const doc = element("document");
++    doc.getElementById = get;
++    doc.createElement = tag => element(tag, doc);
++    doc.createElementNS = (_, tag) => element(tag, doc);
++    doc.createDocumentFragment = () => element("fragment", doc);
+     const elements = new Map();
+     function get(id) {
+-        if (!elements.has(id)) elements.set(id, element());
++        if (!elements.has(id)) elements.set(id, element(id, doc));
+         return elements.get(id);
+     }
++    // Simulate <select> rejecting unknown option values as real browsers do.
++    const validRanges = new Set(["1", "5", "15", "30"]);
++    let rangeValue = "30";
++    Object.defineProperty(get("monitoring-range"), "value", {
++        get: () => rangeValue,
++        set: v => { rangeValue = validRanges.has(String(v)) ? String(v) : ""; }
++    });
+     get("mon-chart-menu").querySelectorAll = () => ["mon-csv", "mon-copy", "mon-svg", "mon-about"].map(get);
++    let active = true;
++    get("monitoring").classList = { contains: cls => cls === "active" && active };
+     const requests = [];
+     const downloads = [];
+     const timers = [];
++    const saved = [];
++    const revokedUrls = [];
+     const replies = [initial];
+     let now = 0;
++    let urlSeq = 0;
+     const tick = () => new Promise(resolve => setImmediate(resolve));
++    const win = { ...element("window", doc), innerWidth: 1280, innerHeight: 900 };
++    const stored = opts.stored !== undefined ? opts.stored : JSON.stringify({ group });
+     vm.runInNewContext(fs.readFileSync(require.resolve("../static/js/monitoring.js"), "utf8"), {
+-        window: element(), AbortController, Blob,
++        window: win, AbortController, Blob,
++        URL: {
++            createObjectURL: () => "blob:test-" + (++urlSeq),
++            revokeObjectURL: url => revokedUrls.push(url)
++        },
++        navigator: opts.navigator || {},
++        ClipboardItem: opts.ClipboardItem || function (items) { this.items = items; },
+         MonitoringExport: {
+             ...monitoringExport,
+-            download(blob, name) { downloads.push({ blob, name }); }
++            download(blob, name) { downloads.push({ blob, name }); },
++            ...(opts.exportOverrides || {})
+         },
+-        document: {
+-            ...element(), getElementById: get, createElement: element,
+-            createElementNS: element, createDocumentFragment: element
++        document: doc,
++        localStorage: {
++            getItem: () => stored,
++            setItem: (key, val) => saved.push({ key, val })
+         },
+-        localStorage: { getItem: () => JSON.stringify({ group }) },
+         performance: { now: () => now },
+         setTimeout(fn, ms) { timers.push(ms); }, clearTimeout() {},
+         async fetch(url) {
+@@ -67,29 +102,33 @@ async function dashboard(initial, group = "rqlite") {
+     });
+     await tick();
+     return {
+-        get, requests, timers, downloads,
++        get, doc, r
 ```
 
 ---
 
-### Incident Patch 2: `7f41dbbb` (2026-12-22)
-**Commit Message**: Remove the one-time expvar compatibility test and fixture
+### Incident Patch 2: `5123d630` (2026-12-23)
+**Commit Message**: Keep .web quiet when the browser starts
 
-**File**: `cmd/rqlited/metrics_test.go` (removed, +0/-69)
+Assisted-by: OpenAI Codex
+
+**File**: `cmd/rqlite/README.md` (modified, +1/-6)
 ```diff
-@@ -1,69 +0,0 @@
--package main
+@@ -83,12 +83,7 @@ $ rqlite -H localhost -p 8493
+ localhost:8493>
+ ```
+ 
+-Use `.web` to open the connected node's console in your default browser. If the shell can't launch a browser, you can copy the URL it prints. The browser may ask you to sign in separately.
 -
--import (
--	"encoding/json"
--	"expvar"
--	"net/http"
--	"net/http/httptest"
--	"os"
--	"testing"
--
--	httpd "github.com/rqlite/rqlite/v10/http"
--	"github.com/rqlite/rqlite/v10/internal/metrics"
--)
--
--// TestExpvarCompatibility protects the /debug/vars fields published before
--// the metrics refactor. New fields and namespaces are allowed.
--func TestExpvarCompatibility(t *testing.T) {
--	data, err := os.ReadFile("testdata/expvar.json")
--	if err != nil {
--		t.Fatal(err)
--	}
--	var schema map[string]map[string]string
--	if err := json.Unmarshal(data, &schema); err != nil {
--		t.Fatal(err)
--	}
--
--	s := httpd.New("", nil, nil, nil, nil)
--	w := httptest.NewRecorder()
--	s.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/debug/vars", nil))
--	if w.Code != http.StatusOK {
--		t.Fatalf("GET /debug/vars returned %d", w.Code)
--	}
--	var body map[string]json.RawMessage
--	if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil {
--		t.Fatal(err)
--	}
--
--	registered := make(map[expvar.Var]metrics.Definition)
--	metrics.Do(func(d metrics.Definition, v expvar.Var) {
--		registered[v] = d
--	})
--	for ns, fields := range schema {
--		m, ok := expvar.Get(ns).(*expvar.Map)
--		if !ok {
--			t.Errorf("missing expvar map %q", ns)
--			continue
--		}
--		var values map[string]any
--		if err := json.Unmarshal(body[ns], &values); err != nil {
--			t.Errorf("invalid /debug/vars map %q: %v", ns, err)
--			continue
--		}
--		for name, kind := range fields {
--			if _, ok := values[name].(float64); !ok {
--				t.Errorf("missing or non-numeric /debug/vars field %s.%s", ns, name)
--			}
--			v := m.Get(name)
--			_, isInt := v.(*expvar.Int)
--			_, isFloat := v.(*expvar.Float)
--			if !(kind == "int" && isInt || kind == "float" && isFloat) {
--				t.Errorf("%s.%s has type %T, want %s", ns, name, v, kind)
--			}
--			d, ok := registered[v]
--			if !ok || d.Namespace != ns || d.Name != name || d.Description == "" {
--				t.Errorf("invalid definition for %s.%s: %+v", ns, name, d)
--			}
--		}
--	}
--}
+-```
+-localhost:8493> .web
+-Opening http://localhost:8493/console/ in your browser
+-```
++Use `.web` to open the connected node's console in your default browser. The shell returns to the prompt silently on success. If it can't launch a browser, it prints the URL so you can open it manually. The browser may ask you to sign in separately.
+ 
+ ## Build
+ 
 ```
 
-**File**: `cmd/rqlited/testdata/expvar.json` (removed, +0/-253)
+**File**: `cmd/rqlite/web.go` (modified, +1/-2)
 ```diff
-@@ -1,253 +0,0 @@
--{
--  "cdc.service": {
--    "batcher_events_write": "int",
--    "batcher_reads": "int",
--    "batcher_write_ignored": "int",
--    "batcher_writes": "int",
--    "dropped_failed_to_send": "int",
--    "fifo_enqueue_ignored": "int",
--    "fifo_size": "int",
--    "hwm_ignored": "int",
--    "num_bytes_tx": "int",
--    "num_events_tx_failed": "int",
--    "num_events_tx_ok": "int",
--    "retries": "int",
--    "snapshot_sync": "int"
--  },
--  "cluster": {
--    "num_backup_req": "int",
--    "num_broadcast_hwm_req": "int",
--    "num_client_execute_retries": "int",
--    "num_client_load_retries": "int",
--    "num_client_query_retries": "int",
--    "num_client_read_timeouts": "int",
--    "num_client_request_retries": "int",
--    "num_client_retries": "int",
--    "num_client_write_timeouts": "int",
--    "num_conn_rejected": "int",
--    "num_conn_short_read": "int",
--    "num_demote_node_req": "int",
--    "num_execute_req": "int",
--    "num_get_node_api_req": "int",
--    "num_get_node_api_req_local": "int",
--    "num_get_node_api_req_retries": "int",
--    "num_get_node_api_resp": "int",
--    "num_hwm_update_dropped": "int",
--    "num_join_req": "int",
--    "num_load_req": "int",
--    "num_notify_req": "int",
--    "num_promote_node_req": "int",
--    "num_query_req": "int",
--    "num_remove_node_req": "int",
--    "num_request_req": "int",
--    "num_request_too_large": "int",
--    "num_stepdown_req": "int",
--    "num_unauthorized_req": "int"
--  },
--  "db": {
--    "backup_sleeps": "int",
--    "backup_step_dones": "int",
--    "backup_step_errors": "int",
--    "checkpoint_busy_errors": "int",
--    "checkpoint_duration_ms": "int",
--    "checkpoint_errors": "int",
--    "checkpoint_invariant_errors": "int",
--    "checkpoint_partial": "int",
--    "checkpoint_total": "int",
--    "checkpoint_wal_truncated": "int",
--    "checkpointed_moves": "int",
--    "checkpoints": "int",
--    "commit_hooks": "int",
--    "compacted_wal_size": "int",
--    "create_compacted_wal_duration_ms": "int",
--    "dropped_cdc_events": "int",
--    "execute_transactions": "int",
--    "execution_errors": "int",
--    "executions": "int",
--    "executions_force_queries": "int",
--    "open_duration_ms": "int",
--    "precompact_wal_size": "int",
--    "preupdates": "int",
--    "preupdates_callback_errors": "int",
--    "preupdates_errors": "int",
--    "queries": "int",
--    "query_errors": "int",
--    "query_transactions": "int",
--    "request_transactions": "int",
--    "requests": "int",
--    "update_hooks": "int",
--    "update_hooks_callback_errors": "int",
--    "update_hooks_errors": "int"
--  },
--  "db.wal": {
--    "compact_frames_input": "int",
--    "compact_frames_output": "int",
--    "compact_frames_ratio": "float",
--    "compact_scan_duration_ms": "int",
--    "compact_scan_errors": "int",
--    "compact_write_duration_ms": "int"
--  },
--  "downloader": {
--    "download_bytes": "int",
--    "num_downloads_fail": "int",
--    "num_downloads_ok": "int"
--  },
--  "http": {
--    "auth_fail": "int",
--    "auth_ok": "int",
--    "backups": "int",
--    "boot": "int",
--    "execute_stmts_rx": "int",
--    "executions": "int",
--    "leader_not_found": "int",
--    "loads": "int",
--    "num_readyz": "int",
--    "num_status": "int",
--    "queries": "int",
--    "query_stmts_rx": "int",
--    "queued_executions": "int",
--    "queued_executions_failed": "int",
--    "queued_executions_leadership_lost": "int",
--    "queued_executions_no_leader": "int",
--    "queued_executions_not_leader": "int",
--    "queued_executions_num_stmts_rx": "int",
--    "queued_executions_num_stmts_tx": "int",
--    "queued_executions_ok": "int",
--    "queued_executions_retry_limited": "int",
--    "queued_executions_unknown_error": "int",
--    "queued_executions_wait": "int",
--    "queued_executions_wait_timeout": "int",
--    "request_stmts_rx": "int",
--    "requests": "int",
--    "sql_analyze": "int",
--    "tls_cert_fetched": "int",
--    "ui": "int",
--    "user_optimizes": "int",
--    "user_reaps": "int",
--    "user_snapshots": "int"
--  },
--  "mux": {
--    "num_connections_handled": "int",
--    "num_tls_cert_fetched": "int",
--    "num_unregistered_handlers": "int"
--  },
--  "proto": {
--    "num_compressed_bytes": "int",
--    "num_compressed_requests": "int",
--    "num_compression_misses": "int",
--    "num_precompressed_bytes": "int",
--    "num_requests": "int",
--    "num_uncompressed_bytes": "int",
--    "num_uncompressed_requests": "int"
--  },
--  "proxy": {
--    "remote_demote_node": "int",
--    "remote_executions": "int",
--    "remote_executions_failed": "int",
--    "remote_loads": "int",
--    "remote_promote_node": "int",
--    "remote_queries": "int",
--    "remote_queries_failed": "int",
--    "remote_remove_node": "int",
--    "remote_requests": "int",
--    "remote_requests_failed": "int",
--    "remote_stepdowns": "int"
--  },
--  "queue": {
--    "num_flush": "int",
--    "num_timeout": "int",
--    "objects_rx": "int",
--    "objects_tx": "int"
--  },
--  "snapshot": {
--    "auto_reap_duration_ms": "i
+@@ -46,9 +46,8 @@ func web(out io.Writer, client *httpcl.Client, open func(string) error) error {
+ 		return fmt.Errorf("web console at %s returned %s", u, resp.Status)
+ 	}
+ 
+-	fmt.Fprintf(out, "Opening %s in your browser\n", u)
+ 	if err := open(u); err != nil {
+-		fmt.Fprintf(out, "Could not open a browser: %v\n", err)
++		fmt.Fprintf(out, "Could not open a browser: %v\n%s\n", err, u)
+ 	}
+ 	return nil
+ }
+```
+
+**File**: `cmd/rqlite/web_test.go` (modified, +5/-2)
+```diff
+@@ -66,8 +66,11 @@ func Test_WebAfterFailover(t *testing.T) {
+ 		t.Fatal(err)
+ 	}
+ 	want := node.URL + "/db/console/"
+-	if opened != want || out.String() != "Opening "+want+" in your browser\n" {
+-		t.Fatalf("expected only the current node URL %q, opened %q, printed %q", want, opened, out.String())
++	if opened != want {
++		t.Fatalf("opened %q, want %q", opened, want)
++	}
++	if out.Len() != 0 {
++		t.Fatalf("expected no output on success, got %q", out.String())
+ 	}
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3184** (2026-12-22): Preserve node metrics history across restarts (@otoolep)
-- **PR #3183** (2026-12-22): Expose node metrics samples and metadata over HTTP (@otoolep)
-- **PR #3182** (2026-12-22): Web console shows friendly WAL size (@otoolep)
-- **PR #3181** (2026-12-22): Add a periodic sampler for node metrics (@otoolep)
-- **PR #3180** (2026-12-22): Use registered metric definitions for OTLP exports (@otoolep)
-- **PR #3179** (2026-12-22): Define expvar metrics once in their owning packages (@otoolep)
+- **PR #3193** (2026-12-23): Validate TLS cert and key files at startup (@otoolep)
+- **PR #3192** (2026-12-23): Check command line filepaths (@otoolep)
+- **PR #3191** (2026-12-23): Enable OTLP metrics export from the rqlited command line (@otoolep)
+- **PR #3190** (2026-12-23): Report OTLP metric export health in node status (@otoolep)
+- **PR #3189** (2026-12-23): Export registered metric sources through the OTLP bridge (@otoolep)
+- **PR #3188** (2026-12-23): Collect registered metrics and source readings through metrics.Collect (@otoolep)
 
 ---
 
@@ -2385,31 +2498,40 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Increase timeouts to account for slow CI
+## X. monitoring chart export, rate window and accessibility issues
 
 **RULE**:
-When implementing operations in `store/store_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `http/console/static/css/monitoring.css`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f817e7ac`: Increase timeouts to account for slow CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1ffc9375`: monitoring chart export, rate window and accessibility issues. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `store/store_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `http/console/static/css/monitoring.css`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-const testRaftTimeout = 150 * time.Millisecond
+.mon-chart-action:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.mon-chart-menu button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-const testRaftTimeout = 100 * time.Millisecond
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f817e7ac` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1ffc9375` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

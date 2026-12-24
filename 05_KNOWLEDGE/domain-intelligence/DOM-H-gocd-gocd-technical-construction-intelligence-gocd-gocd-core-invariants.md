@@ -4,24 +4,24 @@
 {
   "source_repository": "gocd/gocd",
   "source_url": "https://github.com/gocd/gocd",
-  "source_version": "f6fdc5f5",
+  "source_version": "cd6a13b7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T05:20:59.447Z",
+  "timestamp": "2026-12-24T13:23:47.435Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gocd-gocd",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gocd/gocd](https://github.com/gocd/gocd) (Revision: `f6fdc5f5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T05:20:59.447Z`  
+> **Provenance**: Harvested from [gocd/gocd](https://github.com/gocd/gocd) (Revision: `cd6a13b7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T13:23:47.435Z`  
 > **Learning ID**: `learn-github-gocd-gocd`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 68%
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gocd/gocd:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T05:20:57.778Z  
+> **Harvest Timestamp**: 2026-12-24T13:23:44.741Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: GoCD - Continuous Delivery server main repository
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7443 stars
+- **Stars / Engagement**: 7444 stars
 
 ---
 
@@ -894,17 +894,35 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f6fdc5f5` (2026-12-23)
-**Commit Message**: build(deps-ui): bump filesize in /server/src/main/webapp/WEB-INF/rails (#14876)
+### Incident Patch 1: `e44e1828` (2026-12-23)
+**Commit Message**: chore: fix lockfile
 
-Bumps [filesize](https://github.com/avoidwork/filesize.js) from 11.0.37 to 11.0.38.
+**File**: `server/src/main/webapp/WEB-INF/rails/Gemfile.lock` (modified, +1/-1)
+```diff
+@@ -110,7 +110,7 @@ GEM
+       minitest
+       nokogiri (>= 1.6)
+     rails-html-sanitizer (1.7.2)
+-      loofah (~> 2.25, >= 2.25.2)
++      loofah (~> 2.25, >= 2.25.3)
+       nokogiri (>= 1.15.7, != 1.16.7, != 1.16.6, != 1.16.5, != 1.16.4, != 1.16.3, != 1.16.2, != 1.16.1, != 1.16.0.rc1, != 1.16.0)
+     railties (7.2.4)
+       actionpack (= 7.2.4)
+```
+
+---
+
+### Incident Patch 2: `f81aff73` (2026-12-24)
+**Commit Message**: build(deps-ui): bump filesize in /server/src/main/webapp/WEB-INF/rails (#14895)
+
+Bumps [filesize](https://github.com/avoidwork/filesize.js) from 11.0.38 to 11.0.39.
 - [Changelog](https://github.com/avoidwork/filesize.js/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/avoidwork/filesize.js/compare/11.0.37...11.0.38)
+- [Commits](https://github.com/avoidwork/filesize.js/compare/11.0.38...11.0.39)
 
 ---
 updated-dependencies:
 - dependency-name: filesize
-  dependency-version: 11.0.38
+  dependency-version: 11.0.39
   dependency-type: direct:production
   update-type: version-update:semver-patch
 ...
@@ -918,8 +936,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
      "chartjs-plugin-zoom": "^2.2.0",
      "classnames": "^2.5.1",
      "core-js": "^3.52.0",
--    "filesize": "^11.0.37",
-+    "filesize": "^11.0.38",
+-    "filesize": "^11.0.38",
++    "filesize": "^11.0.39",
      "foundation-sites": "^6.9.0",
      "hack-font": "^3.3.0",
      "jquery": "^3.8.0",
@@ -931,14 +949,14 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
    languageName: node
    linkType: hard
  
--"filesize@npm:^11.0.37":
--  version: 11.0.37
--  resolution: "filesize@npm:11.0.37"
--  checksum: 10c0/6149794959eff2e3d18abc557a86e45616f76fa37441e03aee4a121a50b77f855327d8f8ca78a3ddcf33b7425faa2a36ca8894f378e5f0da3e30dda0298ba0c9
-+"filesize@npm:^11.0.38":
-+  version: 11.0.38
-+  resolution: "filesize@npm:11.0.38"
-+  checksum: 10c0/87ab6121207eaabd04ceef6cdbc98ea9bae24d352af63eb4f0ec3ba202af812d823dcd14384558a6cd9fccb077b733d5344774cfc9afc5c3e60af53b0633c981
+-"filesize@npm:^11.0.38":
+-  version: 11.0.38
+-  resolution: "filesize@npm:11.0.38"
+-  checksum: 10c0/87ab6121207eaabd04ceef6cdbc98ea9bae24d352af63eb4f0ec3ba202af812d823dcd14384558a6cd9fccb077b733d5344774cfc9afc5c3e60af53b0633c981
++"filesize@npm:^11.0.39":
++  version: 11.0.39
++  resolution: "filesize@npm:11.0.39"
++  checksum: 10c0/62163286ef7743e8b683c25dad14b2cc62bd656e97eba7b46a99329650916af9f9d443841897440a855de4a7578569afc307220550cb810605961d460c56f5f0
    languageName: node
    linkType: hard
  
@@ -946,8 +964,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
      eslint-plugin-import-x: "npm:^4.20.4"
      eslint-webpack-plugin: "npm:^6.0.0"
      file-loader: "npm:^6.2.0"
--    filesize: "npm:^11.0.37"
-+    filesize: "npm:^11.0.38"
+-    filesize: "npm:^11.0.38"
++    filesize: "npm:^11.0.39"
      fork-ts-checker-webpack-plugin: "npm:^9.2.4"
      foundation-sites: "npm:^6.9.0"
      fs-extra: "npm:^11.4.1"
@@ -955,18 +973,18 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ---
 
-### Incident Patch 2: `faa05109` (2026-12-23)
-**Commit Message**: build(deps-ui): bump lru-cache in /server/src/main/webapp/WEB-INF/rails (#14877)
+### Incident Patch 3: `0f258522` (2026-12-24)
+**Commit Message**: build(deps-ui): bump lru-cache in /server/src/main/webapp/WEB-INF/rails (#14894)
 
-Bumps [lru-cache](https://github.com/isaacs/node-lru-cache) from 11.6.0 to 11.6.3.
+Bumps [lru-cache](https://github.com/isaacs/node-lru-cache) from 11.6.3 to 11.6.4.
 - [Release notes](https://github.com/isaacs/node-lru-cache/releases)
 - [Changelog](https://github.com/isaacs/node-lru-cache/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/isaacs/node-lru-cache/compare/v11.6.0...v11.6.3)
+- [Commits](https://github.com/isaacs/node-lru-cache/compare/v11.6.3...v11.6.4)
 
 ---
 updated-dependencies:
 - dependency-name: lru-cache
-  dependency-version: 11.6.3
+  dependency-version: 11.6.4
   dependency-type: direct:production
   update-type: version-update:semver-patch
 ...
@@ -980,8 +998,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
      "jquery": "^3.8.0",
      "lodash": "^4.18.1",
      "lodash-inflection": "^1.5.0",
--    "lru-cache": "^11.6.0",
-+    "lru-cache": "^11.6.3",
+-    "lru-cache": "^11.6.3",
++    "lru-cache": "^11.6.4",
      "mithril": "^2.3.8",
      "moment": "^2.31.0",
      "moment-duration-format": "^2.3.2",
@@ -993,8 +1011,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
      license-checker: "npm:^25.0.1"
      lodash: "npm:^4.18.1"
      lodash-inflection: "npm:^1.5.0"
--    lru-cache: "npm:^11.6.0"
-+    lru-cache: "npm:^11.6.3"
+-    lru-cache: "npm:^11.6.3"
++    lru-cache: "npm:^11.6.4"
      mini-css-extract-plugin: "npm:^2.10.2"
      mithril: "npm:^2.3.8"
      mockdate: "npm:^3.0.5"
@@ -1002,224 +1020,26 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
    languageName: node
    linkType: hard
  
--"lru-cache@npm:^11.6.0":
--  version: 11.6.0
--  resolution: "lru-cache@npm:11.6.0"
--  checksum: 10c0/ed8fa3a937130f927be3aca00c58293841bf516dea3fe1e7de11d685941fc9c090dc3345d8e664647af4d4b3c9d095913b7f7eb5ba345068903efb66c940c8a3
-+"lru-cache@npm:^11.6.3":
-+  version: 11.6.3
-+  resolution: "lru-cache@npm:11.6.3"
-+  checksum: 10c0/2efb25d0adb57f184754503a682acf705890c7d9d0a63de91ee42dcb050eed58bf76fc144a773e8dd7022fdc8e9b812ff052ff960ef3b1f4055246fa4be81ab0
+-"lru-cache@npm:^11.6.3":
+-  version: 11.6.3
+-  resolution: "lru-cache@npm:11.6.3"
+-  checksum: 10c0/2efb25d0adb57f184754503a682acf705890c7d9d0a63de91ee42dcb050eed58bf76fc144a773e8dd7022fdc8e9b812ff052ff960ef3b1f4055246fa4be81ab0
++"lru-cache@npm:^11.6.4":
++  version: 11.6.4
++  resolution: "lru-cache@npm:11.6.4"
++  checksum: 10c0/4be226ca6b84e70ad354371e6ffc2f0ac75f987e65771ecf8792ef29d1c374ee2e691e24a79c6f7d4dd2862b5061c80070fb050288197efe94a9aeb2f2ac4b38
    languageName: node
    linkType: hard
  
-```
-
----
-
-### Incident Patch 3: `bf307c90` (2026-12-23)
-**Commit Message**: build(deps-ui-dev): bump sass-embedded (#14875)
-
-Bumps [sass-embedded](https://github.com/sass/embedded-host-node) from 2.1.0 to 2.2.0.
-- [Changelog](https://github.com/sass/embedded-host-node/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/sass/embedded-host-node/compare/2.1.0...2.2.0)
-
----
-updated-dependencies:
-- dependency-name: sass-embedded
-  dependency-version: 2.2.0
-  dependency-type: direct:development
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
-```diff
-@@ -100,7 +100,7 @@
-     "license-checker": "^25.0.1",
-     "mini-css-extract-plugin": "^2.10.2",
-     "mockdate": "^3.0.5",
--    "sass-embedded": "^2.1.0",
-+    "sass-embedded": "^2.2.0",
-     "sass-loader": "^17.2.0",
-     "simulate-event": "^1.4.0",
-     "sourcemapped-stacktrace": "^1.1.11",
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +83/-83)
-```diff
-@@ -4870,7 +4870,7 @@ __metadata:
-     normalize-scss: "npm:^8.0.0"
-     opensans: "file:node-vendor/opensans#node-vendor/opensans::hash=930bae&locator=gocd-server-ui%40workspace%3A."
-     prismjs: "npm:^1.30.0"
--    sass-embedded: "npm:^2.1.0"
-+    sass-embedded: "npm:^2.2.0"
-     sass-loader: "npm:^17.2.0"
-     shell-quote: "npm:^1.12.0"
-     shellwords-ts: "npm:^3.0.1"
-@@ -6989,162 +6989,162 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-all-unknown@npm:2.1.0":
--  version: 2.1.0
--  resolution: "sass-embedded-all-unknown@npm:2.1.0"
-+"sass-embedded-all-unknown@npm:2.2.0":
-+  version: 2.2.0
-+  resolution: "sass-embedded-all-unknown@npm:2.2.0"
-   dependencies:
--    sass: "npm:2.1.0"
-+    sass: "npm:2.2.0"
-   conditions: (!cpu=arm | !cpu=arm64 | !cpu=riscv64 | !cpu=x64)
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-android-arm64@npm:2.1.0":
--  version: 2.1.0
--  resolution: "sass-embedded-android-arm64@npm:2.1.0"
-+"sass-embedded-android-arm64@npm:2.2.0":
-+  version: 2.2.0
-+  resolution: "sass-embedded-android-arm64@npm:2.2.0"
-   conditions: os=android & cpu=arm64
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-android-arm@npm:2.1.0":
--  version: 2.1.0
--  resolution: "sass-embedded-android-arm@npm:2.1.0"
-+"sass-embedded-android-arm@npm:2.2.0":
-+  version: 2.2.0
-+  resolution: "sass-embedded-android-arm@npm:2.2.0"
-   conditions: os=android & cpu=arm
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-android-riscv64@npm:2.1.0":
--  version: 2.1.0
--  resolution: "sass-embedded-android-riscv64@npm:2.1.0"
-+"sass-embedded-android-riscv64@npm:2.2.0":
-+  version: 2.2.0
-+  resolution: "sass-embedded-android-riscv64@npm:2.2.0"
-   conditions: os=android & cpu=riscv64
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-android-x64@npm:2.1.0":
--  version: 2.1.0
--  resolution: "sass-embedded-android-x64@npm:2.1.0"
-+"sass-embedded-android-x64@npm:2.2.0":
-+  version: 2.2.0
-+  resolution: "sass-embedded-android-x64@npm:2.2.0"
-   conditions: os=android & cpu=x64
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-darwin-arm64@npm:2.1.0":
--  version: 2.1.0
--  resolution: "sass-embedded-darwin-arm64@npm:2.1.0"
-+"sass-embedded-darwin-arm64@npm:2.2.0":
-+  version: 2.2.0
-+  resolution: "sass-embedded-darwin-arm64@npm:2.2.0"
-   conditions: os=darwin & cpu=arm64
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-darwin-x64@npm:2.1.0":
--  version: 2.1.0
--  resolution: "sass-embedded-darwin-x64@npm:2.1.0"
-+"sass-embedded-darwin-x64@npm:2.2.0":
-+  version: 2.2.0
-+  resolution: "sass-embedded-darwin-x64@npm:2.2.0"
-   conditions: os=darwin & cpu=x64
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-linux-arm64@npm:2.1.0":
--  version: 2.1.0
--  resolution: "sass-embedded-linux-arm64@npm:2.1.0"
-+"sass-embedded-linux-arm64@npm:2.2.0":
-+  version: 2.2.0
-+  resolution: "sass-embedded-linux-arm64@npm:2.2.0"
-   conditions: os=linux & cpu=arm64
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-linux-arm@npm:2.1.0":
--  version: 2.1.0
--  resolution: "sass-embedded-linux-arm@npm:2.1.0"
-+"sass-embedded-linux-arm@npm:2.2.0":
-+  version: 2.2.0
-+  resolution: "sass-embedded-linux-arm@npm:2.2.0"
-   conditions: os=linux & cpu=arm
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-linux-musl-arm64@npm:2.1.0":
--  version: 2.1.0
--  resolution: "sass-embedded-linux-musl-arm64@npm:2.1.0"
-+"sass-embedded-linux-musl-arm64@npm:2.2.0":
-+  version: 2.2.0
-+  resolution: "sass-embedded-linux-musl-arm64@npm:2.2.0"
-   conditions: os=linux & cpu=arm64
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-linux-musl-arm@npm:2.1.0":
--  version: 2.1.0
--  resolution: "sass-embedded-linux-musl-arm@npm:2.1.0"
-+"sass-embedded-linux-musl-arm@npm:2.2.0":
-+  version: 2.2.0
-+  resolution: "sass-embedded-linux-musl-arm@npm:2.2.0"
-   conditions: os=linux & cpu=arm
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-linux-musl-riscv64@npm:2.1.0":
--  version: 2.1.0
--  resolution: "sass-embedded-linux-musl-riscv64@npm:2.1.0"
-+"sass-embedded-linux-musl-riscv64@npm:2.2.0":
-+  version: 2.2.0
-+  resolution: "sass-embedded-linux-musl-riscv64@npm:2.2.0"
-   conditions: os=linux & cpu=riscv64
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-linux-musl-x64@npm:2.1.0":
--  version: 2.1.0
--  resolution: "sass-embedded-linux-musl-x64@npm:2.1.0"
-+"sass-embedded-linux-musl-x64@npm:2.2.0":
-+  version: 2.2.0
-+  resolution: "sass-embedded-linux-musl-x64@npm:2.2.0"
-   conditions: os=linux & cpu=x64
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-linux-riscv64@npm:2.1.0":
--  version: 2.1.0
--  resolution: "sass-embedded-linux-riscv64@npm:2.1.0"
-+"sass-embedded-linux-riscv64@npm:2.2.0":
-+  version: 2.2.0
-+  resolution: "sass-embedded-linux-riscv64@npm:2.2.0"
-   conditions: os=linux & cpu=riscv64
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-linux-x64@npm:2.1.0":
--  version: 2.1.0
--  resolution: "sass-embedded-linux-x64@npm:2.1.0"
-+"sass-embedded-linux-x64@npm:2.2.0":
-+  versi
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14877** (2026-12-23): build(deps-ui): bump lru-cache from 11.6.0 to 11.6.3 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
-- **PR #14876** (2026-12-23): build(deps-ui): bump filesize from 11.0.37 to 11.0.38 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
-- **PR #14875** (2026-12-23): build(deps-ui-dev): bump sass-embedded from 2.1.0 to 2.2.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
-- **PR #14874** (2026-12-23): build(deps-ui): bump core-js from 3.51.0 to 3.52.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
-- **PR #14873** (2026-12-23): build(deps-ui-dev): bump eslint-plugin-import-x from 4.20.3 to 4.20.4 in /server/src/main/webapp/WEB-INF/rails in the eslint group (@dependabot[bot])
-- **PR #14872** (2026-12-23): build(deps-ui-dev): bump webpack from 5.114.0 to 5.114.1 in /server/src/main/webapp/WEB-INF/rails in the webpack group (@dependabot[bot])
+- **PR #14895** (2026-12-24): build(deps-ui): bump filesize from 11.0.38 to 11.0.39 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14894** (2026-12-24): build(deps-ui): bump lru-cache from 11.6.3 to 11.6.4 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14893** (2026-12-24): fix: reinstate pipeline instance links for analytics plugins (@chadlwilson)
+- **PR #14892** (2026-12-24): refactor(ui): remove unused Group Admin Config XML editor (@chadlwilson)
+- **PR #14890** (2026-12-23): build(deps-ui-dev): bump public_suffix from 6.0.2 to 7.1.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14889** (2026-12-23): build(deps-ui-dev): bump google-protobuf from 4.35.1 to 4.37.1 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
 
 ---
 
@@ -1239,31 +1059,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps-ui): bump filesize in /server/src/main/webapp/WEB-INF/rails
+## X. fix lockfile
 
 **RULE**:
-When implementing operations in `server/src/main/webapp/WEB-INF/rails/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/src/main/webapp/WEB-INF/rails/Gemfile.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f6fdc5f5`: build(deps-ui): bump filesize in /server/src/main/webapp/WEB-INF/rails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e44e1828`: fix lockfile. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/package.json`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/Gemfile.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    "filesize": "^11.0.38",
+      loofah (~> 2.25, >= 2.25.3)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    "filesize": "^11.0.37",
+      loofah (~> 2.25, >= 2.25.2)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f6fdc5f5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e44e1828` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

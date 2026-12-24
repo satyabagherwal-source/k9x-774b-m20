@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T12:38:45.302Z",
+  "updated_at": "2026-12-24T13:23:57.257Z",
   "stats": {
-    "total_discovered": 22442,
-    "approved_pending_harvest": 21347,
+    "total_discovered": 22448,
+    "approved_pending_harvest": 21352,
     "harvested_count": 0,
-    "rejected_count": 1095,
+    "rejected_count": 1096,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21289,
+      "COMMUNITY_AND_EXPERT": 21295,
       "OFFICIAL_DOCUMENTATION": 684,
       "STANDARDS_AND_SPECIFICATIONS": 260,
       "ENGINEERING_BLOGS": 16,
@@ -486091,6 +486091,131 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
         "fileName": "nucleoidai-nucleoid-learnings.md"
+      }
+    },
+    "SRC-AC553B1C7AAF": {
+      "id": "SRC-AC553B1C7AAF",
+      "url": "https://github.com/avoidwork/filesize.js/compare/11.0.38...11.0.39",
+      "title": "https://github.com/avoidwork/filesize.js/compare/11.0.38...11.0.39",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T13:23:53.556Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-4B0E7CB971C1": {
+      "id": "SRC-4B0E7CB971C1",
+      "url": "https://github.com/isaacs/node-lru-cache",
+      "title": "https://github.com/isaacs/node-lru-cache",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T13:23:53.824Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-A6A185827F09": {
+      "id": "SRC-A6A185827F09",
+      "url": "https://github.com/isaacs/node-lru-cache/releases",
+      "title": "https://github.com/isaacs/node-lru-cache/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T13:23:54.092Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-E693A84A37CF": {
+      "id": "SRC-E693A84A37CF",
+      "url": "https://github.com/isaacs/node-lru-cache/blob/main/CHANGELOG.md",
+      "title": "https://github.com/isaacs/node-lru-cache/blob/main/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T13:23:54.337Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-800971EC82BD": {
+      "id": "SRC-800971EC82BD",
+      "url": "https://github.com/isaacs/node-lru-cache/compare/v11.6.3...v11.6.4",
+      "title": "https://github.com/isaacs/node-lru-cache/compare/v11.6.3...v11.6.4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T13:23:54.575Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-95C27C8C2865": {
+      "id": "SRC-95C27C8C2865",
+      "url": "http://localhost:8493/console",
+      "title": "http://localhost:8493/console",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-24T13:23:57.257Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
+        "fileName": "rqlite-rqlite-learnings.md"
       }
     }
   }

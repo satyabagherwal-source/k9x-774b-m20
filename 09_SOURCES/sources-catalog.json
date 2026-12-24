@@ -1055,8 +1055,8 @@
     "sourceUrl": "https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
     "sourceVersion": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
     "license": "Open-Source",
-    "contentHash": "77db795b0064e53165e497b6ab46f4e4a1f10ec15b0a8e7f7de617751eda465d",
-    "lastHarvestedAt": "2026-12-19T15:13:50.948Z",
+    "contentHash": "30dc91bf21954c22e2313ef5d113dfd486f70871e3957ab6b6ea501abdd1540a",
+    "lastHarvestedAt": "2026-12-24T13:23:30.388Z",
     "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw"
   },
   "hf-pablodawson-minimax-h3-360-orbit-lora": {
@@ -4913,10 +4913,10 @@
     "repository": "rqlite/rqlite",
     "platform": "github",
     "sourceUrl": "https://github.com/rqlite/rqlite",
-    "sourceVersion": "f026da0c",
+    "sourceVersion": "198e9459",
     "license": "MIT",
-    "contentHash": "f02b3c9862130078149bd419a96dcf045a31566ac855bab9e7d0166e94760603",
-    "lastHarvestedAt": "2026-12-22T22:28:21.849Z",
+    "contentHash": "446b6cab96ade2b97bffad8d870f3b1f537fa1f804761c86d1a146d285407ea8",
+    "lastHarvestedAt": "2026-12-24T13:23:44.954Z",
     "learningId": "learn-github-rqlite-rqlite"
   },
   "arco-design-arco-design": {
@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "f6fdc5f5",
+    "sourceVersion": "cd6a13b7",
     "license": "Apache-2.0",
-    "contentHash": "8c0d5294e867364c96c1f2b4e266f49858266a95ef27c8e9bbe44ae772edbfcf",
-    "lastHarvestedAt": "2026-12-23T05:20:59.059Z",
+    "contentHash": "8f317d855be471444e2beae486ecfcb039571bf1d5555b0fbb8fdb84b8b0c41c",
+    "lastHarvestedAt": "2026-12-24T13:23:46.973Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {

@@ -21572,3 +21572,6 @@
 | `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T12:37:50.563Z` | `bridgecrewio-checkov` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-00CB69E6` [Domain B] | Yes (`c6d8e0ab...`) |
 | `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T12:38:39.821Z` | `bridgecrewio-checkov` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-84AB6111` [Domain K] | Yes (`495266ba...`) |
 | `CYCLE-20261224-PXAK` | `2026-12-24T13:04:37.580Z` | `FermionResearch/Phonon-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fermionresearch-phonon-2-learnings.md` | Yes (`f88eda6a...`) |
+| `CYCLE-20261224-E7DB` | `2026-12-24T13:23:30.383Z` | `Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md` | Yes (`30dc91bf...`) |
+| `CYCLE-20261224-EILW` | `2026-12-24T13:23:44.948Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15759` | Yes (`446b6cab...`) |
+| `CYCLE-20261224-EK60` | `2026-12-24T13:23:46.968Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15760` | Yes (`8f317d85...`) |

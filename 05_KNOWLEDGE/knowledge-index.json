@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T13:04:55.801Z",
+  "last_updated": "2026-12-24T13:23:58.641Z",
   "total_verified_learnings": 9402,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40478,
+  "total_items": 40482,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113294,10 +113294,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "repository": "gocd/gocd",
-      "source_version": "f6fdc5f5",
-      "content_hash": "01926cc490347ee39737e023ae0cde6c114d3305a010be24f4997bbe062533dc",
+      "source_version": "cd6a13b7",
+      "content_hash": "aa98befb98ee2785235997d7ee9bbdd8da7e13ac3267b9342128a7e4caf15198",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T05:20:59.808Z"
+      "persisted_at": "2026-12-24T13:23:47.887Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd",
@@ -113306,10 +113306,10 @@
       "relative_path": "08_VERIFICATION/gocd-gocd-verification-protocol-empirical-defect-shield-for-gocd-gocd.md",
       "title": "Verification Protocol: Empirical Defect Shield for gocd/gocd",
       "repository": "gocd/gocd",
-      "source_version": "f6fdc5f5",
-      "content_hash": "37e94ea1dfb6c8e9dafcdf0997ead4690353fa31b3d84c541d9b27cd0fa23a52",
+      "source_version": "cd6a13b7",
+      "content_hash": "0ddfb4cc552442431ff00c68497f498369d30679576d032666efbb7fdbc2eccb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T05:21:00.131Z"
+      "persisted_at": "2026-12-24T13:23:48.322Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -113367,9 +113367,9 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "a01e2669be801399a418131e9042923fe6ff19747429730e121339747be66f12",
+      "content_hash": "fe8841607db1c3bff266618dc9d6c631076e191b9d7e098c62bd5677725a394f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T00:27:22.097Z"
+      "persisted_at": "2026-12-24T13:23:55.591Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings",
@@ -113379,9 +113379,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gocd-gocd-learnings",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "b3ee32804f8515caceedbd6d3d313ea10fdea339ab6dd267ba6ee5d14f8da62c",
+      "content_hash": "eac40e195c306b4adf84ab8d559856233125c9fab70291be98e861b1241722b9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T00:27:22.515Z"
+      "persisted_at": "2026-12-24T13:23:56.017Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -235036,7 +235036,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
       "source_version": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
-      "content_hash": "77db795b0064e53165e497b6ab46f4e4a1f10ec15b0a8e7f7de617751eda465d",
+      "content_hash": "30dc91bf21954c22e2313ef5d113dfd486f70871e3957ab6b6ea501abdd1540a",
       "dossier_path": "07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md",
       "promoted_rules": [],
@@ -235045,7 +235045,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T15:13:50.471Z",
+      "verified_at": "2026-12-24T13:23:29.822Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235062,9 +235062,9 @@
       "title": "Research & Knowledge Intelligence: Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw Core Invariants",
       "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
       "source_version": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
-      "content_hash": "dc1db3ef426384270b87e10abcc85b71b214fead31cc71de862df84b746d2eee",
+      "content_hash": "852a222165b6d233cb08bf7e093d3b5425ded7c058d4672cc6de73e2fc55ca38",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T15:13:51.512Z"
+      "persisted_at": "2026-12-24T13:23:30.874Z"
     },
     "learn-huggingface-edge0-edge0-145b-nvfp4": {
       "learning_id": "learn-huggingface-edge0-edge0-145b-nvfp4",
@@ -235284,9 +235284,9 @@
       "title": "Research & Knowledge Intelligence: hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings Core Invariants",
       "repository": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings",
       "source_version": "HEAD",
-      "content_hash": "26f120ceacbc6a7816967640ede87ec29405c477ae886f26cc3e5b8b7574d127",
+      "content_hash": "99ddc606d794e6807c7d1f802c6a5dae407c1e15494350fbcefe844a863819d9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T15:14:09.215Z"
+      "persisted_at": "2026-12-24T13:23:51.997Z"
     },
     "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv",
@@ -243189,8 +243189,8 @@
       "slug": "rqlite-rqlite",
       "platform": "github",
       "source_url": "https://github.com/rqlite/rqlite",
-      "source_version": "f026da0c",
-      "content_hash": "f02b3c9862130078149bd419a96dcf045a31566ac855bab9e7d0166e94760603",
+      "source_version": "198e9459",
+      "content_hash": "446b6cab96ade2b97bffad8d870f3b1f537fa1f804761c86d1a146d285407ea8",
       "dossier_path": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "promoted_rules": [
@@ -243298,6 +243298,11 @@
           "number": 15518,
           "title": "Increase timeouts to account for slow CI",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15759,
+          "title": "monitoring chart export, rate window and accessibility issues",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243305,7 +243310,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T22:28:21.293Z",
+      "verified_at": "2026-12-24T13:23:44.318Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243347,10 +243352,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "repository": "rqlite/rqlite",
-      "source_version": "f026da0c",
-      "content_hash": "8b0d7c4defd90f194ccdc29138ba9d120730c6a7674af8185523a23aa9315658",
+      "source_version": "198e9459",
+      "content_hash": "fa50c12a750c316d330da22c2e4ae2051327026fe5476f38fd387e19992c31ee",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T22:28:22.838Z"
+      "persisted_at": "2026-12-24T13:23:45.914Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite",
@@ -253963,8 +253968,8 @@
       "slug": "gocd-gocd",
       "platform": "github",
       "source_url": "https://github.com/gocd/gocd",
-      "source_version": "f6fdc5f5",
-      "content_hash": "8c0d5294e867364c96c1f2b4e266f49858266a95ef27c8e9bbe44ae772edbfcf",
+      "source_version": "cd6a13b7",
+      "content_hash": "8f317d855be471444e2beae486ecfcb039571bf1d5555b0fbb8fdb84b8b0c41c",
       "dossier_path": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "promoted_rules": [
@@ -254142,6 +254147,11 @@
           "number": 15364,
           "title": "no longer grant ROLE_AGENT to anonymous users when security disabled",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15760,
+          "title": "fix lockfile",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254149,7 +254159,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T05:20:58.657Z",
+      "verified_at": "2026-12-24T13:23:46.404Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272986,9 +272996,9 @@
       "title": "Architecture Intelligence: rqlite-rqlite-learnings Core Invariants",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "24bd05bcfa9722a30496ca5005aecd650f7e3b766d1784fe9182e1d1bc71648b",
+      "content_hash": "a8c348a1a74b1acd421f74430dacb64c0ca9e6ea203999a9669f19c07be22b29",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T22:28:31.321Z"
+      "persisted_at": "2026-12-24T13:23:58.296Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite-learnings",
@@ -272998,9 +273008,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rqlite-rqlite-learnings",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "2123bb9a9b34478e4db110606b239b953abf95c1f66d3b4e5bea0d2b52a592b9",
+      "content_hash": "ba0dbeb840a99d9ba4c7d839d7250d7498e818d683607b242fa27fc4c8ac8a53",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T22:28:31.731Z"
+      "persisted_at": "2026-12-24T13:23:58.641Z"
     },
     "learn-huggingface-unsloth-qwen3-8-flash-next-gguf": {
       "learning_id": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
@@ -569698,6 +569708,58 @@
       "content_hash": "049d411bafa7e805542bb1222faa2432edf4dc219af6ed59a57edd1219b4208d",
       "domain_letter": "L",
       "persisted_at": "2026-12-24T12:38:41.644Z"
+    },
+    "rule-15759": {
+      "learning_id": "rule-15759",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15759,
+      "title": "monitoring chart export, rate window and accessibility issues",
+      "source_url": "https://github.com/rqlite/rqlite",
+      "source_version": "198e9459",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T13:23:44.318Z"
+    },
+    "candidate_directive-monitoring-chart-export-rate-window-and-accessibility-issues": {
+      "item_id": "candidate_directive-monitoring-chart-export-rate-window-and-accessibility-issues",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ESKU-monitoring-chart-export-rate-window-and-accessibility-issues.md",
+      "title": "monitoring chart export, rate window and accessibility issues",
+      "repository": "rqlite-rqlite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "910f28fbdfd93e25906799262cefe96eb3bbc4a99619816afbb42a52f1c0ec58",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-24T13:23:57.871Z"
+    },
+    "rule-15760": {
+      "learning_id": "rule-15760",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15760,
+      "title": "fix lockfile",
+      "source_url": "https://github.com/gocd/gocd",
+      "source_version": "cd6a13b7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T13:23:46.404Z"
+    },
+    "candidate_directive-fix-lockfile": {
+      "item_id": "candidate_directive-fix-lockfile",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EQH6-fix-lockfile.md",
+      "title": "fix lockfile",
+      "repository": "gocd-gocd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "104ff7e44ec82578c032678e9e73dc4abe340f13430091e7796cae2fe721b559",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T13:23:55.147Z"
     }
   },
   "ai-builder-brain": {

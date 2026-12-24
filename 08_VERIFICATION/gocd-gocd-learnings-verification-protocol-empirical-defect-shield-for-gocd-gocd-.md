@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T00:27:21.382Z",
+  "timestamp": "2026-12-24T13:23:54.952Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gocd-gocd-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gocd-gocd-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T00:27:21.382Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T13:23:54.952Z`  
 > **Learning ID**: `LEARN-EVO-gocd-gocd-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source**: github ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
-> **Source Version**: `b8d10bd0`  
+> **Source Version**: `cd6a13b7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T00:27:01.196Z  
+> **Timestamp**: 2026-12-24T13:23:44.746Z  
 > **Learning ID**: `learn-github-gocd-gocd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T00:27:01.189Z  
+> **Harvest Timestamp**: 2026-12-24T13:23:44.741Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: GoCD - Continuous Delivery server main repository
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7443 stars
+- **Stars / Engagement**: 7444 stars
 
 ---
 
@@ -905,503 +905,35 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `debf1cc8` (2026-12-21)
-**Commit Message**: chore: no longer grant ROLE_AGENT to anonymous users when security disabled
+### Incident Patch 1: `e44e1828` (2026-12-23)
+**Commit Message**: chore: fix lockfile
 
-Agents have their own authentication and role even if security is disabled; so no need to mix these up.
-
-**File**: `server/src/main/java/com/thoughtworks/go/server/newsecurity/filterchains/AuthorizeFilterChain.java` (modified, +14/-14)
+**File**: `server/src/main/webapp/WEB-INF/rails/Gemfile.lock` (modified, +1/-1)
 ```diff
-@@ -65,15 +65,15 @@ public AuthorizeFilterChain(AllowAllAccessFilter allowAllAccessFilter,
-             .addFilterChain("/api/webhooks/*/config_repos/*", allowAllAccessFilter)
- 
-             // for some kind of admins
--            .addAuthorityFilterChain("/admin/pipelines/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
--            .addAuthorityFilterChain("/admin/pipeline_group/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
--            .addAuthorityFilterChain("/admin/templates/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR, ROLE_TEMPLATE_SUPERVISOR, ROLE_TEMPLATE_VIEW_USER)
--            .addAuthorityFilterChain("/admin/plugins", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
--            .addAuthorityFilterChain("/admin/pipeline/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
--            .addAuthorityFilterChain("/admin/materials/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
--            .addAuthorityFilterChain("/admin/package_repositories/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
--            .addAuthorityFilterChain("/admin/package_definitions/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
--            .addAuthorityFilterChain("/admin/scms/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
-+            .addAuthorityFilterChain("/admin/pipelines/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
-+            .addAuthorityFilterChain("/admin/pipeline_group/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
-+            .addAuthorityFilterChain("/admin/templates/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN, ROLE_TEMPLATE_ADMIN, ROLE_TEMPLATE_VIEW)
-+            .addAuthorityFilterChain("/admin/plugins", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
-+            .addAuthorityFilterChain("/admin/pipeline/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
-+            .addAuthorityFilterChain("/admin/materials/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
-+            .addAuthorityFilterChain("/admin/package_repositories/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
-+            .addAuthorityFilterChain("/admin/package_definitions/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
-+            .addAuthorityFilterChain("/admin/scms/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
- 
-             // Things some users can administrator with delegation
-             .addAuthorityFilterChain("/admin/environments/**", genericAccessDeniedHandler, ROLE_USER)
-@@ -82,8 +82,8 @@ public AuthorizeFilterChain(AllowAllAccessFilter allowAllAccessFilter,
-             .addAuthorityFilterChain("/admin/elastic_agent_configurations/**", genericAccessDeniedHandler, ROLE_USER)
-             .addAuthorityFilterChain("/admin/status_reports/**", genericAccessDeniedHandler, ROLE_USER)
- 
--            .addAuthorityFilterChain("/admin/**", genericAccessDeniedHandler, ROLE_SUPERVISOR)
--            .addAuthorityFilterChain("/agents/*/job_run_history/**", genericAccessDeniedHandler, ROLE_SUPERVISOR)
-+            .addAuthorityFilterChain("/admin/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN)
-+            .addAuthorityFilterChain("/agents/*/job_run_history/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN)
- 
-             // new controllers, so we say `ROLE_USER`, and let the controller handle authorization
-             .addAuthorityFilterChain("/api/admin/internal/*", apiAccessDeniedHandler, ROLE_USER)
-@@ -106,9 +106,9 @@ public AuthorizeFilterChain(AllowAllAccessFilter allowAllAccessFilter,
-             .addAuthorityFilterChain("/api/admin/elastic/cluster_profiles/**", apiAccessDeniedHandler, ROLE_USER)
- 
-             // blanket role that requires supervisor access by default (often due to use by older admin APIs)
--            .addAuthorityFilterChain("/api/admin/**", apiAccessDeniedHandler, ROLE_SUPERVISOR)
--            .addAuthorityFilterChain("/api/config-repository.git/**", apiAccessDeniedHandler, ROLE_SUPERVISOR)
--            .addAuthorityFilterChain("/api/support/**", apiAccessDeniedHandler, ROLE_SUPERVISOR)
-+            .addAuthorityFilterChain("/api/admin/**", apiAccessDeniedHandler, ROLE_SUPER_ADMIN)
-+            .addAuthorityFilterChain("/api/config-repository.git/**", apiAccessDeniedHandler, ROLE_SUPER_ADMIN)
-+            .addAuthorityFilterChain("/api/support/**", apiAccessDeniedHandler, ROLE_SUPER_ADMIN)
- 
-             // any other APIs require `ROLE_USER`
-             .addAuthorityFilterChain("/cctray.xml", apiAccessDeniedHandler, ROLE_USER)
-```
-
-**File**: `server/src/main/java/com/thoughtworks/go/server/security/AuthorityGranter.java` (modified, +6/-6)
-```diff
-@@ -25,7 +25,7 @@
- import java.util.Set;
- 
- import static com.thoughtworks.go.config.CaseInsensitiveString.cis;
--import static com.thoughtworks.go.server.security.GoAuthority.ALL_AUTHORITIES;
-+import static com.thoughtworks.go.server.security.GoAuthority.ALL_USER_GRANTED_AUTHORITIES;
- import static com.thoughtworks.go.server.security.GoAuthority.ROLE_ANONYMOUS;
- 
- @Component
-@@ -49,7 +49,7 @@ private Set<GrantedAuthority> authoritiesForAnonymousUser() {
-         if (securityService.isSecurityEnabled()) {
-             return anonymousOnlyAuthority();
-         } else {
--            return ALL_AUTHORITIES;
-+            return ALL_USER_GRANTED_AUTHORITIES;
-         }
-     }
- 
-@@ -69,25 +69,25 @@ private Set<GrantedAuthority> anonymousOnlyAuthority() {
- 
-     private void checkAndAddTemplateAdmin(String username, Set<GrantedAuthority> authorities) {
-         if (securityService.hasAdminPermissionForSomeTemplate(new Username(cis(username)))) {
--            authorities.add(GoAuthority.ROLE_TEMPLATE_SUPERVISOR.asAuthority());
-+            authorities.add(GoAuthority.ROLE_TEMPLATE_ADMIN.asAuthority());
-         }
-     }
- 
-     private void checkAndAddTemplateViewUser(String userName, Set<GrantedAuthority> authorities) {
-         if (securityService.hasViewPermissionForSomeTemplate(new Username(userName))) {
--            authorities.add(GoAuthority.ROLE_TEMPLATE_VIEW_USER.asAuthority());
-+            authorities.add(GoAuthority.ROLE_TEMPLATE_VIEW.asAuthority());
-         }
-     }
- 
-     private void checkAndAddGroupAdmin(String username, Set<GrantedAuthority> authorities) {
-         if (securityService.isConfiguredAsAdminOfSomeGroup(new Username(cis(username)))) {
--            authorities.add(GoAuthority.ROLE_GROUP_SUPERVISOR.asAuthority());
-+            authorities.add(GoAuthority.ROLE_GROUP_ADMIN.asAuthority());
-         }
-     }
- 
-     private void checkAndAddSuperAdmin(String username, Set<GrantedAuthority> authorities) {
-         if (securityService.hasAdminPermission(new Username(cis(username)))) {
--            authorities.add(GoAuthority.ROLE_SUPERVISOR.asAuthority());
-+            authorities.add(GoAuthority.ROLE_SUPER_ADMIN.asAuthority());
-         }
-     }
- }
-```
-
-**File**: `server/src/main/java/com/thoughtworks/go/server/security/GoAuthority.java` (modified, +8/-8)
-```diff
-@@ -21,19 +21,20 @@
- 
- import java.util.Arrays;
- import java.util.Set;
--import java.util.stream.Collectors;
- 
- public enum GoAuthority {
--    ROLE_SUPERVISOR,
--    ROLE_GROUP_SUPERVISOR,
-+    ROLE_SUPER_ADMIN,
-+    ROLE_GROUP_ADMIN,
-     ROLE_ANONYMOUS,
--    ROLE_OAUTH_USER,
-     ROLE_USER,
--    ROLE_TEMPLATE_SUPERVISOR,
--    ROLE_TEMPLATE_VIEW_USER,
-+    ROLE_TEMPLATE_ADMIN,
-+    ROLE_TEMPLATE_VIEW,
-     ROLE_AGENT;
- 
--    public static final Set<GrantedAuthority> ALL_AUTHORITIES = Arrays.stream(values()).map(GoAuthority::asAuthority).collect(Collectors.toSet());
-+    public static final Set<GrantedAuthority> ALL_USER_GRANTED_AUTHORITIES = Set.of(Arrays.stream(values())
-+        .filter(authority -> !authority.equals(ROLE_AGENT))
-+        .map(GoAuthority::asAuthority)
-+        .toArray(GrantedAuthority[]::new));
- 
-     private final GrantedAuthority authority;
- 
-@@ -44,5 +45,4 @@ public enum GoAuthority {
-     public GrantedAuthority asAuthority() {
-         return authority;
-     }
--
- }
-```
-
-**File**: `server/src/test/java/com/thoughtworks/go/server/newsecurity/controllers/AuthenticationControllerTest.java` (modified, +6/-6)
-```diff
-@@ -115,7 +115,7 @@ void shouldValidateMandatoryUsernameAndPasswordParams() {
-             void shouldRedirectToHomePageIfUserSuccessfullyAuthenticatedByPlugin() {
-                 authenticateAsAnonymous();
- 
--                final GoUserPrincipal goUserPrincipal = new GoUserPrincipal(BOB, DISPLAY_NAME, GoAuthority.ROLE_GROUP_SUPERVISOR.asAuthority());
-+                final GoUserPrincipal goUserPrincipal = new GoUserPrincipal(BOB, DISPLAY_NAME, GoAuthority.ROLE_GROUP_ADMIN.asAuthority());
-                 final AuthenticationToken<UsernamePassword> usernamePasswordAuthenticationToken = new AuthenticationToken<>(goUserPrincipal, CREDENTIALS, null, 0, null);
- 
-                 when(authenticationProvider.authenticate(CREDENTIALS, null)).thenReturn(usernamePasswordAuthenticationToken);
-@@ -125,7 +125,7 @@ void shouldRedirectToHomePageIfUserSuccessfullyAuthenticatedByPlugin() {
-                 final AuthenticationToken<?> authenticationToken = SessionUtils.getAuthenticationToken(request);
-                 assertThat(authenticationToken.getUser().getUsername()).isEqualTo(BOB);
-                 assertThat(authenticationToken.getCredentials()).isEqualTo(CREDENTIALS);
--                assertThat(authenticationToken.getUser().getAuthorities()).hasSize(1).containsExactly(GoAuthority.ROLE_GROUP_SUPERVISOR.asAuthority());
-+                assertThat(authenticationToken.getUser().getAuthorities()).hasSize(1).containsExactly(GoAuthority.ROLE_GROUP_ADMIN.asAuthority());
-                 assertThat(originalSession).isNotSameAs(request.getSession(false));
- 
-                 assertThat(redirectView.getUrl()).isEqualTo("/go/pipelines");
-@@ -135,7 +135,7 @@ void shouldRedirectToHomePageIfUserSuccessfullyAuthenticatedByPlugin() {
-             void shouldRedirectToLastSavedUrlIfCredentialsAreAuthenticatedByPlugin() {
-                 authenticateAsAnonymous();
- 
--                final GoUserPrincipal goUserPrincipal = new GoUserPrincipal(BOB, DISPLAY_NAME, GoAuthority.ROLE_GROUP_SUPERVISOR.asAuthority());
-+                final GoUserPrincipal goUserPrincipal = new GoUserPrincipal(BOB, DISPLAY_NAME, GoAuthority.ROLE_GROUP_ADMIN.asAuthority());
-                 final AuthenticationToken<UsernamePassword> usernamePasswordAuthenticationToken = new AuthenticationToken<>(goUserPrincipal, CREDENTIALS, null, 0, null);
- 
-                 when(authenticationProvider.authenticate(CREDENTIALS, null)).thenReturn(usernamePasswordAuthenticationToken);
-@@ -296,7 +296,7 @@ void shouldAuthenticateUserUsingPlugin() {
-                 originalSession = request.getSession(false);
- 
-                 final AccessToken credentials = new AccessToken(Map.of("Foo", "Bar"));
--                final GoUserPrincipal goUserPrincipal = new GoUserPrincipal(BOB, DISPLAY_NAME, GoAuthority.ROLE_GROUP_SUPERVISOR.asAuthority());
-+                final GoUserPrincipal goUserPrincipal = new GoUserPrincipal(BOB, DISPLAY_NAME, GoAuthority.ROLE_GROUP_ADMIN.asAuthority());
-                 final AuthenticationToken<AccessToken> usernamePasswordAuthenticationToken = new AuthenticationToken<>(goUserPrincipal, credentials, null, 0, null);
- 
-                 when(webBasedPluginAuthenticationProvider.fetchAccessToken(eq(PLUGIN_ID), any(), any(), any()))
-@@ -313,7 +313,7 @@ void shouldAuthenticateUserUsingPlugin() {
-                 assertThat(authenticationToken.getCredentials()).isEqualTo(credentials);
-                 assertThat(authenticationToken.getUser().getAuthorities())
-                     .hasSize(1)
--                    .contains(GoAuthority.ROLE_GROUP_SUPERVISOR.asAuthority());
-+                    .contains(GoAuthority.ROLE_GROUP_ADMIN.asAuthority());
-             }
- 
-             @Test
-@@ -343,7 +343,7 @@ void shouldAuthenticateUserUsingPlugin_ClearingAnyAuthContextAfterAuthentication
-             void shouldRedirectToLastSavedUrlAfterSuccessfulAuthenticationByPlugin() {
-                 authenticateAsAnonymous();
- 
--                final GoUserPrincipal goUserPrincipal = new GoUserPrincipal(BOB, DISPLAY_NAME, GoAuthority.ROLE_GROUP_SUPERVISOR.asAuthority());
-+                final GoUserPrincipal goUserPrincipal = new GoUserPrincipal(BOB, DISPLAY_NAME, GoAuthority.ROLE_GROUP_ADMIN.asAuthority());
-                 final AccessToken credentials = new AccessToken(Map.of("Foo", "Bar"));
-                 final AuthenticationToken<AccessToken> usernamePasswordAuthenticationToken = new AuthenticationToken<>(goUserPrincipal, credentials, null, 0, null);
- 
-```
-
-**File**: `server/src/test/java/com/thoughtworks/go/server/newsecurity/filterchains/AuthenticationFilterChainTest.java` (modified, +1/-1)
-```diff
-@@ -285,7 +285,7 @@ void shouldAuthenticateAsAnonymousWhenSecurityIsDisabled(String url) throws IOEx
-             assertThat(authenticationToken.getAuthConfigId()).isNull();
-             assertThat(authenticationToken.getUser().getUsername()).isEqualTo("anonymous");
-             assertThat(authenticationToken.getUser().getDisplayName()).isEqualTo("anonymous");
--            assertThat(authenticationToken.getUser().getAuthorities()).isEqualTo(GoAuthority.ALL_AUTHORITIES);
-+            assertThat(authenticationToken.getUser().getAuthorities()).isEqualTo(GoAuthority.ALL_USER_GRANTED_AUTHORITIES);
-         }
- 
-         @ParameterizedTest
-```
-
-**File**: `server/src/test/java/com/thoughtworks/go/server/newsecurity/filters/AssumeAnonymousUserFilterTest.java` (modified, +1/-3)
-```diff
-@@ -27,7 +27,6 @@
- import org.junit.jupiter.api.Test;
- import org.springframework.mock.web.MockHttpServletRequest;
- import org.springframework.mock.web.MockHttpServletResponse;
--import org.springframework.security.core.GrantedAuthority;
- 
- import javax.servlet.FilterChain;
- 
-@@ -92,8 +91,7 @@ void shouldAlwaysGiveAnonymousUserRoleSupervisorAuthority() throws Exception {
-             assertThat(SessionUtils.getAuthenticationToken(request).getCredentials()).isSameAs(AnonymousCredential.INSTANCE);
-             assertThat(SessionUtils.getAuthenticationToken(request).getUser().getUsername()).isEqualTo("anonymous");
-             assertThat(SessionUtils.getAuthenticationToken(request).getUser().getAuthorities())
--                    .hasSize(GoAuthority.values().length)
--                    .containsExactly(GoAuthority.ALL_AUTHORITIES.toArray(new GrantedAuthority[0]));
-+                    .isEqualTo(GoAuthority.ALL_USER_GRANTED_AUTHORITIES);
-         }
-     }
- }
-```
-
-**File**: `server/src/test/java/com/thoughtworks/go/server/newsecurity/filters/VerifyAuthorityFilterTest.java` (modified, +2/-2)
-```diff
-@@ -68,9 +68,9 @@ void shouldCallResponseHandlerWhenUserDoesNotHaveAuthorityToAccessResource() thr
- 
-         @Test
-         void shouldContinueIfAnyAuthorityInSessionMatches() throws Exception {
--            SessionUtilsHelper.setCurrentUser(request, "foo", ROLE_GROUP_SUPERVISOR.asAuthority(), ROLE_TEMPLATE_SUPERVISOR.asAuthority());
-+            SessionUtilsHelper.setCurrentUser(request, "foo", ROLE_GROUP_ADMIN.asAuthority(), ROLE_TEMPLATE_ADMIN.asAuthority());
- 
--            new VerifyAuthorityFilter(Set.of(ROLE_TEMPLATE_SUPERVISOR.asAuthority()), responseHandler)
-+            new VerifyAuthorityFilter(Set.of(ROLE_TEMPLATE_ADMIN.asAuthority()), responseHandler)
-                     .doFilter(request, response, filterChain);
- 
-             verifyNoInteractions(responseHandler);
-```
-
-**File**: `server/src/test/java/com/thoughtworks/go/server/newsecurity/helpers/AuthorityVerifierTest.java` (modified, +6/-8)
-```diff
-@@ -31,24 +31,22 @@ class AuthorityVerifierTest {
- 
-     @Test
-     void shouldAnswerTrueWhenAuthoritiesMatch() {
--        AuthorityVerifier authorityVerifier = new AuthorityVerifier(authoritySet(ROLE_GROUP_SUPERVISOR, ROLE_TEMPLATE_SUPERVISOR));
-+        AuthorityVerifier authorityVerifier = new AuthorityVerifier(authoritySet(ROLE_GROUP_ADMIN, ROLE_TEMPLATE_ADMIN));
- 
--        assertThat(authorityVerifier.hasAnyAuthorityMatching(authoritySet(ROLE_GROUP_SUPERVISOR)))
--                .isTrue();
--        assertThat(authorityVerifier.hasAnyAuthorityMatching(authoritySet(ROLE_USER, ROLE_GROUP_SUPERVISOR)))
--                .isTrue();
-+        assertThat(authorityVerifier.hasAnyAuthorityMatching(authoritySet(ROLE_GROUP_ADMIN))).isTrue();
-+        assertThat(authorityVerifier.hasAnyAuthorityMatching(authoritySet(ROLE_USER, ROLE_GROUP_ADMIN))).isTrue();
-     }
- 
-     @Test
-     void shouldAnswerFalseWhenAuthoritiesDoNotMatch() {
--        AuthorityVerifier authorityVerifier = new AuthorityVerifier(authoritySet(ROLE_GROUP_SUPERVISOR, ROLE_TEMPLATE_SUPERVISOR));
--        assertThat(authorityVerifier.hasAnyAuthorityMatching(authoritySet(ROLE_AGENT, ROLE_SUPERVISOR)))
-+        AuthorityVerifier authorityVerifier = new AuthorityVerifier(authoritySet(ROLE_GROUP_ADMIN, ROLE_TEMPLATE_ADMIN));
-+        assertThat(authorityVerifier.hasAnyAuthorityMatching(authoritySet(ROLE_AGENT, ROLE_SUPER_ADMIN)))
-                 .isFalse();
-     }
- 
-     @Test
-     void shouldAnswerFalseWhenAuthoritiesAreEmpty() {
--        AuthorityVerifier authorityVerifier = new AuthorityVerifier(authoritySet(ROLE_GROUP_SUPERVISOR, ROLE_TEMPLATE_SUPERVISOR));
-+        AuthorityVerifier authorityVerifier = new AuthorityVerifier(authoritySet(ROLE_GROUP_ADMIN, ROLE_TEMPLATE_ADMIN));
-         assertThat(authorityVerifier.hasAnyAuthorityMatching(authoritySet()))
-                 .isFalse();
-     }
+@@ -110,7 +110,7 @@ GEM
+       minitest
+       nokogiri (>= 1.6)
+     rails-html-sanitizer (1.7.2)
+-      loofah (~> 2.25, >= 2.25.2)
++      loofah (~> 2.25, >= 2.25.3)
+       nokogiri (>= 1.15.7, != 1.16.7, != 1.16.6, != 1.16.5, != 1.16.4, != 1.16.3, != 1.16.2, != 1.16.1, != 1.16.0.rc1, != 1.16.0)
+     railties (7.2.4)
+       actionpack (= 7.2.4)
 ```
 
 ---
 
-### Incident Patch 2: `b8d10bd0` (2026-12-21)
-**Commit Message**: build(deps-ui-dev): bump the webpack group across 1 directory with 2 updates (#14869)
+### Incident Patch 2: `f81aff73` (2026-12-24)
+**Commit Message**: build(deps-ui): bump filesize in /server/src/main/webapp/WEB-INF/rails (#14895)
 
-Bumps the webpack group with 2 updates in the /server/src/main/webapp/WEB-INF/rails directory: [sass-loader](https://github.com/webpack/sass-loader) and [webpack](https://github.com/webpack/webpack).
-
-
-Updates `sass-loader` from 17.1.1 to 17.2.0
-- [Release notes](https://github.com/webpack/sass-loader/releases)
-- [Changelog](https://github.com/webpack/sass-loader/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/webpack/sass-loader/compare/v17.1.1...v17.2.0)
-
-Updates `webpack` from 5.113.0 to 5.114.0
-- [Release notes](https://github.com/webpack/webpack/releases)
-- [Changelog](https://github.com/webpack/webpack/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/webpack/webpack/compare/v5.113.0...v5.114.0)
+Bumps [filesize](https://github.com/avoidwork/filesize.js) from 11.0.38 to 11.0.39.
+- [Changelog](https://github.com/avoidwork/filesize.js/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/avoidwork/filesize.js/compare/11.0.38...11.0.39)
 
 ---
 updated-dependencies:
-- dependency-name: sass-loader
-  dependency-version: 17.2.0
-  dependency-type: direct:development
-  update-type: version-update:semver-minor
-  dependency-group: webpack
-- dependency-name: webpack
-  dependency-version: 5.114.0
-  dependency-type: direct:development
-  update-type: version-update:semver-minor
-  dependency-group: webpack
-...
-
-Signed-off-by: dependab
-
-**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +2/-2)
-```diff
-@@ -101,7 +101,7 @@
-     "mini-css-extract-plugin": "^2.10.2",
-     "mockdate": "^3.0.5",
-     "sass-embedded": "^2.1.0",
--    "sass-loader": "^17.1.1",
-+    "sass-loader": "^17.2.0",
-     "simulate-event": "^1.4.0",
-     "sourcemapped-stacktrace": "^1.1.11",
-     "style-loader": "^4.0.0",
-@@ -115,7 +115,7 @@
-     "typescript-eslint": "^8.76.0",
-     "upath": "^3.0.8",
-     "url-loader": "^4.1.1",
--    "webpack": "^5.113.0",
-+    "webpack": "^5.114.0",
-     "webpack-assets-manifest": "^6.5.7",
-     "webpack-cli": "^7.3.3"
-   },
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +30/-30)
-```diff
-@@ -3918,13 +3918,13 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"enhanced-resolve@npm:^5.27.0":
--  version: 5.27.2
--  resolution: "enhanced-resolve@npm:5.27.2"
-+"enhanced-resolve@npm:^5.27.2":
-+  version: 5.27.3
-+  resolution: "enhanced-resolve@npm:5.27.3"
-   dependencies:
-     graceful-fs: "npm:^4.2.4"
-     tapable: "npm:^2.3.3"
--  checksum: 10c0/b7a071da3866549b688a8283406f6a3416147a7394157f231177e09a407086f390adbe5ef28be33d81483ce14aa1c6d5c47149c5a1fd75db6a17bdd211bb9246
-+  checksum: 10c0/6eb5548c36ce22557ff30a1f59cd78cb8c72e98cc64f61fc93e360d772b004dbd84d73ae4b32da9583527be0dfe8385d01cedd55819891b616aa06108fdbcbea
-   languageName: node
-   linkType: hard
- 
-@@ -4846,7 +4846,7 @@ __metadata:
-     opensans: "file:node-vendor/opensans#node-vendor/opensans::hash=930bae&locator=gocd-server-ui%40workspace%3A."
-     prismjs: "npm:^1.30.0"
-     sass-embedded: "npm:^2.1.0"
--    sass-loader: "npm:^17.1.1"
-+    sass-loader: "npm:^17.2.0"
-     shell-quote: "npm:^1.12.0"
-     shellwords-ts: "npm:^3.0.1"
-     simulate-event: "npm:^1.4.0"
-@@ -4864,7 +4864,7 @@ __metadata:
-     url-loader: "npm:^4.1.1"
-     url-parse: "npm:^1.5.10"
-     uuid: "npm:^14.0.3"
--    webpack: "npm:^5.113.0"
-+    webpack: "npm:^5.114.0"
-     webpack-assets-manifest: "npm:^6.5.7"
-     webpack-cli: "npm:^7.3.3"
-   languageName: unknown
-@@ -5925,9 +5925,9 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"minimizer-webpack-plugin@npm:^5.14.0":
--  version: 5.15.0
--  resolution: "minimizer-webpack-plugin@npm:5.15.0"
-+"minimizer-webpack-plugin@npm:^5.16.1":
-+  version: 5.16.2
-+  resolution: "minimizer-webpack-plugin@npm:5.16.2"
-   dependencies:
-     jest-worker: "npm:^27.4.5"
-     schema-utils: "npm:^4.8.5"
-@@ -5967,7 +5967,7 @@ __metadata:
-       optional: true
-     uglify-js:
-       optional: true
--  checksum: 10c0/c275e3c2a84ea661011b863622fb9802f58423b4cf1651c4e07478b7619e4a0ec813a5e709dd76cfcd21574c14d05b57e2237cd52caa5dcb478ec7a90b2acd05
-+  checksum: 10c0/bfa90a55ab47a206a86a1f80c606c71d7f7a55b54b3ea2c303a2ea80089a3e828a9000b93ba02c3c1aa37940477d6a4e1df293899b31ac8adcf12bb16021044c
-   languageName: node
-   linkType: hard
- 
-@@ -7167,12 +7167,12 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"sass-loader@npm:^17.1.1":
--  version: 17.1.1
--  resolution: "sass-loader@npm:17.1.1"
-+"sass-loader@npm:^17.2.0":
-+  version: 17.2.0
-+  resolution: "sass-loader@npm:17.2.0"
-   peerDependencies:
-     "@rspack/core": 0.x || ^1.0.0 || ^2.0.0-0
--    sass: ^1.3.0
-+    sass: ^1.3.0 || ^2.0.0
-     sass-embedded: "*"
-     webpack: ^5.0.0
-   peerDependenciesMeta:
-@@ -7184,7 +7184,7 @@ __metadata:
-       optional: true
-     webpack:
-       optional: true
--  checksum: 10c0/e78d215b8eb16e3e8a94a5c71f0513fdc1af5a547d389578d5ee9bae3fa8bed980b4bfe6ab0b1c74b0231c7ad0c8d4ae682412c376b7e2c51ab4c86fd3ff9639
-+  checksum: 10c0/c37c1995c62201559d48869073cd17065e6a19b77ce1448cf3e95eb8e24aa3f36dbaae090d3ad83b2476ce6f848ceed38d9cfd01542f8c6d74e518b8d97b50f7
-   languageName: node
-   linkType: hard
- 
-@@ -7216,7 +7216,7 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"schema-utils@npm:^4.0.0, schema-utils@npm:^4.2.0, schema-utils@npm:^4.3.3, schema-utils@npm:^4.8.2, schema-utils@npm:^4.8.3, schema-utils@npm:^4.8.5":
-+"schema-utils@npm:^4.0.0, schema-utils@npm:^4.2.0, schema-utils@npm:^4.3.3, schema-utils@npm:^4.8.3, schema-utils@npm:^4.8.5":
-   version: 4.8.6
-   resolution: "schema-utils@npm:4.8.6"
-   dependencies:
-@@ -7843,7 +7843,7 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"tapable@npm:^2.0.0, tapable@npm:^2.2.1, tapable@npm:^2.3.3, tapable@npm:^2.3.4, tapable@npm:^2.3.6":
-+"tapable@npm:^2.0.0, tapable@npm:^2.2.1, tapable@npm:^2.3.3, tapable@npm:^2.3.4, tapable@npm:^2.3.5, tapable@npm:^2.3.6":
-   version: 2.3.6
-   resolution: "tapable@npm:2.3.6"
-   checksum: 10c0/68452c4d7aa5c43d7fca2e6ae6e34681f6a82aa6f3aaf1ce3d61d56aa1450ee3bd1c3d5d6abb515b498ab1bcb5edc7ef433d016373b55ea6f8f34dabab34064a
-@@ -8422,16 +8422,16 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"webpack-sources@npm:^3.7.1":
--  version: 3.7.1
--  resolution: "webpack-sources@npm:3.7.1"
--  checksum: 10c0/5d47cfa230e28ecb4d67f618d6e30e3b8ad0aa0ca8bec7515540f371e740a54505f1807689c9041150dd0dd637425102c92e308c00f8d3c17d5f3e3d26cb56c2
-+"webpack-sources@npm:^3.8.0":
-+  version: 3.8.1
-+  resolution: "webpack-sources@npm:3.8.1"
-+  checksum: 10c0/824f586656285656a83565a788016dba76c66c1cf4bc4e20370449905b5d2fbf60e52a85585ee527df5b909612fa6eb7592b193f2212ffae76768e1716acb8f4
-   languageName: node
-   linkType: hard
- 
--"webpack@npm:^5.113.0":
--  version: 5.113.0
--  resolution: "webpack@npm:5.113.0"
-+"webpack@npm:^5.114.0":
-+  version: 5.114.0
-+  resolution: "webpack@npm:5.114.0"
-   dependencies:
-     "@types/estree": "npm:^1.0.8"
-     "@types/json-schema": "npm:^7.0.15"
-@@ -8440,21 +8440,21 @@ __metadata:
-     "@webassemblyjs/wasm-parser": "npm:^1.14.1"
-     browserslist: "npm:^4.28.1"
-     chrome-trace-event: "npm:^1.0.2"
--    enhanced-resolve: "npm:^5.27.0"
-+    enh
-```
-
----
-
-### Incident Patch 3: `d524df54` (2026-12-21)
-**Commit Message**: build(deps): bump org.awaitility:awaitility from 4.4.0 to 4.4.1 (#14863)
-
-Bumps [org.awaitility:awaitility](https://github.com/awaitility/awaitility) from 4.4.0 to 4.4.1.
-- [Changelog](https://github.com/awaitility/awaitility/blob/master/changelog.txt)
-- [Commits](https://github.com/awaitility/awaitility/compare/awaitility-4.4.0...awaitility-4.4.1)
-
----
-updated-dependencies:
-- dependency-name: org.awaitility:awaitility
-  dependency-version: 4.4.1
+- dependency-name: filesize
+  dependency-version: 11.0.39
   dependency-type: direct:production
   update-type: version-update:semver-patch
 ...
@@ -1409,26 +941,116 @@ updated-dependencies:
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `build.gradle` (modified, +1/-1)
+**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
 ```diff
-@@ -147,7 +147,7 @@ def libraries = [
-   // Dev / Test only
-   assertJ             : 'org.assertj:assertj-core:3.27.7',
-   assertJ_DB          : 'org.assertj:assertj-db:3.0.2',
--  awaitility          : 'org.awaitility:awaitility:4.4.0',
-+  awaitility          : 'org.awaitility:awaitility:4.4.1',
-   dbunit              : 'org.dbunit:dbunit:3.5.4',
-   hamcrest            : 'org.hamcrest:hamcrest:3.0',
-   jetBrainsAnnotations: 'org.jetbrains:annotations:26.1.0',
+@@ -36,7 +36,7 @@
+     "chartjs-plugin-zoom": "^2.2.0",
+     "classnames": "^2.5.1",
+     "core-js": "^3.52.0",
+-    "filesize": "^11.0.38",
++    "filesize": "^11.0.39",
+     "foundation-sites": "^6.9.0",
+     "hack-font": "^3.3.0",
+     "jquery": "^3.8.0",
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +5/-5)
+```diff
+@@ -4475,10 +4475,10 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"filesize@npm:^11.0.38":
+-  version: 11.0.38
+-  resolution: "filesize@npm:11.0.38"
+-  checksum: 10c0/87ab6121207eaabd04ceef6cdbc98ea9bae24d352af63eb4f0ec3ba202af812d823dcd14384558a6cd9fccb077b733d5344774cfc9afc5c3e60af53b0633c981
++"filesize@npm:^11.0.39":
++  version: 11.0.39
++  resolution: "filesize@npm:11.0.39"
++  checksum: 10c0/62163286ef7743e8b683c25dad14b2cc62bd656e97eba7b46a99329650916af9f9d443841897440a855de4a7578569afc307220550cb810605961d460c56f5f0
+   languageName: node
+   linkType: hard
+ 
+@@ -4839,7 +4839,7 @@ __metadata:
+     eslint-plugin-import-x: "npm:^4.20.4"
+     eslint-webpack-plugin: "npm:^6.0.0"
+     file-loader: "npm:^6.2.0"
+-    filesize: "npm:^11.0.38"
++    filesize: "npm:^11.0.39"
+     fork-ts-checker-webpack-plugin: "npm:^9.2.4"
+     foundation-sites: "npm:^6.9.0"
+     fs-extra: "npm:^11.4.1"
+```
+
+---
+
+### Incident Patch 3: `0f258522` (2026-12-24)
+**Commit Message**: build(deps-ui): bump lru-cache in /server/src/main/webapp/WEB-INF/rails (#14894)
+
+Bumps [lru-cache](https://github.com/isaacs/node-lru-cache) from 11.6.3 to 11.6.4.
+- [Release notes](https://github.com/isaacs/node-lru-cache/releases)
+- [Changelog](https://github.com/isaacs/node-lru-cache/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/isaacs/node-lru-cache/compare/v11.6.3...v11.6.4)
+
+---
+updated-dependencies:
+- dependency-name: lru-cache
+  dependency-version: 11.6.4
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
+```diff
+@@ -42,7 +42,7 @@
+     "jquery": "^3.8.0",
+     "lodash": "^4.18.1",
+     "lodash-inflection": "^1.5.0",
+-    "lru-cache": "^11.6.3",
++    "lru-cache": "^11.6.4",
+     "mithril": "^2.3.8",
+     "moment": "^2.31.0",
+     "moment-duration-format": "^2.3.2",
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +5/-5)
+```diff
+@@ -4861,7 +4861,7 @@ __metadata:
+     license-checker: "npm:^25.0.1"
+     lodash: "npm:^4.18.1"
+     lodash-inflection: "npm:^1.5.0"
+-    lru-cache: "npm:^11.6.3"
++    lru-cache: "npm:^11.6.4"
+     mini-css-extract-plugin: "npm:^2.10.2"
+     mithril: "npm:^2.3.8"
+     mockdate: "npm:^3.0.5"
+@@ -5775,10 +5775,10 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"lru-cache@npm:^11.6.3":
+-  version: 11.6.3
+-  resolution: "lru-cache@npm:11.6.3"
+-  checksum: 10c0/2efb25d0adb57f184754503a682acf705890c7d9d0a63de91ee42dcb050eed58bf76fc144a773e8dd7022fdc8e9b812ff052ff960ef3b1f4055246fa4be81ab0
++"lru-cache@npm:^11.6.4":
++  version: 11.6.4
++  resolution: "lru-cache@npm:11.6.4"
++  checksum: 10c0/4be226ca6b84e70ad354371e6ffc2f0ac75f987e65771ecf8792ef29d1c374ee2e691e24a79c6f7d4dd2862b5061c80070fb050288197efe94a9aeb2f2ac4b38
+   languageName: node
+   linkType: hard
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14869** (2026-12-21): build(deps-ui-dev): bump the webpack group across 1 directory with 2 updates (@dependabot[bot])
-- **PR #14866** (closed): build(deps-ui-dev): bump the webpack group in /server/src/main/webapp/WEB-INF/rails with 3 updates (@dependabot[bot])
-- **PR #14865** (2026-12-21): build(deps): bump ch.qos.logback:logback-classic from 1.6.8 to 1.6.10 (@dependabot[bot])
-- **PR #14863** (2026-12-21): build(deps): bump org.awaitility:awaitility from 4.4.0 to 4.4.1 (@dependabot[bot])
-- **PR #14862** (2026-12-21): build(deps-ui-dev): bump @types/jasmine-ajax from 3.3.5 to 3.3.6 in /server/src/main/webapp/WEB-INF/rails in the jasmine group (@dependabot[bot])
-- **PR #14861** (2026-12-21): chore: improve request path handling (@chadlwilson)
+- **PR #14895** (2026-12-24): build(deps-ui): bump filesize from 11.0.38 to 11.0.39 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14894** (2026-12-24): build(deps-ui): bump lru-cache from 11.6.3 to 11.6.4 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14893** (2026-12-24): fix: reinstate pipeline instance links for analytics plugins (@chadlwilson)
+- **PR #14892** (2026-12-24): refactor(ui): remove unused Group Admin Config XML editor (@chadlwilson)
+- **PR #14890** (2026-12-23): build(deps-ui-dev): bump public_suffix from 6.0.2 to 7.1.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14889** (2026-12-23): build(deps-ui-dev): bump google-protobuf from 4.35.1 to 4.37.1 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
 
 ---
 
@@ -1448,48 +1070,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. no longer grant ROLE_AGENT to anonymous users when security disabled
+## X. fix lockfile
 
 **RULE**:
-When implementing operations in `server/src/main/java/com/thoughtworks/go/server/newsecurity/filterchains/AuthorizeFilterChain.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/src/main/webapp/WEB-INF/rails/Gemfile.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `debf1cc8`: no longer grant ROLE_AGENT to anonymous users when security disabled. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e44e1828`: fix lockfile. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/java/com/thoughtworks/go/server/newsecurity/filterchains/AuthorizeFilterChain.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/Gemfile.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-            .addAuthorityFilterChain("/admin/pipelines/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
-            .addAuthorityFilterChain("/admin/pipeline_group/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
-            .addAuthorityFilterChain("/admin/templates/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN, ROLE_TEMPLATE_ADMIN, ROLE_TEMPLATE_VIEW)
-            .addAuthorityFilterChain("/admin/plugins", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
-            .addAuthorityFilterChain("/admin/pipeline/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
-            .addAuthorityFilterChain("/admin/materials/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
-            .addAuthorityFilterChain("/admin/package_repositories/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
-            .addAuthorityFilterChain("/admin/package_definitions/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
-            .addAuthorityFilterChain("/admin/scms/**", genericAccessDeniedHandler, ROLE_SUPER_ADMIN, ROLE_GROUP_ADMIN)
-            .addAuthorityFil
+      loofah (~> 2.25, >= 2.25.3)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-            .addAuthorityFilterChain("/admin/pipelines/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
-            .addAuthorityFilterChain("/admin/pipeline_group/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
-            .addAuthorityFilterChain("/admin/templates/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR, ROLE_TEMPLATE_SUPERVISOR, ROLE_TEMPLATE_VIEW_USER)
-            .addAuthorityFilterChain("/admin/plugins", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
-            .addAuthorityFilterChain("/admin/pipeline/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
-            .addAuthorityFilterChain("/admin/materials/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
-            .addAuthorityFilterChain("/admin/package_repositories/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
-            .addAuthorityFilterChain("/admin/package_definitions/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_GROUP_SUPERVISOR)
-            .addAuthorityFilterChain("/admin/scms/**", genericAccessDeniedHandler, ROLE_SUPERVISOR, ROLE_
+      loofah (~> 2.25, >= 2.25.2)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `debf1cc8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e44e1828` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

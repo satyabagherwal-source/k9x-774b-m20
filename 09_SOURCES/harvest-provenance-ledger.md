@@ -21605,3 +21605,6 @@ Every entry in this ledger must capture:
 | `learn-dom-b-00cb69e6` | `project://bridgecrewio-checkov` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bridgecrewio-checkov-learnings.md` | 2026-12-24T12:37:50.563Z |
 | `learn-dom-k-84ab6111` | `project://bridgecrewio-checkov` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bridgecrewio-checkov-learnings.md` | 2026-12-24T12:38:39.821Z |
 | `learn-huggingface-fermionresearch-phonon-2` | `https://huggingface.co/FermionResearch/Phonon-2` | `hf-fermion` | Multi-dimensional audit evidence | 2026-12-24T13:04:37.586Z |
+| `learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw` | `https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | `hf-infatos` | Multi-dimensional audit evidence | 2026-12-24T13:23:30.388Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `198e9459` | Multi-dimensional audit evidence | 2026-12-24T13:23:44.954Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `cd6a13b7` | Multi-dimensional audit evidence | 2026-12-24T13:23:46.973Z |

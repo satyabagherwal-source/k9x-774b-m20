@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
   "source_version": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T15:13:51.511Z",
+  "timestamp": "2026-12-24T13:23:30.873Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw](https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw) (Revision: `hf-infatos`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T15:13:51.511Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T13:23:30.873Z`  
 > **Learning ID**: `learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw](https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T15:13:49.737Z  
+> **Harvest Timestamp**: 2026-12-24T13:23:26.476Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 850 downloads | 351 likes
+- **Stars / Engagement**: 915 downloads | 355 likes
 
 ---
 

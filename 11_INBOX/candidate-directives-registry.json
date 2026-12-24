@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T13:04:54.888Z",
+  "last_updated": "2026-12-24T13:23:57.871Z",
   "directives": [
     {
       "id": "CD-001",
@@ -186366,6 +186366,46 @@
       "source_repo": "zseven-w-op-studio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5FCDFB-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-ESKU",
+      "directive_title": "monitoring chart export, rate window and accessibility issues",
+      "source_repo": "rqlite-rqlite-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ESKU-monitoring-chart-export-rate-window-and-accessibility-issues.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-EQH6",
+      "directive_title": "fix lockfile",
+      "source_repo": "gocd-gocd-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EQH6-fix-lockfile.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-75C4B4",
+      "directive_title": "fix lockfile",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gocd-gocd",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-75C4B4-fix-lockfile.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-REV-69ACA6",
+      "directive_title": "monitoring chart export, rate window and accessibility issues",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rqlite-rqlite",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-69ACA6-monitoring-chart-export-rate-window-and-.md",
       "staged_date": "2026-12-24"
     }
   ]
