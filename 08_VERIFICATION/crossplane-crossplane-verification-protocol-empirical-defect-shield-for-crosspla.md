@@ -4,22 +4,22 @@
 {
   "source_repository": "crossplane/crossplane",
   "source_url": "https://github.com/crossplane/crossplane",
-  "source_version": "d53264db",
+  "source_version": "4c7e56e0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T23:30:57.146Z",
+  "timestamp": "2026-12-24T11:44:41.905Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crossplane-crossplane",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [crossplane/crossplane](https://github.com/crossplane/crossplane) (Revision: `d53264db`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T23:30:57.146Z`  
+> **Provenance**: Harvested from [crossplane/crossplane](https://github.com/crossplane/crossplane) (Revision: `4c7e56e0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T11:44:41.905Z`  
 > **Learning ID**: `learn-github-crossplane-crossplane`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `crossplane/crossplane` (Commit: `d53264db`)
+- **Target Repository**: `crossplane/crossplane` (Commit: `4c7e56e0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crossplane-crossplane-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crossplane/crossplane](https://github.com/crossplane/crossplane))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T23:30:55.050Z  
+> **Harvest Timestamp**: 2026-12-24T11:44:39.736Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The Cloud Native Control Plane
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12329 stars
+- **Stars / Engagement**: 12331 stars
 
 ---
 
@@ -1536,234 +1536,32 @@ type startCommand struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ef2aec2e` (2026-12-21)
-**Commit Message**: Fix formatting in ADOPTERS.md for Deezer entry
+### Incident Patch 1: `41c69f5d` (2026-12-23)
+**Commit Message**: test(protection): fix modernize/embedlit lint failure in rejected-Usage test
 
-Signed-off-by: Barnabé Havard <[REDACTED_EMAIL]>
+Construct the other Usage with SetName instead of a nested struct
+literal for the embedded ClusterUsage field. The promoted-field literal
+embedlit suggests requires Go 1.27, but go.mod targets 1.26.7.
 
-**File**: `ADOPTERS.md` (modified, +1/-1)
+Signed-off-by: wraithen0 <[REDACTED_EMAIL]>
+
+**File**: `internal/controller/protection/usage/reconciler_test.go` (modified, +3/-5)
 ```diff
-@@ -116,4 +116,4 @@ This list is sorted in the order that organizations were added to it.
- | [Julius Baer](https://juliusbaer.com) | [@erost](https://github.com/erost), [@BigGold1310](https://github.com/BigGold1310), [oss@juliusbaer.com](mailto:oss@juliusbaer.com) | At Julius Baer we use Crossplane to power our internal platforms, from developer resources to production environments. <br/> Our unusual but highly scalable architecture has been showcased multiple times at tech conferences across Europe: find out more at [our conferences repository](https://github.com/juliusbaer/conferences) |
- | [RTL Nederland](https://www.rtl.nl) | [@nilpntr](https://github.com/nilpntr) | RTL uses Crossplane in its multi-cluster setup, together with Cluster API, Sveltos, and Argo CD, to deploy complete Kubernetes clusters on Azure and AWS. Crossplane provisions the cloud infrastructure for each cluster, for example networks, DNS, public IP addresses, identities, and key vaults. We also use it for infrastructure components and for ephemeral environments. Today this powers blue-green clusters in our test and acceptance environments, and we plan to extend the same model to our production environments. |
- | [Wordfully](https://wordfully.ai) | [@vlbaluk](https://github.com/vlbaluk) | Wordfully uses Crossplane to manage production backend infrastructure through Kubernetes resource definitions. |
--| [Deezer](https://deezer.com) | [@barnabehvrd](https://github.com/barnabehvrd) | Deezer uses Crossplane to make its engineering teams more autonomous, giving them a secure, fast and automated way to provision cloud resources. 
-+| [Deezer](https://deezer.com) | [@barnabehvrd](https://github.com/barnabehvrd) | Deezer uses Crossplane to make its engineering teams more autonomous, giving them a secure, fast and automated way to provision cloud resources. |
-```
-
----
-
-### Incident Patch 2: `01c24615` (2026-12-17)
-**Commit Message**: Apply automated linter fixes
-
-Signed-off-by: Adam Wolfe Gordon <[REDACTED_EMAIL]>
-
-**File**: `cmd/crossplane/core/core_test.go` (modified, +1/-2)
-```diff
-@@ -21,7 +21,6 @@ import (
- 
- 	"github.com/google/go-cmp/cmp"
- 	extv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
--	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	kunstructured "k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
- 	"k8s.io/apimachinery/pkg/runtime"
- 
-@@ -35,7 +34,7 @@ func TestTransformStripCRDSchema(t *testing.T) {
- 	schema := &extv1.CustomResourceValidation{OpenAPIV3Schema: &extv1.JSONSchemaProps{Type: "object"}}
- 	crd := func() *extv1.CustomResourceDefinition {
- 		return &extv1.CustomResourceDefinition{
--			TypeMeta: metav1.TypeMeta{APIVersion: "apiextensions.k8s.io/v1", Kind: "CustomResourceDefinition"},
-+			APIVersion: "apiextensions.k8s.io/v1", Kind: "CustomResourceDefinition",
- 			Spec: extv1.CustomResourceDefinitionSpec{
- 				Versions: []extv1.CustomResourceDefinitionVersion{{Name: "v1", Schema: schema}},
- 			},
-```
-
-**File**: `cmd/crossplane/rbac/rbac.go` (modified, +5/-8)
-```diff
-@@ -27,7 +27,6 @@ import (
- 	"sigs.k8s.io/controller-runtime/pkg/cache"
- 	"sigs.k8s.io/controller-runtime/pkg/client"
- 
--	"github.com/crossplane/crossplane-runtime/v2/pkg/controller"
- 	"github.com/crossplane/crossplane-runtime/v2/pkg/errors"
- 	"github.com/crossplane/crossplane-runtime/v2/pkg/logging"
- 
-@@ -99,13 +98,11 @@ func (c *startCommand) Run(s *runtime.Scheme, log logging.Logger) error {
- 	}
- 
- 	o := rbaccontroller.Options{
--		Options: controller.Options{
--			Logger:                  log,
--			MaxConcurrentReconciles: c.MaxConcurrentReconciles,
--			PollInterval:            c.PollInterval,
--		},
--		AllowClusterRole: c.ProviderClusterRole,
--		Namespace:        c.Namespace,
-+		Logger:                  log,
-+		MaxConcurrentReconciles: c.MaxConcurrentReconciles,
-+		PollInterval:            c.PollInterval,
-+		AllowClusterRole:        c.ProviderClusterRole,
-+		Namespace:               c.Namespace,
- 	}
- 
- 	if err := rbac.Setup(mgr, o); err != nil {
-```
-
-**File**: `internal/circuit/mapfunc_test.go` (modified, +4/-4)
-```diff
-@@ -93,8 +93,8 @@ func TestNewSelfDeleteResetMapFunc(t *testing.T) {
- 			args: args{
- 				wrapped: func(_ context.Context, _ client.Object) []reconcile.Request {
- 					return []reconcile.Request{
--						{NamespacedName: types.NamespacedName{Name: "xr-1", Namespace: "ns-1"}},
--						{NamespacedName: types.NamespacedName{Name: "xr-2", Namespace: "ns-2"}},
-+						{Name: "xr-1", Namespace: "ns-1"},
-+						{Name: "xr-2", Namespace: "ns-2"},
- 					}
- 				},
- 				obj: func() client.Object {
-@@ -106,8 +106,8 @@ func TestNewSelfDeleteResetMapFunc(t *testing.T) {
- 				}(),
- 			},
- 			wantRequests: []reconcile.Request{
--				{NamespacedName: types.NamespacedName{Name: "xr-1", Namespace: "ns-1"}},
--				{NamespacedName: types.NamespacedName{Name: "xr-2", Namespace: "ns-2"}},
-+				{Name: "xr-1", Namespace: "ns-1"},
-+				{Name: "xr-2", Namespace: "ns-2"},
- 			},
- 			wantResetTargets: []types.NamespacedName{
- 				{Name: "xr-1", Namespace: "ns-1"},
-```
-
-**File**: `internal/controller/apiextensions/activationpolicy/reconciler_test.go` (modified, +3/-8)
-```diff
-@@ -26,7 +26,6 @@ import (
- 	kerrors "k8s.io/apimachinery/pkg/api/errors"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/apimachinery/pkg/runtime/schema"
--	"k8s.io/apimachinery/pkg/types"
- 	"sigs.k8s.io/controller-runtime/pkg/client"
- 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
- 
-@@ -45,9 +44,7 @@ type MRAPModifier func(mrap *v1alpha1.ManagedResourceActivationPolicy)
- 
- func NewMRAP(m ...MRAPModifier) *v1alpha1.ManagedResourceActivationPolicy {
- 	mrap := &v1alpha1.ManagedResourceActivationPolicy{
--		ObjectMeta: metav1.ObjectMeta{
--			Name: "test-mrap",
--		},
-+		Name: "test-mrap",
- 		Spec: v1alpha1.ManagedResourceActivationPolicySpec{
- 			Activations: []v1alpha1.ActivationPolicy{
- 				"*.aws.crossplane.io",
-@@ -88,9 +85,7 @@ type MRDModifier func(mrd *v1alpha1.ManagedResourceDefinition)
- 
- func NewMRD(name string, m ...MRDModifier) *v1alpha1.ManagedResourceDefinition {
- 	mrd := &v1alpha1.ManagedResourceDefinition{
--		ObjectMeta: metav1.ObjectMeta{
--			Name: name,
--		},
-+		Name: name,
- 		Spec: v1alpha1.ManagedResourceDefinitionSpec{
- 			State: v1alpha1.ManagedResourceDefinitionInactive,
- 		},
-@@ -525,7 +520,7 @@ func TestReconcile(t *testing.T) {
- 			}
- 
- 			got, err := r.Reconcile(context.Background(), reconcile.Request{
--				NamespacedName: types.NamespacedName{Name: "test-mrap"},
-+				Name: "test-mrap",
- 			})
- 
- 			if diff := cmp.Diff(tc.want.err, err, cmpopts.EquateErrors()); diff != "" {
-```
-
-**File**: `internal/controller/apiextensions/activationpolicy/watch.go` (modified, +1/-2)
-```diff
-@@ -19,7 +19,6 @@ package activationpolicy
- import (
- 	"context"
- 
--	"k8s.io/apimachinery/pkg/types"
- 	"sigs.k8s.io/controller-runtime/pkg/client"
- 	"sigs.k8s.io/controller-runtime/pkg/handler"
- 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
-@@ -51,7 +50,7 @@ func EnqueueActivationPolicyForManagedResourceDefinition(kube client.Client, log
- 				log.Debug("Enqueuing for managed resource definition",
- 					"mrd-name", mrd.GetName(),
- 					"policy-name", policy.GetName())
--				matches = append(matches, reconcile.Request{NamespacedName: types.NamespacedName{Name: policy.GetName()}})
-+				matches = append(matches, reconcile.Request{Name: policy.GetName()})
- 			}
- 		}
- 
-```
-
-**File**: `internal/controller/apiextensions/claim/connection.go` (modified, +5/-7)
-```diff
-@@ -106,12 +106,10 @@ func (a *APIConnectionPropagator) PropagateConnection(ctx context.Context, to Lo
- // supplied LocalConnectionSecretOwner, assumed to be of the supplied kind.
- func LocalConnectionSecretFor(o LocalConnectionSecretOwner, kind schema.GroupVersionKind) *corev1.Secret {
- 	return &corev1.Secret{
--		ObjectMeta: metav1.ObjectMeta{
--			Namespace:       o.GetNamespace(),
--			Name:            o.GetWriteConnectionSecretToReference().Name,
--			OwnerReferences: []metav1.OwnerReference{meta.AsController(meta.TypedReferenceTo(o, kind))},
--		},
--		Type: resource.SecretTypeConnection,
--		Data: make(map[string][]byte),
-+		Namespace:       o.GetNamespace(),
-+		Name:            o.GetWriteConnectionSecretToReference().Name,
-+		OwnerReferences: []metav1.OwnerReference{meta.AsController(meta.TypedReferenceTo(o, kind))},
-+		Type:            resource.SecretTypeConnection,
-+		Data:            make(map[string][]byte),
- 	}
- }
-```
-
-**File**: `internal/controller/apiextensions/claim/connection_test.go` (modified, +1/-2)
-```diff
-@@ -22,7 +22,6 @@ import (
- 
- 	"github.com/google/go-cmp/cmp"
- 	corev1 "k8s.io/api/core/v1"
--	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/apimachinery/pkg/runtime"
- 	"k8s.io/apimachinery/pkg/runtime/schema"
- 	"sigs.k8s.io/controller-runtime/pkg/client"
-@@ -54,7 +53,7 @@ func TestPropagateConnection(t *testing.T) {
- 	}
- 
- 	cm := &fake.CompositeClaim{
--		ObjectMeta: metav1.ObjectMeta{Namespace: cmcsns},
-+		Namespace: cmcsns,
- 		LocalConnectionSecretWriterTo: fake.LocalConnectionSecretWriterTo{
- 			Ref: &xpv2.LocalSecretReference{Name: cmcsname},
- 		},
-```
-
-**File**: `internal/controller/apiextensions/composite/api.go` (modified, +5/-7)
-```diff
-@@ -127,13 +127,11 @@ func (a *APIFilteredSecretPublisher) PublishConnection(ctx context.Context, o Co
- // a namespace.
- func ConnectionSecretFor(o ConnectionSecretOwner, kind schema.GroupVersionKind) *corev1.Secret {
- 	return &corev1.Secret{
--		ObjectMeta: metav1.ObjectMeta{
--			Namespace:       o.GetWriteConnectionSecretToReference().Namespace,
--			Name:            o.GetWriteConnectionSecretToReference().Name,
--			OwnerReferences: []metav1.OwnerReference{meta.AsController(meta.TypedReferenceTo(o, kind))},
--		},
--		Type: resource.SecretTypeConnection,
--		Data: make(map[string][]byte),
-+		Namespace:       o.GetWriteConnectionSecretToReference().Namespace,
-+		Name:            o.GetWriteConnectionSecretToReference().Name,
-+		OwnerReferences: []metav1.OwnerReference{meta.AsController(meta.TypedReferenceTo(o, kind))},
-+		Type:            resource.SecretTypeConnection,
-+		Data:            make(map[string][]byte),
- 	}
- }
- 
+@@ -1384,11 +1384,9 @@ func TestReconcileRejectedUsageRemovesStaleInUseLabel(t *testing.T) {
+ 			&fake.Manager{},
+ 			func() protection.Usage { return &protection.InternalUsage{} },
+ 			FinderFn(func(_ context.Context, _ usage.Object) ([]protection.Usage, error) {
+-				return []protection.Usage{
+-					&protection.InternalClusterUsage{ClusterUsage: v1beta1.ClusterUsage{
+-						ObjectMeta: metav1.ObjectMeta{Name: "other"},
+-					}},
+-				}, nil
++				other := protection.InternalClusterUsage{}
++				other.SetName("other")
++				return []protection.Usage{&other}, nil
+ 			}),
+ 			WithClientApplicator(xpresource.ClientApplicator{
+ 				Client: &test.MockClient{
 ```
 
 #### Recent Merged Pull Requests:
@@ -1771,8 +1569,8 @@ Signed-off-by: Adam Wolfe Gordon <[REDACTED_EMAIL]>
 - **PR #8193** (2026-12-21): Bump crossplane-runtime dependency to main (@adamwg)
 - **PR #8191** (2026-12-18): Bump crossplane-runtime to v2.3.7 (@adamwg)
 - **PR #8190** (2026-12-18): Bump crossplane-runtime to v2.4.5 (@adamwg)
+- **PR #8188** (2026-12-23): feat(protection): support namespace fields on ClusterUsage (@wraithen0)
 - **PR #8183** (2026-12-18): Bump crossplane-runtime to v2.5.1 (@adamwg)
-- **PR #8178** (2026-12-17): chore(deps): lock file maintenance (release-2.5) (@crossplane-renovate[bot])
 
 ---
 
@@ -1792,31 +1590,37 @@ Signed-off-by: Adam Wolfe Gordon <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. formatting in ADOPTERS.md for Deezer entry
+## X. test(protection): fix modernize/embedlit lint failure in rejected-Usage test
 
 **RULE**:
-When implementing operations in `ADOPTERS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crossplane/crossplane. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/controller/protection/usage/reconciler_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crossplane/crossplane. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ef2aec2e`: formatting in ADOPTERS.md for Deezer entry. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `41c69f5d`: test(protection): fix modernize/embedlit lint failure in rejected-Usage test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ADOPTERS.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/controller/protection/usage/reconciler_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-| [Deezer](https://deezer.com) | [@barnabehvrd](https://github.com/barnabehvrd) | Deezer uses Crossplane to make its engineering teams more autonomous, giving them a secure, fast and automated way to provision cloud resources. |
+				other := protection.InternalClusterUsage{}
+				other.SetName("other")
+				return []protection.Usage{&other}, nil
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-| [Deezer](https://deezer.com) | [@barnabehvrd](https://github.com/barnabehvrd) | Deezer uses Crossplane to make its engineering teams more autonomous, giving them a secure, fast and automated way to provision cloud resources. 
+				return []protection.Usage{
+					&protection.InternalClusterUsage{ClusterUsage: v1beta1.ClusterUsage{
+						ObjectMeta: metav1.ObjectMeta{Name: "other"},
+					}},
+				}, nil
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ef2aec2e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `41c69f5d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

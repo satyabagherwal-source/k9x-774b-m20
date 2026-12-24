@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T11:23:41.828Z",
+  "last_updated": "2026-12-24T11:44:50.786Z",
   "total_verified_learnings": 9402,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40465,
+  "total_items": 40470,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112574,10 +112574,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-content-information-intelligence-crossplane-crossplane-cor.md",
       "title": "Content & Information Intelligence: crossplane/crossplane Core Invariants",
       "repository": "crossplane/crossplane",
-      "source_version": "d53264db",
-      "content_hash": "5d9504f7bfc6d9677b6ccde909e6f8947c04520bb5f3443dca7155e66ceb3dd3",
+      "source_version": "4c7e56e0",
+      "content_hash": "2dcfa6b5043e34fa22713a37ed505e22980458e6fa96e0820f10bc878d2c555f",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T23:30:57.474Z"
+      "persisted_at": "2026-12-24T11:44:42.250Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane",
@@ -112586,10 +112586,10 @@
       "relative_path": "08_VERIFICATION/crossplane-crossplane-verification-protocol-empirical-defect-shield-for-crosspla.md",
       "title": "Verification Protocol: Empirical Defect Shield for crossplane/crossplane",
       "repository": "crossplane/crossplane",
-      "source_version": "d53264db",
-      "content_hash": "6121c391618af3371a034291d9e45754e38be906717d7afe34d6f7d0a462a1a2",
+      "source_version": "4c7e56e0",
+      "content_hash": "36131cf4907078e4b7bdc1b8b9c5f14646556847e00ed80691011e342ed8134a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T23:30:57.840Z"
+      "persisted_at": "2026-12-24T11:44:42.628Z"
     },
     "candidate_directive-handle-stop_sending-in-raw-quic-mode-8594": {
       "item_id": "candidate_directive-handle-stop_sending-in-raw-quic-mode-8594",
@@ -225450,13 +225450,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-0XNW-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-V9HX-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "kuddev-pebrel-learnings",
+      "repository": "webrtc-rs-webrtc-learnings",
       "source_version": "HEAD",
-      "content_hash": "cee5a3554ffe972807213fdeb1f935d57eafb0857c4d35264f764cb16b918dea",
+      "content_hash": "045fcf728b3dd1506f2b6afc217ab4db77bc336ac6e739ff2681b27fbf2ee27c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T23:41:22.413Z"
+      "persisted_at": "2026-12-24T11:44:47.830Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -232659,7 +232659,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
       "source_version": "hf-deepseek-ai-deepseek-v3",
-      "content_hash": "2cbac25e6751ab9a55f61f3f319ca112425a84cf9ed0639f9e55593d5d4cc8d9",
+      "content_hash": "83fd173d444c6b231a948bc0c10753697e772624363796c4a3fae493f97ac6d4",
       "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3-learnings.md",
       "promoted_rules": [],
@@ -232668,7 +232668,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T13:58:33.727Z",
+      "verified_at": "2026-12-24T11:44:31.196Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232685,9 +232685,9 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V3 Core Invariants",
       "repository": "deepseek-ai/DeepSeek-V3",
       "source_version": "hf-deepseek-ai-deepseek-v3",
-      "content_hash": "45f96ee35a5b20a1cb45ef2b5c8c67d53323cbf03dd1f47ccc7ed8115541387e",
+      "content_hash": "bb040131267ed1b7b7648e5feec4b6fc5e92ce7dd0a6c876a493f310b11dcc65",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T13:58:34.516Z"
+      "persisted_at": "2026-12-24T11:44:32.071Z"
     },
     "learn-github-keybase-client": {
       "learning_id": "learn-github-keybase-client",
@@ -232840,9 +232840,9 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v3-learnings Core Invariants",
       "repository": "hf-deepseek-ai-deepseek-v3-learnings",
       "source_version": "HEAD",
-      "content_hash": "b3038321b8cc54cca81e781607cea00cf5df90284d7cb59c7472c4edca90c1ba",
+      "content_hash": "5540e6877ee6b5291d51c3f5d83d66b714c663b8514c3bc2b6ece37f59b98641",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T13:58:53.726Z"
+      "persisted_at": "2026-12-24T11:44:49.206Z"
     },
     "domain_intelligence-architecture-intelligence-keybase-client-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-keybase-client-learnings-core-invariants",
@@ -255295,14 +255295,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8545,
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_url": "https://github.com/sharkdp/bat",
-      "source_version": "61398f03",
+      "source_url": "https://github.com/webrtc-rs/webrtc",
+      "source_version": "4b49caf4",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-23T19:15:36.963Z"
+      "verified_at": "2026-12-24T11:44:33.464Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -275168,8 +275168,8 @@
       "slug": "crossplane-crossplane",
       "platform": "github",
       "source_url": "https://github.com/crossplane/crossplane",
-      "source_version": "d53264db",
-      "content_hash": "9fa2dbd98e729f7ef9d8db4e8c2f456fa6ddb1592779fbe8245f952680bf8d01",
+      "source_version": "4c7e56e0",
+      "content_hash": "95307e48d1a9e8f2f86563c42f780e08ea5dba76c40d556652800fcc6c64abd5",
       "dossier_path": "07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
       "promoted_rules": [
@@ -275217,6 +275217,11 @@
           "number": 15355,
           "title": "formatting in ADOPTERS.md for Deezer entry",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15754,
+          "title": "test(protection): fix modernize/embedlit lint failure in rejected-Usage test",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -275224,7 +275229,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T23:30:56.415Z",
+      "verified_at": "2026-12-24T11:44:41.105Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -345272,8 +345277,8 @@
       "slug": "lingodotdev-lingo.dev",
       "platform": "github",
       "source_url": "https://github.com/lingodotdev/lingo.dev",
-      "source_version": "ea8d3ead",
-      "content_hash": "eb24355de2c222cf844765dd64f0b90f65e3bd635611c478ab0e63feb848d3d1",
+      "source_version": "3d3c3ecf",
+      "content_hash": "f73ff5015b77ca18d2f2c4e955a1677052aa226a42490052c56e0d01b12c56af",
       "dossier_path": "07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md",
       "promoted_rules": [
@@ -345286,6 +345291,11 @@
           "number": 12184,
           "title": "bump glob, minimatch, ws, cross-spawn and terser for security advisories",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15753,
+          "title": "upgrade plist to 5.0.1 for security advisory",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -345293,7 +345303,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T16:30:45.842Z",
+      "verified_at": "2026-12-24T11:44:39.227Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -345335,10 +345345,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lingodotdev-lingo-dev-technical-construction-intelligence-lingodotdev-lingo-dev-.md",
       "title": "Technical Construction Intelligence: lingodotdev/lingo.dev Core Invariants",
       "repository": "lingodotdev/lingo.dev",
-      "source_version": "d73fe31d",
-      "content_hash": "db185472ca58e30a5eee85e401c2fee24789fdff04fde8532340f86ed0e764c2",
+      "source_version": "3d3c3ecf",
+      "content_hash": "c796aee079953c09a96cc9deaad4601704e9215461a94994ec12fea647f60ec1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T05:55:14.875Z"
+      "persisted_at": "2026-12-24T11:44:40.614Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lingodotdev-lingo-dev": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lingodotdev-lingo-dev",
@@ -345372,9 +345382,9 @@
       "title": "Technical Construction Intelligence: lingodotdev-lingo.dev-learnings Core Invariants",
       "repository": "lingodotdev-lingo.dev-learnings",
       "source_version": "HEAD",
-      "content_hash": "ca150ffe36e4034aa05e7b90042c43cc9046f7c01147d58068ab6b4fe55cba23",
+      "content_hash": "c2d94c80ef4d7470c4ac5c8f9361341e350cd37f307a433af5a9f8176bcb9ccf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T05:55:24.063Z"
+      "persisted_at": "2026-12-24T11:44:50.504Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lingodotdev-lingo-dev-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lingodotdev-lingo-dev-learning",
@@ -345384,9 +345394,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lingodotdev-lingo.dev-learnings",
       "repository": "lingodotdev-lingo.dev-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e577ae13b57b4a7fd7ce33656504c879594cf2988abed4641148534b604ac0f",
+      "content_hash": "c8642479cc6f44fc0347b28a827b2421d59b24a76639642c8705ce32818d7a0a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T05:55:24.320Z"
+      "persisted_at": "2026-12-24T11:44:50.786Z"
     },
     "candidate_directive-optimize-copy-slice": {
       "item_id": "candidate_directive-optimize-copy-slice",
@@ -404647,11 +404657,16 @@
       "slug": "webrtc-rs-webrtc",
       "platform": "github",
       "source_url": "https://github.com/webrtc-rs/webrtc",
-      "source_version": "c4485214",
-      "content_hash": "cf14960201babe436e95a4614f0289f262800769be0b93703e87431406ea9c53",
+      "source_version": "4b49caf4",
+      "content_hash": "461f55593e6aa8615a20de1927315516cec81ad4dbc926aa31588cf4f6a44a3f",
       "dossier_path": "07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
       "promoted_rules": [
+        {
+          "number": 8545,
+          "title": "Empirical Invariant Guard in CHANGELOG.md",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
         {
           "number": 11368,
           "title": "register local receivers before driver dispatch",
@@ -404703,7 +404718,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T00:41:13.097Z",
+      "verified_at": "2026-12-24T11:44:33.464Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -404745,10 +404760,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrtc-rs-webrtc-technical-construction-intelligence-webrtc-rs-webrtc-core-invar.md",
       "title": "Technical Construction Intelligence: webrtc-rs/webrtc Core Invariants",
       "repository": "webrtc-rs/webrtc",
-      "source_version": "c4485214",
-      "content_hash": "36a1c57908151feed110c3e8a2672947f4f56f487cdcb8e490315f2ae23379f5",
+      "source_version": "4b49caf4",
+      "content_hash": "b57d3162432cf4ca6ff476f3f94b9e106a19c2b9d13dba818ca4d0a8600a4eb3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T00:41:14.241Z"
+      "persisted_at": "2026-12-24T11:44:34.556Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc",
@@ -404757,10 +404772,10 @@
       "relative_path": "08_VERIFICATION/webrtc-rs-webrtc-verification-protocol-empirical-defect-shield-for-webrtc-rs-web.md",
       "title": "Verification Protocol: Empirical Defect Shield for webrtc-rs/webrtc",
       "repository": "webrtc-rs/webrtc",
-      "source_version": "c4485214",
-      "content_hash": "ac746ae38d1aa3b5abdf5a233135beb8979bf2299ffba49b8805f1a3daca98aa",
+      "source_version": "4b49caf4",
+      "content_hash": "6e630e964ac3c4f599d0bdcb68089ef06e00284216ce6740f8ca0d09bd23792d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T00:41:14.556Z"
+      "persisted_at": "2026-12-24T11:44:34.924Z"
     },
     "rule-11369": {
       "learning_id": "rule-11369",
@@ -404834,9 +404849,9 @@
       "title": "Technical Construction Intelligence: webrtc-rs-webrtc-learnings Core Invariants",
       "repository": "webrtc-rs-webrtc-learnings",
       "source_version": "HEAD",
-      "content_hash": "34dfac72cc8e370cf6679d62ae0ebb8e5ca383c17ef5273e548ae4ad6ba566d2",
+      "content_hash": "54fd86d86d969a5eb8bb2d06e40a839f48c0a0ab58d77e5fccd7a8d23847d1dd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T00:41:34.930Z"
+      "persisted_at": "2026-12-24T11:44:48.144Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc-learnings",
@@ -404846,9 +404861,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for webrtc-rs-webrtc-learnings",
       "repository": "webrtc-rs-webrtc-learnings",
       "source_version": "HEAD",
-      "content_hash": "dcad7c24a775f874bac86f40735948dbdbc9d368ee07052b218096aed4b15e8d",
+      "content_hash": "d191709e5ec56f8b9ba8d6e36610031c36db2e908083199c31607ea824eec555",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T00:41:35.231Z"
+      "persisted_at": "2026-12-24T11:44:48.469Z"
     },
     "rule-11371": {
       "learning_id": "rule-11371",
@@ -569495,6 +569510,70 @@
       "content_hash": "d1ec3437830db539e84b5367b7532dbef28fcceeb0b2ebceca3e1777f4fb56cc",
       "domain_letter": "H",
       "persisted_at": "2026-12-24T11:23:41.072Z"
+    },
+    "rule-15753": {
+      "learning_id": "rule-15753",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15753,
+      "title": "upgrade plist to 5.0.1 for security advisory",
+      "source_url": "https://github.com/lingodotdev/lingo.dev",
+      "source_version": "3d3c3ecf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T11:44:39.227Z"
+    },
+    "candidate_directive-upgrade-plist-to-5-0-1-for-security-advisory": {
+      "item_id": "candidate_directive-upgrade-plist-to-5-0-1-for-security-advisory",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V3KL-upgrade-plist-to-5-0-1-for-security-advisory.md",
+      "title": "upgrade plist to 5.0.1 for security advisory",
+      "repository": "lingodotdev/lingo.dev",
+      "source_version": "3d3c3ecf",
+      "content_hash": "6ef3a7e8d92731be335aa6de6b2ccab7aeebc51a77e1c22a18e3bf7aac098619",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T11:44:40.150Z"
+    },
+    "rule-15754": {
+      "learning_id": "rule-15754",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15754,
+      "title": "test(protection): fix modernize/embedlit lint failure in rejected-Usage test",
+      "source_url": "https://github.com/crossplane/crossplane",
+      "source_version": "4c7e56e0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T11:44:41.105Z"
+    },
+    "candidate_directive-test-protection-fix-modernize-embedlit-lint-failure-in-rejected-usage-test": {
+      "item_id": "candidate_directive-test-protection-fix-modernize-embedlit-lint-failure-in-rejected-usage-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V4XD-test-protection-fix-modernize-embedlit-lint-failure-in-rejected-usage-test.md",
+      "title": "test(protection): fix modernize/embedlit lint failure in rejected-Usage test",
+      "repository": "crossplane/crossplane",
+      "source_version": "4c7e56e0",
+      "content_hash": "84a086da5481dc7fa843fd4442451da51107072ba38651e3326744e68cfa6ecb",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-24T11:44:41.906Z"
+    },
+    "candidate_directive-cli-upgrade-plist-to-5-0-1-for-security-advisory": {
+      "item_id": "candidate_directive-cli-upgrade-plist-to-5-0-1-for-security-advisory",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VB7K-cli-upgrade-plist-to-5-0-1-for-security-advisory.md",
+      "title": "cli): upgrade plist to 5.0.1 for security advisory",
+      "repository": "lingodotdev-lingo.dev-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9c44642b50d275d8e8c904c5813554e636373349dea69e8dc8bc061807c4d29b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T11:44:50.049Z"
     }
   },
   "ai-builder-brain": {

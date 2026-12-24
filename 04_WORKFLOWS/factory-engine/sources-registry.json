@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T11:23:02.050Z",
-    "lastVerified": "2026-12-24T11:23:02.050Z",
+    "lastChecked": "2026-12-24T11:44:45.549Z",
+    "lastVerified": "2026-12-24T11:44:45.549Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -111,9 +111,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-24T10:11:03.030Z",
+    "lastChecked": "2026-12-24T11:44:43.478Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-24T10:11:03.030Z"
+    "lastVerified": "2026-12-24T11:44:43.478Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1285,9 +1285,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-24T03:16:01.297Z",
+    "lastChecked": "2026-12-24T11:44:38.083Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-24T03:16:01.297Z"
+    "lastVerified": "2026-12-24T11:44:38.083Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -4607,5 +4607,80 @@
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "webrtc-rs-webrtc": {
+    "name": "webrtc-rs/webrtc",
+    "officialUrl": "https://github.com/webrtc-rs/webrtc",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-24T11:44:32.651Z",
+    "lastVerified": "2026-12-24T11:44:32.651Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-webrtc-rs-webrtc",
+    "contentHash": "461f55593e6aa8615a20de1927315516cec81ad4dbc926aa31588cf4f6a44a3f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-deepseek-ai-deepseek-v3": {
+    "name": "deepseek-ai/DeepSeek-V3",
+    "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T11:44:30.607Z",
+    "lastVerified": "2026-12-24T11:44:30.607Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v3",
+    "contentHash": "83fd173d444c6b231a948bc0c10753697e772624363796c4a3fae493f97ac6d4",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "lingodotdev-lingo.dev": {
+    "name": "lingodotdev/lingo.dev",
+    "officialUrl": "https://github.com/lingodotdev/lingo.dev",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-24T11:44:37.987Z",
+    "lastVerified": "2026-12-24T11:44:37.987Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-lingodotdev-lingo-dev",
+    "contentHash": "f73ff5015b77ca18d2f2c4e955a1677052aa226a42490052c56e0d01b12c56af",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "crossplane-crossplane": {
+    "name": "crossplane/crossplane",
+    "officialUrl": "https://github.com/crossplane/crossplane",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-24T11:44:39.736Z",
+    "lastVerified": "2026-12-24T11:44:39.736Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-crossplane-crossplane",
+    "contentHash": "95307e48d1a9e8f2f86563c42f780e08ea5dba76c40d556652800fcc6c64abd5",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sqlpage-sqlpage": {
+    "name": "SQLPage",
+    "officialUrl": "https://github.com/sqlpage/SQLPage",
+    "lastChecked": "2026-12-24T11:44:40.829Z",
+    "revisionIdentifier": "193aef90",
+    "lastVerified": "2026-12-24T11:44:40.829Z"
   }
 }

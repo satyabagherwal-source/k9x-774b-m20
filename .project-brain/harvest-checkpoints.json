@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T11:22:57.567Z",
+  "last_updated": "2026-12-24T11:44:41.536Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1310,14 +1310,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v3",
-      "content_hash": "2cbac25e6751ab9a55f61f3f319ca112425a84cf9ed0639f9e55593d5d4cc8d9",
-      "verified_at": "2026-12-19T13:58:34.144Z",
+      "content_hash": "83fd173d444c6b231a948bc0c10753697e772624363796c4a3fae493f97ac6d4",
+      "verified_at": "2026-12-24T11:44:31.678Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T13:58:34.144Z"
+      "last_updated": "2026-12-24T11:44:31.678Z"
     },
     "baidu/Unlimited-OCR": {
       "repository": "baidu/Unlimited-OCR",
@@ -7566,14 +7566,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crossplane-crossplane",
-      "content_hash": "9fa2dbd98e729f7ef9d8db4e8c2f456fa6ddb1592779fbe8245f952680bf8d01",
-      "verified_at": "2026-12-21T23:30:56.786Z",
+      "content_hash": "95307e48d1a9e8f2f86563c42f780e08ea5dba76c40d556652800fcc6c64abd5",
+      "verified_at": "2026-12-24T11:44:41.535Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T23:30:56.786Z"
+      "last_updated": "2026-12-24T11:44:41.535Z"
     },
     "apple/foundationdb": {
       "repository": "apple/foundationdb",
@@ -7686,14 +7686,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-webrtc-rs-webrtc",
-      "content_hash": "cf14960201babe436e95a4614f0289f262800769be0b93703e87431406ea9c53",
-      "verified_at": "2026-12-22T00:41:13.550Z",
+      "content_hash": "461f55593e6aa8615a20de1927315516cec81ad4dbc926aa31588cf4f6a44a3f",
+      "verified_at": "2026-12-24T11:44:33.834Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T00:41:13.550Z"
+      "last_updated": "2026-12-24T11:44:33.834Z"
     },
     "midudev/preguntas-entrevista-react": {
       "repository": "midudev/preguntas-entrevista-react",
@@ -8616,14 +8616,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lingodotdev-lingo-dev",
-      "content_hash": "eb24355de2c222cf844765dd64f0b90f65e3bd635611c478ab0e63feb848d3d1",
-      "verified_at": "2026-12-20T16:30:46.401Z",
+      "content_hash": "f73ff5015b77ca18d2f2c4e955a1677052aa226a42490052c56e0d01b12c56af",
+      "verified_at": "2026-12-24T11:44:39.730Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T16:30:46.401Z"
+      "last_updated": "2026-12-24T11:44:39.730Z"
     },
     "StarTrail-org/LEANN": {
       "repository": "StarTrail-org/LEANN",

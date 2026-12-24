@@ -21593,3 +21593,7 @@ Every entry in this ledger must capture:
 | `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `6c863bdc` | Multi-dimensional audit evidence | 2026-12-24T11:20:05.057Z |
 | `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `244f14fd` | Multi-dimensional audit evidence | 2026-12-24T11:20:07.496Z |
 | `learn-huggingface-tencent-hy4-1-flash` | `https://huggingface.co/tencent/Hy4.1-flash` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-24T11:22:57.556Z |
+| `learn-huggingface-deepseek-ai-deepseek-v3` | `https://huggingface.co/deepseek-ai/DeepSeek-V3` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-24T11:44:31.670Z |
+| `learn-github-webrtc-rs-webrtc` | `https://github.com/webrtc-rs/webrtc` | `4b49caf4` | Multi-dimensional audit evidence | 2026-12-24T11:44:33.825Z |
+| `learn-github-lingodotdev-lingo-dev` | `https://github.com/lingodotdev/lingo.dev` | `3d3c3ecf` | Multi-dimensional audit evidence | 2026-12-24T11:44:39.721Z |
+| `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `4c7e56e0` | Multi-dimensional audit evidence | 2026-12-24T11:44:41.527Z |

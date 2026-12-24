@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T11:23:40.413Z",
+  "updated_at": "2026-12-24T11:44:47.338Z",
   "stats": {
-    "total_discovered": 22434,
-    "approved_pending_harvest": 21339,
+    "total_discovered": 22439,
+    "approved_pending_harvest": 21344,
     "harvested_count": 0,
     "rejected_count": 1095,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21285,
+      "COMMUNITY_AND_EXPERT": 21288,
       "OFFICIAL_DOCUMENTATION": 682,
-      "STANDARDS_AND_SPECIFICATIONS": 258,
+      "STANDARDS_AND_SPECIFICATIONS": 260,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 170,
       "LEGAL_AND_REGULATORY": 6,
@@ -485915,6 +485915,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/encoredev-encore-learnings.md",
         "fileName": "encoredev-encore-learnings.md"
+      }
+    },
+    "SRC-7D1899372160": {
+      "id": "SRC-7D1899372160",
+      "url": "https://github.com/webrtc-rs/rtc/issues/327",
+      "title": "https://github.com/webrtc-rs/rtc/issues/327",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T11:44:46.528Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
+        "fileName": "webrtc-rs-webrtc-learnings.md"
+      }
+    },
+    "SRC-5EF742EEFD5B": {
+      "id": "SRC-5EF742EEFD5B",
+      "url": "https://github.com/webrtc-rs/webrtc/issues/836",
+      "title": "https://github.com/webrtc-rs/webrtc/issues/836",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T11:44:46.731Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
+        "fileName": "webrtc-rs-webrtc-learnings.md"
+      }
+    },
+    "SRC-2225E0B98816": {
+      "id": "SRC-2225E0B98816",
+      "url": "https://github.com/webrtc-rs/webrtc/issues/801",
+      "title": "https://github.com/webrtc-rs/webrtc/issues/801",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T11:44:46.930Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
+        "fileName": "webrtc-rs-webrtc-learnings.md"
+      }
+    },
+    "SRC-CD3DEF3D3D1B": {
+      "id": "SRC-CD3DEF3D3D1B",
+      "url": "https://www.rfc-editor.org/rfc/rfc3550",
+      "title": "IETF RFC 3550",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T11:44:47.137Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
+        "fileName": "webrtc-rs-webrtc-learnings.md"
+      }
+    },
+    "SRC-A02647C95DB8": {
+      "id": "SRC-A02647C95DB8",
+      "url": "https://www.rfc-editor.org/rfc/rfc9147",
+      "title": "IETF RFC 9147",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T11:44:47.338Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
+        "fileName": "webrtc-rs-webrtc-learnings.md"
       }
     }
   }

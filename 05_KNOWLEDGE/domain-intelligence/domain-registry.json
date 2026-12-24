@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T11:23:41.470Z",
+  "last_updated": "2026-12-24T11:44:50.504Z",
   "total_records": 4729,
   "domains": {
     "A": {
@@ -10712,8 +10712,8 @@
       "title": "Content & Information Intelligence: crossplane/crossplane Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-content-information-intelligence-crossplane-crossplane-cor.md",
       "repository": "crossplane/crossplane",
-      "content_hash": "5d9504f7bfc6d9677b6ccde909e6f8947c04520bb5f3443dca7155e66ceb3dd3",
-      "created_at": "2026-12-21T23:30:57.474Z"
+      "content_hash": "2dcfa6b5043e34fa22713a37ed505e22980458e6fa96e0820f10bc878d2c555f",
+      "created_at": "2026-12-24T11:44:42.250Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants",
@@ -16091,8 +16091,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v3-research-knowledge-intelligence-deepseek-ai-deepseek-.md",
       "repository": "deepseek-ai/DeepSeek-V3",
-      "content_hash": "45f96ee35a5b20a1cb45ef2b5c8c67d53323cbf03dd1f47ccc7ed8115541387e",
-      "created_at": "2026-12-19T13:58:34.516Z"
+      "content_hash": "bb040131267ed1b7b7648e5feec4b6fc5e92ce7dd0a6c876a493f310b11dcc65",
+      "created_at": "2026-12-24T11:44:32.071Z"
     },
     "domain_intelligence-architecture-intelligence-keybase-client-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-keybase-client-core-invariants",
@@ -16151,8 +16151,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v3-learnings-research-knowledge-intelligence-hf-deepseek.md",
       "repository": "hf-deepseek-ai-deepseek-v3-learnings",
-      "content_hash": "b3038321b8cc54cca81e781607cea00cf5df90284d7cb59c7472c4edca90c1ba",
-      "created_at": "2026-12-19T13:58:53.726Z"
+      "content_hash": "5540e6877ee6b5291d51c3f5d83d66b714c663b8514c3bc2b6ece37f59b98641",
+      "created_at": "2026-12-24T11:44:49.206Z"
     },
     "domain_intelligence-architecture-intelligence-keybase-client-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-keybase-client-learnings-core-invariants",
@@ -41530,8 +41530,8 @@
       "title": "Technical Construction Intelligence: lingodotdev/lingo.dev Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lingodotdev-lingo-dev-technical-construction-intelligence-lingodotdev-lingo-dev-.md",
       "repository": "lingodotdev/lingo.dev",
-      "content_hash": "db185472ca58e30a5eee85e401c2fee24789fdff04fde8532340f86ed0e764c2",
-      "created_at": "2026-12-04T05:55:14.875Z"
+      "content_hash": "c796aee079953c09a96cc9deaad4601704e9215461a94994ec12fea647f60ec1",
+      "created_at": "2026-12-24T11:44:40.614Z"
     },
     "DOM-H-6CF392AE": {
       "record_id": "DOM-H-6CF392AE",
@@ -41581,8 +41581,8 @@
       "title": "Technical Construction Intelligence: lingodotdev-lingo.dev-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lingodotdev-lingo-dev-learnings-technical-construction-intelligence-lingodotdev-.md",
       "repository": "lingodotdev-lingo.dev-learnings",
-      "content_hash": "ca150ffe36e4034aa05e7b90042c43cc9046f7c01147d58068ab6b4fe55cba23",
-      "created_at": "2026-12-04T05:55:24.063Z"
+      "content_hash": "c2d94c80ef4d7470c4ac5c8f9361341e350cd37f307a433af5a9f8176bcb9ccf",
+      "created_at": "2026-12-24T11:44:50.504Z"
     },
     "domain_intelligence-technical-construction-intelligence-nezhahq-nezha-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nezhahq-nezha-core-invariants",
@@ -53082,8 +53082,8 @@
       "title": "Technical Construction Intelligence: webrtc-rs/webrtc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrtc-rs-webrtc-technical-construction-intelligence-webrtc-rs-webrtc-core-invar.md",
       "repository": "webrtc-rs/webrtc",
-      "content_hash": "36a1c57908151feed110c3e8a2672947f4f56f487cdcb8e490315f2ae23379f5",
-      "created_at": "2026-12-22T00:41:14.241Z"
+      "content_hash": "b57d3162432cf4ca6ff476f3f94b9e106a19c2b9d13dba818ca4d0a8600a4eb3",
+      "created_at": "2026-12-24T11:44:34.556Z"
     },
     "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-learnings-core-invariants",
@@ -53091,8 +53091,8 @@
       "title": "Technical Construction Intelligence: webrtc-rs-webrtc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrtc-rs-webrtc-learnings-technical-construction-intelligence-webrtc-rs-webrtc-.md",
       "repository": "webrtc-rs-webrtc-learnings",
-      "content_hash": "34dfac72cc8e370cf6679d62ae0ebb8e5ca383c17ef5273e548ae4ad6ba566d2",
-      "created_at": "2026-12-22T00:41:34.930Z"
+      "content_hash": "54fd86d86d969a5eb8bb2d06e40a839f48c0a0ab58d77e5fccd7a8d23847d1dd",
+      "created_at": "2026-12-24T11:44:48.144Z"
     },
     "DOM-D-D07C6E5F": {
       "record_id": "DOM-D-D07C6E5F",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T00:41:34.393Z",
+  "timestamp": "2026-12-24T11:44:47.656Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-webrtc-rs-webrtc-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [webrtc-rs-webrtc-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T00:41:34.393Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T11:44:47.656Z`  
 > **Learning ID**: `LEARN-EVO-webrtc-rs-webrtc-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from webrtc-rs-webrtc-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md`  
 > **Source**: github ([https://github.com/webrtc-rs/webrtc](https://github.com/webrtc-rs/webrtc))  
-> **Source Version**: `c4485214`  
+> **Source Version**: `4b49caf4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T00:41:11.700Z  
+> **Timestamp**: 2026-12-24T11:44:32.656Z  
 > **Learning ID**: `learn-github-webrtc-rs-webrtc`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/webrtc-rs/webrtc](https://github.com/webrtc-rs/webrtc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T00:41:11.501Z  
+> **Harvest Timestamp**: 2026-12-24T11:44:32.651Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Async-friendly WebRTC implementation in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5212 stars
+- **Stars / Engagement**: 5215 stars
 
 ---
 
@@ -97,22 +97,6 @@ use anyhow::Result;
 use clap::Parser;
 use env_logger::Target;
 use futures::FutureExt;
-use rtc::interceptor::{BandwidthEstimator, EstimatorStats, Gcc, PacketReport, Registry};
-use rtc::media::Sample;
-use rtc::media::io::ivf_reader::{IVFFrameHeader, IVFReader};
-use rtc::media_stream::MediaStreamTrack;
-use rtc::peer_connection::configuration::RTCConfigurationBuilder;
-use rtc::peer_connection::configuration::interceptor_registry::{
-    CongestionFeedback, configure_congestion_control, register_default_interceptors,
-};
-use rtc::peer_connection::configuration::media_engine::{MIME_TYPE_VP8, MediaEngine};
-use rtc::peer_connection::sdp::RTCSessionDescription;
-use rtc::peer_connection::transport::RTCIceServer;
-use rtc::rtp_transceiver::rtp_sender::{
-    RTCRtpCodec, RTCRtpCodecParameters, RTCRtpCodingParameters, RTCRtpEncodingParameters,
-    RtpCodecKind,
-};
-use rtc::rtp_transceiver::{PayloadType, SSRC};
 use std::io::{Seek, SeekFrom};
 use std::path::Path;
 use std::sync::Arc;
@@ -125,14 +109,21 @@ use std::{
     str::FromStr,
 };
 use webrtc::error::Error;
-use webrtc::media_stream::Track;
+use webrtc::interceptor::{BandwidthEstimator, EstimatorStats, Gcc, PacketReport};
 use webrtc::media_stream::track_local::TrackLocal;
 use webrtc::media_stream::track_local::static_sample::TrackLocalStaticSample;
+use webrtc::media_stream::{MediaStreamTrack, Sample, Track};
 use webrtc::peer_connection::{
-    PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler, RTCIceGatheringState,
-    RTCPeerConnectionState,
+    CongestionFeedback, MIME_TYPE_VP8, MediaEngine, PeerConnection, PeerConnectionBuilder,
+    PeerConnectionEventHandler, RTCConfigurationBuilder, RTCIceGatheringState, RTCIceServer,
+    RTCPeerConnectionState, RTCSessionDescription, Registry, SettingEngineBuilder,
+    configure_congestion_control, register_default_interceptors,
 };
-use webrtc::rtp_transceiver::RtpSender;
+use webrtc::rtc::media::io::ivf_reader::{IVFFrameHeader, IVFReader};
+use webrtc::rtp_transceiver::{
+    PayloadType, RTCRtpCodec, RTCRtpCodecParameters, RTCRtpCodingParameters,
+    RTCRtpEncodingParameters, RtpCodecKind, RtpSender, SSRC,
+};
 use webrtc::runtime::{Sender, channel};
 
 #[path = "../common/mod.rs"]
@@ -177,6 +168,9 @@ struct Cli {
     /// Directory holding `low.ivf`, `med.ivf` and `high.ivf`.
     #[arg(short, long, default_value_t = format!("."))]
     video_dir: String,
+    /// The versions of DTLS to allow.
+    #[arg(long, value_enum, default_value_t)]
+    dtls: signal::DtlsVersions,
 }
 
 // ── Estimator ─────────────────────────────────────────────────────────────────
@@ -318,13 +312,17 @@ async fn async_main() -> Result<()> {
     // Create a MediaEngine object to configure the supported codec
     let mut media_engine = MediaEngine::default();
 
-    let video_codec = RTCRtpCodecParameters {
-        rtp_codec: RTCRtpCodec {
-            mime_type: MIME_TYPE_VP8.to_owned(),
-            clock_rate: 90000,
-            channels: 0,
-            sdp_fmtp_line: "".to_owned(),
-            rtcp_feedback: vec![
+    let video_codec = RTCRtpCodecParameters::default()
+        .with_rtp_codec(
+            RTCRtpCodec::default()
+                .with_mime_type(MIME_TYPE_VP8.to_owned())
+                .with_clock_rate(90000)
+                .with_channels(0),
+        )
+        .with_payload_type(96);
+    media_engine.register_codec(video_codec.clone(), RtpCodecKind::Video)?;
+
+    // Send-side congestion control, around Google Congestion Control. `co
 ```
 
 ### Core Architecture Module: `examples/broadcast/broadcast.rs`
@@ -333,28 +331,23 @@ use anyhow::Result;
 use clap::Parser;
 use env_logger::Target;
 use futures::FutureExt;
-use rtc::interceptor::Registry;
-use rtc::media_stream::MediaStreamTrack;
-use rtc::peer_connection::configuration::RTCConfigurationBuilder;
-use rtc::peer_connection::configuration::interceptor_registry::register_default_interceptors;
-use rtc::peer_connection::configuration::media_engine::MediaEngine;
-use rtc::peer_connection::sdp::RTCSessionDescription;
-use rtc::peer_connection::transport::RTCIceServer;
-use rtc::rtcp::payload_feedbacks::picture_loss_indication::PictureLossIndication;
-use rtc::rtp;
-use rtc::rtp_transceiver::rtp_sender::{
-    RTCRtpCodec, RTCRtpCodingParameters, RTCRtpEncodingParameters, RtpCodecKind,
-};
-use rtc::rtp_transceiver::{RTCRtpTransceiverDirection, RTCRtpTransceiverInit};
 use std::sync::Arc;
 use std::{fs::OpenOptions, io::Write, str::FromStr};
 use webrtc::error::Result as WebRtcResult;
+use webrtc::media_stream::MediaStreamTrack;
 use webrtc::media_stream::track_local::TrackLocal;
 use webrtc::media_stream::track_local::static_rtp::TrackLocalStaticRTP;
 use webrtc::media_stream::track_remote::{TrackRemote, TrackRemoteEvent};
 use webrtc::peer_connection::{
-    PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler, RTCIceGatheringState,
-    RTCPeerConnectionState,
+    MediaEngine, PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler,
+    RTCConfigurationBuilder, RTCIceGatheringState, RTCIceServer, RTCPeerConnectionState,
+    RTCSessionDescription, Registry, SettingEngineBuilder, register_default_interceptors,
+};
+use webrtc::rtcp::payload_feedbacks::picture_loss_indication::PictureLossIndication;
+use webrtc::rtp;
+use webrtc::rtp_transceiver::{
+    RTCRtpCodec, RTCRtpCodingParameters, RTCRtpEncodingParameters, RTCRtpTransceiverDirection,
+    RTCRtpTransceiverInit, RtpCodecKind,
 };
 use webrtc::runtime::{BroadcastSender, Runtime, Sender, broadcast_channel, channel};
 
@@ -410,10 +403,9 @@ impl PeerConnectionEventHandler for BroadcastHandler {
                 futures::pin_mut!(timeout);
                 futures::select! {
                     _ = timeout.fuse() => {
-                        result = pli_track.write_rtcp(vec![Box::new(PictureLossIndication {
-                            sender_ssrc: 0,
-                            media_ssrc,
-                        })]).await;
+                        result = pli_track.write_rtcp(vec![Box::new(PictureLossIndication::default()
+.with_sender_ssrc(0)
+.with_media_ssrc(media_ssrc))]).await;
                     }
                 };
             }
@@ -467,6 +459,9 @@ struct Cli {
     output_log_file: String,
     #[arg(long, default_value_t = 8080)]
     port: u16,
+    /// The versions of DTLS to allow.
+    #[arg(long, value_enum, default_value_t)]
+    dtls: signal::DtlsVersions,
 }
 
 // ── Entry point ───────────────────────────────────────────────────────────────
@@ -546,14 +541,18 @@ async fn async_main() -> Result<()> {
     let broadcaster_registry =
         register_default_interceptors(Registry::new(), &mut broadcaster_media_engine)?;
     let broadcaster_config = RTCConfigurationBuilder::new()
-        .with_ice_servers(vec![RTCIceServer {
-            urls: vec!["stun:stun.l.google.com:19302".to_string()],
-            ..Default::default()
-        }])
+        .with_ice_servers(vec![
+            RTCIceServer::default().with_urls(vec!["stun:stun.l.google.com:19302".to_string()]),
+        ])
         .build();
 
     let broadcaster_pc: Arc<dyn PeerConnection> = Arc::new(
         PeerConnectionBuilder::new()
+            .with_setting_engine(
+                SettingEngineBuilder::new()
+                    .with_dtls_version_range(cli.dtls.min_version(), cli.dtls.max_version())
+                    .build(),
+            )
             .with_configuration(broadcaster_config)
             .with_media_engine(broadcaster_media_engine)
             .with_interceptor_registry(broadcaster_registry)
@@ -567,10 +566,10 @@ async fn async_main() -> Result<()> {
     broadcaster_pc
         .add_transceiver_from_kind(
             RtpCodecKind::Video,
-            Some(RTCRtpTransceiverInit {
-                direction: RTCRtpTransceiverDirection::Recvonly,
-                ..Default::default()
-            }),
+            Some(
+                RTCRtpTransceiverInit::default()
+                    .with_direction(RTCRtpTransceiverDirection::Recvonly),
+            ),
         )
         .await?;
 
@@ -606,7 +605,7 @@ async fn async_main() -> Result<()> {
         println!("\nCurl a base64 SDP to start a viewer peer connection");
 
         futures::select! {
-            line
+   
 ```
 
 ### Core Architecture Module: `examples/common/mod.rs`
@@ -853,7 +852,7 @@ impl PeerConnectionEventHandler for Handler {
 
 pub async fn serve(
     endpoint: String,
-    configure: impl Fn(PeerConnectionBuilder<String>) -> PeerConnectionBuilder<String>,
+    configure: impl Fn(PeerConnectionBuilder) -> PeerConnectionBuilder,
 ) -> Result<()> {
     let (ctrlc_tx, mut ctrlc_rx) = channel::<()>(1);
     ctrlc::set_handler(move || {
@@ -922,7 +921,7 @@ pub async fn serve(
                 });
 
                 let result = async {
-                    let builder = PeerConnectionBuilder::<String>::new()
+                    let builder = PeerConnectionBuilder::new()
                         .with_handler(handler)
                         .with_runtime(runtime.clone());
                     let pc = configure(builder).build().await?;
@@ -963,7 +962,7 @@ pub async fn serve(
                         response_tx.try_send(Ok(answer)).ok();
                     }
                     Err(e) => {
-          
+                        error!("[ses
 ```
 
 ### Core Architecture Module: `examples/custom-runtime/custom-runtime.rs`
@@ -993,15 +992,17 @@ pub async fn serve(
 //! connection on the custom runtime, prints its base64 answer, and echoes every data channel
 //! message back until the remote peer closes the connection. The connection needs a crypto
 //! provider, so this mode needs one of the `crypto-*` features (the default build has one).
+//! `--dtls dtls12|dtls13|both` sets the versions of DTLS to allow, both by default.
 
 mod my_runtime;
 
+use clap::Parser;
 use std::sync::Arc;
 use std::time::Duration;
 use webrtc::data_channel::{DataChannel, DataChannelEvent};
 use webrtc::peer_connection::{
     PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler, RTCIceGatheringState,
-    RTCPeerConnectionState, RTCSessionDescription,
+    RTCPeerConnectionState, RTCSessionDescription, SettingEngineBuilder,
 };
 use webrtc::runtime::{Runtime, Sender, channel};
 
@@ -1059,10 +1060,15 @@ impl PeerConnectionEventHandler for EchoHandler {
 }
 
 /// Answer the offer on stdin with a peer connection on `runtime`, and run until it ends.
-async fn answer(runtime: Arc<dyn Runtime>) -> anyhow::Result<()> {
+async fn answer(runtime: Arc<dyn Runtime>, dtls: signal::DtlsVersions) -> anyhow::Result<()> {
     let (gather_tx, mut gather_rx) = channel::<()>(1);
     let (done_tx, mut done_rx) = channel::<()>(1);
     let pc = PeerConnectionBuilder::new()
+        .with_setting_engine(
+            SettingEngineBuilder::new()
+                .with_dtls_version_range(dtls.min_version(), dtls.max_version())
+                .build(),
+        )
         .with_handler(Arc::new(EchoHandler {
             runtime: runtime.clone(),
             gather_tx,
@@ -1093,7 +1099,20 @@ async fn answer(runtime: Arc<dyn Runtime>) -> anyhow::Result<()> {
 
 // ── Demonstration ─────────────────────────────────────────────────────────────
 
+#[derive(Parser)]
+#[command(name = "custom-runtime")]
+#[command(about = "A third-party async runtime plugged into webrtc")]
+struct Cli {
+    /// Answer an offer from stdin on the custom runtime.
+    #[arg(long)]
+    answer: bool,
+    /// The versions of DTLS to allow.
+    #[arg(long, value_enum, default_value_t)]
+    dtls: signal::DtlsVersions,
+}
+
 fn main() {
+    let cli = Cli::parse();
     env_logger::init();
 
     let runtime: Arc<dyn Runtime> = Arc::new(my_runtime::MyRuntime::new());
@@ -1169,10 +1188,10 @@ fn main() {
          \x20       .await?;\n"
     );
 
-    if std::env::args().any(|arg| arg == "--answer") {
+    if cli.answer {
         let rt = runtime.clone();
         runtime.block_on(Box::pin(async move {
-            if let Err(err) = answer(rt).await {
+            if let Err(err) = answer(rt, cli.dtls).await {
                 eprintln!("answer failed: {err}");
                 std::process::exit(1);
             }
@@ -1509,10 +1528,10 @@ use std::{fs, io::Write, str::FromStr};
 use webrtc::data_channel::{DataChannel, DataChannelEvent};
 use webrtc::error::Result;
 use webrtc::peer_connection::{
-    MediaEngine, RTCConfigurationBuilder, RTCIceGatheringState, RTCIceServer,
-    RTCPeerConnectionState, RTCSessionDescription, Registry, register_default_interceptors,
+    MediaEngine, PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler,
+    RTCConfigurationBuilder, RTCIceGatheringState, RTCIceServer, RTCPeerConnectionState,
+    RTCSessionDescription, Registry, SettingEngineBuilder, register_default_interceptors,
 };
-use webrtc::peer_connection::{PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler};
 use webrtc::runtime::{Notify, Runtime, Sender, channel};
 
 #[path = "../common/mod.rs"]
@@ -1537,6 +1556,9 @@ struct Cli {
     host: String,
     #[arg(long, default_value_t = 0)]
     port: u16,
+    /// The versions of DTLS to allow.
+    #[arg(long, value_enum, default_value_t)]
+    dtls: signal::DtlsVersions,
 }
 
 #[derive(Clone)]
@@ -1575,13 +1597,13 @@ impl PeerConnectionEventHandler for TestHandler {
                 }
             };
             let id = data_channel.id();
-            println!("New DataChannel {label} {id}");
+            println!("New DataChannel {label} {id:?}");
 
             let done = Notify::new();
             while let Some(event) = data_channel.poll().await {
                 match event {
                     DataChannelEvent::OnOpen => {
-                        println!("Data channel '{label}'-'{id}' open. Random messages will now be sent to any connected DataChannels every 5 seconds");
+                        println!("Data channel '{label}'-'{id:?}' open. Random messages will now be sent to any connected DataChannels every 5 seconds");
                         let data_channel = data_channel.clone();
                         let done_rx = done.clone();
                         runtime.spawn(Box::pin(async move {
@@ -1597,13 +1619,13 @@ impl PeerConnectionEventHandler for TestHandler {
                                         break;
                                     }
                                     _ = timeout.fuse() =>{
-                                        let message = rtc::shared::util::math_rand_alpha(15);
+                                        let message = webrtc::rtc::shared::util::math_rand_alpha(15);
                                         println!("Sending '{message}' - {close_after}/5");
                                         result = data_channel.send_text(message.as_str()).await;
 
                                         close_after-=1;
                                         if close_after <= 0 {
-                                            println!("Sent times out. Closing data channel '{id2}'.");
+                                            println!("Sent times out. Closing data channel '{id2:?}'.");
                                             let _ = data_channel.close().await;
                                             break;
                                         }
@@ -1613,7 +1635,7 @@ impl PeerConnectionEventHandler for TestHandler {
                         }));
                     }
                     DataChannelEvent::OnClose => {
-                        println!("Data channel '{label}'-'{id}' closed.");
+                        println!("Data channel '{label}'-'{id:?}' closed.");
                         done.notify_waiters();
                         let _ = pc_done_tx.try_send(());
                         break;
@@ -1692,13 +1714,17 @@ async fn async_main() -> anyhow::Result<()> {
     let registry = register_default_interceptors(registry, &mut media_engine)?;
 
     let config = RTCConfigurationBuilder::new()
-        .with_ice_servers(vec![RTCIceServer {
-            urls: vec!["stun:stun.l.google.com:19302".to_string()],
-            ..Default::default()
-        }])
+        .with_ice_servers(vec![
+            RTCIceServer::default().with_urls(vec!["stun:stun.l.google.com:19302".to_string()]),
+        ])
         .build();
 
     let peer_connection = PeerConnectionBuilder::new()
+        .with_setting_engine(
+            SettingEngineBuilder::new()
+                .with_dtls_version_range(cli.dtls.min_version(), cli.dtls.max_version())
+                .build(),
+        )
         .with_configuration(config)
         .with_media_engine(media_engine)
         .with_interceptor_registry(registry)
@@ -1772,10 +1798,10 @@ use std::{fs, io::Write, str::FromStr};
 use webrtc::data_channel::DataChannelEvent;
 use webrtc::error::Result;
 use webrtc::peer_connection::{
-    MediaEngine, RTCConfigurationBuilder, RTCIceGatheringState, RTCIceServer,
-    RTCPeerConnectionState, RTCSessionDescription, Registry, register_default_interceptors,
+    MediaEngine, PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler,
+    RTCConfigurationBuilder, RTCIceGatheringState, RTCIceServer, RTCPeerConnectionState,
+    RTCSessionDescription, Registry, SettingEngineBuilder, register_default_interceptors,
 };
-use webrtc::peer_connection::{PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler};
 use webrtc::runtime::{Sender, channel};
 
 #[path = "../common/mod.rs"]
@@ -1800,6 +1826,9 @@ struct Cli {
     host: String,
     #[arg(long, default_value_t = 0)]
     port: u16,
+    /// The versions of DTLS to allow.
+    #[arg(long, value_enum, default_value_t)]
+    dtls: signal::DtlsVersions,
 }
 
 #[derive(Clone)]
@@ -1888,13 +1917,17 @@ async fn async_main() -> anyhow::Result<()> {
     let registry = register_default_interceptors(registry, &mut media_engine)?;
 
     let config = RTCConfigurationBuilder::new()
-        .with_ice_servers(vec![RTCIceServer {
-            urls: vec!["stun:stun.l.google.com:19302".to_string()],
-            ..Default::default()
-        }])
+        .with_ice_servers(vec![
+            RTCIceServer::default().with_urls(vec!["stun:stun.l.google.com:19302".to_string()]),
+        ])
         .build();
 
     let peer_connection = PeerConnectionBuilder::new()
+        .with_setting_engine(
+            SettingEngineBuilder::new()
+                .with_dtls_version_range(cli.dtls.min_version(), cli.dtls.max_version())
+                .build(),
+        )
         .with_configuration(config)
         .with_media_engine(media_engine)
         .with_interceptor_registry(registry)
@@ -1921,7 +1954,7 @@ async fn async_main() -> anyhow::Result<()> {
         while let Some(event) = data_channel.poll().await {
             match event {
                 DataChannelEvent::OnOpen => {
-                    println!("Data channel '{label}'-'{id}' open. Random messages will now be sent to any connected DataChannels every 5 seconds");
+                    println!("Data channel '{label}'-'{id:?}' open. Random messages will now be sent to any connected DataChannels every 5 seconds");
 
                     let data_channel = data_channel.clone();
                     runtime_clone.spawn(Box::pin(async move {
@@ -1932,7 +1965,7 @@ async fn async_main() -> anyhow::Result<()> {
 
                             futures::select! {
                                     _ = timeout.fuse() =>{
-                                        let message = rtc::shared::util::math_rand_alpha(15);
+                                        let message = webrtc::rtc::shared::util::math_rand_alpha(15);
                                         println!("Sending '{message}'");
                                         result = data_channel.send_text(message.as_str()).await;
                                     }
@@ -1941,7 +1974,7 @@ async fn async_main() -> anyhow::Result<()> {
                     }));
                 }
                 DataChannelEvent::OnClose => {
-                    println!("Data channel {id} is closed");
+                    println!("Data channel {id:?} is closed");
                     break;
                 }
                 DataChannelEvent::OnMessage(msg) => {
@@ -2025,8 +2058,11 @@ async fn async_main() -> anyhow::Result<()> {
 //! peer such as a browser takes the other. Each pair's SDP is exchanged as one base64 line: the
 //! requester prints an offer and reads an answer, the responder reads an offer and prints an
 //! answer. A requester runs until the remote peer closes every channel.
+//!
+//! `--dtls dtls12|dtls13|both` sets the versions of DTLS to allow, both by default.
 
 use bytes::BytesMut;
+use clap::Parser;
 use futures::FutureExt;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -2038,6 +2074,7 @@ use webrtc::peer_connection::{
 };
 use webrtc::peer_connection::{
     PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler, RTCSessionDescription,
+    SettingEngineBuilder,
 };
 use webrtc::runtime::{Runtime, Sender, channel};
 
@@ -2119,7 +2156,7 @@ impl PeerConnectionEventHandler for ResponderHandler {
                             break;
                         }
                     }
-                    DataChannelEvent::OnClose | DataChannelEvent::OnError => break,
+                    DataChannelEvent::OnClose | DataChannelEvent::OnError(_) => break,
                     _ => {}
                 }
             }
@@ -2161,6 +2198,7 @@ fn read_description() -> anyhow::Result<RTCSessionDescription> {
 struct Bench {
     runtime: Arc<dyn Runtime>,
     dedicated: bool,
+    dtls: signal::DtlsVersions,
     /// Loopback for in-process pairs; every interface when the other side is remote.
     udp_addr: &'static str,
     warmup_bytes: usize,
@@ -2182,6 +2220,11 @@ async fn build_pc(
     let dedicated_reactor_pool_size = if bench.dedicated { 1 } else { 0 };
 
     let pc = PeerConnectionBuilder::new()
+        .with_setting_engine(
+            SettingEngineBuilder::new()
+                .with_dtls_version_range(bench.dtls.min_version(), bench.dtls.max_version())
+                .build(),
+        )
         .with_configuration(RTCConfigurationBuilder::new().build())
         .with_media_engine(media)
         .with_interceptor_registry(registry)
@@ -2212,16 +2255,11 @@ async fn start_requester(
     // example and pion's). FLOW_ORDERED=1 switches to ordered + reliable (no
     // max_retransmits), matching the batch-drain issue-101 comment's harness.
     let dc_init = if bench.ordered {
-        RTCDataChannelInit {
-            ordered: true,
-            ..Default::default()
-        }
+        RTCDataChannelInit::default().with_ordered(true)
     } else {
-        RTCDataChannelInit {
-            ordered: false,
-            max_retransmits: Some(0),
-            ..Default::default()
-        }
+        RTCDataChannelInit::default()
+            .with_ordered(false)
+            .with_max_retransmits(0)
     };
     let dc = requester.create_data_channel("data", Some(dc_init)).await?;
     dc.set_buffered_amount_low_threshold(BUFFERED_LOW).await?;
@@ -2259,17 +2297,7 @@ async fn start_requester(
                     }
                 }
             }
-            let _ = ended_tx.try_send(());
-        }));
-    }
-
-    let offer = requester.create_offer(None).await?;
-    requester.set_local_description(offer).await?;
-    req_gather_rx.recv().await;
-    let offer_sdp = requester
-        .local_description()
-        .await
-        .ok_or_else(|| anyhow::anyhow!("requester has
+            let _ = ended_tx.tr
 ```
 
 ### Core Architecture Module: `examples/data-channels-flow-control/data-channels-flow-control.rs`
@@ -2300,7 +2328,9 @@ use webrtc::peer_connection::{
     MediaEngine, RTCConfigurationBuilder, RTCIceGatheringState, RTCPeerConnectionState,
     RTCSessionDescription, Registry, register_default_interceptors,
 };
-use webrtc::peer_connection::{PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler};
+use webrtc::peer_connection::{
+    PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler, SettingEngineBuilder,
+};
 use webrtc::runtime::{Receiver, Runtime, Sender, channel};
 
 #[path = "../common/mod.rs"]
@@ -2470,6 +2500,9 @@ struct Cli {
     /// this process by default.
     #[arg(long, value_parser = ["requester", "responder"])]
     role: Option<String>,
+    /// The versions of DTLS to allow.
+    #[arg(long, value_enum, default_value_t)]
+    dtls: signal::DtlsVersions,
 }
 
 fn main() -> anyhow::Result<()> {
@@ -2504,7 +2537,7 @@ fn main() -> anyhow::Result<()> {
             .init();
     }
 
-    block_on(async_main(cli.role))
+    block_on(async_main(cli.role, cli.dtls))
 }
 
 /// Print a local description as one base64 line.
@@ -2516,11 +2549,7 @@ fn print_description(desc: &RTCSessionDescription) -> anyhow::Result<()> {
 /// Read a base64 remote description from stdin.
 fn read_description() -> anyhow::Result<RTCSessionDescription> {
     let line = signal::must_read_stdin()?;
-    Ok(serde_json::from_str(&signal::decode(&line)?)?)
-}
-
-async fn async_main(role: Option<String>) -> anyhow::Result<()> {
-    let (done_tx, done_rx) = channel
+    
 ```
 
 
@@ -2553,419 +2582,306 @@ async fn async_main(role: Option<String>) -> anyhow::Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f1818e23` (2026-12-21)
-**Commit Message**: Validate async Chrome coverage with the shared rtc regression runner (#1015)
+### Incident Patch 1: `4b49caf4` (2026-12-24)
+**Commit Message**: Merge pull request #1055 from webrtc-rs/fix/final-review-bugs
 
-* Pin the shared Chrome runner and track async browser evidence by scenario
+Update rtc for two fixes, and correct the changelog and README
 
-* Require complete async Chrome reports and exercise scheduled capability lanes
-
-* update rtc pointer
-
-**File**: `.github/workflows/cargo.yml` (modified, +37/-47)
+**File**: `CHANGELOG.md` (modified, +13/-19)
 ```diff
-@@ -176,69 +176,59 @@ jobs:
-   headless_chrome_integration:
-     name: Integration Tests with Headless Chrome
-     runs-on: ubuntu-latest
--    timeout-minutes: 30
-+    timeout-minutes: 70
-     steps:
--      - uses: actions/checkout@v3
-+      - uses: actions/checkout@v4
-         with:
-           submodules: recursive
--      - name: Record versions
--        run: |
--          echo "webrtc $(git rev-parse HEAD), rtc $(git -C rtc rev-parse HEAD)"
--          google-chrome --version
--      - name: Verify Chrome test inventory
--        shell: bash
--        run: |
--          test -s tests-chrome/cases.txt
--          cargo test -p webrtc --test chrome_integration -- --ignored --list |
--            sed -n 's/: test$//p' | LC_ALL=C sort > "$RUNNER_TEMP/discovered.txt"
--          diff -u tests-chrome/cases.txt "$RUNNER_TEMP/discovered.txt"
--      - name: Run all Chrome cases
--        shell: bash
--        run: |
--          set -o pipefail
--          cargo test -p webrtc --test chrome_integration -- --ignored --nocapture --test-threads=1 \
--            2>&1 | tee "$RUNNER_TEMP/chrome.log"
--          grep -F "test result: ok. $(wc -l < tests-chrome/cases.txt) passed;" "$RUNNER_TEMP/chrome.log"
--      - uses: actions/upload-artifact@v4
--        if: failure()
-+      - uses: ./rtc/.github/actions/chrome
-         with:
--          name: chrome-integration-log
--          path: ${{ runner.temp }}/chrome.log
--          if-no-files-found: ignore
-+          lane: api
-+          selection: --api
+@@ -48,19 +48,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+   environment variables name one. CI compiles it but runs no TURN server, so there it skips.
+ - **TCP multiplexing: many peer connections over one shared ICE-TCP listener** — the TCP
+   sibling of the UDP mux: new `webrtc::peer_connection::transport::tcp_mux` module with a
+-  `TCPMux` trait, the built-in `TCPMuxDefault`, and `PeerConnectionBuilder::with_tcp_mux`.
++  `TcpMux` trait, the built-in `TcpMuxDefault`, and `PeerConnectionBuilder::with_tcp_mux`.
+   The mux accepts on one listener and dispatches each stream to its connection by the ufrag in
+   the first framed STUN message (replaying the peeked frame), so a whole deployment can share
+   one passive ICE-TCP port. Only the passive side is multiplexed; active dials need no mux.
+   A connection may use both muxes; one credential pair is registered on each and rotates on
+   both at an ICE restart. Streams awaiting their first frame are bounded, and a failing
+-  `accept` backs off. Custom muxes build their handles with `TCPMuxConnHandle::new` and
++  `accept` backs off. Custom muxes build their handles with `TcpMuxConnHandle::new` and
+   `TcpMuxedConn::channel`. `tests/tcp_mux.rs` runs two connections on one fixed TCP port end
+   to end (ICE-TCP-only peers, data-channel echo), an ICE restart, and one connection on both
+   muxes.
+ - **UDP multiplexing: many peer connections over one shared UDP socket** — new
+-  `webrtc::peer_connection::transport::udp_mux` module with a `UDPMux` trait and the built-in
+-  `UDPMuxDefault`. Handing one mux to every `PeerConnectionBuilder::with_udp_mux` serves any
++  `webrtc::peer_connection::transport::udp_mux` module with a `UdpMux` trait and the built-in
++  `UdpMuxDefault`. Handing one mux to every `PeerConnectionBuilder::with_udp_mux` serves any
+   number of connections from a single fixed UDP port (the SRS/mediamtx deployment shape),
+   where a pinned `with_udp_addrs` port fails the second connection's bind with `EADDRINUSE`.
+   The mux's reader demultiplexes inbound datagrams by the local ICE ufrag in each STUN check,
+@@ -75,17 +75,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+   default). A fully pinned pair is registered at `build`, so a duplicate pinned ufrag
+   fails `build`. An ICE restart replaces pinned credentials as well.
+   The mux verifies STUN checks with the crypto provider the application passes to
+-  `UDPMuxDefault::new`. Socket readiness wakes all waiting senders. `tests/udp_mux.rs` runs two connections on one
++  `UdpMuxDefault::new`. Socket readiness wakes all waiting senders. `tests/udp_mux.rs` runs two connections on one
+   fixed port end to end, including an ICE restart.
+ - **Crypto provider selection** ([webrtc#839](https://github.com/webrtc-rs/webrtc/issues/839),
+   [rtc#128](https://github.com/webrtc-rs/rtc/issues/128)). New `crypto-ring` (default) and `crypto-aws-lc-rs`
+   Cargo features forward to `rtc`. They are additive: enabling both compiles both providers and
+   `ring` remains the resolved default, so a dependency enabling `crypto-aws-lc-rs` cannot silently change
+   what an application runs. Building with neither compiles no provider, and the application
+   supplies its own.
+-- `webrtc::peer_connection::crypto` re-exports the provider API. Without it
+-  `SettingEngine::set_crypto_provider` was uncallable from this crate — its signature names
+-  `Arc<dyn RTCCryptoProvider>`, which a user had no way to spell.
++- `webrtc::peer_connection::crypto` re-exports the provider API, such as the `RTCCryptoProvider` that
++  `SettingEngineBuilder::with_crypto_provider` takes, so an application needs no `rtc-crypto` dependency.
+ - Provider selection is per peer connection, so two connections in one process can use different
+   providers. `tests/crypto_provider_integration.rs` covers same-provider, cross-provider, and
+   application-supplied pairings end to end — ICE/STUN integrity, the DTLS handshake, and SRTP
+@@ -94,8 +93,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `rtp::Header::padding_size`, from `rtc` ([rtc#327](https://github.com/webrtc-rs/rtc/issues/327)).
+   Packets read from a `TrackRemote` say how much padding they carried, and packets written to a
+   `TrackLocal` are sent with the padding size the application chooses, for example 255 octets in a
+-  bandwidth probe. **This breaks struct literals** of `Header` that name every field instead of
+-  using `..Default::default()`.
++  bandwidth probe. Set it with `Header::with_padding_size`.
  
--  # The example binaries with headless Chrome as the peer. Default runtime and crypto provider
--  # only: these cases test the async public API, and the feature jobs above cover the rest.
-   headless_chrome_examples:
-     name: Example Tests with Headless Chrome (${{ matrix.group }})
-     runs-on: ubuntu-latest
--    timeout-minutes: 45
-+    timeout-minutes: 60
-     strategy:
-       fail-fast: false
-+      max-parallel: 4
-       matrix:
-         group: ["A", "B", "C", "D", "E", "F"]
-     steps:
--      - uses: actions/checkout@v3
-+      - uses: actions/checkout@v4
-         with:
-           submodules: recursive
--      - name: Record versions
--        run: |
--          echo "webrtc $(git rev-parse HEAD), rtc $(git -C rtc rev-parse HEAD)"
--          google-chrome --version
--          if ! command -v ffmpeg; then
--            sudo apt-get update
--            sudo apt-get install -y --no-install-recommends ffmpeg
--          fi
--          ffmpeg -version | head -1
--      - name: Verify inventory and exercise example binaries
--        shell: bash
--        run: |
--          set -o pipefail
--          python3 tests-chrome/examples/inventory.py --run ${{ matrix.group }} 2>&1 | tee "$RUNNER_TEMP/examples.log"
--      - uses: actions/upload-artifact@v4
--        if: failure()
-+      - uses: ./rtc/.github/actions/chrome
-+        with:
-+          lane: ${{ matrix.group }}
-+          selection: --run ${{ matrix.group }}
-+
-+  chrome_coverage:
-+    name: Chrome coverage
-+    if: always()
-+    needs: [headless_chrome_integration, headless_chrome_examples]
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 10
-+    steps:
-+      - uses: actions/checkout@v4
-+        with:
-+          submodules: recursive
-+      - name: Check inventory failure controls
-+        run: python3 -B rtc/tests-chrome/test_chrome_suite.py
-+      - uses: actions/download-artifact@v4
-         with:
--          name: chrome-examples-${{ matrix.group }}
--          path: ${{ runner.temp }}/examples.log
-+          pattern: chrome-evidence-*
-+          merge-multiple: true
-+          path: evidence
-+      - name: Require every scenario at this revision
-+        run: python3 tests-chrome/examples/inventory.py --aggregate evidence
-+      - name: Require all Chrome jobs
-+        if: always()
-+        env:
-+          EXAMPLES: ${{ needs.headless_chrome_examples.result }}
-+          API: ${{ needs.headless_chrome_integration.result }}
-+        run: test "$EXAMPLES" = success && test "$API" = success
+ ### Changed
  
-   rustfmt_and_clippy:
-     name: Check rustfmt style && run clippy
+@@ -207,8 +205,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+   re-exported as `webrtc::peer_connection::RTCIceCandidateErrorCause`), read from the W3C
+   fields: `error_code` is the server's STUN error code for a rejected allocation
+   (`AllocationRejected`) and 701 otherwise, and `error_text` is the server's reason phrase for 
 ```
 
-**File**: `.github/workflows/chrome-extended.yml` (added, +76/-0)
+**File**: `README.md` (modified, +14/-3)
 ```diff
-@@ -0,0 +1,76 @@
-+name: Extended Chrome coverage
-+on:
-+  schedule:
-+    - cron: '17 4 * * 1'
-+  push:
-+    tags: ['v*']
-+  workflow_dispatch:
+@@ -284,9 +284,20 @@ goes to `Failed`, and its data channels get `OnError` and then `OnClose`.
+ Packets read from a remote track say how much padding they carried, and packets written to a local track are sent
+ with the padding the application chooses, up to 255 octets, as a bandwidth prober needs.
+ 
+-⚠️ **Breaking changes** — a `Header` struct literal that names every field needs `padding_size: 0`, or
+-`..Default::default()`. A received packet with the padding bit set and a padding count of 0, which RFC 3550 does
+-not allow, is dropped.
++⚠️ **Breaking changes** — those that most applications meet:
 +
-+permissions:
-+  contents: read
++- Every public struct and enum is `#[non_exhaustive]`. A configuration type is not built with a struct literal any
++  more, not even with `..Default::default()`: write `RTCIceServer::default().with_urls(urls)`. A `match` on an enum
++  needs a `_` arm.
++- `PeerConnectionBuilder` has no type parameter: `PeerConnectionBuilder::new()`.
++- `RtpSender::track` and `RtpReceiver::track` are `async` and return an `Arc`.
++- `Track`, `TrackLocal` and `TrackRemote` are sealed. Keep a track of the library in your type instead.
++- Optional members of W3C webrtc-pc and webrtc-stats are `Option`s. The timestamps in the JSON of the statistics are
++  in milliseconds, not in seconds, which the compiler does not tell.
++- `RTCDataChannelId` and `RTCRtpTransceiverId` are types of their own instead of `usize`.
++- A received packet with the padding bit set and a padding count of 0, which RFC 3550 does not allow, is dropped.
 +
-+jobs:
-+  transitions:
-+    name: Repeated transitions (${{ matrix.channel }})
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        channel: [stable, beta]
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 100
-+    steps:
-+      - uses: actions/checkout@v4
-+        with:
-+          submodules: recursive
-+      - uses: browser-actions/setup-chrome@v2
-+        id: browser
-+        with:
-+          chrome-version: ${{ matrix.channel }}
-+      - uses: ./rtc/.github/actions/chrome
-+        env:
-+          CHROME_BIN: ${{ steps.browser.outputs.chrome-path }}
-+        with:
-+          lane: ${{ matrix.channel }}
-+          selection: --risk --repeat 3 --seed 417
-+
-+  capabilities:
-+    name: Isolated capability (${{ matrix.capability }})
-+    strategy:
-+      fail-fast: false
-+      max-parallel: 2
-+      matrix:
-+        capability: [mdns, ice-tcp, nat, turn, loss, av1, h264]
-+    runs-on: ${{ (matrix.capability == 'av1' || matrix.capability == 'h264') && 'ubuntu-latest' || vars.CHROME_NETWORK_RUNNER || 'ubuntu-latest' }}
-+    timeout-minutes: 60
-+    steps:
-+      - uses: actions/checkout@v4
-+        with:
-+          submodules: recursive
-+      - uses: ./rtc/.github/actions/chrome
-+        with:
-+          lane: ${{ matrix.capability }}
-+          selection: --capability ${{ matrix.capability }}
-+
-+  hevc:
-+    name: HEVC hardware
-+    if: vars.CHROME_HEVC_RUNNER != ''
-+    runs-on: ${{ vars.CHROME_HEVC_RUNNER }}
-+    timeout-minutes: 45
-+    steps:
-+      - uses: actions/checkout@v4
-+        with:
-+          submodules: recursive
-+      - uses: ./rtc/.github/actions/chrome
-+        with:
-+          lane: hevc
-+          selection: --capability hevc
-+
-+  constraints:
-+    name: Check hardware assignment
-+    runs-on: ubuntu-latest
-+    if: vars.CHROME_HEVC_RUNNER == ''
-+    steps:
-+      - name: Report missing HEVC evidence
-+        run: |
-+          echo 'HEVC is blocked. Set CHROME_HEVC_RUNNER to a runner with Chrome H.265 encode and decode.' >> "$GITHUB_STEP_SUMMARY"
-+          echo '::warning::HEVC browser evidence unavailable'
++See the [changelog](CHANGELOG.md) for all of them.
+ 
+ Track the remaining work in [The path to webrtc 1.0](https://github.com/webrtc-rs/webrtc/issues/836).
+ 
 ```
 
 **File**: `rtc` (modified, +1/-1)
 ```diff
 @@ -1 +1 @@
--Subproject commit 612d115f2229d6edb2db4222e27dd37d81663cf6
-+Subproject commit c1fcdca04e53bfd3258a870681e4da56da774135
+-Subproject commit edf7d82b61ce793000a20e319d99cf33a03f8741
++Subproject commit 6cf91169cab64e383fd46937aa3fefb2334a59bc
 ```
 
-**File**: `tests-chrome/GAPS.md` (added, +23/-0)
+**File**: `src/media_stream/mod.rs` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,23 @@
-+# Browser coverage gaps
-+
-+Local tracking records for the webrtc maintainers. Review by 2027-03-21. Update the manifest when retiring a gap or documenting a new review.
-+
-+## hevc
-+
-+Positive H.265 playback and recording need a Chrome host with hardware support. Portable runs check refusal when unavailable.
-+
-+## passive-tcp
-+
-+Chrome cannot act as the passive ICE-TCP peer. The active offer has native evidence only.
-+
-+## offer-file
-+
-+Offer-first data-channels-create reads the answer file before Chrome can produce it. Stdin is covered.
-+
-+## stress-drain
-+
-+The naive sender with drain checks can hang on small transfers. The combined option is not exercised.
-+
-+## feedback
-+
-+The receive-only RTCP demo cannot trigger browser PLI or FIR. Verify the report path only.
+@@ -77,7 +77,7 @@ pub trait Track: crate::sealed::Sealed + Send + Sync + 'static {
+     async fn get_constraints(&self) -> MediaTrackConstraints;
+     /// Returns the settings applied to this media track.
+     async fn get_settings(&self) -> MediaTrackSettings;
+-    /// Applies constraints to this media track.
++    /// Applies constraints to this media track, or removes them if `None`.
+     async fn apply_constraints(&self, constraints: Option<MediaTrackConstraints>);
+     /// Returns the RTP encoding parameters (codings) configured for this track.
+     async fn codings(&self) -> Vec<RTCRtpEncodingParameters>;
 ```
 
-**File**: `tests-chrome/README.md` (modified, +2/-0)
+**File**: `src/peer_connection/transport/udp_mux.rs` (modified, +1/-1)
 ```diff
-@@ -1,5 +1,7 @@
- # Integration Tests with Headless Chrome
- 
-+Use the [regression runner](examples/README.md#regression-checks) for recorded API and example results, capability selection, and CI checks.
-+
- See [Testing the example binaries](examples/README.md) for the separate `chrome_examples` suite.
- 
- Each case pairs an async `webrtc` peer with a real Google Chrome `RTCPeerConnection`. They replace the integration tests in `tests/` that used a sansio `rtc` peer on the other end; the [migration ledger](migration.md) maps each one. Cargo builds one target from [main.rs](main.rs). The cases are ignored in ordinary Cargo runs. GitHub Actions runs them serially in **Integration Tests with Headless Chrome** and compares discovery against [cases.txt](cases.txt).
+@@ -400,7 +400,7 @@ impl UdpMuxDefault {
+     ///
+     /// `crypto_provider` verifies the `MESSAGE-INTEGRITY` of inbound STUN checks before their
+     /// ufrag is trusted. Pass the provider the muxed connections use (the one given to
+-    /// `SettingEngine::set_crypto_provider`), so the application runs one provider throughout.
++    /// `SettingEngineBuilder::with_crypto_provider`), so the application runs one provider throughout.
+     pub fn new(
+         runtime: Arc<dyn Runtime>,
+         socket: std::net::UdpSocket,
 ```
 
-**File**: `tests-chrome/coverage.toml` (modified, +653/-271)
+**File**: `tests/crypto_provider_features.rs` (modified, +1/-1)
 ```diff
-@@ -1,313 +1,695 @@
--# Phase 3. Exact libtest IDs for each Cargo example of the async webrtc crate. Every case
--# drives Chrome, except the B08/B09 native pair: Chrome cannot take the passive ICE-TCP role
--# ice-tcp-active-offer needs.
--
--[A01]
-+# Intended scenarios. Runtime results are written to JSON outside this manifest.
-+package = "webrtc"
-+target_count = 41
-+
-+[sources]
-+"_root" = "ed9f89de9d2406ee1242fbeea0ba542fc1bebb02c29868f73575d4f35fb12713"
-+"bandwidth-estimation-from-disk" = "e631fbd374b0eaff4f99f2dc4796f28add6d7194aceea622ce4904b98b0b3db8"
-+"broadcast" = "aaede54c9a9fd67282a745de8511028783134de5ff2e9d3700452297a3b4ceed"
-+"common" = "b4fc4299643aef3e8f61a819e62af8c8d48e58c14500a11e608748d352f204fc"
-+"custom-runtime" = "31af1211b2c2c2e2a2ff97d3b6ba8e08e8b92ff0febde4c37090e0f67659b787"
-+"data-channels" = "caeef3d44ad2f8480f9a9feefe470650268169f463cfb13e90ee9b95939de8d0"
-+"data-channels-close" = "7b3c81e11ee7591a32156b3ee3340b0e97dfa63a8d97c78c70e042757ef04000"
-+"data-channels-create" = "15a8c8aa0a8960080b9a948cf8e0884353e4e4206296bcf465b488e862efdcaf"
-+"data-channels-flow-control" = "055ba171c561ac8d151dacc61b6dfdb9e8dc93ccdbb65702f8f3458ac3e87bd6"
-+"data-channels-flow-control-multi" = "3c942748940e005d55b394c7f9fa31bd5c85fa8fc26a5bb3e619d5f7b154d5a4"
-+"data-channels-offer-answer" = "03fd01e9868373982ac4c49d628795d9465416ea937aeb3b5db8dc285c10d6a5"
-+"data-channels-simple" = "4a260d38c69b5b167e75ec49535d5e10218822e77d07d8ce7de8f85ca1ff8938"
-+"data-channels-stress-bench" = "b45c3644951f8da29d0bab814c312a3bde02bc1f1d565222961156485d5d6c83"
-+"ice-restart" = "c2498183616a0df9ced7a45b1235ee7321c4cff9f786c63d4759428664bdc14e"
-+"ice-tcp" = "50edae10c0019677b715843149786c2d77628fdc5e4d901f00c48ba23da8d85f"
-+"ice-tcp-active-passive" = "fc4a4842f94cb887fdecd409e7dda9593883f761c39780740fad04877624a773"
-+"insertable-streams" = "86dfb07583efadb4af230a480c068d2bf692ba58421a496243660ba2aef622c4"
-+"mdns-query-and-gather" = "f7f528f23df67693db558325e186152a4905f124419c95292edd2660a59d0184"
-+"play-from-disk-fec" = "12d1b728e92ac1a5202fed5acfc07b08fd57626bd4d9ae22908abcdf0480add3"
-+"play-from-disk-h26x" = "2f6fea0481a3d8aeffe4134a490346a3a9e82356b38586292d0c2a00eea78e2d"
-+"play-from-disk-playlist-control" = "f437cb46cfe182c6d4f6876edccbcd9a1d0c8afe05471cc9136c53afd43c0cde"
-+"play-from-disk-renegotiation" = "fac668f70a61d625ece816dfc1c4795f0d326aa12740de10fa4519180ca4581c"
-+"play-from-disk-vpx" = "2da9f09a91b21196b4c0c560af067688e7149e41749dd51d2e3ea365c30c7384"
-+"reflect" = "bf01d42c7fcf00ae74e01718eca5e5db54d1862b2d5b1eda9fc4745e137d1170"
-+"rtcp-processing" = "4ef561ee7093d09d2bd7f7fc3ddb3150e2318078db9cab59a4df305dbb939a02"
-+"rtp-forwarder" = "6bff0dc0cd18913df30230a1b22bb3e86d0f30755111ac489a55694057a88337"
-+"rtp-to-webrtc" = "381eac9025a7e8a10b81d8c1e55a85317126ba1bf1eae68efd2b7d068d21064e"
-+"save-to-disk-av1" = "7c9ad65ceb8596f9835677536272d8af00d2c3616130e6609ad835d98b28ea56"
-+"save-to-disk-fec" = "8ea4d6cae413ffe0b8085131efb5f045c0b84b1eed985df8f07ef05d67abea16"
-+"save-to-disk-h26x" = "be283ff839b41d509456ca2722798886a84bb996e840552acc920e1ed293774a"
-+"save-to-disk-vpx" = "c10e037ca251d7341a9876f9012d2b186d40defa639e479753b1ac2a22433c09"
-+"simulcast" = "9832a12c5fa5726162ad733056589b08855324b14033b762a23605eb4eb8681a"
-+"simulcast_add_transceiver_from_kind" = "0b6fbf8d025a43817b30fa1b2548a8581edbc0657149d986ab9c85c6bb3601b3"
-+"stats" = "99e7ededacc481706ba1363e0fe76bbaa975d159b83f816fed3b497bfd5b795f"
-+"swap-tracks" = "1a63c1658753e867b481e9524cf8548ad664d96dd6042be336c135de5866bef3"
-+"tcp-mux" = "1f59438958c849f3d0d530955be93cef20568fb097679d242d84caaa12f11fe8"
-+"trickle-ice" = "fc6c2beb43da9d18ef7b45063a519e83da731c173373bec2694e959c95d5dd17"
-+"trickle-ice-host" = "0e52711f0159d42c2c1c8dec3ff5068eefe4cfd26cf1ab22703829452100c9c4"
-+"trickle-ice-relay" = "7d20533529a7b01d05fdf6820b5f3e51c8ea008715f254b8550e98c234b96f9f"
-+"trickle-ice-srflx" = "b359f50389f5acb45744f7cfc085d1afade7c9bcd2cd20fdae3cc769eabf433b"
-+"trickle_ice_common" = "a7e9156830f5b299b3f22b00dfa673b02b776c50a88cd6e94933a18a80c9dbc8"
-+"udp-mux" = "4259b54d92dd5c4ab3377bbb0a3439bf2044408eb445c8bedf90551ec044b86a"
-+
-+[gaps.hevc]
-+expires = 2027-03-21
-+record = "tests-chrome/GAPS.md"
-+reason = "Positive H.265 playback and recording need a Chrome host with hardware support. Portable runs check refusal when unavailable."
-+
-+[gaps.passive-tcp]
-+expires = 2027-03-21
-+record = "tests-chrome/GAPS.md"
-+reason = "Chrome cannot act as the passive ICE-TCP peer. The active offer has native evidence only."
-+
-+[gaps.offer-file]
-+expires = 2027-03-21
-+record = "tests-chrome/GAPS.md"
-+reason = "Offer-first data-channels-create reads the answer file before Chrome can produce it. Stdin is covered."
-+
-+[gaps.stress-drain]
-+expires = 2027-03-21
-+record = "tests-chrome/GAPS.md"
-+reason = "The naive sender with drain checks can hang on small transfers. The combined option is not exercised."
-+
-+[gaps.feedback]
-+expires = 2027-03-21
-+record = "tests-chrome/GAPS.md"
-+reaso
+@@ -58,7 +58,7 @@ fn both_built_ins_are_available_together() {
+ 
+ /// With no built-in compiled, resolution fails with a diagnosable error rather than panicking.
+ /// An application in this configuration supplies its own provider through
+-/// `SettingEngine::set_crypto_provider`.
++/// `SettingEngineBuilder::with_crypto_provider`.
+ #[cfg(not(any(feature = "crypto-ring", feature = "crypto-aws-lc-rs")))]
+ #[test]
+ fn no_built_in_reports_an_actionable_error() {
 ```
 
-**File**: `tests-chrome/examples/README.md` (modified, +32/-5)
+**File**: `tests/crypto_provider_integration.rs` (modified, +1/-1)
 ```diff
-@@ -24,7 +24,7 @@ Allow loopback TCP and UDP and local multicast for mDNS. Several examples listen
- 
- The suite supplies its own STUN and TURN endpoints, fake camera and Web Audio source. It needs no public signaling service or capture hardware.
- 
--From the repository root, use Python 3.11 or newer for the inventory helper. It checks Cargo targets against the manifest and compares the registered cases with libtest discovery. With `--run`, it builds the selected binaries before case deadlines start and verifies the final test count.
-+From the repository root, use Python 3.11 or newer for the inventory helper. It checks Cargo targets against the manifest and compares the registered cases with libtest discovery. With `--run`, it builds the selected binaries before case deadlines start and validates each result against the selected scenario IDs.
- 
- ```bash
- python3 tests-chrome/examples/inventory.py
-@@ -54,7 +54,7 @@ Ordinary Cargo runs leave these cases ignored.
- | E | E01–E03 | FlexFEC with induced loss in both directions, and bitrate transitions across a shaped link |
- | F | F01–F06 | Several sessions on one UDP or TCP port, multi-pair data-channel benches, simulcast through `add_transceiver_from_kind`, and a peer connection on a third-party runtime |
- 
--When a demo includes a page the harness drives its controls through the Chrome DevTools Protocol. Other cases use local pages that implement the demo's signaling contract. Every case uses Chrome as a peer except one: Chrome cannot take the passive ICE-TCP role, so `ice-tcp-active-offer` is run against `ice-tcp-passive-answer`.
-+When a demo includes a page the harness drives its controls through the Chrome DevTools Protocol. Other cases use local pages that implement the demo's signaling contract. Chrome cannot take the passive ICE-TCP role, so `ice-tcp-active-offer` is run against `ice-tcp-passive-answer`.
- 
- Some examples only ran both peers in one process. They now take a switch that leaves one side to a remote peer, and the cases give that side to Chrome:
- 
-@@ -76,8 +76,35 @@ Codec support varies by host. Without HEVC reception the playback test checks re
- | rtp-to-webrtc | Forwards the input's payload type unchanged. | D05 sends VP8 as payload type 96, the type it negotiates and its README pipelines use. |
- | broadcast, custom-runtime `--answer`, udp-mux, tcp-mux | They stop a session on `failed` or `closed`. A remote hang-up closes the data channel at once but leaves the connection to ICE consent expiry (RFC 7675), so this takes about 30 seconds. | D02, F01, F02 and F06 allow that long. |
- 
--## CI and maintenance
-+## Regression checks
- 
--The cargo workflow runs each group, A to F, in its own Ubuntu job. Check the failing case and child output in the job log or download the failure artifact. Reproduce a case with its fully qualified name and `--exact`. For timing failures check the browser version, machine load and local port use.
-+The manifest describes the intended coverage. The runner writes actual results to `target/chrome/report.json` by default. Supply a different `--report` for each run you want to keep. The commands below use Python 3.11 or later from the repository root.
- 
--When adding an example, add its Cargo target, a positive case prefixed with the lowercase group ID and an entry in the manifest. The inventory rejects missing or unlisted targets and tests. Only the ICE-TCP active/passive pair shares a test between entries.
-+```bash
-+# Compare both Cargo test targets and every example with the checked-in inventory.
-+python3 tests-chrome/examples/inventory.py
-+python3 tests-chrome/examples/inventory.py --api
-+python3 tests-chrome/examples/inventory.py --portable
-+python3 tests-chrome/examples/inventory.py --only A01/data_channels B07/ice_tcp
-+python3 tests-chrome/examples/inventory.py --capability mdns
-+python3 tests-chrome/examples/inventory.py --capability hevc
-+python3 tests-chrome/examples/inventory.py --risk --seed 417 --repeat 3
-+```
-+
-+- `--portable` selects API and example cases without a specialist capability tag. The PR jobs cover a larger set. Use `--run A B C D E F` for all example cases.
-+- `--capability` selects one of `av1`, `h264`, `hevc`, `mdns`, `ice-tcp`, `nat`, `turn` or `loss`. The selected capability is mandatory. `--strict` applies that policy to any other selection. An empty selection fails.
-+- `--risk` exercises transitions and longer sessions. The seed controls case order and ICE-TCP message sizes. Browser timing and real ICE traffic remain nondeterministic. Use `--extended` with `--only` to reproduce the scheduled load for one case.
-+
-+Each exact test runs in a separate process. The JSON records both revisions, browser and OS, selection, elapsed seconds, scenario IDs, results and any nested variant checks. Outcomes separate direct browser passes, page-controlled demos, negative checks, native peers, unsupported capabilities, blocked starts and failures. B08 and B09 share one native execution and retain both IDs. Unsu
+@@ -1,7 +1,7 @@
+ //! End-to-end validation of crypto-provider selection through the public async API.
+ //!
+ //! Every combination below is driven entirely through `PeerConnectionBuilder` and
+-//! `SettingEngine::set_crypto_provider` — no reaching into `rtc` internals — and each run
++//! `SettingEngineBuilder::with_crypto_provider` — no reaching into `rtc` internals — and each run
+ //! exercises the whole crypto surface of a connection:
+ //!
+ //! * **ICE / STUN** — connectivity checks are authenticated with MESSAGE-INTEGRITY (HMAC-SHA1),
 ```
 
-**File**: `tests-chrome/examples/ice.rs` (modified, +13/-2)
+---
+
+### Incident Patch 2: `4793e941` (2026-12-23)
+**Commit Message**: Describe the builder, the names and the re-exports in the changelog
+
+**File**: `CHANGELOG.md` (modified, +15/-0)
 ```diff
-@@ -582,9 +582,20 @@ async fn ice_tcp() -> Result<()> {
-         10,
-     )
-     .await?;
--    for i in 0..3 {
-+    // Vary message boundaries reproducibly on repeat runs.
-+    let seed = std::env::var("CHROME_TEST_SEED")
-+        .ok()
-+        .and_then(|v| v.parse::<u64>().ok())
-+        .unwrap_or(0);
-+    let extended = std::env::var("CHROME_TEST_LOAD").as_deref() == Ok("extended");
-+    let stride = if extended {
-+        640 + (seed % 193) as usize
-+    } else {
-+        700
-+    };
-+    for i in 0..if extended { 8 } else { 3 } {
-         // Messages up to several TCP frames long.
--        let text = format!("b07-{i}-{}", "x".repeat(700 * i));
-+        let text = format!("b07-{i}-{}", "x".repeat(stride * i));
-         page.eval(&format!("window.__dcs[0].send({})", js(&text)))
-             .await?;
-         ex.wait_line(&format!("Message from DataChannel 'data': '{text}'"), 10)
+@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ### Added
+ 
++- `webrtc::rtc` is the core in the version this crate uses, so an application needs no `rtc` dependency of
++  its own. `webrtc::{rtp, rtcp, interceptor}` are there too, and the modules re-export all types that their
++  API takes and returns, such as `RTCOfferOptions`, `RTCRtpCodec` and `Sample`.
+ - **DTLS 1.3 (RFC 9147) with the post-quantum key exchange X25519MLKEM768**
+   ([webrtc#801](https://github.com/webrtc-rs/webrtc/issues/801)), without resumption and 0-RTT. It
+   is on by default: a connection uses it if the peer has it, and DTLS 1.2 otherwise.
+@@ -96,6 +99,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ### Changed
+ 
++- **BREAKING:** `PeerConnectionBuilder` has no type parameter any more, so write
++  `PeerConnectionBuilder::new()` instead of `PeerConnectionBuilder::<String>::new()`. `with_udp_addrs` and
++  `with_tcp_addrs` each take any type that implements `ToSocketAddrs`. The addresses are still looked up
++  on each bind.
++- **BREAKING:** The types of the shared sockets are now called `UdpMux`, `UdpMuxDefault`, `UdpMuxConnHandle`,
++  `TcpMux`, `TcpMuxDefault` and `TcpMuxConnHandle`, instead of `UDPMux…` and `TCPMux…`.
++- **BREAKING:** `webrtc::peer_connection` no longer re-exports `RTCPeerConnection`, `RTCPeerConnectionEvent`,
++  `RTCDataChannelEvent` and `RTCTrackEvent` of rtc, which no API of this crate uses. They are in
++  `webrtc::rtc::peer_connection`.
++- **BREAKING:** From rtc: `with_ice_disconnected_timeout`, `with_ice_failed_timeout` and
++  `with_ice_keepalive_interval` replace `with_ice_timeouts`, `MediaEngine::get_header_extension_id` returns an
++  `Option`, and `configure_nack` and `configure_rtcp_reports` return a `Result`.
+ - **BREAKING:** `get_stats` of `PeerConnection`, `RtpSender` and `RtpReceiver` has no `now` any more and
+   uses the clock of the runtime. That of `PeerConnection` returns a `Result`, as the other two do.
+ - **BREAKING:** `RTCDataChannelId` and `RTCRtpTransceiverId` are types of their own instead of `usize`. The
+```
+
+---
+
+### Incident Patch 3: `87ad2460` (2026-12-23)
+**Commit Message**: Update rtc, which has a setter for each ICE timeout
+
+**File**: `rtc` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-Subproject commit 955207ba61803f931ed2d318a7a9cd5676b3099c
++Subproject commit ffe5fde4bbe49a4c733b7e2722cf9c5a4a1d396a
+```
+
+**File**: `tests/configuration_test.rs` (modified, +15/-25)
+```diff
+@@ -67,11 +67,9 @@ fn test_setting_engine_ice_timeouts() {
+ 
+         // Configure ICE timeouts
+         let setting_engine = SettingEngineBuilder::new()
+-            .with_ice_timeouts(
+-                Some(Duration::from_secs(5)),  // disconnect timeout
+-                Some(Duration::from_secs(10)), // failed timeout
+-                Some(Duration::from_secs(1)),  // keepalive interval
+-            )
++            .with_ice_disconnected_timeout(Some(Duration::from_secs(5)))
++            .with_ice_failed_timeout(Some(Duration::from_secs(10)))
++            .with_ice_keepalive_interval(Some(Duration::from_secs(1)))
+             .build();
+ 
+         let config = RTCConfigurationBuilder::new().build();
+@@ -136,11 +134,9 @@ fn test_combined_configuration() {
+             .expect("Failed to register codecs");
+ 
+         let setting_engine = SettingEngineBuilder::new()
+-            .with_ice_timeouts(
+-                Some(Duration::from_secs(7)),
+-                Some(Duration::from_secs(15)),
+-                Some(Duration::from_secs(2)),
+-            )
++            .with_ice_disconnected_timeout(Some(Duration::from_secs(7)))
++            .with_ice_failed_timeout(Some(Duration::from_secs(15)))
++            .with_ice_keepalive_interval(Some(Duration::from_secs(2)))
+             .with_srtp_replay_protection_window(256)
+             .build();
+ 
+@@ -186,19 +182,15 @@ fn test_peer_connection_with_full_configuration() {
+             .expect("Failed to register codecs");
+ 
+         let setting_engine_a = SettingEngineBuilder::new()
+-            .with_ice_timeouts(
+-                Some(Duration::from_secs(5)),
+-                Some(Duration::from_secs(10)),
+-                Some(Duration::from_secs(1)),
+-            )
++            .with_ice_disconnected_timeout(Some(Duration::from_secs(5)))
++            .with_ice_failed_timeout(Some(Duration::from_secs(10)))
++            .with_ice_keepalive_interval(Some(Duration::from_secs(1)))
+             .build();
+ 
+         let setting_engine_b = SettingEngineBuilder::new()
+-            .with_ice_timeouts(
+-                Some(Duration::from_secs(5)),
+-                Some(Duration::from_secs(10)),
+-                Some(Duration::from_secs(1)),
+-            )
++            .with_ice_disconnected_timeout(Some(Duration::from_secs(5)))
++            .with_ice_failed_timeout(Some(Duration::from_secs(10)))
++            .with_ice_keepalive_interval(Some(Duration::from_secs(1)))
+             .build();
+ 
+         let config_a = RTCConfigurationBuilder::new().build();
+@@ -525,11 +517,9 @@ fn test_all_configuration_options_combined() {
+             .expect("Failed to register codecs");
+ 
+         let setting_engine = SettingEngineBuilder::new()
+-            .with_ice_timeouts(
+-                Some(Duration::from_secs(5)),
+-                Some(Duration::from_secs(10)),
+-                Some(Duration::from_secs(1)),
+-            )
++            .with_ice_disconnected_timeout(Some(Duration::from_secs(5)))
++            .with_ice_failed_timeout(Some(Duration::from_secs(10)))
++            .with_ice_keepalive_interval(Some(Duration::from_secs(1)))
+             .build();
+ 
+         let ice_servers = vec![
+```
+
+**File**: `tests/data_channel_opens_without_keepalive_tick.rs` (modified, +1/-1)
+```diff
+@@ -261,7 +261,7 @@ async fn build_peer(
+     };
+ 
+     let setting_engine = SettingEngineBuilder::new()
+-        .with_ice_timeouts(None, None, Some(LONG_KEEP_ALIVE))
++        .with_ice_keepalive_interval(Some(LONG_KEEP_ALIVE))
+         .build();
+ 
+     let mut cfg_builder = RTCConfigurationBuilder::new();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1020** (2026-12-21): Apply 1:1 NAT IP mapping to gathered candidates (#985) (@rainliu)
-- **PR #1019** (2026-12-21): Bind the replacement track in RtpSender::replace_track (#1006) (@rainliu)
-- **PR #1018** (2026-12-21): Merge master into v0.22.x (@rainliu)
-- **PR #1017** (2026-12-21): Relay remote track mute, unmute and end events (rtc#382) (@rainliu)
-- **PR #1016** (2026-12-21): Apply ICE interface and IP filters before binding UDP and TCP sockets (@rainliu)
-- **PR #1015** (2026-12-21): Validate async Chrome coverage with the shared rtc regression runner (@rainliu)
+- **PR #1055** (2026-12-24): Update rtc for two fixes, and correct the changelog and README (@rainliu)
+- **PR #1054** (2026-12-24): Test TURN over TLS with both crypto providers (@rainliu)
+- **PR #1053** (2026-12-24): Settle features and the minimum Rust version (@rainliu)
+- **PR #1052** (2026-12-24): Pass an H26xCodec in the H.26x examples (@rainliu)
+- **PR #1051** (2026-12-24): Pass server addresses to the TURN client (@rainliu)
+- **PR #1050** (2026-12-23): PeerConnectionBuilder without a type parameter, TcpMux and UdpMux names, and re-exports (@rainliu)
 
 ---
 
@@ -2985,92 +2901,47 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Validate async Chrome coverage with the shared rtc regression runner
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
-When implementing operations in `.github/workflows/cargo.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webrtc-rs/webrtc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webrtc-rs/webrtc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f1818e23`: Validate async Chrome coverage with the shared rtc regression runner. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4b49caf4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/cargo.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    timeout-minutes: 70
-      - uses: actions/checkout@v4
-      - uses: ./rtc/.github/actions/chrome
-          lane: api
-          selection: --api
-    timeout-minutes: 60
-      max-parallel: 4
-      - uses: actions/checkout@v4
-      - uses: ./rtc/.github/actions/chrome
-        with:
-          lane: ${{ matrix.group }}
-          selection: --run ${{ matrix.group }}
-
-  chrome_coverage:
-    name: Chrome coverage
-    if: always()
-    needs: [headless_chrome_integration, headless_chrome_examples]
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          submodules: recursive
-      - name: Check inventory failure controls
-        run: python3 -B rtc/tests-chrome/test_chrome_suite.py
-      - uses: actions/download-artifact@v4
-          pattern: chrome-evidence-*
-          merge-multiple: true
-          path: evidence
-      - name: Require every scenario at this revision
-        run: python3 tests-chrome/examples/inventory.py --aggregate evidence
-      - name: Require all Chrome jobs
-        if: always()
-        env:
-          EXAMPLES: ${{ needs.headless_chrome_examples.result }}
-          API: ${{ needs.headless_chrome_integr
+  `TcpMux` trait, the built-in `TcpMuxDefault`, and `PeerConnectionBuilder::with_tcp_mux`.
+  `accept` backs off. Custom muxes build their handles with `TcpMuxConnHandle::new` and
+  `webrtc::peer_connection::transport::udp_mux` module with a `UdpMux` trait and the built-in
+  `UdpMuxDefault`. Handing one mux to every `PeerConnectionBuilder::with_udp_mux` serves any
+  `UdpMuxDefault::new`. Socket readiness wakes all waiting senders. `tests/udp_mux.rs` runs two connections on one
+- `webrtc::peer_connection::crypto` re-exports the provider API, such as the `RTCCryptoProvider` that
+  `SettingEngineBuilder::with_crypto_provider` takes, so an application needs no `rtc-crypto` dependency.
+  bandwidth probe. Set it with `Header::with_padding_size`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    timeout-minutes: 30
-      - uses: actions/checkout@v3
-      - name: Record versions
-        run: |
-          echo "webrtc $(git rev-parse HEAD), rtc $(git -C rtc rev-parse HEAD)"
-          google-chrome --version
-      - name: Verify Chrome test inventory
-        shell: bash
-        run: |
-          test -s tests-chrome/cases.txt
-          cargo test -p webrtc --test chrome_integration -- --ignored --list |
-            sed -n 's/: test$//p' | LC_ALL=C sort > "$RUNNER_TEMP/discovered.txt"
-          diff -u tests-chrome/cases.txt "$RUNNER_TEMP/discovered.txt"
-      - name: Run all Chrome cases
-        shell: bash
-        run: |
-          set -o pipefail
-          cargo test -p webrtc --test chrome_integration -- --ignored --nocapture --test-threads=1 \
-            2>&1 | tee "$RUNNER_TEMP/chrome.log"
-          grep -F "test result: ok. $(wc -l < tests-chrome/cases.txt) passed;" "$RUNNER_TEMP/chrome.log"
-      - uses: actions/upload-artifact@v4
-        if: failure()
-          name: chrome-integration-log
-          path: ${{ runner.temp }}/chrome.log
-          if-no-files-found: ignore
-  # The example binaries with headless Chrome as the peer. Default runtime and crypto provider
-  
+  `TCPMux` trait, the built-in `TCPMuxDefault`, and `PeerConnectionBuilder::with_tcp_mux`.
+  `accept` backs off. Custom muxes build their handles with `TCPMuxConnHandle::new` and
+  `webrtc::peer_connection::transport::udp_mux` module with a `UDPMux` trait and the built-in
+  `UDPMuxDefault`. Handing one mux to every `PeerConnectionBuilder::with_udp_mux` serves any
+  `UDPMuxDefault::new`. Socket readiness wakes all waiting senders. `tests/udp_mux.rs` runs two connections on one
+- `webrtc::peer_connection::crypto` re-exports the provider API. Without it
+  `SettingEngine::set_crypto_provider` was uncallable from this crate — its signature names
+  `Arc<dyn RTCCryptoProvider>`, which a user had no way to spell.
+  bandwidth probe. **This breaks struct literals** of `Header` that name every field instead of
+  using `..Default::default()`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f1818e23` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4b49caf4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

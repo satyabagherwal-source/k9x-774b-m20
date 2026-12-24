@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T11:23:42.147Z",
+  "last_updated": "2026-12-24T11:44:51.045Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-24T08:55:55.595Z",
@@ -2408,7 +2408,7 @@
       "staged_for_review": 1
     },
     "hf-deepseek-ai-deepseek-v3-learnings.md": {
-      "processed_at": "2026-12-19T13:58:53.289Z",
+      "processed_at": "2026-12-24T11:44:48.744Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3698,9 +3698,9 @@
       "staged_for_review": 1
     },
     "lingodotdev-lingo.dev-learnings.md": {
-      "processed_at": "2026-12-20T16:31:35.763Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-24T11:44:49.554Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "apache-maka-learnings.md": {
       "processed_at": "2026-12-22T23:09:27.228Z",
@@ -4123,7 +4123,7 @@
       "staged_for_review": 1
     },
     "webrtc-rs-webrtc-learnings.md": {
-      "processed_at": "2026-12-22T00:41:33.266Z",
+      "processed_at": "2026-12-24T11:44:45.764Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5283,7 +5283,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13437,
+  "total_dossiers_evaluated": 13440,
   "total_canonical_promoted": 1190,
-  "total_staged_for_review": 9919
+  "total_staged_for_review": 9921
 }

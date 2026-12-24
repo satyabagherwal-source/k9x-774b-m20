@@ -21560,3 +21560,7 @@
 | `CYCLE-20261224-ZHDN` | `2026-12-24T11:20:05.051Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15748` | Yes (`ad651a8f...`) |
 | `CYCLE-20261224-ZJ9D` | `2026-12-24T11:20:07.489Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15749` | Yes (`99eef3d3...`) |
 | `CYCLE-20261224-36H8` | `2026-12-24T11:22:57.548Z` | `tencent/Hy4.1-flash` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15750, Rule 15751, Rule 15752` | Yes (`5f4ca54d...`) |
+| `CYCLE-20261224-UX0X` | `2026-12-24T11:44:31.665Z` | `deepseek-ai/DeepSeek-V3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3-learnings.md` | Yes (`83fd173d...`) |
+| `CYCLE-20261224-UYOS` | `2026-12-24T11:44:33.820Z` | `webrtc-rs/webrtc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`461f5559...`) |
+| `CYCLE-20261224-V38K` | `2026-12-24T11:44:39.716Z` | `lingodotdev/lingo.dev` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15753` | Yes (`f73ff501...`) |
+| `CYCLE-20261224-V4MO` | `2026-12-24T11:44:41.520Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15754` | Yes (`95307e48...`) |
