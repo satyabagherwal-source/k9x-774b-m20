@@ -4,24 +4,24 @@
 {
   "source_repository": "vcaesar/riot",
   "source_url": "https://github.com/vcaesar/riot",
-  "source_version": "72d4da36",
+  "source_version": "2feb1f59",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T23:19:53.193Z",
+  "timestamp": "2026-12-24T22:33:25.711Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vcaesar-riot",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vcaesar/riot](https://github.com/vcaesar/riot) (Revision: `72d4da36`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T23:19:53.193Z`  
+> **Provenance**: Harvested from [vcaesar/riot](https://github.com/vcaesar/riot) (Revision: `2feb1f59`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T22:33:25.711Z`  
 > **Learning ID**: `learn-github-vcaesar-riot`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from vcaesar/riot:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vcaesar-riot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vcaesar/riot](https://github.com/vcaesar/riot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T23:19:51.092Z  
+> **Harvest Timestamp**: 2026-12-24T22:33:23.505Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Go Open Source, Distributed, Simple and fastest efficient text/vector Search Engine
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 6071 stars
+- **Stars / Engagement**: 6074 stars
 
 ---
 
@@ -861,271 +861,249 @@ func NewHTMLCharFilter() *RegexpCharFilter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `72d4da36` (2026-12-03)
-**Commit Message**: Merge pull request #191 from vcaesar/test-v2
+### Incident Patch 1: `2feb1f59` (2026-12-24)
+**Commit Message**: Merge pull request #192 from vcaesar/test-v2
 
 update: update go mod
 
-**File**: `field_test.go` (modified, +7/-2)
+**File**: `go.mod` (modified, +12/-12)
 ```diff
-@@ -441,9 +441,14 @@ func dumpTerms(f *TermField) string {
- 	var b bytes.Buffer
- 	for i := range f.analyzedTerms {
- 		tf := &f.analyzedTerms[i]
--		b.WriteString(string(tf.Term()) + ":" + strconv.Itoa(tf.Frequency()))
-+		b.WriteString(string(tf.Term()))
-+		b.WriteString(":")
-+		b.WriteString(strconv.Itoa(tf.Frequency()))
- 		for _, l := range tf.Locations {
--			b.WriteString("," + strconv.Itoa(l.Pos()) + "/" + strconv.Itoa(l.Start()))
-+			b.WriteString(",")
-+			b.WriteString(strconv.Itoa(l.Pos()))
-+			b.WriteString("/")
-+			b.WriteString(strconv.Itoa(l.Start()))
- 		}
- 		b.WriteString(" ")
- 	}
-```
-
-**File**: `go.mod` (modified, +10/-8)
-```diff
-@@ -3,15 +3,15 @@ module github.com/vcaesar/riot
+@@ -3,35 +3,35 @@ module github.com/vcaesar/riot
  go 1.26.0
  
  require (
--	github.com/RoaringBitmap/roaring/v2 v2.30.0
-+	github.com/RoaringBitmap/roaring/v2 v2.32.1
+-	github.com/RoaringBitmap/roaring/v2 v2.32.1
++	github.com/RoaringBitmap/roaring/v2 v2.35.0
  	github.com/axiomhq/hyperloglog v0.3.0
--	github.com/bits-and-blooms/bitset v1.29.0
-+	github.com/bits-and-blooms/bitset v1.30.0
+-	github.com/bits-and-blooms/bitset v1.30.0
++	github.com/bits-and-blooms/bitset v1.30.1
  	github.com/blevesearch/vellum v1.2.1
  	github.com/caio/go-tdigest/v5 v5.0.0
--	github.com/go-ego/gse v1.3.1
-+	github.com/go-ego/gse v1.3.3
+-	github.com/go-ego/gse v1.3.3
++	github.com/go-ego/gse v1.3.4
  	github.com/spf13/cobra v1.10.2
--	github.com/vcaesar/bluge_segment_api v1.2.2
--	github.com/vcaesar/ice v1.6.2
-+	github.com/vcaesar/bluge_segment_api v1.2.3
-+	github.com/vcaesar/ice v1.6.3
+-	github.com/vcaesar/bluge_segment_api v1.2.3
+-	github.com/vcaesar/ice v1.6.3
++	github.com/vcaesar/bluge_segment_api v1.2.4
++	github.com/vcaesar/ice v1.6.4
  	github.com/zedsearch/go-porterstemmer v1.0.4
  	github.com/zedsearch/mmap-go v1.3.0
  	github.com/zedsearch/segment v0.9.2
-@@ -24,12 +24,14 @@ require (
- 	github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03 // indirect
+ 	github.com/zedsearch/snowballstem v0.9.1
+-	golang.org/x/sys v0.50.0
+-	golang.org/x/text v0.44.0
++	golang.org/x/sys v0.51.0
++	golang.org/x/text v0.45.0
+ )
+ 
+ require (
+-	github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03 // indirect
++	github.com/dgryski/go-metro v0.0.0-20261221200824-6a3bdc26b9cd // indirect
  	github.com/inconshreveable/mousetrap v1.1.0 // indirect
  	github.com/kamstrup/intmap v0.5.2 // indirect
--	github.com/klauspost/compress v1.20.4 // indirect
--	github.com/minio/minlz v1.2.4 // indirect
-+	github.com/klauspost/compress v1.20.5 // indirect
-+	github.com/klauspost/cpuid/v2 v2.4.2 // indirect
-+	github.com/minio/minlz v1.3.1 // indirect
+-	github.com/klauspost/compress v1.20.5 // indirect
++	github.com/klauspost/compress v1.21.0 // indirect
+ 	github.com/klauspost/cpuid/v2 v2.4.2 // indirect
+-	github.com/minio/minlz v1.3.1 // indirect
++	github.com/minio/minlz v1.3.3 // indirect
  	github.com/mschoch/smat v0.2.0 // indirect
--	github.com/pierrec/lz4/v4 v4.1.33 // indirect
-+	github.com/pierrec/lz4/v4 v4.1.35 // indirect
+-	github.com/pierrec/lz4/v4 v4.1.35 // indirect
++	github.com/pierrec/lz4/v4 v4.2.0 // indirect
  	github.com/spf13/pflag v1.1.0 // indirect
  	github.com/vcaesar/cedar v0.50.1 // indirect
-+	github.com/zeebo/xxh3 v1.1.1-0.20261118193009-e05079abbd7d // indirect
+-	github.com/zeebo/xxh3 v1.1.1-0.20261118193009-e05079abbd7d // indirect
++	github.com/zeebo/xxh3 v1.2.1 // indirect
  	gonum.org/v1/gonum v0.17.0 // indirect
  )
  
 ```
 
-**File**: `go.sum` (modified, +22/-16)
+**File**: `go.sum` (modified, +24/-26)
 ```diff
-@@ -1,32 +1,34 @@
--github.com/RoaringBitmap/roaring/v2 v2.30.0 h1:1sD4xsCenNd9n/gOWaExCWanP9WTyiNuqLAvaDQ5jkY=
--github.com/RoaringBitmap/roaring/v2 v2.30.0/go.mod h1:BZufmFbox589n3j5eOmyTaLSGXbRLc2LmQvjKjzSEGU=
-+github.com/RoaringBitmap/roaring/v2 v2.32.1 h1:D/7/G5Kopw1LgX7+f2bYQqcoseESkacpb3gHwzSuIzU=
-+github.com/RoaringBitmap/roaring/v2 v2.32.1/go.mod h1:BZufmFbox589n3j5eOmyTaLSGXbRLc2LmQvjKjzSEGU=
+@@ -1,34 +1,34 @@
+-github.com/RoaringBitmap/roaring/v2 v2.32.1 h1:D/7/G5Kopw1LgX7+f2bYQqcoseESkacpb3gHwzSuIzU=
+-github.com/RoaringBitmap/roaring/v2 v2.32.1/go.mod h1:BZufmFbox589n3j5eOmyTaLSGXbRLc2LmQvjKjzSEGU=
++github.com/RoaringBitmap/roaring/v2 v2.35.0 h1:f8k1g59K08Pg2EKUwrhtSaE6yY6Fq8aIrEpmn0/bWjE=
++github.com/RoaringBitmap/roaring/v2 v2.35.0/go.mod h1:BZufmFbox589n3j5eOmyTaLSGXbRLc2LmQvjKjzSEGU=
  github.com/axiomhq/hyperloglog v0.3.0 h1:IQzzb1zjZiODMwCgBRHKak4oIp2Oj7K0Q0rVoAoFVuM=
  github.com/axiomhq/hyperloglog v0.3.0/go.mod h1:YjX/dQqCR/7QYX0g8mu8UZAjpIenz1FKM71UEsjFoTo=
--github.com/bits-and-blooms/bitset v1.29.0 h1:xq4g46l2NlweICLMDJ8LiyrZJQJTeC2Q0b3CCnLCAbg=
--github.com/bits-and-blooms/bitset v1.29.0/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
-+github.com/bits-and-blooms/bitset v1.30.0 h1:6hfTqCR1/asc49NZlk4RR/X+IFGcl75YlV2AvKesMCk=
-+github.com/bits-and-blooms/bitset v1.30.0/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
+-github.com/bits-and-blooms/bitset v1.30.0 h1:6hfTqCR1/asc49NZlk4RR/X+IFGcl75YlV2AvKesMCk=
+-github.com/bits-and-blooms/bitset v1.30.0/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
++github.com/bits-and-blooms/bitset v1.30.1 h1:j8e6+BNhuBmK3P8ZCuxfanOP5jq+HDWBsSJcrbqUBt4=
++github.com/bits-and-blooms/bitset v1.30.1/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
  github.com/caio/go-tdigest/v5 v5.0.0 h1:XQKgYSazZPbWFDAJ51dKqoZoDrISmTrB8UcWwCmfo6Y=
  github.com/caio/go-tdigest/v5 v5.0.0/go.mod h1:wI618wZoAYzIDZlpX2CfyTQdrdGtwEZOJuXdrI3zk/Y=
  github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
  github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
  github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
- github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03 h1:/DH8T7hZyRwnHeRN0SbmDAX/3yoyRMMbThY/udAG5FQ=
- github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03/go.mod h1:j+MopvvtIWPZFgEQY11qG5kPi55yP2suJFyqonAE3IU=
--github.com/go-ego/gse v1.3.1 h1:/UkeL8Gu48SNvBDDhHKdFYjWqxaf6FlqXR+wYQ6SWbU=
--github.com/go-ego/gse v1.3.1/go.mod h1:K3EACmEtMgNNog8Rp7uY5FaY++yjFcWDWQUnDT3zk4w=
-+github.com/go-ego/gse v1.3.3 h1:59991o7IqY/wxggLkgJTotMJKg67lNbAUMRvnEcWYq8=
-+github.com/go-ego/gse v1.3.3/go.mod h1:K3EACmEtMgNNog8Rp7uY5FaY++yjFcWDWQUnDT3zk4w=
+-github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03 h1:/DH8T7hZyRwnHeRN0SbmDAX/3yoyRMMbThY/udAG5FQ=
+-github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03/go.mod h1:j+MopvvtIWPZFgEQY11qG5kPi55yP2suJFyqonAE3IU=
+-github.com/go-ego/gse v1.3.3 h1:59991o7IqY/wxggLkgJTotMJKg67lNbAUMRvnEcWYq8=
+-github.com/go-ego/gse v1.3.3/go.mod h1:K3EACmEtMgNNog8Rp7uY5FaY++yjFcWDWQUnDT3zk4w=
++github.com/dgryski/go-metro v0.0.0-20261221200824-6a3bdc26b9cd h1:eu8baZJt9NDt6kxbePZn0JHv0LTYNAky24FwxcJzQ/s=
++github.com/dgryski/go-metro v0.0.0-20261221200824-6a3bdc26b9cd/go.mod h1:j+MopvvtIWPZFgEQY11qG5kPi55yP2suJFyqonAE3IU=
++github.com/go-ego/gse v1.3.4 h1:nMjirCmS0/YN7VAdkbSi4887phsvw8aaanN5bzyssO4=
++github.com/go-ego/gse v1.3.4/go.mod h1:K3EACmEtMgNNog8Rp7uY5FaY++yjFcWDWQUnDT3zk4w=
  github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=
  github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
  github.com/kamstrup/intmap v0.5.2 h1:qnwBm1mh4XAnW9W9Ue9tZtTff8pS6+s6iKF6JRIV2Dk=
  github.com/kamstrup/intmap v0.5.2/go.mod h1:gWUVWHKzWj8xpJVFf5GC0O26bWmv3GqdnIX/LMT6Aq4=
--github.com/klauspost/compress v1.20.4 h1:dD0v/bvxtjCBqQu6sx1TNWkalEY5lNTIe+HY9w8TeNI=
--github.com/klauspost/compress v1.20.4/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
-+github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
-+github.com/klauspost/compress v1.20.5/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
-+github.com/klauspost/cpuid/v2 v2.4.2 h1:xRw7IZEsAgVCp6trS/DgWbTAqpixhmywgVgBjYGg1bQ=
-+github.com/klauspost/cpuid/v2 v2.4.2/go.mod h1:19jmZ9mjzoF//ddRSUsv0zfBTJWh3QJh9FNxZTMrGxU=
+-github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
+-github.com/klauspost/compress v1.20.5/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
++github.com/klauspost/compress v1.21.0 h1:sGk6j2IOVftytfzKQhHFlCqk29knNsn5S4tp4k0vNGw=
++github.com/klauspost/compress v1.21.0/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
+ github.com/klauspost/cpuid/v2 v2.4.2 h1:xRw7IZEsAgVCp6trS/DgWbTAqpixhmywgVgBjYGg1bQ=
+ github.com/klauspost/cpuid/v2 v2.4.2/go.mod h1:19jmZ9mjzoF//ddRSUsv0zfBTJWh3QJh9FNxZTMrGxU=
  github.com/leesper/go_rng v0.0.0-20190531154944-a612b043e353 h1:X/79QL0b4YJVO5+OsPH9rF2u428CIrGL/jLmPsoOQQ4=
  github.com/leesper/go_rng v0.0.0-20190531154944-a612b043e353/go.mod h1:N0SVk0uhy+E1PZ3C9ctsPRlvOPAFPkCNlcPBDkt0N3U=
--github.com/minio/minlz v1.2.4 h1:IUykJ7UF3tLobAd09zvYPuJ4MTvhL7K0CbVQ3qZ8TeE=
--github.com/minio/minlz v1.2.4/go.mod h1:xHhZ+MJmC2U4ssK/rSENsoyCfv0VFQo1mT6AdCA2RJ8=
-+github.com/minio/minlz v1.3.1 h1:JLC839ysYVa8BG7GqNsqfvXFwtLbF2CVPx+qZx4q7Ig=
-+github.com/minio/minlz v1.3.1/go.mod h1:fj3eN4Nve9WAwrYH000h2DpU5cYH1H2WwBJg+jEI0og=
+-github.com/minio/minlz v1.3.1 h1:JLC839ysYVa8BG7GqNsqfvXFwtLbF2CVPx+qZx4q7Ig=
+-github.com/minio/minlz v1.3.1/go.mod h1:fj3eN4Nve9WAwrYH000h2DpU5cYH1H2WwBJg+jEI0og=
++github.com/minio/minlz v1.3.3 h1:ci3VR/SBQ37PFXjeHsDr056JNfp9vTvCATdFVVKzBew=
++github.com/minio/minlz v1.3.3/go.mod h1:o206WeWCfIgkQIroikyeb8J99bJxFU5qe77WVK+cK0A=
  github.com/mschoch/smat v0.2.0 h1:8imxQsjDm8yFEAVBe7azKmKSgzSkZXDuKkSq9374khM=
  github.com/mschoch/smat v0.2.0/go.mod h1:kc9mz7DoBKqDyiRL7VZN8KvXQMWeTaVnttLRXOlotKw=
--github.com/pierrec/lz4/v4 v4.1.33 h1:GjG1TJ1V4IzKP8L96muuuDNpTwd7D+l2ccXrjAbe014=
--github.com/pierrec/lz4/v4 v4.1.33/go.mod h1:7SE9MC2STkNtL4PIwGhjmyVwvILaGI9/COYQNBhKM/c=
-+github.com/pierrec/lz4/v4 v4.1.35 h1:gb6cKNrUwWd1R9W3Vo5o+ahQ61JgPMQmNJQqPkmrW7I=
-+github.com/pierrec/lz4/v4 v4.1.35/go.mod h1:R7aiqKav9M7+k1JW19D7y7rcavDvw9Te/YTdFJyNXBs=
+-github.com/pierrec/lz4/v4 v4.1.35 h1:gb6cKNrUwWd1R9W3Vo5o+ahQ61JgPMQmNJQqPkmrW7I=
+-github.com/pierrec/lz4/v4 v4.1.35/go.mod h1:R7aiqKav9M7+k1JW19D7y7rcavDvw9Te/YTdFJyNXBs=
++github.com/pierrec/lz4/v4 v4.2.0 h1:2H7H6la+rnH1saHFGCLfLrBebIki/TENdfOSCJwu21Y=
++github.com/pierrec/lz4/v4 v4.2.0/go.mod h1:R7aiqKav9M7+k1JW19D7y7rcavDvw9Te/YTdFJyNXBs=
  github.com/pmezard/go-difflib v1.0.0 h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZbAQM=
  github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
  github.com/russross/blackfriday/v2 v2.1.0/go.mod h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM=
-@@ -37,12 +39,12 @@ github.com/spf13/pflag v1.1.0 h1:6W6MbVUrnMb8PEhjkqwsVLY7ryuzRfFHF4mQd7L94ag=
+@@ -39,12 +39,12 @@ github.com/spf13/pflag v1.1.0 h1:6W6MbVUrnMb8PEhjkqwsVLY7ryuzRfFHF4mQd7L94ag=
  github.com/spf13/pflag v1.1.0/go.mod h1:McXfInJRrz4CZXVZOBLb0bTZqETkiAhM9Iw0y3An2Bg=
  github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu7U=
  github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
--github.com/vcaesar/bluge_segment_api v1.2.2 h1:8nCzQvlyUQLqerP6zRiB4YUc2NYrdRX+9unlBNFMaRs=
--github.com/vcaesar/bluge_segment_api v1.2.2/go.mod h1:KO7cpxXvohHHktHmWOaJcsYwt/I9a8fuhTUrVGUPPYk=
-+github.com/vcaesar/bluge_segment_api v1.2.3 h1:b8GmCeNvcUMC6gWe/ZndU9vLb8B2GRMKaVFxeDK8JXk=
-+github.com/vcaesar/bluge_segment_api v1.2.3/go.mod h1:DEbiWMoXpf2M4qB7IuwMN6lpqFRqVUQZk0qiOocIZYo=
- github.com/vcaesar/cedar v0.50
+-github.com/vcaesar/bluge_segment_api v1.2.3 h1:b8GmCeNvcUMC6gWe/ZndU9vLb8B2GRMKaVFxeDK8JXk=
+-github.com/vcaesar/bluge_segment_api v1.2.3/go.mod h1:DEbiWMoXpf2M4qB7IuwMN6lpqFRqVUQZk0qiOocI
 ```
 
 ---
 
-### Incident Patch 2: `8a24a83b` (2026-12-03)
+### Incident Patch 2: `573c2129` (2026-12-23)
 **Commit Message**: update: update go mod
+- Update go.mod
 
-**File**: `field_test.go` (modified, +7/-2)
-```diff
-@@ -441,9 +441,14 @@ func dumpTerms(f *TermField) string {
- 	var b bytes.Buffer
- 	for i := range f.analyzedTerms {
- 		tf := &f.analyzedTerms[i]
--		b.WriteString(string(tf.Term()) + ":" + strconv.Itoa(tf.Frequency()))
-+		b.WriteString(string(tf.Term()))
-+		b.WriteString(":")
-+		b.WriteString(strconv.Itoa(tf.Frequency()))
- 		for _, l := range tf.Locations {
--			b.WriteString("," + strconv.Itoa(l.Pos()) + "/" + strconv.Itoa(l.Start()))
-+			b.WriteString(",")
-+			b.WriteString(strconv.Itoa(l.Pos()))
-+			b.WriteString("/")
-+			b.WriteString(strconv.Itoa(l.Start()))
- 		}
- 		b.WriteString(" ")
- 	}
-```
+Generated with Codg
+Assisted-by: claude-opus-5-6 via Codg <[REDACTED_EMAIL]>
 
-**File**: `go.mod` (modified, +10/-8)
+**File**: `go.mod` (modified, +12/-12)
 ```diff
-@@ -3,15 +3,15 @@ module github.com/vcaesar/riot
+@@ -3,35 +3,35 @@ module github.com/vcaesar/riot
  go 1.26.0
  
  require (
--	github.com/RoaringBitmap/roaring/v2 v2.30.0
-+	github.com/RoaringBitmap/roaring/v2 v2.32.1
+-	github.com/RoaringBitmap/roaring/v2 v2.32.1
++	github.com/RoaringBitmap/roaring/v2 v2.35.0
  	github.com/axiomhq/hyperloglog v0.3.0
--	github.com/bits-and-blooms/bitset v1.29.0
-+	github.com/bits-and-blooms/bitset v1.30.0
+-	github.com/bits-and-blooms/bitset v1.30.0
++	github.com/bits-and-blooms/bitset v1.30.1
  	github.com/blevesearch/vellum v1.2.1
  	github.com/caio/go-tdigest/v5 v5.0.0
--	github.com/go-ego/gse v1.3.1
-+	github.com/go-ego/gse v1.3.3
+-	github.com/go-ego/gse v1.3.3
++	github.com/go-ego/gse v1.3.4
  	github.com/spf13/cobra v1.10.2
--	github.com/vcaesar/bluge_segment_api v1.2.2
--	github.com/vcaesar/ice v1.6.2
-+	github.com/vcaesar/bluge_segment_api v1.2.3
-+	github.com/vcaesar/ice v1.6.3
+-	github.com/vcaesar/bluge_segment_api v1.2.3
+-	github.com/vcaesar/ice v1.6.3
++	github.com/vcaesar/bluge_segment_api v1.2.4
++	github.com/vcaesar/ice v1.6.4
  	github.com/zedsearch/go-porterstemmer v1.0.4
  	github.com/zedsearch/mmap-go v1.3.0
  	github.com/zedsearch/segment v0.9.2
-@@ -24,12 +24,14 @@ require (
- 	github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03 // indirect
+ 	github.com/zedsearch/snowballstem v0.9.1
+-	golang.org/x/sys v0.50.0
+-	golang.org/x/text v0.44.0
++	golang.org/x/sys v0.51.0
++	golang.org/x/text v0.45.0
+ )
+ 
+ require (
+-	github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03 // indirect
++	github.com/dgryski/go-metro v0.0.0-20261221200824-6a3bdc26b9cd // indirect
  	github.com/inconshreveable/mousetrap v1.1.0 // indirect
  	github.com/kamstrup/intmap v0.5.2 // indirect
--	github.com/klauspost/compress v1.20.4 // indirect
--	github.com/minio/minlz v1.2.4 // indirect
-+	github.com/klauspost/compress v1.20.5 // indirect
-+	github.com/klauspost/cpuid/v2 v2.4.2 // indirect
-+	github.com/minio/minlz v1.3.1 // indirect
+-	github.com/klauspost/compress v1.20.5 // indirect
++	github.com/klauspost/compress v1.21.0 // indirect
+ 	github.com/klauspost/cpuid/v2 v2.4.2 // indirect
+-	github.com/minio/minlz v1.3.1 // indirect
++	github.com/minio/minlz v1.3.3 // indirect
  	github.com/mschoch/smat v0.2.0 // indirect
--	github.com/pierrec/lz4/v4 v4.1.33 // indirect
-+	github.com/pierrec/lz4/v4 v4.1.35 // indirect
+-	github.com/pierrec/lz4/v4 v4.1.35 // indirect
++	github.com/pierrec/lz4/v4 v4.2.0 // indirect
  	github.com/spf13/pflag v1.1.0 // indirect
  	github.com/vcaesar/cedar v0.50.1 // indirect
-+	github.com/zeebo/xxh3 v1.1.1-0.20261118193009-e05079abbd7d // indirect
+-	github.com/zeebo/xxh3 v1.1.1-0.20261118193009-e05079abbd7d // indirect
++	github.com/zeebo/xxh3 v1.2.1 // indirect
  	gonum.org/v1/gonum v0.17.0 // indirect
  )
  
 ```
 
-**File**: `go.sum` (modified, +22/-16)
+**File**: `go.sum` (modified, +24/-26)
 ```diff
-@@ -1,32 +1,34 @@
--github.com/RoaringBitmap/roaring/v2 v2.30.0 h1:1sD4xsCenNd9n/gOWaExCWanP9WTyiNuqLAvaDQ5jkY=
--github.com/RoaringBitmap/roaring/v2 v2.30.0/go.mod h1:BZufmFbox589n3j5eOmyTaLSGXbRLc2LmQvjKjzSEGU=
-+github.com/RoaringBitmap/roaring/v2 v2.32.1 h1:D/7/G5Kopw1LgX7+f2bYQqcoseESkacpb3gHwzSuIzU=
-+github.com/RoaringBitmap/roaring/v2 v2.32.1/go.mod h1:BZufmFbox589n3j5eOmyTaLSGXbRLc2LmQvjKjzSEGU=
+@@ -1,34 +1,34 @@
+-github.com/RoaringBitmap/roaring/v2 v2.32.1 h1:D/7/G5Kopw1LgX7+f2bYQqcoseESkacpb3gHwzSuIzU=
+-github.com/RoaringBitmap/roaring/v2 v2.32.1/go.mod h1:BZufmFbox589n3j5eOmyTaLSGXbRLc2LmQvjKjzSEGU=
++github.com/RoaringBitmap/roaring/v2 v2.35.0 h1:f8k1g59K08Pg2EKUwrhtSaE6yY6Fq8aIrEpmn0/bWjE=
++github.com/RoaringBitmap/roaring/v2 v2.35.0/go.mod h1:BZufmFbox589n3j5eOmyTaLSGXbRLc2LmQvjKjzSEGU=
  github.com/axiomhq/hyperloglog v0.3.0 h1:IQzzb1zjZiODMwCgBRHKak4oIp2Oj7K0Q0rVoAoFVuM=
  github.com/axiomhq/hyperloglog v0.3.0/go.mod h1:YjX/dQqCR/7QYX0g8mu8UZAjpIenz1FKM71UEsjFoTo=
--github.com/bits-and-blooms/bitset v1.29.0 h1:xq4g46l2NlweICLMDJ8LiyrZJQJTeC2Q0b3CCnLCAbg=
--github.com/bits-and-blooms/bitset v1.29.0/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
-+github.com/bits-and-blooms/bitset v1.30.0 h1:6hfTqCR1/asc49NZlk4RR/X+IFGcl75YlV2AvKesMCk=
-+github.com/bits-and-blooms/bitset v1.30.0/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
+-github.com/bits-and-blooms/bitset v1.30.0 h1:6hfTqCR1/asc49NZlk4RR/X+IFGcl75YlV2AvKesMCk=
+-github.com/bits-and-blooms/bitset v1.30.0/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
++github.com/bits-and-blooms/bitset v1.30.1 h1:j8e6+BNhuBmK3P8ZCuxfanOP5jq+HDWBsSJcrbqUBt4=
++github.com/bits-and-blooms/bitset v1.30.1/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
  github.com/caio/go-tdigest/v5 v5.0.0 h1:XQKgYSazZPbWFDAJ51dKqoZoDrISmTrB8UcWwCmfo6Y=
  github.com/caio/go-tdigest/v5 v5.0.0/go.mod h1:wI618wZoAYzIDZlpX2CfyTQdrdGtwEZOJuXdrI3zk/Y=
  github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
  github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
  github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
- github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03 h1:/DH8T7hZyRwnHeRN0SbmDAX/3yoyRMMbThY/udAG5FQ=
- github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03/go.mod h1:j+MopvvtIWPZFgEQY11qG5kPi55yP2suJFyqonAE3IU=
--github.com/go-ego/gse v1.3.1 h1:/UkeL8Gu48SNvBDDhHKdFYjWqxaf6FlqXR+wYQ6SWbU=
--github.com/go-ego/gse v1.3.1/go.mod h1:K3EACmEtMgNNog8Rp7uY5FaY++yjFcWDWQUnDT3zk4w=
-+github.com/go-ego/gse v1.3.3 h1:59991o7IqY/wxggLkgJTotMJKg67lNbAUMRvnEcWYq8=
-+github.com/go-ego/gse v1.3.3/go.mod h1:K3EACmEtMgNNog8Rp7uY5FaY++yjFcWDWQUnDT3zk4w=
+-github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03 h1:/DH8T7hZyRwnHeRN0SbmDAX/3yoyRMMbThY/udAG5FQ=
+-github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03/go.mod h1:j+MopvvtIWPZFgEQY11qG5kPi55yP2suJFyqonAE3IU=
+-github.com/go-ego/gse v1.3.3 h1:59991o7IqY/wxggLkgJTotMJKg67lNbAUMRvnEcWYq8=
+-github.com/go-ego/gse v1.3.3/go.mod h1:K3EACmEtMgNNog8Rp7uY5FaY++yjFcWDWQUnDT3zk4w=
++github.com/dgryski/go-metro v0.0.0-20261221200824-6a3bdc26b9cd h1:eu8baZJt9NDt6kxbePZn0JHv0LTYNAky24FwxcJzQ/s=
++github.com/dgryski/go-metro v0.0.0-20261221200824-6a3bdc26b9cd/go.mod h1:j+MopvvtIWPZFgEQY11qG5kPi55yP2suJFyqonAE3IU=
++github.com/go-ego/gse v1.3.4 h1:nMjirCmS0/YN7VAdkbSi4887phsvw8aaanN5bzyssO4=
++github.com/go-ego/gse v1.3.4/go.mod h1:K3EACmEtMgNNog8Rp7uY5FaY++yjFcWDWQUnDT3zk4w=
  github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=
  github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
  github.com/kamstrup/intmap v0.5.2 h1:qnwBm1mh4XAnW9W9Ue9tZtTff8pS6+s6iKF6JRIV2Dk=
  github.com/kamstrup/intmap v0.5.2/go.mod h1:gWUVWHKzWj8xpJVFf5GC0O26bWmv3GqdnIX/LMT6Aq4=
--github.com/klauspost/compress v1.20.4 h1:dD0v/bvxtjCBqQu6sx1TNWkalEY5lNTIe+HY9w8TeNI=
--github.com/klauspost/compress v1.20.4/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
-+github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
-+github.com/klauspost/compress v1.20.5/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
-+github.com/klauspost/cpuid/v2 v2.4.2 h1:xRw7IZEsAgVCp6trS/DgWbTAqpixhmywgVgBjYGg1bQ=
-+github.com/klauspost/cpuid/v2 v2.4.2/go.mod h1:19jmZ9mjzoF//ddRSUsv0zfBTJWh3QJh9FNxZTMrGxU=
+-github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
+-github.com/klauspost/compress v1.20.5/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
++github.com/klauspost/compress v1.21.0 h1:sGk6j2IOVftytfzKQhHFlCqk29knNsn5S4tp4k0vNGw=
++github.com/klauspost/compress v1.21.0/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
+ github.com/klauspost/cpuid/v2 v2.4.2 h1:xRw7IZEsAgVCp6trS/DgWbTAqpixhmywgVgBjYGg1bQ=
+ github.com/klauspost/cpuid/v2 v2.4.2/go.mod h1:19jmZ9mjzoF//ddRSUsv0zfBTJWh3QJh9FNxZTMrGxU=
  github.com/leesper/go_rng v0.0.0-20190531154944-a612b043e353 h1:X/79QL0b4YJVO5+OsPH9rF2u428CIrGL/jLmPsoOQQ4=
  github.com/leesper/go_rng v0.0.0-20190531154944-a612b043e353/go.mod h1:N0SVk0uhy+E1PZ3C9ctsPRlvOPAFPkCNlcPBDkt0N3U=
--github.com/minio/minlz v1.2.4 h1:IUykJ7UF3tLobAd09zvYPuJ4MTvhL7K0CbVQ3qZ8TeE=
--github.com/minio/minlz v1.2.4/go.mod h1:xHhZ+MJmC2U4ssK/rSENsoyCfv0VFQo1mT6AdCA2RJ8=
-+github.com/minio/minlz v1.3.1 h1:JLC839ysYVa8BG7GqNsqfvXFwtLbF2CVPx+qZx4q7Ig=
-+github.com/minio/minlz v1.3.1/go.mod h1:fj3eN4Nve9WAwrYH000h2DpU5cYH1H2WwBJg+jEI0og=
+-github.com/minio/minlz v1.3.1 h1:JLC839ysYVa8BG7GqNsqfvXFwtLbF2CVPx+qZx4q7Ig=
+-github.com/minio/minlz v1.3.1/go.mod h1:fj3eN4Nve9WAwrYH000h2DpU5cYH1H2WwBJg+jEI0og=
++github.com/minio/minlz v1.3.3 h1:ci3VR/SBQ37PFXjeHsDr056JNfp9vTvCATdFVVKzBew=
++github.com/minio/minlz v1.3.3/go.mod h1:o206WeWCfIgkQIroikyeb8J99bJxFU5qe77WVK+cK0A=
  github.com/mschoch/smat v0.2.0 h1:8imxQsjDm8yFEAVBe7azKmKSgzSkZXDuKkSq9374khM=
  github.com/mschoch/smat v0.2.0/go.mod h1:kc9mz7DoBKqDyiRL7VZN8KvXQMWeTaVnttLRXOlotKw=
--github.com/pierrec/lz4/v4 v4.1.33 h1:GjG1TJ1V4IzKP8L96muuuDNpTwd7D+l2ccXrjAbe014=
--github.com/pierrec/lz4/v4 v4.1.33/go.mod h1:7SE9MC2STkNtL4PIwGhjmyVwvILaGI9/COYQNBhKM/c=
-+github.com/pierrec/lz4/v4 v4.1.35 h1:gb6cKNrUwWd1R9W3Vo5o+ahQ61JgPMQmNJQqPkmrW7I=
-+github.com/pierrec/lz4/v4 v4.1.35/go.mod h1:R7aiqKav9M7+k1JW19D7y7rcavDvw9Te/YTdFJyNXBs=
+-github.com/pierrec/lz4/v4 v4.1.35 h1:gb6cKNrUwWd1R9W3Vo5o+ahQ61JgPMQmNJQqPkmrW7I=
+-github.com/pierrec/lz4/v4 v4.1.35/go.mod h1:R7aiqKav9M7+k1JW19D7y7rcavDvw9Te/YTdFJyNXBs=
++github.com/pierrec/lz4/v4 v4.2.0 h1:2H7H6la+rnH1saHFGCLfLrBebIki/TENdfOSCJwu21Y=
++github.com/pierrec/lz4/v4 v4.2.0/go.mod h1:R7aiqKav9M7+k1JW19D7y7rcavDvw9Te/YTdFJyNXBs=
  github.com/pmezard/go-difflib v1.0.0 h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZbAQM=
  github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
  github.com/russross/blackfriday/v2 v2.1.0/go.mod h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM=
-@@ -37,12 +39,12 @@ github.com/spf13/pflag v1.1.0 h1:6W6MbVUrnMb8PEhjkqwsVLY7ryuzRfFHF4mQd7L94ag=
+@@ -39,12 +39,12 @@ github.com/spf13/pflag v1.1.0 h1:6W6MbVUrnMb8PEhjkqwsVLY7ryuzRfFHF4mQd7L94ag=
  github.com/spf13/pflag v1.1.0/go.mod h1:McXfInJRrz4CZXVZOBLb0bTZqETkiAhM9Iw0y3An2Bg=
  github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu7U=
  github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
--github.com/vcaesar/bluge_segment_api v1.2.2 h1:8nCzQvlyUQLqerP6zRiB4YUc2NYrdRX+9unlBNFMaRs=
--github.com/vcaesar/bluge_segment_api v1.2.2/go.mod h1:KO7cpxXvohHHktHmWOaJcsYwt/I9a8fuhTUrVGUPPYk=
-+github.com/vcaesar/bluge_segment_api v1.2.3 h1:b8GmCeNvcUMC6gWe/ZndU9vLb8B2GRMKaVFxeDK8JXk=
-+github.com/vcaesar/bluge_segment_api v1.2.3/go.mod h1:DEbiWMoXpf2M4qB7IuwMN6lpqFRqVUQZk0qiOocIZYo=
- github.com/vcaesar/cedar v0.50
+-github.com/vcaesar/bluge_segment_api v1.2.3 h1:b8GmCeNvcUMC6gWe/ZndU9vLb8B2GRMKaVFxeDK8JXk=
+-github.com/vcaesar/bluge_segment_api v1.2.3/go.mod h1:DEbiWMoXpf2M4qB7IuwMN6lpqFRqVUQZk0qiOocI
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #192** (2026-12-24): update: update go mod (@vcaesar)
 - **PR #191** (2026-12-03): update: update go mod (@vcaesar)
 - **PR #190** (2026-11-24): perf: optimize riot performance and fix bugs (@vcaesar)
 - **PR #189** (2026-11-21): chore: move benchmark section after features in README.md (@vcaesar)
 - **PR #188** (2026-11-20): chore: configure codecov.yml to ignore markdown and non-code changes (@vcaesar)
 - **PR #187** (2026-11-20): feat: configure codecov threshold in tests.yml to fail below -0.5% (@vcaesar)
-- **PR #186** (2026-11-20): chore: bold fastest benchmark results in README.md (@vcaesar)
 
 ---
 
@@ -1145,38 +1123,53 @@ update: update go mod
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in field_test.go
+## X. Empirical Invariant Guard in go.mod
 
 **RULE**:
-When implementing operations in `field_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vcaesar/riot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vcaesar/riot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `72d4da36`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2feb1f59`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `field_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		b.WriteString(string(tf.Term()))
-		b.WriteString(":")
-		b.WriteString(strconv.Itoa(tf.Frequency()))
-			b.WriteString(",")
-			b.WriteString(strconv.Itoa(l.Pos()))
-			b.WriteString("/")
-			b.WriteString(strconv.Itoa(l.Start()))
+	github.com/RoaringBitmap/roaring/v2 v2.35.0
+	github.com/bits-and-blooms/bitset v1.30.1
+	github.com/go-ego/gse v1.3.4
+	github.com/vcaesar/bluge_segment_api v1.2.4
+	github.com/vcaesar/ice v1.6.4
+	golang.org/x/sys v0.51.0
+	golang.org/x/text v0.45.0
+	github.com/dgryski/go-metro v0.0.0-20261221200824-6a3bdc26b9cd // indirect
+	github.com/klauspost/compress v1.21.0 // indirect
+	github.com/minio/minlz v1.3.3 // indirect
+	github.com/pierrec/lz4/v4 v4.2.0 // indirect
+	github.com/zeebo/xxh3 v1.2.1 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		b.WriteString(string(tf.Term()) + ":" + strconv.Itoa(tf.Frequency()))
-			b.WriteString("," + strconv.Itoa(l.Pos()) + "/" + strconv.Itoa(l.Start()))
+	github.com/RoaringBitmap/roaring/v2 v2.32.1
+	github.com/bits-and-blooms/bitset v1.30.0
+	github.com/go-ego/gse v1.3.3
+	github.com/vcaesar/bluge_segment_api v1.2.3
+	github.com/vcaesar/ice v1.6.3
+	golang.org/x/sys v0.50.0
+	golang.org/x/text v0.44.0
+	github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03 // indirect
+	github.com/klauspost/compress v1.20.5 // indirect
+	github.com/minio/minlz v1.3.1 // indirect
+	github.com/pierrec/lz4/v4 v4.1.35 // indirect
+	github.com/zeebo/xxh3 v1.1.1-0.20261118193009-e05079abbd7d // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `72d4da36` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2feb1f59` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

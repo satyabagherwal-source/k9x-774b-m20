@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T22:13:39.643Z",
+  "last_updated": "2026-12-24T22:33:36.516Z",
   "total_records": 4752,
   "domains": {
     "A": {
@@ -20018,8 +20018,8 @@
       "title": "Research & Knowledge Intelligence: Cactus-Compute/whistle Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-whistle-research-knowledge-intelligence-cactus-compute-whistle.md",
       "repository": "Cactus-Compute/whistle",
-      "content_hash": "766a30d50098b4e816d0ac58c63bbfcd6f3a0b352f0d27a0d4aa410bacd23280",
-      "created_at": "2026-12-19T23:27:35.968Z"
+      "content_hash": "cc4c5146d9bcd502780df6a0c57551bbfefaff5143aff2fc3317d6b944a3e5e2",
+      "created_at": "2026-12-24T22:33:11.645Z"
     },
     "domain_intelligence-architecture-intelligence-hashicorp-terraform-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-hashicorp-terraform-core-invariants",
@@ -20078,8 +20078,8 @@
       "title": "Research & Knowledge Intelligence: hf-cactus-compute-whistle-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-whistle-learnings-research-knowledge-intelligence-hf-cactus-co.md",
       "repository": "hf-cactus-compute-whistle-learnings",
-      "content_hash": "c9e6e584bfcd57cc7d0244a4ef9a0a97a2038e5b3e4047c8a1696ee104c13292",
-      "created_at": "2026-12-19T23:27:47.380Z"
+      "content_hash": "006aa25417a2758d30ac517847a9e6aa12fc9a52bb100c2d9bf59cb6c01d600d",
+      "created_at": "2026-12-24T22:33:30.545Z"
     },
     "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants",
@@ -38656,8 +38656,8 @@
       "title": "Content & Information Intelligence: vcaesar/riot Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-vcaesar-riot-content-information-intelligence-vcaesar-riot-core-invariants.md",
       "repository": "vcaesar/riot",
-      "content_hash": "ecc26433665e75dec6105c017f33dac1f226e50d2feb81b3fda03443f40a5018",
-      "created_at": "2026-12-03T23:19:53.506Z"
+      "content_hash": "f8a6969baba18e62d07d6efbbff09356d0360f1613076c39fed09394e6a8d4b2",
+      "created_at": "2026-12-24T22:33:26.188Z"
     },
     "domain_intelligence-architecture-intelligence-archivebox-archivebox-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-archivebox-archivebox-learnings-core-invariants",
@@ -38674,8 +38674,8 @@
       "title": "Content & Information Intelligence: vcaesar-riot-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-vcaesar-riot-learnings-content-information-intelligence-vcaesar-riot-learnings-c.md",
       "repository": "vcaesar-riot-learnings",
-      "content_hash": "c4044f1734fae5c7b386dde3903ed3bcaa1df635100e97fb13e0477ffae195db",
-      "created_at": "2026-11-24T19:00:48.037Z"
+      "content_hash": "dcbf48f76c6036af5ce1ea7868e3c033b5dfb11e3cfcc09302899660e9261c75",
+      "created_at": "2026-12-24T22:33:33.595Z"
     },
     "domain_intelligence-technical-construction-intelligence-defguard-defguard-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-defguard-defguard-core-invariants",
@@ -81159,8 +81159,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "da36a815ec0162a7b1c9b01ec33fbff45bdc03647e31ae96561c71eaad0c4b62",
-      "created_at": "2026-12-24T19:08:38.825Z"
+      "content_hash": "5b7938871b405a8649bcd901732237456a32a9c06f16af07901e892b6277e6d8",
+      "created_at": "2026-12-24T22:33:36.516Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

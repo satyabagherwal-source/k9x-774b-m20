@@ -21683,3 +21683,5 @@
 | `CYCLE-20261224-BLAK` | `2026-12-24T22:13:21.164Z` | `MobileNativeFoundation/Store` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15816` | Yes (`6c02379d...`) |
 | `CYCLE-20261224-BNGP` | `2026-12-24T22:13:23.977Z` | `actions/actions-runner-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15817` | Yes (`a0f94ef3...`) |
 | `CYCLE-20261224-BRCG` | `2026-12-24T22:13:29.008Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15818` | Yes (`26bbd895...`) |
+| `CYCLE-20261224-13FA` | `2026-12-24T22:33:11.062Z` | `Cactus-Compute/whistle` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md` | Yes (`773fa0f8...`) |
+| `CYCLE-20261224-1EAQ` | `2026-12-24T22:33:25.154Z` | `vcaesar/riot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`b3af7113...`) |

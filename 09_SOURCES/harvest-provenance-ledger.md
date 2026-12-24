@@ -21716,3 +21716,5 @@ Every entry in this ledger must capture:
 | `learn-github-mobilenativefoundation-store` | `https://github.com/MobileNativeFoundation/Store` | `4f97cb02` | Multi-dimensional audit evidence | 2026-12-24T22:13:21.170Z |
 | `learn-github-actions-actions-runner-controller` | `https://github.com/actions/actions-runner-controller` | `4bcb0fb5` | Multi-dimensional audit evidence | 2026-12-24T22:13:23.984Z |
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `959ad281` | Multi-dimensional audit evidence | 2026-12-24T22:13:29.014Z |
+| `learn-huggingface-cactus-compute-whistle` | `https://huggingface.co/Cactus-Compute/whistle` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-24T22:33:11.069Z |
+| `learn-github-vcaesar-riot` | `https://github.com/vcaesar/riot` | `2feb1f59` | Multi-dimensional audit evidence | 2026-12-24T22:33:25.161Z |

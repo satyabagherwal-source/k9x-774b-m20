@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T22:13:29.029Z",
+  "last_updated": "2026-12-24T22:33:25.176Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -185,14 +185,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cactus-compute-whistle",
-      "content_hash": "bdab65d7cc68cbd6213225ca7885164365c54118269e26b0f86d7e3c5e7cabca",
-      "verified_at": "2026-12-19T23:27:35.455Z",
+      "content_hash": "773fa0f89113dd39f04185f02cf77dc2a2b0a547929e65e705509cf144664942",
+      "verified_at": "2026-12-24T22:33:11.082Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T23:27:35.455Z"
+      "last_updated": "2026-12-24T22:33:11.082Z"
     },
     "Open-Source-Legal/OpenContracts": {
       "repository": "Open-Source-Legal/OpenContracts",
@@ -19521,14 +19521,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vcaesar-riot",
-      "content_hash": "fb4a434eb5ac6cc8b84fa084ef9e13b3c04a659b21c562bf21241108c41fd820",
-      "verified_at": "2026-12-03T23:19:52.825Z",
+      "content_hash": "b3af71130013bddb1e942065dffa15720d0bb53a1de3cff8f1ed3f5593979f78",
+      "verified_at": "2026-12-24T22:33:25.175Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T23:19:52.825Z"
+      "last_updated": "2026-12-24T22:33:25.175Z"
     },
     "RadixArk/DaisyRose-27B": {
       "repository": "RadixArk/DaisyRose-27B",

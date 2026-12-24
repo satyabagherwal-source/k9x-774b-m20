@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T22:13:40.073Z",
+  "last_updated": "2026-12-24T22:33:36.941Z",
   "total_verified_learnings": 9407,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -249909,7 +249909,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cactus-Compute/whistle",
       "source_version": "hf-cactus-compute-whistle",
-      "content_hash": "bdab65d7cc68cbd6213225ca7885164365c54118269e26b0f86d7e3c5e7cabca",
+      "content_hash": "773fa0f89113dd39f04185f02cf77dc2a2b0a547929e65e705509cf144664942",
       "dossier_path": "07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md",
       "promoted_rules": [
@@ -249929,7 +249929,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T23:27:34.959Z",
+      "verified_at": "2026-12-24T22:33:10.551Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249946,9 +249946,9 @@
       "title": "Research & Knowledge Intelligence: Cactus-Compute/whistle Core Invariants",
       "repository": "Cactus-Compute/whistle",
       "source_version": "hf-cactus-compute-whistle",
-      "content_hash": "766a30d50098b4e816d0ac58c63bbfcd6f3a0b352f0d27a0d4aa410bacd23280",
+      "content_hash": "cc4c5146d9bcd502780df6a0c57551bbfefaff5143aff2fc3317d6b944a3e5e2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T23:27:35.968Z"
+      "persisted_at": "2026-12-24T22:33:11.645Z"
     },
     "learn-github-hashicorp-terraform": {
       "learning_id": "learn-github-hashicorp-terraform",
@@ -250101,9 +250101,9 @@
       "title": "Research & Knowledge Intelligence: hf-cactus-compute-whistle-learnings Core Invariants",
       "repository": "hf-cactus-compute-whistle-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9e6e584bfcd57cc7d0244a4ef9a0a97a2038e5b3e4047c8a1696ee104c13292",
+      "content_hash": "006aa25417a2758d30ac517847a9e6aa12fc9a52bb100c2d9bf59cb6c01d600d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T23:27:47.380Z"
+      "persisted_at": "2026-12-24T22:33:30.545Z"
     },
     "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants",
@@ -291855,26 +291855,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8879,
       "title": "Empirical Invariant Guard in go.mod",
-      "source_url": "https://github.com/kubearmor/KubeArmor",
-      "source_version": "cd189527",
+      "source_url": "https://github.com/vcaesar/riot",
+      "source_version": "2feb1f59",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-22T04:21:18.307Z"
+      "verified_at": "2026-12-24T22:33:24.647Z"
     },
     "candidate_directive-empirical-invariant-guard-in-go-mod": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-go-mod",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5N6B-empirical-invariant-guard-in-go-mod.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1KFX-empirical-invariant-guard-in-go-mod.md",
       "title": "Empirical Invariant Guard in go.mod",
-      "repository": "kubearmor-kubearmor-learnings",
+      "repository": "vcaesar-riot-learnings",
       "source_version": "HEAD",
-      "content_hash": "06e2619bf3aae1c16aa2cb5c649cce6c8f4132b9b8c114ad3086002ed951f51b",
+      "content_hash": "3c665a3be584b0b0e59920e775f0bd93cf17a3db24c9c95cc4e643aa3822093f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T04:21:37.813Z"
+      "persisted_at": "2026-12-24T22:33:33.118Z"
     },
     "domain_intelligence-architecture-intelligence-krakend-krakend-ce-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-krakend-krakend-ce-core-invariants",
@@ -321679,11 +321679,16 @@
       "slug": "vcaesar-riot",
       "platform": "github",
       "source_url": "https://github.com/vcaesar/riot",
-      "source_version": "72d4da36",
-      "content_hash": "fb4a434eb5ac6cc8b84fa084ef9e13b3c04a659b21c562bf21241108c41fd820",
+      "source_version": "2feb1f59",
+      "content_hash": "b3af71130013bddb1e942065dffa15720d0bb53a1de3cff8f1ed3f5593979f78",
       "dossier_path": "07_PROJECT_LEARNING/vcaesar-riot-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vcaesar-riot-learnings.md",
       "promoted_rules": [
+        {
+          "number": 8879,
+          "title": "Empirical Invariant Guard in go.mod",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
         {
           "number": 9364,
           "title": "macOS CI timeout in TestInt8RecallAndExactScores",
@@ -321710,7 +321715,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T23:19:52.453Z",
+      "verified_at": "2026-12-24T22:33:24.647Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -321764,10 +321769,10 @@
       "relative_path": "08_VERIFICATION/vcaesar-riot-verification-protocol-empirical-defect-shield-for-vcaesar-riot.md",
       "title": "Verification Protocol: Empirical Defect Shield for vcaesar/riot",
       "repository": "vcaesar/riot",
-      "source_version": "72d4da36",
-      "content_hash": "7905050700f6e812d6697fc23ff6d9bd43015544c26e3f97ac9c6ff09d420e7a",
+      "source_version": "2feb1f59",
+      "content_hash": "353cce93a2141ee59c029cc59883696321ff6271d9f65e0a6ca78f8fa481f40c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T23:19:53.805Z"
+      "persisted_at": "2026-12-24T22:33:26.612Z"
     },
     "rule-9365": {
       "learning_id": "rule-9365",
@@ -321879,9 +321884,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vcaesar-riot-learnings",
       "repository": "vcaesar-riot-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1f95c021649bdf07323edd514b12bb54d8f5292b87e7b65a0c00bb118a24565",
+      "content_hash": "e3d5d271bd8eaf2df7f512ee0045c516f81382e1bf7eef96df8040555f9e4f65",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T19:00:48.265Z"
+      "persisted_at": "2026-12-24T22:33:34.021Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arkivanov-decompose-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arkivanov-decompose-learnings",
@@ -332501,10 +332506,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-vcaesar-riot-content-information-intelligence-vcaesar-riot-core-invariants.md",
       "title": "Content & Information Intelligence: vcaesar/riot Core Invariants",
       "repository": "vcaesar/riot",
-      "source_version": "72d4da36",
-      "content_hash": "ecc26433665e75dec6105c017f33dac1f226e50d2feb81b3fda03443f40a5018",
+      "source_version": "2feb1f59",
+      "content_hash": "f8a6969baba18e62d07d6efbbff09356d0360f1613076c39fed09394e6a8d4b2",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T23:19:53.506Z"
+      "persisted_at": "2026-12-24T22:33:26.188Z"
     },
     "domain_intelligence-architecture-intelligence-archivebox-archivebox-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-archivebox-archivebox-learnings-core-invariants",
@@ -332526,9 +332531,9 @@
       "title": "Content & Information Intelligence: vcaesar-riot-learnings Core Invariants",
       "repository": "vcaesar-riot-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4044f1734fae5c7b386dde3903ed3bcaa1df635100e97fb13e0477ffae195db",
+      "content_hash": "dcbf48f76c6036af5ce1ea7868e3c033b5dfb11e3cfcc09302899660e9261c75",
       "domain_letter": "I",
-      "persisted_at": "2026-11-24T19:00:48.037Z"
+      "persisted_at": "2026-12-24T22:33:33.595Z"
     },
     "rule-9594": {
       "learning_id": "rule-9594",
@@ -545519,13 +545524,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Q1Q7-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1MOP-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "5fd5a50a37665b8563159ecb9d46b4b7c20476717124740900c21dc0d5aaab1d",
+      "content_hash": "227ebff100c248df1c2470535095c77e6665d080574516730bb5061cd67a1c67",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T19:08:38.336Z"
+      "persisted_at": "2026-12-24T22:33:36.026Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -545535,9 +545540,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "da36a815ec0162a7b1c9b01ec33fbff45bdc03647e31ae96561c71eaad0c4b62",
+      "content_hash": "5b7938871b405a8649bcd901732237456a32a9c06f16af07901e892b6277e6d8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T19:08:38.825Z"
+      "persisted_at": "2026-12-24T22:33:36.516Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -545547,9 +545552,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "1cb3309ce9ae2c06851013f8960f42086848480a56a13b57ddb5fcccdd7dc751",
+      "content_hash": "3cf56c81f6db1fddb113d1733611f14b7de82966447bc0697b66715e7e10ee6c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T19:08:39.254Z"
+      "persisted_at": "2026-12-24T22:33:36.941Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",

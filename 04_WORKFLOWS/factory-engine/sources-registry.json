@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T22:13:33.479Z",
-    "lastVerified": "2026-12-24T22:13:33.479Z",
+    "lastChecked": "2026-12-24T22:33:29.593Z",
+    "lastVerified": "2026-12-24T22:33:29.593Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -172,8 +172,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T21:20:55.645Z",
-    "lastVerified": "2026-12-24T21:20:55.645Z",
+    "lastChecked": "2026-12-24T22:33:22.214Z",
+    "lastVerified": "2026-12-24T22:33:22.214Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -308,9 +308,9 @@
   "nginx-kubernetes-ingress": {
     "name": "kubernetes-ingress",
     "officialUrl": "https://github.com/nginx/kubernetes-ingress",
-    "lastChecked": "2026-12-23T16:55:59.243Z",
+    "lastChecked": "2026-12-24T22:33:14.737Z",
     "revisionIdentifier": "f1832325",
-    "lastVerified": "2026-12-23T16:55:59.243Z"
+    "lastVerified": "2026-12-24T22:33:14.737Z"
   },
   "openziti-zrok": {
     "name": "zrok",
@@ -1906,9 +1906,9 @@
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
-    "lastChecked": "2026-12-24T15:00:09.886Z",
+    "lastChecked": "2026-12-24T22:33:17.192Z",
     "revisionIdentifier": "484d8a5b",
-    "lastVerified": "2026-12-24T15:00:09.886Z"
+    "lastVerified": "2026-12-24T22:33:17.192Z"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -6922,6 +6922,54 @@
     "contentHash": "26bbd8956c4229b284e8d1cb36e49acee57202f879c5c937479d01b8f51b1b80",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "medialab-xan": {
+    "name": "xan",
+    "officialUrl": "https://github.com/medialab/xan",
+    "lastChecked": "2026-12-24T22:33:07.212Z",
+    "revisionIdentifier": "ad810073",
+    "lastVerified": "2026-12-24T22:33:07.212Z"
+  },
+  "hf-cactus-compute-whistle": {
+    "name": "Cactus-Compute/whistle",
+    "officialUrl": "https://huggingface.co/Cactus-Compute/whistle",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T22:33:09.803Z",
+    "lastVerified": "2026-12-24T22:33:09.803Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-cactus-compute-whistle",
+    "contentHash": "773fa0f89113dd39f04185f02cf77dc2a2b0a547929e65e705509cf144664942",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kosi-libs-kodein": {
+    "name": "Kodein",
+    "officialUrl": "https://github.com/kosi-libs/Kodein",
+    "lastChecked": "2026-12-24T22:33:12.685Z",
+    "revisionIdentifier": "8ef0da27",
+    "lastVerified": "2026-12-24T22:33:12.685Z"
+  },
+  "vcaesar-riot": {
+    "name": "vcaesar/riot",
+    "officialUrl": "https://github.com/vcaesar/riot",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-24T22:33:23.505Z",
+    "lastVerified": "2026-12-24T22:33:23.505Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-vcaesar-riot",
+    "contentHash": "b3af71130013bddb1e942065dffa15720d0bb53a1de3cff8f1ed3f5593979f78",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

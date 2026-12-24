@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-KDGN",
-    "timestamp": "2026-12-22T23:40:49.319Z",
-    "repository": "citusdata/citus",
-    "learningId": "learn-github-citusdata-citus",
-    "contentHash": "ca88fd75c6e783873cfeb5e72a265c069dfc4e5e0aee6bb76069e432fe907db9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-55RE",
-    "timestamp": "2026-12-22T23:56:59.114Z",
-    "repository": "baidu/ERNIE-5.5-Flash-Base",
-    "learningId": "learn-huggingface-baidu-ernie-5-5-flash-base",
-    "contentHash": "accbbafae9eda0a16a74bc9810c177df702f7fa73de4138b878883da667c5821",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-56PY",
     "timestamp": "2026-12-22T23:57:00.358Z",
     "repository": "NeuralNomadsAI/CodeNomad",
@@ -7490,6 +7460,36 @@
     "repository": "apache/pinot",
     "learningId": "learn-github-apache-pinot",
     "contentHash": "26bbd8956c4229b284e8d1cb36e49acee57202f879c5c937479d01b8f51b1b80",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-13FA",
+    "timestamp": "2026-12-24T22:33:11.062Z",
+    "repository": "Cactus-Compute/whistle",
+    "learningId": "learn-huggingface-cactus-compute-whistle",
+    "contentHash": "773fa0f89113dd39f04185f02cf77dc2a2b0a547929e65e705509cf144664942",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-1EAQ",
+    "timestamp": "2026-12-24T22:33:25.154Z",
+    "repository": "vcaesar/riot",
+    "learningId": "learn-github-vcaesar-riot",
+    "contentHash": "b3af71130013bddb1e942065dffa15720d0bb53a1de3cff8f1ed3f5593979f78",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

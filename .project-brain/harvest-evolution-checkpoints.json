@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T22:13:40.450Z",
+  "last_updated": "2026-12-24T22:33:37.311Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-24T18:32:33.021Z",
@@ -2703,7 +2703,7 @@
       "staged_for_review": 1
     },
     "hf-cactus-compute-whistle-learnings.md": {
-      "processed_at": "2026-12-19T23:27:46.787Z",
+      "processed_at": "2026-12-24T22:33:29.903Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3503,7 +3503,7 @@
       "staged_for_review": 0
     },
     "vcaesar-riot-learnings.md": {
-      "processed_at": "2026-11-24T19:00:47.154Z",
+      "processed_at": "2026-12-24T22:33:31.065Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5113,7 +5113,7 @@
       "staged_for_review": 0
     },
     "zseven-w-op-studio-learnings.md": {
-      "processed_at": "2026-12-24T19:08:36.840Z",
+      "processed_at": "2026-12-24T22:33:34.486Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5313,7 +5313,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13548,
+  "total_dossiers_evaluated": 13551,
   "total_canonical_promoted": 1198,
-  "total_staged_for_review": 9988
+  "total_staged_for_review": 9990
 }
