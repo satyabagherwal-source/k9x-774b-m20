@@ -65,8 +65,8 @@
     "sourceUrl": "https://huggingface.co/zai-org/GLM-5.3",
     "sourceVersion": "hf-zai-org-glm-5.3",
     "license": "Open-Source",
-    "contentHash": "6d18a752568dc6a6ace562aa0747305c04a48718e208ecd6841106af9a821ee1",
-    "lastHarvestedAt": "2026-12-19T21:08:54.870Z",
+    "contentHash": "878d29796f3ef7ed2fb361978db98db98a53718bc01e8109f987c931da0c64de",
+    "lastHarvestedAt": "2026-12-24T19:56:42.554Z",
     "learningId": "learn-huggingface-zai-org-glm-5-3"
   },
   "hf-mudler-locate-anything.cpp-gguf": {
@@ -3053,10 +3053,10 @@
     "repository": "RustCrypto/hashes",
     "platform": "github",
     "sourceUrl": "https://github.com/RustCrypto/hashes",
-    "sourceVersion": "6c863bdc",
+    "sourceVersion": "7e226b74",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "ad651a8f09664b6659072c8f46130c53f09755b0da487a69c20e25b72efb9c86",
-    "lastHarvestedAt": "2026-12-24T11:20:05.057Z",
+    "contentHash": "f355946ec4a810893d41bf1f1bca9a8b159bfb8e372c3ce430742471ed456dd9",
+    "lastHarvestedAt": "2026-12-24T19:56:56.121Z",
     "learningId": "learn-github-rustcrypto-hashes"
   },
   "onlook-dev-onlook": {
@@ -6123,10 +6123,10 @@
     "repository": "dragonflydb/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflydb/dragonfly",
-    "sourceVersion": "41b9897d",
+    "sourceVersion": "f91af966",
     "license": "NOASSERTION",
-    "contentHash": "1c1d9b6d1b8a9cd248fb5bcf7c33341c5af73aa13e068767fd278813cf701914",
-    "lastHarvestedAt": "2026-12-23T03:50:29.489Z",
+    "contentHash": "608fa44155e3dcc275f6d0283016f3bdc418f98bf5831d364c2b524f4246ba0b",
+    "lastHarvestedAt": "2026-12-24T19:56:59.281Z",
     "learningId": "learn-github-dragonflydb-dragonfly"
   },
   "danielpetho-fancy": {
@@ -6463,10 +6463,10 @@
     "repository": "temporalio/temporal",
     "platform": "github",
     "sourceUrl": "https://github.com/temporalio/temporal",
-    "sourceVersion": "6f1263af",
+    "sourceVersion": "3d5633b0",
     "license": "MIT",
-    "contentHash": "68c5a7f15d99ee779be02b6a8984508fc3be7e0d90791099039ca24ef18cf1b7",
-    "lastHarvestedAt": "2026-12-23T12:47:57.600Z",
+    "contentHash": "5a68ad7bbffabfdb82586a582fa199760094257859d592c5e235ee627a3e8b31",
+    "lastHarvestedAt": "2026-12-24T19:56:54.103Z",
     "learningId": "learn-github-temporalio-temporal"
   },
   "mintplex-labs-anything-llm": {

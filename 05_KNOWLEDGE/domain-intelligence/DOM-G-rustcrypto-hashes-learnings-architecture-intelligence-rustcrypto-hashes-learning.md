@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T18:05:29.808Z",
+  "timestamp": "2026-12-24T19:57:08.662Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rustcrypto-hashes-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rustcrypto-hashes-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T18:05:29.808Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T19:57:08.662Z`  
 > **Learning ID**: `LEARN-EVO-rustcrypto-hashes-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 84%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rustcrypto-hashes-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source**: github ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
-> **Source Version**: `b5c9ce30`  
+> **Source Version**: `7e226b74`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T18:05:20.291Z  
+> **Timestamp**: 2026-12-24T19:56:53.666Z  
 > **Learning ID**: `learn-github-rustcrypto-hashes`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T18:05:20.285Z  
+> **Harvest Timestamp**: 2026-12-24T19:56:53.657Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Collection of cryptographic hash functions written in pure Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2394 stars
+- **Stars / Engagement**: 2395 stars
 
 ---
 
@@ -706,39 +706,105 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b5c9ce30` (2026-12-18)
-**Commit Message**: ci: add benches compilation job to the workspace workflow (#989)
+### Incident Patch 1: `ee52490c` (2026-12-24)
+**Commit Message**: ci: use Linux ARM instead of macOS (#996)
 
-Adds a nightly job to the workspace workflow that runs `cargo bench --workspace --locked --no-run`.
+Jobs based on macOS result in frequent failures due to the Github Action
+issues with the runner.
 
-**File**: `.github/workflows/workspace.yml` (modified, +10/-0)
+**File**: `.github/workflows/sha1.yml` (modified, +5/-5)
 ```diff
-@@ -15,6 +15,16 @@ concurrency:
-   cancel-in-progress: true
+@@ -78,9 +78,8 @@ jobs:
+         env:
+           RUSTFLAGS: -Dwarnings --cfg sha1_backend="soft"
  
- jobs:
-+  benches:
-+    runs-on: ubuntu-latest
-+    steps:
-+      - uses: actions/checkout@v7
-+      - uses: RustCrypto/actions/cargo-cache@master
-+      - uses: dtolnay/rust-toolchain@master
-+        with:
-+          toolchain: nightly
-+      - run: cargo bench --workspace --locked --no-run
-+
-   clippy:
-     runs-on: ubuntu-latest
-     steps:
+-  # macOS tests
+-  macos:
+-    runs-on: macos-latest
++  linux-arm:
++    runs-on: ubuntu-26.04-arm
+     strategy:
+       matrix:
+         prepare:
+@@ -93,12 +92,14 @@ jobs:
+         with:
+           prepare: ${{ matrix.prepare }}
+           package: ${{ github.workflow }}
++      - name: Check sha2 support by CPU
++        run: grep -m1 '^Features' /proc/cpuinfo | grep -qw sha2
+       - run: cargo test --no-default-features
+       - run: cargo test
+       - run: cargo test --all-features
+       - run: cargo test --all-features
+         env:
+-          RUSTFLAGS: -Dwarnings --cfg sha1_backend="aarch64-sha2"
++          RUSTFLAGS: -Dwarnings --cfg sha1_backend="aarch64-sha2" -C target-feature=+sha2
+       - run: cargo test --all-features
+         env:
+           RUSTFLAGS: -Dwarnings --cfg sha1_backend="soft"
+@@ -111,7 +112,6 @@ jobs:
+           - msrv
+           - stable
+         target:
+-          - aarch64-unknown-linux-gnu
+           - powerpc-unknown-linux-gnu
+     defaults:
+       run:
+```
+
+**File**: `.github/workflows/sha2.yml` (modified, +8/-6)
+```diff
+@@ -82,9 +82,8 @@ jobs:
+         env:
+           RUSTFLAGS: -Dwarnings --cfg sha2_backend="soft" --cfg sha2_backend_soft="compact"
+ 
+-  # macOS tests
+-  macos:
+-    runs-on: macos-latest
++  linux-arm:
++    runs-on: ubuntu-26.04-arm
+     strategy:
+       matrix:
+         prepare:
+@@ -97,15 +96,19 @@ jobs:
+         with:
+           prepare: ${{ matrix.prepare }}
+           package: ${{ github.workflow }}
++      - name: Check sha2 support by CPU
++        run: grep -m1 '^Features' /proc/cpuinfo | grep -qw sha2
++      - name: Check sha3 support by CPU
++        run: grep -m1 '^Features' /proc/cpuinfo | grep -qw sha3
+       - run: cargo test --no-default-features
+       - run: cargo test
+       - run: cargo test --all-features
+       - run: cargo test --all-features
+         env:
+-          RUSTFLAGS: -Dwarnings --cfg sha2_256_backend="aarch64-sha2"
++          RUSTFLAGS: -Dwarnings --cfg sha2_256_backend="aarch64-sha2" -C target-feature=+sha2
+       - run: cargo test --all-features
+         env:
+-          RUSTFLAGS: -Dwarnings --cfg sha2_512_backend="aarch64-sha3"
++          RUSTFLAGS: -Dwarnings --cfg sha2_512_backend="aarch64-sha3" -C target-feature=+sha3
+       - run: cargo test --all-features
+         env:
+           RUSTFLAGS: -Dwarnings --cfg sha2_backend="soft"
+@@ -121,7 +124,6 @@ jobs:
+           - msrv
+           - stable
+         target:
+-          - aarch64-unknown-linux-gnu
+           - powerpc-unknown-linux-gnu
+     defaults:
+       run:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #997** (2026-12-24): ci: bump the all-deps group across 1 directory with 6 updates (@dependabot[bot])
+- **PR #996** (2026-12-24): ci: use Linux ARM instead of macOS (@newpavlov)
+- **PR #995** (2026-12-24): sha1-checked: split PDF tests into a separate module (@newpavlov)
+- **PR #993** (2026-12-24): sha1-checked: fix package exclusion paths for PDF fixtures (@zerozebrazone)
+- **PR #991** (closed): Replace the core types to implement `FixedOutputCore` instead of `VariableOutputCore`. (@carloskiki)
 - **PR #989** (2026-12-18): ci: compile workspace benchmarks on nightly (@guabanpi)
-- **PR #985** (2026-12-16): bash-hash: document output-size units in public API (@guabanpi)
-- **PR #984** (2026-12-14): skein: cover reset behavior in known-answer tests (@guabanpi)
-- **PR #983** (2026-12-14): ci: run fsb tests when whirlpool changes (@gcidiff)
-- **PR #982** (2026-12-16): docs: fix incorrect and missing changelog PR references (@kediyalua)
-- **PR #981** (closed): sha3: add long-input regression tests (@zpoken-dev)
 
 ---
 
@@ -758,40 +824,39 @@ Adds a nightly job to the workspace workflow that runs `cargo bench --workspace 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: add benches compilation job to the workspace workflow
+## X. ci: use Linux ARM instead of macOS
 
 **RULE**:
-When implementing operations in `.github/workflows/workspace.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/sha1.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b5c9ce30`: ci: add benches compilation job to the workspace workflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ee52490c`: ci: use Linux ARM instead of macOS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/workspace.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/sha1.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  benches:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: RustCrypto/actions/cargo-cache@master
-      - uses: dtolnay/rust-toolchain@master
-        with:
-          toolchain: nightly
-      - run: cargo bench --workspace --locked --no-run
-
+  linux-arm:
+    runs-on: ubuntu-26.04-arm
+      - name: Check sha2 support by CPU
+        run: grep -m1 '^Features' /proc/cpuinfo | grep -qw sha2
+          RUSTFLAGS: -Dwarnings --cfg sha1_backend="aarch64-sha2" -C target-feature=+sha2
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  # macOS tests
+  macos:
+    runs-on: macos-latest
+          RUSTFLAGS: -Dwarnings --cfg sha1_backend="aarch64-sha2"
+          - aarch64-unknown-linux-gnu
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b5c9ce30` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ee52490c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

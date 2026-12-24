@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-PWXO",
-    "timestamp": "2026-12-22T21:25:09.756Z",
-    "repository": "TypeWhisper/typewhisper-mac",
-    "learningId": "learn-github-typewhisper-typewhisper-mac",
-    "contentHash": "72c5cdd76976419e46645d16cbb857418bc79f6d15c879341ce4db2bd35f3c7d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-PYNS",
-    "timestamp": "2026-12-22T21:25:11.992Z",
-    "repository": "dragonflyoss/dragonfly",
-    "learningId": "learn-github-dragonflyoss-dragonfly",
-    "contentHash": "c0b760c490f8adc518129e8583f9205cf9ca015acd786df15cba1e1936cd2be3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-Q04W",
-    "timestamp": "2026-12-22T21:25:13.904Z",
-    "repository": "trufflesecurity/trufflehog",
-    "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "f81ecbde1271ec92db303a5bc930da764fc9ad9637b7869168e35eb09924519d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-6WQ8",
-    "timestamp": "2026-12-22T21:38:22.640Z",
-    "repository": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
-    "learningId": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4",
-    "contentHash": "2f3d741f2e142b33848961d15ec6c14fb481a42227abdf6e709fd5ee4893545a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-764V",
     "timestamp": "2026-12-22T21:38:34.831Z",
     "repository": "PeerDB-io/peerdb",
@@ -7490,6 +7430,66 @@
     "repository": "RediSearch/RediSearch",
     "learningId": "learn-github-redisearch-redisearch",
     "contentHash": "b56c6b7777271e0fcbd319545606f93e8e54a520d2bebd97960ec36898c4ee19",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-FV78",
+    "timestamp": "2026-12-24T19:56:42.548Z",
+    "repository": "zai-org/GLM-5.3",
+    "learningId": "learn-huggingface-zai-org-glm-5-3",
+    "contentHash": "878d29796f3ef7ed2fb361978db98db98a53718bc01e8109f987c931da0c64de",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-G440",
+    "timestamp": "2026-12-24T19:56:54.096Z",
+    "repository": "temporalio/temporal",
+    "learningId": "learn-github-temporalio-temporal",
+    "contentHash": "5a68ad7bbffabfdb82586a582fa199760094257859d592c5e235ee627a3e8b31",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-G5O2",
+    "timestamp": "2026-12-24T19:56:56.114Z",
+    "repository": "RustCrypto/hashes",
+    "learningId": "learn-github-rustcrypto-hashes",
+    "contentHash": "f355946ec4a810893d41bf1f1bca9a8b159bfb8e372c3ce430742471ed456dd9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-G83V",
+    "timestamp": "2026-12-24T19:56:59.275Z",
+    "repository": "dragonflydb/dragonfly",
+    "learningId": "learn-github-dragonflydb-dragonfly",
+    "contentHash": "608fa44155e3dcc275f6d0283016f3bdc418f98bf5831d364c2b524f4246ba0b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

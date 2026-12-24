@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T19:37:23.340Z",
+  "last_updated": "2026-12-24T19:56:59.295Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1730,14 +1730,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-zai-org-glm-5-3",
-      "content_hash": "6d18a752568dc6a6ace562aa0747305c04a48718e208ecd6841106af9a821ee1",
-      "verified_at": "2026-12-19T21:08:54.892Z",
+      "content_hash": "878d29796f3ef7ed2fb361978db98db98a53718bc01e8109f987c931da0c64de",
+      "verified_at": "2026-12-24T19:56:42.566Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T21:08:54.892Z"
+      "last_updated": "2026-12-24T19:56:42.566Z"
     },
     "mudler/locate-anything.cpp-gguf": {
       "repository": "mudler/locate-anything.cpp-gguf",
@@ -4701,14 +4701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustcrypto-hashes",
-      "content_hash": "ad651a8f09664b6659072c8f46130c53f09755b0da487a69c20e25b72efb9c86",
-      "verified_at": "2026-12-24T11:20:05.067Z",
+      "content_hash": "f355946ec4a810893d41bf1f1bca9a8b159bfb8e372c3ce430742471ed456dd9",
+      "verified_at": "2026-12-24T19:56:56.133Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T11:20:05.067Z"
+      "last_updated": "2026-12-24T19:56:56.133Z"
     },
     "onlook-dev/onlook": {
       "repository": "onlook-dev/onlook",
@@ -9306,14 +9306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflydb-dragonfly",
-      "content_hash": "1c1d9b6d1b8a9cd248fb5bcf7c33341c5af73aa13e068767fd278813cf701914",
-      "verified_at": "2026-12-23T03:50:29.501Z",
+      "content_hash": "608fa44155e3dcc275f6d0283016f3bdc418f98bf5831d364c2b524f4246ba0b",
+      "verified_at": "2026-12-24T19:56:59.294Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T03:50:29.501Z"
+      "last_updated": "2026-12-24T19:56:59.294Z"
     },
     "danielpetho/fancy": {
       "repository": "danielpetho/fancy",
@@ -9786,14 +9786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-temporalio-temporal",
-      "content_hash": "68c5a7f15d99ee779be02b6a8984508fc3be7e0d90791099039ca24ef18cf1b7",
-      "verified_at": "2026-12-23T12:47:57.613Z",
+      "content_hash": "5a68ad7bbffabfdb82586a582fa199760094257859d592c5e235ee627a3e8b31",
+      "verified_at": "2026-12-24T19:56:54.119Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T12:47:57.613Z"
+      "last_updated": "2026-12-24T19:56:54.119Z"
     },
     "Mintplex-Labs/anything-llm": {
       "repository": "Mintplex-Labs/anything-llm",

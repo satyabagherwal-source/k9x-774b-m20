@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source**: github ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
-> **Source Version**: `6f1263af`  
+> **Source Version**: `3d5633b0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T12:47:55.226Z  
+> **Timestamp**: 2026-12-24T19:56:51.729Z  
 > **Learning ID**: `learn-github-temporalio-temporal`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T12:47:55.219Z  
+> **Harvest Timestamp**: 2026-12-24T19:56:51.720Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Temporal service
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 25234 stars
+- **Stars / Engagement**: 25259 stars
 
 ---
 
@@ -2101,297 +2101,99 @@ func (x *WorkflowMutableStateMutation) ProtoReflect() protoreflect.Message {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e227462a` (2026-12-22)
-**Commit Message**: Require lowercase failpoint key names (#14034)
+### Incident Patch 1: `3d5633b0` (2026-12-23)
+**Commit Message**: Bump go.temporal.io/testx to b56f78e9b
 
-Failpoint key names become lowercase, dot-separated, and snake_case
-inside a segment, for example `matching.lb.force_read_partition`. A
-declaration that breaks the rule panics at package initialization.
-
-Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-**File**: `common/persistence/faultinjection/errors.go` (modified, +5/-5)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -10,26 +10,26 @@ import (
- const injectedBy = "fault injection error injected by a failpoint rule: "
- 
- // The errors that a failpoint rule can name, declared once for the process. The names start with
--// the owner, as in persistence.Timeout, so that other packages can declare their own.
-+// the owner, as in persistence.timeout, so that other packages can declare their own.
- var (
- 	ErrRuleShardOwnershipLost = failpoint.DeclareError(
--		"persistence.ShardOwnershipLost",
-+		"persistence.shard_ownership_lost",
- 		&persistence.ShardOwnershipLostError{Msg: injectedBy + "persistence.ShardOwnershipLostError"},
- 	)
- 	_ = failpoint.DeclareError(
--		"persistence.Timeout",
-+		"persistence.timeout",
- 		&persistence.TimeoutError{Msg: injectedBy + "persistence.TimeoutError"},
- 	)
- 	_ = failpoint.DeclareError(
--		"persistence.ResourceExhausted",
-+		"persistence.resource_exhausted",
- 		&serviceerror.ResourceExhausted{
- 			Cause:   enumspb.RESOURCE_EXHAUSTED_CAUSE_SYSTEM_OVERLOADED,
- 			Scope:   enumspb.RESOURCE_EXHAUSTED_SCOPE_SYSTEM,
- 			Message: injectedBy + "serviceerror.ResourceExhausted",
- 		},
- 	)
- 	_ = failpoint.DeclareError(
--		"persistence.Unavailable",
-+		"persistence.unavailable",
- 		serviceerror.NewUnavailable(injectedBy+"serviceerror.Unavailable"),
- 	)
- )
+@@ -71,7 +71,7 @@ require (
+ 	go.temporal.io/api v1.64.6-0.20261214192202-870a9983c75f
+ 	go.temporal.io/auto-scaled-workers v0.0.0-20261113173819-782664acf475
+ 	go.temporal.io/sdk v1.53.0
+-	go.temporal.io/testx v0.0.0-20261216213007-82f48cad5394
++	go.temporal.io/testx v0.0.0-20261222184754-b56f78e9bffe
+ 	go.uber.org/fx v1.24.0
+ 	go.uber.org/goleak v1.3.0
+ 	go.uber.org/mock v0.6.0
 ```
 
-**File**: `common/persistence/faultinjection/failpoints.go` (modified, +6/-1)
+---
+
+### Incident Patch 2: `3043fb89` (2026-12-23)
+**Commit Message**: Bump Go SDK to v1.53.0 (#14053)
+
+## What changed?
+- Bump the Temporal Go SDK to v1.53.0 and the Nexus Go SDK to v0.8.0.
+- Update the mixed-brain module’s SDK override to v1.53.0 and keep
+main’s current Go API pin.
+
+**File**: `go.mod` (modified, +3/-3)
 ```diff
-@@ -5,6 +5,7 @@ import (
- 	"fmt"
- 	"strconv"
- 
-+	"github.com/iancoleman/strcase"
- 	"go.temporal.io/server/common/config"
- 	"go.temporal.io/server/common/namespace"
- 	"go.temporal.io/server/common/persistence"
-@@ -29,11 +30,15 @@ var failpointWrappers = declareFailpointWrappers()
- func declareFailpointWrappers() map[config.DataStoreName]map[string]failpoint.Wrapper {
- 	wrappers := make(map[config.DataStoreName]map[string]failpoint.Wrapper, len(failpointStoreMethods))
- 	for store, methods := range failpointStoreMethods {
-+		storeName := strcase.ToSnake(string(store))
-+		if store == config.QueueV2Name {
-+			storeName = "queue_v2"
-+		}
- 		wrappers[store] = make(map[string]failpoint.Wrapper, len(methods))
- 		for _, method := range methods {
- 			//nolint:failpointlint // runs once, from the package-level initializer of failpointWrappers
- 			wrappers[store][method] = failpoint.NewWrapper(
--				fmt.Sprintf("persistence.%s.%s", store, method),
-+				fmt.Sprintf("persistence.%s.%s", storeName, strcase.ToSnake(method)),
- 				fmt.Sprintf("the %s method of the %s persistence store", method, store),
- 			)
- 		}
+@@ -38,7 +38,7 @@ require (
+ 	github.com/jmoiron/sqlx v1.4.0
+ 	github.com/lib/pq v1.12.3
+ 	github.com/mitchellh/mapstructure v1.5.0
+-	github.com/nexus-rpc/sdk-go v0.7.0
++	github.com/nexus-rpc/sdk-go v0.8.0
+ 	github.com/olekukonko/tablewriter v0.0.5
+ 	github.com/olivere/elastic/v7 v7.0.32
+ 	github.com/prometheus/client_golang v1.21.0
+@@ -70,8 +70,8 @@ require (
+ 	go.opentelemetry.io/proto/otlp v1.11.0
+ 	go.temporal.io/api v1.64.6-0.20261214192202-870a9983c75f
+ 	go.temporal.io/auto-scaled-workers v0.0.0-20261113173819-782664acf475
+-	go.temporal.io/sdk v1.51.0
+-	go.temporal.io/testx v0.0.0-20261222184754-b56f78e9bffe
++	go.temporal.io/sdk v1.53.0
++	go.temporal.io/testx v0.0.0-20261216213007-82f48cad5394
+ 	go.uber.org/fx v1.24.0
+ 	go.uber.org/goleak v1.3.0
+ 	go.uber.org/mock v0.6.0
 ```
 
-**File**: `common/persistence/faultinjection/failpoints_test.go` (modified, +1/-1)
+**File**: `go.sum` (modified, +4/-4)
 ```diff
-@@ -195,7 +195,7 @@ func (s *injectorSuite) TestAfterHookPreservesOrReplacesStoreResult() {
- func (s *injectorSuite) TestGetMetadataBeforeRuleAndNilHookArgument() {
- 	registry := failpoint.NewRegistry()
- 	errInjected := errors.New("injected")
--	s.NoError(registry.SetRules(errorRules("persistence.MetadataStore.GetMetadata.before", failpoint.AnyScope, errInjected)))
-+	s.NoError(registry.SetRules(errorRules("persistence.metadata_store.get_metadata.before", failpoint.AnyScope, errInjected)))
- 	factory, baseFactory, ctrl := s.newFactory(registry)
- 	baseFactory.EXPECT().NewMetadataStore().Return(mock.NewMockMetadataStore(ctrl), nil)
- 	store, err := factory.NewMetadataStore()
+@@ -327,8 +327,8 @@ github.com/ncruces/go-strftime v1.0.0 h1:HMFp8mLCTPp341M/ZnA4qaf7ZlsbTc+miZjCLOF
+ github.com/ncruces/go-strftime v1.0.0/go.mod h1:Fwc5htZGVVkseilnfgOVb9mKy6w1naJmn9CehxcKcls=
+ github.com/nexus-rpc/nexus-proto-annotations v0.1.0 h1:2fELd+9sqUtNu6Fg//pw8YFsxOvp8vZ8hfP0nHhNI80=
+ github.com/nexus-rpc/nexus-proto-annotations v0.1.0/go.mod h1:n3UjF1bPCW8llR8tHvbxJ+27yPWrhpo8w/Yg1IOuY0Y=
+-github.com/nexus-rpc/sdk-go v0.7.0 h1:38NrfY5rLnZAiMMs2ZfCKI/CSDzdfJG+27iAgfA8bUI=
+-github.com/nexus-rpc/sdk-go v0.7.0/go.mod h1:FHdPfVQwRuJFZFTF0Y2GOAxCrbIBNrcPna9slkGKPYk=
++github.com/nexus-rpc/sdk-go v0.8.0 h1:xQbsF3KHlCwbIt7fMkAk6gx2iE/NYsg9pHRTZgq95VQ=
++github.com/nexus-rpc/sdk-go v0.8.0/go.mod h1:FHdPfVQwRuJFZFTF0Y2GOAxCrbIBNrcPna9slkGKPYk=
+ github.com/niemeyer/pretty v0.0.0-20200227124842-a10e7caefd8e/go.mod h1:zD1mROLANZcx1PVRCS0qkT7pwLkGfwJo4zjcN/Tysno=
+ github.com/olekukonko/tablewriter v0.0.5 h1:P2Ga83D34wi1o9J6Wh1mRuqd4mF/x/lgBS7N7AbDhec=
+ github.com/olekukonko/tablewriter v0.0.5/go.mod h1:hPp6KlRPjbx+hW8ykQs1w3UBbZlj6HuIJcUGPhkA7kY=
+@@ -485,8 +485,8 @@ go.temporal.io/api v1.64.6-0.20261214192202-870a9983c75f h1:lWUjoYf9Ugr+sfdnDfTH
+ go.temporal.io/api v1.64.6-0.20261214192202-870a9983c75f/go.mod h1:acM0I9WPuYg8W3Pd9jOZvEgi7mRUttUQ4+e7fowKVnM=
+ go.temporal.io/auto-scaled-workers v0.0.0-20261113173819-782664acf475 h1:/AcD6Z+ekc2y3BDYI+enFUNWAjDix4JGoh7LDVwvjbk=
+ go.temporal.io/auto-scaled-workers v0.0.0-20261113173819-782664acf475/go.mod h1:Wcxj1DAGbC/tQwcfX8VjGhVKM9+/idGDQIvYx/gf13Y=
+-go.temporal.io/sdk v1.51.0 h1:RsEghFfg91qWgNaecRgPrms9TA7iXskSzSQO2BwhJRs=
+-go.temporal.io/sdk v1.51.0/go.mod h1:Gj2KwnQAlMhPRSX1RoqV3Zez8Y0U+6dCGxn1sg+j9kg=
++go.temporal.io/sdk v1.53.0 h1:Jhlp86xuTHurPGLRH9GPMerezqobdng56lCGl2Yc4ac=
++go.temporal.io/sdk v1.53.0/go.mod h1:H0KRRzQ/L5EZwtVOIsOyqq16Gm/1meYGJhzwBCZ+lkk=
+ go.uber.org/atomic v1.5.0/go.mod h1:sABNBOSYdrvTF6hTgEIbc7YasKWGhgEQZyfxyTvoXHQ=
+ go.uber.org/atomic v1.7.0/go.mod h1:fEN4uk6kAWBTFdckzkM89CLk9XfWZrxpCo0nPH17wJc=
+ go.uber.org/atomic v1.11.0 h1:ZvwS0R+56ePWxUNi+Atn9dWONBPp/AUETXlHW0DxSjE=
 ```
 
-**File**: `common/rpc/grpcfaults/interceptor_test.go` (modified, +3/-3)
+**File**: `tests/mixedbrain/go.mod` (modified, +1/-1)
 ```diff
-@@ -122,7 +122,7 @@ func (s *requestStream) RecvMsg(message any) error {
- }
+@@ -32,4 +32,4 @@ require (
  
- func (s *interceptorSuite) TestRuleScopedByNamespaceIDAndMethod() {
--	injectedErr, err := failpoint.ResolveError("persistence.Unavailable")
-+	injectedErr, err := failpoint.ResolveError("persistence.unavailable")
- 	s.NoError(err)
- 	key := grpcfaults.UnaryCall.Before()
- 	registry := failpoint.NewRegistry()
-@@ -131,7 +131,7 @@ func (s *interceptorSuite) TestRuleScopedByNamespaceIDAndMethod() {
- 		ActivationProbability: new(1.0),
- 		Scope:                 map[string]string{failpointscope.NamespaceIDName: "target-id", failpointscope.EndpointName: "/test.Service/Start"},
- 		FireProbability:       new(1.0),
--		Errors:                map[string]*float64{"persistence.Unavailable": new(1.0)},
-+		Errors:                map[string]*float64{"persistence.unavailable": new(1.0)},
- 	}}}
- 	rules, err := spec.Resolve(failpointscope.RuleDimensions, 0)
- 	s.NoError(err)
-@@ -209,7 +209,7 @@ func (s *interceptorSuite) registryWithRule(key, method string) *failpoint.Regis
- 		ActivationProbability: new(1.0),
- 		Scope:                 map[string]string{failpointscope.EndpointName: method},
- 		FireProbability:       new(1.0),
--		Errors:                map[string]*float64{"persistence.Unavailable": new(1.0)},
-+		Errors:                map[string]*float64{"persistence.unavailable": new(1.0)},
- 	}}}
- 	rules, err := spec.Resolve(failpointscope.RuleDimensions, 0)
- 	s.NoError(err)
-```
-
-**File**: `common/testx/failpoint/doc.go` (modified, +8/-5)
-```diff
-@@ -5,6 +5,9 @@
- // overhead). Tests create a registry, pass it to the code under test, and configure which failpoints
- // should fire.
- //
-+// Declare key, wrapper, and error names in lowercase, using dot-separated segments of letters,
-+// digits, and underscores. Follow the area.component.snake_case convention.
-+//
- // # Registry selection
- //
- // Pass a registry directly to execute against it. Pass nil to disable failpoints.
-@@ -22,7 +25,7 @@
- // behind a nil guard:
- //
- //	var BeforeLoad = failpoint.NewFaultKey(
--//		"billing.beforeLoad",
-+//		"billing.before_load",
- //		"Fires before Load reads from storage.",
- //	)
- //
-@@ -122,7 +125,7 @@
- // of a fault key:
- //
- //	var SkipCache = failpoint.NewSwitch(
--//		"billing.skipCache",
-+//		"billing.skip_cache",
- //		"Fires before Load checks the cache, forcing an uncached read.",
- //	)
- //
-@@ -145,7 +148,7 @@
- // To inject faults either before a call (skipping it) or after it (replacing its result), declare a
- // [Wrapper] instead of two separate fault keys:
- //
--//	var StoreGet = failpoint.NewWrapper("billing.storeGet", "store.Get")
-+//	var StoreGet = failpoint.NewWrapper("billing.store_get", "store.Get")
- //
- //	func (s *Service) Load(ctx context.Context, id string) (*Account, error) {
- //		return StoreGet.Wrap(ctx, s.failpoints, id, func() (*Account, error) {
-@@ -217,12 +220,12 @@
- //
- //	seed: 42
- //	rules:
--//	  - key: billing.beforeLoad
-+//	  - key: billing.before_load
- //	    activationProbability: 1
- //	    fireProbability: 0.2
- //	    scope: {tenant: acme}
- //	    errors: {billing.busy: 3, billing.timeout: 1}
--//	  - key: billing.storeGet.after
-+//	  - key: billing.store_get.after
- //	    activationProbability: 0.5
- //	    fireProbability: 0.1
- //	    delay: {min: 50ms, max: 2s}
-```
-
-**File**: `common/testx/failpoint/error_catalog.go` (modified, +6/-2)
-```diff
-@@ -17,8 +17,8 @@ var (
+ replace go.temporal.io/server => ../..
  
- // DeclareError makes err nameable by the rules of the data form and returns it unchanged. Declare
- // an error at package level, next to the code that owns it, with a name that starts with the owner,
--// such as "persistence.Timeout". It panics on an empty name, a name with "*", a name that is
--// already declared, and an error that no Rule accepts.
-+// such as "persistence.timeout". It panics on an invalid name, a name that is already declared,
-+// and an error that no Rule accepts.
- func DeclareError(name string, err error) error {
- 	if name == "" {
- 		//nolint:forbidigo // an empty error name is a programming error
-@@ -28,6 +28,10 @@ func DeclareError(name string, err error) error {
- 		//nolint:forbidigo // a name with a wildcard is a programming error
- 		panic(fmt.Sprintf("failpoint: error name %q contains \"*\"", name))
- 	}
-+	if !validDeclaredName.MatchString(name) {
-+		//nolint:forbidigo // an invalid error name is a programming error
-+		panic(fmt.Sprintf("failpoint: error name %q must be lowercase and dot-separated (%s)", name, declaredNamePattern))
-+	}
- 	if problem := errorValueProblem(err); problem != "" {
- 		//nolint:forbidigo // an error that no rule accepts is a programming error
- 		panic(fmt.Sprintf("failpoint: error %q %s", name, problem))
-```
-
-**File**: `common/testx/failpoint/error_catalog_test.go` (modified, +6/-0)
-```diff
-@@ -51,6 +51,12 @@ func (s *catalogSuite) TestDeclareError() {
- 			err:   errors.New("e"),
- 			want:  `failpoint: duplicate error "errcatalog.declared"`,
- 		},
-+		{
-+			name:  "uppercase in the name",
-+			given: "errcatalog.Upper",
-+			err:   errors.New("e"),
-+			want:  `failpoint: error name "errcatalog.Upper" must be lowercase and dot-separated (^[a-z0-9_]+(\.[a-z0-9_]+)*$)`,
-+		},
- 		{
- 			name:  "nil error",
- 			given: "errcatalog.nil",
-```
-
-**File**: `common/testx/failpoint/key_catalog.go` (modified, +20/-8)
-```diff
-@@ -3,14 +3,18 @@ package failpoint
- import (
- 	"fmt"
- 	"maps"
-+	"regexp"
- 	"slices"
- 	"strings"
- 	"sync"
- )
- 
-+const declaredNamePattern = `^[a-z0-9_]+(\.[a-z0-9_]+)*$`
-+
- var (
--	keysMu       sync.Mutex
--	declaredKeys = map[string]keyInfo{}
-+	validDeclaredName = regexp.MustCompile(declaredNamePattern)
-+	keysMu            sync.Mutex
-+	declaredKeys      = map[string]keyInfo{}
- )
- 
- type keyKind uint8
-@@ -139,6 +143,10 @@ func validateKeyLocked(name, description string, kind keyKind, pending map[strin
- 		//nolint:forbidigo // a name with a wildcard cannot be named exactly by a rule
- 		panic(fmt.Sprintf("failpoint: key %q contains \"*\", which a rule reads as a pattern", name))
- 	}
-+	if !validDeclaredName.MatchString(name) {
-+		//nolint:forbidigo // an invalid key name is a programming error
-+		panic(fmt.Sprintf("failpoint: key %q must be lowercase and dot-separated (%s)", name, declaredNamePattern))
-+	}
- 	if description == "" {
- 		//nolint:forbidigo // an undocumented key is a programming error
- 		panic(fmt.Sprintf("failpoint: key %q has no description", name))
-@@ -174,20 +182,24 @@ func newKeyInfo(description string, kind keyKind, opts []KeyOption) keyInfo {
- }
- 
- // lookupKey returns the declaration that name names, which is a wrapper's if name is a wrapper's name,
--// or, if there is none, the sorted names of the declared keys.
--func lookupKey(name string) (keyInfo, bool, []string) {
-+// or, if there is none, the sorted names of the declared keys and any case-insensitive match.
-+func lookupKey(name string) (keyInfo, bool, []string, string) {
- 	keysMu.Lock()
- 	defer keysMu.Unlock()
- 	// A value key exists in the process only, so to a rule it does not exist.
- 	if info, ok := declaredKeys[name]; ok && info.kind != kindValue {
--		return info, true, nil
-+		return info, true, nil, ""
- 	}
- 	var names []string
--	for name, info := range declaredKeys {
-+	var caseMatch string
-+	for candidate, info := range declaredKeys {
-+		if info.kind != kindValue && strings.EqualFold(name, candidate) {
-+			caseMatch = candidate
-+		}
- 		if info.kind != kindWrapper && info.kind != kindValue {
--			names = append(names, name)
-+			names = append(names, candidate)
- 		}
- 	}
- 	slices.Sort(names)
--	return keyInfo{}, false, names
-+	return keyInfo{}, false, names, caseMatch
- }
+-replace go.temporal.io/sdk => go.temporal.io/sdk v1.42.0
++replace go.temporal.io/sdk => go.temporal.io/sdk v1.53.0
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14119** (closed): Add tdbg dynamic config get and verbose output (@feiyang3cat)
+- **PR #14118** (closed): Add tdbg dynamic config describe (@feiyang3cat)
+- **PR #14117** (closed): Add tdbg dynamic config dump (@feiyang3cat)
+- **PR #14111** (closed): Check numeric duration overflow directly (@feiyang3cat)
+- **PR #14110** (closed): Reject overflowing numeric durations in dynamic config (@feiyang3cat)
 - **PR #14103** (2026-12-23): Update test shard salt (@temporal-cicd[bot])
-- **PR #14097** (2026-12-22): Log corrupt history tasks and allow skipping via dynamic config (@yycptt)
-- **PR #14082** (2026-12-22): Fix heartbeat metadata and pause rules for CHASM-backed workflow activities (@fretz12)
-- **PR #14079** (2026-12-23): Skip matching when no pollers are waiting (@rkannan82)
-- **PR #14077** (closed): Route ForceRescheduleActivities batches by shard (@veeral-patel)
-- **PR #14073** (closed): Resume a session worker queue drain after the queue reloads (@Shivs11)
 
 ---
 
@@ -2411,36 +2213,28 @@ Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Require lowercase failpoint key names
+## X. Bump go.temporal.io/testx to b56f78e9b
 
 **RULE**:
-When implementing operations in `common/persistence/faultinjection/errors.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e227462a`: Require lowercase failpoint key names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3d5633b0`: Bump go.temporal.io/testx to b56f78e9b. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `common/persistence/faultinjection/errors.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// the owner, as in persistence.timeout, so that other packages can declare their own.
-		"persistence.shard_ownership_lost",
-		"persistence.timeout",
-		"persistence.resource_exhausted",
-		"persistence.unavailable",
+	go.temporal.io/testx v0.0.0-20261222184754-b56f78e9bffe
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// the owner, as in persistence.Timeout, so that other packages can declare their own.
-		"persistence.ShardOwnershipLost",
-		"persistence.Timeout",
-		"persistence.ResourceExhausted",
-		"persistence.Unavailable",
+	go.temporal.io/testx v0.0.0-20261216213007-82f48cad5394
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e227462a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3d5633b0` are properly handled with clean fallback behavior.

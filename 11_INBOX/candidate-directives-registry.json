@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T19:37:32.586Z",
+  "last_updated": "2026-12-24T19:57:08.881Z",
   "directives": [
     {
       "id": "CD-001",
@@ -187232,6 +187232,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F2274E-empirical-invariant-guard-in-deploy-site.md",
       "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-GDF0",
+      "directive_title": "Bump go.temporal.io/testx to b56f78e9b",
+      "source_repo": "temporalio-temporal-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GDF0-bump-go-temporal-io-testx-to-b56f78e9b.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-G63K",
+      "directive_title": "use Linux ARM instead of macOS",
+      "source_repo": "RustCrypto/hashes",
+      "source_commit": "7e226b74",
+      "staged_file": "11_INBOX/candidate-directives/CD-G63K-use-linux-arm-instead-of-macos.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-G8J5",
+      "directive_title": "handle nested and repeated matches of recursive paths",
+      "source_repo": "dragonflydb/dragonfly",
+      "source_commit": "f91af966",
+      "staged_file": "11_INBOX/candidate-directives/CD-G8J5-handle-nested-and-repeated-matches-of-recursive-paths.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-FF535B",
+      "directive_title": "Bump go.temporal.io/testx to b56f78e9b",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "temporalio-temporal",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FF535B-bump-go-temporal-io-testx-to-b56f78e9b.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-GFIM",
+      "directive_title": "ci: use Linux ARM instead of macOS",
+      "source_repo": "rustcrypto-hashes-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GFIM-ci-use-linux-arm-instead-of-macos.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "G"
     }
   ]
 }

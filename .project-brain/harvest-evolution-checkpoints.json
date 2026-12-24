@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T19:37:33.573Z",
+  "last_updated": "2026-12-24T19:57:10.125Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-24T18:32:33.021Z",
@@ -213,7 +213,7 @@
       "staged_for_review": 1
     },
     "temporalio-temporal-learnings.md": {
-      "processed_at": "2026-12-23T12:48:32.860Z",
+      "processed_at": "2026-12-24T19:57:05.168Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2638,7 +2638,7 @@
       "staged_for_review": 0
     },
     "hf-zai-org-glm-5.3-learnings.md": {
-      "processed_at": "2026-12-19T21:09:17.326Z",
+      "processed_at": "2026-12-24T19:57:03.957Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3448,7 +3448,7 @@
       "staged_for_review": 0
     },
     "rustcrypto-hashes-learnings.md": {
-      "processed_at": "2026-12-18T18:05:29.176Z",
+      "processed_at": "2026-12-24T19:57:07.541Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5298,7 +5298,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13518,
+  "total_dossiers_evaluated": 13521,
   "total_canonical_promoted": 1195,
-  "total_staged_for_review": 9971
+  "total_staged_for_review": 9973
 }

@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/zai-org/GLM-5.3",
   "source_version": "hf-zai-org-glm-5.3",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T21:08:55.382Z",
+  "timestamp": "2026-12-24T19:56:43.128Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-zai-org-glm-5-3",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zai-org/GLM-5.3](https://huggingface.co/zai-org/GLM-5.3) (Revision: `hf-zai-org`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T21:08:55.382Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T19:56:43.128Z`  
 > **Learning ID**: `learn-huggingface-zai-org-glm-5-3`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-zai-org-glm-5.3-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/zai-org/GLM-5.3](https://huggingface.co/zai-org/GLM-5.3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T21:08:53.656Z  
+> **Harvest Timestamp**: 2026-12-24T19:56:41.255Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 658289 downloads | 2643 likes
+- **Stars / Engagement**: 673264 downloads | 2665 likes
 
 ---
 

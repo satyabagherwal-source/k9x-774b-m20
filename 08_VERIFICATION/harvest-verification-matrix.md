@@ -21646,3 +21646,7 @@
 | `CYCLE-20261224-QOKZ` | `2026-12-24T19:37:07.571Z` | `BAAI/bge-large-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-large-en-v1.5-learnings.md` | Yes (`0f32d2ef...`) |
 | `CYCLE-20261224-QVM1` | `2026-12-24T19:37:16.681Z` | `onejs/one` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15795` | Yes (`6fa238f2...`) |
 | `CYCLE-20261224-R0QJ` | `2026-12-24T19:37:23.323Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15796` | Yes (`b56c6b77...`) |
+| `CYCLE-20261224-FV78` | `2026-12-24T19:56:42.548Z` | `zai-org/GLM-5.3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.3-learnings.md` | Yes (`878d2979...`) |
+| `CYCLE-20261224-G440` | `2026-12-24T19:56:54.096Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15797` | Yes (`5a68ad7b...`) |
+| `CYCLE-20261224-G5O2` | `2026-12-24T19:56:56.114Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15798` | Yes (`f355946e...`) |
+| `CYCLE-20261224-G83V` | `2026-12-24T19:56:59.275Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15799` | Yes (`608fa441...`) |
