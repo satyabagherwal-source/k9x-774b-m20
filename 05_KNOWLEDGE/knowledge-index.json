@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T16:11:16.328Z",
+  "last_updated": "2026-12-24T16:26:51.169Z",
   "total_verified_learnings": 9403,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40528,
+  "total_items": 40532,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -238705,7 +238705,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
       "source_version": "hf-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "90b7e3b08e09140b9fe8efd15de383b9a57acf7d3f5de93892dbd0bcb5378627",
+      "content_hash": "90f6882f99c42a5326ec7be2b011c61f98b308ca61da9110405f660504458845",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md",
       "promoted_rules": [],
@@ -238714,7 +238714,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T18:09:24.830Z",
+      "verified_at": "2026-12-24T16:26:22.824Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238731,9 +238731,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-VL-8B-Instruct Core Invariants",
       "repository": "Qwen/Qwen3-VL-8B-Instruct",
       "source_version": "hf-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "3bf48f64c37b4e57712937f45077338389d98a4ff3aac86495ab461b4cb58380",
+      "content_hash": "3be3b295a9cb44b022757b655cca2b66ba42cc49b31fe94f3c5636e5baa0f025",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T18:09:25.797Z"
+      "persisted_at": "2026-12-24T16:26:23.633Z"
     },
     "learn-github-zenbu-labs-terminal-browser": {
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
@@ -239297,8 +239297,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "14b7b548",
-      "content_hash": "983c072d1c2a1e407f68f2d9efa992541f2fe7806461d441ce6a96cf7e9c396a",
+      "source_version": "b6837780",
+      "content_hash": "8bab9dd91a645c282cca93e479d8414003b9c3321b12dea824d29e8b70ca9ed1",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -240211,6 +240211,11 @@
           "number": 15765,
           "title": "Remove the arc-code, arc-debug and arc-loop agents and their commands",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15779,
+          "title": "the Windows job of the Rust workflow",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240218,7 +240223,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T15:15:50.448Z",
+      "verified_at": "2026-12-24T16:26:41.302Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240272,10 +240277,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "14b7b548",
-      "content_hash": "3cbdabe1b5467c8e66cc27e1cf6fc393378fdce1dc8e2fc7cd77b8f30f744597",
+      "source_version": "b6837780",
+      "content_hash": "11d0e14d4945fbb169866e074a6c13c9309840811caabb4eae556b1d0db8057d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T15:15:52.427Z"
+      "persisted_at": "2026-12-24T16:26:43.181Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -240309,9 +240314,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-vl-8b-instruct-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-vl-8b-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "705531a16ba31d07383383723092592d913c1edd912314e94a69cb5971df2f23",
+      "content_hash": "9846f990228b3d77947e03c5065f5c54e9c10a2cf673bd4539fc2c73933fe33d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T18:09:47.468Z"
+      "persisted_at": "2026-12-24T16:26:46.702Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants",
@@ -241930,9 +241935,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "eebfd82b2569e6fbd092d28fc7b1aec727c2352ff2f9fab3c3b41a2098a4ccc2",
+      "content_hash": "a32ea2d98c41074b69aa1c47341ee0d846a047bbb2acab0019a256f53c28ece1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T12:38:47.420Z"
+      "persisted_at": "2026-12-24T16:26:51.169Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -242511,10 +242516,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "14b7b548",
-      "content_hash": "77cccf2c365b7771c575e4bf6f0dcdceb2a327c835b89dba0913dcc6817010c5",
+      "source_version": "b6837780",
+      "content_hash": "64b143f7576401c54b731ba4e534bde2e8b8a2b8b10c401fc5cd0a9c7c352d09",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T15:15:51.826Z"
+      "persisted_at": "2026-12-24T16:26:42.580Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -242536,9 +242541,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f9278e57773a11849d8d414ebd32d4c5931ce75b1baa443e59aafa9722c1ff0",
+      "content_hash": "95a72f4e6b0e6130df08a7a16f1aab03463c9747222daa8ac54e3d5cd39e9fec",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T11:03:27.349Z"
+      "persisted_at": "2026-12-24T16:26:50.584Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -249105,8 +249110,8 @@
       "slug": "ydb-platform-ydb",
       "platform": "github",
       "source_url": "https://github.com/ydb-platform/ydb",
-      "source_version": "b809d5f4",
-      "content_hash": "dd38bf29d55c488335f6c20ecd30bd9f7b38a926df0daa00307bd2e82c6b510e",
+      "source_version": "165fbb10",
+      "content_hash": "71b54dc53c0fa98941fd005fad82f6262b32cac9ede3606d77c56617aa0ee4df",
       "dossier_path": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "promoted_rules": [
@@ -249259,6 +249264,11 @@
           "number": 15537,
           "title": "YDBBUGS-1465 [cs bulkupsert] [arrow] Validate Decimal precision and fix crashes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15778,
+          "title": "Suppress gRPC timer thread leaks in stripped TSAN binaries",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249266,7 +249276,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T00:46:49.270Z",
+      "verified_at": "2026-12-24T16:26:40.317Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249308,10 +249318,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "repository": "ydb-platform/ydb",
-      "source_version": "b809d5f4",
-      "content_hash": "1414bd881902a26883bd1fd8196ae93516af288b4fce3d5e4660206ab9c762b4",
+      "source_version": "165fbb10",
+      "content_hash": "9d1d27cde334b8812a3f8fcfe82ff8e83055efe95bb7f8ab3a85fe4822dc6c1f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T00:46:50.744Z"
+      "persisted_at": "2026-12-24T16:26:41.597Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb",
@@ -274845,9 +274855,9 @@
       "title": "Technical Construction Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "repository": "ydb-platform-ydb-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6941750490f414f799596cdacca76b03057f105eb0558e2bba9af5e003453a4",
+      "content_hash": "47803c607be23fa77aa93aafbb02deae0e7e9155c9a63f65efb34ae00024013a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T00:46:56.678Z"
+      "persisted_at": "2026-12-24T16:26:47.909Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb-learnings",
@@ -274857,9 +274867,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ydb-platform-ydb-learnings",
       "repository": "ydb-platform-ydb-learnings",
       "source_version": "HEAD",
-      "content_hash": "c93b1c70bbbe9e5dc334f4f3c9ae604dd2f80e2b357db470213c02aaabdfd21c",
+      "content_hash": "35a46991c5a7087cffdf2c03365fa4d893f4310077dd7a3984eda6ffbbeac56f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T00:46:57.085Z"
+      "persisted_at": "2026-12-24T16:26:48.223Z"
     },
     "rule-8694": {
       "learning_id": "rule-8694",
@@ -374963,10 +374973,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "14b7b548",
-      "content_hash": "ea3c56a6c6f5d4182adca1c6d6c43330e95d197a136e7bae55127b89ebe7e589",
+      "source_version": "b6837780",
+      "content_hash": "861aa97ab30bdd0cb82d52909482867f214b9d28794eb19625789a990b2fbda4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T15:15:52.153Z"
+      "persisted_at": "2026-12-24T16:26:42.901Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -545226,9 +545236,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "02320031551984a1885ae068fd1315efaa0f851921dceb436858e4dbe21221f9",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-24T12:38:47.016Z"
+      "content_hash": "df34e03e60d12c4ff1cb5e1b4f81af400956dc3cbd4c61b577d5dff0dd844299",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T16:26:50.898Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -570423,6 +570433,58 @@
       "content_hash": "d6b61c0cc4a5d7be5d2417879fabe0d1a8cb0e46006c6876352debdaee8c71e7",
       "domain_letter": "H",
       "persisted_at": "2026-12-24T16:11:15.669Z"
+    },
+    "rule-15778": {
+      "learning_id": "rule-15778",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15778,
+      "title": "Suppress gRPC timer thread leaks in stripped TSAN binaries",
+      "source_url": "https://github.com/ydb-platform/ydb",
+      "source_version": "165fbb10",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T16:26:40.317Z"
+    },
+    "rule-15779": {
+      "learning_id": "rule-15779",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15779,
+      "title": "the Windows job of the Rust workflow",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "b6837780",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T16:26:41.302Z"
+    },
+    "candidate_directive-the-windows-job-of-the-rust-workflow": {
+      "item_id": "candidate_directive-the-windows-job-of-the-rust-workflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XYWL-the-windows-job-of-the-rust-workflow.md",
+      "title": "the Windows job of the Rust workflow",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e7962049c88e312d7638af33bd0d696944b5336f12ef7f96f8ac4de67dde6078",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-24T16:26:50.229Z"
+    },
+    "candidate_directive-suppress-grpc-timer-thread-leaks-in-stripped-tsan-binaries": {
+      "item_id": "candidate_directive-suppress-grpc-timer-thread-leaks-in-stripped-tsan-binaries",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XWU7-suppress-grpc-timer-thread-leaks-in-stripped-tsan-binaries.md",
+      "title": "Suppress gRPC timer thread leaks in stripped TSAN binaries",
+      "repository": "ydb-platform-ydb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "91fd77ca0353b9bfbaddecc6e17b74036e286e0491553928d611dc71d7e903cb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T16:26:47.552Z"
     }
   },
   "ai-builder-brain": {

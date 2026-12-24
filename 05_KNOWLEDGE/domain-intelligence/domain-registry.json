@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T16:11:16.027Z",
+  "last_updated": "2026-12-24T16:26:50.584Z",
   "total_records": 4738,
   "domains": {
     "A": {
@@ -17781,8 +17781,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-VL-8B-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-vl-8b-instruct-research-knowledge-intelligence-qwen-qwen3-vl-8b-in.md",
       "repository": "Qwen/Qwen3-VL-8B-Instruct",
-      "content_hash": "3bf48f64c37b4e57712937f45077338389d98a4ff3aac86495ab461b4cb58380",
-      "created_at": "2026-12-19T18:09:25.797Z"
+      "content_hash": "3be3b295a9cb44b022757b655cca2b66ba42cc49b31fe94f3c5636e5baa0f025",
+      "created_at": "2026-12-24T16:26:23.633Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-core-invariants",
@@ -17877,8 +17877,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-vl-8b-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-vl-8b-instruct-learnings-research-knowledge-intelligence-hf-qwen-q.md",
       "repository": "hf-qwen-qwen3-vl-8b-instruct-learnings",
-      "content_hash": "705531a16ba31d07383383723092592d913c1edd912314e94a69cb5971df2f23",
-      "created_at": "2026-12-19T18:09:47.468Z"
+      "content_hash": "9846f990228b3d77947e03c5065f5c54e9c10a2cf673bd4539fc2c73933fe33d",
+      "created_at": "2026-12-24T16:26:46.702Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants",
@@ -18501,8 +18501,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "77cccf2c365b7771c575e4bf6f0dcdceb2a327c835b89dba0913dcc6817010c5",
-      "created_at": "2026-12-24T15:15:51.826Z"
+      "content_hash": "64b143f7576401c54b731ba4e534bde2e8b8a2b8b10c401fc5cd0a9c7c352d09",
+      "created_at": "2026-12-24T16:26:42.580Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18561,8 +18561,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "0f9278e57773a11849d8d414ebd32d4c5931ce75b1baa443e59aafa9722c1ff0",
-      "created_at": "2026-12-24T11:03:27.349Z"
+      "content_hash": "95a72f4e6b0e6130df08a7a16f1aab03463c9747222daa8ac54e3d5cd39e9fec",
+      "created_at": "2026-12-24T16:26:50.584Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -19830,8 +19830,8 @@
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "repository": "ydb-platform/ydb",
-      "content_hash": "1414bd881902a26883bd1fd8196ae93516af288b4fce3d5e4660206ab9c762b4",
-      "created_at": "2026-12-23T00:46:50.744Z"
+      "content_hash": "9d1d27cde334b8812a3f8fcfe82ff8e83055efe95bb7f8ab3a85fe4822dc6c1f",
+      "created_at": "2026-12-24T16:26:41.597Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -25891,8 +25891,8 @@
       "title": "Technical Construction Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-learnings-technical-construction-intelligence-ydb-platform-ydb-.md",
       "repository": "ydb-platform-ydb-learnings",
-      "content_hash": "c6941750490f414f799596cdacca76b03057f105eb0558e2bba9af5e003453a4",
-      "created_at": "2026-12-23T00:46:56.678Z"
+      "content_hash": "47803c607be23fa77aa93aafbb02deae0e7e9155c9a63f65efb34ae00024013a",
+      "created_at": "2026-12-24T16:26:47.909Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invariants",

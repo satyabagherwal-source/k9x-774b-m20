@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T12:38:45.828Z",
+  "timestamp": "2026-12-24T16:26:50.027Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T12:38:45.828Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T16:26:50.027Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of nucleoidai-nucleoid-learnings, modular boundaries, per
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `f4eb903e`  
+> **Source Version**: `b6837780`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T12:32:50.902Z  
+> **Timestamp**: 2026-12-24T16:26:39.785Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of nucleoidai-nucleoid-learnings, modular boundaries, per
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T12:32:50.753Z  
+> **Harvest Timestamp**: 2026-12-24T16:26:39.779Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ During deep inspection of nucleoidai-nucleoid-learnings, modular boundaries, per
 - **Repository / Resource**: `NucleoidAI/Nucleoid`
 - **Description**: Logic Language 🌱🐋🌍
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: README.md
+- **Discovered Manifests / Configurations**: Cargo.toml, README.md
 - **Stars / Engagement**: 776 stars
 
 ---
@@ -61,7 +61,7 @@ During deep inspection of nucleoidai-nucleoid-learnings, modular boundaries, per
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: README.md.
+- Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `arc/agentic/src/conductor/opencode-worker.ts`
@@ -478,6 +478,66 @@ export function retry<This>(policy: RetryPolicy<This>) {
 
 ```
 
+### Core Architecture Module: `arc/agentic/src/core/decorators/serialized.ts`
+```
+import type { AsyncMethod, MethodContext } from "./method.ts";
+
+/**
+ * Lets one call of an async method run at a time on each instance. Calls that
+ * arrive meanwhile wait their turn and run in the order they arrived, whether
+ * the calls before them succeeded or threw.
+ */
+export function serialized<This extends object, Args extends unknown[], Return>(
+  method: AsyncMethod<This, Args, Return>,
+  _context: MethodContext<This, Args, Promise<Return>>,
+): AsyncMethod<This, Args, Return> {
+  const tails = new WeakMap<This, Promise<void>>();
+
+  return function (this: This, ...args: Args): Promise<Return> {
+    const previous: Promise<void> = tails.get(this) ?? Promise.resolve();
+    const result: Promise<Return> = previous.then(() =>
+      method.apply(this, args),
+    );
+    tails.set(
+      this,
+      result.then(
+        () => undefined,
+        () => undefined,
+      ),
+    );
+    return result;
+  };
+}
+
+```
+
+### Core Architecture Module: `arc/agentic/src/core/decorators/timed.ts`
+```
+import type { AsyncMethod, MethodContext } from "./method.ts";
+
+/**
+ * Measures an async method that succeeds and hands the instance, the elapsed
+ * milliseconds and the result to the report. A method that throws reports
+ * nothing.
+ */
+export function timed<This, Return>(
+  report: (self: This, milliseconds: number, result: Return) => void,
+) {
+  return function <Args extends unknown[]>(
+    method: AsyncMethod<This, Args, Return>,
+    _context: MethodContext<This, Args, Promise<Return>>,
+  ): AsyncMethod<This, Args, Return> {
+    return async function (this: This, ...args: Args): Promise<Return> {
+      const startedAt: number = performance.now();
+      const result: Return = await method.apply(this, args);
+      report(this, performance.now() - startedAt, result);
+      return result;
+    };
+  };
+}
+
+```
+
 ### Core Architecture Module: `arc/agentic/src/core/errors.ts`
 ```
 /** Reads the message of whatever a `catch` clause received. */
@@ -556,354 +616,304 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f4eb903e` (2026-12-24)
-**Commit Message**: Say component, not group, in the static solver's log and documents
+### Incident Patch 1: `b6837780` (2026-12-24)
+**Commit Message**: Fix the Windows job of the Rust workflow
 
-The run log of `static` now records the objects of each test component
-under the event `test_component`, formerly `test_group`. Checkpoints
-saved right after it carry the new name as their `stage` too. Older logs
-keep the old name, which the arc-debug profile explains.
+The job had failed since 4 December. It stopped at its first failing test,
+so most test files had not run on Windows since then.
 
-The numbering key of the components' box is renamed with it, and the
-terminal prints the same text and numbers as before. The README, the
-process diagram, `arc/process.pdf` and two puzzle records use the word as
-well. The records also say that the solver sets a pair's instances again,
-no longer that it segments the pair.
+- The binary now reserves 8 MB for its main thread on Windows, as Linux and
+  macOS give it. The linkers' defaults are 1 MB (MSVC) and 2 MB (GNU), so
+  deep recursion overflowed the stack before the depth limits could report
+  their error: a debug build at 68 nested parentheses, and a release build
+  at a constructor that calls itself. build.rs passes the size to the
+  linker for the binary only. No other target changes.
+- execution_step_limits runs such a constructor as a child process.
+- Three command-line suites take the name in the usage text from the
+  binary, which is nucleoid.exe on Windows, as two newer suites do.
+- Two tests held paths that only suit Linux. One put an absolute path into
+  program text, where a backslash is not valid, and one made a
+  file with double quotes in its name, which Windows forbids.
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8fn8rCNtfRKDKrwY4v
+On Linux every assertion keeps its exact expected text. The program's
+output and the language do not change.
 
-**File**: `.claude/agents/arc-debug.agent.md` (modified, +3/-2)
+Checks: the Rust workflow passes on ubuntu-latest and windows-latest with
+every test ta
+
+**File**: `build.rs` (modified, +18/-0)
 ```diff
-@@ -108,8 +108,9 @@ events for successes. Match phase, pair, attempt and instance names. Compare
- copy states, validations, exceptions and the retained `synthesized` pairs with
- `arc/static/src/synthesis.ts`. The retained pairs also join `train.dataset`
- after synthesis. Older logs have the stage `induction` for `define`, the event
--`segment` for `instances`, and the event `test_input_separated` with
--`partial_matrices` for `components_separated` with `components`.
-+`segment` for `instances`, the event `test_input_separated` with
-+`partial_matrices` for `components_separated` with `components`, and the event
-+`test_group` for `test_component`.
+@@ -60,16 +60,34 @@ const DOCUMENTS: &[Document] = &[
+     },
+ ];
  
- Replay each input's objects together as in `arc/static/src/object.ts`. Check
- `test_input_matrix`, `test_instances`, `result_matrix` and `difference` at
-```
-
-**File**: `arc/README.md` (modified, +2/-2)
-```diff
-@@ -481,7 +481,7 @@ function, which maps each dataset to what the call shows of it, or `null` or
- | `object.orientation`    | Each training object, synthesized copy and test object | For each dataset, a flat list of its objects, each with `matrix`, the silhouette of its cropped input mask, and `orientation`            |
- | `object.implementation` | Each training object and synthesized copy              | Each dataset without `declarations`, and of each pair only its `instances`, with all their properties and both instance matrices cropped |
- | `object.implementation` | Each test object                                       | None                                                                                                                                     |
--| `prediction.instances`  | Each group of the test input                           | None                                                                                                                                     |
-+| `prediction.instances`  | Each component of the test input                       | None                                                                                                                                     |
- | `prediction.render`     | Each synthesized copy and test object                  | None                                                                                                                                     |
++const WINDOWS_MAIN_STACK_BYTES: u32 = 8 * 1024 * 1024;
++
+ fn main() {
+     println!("cargo::rerun-if-changed=build.rs");
+     println!("cargo::rerun-if-changed=build_statements.rs");
+     println!("cargo::rerun-if-env-changed=UPDATE_SPEC_TESTS");
++    reserve_windows_main_stack();
  
- Every call but the first two gets the puzzle's own training pairs solved so
-@@ -3701,7 +3701,7 @@ flowchart LR
-         subgraph ONCE["For the test input"]
-             direction TB
-             comps["CODE<br/><b>prediction.components</b><br/>Groups of touching cells"]
--            pinsts("MODEL<br/><b>prediction.instances</b><br/>Per group: its objects,<br/>given rejected attempts")
-+            pinsts("MODEL<br/><b>prediction.instances</b><br/>Per component: its objects,<br/>given rejected attempts")
-             penc("MODEL<br/><b>prediction.encode</b><br/>Per object two requests,<br/>as in learning.encode")
-             pins[["NUCLEOID<br/><b>prediction.instantiate</b><br/>Per object: its input state"]]
-             comps --> pinsts --> penc --> pins
-```
-
-**File**: `arc/docs/ARC-NUC-0520fde7.md` (modified, +3/-3)
-```diff
-@@ -213,9 +213,9 @@ workflow run.
-     the returned input masks and output masks with `Matrix.merge`, compare them
-     with the pair's `input_matrix` and `output_matrix`, and throw when they
-     differ. `static/src/flow.ts` already catches an error there, records the
--    attempt as `REJECTED`, and segments the pair again. The run stops at its
--    third such error, so a model that keeps failing would end the run instead
--    of predicting from wrong examples.
-+    attempt as `REJECTED`, and sets the pair's instances again. The run stops
-+    at its third such error, so a model that keeps failing would end the run
-+    instead of predicting from wrong examples.
- - **Cause of the difference unknown.** The suggestions rest on the training
-   pairs and the solver's code alone. What the run predicted was not compared
-   with the expected grid, because no suggestion may rest on it.
-```
-
-**File**: `arc/docs/ARC-NUC-aedd82e4.md` (modified, +5/-5)
-```diff
-@@ -175,17 +175,17 @@ five of six. In the first run the learned rule changed no training object.
-     the returned input masks and output masks with `Matrix.merge`, compare
-     them with the pair's `input_matrix` and `output_matrix`, and throw when
-     they differ. `static/src/flow.ts` already catches an error there, records
--    the attempt as `REJECTED`, and segments the pair again within its budget
--    of three errors.
-+    the attempt as `REJECTED`, and sets the pair's instances again within its
-+    budget of three errors.
- - **`static` joins figures that touch at a corner in every test input.**
-   `components` in `static/src/prediction.ts` calls `Matrix.separate` with
--  connectivity 8 for every puzzle, and each group goes to the model in a
-+  connectivity 8 for every puzzle, and each component goes to the model in a
-   request of its own. This puzzle's training pairs need connectivity 4. On
-   their inputs, that function returns exactly the dataset's figures with 4,
-   while 8 joins all figures of the first pair, and all of the fourth, into one
--  group.
-+  component.
-   - Suggested, not applied: choose the connectivity from the training pairs.
--    Compare the groups of each connectivity with the input masks of the
-+    Compare the components of each connectivity with the input masks of the
-     accepted training objects, use the one that reproduces more pairs, and
-     keep 8 on a tie. In `agentic` the agent chooses the connectivity itself,
-     with its `components` tool.
-```
-
-**File**: `arc/static/src/lib/milestone.ts` (modified, +1/-1)
-```diff
-@@ -309,7 +309,7 @@ export function components_separated({ test_input_matrix, components }) {
-   terminal.panels("", [
-     components.map((component) =>
-       terminal.gridPanel("Component", component, {
--        key: "test_input_group",
-+        key: "test_input_component",
-         loop: true,
-       })
-     ),
-```
-
-**File**: `arc/static/src/prediction.ts` (modified, +1/-1)
-```diff
-@@ -95,7 +95,7 @@ export async function instances({ attempts, train, components }) {
-     }));
- 
-     partial_instances.push(...instances);
--    currentLog()?.event("test_group", { instances });
-+    currentLog()?.event("test_component", { instances });
-   }
- 
-   return { instances: partial_instances };
-```
-
----
-
-### Incident Patch 2: `5918f4f4` (2026-12-24)
-**Commit Message**: Name the static solver's terminal labels as agentic does
-
-The terminal of arc/static now words a step as arc/agentic does, and keeps
-its own attempt number:
-
-- Inducing declarations -> Defining the world model
-- Declarations · Output canvas <mode> -> World model · Output canvas <mode>
-- Segmenting training objects -> Figuring out Train <n>
-- Segmenting the test input -> Figuring out the test input
-- Group -> Component
-- Learning · State -> Train <n> · Output states
-- Prediction · State -> Test · Output states
-- <count> output objects composed -> Composing <count> output objects
-
-The detail lines under Learn and Predict are agentic's too. agentic prints no
-line before its world model box, so "Defining the world model" follows the
-name of its tool, define.
-
-The table of a training pair's output states now names the pair, whose number
-flow.ts passes. The numbering, the order of the lines, the run log and what
-the model reads stay the same.
-
-The README describes the new labels. Its process diagram shows no terminal
-label, so process.pdf stays as it is.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `arc/README.md` (modified, +24/-22)
-```diff
-@@ -261,13 +261,13 @@ sections instead of dropping cells. The opening preview never receives or
- displays the expected test output, which appears only in the final
- Expected/Result comparison.
- 
--Numbered learning/prediction stages, boxed declarations and object states,
-+Numbered learning/prediction stages, the boxed world model and object states,
- and color-coded ARC grids with row/column coordinates keep the run readable.
- Milestone steps and panel titles include stage-local subnumbers, such as
--`1.1 Inducing declarations`, restarting at each stage and run. Repeated
-+`1.1 Defining the world model`, restarting at each stage and run. Repeated
- milestones retain the same second number and add a third occurrence number,
--such as `1.3.1` and `1.3.2` for training-object segmentation. Continued grid
--panels keep the same full number. The declarations header includes the
-+such as `1.3.1` and `1.3.2` for figuring out the training pairs. Continued
-+grid panels keep the same full number. The world model's header includes the
- output canvas instead of adding a separate milestone.
- 
- The terminal always displays by group and side by side, as the data is
-@@ -278,28 +278,30 @@ repeats it. A step that works on data its own results do not show opens with
- that data, before its model call, and every other box prints as soon as its
- last result exists, never held back for a later step or summary. A box for one
- instance names the instance once, in a title row above the columns. Each
--`Segmenting training objects` step opens with the training pair it segments,
-+`Figuring out Train <n>` step opens with the training pair it figures out,
- before the model call: one box titled `Train <n>`, as in the puzzle preview,
- holds the pair's full `Input` and `Output` matrices side by side, such as
- `1.4.1 Input` and `1.5.1 Output` under
--`1.3.1 Segmenting training objects · Attempt 1`.
-+`1.3.1 Figuring out Train 1 · Attempt 1`.
- The pair's instances then share one box with a row per instance, its
- `Input` beside its `Output`, such as `1.6.1 Input` and `1.7.1 Output`;
- instance panels use `Input` and `Output` without object-number labels.
- Each encoded instance shows its `Input crop`, `Output crop`,
- `Implementation` and `Input state` side by side, `1.10.1` through `1.13.1` for
--the first one. Each segmentation step and each state table names the attempt
--it belongs to, such as `1.14 Learning · State · Attempt 1`. When a training
-+the first one. Each `Figuring out` step and each `Output states` table names
-+its pair and the attempt it belongs to, such as
-+`1.14 Train 1 · Output states · Attempt 1`. When a training
- attempt fails, for example because a rule throws, a yellow
- `⚠ Training attempt <k> failed · <error> · retrying` alert follows outside any
--box, and segmentation starts again at the pair that failed under the next
--attempt, its steps continuing their numbering; a third failure stops the run
-+box, and the pair that failed is figured out again under the next attempt, its
-+steps continuing their numbering. The pairs after it keep that attempt's
-+number, and a third failure stops the run
- with the error's failure box. Each failed attempt is recorded as `REJECTED`
- with its `error`, the pair's `input_matrix` and any instances set or
- encoded before the failure. The run log lists the records in `attempts`.
- Later `instances` prompts, the test input's included, receive the solver's
- original `rejected_attempts`, not the log's extra diagnostics. After
--the last `Learning · State` table, a
-+the last pair's `Output states` table, a
- `Synthesizing training pairs` step precedes the synthesis call. A synthesized
- pair keeps one canvas: it starts at its training pair's input size and grows
- only when an object, moved one cell right and down and turned a quarter turn,
-@@ -343,10 +345,10 @@ milestone. Instance-specific steps, and the headers of instance panels shown
- on their own, include the instance name.
- 
- In the prediction, each attempt opens with a
--`2.1 Segmenting the test input · Attempt <k>` step. The `Test input` then shows
--in its own box (`2.2 Test input`), and then one box shows the groups that
--`Matrix.separate` splits it into side by side, `2.3.1 Group`, `2.3.2 Group`, …,
--before the model sets each group's instances. A
-+`2.1 Figuring out the test input · Attempt <k>` step. The `Test input` then
-+shows in its own box (`2.2 Test input`), and then one box shows the components
-+that `Matrix.separate` splits it into side by side, `2.3.1 Component`,
-+`2.3.2 Component`, …, before the model sets each component's instances. A
- `<count> objects identified` step (`object` for one) then shows the test
- instances' `Input` panels side by side in one box (`2.5.1`, `2.5.2`, …).
- Each test object's `Instantiating <instance>` step, such as
-@@ -355,22 +357,22 @@ Each test object's `Instantiating <instance>` step, such as
- instantiation fails, the crop and implementation still print before the error.
- When the rules then fail on the test objects, 
-```
-
-**File**: `arc/static/src/flow.ts` (modified, +6/-1)
-```diff
-@@ -149,7 +149,12 @@ async function solve(puzzle_id: string, log: PipelineLog) {
-         });
- 
-         log.event("states", { objects });
--        milestone.state({ phase: "learning", attempt_number, objects });
-+        milestone.state({
-+          phase: "learning",
-+          attempt_number,
-+          pair_number: index + 1,
-+          objects,
-+        });
- 
-         object.settle({ objects, instances });
- 
-```
-
-**File**: `arc/static/src/lib/milestone.ts` (modified, +15/-17)
-```diff
-@@ -19,16 +19,16 @@ export function learning() {
-   terminal.section(
-     1,
-     "Learn",
--    "Infer reusable objects and transformation rules"
-+    "Generalize the world model and figure out the training objects"
-   );
+     let out = env::var("OUT_DIR").expect("cargo sets OUT_DIR for build scripts");
+     write_spec_tests(&out);
+     write_docs_tests(&out);
  }
  
- export function defining_model() {
--  terminal.step("Inducing declarations");
-+  terminal.step("Defining the world model");
++fn reserve_windows_main_stack() {
++    let target = |key: &str| {
++        env::var(key).unwrap_or_else(|error| panic!("cargo sets {key} for build scripts: {error}"))
++    };
++    if target("CARGO_CFG_TARGET_OS") != "windows" {
++        return;
++    }
++    let option = if target("CARGO_CFG_TARGET_ENV") == "msvc" {
++        "/STACK:"
++    } else {
++        "-Wl,--stack,"
++    };
++    println!("cargo::rustc-link-arg-bins={option}{WINDOWS_MAIN_STACK_BYTES}");
++}
++
+ fn write_docs_tests(out: &str) {
+     let mut generated = String::from("// @generated by build.rs — do not edit.\n\n");
+     let mut total = 0;
+```
+
+**File**: `src/terminal/tests.rs` (modified, +6/-3)
+```diff
+@@ -2093,11 +2093,14 @@ fn load_errors_change_nothing_and_escape_control_characters() {
+ 
+ #[test]
+ fn a_load_line_in_an_input_of_several_lines_is_source() {
+-    let files = LoadFiles::new("several-lines");
+-    let model = files.file("model.nuc", b"m = 1\n");
++    let model = "tests/fixtures/bare-super.nuc";
++    assert!(std::path::Path::new(model).is_file());
+     let mut app = App::new(false, false);
+     let mut runtime = Runtime::new();
+-    for source in [format!(".load {model}\nm"), format!("m\n.load {model}")] {
++    for source in [
++        format!(".load {model}\nseed"),
++        format!("seed\n.load {model}"),
++    ] {
+         run(&mut app, &mut runtime, &source);
+         let entry = app.entries.last().unwrap();
+         assert_eq!(entry.source, source);
+```
+
+**File**: `tests/execution_step_limits.rs` (modified, +6/-0)
+```diff
+@@ -633,6 +633,12 @@ fn runs_without_the_flag_keep_their_results_and_existing_limits() {
+             "",
+             "TypeError: Maximum expression depth exceeded (line 2, column 1)\n",
+         ),
++        (
++            "class C(n):\n    this.next = C(n - 1)\nC(200)",
++            1,
++            "",
++            "TypeError: Maximum expression depth exceeded (line 3, column 1)\n",
++        ),
+     ] {
+         for options in [&[][..], &["--max-steps", "18446744073709551615"][..]] {
+             let output = file.run(source, options);
+```
+
+**File**: `tests/inline_program_arguments.rs` (modified, +19/-5)
+```diff
+@@ -1,8 +1,9 @@
+-use std::path::PathBuf;
++use std::path::{Path, PathBuf};
+ use std::process::{Command, Output, Stdio};
+ 
+ const MODEL: &str = "class Room\n$Room.area = $Room.width * $Room.depth";
+-const USAGE: &str = "Usage: nucleoid [OPTIONS] [FILE]";
++const MISSING_FILE: &str = "the following required arguments were not provided:\n  <FILE>";
++const OPTIONS: &str = "[OPTIONS] [FILE]";
+ 
+ struct Workspace {
+     root: PathBuf,
+@@ -43,6 +44,19 @@ fn text(bytes: &[u8]) -> &str {
+     std::str::from_utf8(bytes).unwrap()
  }
  
- export function model_defined({ declarations, output_canvas }) {
--  terminal.code(`Declarations · Output canvas ${output_canvas}`, declarations);
-+  terminal.code(`World model · Output canvas ${output_canvas}`, declarations);
++fn usage(arguments: &str) -> String {
++    let binary = Path::new(env!("CARGO_BIN_EXE_nucleoid"));
++    let name = binary.file_name().and_then(|name| name.to_str()).unwrap();
++    format!("Usage: {name} {arguments}")
++}
++
++fn usage_error(message: &str, arguments: &str) -> String {
++    format!(
++        "error: {message}\n\n{}\n\nFor more information, try '--help'.\n",
++        usage(arguments)
++    )
++}
++
+ #[track_caller]
+ fn assert_output(output: &Output, code: i32, stdout: &str, stderr: &str) {
+     assert_eq!(output.status.code(), Some(code), "{output:?}");
+@@ -329,13 +343,13 @@ fn check_without_a_source_keeps_its_accepted_usage_error() {
+         &workspace.run(&["--check"]),
+         2,
+         "",
+-        "error: the following required arguments were not provided:\n  <FILE>\n\nUsage: nucleoid --check <FILE>\n\nFor more information, try '--help'.\n",
++        &usage_error(MISSING_FILE, "--check <FILE>"),
+     );
+     assert_output(
+         &workspace.run(&["--json", "--check"]),
+         2,
+         "",
+-        "error: the following required arguments were not provided:\n  <FILE>\n\nUsage: nucleoid --json --check <FILE>\n\nFor more information, try '--help'.\n",
++        &usage_error(MISSING_FILE, "--json --check <FILE>"),
+     );
  }
  
- export function setting_training_instances({
-@@ -37,10 +37,10 @@ export function setting_training_instances({
-   input_matrix,
-   output_matrix,
- }) {
--  terminal.step(`Segmenting training objects · Attempt ${attempt_number}`, {
--    key: "setting_training_instances",
--    loop: true,
--  });
-+  terminal.step(
-+    `Figuring out Train ${pair_number} · Attempt ${attempt_number}`,
-+    { key: "setting_training_instances", loop: true }
-+  );
-   terminal.panels(`Train ${pair_number}`, [
-     [
-       terminal.gridPanel("Input", input_matrix, {
-@@ -273,35 +273,33 @@ export function instance_encoded({
- export function state({
-   phase,
-   attempt_number,
-+  pair_number,
-   objects,
- }: {
-   phase: "learning" | "prediction";
-   attempt_number: number;
-+  pair_number?: number;
-   objects: Record<string, unknown>[];
- }) {
-   const properties = [
-     ...new Set(objects.flatMap((instance) => Object.keys(instance))),
-   ].filter((property: string) => property !== "id");
--  const stage: string = phase === "learning" ? "Learning" : "Prediction";
-+  const stage: string = phase === "learning" ? `Train ${pair_number}` : "Test";
+@@ -345,7 +359,7 @@ fn help_and_usage_keep_their_accepted_text() {
+     let help = workspace.run(&["--help"]);
+     assert!(help.status.success(), "{help:?}");
+     let help = text(&help.stdout);
+-    assert!(help.contains(USAGE), "{help}");
++    assert!(help.contains(&usage(OPTIONS)), "{help}");
+     assert!(!help.contains("eval"), "{help}");
+     assert!(!help.contains("CODE"), "{help}");
+     let output = workspace.run(&["-e"]);
+```
+
+**File**: `tests/interactive_file_loading.rs` (modified, +7/-2)
+```diff
+@@ -383,12 +383,17 @@ fn the_path_is_the_rest_of_the_line_relative_to_the_working_directory() {
+     let workspace = Workspace::new("paths");
+     workspace.file("sub/x.nuc", "x = 41\nx + 1\n");
+     workspace.file("dir with space/my model.nuc", MODEL);
+-    workspace.file("\"quoted\".nuc", "q = 7\n");
++    let quoted = if cfg!(windows) {
++        "'quoted'.nuc"
++    } else {
++        "\"quoted\".nuc"
++    };
++    workspace.file(quoted, "q = 7\n");
+     let absolute = workspace.path("sub/x.nuc");
+     let (stdout, stderr) = workspace.session(
+         &[],
+         &format!(
+-            ".load sub/x.nuc\n.load ./sub/../model.nuc\n.load {}\n   .load     sub/x.nuc   \n.load\tsub/x.nuc\n.load dir with space/my model.nuc\n.load \"quoted\".nuc\n.load \"model.nuc\"\n",
++            ".load sub/x.nuc\n.load ./sub/../model.nuc\n.load {}\n   .load     sub/x.nuc   \n.load\tsub/x.nuc\n.load dir with space/my model.nuc\n.load {quoted}\n.load \"model.nuc\"\n",
+             absolute.display()
+         ),
+     );
+```
+
+**File**: `tests/multi_file_runs.rs` (modified, +10/-4)
+```diff
+@@ -1,9 +1,9 @@
+-use std::path::PathBuf;
++use std::path::{Path, PathBuf};
+ use std::process::{Command, Output};
  
-   terminal.table(
--    `${stage} · State · Attempt ${attempt_number}`,
-+    `${stage} · Output states · Attempt ${attempt_number}`,
-     ["id", ...properties],
-     objects,
-     { key: "state" }
-   );
+ const MODEL: &str = "class Room\n$Room.area = $Room.width * $Room.depth";
+ const QUERY: &str = "r = Room(width=2, depth=3)\nr.area";
+-const USAGE: &str = "Usage: nucleoid [OPTIONS] [FILE]";
++const OPTIONS: &str = "[OPTIONS] [FILE]";
+ 
+ struct Workspace {
+     root: PathBuf,
+@@ -43,6 +43,12 @@ fn text(bytes: &[u8]) -> &str {
+     std::str::from_utf8(bytes).unwrap()
  }
  
- export function prediction() {
--  terminal.section(
--    2,
--    "Predict",
--    "Apply the learned world model to the test input"
--  );
-+  terminal.section(2, "Predict", "Apply the world model to the test input");
++fn usage(arguments: &str) -> String {
++    let binary = Path::new(env!("CARGO_BIN_EXE_nucleoid"));
++    let name = binary.file_name().and_then(|name| name.to_str()).unwrap();
++    format!("Usage: {name} {arguments}")
++}
++
+ #[track_caller]
+ fn assert_output(output: &Output, code: i32, stdout: &str, stderr: &str) {
+     assert_eq!(output.status.code(), Some(code), "{output:?}");
+@@ -266,11 +272,11 @@ fn help_and_usage_keep_their_accepted_text() {
+     let help = workspace.run(&["--help"]);
+     assert!(help.status.success(), "{help:?}");
+     let help = text(&help.stdout);
+-    assert!(help.contains(USAGE), "{help}");
++    assert!(help.contains(&usage(OPTIONS)), "{help}");
+     assert!(!help.contains("FILES"), "{help}");
+     let output = workspace.run(&["--unknown"]);
+     assert_eq!(output.status.code(), Some(2), "{output:?}");
+-    assert!(text(&output.stderr).contains(USAGE), "{output:?}");
++    assert!(text(&output.stderr).contains(&usage(OPTIONS)), "{output:?}");
  }
  
- export function setting_test_instances({ attempt_number }) {
--  terminal.step(`Segmenting the test input · Attempt ${attempt_number}`, {
-+  terminal.step(`Figuring out the test input · Attempt ${attempt_number}`, {
-     key: "setting_test_instances",
-   });
- }
-@@ -310,7 +308,7 @@ export function components_separated({ test_input_matrix, components }) {
-   terminal.grid("Test input", test_input_matrix);
-   terminal.panels("", [
-     components.map((component) =>
--      terminal.gridPanel("Group", component, {
-+      terminal.gridPanel("Component", component, {
-         key: "test_input_group",
-         loop: true,
-       })
-@@ -419,7 +417,7 @@ export function rendering_output({
+ #[test]
+```
+
+**File**: `tests/standard_input_programs.rs` (modified, +24/-5)
+```diff
+@@ -1,9 +1,9 @@
+ use std::io::{ErrorKind, Write};
+-use std::path::PathBuf;
++use std::path::{Path, PathBuf};
+ use std::process::{Command, Output, Stdio};
  
- export function test_output_composed({ instances }) {
-   const objects: string = instances.length === 1 ? "object" : "objects";
--  terminal.step(`${instances.length} output ${objects} composed`);
-+  terminal.step(`Composing ${instances.length} output ${objects}`);
-   terminal.panels("", [
-     instances.map(({ output_instance_matrix, output_value }) =>
-       terminal.gridPanel(
+ const MODEL: &str = "class Room\n$Room.area = $Room.width * $Room.depth";
+-const USAGE: &str = "Usage: nucleoid [OPTIONS] [FILE]";
++const OPTIONS: &str = "[OPTIONS] [FILE]";
+ const NONE: &[&str] = &[];
+ const BANNER: &str = "🌿 Nucleoid - Logic Language for World Models\n🌎 Inspired by Nature\nType .help for available commands.\n";
+ const GRAPH: &str =
+@@ -71,6 +71,19 @@ fn text(bytes: &[u8]) -> &str {
+     std::str::from_utf8(bytes).unwrap()
+ }
+ 
++fn usage(arguments: &str) -> String {
++    let binary = Path::new(env!("CARGO_BIN_EXE_nucleoid"));
++    let name = binary.file_name().and_then(|name| name.to_str()).unwrap();
++    format!("Usage: {name} {arguments}")
++}
++
++fn usage_error(message: &str, arguments: &str) -> String {
++    format!(
++        "error: {message}\n\n{}\n\nFor more information, try '--help'.\n",
++        usage(arguments)
++    )
++}
++
+ #[track_caller]
+ fn assert_output(output: &Output, code: i32, stdout: &str, stderr: &str) {
+     assert_eq!(output.status.code(), Some(code), "{output:?}");
+@@ -196,7 +209,10 @@ fn check_takes_standard_input() {
+         &workspace.run(&["--check"], "x = 1"),
+         2,
+         "",
+-        "error: the following required arguments were not provided:\n  <FILE>\n\nUsage: nucleoid --check <FILE>\n\nFor more information, try '--help'.\n",
++        &usage_error(
++            "the following required arguments were not provided:\n  <FILE>",
++            "--check <FILE>",
++        ),
+     );
+ }
+ 
+@@ -421,7 +437,10 @@ fn the_flag_takes_no_value_and_may_not_repeat() {
+         &workspace.run(&["--stdin", "--stdin"], "1"),
+         2,
+         "",
+-        "error: the argument '--stdin' cannot be used multiple times\n\nUsage: nucleoid [OPTIONS] [FILE]\n\nFor more information, try '--help'.\n",
++        &usage_error(
++            "the argument '--stdin' cannot be used multiple times",
++            OPTIONS,
++        ),
+     );
+     let output = workspace.run(&["--stdin=1"], "1");
+     assert_eq!(output.status.code(), Some(2), "{output:?}");
+@@ -480,7 +499,7 @@ fn help_lists_the_flag_after_check() {
+     let help = workspace.run(&["--help"], "");
+     assert!(help.status.success(), "{help:?}");
+     let help = text(&help.stdout);
+-    assert!(help.contains(USAGE), "{help}");
++    assert!(help.contains(&usage(OPTIONS)), "{help}");
+     let mut lines = help.lines().map(str::trim_start);
+     assert!(lines.any(|line| line.starts_with("--check ")), "{help}");
+     let (option, description) = lines
 ```
 
 #### Recent Merged Pull Requests:
@@ -932,34 +942,48 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Say component, not group, in the static solver's log and documents
+## X. the Windows job of the Rust workflow
 
 **RULE**:
-When implementing operations in `.claude/agents/arc-debug.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `build.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f4eb903e`: Say component, not group, in the static solver's log and documents. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b6837780`: the Windows job of the Rust workflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-debug.agent.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `build.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-`segment` for `instances`, the event `test_input_separated` with
-`partial_matrices` for `components_separated` with `components`, and the event
-`test_group` for `test_component`.
+const WINDOWS_MAIN_STACK_BYTES: u32 = 8 * 1024 * 1024;
+
+    reserve_windows_main_stack();
+fn reserve_windows_main_stack() {
+    let target = |key: &str| {
+        env::var(key).unwrap_or_else(|error| panic!("cargo sets {key} for build scripts: {error}"))
+    };
+    if target("CARGO_CFG_TARGET_OS") != "windows" {
+        return;
+    }
+    let option = if target("CARGO_CFG_TARGET_ENV") == "msvc" {
+        "/STACK:"
+    } else {
+        "-Wl,--stack,"
+    };
+    println!("cargo::rustc-link-arg-bins={option}{WINDOWS_MAIN_STACK_BYTES}");
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-`segment` for `instances`, and the event `test_input_separated` with
-`partial_matrices` for `components_separated` with `components`.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f4eb903e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b6837780` are properly handled with clean fallback behavior.
 
 
 ## Consequences

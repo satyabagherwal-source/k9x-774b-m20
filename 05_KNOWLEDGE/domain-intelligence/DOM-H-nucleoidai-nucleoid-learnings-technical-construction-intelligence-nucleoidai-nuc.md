@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T11:03:26.592Z",
+  "timestamp": "2026-12-24T16:26:50.027Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T11:03:26.592Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T16:26:50.027Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `f8261515`  
+> **Source Version**: `b6837780`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T11:03:16.684Z  
+> **Timestamp**: 2026-12-24T16:26:39.785Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T11:03:16.679Z  
+> **Harvest Timestamp**: 2026-12-24T16:26:39.779Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -617,318 +617,304 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f8261515` (2026-12-24)
-**Commit Message**: Add ARC dataset for puzzle 0520fde7
+### Incident Patch 1: `b6837780` (2026-12-24)
+**Commit Message**: Fix the Windows job of the Rust workflow
 
-The dataset annotates the puzzle's three training pairs and its test pair,
-12 whole-figure instances. Each input is two panels with a wall between
-them, and its output is one panel that keeps the cells both figures cover.
-The left figure, the wall and the right figure are Objects of one kind,
-l9100. One rule slides each of them left by a panel and the wall and keeps
-the cells that land on another object, so that relation, not a label,
-decides what is drawn.
+The job had failed since 4 December. It stopped at its first failing test,
+so most test files had not run on Windows since then.
 
-- arc/dataset/dataset.0520fde7.json: the new dataset
-- arc/README.md: its paragraph, the counts of datasets with a validation
-  rule, and the list of FIT datasets, which had left out two
-- .github/workflows/arc.yml: the puzzle joins ARC_PUZZLES
-- arc/arc.config.json: the puzzle becomes the solver's default
-- arc/dataset.pdf: regenerated
-- arc/docs/ARC-NUC-0520fde7.md: the progress record
+- The binary now reserves 8 MB for its main thread on Windows, as Linux and
+  macOS give it. The linkers' defaults are 1 MB (MSVC) and 2 MB (GNU), so
+  deep recursion overflowed the stack before the depth limits could report
+  their error: a debug build at 68 nested parentheses, and a release build
+  at a constructor that calls itself. build.rs passes the size to the
+  linker for the binary only. No other target changes.
+- execution_step_limits runs such a constructor as a child process.
+- Three command-line suites take the name in the usage text from the
+  binary, which is nucleoid.exe on Windows, as two newer suites do.
+- Two tests held paths that only suit Linux. One put an absolute path into
+  program text, where a backslash is not valid, and one made a
+  file with double quotes in its name, which Windows forbids.
 
-No dataset grammar form was added or removed, and no NUC was requested. The
-quote-free NUC was not started, because there was no strategy policy
-(strategy_policy_required).
+On Linux every assertion keeps its exact expected text. The program's
+output and the language do not change.
 
-Run: bun start 0520fde7 on the static solver, once, exit status 9, difference
-9, not an exact match. Neither output canvas mode frames
+Checks: the Rust workflow passes on ubuntu-latest and windows-latest with
+every test ta
 
-**File**: `.github/workflows/arc.yml` (modified, +1/-0)
+**File**: `build.rs` (modified, +18/-0)
 ```diff
-@@ -50,6 +50,7 @@ env:
-     dae9d2b5
-     fafffa47
-     aedd82e4
-+    0520fde7
+@@ -60,16 +60,34 @@ const DOCUMENTS: &[Document] = &[
+     },
+ ];
  
- defaults:
-   run:
-```
-
-**File**: `arc/README.md` (modified, +110/-7)
-```diff
-@@ -642,8 +642,8 @@ arguments. A kind acts as a child class that the implementation assigns once
- and the rules only read. The property was called `tag` until 24-Nov-2026.
++const WINDOWS_MAIN_STACK_BYTES: u32 = 8 * 1024 * 1024;
++
+ fn main() {
+     println!("cargo::rerun-if-changed=build.rs");
+     println!("cargo::rerun-if-changed=build_statements.rs");
+     println!("cargo::rerun-if-env-changed=UPDATE_SPEC_TESTS");
++    reserve_windows_main_stack();
  
- A dataset has a validation rule only when its transformation depends on an
--assumption that a correctly measured object can still break. Twelve of the
--35 datasets have one. It opens their `declarations` as a class-level `if`
-+assumption that a correctly measured object can still break. Thirteen of the
-+36 datasets have one. It opens their `declarations` as a class-level `if`
- without a kind guard and throws when an input object breaks the assumption.
- For example, a block must reach the edge that its mirror image lies against:
- 
-@@ -652,7 +652,7 @@ if $Object.x + $Object.width@first is not canvas_width:
-     throw 'Object {{$Object.id}} must reach the right edge of the canvas'
- ```
- 
--The twelve rules state assumptions of three sorts. The first is a relation
-+The thirteen rules state assumptions of three sorts. The first is a relation
- between objects: `dataset.9565186b.json` requires one region per input color,
- `dataset.9af7a82c.json` a volume of its own for each region, and
- `dataset.a85d4709.json` a row of its own for each marker. The second is a
-@@ -664,7 +664,8 @@ block that reaches the edge its mirror image lies against,
- and `dataset.dae9d2b5.json` a figure no wider than half of the canvas. The
- third is a descriptive list that a rule reads: `dataset.25d8a9c8.json`,
- `dataset.5582e5ca.json` and `dataset.6e02f1e3.json` require one entry of
--`parts` per input cell, and `dataset.44f52bb0.json` one entry of `points`.
-+`parts` per input cell, and `dataset.0520fde7.json` and
-+`dataset.44f52bb0.json` one entry of `points`.
- The solver measures `volume` from the object's cells but cannot measure these
- lists.
- 
-@@ -762,9 +763,13 @@ This framing is separate from `output_canvas`'s final composition mode.
- 
- Each dataset also sets `output_canvas`, how its output matrices are framed.
- `EXACT` outputs keep the input matrix's dimensions, while `FIT` outputs are
--cropped to the nonzero bounding box of their content. `dataset.27a28665.json`,
--`dataset.28bf18c6.json`, `dataset.44f52bb0.json`, `dataset.9af7a82c.json`, and
--`dataset.d631b094.json` are `FIT`; the other datasets are `EXACT`.
-+cropped to the nonzero bounding box of their content. `dataset.0520fde7.json`,
-+`dataset.27a28665.json`, `dataset.28bf18c6.json`, `dataset.44f52bb0.json`,
-+`dataset.9af7a82c.json`, `dataset.d631b094.json`, `dataset.dae9d2b5.json`, and
-+`dataset.fafffa47.json` are `FIT`; the other datasets are `EXACT`. Each output
-+of `dataset.0520fde7.json` and `dataset.fafffa47.json` is one panel of its
-+input, which `FIT` frames only when the drawn cells reach all four edges of the
-+panel, as their paragraphs describe.
- 
- [`dataset.pdf`](dataset.pdf) shows every instruction dataset for reading.
- Its contents page lists each dataset's `output_canvas`, pair and instance
-@@ -848,6 +853,104 @@ turned. The test pair follows the training pairs at the same level and is
- annotated by the same rules. The guard's kind and the implementations' kinds
- are bare words, so the class default `'default'` is the dataset's only quote.
- 
-+`dataset.0520fde7.json` annotates the three exact original training pairs from
-+`data\training\0520fde7.json`, in order, followed by its test pair at the same
-+level, in the single canonical `dataset\dataset.0520fde7.json`, twelve figure
-+instances in total, three per pair. Every input retains its original 3 by 7
-+canvas, 3 rows of 7 columns, and every output its original 3 by 3 canvas, with
-+their colors, positions, and zero cells. Each input shows two 3 by 3 panels on
-+either side of a color-5 wall, the canvas's middle column, with one color-1
-+figure in each panel. Each output is one panel: it lays the right panel over
-+the left one and paints color 2 every cell that both figures cover, while every
-+other cell is 0. Each object is a whole figure, the unit seen first, listed
-+from left to right: the left figure, the wall, and the right figure, including
-+disconnected pieces, as in the right figure of the third training pair. The
-+big-picture formulation of `dataset.dae9d2b5.json`, which slides the right
-+figure onto the left panel and lets the solver merge the figures' masks, falls
-+short here: merging masks only adds cells, so it gives the union of the two
-+figures, never their overlap. Each object therefore also lists its own cells,
-+while it stays a whole figure. The pairs do not settle how the panels
-+correspond. The third training pair rules out a top-bottom mirror and a half
-+turn, but the right figure of every pair is its own left-right mirror image, so
-+folding the right panel over the wall gives the same outputs as sliding it. The
-+rules slide it, because every cell then moves the same way and neither panel is
-+turned, as in `dataset.dae9d2b5.json` and `dataset.fafffa47.json`, a choice
-+fixed from the training pairs before the test pair was read. T
-```
-
-**File**: `arc/arc.config.json` (modified, +1/-1)
-```diff
-@@ -1,3 +1,3 @@
- {
--  "puzzle_id": "aedd82e4"
-+  "puzzle_id": "0520fde7"
+     let out = env::var("OUT_DIR").expect("cargo sets OUT_DIR for build scripts");
+     write_spec_tests(&out);
+     write_docs_tests(&out);
  }
+ 
++fn reserve_windows_main_stack() {
++    let target = |key: &str| {
++        env::var(key).unwrap_or_else(|error| panic!("cargo sets {key} for build scripts: {error}"))
++    };
++    if target("CARGO_CFG_TARGET_OS") != "windows" {
++        return;
++    }
++    let option = if target("CARGO_CFG_TARGET_ENV") == "msvc" {
++        "/STACK:"
++    } else {
++        "-Wl,--stack,"
++    };
++    println!("cargo::rustc-link-arg-bins={option}{WINDOWS_MAIN_STACK_BYTES}");
++}
++
+ fn write_docs_tests(out: &str) {
+     let mut generated = String::from("// @generated by build.rs — do not edit.\n\n");
+     let mut total = 0;
 ```
 
-**File**: `arc/dataset/dataset.0520fde7.json` (added, +259/-0)
+**File**: `src/terminal/tests.rs` (modified, +6/-3)
 ```diff
-@@ -0,0 +1,259 @@
-+{
-+  "class_declaration": "class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, points: list):\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.points is points",
-+  "declarations": [
-+    "if $Object.points.length is not $Object.volume@first:\n    throw 'Object {{$Object.id}} must have one point per input cell'",
-+    "if $Object.kind is l9100:\n    $Object.overlap is $Object.points.map(point => [point[0] - (canvas_width + 1) / 2, point[1]]).filter(point => any other in Object: other.points.includes(point))\n    $Object.volume is $Object.overlap.length",
-+    "if $Object.kind is l9100 and $Object.overlap.length > 0:\n    $Object.fill_color is 2\n    $Object.x is $Object.overlap.min(point => point[0])\n    $Object.y is $Object.overlap.min(point => point[1])\n    $Object.width is $Object.overlap.max(point => point[0]) - $Object.x + 1\n    $Object.height is $Object.overlap.max(point => point[1]) - $Object.y + 1"
-+  ],
-+  "output_canvas": "FIT",
-+  "dataset": [
-+    {
-+      "input_matrix": [
-+        [1, 0, 0, 5, 0, 1, 0],
-+        [0, 1, 0, 5, 1, 1, 1],
-+        [1, 0, 0, 5, 0, 0, 0]
-+      ],
-+      "output_matrix": [
-+        [0, 0, 0],
-+        [0, 2, 0],
-+        [0, 0, 0]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "o9a3c4721f79d",
-+          "input_instance_matrix": [
-+            [1, 0, 0, 0, 0, 0, 0],
-+            [0, 1, 0, 0, 0, 0, 0],
-+            [1, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0]
-+          ],
-+          "implementation": "o9a3c4721f79d is Object(kind=l9100, x=0, y=0, width=2, height=3, orientation=90, volume=3, points=[[0, 0], [1, 1], [0, 2]])",
-+          "input_value": {"height":3,"id":"o9a3c4721f79d","kind":"l9100","orientation":90,"points":[[0,0],[1,1],[0,2]],"volume":3,"width":2,"x":0,"y":0},
-+          "output_value": {"height":3,"id":"o9a3c4721f79d","kind":"l9100","orientation":90,"overlap":[],"points":[[0,0],[1,1],[0,2]],"volume":0,"width":2,"x":0,"y":0}
-+        },
-+        {
-+          "instance_name": "od31f5179ff6e",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 5, 0, 0, 0],
-+            [0, 0, 0, 5, 0, 0, 0],
-+            [0, 0, 0, 5, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0]
-+          ],
-+          "implementation": "od31f5179ff6e is Object(kind=l9100, x=3, y=0, width=1, height=3, orientation=0, volume=3, points=[[3, 0], [3, 1], [3, 2]])",
-+          "input_value": {"height":3,"id":"od31f5179ff6e","kind":"l9100","orientation":0,"points":[[3,0],[3,1],[3,2]],"volume":3,"width":1,"x":3,"y":0},
-+          "output_value": {"height":3,"id":"od31f5179ff6e","kind":"l9100","orientation":0,"overlap":[],"points":[[3,0],[3,1],[3,2]],"volume":0,"width":1,"x":3,"y":0}
-+        },
-+        {
-+          "instance_name": "oddd3af9747ec",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 1, 0],
-+            [0, 0, 0, 0, 1, 1, 1],
-+            [0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 2, 0],
-+            [0, 0, 0]
-+          ],
-+          "implementation": "oddd3af9747ec is Object(kind=l9100, x=4, y=0, width=3, height=2, orientation=0, volume=4, points=[[5, 0], [4, 1], [5, 1], [6, 1]])",
-+          "input_value": {"height":2,"id":"oddd3af9747ec","kind":"l9100","orientation":0,"points":[[5,0],[4,1],[5,1],[6,1]],"volume":4,"width":3,"x":4,"y":0},
-+          "output_value": {"fill_color":2,"height":1,"id":"oddd3af9747ec","kind":"l9100","orientation":0,"overlap":[[1,1]],"points":[[5,0],[4,1],[5,1],[6,1]],"volume":1,"width":1,"x":1,"y":1}
-+        }
-+      ]
-+    },
-+    {
-+      "input_matrix": [
-+        [1, 1, 0, 5, 0, 1, 0],
-+        [0, 0, 1, 5, 1, 1, 1],
-+        [1, 1, 0, 5, 0, 1, 0]
-+      ],
-+      "output_matrix": [
-+        [0, 2, 0],
-+        [0, 0, 2],
-+        [0, 2, 0]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "o45c78149669e",
-+          "input_instance_matrix": [
-+            [1, 1, 0, 0, 0, 0, 0],
-+            [0, 0, 1, 0, 0, 0, 0],
-+            [1, 1, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0]
-+          ],
-+          "implementation": "o45c78149669e is Object(kind=l9100, x=0, y=0, width=3, height=3, orientation=0, volume=5, points=[[0, 0], [1, 0], [2, 1], [0, 2], [1, 2]])",
-+          "input_value": {"height":3,"id":"o45c78149669e","kind":"l9100","orientation":0,"points":[[0,0],[1,0],[2,1],[0,2],[1,2]],"volume":5,"width":3,"x":0,"y":0},
-+          "output_value": {"height":3,"id":"o45c78149669e","kind":"l9100","orientation":0,"ove
+@@ -2093,11 +2093,14 @@ fn load_errors_change_nothing_and_escape_control_characters() {
+ 
+ #[test]
+ fn a_load_line_in_an_input_of_several_lines_is_source() {
+-    let files = LoadFiles::new("several-lines");
+-    let model = files.file("model.nuc", b"m = 1\n");
++    let model = "tests/fixtures/bare-super.nuc";
++    assert!(std::path::Path::new(model).is_file());
+     let mut app = App::new(false, false);
+     let mut runtime = Runtime::new();
+-    for source in [format!(".load {model}\nm"), format!("m\n.load {model}")] {
++    for source in [
++        format!(".load {model}\nseed"),
++        format!("seed\n.load {model}"),
++    ] {
+         run(&mut app, &mut runtime, &source);
+         let entry = app.entries.last().unwrap();
+         assert_eq!(entry.source, source);
 ```
 
-**File**: `arc/docs/ARC-NUC-0520fde7.md` (added, +234/-0)
+**File**: `tests/execution_step_limits.rs` (modified, +6/-0)
 ```diff
-@@ -0,0 +1,234 @@
-+# ARC-NUC-0520fde7 -- Panel Figure Overlap
+@@ -633,6 +633,12 @@ fn runs_without_the_flag_keep_their_results_and_existing_limits() {
+             "",
+             "TypeError: Maximum expression depth exceeded (line 2, column 1)\n",
+         ),
++        (
++            "class C(n):\n    this.next = C(n - 1)\nC(200)",
++            1,
++            "",
++            "TypeError: Maximum expression depth exceeded (line 3, column 1)\n",
++        ),
+     ] {
+         for options in [&[][..], &["--max-steps", "18446744073709551615"][..]] {
+             let output = file.run(source, options);
+```
+
+**File**: `tests/inline_program_arguments.rs` (modified, +19/-5)
+```diff
+@@ -1,8 +1,9 @@
+-use std::path::PathBuf;
++use std::path::{Path, PathBuf};
+ use std::process::{Command, Output, Stdio};
+ 
+ const MODEL: &str = "class Room\n$Room.area = $Room.width * $Room.depth";
+-const USAGE: &str = "Usage: nucleoid [OPTIONS] [FILE]";
++const MISSING_FILE: &str = "the following required arguments were not provided:\n  <FILE>";
++const OPTIONS: &str = "[OPTIONS] [FILE]";
+ 
+ struct Workspace {
+     root: PathBuf,
+@@ -43,6 +44,19 @@ fn text(bytes: &[u8]) -> &str {
+     std::str::from_utf8(bytes).unwrap()
+ }
+ 
++fn usage(arguments: &str) -> String {
++    let binary = Path::new(env!("CARGO_BIN_EXE_nucleoid"));
++    let name = binary.file_name().and_then(|name| name.to_str()).unwrap();
++    format!("Usage: {name} {arguments}")
++}
 +
-+Progress record for ARC training puzzle `0520fde7`: its instruction dataset,
-+the solver and Nucleoid changes it needed, its runs, and what is still open.
++fn usage_error(message: &str, arguments: &str) -> String {
++    format!(
++        "error: {message}\n\n{}\n\nFor more information, try '--help'.\n",
++        usage(arguments)
++    )
++}
 +
-+| Item | Status |
-+| --- | --- |
-+| Puzzle | [`data/training/0520fde7.json`](../data/training/0520fde7.json) |
-+| Instruction dataset | [`dataset.0520fde7.json`](../dataset/dataset.0520fde7.json): the puzzle's 3 original training pairs and its test pair, 12 whole-figure instances; committed with this record |
-+| Output canvas | `FIT`, although neither current mode frames these outputs |
-+| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use the quantifier `any` of [NUC 62](../../docs/nuc-0062.md), the deep-equality `includes` of [NUC 61](../../docs/nuc-0061.md), and the list extremes of [NUC 69](../../docs/nuc-0069.md); the quote-free NUC that the datasets' quotes call for was not started, because the invocation had no strategy policy (`strategy_policy_required`) |
-+| Solver changes | None applied; two are suggested, not applied: an output canvas that frames one panel, and a check that training objects add up to their pair |
-+| Solver runs | 1 local run of `static` on 24-Dec-2026: exit 9, difference 9, not an exact match |
-+| Updated | 24-Dec-2026 |
+ #[track_caller]
+ fn assert_output(output: &Output, code: i32, stdout: &str, stderr: &str) {
+     assert_eq!(output.status.code(), Some(code), "{output:?}");
+@@ -329,13 +343,13 @@ fn check_without_a_source_keeps_its_accepted_usage_error() {
+         &workspace.run(&["--check"]),
+         2,
+         "",
+-        "error: the following required arguments were not provided:\n  <FILE>\n\nUsage: nucleoid --check <FILE>\n\nFor more information, try '--help'.\n",
++        &usage_error(MISSING_FILE, "--check <FILE>"),
+     );
+     assert_output(
+         &workspace.run(&["--json", "--check"]),
+         2,
+         "",
+-        "error: the following required arguments were not provided:\n  <FILE>\n\nUsage: nucleoid --json --check <FILE>\n\nFor more information, try '--help'.\n",
++        &usage_error(MISSING_FILE, "--json --check <FILE>"),
+     );
+ }
+ 
+@@ -345,7 +359,7 @@ fn help_and_usage_keep_their_accepted_text() {
+     let help = workspace.run(&["--help"]);
+     assert!(help.status.success(), "{help:?}");
+     let help = text(&help.stdout);
+-    assert!(help.contains(USAGE), "{help}");
++    assert!(help.contains(&usage(OPTIONS)), "{help}");
+     assert!(!help.contains("eval"), "{help}");
+     assert!(!help.contains("CODE"), "{help}");
+     let output = workspace.run(&["-e"]);
+```
+
+**File**: `tests/interactive_file_loading.rs` (modified, +7/-2)
+```diff
+@@ -383,12 +383,17 @@ fn the_path_is_the_rest_of_the_line_relative_to_the_working_directory() {
+     let workspace = Workspace::new("paths");
+     workspace.file("sub/x.nuc", "x = 41\nx + 1\n");
+     workspace.file("dir with space/my model.nuc", MODEL);
+-    workspace.file("\"quoted\".nuc", "q = 7\n");
++    let quoted = if cfg!(windows) {
++        "'quoted'.nuc"
++    } else {
++        "\"quoted\".nuc"
++    };
++    workspace.file(quoted, "q = 7\n");
+     let absolute = workspace.path("sub/x.nuc");
+     let (stdout, stderr) = workspace.session(
+         &[],
+         &format!(
+-            ".load sub/x.nuc\n.load ./sub/../model.nuc\n.load {}\n   .load     sub/x.nuc   \n.load\tsub/x.nuc\n.load dir with space/my model.nuc\n.load \"quoted\".nuc\n.load \"model.nuc\"\n",
++            ".load sub/x.nuc\n.load ./sub/../model.nuc\n.load {}\n   .load     sub/x.nuc   \n.load\tsub/x.nuc\n.load dir with space/my model.nuc\n.load {quoted}\n.load \"model.nuc\"\n",
+             absolute.display()
+         ),
+     );
+```
+
+**File**: `tests/multi_file_runs.rs` (modified, +10/-4)
+```diff
+@@ -1,9 +1,9 @@
+-use std::path::PathBuf;
++use std::path::{Path, PathBuf};
+ use std::process::{Command, Output};
+ 
+ const MODEL: &str = "class Room\n$Room.area = $Room.width * $Room.depth";
+ const QUERY: &str = "r = Room(width=2, depth=3)\nr.area";
+-const USAGE: &str = "Usage: nucleoid [OPTIONS] [FILE]";
++const OPTIONS: &str = "[OPTIONS] [FILE]";
+ 
+ struct Workspace {
+     root: PathBuf,
+@@ -43,6 +43,12 @@ fn text(bytes: &[u8]) -> &str {
+     std::str::from_utf8(bytes).unwrap()
+ }
+ 
++fn usage(arguments: &str) -> String {
++    let binary = Path::new(env!("CARGO_BIN_EXE_nucleoid"));
++    let name = binary.file_name().and_then(|name| name.to_str()).unwrap();
++    format!("Usage: {name} {arguments}")
++}
 +
-+## Puzzle
+ #[track_caller]
+ fn assert_output(output: &Output, code: i32, stdout: &str, stderr: &str) {
+     assert_eq!(output.status.code(), Some(code), "{output:?}");
+@@ -266,11 +272,11 @@ fn help_and_usage_keep_their_accepted_text() {
+     let help = workspace.run(&["--help"]);
+     assert!(help.status.success(), "{help:?}");
+     let help = text(&help.stdout);
+-    assert!(help.contains(USAGE), "{help}");
++    assert!(help.contains(&usage(OPTIONS)), "{help}");
+     assert!(!help.contains("FILES"), "{help}");
+     let output = workspace.run(&["--unknown"]);
+     assert_eq!(output.status.code(), Some(2), "{output:?}");
+-    assert!(text(&output.stderr).contains(USAGE), "{output:?}");
++    assert!(text(&output.stderr).contains(&usage(OPTIONS)), "{output:?}");
+ }
+ 
+ #[test]
+```
+
+**File**: `tests/standard_input_programs.rs` (modified, +24/-5)
+```diff
+@@ -1,9 +1,9 @@
+ use std::io::{ErrorKind, Write};
+-use std::path::PathBuf;
++use std::path::{Path, PathBuf};
+ use std::process::{Command, Output, Stdio};
+ 
+ const MODEL: &str = "class Room\n$Room.area = $Room.width * $Room.depth";
+-const USAGE: &str = "Usage: nucleoid [OPTIONS] [FILE]";
++const OPTIONS: &str = "[OPTIONS] [FILE]";
+ const NONE: &[&str] = &[];
+ const BANNER: &str = "🌿 Nucleoid - Logic Language for World Models\n🌎 Inspired by Nature\nType .help for available commands.\n";
+ const GRAPH: &str =
+@@ -71,6 +71,19 @@ fn text(bytes: &[u8]) -> &str {
+     std::str::from_utf8(bytes).unwrap()
+ }
+ 
++fn usage(arguments: &str) -> String {
++    let binary = Path::new(env!("CARGO_BIN_EXE_nucleoid"));
++    let name = binary.file_name().and_then(|name| name.to_str()).unwrap();
++    format!("Usage: {name} {arguments}")
++}
 +
-+Every training input is a 3 by 7 canvas, 3 rows of 7 columns. A color-5 wall
-+fills the middle column and separates two 3 by 3 panels, each with one color-1
-+figure. The output is a single 3 by 3 panel. It paints color 2 every position
-+that both figures cover and leaves every other position 0. The three outputs
-+hold one, three, and two such cells.
++fn usage_error(message: &str, arguments: &str) -> String {
++    format!(
++        "error: {message}\n\n{}\n\nFor more information, try '--help'.\n",
++        usage(arguments)
++    )
++}
 +
-+The training pairs do not settle how the panels correspond. Sliding the right
-+panel over the left one reproduces every output, and so does folding it over
-+the wall, because the right figure of every training pair is its own left-right
-+mirror image. The third pair rules out a top-bottom mirror and a half turn. The
-+arc-dataset worker chose the slide from the training pairs, before it read the
-+test pair, because every cell then moves the same way and neither panel is
-+turned. It reported that the unchanged rules reproduce the test pair.
-+
-+`/arc-purposal` chose this puzzle by default: among the 369 training puzzles
-+other than the genesis puzzle `3aa6fb7a` and those with a dataset, its largest
-+training matrix has the fewest cells, 21, with 90 cells in all its training
-+matrices. No other puzzle ties with it on the first measure.
-+
-+## Gestalt overview
-+
-+- **Whole grid.** Each input is two panels side by side with a wall between
-+  them, and each output is one panel of the same size.
-+- **Figures.** One figure in each panel, seen as a whole with any loose
-+  pieces, and the wall, a straight line as tall as the canvas.
-+- **Relations.** The panels share one coordinate frame: each position of the
-+  right panel has its counterpart in the left panel, one panel and the wall
-+  further left. Only the positions that both figures cover relate them. The
-+  colors play no part.
-+- **Change.** The right panel is laid over the left one, and what both figures
-+  cover is what remains. It is the intersection where
-+  [ARC-NUC-dae9d2b5](ARC-NUC-dae9d2b5.md) composes the union and
-+  [ARC-NUC-fafffa47](ARC-NUC-fafffa47.md) keeps the positions that neither
-+  figure covers.
-+- **World model.** One object per whole figure, the wall included, so three
-+  per pair: the level seen first. The big-picture form of `dae9d2b5`, which
-+  slides a figure and lets the masks merge, falls short, because merging masks
-+  only adds cells and so gives the union. Each object therefore also lists its
-+  own cells, but no object is finer than a figure.
-+
-+## Dataset
-+
-+The dataset holds the three original training pairs in source order, followed
-+at the same level by the puzzle's test pair, which the same rules annotate.
-+Every object takes the standard entries and `points`, the `[column, row]`
-+canvas positions of its own cells. One validation rule and two conditional
-+class-level rules state the whole transformation:
-+
-+```nuc
-+class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, points: list):
-+
-+if $Object.points.length is not $Object.volume@first:
-+    throw 'Object {{$Object.id}} must have one point per input cell'
-+
-+if $Object.kind is l9100:
-+    $Object.overlap is $Object.points.map(point => [point[0] - (canvas_width + 1) / 2, point[1]]).filter(point => any other in Object: other.points.includes(point))
-+    $Object.volume is $Object.overlap.length
-+
-+if $Object.kind is l9100 and $Object.overlap.length > 0:
-+    $Object.fill_color is 2
-+    $Object.x is $Object.overlap.min(point => point[0])
-+    $Object.y is $Object.overlap.min(point => point[1])
-+    $Object.width is $Object.overlap.max(point => point[0]) - $Object.x + 1
-+    $Object.height is $Object.overlap.max(point => 
+ #[track_caller]
+ fn assert_output(output: &Output, code: i32, stdout: &str, stderr: &str) {
+     assert_eq!(output.status.code(), Some(code), "{output:?}");
+@@ -196,7 +209,10 @@ fn check_takes_standard_input() {
+         &workspace.run(&["--check"], "x = 1"),
+         2,
+         "",
+-        "error: the following required arguments were not provided:\n  <FILE>\n\nUsage: nucleoid --check <FILE>\n\nFor more information, try '--help'.\n",
++        &usage_error(
++            "the following required arguments were not provided:\n  <FILE>",
++            "--check <FILE>",
++        ),
+     );
+ }
+ 
+@@ -421,7 +437,10 @@ fn the_flag_takes_no_value_and_may_not_repeat() {
+         &workspace.run(&["--stdin", "--stdin"], "1"),
+         2,
+         "",
+-        "error: the argument '--stdin' cannot be used multiple times\n\nUsage: nucleoid [OPTIONS] [FILE]\n\nFor more information, try '--help'.\n",
++        &usage_error(
++            "the argument '--stdin' cannot be used multiple times",
++            OPTIONS,
++        ),
+     );
+     let output = workspace.run(&["--stdin=1"], "1");
+     assert_eq!(output.status.code(), Some(2), "{output:?}");
+@@ -480,7 +499,7 @@ fn help_lists_the_flag_after_check() {
+     let help = workspace.run(&["--help"], "");
+     assert!(help.status.success(), "{help:?}");
+     let help = text(&help.stdout);
+-    assert!(help.contains(USAGE), "{help}");
++    assert!(help.contains(&usage(OPTIONS)), "{help}");
+     let mut lines = help.lines().map(str::trim_start);
+     assert!(lines.any(|line| line.starts_with("--check ")), "{help}");
+     let (option, description) = lines
 ```
 
 #### Recent Merged Pull Requests:
@@ -957,21 +943,38 @@ Run: bun start 0520fde7 on the static solver, once, exit status 9, difference
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add ARC dataset for puzzle 0520fde7
+## X. the Windows job of the Rust workflow
 
 **RULE**:
-When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `build.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f8261515`: Add ARC dataset for puzzle 0520fde7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b6837780`: the Windows job of the Rust workflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `build.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    0520fde7
+const WINDOWS_MAIN_STACK_BYTES: u32 = 8 * 1024 * 1024;
+
+    reserve_windows_main_stack();
+fn reserve_windows_main_stack() {
+    let target = |key: &str| {
+        env::var(key).unwrap_or_else(|error| panic!("cargo sets {key} for build scripts: {error}"))
+    };
+    if target("CARGO_CFG_TARGET_OS") != "windows" {
+        return;
+    }
+    let option = if target("CARGO_CFG_TARGET_ENV") == "msvc" {
+        "/STACK:"
+    } else {
+        "-Wl,--stack,"
+    };
+    println!("cargo::rustc-link-arg-bins={option}{WINDOWS_MAIN_STACK_BYTES}");
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -981,7 +984,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f8261515` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b6837780` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

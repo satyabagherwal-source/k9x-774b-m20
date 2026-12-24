@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T16:11:06.656Z",
+  "last_updated": "2026-12-24T16:26:41.808Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1535,14 +1535,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "90b7e3b08e09140b9fe8efd15de383b9a57acf7d3f5de93892dbd0bcb5378627",
-      "verified_at": "2026-12-19T18:09:25.350Z",
+      "content_hash": "90f6882f99c42a5326ec7be2b011c61f98b308ca61da9110405f660504458845",
+      "verified_at": "2026-12-24T16:26:23.251Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T18:09:25.350Z"
+      "last_updated": "2026-12-24T16:26:23.251Z"
     },
     "nomic-ai/nomic-embed-text-v1.5": {
       "repository": "nomic-ai/nomic-embed-text-v1.5",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "983c072d1c2a1e407f68f2d9efa992541f2fe7806461d441ce6a96cf7e9c396a",
-      "verified_at": "2026-12-24T15:15:51.060Z",
+      "content_hash": "8bab9dd91a645c282cca93e479d8414003b9c3321b12dea824d29e8b70ca9ed1",
+      "verified_at": "2026-12-24T16:26:41.807Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T15:15:51.060Z"
+      "last_updated": "2026-12-24T16:26:41.807Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -8256,14 +8256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ydb-platform-ydb",
-      "content_hash": "dd38bf29d55c488335f6c20ecd30bd9f7b38a926df0daa00307bd2e82c6b510e",
-      "verified_at": "2026-12-23T00:46:49.770Z",
+      "content_hash": "71b54dc53c0fa98941fd005fad82f6262b32cac9ede3606d77c56617aa0ee4df",
+      "verified_at": "2026-12-24T16:26:40.832Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T00:46:49.770Z"
+      "last_updated": "2026-12-24T16:26:40.832Z"
     },
     "arco-design/arco-design-vue": {
       "repository": "arco-design/arco-design-vue",

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source**: github ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
-> **Source Version**: `b809d5f4`  
+> **Source Version**: `165fbb10`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T00:46:47.608Z  
+> **Timestamp**: 2026-12-24T16:26:38.873Z  
 > **Learning ID**: `learn-github-ydb-platform-ydb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T00:46:47.601Z  
+> **Harvest Timestamp**: 2026-12-24T16:26:38.868Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2065,762 +2065,480 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a9920d48` (2026-12-22)
-**Commit Message**: YDBBUGS-1465 [cs bulkupsert] [arrow] Validate Decimal precision and fix crashes when formatting invalid values (#64047)
+### Incident Patch 1: `43d39f1c` (2026-12-24)
+**Commit Message**: Suppress gRPC timer thread leaks in stripped TSAN binaries (#64701)
 
-**File**: `ydb/core/grpc_services/rpc_load_rows.cpp` (modified, +49/-1)
+Co-authored-by: Artem Ermoshkin <[REDACTED_EMAIL]>
+
+**File**: `ydb/public/sdk/cpp/src/library/grpc/client/tsan.supp` (modified, +2/-0)
 ```diff
-@@ -9,6 +9,7 @@
- #include <ydb/core/ydb_convert/ydb_convert.h>
- 
- #include <ydb/library/aclib/user_context.h>
-+#include <ydb/library/mkql_proto/mkql_proto.h>
- 
- #include <yql/essentials/public/udf/udf_types.h>
- #include <yql/essentials/minikql/dom/yson.h>
-@@ -22,6 +23,7 @@
- #include <util/string/vector.h>
- #include <util/generic/size_literals.h>
- #include <algorithm>
-+#include <cstring>
- 
- namespace NKikimr {
- namespace NGRpcService {
-@@ -602,7 +604,8 @@ class TUploadColumnsRPCPublic : public NTxProxy::TUploadRowsBase<NKikimrServices
-     bool ValidateInputBatch(TString& errorMessage) {
-         return ValidateNotNullColumns(errorMessage) &&
-             ValidateUtf8(errorMessage) &&
--            (!IsBulkUpsertValidationEnabled() || ValidateTemporalColumns(errorMessage));
-+            (!IsBulkUpsertValidationEnabled() ||
-+                (ValidateTemporalColumns(errorMessage) && ValidateDecimal(errorMessage)));
-     }
- 
-     template <typename TYdb, typename TArray>
-@@ -702,6 +705,51 @@ class TUploadColumnsRPCPublic : public NTxProxy::TUploadRowsBase<NKikimrServices
-         return true;
-     }
- 
-+    bool ValidateDecimal(TString& errorMessage) {
-+        if (!Batch) {
-+            return true;
-+        }
-+
-+        for (const auto& [columnName, columnType] : YdbSchema) {
-+            if (columnType.GetTypeId() != NScheme::NTypeIds::Decimal) {
-+                continue;
-+            }
-+
-+            const auto column = Batch->GetColumnByName(columnName);
-+            if (!column) {
-+                if (GetSourceType() == EUploadSource::CSV && GetCsvSettings().header()) {
-+                    continue;
-+                }
-+                errorMessage = "Missing Decimal column: " + columnName;
-+                return false;
-+            }
-+
-+            if (column->type_id() != arrow::Type::FIXED_SIZE_BINARY ||
-+                static_cast<const arrow::FixedSizeBinaryType&>(*column->type()).byte_width() != sizeof(NYql::NDecimal::TInt128)) {
-+                errorMessage = Sprintf("Unexpected Arrow type %s for Decimal column '%s'",
-+                    column->type()->ToString().c_str(), columnName.c_str());
-+                return false;
-+            }
-+
-+            const auto& values = static_cast<const arrow::FixedSizeBinaryArray&>(*column);
-+            const auto& decimalType = columnType.GetDecimalType();
-+            for (i64 row = 0; row < values.length(); ++row) {
-+                if (values.IsNull(row)) {
-+                    continue;
-+                }
-+
-+                NYql::NDecimal::TInt128 value;
-+                std::memcpy(&value, values.GetValue(row), sizeof(value));
-+                if (!NMiniKQL::IsValidDecimal(decimalType.GetPrecision(), value)) {
-+                    errorMessage = TStringBuilder() << "Decimal value out of range in column " << columnName << " at row " << row;
-+                    return false;
-+                }
-+            }
-+        }
-+
-+        return true;
-+    }
-+
-     bool ValidateNotNullColumns(TString& errorMessage) {
-         if (!Batch || NotNullColumns.empty()) {
-             return true;
+@@ -4,3 +4,5 @@
+ thread:grpc_core::Executor::SetThreading
+ thread:grpc_core::Executor::Enqueue
+ thread:start_timer_thread_and_unlock
++# Stripped binaries may only expose the caller of the static timer helper.
++thread:grpc_timer_manager_init
 ```
 
-**File**: `ydb/core/scheme/scheme_tablecell_ut.cpp` (modified, +10/-0)
+---
+
+### Incident Patch 2: `f3d082d8` (2026-12-24)
+**Commit Message**: [YDBBUGS-1477] Fix bloom indexes with mismatching numeric types. (#64516)
+
+**File**: `ydb/core/kqp/ut/olap/indexes/indexes_ut.cpp` (modified, +59/-0)
+```diff
+@@ -3525,6 +3525,11 @@ Y_UNIT_TEST(RenameLocalBloomIndex, EUseQueryService) {
+             SELECT COUNT(*) FROM `/Root/bloomEqualTypesTable` WHERE int_col = 99999
+         )", "int_col");
+ 
++        checkSkipOnAbsentEqual(R"(
++            --!syntax_v1
++            SELECT COUNT(*) FROM `/Root/bloomEqualTypesTable` WHERE ts_col = Timestamp("2024-01-04T00:00:00Z")
++        )", "ts_col");
++
+         checkSkipOnAbsentEqual(R"(
+             --!syntax_v1
+             SELECT COUNT(*) FROM `/Root/bloomEqualTypesTable` WHERE message = "missing"
+@@ -3583,6 +3588,60 @@ Y_UNIT_TEST(RenameLocalBloomIndex, EUseQueryService) {
+         )", "[[11u;]]");
+     }
+ 
++    Y_UNIT_TEST(BloomFilterEqualWithMismatchedNumericTypes) {
++        const bool UseQueryService = true;
++        auto settings = TKikimrSettings().SetColumnShardAlterObjectEnabled(true).SetWithSampleTables(false);
++        settings.AppConfig.MutableTableServiceConfig()->SetEnableOlapSink(true);
++        settings.AppConfig.MutableColumnShardConfig()->SetDisabledOnSchemeShard(false);
++        TKikimrRunner kikimr(settings);
++        auto csController = NYDBTest::TControllers::RegisterCSControllerGuard<NYDBTest::NColumnShard::TController>();
++        csController->SetOverridePeriodicWakeupActivationPeriod(TDuration::Seconds(1));
++        csController->SetOverrideLagForCompactionBeforeTierings(TDuration::Seconds(1));
++
++        ExecQuery(kikimr, UseQueryService, R"(
++            --!syntax_v1
++            CREATE TABLE `/Root/bloomInt32PredicateTable` (
++                id Int32 NOT NULL,
++                v Int64,
++                PRIMARY KEY (id),
++                INDEX idx_v_bf LOCAL USING bloom_filter ON (v) WITH (false_positive_probability = 0.01)
++            ) PARTITION BY HASH(id) WITH (STORE = COLUMN, PARTITION_COUNT = 1)
++        )");
++
++        ExecQuery(kikimr, UseQueryService, R"(
++            --!syntax_v1
++            UPSERT INTO `/Root/bloomInt32PredicateTable` (id, v) VALUES (1, 5l);
++        )");
++
++        CompactColumnTable(kikimr, "/Root/bloomInt32PredicateTable");
++        ExecQuery(kikimr, UseQueryService, R"(
++            ALTER OBJECT `/Root/bloomInt32PredicateTable` (TYPE TABLE) SET (ACTION=UPSERT_OPTIONS, SCHEME_NEED_ACTUALIZATION=`true`);
++        )");
++        csController->WaitActualization(TDuration::Seconds(10));
++
++        const TString query = R"(
++            --!syntax_v1
++            DECLARE $value AS Int32;
++            SELECT COUNT(*) FROM `/Root/bloomInt32PredicateTable` WHERE v = $value
++        )";
++        const auto countWithInt32Predicate = [&](const i32 value) {
++            auto params = kikimr.GetTableClient().GetParamsBuilder().AddParam("$value").Int32(value).Build().Build();
++            auto it = kikimr.GetTableClient().StreamExecuteScanQuery(query, params).GetValueSync();
++            UNIT_ASSERT_C(it.IsSuccess(), it.GetIssues().ToString());
++            return StreamResultToYson(it);
++        };
++
++        const intptr_t approvedBefore = csController->GetIndexesApprovedOnSelect().Val();
++        CompareYson("[[1u;]]", countWithInt32Predicate(5));
++        UNIT_ASSERT_C(csController->GetIndexesApprovedOnSelect().Val() > approvedBefore,
++            "Expected bloom index to retain the portion for an existing Int32 parameter");
++
++        const intptr_t skippedBefore = csController->GetIndexesSkippingOnSelect().Val();
++        CompareYson("[[0u;]]", countWithInt32Predicate(6));
++        UNIT_ASSERT_C(csController->GetIndexesSkippingOnSelect().Val() > skippedBefore,
++            "Expected bloom index to skip the absent Int32 parameter");
++    }
++
+     Y_UNIT_TEST(TestIndicesNotWorkingOnNotSupportedDataTypes) {
+         const bool UseQueryService = true;
+         auto settings = TKikimrSettings()
+```
+
+**File**: `ydb/core/tx/columnshard/engines/storage/indexes/bloom/meta.cpp` (modified, +108/-14)
 ```diff
 @@ -2,6 +2,7 @@
  
- #include <library/cpp/testing/unittest/registar.h>
- #include <util/generic/vector.h>
-+#include <util/stream/str.h>
+ #include <ydb/core/formats/arrow/hash/calcer.h>
+ #include <ydb/core/local_indexes/bloom/sizing.h>
++#include <ydb/core/tx/columnshard/engines/scheme/index_info.h>
+ #include <ydb/core/tx/columnshard/engines/storage/chunks/data.h>
+ #include <ydb/core/tx/columnshard/engines/storage/indexes/bits_storage/array_power2.h>
+ #include <ydb/core/tx/program/program.h>
+@@ -10,15 +11,101 @@
+ #include <ydb/library/formats/arrow/hash/xx_hash.h>
  
- #include <yql/essentials/minikql/mkql_type_ops.h>
+ #include <contrib/libs/apache/arrow/cpp/src/arrow/array/builder_primitive.h>
++#include <contrib/libs/apache/arrow/cpp/src/arrow/compute/cast.h>
++#include <contrib/libs/apache/arrow/cpp/src/arrow/type_traits.h>
+ #include <library/cpp/deprecated/atomic/atomic.h>
  
-@@ -425,6 +426,15 @@ Y_UNIT_TEST_SUITE(Scheme) {
-         UNIT_ASSERT_LT(CompareTypedCells(cell3, cell2, typeDescending), 0);
-     }
+ #include <bit>
+ #include <cmath>
++#include <limits>
  
-+    Y_UNIT_TEST(InvalidDecimalFormatting) {
-+        const NScheme::TDecimalType type(3, 1);
-+        const std::pair<ui64, i64> cell{1000, 0};
-+        TStringStream out;
-+        type.CellValueToStream(cell, out);
-+        UNIT_ASSERT_VALUES_EQUAL(out.Str(), "[invalid decimal]");
-+        UNIT_ASSERT_VALUES_EQUAL(type.CellValueToString(cell), out.Str());
-+    }
-+
-     Y_UNIT_TEST(CompareOrder) {
-         ui64 intVal42 = 42;
-         ui64 intVal51 = 51;
-```
-
-**File**: `ydb/core/scheme_types/scheme_decimal_type.cpp` (modified, +6/-2)
-```diff
-@@ -12,6 +12,8 @@
+ #define YDB_LOG_THIS_FILE_COMPONENT NKikimrServices::TX_COLUMNSHARD
  
- namespace NKikimr::NScheme {
+ namespace NKikimr::NOlap::NIndexes {
  
-+static constexpr char InvalidDecimal[] = "[invalid decimal]";
-+
- TDecimalType::TDecimalType(ui32 precision, ui32 scale)
-     : Precision(precision)
-     , Scale(scale)
-@@ -25,13 +27,15 @@ bool TDecimalType::operator==(const TDecimalType& other) const {
- } 
- 
- TString TDecimalType::CellValueToString(const std::pair<ui64, i64>& cellValue) const {
--    return NYql::NDecimal::ToString(NYql::NDecimal::FromHalfs(cellValue.first, cellValue.second),
-+    const auto value = NYql::NDecimal::ToString(NYql::NDecimal::FromHalfs(cellValue.first, cellValue.second),
-         Precision, Scale);
-+    return TString(value ? value : InvalidDecimal);
- }
- 
- void TDecimalType::CellValueToStream(const std::pair<ui64, i64>& cellValue, IOutputStream& out) const {
--    out << NYql::NDecimal::ToString(NYql::NDecimal::FromHalfs(cellValue.first, cellValue.second),
-+    const auto value = NYql::NDecimal::ToString(NYql::NDecimal::FromHalfs(cellValue.first, cellValue.second),
-         Precision, Scale);
-+    out << (value ? value : InvalidDecimal);
- }    
- 
- const std::optional<TDecimalType> TDecimalType::ParseTypeName(const TStringBuf& typeName) {
-```
-
-**File**: `ydb/services/ydb/ydb_bulk_upsert_olap_ut.cpp` (modified, +62/-0)
-```diff
-@@ -1,7 +1,9 @@
- #include "ydb_common_ut.h"
- 
-+#include <ydb/library/testlib/helpers.h>
- #include <ydb/public/sdk/cpp/include/ydb-cpp-sdk/client/result/result.h>
- #include <ydb/public/sdk/cpp/include/ydb-cpp-sdk/client/table/table.h>
-+#include <ydb/public/lib/yson_value/ydb_yson_value.h>
- 
- #include <yql/essentials/public/issue/yql_issue.h>
- #include <yql/essentials/public/issue/yql_issue_message.h>
-@@ -262,6 +264,66 @@ Y_UNIT_TEST_SUITE(YdbTableBulkUpsertOlap) {
-         }
-     }
- 
-+    Y_UNIT_TEST_TWIN(UpsertArrowDecimalPrecision, Enabled) {
-+        auto config = GetAppConfig();
-+        config.MutableColumnShardConfig()->SetEnableBulkUpsertValidation(Enabled);
-+        TKikimrWithGrpcAndRootSchema server(config);
-+        NYdb::TDriver driver(TDriverConfig().SetEndpoint("localhost:" + std::to_string(server.GetPort())));
-+        NYdb::NTable::TTableClient client(driver);
-+        auto session = client.GetSession().ExtractValueSync().GetSession();
-+        const TString tablePath = "/Root/Decimals";
-+        auto tableBuilder = client.GetTableBuilder();
-+        tableBuilder
-+            .AddNonNullableColumn("id", EPrimitiveType::Uint64)
-+            .AddNullableColumn("amount", TDecimalType(3, 1))
-+            .SetPrimaryKeyColumn("id");
-+        auto created = session.CreateTable(tablePath, tableBuilder.Build()).ExtractValueSync();
-+        UNIT_ASSERT_C(created.IsSuccess(), created.GetIssues().ToString());
-+
-+        const auto schema = arrow::schema({
-+            arrow::field("id", arrow::uint64(), false),
-+            arrow::field("amount", arrow::fixed_size_binary(16))
-+        });
-+        auto upsert = [&](std::initializer_list<std::optional<arrow::Decimal128>> coefficients) {
-+            arrow::UInt64Builder ids;
-+            arrow::FixedSizeBinaryBuilder amounts(schema->field(1)->type());
-+            for (const auto& coefficient : coefficients) {
-+                UNIT_ASSERT(ids.Append(ids.length()).ok());
-+                if (coefficient) {
-+                    UNIT_ASSERT(amounts.Append(coefficient->ToBytes()).ok());
-+                } else {
-+                    UNIT_ASSERT(amounts.AppendNull().ok());
-+                }
-+            }
-+            auto batch = arrow::RecordBatch::Make(schema, coefficients.size(),
-+                {ids.Finish().ValueOrDie(), amounts.Finish().ValueOrDie()});
-+            return client.BulkUpsert(tablePath, NYdb::NTable::EDataFormat::ApacheArrow,
-+                NArrow::SerializeBatchNoCompression(batch), NArrow::SerializeSchema(*schema)).ExtractValueSync();
-+        };
-+        auto read = [&] {
-+            auto result = session.ExecuteDataQuery("SELECT amount FROM `/Root/Decimals` ORDER BY id",
-+                NYdb::NTable::TTxControl::BeginTx().CommitTx()).ExtractValueSync();
-+            UNIT_ASSERT_C(result.IsSuccess(), result.GetIssues().ToString());
-+            return result.GetResultSet(0);
-+        };
-+
-+        auto overflow = upsert({999, 1000});
-+        if (Enabled) {
-+            UNIT_ASSERT_EQUAL_C(overflow.GetStatus(), EStatus::BAD_REQUEST, overflow.GetIssues().ToString());
-+            UNIT_ASSERT_STRING_CONTAINS(overflow.GetIssues().ToString(), "Decimal value out of range in column amount at row 1");
-+            UNIT_ASSERT_VALUES_EQUAL(read().RowsCount(), 0);
-+        } else {
-+            UNIT_ASSERT_C(overflow.IsSuccess(), overflow.GetIssues().ToString());
-+        }
-+
-+        // YDB reserves ±10^35 for infinities and 10^35 + 1 for NaN.
-+        const auto inf = arrow::Decimal128::GetScaleMultiplier(NKikimr::NScheme::DECIMAL_MAX_PRECISION);
-+        auto accepted = upsert({999, -999, std::nullopt, inf, -inf, inf + 1});
-+        UNIT_ASSERT_C(accepted.IsSuccess(), accepted.GetIssues().ToString());
-+        UNIT_ASSERT_VALUES_EQUAL(NYdb::FormatResultSetYson(read()),
-+            R"([[["99.9"]];[["-99.9"]];[#];[["inf"]];[["-inf"]];[["nan"]]])");
-+    }
-+
-     Y_UNIT_TEST(UpsertArrowDupField) {
-         TKikimrWithGrpcAndRootSchema server(GetAppConfig());
-         server.Server_->GetRuntime()->SetLogPriority(NKikimrServices::TX_COLUMNSHARD, NActors::NLog::PRI_DEBUG);
-```
-
----
-
-### Incident Patch 2: `c0e98fb0` (2026-12-22)
-**Commit Message**: fix datashard : defer async index changes until GLOBAL replication commit (2/3: split and merge) (#63698)
-
-KIKIMR-27718
-
-**File**: `ydb/core/protos/counters_datashard.proto` (modified, +2/-0)
-```diff
-@@ -539,4 +539,6 @@ enum ETxTypes {
-     TXTYPE_SYNC_SCHEME_ON_FOLLOWER = 90                   [(TxTypeOpts) = {Name: "TxSyncSchemeOnFollower"}];
-     TXTYPE_DATABASE_FREEZE = 91                           [(TxTypeOpts) = {Name: "TxDatabaseFreeze"}];
-     TXTYPE_PUBLISH_CHECKSUM_RESULT = 92                   [(TxTypeOpts) = {Name: "TxPublishChecksumResult"}];
-+    TXTYPE_READ_LOCK_CHANGE_RECORDS_PAGE = 93             [(TxTypeOpts) = {Name: "TxReadLockChangeRecordsPage"}];
-+    TXTYPE_SAVE_LOCK_CHANGE_RECORDS_PAGE = 94             [(TxTypeOpts) = {Name: "TxSaveLockChangeRecordsPage"}];
- }
-```
-
-**File**: `ydb/core/protos/tx_datashard.proto` (modified, +38/-0)
-```diff
-@@ -1098,6 +1098,44 @@ message TEvSplitTransferSnapshot {
-     // owner's LockNodeId, including broken locks that still need lifetime tracking.
-     repeated TSplitSrcLockInfo Locks = 20;
-     optional TIndexBuildUploadFence IndexBuildUploadFence = 21;
-+    optional bool TransferLockChangeRecords = 22;
-+}
-+
-+message TLockChangeRecordsCursor {
-+    optional uint64 WriteTxId = 1;
-+    optional uint64 RecordIndex = 2;
-+}
-+
-+message TLockChangeRecord {
-+    optional uint64 WriteTxId = 1;
-+    optional uint32 Kind = 2;
-+    optional NKikimrProto.TPathID PathId = 3;
-+    optional NKikimrProto.TPathID TableId = 4;
-+    optional uint64 SchemaVersion = 5;
-+    optional bytes Body = 6;
-+    optional uint64 RecordIndex = 7;
-+}
-+
-+message TLockChangeRecordsPage {
-+    repeated TLockChangeRecord Records = 1;
-+    optional TLockChangeRecordsCursor Cursor = 2;
-+}
-+
-+message TEvGetLockChangeRecords {
-+    optional uint64 DstTabletId = 1;
-+    optional TLockChangeRecordsCursor Cursor = 2;
-+    optional uint64 MaxBytes = 3;
-+}
-+
-+message TEvLockChangeRecords {
-+    enum EStatus {
-+        UNKNOWN = 0;
-+        OK = 1;
-+        WRONG_SHARD_STATE = 2;
-+    }
-+
-+    optional EStatus Status = 1;
-+    optional TLockChangeRecordsPage Page = 2;
- }
- 
- message TEvSplitTransferSnapshotAck {
-```
-
-**File**: `ydb/core/tx/datashard/datashard.cpp` (modified, +1/-1)
-```diff
-@@ -1610,7 +1610,7 @@ void TDataShard::ScheduleRemoveLockChanges(ui64 lockId) {
- }
- 
- bool TDataShard::ShouldKeepStagedIndexChanges(const NTable::TDatabase& db, const TUserTable& table, ui64 writeTxId) const {
--    return table.IsReplicated() && db.HasOpenTx(table.LocalTid, writeTxId);
-+    return table.IsReplicated() && (State == TShardState::SplitDstReceivingSnapshot || db.HasOpenTx(table.LocalTid, writeTxId));
- }
- 
- void TDataShard::ScheduleRemoveAbandonedLockChanges(const NTable::TDatabase& db) {
-```
-
-**File**: `ydb/core/tx/datashard/datashard.h` (modified, +9/-0)
-```diff
-@@ -419,6 +419,9 @@ namespace TEvDataShard {
-         EvPublishChecksumResult,
-         EvPublishChecksumResultResponse,
- 
-+        EvGetLockChangeRecords,
-+        EvLockChangeRecords,
-+
-         EvEnd
-     };
- 
-@@ -2091,6 +2094,12 @@ namespace TEvDataShard {
-         }
-     };
- 
-+    struct TEvGetLockChangeRecords : TEventPB<TEvGetLockChangeRecords,
-+        NKikimrTxDataShard::TEvGetLockChangeRecords, EvGetLockChangeRecords> {};
-+
-+    struct TEvLockChangeRecords : TEventPB<TEvLockChangeRecords,
-+        NKikimrTxDataShard::TEvLockChangeRecords, EvLockChangeRecords> {};
-+
-     struct TEvGetReplicationSourceOffsets
-         : public TEventPB<TEvGetReplicationSourceOffsets,
-                           NKikimrTxDataShard::TEvGetReplicationSourceOffsets,
-```
-
-**File**: `ydb/core/tx/datashard/datashard__init.cpp` (modified, +5/-0)
-```diff
-@@ -340,6 +340,7 @@ bool TDataShard::TTxInit::ReadEverything(TTransactionContext &txc) {
-         PRECHARGE_SYS_TABLE(Schema::ReplicationSources);
-         PRECHARGE_SYS_TABLE(Schema::ReplicationSourceOffsets);
-         PRECHARGE_SYS_TABLE(Schema::DstReplicationSourceOffsetsReceived);
-+        PRECHARGE_SYS_TABLE(Schema::LockChangeRecordsTransfers);
-         PRECHARGE_SYS_TABLE(Schema::UserTablesStats);
-         PRECHARGE_SYS_TABLE(Schema::SchemaSnapshots);
-         PRECHARGE_SYS_TABLE(Schema::Locks);
-@@ -699,6 +700,10 @@ bool TDataShard::TTxInit::ReadEverything(TTransactionContext &txc) {
-     }
- 
-     Self->ReceiveReplicationSourceOffsetsFrom.clear();
-+    if (!Self->LoadLockChangeRecordsTransfers(db)) {
-+        return false;
-+    }
-+
-     if (Self->State == TShardState::SplitDstReceivingSnapshot && txc.DB.GetScheme().GetTableInfo(Schema::DstReplicationSourceOffsetsReceived::TableId)) {
-         auto rowset = db.Table<Schema::DstReplicationSourceOffsetsReceived>().Select();
-         if (!rowset.IsReady()) {
-```
-
-**File**: `ydb/core/tx/datashard/datashard_impl.h` (modified, +45/-1)
-```diff
-@@ -202,6 +202,9 @@ class TDataShard
-     class TTxStartSplit;
-     class TTxSplitSnapshotComplete;
-     class TTxSplitReplicationSourceOffsets;
-+    class TTxReadLockChangeRecordsPage;
-+    class TTxSaveLockChangeRecordsPage;
-+    struct TLockChangeRecordsTransfersTable;
-     class TTxSplitTransferSnapshot;
-     class TTxSplitLastSnapshotReceived;
-     class TTxSplitTransferSnapshotAck;
-@@ -1033,6 +1036,15 @@ class TDataShard
-             using TColumns = TableColumns<SrcTabletId, PathOwnerId, TablePathId>;
-         };
- 
-+        struct LockChangeRecordsTransfers : Table<46> {
-+            struct SrcTabletId : Column<1, NScheme::NTypeIds::Uint64> {};
-+            struct CursorWriteTxId : Column<2, NScheme::NTypeIds::Uint64> {};
-+            struct CursorRecordIndex : Column<3, NScheme::NTypeIds::Uint64> {};
-+
-+            using TKey = TableKey<SrcTabletId>;
-+            using TColumns = TableColumns<SrcTabletId, CursorWriteTxId, CursorRecordIndex>;
-+        };
-+
-         struct UserTablesStats : Table<27> {
-             struct Tid :                 Column<1, NScheme::NTypeIds::Uint64> {};
- 
-@@ -1320,7 +1332,7 @@ class TDataShard
-             DeadlineQueue, SchemaOperations, SplitSrcSnapshots, SplitDstReceivedSnapshots, TxArtifacts, ScanProgress,
-             Snapshots, S3Uploads, S3Downloads, ChangeRecords, ChangeRecordDetails, ChangeSenders, S3UploadedParts,
-             SrcChangeSenderActivations, DstChangeSenderActivations,
--            ReplicationSourceOffsets, ReplicationSources, DstReplicationSourceOffsetsReceived,
-+            ReplicationSourceOffsets, ReplicationSources, DstReplicationSourceOffsetsReceived, LockChangeRecordsTransfers,
-             UserTablesStats, SchemaSnapshots, Locks, LockRanges, LockConflicts,
-             LockChangeRecords, LockChangeRecordDetails, ChangeRecordCommits,
-             TxVolatileDetails, TxVolatileParticipants, CdcStreamScans,
-@@ -1527,6 +1539,27 @@ class TDataShard
-     void Handle(TEvDataShard::TEvSplit::TPtr& ev, const TActorContext& ctx);
-     void Handle(TEvDataShard::TEvSplitTransferSnapshot::TPtr& ev, const TActorContext& ctx);
-     void Handle(TEvPrivate::TEvReplicationSourceOffsets::TPtr& ev, const TActorContext& ctx);
-+
-+    bool ShouldTransferLockChangeRecords(const TEvDataShard::TEvSplitTransferSnapshot& snapshot) const;
-+    bool IsLockChangeRecordsTransferRunning(ui64 srcTabletId) const;
-+    bool IsLockChangeRecordsTransferFinished(ui64 srcTabletId) const;
-+    void TransferLockChangeRecords(ui64 srcTabletId);
-+    async<NKikimrTxDataShard::TLockChangeRecordsPage> RequestLockChangeRecordsPage(ui64 srcTabletId);
-+    void SaveLockChangeRecords(
-+        NIceDb::TNiceDb& db,
-+        const google::protobuf::RepeatedPtrField<NKikimrTxDataShard::TLockChangeRecord>& records);
-+    void SaveLockChangeRecordsCursor(
-+        NIceDb::TNiceDb& db,
-+        ui64 srcTabletId,
-+        const std::optional<NKikimrTxDataShard::TLockChangeRecordsCursor>& cursor);
-+    void ApplySplitSnapshot(TEvDataShard::TEvSplitTransferSnapshot::TPtr&& ev, const TActorContext& ctx);
-+    void RemoveLockChangeRecordsTransfer(NIceDb::TNiceDb& db, ui64 srcTabletId);
-+    bool LoadLockChangeRecordsTransfers(NIceDb::TNiceDb& db);
-+
-+    void Handle(TEvDataShard::TEvGetLockChangeRecords::TPtr& ev, const TActorContext& ctx);
-+    bool IsSendingSplitSnapshotTo(ui64 dstTabletId) const;
-+    void ReplyLockChangeRecordsNotReady(TEvDataShard::TEvGetLockChangeRecords::TPtr& ev, const TActorContext& ctx);
-+
-     void Handle(TEvDataShard::TEvSplitTransferSnapshotAck::TPtr& ev, const TActorContext& ctx);
-     void Handle(TEvDataShard::TEvSplitPartitioningChanged::TPtr& ev, const TActorContext& ctx);
-     void Handle(TEvDataShard::TEvGetTableStats::TPtr& ev, const TActorContext& ctx);
-@@ -3295,6 +3328,8 @@ class TDataShard
-     bool DstSplitSchemaInitialized = false;
-     std::shared_ptr<NKikimrTxDataShard::TSplitMergeDescription> DstSplitDescription;
-     std::shared_ptr<NKikimrTxDataShard::TSplitMergeDescription> SrcSplitDescription;
-+    using TLockChangeRecordKey = std::pair<ui64, ui64>;
-+    THashMap<TLockChangeRecordKey, ui64> SrcSplitDstTabletIdByLockChangeRecord;
-     THashSet<TActorId> SrcAckSplitTo;
-     THashMap<TActorId, THashSet<ui64>> SrcAckPartitioningChangedTo;
-     const ui32 SysTablesToTransferAtSplit[4] = {
-@@ -3796,6 +3831,13 @@ class TDataShard
-     THashMap<ui64, TReplicationSourceOffsetsReceiveState> ReceiveReplicationSourceOffsetsFrom;
-     THashMap<ui64, TSerializedTableRange> SrcTabletToRange;
- 
-+    struct TLockChangeRecordsTransfer {
-+        std::optional<NKikimrTxDataShard::TLockChangeRecordsCursor> Cursor = NKikimrTxDataShard::TLockChangeRecordsCursor();
-+        TEvDataShard::TEvSplitTransferSnapshot::TPtr Snapshot;
-+    };
-+
-+    THashMap<ui64, TLockChangeRecordsTransfer> LockChangeRecordsTransfers;
-+
-     friend class TReplicationSourceOffsetsDb;
-     friend class TReplicationSourceState;
-     friend class TReplicatedTableState;
-@@ -4106,6 +4148,8 @@ class TData
-```
-
-**File**: `ydb/core/tx/datashard/datashard_split_dst.cpp` (modified, +16/-0)
-```diff
-@@ -555,6 +555,7 @@ class TDataShard::TTxSplitTransferSnapshot : public NTabletFlatExecutor::TTransa
-         // Persist the fact that the snapshot has been received, so that duplicate event can be ignored
-         db.Table<Schema::SplitDstReceivedSnapshots>().Key(srcTabletId).Update();
-         Self->ReceiveSnapshotsFrom.erase(srcTabletId);
-+        Self->RemoveLockChangeRecordsTransfer(db, srcTabletId);
- 
-         if (record.GetWaitForActivation()) {
-             Self->ReceiveActivationsFrom.insert(srcTabletId);
-@@ -940,6 +941,21 @@ void TDataShard::Handle(TEvDataShard::TEvInitSplitMergeDestination::TPtr& ev, co
- }
- 
- void TDataShard::Handle(TEvDataShard::TEvSplitTransferSnapshot::TPtr& ev, const TActorContext& ctx) {
-+    const ui64 srcTabletId = ev->Get()->Record.GetSrcTabletId();
-+    if (IsLockChangeRecordsTransferRunning(srcTabletId)) {
-+        auto& snapshot = LockChangeRecordsTransfers[srcTabletId].Snapshot;
-+        if (ev->Get()->Record.GetSrcTabletGeneration() >= snapshot->Get()->Record.GetSrcTabletGeneration()) {
-+            snapshot = std::move(ev);
-+        }
-+    } else if (ShouldTransferLockChangeRecords(*ev->Get())) {
-+        LockChangeRecordsTransfers[srcTabletId].Snapshot = std::move(ev);
-+        TransferLockChangeRecords(srcTabletId);
-+    } else {
-+        ApplySplitSnapshot(std::move(ev), ctx);
-+    }
-+}
-+
-+void TDataShard::ApplySplitSnapshot(TEvDataShard::TEvSplitTransferSnapshot::TPtr&& ev, const TActorContext& ctx) {
-     const auto* msg = ev->Get();
-     const ui64 srcTabletId = msg->Record.GetSrcTabletId();
-     const ui64 srcTabletGen = msg->Record.GetSrcTabletGeneration();
-```
-
-**File**: `ydb/core/tx/datashard/datashard_split_dst_lock_change_records.cpp` (added, +232/-0)
-```diff
-@@ -0,0 +1,232 @@
-+#include "datashard_impl.h"
-+
-+#include <ydb/core/base/tablet_pipecache.h>
-+#include <ydb/core/tablet_flat/tablet_flat_executor.h>
-+#include <ydb/library/actors/async/continuation.h>
-+#include <ydb/library/actors/async/sleep.h>
-+#include <ydb/library/actors/async/timeout.h>
-+#include <ydb/library/actors/async/wait_for_event.h>
-+
-+#define YDB_LOG_THIS_FILE_COMPONENT NKikimrServices::TX_DATASHARD
-+
-+namespace NKikimr {
-+namespace NDataShard {
-+
 +namespace {
 +
-+constexpr TDuration LockChangeRecordsRequestTimeout = TDuration::Seconds(10);
-+constexpr TDuration LockChangeRecordsNotReadyRetryInterval = TDuration::Seconds(1);
-+
-+}
-+
-+struct TDataShard::TLockChangeRecordsTransfersTable {
-+    using TTable = Schema::LockChangeRecordsTransfers;
-+
-+    // Transfer state of a source tablet:
-+    // - no row: no page is saved yet, or the split snapshot is already applied;
-+    // - row with a cursor: the next page starts at the cursor;
-+    // - row with a null cursor: all pages are saved, the split snapshot is not applied yet.
-+    using TCursors = THashMap<ui64, std::optional<NKikimrTxDataShard::TLockChangeRecordsCursor>>;
-+
-+    static std::optional<TCursors> Select(NIceDb::TNiceDb& db) {
-+        TCursors cursors;
-+        if (!db.HaveTable<TTable>()) {
-+            return cursors;
-+        }
-+        auto rows = db.Table<TTable>().Select();
-+        if (!rows.IsReady()) {
-+            return std::nullopt;
-+        }
-+        while (!rows.EndOfSet()) {
-+            cursors[rows.GetValue<TTable::SrcTabletId>()] = ReadCursor(rows);
-+            if (!rows.Next()) {
-+                return std::nullopt;
-+            }
-+        }
-+        return cursors;
-+    }
-+
-+    static void WriteCursor(
-+            NIceDb::TNiceDb& db,
-+            ui64 srcTabletId,
-+            const std::optional<NKikimrTxDataShard::TLockChangeRecordsCursor>& cursor)
-+    {
-+        if (cursor) {
-+            db.Table<TTable>().Key(srcTabletId).Update(
-+                NIceDb::TUpdate<TTable::CursorWriteTxId>(cursor->GetWriteTxId()),
-+                NIceDb::TUpdate<TTable::CursorRecordIndex>(cursor->GetRecordIndex()));
-+        } else {
-+            db.Table<TTable>().Key(srcTabletId).Update(
-+                NIceDb::TNull<TTable::CursorWriteTxId>(),
-+                NIceDb::TNull<TTable::CursorRecordIndex>());
-+        }
-+    }
-+
-+    static void Delete(NIceDb::TNiceDb& db, ui64 srcTabletId) {
-+        db.Table<TTable>().Key(srcTabletId).Delete();
-+    }
-+
-+private:
-+    template <typename TRowset>
-+    static std::optional<NKikimrTxDataShard::TLockChangeRecordsCursor> ReadCursor(TRowset& rows) {
-+        if (!rows.template HaveValue<TTable::CursorWriteTxId>()) {
-+            return std::nullopt;
-+        }
-+        NKikimrTxDataShard::TLockChangeRecordsCursor cursor;
-+        cursor.SetWriteTxId(rows.template GetValue<TTable::CursorWriteTxId>());
-+        cursor.SetRecordIndex(rows.template GetValue<TTable::CursorRecordIndex>());
-+        return cursor;
-+    }
++struct TFloatingScalarValue {
++    double Value;
++    int Precision;
 +};
 +
-+bool TDataShard::ShouldTransferLockChangeRecords(const TEvDataShard::TEvSplitTransferSnapshot& snapshot) const {
-+    const ui64 srcTabletId = snapshot.Record.GetSrcTabletId();
-+    return snapshot.Record.GetTransferLockChangeRecords()
-+        && ReceiveSnapshotsFrom.contains(srcTabletId)
-+        && !IsLockChangeRecordsTransferFinished(srcTabletId);
++std::optional<TFloatingScalarValue> GetFloatingScalarValue(const std::shared_ptr<arrow::Scalar>& scalar) {
++    std::optional<TFloatingScalarValue> result;
++    NArrow::SwitchType(scalar->type->id(), [&](const auto& type) {
++        using T = typename std::decay_t<decltype(type)>::T;
++        if constexpr (arrow::is_physical_floating_type<T>::value) {
++            using TScalar = typename arrow::TypeTraits<T>::ScalarType;
++            result = TFloatingScalarValue{ static_cast<double>(static_cast<const TScalar&>(*scalar).value),
++                std::numeric_limits<typename T::c_type>::digits };
++        }
++        return true;
++    });
++    return result;
 +}
 +
-+bool TDataShard::IsLockChangeRecordsTransferRunning(ui64 srcTabletId) const {
-+    const auto it = LockChangeRecordsTransfers.find(srcTabletId);
-+    return it != LockChangeRecordsTransfers.end() && it->second.Snapshot;
++std::shared_ptr<arrow::Scalar> GetOppositeFloatingZero(const std::shared_ptr<arrow::Scalar>& scalar) {
++    std::shared_ptr<arrow::Scalar> result;
++    NArrow::SwitchType(scalar->type->id(), [&](const auto& type) {
++        using T = typename std::decay_t<decltype(type)>::T;
++        if constexpr (arrow::is_physical_floating_type<T>::value) {
++            using TScalar = typename arrow::TypeTraits<T>::ScalarType;
++            const auto value = static_cast<const TScalar&>(*scalar).value;
++            if (value == 0) {
++                result = std::make_shared<TScalar>(-value);
++            }
++        }
++        return true;
++    });
++    return result;
 +}
 +
-+bool TDataShard::IsLockChangeRecordsTransferFinished(ui64 srcTabletId) const {
-+    const auto it = LockChangeRecordsTransfers.find(srcTabletId);
-+    return it != LockChangeRecordsTransfers.end() && !it->second.Cursor;
++bool IsByteHashedType(const std::shared_ptr<arrow::DataType>& type) {
++    return NArrow::SwitchType(type->id(), [](const auto& typeTag) {
++        using T = typename std::decay_t<decltype(typeTag)>::T;
++        return arrow::has_string_view<T>::value;
++    });
 +}
 +
-+class TDataShard::TTxSaveLockChangeRecordsPage : public NTabletFlatExecutor::TTransactionBase<TDataShard> {
-+    const ui64 SrcTabletId;
-+    const NKikimrTxDataShard::TLockChangeRecordsPage Page;
-+    TAsyncContinuation<void> Continuation;
++// Value with byte representation corresponding to column type
++std::shared_ptr<arrow::Scalar> GetHashableScalar(
++    const std::shared_ptr<arrow::Scalar>& value, const std::shared_ptr<arrow::DataType>& columnType) {
++    if (value->type->Equals(columnType) || (IsByteHashedType(value->type) && IsByteHashedType(columnType))) {
++        return value;
++    }
 +
-+public:
-+    TTxSaveLockChangeRecordsPage(
-+            TDataShard* ds,
-+            ui64 srcTabletId,
-+            NKikimrTxDataShard::TLockChangeRecordsPage&& page,
-+            TAsyncContinuation<void>&& continuation)
-+        : TTransactionBase(ds)
-+        , SrcTabletId(srcTabletId)
-+        , Page(std::move(page))
-+        , Continuation(std::move(continuation))
-+    {}
-+
-+    TTxType GetTxType() const override { return TXTYPE_SAVE_LOCK_CHANGE_RECORDS_PAGE; }
-+    bool IsKeyedOperation() const override { return false; }
-+
-+    bool Execute(TTransactionContext& txc, const TActorContext& ctx) override {
-+        YDB_LOG_DEBUG_CTX(ctx, "Received lock change records from srcTablet",
-+            {"tabletId", Self->TabletID()},
-+            {"srcTabletId", SrcTabletId},
-+            {"records", Page.RecordsSize()},
-+            {"finished", !Page.HasCursor()});
-+
-+        NIceDb::TNiceDb db(txc.DB);
-+        Self->SaveLockCha
-```
-
----
-
-### Incident Patch 3: `5f2d3a16` (2026-12-22)
-**Commit Message**: Backup hang fix (#64204)
-
-**File**: `ydb/core/tx/datashard/export_scan.cpp` (modified, +4/-2)
-```diff
-@@ -98,6 +98,8 @@ class TExportScan: private NActors::TActorWithExceptionHandler<NActors::IActorCa
-         if (!ev) {
-             Success = false;
-             Error = Buffer->GetError();
-+            YDB_LOG_ERROR("[Export] Failed to prepare buffer",
-+                {"error", Error});
-             return EScan::Final;
-         }
- 
-@@ -131,8 +133,8 @@ class TExportScan: private NActors::TActorWithExceptionHandler<NActors::IActorCa
- 
-         State.Set(ES_UPLOADER_READY).Reset(ES_BUFFER_SENT);
-         Spent->Alter(true);
--        if (EScan::Feed == MaybeSendBuffer()) {
--            Driver->Touch(EScan::Feed);
-+        if (const auto next = MaybeSendBuffer(); next != EScan::Sleep) {
-+            Driver->Touch(next);
-         }
-     }
- 
-```
-
-**File**: `ydb/core/tx/datashard/ut_export/export_scan_ut.cpp` (added, +91/-0)
-```diff
-@@ -0,0 +1,91 @@
-+#include <ydb/core/tx/datashard/export_scan.h>
-+
-+#include <ydb/core/tablet_flat/flat_util_misc.h>
-+#include <ydb/core/testlib/basics/appdata.h>
-+#include <ydb/core/testlib/basics/runtime.h>
-+
-+#include <library/cpp/testing/unittest/registar.h>
-+
-+namespace NKikimr::NDataShard {
-+namespace {
-+
-+class TFailingBuffer : public NExportScan::IBuffer {
-+public:
-+    void ColumnsOrder(const TVector<ui32>&) override {}
-+    bool Collect(const NTable::IScan::TRow&) override { return true; }
-+    void Clear() override {}
-+    bool IsFilled() const override { return false; }
-+    ui64 GetMemoryBytes() const override { return 0; }
-+    TString GetError() const override { return "last flush failed"; }
-+
-+    IEventBase* PrepareEvent(bool last, TStats&) override {
-+        Y_ENSURE(last);
++    const auto sourceType = value->type->id();
++    const auto targetType = columnType->id();
++    // Timestamp literals are represented as UInt64 microseconds.
++    if (sourceType == arrow::Type::UINT64 && columnType->Equals(arrow::timestamp(arrow::TimeUnit::MICRO))) {
++        return value;
++    }
++    if (!(arrow::is_integer(sourceType) || arrow::is_floating(sourceType)) ||
++        !(arrow::is_integer(targetType) || arrow::is_floating(targetType))) {
 +        return nullptr;
 +    }
-+};
 +
-+class TTestUploader : public TActor<TTestUploader> {
-+public:
-+    explicit TTestUploader(TActorId edge)
-+        : TActor(&TTestUploader::StateWork)
-+        , Edge(edge)
-+    {}
-+
-+    void StateWork(IEventHandle::TPtr& ev) {
-+        if (ev->GetTypeRewrite() == TEvExportScan::EvReady) {
-+            Send(ev->Forward(Edge));
-+        } else {
-+            PassAway();
++    if (const auto floating = GetFloatingScalarValue(value); floating && arrow::is_integer(targetType)) {
++        // Distinct large integers can compare equal after conversion to a floating-point type.
++        if (!std::isfinite(floating->Value) || std::abs(floating->Value) >= std::ldexp(1.0, floating->Precision)) {
++            return nullptr;
 +        }
 +    }
 +
-+private:
-+    const TActorId Edge;
-+};
-+
-+struct TTestDriver : NTable::IDriver {
-+    NTable::IScan* Scan = nullptr;
-+    TAutoPtr<IDestructable> Result;
-+
-+    void Touch(NTable::EScan state) override {
-+        UNIT_ASSERT_EQUAL(state, NTable::EScan::Final);
-+        UNIT_ASSERT(!Result);
-+        Result = Scan->Finish(NTable::EStatus::Done);
++    const auto casted = arrow::compute::Cast(arrow::Datum(value), columnType);
++    if (!casted.ok()) {
++        return nullptr;
 +    }
++    const auto hashValue = casted->scalar();
++    if (const auto floating = GetFloatingScalarValue(hashValue); floating && !std::isfinite(floating->Value)) {
++        return nullptr;
++    }
++    const auto restored = arrow::compute::Cast(*casted, value->type);
++    return restored.ok() && restored->scalar()->Equals(*value) ? hashValue : nullptr;
++}
 +
-+    void Throw(const std::exception& e) override { UNIT_FAIL(e.what()); }
-+    ui64 GetTotalCpuTimeUs() const override { return 0; }
-+};
++}   // namespace
 +
-+} // namespace
+ std::vector<std::shared_ptr<NChunks::TPortionIndexChunk>> TBloomIndexMeta::DoBuildIndexImpl(
+     TChunkedBatchReader& reader, const ui32 recordsCount) const {
+     const ui32 hashesCount = Request.ResolvedHashesCount();
+@@ -101,29 +188,36 @@ std::vector<std::shared_ptr<NChunks::TPortionIndexChunk>> TBloomIndexMeta::DoBui
+ }
+ 
+ bool TBloomIndexMeta::DoCheckValueImpl(const IBitsStorageViewer& data, const std::optional<ui64> category,
+-    const std::shared_ptr<arrow::Scalar>& value, const NArrow::NSSA::TIndexCheckOperation& op, const TIndexInfo&) const {
++    const std::shared_ptr<arrow::Scalar>& value, const NArrow::NSSA::TIndexCheckOperation& op, const TIndexInfo& info) c
+```
+
+**File**: `ydb/core/tx/columnshard/engines/storage/indexes/bloom/ut/bloom_ut.cpp` (modified, +113/-0)
+```diff
+@@ -10,6 +10,7 @@
+ 
+ #include <contrib/libs/apache/arrow/cpp/src/arrow/array/builder_binary.h>
+ #include <contrib/libs/apache/arrow/cpp/src/arrow/array/builder_primitive.h>
++#include <contrib/libs/apache/arrow/cpp/src/arrow/array/util.h>
+ #include <library/cpp/testing/unittest/registar.h>
+ #include <yql/essentials/types/binary_json/write.h>
+ 
+@@ -91,6 +92,36 @@ std::shared_ptr<NIndexes::TBloomIndexMeta> MakeBloomMeta(const double falsePosit
+         NIndexes::IBitsStorageConstructor::GetDefault());
+ }
+ 
++using TBloomCheck = std::pair<std::shared_ptr<arrow::Scalar>, bool>;
 +
-+Y_UNIT_TEST_SUITE(ExportScan) {
-+    Y_UNIT_TEST(LastFlushFailsAfterExhausted) {
-+        TTestActorRuntime runtime;
-+        runtime.Initialize(TAppPrepare().Unwrap());
-+        const auto edge = runtime.AllocateEdgeActor();
-+        TTestDriver driver;
++std::vector<TBloomCheck> MakeZeroChecks(const bool expected) {
++    return {
++        { std::make_shared<arrow::FloatScalar>(0.0f), expected },
++        { std::make_shared<arrow::FloatScalar>(-0.0f), expected },
++        { std::make_shared<arrow::DoubleScalar>(0.0), expected },
++        { std::make_shared<arrow::DoubleScalar>(-0.0), expected },
++        { std::make_shared<arrow::Int32Scalar>(0), expected },
++        { std::make_shared<arrow::UInt64Scalar>(0), expected },
++    };
++}
 +
-+        const auto exhausted = runtime.RunCall([&] {
-+            TVector<NTable::TColumn> columns;
-+            columns.emplace_back("key", 0, NScheme::TTypeInfo(NScheme::NTypeIds::Uint64), "").KeyOrder = 0;
-+            driver.Scan = CreateExportScan(MakeHolder<TFailingBuffer>(), [edge] { return new TTestUploader(edge); });
-+            driver.Scan->Prepare(&driver, NTable::TRowScheme::Make(columns, NUtil::TAsIs()));
-+            NTable::TLead lead;
-+            UNIT_ASSERT_EQUAL(driver.Scan->Seek(lead, 0), NTable::EScan::Feed);
-+            return driver.Scan->Exhausted();
-+        });
-+        UNIT_ASSERT_EQUAL(exhausted, NTable::EScan::Sleep);
-+
-+        // The uploader accepts the last part only after the scan has gone to sleep.
-+        auto ready = runtime.GrabEdgeEventRethrow<TEvExportScan::TEvReady>(edge);
-+        runtime.Send(ready->Sender, edge, new TEvExportScan::TEvFeed());
-+
-+        UNIT_ASSERT(driver.Result);
-+        const auto* product = static_cast<TExportScanProduct*>(driver.Result.Get());
-+        UNIT_ASSERT_EQUAL(product->Outcome, EExportOutcome::Error);
-+        UNIT_ASSERT_VALUES_EQUAL(product->Error, "last flush failed");
++void CheckBloomValues(
++    const NScheme::TTypeInfo& columnType, const std::shared_ptr<arrow::Scalar>& storedValue, const std::vector<TBloomCheck>& checks) {
++    const auto schema = MakeBloomSchema(columnType, NIndexes::NDefaults::FalsePositiveProbability, std::nullopt);
++    const auto array = arrow::MakeArrayFromScalar(*storedValue, 1).ValueOrDie();
++    const auto chunk = BuildColumnChunkFromArray(*schema, ValueColumnId, array);
++    const THashMap<ui32, std::vector<std::shared_ptr<IPortionDataChunk>>> data = { { ValueColumnId, { chunk } } };
++    const auto index = schema->GetIndexInfo().GetIndexVerified(BloomIndexId).GetObjectPtrVerifiedAs<NIndexes::TBloomIndexMeta>();
++    const auto result = index->BuildIndexOptional(data, 1, schema->GetIndexInfo());
++    UNIT_ASSERT(result);
++    UNIT_ASSERT_VALUES_EQUAL(result->size(), 1);
++    const NArrow::NSSA::TIndexCheckOperation operation(NArrow::NSSA::TIndexCheckOperation::EOperation::Equals, true);
++    for (const auto& [value, expected] : checks) {
++        UNIT_ASSERT_VALUES_EQUAL_C(
++            index->CheckValue(result->front()->GetData(), std::nullopt, value, operation, schema->GetIndexInfo()), expected, value->ToString());
 +    }
 +}
 +
-+} // namespace NKikimr::NDataShard
+ }   // namespace
+ 
+ Y_UNIT_TEST_SUITE(TBloomIndexSizing) {
+@@ -220,4 +251,86 @@ Y_UNIT_TEST_SUITE(TBloomReuseCompatibility) {
+     }
+ }
+ 
++Y_UNIT_TEST_SUITE(TBloomIndexCheck) {
++    Y_UNIT_TEST(MismatchedIntegerScalars) {
++        CheckBloomValues(NScheme::TTypeInfo(NScheme::NTypeIds::Int64), std::make_shared<arrow::Int64Scalar>(5),
++            {
++                { std::make_shared<arrow::Int32Scalar>(5), true },
++                { std::make_shared<arrow::Int32Scalar>(6), false },
++                { std::make_shared<arrow::DoubleScalar>(5.0), true },
++                { std::make_shared<arrow::DoubleScalar>(6.0), false },
++                { std::make_shared<arrow::DoubleScalar>(5.5), true },
++            });
++        CheckBloomValues(NScheme::TTypeInfo(NScheme::NTypeIds::Uint64), std::make_shared<arrow::UInt64Scalar>(5),
++            {
++                { std::make_shared<arrow::Int32Scalar>(5), true },
++                { std::make_shared<arrow::Int32Scalar>(6), false },
++                { std::make_shared<arrow::Int32Scalar>(-1), true },
++            });
++        CheckBloomValues(NScheme::TTypeInfo(NScheme::NTypeIds::Uint8), std::make_shared<arrow::UInt8Scalar>(5),
++            {
++                { std::make_shared<arrow::Int32Scalar>(5), true },
++                { std::make_shared<arrow::Int32Scalar>(6), false },
++                { std::make_shared<arrow::Int32Scalar>(256), true },
++            });
++    }
++
++    Y_UNIT_TEST(MismatchedFloatingScalars) {
++        CheckBloomValues(NScheme::TTypeInfo(NScheme::NTypeIds::Float), std::make_shared<arrow::FloatScalar>(1.5f),
++            {
++                { std::make_shared<arrow::DoubleScalar>(1.5), true },
++                { std::make_shared<arrow::DoubleScalar>(2.0), false },
++                { std::make_shared<arrow::DoubleScalar>(1.50000001), true },
++            });
++        CheckBloomValues(NScheme::TTypeInfo(NScheme::NTypeIds::Float), std::make_shared<arrow::FloatScalar>(-0.0f),
++            {
++                { std::make_shared<arrow::DoubleScalar>(0.0), true },
++            });
++    }
++
++    Y_UNIT_TEST(LargeFloatingScalarDoesNotSkipInteger) {
++        CheckBloomValues(NScheme::TTypeInfo(NScheme::NTypeIds::Int64), std::make_shared<arrow::Int64Scalar>(9007199254740993LL),
++            {
++                { std::make_shared<arrow::DoubleScalar>(9007199254740992.0), true },
++            });
++    }
++
++    Y_UNIT_TEST(TimestampLiteralSkipsAbsentValue) {
++        CheckBloomValues(NScheme::TTypeInfo(NScheme::NTypeIds::Timestamp),
++            std::make_shared<arrow::TimestampScalar>(1000000, arrow::timestamp(arrow::TimeUnit::MICRO)),
++            {
++                { std::make_shared<arrow::UInt64Scalar>(1000000), true },
 ```
 
-**File**: `ydb/core/tx/datashard/ut_export/ya.make` (modified, +1/-0)
+**File**: `ydb/core/tx/columnshard/engines/storage/indexes/bloom/ya.make` (modified, +1/-0)
 ```diff
-@@ -13,6 +13,7 @@ SRCS(
-     backup_restore_traits_ut.cpp
-     export_parquet_ut.cpp
-     export_common_ut.cpp
-+    export_scan_ut.cpp
-     export_s3_buffer_ut.cpp
+@@ -11,6 +11,7 @@ PEERDIR(
+     ydb/core/protos
+     ydb/core/formats/arrow
+     ydb/core/tx/columnshard/engines/storage/indexes/portions
++    ydb/core/tx/columnshard/engines/scheme
+     ydb/core/tx/columnshard/engines/storage/indexes/helper
+     ydb/core/tx/columnshard/engines/storage/indexes/bits_storage
  )
+```
+
+---
+
+### Incident Patch 3: `1bd89a8a` (2026-12-24)
+**Commit Message**: YDBBUGS-1595 Verify storage pool binding before test cluster startup completes (#64487)
+
+**File**: `ydb/tests/library/clients/kikimr_client.py` (modified, +95/-19)
+```diff
+@@ -1,5 +1,6 @@
+ #!/usr/bin/env python
+ # -*- coding: utf-8 -*-
++import logging
+ import time
+ import os
  
+@@ -12,7 +13,7 @@
+ 
+ from google.protobuf.text_format import Parse
+ from ydb.core.protos import blobstorage_base3_pb2
+-from ydb.core.protos import blobstorage_config_pb2
++from ydb.core.protos import blobstorage_config_pb2, flat_tx_scheme_pb2
+ import ydb.core.protos.msgbus_pb2 as msgbus
+ import ydb.core.protos.grpc_pb2_grpc as grpc_server
+ from ydb.core.protos.schemeshard import operations_pb2 as schemeshard_pb2
+@@ -21,6 +22,8 @@
+ from ydb.public.api.protos.draft.ydb_tablet_pb2 import RestartTabletRequest
+ from collections import namedtuple
+ 
++logger = logging.getLogger(__name__)
++
+ 
+ class FlatTxId(namedtuple('FlatTxId', ['tx_id', 'schemeshard_tablet_id'])):
+     @staticmethod
+@@ -119,12 +122,15 @@ def describe(self, path, token):
+     def _get_invoke_callee(self, method):
+         return getattr(self._stub, method)
+ 
++    def _invoke_once(self, request, method):
++        callee = self._get_invoke_callee(method)
++        return callee(request, timeout=self.__timeout)
++
+     def invoke(self, request, method):
+         retry = self.__retry_count
+         while True:
+             try:
+-                callee = self._get_invoke_callee(method)
+-                return callee(request, timeout=self.__timeout)
++                return self._invoke_once(request, method)
+             except (RuntimeError, grpc.RpcError):
+                 retry -= 1
+ 
+@@ -185,26 +191,96 @@ def __poll(self, flat_transaction_response, token):
+ 
+         return self.send_request(request, 'SchemeOperationStatus')
+ 
+-    def bind_storage_pools(self, domain_name, spools, token=None):
++    def bind_storage_pools(self, domain_name, spools, token=None, timeout_seconds=120):
+         request = msgbus.TSchemeOperation()
+         if token:
+             request.SecurityToken = token
+-        scheme_transaction = request.Transaction
+-        scheme_operation = scheme_transaction.ModifyScheme
+-        scheme_operation.WorkingDir = '/'
+-        scheme_operation.OperationType = schemeshard_pb2.ESchemeOpAlterSubDomain
+-        domain_description = scheme_operation.SubDomain
+-        domain_description.Name = domain_name
++        operation = request.Transaction.ModifyScheme
++        operation.WorkingDir = '/'
++        operation.OperationType = schemeshard_pb2.ESchemeOpAlterSubDomain
++        operation.SubDomain.Name = domain_name
+         for name, kind in spools.items():
+-            domain_description.StoragePools.add(Name=name, Kind=kind)
+-        return self.ddl_exec_status(
+-            FlatTxId.from_response(
+-                self.invoke(
+-                    request, 'SchemeOperation'
+-                )
+-            ),
+-            token
+-        )
++            operation.SubDomain.StoragePools.add(Name=name, Kind=kind)
++
++        deadline = time.time() + timeout_seconds
++        return self._bind_storage_pools_with_retry(request, domain_name, spools, token, deadline)
++
++    def _bind_storage_pools_with_retry(self, request, domain_name, spools, token, deadline):
++        attempts = 0
++        while True:
++            attempts += 1
++            try:
++                response = self._invoke_once(request, 'SchemeOperation')
++            except grpc.RpcError as error:
++                if error.code() not in (grpc.StatusCode.UNAVAILABLE, grpc.StatusCode.DEADLINE_EXCEEDED):
++                    raise
++                reason = error.code()
++            else:
++                if MessageBusStatus.is_ok_status(response.Status):
++                    break
++                failed = response.Status == MessageBusStatus.MSTATUS_ERROR
++                if failed and attempts > 1 and response.SchemeStatus == flat_tx_scheme_pb2.StatusMultipleModifications:
++                    # An earlier proposal may still be running. Do not start another alter.
++                    return self._wait_for_storage_pools(domain_name, spools, token, deadline)
++                if not failed or response.SchemeStatus != flat_tx_scheme_pb2.StatusNotAvailable:
++                    raise RuntimeError("Cannot bind storage pools to /%s on attempt %d: %s" % (
++                        domain_name, attempts, response))
++                reason = response
++
++            # A lost reply does not mean the proposal was rejected.
++            logger.warning(
++                "Checking storage pools on /%s after bind attempt %d: %s", domain_name, attempts, reason
++            )
++            time.sleep(0.5)
++            result = self._wait_for_storage_pools(domain_name, spools, token, deadline, retry_on_mismatch=True)
++            if result is not None:
++                return result
++
++        if response.Status == MessageBusStatus.MSTATUS_INPROGRESS:
++            response = self._wait_for_scheme_transaction(response, token, deadline)
++        self._wait_for_storage_pools(domain_name, spools, token, deadline)
++        return response
++
++    def _wait_for_scheme_transaction(self, response, token, deadl
+```
+
+**File**: `ydb/tests/library/harness/kikimr_runner.py` (modified, +1/-1)
+```diff
+@@ -710,7 +710,7 @@ def __run(self, timeout_seconds=240):
+ 
+         if len(pools) > 0:
+             logger.info("Binding storage pools to domain %s: %s", self.domain_name, pools)
+-            self.client.bind_storage_pools(self.domain_name, pools, token=root_token)
++            self.client.bind_storage_pools(self.domain_name, pools, token=root_token, timeout_seconds=timeout_seconds)
+             default_pool_name = list(pools.keys())[0]
+         else:
+             default_pool_name = ""
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #64367** (2026-12-23): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #64366** (2026-12-23): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
-- **PR #64361** (2026-12-22): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
-- **PR #64357** (2026-12-22): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #64356** (2026-12-22): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
-- **PR #64355** (2026-12-22): fix: retry stream creator topic alter on stale path version (@Enjection)
+- **PR #64737** (2026-12-24): Fix [Backport stable-26-1] PR #54367: [YDBDOCS-2753] Clarify important reader flag and add consumer usage example for streaming queries (@AlejandroMokhovani)
+- **PR #64734** (2026-12-24): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
+- **PR #64733** (2026-12-24): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
+- **PR #64732** (2026-12-24): Mute unstable tests (@UgnineSirdis)
+- **PR #64731** (2026-12-24): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #64724** (2026-12-24): Update muted_ya (relwithdebinfo) in main (@ydbot)
 
 ---
 
@@ -2840,54 +2558,29 @@ KIKIMR-27718
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. YDBBUGS-1465 [cs bulkupsert] [arrow] Validate Decimal precision and fix crashes 
+## X. Suppress gRPC timer thread leaks in stripped TSAN binaries
 
 **RULE**:
-When implementing operations in `ydb/core/grpc_services/rpc_load_rows.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ydb/public/sdk/cpp/src/library/grpc/client/tsan.supp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a9920d48`: YDBBUGS-1465 [cs bulkupsert] [arrow] Validate Decimal precision and fix crashes when formatting invalid values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `43d39f1c`: Suppress gRPC timer thread leaks in stripped TSAN binaries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/grpc_services/rpc_load_rows.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/public/sdk/cpp/src/library/grpc/client/tsan.supp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <ydb/library/mkql_proto/mkql_proto.h>
-#include <cstring>
-            (!IsBulkUpsertValidationEnabled() ||
-                (ValidateTemporalColumns(errorMessage) && ValidateDecimal(errorMessage)));
-    bool ValidateDecimal(TString& errorMessage) {
-        if (!Batch) {
-            return true;
-        }
-
-        for (const auto& [columnName, columnType] : YdbSchema) {
-            if (columnType.GetTypeId() != NScheme::NTypeIds::Decimal) {
-                continue;
-            }
-
-            const auto column = Batch->GetColumnByName(columnName);
-            if (!column) {
-                if (GetSourceType() == EUploadSource::CSV && GetCsvSettings().header()) {
-                    continue;
-                }
-                errorMessage = "Missing Decimal column: " + columnName;
-                return false;
-            }
-
-            if (column->type_id() != arrow::Type::FIXED_SIZE_BINARY ||
-                static_cast<const arrow::FixedSizeBinaryType&>(*column->type()).byte_width() != sizeof(NYql::NDecimal::TInt128)) {
-                errorMessage = Sprintf("Unexpected Arrow type %s for Decimal column '%s'",
-                    column->type()->ToString().c_str(), columnNam
+# Stripped binaries may only expose the caller of the static timer helper.
+thread:grpc_timer_manager_init
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-            (!IsBulkUpsertValidationEnabled() || ValidateTemporalColumns(errorMessage));
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a9920d48` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `43d39f1c` are properly handled with clean fallback behavior.

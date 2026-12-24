@@ -21641,3 +21641,6 @@ Every entry in this ledger must capture:
 | `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `5cd2da14` | Multi-dimensional audit evidence | 2026-12-24T16:10:52.210Z |
 | `learn-github-open-ani-animeko` | `https://github.com/open-ani/animeko` | `5b92e219` | Multi-dimensional audit evidence | 2026-12-24T16:10:57.959Z |
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `bf7b3b28` | Multi-dimensional audit evidence | 2026-12-24T16:11:06.647Z |
+| `learn-huggingface-qwen-qwen3-vl-8b-instruct` | `https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-24T16:26:23.241Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `165fbb10` | Multi-dimensional audit evidence | 2026-12-24T16:26:40.822Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b6837780` | Multi-dimensional audit evidence | 2026-12-24T16:26:41.797Z |
