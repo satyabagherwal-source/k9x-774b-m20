@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T05:29:22.257Z",
+  "last_updated": "2026-12-24T05:45:00.257Z",
   "total_records": 4721,
   "domains": {
     "A": {
@@ -10827,8 +10827,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "9174714e196f432c5a3a5c96f88b9d107dc1c8222a4a3d815395f7dc6481e53f",
-      "created_at": "2026-12-23T05:07:40.084Z"
+      "content_hash": "212b3ccb7da6abbceb4e93d5a02da3979637dccd5b10c5f126bb5ca8c2191d68",
+      "created_at": "2026-12-24T05:44:43.465Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -18484,8 +18484,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "948327672060eb5c587b2ecac9d75c6851bf0278db72987438cb29c2e7be07b0",
-      "created_at": "2026-12-24T04:45:58.120Z"
+      "content_hash": "f8528e3dd8b1da9ac5b3cfcade73407265bd720dfa2dab32ce3ce96b9fc1ce28",
+      "created_at": "2026-12-24T05:44:49.280Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18544,8 +18544,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "67db233e63e5698411b2adf91aa508efc82e5dcc32ae5256e960ea74740cd7d9",
-      "created_at": "2026-12-24T04:46:06.058Z"
+      "content_hash": "d089303bed045e50f87beb76e753c6ce3c806d2059eb855a5722f677a0a8ce41",
+      "created_at": "2026-12-24T05:45:00.257Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -26243,8 +26243,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "b870b7fe213fdc85682cd7120a9ede10fd74630977457cd1762eb69beced92e5",
-      "created_at": "2026-12-23T05:07:50.923Z"
+      "content_hash": "6ca8814e7624f763687537f909fe30828c39bfd1e2e828e167baf238f59a6e51",
+      "created_at": "2026-12-24T05:44:56.711Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -34423,8 +34423,8 @@
       "title": "Research & Knowledge Intelligence: CompVis/stable-diffusion-v1-4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-compvis-stable-diffusion-v1-4-research-knowledge-intelligence-compvis-stable-.md",
       "repository": "CompVis/stable-diffusion-v1-4",
-      "content_hash": "ef9e5d830acaf107b9256fec12179dfefcb6d02a73f486689cd82be35b6efba8",
-      "created_at": "2026-12-19T07:40:03.061Z"
+      "content_hash": "a5205f80260fa68cd28917220c291fd858d7b60c5071277c2a36aeb8046423e3",
+      "created_at": "2026-12-24T05:44:31.849Z"
     },
     "domain_intelligence-content-information-intelligence-erkamyaman-rust-anything-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-erkamyaman-rust-anything-core-invariants",
@@ -34492,8 +34492,8 @@
       "title": "Research & Knowledge Intelligence: hf-compvis-stable-diffusion-v1-4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-compvis-stable-diffusion-v1-4-learnings-research-knowledge-intelligence-hf-co.md",
       "repository": "hf-compvis-stable-diffusion-v1-4-learnings",
-      "content_hash": "4e204d36a036c72e814e640a3a7cdad8b50a816f31843489de68096af22ec9b2",
-      "created_at": "2026-12-19T07:40:19.015Z"
+      "content_hash": "3f3517294212f53109505860b1952ac1974275a661ff8c548d86f06c0bf0ac9d",
+      "created_at": "2026-12-24T05:44:54.044Z"
     },
     "domain_intelligence-architecture-intelligence-agent-field-agentfield-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-field-agentfield-core-invariants",

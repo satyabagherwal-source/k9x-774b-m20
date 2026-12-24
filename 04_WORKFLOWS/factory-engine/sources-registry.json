@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T05:29:18.066Z",
-    "lastVerified": "2026-12-24T05:29:18.066Z",
+    "lastChecked": "2026-12-24T05:44:53.085Z",
+    "lastVerified": "2026-12-24T05:44:53.085Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -252,12 +252,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T04:45:55.637Z",
-    "lastVerified": "2026-12-24T04:45:55.637Z",
+    "lastChecked": "2026-12-24T05:44:46.006Z",
+    "lastVerified": "2026-12-24T05:44:46.006Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "733ca3a485591a014f41aeabe6798b793090e84cdf8510fb29bf94ab2edf5a51",
+    "contentHash": "ec3cf5e07a207998f5df834037913ebeb2262cd3ea9dcf9979c6d7e269061669",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -1920,11 +1920,21 @@
     "lastVerified": "2026-12-23T22:54:19.627Z"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "lastChecked": "2026-12-23T22:54:21.907Z",
-    "revisionIdentifier": "7af8b57a",
-    "lastVerified": "2026-12-23T22:54:21.907Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-24T05:44:40.764Z",
+    "lastVerified": "2026-12-24T05:44:40.764Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "405e6446b8ba3f016906604895ff27c135e08df5d99d1d09a9f0c570538e783f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -3544,5 +3554,50 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "svenstaro-miniserve": {
+    "name": "miniserve",
+    "officialUrl": "https://github.com/svenstaro/miniserve",
+    "lastChecked": "2026-12-24T05:44:27.454Z",
+    "revisionIdentifier": "5a3544d0",
+    "lastVerified": "2026-12-24T05:44:27.454Z"
+  },
+  "hf-compvis-stable-diffusion-v1-4": {
+    "name": "CompVis/stable-diffusion-v1-4",
+    "officialUrl": "https://huggingface.co/CompVis/stable-diffusion-v1-4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T05:44:30.023Z",
+    "lastVerified": "2026-12-24T05:44:30.023Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
+    "contentHash": "9c7e35a836cd2137cf47242f26b31a109bdf9cc94127eca2c3de3794d29f6561",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "dylanvann-react-native-fast-image": {
+    "name": "react-native-fast-image",
+    "officialUrl": "https://github.com/DylanVann/react-native-fast-image",
+    "lastChecked": "2026-12-24T05:44:32.936Z",
+    "revisionIdentifier": "93623d57",
+    "lastVerified": "2026-12-24T05:44:32.936Z"
+  },
+  "apptainer-singularity": {
+    "name": "singularity",
+    "officialUrl": "https://github.com/apptainer/singularity",
+    "lastChecked": "2026-12-24T05:44:34.959Z",
+    "revisionIdentifier": "9dceb424",
+    "lastVerified": "2026-12-24T05:44:34.959Z"
+  },
+  "spacejam-sled": {
+    "name": "sled",
+    "officialUrl": "https://github.com/spacejam/sled",
+    "lastChecked": "2026-12-24T05:44:39.948Z",
+    "revisionIdentifier": "e449d171",
+    "lastVerified": "2026-12-24T05:44:39.948Z"
   }
 }

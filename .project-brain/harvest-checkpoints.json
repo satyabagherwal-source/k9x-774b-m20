@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T05:29:14.149Z",
+  "last_updated": "2026-12-24T05:44:48.294Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1040,14 +1040,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-compvis-stable-diffusion-v1-4",
-      "content_hash": "249346619290af8aaa267d67b275e7a26976bb5e2bb8a0c068de62f7554b9edb",
-      "verified_at": "2026-12-19T07:40:02.601Z",
+      "content_hash": "9c7e35a836cd2137cf47242f26b31a109bdf9cc94127eca2c3de3794d29f6561",
+      "verified_at": "2026-12-24T05:44:31.291Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T07:40:02.601Z"
+      "last_updated": "2026-12-24T05:44:31.291Z"
     },
     "meta-llama/Meta-Llama-3-8B": {
       "repository": "meta-llama/Meta-Llama-3-8B",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "33dcf0ec728f7019b0f0ddbb1040d20dd88709ed984958c0163661919bfc8a2a",
-      "verified_at": "2026-12-23T05:07:39.075Z",
+      "content_hash": "405e6446b8ba3f016906604895ff27c135e08df5d99d1d09a9f0c570538e783f",
+      "verified_at": "2026-12-24T05:44:42.416Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T05:07:39.075Z"
+      "last_updated": "2026-12-24T05:44:42.416Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "733ca3a485591a014f41aeabe6798b793090e84cdf8510fb29bf94ab2edf5a51",
-      "verified_at": "2026-12-24T04:45:57.435Z",
+      "content_hash": "ec3cf5e07a207998f5df834037913ebeb2262cd3ea9dcf9979c6d7e269061669",
+      "verified_at": "2026-12-24T05:44:48.293Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T04:45:57.435Z"
+      "last_updated": "2026-12-24T05:44:48.293Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",

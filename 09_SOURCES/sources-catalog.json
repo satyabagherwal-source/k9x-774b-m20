@@ -805,8 +805,8 @@
     "sourceUrl": "https://huggingface.co/CompVis/stable-diffusion-v1-4",
     "sourceVersion": "hf-compvis-stable-diffusion-v1-4",
     "license": "Open-Source",
-    "contentHash": "249346619290af8aaa267d67b275e7a26976bb5e2bb8a0c068de62f7554b9edb",
-    "lastHarvestedAt": "2026-12-19T07:40:02.582Z",
+    "contentHash": "9c7e35a836cd2137cf47242f26b31a109bdf9cc94127eca2c3de3794d29f6561",
+    "lastHarvestedAt": "2026-12-24T05:44:31.279Z",
     "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4"
   },
   "hf-meta-llama-meta-llama-3-8b": {
@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "7af8b57a",
+    "sourceVersion": "1432af00",
     "license": "Apache-2.0",
-    "contentHash": "33dcf0ec728f7019b0f0ddbb1040d20dd88709ed984958c0163661919bfc8a2a",
-    "lastHarvestedAt": "2026-12-23T05:07:39.062Z",
+    "contentHash": "405e6446b8ba3f016906604895ff27c135e08df5d99d1d09a9f0c570538e783f",
+    "lastHarvestedAt": "2026-12-24T05:44:42.402Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "818fd077",
+    "sourceVersion": "1267d1ee",
     "license": "Apache-2.0",
-    "contentHash": "733ca3a485591a014f41aeabe6798b793090e84cdf8510fb29bf94ab2edf5a51",
-    "lastHarvestedAt": "2026-12-24T04:45:57.426Z",
+    "contentHash": "ec3cf5e07a207998f5df834037913ebeb2262cd3ea9dcf9979c6d7e269061669",
+    "lastHarvestedAt": "2026-12-24T05:44:48.281Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {

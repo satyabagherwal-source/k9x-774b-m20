@@ -21512,3 +21512,6 @@
 | `CYCLE-20261224-FYEW` | `2026-12-24T05:28:58.616Z` | `timm/mobilenetv3_small_100.lamb_in1k` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md` | Yes (`aacc1462...`) |
 | `CYCLE-20261224-G5DU` | `2026-12-24T05:29:07.650Z` | `krakend/krakend-ce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9295` | Yes (`8f0678f3...`) |
 | `CYCLE-20261224-GAE1` | `2026-12-24T05:29:14.137Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15720` | Yes (`6b4555eb...`) |
+| `CYCLE-20261224-ZY20` | `2026-12-24T05:44:31.272Z` | `CompVis/stable-diffusion-v1-4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-compvis-stable-diffusion-v1-4-learnings.md` | Yes (`9c7e35a8...`) |
+| `CYCLE-20261224-06MZ` | `2026-12-24T05:44:42.395Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`405e6446...`) |
+| `CYCLE-20261224-0B6A` | `2026-12-24T05:44:48.274Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15721` | Yes (`ec3cf5e0...`) |

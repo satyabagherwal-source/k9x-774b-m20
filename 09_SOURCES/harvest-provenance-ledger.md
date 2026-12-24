@@ -21545,3 +21545,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k` | `https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k` | `hf-timm-mo` | Multi-dimensional audit evidence | 2026-12-24T05:28:58.620Z |
 | `learn-github-krakend-krakend-ce` | `https://github.com/krakend/krakend-ce` | `1f5e0954` | Multi-dimensional audit evidence | 2026-12-24T05:29:07.656Z |
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `df693257` | Multi-dimensional audit evidence | 2026-12-24T05:29:14.141Z |
+| `learn-huggingface-compvis-stable-diffusion-v1-4` | `https://huggingface.co/CompVis/stable-diffusion-v1-4` | `hf-compvis` | Multi-dimensional audit evidence | 2026-12-24T05:44:31.279Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `1432af00` | Multi-dimensional audit evidence | 2026-12-24T05:44:42.402Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `1267d1ee` | Multi-dimensional audit evidence | 2026-12-24T05:44:48.281Z |
