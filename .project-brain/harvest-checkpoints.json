@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T16:26:41.808Z",
+  "last_updated": "2026-12-24T16:40:49.551Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1550,14 +1550,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
-      "content_hash": "8789559feaee1bda1081fdfe6e9240099a33089b6a7848051f9eee9b2bd50116",
-      "verified_at": "2026-12-19T18:25:26.105Z",
+      "content_hash": "97dff0d6ab72156dc49e4c49f9e5fbe81c0227a355fe6b584222ccb9d30301a3",
+      "verified_at": "2026-12-24T16:40:48.003Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T18:25:26.105Z"
+      "last_updated": "2026-12-24T16:40:48.003Z"
     },
     "google/gemma-4-26B-A4B-it": {
       "repository": "google/gemma-4-26B-A4B-it",
@@ -9111,14 +9111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nezhahq-nezha",
-      "content_hash": "a0e80307392581fdf1526ef2a56c0fe143da9dc6e6dfa84e1bd056aa2f6e853a",
-      "verified_at": "2026-12-22T03:50:01.205Z",
+      "content_hash": "389fbe7e851523a980063d8586e08faf2756f0bd730b5efa778b5e1a4e25c6a9",
+      "verified_at": "2026-12-24T16:40:49.550Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T03:50:01.205Z"
+      "last_updated": "2026-12-24T16:40:49.550Z"
     },
     "tiajinsha/JKVideo": {
       "repository": "tiajinsha/JKVideo",

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T16:26:41.804Z",
-  "total_cycles_completed": 20281,
-  "total_learnings_persisted": 20281,
-  "total_rules_promoted": 17067,
+  "last_updated": "2026-12-24T16:40:49.546Z",
+  "total_cycles_completed": 20283,
+  "total_learnings_persisted": 20283,
+  "total_rules_promoted": 17068,
   "history": [
-    {
-      "timestamp": "2026-12-23T20:02:05.482Z",
-      "repository": "t8y2/dbx",
-      "learningId": "learn-github-t8y2-dbx",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T20:17:55.581Z",
-      "repository": "Lightricks/LTX-2.5",
-      "learningId": "learn-huggingface-lightricks-ltx-2-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T20:31:43.041Z",
       "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-24T16:26:41.804Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T16:40:47.999Z",
+      "repository": "nomic-ai/nomic-embed-text-v1.5",
+      "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T16:40:49.546Z",
+      "repository": "nezhahq/nezha",
+      "learningId": "learn-github-nezhahq-nezha",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

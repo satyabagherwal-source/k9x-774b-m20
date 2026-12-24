@@ -21644,3 +21644,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-vl-8b-instruct` | `https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-24T16:26:23.241Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `165fbb10` | Multi-dimensional audit evidence | 2026-12-24T16:26:40.822Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b6837780` | Multi-dimensional audit evidence | 2026-12-24T16:26:41.797Z |
+| `learn-huggingface-nomic-ai-nomic-embed-text-v1-5` | `https://huggingface.co/nomic-ai/nomic-embed-text-v1.5` | `hf-nomic-a` | Multi-dimensional audit evidence | 2026-12-24T16:40:47.992Z |
+| `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `696aa83e` | Multi-dimensional audit evidence | 2026-12-24T16:40:49.539Z |

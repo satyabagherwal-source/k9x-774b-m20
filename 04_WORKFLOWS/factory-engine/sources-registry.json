@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-24T15:30:44.414Z",
+    "lastChecked": "2026-12-24T16:40:59.133Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-24T15:30:44.414Z"
+    "lastVerified": "2026-12-24T16:40:59.133Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T16:26:45.999Z",
-    "lastVerified": "2026-12-24T16:26:45.999Z",
+    "lastChecked": "2026-12-24T16:40:59.142Z",
+    "lastVerified": "2026-12-24T16:40:59.142Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -307,8 +307,8 @@
     "officialUrl": "https://github.com/openziti/zrok",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T07:01:35.776Z",
-    "lastVerified": "2026-12-24T07:01:35.776Z",
+    "lastChecked": "2026-12-24T16:40:54.136Z",
+    "lastVerified": "2026-12-24T16:40:54.136Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-openziti-zrok",
@@ -5533,5 +5533,60 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nezhahq-nezha": {
+    "name": "nezhahq/nezha",
+    "officialUrl": "https://github.com/nezhahq/nezha",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-24T16:40:47.353Z",
+    "lastVerified": "2026-12-24T16:40:47.353Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nezhahq-nezha",
+    "contentHash": "389fbe7e851523a980063d8586e08faf2756f0bd730b5efa778b5e1a4e25c6a9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-nomic-ai-nomic-embed-text-v1.5": {
+    "name": "nomic-ai/nomic-embed-text-v1.5",
+    "officialUrl": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T16:40:46.737Z",
+    "lastVerified": "2026-12-24T16:40:46.737Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
+    "contentHash": "97dff0d6ab72156dc49e4c49f9e5fbe81c0227a355fe6b584222ccb9d30301a3",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "brianegan-flutter_architecture_samples": {
+    "name": "flutter_architecture_samples",
+    "officialUrl": "https://github.com/brianegan/flutter_architecture_samples",
+    "lastChecked": "2026-12-24T16:40:49.616Z",
+    "revisionIdentifier": "d898d132",
+    "lastVerified": "2026-12-24T16:40:49.616Z"
+  },
+  "kcl-lang-kcl": {
+    "name": "kcl",
+    "officialUrl": "https://github.com/kcl-lang/kcl",
+    "lastChecked": "2026-12-24T16:40:52.006Z",
+    "revisionIdentifier": "ebd6893b",
+    "lastVerified": "2026-12-24T16:40:52.006Z"
+  },
+  "netflix-dynomite": {
+    "name": "dynomite",
+    "officialUrl": "https://github.com/Netflix/dynomite",
+    "lastChecked": "2026-12-24T16:40:56.616Z",
+    "revisionIdentifier": "2046b05e",
+    "lastVerified": "2026-12-24T16:40:56.616Z"
   }
 }

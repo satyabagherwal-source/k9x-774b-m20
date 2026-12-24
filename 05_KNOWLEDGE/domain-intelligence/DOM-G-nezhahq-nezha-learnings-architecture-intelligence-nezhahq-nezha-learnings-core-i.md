@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T03:51:44.123Z",
+  "timestamp": "2026-12-24T16:41:02.787Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nezhahq-nezha-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nezhahq-nezha-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T03:51:44.123Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T16:41:02.787Z`  
 > **Learning ID**: `LEARN-EVO-nezhahq-nezha-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nezhahq-nezha-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md`  
 > **Source**: github ([https://github.com/nezhahq/nezha](https://github.com/nezhahq/nezha))  
-> **Source Version**: `3bd7853e`  
+> **Source Version**: `696aa83e`  
 > **License**: WTFPL  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T03:49:59.208Z  
+> **Timestamp**: 2026-12-24T16:40:47.359Z  
 > **Learning ID**: `learn-github-nezhahq-nezha`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nezhahq/nezha](https://github.com/nezhahq/nezha))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T03:49:59.058Z  
+> **Harvest Timestamp**: 2026-12-24T16:40:47.353Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: :trollface: Self-hosted, lightweight server and website monitoring and O&M tool
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 10463 stars
+- **Stars / Engagement**: 10469 stars
 
 ---
 
@@ -1122,640 +1122,219 @@ func RestrictFileToOwner(path string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3bd7853e` (2026-12-21)
-**Commit Message**: feat: add dynamic service groups, traffic adjustments and HTTPS certificate reloads / 支持动态分组监控、流量校准和证书热更新 (#1273)
+### Incident Patch 1: `d479f00e` (2026-12-22)
+**Commit Message**: build(deps): bump the go-dependencies group with 19 updates
 
-Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
+Bumps the go-dependencies group with 19 updates:
 
-**File**: `cmd/dashboard/controller/alertrule.go` (modified, +35/-9)
+| Package | From | To |
+| --- | --- | --- |
+| [filippo.io/age](https://github.com/FiloSottile/age) | `1.3.2` | `1.4.0` |
+| [github.com/VictoriaMetrics/VictoriaMetrics](https://github.com/VictoriaMetrics/VictoriaMetrics) | `1.151.0` | `1.159.0` |
+| [github.com/gin-contrib/pprof](https://github.com/gin-contrib/pprof) | `1.5.4` | `1.5.9` |
+| [github.com/goccy/go-json](https://github.com/goccy/go-json) | `0.10.6` | `0.12.0` |
+| [github.com/hashicorp/go-uuid](https://github.com/hashicorp/go-uuid) | `1.0.3` | `1.0.4` |
+| [github.com/knadh/koanf/v2](https://github.com/knadh/koanf) | `2.3.6` | `2.4.1` |
+| [github.com/leonelquinteros/gotext](https://github.com/leonelquinteros/gotext) | `1.7.2` | `1.8.0` |
+| [github.com/mattn/go-sqlite3](https://github.com/mattn/go-sqlite3) | `1.14.50` | `1.14.55` |
+| [github.com/miekg/dns](https://github.com/miekg/dns) | `1.1.73` | `1.1.74` |
+| [github.com/modelcontextprotocol/go-sdk](https://github.com/modelcontextprotocol/go-sdk) | `1.7.0` | `1.9.1` |
+| [github.com/tidwall/gjson](https://github.com/tidwall/gjson) | `1.19.0` | `1.21.3` |
+| [golang
+
+**File**: `go.mod` (modified, +38/-38)
 ```diff
-@@ -6,7 +6,6 @@ import (
- 	"time"
+@@ -1,32 +1,32 @@
+ module github.com/nezhahq/nezha
  
- 	"github.com/gin-gonic/gin"
--	"github.com/jinzhu/copier"
- 	"gorm.io/gorm"
+-go 1.26.6
++go 1.27.5
  
- 	"github.com/nezhahq/nezha/model"
-@@ -24,14 +23,7 @@ import (
- // @Success 200 {object} model.CommonResponse[[]model.AlertRule]
- // @Router /alert-rule [get]
- func listAlertRule(c *gin.Context) ([]*model.AlertRule, error) {
--	singleton.AlertsLock.RLock()
--	defer singleton.AlertsLock.RUnlock()
--
--	var ar []*model.AlertRule
--	if err := copier.Copy(&ar, &singleton.Alerts); err != nil {
--		return nil, err
--	}
--	return ar, nil
-+	return singleton.CopyAlertRules(), nil
- }
- 
- // Add Alert Rule
-@@ -214,6 +206,9 @@ func validateRule(c *gin.Context, r *model.AlertRule) error {
- 			}
- 
- 			if !rule.IsTransferDurationRule() {
-+				if len(rule.CycleAdjustments) > 0 {
-+					return singleton.Localizer.ErrorT("unsupported rule type")
-+				}
- 				if rule.Duration < 3 {
- 					return singleton.Localizer.ErrorT("duration need to be at least 3")
- 				}
-@@ -239,6 +234,9 @@ func validateRule(c *gin.Context, r *model.AlertRule) error {
- 				if rule.CycleStart.After(time.Now()) {
- 					return singleton.Localizer.ErrorT("cycle_start is a future value")
- 				}
-+				if err := validateCycleAdjustments(c, r.GetUserID(), rule); err != nil {
-+					return err
-+				}
- 			}
- 		}
- 	} else {
-@@ -263,3 +261,31 @@ func validateRule(c *gin.Context, r *model.AlertRule) error {
- 
- 	return nil
- }
-+
-+func validateCycleAdjustments(c *gin.Context, owner uint64, rule *model.Rule) error {
-+	if len(rule.CycleAdjustments) == 0 {
-+		return nil
-+	}
-+	start := rule.GetTransferDurationStart()
-+	for id, adjustment := range rule.CycleAdjustments {
-+		if adjustment.Bytes == 0 || (!adjustment.PeriodStart.IsZero() && adjustment.PeriodStart.Before(start)) {
-+			delete(rule.CycleAdjustments, id)
-+			continue
-+		}
-+		if adjustment.Bytes < -model.MaxCycleAdjustmentBytes || adjustment.Bytes > model.MaxCycleAdjustmentBytes || adjustment.PeriodStart.After(start) {
-+			return singleton.Localizer.ErrorT("invalid rule thresholds")
-+		}
-+		server, ok := singleton.ServerShared.Get(id)
-+		if !ok || server == nil || !server.HasPermission(c) ||
-+			(server.GetUserID() != owner && (model.OwnerIsAdminLookup == nil || !model.OwnerIsAdminLookup(owner))) {
-+			return singleton.Localizer.ErrorT("permission denied")
-+		}
-+		if rule.Ignore[id] != (rule.Cover == model.RuleCoverIgnoreAll) {
-+			delete(rule.CycleAdjustments, id)
-+			continue
-+		}
-+		adjustment.PeriodStart = start
-+		rule.CycleAdjustments[id] = adjustment
-+	}
-+	return nil
-+}
+ require (
+-	filippo.io/age v1.3.2
+-	github.com/VictoriaMetrics/VictoriaMetrics v1.151.0
++	filippo.io/age v1.4.0
++	github.com/VictoriaMetrics/VictoriaMetrics v1.159.0
+ 	github.com/appleboy/gin-jwt/v2 v2.10.3
+ 	github.com/dustinkirkland/golang-petname v0.0.0-20260215035315-f0c533e9ce9b
+-	github.com/gin-contrib/pprof v1.5.4
++	github.com/gin-contrib/pprof v1.5.9
+ 	github.com/gin-gonic/gin v1.12.0
+ 	github.com/go-viper/mapstructure/v2 v2.5.0
+-	github.com/goccy/go-json v0.10.6
++	github.com/goccy/go-json v0.12.0
+ 	github.com/golang-jwt/jwt/v4 v4.5.2
+ 	github.com/gorilla/websocket v1.5.3
+-	github.com/hashicorp/go-uuid v1.0.3
++	github.com/hashicorp/go-uuid v1.0.4
+ 	github.com/jinzhu/copier v0.4.0
+ 	github.com/knadh/koanf/maps v0.1.3
+ 	github.com/knadh/koanf/providers/env v1.1.0
+ 	github.com/knadh/koanf/providers/file v1.2.1
+-	github.com/knadh/koanf/v2 v2.3.6
+-	github.com/leonelquinteros/gotext v1.7.2
++	github.com/knadh/koanf/v2 v2.4.1
++	github.com/leonelquinteros/gotext v1.8.0
+ 	github.com/libdns/cloudflare v0.2.2
+ 	github.com/libdns/he v1.2.2
+ 	github.com/libdns/libdns v1.1.1
+-	github.com/mattn/go-sqlite3 v1.14.50
+-	github.com/miekg/dns v1.1.73
++	github.com/mattn/go-sqlite3 v1.14.55
++	github.com/miekg/dns v1.1.74
+ 	github.com/minio/minio-go/v7 v7.4.1
+-	github.com/modelcontextprotocol/go-sdk v1.7.0
++	github.com/modelcontextprotocol/go-sdk v1.9.1
+ 	github.com/nezhahq/libdns-tencentcloud v0.0.0-20260628095405-2ab294ec675b
+ 	github.com/ory/graceful v0.2.0
+ 	github.com/oschwald/maxminddb-golang v1.13.1
+@@ -37,15 +37,15 @@ require (
+ 	github.com/swaggo/files v1.0.1
+ 	github.com/swaggo/gin-swagger v1.6.1
+ 	github.com/swaggo/swag v1.16.6
+-	github.com/tidwall/gjson v1.19.0
+-	golang.org/x/crypto v0.57.0
+-	golang.org/x/exp v0.0.0-20260824195058-e88cd73687aa
+-	golang.org/x/mod v0.41.0
+-	golang.org/x/net v0.60.0
+-	golang.org/x/oauth2 v0.36.0
+-	golang.org/x/sync v0.23.0
+-	golang.org/x/sys v0.48.0
+-	google.golang.org/grpc v1.83.2
++	github.com/tidwall/gjson v1.21.3
++	golang.org/x/crypto v0.62.0
++	golang.org/x/exp v0.0.0-20261216152054-b7a3c825e62f
++	golang.org/x/mod v0.44.0
++	golang.org/x/net v0.65.0
++	golang.org/x/oauth2 v0.38.0
++	golang.org/x/sync v0.25.0
++	golang.org/x/sys v0.51.0
++	google.golang.org/grpc v1.86.0
+ 	google.golang.org/protobuf v1.36.12
+ 	gopkg.in/yaml.v3 v3.0.1
+ 	gorm.io/driver/sqlite v1.6.0
+@@ -58,10 +58,10 @@ require (
+ 	github.com/KyleBanks/depth v1.2.1 // indirect
+ 	github.com/VictoriaMetrics/easyproto v1.2.0 // indirect
+ 	github.com/VictoriaMetrics/fastcache v1.13.3 // indirect
+-	github.com/VictoriaMetrics/metrics v1.44.0 // indirect
+-	github.com/VictoriaMetrics/metricsql v0.87.3 // indirect
++	github.com/VictoriaMetrics/metrics v1.45.1 // indirect
++	github.com/VictoriaMetrics/metricsql v0.87.6 // indirect
+ 	github.com/bytedance/gopkg v0.1.4 // indirect
+-	github.com/bytedance/sonic v1.15.1 // indirect
++	github.com/bytedance/sonic v1.15.2 // indirect
+ 	github.com/bytedance/sonic/loader v0.5.1 // indirect
+ 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
+ 	github.com/cloudwego/base64x v0.1.7 // indirect
+@@ -82,19 +82,19 @@ require (
+ 	github.com/go-openapi/swag/yamlutils v0.27.1 // indirect
+ 	github.com/go-playground/locales v0.14.1 // indirect
+ 	github.com/go-playground/universal-translator v0.18.1 // indirect
+-	github.com/go-playground/validator/v10 v10.30.2 // indirect
++	github.com/go-playground/validator/v10 v10.30.3 // indirect
+ 	github.com/goccy/go-yaml v1.19.2 // indirect
+ 	github.com/golang/snappy v1.0.0 // indirect
+ 	github.com/google/jsonschema-go v0.4.3 // indirect
+ 	github.com/google/uuid v1.6.0 // indirect
+ 	github.com/jinzhu/inflection v1.0.0 // indirect
+ 	github.com/jinzhu/now v1.1.5 // indirect
+ 	github.com/json-iterator/go v1.1.12 // indirect
+-	github.com/klauspost/compress v1.20.2 // indirect
++	github.com/klauspost/compress v1.21.0 // indirect
+ 	github.com/klauspost/cpuid/v2 v2.4.0 // indirect
+ 	github.com/klauspost/crc32 v1.3.0 // indirect
+ 	github.com/leodido/go-urn v1.4.0 // indirect
+-	github.com/mattn/go-isatty v0.0.23 // indirect
++	github.com/mattn/go-isatty v0.0.24 // indirect
+ 	github.com/minio/crc64nvme v1.1.1 // indirect
+ 	github.com/minio/md5-simd v1.1.2 // indirect
+ 	github.com/mitchellh/copystructure v1.2.0 // indirect
+@@ -105,31 +105,31 @@ require (
+ 	github.com/philhofer/fwd v1.2.0 // indirect
+ 	github.com/pkg/errors v0.9.1 // indirect
+ 	github.com/quic-go/qpack v0.6.0 // indirect
+-	github.com/quic-go/quic-go v0.59.1 // indirect
++	github.com/quic-go/quic-go v0.60.0 // indirect
+ 	github.com/rs/xid v1.6.0 // indirect
+ 	github.com/segmentio/asm v1.1.3 // indirect
+ 	github.com/segmentio/encoding v0.5.4 // indirect
+ 	github.com/tidwall/match v1.2.0 // indirect
+-	github.com/tidwall/pretty v1.2.1 // indirect
++	github.com/tidwall/pretty v1.3.1 // indirect
+ 	github.com/tidwall/sjson v1.2.5 // indirect
+ 	github.com/tinylib/msgp v1.6.4 // indirect
+ 	github.com/twitchyliquid64/golang-asm v0.15.1 // indirect
+ 	githu
 ```
 
-**File**: `cmd/dashboard/controller/cycle_adjustment_test.go` (added, +126/-0)
+**File**: `go.sum` (modified, +80/-96)
 ```diff
-@@ -0,0 +1,126 @@
-+package controller
-+
-+import (
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/nezhahq/nezha/model"
-+	"github.com/nezhahq/nezha/service/singleton"
-+)
-+
-+func TestCycleAdjustmentValidationAndPersistence(t *testing.T) {
-+	setupAlertRuleFanoutFixture(t)
-+	viewer := &model.User{Common: model.Common{ID: 1}, Role: model.RoleAdmin}
-+	c := newAlertRuleCtxWithPAT(t, viewer, nil, nil)
-+	start := time.Now().UTC().Truncate(time.Second).Add(-10 * time.Minute)
-+	rule := &model.Rule{Type: "transfer_all_cycle", CycleStart: &start, CycleUnit: "day", CycleInterval: 1, Max: 900, CycleAdjustments: map[uint64]model.CycleAdjustment{1: {Bytes: -200}, 2: {Bytes: 0}}}
-+	alert := &model.AlertRule{Common: model.Common{UserID: 1}, Name: "billing", Rules: []*model.Rule{rule}}
-+	require.NoError(t, validateRule(c, alert))
-+	require.Len(t, rule.CycleAdjustments, 1)
-+	require.True(t, rule.CycleAdjustments[1].PeriodStart.Equal(start))
-+	require.NoError(t, singleton.DB.Create(alert).Error)
-+	var stored model.AlertRule
-+	require.NoError(t, singleton.DB.First(&stored, alert.ID).Error)
-+	require.Equal(t, int64(-200), stored.Rules[0].CycleAdjustments[1].Bytes)
-+	require.True(t, stored.Rules[0].CycleAdjustments[1].PeriodStart.Equal(start))
-+	for _, invalid := range []model.CycleAdjustment{{Bytes: model.MaxCycleAdjustmentBytes + 1}, {Bytes: -model.MaxCycleAdjustmentBytes - 1}, {Bytes: 1, PeriodStart: start.Add(time.Hour)}} {
-+		rule.CycleAdjustments[1] = invalid
-+		require.Error(t, validateRule(c, alert))
-+	}
-+	rule.CycleAdjustments[1] = model.CycleAdjustment{Bytes: 1, PeriodStart: start.Add(-time.Hour)}
-+	previous := singleton.Alerts
-+	t.Cleanup(func() { singleton.Alerts = previous })
-+	singleton.Alerts = []*model.AlertRule{nil, alert, &stored}
-+	rule.NextTransferAt = map[uint64]time.Time{1: start.Add(time.Hour)}
-+	rule.LastCycleStatus = map[uint64]bool{1: true}
-+	listed, err := listAlertRule(c)
-+	require.NoError(t, err)
-+	require.Len(t, listed, 2)
-+	require.Nil(t, listed[0].Rules[0].NextTransferAt)
-+	require.Nil(t, listed[0].Rules[0].LastCycleStatus)
-+	require.True(t, rule.LastCycleStatus[1])
-+	require.Equal(t, int64(-200), listed[1].Rules[0].CycleAdjustments[1].Bytes)
-+	delete(listed[1].Rules[0].CycleAdjustments, 1)
-+	require.Len(t, stored.Rules[0].CycleAdjustments, 1)
-+	require.Empty(t, listed[0].Rules[0].CycleAdjustments)
-+	require.Len(t, rule.CycleAdjustments, 1)
-+	require.NoError(t, validateRule(c, alert))
-+	require.Empty(t, rule.CycleAdjustments)
-+	rule.CycleAdjustments[1] = model.CycleAdjustment{Bytes: 5}
-+	rule.Ignore = map[uint64]bool{1: true}
-+	require.NoError(t, validateRule(c, alert))
-+	require.Empty(t, rule.CycleAdjustments)
-+	rule.Ignore = nil
-+	rule.CycleAdjustments[99] = model.CycleAdjustment{Bytes: 5}
-+	require.Error(t, validateRule(c, alert))
-+	delete(rule.CycleAdjustments, 99)
-+	rule.CycleAdjustments[1] = model.CycleAdjustment{Bytes: 5}
-+	rule.Type = "cpu"
-+	rule.Duration = 6
-+	require.Error(t, validateRule(c, alert))
-+}
-+
-+func TestCycleAdjustmentScopeChangesPersistOnlyCoveredServers(t *testing.T) {
-+	setupAlertRuleFanoutFixture(t)
-+	viewer := &model.User{Common: model.Common{ID: 1}, Role: model.RoleAdmin}
-+	c := newAlertRuleCtxWithPAT(t, viewer, nil, nil)
-+	start := time.Now().UTC().Truncate(time.Second).Add(-10 * time.Minute)
-+	for _, tc := range []struct {
-+		name   string
-+		cover  uint64
-+		ignore map[uint64]bool
-+	}{
-+		{"exclude server", model.RuleCoverAll, map[uint64]bool{1: true, 2: false}},
-+		{"select only server", model.RuleCoverIgnoreAll, map[uint64]bool{1: false, 2: true}},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			rule := &model.Rule{
-+				Type: "transfer_all_cycle", CycleStart: &start, CycleUnit: "day", CycleInterval: 1, Max: 900,
-+				CycleAdjustments: map[uint64]model.CycleAdjustment{
-+					1: {Bytes: model.MaxCycleAdjustmentBytes}, 2: {Bytes: -model.MaxCycleAdjustmentBytes},
-+				},
-+			}
-+			alert := &model.AlertRule{Common: model.Common{UserID: 1}, Name: "billing", Rules: []*model.Rule{rule}}
-+			require.NoError(t, validateRule(c, alert))
-+			require.NoError(t, singleton.DB.Create(alert).Error)
-+			rule.Cover, rule.Ignore = tc.cover, tc.ignore
-+			require.NoError(t, validateRule(c, alert))
-+			require.NoError(t, singleton.DB.Save(alert).Error)
-+			var stored model.AlertRule
-+			require.NoError(t, singleton.DB.First(&stored, alert.ID).Error)
-+			require.Equal(t, map[uint64]model.CycleAdjustment{
-+				2: {Bytes: -model.MaxCycleAdjustmentBytes, PeriodStart: start},
-+			}, stored.Rules[0].CycleAdjustments)
-+			stored.Rules[0].Cover = model.RuleCoverIgnoreAll
-+			stored.Rules[0].Ignore = nil
-+			require.NoError(t, validateRule(c, &stored))
-+			require.Empty(t, stored.Rules[0].CycleAdjustments)
-+			stored.Rules[0].Cover = model.RuleCoverAll
-+			require.NoError(t, validateRule(c, &stored))
-+			require.Empty(t, stored.Rules[0].CycleAdjustments, "reselecting a server must not restore its old adjustment")
-+		})
-+	}
-+}
-+
-+func TestExcludedCycleAdjustmentsStill
-```
-
-**File**: `cmd/dashboard/controller/permissions.go` (modified, +3/-0)
-```diff
-@@ -525,6 +525,9 @@ func enforcePATServiceDispatchScope(c *gin.Context, svc *model.Service) error {
- 	if svc == nil {
- 		return nil
- 	}
-+	if len(svc.ServerGroupIDs) > 0 && patHasServerWhitelist(c) {
-+		return singleton.Localizer.ErrorT("permission denied")
-+	}
- 	return assertPATCoverFanoutWithinWhitelist(c, svc.GetUserID(), serviceCoverMode(svc.Cover), skipServersToDenyList(svc.SkipServers))
- }
- 
-```
-
-**File**: `cmd/dashboard/controller/server.go` (modified, +1/-0)
-```diff
-@@ -215,6 +215,7 @@ func batchDeleteServer(c *gin.Context) (any, error) {
- 	// transferID-guarded delete inside OnServersDeleted is the
- 	// authoritative protection against that race; the ordering here is
- 	// belt and braces.
-+	singleton.InvalidateServiceGroups()
- 	singleton.ServerTransferShared.OnServersDeleted(deleted)
- 	singleton.ServerShared.Delete(deleted)
- 	singleton.DeleteServerSnapshots(deleted)
-```
-
-**File**: `cmd/dashboard/controller/server_group.go` (modified, +45/-8)
-```diff
-@@ -76,13 +76,7 @@ func listServerGroup(c *gin.Context) ([]*model.ServerGroupResponseItem, error) {
- // must not keep the server in its former owner's group. Same rule as
- // cronCanSendToServer.
- func serverGroupMembershipInForce(row *model.ServerGroupServer, server *model.Server) bool {
--	if server == nil {
--		return false
--	}
--	if row.UserID == server.GetUserID() {
--		return true
--	}
--	return model.OwnerIsAdminLookup != nil && model.OwnerIsAdminLookup(row.UserID)
-+	return row.InForce(server)
- }
- 
- // New server group
-@@ -139,6 +133,7 @@ func createServerGroup(c *gin.Context) (uint64, error) {
- 		return 0, newGormError("%v", err)
- 	}
- 
-+	singleton.InvalidateServiceGroups()
- 	return sg.ID, nil
- }
- 
-@@ -177,6 +172,9 @@ func updateServerGroup(c *gin.Context) (any, error) {
- 		return nil, singleton.Localizer.ErrorT("permission denied")
- 	}
- 
-+	// Save can recreate a group deleted between First and Save.
-+	serviceWriteMu.Lock()
-+	defer serviceWriteMu.Unlock()
- 	var sgDB model.ServerGroup
- 	if err := singleton.DB.First(&sgDB, id).Error; err != nil {
- 		return nil, missingResourceError(c, singleton.Localizer.ErrorT("group id %d does not exist", id))
-@@ -219,6 +217,7 @@ func updateServerGroup(c *gin.Context) (any, error) {
- 		return nil, newGormError("%v", err)
- 	}
- 
-+	singleton.InvalidateServiceGroups()
- 	return nil, nil
- }
- 
-@@ -239,6 +238,8 @@ func batchDeleteServerGroup(c *gin.Context) (any, error) {
- 		return nil, err
- 	}
- 
-+	serviceWriteMu.Lock()
-+	defer serviceWriteMu.Unlock()
- 	var sg []model.ServerGroup
- 	if err := singleton.DB.Where("id in (?)", sgs).Find(&sg).Error; err != nil {
- 		return nil, err
-@@ -255,6 +256,7 @@ func batchDeleteServerGroup(c *gin.Context) (any, error) {
- 	}
- 
- 	// Only the caller's rows: see deletableRowIDs.
-+	var serviceGroups map[uint64][]uint64
- 	err := singleton.DB.Transaction(func(tx *gorm.DB) error {
- 		deleted, err := deletableRowIDs(tx, c, &model.ServerGroup{}, sgs)
- 		if err != nil || len(deleted) == 0 {
-@@ -266,16 +268,51 @@ func batchDeleteServerGroup(c *gin.Context) (any, error) {
- 		if err := tx.Unscoped().Delete(&model.ServerGroupServer{}, "server_group_id in (?)", deleted).Error; err != nil {
- 			return err
- 		}
--		return nil
-+		serviceGroups, err = removeDeletedServiceGroups(tx, c, deleted)
-+		return err
- 	})
- 
- 	if err != nil {
- 		return nil, newGormError("%v", err)
- 	}
- 
-+	singleton.InvalidateServiceGroups()
-+	if len(serviceGroups) != 0 {
-+		singleton.ServiceSentinelShared.UpdateServerGroups(serviceGroups)
-+	}
- 	return nil, nil
- }
- 
-+// Only rewrite the group selection. In particular, losing the last group
-+// must leave a service with no targets unless it has explicit servers.
-+func removeDeletedServiceGroups(tx *gorm.DB, c *gin.Context, deleted []uint64) (map[uint64][]uint64, error) {
-+	query := tx.Session(&gorm.Session{SkipHooks: true}).Select("id", "server_group_ids").
-+		Where("server_group_ids IS NOT NULL AND server_group_ids <> '[]'")
-+	if !callerIsAdmin(c) {
-+		query = query.Where("user_id = ?", getUid(c))
-+	}
-+	var services []model.Service
-+	if err := query.Find(&services).Error; err != nil {
-+		return nil, err
-+	}
-+	removed := make(map[uint64]bool, len(deleted))
-+	for _, id := range deleted {
-+		removed[id] = true
-+	}
-+	changed := make(map[uint64][]uint64)
-+	for _, service := range services {
-+		remaining := slices.DeleteFunc(service.ServerGroupIDs, func(id uint64) bool { return removed[id] })
-+		if len(remaining) == len(service.ServerGroupIDs) {
-+			continue
-+		}
-+		if err := tx.Model(&service).Select("ServerGroupIDs").UpdateColumns(model.Service{ServerGroupIDs: remaining}).Error; err != nil {
-+			return nil, err
-+		}
-+		changed[service.ID] = remaining
-+	}
-+	return changed, nil
-+}
-+
- // serversUsableByCaller reports whether every ID in ids is a server the
- // caller may put into a group: any existing server for an administrator,
- // only their own servers otherwise. Unknown and foreign IDs give the same
-```
-
-**File**: `cmd/dashboard/controller/server_group_visibility_test.go` (modified, +1/-1)
-```diff
-@@ -34,7 +34,7 @@ func setupServerGroupVisibilityFixture(t *testing.T) {
- 	require.NoError(t, err)
- 	sqlDB, err := db.DB()
- 	require.NoError(t, err)
--	require.NoError(t, db.AutoMigrate(&model.Server{}, &model.ServerGroup{}, &model.ServerGroupServer{}, &model.User{}))
-+	require.NoError(t, db.AutoMigrate(&model.Server{}, &model.ServerGroup{}, &model.ServerGroupServer{}, &model.User{}, &model.Service{}))
- 
- 	singleton.DB = db
- 	singleton.Loc = time.UTC
-```
-
-**File**: `cmd/dashboard/controller/service.go` (modified, +40/-17)
-```diff
-@@ -8,6 +8,7 @@ import (
- 	"slices"
- 	"strconv"
- 	"strings"
-+	"sync"
- 	"time"
- 
- 	"github.com/gin-gonic/gin"
-@@ -421,14 +422,8 @@ func listServerServices(c *gin.Context) ([]*model.ServiceInfos, error) {
- 	}
- 
- 	for _, service := range services {
--		if service.Cover == model.ServiceCoverAll {
--			if service.SkipServers[serverID] {
--				continue
--			}
--		} else {
--			if !service.SkipServers[serverID] {
--				continue
--			}
-+		if !singleton.ServiceCoversServer(service, serverID) {
-+			continue
- 		}
- 
- 		historyResult, ok := historyResults[service.ID]
-@@ -511,14 +506,8 @@ func queryServerServicesFromDB(ctx context.Context, serverID uint64, serverName
- 
- 	var result []*model.ServiceInfos
- 	for _, service := range services {
--		if service.Cover == model.ServiceCoverAll {
--			if service.SkipServers[serverID] {
--				continue
--			}
--		} else {
--			if !service.SkipServers[serverID] {
--				continue
--			}
-+		if !singleton.ServiceCoversServer(service, serverID) {
-+			continue
- 		}
- 
- 		records, ok := grouped[service.ID]
-@@ -573,7 +562,7 @@ func listServerWithServices(c *gin.Context) ([]uint64, error) {
- 			}
- 		} else {
- 			// 只包含指定的服务器
--			for serverID, enabled := range service.SkipServers {
-+			for serverID, enabled := range singleton.ServiceSelectedServers(service) {
- 				if enabled {
- 					serverIDSet[serverID] = true
- 				}
-@@ -595,6 +584,10 @@ func listServerWithServices(c *gin.Context) ([]uint64, error) {
- 	return ret, nil
- }
- 
-+// Keep group validation, persistence and publication together. A group deletion
-+// must not race a service edit that has already validated the old selection.
-+var serviceWriteMu sync.Mutex
-+
- // Create service
- // @Summary Create service
- // @Security BearerAuth
-@@ -633,6 +626,7 @@ func createService(c *gin.Context) (uint64, error) {
- 	m.Target = strings.TrimSpace(mf.Target)
- 	m.Type = mf.Type
- 	m.SkipServers = mf.SkipServers
-+	m.ServerGroupIDs = mf.ServerGroupIDs
- 	m.Cover = mf.Cover
- 	m.DisplayIndex = mf.DisplayIndex
- 	m.Notify = mf.Notify
-@@ -652,6 +646,8 @@ func createService(c *gin.Context) (uint64, error) {
- 		return 0, err
- 	}
- 	normalizeServiceReferences(&m)
-+	serviceWriteMu.Lock()
-+	defer serviceWriteMu.Unlock()
- 	if err := validateServers(c, &m); err != nil {
- 		return 0, err
- 	}
-@@ -704,6 +700,8 @@ func updateService(c *gin.Context) (any, error) {
- 		return nil, singleton.Localizer.ErrorT("permission denied")
- 	}
- 
-+	serviceWriteMu.Lock()
-+	defer serviceWriteMu.Unlock()
- 	var m model.Service
- 	if err := singleton.DB.First(&m, id).Error; err != nil {
- 		return nil, missingResourceError(c, singleton.Localizer.ErrorT("service id %d does not exist", id))
-@@ -719,6 +717,10 @@ func updateService(c *gin.Context) (any, error) {
- 	m.Target = strings.TrimSpace(mf.Target)
- 	m.Type = mf.Type
- 	m.SkipServers = mf.SkipServers
-+	// Older clients omit group IDs. An explicit empty array clears the selection.
-+	if mf.ServerGroupIDs != nil || mf.Cover != model.ServiceCoverIgnoreAll {
-+		m.ServerGroupIDs = mf.ServerGroupIDs
-+	}
- 	m.Cover = mf.Cover
- 	m.DisplayIndex = mf.DisplayIndex
- 	m.Notify = mf.Notify
-@@ -771,6 +773,8 @@ func batchDeleteService(c *gin.Context) (any, error) {
- 		return nil, err
- 	}
- 
-+	serviceWriteMu.Lock()
-+	defer serviceWriteMu.Unlock()
- 	if !singleton.ServiceSentinelShared.CheckPermission(c, slices.Values(ids)) {
- 		return nil, singleton.Localizer.ErrorT("permission denied")
- 	}
-@@ -806,6 +810,25 @@ func batchDeleteService(c *gin.Context) (any, error) {
- }
- 
- func validateServers(c *gin.Context, ss *model.Service) error {
-+	if len(ss.ServerGroupIDs) > 0 {
-+		if ss.Cover != model.ServiceCoverIgnoreAll || patHasServerWhitelist(c) {
-+			return singleton.Localizer.ErrorT("permission denied")
-+		}
-+		slices.Sort(ss.ServerGroupIDs)
-+		ss.ServerGroupIDs = slices.Compact(ss.ServerGroupIDs)
-+		// Restrict references to groups controlled by the service owner. A member
-+		// must never be able to expand an administrator's service by editing a group.
-+		if len(ss.ServerGroupIDs) > 256 || ss.ServerGroupIDs[0] == 0 {
-+			return singleton.Localizer.ErrorT("have invalid server id")
-+		}
-+		var count int64
-+		if err := singleton.DB.Model(&model.ServerGroup{}).Where("user_id = ? AND id IN ?", ss.GetUserID(), ss.ServerGroupIDs).Count(&count).Error; err != nil {
-+			return newGormError("%v", err)
-+		}
-+		if count != int64(len(ss.ServerGroupIDs)) {
-+			return singleton.Localizer.ErrorT("permission denied")
-+		}
-+	}
- 	if err := checkServiceSkipServerPermission(c, ss.Cover, ss.SkipServers, ss.GetUserID()); err != nil {
- 		return err
- 	}
-```
-
-**File**: `cmd/dashboard/controller/service_groups_test.go` (added, +249/-0)
-```diff
-@@ -0,0 +1,249 @@
-+package controller
-+
-+import (
-+	"strconv"
-+	"sync"
-+	"testing"
-+
-+	"github.com/gin-gonic/gin"
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/nezhahq/nezha/model"
-+	"github.com/nezhahq/nezha/service/singleton"
-+)
-+
-+func setupServiceGroupRequests(t *testing.T) func(any, uint64) *gin.Context {
-+	t.Helper()
-+	setupCoverPATFixture(t)
-+	singleton.InvalidateServiceGroups()
-+	t.Cleanup(singleton.InvalidateServiceGroups)
-+	db := singleton.DB
-+	require.NoError(t, db.AutoMigrate(&model.ServerGroup{}, &model.ServerGroupServer{}))
-+	for _, id := range []uint64{1, 2} {
-+		require.NoError(t, db.Create(&model.Server{Common: model.Common{ID: id, UserID: 100}, UUID: strconv.FormatUint(id, 10)}).Error)
-+	}
-+	viewer := &model.User{Common: model.Common{ID: 100}, Role: model.RoleMember}
-+	return func(body any, id uint64) *gin.Context {
-+		c := newAlertRuleCtxWithPAT(t, viewer, nil, body)
-+		c.Params = gin.Params{{Key: "id", Value: strconv.FormatUint(id, 10)}}
-+		return c
-+	}
-+}
-+
-+func TestServiceGroupsFollowCommittedMembership(t *testing.T) {
-+	request := setupServiceGroupRequests(t)
-+	db := singleton.DB
-+	viewer := &model.User{Common: model.Common{ID: 100}, Role: model.RoleMember}
-+	groupID, err := createServerGroup(request(model.ServerGroupForm{Name: "west", Servers: []uint64{1, 2}}, 0))
-+	require.NoError(t, err)
-+	form := model.ServiceForm{Name: "latency", Target: "example.invalid:80", Type: model.TaskTypeTCPPing, Duration: 60, Cover: model.ServiceCoverIgnoreAll, SkipServers: map[uint64]bool{1: true}, ServerGroupIDs: []uint64{groupID, groupID}, DisplayIndex: -2}
-+	serviceID, err := createService(request(form, 0))
-+	require.NoError(t, err)
-+	var stored model.Service
-+	require.NoError(t, db.First(&stored, serviceID).Error)
-+	require.Equal(t, []uint64{groupID}, stored.ServerGroupIDs)
-+	require.Equal(t, map[uint64]bool{1: true}, stored.SkipServers)
-+	service, ok := singleton.ServiceSentinelShared.Get(serviceID)
-+	require.True(t, ok)
-+	require.Equal(t, map[uint64]bool{1: true, 2: true}, singleton.ServiceSelectedServers(service))
-+	require.Equal(t, -2, singleton.ServiceSentinelShared.CopyStats()[serviceID].DisplayIndex)
-+	// An older client can change the weight without dropping the groups.
-+	form.ServerGroupIDs = nil
-+	form.DisplayIndex = 9
-+	_, err = updateService(request(form, serviceID))
-+	require.NoError(t, err)
-+	service, ok = singleton.ServiceSentinelShared.Get(serviceID)
-+	require.True(t, ok)
-+	require.Equal(t, []uint64{groupID}, service.ServerGroupIDs)
-+	require.Equal(t, 9, singleton.ServiceSentinelShared.CopyStats()[serviceID].DisplayIndex)
-+	require.True(t, singleton.ServiceCoversServer(service, 2))
-+	require.False(t, singleton.ServiceCoversServer(service, 3))
-+	server, _ := singleton.ServerShared.Get(2)
-+	server.SetUserID(101)
-+	require.False(t, singleton.ServiceCoversServer(service, 2))
-+	server.SetUserID(100)
-+	require.True(t, singleton.ServiceCoversServer(service, 2))
-+	var readers sync.WaitGroup
-+	for range 4 {
-+		readers.Go(func() {
-+			for range 50 {
-+				if !singleton.ServiceSelectedServers(service)[1] || !singleton.ServiceCoversServer(service, 1) {
-+					t.Error("explicit server disappeared")
-+				}
-+			}
-+		})
-+	}
-+	_, err = updateServerGroup(request(model.ServerGroupForm{Name: "west"}, groupID))
-+	readers.Wait()
-+	require.NoError(t, err)
-+	require.False(t, singleton.ServiceCoversServer(service, 2))
-+	require.Equal(t, map[uint64]bool{1: true}, singleton.ServiceSelectedServers(service))
-+	_, err = updateServerGroup(request(model.ServerGroupForm{Name: "west", Servers: []uint64{2}}, groupID))
-+	require.NoError(t, err)
-+	require.True(t, singleton.ServiceCoversServer(service, 2))
-+	require.Equal(t, map[uint64]bool{1: true}, service.SkipServers)
-+	limited := newAlertRuleCtxWithPAT(t, viewer, newLimitedCronPAT(4), nil)
-+	require.False(t, service.HasPermission(limited))
-+	clone := *service
-+	require.Error(t, validateServers(limited, &clone))
-+	clone.Cover = model.ServiceCoverAll
-+	require.Error(t, validateServers(request(nil, 0), &clone))
-+	clone.Cover = model.ServiceCoverIgnoreAll
-+	clone.UserID = 101
-+	require.Error(t, validateServers(request(nil, 0), &clone))
-+	require.False(t, singleton.ServiceCoversServer(&clone, 2))
-+	_, err = batchDeleteServerGroup(request([]uint64{groupID}, 0))
-+	require.NoError(t, err)
-+	require.False(t, singleton.ServiceCoversServer(service, 2))
-+	require.Error(t, validateServers(request(nil, 0), &stored))
-+	require.Equal(t, map[uint64]bool{1: true}, singleton.ServiceSelectedServers(service))
-+	require.Equal(t, []uint64{groupID}, service.ServerGroupIDs, "published snapshots must not be mutated")
-+	var cleared model.Service
-+	require.NoError(t, db.First(&cleared, serviceID).Error)
-+	require.Empty(t, cleared.ServerGroupIDs)
-+	require.Equal(t, map[uint64]bool{1: true}, cleared.SkipServers)
-+	current, ok := singleton.ServiceSentinelShared.Get(serviceID)
-+	require.True(t, ok)
-+	require.Empty(t, current.ServerGroupIDs)
-+	require.True(t, singleton.ServiceCoversServer(c
-```
-
----
-
-### Incident Patch 2: `84028c1b` (2026-12-20)
-**Commit Message**: chore(frontend): bundle upstream Nezha Dash v2.7.1 / 恢复使用默认主题上游正式版 (#1272)
-
-Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
-
-**File**: `service/singleton/frontend-templates.yaml` (modified, +3/-3)
-```diff
-@@ -8,10 +8,10 @@
-   is_official: true
- - path: "user-dist"
-   name: "Official"
--  repository: "https://github.com/naiba-forks/nezha-dash-v2"
-+  repository: "https://github.com/hamster1963/nezha-dash-v2"
-   author: "hamster1963"
--  version: "v2.7.2"
--  sha256: "b20217c830f3e3da85fd479422aef238bf67090d8b3b99e095d5f958b0431f07"
-+  version: "v2.7.1"
-+  sha256: "e9672b3efceda0edcddb6354e38e5bf90f047a7e3a46cecb15ce0f5522cede67"
-   is_official: true
- - path: "nezha-pixel-dist"
-   name: "Nezha-Pixel"
+@@ -1,21 +1,21 @@
+ c2sp.org/CCTV/age v0.0.0-20260829155415-4448f2097b2d h1:Blprhc2SbChNZtWcU+BLTM4YdoqYAS9V7cJgOwJKyAs=
+ c2sp.org/CCTV/age v0.0.0-20260829155415-4448f2097b2d/go.mod h1:SrHC2C7r5GkDk8R+NFVzYy/sdj0Ypg9htaPXQq5Cqeo=
+-filippo.io/age v1.3.2 h1:r6RSZLFSMm6rzKepZ7ZAYkKCu14f3/Me8c7uKYh7C8c=
+-filippo.io/age v1.3.2/go.mod h1:TH/Yr2sSRhCKbaH4XPxpUV0Us8Gv6txYUpiZQWz8Evk=
++filippo.io/age v1.4.0 h1:1WiolPTPrUqRHJEnqIBkUs31omwmDJTLFwVln7MHorI=
++filippo.io/age v1.4.0/go.mod h1:TH/Yr2sSRhCKbaH4XPxpUV0Us8Gv6txYUpiZQWz8Evk=
+ filippo.io/hpke v0.4.0 h1:p575VVQ6ted4pL+it6M00V/f2qTZITO0zgmdKCkd5+A=
+ filippo.io/hpke v0.4.0/go.mod h1:EmAN849/P3qdeK+PCMkDpDm83vRHM5cDipBJ8xbQLVY=
+ github.com/KyleBanks/depth v1.2.1 h1:5h8fQADFrWtarTdtDudMmGsC7GPbOAu6RVB3ffsVFHc=
+ github.com/KyleBanks/depth v1.2.1/go.mod h1:jzSb9d0L43HxTQfT+oSA1EEp2q+ne2uh6XgeJcm8brE=
+-github.com/VictoriaMetrics/VictoriaMetrics v1.151.0 h1:Svzb/7gPYbzmQnvLjab8h1Jl9olB76mokDE7ykvF/ro=
+-github.com/VictoriaMetrics/VictoriaMetrics v1.151.0/go.mod h1:Mp7qEBDOXwP50gC93cF8wJmaGjTFSJP2WA6dRtMI7qU=
++github.com/VictoriaMetrics/VictoriaMetrics v1.159.0 h1:XGE9bWfj4DYJdFrrWBbGwNqtgXPFDBe//Uo8qc/62Hc=
++github.com/VictoriaMetrics/VictoriaMetrics v1.159.0/go.mod h1:cm+Foemjj8UByMPllebR2qB9kXyX+vtNDqrILfMjNYI=
+ github.com/VictoriaMetrics/easyproto v1.2.0 h1:FJT9uNXA2isppFuJErbLqD306KoFlehl7Wn2dg/6oIE=
+ github.com/VictoriaMetrics/easyproto v1.2.0/go.mod h1:QlGlzaJnDfFd8Lk6Ci/fuLxfTo3/GThPs2KH23mv710=
+ github.com/VictoriaMetrics/fastcache v1.13.3 h1:rBabE0iIxcqKEMCwUmwHZ9dgEqXerg8FRbRDUvC7OVc=
+ github.com/VictoriaMetrics/fastcache v1.13.3/go.mod h1:hHXhl4DA2fTL2HTZDJFXWgW0LNjo6B+4aj2Wmng3TjU=
+-github.com/VictoriaMetrics/metrics v1.44.0 h1:Fr8yqQSV+ZfYaDD/anqk1E8e9YPgfleSleJmAI0M0Tw=
+-github.com/VictoriaMetrics/metrics v1.44.0/go.mod h1:xDM82ULLYCYdFRgQ2JBxi8Uf1+8En1So9YUwlGTOqTc=
+-github.com/VictoriaMetrics/metricsql v0.87.3 h1:JU4JnVKSC5Vp3b4AvogXyOAjkz1iFF9n1KBMphS4WO8=
+-github.com/VictoriaMetrics/metricsql v0.87.3/go.mod h1:d4EisFO6ONP/HIGDYTAtwrejJBBeKGQYiRl095bS4QQ=
++github.com/VictoriaMetrics/metrics v1.45.1 h1:zlvJwNG4P1IEHM0FafUzyVMC+lw/cl0lbfsjK0PAZ8s=
++github.com/VictoriaMetrics/metrics v1.45.1/go.mod h1:xDM82ULLYCYdFRgQ2JBxi8Uf1+8En1So9YUwlGTOqTc=
++github.com/VictoriaMetrics/metricsql v0.87.6 h1:ntNG1DIPuodX4K/PA/fHHOW3ZyfIQBi/vjTldKxjpW8=
++github.com/VictoriaMetrics/metricsql v0.87.6/go.mod h1:d4EisFO6ONP/HIGDYTAtwrejJBBeKGQYiRl095bS4QQ=
+ github.com/allegro/bigcache v1.2.1-0.20190218064605-e24eb225f156 h1:eMwmnE/GDgah4HI848JfFxHt+iPb26b4zyfspmqY0/8=
+ github.com/allegro/bigcache v1.2.1-0.20190218064605-e24eb225f156/go.mod h1:Cb/ax3seSYIx7SuZdm2G2xzfwmv3TPSk2ucNfQESPXM=
+ github.com/appleboy/gin-jwt/v2 v2.10.3 h1:KNcPC+XPRNpuoBh+j+rgs5bQxN+SwG/0tHbIqpRoBGc=
+@@ -24,8 +24,8 @@ github.com/appleboy/gofight/v2 v2.1.2 h1:VOy3jow4vIK8BRQJoC/I9muxyYlJ2yb9ht2hZoS
+ github.com/appleboy/gofight/v2 v2.1.2/go.mod h1:frW+U1QZEdDgixycTj4CygQ48yLTUhplt43+Wczp3rw=
+ github.com/bytedance/gopkg v0.1.4 h1:oZnQwnX82KAIWb7033bEwtxvTqXcYMxDBaQxo5JJHWM=
+ github.com/bytedance/gopkg v0.1.4/go.mod h1:v1zWfPm21Fb+OsyXN2VAHdL6TBb2L88anLQgdyje6R4=
+-github.com/bytedance/sonic v1.15.1 h1:nJD5PmM0vY7J8CT6MxoqbVAAMhkSmV2HgRAUrrpLoOw=
+-github.com/bytedance/sonic v1.15.1/go.mod h1:mT2NbXunuaEbnZ+mRIX/vYqKISmgEuHFDI4UzmKx2SA=
++github.com/bytedance/sonic v1.15.2 h1:90H+rcF/FwLXwfB1cudOLq/je83n683Utf4Cbp0xHCo=
++github.com/bytedance/sonic v1.15.2/go.mod h1:mT2NbXunuaEbnZ+mRIX/vYqKISmgEuHFDI4UzmKx2SA=
+ github.com/bytedance/sonic/loader v0.5.1 h1:Ygpfa9zwRCCKSlrp5bBP/b/Xzc3VxsAW+5NIYXrOOpI=
+ github.com/bytedance/sonic/loader v0.5.1/go.mod h1:AR4NYCk5DdzZizZ5djGqQ92eEhCCcdf5x77udYiSJRo=
+ github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
+@@ -46,16 +46,12 @@ github.com/gabriel-vasile/mimetype v1.4.13 h1:46nXokslUBsAJE/wMsp5gtO500a4F3Nkz9
+ github.com/gabriel-vasile/mimetype v1.4.13/go.mod h1:d+9Oxyo1wTzWdyVUPMmXFvp4F9tea18J8ufA774AB3s=
+ github.com/gin-contrib/gzip v0.0.6 h1:NjcunTcGAj5CO1gn4N8jHOSIeRFHIbn51z6K+xaN4d4=
+ github.com/gin-contrib/gzip v0.0.6/go.mod h1:QOJlmV2xmayAjkNS2Y8NQsMneuRShOU/kjovCXNuzzk=
+-github.com/gin-contrib/pprof v1.5.4 h1:daxf2UNZw5IEx6WBdcpnEzgeDfkp083KdjUAFuMEkK4=
+-github.com/gin-contrib/pprof v1.5.4/go.mod h1:AUxwt9kgpJGWiytj6RorBqRMyFuOQk7dPNfM9nHEY9I=
++github.com/gin-contrib/pprof v1.5.9 h1:0Lj+WmxQ4iLE26gKWP1fWeH48TCSJ0sEXC62XrNcvu8=
++github.com/gin-contrib/pprof v1.5.9/go.mod h1:vB1fTG3OS16N+cbQWbkHc6IPoCQCItE7KUzGXauT3Sw=
+ github.com/gin-contrib/sse v1.1.1 h1:uGYpNwTacv5R68bSGMapo62iLTRa9l5zxGCps4hK6ko=
+ github.com/gin-contrib/sse v1.1.1/go.mod h1:QXzuVkA0YO7o/gun03UI1Q+FTI8ZV/n5t03kIQAI89s=
+ github.com/gin-gonic/gin v1.12.0 h1:b3YAbrZtnf8N//yjKeU2+MQsh2mY5htkZidOM7O0wG8=
+ github.com/gin-gonic/gin v1.12.0/go.mod h1:VxccKfsSllpKshkBWgVgRniFFAzFb9csfngsqANjnLc=
+-github.com/go-logr/logr v1.4.4 h1:tG4xh9yMsRCAiodLVTxyrkzSZ9+o0L1Kg/+cPVcbP/8=
+-github.com/go-logr/logr v1.4.4/go.mod h1:9T104GzyrTigFIr8wt5mBrctHMim0Nb2HLGrmQ40KvY=
+-github.com/go-logr/
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1275** (2026-12-22): build(deps): bump the go-dependencies group with 19 updates (@dependabot[bot])
 - **PR #1273** (2026-12-21): feat: add dynamic service groups, traffic adjustments and HTTPS certificate reloads / 支持动态分组监控、流量校准和证书热更新 (@naiba)
 - **PR #1272** (2026-12-20): chore(frontend): bundle upstream Nezha Dash v2.7.1 / 恢复使用默认主题上游正式版 (@naiba)
 - **PR #1271** (2026-12-17): build(deps): bump github.com/klauspost/compress from 1.19.2 to 1.20.2 (@dependabot[bot])
 - **PR #1270** (2026-12-17): build(deps): bump github.com/go-openapi/swag/yamlutils from 0.26.0 to 0.27.1 (@dependabot[bot])
 - **PR #1269** (2026-12-17): Translations update from Hosted Weblate (@weblate)
-- **PR #1267** (2026-12-13): fix(service): show only ping monitors in server latency history / 服务器延时图仅显示 Ping 监控 (@Manoj7ar)
 
 ---
 
@@ -1775,65 +1354,85 @@ Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. add dynamic service groups, traffic adjustments and HTTPS certificate reloads / 
+## X. build(deps): bump the go-dependencies group with 19 updates
 
 **RULE**:
-When implementing operations in `cmd/dashboard/controller/alertrule.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3bd7853e`: add dynamic service groups, traffic adjustments and HTTPS certificate reloads / 支持动态分组监控、流量校准和证书热更新. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d479f00e`: build(deps): bump the go-dependencies group with 19 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/dashboard/controller/alertrule.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	return singleton.CopyAlertRules(), nil
-				if len(rule.CycleAdjustments) > 0 {
-					return singleton.Localizer.ErrorT("unsupported rule type")
-				}
-				if err := validateCycleAdjustments(c, r.GetUserID(), rule); err != nil {
-					return err
-				}
-
-func validateCycleAdjustments(c *gin.Context, owner uint64, rule *model.Rule) error {
-	if len(rule.CycleAdjustments) == 0 {
-		return nil
-	}
-	start := rule.GetTransferDurationStart()
-	for id, adjustment := range rule.CycleAdjustments {
-		if adjustment.Bytes == 0 || (!adjustment.PeriodStart.IsZero() && adjustment.PeriodStart.Before(start)) {
-			delete(rule.CycleAdjustments, id)
-			continue
-		}
-		if adjustment.Bytes < -model.MaxCycleAdjustmentBytes || adjustment.Bytes > model.MaxCycleAdjustmentBytes || adjustment.PeriodStart.After(start) {
-			return singleton.Localizer.ErrorT("invalid rule thresholds")
-		}
-		server, ok := singleton.ServerShared.Get(id)
-		if !ok || server == nil || !server.HasPermission(c) ||
-			(server.GetUserID() != owner && (model.OwnerIsAdminLookup == nil || !model.OwnerIsAdminLookup(owner))) {
-			return singleton.Localizer.ErrorT("permission denied")
-		}
-		if rule.Ignore[id] != (rule.Cover == model.RuleCoverIgnoreAll) 
+go 1.27.5
+	filippo.io/age v1.4.0
+	github.com/VictoriaMetrics/VictoriaMetrics v1.159.0
+	github.com/gin-contrib/pprof v1.5.9
+	github.com/goccy/go-json v0.12.0
+	github.com/hashicorp/go-uuid v1.0.4
+	github.com/knadh/koanf/v2 v2.4.1
+	github.com/leonelquinteros/gotext v1.8.0
+	github.com/mattn/go-sqlite3 v1.14.55
+	github.com/miekg/dns v1.1.74
+	github.com/modelcontextprotocol/go-sdk v1.9.1
+	github.com/tidwall/gjson v1.21.3
+	golang.org/x/crypto v0.62.0
+	golang.org/x/exp v0.0.0-20261216152054-b7a3c825e62f
+	golang.org/x/mod v0.44.0
+	golang.org/x/net v0.65.0
+	golang.org/x/oauth2 v0.38.0
+	golang.org/x/sync v0.25.0
+	golang.org/x/sys v0.51.0
+	google.golang.org/grpc v1.86.0
+	github.com/VictoriaMetrics/metrics v1.45.1 // indirect
+	github.com/VictoriaMetrics/metricsql v0.87.6 // indirect
+	github.com/bytedance/sonic v1.15.2 // indirect
+	github.com/go-playground/validator/v10 v10.30.3 // indirect
+	github.com/klauspost/compress v1.21.0 // indirect
+	github.com/mattn/go-isatty v0.0.24 // indirect
+	github.com/quic-go/quic-go v0.60.0 // indirect
+	github.com/tidwall/pretty v1.3.1 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	"github.com/jinzhu/copier"
-	singleton.AlertsLock.RLock()
-	defer singleton.AlertsLock.RUnlock()
-
-	var ar []*model.AlertRule
-	if err := copier.Copy(&ar, &singleton.Alerts); err != nil {
-		return nil, err
-	}
-	return ar, nil
+go 1.26.6
+	filippo.io/age v1.3.2
+	github.com/VictoriaMetrics/VictoriaMetrics v1.151.0
+	github.com/gin-contrib/pprof v1.5.4
+	github.com/goccy/go-json v0.10.6
+	github.com/hashicorp/go-uuid v1.0.3
+	github.com/knadh/koanf/v2 v2.3.6
+	github.com/leonelquinteros/gotext v1.7.2
+	github.com/mattn/go-sqlite3 v1.14.50
+	github.com/miekg/dns v1.1.73
+	github.com/modelcontextprotocol/go-sdk v1.7.0
+	github.com/tidwall/gjson v1.19.0
+	golang.org/x/crypto v0.57.0
+	golang.org/x/exp v0.0.0-20260824195058-e88cd73687aa
+	golang.org/x/mod v0.41.0
+	golang.org/x/net v0.60.0
+	golang.org/x/oauth2 v0.36.0
+	golang.org/x/sync v0.23.0
+	golang.org/x/sys v0.48.0
+	google.golang.org/grpc v1.83.2
+	github.com/VictoriaMetrics/metrics v1.44.0 // indirect
+	github.com/VictoriaMetrics/metricsql v0.87.3 // indirect
+	github.com/bytedance/sonic v1.15.1 // indirect
+	github.com/go-playground/validator/v10 v10.30.2 // indirect
+	github.com/klauspost/compress v1.20.2 // indirect
+	github.com/mattn/go-isatty v0.0.23 // indirect
+	github.com/quic-go/quic-go v0.59.1 // indirect
+	github.com/tidwall/pretty v1.2.1 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3bd7853e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d479f00e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

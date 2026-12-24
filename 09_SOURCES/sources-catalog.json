@@ -1165,8 +1165,8 @@
     "sourceUrl": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
     "sourceVersion": "hf-nomic-ai-nomic-embed-text-v1.5",
     "license": "Open-Source",
-    "contentHash": "8789559feaee1bda1081fdfe6e9240099a33089b6a7848051f9eee9b2bd50116",
-    "lastHarvestedAt": "2026-12-19T18:25:26.083Z",
+    "contentHash": "97dff0d6ab72156dc49e4c49f9e5fbe81c0227a355fe6b584222ccb9d30301a3",
+    "lastHarvestedAt": "2026-12-24T16:40:47.992Z",
     "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5"
   },
   "hf-conwayresearch-underdog-saluki-27b-1.0": {
@@ -5993,10 +5993,10 @@
     "repository": "nezhahq/nezha",
     "platform": "github",
     "sourceUrl": "https://github.com/nezhahq/nezha",
-    "sourceVersion": "3bd7853e",
+    "sourceVersion": "696aa83e",
     "license": "WTFPL",
-    "contentHash": "a0e80307392581fdf1526ef2a56c0fe143da9dc6e6dfa84e1bd056aa2f6e853a",
-    "lastHarvestedAt": "2026-12-22T03:50:01.194Z",
+    "contentHash": "389fbe7e851523a980063d8586e08faf2756f0bd730b5efa778b5e1a4e25c6a9",
+    "lastHarvestedAt": "2026-12-24T16:40:49.539Z",
     "learningId": "learn-github-nezhahq-nezha"
   },
   "tiajinsha-jkvideo": {

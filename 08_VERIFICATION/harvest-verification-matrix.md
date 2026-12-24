@@ -21611,3 +21611,5 @@
 | `CYCLE-20261224-XE2R` | `2026-12-24T16:26:23.235Z` | `Qwen/Qwen3-VL-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md` | Yes (`90f6882f...`) |
 | `CYCLE-20261224-XRN3` | `2026-12-24T16:26:40.815Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15778` | Yes (`71b54dc5...`) |
 | `CYCLE-20261224-XSE6` | `2026-12-24T16:26:41.790Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15779` | Yes (`8bab9dd9...`) |
+| `CYCLE-20261224-FXBL` | `2026-12-24T16:40:47.985Z` | `nomic-ai/nomic-embed-text-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md` | Yes (`97dff0d6...`) |
+| `CYCLE-20261224-FYIL` | `2026-12-24T16:40:49.533Z` | `nezhahq/nezha` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15780` | Yes (`389fbe7e...`) |

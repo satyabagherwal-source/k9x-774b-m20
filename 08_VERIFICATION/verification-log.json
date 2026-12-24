@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-2FM9",
-    "timestamp": "2026-12-22T18:18:56.529Z",
-    "repository": "typedb/typedb",
-    "learningId": "learn-github-typedb-typedb",
-    "contentHash": "300f45279677104f8b6aecca9b5ef09041a190759046cf930f193db80a4fe1f3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-PKDR",
-    "timestamp": "2026-12-22T18:36:55.791Z",
-    "repository": "LiquidAI/d1-2B",
-    "learningId": "learn-huggingface-liquidai-d1-2b",
-    "contentHash": "5344364cc497c74fdff2f3a1c4e732fbd67387636fe9ead4ba9176b0b4385c2e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-PMG7",
     "timestamp": "2026-12-22T18:36:58.471Z",
     "repository": "tokio-rs/tokio",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "8bab9dd91a645c282cca93e479d8414003b9c3321b12dea824d29e8b70ca9ed1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-FXBL",
+    "timestamp": "2026-12-24T16:40:47.985Z",
+    "repository": "nomic-ai/nomic-embed-text-v1.5",
+    "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
+    "contentHash": "97dff0d6ab72156dc49e4c49f9e5fbe81c0227a355fe6b584222ccb9d30301a3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-FYIL",
+    "timestamp": "2026-12-24T16:40:49.533Z",
+    "repository": "nezhahq/nezha",
+    "learningId": "learn-github-nezhahq-nezha",
+    "contentHash": "389fbe7e851523a980063d8586e08faf2756f0bd730b5efa778b5e1a4e25c6a9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

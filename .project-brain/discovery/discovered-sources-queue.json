@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T16:11:15.213Z",
+  "updated_at": "2026-12-24T16:41:02.349Z",
   "stats": {
-    "total_discovered": 22510,
-    "approved_pending_harvest": 21410,
+    "total_discovered": 22521,
+    "approved_pending_harvest": 21421,
     "harvested_count": 0,
     "rejected_count": 1100,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21346,
+      "COMMUNITY_AND_EXPERT": 21357,
       "OFFICIAL_DOCUMENTATION": 685,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -487552,6 +487552,248 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-ani-animeko-learnings.md",
         "fileName": "open-ani-animeko-learnings.md"
+      }
+    },
+    "SRC-CA8B0D211739": {
+      "id": "SRC-CA8B0D211739",
+      "url": "https://github.com/FiloSottile/age",
+      "title": "https://github.com/FiloSottile/age",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T16:40:59.920Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
+        "fileName": "nezhahq-nezha-learnings.md"
+      }
+    },
+    "SRC-6361F4923320": {
+      "id": "SRC-6361F4923320",
+      "url": "https://github.com/VictoriaMetrics/VictoriaMetrics",
+      "title": "https://github.com/VictoriaMetrics/VictoriaMetrics",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T16:41:00.166Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
+        "fileName": "nezhahq-nezha-learnings.md"
+      }
+    },
+    "SRC-775FFCD39AC6": {
+      "id": "SRC-775FFCD39AC6",
+      "url": "https://github.com/gin-contrib/pprof",
+      "title": "https://github.com/gin-contrib/pprof",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T16:41:00.456Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
+        "fileName": "nezhahq-nezha-learnings.md"
+      }
+    },
+    "SRC-743DEB239638": {
+      "id": "SRC-743DEB239638",
+      "url": "https://github.com/goccy/go-json",
+      "title": "https://github.com/goccy/go-json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T16:41:00.698Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
+        "fileName": "nezhahq-nezha-learnings.md"
+      }
+    },
+    "SRC-645D483CC4D1": {
+      "id": "SRC-645D483CC4D1",
+      "url": "https://github.com/hashicorp/go-uuid",
+      "title": "https://github.com/hashicorp/go-uuid",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T16:41:00.928Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
+        "fileName": "nezhahq-nezha-learnings.md"
+      }
+    },
+    "SRC-E4B1C9D986C4": {
+      "id": "SRC-E4B1C9D986C4",
+      "url": "https://github.com/knadh/koanf",
+      "title": "https://github.com/knadh/koanf",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T16:41:01.197Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
+        "fileName": "nezhahq-nezha-learnings.md"
+      }
+    },
+    "SRC-AC6F57D8B620": {
+      "id": "SRC-AC6F57D8B620",
+      "url": "https://github.com/leonelquinteros/gotext",
+      "title": "https://github.com/leonelquinteros/gotext",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T16:41:01.421Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
+        "fileName": "nezhahq-nezha-learnings.md"
+      }
+    },
+    "SRC-9E0F4657B3D1": {
+      "id": "SRC-9E0F4657B3D1",
+      "url": "https://github.com/mattn/go-sqlite3",
+      "title": "https://github.com/mattn/go-sqlite3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T16:41:01.650Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
+        "fileName": "nezhahq-nezha-learnings.md"
+      }
+    },
+    "SRC-74F316731884": {
+      "id": "SRC-74F316731884",
+      "url": "https://github.com/miekg/dns",
+      "title": "https://github.com/miekg/dns",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T16:41:01.891Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
+        "fileName": "nezhahq-nezha-learnings.md"
+      }
+    },
+    "SRC-B5B98B08F903": {
+      "id": "SRC-B5B98B08F903",
+      "url": "https://github.com/modelcontextprotocol/go-sdk",
+      "title": "https://github.com/modelcontextprotocol/go-sdk",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T16:41:02.122Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
+        "fileName": "nezhahq-nezha-learnings.md"
+      }
+    },
+    "SRC-EF9D05D050B4": {
+      "id": "SRC-EF9D05D050B4",
+      "url": "https://github.com/tidwall/gjson",
+      "title": "https://github.com/tidwall/gjson",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T16:41:02.349Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
+        "fileName": "nezhahq-nezha-learnings.md"
       }
     }
   }
