@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T03:04:34.224Z",
-    "lastVerified": "2026-12-24T03:04:34.224Z",
+    "lastChecked": "2026-12-24T03:16:06.182Z",
+    "lastVerified": "2026-12-24T03:16:06.182Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -111,9 +111,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-24T02:20:54.225Z",
+    "lastChecked": "2026-12-24T03:16:06.174Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-24T02:20:54.225Z"
+    "lastVerified": "2026-12-24T03:16:06.174Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1263,9 +1263,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-23T20:18:01.766Z",
+    "lastChecked": "2026-12-24T03:16:01.297Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-23T20:18:01.766Z"
+    "lastVerified": "2026-12-24T03:16:01.297Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2935,5 +2935,60 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-facebook-actionmeshv2": {
+    "name": "facebook/ActionMeshV2",
+    "officialUrl": "https://huggingface.co/facebook/ActionMeshV2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T03:15:51.226Z",
+    "lastVerified": "2026-12-24T03:15:51.226Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-facebook-actionmeshv2",
+    "contentHash": "f2be750690d275a35bf16719fba5c4eda9bdd4e7b95a0ff1c5802e93cdce76aa",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-cloudflare-clef-flash": {
+    "name": "Cloudflare/clef-flash",
+    "officialUrl": "https://huggingface.co/Cloudflare/clef-flash",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T03:15:53.932Z",
+    "lastVerified": "2026-12-24T03:15:53.932Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-cloudflare-clef-flash",
+    "contentHash": "803192c004aa61fc4f7873a19ef48fc6cce64421486813531137ebe762a01e79",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "aws-amplify-amplify-js": {
+    "name": "amplify-js",
+    "officialUrl": "https://github.com/aws-amplify/amplify-js",
+    "lastChecked": "2026-12-24T03:15:56.504Z",
+    "revisionIdentifier": "d1d038ea",
+    "lastVerified": "2026-12-24T03:15:56.504Z"
+  },
+  "dragonflyoss-dragonfly": {
+    "name": "dragonfly",
+    "officialUrl": "https://github.com/dragonflyoss/dragonfly",
+    "lastChecked": "2026-12-24T03:15:58.700Z",
+    "revisionIdentifier": "c63e197e",
+    "lastVerified": "2026-12-24T03:15:58.700Z"
+  },
+  "featureform-featureform": {
+    "name": "featureform",
+    "officialUrl": "https://github.com/featureform/featureform",
+    "lastChecked": "2026-12-24T03:16:03.718Z",
+    "revisionIdentifier": "dc8b9fca",
+    "lastVerified": "2026-12-24T03:16:03.718Z"
   }
 }

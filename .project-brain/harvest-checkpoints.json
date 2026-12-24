@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T03:04:30.245Z",
+  "last_updated": "2026-12-24T03:15:54.857Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -875,14 +875,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cloudflare-clef-flash",
-      "content_hash": "799e4a84f3cc044d0a9b79f8f03e99db21ea2c1202665d8596e05299dee27e2f",
-      "verified_at": "2026-12-19T05:29:12.645Z",
+      "content_hash": "803192c004aa61fc4f7873a19ef48fc6cce64421486813531137ebe762a01e79",
+      "verified_at": "2026-12-24T03:15:54.857Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T05:29:12.645Z"
+      "last_updated": "2026-12-24T03:15:54.857Z"
     },
     "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2": {
       "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -23324,6 +23324,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-24T01:10:50.974Z"
+    },
+    "facebook/ActionMeshV2": {
+      "repository": "facebook/ActionMeshV2",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-facebook-actionmeshv2",
+      "content_hash": "f2be750690d275a35bf16719fba5c4eda9bdd4e7b95a0ff1c5802e93cdce76aa",
+      "verified_at": "2026-12-24T03:15:52.225Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-24T03:15:52.225Z"
     }
   },
   "repos": {

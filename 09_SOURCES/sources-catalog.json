@@ -695,8 +695,8 @@
     "sourceUrl": "https://huggingface.co/Cloudflare/clef-flash",
     "sourceVersion": "hf-cloudflare-clef-flash",
     "license": "Open-Source",
-    "contentHash": "799e4a84f3cc044d0a9b79f8f03e99db21ea2c1202665d8596e05299dee27e2f",
-    "lastHarvestedAt": "2026-12-19T05:29:12.624Z",
+    "contentHash": "803192c004aa61fc4f7873a19ef48fc6cce64421486813531137ebe762a01e79",
+    "lastHarvestedAt": "2026-12-24T03:15:54.847Z",
     "learningId": "learn-huggingface-cloudflare-clef-flash"
   },
   "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2": {
@@ -15408,5 +15408,15 @@
     "contentHash": "6d294495616e52e144b8521837d4c6ed0eafdb05e5ffd276201a9a2d4a5518d4",
     "lastHarvestedAt": "2026-12-24T01:10:50.963Z",
     "learningId": "learn-huggingface-google-embeddinggemma-biomed"
+  },
+  "hf-facebook-actionmeshv2": {
+    "repository": "facebook/ActionMeshV2",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/facebook/ActionMeshV2",
+    "sourceVersion": "hf-facebook-actionmeshv2",
+    "license": "Open-Source",
+    "contentHash": "f2be750690d275a35bf16719fba5c4eda9bdd4e7b95a0ff1c5802e93cdce76aa",
+    "lastHarvestedAt": "2026-12-24T03:15:52.216Z",
+    "learningId": "learn-huggingface-facebook-actionmeshv2"
   }
 }

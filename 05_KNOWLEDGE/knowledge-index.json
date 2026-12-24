@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T03:04:38.009Z",
-  "total_verified_learnings": 9398,
+  "last_updated": "2026-12-24T03:16:41.946Z",
+  "total_verified_learnings": 9399,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40335,
+  "total_items": 40338,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "958e16aca4345bde0ad4474817e2bd74a2c3549b4e6b74ad630688d4ae9f4bb4",
+      "content_hash": "5eec85fee6a0d436766d373876ddc4b89005dc75127cd52a5e636902f5a4a780",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T01:24:48.986Z"
+      "persisted_at": "2026-12-24T03:16:41.526Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3903edcb9cecb51ce0e907f5b3d878c27832f0e95825c3d7923edccb4ad636b3",
+      "content_hash": "06019a431cfa0e8541a23621edd627bc4b4caf385d9fc127784f649a40ac31a4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T01:24:49.298Z"
+      "persisted_at": "2026-12-24T03:16:41.946Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -216866,7 +216866,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cloudflare/clef-flash",
       "source_version": "hf-cloudflare-clef-flash",
-      "content_hash": "799e4a84f3cc044d0a9b79f8f03e99db21ea2c1202665d8596e05299dee27e2f",
+      "content_hash": "803192c004aa61fc4f7873a19ef48fc6cce64421486813531137ebe762a01e79",
       "dossier_path": "07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md",
       "promoted_rules": [],
@@ -216875,7 +216875,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T05:29:12.147Z",
+      "verified_at": "2026-12-24T03:15:54.369Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216892,9 +216892,9 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef-flash Core Invariants",
       "repository": "Cloudflare/clef-flash",
       "source_version": "hf-cloudflare-clef-flash",
-      "content_hash": "c5050c72338b3f96c32068ebea616bc30b33a58c511e3ef707d5e35000d30766",
+      "content_hash": "6ae3e046608e53d923ccb78f414343bc41ba0b05c39b1e305860b6363ad1fb14",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T05:29:13.189Z"
+      "persisted_at": "2026-12-24T03:15:55.235Z"
     },
     "learn-github-salvo-rs-salvo": {
       "learning_id": "learn-github-salvo-rs-salvo",
@@ -217427,9 +217427,9 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-flash-learnings Core Invariants",
       "repository": "hf-cloudflare-clef-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "55cd0e52b5fe524bdfe16bfc92da52caa5b1fcc06bc2b7a50f7c6728ae4def8f",
+      "content_hash": "3d6f95d4ef6f8d0facf5f9013b7e1b0b164932a7fbf36cce7a045740588b1834",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T05:29:39.520Z"
+      "persisted_at": "2026-12-24T03:16:37.942Z"
     },
     "candidate_directive-puppet-fix-postgresql-failing-to-start-on-new-installs": {
       "item_id": "candidate_directive-puppet-fix-postgresql-failing-to-start-on-new-installs",
@@ -545037,13 +545037,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Q74D-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PTSG-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
-      "repository": "zseven-w-op-studio-learnings",
+      "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "924573248c5cf02fefe00d23a50d5069949e9f4737ad4c9f1d48b1c369ecabdd",
+      "content_hash": "d4d0a4e85d73fb4e038a941ec124c92af8746c1ab48cfdde04b31549d34d232b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T02:20:59.150Z"
+      "persisted_at": "2026-12-24T03:16:41.104Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -567549,6 +567549,57 @@
       "content_hash": "91fafb76bae739920c2b73904b44e7fc65f2bd92ab35fdc15e558d96b123722f",
       "domain_letter": "K",
       "persisted_at": "2026-12-24T03:04:35.699Z"
+    },
+    "learn-huggingface-facebook-actionmeshv2": {
+      "learning_id": "learn-huggingface-facebook-actionmeshv2",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "facebook/ActionMeshV2",
+      "repository": "facebook/ActionMeshV2",
+      "slug": "hf-facebook-actionmeshv2",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/facebook/ActionMeshV2",
+      "source_version": "hf-facebook-actionmeshv2",
+      "content_hash": "f2be750690d275a35bf16719fba5c4eda9bdd4e7b95a0ff1c5802e93cdce76aa",
+      "dossier_path": "07_PROJECT_LEARNING/hf-facebook-actionmeshv2-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-facebook-actionmeshv2-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-24T03:15:51.812Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-facebook-actionmeshv2-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-facebook-actionmeshv2-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-actionmeshv2-research-knowledge-intelligence-facebook-actionmeshv2-c.md",
+      "title": "Research & Knowledge Intelligence: facebook/ActionMeshV2 Core Invariants",
+      "repository": "facebook/ActionMeshV2",
+      "source_version": "hf-facebook-actionmeshv2",
+      "content_hash": "64c39734d507b54eb81ee32220e01b8f52c241f1e14c5dde3ff196d6b2fef1fa",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-24T03:15:52.611Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-facebook-actionmeshv2-learnings-core-invarian": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-facebook-actionmeshv2-learnings-core-invarian",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-actionmeshv2-learnings-research-knowledge-intelligence-hf-facebook-a.md",
+      "title": "Research & Knowledge Intelligence: hf-facebook-actionmeshv2-learnings Core Invariants",
+      "repository": "hf-facebook-actionmeshv2-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1fed042b0cfa7c47b196f40bbef823fd9237916bc4c6a38dd48be9024e070e1a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-24T03:16:36.973Z"
     }
   },
   "ai-builder-brain": {

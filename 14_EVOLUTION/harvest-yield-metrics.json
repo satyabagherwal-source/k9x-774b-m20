@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T03:04:30.242Z",
-  "total_cycles_completed": 20157,
-  "total_learnings_persisted": 20157,
+  "last_updated": "2026-12-24T03:15:54.854Z",
+  "total_cycles_completed": 20159,
+  "total_learnings_persisted": 20159,
   "total_rules_promoted": 16984,
   "history": [
-    {
-      "timestamp": "2026-12-23T07:56:53.636Z",
-      "repository": "bee-san/Ciphey",
-      "learningId": "learn-github-bee-san-ciphey",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T07:56:57.334Z",
-      "repository": "StarRocks/starrocks",
-      "learningId": "learn-github-starrocks-starrocks",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T08:15:17.189Z",
       "repository": "Sandflow/dust-research-v1-9b",
@@ -1403,6 +1389,20 @@
       "repository": "matrixorigin/matrixone",
       "learningId": "learn-github-matrixorigin-matrixone",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T03:15:52.222Z",
+      "repository": "facebook/ActionMeshV2",
+      "learningId": "learn-huggingface-facebook-actionmeshv2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T03:15:54.854Z",
+      "repository": "Cloudflare/clef-flash",
+      "learningId": "learn-huggingface-cloudflare-clef-flash",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

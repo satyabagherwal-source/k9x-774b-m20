@@ -21513,3 +21513,6 @@ Every entry in this ledger must capture:
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `8b64fdf2` | Multi-dimensional audit evidence | 2026-12-24T02:53:07.952Z |
 | `learn-huggingface-cloudflare-clef` | `https://huggingface.co/Cloudflare/clef` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-24T03:04:14.975Z |
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `4e167906` | Multi-dimensional audit evidence | 2026-12-24T03:04:30.237Z |
+| `learn-huggingface-facebook-actionmeshv2` | `https://huggingface.co/facebook/ActionMeshV2` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-24T03:15:52.216Z |
+| `learn-huggingface-cloudflare-clef-flash` | `https://huggingface.co/Cloudflare/clef-flash` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-24T03:15:54.847Z |
+| `learn-dom-d-9a8d26dc` | `project://hf-facebook-actionmeshv2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-facebook-actionmeshv2-learnings.md` | 2026-12-24T03:16:36.240Z |

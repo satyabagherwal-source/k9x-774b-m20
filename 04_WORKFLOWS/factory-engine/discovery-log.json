@@ -24880,5 +24880,17 @@
     "downloads": 2017,
     "qualityScore": 5610,
     "discoveredAt": "2026-12-24T01:08:36.273Z"
+  },
+  {
+    "name": "facebook/ActionMeshV2",
+    "fullName": "facebook/ActionMeshV2",
+    "url": "https://huggingface.co/facebook/ActionMeshV2",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: facebook/ActionMeshV2 (236 likes, 1635 downloads)",
+    "likes": 236,
+    "downloads": 1635,
+    "qualityScore": 3995,
+    "discoveredAt": "2026-12-24T03:13:37.799Z"
   }
 ]

@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Cloudflare/clef-flash",
   "source_version": "hf-cloudflare-clef-flash",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T05:29:13.188Z",
+  "timestamp": "2026-12-24T03:15:55.234Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-cloudflare-clef-flash",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Cloudflare/clef-flash](https://huggingface.co/Cloudflare/clef-flash) (Revision: `hf-cloudfl`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T05:29:13.188Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T03:15:55.234Z`  
 > **Learning ID**: `learn-huggingface-cloudflare-clef-flash`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Cloudflare/clef-flash](https://huggingface.co/Cloudflare/clef-flash))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T05:29:11.414Z  
+> **Harvest Timestamp**: 2026-12-24T03:15:53.932Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 30289 downloads | 917 likes
+- **Stars / Engagement**: 27761 downloads | 920 likes
 
 ---
 

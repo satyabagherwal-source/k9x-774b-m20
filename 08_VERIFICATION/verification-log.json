@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-Z35W",
-    "timestamp": "2026-12-22T05:12:31.172Z",
-    "repository": "kubeshark/kubeshark",
-    "learningId": "learn-github-kubeshark-kubeshark",
-    "contentHash": "efb2f446d93377f10b7e4e6fb438ed453132240be939497a106ead9d3244aef7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-Z751",
-    "timestamp": "2026-12-22T05:12:36.325Z",
-    "repository": "alibaba/zvec",
-    "learningId": "learn-github-alibaba-zvec",
-    "contentHash": "504a69af74e571b6a44531b27fd609dc9049e776491db0dfca23bf8f24f64106",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-IFUU",
     "timestamp": "2026-12-22T05:27:34.086Z",
     "repository": "Comfy-Org/Z-Image-Turbo",
@@ -7492,6 +7462,36 @@
     "contentHash": "36cd3713629e0e02ddc55c01527cd5fea7a112e2149f09fd3591c2fd410051cb",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-OS2B",
+    "timestamp": "2026-12-24T03:15:52.211Z",
+    "repository": "facebook/ActionMeshV2",
+    "learningId": "learn-huggingface-facebook-actionmeshv2",
+    "contentHash": "f2be750690d275a35bf16719fba5c4eda9bdd4e7b95a0ff1c5802e93cdce76aa",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-OU3F",
+    "timestamp": "2026-12-24T03:15:54.843Z",
+    "repository": "Cloudflare/clef-flash",
+    "learningId": "learn-huggingface-cloudflare-clef-flash",
+    "contentHash": "803192c004aa61fc4f7873a19ef48fc6cce64421486813531137ebe762a01e79",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

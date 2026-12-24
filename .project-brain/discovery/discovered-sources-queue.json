@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T02:53:17.517Z",
+  "updated_at": "2026-12-24T03:16:36.351Z",
   "stats": {
-    "total_discovered": 22338,
-    "approved_pending_harvest": 21251,
+    "total_discovered": 22339,
+    "approved_pending_harvest": 21252,
     "harvested_count": 0,
     "rejected_count": 1087,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21192,
+      "COMMUNITY_AND_EXPERT": 21193,
       "OFFICIAL_DOCUMENTATION": 681,
       "STANDARDS_AND_SPECIFICATIONS": 257,
       "ENGINEERING_BLOGS": 16,
@@ -483859,6 +483859,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
         "fileName": "skyhook-io-radar-learnings.md"
+      }
+    },
+    "SRC-41379D09A029": {
+      "id": "SRC-41379D09A029",
+      "url": "https://huggingface.co/facebook/ActionMeshV2",
+      "title": "https://huggingface.co/facebook/ActionMeshV2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T03:16:36.351Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-facebook-actionmeshv2-learnings.md",
+        "fileName": "hf-facebook-actionmeshv2-learnings.md"
       }
     }
   }
