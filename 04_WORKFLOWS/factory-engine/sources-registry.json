@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T06:18:20.758Z",
-    "lastVerified": "2026-12-24T06:18:20.758Z",
+    "lastChecked": "2026-12-24T06:29:47.694Z",
+    "lastVerified": "2026-12-24T06:29:47.694Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -156,9 +156,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-23T23:41:06.266Z",
+    "lastChecked": "2026-12-24T06:29:42.523Z",
     "revisionIdentifier": "c0b437cb",
-    "lastVerified": "2026-12-23T23:41:06.266Z"
+    "lastVerified": "2026-12-24T06:29:42.523Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -172,8 +172,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T05:29:10.286Z",
-    "lastVerified": "2026-12-24T05:29:10.286Z",
+    "lastChecked": "2026-12-24T06:29:47.687Z",
+    "lastVerified": "2026-12-24T06:29:47.687Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -3709,5 +3709,50 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "chmln-sd": {
+    "name": "sd",
+    "officialUrl": "https://github.com/chmln/sd",
+    "lastChecked": "2026-12-24T06:29:32.572Z",
+    "revisionIdentifier": "44febdf8",
+    "lastVerified": "2026-12-24T06:29:32.572Z"
+  },
+  "hf-openai-whisper-large-v3": {
+    "name": "openai/whisper-large-v3",
+    "officialUrl": "https://huggingface.co/openai/whisper-large-v3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T06:29:35.229Z",
+    "lastVerified": "2026-12-24T06:29:35.229Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openai-whisper-large-v3",
+    "contentHash": "545d4638d3e7283d9fe798d38330a4ea5bc10fc5d1b666a85d9fe44151a3053e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "akveo-kittentricks": {
+    "name": "kittenTricks",
+    "officialUrl": "https://github.com/akveo/kittenTricks",
+    "lastChecked": "2026-12-24T06:29:37.715Z",
+    "revisionIdentifier": "e9d81da3",
+    "lastVerified": "2026-12-24T06:29:37.715Z"
+  },
+  "kubeshop-botkube": {
+    "name": "botkube",
+    "officialUrl": "https://github.com/kubeshop/botkube",
+    "lastChecked": "2026-12-24T06:29:40.084Z",
+    "revisionIdentifier": "ee94e191",
+    "lastVerified": "2026-12-24T06:29:40.084Z"
+  },
+  "helixdb-helix-db": {
+    "name": "helix-db",
+    "officialUrl": "https://github.com/HelixDB/helix-db",
+    "lastChecked": "2026-12-24T06:29:45.131Z",
+    "revisionIdentifier": "a32e6920",
+    "lastVerified": "2026-12-24T06:29:45.131Z"
   }
 }

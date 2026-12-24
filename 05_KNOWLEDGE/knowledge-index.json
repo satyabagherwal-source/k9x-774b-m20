@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T06:18:29.098Z",
+  "last_updated": "2026-12-24T06:29:52.696Z",
   "total_verified_learnings": 9400,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f01cd6280d1d589aea0ea284d604b97b637805a4c0992cb87797658334ba4aba",
+      "content_hash": "dc34b8f091a52bb248786bd1bf2d4d54733808de78c383e093bf11681a5b310a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T05:03:51.118Z"
+      "persisted_at": "2026-12-24T06:29:52.381Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea88078a82b07f5d49cb469ad09c739b238b4c05848016bb2772e9951555bd78",
+      "content_hash": "c13ecb8128c239db8fc9ee599eac3e028d07412f26c4e4ec4e694502be9f5b67",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T05:03:51.477Z"
+      "persisted_at": "2026-12-24T06:29:52.696Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb40f5b7c79548ea82c59bab0db03833b13720f43058e72a0e82aa2604a42c06",
+      "content_hash": "4bcec6d60ad4085a494a479fc085a694e7da3918744161e97f6d45196be67a6f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T03:04:37.748Z"
+      "persisted_at": "2026-12-24T06:29:49.858Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2196294e9e4c95b7ddab7ea540b7091021c02d4efa393b4e716aca04df55fa1",
+      "content_hash": "576c4096bf0d3c89835ee81f883c83e090a3b106fa208e57c64c85ee665d4438",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T03:04:38.009Z"
+      "persisted_at": "2026-12-24T06:29:50.245Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -224383,7 +224383,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai/whisper-large-v3",
       "source_version": "hf-openai-whisper-large-v3",
-      "content_hash": "0718617a4e076251adb1734669b56000fc4cb6144cced3b5fa30920ff9bede55",
+      "content_hash": "545d4638d3e7283d9fe798d38330a4ea5bc10fc5d1b666a85d9fe44151a3053e",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-whisper-large-v3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-whisper-large-v3-learnings.md",
       "promoted_rules": [
@@ -224418,7 +224418,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T08:34:02.661Z",
+      "verified_at": "2026-12-24T06:29:35.752Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -317398,9 +317398,9 @@
       "title": "Research & Knowledge Intelligence: openai/whisper-large-v3 Core Invariants",
       "repository": "openai/whisper-large-v3",
       "source_version": "hf-openai-whisper-large-v3",
-      "content_hash": "b08f067c99fbd39a6a501ef2a5a74d2cfc988869b8e8d176f18a918ce1a72ab7",
+      "content_hash": "f907efed38ab431a8c72f813b95181ec5c1127c7a2e3d04561dd1106376d21ab",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T20:16:40.945Z"
+      "persisted_at": "2026-12-24T06:29:36.639Z"
     },
     "rule-9275": {
       "learning_id": "rule-9275",
@@ -317436,9 +317436,9 @@
       "title": "Research & Knowledge Intelligence: hf-openai-whisper-large-v3-learnings Core Invariants",
       "repository": "hf-openai-whisper-large-v3-learnings",
       "source_version": "HEAD",
-      "content_hash": "7636df60b0cf5c4aca6a10e34b96e17ee2b5bf89a670a7d42334f7a00ace6328",
+      "content_hash": "f8d3202c2dee740aeadd650d3d6e77888a0859e61c83d3fc494c41ce5a15b131",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T20:17:00.728Z"
+      "persisted_at": "2026-12-24T06:29:48.325Z"
     },
     "candidate_directive-deps-update-dependency-trufflesecurity-trufflehog-to-v3-99-9": {
       "item_id": "candidate_directive-deps-update-dependency-trufflesecurity-trufflehog-to-v3-99-9",
@@ -321741,9 +321741,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d50a558dbc4aa74a384b09e068f6350b1df461ce0f132bacf3bdae29191485c",
+      "content_hash": "a5e642da27d718d4192cb990967ffc79d832cda0818b8e2f367f1c24b3bea8bd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T05:03:50.702Z"
+      "persisted_at": "2026-12-24T06:29:52.122Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -558400,13 +558400,13 @@
       "item_id": "candidate_directive-daemon-reconcile-watcher-after-saved-scan-rules-change",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JMJ8-daemon-reconcile-watcher-after-saved-scan-rules-change.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-M95W-daemon-reconcile-watcher-after-saved-scan-rules-change.md",
       "title": "daemon): reconcile watcher after saved scan rules change",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c838b0d29ffbdfc9ebe338174954078729dbde66af449c81501fad37bf09e949",
+      "content_hash": "49cfc903228eb41350de52ed89f2d65d23c5683c1a717ec88ab4a16e27543f56",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T05:03:50.229Z"
+      "persisted_at": "2026-12-24T06:29:51.717Z"
     },
     "rule-15441": {
       "learning_id": "rule-15441",
@@ -566103,13 +566103,13 @@
       "item_id": "candidate_directive-webhooks-github-add-option-to-omit-repository-name-from-topics",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ABDH-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-M7GG-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
       "title": "webhooks/github: Add option to omit repository name from topics.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e446d2bc9641187d37e35fe0f999e1007f9865824ea5a84e6c7d9b652d30d37",
+      "content_hash": "dd84e45c0282f0dea11feb29dec62d41ac4203d7720c20b4d1c35a0867feb330",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T03:04:37.397Z"
+      "persisted_at": "2026-12-24T06:29:49.505Z"
     },
     "rule-15667": {
       "learning_id": "rule-15667",

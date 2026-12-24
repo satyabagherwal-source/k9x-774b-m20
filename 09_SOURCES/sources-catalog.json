@@ -845,8 +845,8 @@
     "sourceUrl": "https://huggingface.co/openai/whisper-large-v3",
     "sourceVersion": "hf-openai-whisper-large-v3",
     "license": "Open-Source",
-    "contentHash": "0718617a4e076251adb1734669b56000fc4cb6144cced3b5fa30920ff9bede55",
-    "lastHarvestedAt": "2026-12-19T08:34:03.026Z",
+    "contentHash": "545d4638d3e7283d9fe798d38330a4ea5bc10fc5d1b666a85d9fe44151a3053e",
+    "lastHarvestedAt": "2026-12-24T06:29:36.270Z",
     "learningId": "learn-huggingface-openai-whisper-large-v3"
   },
   "hf-black-forest-labs-flux.1-schnell": {

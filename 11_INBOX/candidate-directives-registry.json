@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T06:18:28.193Z",
+  "last_updated": "2026-12-24T06:29:51.717Z",
   "directives": [
     {
       "id": "CD-001",
@@ -179397,11 +179397,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-JMJ8",
+      "id": "CD-M95W",
       "directive_title": "daemon): reconcile watcher after saved scan rules change",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-JMJ8-daemon-reconcile-watcher-after-saved-scan-rules-change.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-M95W-daemon-reconcile-watcher-after-saved-scan-rules-change.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-24",
@@ -184155,11 +184155,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-ABDH",
+      "id": "CD-M7GG",
       "directive_title": "webhooks/github: Add option to omit repository name from topics.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ABDH-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-M7GG-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-24",
@@ -185631,6 +185631,24 @@
       "source_repo": "zseven-w-op-studio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D86057-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-REV-B31621",
+      "directive_title": "webhooks/github: Add option to omit repository name from topics.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B31621-webhooks-github-add-option-to-omit-repos.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-REV-2A12ED",
+      "directive_title": "daemon): reconcile watcher after saved scan rules change",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2A12ED-daemon-reconcile-watcher-after-saved-sca.md",
       "staged_date": "2026-12-24"
     }
   ]

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-Q7MS",
-    "timestamp": "2026-12-22T08:49:33.988Z",
-    "repository": "Louis-CFM/coucou",
-    "learningId": "learn-github-louis-cfm-coucou",
-    "contentHash": "b58ae984c0a205f37e22c14c672019741fdb1c6c3702ccebaa9bdbd45a790b36",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-W4TR",
     "timestamp": "2026-12-22T08:54:10.287Z",
     "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
@@ -7492,6 +7477,21 @@
     "contentHash": "e98035de623085cb75449f8b6d3c6322448c46ca2de00c5dc62fededa1ae85b3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-LX8Q",
+    "timestamp": "2026-12-24T06:29:36.266Z",
+    "repository": "openai/whisper-large-v3",
+    "learningId": "learn-huggingface-openai-whisper-large-v3",
+    "contentHash": "545d4638d3e7283d9fe798d38330a4ea5bc10fc5d1b666a85d9fe44151a3053e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

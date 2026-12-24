@@ -21552,3 +21552,4 @@ Every entry in this ledger must capture:
 | `learn-github-mufeedvh-code2prompt` | `https://github.com/mufeedvh/code2prompt` | `8c6a6879` | Multi-dimensional audit evidence | 2026-12-24T05:57:58.673Z |
 | `learn-huggingface-meta-llama-meta-llama-3-8b` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-24T06:18:00.579Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `aab9bc53` | Multi-dimensional audit evidence | 2026-12-24T06:18:15.942Z |
+| `learn-huggingface-openai-whisper-large-v3` | `https://huggingface.co/openai/whisper-large-v3` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-24T06:29:36.270Z |
