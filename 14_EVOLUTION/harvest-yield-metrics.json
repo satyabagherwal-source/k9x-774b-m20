@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T09:39:38.099Z",
-  "total_cycles_completed": 20219,
-  "total_learnings_persisted": 20219,
-  "total_rules_promoted": 17019,
+  "last_updated": "2026-12-24T10:14:21.506Z",
+  "total_cycles_completed": 20222,
+  "total_learnings_persisted": 20222,
+  "total_rules_promoted": 17022,
   "history": [
-    {
-      "timestamp": "2026-12-23T14:43:28.346Z",
-      "repository": "maotoumao/MusicFree",
-      "learningId": "learn-github-maotoumao-musicfree",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T14:58:01.763Z",
-      "repository": "inworld/voice-isolator",
-      "learningId": "learn-huggingface-inworld-voice-isolator",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T14:58:05.978Z",
-      "repository": "mufeedvh/code2prompt",
-      "learningId": "learn-github-mufeedvh-code2prompt",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T14:58:11.609Z",
       "repository": "zulip/zulip",
@@ -1403,6 +1382,27 @@
       "repository": "bigscience/bloom",
       "learningId": "learn-huggingface-bigscience-bloom",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T10:10:51.939Z",
+      "repository": "stabilityai/stable-diffusion-3-medium",
+      "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T10:11:04.243Z",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "learningId": "learn-github-aleo-labs-protocol-snarkos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T10:14:21.506Z",
+      "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

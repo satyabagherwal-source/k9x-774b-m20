@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-I0BL",
-    "timestamp": "2026-12-22T12:55:07.809Z",
-    "repository": "zeromicro/go-zero",
-    "learningId": "learn-github-zeromicro-go-zero",
-    "contentHash": "fbdc050911fd144c1011ada2f2840027243dbbfec3fad477b8fe251cdba1b2bb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-I31M",
-    "timestamp": "2026-12-22T12:55:11.338Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "7c36e699e22d10f53eab10af89dc29fb456b0b8ebf52daf37de0ca3140fdc420",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-LI1J",
-    "timestamp": "2026-12-22T13:25:50.359Z",
-    "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
-    "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
-    "contentHash": "3885fdbe794251694c3c4b6ee286c35a7e7e20d74c88640030bfe9ce72b66d95",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-LPVW",
     "timestamp": "2026-12-22T13:26:00.524Z",
     "repository": "goharbor/harbor",
@@ -7492,6 +7447,51 @@
     "contentHash": "495dc573a7289f8a6bae1b6cc8cf1c55db75d517cc01456b3a6dc0cf91481514",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-IGSY",
+    "timestamp": "2026-12-24T10:10:51.922Z",
+    "repository": "stabilityai/stable-diffusion-3-medium",
+    "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
+    "contentHash": "3ee30f1d1209e81f465ad1d42a3e26bc80865ea95c5362c32d141281848c26bf",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-IQAR",
+    "timestamp": "2026-12-24T10:11:04.227Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "048657bbb3e5fbb5321c2b0d19c148c68afdc9d5aad1d5f81f4f79442de06cce",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-MYI9",
+    "timestamp": "2026-12-24T10:14:21.489Z",
+    "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf",
+    "contentHash": "91bc6e90eeae7e25870fbd321a9789f07a63905eb16116af75cab5049f969fba",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

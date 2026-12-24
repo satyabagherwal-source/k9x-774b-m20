@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T09:39:54.035Z",
-  "total_verified_learnings": 9400,
+  "last_updated": "2026-12-24T10:14:33.541Z",
+  "total_verified_learnings": 9401,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40420,
+  "total_items": 40429,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "1432af00",
-      "content_hash": "212b3ccb7da6abbceb4e93d5a02da3979637dccd5b10c5f126bb5ca8c2191d68",
+      "content_hash": "d4cbbad2d396ad6f18b515db5707c0738c315c3de698db16523328ef79fdec8d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T05:44:43.465Z"
+      "persisted_at": "2026-12-24T10:11:05.282Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "1432af00",
-      "content_hash": "0b7e3ef6d25ef7650b61400125a7dcf72d8a0fc3cb7d8686073d512cddaae3ca",
+      "content_hash": "991c8a556117929869a9bd9b00668f798b488dc5573d4077cb68ff01a7378621",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T05:44:43.884Z"
+      "persisted_at": "2026-12-24T10:11:05.829Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -114603,9 +114603,9 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "084924f53e3d500b6ca4509f2403b7d9cf6bc712a067a5650192c7365abc3816",
+      "content_hash": "5e21efc30f576741d30c9ef5a11558818f205ce02d0c7c1013316f1325455b05",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T01:48:18.710Z"
+      "persisted_at": "2026-12-24T10:14:32.767Z"
     },
     "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_": {
       "item_id": "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_",
@@ -218415,13 +218415,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "aleo-labs-protocol-snarkos",
+      "slug": "provablehq-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
       "source_version": "1432af00",
-      "content_hash": "405e6446b8ba3f016906604895ff27c135e08df5d99d1d09a9f0c570538e783f",
-      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "content_hash": "048657bbb3e5fbb5321c2b0d19c148c68afdc9d5aad1d5f81f4f79442de06cce",
+      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -218674,7 +218674,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T05:44:41.866Z",
+      "verified_at": "2026-12-24T10:11:03.694Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218688,26 +218688,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8012,
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
       "source_version": "1432af00",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-24T05:44:41.866Z"
+      "verified_at": "2026-12-24T10:11:03.694Z"
     },
     "candidate_directive-empirical-invariant-guard-in-cargo-lock": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-0HAU-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-N6RZ-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "f72a08ad1e8bd5071d0c8e8e8f670d672bccc8f3f5e10719d678c8a5df2c718b",
+      "content_hash": "69b6f7574da0b430a54d295fa86864a695a3bd1544f2f228779ab97c86a547e5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T05:44:56.215Z"
+      "persisted_at": "2026-12-24T10:14:32.208Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -225306,9 +225306,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for provablehq-snarkos-learnings",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "9657b9f417b8f4e9392f29a06be446af47ad9ada2721c90132e81fef7bb4a6a0",
+      "content_hash": "a598e59c52086c840d70e7a61d90a14e2781b98222cd7d02c18a31338361e637",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T01:48:19.064Z"
+      "persisted_at": "2026-12-24T10:14:33.541Z"
     },
     "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions": {
       "item_id": "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions",
@@ -230983,7 +230983,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/stabilityai/stable-diffusion-3-medium",
       "source_version": "hf-stabilityai-stable-diffusion-3-medium",
-      "content_hash": "02f043e65f4b202e6643c83650ed6a0d9e55277e2ef955dd0cd9518a3ef0569d",
+      "content_hash": "3ee30f1d1209e81f465ad1d42a3e26bc80865ea95c5362c32d141281848c26bf",
       "dossier_path": "07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-3-medium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-3-medium-learnings.md",
       "promoted_rules": [],
@@ -230992,7 +230992,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T12:32:06.492Z",
+      "verified_at": "2026-12-24T10:10:51.286Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231009,9 +231009,9 @@
       "title": "Research & Knowledge Intelligence: stabilityai/stable-diffusion-3-medium Core Invariants",
       "repository": "stabilityai/stable-diffusion-3-medium",
       "source_version": "hf-stabilityai-stable-diffusion-3-medium",
-      "content_hash": "0b6b8aff81466079bf60b28fdd431cd4608d08abc3d653891c4aa4a33da2f1ad",
+      "content_hash": "e9ab5872b8e9a1675a67c25013ff1df8ab74e20ba6bf1096d1f90a4aab179d70",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T12:32:07.510Z"
+      "persisted_at": "2026-12-24T10:10:52.464Z"
     },
     "learn-github-sceneview-sceneview": {
       "learning_id": "learn-github-sceneview-sceneview",
@@ -231711,9 +231711,9 @@
       "title": "Research & Knowledge Intelligence: hf-stabilityai-stable-diffusion-3-medium-learnings Core Invariants",
       "repository": "hf-stabilityai-stable-diffusion-3-medium-learnings",
       "source_version": "HEAD",
-      "content_hash": "c54dbc6bbcdf6106606a1c5e12da973a673dd171374c0d0c3c22d79f0df30544",
+      "content_hash": "8be483e1d1ed68ff021d26aff1d5654dae81c076d3d7d7ecf0fd1de1852cbabd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T12:32:21.092Z"
+      "persisted_at": "2026-12-24T10:14:30.236Z"
     },
     "candidate_directive-demo-3d-scan-shows-a-result-at-once-on-a-real-example-with-its-film-back": {
       "item_id": "candidate_directive-demo-3d-scan-shows-a-result-at-once-on-a-real-example-with-its-film-back",
@@ -568817,6 +568817,144 @@
       "content_hash": "af2aff1f170bfc78d64e85216a3bc77ae5155dec038377a0fefb3585f859096e",
       "domain_letter": "I",
       "persisted_at": "2026-12-24T09:39:53.292Z"
+    },
+    "learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf": {
+      "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "slug": "hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "source_version": "hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf",
+      "content_hash": "91bc6e90eeae7e25870fbd321a9789f07a63905eb16116af75cab5049f969fba",
+      "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 15738,
+          "title": "Loop-Invariant Latent Reinjection Contract",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15739,
+          "title": "GGUF Shared-Weight Offset Aliasing Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-24T10:14:20.826Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-15738": {
+      "learning_id": "rule-15738",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15738,
+      "title": "Loop-Invariant Latent Reinjection Contract",
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "source_version": "hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T10:14:20.826Z"
+    },
+    "rule-15739": {
+      "learning_id": "rule-15739",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15739,
+      "title": "GGUF Shared-Weight Offset Aliasing Invariant",
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "source_version": "hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T10:14:20.826Z"
+    },
+    "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
+      "item_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-architecture-intelligence-nvidia-.md",
+      "title": "Architecture Intelligence: nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF Core Invariants",
+      "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "source_version": "hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf",
+      "content_hash": "d341353a354f108d887fac1d8aa23595d97ed5f89a5fbad150e4177c82a725f4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T10:14:22.402Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-nvidia-nemotron-labs-do": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-nvidia-nemotron-labs-do",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-verification-protocol-empirical-d.md",
+      "title": "Verification Protocol: Empirical Defect Shield for nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "source_version": "hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf",
+      "content_hash": "e8f6e3e56a3b04a51bd4da8ae9a49fb314613a666e7ec898959bed698c80fd48",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-24T10:14:22.937Z"
+    },
+    "candidate_directive-loop-invariant-latent-reinjection-contract": {
+      "item_id": "candidate_directive-loop-invariant-latent-reinjection-contract",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N3B2-loop-invariant-latent-reinjection-contract.md",
+      "title": "Loop-Invariant Latent Reinjection Contract",
+      "repository": "hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6b33a1783fbbc1ab40443027b8b61c269123cb10b7d4b8d3b2f93b91b6eafbe9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T10:14:27.713Z"
+    },
+    "candidate_directive-gguf-shared-weight-offset-aliasing-invariant": {
+      "item_id": "candidate_directive-gguf-shared-weight-offset-aliasing-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N3B2-gguf-shared-weight-offset-aliasing-invariant.md",
+      "title": "GGUF Shared-Weight Offset Aliasing Invariant",
+      "repository": "hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1823df4dd39f3e415122489bb7946f73150b9b0862268b70acbef6b447379b06",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-24T10:14:28.233Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-learnin": {
+      "item_id": "domain_intelligence-architecture-intelligence-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-learnin",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-learnings-architecture-intelligen.md",
+      "title": "Architecture Intelligence: hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings Core Invariants",
+      "repository": "hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e2725e3520202c105ab1f3104cc2ca8a4df32774cad1d71fd965e0bbc624996d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T10:14:28.738Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-nvidia-nvidia-nemotron-labs": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-nvidia-nvidia-nemotron-labs",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-learnings-verification-protocol-e.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings",
+      "repository": "hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5787fe2f439e92419b10ef0bd5ca4f266f99d9a0a279429bf0728a83343143af",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-24T10:14:29.191Z"
     }
   },
   "ai-builder-brain": {

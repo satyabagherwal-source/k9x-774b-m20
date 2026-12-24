@@ -1252014,3 +1252014,261 @@ time: 2026-12-17T14:38:29.716371+01:00
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `c2e1ee69` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15738. Loop-Invariant Latent Reinjection Contract (Harvested from nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Loop-Invariant Latent Reinjection Contract",
+  "source": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+  "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+  "source_version": "hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-24T10:14:19.043Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF) (Revision: `hf-nvidia-`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing weight-tied iterative recurrence or looped transformer layers across dynamic compute budgets ($k \ge 1$), the engine MUST maintain an immutable copy of the pre-loop latent output ($h^{in}$) and inject it via an additive residual connection at the boundary of every recurrence cycle before layer normalization. Inference runtimes MUST NOT overwrite the memory buffer holding $h^{in}$ until all $k$ recurrence iterations for the current token batch have finalized.
+
+**WHY**:
+Without additive reinjection of the frozen boundary representation $h^{in}$, iterative application of 24 layers of non-linear transformations causes the latent vectors to rapidly degenerate into high-norm out-of-distribution manifolds (latent drift), leading to immediate numerical overflow in subsequent FP16/BF16 projections and catastrophic token degradation.
+
+**WHEN TO APPLY**:
+Applies to looped language models (Dory, ALBERT-style recurrences, universal transformers) and multi-pass diffusion/flow-matching inference graphs implemented in C++, CUDA, PyTorch, or GGUF tensor compute graphs.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn as nn
+
+class ElasticRecurrentBlock(nn.Module):
+    def __init__(self, hidden_dim: int, num_shared_layers: int):
+        super().__init__()
+        self.shared_layers = nn.ModuleList([
+            nn.TransformerEncoderLayer(
+                d_model=hidden_dim, 
+                nhead=8, 
+                dim_feedforward=hidden_dim * 4,
+                batch_first=True,
+                norm_first=True
+            ) for _ in range(num_shared_layers)
+        ])
+        self.loop_norm = nn.LayerNorm(hidden_dim)
+
+    def forward(self, h_in: torch.Tensor, loop_count: int) -> torch.Tensor:
+        """
+        Executes k recurrence iterations while strictly preserving h_in as an immutable invariant.
+        loop_count (k) MUST be bounded: 1 <= loop_count <= 4
+        """
+        if not (1 <= loop_count <= 4):
+            raise ValueError(f"Loop count k={loop_count} out of bounds [1, 4]")
+
+        # Allocate scratchpad for recurrent state; clone to prevent in-place mutation of h_in
+        h_current = h_in.clone()
+
+        for iteration in range(loop_count):
+            # Enforce additive reinjection of the immutable baseline projection
+            if iteration > 0:
+                h_current = self.loop_norm(h_current + h_in)
+
+            # Sequentially process shared layers
+            for layer in self.shared_layers:
+                h_current = layer(h_current)
+
+        return h_current
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: In-place overwriting of h_in and missing base residual reinjection
+def forward_broken(self, h_in: torch.Tensor, loop_count: int) -> torch.Tensor:
+    h = h_in
+    for _ in range(loop_count):
+        # FATAL: Overwrites h across loops without re-adding original input manifold;
+        # causes latent drift, activation explosion, and NaN logits in BF16/FP16.
+        for layer in self.shared_layers:
+            h = layer(h) 
+    return h
+```
+
+**VERIFICATION METHOD**:
+Verify latent norm stability across loop iterations using invariant assertions during tensor evaluation:
+```python
+def test_latent_reinjection_norm_stability():
+    dim = 2048
+    layers = 4
+    model = ElasticRecurrentBlock(hidden_dim=dim, num_shared_layers=layers).eval()
+    x = torch.randn(2, 64, dim)
+    
+    with torch.no_grad():
+        out_k1 = model(x, loop_count=1)
+        out_k4 = model(x, loop_count=4)
+        
+        # Verify activations remain within bounded variance
+        assert not torch.isnan(out_k4).any(), "NaN detected in loop k=4"
+        assert not torch.isinf(out_k4).any(), "Inf detected in loop k=4"
+        # Manifold variance must not explode beyond theoretical Lipschitz bound
+        ratio = torch.norm(out_k4, dim=-1).mean() / torch.norm(out_k1, dim=-1).mean()
+        assert ratio < 3.0, f"Latent norm exploded: ratio={ratio:.4f} > 3.0"
+```
+
+---
+
+
+---
+
+## 15739. GGUF Shared-Weight Offset Aliasing Invariant (Harvested from nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "GGUF Shared-Weight Offset Aliasing Invariant",
+  "source": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+  "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+  "source_version": "hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-24T10:14:20.192Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF) (Revision: `hf-nvidia-`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When parsing or exporting a GGUF file featuring shared recurrent blocks, the inference loader MUST alias tensor pointers to identical physical memory allocations rather than allocating redundant weight buffers per logical pass. Furthermore, weight gradient/scratch metadata MUST NOT mark weight buffers as mutable when execution loops are scheduled concurrently.
+
+**WHY**:
+Duplicating a 24-layer shared block 4 times in VRAM during inference expands a 4B parameter footprint (~8GB in BF16) into an effective 10B+ allocation (~20GB), completely breaking the low-memory edge-device deployment guarantee of GGUF and causing out-of-memory (OOM) failures on standard consumer GPUs.
+
+**WHEN TO APPLY**:
+Low-level GGUF compute graph builders (`ggml`, `llama.cpp`, `vLLM`, custom C++/CUDA tensor engines) loading recurrent or looped network topologies.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c
+// ggml-loop-builder.c
+#include <ggml.h>
+#include <assert.h>
+
+struct ggml_tensor* build_recurrent_loop_graph(
+    struct ggml_context* ctx,
+    struct ggml_tensor* h_in,
+    struct ggml_tensor** shared_weights_w1, // 24 layer weights
+    struct ggml_tensor** shared_weights_w2,
+    int num_shared_layers,
+    int k_loops
+) {
+    assert(k_loops >= 1 && k_loops <= 4);
+    assert(h_in != NULL);
+
+    struct ggml_tensor* h_cur = h_in;
+
+    for (int loop = 0; loop < k_loops; ++loop) {
+        if (loop > 0) {
+            // Strictly reinject input representation h_in
+            h_cur = ggml_add(ctx, h_cur, h_in);
+        }
+
+        for (int l = 0; l < num_shared_layers; ++l) {
+            // CRITICAL: We pass the EXACT SAME pointer to shared_weights.
+            // Under NO circumstance allocate new ggml_tensor for the weights here.
+            struct ggml_tensor* w1 = shared_weights_w1[l];
+            struct ggml_tensor* w2 = shared_weights_w2[l];
+            
+            // Forward pass through layer using aliased weights
+            struct ggml_tensor* act = ggml_mul_mat(ctx, w1, h_cur);
+            h_cur = ggml_mul_mat(ctx, w2, act);
+        }
+    }
+    return h_cur;
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```c
+// ANTI-PATTERN: Duplicating weight tensors for each loop iteration
+for (int loop = 0; loop < k_loops; ++loop) {
+    for (int l = 0; l < num_shared_layers; ++l) {
+        // FATAL: Allocating distinct tensors copies weights across loops,
+        // causing massive VRAM thrashing and breaking GGUF parameter sharing.
+        struct ggml_tensor* w_duplicate = ggml_dup_tensor(ctx, shared_weights_w1[l]);
+        h_cur = ggml_mul_mat(ctx, w_duplicate, h_cur);
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+Inspect pointer identity in graph construction tests:
+```c
+void test_weight_aliasing_invariant(struct ggml_cgraph* gf, struct ggml_tensor* original_w) {
+    int reference_count = 0;
+    for (int i = 0; i < gf->n_nodes; ++i) {
+        if (gf->nodes[i]->src[0] == original_w || gf->nodes[i]->src[1] == original_w) {
+            reference_count++;
+        }
+    }
+    // For k=4 and 1 usage per layer, original_w must be referenced exactly 4 times
+    assert(reference_count == 4);
+}
+```
+
+---

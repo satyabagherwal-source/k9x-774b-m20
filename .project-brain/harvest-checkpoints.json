@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T09:39:38.104Z",
+  "last_updated": "2026-12-24T10:14:21.511Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1220,14 +1220,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
-      "content_hash": "02f043e65f4b202e6643c83650ed6a0d9e55277e2ef955dd0cd9518a3ef0569d",
-      "verified_at": "2026-12-19T12:32:07.003Z",
+      "content_hash": "3ee30f1d1209e81f465ad1d42a3e26bc80865ea95c5362c32d141281848c26bf",
+      "verified_at": "2026-12-24T10:10:51.943Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T12:32:07.003Z"
+      "last_updated": "2026-12-24T10:10:51.943Z"
     },
     "bigscience/bloom": {
       "repository": "bigscience/bloom",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "405e6446b8ba3f016906604895ff27c135e08df5d99d1d09a9f0c570538e783f",
-      "verified_at": "2026-12-24T05:44:42.416Z",
+      "content_hash": "048657bbb3e5fbb5321c2b0d19c148c68afdc9d5aad1d5f81f4f79442de06cce",
+      "verified_at": "2026-12-24T10:11:04.247Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T05:44:42.416Z"
+      "last_updated": "2026-12-24T10:11:04.247Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -23354,6 +23354,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-24T03:48:11.315Z"
+    },
+    "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF": {
+      "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf",
+      "content_hash": "91bc6e90eeae7e25870fbd321a9789f07a63905eb16116af75cab5049f969fba",
+      "verified_at": "2026-12-24T10:14:21.510Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-24T10:14:21.510Z"
     }
   },
   "repos": {

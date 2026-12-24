@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T09:39:41.436Z",
-    "lastVerified": "2026-12-24T09:39:41.436Z",
+    "lastChecked": "2026-12-24T10:14:26.452Z",
+    "lastVerified": "2026-12-24T10:14:26.452Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -111,9 +111,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-24T08:35:10.374Z",
+    "lastChecked": "2026-12-24T10:11:03.030Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-24T08:35:10.374Z"
+    "lastVerified": "2026-12-24T10:11:03.030Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -975,11 +975,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "provablehq-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
-    "lastChecked": "2026-12-24T02:20:49.319Z",
-    "revisionIdentifier": "7af8b57a",
-    "lastVerified": "2026-12-24T02:20:49.319Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-24T10:11:02.530Z",
+    "lastVerified": "2026-12-24T10:11:02.530Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "048657bbb3e5fbb5321c2b0d19c148c68afdc9d5aad1d5f81f4f79442de06cce",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "clockworklabs-spacetimedb": {
     "name": "SpacetimeDB",
@@ -4337,5 +4347,60 @@
     "lastChecked": "2026-12-24T09:36:40.376Z",
     "revisionIdentifier": "7b1b5f7e",
     "lastVerified": "2026-12-24T09:36:40.376Z"
+  },
+  "hf-stabilityai-stable-diffusion-3-medium": {
+    "name": "stabilityai/stable-diffusion-3-medium",
+    "officialUrl": "https://huggingface.co/stabilityai/stable-diffusion-3-medium",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T10:10:50.563Z",
+    "lastVerified": "2026-12-24T10:10:50.563Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
+    "contentHash": "3ee30f1d1209e81f465ad1d42a3e26bc80865ea95c5362c32d141281848c26bf",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "react-native-modal-react-native-modal": {
+    "name": "react-native-modal",
+    "officialUrl": "https://github.com/react-native-modal/react-native-modal",
+    "lastChecked": "2026-12-24T10:10:53.513Z",
+    "revisionIdentifier": "3e413c4c",
+    "lastVerified": "2026-12-24T10:10:53.513Z"
+  },
+  "saltstack-salt": {
+    "name": "salt",
+    "officialUrl": "https://github.com/saltstack/salt",
+    "lastChecked": "2026-12-24T10:10:55.596Z",
+    "revisionIdentifier": "e25996f4",
+    "lastVerified": "2026-12-24T10:10:55.596Z"
+  },
+  "gluesql-gluesql": {
+    "name": "gluesql",
+    "officialUrl": "https://github.com/gluesql/gluesql",
+    "lastChecked": "2026-12-24T10:11:00.524Z",
+    "revisionIdentifier": "ea9e2423",
+    "lastVerified": "2026-12-24T10:11:00.524Z"
+  },
+  "hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf": {
+    "name": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+    "officialUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T10:10:48.086Z",
+    "lastVerified": "2026-12-24T10:10:48.086Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf",
+    "contentHash": "91bc6e90eeae7e25870fbd321a9789f07a63905eb16116af75cab5049f969fba",
+    "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

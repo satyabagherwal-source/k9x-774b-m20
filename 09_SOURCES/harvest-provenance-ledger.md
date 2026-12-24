@@ -21578,3 +21578,6 @@ Every entry in this ledger must capture:
 | `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `40a3ac98` | Multi-dimensional audit evidence | 2026-12-24T09:36:36.143Z |
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `c2e1ee69` | Multi-dimensional audit evidence | 2026-12-24T09:36:43.903Z |
 | `learn-huggingface-bigscience-bloom` | `https://huggingface.co/bigscience/bloom` | `hf-bigscie` | Multi-dimensional audit evidence | 2026-12-24T09:39:38.092Z |
+| `learn-huggingface-stabilityai-stable-diffusion-3-medium` | `https://huggingface.co/stabilityai/stable-diffusion-3-medium` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-24T10:10:51.930Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `1432af00` | Multi-dimensional audit evidence | 2026-12-24T10:11:04.234Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-24T10:14:21.497Z |

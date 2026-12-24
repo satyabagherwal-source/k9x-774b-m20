@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T09:39:53.682Z",
-  "total_records": 4723,
+  "last_updated": "2026-12-24T10:14:32.767Z",
+  "total_records": 4725,
   "domains": {
     "A": {
       "total": 60,
@@ -1910,7 +1910,7 @@
       ]
     },
     "G": {
-      "total": 704,
+      "total": 706,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2615,7 +2615,9 @@
         "domain_intelligence-architecture-intelligence-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-hereti",
         "domain_intelligence-architecture-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-her",
         "domain_intelligence-architecture-intelligence-openreplay-openreplay-core-invariants",
-        "domain_intelligence-architecture-intelligence-openreplay-openreplay-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-openreplay-openreplay-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
+        "domain_intelligence-architecture-intelligence-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-learnin"
       ]
     },
     "H": {
@@ -10827,10 +10829,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "212b3ccb7da6abbceb4e93d5a02da3979637dccd5b10c5f126bb5ca8c2191d68",
-      "created_at": "2026-12-24T05:44:43.465Z"
+      "content_hash": "d4cbbad2d396ad6f18b515db5707c0738c315c3de698db16523328ef79fdec8d",
+      "created_at": "2026-12-24T10:11:05.282Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -12062,8 +12064,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "084924f53e3d500b6ca4509f2403b7d9cf6bc712a067a5650192c7365abc3816",
-      "created_at": "2026-12-23T01:48:18.710Z"
+      "content_hash": "5e21efc30f576741d30c9ef5a11558818f205ce02d0c7c1013316f1325455b05",
+      "created_at": "2026-12-24T10:14:32.767Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -15646,8 +15648,8 @@
       "title": "Research & Knowledge Intelligence: stabilityai/stable-diffusion-3-medium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-3-medium-research-knowledge-intelligence-stabili.md",
       "repository": "stabilityai/stable-diffusion-3-medium",
-      "content_hash": "0b6b8aff81466079bf60b28fdd431cd4608d08abc3d653891c4aa4a33da2f1ad",
-      "created_at": "2026-12-19T12:32:07.510Z"
+      "content_hash": "e9ab5872b8e9a1675a67c25013ff1df8ab74e20ba6bf1096d1f90a4aab179d70",
+      "created_at": "2026-12-24T10:10:52.464Z"
     },
     "domain_intelligence-quality-verification-intelligence-sceneview-sceneview-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sceneview-sceneview-core-invariants",
@@ -15724,8 +15726,8 @@
       "title": "Research & Knowledge Intelligence: hf-stabilityai-stable-diffusion-3-medium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-3-medium-learnings-research-knowledge-intelligen.md",
       "repository": "hf-stabilityai-stable-diffusion-3-medium-learnings",
-      "content_hash": "c54dbc6bbcdf6106606a1c5e12da973a673dd171374c0d0c3c22d79f0df30544",
-      "created_at": "2026-12-19T12:32:21.092Z"
+      "content_hash": "8be483e1d1ed68ff021d26aff1d5654dae81c076d3d7d7ecf0fd1de1852cbabd",
+      "created_at": "2026-12-24T10:14:30.236Z"
     },
     "domain_intelligence-quality-verification-intelligence-sceneview-sceneview-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sceneview-sceneview-learnings-core-invariants",
@@ -85821,6 +85823,24 @@
       "repository": "zseven-w-openpencil-learnings",
       "content_hash": "79f569a35e8ac564e7b0206df6696643a605cf9eb51d069976f626f3ca09e176",
       "created_at": "2026-12-24T08:35:37.585Z"
+    },
+    "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
+      "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-architecture-intelligence-nvidia-.md",
+      "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "content_hash": "d341353a354f108d887fac1d8aa23595d97ed5f89a5fbad150e4177c82a725f4",
+      "created_at": "2026-12-24T10:14:22.402Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-learnin": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-learnin",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-learnings-architecture-intelligen.md",
+      "repository": "hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings",
+      "content_hash": "e2725e3520202c105ab1f3104cc2ca8a4df32774cad1d71fd965e0bbc624996d",
+      "created_at": "2026-12-24T10:14:28.738Z"
     }
   }
 }

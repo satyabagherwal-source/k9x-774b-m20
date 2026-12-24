@@ -24907,5 +24907,17 @@
     "qualityScore": 821,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-24T03:44:46.999Z"
+  },
+  {
+    "name": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+    "fullName": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF (191 likes, 3037 downloads)",
+    "likes": 191,
+    "downloads": 3037,
+    "qualityScore": 3910,
+    "discoveredAt": "2026-12-24T10:08:34.562Z"
   }
 ]

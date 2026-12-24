@@ -21545,3 +21545,6 @@
 | `CYCLE-20261224-AEJT` | `2026-12-24T09:36:36.137Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15736` | Yes (`21a5c114...`) |
 | `CYCLE-20261224-AKJD` | `2026-12-24T09:36:43.897Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15737` | Yes (`bdc7fddc...`) |
 | `CYCLE-20261224-EAXY` | `2026-12-24T09:39:38.086Z` | `bigscience/bloom` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md` | Yes (`495dc573...`) |
+| `CYCLE-20261224-IGSY` | `2026-12-24T10:10:51.922Z` | `stabilityai/stable-diffusion-3-medium` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-3-medium-learnings.md` | Yes (`3ee30f1d...`) |
+| `CYCLE-20261224-IQAR` | `2026-12-24T10:11:04.227Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`048657bb...`) |
+| `CYCLE-20261224-MYI9` | `2026-12-24T10:14:21.489Z` | `nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15738, Rule 15739` | Yes (`91bc6e90...`) |

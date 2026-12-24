@@ -6184,3 +6184,7 @@ https://huggingface.co/facebook/ActionMeshV2
 # --- Automatically Discovered by AI Scout Engine [2026-12-24T03:48:04.682Z] ---
 # [AI-AGENTS] inclusionAI/AntOmniEvo (821 score) - An auto-evolution framework that optimizes anything — your 7×24 team of algorith
 https://github.com/inclusionAI/AntOmniEvo
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-24T10:10:42.353Z] ---
+# [HUGGINGFACE-AI-MODELS] nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF (3910 score) - Verified Hugging Face Model: nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF (191 li
+https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF
