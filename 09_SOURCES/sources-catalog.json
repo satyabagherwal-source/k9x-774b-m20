@@ -755,8 +755,8 @@
     "sourceUrl": "https://huggingface.co/google-t5/t5-small",
     "sourceVersion": "hf-google-t5-t5-small",
     "license": "Open-Source",
-    "contentHash": "3c483c030fe9e892bdde47ea22d22e2a32c22fef2debd693e0a5bd84f509114e",
-    "lastHarvestedAt": "2026-12-19T06:43:28.098Z",
+    "contentHash": "73179823cf984bcc28d367bfaadf23a01ac77c3ec2a76c93fd3730e00d9d6e3a",
+    "lastHarvestedAt": "2026-12-24T04:45:39.216Z",
     "learningId": "learn-huggingface-google-t5-t5-small"
   },
   "hf-comfy-org-minimax-h3": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "16eda191",
+    "sourceVersion": "818fd077",
     "license": "Apache-2.0",
-    "contentHash": "93a2a5d975c9e25b5e196bc580941cb698c0d002d6d0abc98e9141eebdd36b53",
-    "lastHarvestedAt": "2026-12-24T01:54:28.809Z",
+    "contentHash": "733ca3a485591a014f41aeabe6798b793090e84cdf8510fb29bf94ab2edf5a51",
+    "lastHarvestedAt": "2026-12-24T04:45:57.426Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "0051d02f",
+    "sourceVersion": "0a172787",
     "license": "MIT",
-    "contentHash": "4199c9d31fcda769cd8820344ad4ca4a7871fbe20ad178bc00e8e6f886328b44",
-    "lastHarvestedAt": "2026-12-23T04:05:38.968Z",
+    "contentHash": "b64f6bdde6e3bdd9a901820c24e5a5d34f718e05a6c47474183e3c2abe730895",
+    "lastHarvestedAt": "2026-12-24T04:45:51.337Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {

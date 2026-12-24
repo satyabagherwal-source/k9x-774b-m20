@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T04:32:39.222Z",
-  "total_cycles_completed": 20175,
-  "total_learnings_persisted": 20175,
-  "total_rules_promoted": 16994,
+  "last_updated": "2026-12-24T04:45:57.432Z",
+  "total_cycles_completed": 20178,
+  "total_learnings_persisted": 20178,
+  "total_rules_promoted": 16996,
   "history": [
-    {
-      "timestamp": "2026-12-23T10:56:54.306Z",
-      "repository": "maxwell-model/Maxwell-V1-Flash",
-      "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T10:56:56.299Z",
-      "repository": "o2sh/onefetch",
-      "learningId": "learn-github-o2sh-onefetch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T10:57:01.983Z",
-      "repository": "storybookjs/storybook",
-      "learningId": "learn-github-storybookjs-storybook",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T11:15:37.095Z",
       "repository": "GitoxideLabs/gitoxide",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-24T04:32:39.222Z",
       "repository": "cilium/cilium",
       "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T04:45:39.222Z",
+      "repository": "google-t5/t5-small",
+      "learningId": "learn-huggingface-google-t5-t5-small",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T04:45:51.344Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T04:45:57.432Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

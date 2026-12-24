@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T21:12:34.201Z",
+  "timestamp": "2026-12-24T04:46:03.019Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectdiscovery-nuclei-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectdiscovery-nuclei-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T21:12:34.201Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T04:46:03.019Z`  
 > **Learning ID**: `LEARN-EVO-projectdiscovery-nuclei-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `109286dc`  
+> **Source Version**: `0a172787`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T21:12:20.234Z  
+> **Timestamp**: 2026-12-24T04:45:49.588Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T21:12:20.227Z  
+> **Harvest Timestamp**: 2026-12-24T04:45:49.583Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33966 stars
+- **Stars / Engagement**: 33996 stars
 
 ---
 
@@ -2024,855 +2024,167 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `109286dc` (2026-12-22)
-**Commit Message**: fix(generators): read the environment once under a guard (#9095)
+### Incident Patch 1: `0a172787` (2026-12-24)
+**Commit Message**: fix(operators): make CompileMatchers and CompileExtractors idempotent (#9128)
 
-**File**: `pkg/protocols/common/generators/env.go` (modified, +13/-4)
+**File**: `pkg/operators/extractors/compile.go` (modified, +6/-0)
 ```diff
-@@ -2,11 +2,15 @@ package generators
- 
- import (
- 	"os"
-+	"sync"
- 
- 	stringsutil "github.com/projectdiscovery/utils/strings"
- )
- 
--var envVars map[string]interface{}
-+var (
-+	envVars     map[string]interface{}
-+	envVarsOnce sync.Once
-+)
- 
- func parseEnvVars() map[string]interface{} {
- 	sliceEnvVars := os.Environ()
-@@ -19,11 +23,16 @@ func parseEnvVars() map[string]interface{} {
- 	return parsedEnvVars
- }
- 
--// EnvVars returns a map with all environment variables into a map
-+// EnvVars returns a map with all environment variables into a map.
-+//
-+// The environment is read once, on first use. The read is guarded because the
-+// payload that carries it is built per request, and two requests - or two
-+// engines - reach it at the same time; the callers only read the map it
-+// returns.
- func EnvVars() map[string]interface{} {
--	if envVars == nil {
-+	envVarsOnce.Do(func() {
- 		envVars = parseEnvVars()
--	}
-+	})
- 
- 	return envVars
- }
-```
-
-**File**: `pkg/protocols/common/generators/env_race_test.go` (added, +53/-0)
-```diff
-@@ -0,0 +1,53 @@
-+package generators
-+
-+import (
-+	"sync"
-+	"testing"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/types"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// The protocol layer builds this payload per request, so two requests in one
-+// scan reach it at the same time, and with -environment-variables the first of
-+// them fills the package's environment map. Reading and writing that map from
-+// several goroutines at once is a data race, which this test runs under -race.
-+func TestBuildPayloadFromOptionsReadsTheEnvironmentConcurrently(t *testing.T) {
-+	// Start from an unread environment, so the first call in this test is the
-+	// one that fills it. The reset makes the test repeatable under -count.
-+	envVars = nil
-+	envVarsOnce = sync.Once{}
-+	t.Cleanup(func() {
-+		envVars = nil
-+		envVarsOnce = sync.Once{}
-+	})
-+	t.Setenv("NUCLEI_ENV_RACE_TEST", "value")
-+
-+	const requests = 8
-+	// One engine's options per request: the payload cache is keyed by the
-+	// options pointer, so distinct engines compute it independently, which is
-+	// the case the cache's comment says it supports.
-+	options := make([]*types.Options, requests)
-+	for i := range options {
-+		options[i] = &types.Options{EnvironmentVariables: true}
-+		t.Cleanup(func() { ClearOptionsPayloadMap(options[i]) })
-+	}
-+
-+	var wg sync.WaitGroup
-+	start := make(chan struct{})
-+	results := make([]map[string]interface{}, requests)
-+	for i := 0; i < requests; i++ {
-+		wg.Add(1)
-+		go func(i int) {
-+			defer wg.Done()
-+			<-start
-+			results[i] = BuildPayloadFromOptions(options[i])
-+		}(i)
-+	}
-+	close(start)
-+	wg.Wait()
-+
-+	for _, payload := range results {
-+		require.Equal(t, "value", payload["NUCLEI_ENV_RACE_TEST"], "every request sees the environment")
-+	}
-+}
-```
-
-**File**: `pkg/protocols/common/generators/env_test.go` (modified, +9/-2)
-```diff
-@@ -2,6 +2,7 @@ package generators
- 
- import (
- 	"os"
-+	"sync"
- 	"testing"
- )
- 
-@@ -24,8 +25,14 @@ func TestParseEnvVars(t *testing.T) {
- }
- 
- func TestEnvVarsMemoization(t *testing.T) {
--	// reset memoized map
--	envVars = nil
-+	// reset the memoized map and the guard that fills it: a run that repeats
-+	// this test would otherwise find the guard spent and read a nil map.
-+	resetEnvVars := func() {
-+		envVars = nil
-+		envVarsOnce = sync.Once{}
-+	}
-+	resetEnvVars()
-+	t.Cleanup(resetEnvVars)
- 	_ = os.Setenv("NUCLEI_TEST_MEMO", "A")
- 	t.Cleanup(func() { _ = os.Unsetenv("NUCLEI_TEST_MEMO") })
- 	v1 := EnvVars()["NUCLEI_TEST_MEMO"]
-```
-
----
-
-### Incident Patch 2: `35d3473d` (2026-12-22)
-**Commit Message**: fix(js): reject a byte input element that is not a byte (#9100)
-
-**File**: `pkg/js/generated/ts/bytes.ts` (modified, +1/-1)
-```diff
-@@ -28,7 +28,7 @@ export class Buffer {
-     * buffer.Write([1, 2, 3]);
-     * ```
-     */
--    public Write(data: Uint8Array): Buffer {
-+    public Write(data: any): Buffer {
-         return this;
-     }
-     
-```
-
-**File**: `pkg/js/generated/ts/compress.ts` (modified, +1/-1)
-```diff
-@@ -48,7 +48,7 @@ export class Decoder {
-     * const out = d.Write(chunk);
-     * ```
-     */
--    public Write(chunk: Uint8Array): Uint8Array | null {
-+    public Write(chunk: any): Uint8Array | null {
-         return null;
-     }
-     
-```
-
-**File**: `pkg/js/generated/ts/hash.ts` (modified, +1/-1)
-```diff
-@@ -39,7 +39,7 @@ export class Hash {
-     * h.Write([104, 105]);
-     * ```
-     */
--    public Write(data: Uint8Array): void {
-+    public Write(data: any): void {
-         return;
-     }
-     
-```
-
-**File**: `pkg/js/generated/ts/ipmi.ts` (modified, +1/-1)
-```diff
-@@ -159,7 +159,7 @@ export class Client {
-     * client.Close();
-     * ```
-     */
--    public Command(netFn: number, cmd: number, data: Uint8Array): CommandResponse | null {
-+    public Command(netFn: number, cmd: number, data: any): CommandResponse | null {
-         return null;
-     }
-     
-```
-
-**File**: `pkg/js/generated/ts/kerberos.ts` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ export function ASRepToHashcat(asrep: any): string | null {
- /**
-  * CheckKrbError checks if the response bytes from the KDC are a KRBError.
-  */
--export function CheckKrbError(b: Uint8Array): Uint8Array | null {
-+export function CheckKrbError(b: any): Uint8Array | null {
-     return null;
- }
- 
-```
-
-**File**: `pkg/js/generated/ts/smtp.ts` (modified, +1/-1)
-```diff
-@@ -138,7 +138,7 @@ export class SMTPMessage {
-     * message.Body('hello');
-     * ```
-     */
--    public Body(msg: Uint8Array): SMTPMessage {
-+    public Body(msg: any): SMTPMessage {
-         return this;
-     }
-     
-```
-
-**File**: `pkg/js/generated/ts/structs.ts` (modified, +1/-1)
-```diff
-@@ -43,7 +43,7 @@ export function StructsCalcSize(format: string): number | null {
-  * const result = structs.Unpack('H', [0]);
-  * ```
-  */
--export function Unpack(format: string, msg: Uint8Array): any | null {
-+export function Unpack(format: string, msg: any): any | null {
-     return null;
- }
- 
-```
-
-**File**: `pkg/js/libs/bytes/buffer.go` (modified, +28/-94)
-```diff
-@@ -2,12 +2,11 @@ package bytes
- 
- import (
- 	"encoding/hex"
--	"fmt"
--	"math"
- 
- 	"github.com/projectdiscovery/goja"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/js/libs/structs"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/js/utils"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/js/utils/byteconv"
- )
- 
- type (
-@@ -33,108 +32,37 @@ func NewBuffer(call goja.ConstructorCall, runtime *goja.Runtime) *goja.Object {
- 	if len(call.Arguments) == 0 || goja.IsUndefined(call.Argument(0)) || goja.IsNull(call.Argument(0)) {
- 		return utils.LinkConstructor(call, runtime, &Buffer{})
- 	}
--	buf, err := toBytes(call.Argument(0).Export())
-+	exported := call.Argument(0).Export()
-+	// The constructor takes bytes, not text: a string is rejected here rather
-+	// than converted, which is the contract its callers already rely on.
-+	if _, isText := exported.(string); isText {
-+		utils.NewNucleiJS(runtime).Throw("invalid argument type: expected an array of bytes, Uint8Array or ArrayBuffer, got string")
-+	}
-+	buf, err := byteconv.ToBytes(call.Argument(0))
- 	if err != nil {
- 		utils.NewNucleiJS(runtime).Throw("%s", err.Error())
- 	}
- 	return utils.LinkConstructor(call, runtime, &Buffer{buf: buf})
- }
- 
--func toBytes(v any) ([]byte, error) {
--	switch data := v.(type) {
--	case []byte:
--		out := make([]byte, len(data))
--		copy(out, data)
--		return out, nil
--	case goja.ArrayBuffer:
--		src := data.Bytes()
--		out := make([]byte, len(src))
--		copy(out, src)
--		return out, nil
--	case []interface{}:
--		out := make([]byte, len(data))
--		for i, elem := range data {
--			b, ok := toByte(elem)
--			if !ok {
--				return nil, fmt.Errorf("invalid byte value at index %d (%T)", i, elem)
--			}
--			out[i] = b
--		}
--		return out, nil
--	default:
--		return nil, fmt.Errorf("invalid argument type: expected an array of bytes, Uint8Array or ArrayBuffer, got %T", v)
--	}
--}
--
--func toByte(v any) (byte, bool) {
--	switch n := v.(type) {
--	case int64:
--		if n < 0 || n > 255 {
--			return 0, false
--		}
--		return byte(n), true
--	case int:
--		if n < 0 || n > 255 {
--			return 0, false
--		}
--		return byte(n), true
--	case int8:
--		if n < 0 {
--			return 0, false
--		}
--		return byte(n), true
--	case int16:
--		if n < 0 || n > 255 {
--			return 0, false
--		}
--		return byte(n), true
--	case int32:
--		if n < 0 || n > 255 {
--			return 0, false
--		}
--		return byte(n), true
--	case uint:
--		if n > 255 {
--			return 0, false
--		}
--		return byte(n), true
--	case uint8:
--		return byte(n), true
--	case uint16:
--		if n > 255 {
--			return 0, false
--		}
--		return byte(n), true
--	case uint32:
--		if n > 255 {
--			return 0, false
--		}
--		return byte(n), true
--	case uint64:
--		if n > 255 {
--			return 0, false
--		}
--		return byte(n), true
--	case float64:
--		if math.IsNaN(n) || math.IsInf(n, 0) || n != math.Trunc(n) || n < 0 || n > 255 {
--			return 0, false
--		}
--		return byte(n), true
--	default:
--		return 0, false
--	}
--}
--
- // Write appends the given data to the buffer.
-+//
-+// It accepts what the constructor accepts - a byte array, Uint8Array,
-+// ArrayBuffer or string - and validates it the same way, so a value that is not
-+// a byte is an error here too instead of being wrapped to one silently.
- // @example
- // ```javascript
- // const bytes = require('nuclei/bytes');
- // const buffer = new bytes.Buffer();
- // buffer.Write([1, 2, 3]);
- // ```
--func (b *Buffer) Write(data []byte) *Buffer {
--	b.buf = append(b.buf, data...)
--	return b
-+func (b *Buffer) Write(data goja.Value) (*Buffer, error) {
-+	buf, err := byteconv.ToBytes(data)
-+	if err != nil {
-+		return b, err
-+	}
-+	b.buf = append(b.buf, buf...)
-+	return b, nil
- }
- 
- // WriteString appends the given string data to the buffer.
-@@ -149,7 +77,8 @@ func (b *Buffer) WriteString(data string) *Buffer {
- 	return b
- }
- 
--// Bytes returns the byte representation of the buffer.
-+// Bytes returns a copy of the buffer's bytes, so a caller that changes them
-+// cannot rewrite the buffer behind it.
- // @example
- // ```javascript
- // const bytes = require('nuclei/bytes');
-@@ -158,7 +87,12 @@ func (b *Buffer) WriteString(data string) *Buffer {
- // log(buffer.Bytes());
- // ```
- func (b *Buffer) Bytes() []byte {
--	return b.buf
-+	if b.buf == nil {
-+		return nil
-+	}
-+	out := make([]byte, len(b.buf))
-+	copy(out, b.buf)
-+	return out
- }
- 
- // String returns the string representation of the buffer.
-@@ -222,6 +156,6 @@ func (b *Buffer) Pack(formatStr string, msg any) error {
- 	if err != nil {
+@@ -54,6 +54,12 @@ func (e *Extractor) CompileExtractors() error {
  		return err
  	}
--	b.Write(bin)
-+	b.buf = append(b.buf, bin...)
- 	return nil
+ 
++	// Reset compiled slices so repeated calls to CompileExtractors are idempotent
++	// and do not share backing arrays with cached templates.
++	e.regexCompiled = nil
++	e.jsonCompiled = nil
++	e.dslCompiled = nil
++
+ 	// Compile the regexes
+ 	for _, regex := range e.Regex {
+ 		if cached, err := cache.Regex().GetIFPresent(regex); err == nil && cached != nil {
+```
+
+**File**: `pkg/operators/extractors/compile_test.go` (modified, +26/-0)
+```diff
+@@ -163,3 +163,29 @@ func TestCompileExtractorsReportsInvalidJSONQuery(t *testing.T) {
+ 		})
+ 	}
  }
++
++func TestCompileExtractorsIdempotent(t *testing.T) {
++	re := &Extractor{
++		Type:  ExtractorTypeHolder{ExtractorType: RegexExtractor},
++		Regex: []string{"([a-z]+)", "([0-9]+)"},
++	}
++	require.NoError(t, re.CompileExtractors())
++	require.NoError(t, re.CompileExtractors())
++	require.Len(t, re.regexCompiled, 2)
++
++	je := &Extractor{
++		Type: ExtractorTypeHolder{ExtractorType: JSONExtractor},
++		JSON: []string{".a", ".b"},
++	}
++	require.NoError(t, je.CompileExtractors())
++	require.NoError(t, je.CompileExtractors())
++	require.Len(t, je.jsonCompiled, 2)
++
++	de := &Extractor{
++		Type: ExtractorTypeHolder{ExtractorType: DSLExtractor},
++		DSL:  []string{"body", "status_code"},
++	}
++	require.NoError(t, de.CompileExtractors())
++	require.NoError(t, de.CompileExtractors())
++	require.Len(t, de.dslCompiled, 2)
++}
 ```
 
----
-
-### Incident Patch 3: `c860be59` (2026-12-22)
-**Commit Message**: fix(matchers): decide a needle call from one table checked against the dsl registry (#9102)
-
-**File**: `pkg/operators/common/dslmarkers/empty_needle.go` (modified, +261/-81)
+**File**: `pkg/operators/matchers/compile.go` (modified, +14/-0)
 ```diff
-@@ -1,14 +1,17 @@
- package dslmarkers
+@@ -18,10 +18,17 @@ func (matcher *Matcher) CompileMatchers() error {
  
--import "strings"
--
--// checksWithEmptyNeedle reports whether the expression does its check with one of
--// the empty literals. Only a call that is the whole expression, under at most one
--// leading "!", checks with its arguments: there an empty needle makes the call
--// true for every response. Everywhere else the empty value is a value like any
--// other, so '{{empty}}' == "" is an intentional empty-value comparison and the
--// other terms of a compound expression still decide the match.
--func checksWithEmptyNeedle(expression string, emptySpans []textSpan) bool {
-+import (
-+	"regexp"
-+	"strings"
-+)
-+
-+// checksWithEmptyNeedleResolved reports whether the expression does its check
-+// with one of the empty literals. Only a call that is the whole expression, under
-+// at most one leading "!", checks with its arguments: there an empty needle makes
-+// the call true for every response. Everywhere else the empty value is a value
-+// like any other, so '{{empty}}' == "" is an intentional empty-value comparison
-+// and the other terms of a compound expression still decide the match.
-+func checksWithEmptyNeedleResolved(expression, resolved string, emptySpans []textSpan) bool {
- 	if len(emptySpans) == 0 {
- 		return false
- 	}
-@@ -24,7 +27,7 @@ func checksWithEmptyNeedle(expression string, emptySpans []textSpan) bool {
- 		return false
- 	}
- 
--	for _, index := range emptyLiteralArguments(expression, arguments, emptySpans) {
-+	for _, index := range emptyNeedleArgumentIndexes(arguments, resolved, emptySpans) {
- 		if index < len(needles) && needles[index] {
- 			return true
- 		}
-@@ -36,83 +39,109 @@ func checksWithEmptyNeedle(expression string, emptySpans []textSpan) bool {
- // dropEmptyNeedles removes the arguments of a variadic needle call that rendered
- // empty, so the needles that are still there decide the call, and reports whether
- // the expression is left with nothing to check. A call that still has one needle
--// left is a real check and is evaluated as written. It also returns source with
--// the same arguments removed, so its literals stay paired with the resolved ones.
--func dropEmptyNeedles(expression, resolved string, emptySpans []textSpan) (string, string, bool) {
-+// left is a real check and is evaluated as written.
-+func dropEmptyNeedles(expression, resolved string, emptySpans []textSpan, data map[string]interface{}) (string, bool) {
- 	if len(emptySpans) == 0 {
--		return resolved, expression, false
-+		return resolved, false
-+	}
-+
-+	// The analysis reads both texts with the names that resolve from the data
-+	// masked, so only a name nothing resolves counts as missing. The masks keep
-+	// every offset, and the returned expression is built from the original text.
-+	output := resolved
-+	expression = maskResolvableNames(expression, data)
-+	resolved = maskResolvableNames(resolved, data)
-+
-+	// Resolve the call's argument values before deciding whether any of them is
-+	// an empty needle.
-+	checksWithEmptyNeedle := func(expression string, emptySpans []textSpan) bool {
-+		return checksWithEmptyNeedleResolved(expression, resolved, emptySpans)
- 	}
- 
- 	function, open, close, ok := soleCallParens(expression)
- 	if !ok || !hasVariadicNeedles(function) {
--		return resolved, expression, checksWithEmptyNeedle(expression, emptySpans)
-+		return output, checksWithEmptyNeedle(expression, emptySpans)
- 	}
- 
- 	drop := make(map[int]struct{})
--	for _, index := range emptyLiteralArguments(expression, callArguments(expression, open, close), emptySpans) {
-+	for _, index := range emptyNeedleArgumentIndexes(callArguments(expression, open, close), resolved, emptySpans) {
- 		if index > 0 {
- 			drop[index] = struct{}{}
- 		}
- 	}
- 	if len(drop) == 0 {
--		return resolved, expression, false
-+		return output, false
- 	}
- 
- 	_, resolvedOpen, resolvedClose, ok := soleCallParens(resolved)
- 	if !ok {
--		return resolved, expression, false
-+		return output, false
- 	}
- 
- 	kept := 0
- 	var builder strings.Builder
--	builder.WriteString(resolved[:resolvedOpen+1])
-+	builder.WriteString(output[:resolvedOpen+1])
- 	for index, argument := range callArguments(resolved, resolvedOpen, resolvedClose) {
- 		if _, dropped := drop[index]; dropped {
- 			continue
- 		}
- 		if kept > 0 {
- 			builder.WriteString(", ")
- 		}
--		builder.WriteString(strings.TrimSpace(resolved[argument.start:argument.end]))
-+		builder.WriteString(strings.TrimSpace(output[argument.start:argument.end]))
- 		kept++
- 	}
--	builder.WriteString(resolved[resolvedClose:])
-+	builder.WriteString(output[resolvedClose:])
- 
- 	// Every needle went: the call has nothing to check, and the answer it gives
- 	// with the empty value in place is the one it keeps. Rewriting it to a call
- 	// without arguments would change that answer, and a negative matcher, which
- 	// is not skipped, would invert the wrong one.
- 	if kept <= 1 {
--		return resolved, expression, true
-+		return output, true
- 	}
- 
--	kept = 0
--	var source strings.Builder
--	source.WriteString(expression[:open+1])
--	
-```
-
-**File**: `pkg/operators/common/dslmarkers/empty_needle_mask.go` (added, +53/-0)
-```diff
-@@ -0,0 +1,53 @@
-+package dslmarkers
-+
-+// maskResolvableNames replaces every bare name outside a string literal that the
-+// data resolves, and that is not a call, with a same-length placeholder the name
-+// scan skips and no value reader takes for a literal, so offsets stay the same.
-+func maskResolvableNames(expression string, data map[string]interface{}) string {
-+	if len(data) == 0 {
-+		return expression
-+	}
-+
-+	literals := findStringLiteralSpans(expression)
-+	inLiteral := func(index int) bool {
-+		for _, literal := range literals {
-+			if index >= literal.start-1 && index <= literal.end {
-+				return true
+ 	// Support hexadecimal encoding for matchers too. hexWords records which words
+ 	// decoded to raw bytes, so matching folds those as bytes and the rest as text.
++	// Preserve prior hexWords marks so recompiling (for example after cloning
++	// from the compiled template cache) does not hex-decode already-decoded words.
++	prevHexWords := matcher.hexWords
+ 	matcher.hexWords = nil
+ 	if matcher.Encoding == "hex" {
+ 		matcher.hexWords = make([]bool, len(matcher.Words))
+ 		for i, word := range matcher.Words {
++			if i < len(prevHexWords) && prevHexWords[i] {
++				matcher.hexWords[i] = true
++				continue
 +			}
-+		}
-+		return false
-+	}
-+
-+	masked := []byte(expression)
-+	for index := 0; index < len(masked); {
-+		if !isIdentifierByte(masked[index]) || inLiteral(index) {
-+			index++
-+			continue
-+		}
-+		start := index
-+		for index < len(masked) && isIdentifierByte(masked[index]) {
-+			index++
-+		}
-+		next := index
-+		for next < len(masked) && isSpaceByte(masked[next]) {
-+			next++
-+		}
-+		if masked[start] >= '0' && masked[start] <= '9' || next < len(masked) && masked[next] == '(' {
-+			continue
-+		}
-+		if _, ok := data[string(masked[start:index])]; !ok {
-+			continue
-+		}
-+		if index-start == 1 {
-+			masked[start] = '~'
-+			continue
-+		}
-+		masked[start] = '['
-+		for fill := start + 1; fill < index-1; fill++ {
-+			masked[fill] = '.'
-+		}
-+		masked[index-1] = ']'
-+	}
-+
-+	return string(masked)
-+}
-```
-
-**File**: `pkg/operators/common/dslmarkers/empty_needle_registry_test.go` (added, +67/-0)
-```diff
-@@ -0,0 +1,67 @@
-+package dslmarkers
-+
-+import (
-+	"strings"
-+	"testing"
-+
-+	"github.com/projectdiscovery/dsl"
-+)
-+
-+// TestNeedleTableCoversDSLRegistry walks every function dsl registers and fails
-+// when one that takes a needle is missing from needleTable, so a helper added to
-+// dsl cannot reopen the hole the icontains spellings left open.
-+func TestNeedleTableCoversDSLRegistry(t *testing.T) {
-+	registered := make(map[string]struct{}, len(dsl.FunctionNames))
-+	for _, name := range dsl.FunctionNames {
-+		registered[normalizeFunctionName(name)] = struct{}{}
-+	}
-+	if len(registered) == 0 {
-+		t.Fatal("dsl registers no functions, so this walk checks nothing")
-+	}
-+
-+	for name := range registered {
-+		if !takesNeedleByName(name) {
-+			continue
-+		}
-+		_, inTable := needleTable[name]
-+		_, lookalike := needleLookalikes[name]
-+		if !inTable && !lookalike {
-+			t.Errorf("dsl function %q carries a needle family name and is classified as neither a needle nor a lookalike", name)
-+		}
-+		if inTable && lookalike {
-+			t.Errorf("dsl function %q is classified both as a needle and as a lookalike", name)
-+		}
-+	}
-+
-+	for name := range needleTable {
-+		if _, ok := registered[name]; !ok {
-+			t.Errorf("needleTable names %q, which dsl does not register", name)
-+		}
-+	}
-+}
-+
-+// needleLookalikes are the registered functions whose name carries a needle
-+// family stem but whose arguments are not needles: an empty value there changes
-+// what the call returns instead of making it true for every response. Each one
-+// carries the reason, so classifying it is a decision and not a silence.
-+var needleLookalikes = map[string]string{
-+	"replaceregex": "replace_regex(input, pattern, replacement) with an empty pattern inserts the replacement between every character; the call returns a changed string, not a match",
-+}
-+
-+// needleFamilyStems are the name stems a needle-taking dsl function carries, so
-+// the registry walk can tell which registered names the table has to hold.
-+var needleFamilyStems = []string{"contains", "startswith", "endswith", "regex"}
-+
-+// takesNeedleByName reports whether a dsl function name carries a needle family
-+// stem, which is the test's own rule for which registered names the table must
-+// hold. It is deliberately broader than the table: a new icontains_* or regex_*
-+// spelling lands here and fails the walk until the table names it.
-+func takesNeedleByName(name string) bool {
-+	for _, stem := range needleFamilyStems {
-+		if strings.Contains(name, stem) {
-+			return true
-+		}
-+	}
-+
-+	return false
-+}
-```
-
-**File**: `pkg/operators/common/dslmarkers/empty_needle_source.go` (added, +50/-0)
-```diff
-@@ -0,0 +1,50 @@
-+package dslmarkers
-+
-+import "strings"
-+
-+// dropEmptySource returns the source expression with the arguments that
-+// dropEmptyNeedles removes from the resolved one, so a source literal stays
-+// paired with its resolved literal. A call that keeps nothing to drop, or
-+// nothing to check, comes back as written.
-+func dropEmptySource(expression, resolved string, emptySpans []textSpan, data map[string]interface{}) string {
-+	if len(emptySpans) == 0 {
-+		return expression
-+	}
-+
-+	source := expression
-+	expression = maskResolvableNames(expression, data)
-+	resolved = maskResolvableNames(resolved, data)
-+
-+	function, open, close, ok := soleCallParens(expression)
-+	if !ok || !hasVariadicNeedles(function) {
-+		return source
-+	}
-+
-+	arguments := callArguments(expression, open, close)
-+	drop := make(map[int]struct{})
-+	for _, index := range emptyNeedleArgumentIndexes(arguments, resolved, emptySpans) {
-+		if index > 0 {
-+			drop[index] = struct{}{}
-+		}
-+	}
-+	if len(drop) == 0 || len(arguments)-len(drop) <= 1 {
-+		return source
-+	}
-+
-+	kept := 0
-+	var builder strings.Builder
-+	builder.WriteString(source[:open+1])
-+	for index, argument := range arguments {
-+		if _, dropped := drop[index]; dropped {
-+			continue
-+		}
-+		if kept > 0 {
-+			builder.WriteString(", ")
-+		}
-+		builder.WriteString(strings.TrimSpace(source[argument.start:argument.end]))
-+		kept++
-+	}
-+	builder.WriteString(source[close:])
-+
-+	return builder.String()
-+}
-```
-
-**File**: `pkg/operators/common/dslmarkers/empty_needle_source_test.go` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
-+package dslmarkers
-+
-+import (
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// The names that resolve from the data are masked only while the call is read:
-+// the expressions that come back keep them as written.
-+func TestResolveForMatchWithSourceKeepsDataNames(t *testing.T) {
-+	data := map[string]interface{}{"body": "hit", "empty": ""}
-+
-+	resolved, source, emptyNeedle, err := ResolveForMatchWithSource(
-+		`contains_any(body, '{{empty}}', 'a', 'b')`, data, nil)
-+	require.NoError(t, err)
-+	require.False(t, emptyNeedle)
-+	require.Equal(t, `contains_any(body, 'a', 'b')`, resolved)
-+	require.Equal(t, `contains_any(body, 'a', 'b')`, source)
-+}
-```
-
-**File**: `pkg/operators/common/dslmarkers/markers.go` (modified, +2/-1)
-```diff
-@@ -123,7 +123,8 @@ func ResolveForMatchWithSource(expression string, data map[string]interface{}, c
- 		return "", "", false, err
+ 			// A word that does not decode is left as written. Published templates
+ 			// set encoding: hex next to plain words ("xfiles", "SQLDB2RA") and next
+ 			// to odd-length byte prefixes ("030000130ed"), so refusing them breaks
+@@ -68,6 +75,13 @@ func (matcher *Matcher) CompileMatchers() error {
+ 		matcher.Part = "body"
  	}
  
--	rewritten, source, emptyNeedle := dropEmptyNeedles(expression, resolved, emptySpans)
-+	rewritten, emptyNeedle := dropEmptyNeedles(expression, resolved, emptySpans, data)
-+	source := dropEmptySource(expression, resolved, emptySpans, data)
- 
- 	return rewritten, source, emptyNeedle, nil
++	// Reset compiled slices so repeated calls to CompileMatchers are idempotent
++	// and do not share backing arrays with cached templates.
++	matcher.regexCompiled = nil
++	matcher.offsetRegexCompiled = nil
++	matcher.binaryDecoded = nil
++	matcher.dslCompiled = nil
++
+ 	// Compile the regexes (with shared cache)
+ 	for _, regex := range matcher.Regex {
+ 		compiled, err := compileRegex(regex)
+```
+
+**File**: `pkg/operators/matchers/compile_test.go` (modified, +56/-0)
+```diff
+@@ -62,3 +62,59 @@ func TestCompileMatchersDSLTrailingBackslash(t *testing.T) {
+ 	require.NoError(t, yaml.Unmarshal([]byte("type: dsl\ndsl:\n  - \"body == 'x\\\\'\"\n"), &operator))
+ 	require.ErrorContains(t, operator.CompileMatchers(), "Unclosed string literal")
  }
-```
-
-**File**: `pkg/operators/matchers/match_dsl_empty_needle_data_names_test.go` (added, +26/-0)
-```diff
-@@ -0,0 +1,26 @@
-+package matchers
 +
-+import (
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// TestMatchDSLEmptyNeedleResolvableNames covers helper arguments that name data
-+// the matcher resolves: such a name is a value, not a missing one, so the empty
-+// needle is still dropped instead of matching every response.
-+func TestMatchDSLEmptyNeedleResolvableNames(t *testing.T) {
-+	data := map[string]interface{}{"body": "hit", "empty": ""}
-+
-+	for _, expression := range []string{
-+		`contains(body, replace('{{empty}}', 'a', body))`,
-+		`contains(body, trim('{{empty}}', 'x' + body))`,
-+		`contains(body, repeat('{{empty}}', 1 + 2))`,
-+		`contains(body, repeat('{{empty}}', (1 + 2) * 2))`,
-+	} {
-+		t.Run(expression, func(t *testing.T) {
-+			matcher := compileDSLMatcher(t, "or", false, expression)
-+			require.False(t, matcher.MatchDSL(data), "an empty value here is an empty needle")
-+		})
++func TestCompileMatchersIdempotent(t *testing.T) {
++	// Regex, binary, and DSL compiled slices must not double on a second compile.
++	offset := 2
++	rm := &Matcher{
++		Type:   MatcherTypeHolder{MatcherType: RegexMatcher},
++		Regex:  []string{"^abc$", "def"},
++		Offset: &offset,
 +	}
-+}
-```
-
-**File**: `pkg/operators/matchers/match_dsl_empty_needle_families_test.go` (added, +51/-0)
-```diff
-@@ -0,0 +1,51 @@
-+package matchers
++	require.NoError(t, rm.CompileMatchers())
++	require.NoError(t, rm.CompileMatchers())
++	require.Len(t, rm.regexCompiled, 2)
++	require.Len(t, rm.offsetRegexCompiled, 2)
 +
-+import (
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// TestMatchDSLEmptyNeedleEveryFamily covers one expression per family the needle
-+// table knows, through the spelling the templates use. A marker that rendered
-+// empty must not turn the call into one that is true for every response.
-+func TestMatchDSLEmptyNeedleEveryFamily(t *testing.T) {
-+	data := map[string]interface{}{"body": "nothing to see here", "empty": ""}
-+
-+	for _, expression := range []string{
-+		`contains(body, '{{empty}}')`,
-+		`icontains(body, '{{empty}}')`,
-+		`contains_all(body, '{{empty}}')`,
-+		`contains_any(body, '{{empty}}')`,
-+		`icontains_all(body, '{{empty}}')`,
-+		`icontains_any(body, '{{empty}}')`,
-+		`starts_with(body, '{{empty}}')`,
-+		`ends_with(body, '{{empty}}')`,
-+		`line_starts_with(body, '{{empty}}')`,
-+		`line_ends_with(body, '{{empty}}')`,
-+		`regex('{{empty}}', body)`,
-+		`regex_all('{{empty}}', body)`,
-+		`regex_any('{{empty}}', body)`,
-+	} {
-+		t.Run(expression, func(t *testing.T) {
-+			matcher := compileDSLMatcher(t, "or", false, expression)
-+			require.False(t, matcher.MatchDSL(data), "an empty needle must not match every response")
-+		})
++	bm := &Matcher{
++		Type:   MatcherTypeHolder{MatcherType: BinaryMatcher},
++		Binary: []string{"4142", "4344"},
 +	}
-+}
++	require.NoError(t, bm.CompileMatchers())
++	require.NoError(t, bm.CompileMatchers())
++	require.Equal(t, []string{"AB", "CD"}, bm.binaryDecoded)
 +
-+// TestMatchDSLEmptyNeedleVariadicKeepsTheOtherNeedles covers a variadic call with
-+// an empty needle next to a real one: the empty argument is dropped and the
-+// needle that is left decides the call.
-+func TestMatchDSLEmptyNeedleVariadicKeepsTheOtherNeedles(t *testing.T) {
-+	data := map[string]interface{}{"body": "nothing to see here", "empty": ""}
++	dm := &Matcher{
++		Type: MatcherTypeHolder{MatcherType: DSLMatcher},
++		DSL:  []string{"true", "1 == 1"},
++	}
++	require.NoError(t, dm.CompileMatchers())
++	require.NoError(t, dm.CompileMatchers())
++	require.Len(t, dm.dslCompiled, 2)
 +
-+	present := compileDSLMatcher(t, "or", false, `icontains_any(body, '{{empty}}', 'see')`)
-+	require.True(t, present.MatchDSL(data), "the needle that is left decides the call")
++	// Hex words decoded on the first compile must not be hex-decoded a second time.
++	hm := &Matcher{
++		Type:     MatcherTypeHolder{MatcherType: WordsMatcher},
++		Words:    []string{"4142", "xfiles"},
++		Encoding: "hex",
++	}
++	require.NoError(t, hm.CompileMatchers())
++	require.Equal(t, []string{"AB", "xfiles"}, hm.Words)
++	require.Equal(t, []bool{true, false}, hm.hexWords)
++	require.NoError(t, hm.CompileMatchers())
++	require.Equal(t, []string{"AB", "xfiles"}, hm.Words)
++	require.Equal(t, []bool{true, false}, hm.hexWords)
 +
-+	absent := compileDSLMatcher(t, "or", false, `icontains_any(body, '{{empty}}', 'absent')`)
-+	require.False(t, absent.MatchDSL(data), "the needle that is left decides the call")
-+
-+	all := compileDSLMatcher(t, "or", false, `icontains_all(body, '{{empty}}', 'nothing')`)
-+	require.True(t, all.MatchDSL(data), "the needle that is left decides the call")
++	// Case-insensitive hex words also remain idempotent across recompiles.
++	hcm := &Matcher{
++		Type:            MatcherTypeHolder{MatcherType: WordsMatcher},
++		Words:           []string{"4142"},
++		Encoding:        "hex",
++		CaseInsensitive: true,
++	}
++	require.NoError(t, hcm.CompileMatchers())
++	require.Equal(t, []string{"ab"}, hcm.Words)
++	require.NoError(t, hcm.CompileMatchers())
++	require.Equal(t, []string{"ab"}, hcm.Words)
++	require.Equal(t, []bool{true}, hcm.hexWords)
 +}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9128** (2026-12-24): fix(operators): make CompileMatchers and CompileExtractors idempotent (@h4sec)
+- **PR #9125** (closed): fix(js): a script that ends on a promise reports what it settles on (@hakarrr)
+- **PR #9123** (closed): fix(js/ftp): decide on the server's final reply, not a preliminary one (@hakarrr)
 - **PR #9113** (closed): fix(integration): report what a failed case wrote to stderr (@hakarrr)
 - **PR #9104** (closed): perf(automaticscan): load a tag set's templates once per scan, not once per host (@hakarrr)
 - **PR #9102** (2026-12-22): fix(matchers): decide a needle call from one table checked against the dsl registry (@hakarrr)
-- **PR #9100** (2026-12-22): fix(js): reject a byte input element that is not a byte (@hakarrr)
-- **PR #9099** (2026-12-22): perf(http): merge the header values once per request, not once per header (@hakarrr)
-- **PR #9098** (2026-12-22): fix(js/ftp): offer the scan's SNI in the explicit TLS handshake (@hakarrr)
 
 ---
 
@@ -2892,46 +2204,36 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. generators): read the environment once under a guard
+## X. operators): make CompileMatchers and CompileExtractors idempotent
 
 **RULE**:
-When implementing operations in `pkg/protocols/common/generators/env.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/operators/extractors/compile.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `109286dc`: generators): read the environment once under a guard. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0a172787`: operators): make CompileMatchers and CompileExtractors idempotent. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/common/generators/env.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/operators/extractors/compile.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"sync"
-var (
-	envVars     map[string]interface{}
-	envVarsOnce sync.Once
-)
-// EnvVars returns a map with all environment variables into a map.
-//
-// The environment is read once, on first use. The read is guarded because the
-// payload that carries it is built per request, and two requests - or two
-// engines - reach it at the same time; the callers only read the map it
-// returns.
-	envVarsOnce.Do(func() {
-	})
+	// Reset compiled slices so repeated calls to CompileExtractors are idempotent
+	// and do not share backing arrays with cached templates.
+	e.regexCompiled = nil
+	e.jsonCompiled = nil
+	e.dslCompiled = nil
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-var envVars map[string]interface{}
-// EnvVars returns a map with all environment variables into a map
-	if envVars == nil {
-	}
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `109286dc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0a172787` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

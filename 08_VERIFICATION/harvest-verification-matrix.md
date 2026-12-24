@@ -21500,3 +21500,6 @@
 | `CYCLE-20261224-F7DS` | `2026-12-24T04:32:24.352Z` | `Qwen/Qwen3-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md` | Yes (`37bc0f4d...`) |
 | `CYCLE-20261224-FAK9` | `2026-12-24T04:32:28.473Z` | `Nasiko-Labs/nasiko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15714` | Yes (`4823d9a3...`) |
 | `CYCLE-20261224-FIUK` | `2026-12-24T04:32:39.212Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15715` | Yes (`55c8cb58...`) |
+| `CYCLE-20261224-W8P6` | `2026-12-24T04:45:39.210Z` | `google-t5/t5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md` | Yes (`73179823...`) |
+| `CYCLE-20261224-WI1V` | `2026-12-24T04:45:51.331Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15716` | Yes (`b64f6bdd...`) |
+| `CYCLE-20261224-WMR0` | `2026-12-24T04:45:57.420Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15717` | Yes (`733ca3a4...`) |

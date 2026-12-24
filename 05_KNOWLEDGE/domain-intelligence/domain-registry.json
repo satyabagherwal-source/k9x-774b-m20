@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T04:32:46.544Z",
+  "last_updated": "2026-12-24T04:46:06.058Z",
   "total_records": 4720,
   "domains": {
     "A": {
@@ -13718,8 +13718,8 @@
       "title": "Research & Knowledge Intelligence: google-t5/t5-small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-t5-t5-small-research-knowledge-intelligence-google-t5-t5-small-core-in.md",
       "repository": "google-t5/t5-small",
-      "content_hash": "3d79f4c406992b4e7bed75dc05701ff44176e2ee39a9f7c352405fcd2d3c4519",
-      "created_at": "2026-12-19T06:43:28.483Z"
+      "content_hash": "66505adb4df092805e25b213b2fe2d0067356c7bf0466c91cd83fed255b0091c",
+      "created_at": "2026-12-24T04:45:39.599Z"
     },
     "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants",
@@ -13778,8 +13778,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-t5-t5-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-t5-t5-small-learnings-research-knowledge-intelligence-hf-google-t5-t5-.md",
       "repository": "hf-google-t5-t5-small-learnings",
-      "content_hash": "d2e2a9d645d9d1f5392c719b0b7d5cc2b92673a7c80a409f2b4306ad3f6b21ca",
-      "created_at": "2026-12-19T06:43:45.646Z"
+      "content_hash": "41a4bf9ab810526483a19db5d2e62944a4e39028ff96469342cf00196f017bc5",
+      "created_at": "2026-12-24T04:46:02.346Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants",
@@ -18069,8 +18069,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "a29b4d1a8f29dc6aaf0430a34d7d6b2102792805ebce0b780b45aeee337a1d01",
-      "created_at": "2026-12-22T21:12:23.555Z"
+      "content_hash": "a252f43be0e21bc58d262568c9242fdf9dad9a324c1dbae16b096f125b08c691",
+      "created_at": "2026-12-24T04:45:52.029Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -18483,8 +18483,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "4b4e3dd1a051de9be7f5b7a83aed726a8b089d6005f2df592c032a254bd0fcd1",
-      "created_at": "2026-12-24T01:54:29.816Z"
+      "content_hash": "948327672060eb5c587b2ecac9d75c6851bf0278db72987438cb29c2e7be07b0",
+      "created_at": "2026-12-24T04:45:58.120Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18543,8 +18543,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "9113fc26688651886fa291c545c8bbbf82626d42574ab3ad12e2a29c528caa34",
-      "created_at": "2026-12-24T01:54:43.075Z"
+      "content_hash": "67db233e63e5698411b2adf91aa508efc82e5dcc32ae5256e960ea74740cd7d9",
+      "created_at": "2026-12-24T04:46:06.058Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -22618,8 +22618,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "ecb2e79362bf7d4e7de6c8f3fa605391272958e4734ac69dad4e16fb875a5179",
-      "created_at": "2026-12-22T21:12:34.881Z"
+      "content_hash": "fbcc553b4bbcd8ae8a6ed8c493111cd321d9f68a75592ea3ccf2d993e69f037d",
+      "created_at": "2026-12-24T04:46:03.565Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",

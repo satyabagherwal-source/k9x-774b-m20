@@ -21533,3 +21533,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-0-6b` | `https://huggingface.co/Qwen/Qwen3-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-24T04:32:24.356Z |
 | `learn-github-nasiko-labs-nasiko` | `https://github.com/Nasiko-Labs/nasiko` | `00e7c47b` | Multi-dimensional audit evidence | 2026-12-24T04:32:28.477Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `c3a409a6` | Multi-dimensional audit evidence | 2026-12-24T04:32:39.217Z |
+| `learn-huggingface-google-t5-t5-small` | `https://huggingface.co/google-t5/t5-small` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-24T04:45:39.216Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `0a172787` | Multi-dimensional audit evidence | 2026-12-24T04:45:51.337Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `818fd077` | Multi-dimensional audit evidence | 2026-12-24T04:45:57.426Z |

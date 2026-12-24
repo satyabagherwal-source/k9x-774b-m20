@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T04:32:43.049Z",
-    "lastVerified": "2026-12-24T04:32:43.049Z",
+    "lastChecked": "2026-12-24T04:46:01.685Z",
+    "lastVerified": "2026-12-24T04:46:01.685Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -248,22 +248,21 @@
     "lastVerified": "2026-12-23T16:33:49.481Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T03:48:25.758Z",
-    "lastVerified": "2026-12-24T03:48:25.758Z",
+    "lastChecked": "2026-12-24T04:45:55.637Z",
+    "lastVerified": "2026-12-24T04:45:55.637Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "93a2a5d975c9e25b5e196bc580941cb698c0d002d6d0abc98e9141eebdd36b53",
+    "contentHash": "733ca3a485591a014f41aeabe6798b793090e84cdf8510fb29bf94ab2edf5a51",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "16eda191"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -1643,11 +1642,21 @@
     "lastVerified": "2026-12-23T21:49:16.216Z"
   },
   "projectdiscovery-nuclei": {
-    "name": "nuclei",
+    "name": "projectdiscovery/nuclei",
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
-    "lastChecked": "2026-12-23T21:49:18.652Z",
-    "revisionIdentifier": "0051d02f",
-    "lastVerified": "2026-12-23T21:49:18.652Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-24T04:45:49.583Z",
+    "lastVerified": "2026-12-24T04:45:49.583Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-projectdiscovery-nuclei",
+    "contentHash": "b64f6bdde6e3bdd9a901820c24e5a5d34f718e05a6c47474183e3c2abe730895",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -3305,5 +3314,50 @@
     "lastChecked": "2026-12-24T04:32:33.239Z",
     "revisionIdentifier": "9f03e7de",
     "lastVerified": "2026-12-24T04:32:33.239Z"
+  },
+  "mfontanini-presenterm": {
+    "name": "presenterm",
+    "officialUrl": "https://github.com/mfontanini/presenterm",
+    "lastChecked": "2026-12-24T04:45:35.451Z",
+    "revisionIdentifier": "aa667f91",
+    "lastVerified": "2026-12-24T04:45:35.451Z"
+  },
+  "hf-google-t5-t5-small": {
+    "name": "google-t5/t5-small",
+    "officialUrl": "https://huggingface.co/google-t5/t5-small",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T04:45:38.260Z",
+    "lastVerified": "2026-12-24T04:45:38.260Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-google-t5-t5-small",
+    "contentHash": "73179823cf984bcc28d367bfaadf23a01ac77c3ec2a76c93fd3730e00d9d6e3a",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "founded-labs-react-native-reusables": {
+    "name": "react-native-reusables",
+    "officialUrl": "https://github.com/founded-labs/react-native-reusables",
+    "lastChecked": "2026-12-24T04:45:40.623Z",
+    "revisionIdentifier": "7df9e76c",
+    "lastVerified": "2026-12-24T04:45:40.623Z"
+  },
+  "liftbridge-io-liftbridge": {
+    "name": "liftbridge",
+    "officialUrl": "https://github.com/liftbridge-io/liftbridge",
+    "lastChecked": "2026-12-24T04:45:43.204Z",
+    "revisionIdentifier": "f11b4395",
+    "lastVerified": "2026-12-24T04:45:43.204Z"
+  },
+  "dingodb-dingo": {
+    "name": "dingo",
+    "officialUrl": "https://github.com/dingodb/dingo",
+    "lastChecked": "2026-12-24T04:45:48.169Z",
+    "revisionIdentifier": "bb96a741",
+    "lastVerified": "2026-12-24T04:45:48.169Z"
   }
 }
