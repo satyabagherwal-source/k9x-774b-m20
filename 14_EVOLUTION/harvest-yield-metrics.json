@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T06:29:36.275Z",
-  "total_cycles_completed": 20194,
-  "total_learnings_persisted": 20194,
-  "total_rules_promoted": 17005,
+  "last_updated": "2026-12-24T06:42:40.863Z",
+  "total_cycles_completed": 20196,
+  "total_learnings_persisted": 20196,
+  "total_rules_promoted": 17006,
   "history": [
-    {
-      "timestamp": "2026-12-23T12:47:53.712Z",
-      "repository": "dkhamsing/open-source-ios-apps",
-      "learningId": "learn-github-dkhamsing-open-source-ios-apps",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T12:47:57.609Z",
-      "repository": "temporalio/temporal",
-      "learningId": "learn-github-temporalio-temporal",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T13:05:42.429Z",
       "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
@@ -1403,6 +1389,20 @@
       "repository": "openai/whisper-large-v3",
       "learningId": "learn-huggingface-openai-whisper-large-v3",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T06:42:24.207Z",
+      "repository": "black-forest-labs/FLUX.1-schnell",
+      "learningId": "learn-huggingface-black-forest-labs-flux-1-schnell",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T06:42:40.863Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

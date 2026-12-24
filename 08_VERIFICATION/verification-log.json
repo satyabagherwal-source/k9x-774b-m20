@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-W4TR",
-    "timestamp": "2026-12-22T08:54:10.287Z",
-    "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
-    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb",
-    "contentHash": "fca1e9e78780fe600a2d94fe6057bce7f40cb696bce25df6d3fcd417b614add9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-MIP0",
-    "timestamp": "2026-12-22T09:14:41.316Z",
-    "repository": "open-policy-agent/gatekeeper",
-    "learningId": "learn-github-open-policy-agent-gatekeeper",
-    "contentHash": "a17115ffd1ac3ca86e7261ed1ee4d1e0ffab4f4f7b84d93b8d9cbe8724a88c70",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-PBOE",
     "timestamp": "2026-12-22T09:16:52.190Z",
     "repository": "FastVideo/FastH3-Omni-Comfy",
@@ -7492,6 +7462,36 @@
     "contentHash": "545d4638d3e7283d9fe798d38330a4ea5bc10fc5d1b666a85d9fe44151a3053e",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-2DS2",
+    "timestamp": "2026-12-24T06:42:24.194Z",
+    "repository": "black-forest-labs/FLUX.1-schnell",
+    "learningId": "learn-huggingface-black-forest-labs-flux-1-schnell",
+    "contentHash": "56e3e2a0c12a9265bfe054a4909fc52cb3c71b651c5964620cd5323b8288718e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-2QMR",
+    "timestamp": "2026-12-24T06:42:40.851Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "19cd467dbcd7d3ddd4069c509dae4ca5c5394a4a5e3e91274bd0bb6ba38de7f8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

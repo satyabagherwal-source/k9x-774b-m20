@@ -855,8 +855,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
     "sourceVersion": "hf-black-forest-labs-flux.1-schnell",
     "license": "Open-Source",
-    "contentHash": "9a03fbd5ed0214d571f72e036d1a45c570c6da54f7dda39fea22bb1157b9818f",
-    "lastHarvestedAt": "2026-12-19T08:59:03.130Z",
+    "contentHash": "56e3e2a0c12a9265bfe054a4909fc52cb3c71b651c5964620cd5323b8288718e",
+    "lastHarvestedAt": "2026-12-24T06:42:24.201Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-1-schnell"
   },
   "hf-minimaxai-minimax-h3": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "1267d1ee",
+    "sourceVersion": "963f2313",
     "license": "Apache-2.0",
-    "contentHash": "ec3cf5e07a207998f5df834037913ebeb2262cd3ea9dcf9979c6d7e269061669",
-    "lastHarvestedAt": "2026-12-24T05:44:48.281Z",
+    "contentHash": "19cd467dbcd7d3ddd4069c509dae4ca5c5394a4a5e3e91274bd0bb6ba38de7f8",
+    "lastHarvestedAt": "2026-12-24T06:42:40.857Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {

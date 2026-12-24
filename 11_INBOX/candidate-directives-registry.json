@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T06:29:51.717Z",
+  "last_updated": "2026-12-24T06:42:50.413Z",
   "directives": [
     {
       "id": "CD-001",
@@ -179397,11 +179397,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-M95W",
+      "id": "CD-2Y0C",
       "directive_title": "daemon): reconcile watcher after saved scan rules change",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-M95W-daemon-reconcile-watcher-after-saved-scan-rules-change.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-2Y0C-daemon-reconcile-watcher-after-saved-scan-rules-change.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-24",
@@ -185649,6 +185649,35 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2A12ED-daemon-reconcile-watcher-after-saved-sca.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-2W25",
+      "directive_title": "Add ARC dataset for puzzle aedd82e4",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2W25-add-arc-dataset-for-puzzle-aedd82e4.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-17EC91",
+      "directive_title": "Add ARC dataset for puzzle aedd82e4",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-17EC91-add-arc-dataset-for-puzzle-aedd82e4.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-REV-1D24B8",
+      "directive_title": "daemon): reconcile watcher after saved scan rules change",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1D24B8-daemon-reconcile-watcher-after-saved-sca.md",
       "staged_date": "2026-12-24"
     }
   ]

@@ -21520,3 +21520,5 @@
 | `CYCLE-20261224-70FW` | `2026-12-24T06:18:00.572Z` | `meta-llama/Meta-Llama-3-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md` | Yes (`02bfdc4c...`) |
 | `CYCLE-20261224-7CAO` | `2026-12-24T06:18:15.936Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15723` | Yes (`e98035de...`) |
 | `CYCLE-20261224-LX8Q` | `2026-12-24T06:29:36.266Z` | `openai/whisper-large-v3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-whisper-large-v3-learnings.md` | Yes (`545d4638...`) |
+| `CYCLE-20261224-2DS2` | `2026-12-24T06:42:24.194Z` | `black-forest-labs/FLUX.1-schnell` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md` | Yes (`56e3e2a0...`) |
+| `CYCLE-20261224-2QMR` | `2026-12-24T06:42:40.851Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15724` | Yes (`19cd467d...`) |
