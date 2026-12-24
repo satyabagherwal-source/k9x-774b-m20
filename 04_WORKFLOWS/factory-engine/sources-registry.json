@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T01:11:04.935Z",
-    "lastVerified": "2026-12-24T01:11:04.935Z",
+    "lastChecked": "2026-12-24T01:24:42.699Z",
+    "lastVerified": "2026-12-24T01:24:42.699Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -111,9 +111,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-24T00:25:02.147Z",
+    "lastChecked": "2026-12-24T01:24:39.706Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-24T00:25:02.147Z"
+    "lastVerified": "2026-12-24T01:24:39.706Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -675,9 +675,9 @@
   "chrispybacon-dev-dockflare": {
     "name": "DockFlare",
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
-    "lastChecked": "2026-12-23T18:17:43.848Z",
+    "lastChecked": "2026-12-24T01:24:34.460Z",
     "revisionIdentifier": "9c7bed82",
-    "lastVerified": "2026-12-23T18:17:43.848Z"
+    "lastVerified": "2026-12-24T01:24:34.460Z"
   },
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
@@ -2503,5 +2503,60 @@
     "lastChecked": "2026-12-24T01:11:02.803Z",
     "revisionIdentifier": "8b08b4bd",
     "lastVerified": "2026-12-24T01:11:02.803Z"
+  },
+  "orange-opensource-hurl": {
+    "name": "hurl",
+    "officialUrl": "https://github.com/Orange-OpenSource/hurl",
+    "lastChecked": "2026-12-24T01:24:24.483Z",
+    "revisionIdentifier": "14db97e2",
+    "lastVerified": "2026-12-24T01:24:24.483Z"
+  },
+  "hf-alissonerdx-bfs-best-face-swap": {
+    "name": "Alissonerdx/BFS-Best-Face-Swap",
+    "officialUrl": "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T01:24:27.031Z",
+    "lastVerified": "2026-12-24T01:24:27.031Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-alissonerdx-bfs-best-face-swap",
+    "contentHash": "da4f77c7a7563aba953fb3deee6764194ad159f5fe7281a2db3846647e1a4c73",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "akveo-react-native-ui-kitten": {
+    "name": "react-native-ui-kitten",
+    "officialUrl": "https://github.com/akveo/react-native-ui-kitten",
+    "lastChecked": "2026-12-24T01:24:29.692Z",
+    "revisionIdentifier": "e73dce62",
+    "lastVerified": "2026-12-24T01:24:29.692Z"
+  },
+  "beclab-olares": {
+    "name": "beclab/Olares",
+    "officialUrl": "https://github.com/beclab/Olares",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-24T01:24:37.001Z",
+    "lastVerified": "2026-12-24T01:24:37.001Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-beclab-olares",
+    "contentHash": "3d2a08055476de7a9fc08609cf02b7134d7bd69b15cb41288d9a702ba70f95d6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "xerj-org-xerj": {
+    "name": "xerj",
+    "officialUrl": "https://github.com/xerj-org/xerj",
+    "lastChecked": "2026-12-24T01:24:36.972Z",
+    "revisionIdentifier": "4206aa77",
+    "lastVerified": "2026-12-24T01:24:36.972Z"
   }
 }

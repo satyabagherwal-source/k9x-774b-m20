@@ -565,8 +565,8 @@
     "sourceUrl": "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap",
     "sourceVersion": "hf-alissonerdx-bfs-best-face-swap",
     "license": "Open-Source",
-    "contentHash": "2f450bdb667206922d68f4e9fc1d9c14281b13f05356b83f006a9b70b7792ead",
-    "lastHarvestedAt": "2026-12-19T03:34:36.420Z",
+    "contentHash": "da4f77c7a7563aba953fb3deee6764194ad159f5fe7281a2db3846647e1a4c73",
+    "lastHarvestedAt": "2026-12-24T01:24:28.027Z",
     "learningId": "learn-huggingface-alissonerdx-bfs-best-face-swap"
   },
   "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf": {
@@ -2973,10 +2973,10 @@
     "repository": "beclab/Olares",
     "platform": "github",
     "sourceUrl": "https://github.com/beclab/Olares",
-    "sourceVersion": "8394168b",
+    "sourceVersion": "9f04e22e",
     "license": "AGPL-3.0",
-    "contentHash": "ed60b494c232a15b3849e108b1762659aae83bb2fdc04acb6e3d19ac82f2a5e4",
-    "lastHarvestedAt": "2026-12-22T19:24:12.936Z",
+    "contentHash": "3d2a08055476de7a9fc08609cf02b7134d7bd69b15cb41288d9a702ba70f95d6",
+    "lastHarvestedAt": "2026-12-24T01:24:38.806Z",
     "learningId": "learn-github-beclab-olares"
   },
   "cryfs-cryfs": {

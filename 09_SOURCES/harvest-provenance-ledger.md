@@ -21493,3 +21493,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf` | `https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-24T01:10:53.556Z |
 | `learn-github-software-mansion-react-native-reanimated` | `https://github.com/software-mansion/react-native-reanimated` | `7aa72b34` | Multi-dimensional audit evidence | 2026-12-24T01:11:00.858Z |
 | `learn-dom-d-0b368bda` | `project://hf-google-embeddinggemma-biomed` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-google-embeddinggemma-biomed-learnings.md` | 2026-12-24T01:11:39.582Z |
+| `learn-huggingface-alissonerdx-bfs-best-face-swap` | `https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap` | `hf-alisson` | Multi-dimensional audit evidence | 2026-12-24T01:24:28.027Z |
+| `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `9f04e22e` | Multi-dimensional audit evidence | 2026-12-24T01:24:38.806Z |

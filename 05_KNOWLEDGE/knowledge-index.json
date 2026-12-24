@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T01:11:44.967Z",
+  "last_updated": "2026-12-24T01:24:49.298Z",
   "total_verified_learnings": 9398,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40310,
+  "total_items": 40312,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4d3855b0263783c29b23eb1783c43bd162192fcb42c99693a294dbb41761c11d",
+      "content_hash": "958e16aca4345bde0ad4474817e2bd74a2c3549b4e6b74ad630688d4ae9f4bb4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T22:54:30.214Z"
+      "persisted_at": "2026-12-24T01:24:48.986Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "834e4170303f6f94a261c716d50f2cf49b7735fc62d3f5a788a3b9a415d139aa",
+      "content_hash": "3903edcb9cecb51ce0e907f5b3d878c27832f0e95825c3d7923edccb4ad636b3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T22:54:30.629Z"
+      "persisted_at": "2026-12-24T01:24:49.298Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -114927,9 +114927,9 @@
       "title": "Research & Knowledge Intelligence: Alissonerdx/BFS-Best-Face-Swap Core Invariants",
       "repository": "Alissonerdx/BFS-Best-Face-Swap",
       "source_version": "hf-alissonerdx-bfs-best-face-swap",
-      "content_hash": "40036959105926cb310c04a5c85d810e899f9ffe0ba74fae1d31c8ff88924a76",
+      "content_hash": "8a236916c2c5696fd244c8470aa5a2b0d0bccd6dcb053d6c340abe91607feb12",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T03:34:36.778Z"
+      "persisted_at": "2026-12-24T01:24:28.419Z"
     },
     "candidate_directive-test-replace-actix-test-attributes-with-tokio-local-tests-4417": {
       "item_id": "candidate_directive-test-replace-actix-test-attributes-with-tokio-local-tests-4417",
@@ -236639,8 +236639,8 @@
       "slug": "beclab-olares",
       "platform": "github",
       "source_url": "https://github.com/beclab/Olares",
-      "source_version": "8394168b",
-      "content_hash": "ed60b494c232a15b3849e108b1762659aae83bb2fdc04acb6e3d19ac82f2a5e4",
+      "source_version": "9f04e22e",
+      "content_hash": "3d2a08055476de7a9fc08609cf02b7134d7bd69b15cb41288d9a702ba70f95d6",
       "dossier_path": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "promoted_rules": [
@@ -236788,6 +236788,11 @@
           "number": 15493,
           "title": "fix(appservice,bfl,l4): keep application entrance URLs stable when",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15697,
+          "title": "market(fix): resend app state updates after nats reconnect",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236795,7 +236800,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T19:24:12.376Z",
+      "verified_at": "2026-12-24T01:24:38.417Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236823,10 +236828,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "repository": "beclab/Olares",
-      "source_version": "8394168b",
-      "content_hash": "d6b8dfb665a5e3fc4cb6771a97f566dc440b190b0d6f5762e96932700098c857",
+      "source_version": "9f04e22e",
+      "content_hash": "08fcb651a256f045af5bfc801b0a2997b958072762a3d5ef3515ea32a693a08d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T19:24:13.934Z"
+      "persisted_at": "2026-12-24T01:24:39.562Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares",
@@ -236835,10 +236840,10 @@
       "relative_path": "08_VERIFICATION/beclab-olares-verification-protocol-empirical-defect-shield-for-beclab-olares.md",
       "title": "Verification Protocol: Empirical Defect Shield for beclab/Olares",
       "repository": "beclab/Olares",
-      "source_version": "8394168b",
-      "content_hash": "6aceddd7fb0a1fdb13505fb6b9b0b415af5e74f31b003c8df33a25bd00fb850d",
+      "source_version": "9f04e22e",
+      "content_hash": "7d5c6ed26e85b5435303ce82bdc6fa7323bd6b575219bfe7f3bd503e66a68f70",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T19:24:14.340Z"
+      "persisted_at": "2026-12-24T01:24:39.911Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i",
@@ -236872,9 +236877,9 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "caee68308287eb9c94030bec2f61c4b449175c40d98b0931354927086d009a0e",
+      "content_hash": "c70192ff53c8770d6c6275906b230da8d30b2a69c886280bd7e6d3fc309ecc29",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T19:24:22.458Z"
+      "persisted_at": "2026-12-24T01:24:46.893Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares-learnings",
@@ -236884,9 +236889,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for beclab-olares-learnings",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "405bdc6dd5e5eb315792a9199d452ec3f8a508bf7077ef2ef12792bdb0f4725a",
+      "content_hash": "d0d064113cc0bdfa7494803ab3390718da475299dc9bd89c146b6f40a59f2516",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T19:24:22.868Z"
+      "persisted_at": "2026-12-24T01:24:47.202Z"
     },
     "learn-huggingface-sentence-transformers-all-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
@@ -310203,7 +310208,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap",
       "source_version": "hf-alissonerdx-bfs-best-face-swap",
-      "content_hash": "2f450bdb667206922d68f4e9fc1d9c14281b13f05356b83f006a9b70b7792ead",
+      "content_hash": "da4f77c7a7563aba953fb3deee6764194ad159f5fe7281a2db3846647e1a4c73",
       "dossier_path": "07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md",
       "promoted_rules": [],
@@ -310212,7 +310217,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T03:34:36.054Z",
+      "verified_at": "2026-12-24T01:24:27.617Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -310293,9 +310298,9 @@
       "title": "Research & Knowledge Intelligence: hf-alissonerdx-bfs-best-face-swap-learnings Core Invariants",
       "repository": "hf-alissonerdx-bfs-best-face-swap-learnings",
       "source_version": "HEAD",
-      "content_hash": "e6314fb3cec09133b9b3ed1517a89503b292aff3b20bb4e452e8badf4f49d6a3",
+      "content_hash": "6667c88c7ee6139df6b925ca88c17f846dd73af656d22e3df0578b1628f33bad",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T03:34:48.195Z"
+      "persisted_at": "2026-12-24T01:24:43.383Z"
     },
     "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
@@ -544997,13 +545002,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-CNE6-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PYEZ-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e02191f76d327a624ed0c8c993a3c43c448430f12b548cbbc2ece534e1345749",
+      "content_hash": "9a742aea7bdd3cb5ebcee0d7381b8dcc3bc4d91e9e809d463cf7b136387905a4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T22:54:29.743Z"
+      "persisted_at": "2026-12-24T01:24:48.636Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -567186,6 +567191,32 @@
       "content_hash": "f30bb33f30565b0f49bb1ff2109c4a600a6f371616539e1e26eb127eeceb28bc",
       "domain_letter": "F",
       "persisted_at": "2026-12-24T01:11:44.182Z"
+    },
+    "rule-15697": {
+      "learning_id": "rule-15697",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15697,
+      "title": "market(fix): resend app state updates after nats reconnect",
+      "source_url": "https://github.com/beclab/Olares",
+      "source_version": "9f04e22e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T01:24:38.417Z"
+    },
+    "candidate_directive-market-fix-resend-app-state-updates-after-nats-reconnect": {
+      "item_id": "candidate_directive-market-fix-resend-app-state-updates-after-nats-reconnect",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PWT7-market-fix-resend-app-state-updates-after-nats-reconnect.md",
+      "title": "market(fix): resend app state updates after nats reconnect",
+      "repository": "beclab-olares-learnings",
+      "source_version": "HEAD",
+      "content_hash": "85a958d0be9864cb8d7d379f02b56e137e5462031de1c2df4b0f21fc8f7c26c6",
+      "domain_letter": "C",
+      "persisted_at": "2026-12-24T01:24:46.556Z"
     }
   },
   "ai-builder-brain": {
