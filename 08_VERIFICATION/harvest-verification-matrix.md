@@ -21614,3 +21614,5 @@
 | `CYCLE-20261224-FXBL` | `2026-12-24T16:40:47.985Z` | `nomic-ai/nomic-embed-text-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md` | Yes (`97dff0d6...`) |
 | `CYCLE-20261224-FYIL` | `2026-12-24T16:40:49.533Z` | `nezhahq/nezha` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15780` | Yes (`389fbe7e...`) |
 | `CYCLE-20261224-XNXQ` | `2026-12-24T16:54:35.630Z` | `google/gemma-4-26B-A4B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md` | Yes (`c5b56bd1...`) |
+| `CYCLE-20261224-PCH1` | `2026-12-24T17:16:07.141Z` | `intfloat/multilingual-e5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md` | Yes (`513ef95e...`) |
+| `CYCLE-20261224-PE3I` | `2026-12-24T17:16:09.246Z` | `kubearmor/KubeArmor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15781` | Yes (`b0fb1fa4...`) |

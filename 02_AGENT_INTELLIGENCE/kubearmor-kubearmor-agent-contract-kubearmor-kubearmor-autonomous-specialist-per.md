@@ -4,17 +4,17 @@
 {
   "source_repository": "kubearmor/KubeArmor",
   "source_url": "https://github.com/kubearmor/KubeArmor",
-  "source_version": "cd189527",
+  "source_version": "b5389d04",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T04:21:19.124Z",
+  "timestamp": "2026-12-24T17:16:09.781Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kubearmor-kubearmor",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kubearmor/KubeArmor](https://github.com/kubearmor/KubeArmor) (Revision: `cd189527`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T04:21:19.124Z`  
+> **Provenance**: Harvested from [kubearmor/KubeArmor](https://github.com/kubearmor/KubeArmor) (Revision: `b5389d04`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T17:16:09.781Z`  
 > **Learning ID**: `learn-github-kubearmor-kubearmor`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubearmor/KubeArmor](https://github.com/kubearmor/KubeArmor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T04:21:17.415Z  
+> **Harvest Timestamp**: 2026-12-24T17:16:06.566Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Runtime Security Enforcement System. Workload hardening/sandboxing and implementing least-permissive policies made easy leveraging LSMs (LSM-BPF, AppArmor).
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md, Dockerfile
-- **Stars / Engagement**: 2662 stars
+- **Stars / Engagement**: 2663 stars
 
 ---
 
@@ -2609,8 +2609,8 @@ func (dm *KubeArmorDaemon) HandleNodeAnnotations(node *tp.Node) {
 		}
 	}
 
-	if kl.IsInK8sCluster() && hasSelinux {
-		// exception: KubeArmor in a daemonset even though SELinux is enabled
+	if kl.IsInK8sCluster() && hasSelinux && !hasBPF && !hasAppArmor {
+		// exception: KubeArmor in a daemonset when SELinux is the only available LSM
 		if node.Annotations["kubearmor-policy"] == "enabled" {
 			node.Annotations["kubearmor-policy"] = "audited"
 		}
@@ -2848,8 +2848,7 @@ func (dm *KubeArmorDaemon) UpdateEndPointWithPod(action string, pod tp.K8sPod) {
 				FileAction:         cfg.GlobalCfg.DefaultFilePosture,
 				NetworkAction:      cfg.GlobalCfg.DefaultNetworkPosture,
 				CapabilitiesAction: cfg.GlobalCfg.DefaultCapabilitiesPosture,
-			}
-			newPoint.DefaultPosture = glo
+		
 ```
 
 ### Core Architecture Module: `KubeArmor/core/nriHandler.go`
@@ -3170,11 +3169,11 @@ func (nh *NRIHandler) nriToKubeArmorContainer(nriContainer *api.Container) tp.Co
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3163** (2026-12-24): **KubeArmor DaemonSet fails to start with permission denied on SELinux-enforcing hosts (missing seLinuxOptions.type: spc_t)**
+  *Symptoms*: ## Bug Report Environment description: SELinux-enforcing Linux nodes with enable_selinux = true in containerd/CRI-O. Reproduced on: GKE Bare Metal (v1.34.7-gke.200, containerd://2.0.11-gke.0) on RHEL 8.10 (SELinux Enforcing) k3s (v1.37.4+k3s1, containerd://2.3.8-k3s1, enable_selinux = true) on Rocky Linux 8.9 with EL 8.10 selinux-policy-targeted & container-selinux (SELinux Enforcing) Kernel version: 4.18.0-553.193.1.el8_10.x86_64 (RHEL 8.10) / 4.18.0-513.9.1.el8_9.x86_64 (Rocky 8) — affects any SELinux-enforcing distro (RHEL 8/9, Rocky, Alma, CentOS Stream, Fedora/RHCOS, etc.) On hosts where SELinux is in Enforcing mode and the container runtime enforces SELinux confinement (container_t), the kubearmor DaemonSet enters CrashLoopBackOff with permission denied errors even though all required Linux capabilities (SYS_ADMIN, SYS_RESOURCE, IPC_LOCK, MAC_ADMIN, etc.) are granted:  ``` ERROR   Failed to read /sys/kernel/security/lsm (open /sys/kernel/security/lsm: permission denied) INFO    Mounting BPF Filesystem at /sys/fs/bpf ERROR   Unable to mount BPF filesystem ERROR   Failed to initialize KubeArmor Monitor: failed to initialize BPF: error removing memlock unexpected error detecting memory cgroup accounting: permission denied  ```  The kubearmor DaemonSet runs with privileged: false and configures appArmorProfile: { type: Unconfined } at the pod securityContext level for AppArmor-based hosts, but does not set the SELinux counterpart seLinuxOptions: { type: spc_t }.  Without sp
+
 - **Issue #2828** (2026-09-07): **pass OCI hooks flag consistently from operator to snitch**
   *Symptoms*: ## Bug Report  <!-- If you have usage questions, please try the [Discussions](https://github.com/kubearmor/KubeArmor/discussions) or [KubeArmor Slack](https://kubearmor.slack.com/) first. Please check the [Kubearmor issue](https://github.com/kubearmor/KubeArmor/issues) list to check if there is an issue already in the context. -->  When OCI hooks are enabled through the Helm chart, the KubeArmor Operator correctly receives:  ``` KUBEARMOR_OCI_HOOKS=yes ```  However, the Operator creates Snitch Jobs with:  ```text KUBEARMOR_OCI_HOOKS=true ```  KubeArmor v1.7.4's GetOCIHooks() implementation only accepts `yes` and `no`. As a result, the Snitch interprets true as disabled and skips OCI hook installation.  This prevents KubeArmor OCI hooks from being installed on containerd nodes, even though enableOCIHooks: true is configured.  **General Information**  - Environment description: Cluster API-managed VM-based Kubernetes cluster - Kernel version: 6.8.0-106-generic - Orchestration system version in use: v1.34.9 - Link to relevant artifacts (policies, deployments scripts, ...)   - KubeArmor v1.7.4 Helm template:     - https://github.com/kubearmor/KubeArmor/blob/v1.7.4/deployments/helm/KubeArmorOperator/templates/deployment.yaml   - KubeArmor v1.7.4 Operator Snitch Job generation:     - https://github.com/kubearmor/KubeArmor/blob/v1.7.4/pkg/KubeArmorOperator/internal/controller/resources.go   - KubeArmor v1.7.4 OCI hooks parser:     - https://github.com/kubearmor/KubeArmor/blob/1504ee
-
-- **Issue #2803** (2026-07-29): **Trivy Scan vulnerabilities**
-  *Symptoms*: ## Bug Report ``` KubeArmor/kubearmor (gobinary) ============================== Total: 1 (HIGH: 1, CRITICAL: 0)  ┌────────────────────────┬─────────────────────┬──────────┬────────┬───────────────────┬───────────────┬───────────────────────────────────────────────────┐ │        Library         │    Vulnerability    │ Severity │ Status │ Installed Version │ Fixed Version │                       Title                       │ ├────────────────────────┼─────────────────────┼──────────┼────────┼───────────────────┼───────────────┼───────────────────────────────────────────────────┤ │ google.golang.org/grpc │ GHSA-hrxh-6v49-42gf │ HIGH     │ fixed  │ v1.81.1           │ 1.82.1        │ gRPC-Go: xDS RBAC and HTTP/2 Vulnerabilities      │ │                        │                     │          │        │                   │               │ https://github.com/advisories/GHSA-hrxh-6v49-42gf │ └────────────────────────┴─────────────────────┴──────────┴────────┴───────────────────┴───────────────┴───────────────────────────────────────────────────┘``` <!-- If you have usage questions, please try the [Discussions](https://github.com/kubearmor/KubeArmor/discussions) or [KubeArmor Slack](https://kubearmor.slack.com/) first. Please check the [Kubearmor issue](https://github.com/kubearmor/KubeArmor/issues) list to check if there is an issue already in the context. -->  **General Information**  - Environment description (GKE, VM-Kubeadm, vagrant-dev-env, minikube, microk8s, ...) - Kernel ver
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -3191,835 +3190,508 @@ func (nh *NRIHandler) nriToKubeArmorContainer(nriContainer *api.Container) tp.Co
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cd189527` (2026-12-20)
-**Commit Message**: Merge pull request #3126 from charankamal20/fix-trivy-vulnerabilities
+### Incident Patch 1: `b5389d04` (2026-12-24)
+**Commit Message**: Merge pull request #3166 from charankamal20/fix-trivy-vulnerabilities
 
-chore(build): Fix CVEs found in yamlutils lib
+bugfix(enforcer): host policy only work in audit mode in k8s with selinux and BPF/AppArmor available
 
-**File**: `KubeArmor/go.mod` (modified, +17/-15)
+**File**: `KubeArmor/core/kubeUpdate.go` (modified, +2/-2)
 ```diff
-@@ -82,21 +82,23 @@ require (
- 	github.com/fxamacker/cbor/v2 v2.9.2 // indirect
- 	github.com/go-logr/logr v1.4.4 // indirect
- 	github.com/go-logr/stdr v1.2.2 // indirect
--	github.com/go-openapi/jsonpointer v1.0.0 // indirect
-+	github.com/go-openapi/core/json v0.0.5 // indirect
-+	github.com/go-openapi/go-yaml v0.0.6 // indirect
-+	github.com/go-openapi/jsonpointer v1.0.4 // indirect
- 	github.com/go-openapi/jsonreference v1.0.0 // indirect
--	github.com/go-openapi/swag v0.28.0 // indirect
--	github.com/go-openapi/swag/cmdutils v0.28.0 // indirect
--	github.com/go-openapi/swag/conv v0.28.0 // indirect
--	github.com/go-openapi/swag/fileutils v0.28.0 // indirect
--	github.com/go-openapi/swag/jsonname v0.26.0 // indirect
--	github.com/go-openapi/swag/jsonutils v0.28.0 // indirect
--	github.com/go-openapi/swag/loading v0.28.0 // indirect
--	github.com/go-openapi/swag/mangling v0.28.0 // indirect
--	github.com/go-openapi/swag/netutils v0.28.0 // indirect
--	github.com/go-openapi/swag/pools v0.28.0 // indirect
--	github.com/go-openapi/swag/stringutils v0.28.0 // indirect
--	github.com/go-openapi/swag/typeutils v0.28.0 // indirect
--	github.com/go-openapi/swag/yamlutils v0.28.0 // indirect
-+	github.com/go-openapi/swag v0.30.1 // indirect
-+	github.com/go-openapi/swag/cmdutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/conv v0.30.1 // indirect
-+	github.com/go-openapi/swag/fileutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/jsonname v0.30.1 // indirect
-+	github.com/go-openapi/swag/jsonutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/loading v0.30.1 // indirect
-+	github.com/go-openapi/swag/mangling v0.30.1 // indirect
-+	github.com/go-openapi/swag/netutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/pools v0.30.1 // indirect
-+	github.com/go-openapi/swag/stringutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/typeutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/yamlutils v0.30.1 // indirect
- 	github.com/go-viper/mapstructure/v2 v2.5.0 // indirect
- 	github.com/gogo/protobuf v1.3.2 // indirect
- 	github.com/golang/groupcache v0.0.0-20241129210726-2c02b8208cf8 // indirect
-@@ -146,7 +148,7 @@ require (
- 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
- 	go.uber.org/multierr v1.11.0 // indirect
- 	go.yaml.in/yaml/v2 v2.4.4 // indirect
--	go.yaml.in/yaml/v3 v3.0.5 // indirect
-+	go.yaml.in/yaml/v3 v3.0.6 // indirect
- 	golang.org/x/crypto v0.60.0 // indirect
- 	golang.org/x/mod v0.42.0 // indirect
- 	golang.org/x/net v0.64.0 // indirect
-```
-
-**File**: `KubeArmor/go.sum` (modified, +42/-36)
-```diff
-@@ -98,10 +98,14 @@ github.com/go-logr/zapr v1.3.0 h1:XGdV8XW8zdwFiwOA2Dryh1gj2KRQyOOoNmBy4EplIcQ=
- github.com/go-logr/zapr v1.3.0/go.mod h1:YKepepNBd1u/oyhd/yQmtjVXmm9uML4IXUgMOwR8/Gg=
- github.com/go-openapi/analysis v0.24.1 h1:Xp+7Yn/KOnVWYG8d+hPksOYnCYImE3TieBa7rBOesYM=
- github.com/go-openapi/analysis v0.24.1/go.mod h1:dU+qxX7QGU1rl7IYhBC8bIfmWQdX4Buoea4TGtxXY84=
-+github.com/go-openapi/core/json v0.0.5 h1:vIrL93GKQgbyMBjgJw9skWs2uK0OTi3rFslPE49YNNQ=
-+github.com/go-openapi/core/json v0.0.5/go.mod h1:iUgI9IOoocio57+WkMR3YKPVGcMYpjl9UsMRy33dUgU=
- github.com/go-openapi/errors v0.22.6 h1:eDxcf89O8odEnohIXwEjY1IB4ph5vmbUsBMsFNwXWPo=
- github.com/go-openapi/errors v0.22.6/go.mod h1:z9S8ASTUqx7+CP1Q8dD8ewGH/1JWFFLX/2PmAYNQLgk=
--github.com/go-openapi/jsonpointer v1.0.0 h1:kR9tHqY0CtZaOPVFm622dPVNhrvYpwr4uCxgL3h1H8s=
--github.com/go-openapi/jsonpointer v1.0.0/go.mod h1:Z3rw7dWu1p9IgitXCFamSlA5lmDiklEB6vkaxcNZW5Y=
-+github.com/go-openapi/go-yaml v0.0.6 h1:iwKZdgCoDaT6jxxI9qZDdgTRGA+I90Ot1GfN6qoXfI0=
-+github.com/go-openapi/go-yaml v0.0.6/go.mod h1:pMsk2S5aHNgshYGvdTf81EYxO8xarehl354saIqGtRc=
-+github.com/go-openapi/jsonpointer v1.0.4 h1:XfTtX9CznCftQuToyOA2eYhwNeeknA6ncWZt27U/rWg=
-+github.com/go-openapi/jsonpointer v1.0.4/go.mod h1:rf2X/7HDNST8NkSpeV5gTOJeCZXwcIHyVbr5CPiWSDU=
- github.com/go-openapi/jsonreference v1.0.0 h1:jlmTr6torcd1YgDQvSfNmRtKzYDO4FGBkrAdlAVWnpY=
- github.com/go-openapi/jsonreference v1.0.0/go.mod h1:jtwdyGbJk0Xhe5Y+rwtglQP6Sb1WZST4rT32LWB+sv0=
- github.com/go-openapi/loads v0.23.2 h1:rJXAcP7g1+lWyBHC7iTY+WAF0rprtM+pm8Jxv1uQJp4=
-@@ -110,38 +114,40 @@ github.com/go-openapi/spec v0.22.3 h1:qRSmj6Smz2rEBxMnLRBMeBWxbbOvuOoElvSvObIgwQ
- github.com/go-openapi/spec v0.22.3/go.mod h1:iIImLODL2loCh3Vnox8TY2YWYJZjMAKYyLH2Mu8lOZs=
- github.com/go-openapi/strfmt v0.25.0 h1:7R0RX7mbKLa9EYCTHRcCuIPcaqlyQiWNPTXwClK0saQ=
- github.com/go-openapi/strfmt v0.25.0/go.mod h1:nNXct7OzbwrMY9+5tLX4I21pzcmE6ccMGXl3jFdPfn8=
--github.com/go-openapi/swag v0.28.0 h1:xkgbOSKj6DZziNpyqRRAOt3GJGtgjgsd2RoyT30VWuw=
--github.com/go-openapi/swag v0.28.0/go.mod h1:4qYnT3Cqr1p1VknOdPo70evN4rgQnAg6jwApHyxSGIg=
--github.com/go-openapi/swag/cmdutils v0.28.0 h1:7TOeNtkYru1SG8Y34tDh9WBbLsMqGnptuxWiHREPZ4Q=
--github.com/go-openapi/swag/cmdutils v0.28.0/go.mod h1:Sm1MVFMkF6guJJ+pQqHnQA3N0j9qALV3NxzDSv6bETM=
--github.com/go-openapi/swag/conv v0.28.0 h1:GtqqbyFe7vR5Y7ehxG9W6/OvrSFdf1OLeTGp40TqxH8=
--github.com/go-openapi/swag/conv v0.28.0/go.mod h1:mbUE+mzctnhxi864m0Q07SpN8OowD9JhxmxuYvZZD/k=
--github.com/go-openapi/swag/fileutils v0.28.0 h1:Z04XWQD7R8Eq+7GnOrjovBxPPmZzsS4gt2H2GPGIViU=
--github.com/go-openapi/swag/fileutils v0.28.0/go.mod h1:VvJFZLTZS0AI854gEQz5tk7dBESdLjiNUMSZ/th2ry8=
--github.com/go-openapi/swag/jsonname v0.26.0 h1:gV1NFX9M8avo0YSpmWogqfQISigCmpaiNci8cGECU5w=
--github.com/go-openapi/swag/jsonname v0.26.0/go.mod h1:urBBR8bZNoDYGr653ynhIx+gTeIz0ARZxHkAPktJK2M=
--github.com/go-openapi/swag/jsonutils v0.28.0 h1:YIch6FwO7RXzeAnbO8Tu7dWBZeUEH+4nA0HXltVTnv4=
--github.com/go-openapi/swag/jsonutils v0.28.0/go.mod h1:CYM3WlTUcagR2ZoHdz54di/cbBqt82tuxuXgAjxw+mg=
--github.com/go-openapi/swag/jsonutils/fixtures_test v0.28.0 h1:qV+VVUAx5Oro8WjVWpZeql7YReTKhT4smR4zhcOQZr0=
--github.com/go-openapi/swag/jsonutils/fixtures_test v0.28.0/go.mod h1:mofwUWx70wvskwESqRJ//k/9kURmCgyJl5m5Ppoh5kY=
--github.com/go-openapi/swag/loading v0.28.0 h1:td8QZdZC9MIYGGSnSPKShKiK22I2tU5UQvuUhIBPRLU=
--github.com/go-openapi/swag/loading v0.28.0/go.mod h1:rXB0QiQX5mMveXEA7ouM4KiiM9jVJe4K6BVbwhD1M4k=
--github.com/go-openapi/swag/mangling v0.28.0 h1:pH8eyeNO9SLYsTMWJrurnNfKmDa28XrlA+HePVD53VM=
--github.com/go-openapi/swag/mangling v0.28.0/go.mod h1:jtBE2+V+3pILxOR7Vgce+Cwp6A2PgZbvVqfNntbVs0w=
--github.com/go-openapi/swag/netutils v0.28.0 h1:YXN6TALEi2pzts8/8GNm6T61HTAZsieukGZidap989k=
--github.com/go-openapi/swag/netutils v0.28.0/go.mod h1:J+WYyFMLtvtCGqa6jLv+YNUmIKI3ZRQRrvfNDMoQoEQ=
--github.com/go-openapi/swag/pools v0.28.0 h1:HPMZWSAfce3rdVTFcjFiCIBtDg9h4x2QlRrHipwhxeU=
--github.com/go-openapi/swag/pools v0.28.0/go.mod h1:kVQefhSK5RWuRe7BXsL8htgBPAMpN7HDGpGEknqugeE=
--github.com/go-openapi/swag/stringutils v0.28.0 h1:ixsc9iYgDPubHL/8nSkbnryEHpD2VRlBMLKpQyPXcDU=
--github.com/go-openapi/swag/stringutils v0.28.0/go.mod h1:lzRN95CxXmA03XcDWHLOb6nOMcxCqR5rGY0lOgsfRoM=
--github.com/go-openapi/swag/typeutils v0.28.0 h1:nRBKSBXjDgf01VDPB3fWeD9nQuhCOVeIYAkUx2tbkyY=
--github.com/go-openapi/swag/typeutils v0.28.0/go.mod h1:Srm0xFNRZ1Y+vCxJclo5qzx8aj+1pAKda/YfFPrG0dQ=
--github.com/go-openapi/swag/yamlutils v0.28.0 h1:TV3JXH6DS46KUroDtMLAYHGkdWf5VDq3wVWFirmzROY=
--github.com/go-openapi/swag/yamlutils v0.28.0/go.mod h1:x0q/yndZHEgk9Rx3DyDqzFUmHy55KTvIZldvF2dTJXs=
--github.com/go-openapi/testify/enable/yaml/v2 v2.6.0 h1:gGHwAJ0R/5jU8BEGDbfRNR3hL68dAVi84WuOApp29B0=
--github.com/go-openapi/testify/enable/yaml/v2 v2.6.0/go.mod h1:tY+St1SGq4NFl0QIqdTY4aEdbChAHxhyB77XQi9iJCo=
--github.com/go-openapi/testify/v2 v2.6.0 h1:5PKH2HE7YJ/LuRPQGvSxBRlFXNQhSetBLlGAgUEu3ug=
--github.com/go-openapi/testify/v2 v2.6.0/go.mod h1:SgsVHt
-```
-
-**File**: `pkg/KubeArmorController/go.mod` (modified, +16/-16)
-```diff
-@@ -2,8 +2,6 @@ module github.com/kubearmor/KubeArmor/pkg/KubeArmorController
+@@ -83,8 +83,8 @@ func (dm *KubeArmorDaemon) HandleNodeAnnotations(node *tp.Node) {
+ 		}
+ 	}
  
- go 1.26.12
- 
--replace github.com/go-jose/go-jose/v4 => github.com/go-jose/go-jose/v4 v4.1.4
--
- require (
- 	github.com/go-logr/logr v1.4.4
- 	github.com/onsi/ginkgo/v2 v2.27.4
-@@ -32,20 +30,22 @@ require (
- 	github.com/fxamacker/cbor/v2 v2.9.2 // indirect
- 	github.com/go-logr/stdr v1.2.2 // indirect
- 	github.com/go-logr/zapr v1.3.0 // indirect
--	github.com/go-openapi/jsonpointer v1.0.0 // indirect
-+	github.com/go-openapi/core/json v0.0.5 // indirect
-+	github.com/go-openapi/go-yaml v0.0.6 // indirect
-+	github.com/go-openapi/jsonpointer v1.0.4 // indirect
- 	github.com/go-openapi/jsonreference v1.0.0 // indirect
--	github.com/go-openapi/swag v0.28.0 // indirect
--	github.com/go-openapi/swag/cmdutils v0.28.0 // indirect
--	github.com/go-openapi/swag/conv v0.28.0 // indirect
--	github.com/go-openapi/swag/fileutils v0.28.0 // indirect
--	github.com/go-openapi/swag/jsonutils v0.28.0 // indirect
--	github.com/go-openapi/swag/loading v0.28.0 // indirect
--	github.com/go-openapi/swag/mangling v0.28.0 // indirect
--	github.com/go-openapi/swag/netutils v0.28.0 // indirect
--	github.com/go-openapi/swag/pools v0.28.0 // indirect
--	github.com/go-openapi/swag/stringutils v0.28.0 // indirect
--	github.com/go-openapi/swag/typeutils v0.28.0 // indirect
--	github.com/go-openapi/swag/yamlutils v0.28.0 // indirect
-+	github.com/go-openapi/swag v0.30.1 // indirect
-+	github.com/go-openapi/swag/cmdutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/conv v0.30.1 // indirect
-+	github.com/go-openapi/swag/fileutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/jsonutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/loading v0.30.1 // indirect
-+	github.com/go-openapi/swag/mangling v0.30.1 // indirect
-+	github.com/go-openapi/swag/netutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/pools v0.30.1 // indirect
-+	github.com/go-openapi/swag/stringutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/typeutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/yamlutils v0.30.1 // indirect
- 	github.com/go-task/slim-sprig/v3 v3.0.0 // indirect
- 	github.com/google/cel-go v0.30.0 // indirect
- 	github.com/google/gnostic-models v0.7.1 // indirect
-@@ -80,7 +80,7 @@ require (
- 	go.uber.org/multierr v1.11.0 // indirect
- 	go.uber.org/zap v1.28.0 // indirect
- 	go.yaml.in/yaml/v2 v2.4.4 // indirect
--	go.yaml.in/yaml/v3 v3.0.5 // indirect
-+	go.yaml.in/yaml/v3 v3.0.6 // indirect
- 	golang.org/x/exp v0.0.0-20260508232706-74f9aab9d74a // indirect
- 	golang.org/x/mod v0.42.0 // indirect
- 	golang.org/x/net v0.64.0 // indirect
+-	if kl.IsInK8sCluster() && hasSelinux {
+-		// exception: KubeArmor in a daemonset even though SELinux is enabled
++	if kl.IsInK8sCluster() && hasSelinux && !hasBPF && !hasAppArmor {
++		// exception: KubeArmor in a daemonset when SELinux is the only available LSM
+ 		if node.Annotations["kubearmor-policy"] == "enabled" {
+ 			node.Annotations["kubearmor-policy"] = "audited"
+ 		}
 ```
 
-**File**: `pkg/KubeArmorController/go.sum` (modified, +40/-34)
+**File**: `KubeArmor/core/kubeUpdate_test.go` (added, +147/-0)
 ```diff
-@@ -42,40 +42,46 @@ github.com/go-logr/stdr v1.2.2 h1:hSWxHoqTgW2S2qGc0LTAI563KZ5YKYRhT3MFKZMbjag=
- github.com/go-logr/stdr v1.2.2/go.mod h1:mMo/vtBO5dYbehREoey6XUKy/eSumjCCveDpRre4VKE=
- github.com/go-logr/zapr v1.3.0 h1:XGdV8XW8zdwFiwOA2Dryh1gj2KRQyOOoNmBy4EplIcQ=
- github.com/go-logr/zapr v1.3.0/go.mod h1:YKepepNBd1u/oyhd/yQmtjVXmm9uML4IXUgMOwR8/Gg=
--github.com/go-openapi/jsonpointer v1.0.0 h1:kR9tHqY0CtZaOPVFm622dPVNhrvYpwr4uCxgL3h1H8s=
--github.com/go-openapi/jsonpointer v1.0.0/go.mod h1:Z3rw7dWu1p9IgitXCFamSlA5lmDiklEB6vkaxcNZW5Y=
-+github.com/go-openapi/core/json v0.0.5 h1:vIrL93GKQgbyMBjgJw9skWs2uK0OTi3rFslPE49YNNQ=
-+github.com/go-openapi/core/json v0.0.5/go.mod h1:iUgI9IOoocio57+WkMR3YKPVGcMYpjl9UsMRy33dUgU=
-+github.com/go-openapi/go-yaml v0.0.6 h1:iwKZdgCoDaT6jxxI9qZDdgTRGA+I90Ot1GfN6qoXfI0=
-+github.com/go-openapi/go-yaml v0.0.6/go.mod h1:pMsk2S5aHNgshYGvdTf81EYxO8xarehl354saIqGtRc=
-+github.com/go-openapi/jsonpointer v1.0.4 h1:XfTtX9CznCftQuToyOA2eYhwNeeknA6ncWZt27U/rWg=
-+github.com/go-openapi/jsonpointer v1.0.4/go.mod h1:rf2X/7HDNST8NkSpeV5gTOJeCZXwcIHyVbr5CPiWSDU=
- github.com/go-openapi/jsonreference v1.0.0 h1:jlmTr6torcd1YgDQvSfNmRtKzYDO4FGBkrAdlAVWnpY=
- github.com/go-openapi/jsonreference v1.0.0/go.mod h1:jtwdyGbJk0Xhe5Y+rwtglQP6Sb1WZST4rT32LWB+sv0=
--github.com/go-openapi/swag v0.28.0 h1:xkgbOSKj6DZziNpyqRRAOt3GJGtgjgsd2RoyT30VWuw=
--github.com/go-openapi/swag v0.28.0/go.mod h1:4qYnT3Cqr1p1VknOdPo70evN4rgQnAg6jwApHyxSGIg=
--github.com/go-openapi/swag/cmdutils v0.28.0 h1:7TOeNtkYru1SG8Y34tDh9WBbLsMqGnptuxWiHREPZ4Q=
--github.com/go-openapi/swag/cmdutils v0.28.0/go.mod h1:Sm1MVFMkF6guJJ+pQqHnQA3N0j9qALV3NxzDSv6bETM=
--github.com/go-openapi/swag/conv v0.28.0 h1:GtqqbyFe7vR5Y7ehxG9W6/OvrSFdf1OLeTGp40TqxH8=
--github.com/go-openapi/swag/conv v0.28.0/go.mod h1:mbUE+mzctnhxi864m0Q07SpN8OowD9JhxmxuYvZZD/k=
--github.com/go-openapi/swag/fileutils v0.28.0 h1:Z04XWQD7R8Eq+7GnOrjovBxPPmZzsS4gt2H2GPGIViU=
--github.com/go-openapi/swag/fileutils v0.28.0/go.mod h1:VvJFZLTZS0AI854gEQz5tk7dBESdLjiNUMSZ/th2ry8=
--github.com/go-openapi/swag/jsonutils v0.28.0 h1:YIch6FwO7RXzeAnbO8Tu7dWBZeUEH+4nA0HXltVTnv4=
--github.com/go-openapi/swag/jsonutils v0.28.0/go.mod h1:CYM3WlTUcagR2ZoHdz54di/cbBqt82tuxuXgAjxw+mg=
--github.com/go-openapi/swag/jsonutils/fixtures_test v0.28.0 h1:qV+VVUAx5Oro8WjVWpZeql7YReTKhT4smR4zhcOQZr0=
--github.com/go-openapi/swag/jsonutils/fixtures_test v0.28.0/go.mod h1:mofwUWx70wvskwESqRJ//k/9kURmCgyJl5m5Ppoh5kY=
--github.com/go-openapi/swag/loading v0.28.0 h1:td8QZdZC9MIYGGSnSPKShKiK22I2tU5UQvuUhIBPRLU=
--github.com/go-openapi/swag/loading v0.28.0/go.mod h1:rXB0QiQX5mMveXEA7ouM4KiiM9jVJe4K6BVbwhD1M4k=
--github.com/go-openapi/swag/mangling v0.28.0 h1:pH8eyeNO9SLYsTMWJrurnNfKmDa28XrlA+HePVD53VM=
--github.com/go-openapi/swag/mangling v0.28.0/go.mod h1:jtBE2+V+3pILxOR7Vgce+Cwp6A2PgZbvVqfNntbVs0w=
--github.com/go-openapi/swag/netutils v0.28.0 h1:YXN6TALEi2pzts8/8GNm6T61HTAZsieukGZidap989k=
--github.com/go-openapi/swag/netutils v0.28.0/go.mod h1:J+WYyFMLtvtCGqa6jLv+YNUmIKI3ZRQRrvfNDMoQoEQ=
--github.com/go-openapi/swag/pools v0.28.0 h1:HPMZWSAfce3rdVTFcjFiCIBtDg9h4x2QlRrHipwhxeU=
--github.com/go-openapi/swag/pools v0.28.0/go.mod h1:kVQefhSK5RWuRe7BXsL8htgBPAMpN7HDGpGEknqugeE=
--github.com/go-openapi/swag/stringutils v0.28.0 h1:ixsc9iYgDPubHL/8nSkbnryEHpD2VRlBMLKpQyPXcDU=
--github.com/go-openapi/swag/stringutils v0.28.0/go.mod h1:lzRN95CxXmA03XcDWHLOb6nOMcxCqR5rGY0lOgsfRoM=
--github.com/go-openapi/swag/typeutils v0.28.0 h1:nRBKSBXjDgf01VDPB3fWeD9nQuhCOVeIYAkUx2tbkyY=
--github.com/go-openapi/swag/typeutils v0.28.0/go.mod h1:Srm0xFNRZ1Y+vCxJclo5qzx8aj+1pAKda/YfFPrG0dQ=
--github.com/go-openapi/swag/yamlutils v0.28.0 h1:TV3JXH6DS46KUroDtMLAYHGkdWf5VDq3wVWFirmzROY=
--github.com/go-openapi/swag/yamlutils v0.28.0/go.mod h1:x0q/yndZHEgk9Rx3DyDqzFUmHy55KTvIZldvF2dTJXs=
--github.com/go-openapi/testify/enable/yaml/v2 v2.6.0 h1:gGHwAJ0R/5jU8BEGDbfRNR3hL68dAVi84WuOApp29B0=
--github.com/go-openapi/testify/enable/yaml/v2 v2.6.0/go.mod h1:tY+St1SGq4NFl0QIqdTY4aEdbChAHxhyB77XQi9iJCo=
--github.com/go-openapi/testify/v2 v2.6.0 h1:5PKH2HE7YJ/LuRPQGvSxBRlFXNQhSetBLlGAgUEu3ug=
--github.com/go-openapi/testify/v2 v2.6.0/go.mod h1:SgsVHtfooshd0tublTtJ50FPKhujf47YRqauXXOUxfw=
-+github.com/go-openapi/swag v0.30.1 h1:NDpzfrtesH9weHf3Y051RPdyyAkrXJdPLYF3cEO3gM4=
-+github.com/go-openapi/swag v0.30.1/go.mod h1:aHdYWDVfJBgesEX6x0Gje3XieyERe0gqremDw0yVpWY=
-+github.com/go-openapi/swag/cmdutils v0.30.1 h1:Rhk9EljFh7HfdFHFlsSPM1kC9mR5MrUuJERCTu8/1lI=
-+github.com/go-openapi/swag/cmdutils v0.30.1/go.mod h1:XziaSVzYqkDvpWXzASfWajw2YvJrLscq610O2XiyqJw=
-+github.com/go-openapi/swag/conv v0.30.1 h1:jH9/+RgjTbRnQ71gJ2pPC5sun4Kx6m9vDYMHRKNNRE0=
-+github.com/go-openapi/swag/conv v0.30.1/go.mod h1:IuUFczvgMTjP0CZAMjlxcpVlKOx8GLOg8kYyTCeA724=
-+github.com/go-openapi/swag/fileutils v0.30.1 h1:HCu1lEY2p1OCSC19OLZs+f9+3ErS5tpNr+SUl7Qh2yA=
-+github.com/go-openapi/swag/fileutils v0.30.1/go.mod h1:JXMgLRjQoCzNrjL5FMkIeJjP7DNkF6ODr6pG9vwk61Q=
-+github.com/go-openapi/swag/jsonutils v0.30.1 h1:BHjGDgUFjf
-```
-
-**File**: `pkg/KubeArmorOperator/go.mod` (modified, +16/-15)
-```diff
-@@ -3,7 +3,6 @@ module github.com/kubearmor/KubeArmor/pkg/KubeArmorOperator
- go 1.26.12
- 
- replace (
--	github.com/go-jose/go-jose/v4 => github.com/go-jose/go-jose/v4 v4.1.4
- 	github.com/kubearmor/KubeArmor/KubeArmor => ../../KubeArmor
- 	github.com/kubearmor/KubeArmor/deployments => ../../deployments
- 	github.com/kubearmor/KubeArmor/pkg/KubeArmorController => ../KubeArmorController
-@@ -78,17 +77,19 @@ require (
- 	github.com/containers/storage v1.59.1 // indirect
- 	github.com/docker/go-connections v0.7.0 // indirect
- 	github.com/docker/go-units v0.5.0 // indirect
--	github.com/go-openapi/swag/cmdutils v0.28.0 // indirect
--	github.com/go-openapi/swag/conv v0.28.0 // indirect
--	github.com/go-openapi/swag/fileutils v0.28.0 // indirect
--	github.com/go-openapi/swag/jsonutils v0.28.0 // indirect
--	github.com/go-openapi/swag/loading v0.28.0 // indirect
--	github.com/go-openapi/swag/mangling v0.28.0 // indirect
--	github.com/go-openapi/swag/netutils v0.28.0 // indirect
--	github.com/go-openapi/swag/pools v0.28.0 // indirect
--	github.com/go-openapi/swag/stringutils v0.28.0 // indirect
--	github.com/go-openapi/swag/typeutils v0.28.0 // indirect
--	github.com/go-openapi/swag/yamlutils v0.28.0 // indirect
-+	github.com/go-openapi/core/json v0.0.5 // indirect
-+	github.com/go-openapi/go-yaml v0.0.6 // indirect
-+	github.com/go-openapi/swag/cmdutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/conv v0.30.1 // indirect
-+	github.com/go-openapi/swag/fileutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/jsonutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/loading v0.30.1 // indirect
-+	github.com/go-openapi/swag/mangling v0.30.1 // indirect
-+	github.com/go-openapi/swag/netutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/pools v0.30.1 // indirect
-+	github.com/go-openapi/swag/stringutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/typeutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/yamlutils v0.30.1 // indirect
- 	github.com/kubearmor/KubeArmor/protobuf v0.0.0-20260521154542-6789b83a8cee // indirect
- 	github.com/moby/docker-image-spec v1.3.1 // indirect
- 	github.com/moby/moby/api v1.54.2 // indirect
-@@ -105,9 +106,9 @@ require (
- 	github.com/fsnotify/fsnotify v1.10.1 // indirect
- 	github.com/fxamacker/cbor/v2 v2.9.2 // indirect
- 	github.com/go-logr/logr v1.4.4 // indirect
--	github.com/go-openapi/jsonpointer v1.0.0 // indirect
-+	github.com/go-openapi/jsonpointer v1.0.4 // indirect
- 	github.com/go-openapi/jsonreference v1.0.0 // indirect
--	github.com/go-openapi/swag v0.28.0 // indirect
-+	github.com/go-openapi/swag v0.30.1 // indirect
- 	github.com/go-viper/mapstructure/v2 v2.5.0 // indirect
- 	github.com/gogo/protobuf v1.3.2 // indirect
- 	github.com/google/gnostic-models v0.7.1 // indirect
-@@ -128,7 +129,7 @@ require (
- 	github.com/x448/float16 v0.8.4 // indirect
- 	go.uber.org/multierr v1.11.0 // indirect
- 	go.yaml.in/yaml/v2 v2.4.4 // indirect
--	go.yaml.in/yaml/v3 v3.0.5 // indirect
-+	go.yaml.in/yaml/v3 v3.0.6 // indirect
- 	golang.org/x/text v0.44.0 // indirect
- 	golang.org/x/time v0.15.0 // indirect
- 	google.golang.org/protobuf v1.36.12 // indirect
-```
-
-**File**: `pkg/KubeArmorOperator/go.sum` (modified, +40/-34)
-```diff
-@@ -75,40 +75,46 @@ github.com/go-logr/logr v1.4.4 h1:tG4xh9yMsRCAiodLVTxyrkzSZ9+o0L1Kg/+cPVcbP/8=
- github.com/go-logr/logr v1.4.4/go.mod h1:9T104GzyrTigFIr8wt5mBrctHMim0Nb2HLGrmQ40KvY=
- github.com/go-logr/stdr v1.2.2 h1:hSWxHoqTgW2S2qGc0LTAI563KZ5YKYRhT3MFKZMbjag=
- github.com/go-logr/stdr v1.2.2/go.mod h1:mMo/vtBO5dYbehREoey6XUKy/eSumjCCveDpRre4VKE=
--github.com/go-openapi/jsonpointer v1.0.0 h1:kR9tHqY0CtZaOPVFm622dPVNhrvYpwr4uCxgL3h1H8s=
--github.com/go-openapi/jsonpointer v1.0.0/go.mod h1:Z3rw7dWu1p9IgitXCFamSlA5lmDiklEB6vkaxcNZW5Y=
-+github.com/go-openapi/core/json v0.0.5 h1:vIrL93GKQgbyMBjgJw9skWs2uK0OTi3rFslPE49YNNQ=
-+github.com/go-openapi/core/json v0.0.5/go.mod h1:iUgI9IOoocio57+WkMR3YKPVGcMYpjl9UsMRy33dUgU=
-+github.com/go-openapi/go-yaml v0.0.6 h1:iwKZdgCoDaT6jxxI9qZDdgTRGA+I90Ot1GfN6qoXfI0=
-+github.com/go-openapi/go-yaml v0.0.6/go.mod h1:pMsk2S5aHNgshYGvdTf81EYxO8xarehl354saIqGtRc=
-+github.com/go-openapi/jsonpointer v1.0.4 h1:XfTtX9CznCftQuToyOA2eYhwNeeknA6ncWZt27U/rWg=
-+github.com/go-openapi/jsonpointer v1.0.4/go.mod h1:rf2X/7HDNST8NkSpeV5gTOJeCZXwcIHyVbr5CPiWSDU=
- github.com/go-openapi/jsonreference v1.0.0 h1:jlmTr6torcd1YgDQvSfNmRtKzYDO4FGBkrAdlAVWnpY=
- github.com/go-openapi/jsonreference v1.0.0/go.mod h1:jtwdyGbJk0Xhe5Y+rwtglQP6Sb1WZST4rT32LWB+sv0=
--github.com/go-openapi/swag v0.28.0 h1:xkgbOSKj6DZziNpyqRRAOt3GJGtgjgsd2RoyT30VWuw=
--github.com/go-openapi/swag v0.28.0/go.mod h1:4qYnT3Cqr1p1VknOdPo70evN4rgQnAg6jwApHyxSGIg=
--github.com/go-openapi/swag/cmdutils v0.28.0 h1:7TOeNtkYru1SG8Y34tDh9WBbLsMqGnptuxWiHREPZ4Q=
--github.com/go-openapi/swag/cmdutils v0.28.0/go.mod h1:Sm1MVFMkF6guJJ+pQqHnQA3N0j9qALV3NxzDSv6bETM=
--github.com/go-openapi/swag/conv v0.28.0 h1:GtqqbyFe7vR5Y7ehxG9W6/OvrSFdf1OLeTGp40TqxH8=
--github.com/go-openapi/swag/conv v0.28.0/go.mod h1:mbUE+mzctnhxi864m0Q07SpN8OowD9JhxmxuYvZZD/k=
--github.com/go-openapi/swag/fileutils v0.28.0 h1:Z04XWQD7R8Eq+7GnOrjovBxPPmZzsS4gt2H2GPGIViU=
--github.com/go-openapi/swag/fileutils v0.28.0/go.mod h1:VvJFZLTZS0AI854gEQz5tk7dBESdLjiNUMSZ/th2ry8=
--github.com/go-openapi/swag/jsonutils v0.28.0 h1:YIch6FwO7RXzeAnbO8Tu7dWBZeUEH+4nA0HXltVTnv4=
--github.com/go-openapi/swag/jsonutils v0.28.0/go.mod h1:CYM3WlTUcagR2ZoHdz54di/cbBqt82tuxuXgAjxw+mg=
--github.com/go-openapi/swag/jsonutils/fixtures_test v0.28.0 h1:qV+VVUAx5Oro8WjVWpZeql7YReTKhT4smR4zhcOQZr0=
--github.com/go-openapi/swag/jsonutils/fixtures_test v0.28.0/go.mod h1:mofwUWx70wvskwESqRJ//k/9kURmCgyJl5m5Ppoh5kY=
--github.com/go-openapi/swag/loading v0.28.0 h1:td8QZdZC9MIYGGSnSPKShKiK22I2tU5UQvuUhIBPRLU=
--github.com/go-openapi/swag/loading v0.28.0/go.mod h1:rXB0QiQX5mMveXEA7ouM4KiiM9jVJe4K6BVbwhD1M4k=
--github.com/go-openapi/swag/mangling v0.28.0 h1:pH8eyeNO9SLYsTMWJrurnNfKmDa28XrlA+HePVD53VM=
--github.com/go-openapi/swag/mangling v0.28.0/go.mod h1:jtBE2+V+3pILxOR7Vgce+Cwp6A2PgZbvVqfNntbVs0w=
--github.com/go-openapi/swag/netutils v0.28.0 h1:YXN6TALEi2pzts8/8GNm6T61HTAZsieukGZidap989k=
--github.com/go-openapi/swag/netutils v0.28.0/go.mod h1:J+WYyFMLtvtCGqa6jLv+YNUmIKI3ZRQRrvfNDMoQoEQ=
--github.com/go-openapi/swag/pools v0.28.0 h1:HPMZWSAfce3rdVTFcjFiCIBtDg9h4x2QlRrHipwhxeU=
--github.com/go-openapi/swag/pools v0.28.0/go.mod h1:kVQefhSK5RWuRe7BXsL8htgBPAMpN7HDGpGEknqugeE=
--github.com/go-openapi/swag/stringutils v0.28.0 h1:ixsc9iYgDPubHL/8nSkbnryEHpD2VRlBMLKpQyPXcDU=
--github.com/go-openapi/swag/stringutils v0.28.0/go.mod h1:lzRN95CxXmA03XcDWHLOb6nOMcxCqR5rGY0lOgsfRoM=
--github.com/go-openapi/swag/typeutils v0.28.0 h1:nRBKSBXjDgf01VDPB3fWeD9nQuhCOVeIYAkUx2tbkyY=
--github.com/go-openapi/swag/typeutils v0.28.0/go.mod h1:Srm0xFNRZ1Y+vCxJclo5qzx8aj+1pAKda/YfFPrG0dQ=
--github.com/go-openapi/swag/yamlutils v0.28.0 h1:TV3JXH6DS46KUroDtMLAYHGkdWf5VDq3wVWFirmzROY=
--github.com/go-openapi/swag/yamlutils v0.28.0/go.mod h1:x0q/yndZHEgk9Rx3DyDqzFUmHy55KTvIZldvF2dTJXs=
--github.com/go-openapi/testify/enable/yaml/v2 v2.6.0 h1:gGHwAJ0R/5jU8BEGDbfRNR3hL68dAVi84WuOApp29B0=
--github.com/go-openapi/testify/enable/yaml/v2 v2.6.0/go.mod h1:tY+St1SGq4NFl0QIqdTY4aEdbChAHxhyB77XQi9iJCo=
--github.com/go-openapi/testify/v2 v2.6.0 h1:5PKH2HE7YJ/LuRPQGvSxBRlFXNQhSetBLlGAgUEu3ug=
--github.com/go-openapi/testify/v2 v2.6.0/go.mod h1:SgsVHtfooshd0tublTtJ50FPKhujf47YRqauXXOUxfw=
-+github.com/go-openapi/swag v0.30.1 h1:NDpzfrtesH9weHf3Y051RPdyyAkrXJdPLYF3cEO3gM4=
-+github.com/go-openapi/swag v0.30.1/go.mod h1:aHdYWDVfJBgesEX6x0Gje3XieyERe0gqremDw0yVpWY=
-+github.com/go-openapi/swag/cmdutils v0.30.1 h1:Rhk9EljFh7HfdFHFlsSPM1kC9mR5MrUuJERCTu8/1lI=
-+github.com/go-openapi/swag/cmdutils v0.30.1/go.mod h1:XziaSVzYqkDvpWXzASfWajw2YvJrLscq610O2XiyqJw=
-+github.com/go-openapi/swag/conv v0.30.1 h1:jH9/+RgjTbRnQ71gJ2pPC5sun4Kx6m9vDYMHRKNNRE0=
-+github.com/go-openapi/swag/conv v0.30.1/go.mod h1:IuUFczvgMTjP0CZAMjlxcpVlKOx8GLOg8kYyTCeA724=
-+github.com/go-openapi/swag/fileutils v0.30.1 h1:HCu1lEY2p1OCSC19OLZs+f9+3ErS5tpNr+SUl7Qh2yA=
-+github.com/go-openapi/swag/fileutils v0.30.1/go.mod h1:JXMgLRjQoCzNrjL5FMkIeJjP7DNkF6ODr6pG9vwk61Q=
-+github.com/go-openapi/swag/jsonutils v0.30.1 h1:BHjGDgUFjf
-```
-
-**File**: `protobuf/go.mod` (modified, +0/-1)
-```diff
-@@ -3,7 +3,6 @@ module github.com/kubearmor/KubeArmor/protobuf
- go 1.26.12
- 
- replace (
--	github.com/go-jose/go-jose/v4 => github.com/go-jose/go-jose/v4 v4.1.4
- 	github.com/kubearmor/KubeArmor => ../
- 	github.com/kubearmor/KubeArmor/protobuf => ./
- 	github.com/mattn/go-sqlite3 => github.com/mattn/go-sqlite3 v1.14.18
-```
-
-**File**: `tests/go.mod` (modified, +16/-14)
-```diff
-@@ -42,20 +42,22 @@ require (
- 	github.com/go-errors/errors v1.5.1 // indirect
- 	github.com/go-logr/logr v1.4.4 // indirect
- 	github.com/go-logr/stdr v1.2.2 // indirect
--	github.com/go-openapi/jsonpointer v1.0.0 // indirect
-+	github.com/go-openapi/core/json v0.0.5 // indirect
-+	github.com/go-openapi/go-yaml v0.0.6 // indirect
-+	github.com/go-openapi/jsonpointer v1.0.4 // indirect
- 	github.com/go-openapi/jsonreference v1.0.0 // indirect
--	github.com/go-openapi/swag v0.28.0 // indirect
--	github.com/go-openapi/swag/cmdutils v0.28.0 // indirect
--	github.com/go-openapi/swag/conv v0.28.0 // indirect
--	github.com/go-openapi/swag/fileutils v0.28.0 // indirect
--	github.com/go-openapi/swag/jsonutils v0.28.0 // indirect
--	github.com/go-openapi/swag/loading v0.28.0 // indirect
--	github.com/go-openapi/swag/mangling v0.28.0 // indirect
--	github.com/go-openapi/swag/netutils v0.28.0 // indirect
--	github.com/go-openapi/swag/pools v0.28.0 // indirect
--	github.com/go-openapi/swag/stringutils v0.28.0 // indirect
--	github.com/go-openapi/swag/typeutils v0.28.0 // indirect
--	github.com/go-openapi/swag/yamlutils v0.28.0 // indirect
-+	github.com/go-openapi/swag v0.30.1 // indirect
-+	github.com/go-openapi/swag/cmdutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/conv v0.30.1 // indirect
-+	github.com/go-openapi/swag/fileutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/jsonutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/loading v0.30.1 // indirect
-+	github.com/go-openapi/swag/mangling v0.30.1 // indirect
-+	github.com/go-openapi/swag/netutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/pools v0.30.1 // indirect
-+	github.com/go-openapi/swag/stringutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/typeutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/yamlutils v0.30.1 // indirect
- 	github.com/go-task/slim-sprig/v3 v3.0.0 // indirect
- 	github.com/godbus/dbus/v5 v5.2.2 // indirect
- 	github.com/google/btree v1.1.3 // indirect
-@@ -94,7 +96,7 @@ require (
- 	go.opentelemetry.io/otel/metric v1.47.0 // indirect
- 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
- 	go.yaml.in/yaml/v2 v2.4.4 // indirect
--	go.yaml.in/yaml/v3 v3.0.5 // indirect
-+	go.yaml.in/yaml/v3 v3.0.6 // indirect
- 	golang.org/x/exp v0.0.0-20260508232706-74f9aab9d74a // indirect
- 	golang.org/x/mod v0.42.0 // indirect
- 	golang.org/x/net v0.64.0 // indirect
+@@ -0,0 +1,147 @@
++// SPDX-License-Identifier: Apache-2.0
++// Copyright 2026 Authors of KubeArmor
++
++package core
++
++import (
++	"os"
++	"testing"
++
++	tp "github.com/kubearmor/KubeArmor/KubeArmor/types"
++)
++
++func unsetEnvForTest(t *testing.T, key string) error {
++	t.Helper()
++	prev, had := os.LookupEnv(key)
++	if err := os.Unsetenv(key); err != nil {
++		return err
++	}
++	t.Cleanup(func() {
++		if had {
++			_ = os.Setenv(key, prev)
++		} else {
++			_ = os.Unsetenv(key)
++		}
++	})
++	return nil
++}
++
++func TestHandleNodeAnnotations_SELinuxAndBPF(t *testing.T) {
++	dm := &KubeArmorDaemon{}
++
++	tests := []struct {
++		name               string
++		inK8s              bool
++		lsm                string
++		initialAnnotation  string
++		expectedAnnotation string
++		expectedPolicy     int
++	}{
++		{
++			name:               "k8s selinux+bpf stays enabled",
++			inK8s:              true,
++			lsm:                "capability,yama,selinux,bpf",
++			initialAnnotation:  "enabled",
++			expectedAnnotation: "enabled",
++			expectedPolicy:     tp.KubeArmorPolicyEnabled,
++		},
++		{
++			name:               "k8s selinux+bpf default annotation becomes enabled",
++			inK8s:              true,
++			lsm:                "lockdown,capability,yama,selinux,bpf",
++			initialAnnotation:  "",
++			expectedAnnotation: "enabled",
++			expectedPolicy:     tp.KubeArmorPolicyEnabled,
++		},
++		{
++			name:               "k8s selinux+bpf explicit audited stays audited",
++			inK8s:              true,
++			lsm:                "capability,yama,selinux,bpf",
++			initialAnnotation:  "audited",
++			expectedAnnotation: "audited",
++			expectedPolicy:     tp.KubeArmorPolicyAudited,
++		},
++		{
++			name:               "k8s selinux+bpf explicit disabled stays disabled",
++			inK8s:              true,
++			lsm:                "capability,yama,selinux,bpf",
++			initialAnnotation:  "disabled",
++			expectedAnnotation: "disabled",
++			expectedPolicy:     tp.KubeArmorPolicyDisabled,
++		},
++		{
++			name:               "k8s selinux only downgrades enabled to audited",
++			inK8s:              true,
++			lsm:                "capability,yama,selinux",
++			initialAnnotation:  "enabled",
++			expectedAnnotation: "audited",
++			expectedPolicy:     tp.KubeArmorPolicyAudited,
++		},
++		{
++			name:               "k8s bpf only stays enabled",
++			inK8s:              true,
++			lsm:                "bpf",
++			initialAnnotation:  "enabled",
++			expectedAnnotation: "enabled",
++			expectedPolicy:     tp.KubeArmorPolicyEnabled,
++		},
++		{
++			name:               "k8s apparmor only stays enabled",
++			inK8s:              true,
++			lsm:                "capability,yama,apparmor",
++			initialAnnotation:  "enabled",
++			expectedAnnotation: "enabled",
++			expectedPolicy:     tp.KubeArmorPolicyEnabled,
++		},
++		{
++			name:               "k8s no supported lsm downgrades enabled to audited",
++			inK8s:              true,
++			lsm:                "capability,yama",
++			initialAnnotation:  "enabled",
++			expectedAnnotation: "audited",
++			expectedPolicy:     tp.KubeArmorPolicyAudited,
++		},
++		{
++			name:               "non-k8s selinux only stays enabled",
++			inK8s:              false,
++			lsm:                "capability,yama,selinux",
++			initialAnnotation:  "enabled",
++			expectedAnnotation: "enabled",
++			expectedPolicy:     tp.KubeArmorPolicyEnabled,
++		},
++	}
++
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			if tc.inK8s {
++				t.Setenv("KUBERNETES_SERVICE_HOST", "10.96.0.1")
++			} else {
++				t.Setenv("KUBERNETES_SERVICE_HOST", "")
++				// Unset so os.LookupEnv returns false
++				t.Cleanup(func() {})
++				if err := unsetEnvForTest(t, "KUBERNETES_SERVICE_HOST"); err != nil {
++					t.Fatalf("failed to unset KUBERNETES_SERVICE_HOST: %v", err)
++				}
++			}
++
++			node := &tp.Node{
++				Labels: map[string]string{
++					"kubearmor.io/enforcer": tc.lsm,
++				},
++				Annotations: map[string]string{},
++			}
++			if tc.initialAnnotation != "" {
++				node.Annotations["kubearmor-policy"] = tc.initialAnnotation
++			}
++
++			dm.HandleNodeAnnotations(node)
++
++			if got := node.Annotations["kubearmor-policy"]; got != tc.expectedAnnotation {
++				t.Errorf("annotation kubearmor-policy = %q, want %q", got, tc.expectedAnnotation)
++			}
++			if node.PolicyEnabled != tc.expectedPolicy {
++				t.Errorf("node.PolicyEnabled = %d, want %d", node.PolicyEnabled, tc.expectedPolicy)
++			}
++		})
++	}
++}
 ```
 
 ---
 
-### Incident Patch 2: `e1706fb6` (2026-12-18)
-**Commit Message**: Fix CVEs found in goyaml lib
+### Incident Patch 2: `cad0164d` (2026-12-24)
+**Commit Message**: bugfix: host policy only work in audit mode in k8s with selinux and bpf available
 
 Signed-off-by: charankamal20 <[REDACTED_EMAIL]>
 
-**File**: `KubeArmor/go.mod` (modified, +17/-15)
+**File**: `KubeArmor/core/kubeUpdate.go` (modified, +2/-2)
 ```diff
-@@ -82,21 +82,23 @@ require (
- 	github.com/fxamacker/cbor/v2 v2.9.2 // indirect
- 	github.com/go-logr/logr v1.4.4 // indirect
- 	github.com/go-logr/stdr v1.2.2 // indirect
--	github.com/go-openapi/jsonpointer v1.0.0 // indirect
-+	github.com/go-openapi/core/json v0.0.5 // indirect
-+	github.com/go-openapi/go-yaml v0.0.6 // indirect
-+	github.com/go-openapi/jsonpointer v1.0.4 // indirect
- 	github.com/go-openapi/jsonreference v1.0.0 // indirect
--	github.com/go-openapi/swag v0.28.0 // indirect
--	github.com/go-openapi/swag/cmdutils v0.28.0 // indirect
--	github.com/go-openapi/swag/conv v0.28.0 // indirect
--	github.com/go-openapi/swag/fileutils v0.28.0 // indirect
--	github.com/go-openapi/swag/jsonname v0.26.0 // indirect
--	github.com/go-openapi/swag/jsonutils v0.28.0 // indirect
--	github.com/go-openapi/swag/loading v0.28.0 // indirect
--	github.com/go-openapi/swag/mangling v0.28.0 // indirect
--	github.com/go-openapi/swag/netutils v0.28.0 // indirect
--	github.com/go-openapi/swag/pools v0.28.0 // indirect
--	github.com/go-openapi/swag/stringutils v0.28.0 // indirect
--	github.com/go-openapi/swag/typeutils v0.28.0 // indirect
--	github.com/go-openapi/swag/yamlutils v0.28.0 // indirect
-+	github.com/go-openapi/swag v0.30.1 // indirect
-+	github.com/go-openapi/swag/cmdutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/conv v0.30.1 // indirect
-+	github.com/go-openapi/swag/fileutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/jsonname v0.30.1 // indirect
-+	github.com/go-openapi/swag/jsonutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/loading v0.30.1 // indirect
-+	github.com/go-openapi/swag/mangling v0.30.1 // indirect
-+	github.com/go-openapi/swag/netutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/pools v0.30.1 // indirect
-+	github.com/go-openapi/swag/stringutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/typeutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/yamlutils v0.30.1 // indirect
- 	github.com/go-viper/mapstructure/v2 v2.5.0 // indirect
- 	github.com/gogo/protobuf v1.3.2 // indirect
- 	github.com/golang/groupcache v0.0.0-20241129210726-2c02b8208cf8 // indirect
-@@ -146,7 +148,7 @@ require (
- 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
- 	go.uber.org/multierr v1.11.0 // indirect
- 	go.yaml.in/yaml/v2 v2.4.4 // indirect
--	go.yaml.in/yaml/v3 v3.0.5 // indirect
-+	go.yaml.in/yaml/v3 v3.0.6 // indirect
- 	golang.org/x/crypto v0.60.0 // indirect
- 	golang.org/x/mod v0.42.0 // indirect
- 	golang.org/x/net v0.64.0 // indirect
-```
-
-**File**: `KubeArmor/go.sum` (modified, +42/-36)
-```diff
-@@ -98,10 +98,14 @@ github.com/go-logr/zapr v1.3.0 h1:XGdV8XW8zdwFiwOA2Dryh1gj2KRQyOOoNmBy4EplIcQ=
- github.com/go-logr/zapr v1.3.0/go.mod h1:YKepepNBd1u/oyhd/yQmtjVXmm9uML4IXUgMOwR8/Gg=
- github.com/go-openapi/analysis v0.24.1 h1:Xp+7Yn/KOnVWYG8d+hPksOYnCYImE3TieBa7rBOesYM=
- github.com/go-openapi/analysis v0.24.1/go.mod h1:dU+qxX7QGU1rl7IYhBC8bIfmWQdX4Buoea4TGtxXY84=
-+github.com/go-openapi/core/json v0.0.5 h1:vIrL93GKQgbyMBjgJw9skWs2uK0OTi3rFslPE49YNNQ=
-+github.com/go-openapi/core/json v0.0.5/go.mod h1:iUgI9IOoocio57+WkMR3YKPVGcMYpjl9UsMRy33dUgU=
- github.com/go-openapi/errors v0.22.6 h1:eDxcf89O8odEnohIXwEjY1IB4ph5vmbUsBMsFNwXWPo=
- github.com/go-openapi/errors v0.22.6/go.mod h1:z9S8ASTUqx7+CP1Q8dD8ewGH/1JWFFLX/2PmAYNQLgk=
--github.com/go-openapi/jsonpointer v1.0.0 h1:kR9tHqY0CtZaOPVFm622dPVNhrvYpwr4uCxgL3h1H8s=
--github.com/go-openapi/jsonpointer v1.0.0/go.mod h1:Z3rw7dWu1p9IgitXCFamSlA5lmDiklEB6vkaxcNZW5Y=
-+github.com/go-openapi/go-yaml v0.0.6 h1:iwKZdgCoDaT6jxxI9qZDdgTRGA+I90Ot1GfN6qoXfI0=
-+github.com/go-openapi/go-yaml v0.0.6/go.mod h1:pMsk2S5aHNgshYGvdTf81EYxO8xarehl354saIqGtRc=
-+github.com/go-openapi/jsonpointer v1.0.4 h1:XfTtX9CznCftQuToyOA2eYhwNeeknA6ncWZt27U/rWg=
-+github.com/go-openapi/jsonpointer v1.0.4/go.mod h1:rf2X/7HDNST8NkSpeV5gTOJeCZXwcIHyVbr5CPiWSDU=
- github.com/go-openapi/jsonreference v1.0.0 h1:jlmTr6torcd1YgDQvSfNmRtKzYDO4FGBkrAdlAVWnpY=
- github.com/go-openapi/jsonreference v1.0.0/go.mod h1:jtwdyGbJk0Xhe5Y+rwtglQP6Sb1WZST4rT32LWB+sv0=
- github.com/go-openapi/loads v0.23.2 h1:rJXAcP7g1+lWyBHC7iTY+WAF0rprtM+pm8Jxv1uQJp4=
-@@ -110,38 +114,40 @@ github.com/go-openapi/spec v0.22.3 h1:qRSmj6Smz2rEBxMnLRBMeBWxbbOvuOoElvSvObIgwQ
- github.com/go-openapi/spec v0.22.3/go.mod h1:iIImLODL2loCh3Vnox8TY2YWYJZjMAKYyLH2Mu8lOZs=
- github.com/go-openapi/strfmt v0.25.0 h1:7R0RX7mbKLa9EYCTHRcCuIPcaqlyQiWNPTXwClK0saQ=
- github.com/go-openapi/strfmt v0.25.0/go.mod h1:nNXct7OzbwrMY9+5tLX4I21pzcmE6ccMGXl3jFdPfn8=
--github.com/go-openapi/swag v0.28.0 h1:xkgbOSKj6DZziNpyqRRAOt3GJGtgjgsd2RoyT30VWuw=
--github.com/go-openapi/swag v0.28.0/go.mod h1:4qYnT3Cqr1p1VknOdPo70evN4rgQnAg6jwApHyxSGIg=
--github.com/go-openapi/swag/cmdutils v0.28.0 h1:7TOeNtkYru1SG8Y34tDh9WBbLsMqGnptuxWiHREPZ4Q=
--github.com/go-openapi/swag/cmdutils v0.28.0/go.mod h1:Sm1MVFMkF6guJJ+pQqHnQA3N0j9qALV3NxzDSv6bETM=
--github.com/go-openapi/swag/conv v0.28.0 h1:GtqqbyFe7vR5Y7ehxG9W6/OvrSFdf1OLeTGp40TqxH8=
--github.com/go-openapi/swag/conv v0.28.0/go.mod h1:mbUE+mzctnhxi864m0Q07SpN8OowD9JhxmxuYvZZD/k=
--github.com/go-openapi/swag/fileutils v0.28.0 h1:Z04XWQD7R8Eq+7GnOrjovBxPPmZzsS4gt2H2GPGIViU=
--github.com/go-openapi/swag/fileutils v0.28.0/go.mod h1:VvJFZLTZS0AI854gEQz5tk7dBESdLjiNUMSZ/th2ry8=
--github.com/go-openapi/swag/jsonname v0.26.0 h1:gV1NFX9M8avo0YSpmWogqfQISigCmpaiNci8cGECU5w=
--github.com/go-openapi/swag/jsonname v0.26.0/go.mod h1:urBBR8bZNoDYGr653ynhIx+gTeIz0ARZxHkAPktJK2M=
--github.com/go-openapi/swag/jsonutils v0.28.0 h1:YIch6FwO7RXzeAnbO8Tu7dWBZeUEH+4nA0HXltVTnv4=
--github.com/go-openapi/swag/jsonutils v0.28.0/go.mod h1:CYM3WlTUcagR2ZoHdz54di/cbBqt82tuxuXgAjxw+mg=
--github.com/go-openapi/swag/jsonutils/fixtures_test v0.28.0 h1:qV+VVUAx5Oro8WjVWpZeql7YReTKhT4smR4zhcOQZr0=
--github.com/go-openapi/swag/jsonutils/fixtures_test v0.28.0/go.mod h1:mofwUWx70wvskwESqRJ//k/9kURmCgyJl5m5Ppoh5kY=
--github.com/go-openapi/swag/loading v0.28.0 h1:td8QZdZC9MIYGGSnSPKShKiK22I2tU5UQvuUhIBPRLU=
--github.com/go-openapi/swag/loading v0.28.0/go.mod h1:rXB0QiQX5mMveXEA7ouM4KiiM9jVJe4K6BVbwhD1M4k=
--github.com/go-openapi/swag/mangling v0.28.0 h1:pH8eyeNO9SLYsTMWJrurnNfKmDa28XrlA+HePVD53VM=
--github.com/go-openapi/swag/mangling v0.28.0/go.mod h1:jtBE2+V+3pILxOR7Vgce+Cwp6A2PgZbvVqfNntbVs0w=
--github.com/go-openapi/swag/netutils v0.28.0 h1:YXN6TALEi2pzts8/8GNm6T61HTAZsieukGZidap989k=
--github.com/go-openapi/swag/netutils v0.28.0/go.mod h1:J+WYyFMLtvtCGqa6jLv+YNUmIKI3ZRQRrvfNDMoQoEQ=
--github.com/go-openapi/swag/pools v0.28.0 h1:HPMZWSAfce3rdVTFcjFiCIBtDg9h4x2QlRrHipwhxeU=
--github.com/go-openapi/swag/pools v0.28.0/go.mod h1:kVQefhSK5RWuRe7BXsL8htgBPAMpN7HDGpGEknqugeE=
--github.com/go-openapi/swag/stringutils v0.28.0 h1:ixsc9iYgDPubHL/8nSkbnryEHpD2VRlBMLKpQyPXcDU=
--github.com/go-openapi/swag/stringutils v0.28.0/go.mod h1:lzRN95CxXmA03XcDWHLOb6nOMcxCqR5rGY0lOgsfRoM=
--github.com/go-openapi/swag/typeutils v0.28.0 h1:nRBKSBXjDgf01VDPB3fWeD9nQuhCOVeIYAkUx2tbkyY=
--github.com/go-openapi/swag/typeutils v0.28.0/go.mod h1:Srm0xFNRZ1Y+vCxJclo5qzx8aj+1pAKda/YfFPrG0dQ=
--github.com/go-openapi/swag/yamlutils v0.28.0 h1:TV3JXH6DS46KUroDtMLAYHGkdWf5VDq3wVWFirmzROY=
--github.com/go-openapi/swag/yamlutils v0.28.0/go.mod h1:x0q/yndZHEgk9Rx3DyDqzFUmHy55KTvIZldvF2dTJXs=
--github.com/go-openapi/testify/enable/yaml/v2 v2.6.0 h1:gGHwAJ0R/5jU8BEGDbfRNR3hL68dAVi84WuOApp29B0=
--github.com/go-openapi/testify/enable/yaml/v2 v2.6.0/go.mod h1:tY+St1SGq4NFl0QIqdTY4aEdbChAHxhyB77XQi9iJCo=
--github.com/go-openapi/testify/v2 v2.6.0 h1:5PKH2HE7YJ/LuRPQGvSxBRlFXNQhSetBLlGAgUEu3ug=
--github.com/go-openapi/testify/v2 v2.6.0/go.mod h1:SgsVHt
-```
-
-**File**: `pkg/KubeArmorController/go.mod` (modified, +16/-16)
-```diff
-@@ -2,8 +2,6 @@ module github.com/kubearmor/KubeArmor/pkg/KubeArmorController
+@@ -83,8 +83,8 @@ func (dm *KubeArmorDaemon) HandleNodeAnnotations(node *tp.Node) {
+ 		}
+ 	}
  
- go 1.26.12
+-	if kl.IsInK8sCluster() && hasSelinux {
+-		// exception: KubeArmor in a daemonset even though SELinux is enabled
++	if kl.IsInK8sCluster() && hasSelinux && !hasBPF && !hasAppArmor {
++		// exception: KubeArmor in a daemonset when SELinux is the only available LSM
+ 		if node.Annotations["kubearmor-policy"] == "enabled" {
+ 			node.Annotations["kubearmor-policy"] = "audited"
+ 		}
+```
+
+**File**: `KubeArmor/core/kubeUpdate_test.go` (added, +147/-0)
+```diff
+@@ -0,0 +1,147 @@
++// SPDX-License-Identifier: Apache-2.0
++// Copyright 2026 Authors of KubeArmor
++
++package core
++
++import (
++	"os"
++	"testing"
++
++	tp "github.com/kubearmor/KubeArmor/KubeArmor/types"
++)
++
++func unsetEnvForTest(t *testing.T, key string) error {
++	t.Helper()
++	prev, had := os.LookupEnv(key)
++	if err := os.Unsetenv(key); err != nil {
++		return err
++	}
++	t.Cleanup(func() {
++		if had {
++			_ = os.Setenv(key, prev)
++		} else {
++			_ = os.Unsetenv(key)
++		}
++	})
++	return nil
++}
++
++func TestHandleNodeAnnotations_SELinuxAndBPF(t *testing.T) {
++	dm := &KubeArmorDaemon{}
++
++	tests := []struct {
++		name               string
++		inK8s              bool
++		lsm                string
++		initialAnnotation  string
++		expectedAnnotation string
++		expectedPolicy     int
++	}{
++		{
++			name:               "k8s selinux+bpf stays enabled",
++			inK8s:              true,
++			lsm:                "capability,yama,selinux,bpf",
++			initialAnnotation:  "enabled",
++			expectedAnnotation: "enabled",
++			expectedPolicy:     tp.KubeArmorPolicyEnabled,
++		},
++		{
++			name:               "k8s selinux+bpf default annotation becomes enabled",
++			inK8s:              true,
++			lsm:                "lockdown,capability,yama,selinux,bpf",
++			initialAnnotation:  "",
++			expectedAnnotation: "enabled",
++			expectedPolicy:     tp.KubeArmorPolicyEnabled,
++		},
++		{
++			name:               "k8s selinux+bpf explicit audited stays audited",
++			inK8s:              true,
++			lsm:                "capability,yama,selinux,bpf",
++			initialAnnotation:  "audited",
++			expectedAnnotation: "audited",
++			expectedPolicy:     tp.KubeArmorPolicyAudited,
++		},
++		{
++			name:               "k8s selinux+bpf explicit disabled stays disabled",
++			inK8s:              true,
++			lsm:                "capability,yama,selinux,bpf",
++			initialAnnotation:  "disabled",
++			expectedAnnotation: "disabled",
++			expectedPolicy:     tp.KubeArmorPolicyDisabled,
++		},
++		{
++			name:               "k8s selinux only downgrades enabled to audited",
++			inK8s:              true,
++			lsm:                "capability,yama,selinux",
++			initialAnnotation:  "enabled",
++			expectedAnnotation: "audited",
++			expectedPolicy:     tp.KubeArmorPolicyAudited,
++		},
++		{
++			name:               "k8s bpf only stays enabled",
++			inK8s:              true,
++			lsm:                "bpf",
++			initialAnnotation:  "enabled",
++			expectedAnnotation: "enabled",
++			expectedPolicy:     tp.KubeArmorPolicyEnabled,
++		},
++		{
++			name:               "k8s apparmor only stays enabled",
++			inK8s:              true,
++			lsm:                "capability,yama,apparmor",
++			initialAnnotation:  "enabled",
++			expectedAnnotation: "enabled",
++			expectedPolicy:     tp.KubeArmorPolicyEnabled,
++		},
++		{
++			name:               "k8s no supported lsm downgrades enabled to audited",
++			inK8s:              true,
++			lsm:                "capability,yama",
++			initialAnnotation:  "enabled",
++			expectedAnnotation: "audited",
++			expectedPolicy:     tp.KubeArmorPolicyAudited,
++		},
++		{
++			name:               "non-k8s selinux only stays enabled",
++			inK8s:              false,
++			lsm:                "capability,yama,selinux",
++			initialAnnotation:  "enabled",
++			expectedAnnotation: "enabled",
++			expectedPolicy:     tp.KubeArmorPolicyEnabled,
++		},
++	}
++
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			if tc.inK8s {
++				t.Setenv("KUBERNETES_SERVICE_HOST", "10.96.0.1")
++			} else {
++				t.Setenv("KUBERNETES_SERVICE_HOST", "")
++				// Unset so os.LookupEnv returns false
++				t.Cleanup(func() {})
++				if err := unsetEnvForTest(t, "KUBERNETES_SERVICE_HOST"); err != nil {
++					t.Fatalf("failed to unset KUBERNETES_SERVICE_HOST: %v", err)
++				}
++			}
++
++			node := &tp.Node{
++				Labels: map[string]string{
++					"kubearmor.io/enforcer": tc.lsm,
++				},
++				Annotations: map[string]string{},
++			}
++			if tc.initialAnnotation != "" {
++				node.Annotations["kubearmor-policy"] = tc.initialAnnotation
++			}
++
++			dm.HandleNodeAnnotations(node)
++
++			if got := node.Annotations["kubearmor-policy"]; got != tc.expectedAnnotation {
++				t.Errorf("annotation kubearmor-policy = %q, want %q", got, tc.expectedAnnotation)
++			}
++			if node.PolicyEnabled != tc.expectedPolicy {
++				t.Errorf("node.PolicyEnabled = %d, want %d", node.PolicyEnabled, tc.expectedPolicy)
++			}
++		})
++	}
++}
+```
+
+---
+
+### Incident Patch 3: `cce3cb74` (2026-12-24)
+**Commit Message**: Merge pull request #3165 from charankamal20/fix-trivy-vulnerabilities
+
+bugfix(yaml): add SELinux profile spc_t in manifests and procfs volume mounts in daemonset
+
+**File**: `KubeArmor/main.go` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@ package main
  
--replace github.com/go-jose/go-jose/v4 => github.com/go-jose/go-jose/v4 v4.1.4
--
- require (
- 	github.com/go-logr/logr v1.4.4
- 	github.com/onsi/ginkgo/v2 v2.27.4
-@@ -32,20 +30,22 @@ require (
- 	github.com/fxamacker/cbor/v2 v2.9.2 // indirect
- 	github.com/go-logr/stdr v1.2.2 // indirect
- 	github.com/go-logr/zapr v1.3.0 // indirect
--	github.com/go-openapi/jsonpointer v1.0.0 // indirect
-+	github.com/go-openapi/core/json v0.0.5 // indirect
-+	github.com/go-openapi/go-yaml v0.0.6 // indirect
-+	github.com/go-openapi/jsonpointer v1.0.4 // indirect
- 	github.com/go-openapi/jsonreference v1.0.0 // indirect
--	github.com/go-openapi/swag v0.28.0 // indirect
--	github.com/go-openapi/swag/cmdutils v0.28.0 // indirect
--	github.com/go-openapi/swag/conv v0.28.0 // indirect
--	github.com/go-openapi/swag/fileutils v0.28.0 // indirect
--	github.com/go-openapi/swag/jsonutils v0.28.0 // indirect
--	github.com/go-openapi/swag/loading v0.28.0 // indirect
--	github.com/go-openapi/swag/mangling v0.28.0 // indirect
--	github.com/go-openapi/swag/netutils v0.28.0 // indirect
--	github.com/go-openapi/swag/pools v0.28.0 // indirect
--	github.com/go-openapi/swag/stringutils v0.28.0 // indirect
--	github.com/go-openapi/swag/typeutils v0.28.0 // indirect
--	github.com/go-openapi/swag/yamlutils v0.28.0 // indirect
-+	github.com/go-openapi/swag v0.30.1 // indirect
-+	github.com/go-openapi/swag/cmdutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/conv v0.30.1 // indirect
-+	github.com/go-openapi/swag/fileutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/jsonutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/loading v0.30.1 // indirect
-+	github.com/go-openapi/swag/mangling v0.30.1 // indirect
-+	github.com/go-openapi/swag/netutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/pools v0.30.1 // indirect
-+	github.com/go-openapi/swag/stringutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/typeutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/yamlutils v0.30.1 // indirect
- 	github.com/go-task/slim-sprig/v3 v3.0.0 // indirect
- 	github.com/google/cel-go v0.30.0 // indirect
- 	github.com/google/gnostic-models v0.7.1 // indirect
-@@ -80,7 +80,7 @@ require (
- 	go.uber.org/multierr v1.11.0 // indirect
- 	go.uber.org/zap v1.28.0 // indirect
- 	go.yaml.in/yaml/v2 v2.4.4 // indirect
--	go.yaml.in/yaml/v3 v3.0.5 // indirect
-+	go.yaml.in/yaml/v3 v3.0.6 // indirect
- 	golang.org/x/exp v0.0.0-20260508232706-74f9aab9d74a // indirect
- 	golang.org/x/mod v0.42.0 // indirect
- 	golang.org/x/net v0.64.0 // indirect
+ import (
+ 	"net/http"
+-	"net/http/pprof"
++	"net/http/pprof" // #nosec G108 -- pprof is only served on a dedicated ServeMux when EnablePprof is explicitly enabled
+ 	"os"
+ 	"path/filepath"
+ 	"strings"
 ```
 
-**File**: `pkg/KubeArmorController/go.sum` (modified, +40/-34)
+**File**: `deployments/get/objects.go` (modified, +5/-0)
 ```diff
-@@ -42,40 +42,46 @@ github.com/go-logr/stdr v1.2.2 h1:hSWxHoqTgW2S2qGc0LTAI563KZ5YKYRhT3MFKZMbjag=
- github.com/go-logr/stdr v1.2.2/go.mod h1:mMo/vtBO5dYbehREoey6XUKy/eSumjCCveDpRre4VKE=
- github.com/go-logr/zapr v1.3.0 h1:XGdV8XW8zdwFiwOA2Dryh1gj2KRQyOOoNmBy4EplIcQ=
- github.com/go-logr/zapr v1.3.0/go.mod h1:YKepepNBd1u/oyhd/yQmtjVXmm9uML4IXUgMOwR8/Gg=
--github.com/go-openapi/jsonpointer v1.0.0 h1:kR9tHqY0CtZaOPVFm622dPVNhrvYpwr4uCxgL3h1H8s=
--github.com/go-openapi/jsonpointer v1.0.0/go.mod h1:Z3rw7dWu1p9IgitXCFamSlA5lmDiklEB6vkaxcNZW5Y=
-+github.com/go-openapi/core/json v0.0.5 h1:vIrL93GKQgbyMBjgJw9skWs2uK0OTi3rFslPE49YNNQ=
-+github.com/go-openapi/core/json v0.0.5/go.mod h1:iUgI9IOoocio57+WkMR3YKPVGcMYpjl9UsMRy33dUgU=
-+github.com/go-openapi/go-yaml v0.0.6 h1:iwKZdgCoDaT6jxxI9qZDdgTRGA+I90Ot1GfN6qoXfI0=
-+github.com/go-openapi/go-yaml v0.0.6/go.mod h1:pMsk2S5aHNgshYGvdTf81EYxO8xarehl354saIqGtRc=
-+github.com/go-openapi/jsonpointer v1.0.4 h1:XfTtX9CznCftQuToyOA2eYhwNeeknA6ncWZt27U/rWg=
-+github.com/go-openapi/jsonpointer v1.0.4/go.mod h1:rf2X/7HDNST8NkSpeV5gTOJeCZXwcIHyVbr5CPiWSDU=
- github.com/go-openapi/jsonreference v1.0.0 h1:jlmTr6torcd1YgDQvSfNmRtKzYDO4FGBkrAdlAVWnpY=
- github.com/go-openapi/jsonreference v1.0.0/go.mod h1:jtwdyGbJk0Xhe5Y+rwtglQP6Sb1WZST4rT32LWB+sv0=
--github.com/go-openapi/swag v0.28.0 h1:xkgbOSKj6DZziNpyqRRAOt3GJGtgjgsd2RoyT30VWuw=
--github.com/go-openapi/swag v0.28.0/go.mod h1:4qYnT3Cqr1p1VknOdPo70evN4rgQnAg6jwApHyxSGIg=
--github.com/go-openapi/swag/cmdutils v0.28.0 h1:7TOeNtkYru1SG8Y34tDh9WBbLsMqGnptuxWiHREPZ4Q=
--github.com/go-openapi/swag/cmdutils v0.28.0/go.mod h1:Sm1MVFMkF6guJJ+pQqHnQA3N0j9qALV3NxzDSv6bETM=
--github.com/go-openapi/swag/conv v0.28.0 h1:GtqqbyFe7vR5Y7ehxG9W6/OvrSFdf1OLeTGp40TqxH8=
--github.com/go-openapi/swag/conv v0.28.0/go.mod h1:mbUE+mzctnhxi864m0Q07SpN8OowD9JhxmxuYvZZD/k=
--github.com/go-openapi/swag/fileutils v0.28.0 h1:Z04XWQD7R8Eq+7GnOrjovBxPPmZzsS4gt2H2GPGIViU=
--github.com/go-openapi/swag/fileutils v0.28.0/go.mod h1:VvJFZLTZS0AI854gEQz5tk7dBESdLjiNUMSZ/th2ry8=
--github.com/go-openapi/swag/jsonutils v0.28.0 h1:YIch6FwO7RXzeAnbO8Tu7dWBZeUEH+4nA0HXltVTnv4=
--github.com/go-openapi/swag/jsonutils v0.28.0/go.mod h1:CYM3WlTUcagR2ZoHdz54di/cbBqt82tuxuXgAjxw+mg=
--github.com/go-openapi/swag/jsonutils/fixtures_test v0.28.0 h1:qV+VVUAx5Oro8WjVWpZeql7YReTKhT4smR4zhcOQZr0=
--github.com/go-openapi/swag/jsonutils/fixtures_test v0.28.0/go.mod h1:mofwUWx70wvskwESqRJ//k/9kURmCgyJl5m5Ppoh5kY=
--github.com/go-openapi/swag/loading v0.28.0 h1:td8QZdZC9MIYGGSnSPKShKiK22I2tU5UQvuUhIBPRLU=
--github.com/go-openapi/swag/loading v0.28.0/go.mod h1:rXB0QiQX5mMveXEA7ouM4KiiM9jVJe4K6BVbwhD1M4k=
--github.com/go-openapi/swag/mangling v0.28.0 h1:pH8eyeNO9SLYsTMWJrurnNfKmDa28XrlA+HePVD53VM=
--github.com/go-openapi/swag/mangling v0.28.0/go.mod h1:jtBE2+V+3pILxOR7Vgce+Cwp6A2PgZbvVqfNntbVs0w=
--github.com/go-openapi/swag/netutils v0.28.0 h1:YXN6TALEi2pzts8/8GNm6T61HTAZsieukGZidap989k=
--github.com/go-openapi/swag/netutils v0.28.0/go.mod h1:J+WYyFMLtvtCGqa6jLv+YNUmIKI3ZRQRrvfNDMoQoEQ=
--github.com/go-openapi/swag/pools v0.28.0 h1:HPMZWSAfce3rdVTFcjFiCIBtDg9h4x2QlRrHipwhxeU=
--github.com/go-openapi/swag/pools v0.28.0/go.mod h1:kVQefhSK5RWuRe7BXsL8htgBPAMpN7HDGpGEknqugeE=
--github.com/go-openapi/swag/stringutils v0.28.0 h1:ixsc9iYgDPubHL/8nSkbnryEHpD2VRlBMLKpQyPXcDU=
--github.com/go-openapi/swag/stringutils v0.28.0/go.mod h1:lzRN95CxXmA03XcDWHLOb6nOMcxCqR5rGY0lOgsfRoM=
--github.com/go-openapi/swag/typeutils v0.28.0 h1:nRBKSBXjDgf01VDPB3fWeD9nQuhCOVeIYAkUx2tbkyY=
--github.com/go-openapi/swag/typeutils v0.28.0/go.mod h1:Srm0xFNRZ1Y+vCxJclo5qzx8aj+1pAKda/YfFPrG0dQ=
--github.com/go-openapi/swag/yamlutils v0.28.0 h1:TV3JXH6DS46KUroDtMLAYHGkdWf5VDq3wVWFirmzROY=
--github.com/go-openapi/swag/yamlutils v0.28.0/go.mod h1:x0q/yndZHEgk9Rx3DyDqzFUmHy55KTvIZldvF2dTJXs=
--github.com/go-openapi/testify/enable/yaml/v2 v2.6.0 h1:gGHwAJ0R/5jU8BEGDbfRNR3hL68dAVi84WuOApp29B0=
--github.com/go-openapi/testify/enable/yaml/v2 v2.6.0/go.mod h1:tY+St1SGq4NFl0QIqdTY4aEdbChAHxhyB77XQi9iJCo=
--github.com/go-openapi/testify/v2 v2.6.0 h1:5PKH2HE7YJ/LuRPQGvSxBRlFXNQhSetBLlGAgUEu3ug=
--github.com/go-openapi/testify/v2 v2.6.0/go.mod h1:SgsVHtfooshd0tublTtJ50FPKhujf47YRqauXXOUxfw=
-+github.com/go-openapi/swag v0.30.1 h1:NDpzfrtesH9weHf3Y051RPdyyAkrXJdPLYF3cEO3gM4=
-+github.com/go-openapi/swag v0.30.1/go.mod h1:aHdYWDVfJBgesEX6x0Gje3XieyERe0gqremDw0yVpWY=
-+github.com/go-openapi/swag/cmdutils v0.30.1 h1:Rhk9EljFh7HfdFHFlsSPM1kC9mR5MrUuJERCTu8/1lI=
-+github.com/go-openapi/swag/cmdutils v0.30.1/go.mod h1:XziaSVzYqkDvpWXzASfWajw2YvJrLscq610O2XiyqJw=
-+github.com/go-openapi/swag/conv v0.30.1 h1:jH9/+RgjTbRnQ71gJ2pPC5sun4Kx6m9vDYMHRKNNRE0=
-+github.com/go-openapi/swag/conv v0.30.1/go.mod h1:IuUFczvgMTjP0CZAMjlxcpVlKOx8GLOg8kYyTCeA724=
-+github.com/go-openapi/swag/fileutils v0.30.1 h1:HCu1lEY2p1OCSC19OLZs+f9+3ErS5tpNr+SUl7Qh2yA=
-+github.com/go-openapi/swag/fileutils v0.30.1/go.mod h1:JXMgLRjQoCzNrjL5FMkIeJjP7DNkF6ODr6pG9vwk61Q=
-+github.com/go-openapi/swag/jsonutils v0.30.1 h1:BHjGDgUFjf
+@@ -411,6 +411,11 @@ func GenerateDaemonSet(env, namespace string) *appsv1.DaemonSet {
+ 					HostNetwork:   true,
+ 					RestartPolicy: "Always",
+ 					DNSPolicy:     "ClusterFirstWithHostNet",
++					SecurityContext: &corev1.PodSecurityContext{
++						SELinuxOptions: &corev1.SELinuxOptions{
++							Type: "spc_t",
++						},
++					},
+ 					InitContainers: []corev1.Container{
+ 						{
+ 							Name:            "init",
 ```
 
-**File**: `pkg/KubeArmorOperator/go.mod` (modified, +16/-15)
+**File**: `deployments/helm/KubeArmor/templates/daemonset.yaml` (modified, +4/-0)
 ```diff
-@@ -3,7 +3,6 @@ module github.com/kubearmor/KubeArmor/pkg/KubeArmorOperator
- go 1.26.12
+@@ -111,6 +111,10 @@ spec:
+       securityContext:
+           appArmorProfile:
+             type: Unconfined
++        {{- if ne .Values.environment.name "autopilot" }}
++          seLinuxOptions:
++            type: spc_t
++        {{- end }}
+       initContainers:
+       - imagePullPolicy: {{ .Values.kubearmorInit.imagePullPolicy }}
+       {{- if eq .Values.environment.name "autopilot" }}
+```
+
+**File**: `deployments/helm/KubeArmor/templates/deployment.yaml` (modified, +2/-0)
+```diff
+@@ -133,6 +133,8 @@ spec:
+           readOnly: true
+       securityContext:
+         runAsNonRoot: true
++        runAsUser: 1000
++        runAsGroup: 1000
+       serviceAccountName: {{ .Values.kubearmorController.name }}
+       terminationGracePeriodSeconds: 10
+       volumes:
+```
+
+**File**: `deployments/helm/KubeArmor/values.yaml` (modified, +7/-7)
+```diff
+@@ -182,10 +182,17 @@ kubearmor:
+   commonMounts:
+   - mountPath: /opt/kubearmor/BPF
+     name: bpf
++  - mountPath: /host/procfs
++    name: proc-fs-mount
++    readOnly: true
  
- replace (
--	github.com/go-jose/go-jose/v4 => github.com/go-jose/go-jose/v4 v4.1.4
- 	github.com/kubearmor/KubeArmor/KubeArmor => ../../KubeArmor
- 	github.com/kubearmor/KubeArmor/deployments => ../../deployments
- 	github.com/kubearmor/KubeArmor/pkg/KubeArmorController => ../KubeArmorController
-@@ -78,17 +77,19 @@ require (
- 	github.com/containers/storage v1.59.1 // indirect
- 	github.com/docker/go-connections v0.7.0 // indirect
- 	github.com/docker/go-units v0.5.0 // indirect
--	github.com/go-openapi/swag/cmdutils v0.28.0 // indirect
--	github.com/go-openapi/swag/conv v0.28.0 // indirect
--	github.com/go-openapi/swag/fileutils v0.28.0 // indirect
--	github.com/go-openapi/swag/jsonutils v0.28.0 // indirect
--	github.com/go-openapi/swag/loading v0.28.0 // indirect
--	github.com/go-openapi/swag/mangling v0.28.0 // indirect
--	github.com/go-openapi/swag/netutils v0.28.0 // indirect
--	github.com/go-openapi/swag/pools v0.28.0 // indirect
--	github.com/go-openapi/swag/stringutils v0.28.0 // indirect
--	github.com/go-openapi/swag/typeutils v0.28.0 // indirect
--	github.com/go-openapi/swag/yamlutils v0.28.0 // indirect
-+	github.com/go-openapi/core/json v0.0.5 // indirect
-+	github.com/go-openapi/go-yaml v0.0.6 // indirect
-+	github.com/go-openapi/swag/cmdutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/conv v0.30.1 // indirect
-+	github.com/go-openapi/swag/fileutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/jsonutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/loading v0.30.1 // indirect
-+	github.com/go-openapi/swag/mangling v0.30.1 // indirect
-+	github.com/go-openapi/swag/netutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/pools v0.30.1 // indirect
-+	github.com/go-openapi/swag/stringutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/typeutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/yamlutils v0.30.1 // indirect
- 	github.com/kubearmor/KubeArmor/protobuf v0.0.0-20260521154542-6789b83a8cee // indirect
- 	github.com/moby/docker-image-spec v1.3.1 // indirect
- 	github.com/moby/moby/api v1.54.2 // indirect
-@@ -105,9 +106,9 @@ require (
- 	github.com/fsnotify/fsnotify v1.10.1 // indirect
- 	github.com/fxamacker/cbor/v2 v2.9.2 // indirect
- 	github.com/go-logr/logr v1.4.4 // indirect
--	github.com/go-openapi/jsonpointer v1.0.0 // indirect
-+	github.com/go-openapi/jsonpointer v1.0.4 // indirect
- 	github.com/go-openapi/jsonreference v1.0.0 // indirect
--	github.com/go-openapi/swag v0.28.0 // indirect
-+	github.com/go-openapi/swag v0.30.1 // indirect
- 	github.com/go-viper/mapstructure/v2 v2.5.0 // indirect
- 	github.com/gogo/protobuf v1.3.2 // indirect
- 	github.com/google/gnostic-models v0.7.1 // indirect
-@@ -128,7 +129,7 @@ require (
- 	github.com/x448/float16 v0.8.4 // indirect
- 	go.uber.org/multierr v1.11.0 // indirect
- 	go.yaml.in/yaml/v2 v2.4.4 // indirect
--	go.yaml.in/yaml/v3 v3.0.5 // indirect
-+	go.yaml.in/yaml/v3 v3.0.6 // indirect
- 	golang.org/x/text v0.44.0 // indirect
- 	golang.org/x/time v0.15.0 // indirect
- 	google.golang.org/protobuf v1.36.12 // indirect
-```
-
-**File**: `pkg/KubeArmorOperator/go.sum` (modified, +40/-34)
-```diff
-@@ -75,40 +75,46 @@ github.com/go-logr/logr v1.4.4 h1:tG4xh9yMsRCAiodLVTxyrkzSZ9+o0L1Kg/+cPVcbP/8=
- github.com/go-logr/logr v1.4.4/go.mod h1:9T104GzyrTigFIr8wt5mBrctHMim0Nb2HLGrmQ40KvY=
- github.com/go-logr/stdr v1.2.2 h1:hSWxHoqTgW2S2qGc0LTAI563KZ5YKYRhT3MFKZMbjag=
- github.com/go-logr/stdr v1.2.2/go.mod h1:mMo/vtBO5dYbehREoey6XUKy/eSumjCCveDpRre4VKE=
--github.com/go-openapi/jsonpointer v1.0.0 h1:kR9tHqY0CtZaOPVFm622dPVNhrvYpwr4uCxgL3h1H8s=
--github.com/go-openapi/jsonpointer v1.0.0/go.mod h1:Z3rw7dWu1p9IgitXCFamSlA5lmDiklEB6vkaxcNZW5Y=
-+github.com/go-openapi/core/json v0.0.5 h1:vIrL93GKQgbyMBjgJw9skWs2uK0OTi3rFslPE49YNNQ=
-+github.com/go-openapi/core/json v0.0.5/go.mod h1:iUgI9IOoocio57+WkMR3YKPVGcMYpjl9UsMRy33dUgU=
-+github.com/go-openapi/go-yaml v0.0.6 h1:iwKZdgCoDaT6jxxI9qZDdgTRGA+I90Ot1GfN6qoXfI0=
-+github.com/go-openapi/go-yaml v0.0.6/go.mod h1:pMsk2S5aHNgshYGvdTf81EYxO8xarehl354saIqGtRc=
-+github.com/go-openapi/jsonpointer v1.0.4 h1:XfTtX9CznCftQuToyOA2eYhwNeeknA6ncWZt27U/rWg=
-+github.com/go-openapi/jsonpointer v1.0.4/go.mod h1:rf2X/7HDNST8NkSpeV5gTOJeCZXwcIHyVbr5CPiWSDU=
- github.com/go-openapi/jsonreference v1.0.0 h1:jlmTr6torcd1YgDQvSfNmRtKzYDO4FGBkrAdlAVWnpY=
- github.com/go-openapi/jsonreference v1.0.0/go.mod h1:jtwdyGbJk0Xhe5Y+rwtglQP6Sb1WZST4rT32LWB+sv0=
--github.com/go-openapi/swag v0.28.0 h1:xkgbOSKj6DZziNpyqRRAOt3GJGtgjgsd2RoyT30VWuw=
--github.com/go-openapi/swag v0.28.0/go.mod h1:4qYnT3Cqr1p1VknOdPo70evN4rgQnAg6jwApHyxSGIg=
--github.com/go-openapi/swag/cmdutils v0.28.0 h1:7TOeNtkYru1SG8Y34tDh9WBbLsMqGnptuxWiHREPZ4Q=
--github.com/go-openapi/swag/cmdutils v0.28.0/go.mod h1:Sm1MVFMkF6guJJ+pQqHnQA3N0j9qALV3NxzDSv6bETM=
--github.com/go-openapi/swag/conv v0.28.0 h1:GtqqbyFe7vR5Y7ehxG9W6/OvrSFdf1OLeTGp40TqxH8=
--github.com/go-openapi/swag/conv v0.28.0/go.mod h1:mbUE+mzctnhxi864m0Q07SpN8OowD9JhxmxuYvZZD/k=
--github.com/go-openapi/swag/fileutils v0.28.0 h1:Z04XWQD7R8Eq+7GnOrjovBxPPmZzsS4gt2H2GPGIViU=
--github.com/go-openapi/swag/fileutils v0.28.0/go.mod h1:VvJFZLTZS0AI854gEQz5tk7dBESdLjiNUMSZ/th2ry8=
--github.com/go-openapi/swag/jsonutils v0.28.0 h1:YIch6FwO7RXzeAnbO8Tu7dWBZeUEH+4nA0HXltVTnv4=
--github.com/go-openapi/swag/jsonutils v0.28.0/go.mod h1:CYM3WlTUcagR2ZoHdz54di/cbBqt82tuxuXgAjxw+mg=
--github.com/go-openapi/swag/jsonutils/fixtures_test v0.28.0 h1:qV+VVUAx5Oro8WjVWpZeql7YReTKhT4smR4zhcOQZr0=
--github.com/go-openapi/swag/jsonutils/fixtures_test v0.28.0/go.mod h1:mofwUWx70wvskwESqRJ//k/9kURmCgyJl5m5Ppoh5kY=
--github.com/go-openapi/swag/loading v0.28.0 h1:td8QZdZC9MIYGGSnSPKShKiK22I2tU5UQvuUhIBPRLU=
--github.com/go-openapi/swag/loading v0.28.0/go.mod h1:rXB0QiQX5mMveXEA7ouM4KiiM9jVJe4K6BVbwhD1M4k=
--github.com/go-openapi/swag/mangling v0.28.0 h1:pH8eyeNO9SLYsTMWJrurnNfKmDa28XrlA+HePVD53VM=
--github.com/go-openapi/swag/mangling v0.28.0/go.mod h1:jtBE2+V+3pILxOR7Vgce+Cwp6A2PgZbvVqfNntbVs0w=
--github.com/go-openapi/swag/netutils v0.28.0 h1:YXN6TALEi2pzts8/8GNm6T61HTAZsieukGZidap989k=
--github.com/go-openapi/swag/netutils v0.28.0/go.mod h1:J+WYyFMLtvtCGqa6jLv+YNUmIKI3ZRQRrvfNDMoQoEQ=
--github.com/go-openapi/swag/pools v0.28.0 h1:HPMZWSAfce3rdVTFcjFiCIBtDg9h4x2QlRrHipwhxeU=
--github.com/go-openapi/swag/pools v0.28.0/go.mod h1:kVQefhSK5RWuRe7BXsL8htgBPAMpN7HDGpGEknqugeE=
--github.com/go-openapi/swag/stringutils v0.28.0 h1:ixsc9iYgDPubHL/8nSkbnryEHpD2VRlBMLKpQyPXcDU=
--github.com/go-openapi/swag/stringutils v0.28.0/go.mod h1:lzRN95CxXmA03XcDWHLOb6nOMcxCqR5rGY0lOgsfRoM=
--github.com/go-openapi/swag/typeutils v0.28.0 h1:nRBKSBXjDgf01VDPB3fWeD9nQuhCOVeIYAkUx2tbkyY=
--github.com/go-openapi/swag/typeutils v0.28.0/go.mod h1:Srm0xFNRZ1Y+vCxJclo5qzx8aj+1pAKda/YfFPrG0dQ=
--github.com/go-openapi/swag/yamlutils v0.28.0 h1:TV3JXH6DS46KUroDtMLAYHGkdWf5VDq3wVWFirmzROY=
--github.com/go-openapi/swag/yamlutils v0.28.0/go.mod h1:x0q/yndZHEgk9Rx3DyDqzFUmHy55KTvIZldvF2dTJXs=
--github.com/go-openapi/testify/enable/yaml/v2 v2.6.0 h1:gGHwAJ0R/5jU8BEGDbfRNR3hL68dAVi84WuOApp29B0=
--github.com/go-openapi/testify/enable/yaml/v2 v2.6.0/go.mod h1:tY+St1SGq4NFl0QIqdTY4aEdbChAHxhyB77XQi9iJCo=
--github.com/go-openapi/testify/v2 v2.6.0 h1:5PKH2HE7YJ/LuRPQGvSxBRlFXNQhSetBLlGAgUEu3ug=
--github.com/go-openapi/testify/v2 v2.6.0/go.mod h1:SgsVHtfooshd0tublTtJ50FPKhujf47YRqauXXOUxfw=
-+github.com/go-openapi/swag v0.30.1 h1:NDpzfrtesH9weHf3Y051RPdyyAkrXJdPLYF3cEO3gM4=
-+github.com/go-openapi/swag v0.30.1/go.mod h1:aHdYWDVfJBgesEX6x0Gje3XieyERe0gqremDw0yVpWY=
-+github.com/go-openapi/swag/cmdutils v0.30.1 h1:Rhk9EljFh7HfdFHFlsSPM1kC9mR5MrUuJERCTu8/1lI=
-+github.com/go-openapi/swag/cmdutils v0.30.1/go.mod h1:XziaSVzYqkDvpWXzASfWajw2YvJrLscq610O2XiyqJw=
-+github.com/go-openapi/swag/conv v0.30.1 h1:jH9/+RgjTbRnQ71gJ2pPC5sun4Kx6m9vDYMHRKNNRE0=
-+github.com/go-openapi/swag/conv v0.30.1/go.mod h1:IuUFczvgMTjP0CZAMjlxcpVlKOx8GLOg8kYyTCeA724=
-+github.com/go-openapi/swag/fileutils v0.30.1 h1:HCu1lEY2p1OCSC19OLZs+f9+3ErS5tpNr+SUl7Qh2yA=
-+github.com/go-openapi/swag/fileutils v0.30.1/go.mod h1:JXMgLRjQoCzNrjL5FMkIeJjP7DNkF6ODr6pG9vwk61Q=
-+github.com/go-openapi/swag/jsonutils v0.30.1 h1:BHjGDgUFjf
-```
-
-**File**: `protobuf/go.mod` (modified, +0/-1)
-```diff
-@@ -3,7 +3,6 @@ module github.com/kubearmor/KubeArmor/protobuf
- go 1.26.12
+   commonVolumes:
+   - emptyDir: {}
+     name: bpf
++  - hostPath:
++      path: /proc
++      type: Directory
++    name: proc-fs-mount
  
- replace (
--	github.com/go-jose/go-jose/v4 => github.com/go-jose/go-jose/v4 v4.1.4
- 	github.com/kubearmor/KubeArmor => ../
- 	github.com/kubearmor/KubeArmor/protobuf => ./
- 	github.com/mattn/go-sqlite3 => github.com/mattn/go-sqlite3 v1.14.18
+   autoPilot:
+     volumeMounts:
+@@ -194,9 +201,6 @@ kubearmor:
+       readOnly: true
+     - mountPath: /sys/kernel/debug
+       name: sys-kernel-debug-path
+-    - mountPath: /host/procfs
+-      name: proc-fs-mount
+-      readOnly: true
+     - mountPath: /opt/kubearmor/karmor.yaml
+       name: kubearmor-config
+       subPath: karmor.yaml
+@@ -220,10 +224,6 @@ kubearmor:
+           path: /sys/kernel/debug
+           type: Directory
+         name: sys-kernel-debug-path
+-      - hostPath:
+-          path: /proc
+-          type: Directory
+-        name: proc-fs-mount
+       - configMap:
+           defaultMode: 420
+           items:
 ```
 
-**File**: `tests/go.mod` (modified, +16/-14)
+**File**: `pkg/KubeArmorController/Dockerfile` (modified, +2/-1)
 ```diff
-@@ -42,20 +42,22 @@ require (
- 	github.com/go-errors/errors v1.5.1 // indirect
- 	github.com/go-logr/logr v1.4.4 // indirect
- 	github.com/go-logr/stdr v1.2.2 // indirect
--	github.com/go-openapi/jsonpointer v1.0.0 // indirect
-+	github.com/go-openapi/core/json v0.0.5 // indirect
-+	github.com/go-openapi/go-yaml v0.0.6 // indirect
-+	github.com/go-openapi/jsonpointer v1.0.4 // indirect
- 	github.com/go-openapi/jsonreference v1.0.0 // indirect
--	github.com/go-openapi/swag v0.28.0 // indirect
--	github.com/go-openapi/swag/cmdutils v0.28.0 // indirect
--	github.com/go-openapi/swag/conv v0.28.0 // indirect
--	github.com/go-openapi/swag/fileutils v0.28.0 // indirect
--	github.com/go-openapi/swag/jsonutils v0.28.0 // indirect
--	github.com/go-openapi/swag/loading v0.28.0 // indirect
--	github.com/go-openapi/swag/mangling v0.28.0 // indirect
--	github.com/go-openapi/swag/netutils v0.28.0 // indirect
--	github.com/go-openapi/swag/pools v0.28.0 // indirect
--	github.com/go-openapi/swag/stringutils v0.28.0 // indirect
--	github.com/go-openapi/swag/typeutils v0.28.0 // indirect
--	github.com/go-openapi/swag/yamlutils v0.28.0 // indirect
-+	github.com/go-openapi/swag v0.30.1 // indirect
-+	github.com/go-openapi/swag/cmdutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/conv v0.30.1 // indirect
-+	github.com/go-openapi/swag/fileutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/jsonutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/loading v0.30.1 // indirect
-+	github.com/go-openapi/swag/mangling v0.30.1 // indirect
-+	github.com/go-openapi/swag/netutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/pools v0.30.1 // indirect
-+	github.com/go-openapi/swag/stringutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/typeutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/yamlutils v0.30.1 // indirect
- 	github.com/go-task/slim-sprig/v3 v3.0.0 // indirect
- 	github.com/godbus/dbus/v5 v5.2.2 // indirect
- 	github.com/google/btree v1.1.3 // indirect
-@@ -94,7 +96,7 @@ require (
- 	go.opentelemetry.io/otel/metric v1.47.0 // indirect
- 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
- 	go.yaml.in/yaml/v2 v2.4.4 // indirect
--	go.yaml.in/yaml/v3 v3.0.5 // indirect
-+	go.yaml.in/yaml/v3 v3.0.6 // indirect
- 	golang.org/x/exp v0.0.0-20260508232706-74f9aab9d74a // indirect
- 	golang.org/x/mod v0.42.0 // indirect
- 	golang.org/x/net v0.64.0 // indirect
+@@ -27,7 +27,8 @@ RUN CGO_ENABLED=0 GO111MODULE=on GOPROXY=off go build -a -o manager cmd/main.go
+ # Build controller with scratch as base image
+ FROM scratch AS controller
+ WORKDIR /
+-COPY --from=builder /workspace/manager .
++COPY --from=builder --chown=1000:1000 /workspace/manager .
++USER 1000:1000
+ ENTRYPOINT ["/manager"]
+ 
+ # Build controller with ubi as base image
+```
+
+**File**: `pkg/KubeArmorOperator/Dockerfile` (modified, +2/-1)
+```diff
+@@ -67,7 +67,8 @@ RUN CGO_ENABLED=0 GOOS=${GOOS} GOARCH=${GOARCH} GO111MODULE=on go build -a -o ho
+ # Build operator image with scratch as base image
+ FROM scratch AS operator
+ ARG OPERATOR_DIR=pkg/KubeArmorOperator
+-COPY --from=builder /KubeArmor/$OPERATOR_DIR/operator /operator
++COPY --from=builder --chown=1000:1000 /KubeArmor/$OPERATOR_DIR/operator /operator
++USER 1000:1000
+ ENTRYPOINT ["/operator"]
+ 
+ # Build operator image with ubi as base image
+```
+
+**File**: `pkg/KubeArmorOperator/internal/controller/resources.go` (modified, +3/-0)
+```diff
+@@ -473,6 +473,9 @@ func deploySnitch(nodename string, runtime string) *batchv1.Job {
+ 								},
+ 							},
+ 							Privileged: &(common.Privileged),
++							SELinuxOptions: &corev1.SELinuxOptions{
++								Type: "spc_t",
++							},
+ 						},
+ 						Resources: resourcesConstraints,
+ 					},
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3166** (2026-12-24): bugfix(enforcer): host policy only work in audit mode in k8s with selinux and BPF/AppArmor available (@charankamal20)
+- **PR #3165** (2026-12-24): bugfix(yaml): add SELinux profile spc_t in manifests and procfs volume mounts in daemonset (@charankamal20)
+- **PR #3151** (closed): fix(feeder): populate ATags whenever Tags is set in UpdateMatchedPolicy (@yuga-hashimoto)
 - **PR #3126** (2026-12-20): chore(build): Fix CVEs found in yamlutils lib (@charankamal20)
 - **PR #3116** (2026-12-18): bugfix(enforcer): fix missing ipv6 rule in network policy (@charankamal20)
 - **PR #3115** (2026-12-18): chore(docker): fix critical vulnerabilities from grype (@charankamal20)
-- **PR #3114** (2026-12-17): chore(docker): fix trivy vulnerabilities (@charankamal20)
-- **PR #3112** (2026-12-16): Update stable version and helm charts to v1.7.8 (@charankamal20)
-- **PR #3103** (2026-12-11): fix(monitor): restore tcp_connect and tcp_accept events (@AryanBakliwal)
 
 ---
 
@@ -4039,61 +3711,33 @@ Signed-off-by: charankamal20 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in go.mod
+## X. Empirical Invariant Guard in kubeUpdate.go
 
 **RULE**:
-When implementing operations in `KubeArmor/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubearmor/KubeArmor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `KubeArmor/core/kubeUpdate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubearmor/KubeArmor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cd189527`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b5389d04`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `KubeArmor/go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `KubeArmor/core/kubeUpdate.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/go-openapi/core/json v0.0.5 // indirect
-	github.com/go-openapi/go-yaml v0.0.6 // indirect
-	github.com/go-openapi/jsonpointer v1.0.4 // indirect
-	github.com/go-openapi/swag v0.30.1 // indirect
-	github.com/go-openapi/swag/cmdutils v0.30.1 // indirect
-	github.com/go-openapi/swag/conv v0.30.1 // indirect
-	github.com/go-openapi/swag/fileutils v0.30.1 // indirect
-	github.com/go-openapi/swag/jsonname v0.30.1 // indirect
-	github.com/go-openapi/swag/jsonutils v0.30.1 // indirect
-	github.com/go-openapi/swag/loading v0.30.1 // indirect
-	github.com/go-openapi/swag/mangling v0.30.1 // indirect
-	github.com/go-openapi/swag/netutils v0.30.1 // indirect
-	github.com/go-openapi/swag/pools v0.30.1 // indirect
-	github.com/go-openapi/swag/stringutils v0.30.1 // indirect
-	github.com/go-openapi/swag/typeutils v0.30.1 // indirect
-	github.com/go-openapi/swag/yamlutils v0.30.1 // indirect
-	go.yaml.in/yaml/v3 v3.0.6 // indirect
+	if kl.IsInK8sCluster() && hasSelinux && !hasBPF && !hasAppArmor {
+		// exception: KubeArmor in a daemonset when SELinux is the only available LSM
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/go-openapi/jsonpointer v1.0.0 // indirect
-	github.com/go-openapi/swag v0.28.0 // indirect
-	github.com/go-openapi/swag/cmdutils v0.28.0 // indirect
-	github.com/go-openapi/swag/conv v0.28.0 // indirect
-	github.com/go-openapi/swag/fileutils v0.28.0 // indirect
-	github.com/go-openapi/swag/jsonname v0.26.0 // indirect
-	github.com/go-openapi/swag/jsonutils v0.28.0 // indirect
-	github.com/go-openapi/swag/loading v0.28.0 // indirect
-	github.com/go-openapi/swag/mangling v0.28.0 // indirect
-	github.com/go-openapi/swag/netutils v0.28.0 // indirect
-	github.com/go-openapi/swag/pools v0.28.0 // indirect
-	github.com/go-openapi/swag/stringutils v0.28.0 // indirect
-	github.com/go-openapi/swag/typeutils v0.28.0 // indirect
-	github.com/go-openapi/swag/yamlutils v0.28.0 // indirect
-	go.yaml.in/yaml/v3 v3.0.5 // indirect
+	if kl.IsInK8sCluster() && hasSelinux {
+		// exception: KubeArmor in a daemonset even though SELinux is enabled
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cd189527` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b5389d04` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

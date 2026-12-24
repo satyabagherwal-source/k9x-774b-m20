@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-PSV6",
-    "timestamp": "2026-12-22T18:37:06.786Z",
-    "repository": "kgateway-dev/kgateway",
-    "learningId": "learn-github-kgateway-dev-kgateway",
-    "contentHash": "d103047a919eaa8ed81f2e63329f9086f180980b936ba6b2aa456c55bc37c3e1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-4G7B",
-    "timestamp": "2026-12-22T18:48:30.215Z",
-    "repository": "SulphurAI/Sulphur-3",
-    "learningId": "learn-huggingface-fusioncow-sulphur-3",
-    "contentHash": "ad6e3014b6c1161fab4e759061650cfb90f3029deb8e6e5b19c3eeae43c019ce",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-4IAL",
     "timestamp": "2026-12-22T18:48:32.925Z",
     "repository": "oven-sh/bun",
@@ -7492,6 +7462,36 @@
     "contentHash": "c5b56bd1c088d83332b0c666eda9d7b218d2c224ba83fd7aae91ee7dc71bae61",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-PCH1",
+    "timestamp": "2026-12-24T17:16:07.141Z",
+    "repository": "intfloat/multilingual-e5-small",
+    "learningId": "learn-huggingface-intfloat-multilingual-e5-small",
+    "contentHash": "513ef95eb3e6773236d00cd22336dd422c9c38a0c23f2e960694d1f2ea458c0f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-PE3I",
+    "timestamp": "2026-12-24T17:16:09.246Z",
+    "repository": "kubearmor/KubeArmor",
+    "learningId": "learn-github-kubearmor-kubearmor",
+    "contentHash": "b0fb1fa44348567313332250b2e132744b9c565c2419f8e1fea508632fcf5ea3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

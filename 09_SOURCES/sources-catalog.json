@@ -1205,8 +1205,8 @@
     "sourceUrl": "https://huggingface.co/intfloat/multilingual-e5-small",
     "sourceVersion": "hf-intfloat-multilingual-e5-small",
     "license": "Open-Source",
-    "contentHash": "5810bf2bd1f2e973ec51778f87dcceaf7336ed1d8aa531097c5fb8a748118db1",
-    "lastHarvestedAt": "2026-12-19T18:51:41.943Z",
+    "contentHash": "513ef95eb3e6773236d00cd22336dd422c9c38a0c23f2e960694d1f2ea458c0f",
+    "lastHarvestedAt": "2026-12-24T17:16:07.148Z",
     "learningId": "learn-huggingface-intfloat-multilingual-e5-small"
   },
   "hf-argmaxinc-whisperkit-coreml": {
@@ -6093,10 +6093,10 @@
     "repository": "kubearmor/KubeArmor",
     "platform": "github",
     "sourceUrl": "https://github.com/kubearmor/KubeArmor",
-    "sourceVersion": "cd189527",
+    "sourceVersion": "b5389d04",
     "license": "Apache-2.0",
-    "contentHash": "b6c727ad2ce0871f8e2abc8a8b1e605411440f94e88651d186809e5ee59e2859",
-    "lastHarvestedAt": "2026-12-22T04:21:18.705Z",
+    "contentHash": "b0fb1fa44348567313332250b2e132744b9c565c2419f8e1fea508632fcf5ea3",
+    "lastHarvestedAt": "2026-12-24T17:16:09.253Z",
     "learningId": "learn-github-kubearmor-kubearmor"
   },
   "callstack-agent-device": {

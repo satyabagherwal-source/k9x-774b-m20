@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T16:54:35.643Z",
-  "total_cycles_completed": 20284,
-  "total_learnings_persisted": 20284,
-  "total_rules_promoted": 17068,
+  "last_updated": "2026-12-24T17:16:09.261Z",
+  "total_cycles_completed": 20286,
+  "total_learnings_persisted": 20286,
+  "total_rules_promoted": 17069,
   "history": [
-    {
-      "timestamp": "2026-12-23T20:31:53.747Z",
-      "repository": "nats-io/nats-server",
-      "learningId": "learn-github-nats-io-nats-server",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T20:47:05.174Z",
-      "repository": "Ryze-AI-Adgent/marketing-engineering-skills",
-      "learningId": "learn-github-ryze-ai-adgent-marketing-engineering-skills",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T20:47:08.737Z",
       "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
@@ -1403,6 +1389,20 @@
       "repository": "google/gemma-4-26B-A4B-it",
       "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T17:16:07.156Z",
+      "repository": "intfloat/multilingual-e5-small",
+      "learningId": "learn-huggingface-intfloat-multilingual-e5-small",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T17:16:09.261Z",
+      "repository": "kubearmor/KubeArmor",
+      "learningId": "learn-github-kubearmor-kubearmor",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
