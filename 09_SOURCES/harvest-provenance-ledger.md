@@ -21646,3 +21646,4 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b6837780` | Multi-dimensional audit evidence | 2026-12-24T16:26:41.797Z |
 | `learn-huggingface-nomic-ai-nomic-embed-text-v1-5` | `https://huggingface.co/nomic-ai/nomic-embed-text-v1.5` | `hf-nomic-a` | Multi-dimensional audit evidence | 2026-12-24T16:40:47.992Z |
 | `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `696aa83e` | Multi-dimensional audit evidence | 2026-12-24T16:40:49.539Z |
+| `learn-huggingface-google-gemma-4-26b-a4b-it` | `https://huggingface.co/google/gemma-4-26B-A4B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-24T16:54:35.636Z |
