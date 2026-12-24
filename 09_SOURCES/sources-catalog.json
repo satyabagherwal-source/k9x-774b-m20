@@ -1225,8 +1225,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-8B",
     "sourceVersion": "hf-qwen-qwen3-8b",
     "license": "Open-Source",
-    "contentHash": "e8a960c7da2d748d87872034aed10b13bb9bdd1022ac23c9bdad25b61a9a4247",
-    "lastHarvestedAt": "2026-12-19T19:19:48.420Z",
+    "contentHash": "672a89f57bcac0de47b894b2e3b7f8e77da0afb42a2ccd423c52fe36fff54e5e",
+    "lastHarvestedAt": "2026-12-24T17:47:39.282Z",
     "learningId": "learn-huggingface-qwen-qwen3-8b"
   },
   "hf-google-vit-base-patch16-224": {
@@ -5913,10 +5913,10 @@
     "repository": "argoproj/argo-workflows",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-workflows",
-    "sourceVersion": "50edb5d0",
+    "sourceVersion": "c77d93ca",
     "license": "Apache-2.0",
-    "contentHash": "505214c09b6a8c17bfe61f034ac1f29f5adc484109cc75596b3714f95d29f102",
-    "lastHarvestedAt": "2026-12-23T09:52:40.352Z",
+    "contentHash": "6fa4961b528e5926be28ac074873791a94ec5b45ec3ce6ec3c396bff664ca3c1",
+    "lastHarvestedAt": "2026-12-24T17:47:49.377Z",
     "learningId": "learn-github-argoproj-argo-workflows"
   },
   "postgresml-postgresml": {
@@ -6593,10 +6593,10 @@
     "repository": "InsertKoinIO/koin",
     "platform": "github",
     "sourceUrl": "https://github.com/InsertKoinIO/koin",
-    "sourceVersion": "3f7ae497",
+    "sourceVersion": "992804d6",
     "license": "Apache-2.0",
-    "contentHash": "67d0c199ab7448984ccf32bb336ea5aa315907e532cde708e7c6bd77a3ebe23b",
-    "lastHarvestedAt": "2026-12-12T07:06:50.296Z",
+    "contentHash": "fefd165e266aeaf1a5c451077c56ca3ebccfe0b80e31241515469e26a26f7380",
+    "lastHarvestedAt": "2026-12-24T17:47:45.871Z",
     "learningId": "learn-github-insertkoinio-koin"
   },
   "actions-actions-runner-controller": {

@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-24T16:40:59.133Z",
+    "lastChecked": "2026-12-24T17:47:50.956Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-24T16:40:59.133Z"
+    "lastVerified": "2026-12-24T17:47:50.956Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T17:33:55.771Z",
-    "lastVerified": "2026-12-24T17:33:55.771Z",
+    "lastChecked": "2026-12-24T17:47:53.332Z",
+    "lastVerified": "2026-12-24T17:47:53.332Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -606,9 +606,9 @@
   "defguard-defguard": {
     "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-12-24T08:01:04.838Z",
+    "lastChecked": "2026-12-24T17:47:45.722Z",
     "revisionIdentifier": "c95311cb",
-    "lastVerified": "2026-12-24T08:01:04.838Z"
+    "lastVerified": "2026-12-24T17:47:45.722Z"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -5754,5 +5754,70 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "golutra-golutra": {
+    "name": "golutra",
+    "officialUrl": "https://github.com/golutra/golutra",
+    "lastChecked": "2026-12-24T17:47:35.740Z",
+    "revisionIdentifier": "52dbff2b",
+    "lastVerified": "2026-12-24T17:47:35.740Z"
+  },
+  "hf-qwen-qwen3-8b": {
+    "name": "Qwen/Qwen3-8B",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen3-8B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T17:47:38.256Z",
+    "lastVerified": "2026-12-24T17:47:38.256Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen3-8b",
+    "contentHash": "672a89f57bcac0de47b894b2e3b7f8e77da0afb42a2ccd423c52fe36fff54e5e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "insertkoinio-koin": {
+    "name": "InsertKoinIO/koin",
+    "officialUrl": "https://github.com/InsertKoinIO/koin",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-24T17:47:44.001Z",
+    "lastVerified": "2026-12-24T17:47:44.001Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-insertkoinio-koin",
+    "contentHash": "fefd165e266aeaf1a5c451077c56ca3ebccfe0b80e31241515469e26a26f7380",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "argoproj-argo-workflows": {
+    "name": "argoproj/argo-workflows",
+    "officialUrl": "https://github.com/argoproj/argo-workflows",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-24T17:47:47.429Z",
+    "lastVerified": "2026-12-24T17:47:47.429Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-argoproj-argo-workflows",
+    "contentHash": "6fa4961b528e5926be28ac074873791a94ec5b45ec3ce6ec3c396bff664ca3c1",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "apache-incubator-pegasus": {
+    "name": "incubator-pegasus",
+    "officialUrl": "https://github.com/apache/incubator-pegasus",
+    "lastChecked": "2026-12-24T17:47:48.457Z",
+    "revisionIdentifier": "f8a71333",
+    "lastVerified": "2026-12-24T17:47:48.457Z"
   }
 }

@@ -4,24 +4,24 @@
 {
   "source_repository": "argoproj/argo-workflows",
   "source_url": "https://github.com/argoproj/argo-workflows",
-  "source_version": "50edb5d0",
+  "source_version": "c77d93ca",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T09:52:40.800Z",
+  "timestamp": "2026-12-24T17:47:49.780Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-argoproj-argo-workflows",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [argoproj/argo-workflows](https://github.com/argoproj/argo-workflows) (Revision: `50edb5d0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T09:52:40.800Z`  
+> **Provenance**: Harvested from [argoproj/argo-workflows](https://github.com/argoproj/argo-workflows) (Revision: `c77d93ca`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T17:47:49.780Z`  
 > **Learning ID**: `learn-github-argoproj-argo-workflows`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain A (Human & Need Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from argoproj/argo-workflows:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T09:52:38.184Z  
+> **Harvest Timestamp**: 2026-12-24T17:47:47.429Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1130,13 +1130,13 @@ func validateNoCycles(depGraph map[string][]string) error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #18236** (2026-12-23): **fix: only open a sync database session when a database is configured (cherry-pick #17889 for 4.1)**
-  *Symptoms*: Cherry-picked fix: only open a sync database session when a database is configured (#17889)  Signed-off-by: Liron Shabtai <lirons@legitsecurity.com>
+- **Issue #18262** (2026-12-24): **chore(deps): update dependency webpack to v5.114.3 (main)**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [webpack](https://redirect.github.com/webpack/webpack) | [`5.113.0` → `5.114.3`](https://renovatebot.com/diffs/npm/webpack/5.113.0/5.114.3) | ![age](https://developer.mend.io/api/mc/badges/age/npm/webpack/5.114.3?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/webpack/5.114.3?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/webpack/5.113.0/5.114.3?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/webpack/5.113.0/5.114.3?slim=true) |  ---  ### Release Notes  <details> <summary>webpack/webpack (webpack)</summary>  ### [`v5.114.3`](https://redirect.github.com/webpack/webpack/blob/HEAD/CHANGELOG.md#51143)  [Compare Source](https://redirect.github.com/webpack/webpack/compare/v5.114.2...v5.114.3)  ##### Patch Changes  - Add JavaScript compression and mangling plugins applied with `u
 
-- **Issue #18235** (2026-12-23): **chore(deps): update module github.com/tidwall/gjson to v1.22.1 (main)**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [github.com/tidwall/gjson](https://redirect.github.com/tidwall/gjson) | `v1.22.0` → `v1.22.1` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2ftidwall%2fgjson/v1.22.1?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/github.com%2ftidwall%2fgjson/v1.22.1?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/go/github.com%2ftidwall%2fgjson/v1.22.0/v1.22.1?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2ftidwall%2fgjson/v1.22.0/v1.22.1?slim=true) |  ---  ### Release Notes  <details> <summary>tidwall/gjson (github.com/tidwall/gjson)</summary>  ### [`v1.22.1`](https://redirect.github.com/tidwall/gjson/compare/v1.22.0...v1.22.1)  [Compare Source](https://redirect.github.com/tidwall/gjson/compare/v1.22.0...v1.22.1)  </details>  ---  ### Configuration  📅 **Schedu
+- **Issue #18260** (2026-12-24): **chore(deps): update codecov/codecov-action action to v7.2.0 (main)**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [codecov/codecov-action](https://redirect.github.com/codecov/codecov-action) | action | minor | `v7.1.1` → `v7.2.0` |  ---  ### Release Notes  <details> <summary>codecov/codecov-action</summary>  ### [`v7.2.0`](https://redirect.github.com/codecov/codecov-action/releases/tag/v7.2.0)  [Compare Source](https://redirect.github.com/codecov/codecov-action/compare/v7.1.1...v7.2.0)  #### What's Changed  - feat: report the action name and version to the CLI by [@&#8203;thomasrockhu-codecov](https://redirect.github.com/thomasrockhu-codecov) in [#&#8203;1983](https://redirect.github.com/codecov/codecov-action/pull/1983)  Uploads now identify the action to Codecov (`--wrapper github-actions-7.2.0`) when the CLI is 11.4.0 or later. Workflows that pin an older CLI `version` are unchanged. Bumps the Codecov Wrapper to 0.4.0.  **Full Changelog**: <https://github.com/codecov/codecov-action/compare/v7.1.1...v7.2.0>  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by confi
   **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/argoproj/argo-workflows/pull/18235?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 72.06%. Comparing base ([`ee52184`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/ee5218481179003d230976c7e8af76791818a132?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)) to head ([`ed7551a`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/ed7551ad3377902a9b71484e8b68dda9b15aa33b?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)).  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff             @@ ##             main   #18235      +/-   
+  > ## [Codecov](https://app.codecov.io/gh/argoproj/argo-workflows/pull/18260?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 75.56%. Comparing base ([`f9cbf56`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/f9cbf56fa0c4f6671735529f58ad009285e76eca?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)) to head ([`f1e7611`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/f1e7611847d2f48ecabffd1365721ceefa59a3cd?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main   #18260   +/-   ## ===
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1153,716 +1153,794 @@ func validateNoCycles(depGraph map[string][]string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0168a346` (2026-12-22)
-**Commit Message**: test(sync): move throttler and lock fixtures into testdata (#18178)
+### Incident Patch 1: `3cea0e8f` (2026-12-23)
+**Commit Message**: fix(controller): label artifact GC pods with the instance ID label key (#18172)
 
-Signed-off-by: Luca Marsella <[REDACTED_EMAIL]>
+Signed-off-by: Parman Mohammadalizadeh <[REDACTED_EMAIL]>
 
-**File**: `workflow/sync/multi_throttler_test.go` (modified, +2/-40)
+**File**: `workflow/controller/artifact_gc.go` (modified, +1/-1)
 ```diff
-@@ -77,46 +77,8 @@ func TestMultiInitWithWorkflows(t *testing.T) {
- 	ctx := logging.TestContext(t.Context())
+@@ -612,7 +612,7 @@ func (woc *wfOperationCtx) createArtifactGCPod(ctx context.Context, strategy wfv
+ 	maps.Copy(pod.Annotations, info.podMetadata.Annotations)
  
- 	wfclientset := fakewfclientset.NewClientset(
--		wfv1.MustUnmarshalWorkflow(`
--apiVersion: argoproj.io/v1alpha1
--kind: Workflow
--metadata:
--  labels:
--    workflows.argoproj.io/phase: Running
--  name: a
--  namespace: default
--spec:
--  entrypoint: whalesay
--  templates:
--  - name: whalesay
--    container:
--      image: docker/whalesay:latest
--      command: [cowsay]
--      args: ["hello world"]
--status:
--  phase: Running
--  startedAt: "2020-06-19T17:37:05Z"
--`),
--		wfv1.MustUnmarshalWorkflow(`
--apiVersion: argoproj.io/v1alpha1
--kind: Workflow
--metadata:
--  labels:
--    workflows.argoproj.io/phase: Running
--  name: b
--  namespace: default
--spec:
--  entrypoint: whalesay
--  templates:
--  - name: whalesay
--    container:
--      image: docker/whalesay:latest
--      command: [cowsay]
--      args: ["hello world"]
--status:
--  phase: Running
--  startedAt: "2020-06-19T17:37:05Z"
--`))
-+		wfv1.MustUnmarshalWorkflow("@testdata/multi_throttler/running-a.yaml"),
-+		wfv1.MustUnmarshalWorkflow("@testdata/multi_throttler/running-b.yaml"))
- 	wfList, err := wfclientset.ArgoprojV1alpha1().Workflows("default").List(ctx, metav1.ListOptions{})
- 	require.NoError(t, err)
- 	err = throttler.Init(wfList.Items)
+ 	if v := woc.controller.Config.InstanceID; v != "" {
+-		pod.Labels[common.EnvVarInstanceID] = v
++		pod.Labels[common.LabelKeyControllerInstanceID] = v
+ 	}
+ 
+ 	_, err = woc.controller.kubeclientset.CoreV1().Pods(woc.wf.Namespace).Create(ctx, pod, metav1.CreateOptions{})
 ```
 
-**File**: `workflow/sync/sync_manager_conflict_test.go` (modified, +2/-24)
+**File**: `workflow/controller/artifact_gc_test.go` (modified, +21/-0)
 ```diff
-@@ -17,28 +17,6 @@ import (
- 	"github.com/argoproj/argo-workflows/v4/util/sqldb"
- )
+@@ -470,6 +470,27 @@ func TestProcessArtifactGCStrategy(t *testing.T) {
+ 	assert.NotContains(t, wfat2.Spec.ArtifactsByNode["two-artgc-8tcvt-802059674"].Artifacts, "on-deletion")
+ }
  
--const wfWithTwoDBSemaphores = `
--apiVersion: argoproj.io/v1alpha1
--kind: Workflow
--metadata:
-- name: hello-world-two-db-sems
-- namespace: default
--spec:
-- entrypoint: whalesay
-- synchronization:
--   semaphores:
--     - database:
--         key: sem-a
--     - database:
--         key: sem-b
-- templates:
-- - name: whalesay
--   container:
--     image: docker/whalesay:latest
--     command: [cowsay]
--     args: ["hello world"]
--`
--
- // stubLock reuses poisonedLock's inert semaphore implementation, overriding
- // just the acquisition path so a test can drive TryAcquire's database retry
- // loop into exactly the failure it wants while the transaction itself runs
-@@ -115,7 +93,7 @@ func TestTryAcquireSurfacesSerializationConflict(t *testing.T) {
- 			t.Run("ConflictRetriesThenSurfacesClassifiable", func(t *testing.T) {
- 				syncManager, semA, semB, requeued := newManagerWithStubs(conflictErrForDBType(dbType))
- 
--				wf := wfv1.MustUnmarshalWorkflow(wfWithTwoDBSemaphores)
-+				wf := wfv1.MustUnmarshalWorkflow("@testdata/sync_manager_conflict/wf-with-two-db-semaphores.yaml")
- 				acquired, _, _, _, err := syncManager.TryAcquire(ctx, wf, "", wf.Spec.Synchronization)
- 
- 				require.Error(t, err, "an exhausted conflict must surface to the caller")
-@@ -134,7 +112,7 @@ func TestTryAcquireSurfacesSerializationConflict(t *testing.T) {
- 			t.Run("NonRetryableErrorSurfacesWithoutRetries", func(t *testing.T) {
- 				syncManager, _, semB, requeued := newManagerWithStubs(errors.New("duplicate key value violates unique constraint"))
- 
--				wf := wfv1.MustUnmarshalWorkflow(wfWithTwoDBSemaphores)
-+				wf := wfv1.MustUnmarshalWorkflow("@testdata/sync_manager_conflict/wf-with-two-db-semaphores.yaml")
- 				acquired, _, _, _, err := syncManager.TryAcquire(ctx, wf, "", wf.Spec.Synchronization)
- 
- 				require.Error(t, err)
-```
-
-**File**: `workflow/sync/sync_manager_dual_lock_test.go` (modified, +1/-22)
-```diff
-@@ -14,27 +14,6 @@ import (
- 	"github.com/argoproj/argo-workflows/v4/util/logging"
- )
- 
--const wfWithMemoryAndDatabaseMutex = `
--apiVersion: argoproj.io/v1alpha1
--kind: Workflow
--metadata:
--  name: test-dual-mutex
--  namespace: default
--spec:
--  entrypoint: whalesay
--  synchronization:
--    mutexes:
--      - name: shared
--      - name: shared
--        database: true
--  templates:
--  - name: whalesay
--    container:
--      image: docker/whalesay:latest
--      command: [cowsay]
--      args: ["hello world"]
--`
--
- // A workflow holding an in-memory and a database mutex of the same name (the
- // recommended way to migrate from one to the other) must be at the front of
- // both queues before it can acquire either. When several waiters share a
-@@ -55,7 +34,7 @@ func TestDualMemoryAndDatabaseMutexTiedQueueOrder(t *testing.T) {
- 
- 			created := metav1.Time{Time: time.Now().Add(-time.Minute).Truncate(time.Second)}
- 			newWf := func(name string) *wfv1.Workflow {
--				wf := wfv1.MustUnmarshalWorkflow(wfWithMemoryAndDatabaseMutex)
-+				wf := wfv1.MustUnmarshalWorkflow("@testdata/sync_manager_dual_lock/wf-with-memory-and-database-mutex.yaml")
- 				wf.Name = name
- 				wf.CreationTimestamp = created
- 				return wf
-```
-
-**File**: `workflow/sync/sync_manager_multiple_test.go` (modified, +2/-22)
-```diff
-@@ -21,26 +21,6 @@ import (
- 	"github.com/argoproj/argo-workflows/v4/util/sqldb"
- )
- 
--const wfWithDatabaseSemaphore = `
--apiVersion: argoproj.io/v1alpha1
--kind: Workflow
--metadata:
--  name: test-db-semaphore
--  namespace: default
--spec:
--  entrypoint: whalesay
--  synchronization:
--    semaphores:
--      - database:
--          key: my-db-semaphore
--  templates:
--  - name: whalesay
--    container:
--      image: docker/whalesay:latest
--      command: [cowsay]
--      args: ["hello world"]
--`
--
- func checkCanAcquire(ctx context.Context, t *testing.T, syncMgr *Manager, wf *wfv1.Workflow) {
- 	status, _, _, _, err := syncMgr.TryAcquire(ctx, wf, wf.Name, wf.Spec.Synchronization)
- 	require.NoError(t, err)
-@@ -56,7 +36,7 @@ func checkCannotAcquire(ctx context.Context, t *testing.T, syncMgr *Manager, wf
- 
- // dbSemaphoreWorkflow returns a workflow using the database semaphore, created age ago.
- func dbSemaphoreWorkflow(name string, age time.Duration) *wfv1.Workflow {
--	wf := wfv1.MustUnmarshalWorkflow(wfWithDatabaseSemaphore)
-+	wf := wfv1.MustUnmarshalWorkflow("@testdata/sync_manager_multiple/wf-with-database-semaphore.yaml")
- 	wf.CreationTimestamp = metav1.Time{Time: time.Now().Add(-age)}
- 	wf.Name = name
- 	return wf
-@@ -177,7 +157,7 @@ func testSyncManagersContendingForSemaphore(t *testing.T, dbType sqldb.DBType) {
- 	defer deferfn()
- 
- 	// Create 4 workflows
--	wfbase := wfv1.MustUnmarshalWorkflow(wfWithDatabaseSemaphore)
-+	wfbase := wfv1.MustUnmarshalWorkflow("@testdata/sync_manager_multiple/wf-with-database-semaphore.yaml")
- 	var wg sync.WaitGroup
- 	lockCount := 0
- 	maxLockCount := 0
-```
-
-**File**: `workflow/sync/testdata/multi_throttler/running-a.yaml` (added, +18/-0)
-```diff
-@@ -0,0 +1,18 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  labels:
-+    workflows.argoproj.io/phase: Running
-+  name: a
-+  namespace: default
-+spec:
-+  entrypoint: whalesay
-+  templates:
-+  - name: whalesay
-+    container:
-+      image: docker/whalesay:latest
-+      command: [cowsay]
-+      args: ["hello world"]
-+status:
-+  phase: Running
-+  startedAt: "2020-06-19T17:37:05Z"
-```
-
-**File**: `workflow/sync/testdata/multi_throttler/running-b.yaml` (added, +18/-0)
-```diff
-@@ -0,0 +1,18 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  labels:
-+    workflows.argoproj.io/phase: Running
-+  name: b
-+  namespace: default
-+spec:
-+  entrypoint: whalesay
-+  templates:
-+  - name: whalesay
-+    container:
-+      image: docker/whalesay:latest
-+      command: [cowsay]
-+      args: ["hello world"]
-+status:
-+  phase: Running
-+  startedAt: "2020-06-19T17:37:05Z"
-```
-
-**File**: `workflow/sync/testdata/sync_manager_conflict/wf-with-two-db-semaphores.yaml` (added, +19/-0)
-```diff
-@@ -0,0 +1,19 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+ name: hello-world-two-db-sems
-+ namespace: default
-+spec:
-+ entrypoint: whalesay
-+ synchronization:
-+   semaphores:
-+     - database:
-+         key: sem-a
-+     - database:
-+         key: sem-b
-+ templates:
-+ - name: whalesay
-+   container:
-+     image: docker/whalesay:latest
-+     command: [cowsay]
-+     args: ["hello world"]
-```
-
-**File**: `workflow/sync/testdata/sync_manager_dual_lock/wf-with-memory-and-database-mutex.yaml` (added, +18/-0)
-```diff
-@@ -0,0 +1,18 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  name: test-dual-mutex
-+  namespace: default
-+spec:
-+  entrypoint: whalesay
-+  synchronization:
-+    mutexes:
-+      - name: shared
-+      - name: shared
-+        database: true
-+  templates:
-+  - name: whalesay
-+    container:
-+      image: docker/whalesay:latest
-+      command: [cowsay]
-+      args: ["hello world"]
-```
-
----
-
-### Incident Patch 2: `50edb5d0` (2026-12-23)
-**Commit Message**: fix(controller): make lastRetry template variables describe the previous attempt, not the running one (#18206)
-
-Signed-off-by: Riccardo Capraro <[REDACTED_EMAIL]>
-
-**File**: `workflow/controller/lastretry_reentered_attempt_test.go` (added, +194/-0)
-```diff
-@@ -0,0 +1,194 @@
-+package controller
-+
-+import (
-+	"context"
-+	"errors"
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	apiv1 "k8s.io/api/core/v1"
-+	apierr "k8s.io/apimachinery/pkg/api/errors"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
-+	"k8s.io/client-go/kubernetes/fake"
-+	k8stesting "k8s.io/client-go/testing"
-+
-+	wfv1 "github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1"
-+	"github.com/argoproj/argo-workflows/v4/util/logging"
-+)
-+
-+// podArgs returns the main container's first argument of every pod.
-+func podArgs(ctx context.Context, t *testing.T, woc *wfOperationCtx) []string {
-+	t.Helper()
-+	pods, err := listPods(ctx, woc)
-+	require.NoError(t, err)
-+	var args []string
-+	for _, pod := range pods.Items {
-+		for _, c := range pod.Spec.Containers {
-+			if c.Name == "main" {
-+				args = append(args, c.Args[0])
-+			}
-+		}
-+	}
-+	return args
-+}
-+
-+const lastRetryReenteredPodWorkflow = `
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  name: lastretry-reentered-pod
-+spec:
-+  entrypoint: main
-+  templates:
-+  - name: main
-+    retryStrategy:
-+      limit: 3
-+    container:
-+      image: alpine
-+      command: [echo]
-+      args: ["retries={{retries}} status={{lastRetry.status}} exitCode={{lastRetry.exitCode}}"]
-+`
-+
-+// TestLastRetryOfReenteredPodAttempt checks that lastRetry describes
-+// the attempt before the current one when the current attempt is re-entered
-+// before its pod exists: here, attempt 1's pod is first refused by a quota.
-+func TestLastRetryOfReenteredPodAttempt(t *testing.T) {
-+	wf := wfv1.MustUnmarshalWorkflow(lastRetryReenteredPodWorkflow)
++func TestArtifactGCPodInstanceIDLabel(t *testing.T) {
++	wf := wfv1.MustUnmarshalWorkflow(artgcWorkflow)
 +	ctx := logging.TestContext(t.Context())
 +	cancel, controller := newController(ctx, wf)
 +	defer cancel()
-+
-+	rejectPods := false
-+	controller.kubeclientset.(*fake.Clientset).PrependReactor("create", "pods", func(k8stesting.Action) (bool, runtime.Object, error) {
-+		if rejectPods {
-+			return true, nil, apierr.NewForbidden(schema.GroupResource{Resource: "pods"}, "", errors.New("exceeded quota"))
-+		}
-+		return false, nil, nil
-+	})
++	controller.Config.InstanceID = "testID"
 +
 +	woc := newWorkflowOperationCtx(ctx, wf, controller)
-+	woc.operate(ctx)
-+	assert.Equal(t, []string{"retries=0 status= exitCode=0"}, podArgs(ctx, t, woc))
++	woc.wf.Status.ArtifactGCStatus = &wfv1.ArtGCStatus{}
 +
-+	// Attempt 0 fails; attempt 1's pod is refused, so attempt 1 stays Pending.
-+	makePodsPhase(ctx, woc, apiv1.PodFailed, withExitCode(1))
-+	rejectPods = true
-+	woc = newWorkflowOperationCtx(ctx, woc.wf, controller)
-+	woc.operate(ctx)
-+	attempt := woc.wf.Status.Nodes.FindByName("lastretry-reentered-pod(1)")
-+	require.NotNil(t, attempt)
-+	require.Equal(t, wfv1.NodePending, attempt.Phase)
-+	require.Len(t, podArgs(ctx, t, woc), 1)
++	require.NoError(t, woc.processArtifactGCStrategy(ctx, wfv1.ArtifactGCOnWorkflowCompletion))
 +
-+	// Attempt 1 is re-entered and its pod created: lastRetry is attempt 0.
-+	rejectPods = false
-+	woc = newWorkflowOperationCtx(ctx, woc.wf, controller)
-+	woc.operate(ctx)
-+	assert.ElementsMatch(t, []string{
-+		"retries=0 status= exitCode=0",
-+		"retries=1 status=Failed exitCode=1",
-+	}, podArgs(ctx, t, woc))
++	pods, err := controller.kubeclientset.CoreV1().Pods(woc.wf.GetNamespace()).List(ctx, metav1.ListOptions{})
++	require.NoError(t, err)
++	require.NotEmpty(t, pods.Items)
++	for _, pod := range pods.Items {
++		assert.Equal(t, "testID", pod.Labels[common.LabelKeyControllerInstanceID], pod.Name)
++		assert.NotContains(t, pod.Labels, common.EnvVarInstanceID, pod.Name)
++	}
 +}
 +
-+const lastRetryReenteredStepsWorkflow = `
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  name: lastretry-reentered-steps
-+spec:
-+  entrypoint: main
-+  templates:
-+  - name: main
-+    retryStrategy:
-+      limit: 3
-+    steps:
-+    - - name: first
-+        template: echo
-+        arguments:
-+          parameters:
-+          - name: msg
-+            value: first
-+    - - name: second
-+        template: echo
-+        arguments:
-+          parameters:
-+          - name: msg
-+            value: "retries={{retries}} status={{lastRetry.status}} exitCode={{lastRetry.exitCode}}"
-+  - name: echo
-+    inputs:
-+      parameters:
-+      - name: msg
-+    container:
-+      image: alpine
-+      command: [echo]
-+      args: ["{{inputs.parameters.msg}}"]
-+`
-+
-+const lastRetryReenteredDAGWorkflow = `
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  name: lastretry-reentered-dag
-+spec:
-+  entrypoint: main
-+  templates:
-+  - name: main
-+    retryStrategy:
-+      limit: 3
-+    dag:
-+      tasks:
-+      - name: first
-+        template: echo
-+        arguments:
-+          parameters:
-+          - name: msg
-+            value: first
-+      - name: second
-+        depends: first
-+        template: echo
-+        arguments:
-+          parameters:
-+          - name: msg
-+            value: "retries={{retries}} status={{lastRetry.status}} exitCode={{lastRetry.exitCode}}"
-+  - name: echo
-+    inputs:
-+      parameters:
-+      - name: msg
-+    container:
-+      image: alpine
-+      command: [echo]
-+      args: ["{{inputs.parameters.msg}}"]
-+`
-+
-+// TestLastRetryOfReenteredStepsAndDAGAttempt checks that lastRetry describes
-+// the attempt before the current one in a Steps or DAG template with a
-+// retryStrategy, which is re-entered on every operation while it runs: the
-+// second step or task starts on a later operation of the first attempt, which
-+// has no previous attempt to describe.
-+func TestLastRetryOfReenteredStepsAndDAGAtte
-```
-
-**File**: `workflow/controller/operator_template_execution.go` (modified, +19/-6)
-```diff
-@@ -349,13 +349,26 @@ func (woc *wfOperationCtx) handleRetries(ctx context.Context, node *wfv1.NodeSta
- 	duration := "0"
- 	message := ""
- 
--	if lastChildNode != nil {
--		if lastChildNode.Outputs != nil && lastChildNode.Outputs.ExitCode != nil {
--			exitCode = *lastChildNode.Outputs.ExitCode
-+	// lastRetry is the attempt before the one that runs now. An attempt that
-+	// is re-entered, such as a pod not created yet or a Steps or DAG template
-+	// still running, is the last child itself.
-+	lastRetryNode := lastChildNode
-+	if node != nil && lastChildNode != nil && node.ID == lastChildNode.ID {
-+		lastRetryNode = nil
-+		if len(childNodeIDs) > 1 {
-+			lastRetryNode, err = woc.wf.Status.Nodes.Get(childNodeIDs[len(childNodeIDs)-2])
-+			if err != nil {
-+				return node, err
-+			}
-+		}
-+	}
-+	if lastRetryNode != nil {
-+		if lastRetryNode.Outputs != nil && lastRetryNode.Outputs.ExitCode != nil {
-+			exitCode = *lastRetryNode.Outputs.ExitCode
- 		}
--		status = string(lastChildNode.Phase)
--		duration = fmt.Sprint(lastChildNode.GetDuration().Seconds())
--		message = lastChildNode.Message
-+		status = string(lastRetryNode.Phase)
-+		duration = fmt.Sprint(lastRetryNode.GetDuration().Seconds())
-+		message = lastRetryNode.Message
- 	}
- 
- 	localParams[varkeys.RetriesLastExitCode.Template()] = exitCode
+ var artgcTask = `apiVersion: argoproj.io/v1alpha1
+ kind: WorkflowArtifactGCTask
+ metadata:
 ```
 
 ---
 
-### Incident Patch 3: `401909ca` (2026-12-23)
-**Commit Message**: fix(controller): register Argo types in the event recorder scheme (#17950)
+### Incident Patch 2: `c90ab560` (2026-12-23)
+**Commit Message**: fix(controller): only read ConfigMap parameters the template names under templateReferencing (#18062)
 
-Signed-off-by: Alan Clucas <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 4.8 <[REDACTED_EMAIL]>
+Signed-off-by: Tim Collins <[REDACTED_EMAIL]>
 
-**File**: `workflow/controller/operator.go` (modified, +3/-5)
+**File**: `docs/environment-variables.md` (modified, +1/-1)
 ```diff
-@@ -953,11 +953,9 @@ func (woc *wfOperationCtx) persistUpdates(ctx context.Context) {
- 	woc.recordPendingPhaseChanges(ctx)
+@@ -66,7 +66,7 @@ This document outlines environment variables that can be used to customize behav
+ | `WATCH_CONTROLLER_SEMAPHORE_CONFIGMAPS` | `bool` | `true` | Whether to watch the Controller's ConfigMap and semaphore ConfigMaps for run-time changes. When disabled, the Controller will only read these ConfigMaps once and will have to be manually restarted to pick up new changes. |
+ | `SKIP_WORKFLOW_DURATION_ESTIMATION` | `bool` | `false` | Whether to lookup resource usage from prior workflows to estimate usage for new workflows. |
+ | `WORKFLOW_ESTIMATION_DB_QUERY_TIMEOUT_SECONDS` | `int` | `5` | Timeout in seconds for database queries when estimating workflow duration. Prevents workflow execution from being blocked when database is slow or locked. |
+-| `WORKFLOW_USER_OVERRIDE_ALLOWLIST` | `string` | `""` | Comma-separated `WorkflowSpec` field names (YAML/JSON names, e.g. `podSpecPatch,volumes`) to add to the allow-list of fields a `workflowTemplateRef` submitter may set under [`templateReferencing: Strict`/`Secure`](workflow-restrictions.md). Invalid names fail the Controller at startup. The nested `artifactGC` security fields are not relaxed. |
++| `WORKFLOW_USER_OVERRIDE_ALLOWLIST` | `string` | `""` | Comma-separated `WorkflowSpec` field names (YAML/JSON names, e.g. `podSpecPatch,volumes`) to add to the allow-list of fields a `workflowTemplateRef` submitter may set under [`templateReferencing: Strict`/`Secure`](workflow-restrictions.md). Invalid names fail the Controller at startup. The nested `artifactGC` fields and the `valueFrom.configMapKeyRef` rule for `arguments.parameters` are not relaxed. |
  
- 	woc.controller.recordWorkflowWrite(woc.wf)
--	// The workflow returned from wfClient.Update doesn't have a TypeMeta associated
--	// with it, so copy from the original workflow. This must precede reportActionOutcomes:
--	// it records an event on woc.wf, and the event recorder's scheme has no Argo types, so it
--	// needs the kind/apiVersion on the object to build the reference.
--	woc.wf.TypeMeta = woc.orig.TypeMeta
-+	// woc.wf is now the object wfClient.Update returned, which has no TypeMeta. The events
-+	// recorded on it below don't need it: the event recorder resolves the kind from its scheme.
-+	//
- 	// The effects (and the status.appliedActions write-ahead record) are now persisted, so the
- 	// drained WorkflowActions' outcomes can be recorded.
- 	woc.reportActionOutcomes(ctx)
+ CLI parameters of the Controller can be specified as environment variables with the `ARGO_` prefix.
+ For example:
 ```
 
-**File**: `workflow/controller/workflowaction.go` (modified, +0/-5)
+**File**: `docs/upgrading.md` (modified, +8/-0)
 ```diff
-@@ -17,7 +17,6 @@ import (
- 	"k8s.io/apimachinery/pkg/util/resourceversion"
- 	"k8s.io/client-go/tools/cache"
+@@ -323,6 +323,14 @@ Argo Workflows now publishes the Java SDK without the `v` prefix, so depend on `
+ Earlier versions on GitHub Packages, before the 4.2.0 release candidates, keep the prefix, for example `v4.1.7`.
+ If your build derives the SDK version from the Argo Workflows release tag, remove the leading `v` from the 4.2.0 release candidates onwards, for example `4.2.0-rc1`.
  
--	"github.com/argoproj/argo-workflows/v4/pkg/apis/workflow"
++### `templateReferencing` Strict and Secure reject a Workflow's own `configMapKeyRef` parameters
++
++With `templateReferencing: Strict` or `Secure`, a Workflow that sets `valueFrom.configMapKeyRef` on an entry of `arguments.parameters` used to run.
++It now goes to `Error` unless the ConfigMap and key match the ones the WorkflowTemplate gives that parameter, or the workflow defaults if the WorkflowTemplate does not set it.
++The same applies from v4.1.9 and v4.0.18, the next patch releases.
++To fix an affected Workflow, move the `configMapKeyRef` into the WorkflowTemplate, or pass a plain `value`.
++[Workflow Restrictions](workflow-restrictions.md) describes the rule.
++
+ ## Upgrading to v4.1.2
+ 
+ ### SSO users are logged out once on upgrade
+```
+
+**File**: `docs/workflow-restrictions.md` (modified, +7/-0)
+```diff
+@@ -36,6 +36,12 @@ The allow-listed fields are:
+ 
+ All other fields on the submitted `Workflow` spec must be defined on the referenced `WorkflowTemplate` instead.
+ 
++A parameter in `arguments.parameters` may only use `valueFrom.configMapKeyRef` if it names the same ConfigMap and key that the WorkflowTemplate gives that parameter.
++If the WorkflowTemplate does not set the parameter, the ConfigMap and key from the workflow defaults apply instead.
++When both set the parameter, the WorkflowTemplate wins, so restating the ConfigMap and key from the workflow defaults is rejected.
++Any other `valueFrom.configMapKeyRef` puts the Workflow in `Error`.
++Overriding a parameter with a plain `value` is still allowed.
++
+ ### Extending the Allow-List
+ 
+ You can add fields to the allow-list with the `WORKFLOW_USER_OVERRIDE_ALLOWLIST` [environment variable](environment-variables.md) on the Controller.
+@@ -45,6 +51,7 @@ Use this when you have decided that a normally-blocked field is safe for submitt
+ An unknown field name fails the Controller at startup rather than being silently ignored, so typos are surfaced.
+ 
+ The nested `artifactGC.podSpecPatch`, `artifactGC.serviceAccountName`, and `artifactGC.podMetadata` fields remain blocked and are not relaxed by this variable.
++The `valueFrom.configMapKeyRef` rule for `arguments.parameters` above is not relaxed by this variable either.
+ 
+ ## Setting Workflow Restrictions
+ 
+```
+
+**File**: `workflow/controller/operator.go` (modified, +5/-0)
+```diff
+@@ -4634,6 +4634,11 @@ func (woc *wfOperationCtx) setStoredWfSpec(ctx context.Context) error {
+ 		if err != nil {
+ 			return err
+ 		}
++		if woc.controller.Config.WorkflowRestrictions.MustUseReference() {
++			if err := wfutil.ValidateUserParameterOverrides(&mergedWf.Spec, workflowTemplateSpec, &wfDefault.Spec); err != nil {
++				return err
++			}
++		}
+ 		woc.wf.Status.StoredWorkflowSpec = &mergedWf.Spec
+ 		woc.updated = true
+ 	} else if woc.controller.Config.WorkflowRestrictions.MustNotChangeSpec() {
+```
+
+**File**: `workflow/controller/operator_workflow_template_ref_test.go` (modified, +120/-0)
+```diff
+@@ -8,6 +8,7 @@ import (
+ 	apiv1 "k8s.io/api/core/v1"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 
++	"github.com/argoproj/argo-workflows/v4/config"
  	wfv1 "github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1"
- 	wfextvv1alpha1 "github.com/argoproj/argo-workflows/v4/pkg/client/informers/externalversions/workflow/v1alpha1"
- 	"github.com/argoproj/argo-workflows/v4/util/deprecation"
-@@ -276,10 +275,6 @@ func (wfc *WorkflowController) recordActionOutcome(ctx context.Context, a *wfv1.
- // shows why it failed without needing access to the controller logs or the target workflow.
- func (wfc *WorkflowController) recordActionEvent(ctx context.Context, a *wfv1.WorkflowAction) {
- 	recorder := wfc.eventRecorderManager.Get(ctx, a.Namespace)
--	// the typed client leaves TypeMeta empty and the event recorder's scheme has no Argo types,
--	// so without this the recorder can't build the object reference and drops the event. The
--	// Workflow path relies on the same invariant (its TypeMeta is kept populated on woc.wf).
--	a.TypeMeta = metav1.TypeMeta{Kind: workflow.WorkflowActionKind, APIVersion: workflow.APIVersion}
- 	if a.Status.Phase == wfv1.WorkflowActionFailed {
- 		recorder.Event(a, apiv1.EventTypeWarning, "WorkflowActionFailed",
- 			fmt.Sprintf("%s of workflow %s failed: %s", a.Spec.Action, a.Spec.WorkflowRef.Name, a.Status.Message))
-```
-
-**File**: `workflow/controller/workflowaction_test.go` (modified, +0/-35)
-```diff
-@@ -20,11 +20,8 @@ import (
- 	"k8s.io/apimachinery/pkg/runtime/schema"
- 	"k8s.io/apimachinery/pkg/types"
- 	"k8s.io/client-go/kubernetes/fake"
--	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
- 	k8stesting "k8s.io/client-go/testing"
- 	"k8s.io/client-go/tools/cache"
--	"k8s.io/client-go/tools/record"
--	"k8s.io/client-go/tools/reference"
- 	"k8s.io/utils/ptr"
- 
- 	"github.com/argoproj/argo-workflows/v4/pkg/apis/workflow"
-@@ -38,38 +35,6 @@ import (
- 	"github.com/argoproj/argo-workflows/v4/workflow/util"
- )
- 
--// capturingRecorder keeps the object it was last asked to record an event on.
--type capturingRecorder struct {
--	record.EventRecorder
--	obj runtime.Object
--}
--
--func (c *capturingRecorder) Event(obj runtime.Object, _, _, _ string) { c.obj = obj }
--
--type capturingRecorderManager struct{ r *capturingRecorder }
--
--func (m capturingRecorderManager) Get(context.Context, string) record.EventRecorder { return m.r }
--
--// TestRecordActionEventBuildsReference guards against the event recorder silently dropping the
--// event because the object has no TypeMeta: the recorder's scheme has no Argo types, so it can
--// only build the object reference from the object's own kind/apiVersion. A fake recorder ignores
--// the object, so this uses a capturing recorder and builds the reference the way the recorder does.
--func TestRecordActionEventBuildsReference(t *testing.T) {
--	ctx := logging.TestContext(t.Context())
--	rec := &capturingRecorder{}
--	wfc := &WorkflowController{eventRecorderManager: capturingRecorderManager{rec}}
--	a := &wfv1.WorkflowAction{
--		ObjectMeta: metav1.ObjectMeta{Name: "a1", Namespace: "argo"},
--		Spec:       wfv1.WorkflowActionSpec{Action: wfv1.ActionTypeResume, WorkflowRef: wfv1.WorkflowActionRef{Name: "wf"}},
--		Status:     wfv1.WorkflowActionStatus{Phase: wfv1.WorkflowActionSucceeded},
--	}
--	wfc.recordActionEvent(ctx, a)
--	require.NotNil(t, rec.obj)
--	ref, err := reference.GetReference(clientgoscheme.Scheme, rec.obj)
--	require.NoError(t, err)
--	assert.Equal(t, workflow.WorkflowActionKind, ref.Kind)
--}
--
- func newTestAction(name, wfName string, action wfv1.WorkflowActionType, opts ...func(*wfv1.WorkflowAction)) *wfv1.WorkflowAction {
- 	a := &wfv1.WorkflowAction{
- 		ObjectMeta: metav1.ObjectMeta{
-```
-
-**File**: `workflow/events/event_recorder_manager.go` (modified, +15/-1)
-```diff
-@@ -6,9 +6,12 @@ import (
- 	"strings"
- 	"sync"
- 
-+	wfv1 "github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1"
- 	"github.com/argoproj/argo-workflows/v4/util/env"
- 
- 	apiv1 "k8s.io/api/core/v1"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	utilruntime "k8s.io/apimachinery/pkg/util/runtime"
- 	"k8s.io/client-go/kubernetes"
- 	"k8s.io/client-go/kubernetes/scheme"
- 	typedcorev1 "k8s.io/client-go/kubernetes/typed/core/v1"
-@@ -19,6 +22,17 @@ import (
- // by default, allow a source to send 10000 events about an object
- const defaultSpamBurst = 10000
- 
-+// recorderScheme lets the event recorder build object references for Argo CRDs, whose types are
-+// not in the default client-go scheme. The recorder resolves an object's GroupVersionKind from
-+// the scheme when the object itself carries no TypeMeta, as objects returned by the typed Argo
-+// clients do; without the Argo types registered here it cannot, and silently drops the event.
-+var recorderScheme = func() *runtime.Scheme {
-+	s := runtime.NewScheme()
-+	utilruntime.Must(scheme.AddToScheme(s))
-+	utilruntime.Must(wfv1.AddToScheme(s))
-+	return s
-+}()
-+
- type EventRecorderManager interface {
- 	Get(ctx context.Context, namespace string) record.EventRecorder
- }
-@@ -74,7 +88,7 @@ func (m *eventRecorderManager) Get(ctx context.Context, namespace string) record
- 
- 	eventBroadcaster.StartStructuredLogging(klog.Level(0)) // Info level
- 	eventBroadcaster.StartRecordingToSink(&typedcorev1.EventSinkImpl{Interface: m.kubernetes.CoreV1().Events(namespace)})
--	m.eventRecorders[namespace] = eventBroadcaster.NewRecorder(scheme.Scheme, apiv1.EventSource{Component: "workflow-controller"})
-+	m.eventRecorders[namespace] = eventBroadcaster.NewRecorder(recorderScheme, apiv1.EventSource{Component: "workflow-controller"})
- 	return m.eventRecorders[namespace]
+ 	"github.com/argoproj/argo-workflows/v4/util"
+ 	"github.com/argoproj/argo-workflows/v4/util/logging"
+@@ -149,6 +150,125 @@ func TestWorkflowTemplateRefValueParamOverwrite(t *testing.T) {
+ 	})
  }
  
++// Under Strict or Secure a submitter must not read a ConfigMap the
++// WorkflowTemplate does not give the parameter.
++func TestWorkflowTemplateRefConfigMapParamUnderStrict(t *testing.T) {
++	for _, mode := range []config.TemplateReferencing{config.TemplateReferencingStrict, config.TemplateReferencingSecure} {
++		t.Run(string(mode), func(t *testing.T) { testWorkflowTemplateRefConfigMapParam(t, mode) })
++	}
++}
++
++func testWorkflowTemplateRefConfigMapParam(t *testing.T, mode config.TemplateReferencing) {
++	var cm apiv1.ConfigMap
++	wfv1.MustUnmarshal("@testdata/operator_workflow_template_ref/config-map-message.yaml", &cm)
++	run := func(t *testing.T, wf *wfv1.Workflow, wftmpl *wfv1.WorkflowTemplate, setup ...func(*WorkflowController)) *wfOperationCtx {
++		t.Helper()
++		ctx := logging.TestContext(t.Context())
++		cancel, controller := newController(ctx, wf, wftmpl)
++		t.Cleanup(cancel)
++		require.NoError(t, controller.typedConfigMapInformer.GetIndexer().Add(cm.DeepCopy()))
++		controller.Config.WorkflowRestrictions = &config.WorkflowRestrictions{TemplateReferencing: mode}
++		for _, f := range setup {
++			f(controller)
++		}
++		woc := newWorkflowOperationCtx(ctx, wf, controller)
++		woc.operate(ctx)
++		return woc
++	}
++	cmTmpl := func() *wfv1.WorkflowTemplate {
++		wftmpl := wfv1.MustUnmarshalWorkflowTemplate("@testdata/operator_workflow_template_ref/wft-with-value-from-param.yaml")
++		wftmpl.Namespace = cm.Namespace
++		return wftmpl
++	}
++	valueWf := func() *wfv1.Workflow {
++		wf := wfv1.MustUnmarshalWorkflow("@testdata/operator_workflow_template_ref/wf-with-value-param-override.yaml")
++		wf.Namespace = cm.Namespace
++		return wf
++	}
++
++	t.Run("rejects submitter configMapKeyRef", func(t *testing.T) {
++		woc := run(t, wfv1.MustUnmarshalWorkflow("@testdata/operator_workflow_template_ref/wf-with-value-from-param-override.yaml"),
++			wfv1.MustUnmarshalWorkflowTemplate("@testdata/operator_workflow_template_ref/wft-with-value-parameter.yaml"))
++		assert.Equal(t, wfv1.WorkflowError, woc.wf.Status.Phase)
++		assert.Contains(t, woc.wf.Status.Message, "arguments.parameters [message]")
++		assert.Nil(t, woc.wf.Status.StoredWorkflowSpec)
++	})
++
++	t.Run("allows template configMapKeyRef", func(t *testing.T) {
++		wf := valueWf()
++		wf.Spec.Arguments = wfv1.Arguments{}
++		woc := run(t, wf, cmTmpl())
++		assert.Equal(t, wfv1.WorkflowRunning, woc.wf.Status.Phase)
++		assert.Equal(t, "message from configmap", woc.globalParams()["workflow.parameters.message"])
++	})
++
++	t.Run("allows value override of template configMapKeyRef", func(t *testing.T) {
++		woc := run(t, valueWf(), cmTmpl())
++		assert.Equal(t, wfv1.WorkflowRunning, woc.wf.Status.Phase)
++		assert.Equal(t, "configmap argument overwrite with argument", woc.globalParams()["workflow.parameters.message"])
++	})
++
++	t.Run("allows restating a defaults configMapKeyRef", func(t *testing.T) {
++		wf := valueWf()
++		wf.Spec.Arguments = wfv1.Arguments{Parameters: []wfv1.Parameter{{
++			Name: "fromdefault",
++			ValueFrom: &wfv1.ValueFrom{ConfigMapKeyRef: &apiv1.ConfigMapKeySelector{
++				LocalObjectReference: apiv1.LocalObjectReference{Name: cm.Name}, Key: "message",
++			}},
++		}}}
++		woc := run(t, wf, cmTmpl(), func(controller *WorkflowController) {
++			addNamespaceDefaults(t, controller, cm.Namespace, "my-defaults",
++				"spec:\n  arguments:\n    parameters:\n      - name: fromdefault\n        valueFrom:\n          configMapKeyRef:\n            name: "+cm.Name+"\n            key: message\n")
++		})
++		assert.Equal(t, wfv1.WorkflowRunning, woc.wf.Status.Phase, woc.wf.Status.Message)
++		assert.Equal(t, "message from configmap", woc.globalParams()["workflow.parameters.fromdefault"])
++	})
++
++	// A later merge, after a suspend change, uses the stored spec as the baseline.
++	t.Run("rejects adding configMapKeyRef when suspending a running Workflow", func(t *testing.T) {
++		wf := valueWf()
++		wf.Spec.Arguments = wfv1.Arguments{}
++		woc := run(t, wf, cmTmpl())
++		require.Equal(t, wfv1.WorkflowRunning, woc.wf.Status.Phase)
++		wf1 := woc.wf.DeepCopy()
++		wf1.Spec.Suspend = new(true)
++		wf1.Spec.Arguments = wfv1.Arguments{Parameters: []wfv1.Parameter{{
++			Name: "other",
++			ValueFrom: &wfv1.ValueFrom{ConfigMapKeyRef: &apiv1.ConfigMapKeySelector{
++				LocalObjectReference: apiv1.LocalObjectReference{Name: cm.Name}, Key: "message",
++			}},
++		}}}
++		ctx := logging.TestContext(t.Context())
++		woc1 := newWorkflowOperationCtx(ctx, wf1, woc.controller)
++		woc1.operate(ctx)
++		assert.Equal(t, wfv1.WorkflowError, woc1.wf.Status.Phase)
++		assert.Contains(t, woc1.wf.Status.Message, "arguments.parameter
 ```
 
-**File**: `workflow/events/event_recorder_manager_test.go` (modified, +26/-0)
+**File**: `workflow/util/merge.go` (modified, +35/-0)
 ```diff
-@@ -4,8 +4,14 @@ import (
- 	"testing"
- 
- 	apiv1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	"k8s.io/client-go/tools/reference"
- 
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+
-+	wfv1 "github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1"
- )
- 
- const aggregationWithAnnotationsEnvKey = "EVENT_AGGREGATION_WITH_ANNOTATIONS"
-@@ -42,3 +48,23 @@ func TestCustomEventAggregatorFuncWithAnnotations(t *testing.T) {
- 	assert.Equal(t, "component1host1name1val1val2", key)
- 	assert.Equal(t, "message1", msg)
+@@ -129,6 +129,41 @@ func ValidateUserOverrides(userSpec *wfv1.WorkflowSpec) error {
+ 	return nil
  }
+ 
++// ValidateUserParameterOverrides checks, for templateReferencing Strict/Secure, each
++// argument parameter of mergedSpec, the result of JoinWorkflowSpec with the user's spec.
++// A parameter that reads a ConfigMap must read the ConfigMap name and key the
++// baseline gives it. wftSpec is the baseline: on the first merge the WorkflowTemplate spec,
++// and on a later merge, such as after a suspend or shutdown change, the stored workflow spec
++// that setStoredWfSpec passes in its place. wfDefaultSpec is layered under it. Otherwise the user could have the
++// controller read any parameter ConfigMap in the namespace into their workflow.
++func ValidateUserParameterOverrides(mergedSpec, wftSpec, wfDefaultSpec *wfv1.WorkflowSpec) error {
++	if mergedSpec == nil || len(mergedSpec.Arguments.Parameters) == 0 {
++		return nil
++	}
++	base, err := JoinWorkflowSpec(&wfv1.WorkflowSpec{}, wftSpec, wfDefaultSpec)
++	if err != nil {
++		return err
++	}
++	baseParams := parametersToMapByName(&base.Spec)
++	var violations []string
++	for _, p := range mergedSpec.Arguments.Parameters {
++		if p.ValueFrom == nil || p.ValueFrom.ConfigMapKeyRef == nil {
++			continue
++		}
++		ref := p.ValueFrom.ConfigMapKeyRef
++		if b, ok := baseParams[p.Name]; ok && b.ValueFrom != nil && b.ValueFrom.ConfigMapKeyRef != nil &&
++			b.ValueFrom.ConfigMapKeyRef.Name == ref.Name && b.ValueFrom.ConfigMapKeyRef.Key == ref.Key {
++			continue
++		}
++		violations = append(violations, p.Name)
++	}
++	if len(violations) > 0 {
++		sort.Strings(violations)
++		return fmt.Errorf("arguments.parameters %v may not set or change valueFrom.configMapKeyRef when using workflowTemplateRef with templateReferencing restriction", violations)
++	}
++	return nil
++}
 +
-+// TestRecorderSchemeResolvesArgoTypes guards that the recorder scheme can build an object
-+// reference for Argo CRDs that carry no TypeMeta, as objects returned by the typed clients do.
-+// The default client-go scheme cannot, which silently drops events on such objects.
-+func TestRecorderSchemeResolvesArgoTypes(t *testing.T) {
-+	meta := metav1.ObjectMeta{Name: "x", Namespace: "argo"}
-+	for _, tt := range []struct {
-+		kind string
-+		obj  runtime.Object
-+	}{
-+		{"Workflow", &wfv1.Workflow{ObjectMeta: meta}},
-+		{"WorkflowAction", &wfv1.WorkflowAction{ObjectMeta: meta}},
+ // SanitizeUserWorkflowSpec returns a copy of userSpec with only allow-listed
+ // fields preserved. This provides defense-in-depth after validation.
+ func SanitizeUserWorkflowSpec(userSpec *wfv1.WorkflowSpec) *wfv1.WorkflowSpec {
+```
+
+**File**: `workflow/util/merge_test.go` (modified, +58/-0)
+```diff
+@@ -268,6 +268,64 @@ func TestValidateUserOverrides_NilSpec(t *testing.T) {
+ 	assert.NoError(t, ValidateUserOverrides(nil))
+ }
+ 
++// TestValidateUserParameterOverrides covers: under Strict/Secure a
++// submitter must not point an argument parameter at a ConfigMap name or key the
++// WorkflowTemplate did not give it.
++func TestValidateUserParameterOverrides(t *testing.T) {
++	cmRef := func(name, key string) *wfv1.ValueFrom {
++		return &wfv1.ValueFrom{ConfigMapKeyRef: &apiv1.ConfigMapKeySelector{LocalObjectReference: apiv1.LocalObjectReference{Name: name}, Key: key}}
++	}
++	wftSpec := &wfv1.WorkflowSpec{Arguments: wfv1.Arguments{Parameters: []wfv1.Parameter{
++		{Name: "plain", Value: wfv1.AnyStringPtr("template")},
++		{Name: "fromcm", ValueFrom: cmRef("trusted", "message")},
++	}}}
++	wfDefaultSpec := &wfv1.WorkflowSpec{Arguments: wfv1.Arguments{Parameters: []wfv1.Parameter{
++		{Name: "fromdefault", ValueFrom: cmRef("defaults", "message")},
++	}}}
++	check := func(params ...wfv1.Parameter) error {
++		userSpec := &wfv1.WorkflowSpec{Arguments: wfv1.Arguments{Parameters: params}}
++		merged, err := JoinWorkflowSpec(userSpec, wftSpec, wfDefaultSpec)
++		require.NoError(t, err)
++		return ValidateUserParameterOverrides(&merged.Spec, wftSpec, wfDefaultSpec)
++	}
++
++	t.Run("rejects two violations with a sorted message", func(t *testing.T) {
++		err := check(
++			wfv1.Parameter{Name: "plain", ValueFrom: cmRef("other", "secret")},
++			wfv1.Parameter{Name: "fromcm", ValueFrom: cmRef("other", "message")},
++		)
++		require.Error(t, err)
++		assert.Contains(t, err.Error(), "arguments.parameters [fromcm plain] may not")
++	})
++
++	for name, p := range map[string]wfv1.Parameter{
++		"configmap on value param": {Name: "plain", ValueFrom: cmRef("other", "secret")},
++		"configmap on undeclared":  {Name: "input", ValueFrom: cmRef("other", "secret")},
++		"other configmap name":     {Name: "fromcm", ValueFrom: cmRef("other", "message")},
++		"other configmap key":      {Name: "fromcm", ValueFrom: cmRef("trusted", "other")},
++		"other default configmap":  {Name: "fromdefault", ValueFrom: cmRef("other", "message")},
++		"templated configmap name": {Name: "fromcm", ValueFrom: cmRef("{{workflow.parameters.plain}}", "message")},
 +	} {
-+		t.Run(tt.kind, func(t *testing.T) {
-+			ref, err := reference.GetReference(recorderScheme, tt.obj)
-+			require.NoError(t, err)
-+			assert.Equal(t, tt.kind, ref.Kind)
++		t.Run("rejects "+name, func(t *testing.T) {
++			err := check(p)
++			require.Error(t, err)
++			assert.Contains(t, err.Error(), "arguments.parameters ["+p.Name+"]")
++		})
++	}
++
++	for name, p := range map[string]wfv1.Parameter{
++		"value override":              {Name: "plain", Value: wfv1.AnyStringPtr("user")},
++		"value over configmap":        {Name: "fromcm", Value: wfv1.AnyStringPtr("user")},
++		"value on undeclared":         {Name: "input", Value: wfv1.AnyStringPtr("user")},
++		"template configmap restated": {Name: "fromcm", ValueFrom: cmRef("trusted", "message")},
++		"default configmap restated":  {Name: "fromdefault", ValueFrom: cmRef("defaults", "message")},
++	} {
++		t.Run("allows "+name, func(t *testing.T) {
++			assert.NoError(t, check(p))
 +		})
 +	}
 +}
++
+ func TestSanitizeUserWorkflowSpec(t *testing.T) {
+ 	spec := &wfv1.WorkflowSpec{
+ 		Entrypoint:         "main",
+```
+
+---
+
+### Incident Patch 3: `e6aae9e6` (2026-12-23)
+**Commit Message**: fix: delete selected live workflows by UID (#17739)
+
+Signed-off-by: Kanishk Singh <[REDACTED_EMAIL]>
+
+**File**: `server/apiserver/gateway_roundtrip_test.go` (modified, +10/-0)
+```diff
+@@ -96,6 +96,9 @@ func (s *fakeWorkflowServer) ListWorkflows(_ context.Context, req *workflowpkg.W
+ // (the response has no fields), so the tests can verify population.
+ func (s *fakeWorkflowServer) DeleteWorkflow(_ context.Context, req *workflowpkg.WorkflowDeleteRequest) (*workflowpkg.WorkflowDeleteResponse, error) {
+ 	o := req.GetDeleteOptions().K8s()
++	if o != nil && o.Preconditions != nil && o.Preconditions.UID != nil {
++		return nil, status.Errorf(codes.FailedPrecondition, "uid=%s", *o.Preconditions.UID)
++	}
+ 	if o == nil || o.PropagationPolicy == nil {
+ 		return nil, status.Errorf(codes.InvalidArgument, "delete options not populated: %v", o)
+ 	}
+@@ -290,6 +293,13 @@ func TestGatewayRoundtrip_QueryParamsPopulateK8sOptions(t *testing.T) {
+ 			wantStatus: http.StatusBadRequest,
+ 			wantBody:   "propagationPolicy=Foreground gracePeriodSeconds=0",
+ 		},
++		{
++			name:       "delete UID precondition",
++			method:     http.MethodDelete,
++			path:       "/api/v1/workflows/argo/my-wf?deleteOptions.preconditions.uid=selected-uid",
++			wantStatus: http.StatusBadRequest,
++			wantBody:   "uid=selected-uid",
++		},
+ 	}
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
+```
+
+**File**: `server/workflow/workflow_server.go` (modified, +35/-2)
+```diff
+@@ -454,13 +454,46 @@ func (s *workflowServer) DeleteWorkflow(ctx context.Context, req *workflowpkg.Wo
+ 	if err != nil {
+ 		return nil, sutils.ToStatusError(err, codes.InvalidArgument)
+ 	}
++	deleteOptions := metav1.DeleteOptions{PropagationPolicy: argoutil.GetDeletePropagation()}
++	if req.DeleteOptions != nil {
++		deleteOptions.Preconditions = req.DeleteOptions.K8s().Preconditions.DeepCopy()
++	}
+ 	if req.Force {
+-		_, patchErr := auth.GetWfClient(ctx).ArgoprojV1alpha1().Workflows(wf.Namespace).Patch(ctx, wf.Name, types.MergePatchType, []byte("{\"metadata\":{\"finalizers\":null}}"), metav1.PatchOptions{})
++		patchType := types.MergePatchType
++		patch := []byte(`{"metadata":{"finalizers":null}}`)
++		if preconditions := deleteOptions.Preconditions; preconditions != nil && (preconditions.UID != nil || preconditions.ResourceVersion != nil) {
++			var operations []map[string]any
++			if preconditions.UID != nil {
++				if *preconditions.UID != wf.UID {
++					return nil, status.Error(codes.AlreadyExists, "workflow UID does not match delete precondition")
++				}
++				operations = append(operations, map[string]any{"op": "test", "path": "/metadata/uid", "value": *preconditions.UID})
++			}
++			if preconditions.ResourceVersion != nil {
++				if *preconditions.ResourceVersion != wf.ResourceVersion {
++					return nil, status.Error(codes.AlreadyExists, "workflow resourceVersion does not match delete precondition")
++				}
++				operations = append(operations, map[string]any{"op": "test", "path": "/metadata/resourceVersion", "value": *preconditions.ResourceVersion})
++			}
++			// Guard the finalizer mutation itself against name reuse or a concurrent update.
++			operations = append(operations, map[string]any{"op": "add", "path": "/metadata/finalizers", "value": nil})
++			patchType = types.JSONPatchType
++			patch, err = json.Marshal(operations)
++			if err != nil {
++				return nil, sutils.ToStatusError(err, codes.Internal)
++			}
++		}
++		patched, patchErr := wfClient.ArgoprojV1alpha1().Workflows(wf.Namespace).Patch(ctx, wf.Name, patchType, patch, metav1.PatchOptions{})
+ 		if patchErr != nil {
+ 			return nil, sutils.ToStatusError(patchErr, codes.Internal)
+ 		}
++		// Removing finalizers changes resourceVersion. Preserve concurrency protection
++		// between that successful patch and the subsequent delete.
++		if deleteOptions.Preconditions != nil && deleteOptions.Preconditions.ResourceVersion != nil {
++			deleteOptions.Preconditions.ResourceVersion = &patched.ResourceVersion
++		}
+ 	}
+-	err = auth.GetWfClient(ctx).ArgoprojV1alpha1().Workflows(wf.Namespace).Delete(ctx, wf.Name, metav1.DeleteOptions{PropagationPolicy: argoutil.GetDeletePropagation()})
++	err = auth.GetWfClient(ctx).ArgoprojV1alpha1().Workflows(wf.Namespace).Delete(ctx, wf.Name, deleteOptions)
+ 	if err != nil {
+ 		return nil, sutils.ToStatusError(err, codes.Internal)
+ 	}
+```
+
+**File**: `server/workflow/workflow_server_test.go` (modified, +124/-1)
+```diff
+@@ -2,6 +2,7 @@ package workflow
+ 
+ import (
+ 	"context"
++	"fmt"
+ 	"net/http"
+ 	"strings"
+ 	"testing"
+@@ -15,9 +16,11 @@ import (
+ 	"google.golang.org/grpc/status"
+ 	authorizationv1 "k8s.io/api/authorization/v1"
+ 	corev1 "k8s.io/api/core/v1"
++	apierrors "k8s.io/apimachinery/pkg/api/errors"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/labels"
+ 	"k8s.io/apimachinery/pkg/runtime"
++	ktypes "k8s.io/apimachinery/pkg/types"
+ 	"k8s.io/apimachinery/pkg/util/rand"
+ 	"k8s.io/apimachinery/pkg/watch"
+ 	"k8s.io/client-go/kubernetes/fake"
+@@ -614,7 +617,7 @@ func newWorkflowServer(t *testing.T, withController bool) (workflowpkg.WorkflowS
+ 	archivedRepo := &mocks.WorkflowArchive{}
+ 
+ 	archivedRepo.On("GetWorkflow", mock.Anything, "", "test", "hello-world-9tql2-test").Return(&v1alpha1.Workflow{
+-		ObjectMeta: metav1.ObjectMeta{Name: "hello-world-9tql2-test", Namespace: "test"},
++		ObjectMeta: metav1.ObjectMeta{Name: "hello-world-9tql2-test", Namespace: "test", Labels: map[string]string{common.LabelKeyControllerInstanceID: "my-instanceid"}},
+ 		Spec: v1alpha1.WorkflowSpec{
+ 			Entrypoint: "my-entrypoint",
+ 			Templates: []v1alpha1.Template{
+@@ -972,6 +975,126 @@ func TestDeleteWorkflow(t *testing.T) {
+ 		_, err := server.DeleteWorkflow(ctx, &workflowpkg.WorkflowDeleteRequest{Name: "@latest", Namespace: "workflows"})
+ 		require.NoError(t, err)
+ 	})
++	t.Run("Preconditions", func(t *testing.T) {
++		client := auth.GetWfClient(ctx).(*v1alpha.Clientset)
++		const name = "hello-world-9tql2-test"
++		const namespace = "test"
++		liveUID := ktypes.UID("6522aff1-1e01-11ea-b443-42010aa80074")
++		uid := ktypes.UID("91066a6c-1ddc-11ea-b443-42010aa80099")
++		resourceVersion := "123"
++		preconditions := &metav1.Preconditions{UID: &uid, ResourceVersion: &resourceVersion}
++		client.PrependReactor("delete", "workflows", func(action ktesting.Action) (bool, runtime.Object, error) {
++			deleteAction := action.(ktesting.DeleteAction)
++			opts := deleteAction.GetDeleteOptions()
++			assert.Equal(t, preconditions, opts.Preconditions)
++			assert.NotNil(t, opts.PropagationPolicy)
++			if uid == liveUID {
++				return false, nil, nil
++			}
++			return true, nil, apierrors.NewConflict(action.GetResource().GroupResource(), deleteAction.GetName(), fmt.Errorf("UID precondition failed"))
++		})
++		req := &workflowpkg.WorkflowDeleteRequest{
++			Name: name, Namespace: namespace, DeleteOptions: k8sproto.DeleteOptionsFrom(&metav1.DeleteOptions{Preconditions: preconditions}),
++		}
++		_, err := server.DeleteWorkflow(ctx, req)
++		assert.Equal(t, codes.AlreadyExists, status.Code(err))
++		wf, err := client.ArgoprojV1alpha1().Workflows(namespace).Get(ctx, name, metav1.GetOptions{})
++		require.NoError(t, err)
++		assert.Equal(t, liveUID, wf.UID)
++
++		uid = liveUID
++		resourceVersion = wf.ResourceVersion
++		_, err = server.DeleteWorkflow(ctx, req)
++		require.NoError(t, err)
++		_, err = client.ArgoprojV1alpha1().Workflows(namespace).Get(ctx, name, metav1.GetOptions{})
++		require.True(t, apierrors.IsNotFound(err))
++
++		// The archive lookup still succeeds, but Kubernetes no longer has the workflow.
++		_, err = server.DeleteWorkflow(ctx, req)
++		assert.Equal(t, codes.NotFound, status.Code(err))
++
++		req.Name = "not-found"
++		_, err = server.DeleteWorkflow(ctx, req)
++		assert.Equal(t, codes.NotFound, status.Code(err))
++	})
++}
++
++func TestForceDeleteWorkflowPreconditions(t *testing.T) {
++	for _, tc := range []struct {
++		name               string
++		mismatch           bool
++		replaceBeforePatch bool
++	}{
++		{name: "mismatched UID", mismatch: true},
++		{name: "replacement between lookup and patch", replaceBeforePatch: true},
++		{name: "matching preconditions"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			server, ctx := getWorkflowServer(t)
++			client := auth.GetWfClient(ctx).(*v1alpha.Clientset)
++			const name = "hello-world-9tql2-test"
++			const namespace = "test"
++			wfClient := client.ArgoprojV1alpha1().Workflows(namespace)
++			wf, err := wfClient.Get(ctx, name, metav1.GetOptions{})
++			require.NoError(t, err)
++			uid, resourceVersion := wf.UID, wf.ResourceVersion
++			if tc.mismatch {
++				uid = "different-uid"
++			}
++			client.ClearActions()
++			client.PrependReactor("patch", "workflows", func(action ktesting.Action) (bool, runtime.Object, error) {
++				patch := action.(ktesting.PatchAction)
++				assert.Equal(t, ktypes.JSONPatchType, patch.GetPatchType())
++				assert.JSONEq(t, fmt.Sprintf(`[{"op":"test","path":"/metadata/uid","value":%q},{"op":"test","path":"/metadata/resourceVersion","value":%q},{"op":"add","path":"/metadata/finalizers","value":null}]`, uid, resourceVersion), string(patch.GetPatch()))
++				if tc.replaceBeforePatch {
++					replacement := wf.DeepCopy()
++					replacement.UID = "replacement-uid"
++					replacement.Finalizers = []string{"test/finalizer"}
++					require.NoError(t, client.Tracker().Update(action.GetResource(), replacement, namespace))
++					return false, nil, nil // Let the fake apply the JSON patch to the replacement.
+```
+
+**File**: `ui/e2e/tests/workflow-resubmit-delete.spec.ts` (modified, +24/-6)
+```diff
+@@ -1,5 +1,5 @@
+ import {expect, test} from '../fixtures/test';
+-import {echoWorkflow} from '../fixtures/workflows';
++import {echoWorkflow, sleepWorkflow} from '../fixtures/workflows';
+ 
+ test('resubmits a workflow from the details page', async ({api, workflowDetailsPage}) => {
+     const name = await api.submitWorkflow(echoWorkflow());
+@@ -19,11 +19,6 @@ test('resubmits a workflow from the details page', async ({api, workflowDetailsP
+ });
+ 
+ test('deletes a workflow from the list', async ({api, confirmDialog, workflowListPage}) => {
+-    // With the archive, the list serves a completed workflow from the archive,
+-    // labelled as if it were no longer in the cluster, so Delete never removes
+-    // it from the cluster.
+-    test.fixme(await api.archiveEnabled(), 'deleting an archived workflow from the list leaves it in the cluster: https://github.com/argoproj/argo-workflows/issues/17651');
+-
+     const name = await api.submitWorkflow(echoWorkflow());
+     await api.waitForPhase(name, 'Succeeded');
+ 
+@@ -35,6 +30,29 @@ test('deletes a workflow from the list', async ({api, confirmDialog, workflowLis
+     await workflowListPage.rowCheckbox(name).check();
+     await workflowListPage.bulkAction('Delete').click();
+     await confirmDialog.ok.click();
++    if (await api.archiveEnabled()) {
++        await expect(confirmDialog.container).toContainText('Do you also want to delete them from the Archived Workflows database?');
++        await confirmDialog.ok.click();
++    }
+ 
+     await expect(workflowListPage.row(name)).toBeHidden();
+ });
++
++test('stays on workflow details when live deletion fails', async ({api, page, confirmDialog, workflowDetailsPage}) => {
++    const name = await api.submitWorkflow(sleepWorkflow());
++    await api.waitForPhase(name, 'Running');
++
++    await page.route('**/api/v1/workflows/**', async route => {
++        if (route.request().method() === 'DELETE' && new URL(route.request().url()).pathname.endsWith('/' + name)) {
++            await route.fulfill({status: 403, json: {code: 7, message: 'Deletion denied for this test'}});
++        } else {
++            await route.continue();
++        }
++    });
++    await workflowDetailsPage.goto(name);
++    await workflowDetailsPage.operation('Delete').click();
++    await confirmDialog.ok.click();
++
++    await expect(page.getByText('Deletion denied for this test', {exact: false})).toBeVisible();
++    expect(await workflowDetailsPage.currentWorkflowName()).toBe(name);
++});
+```
+
+**File**: `ui/src/shared/services/workflow-service.test.ts` (modified, +7/-0)
+```diff
+@@ -4,6 +4,7 @@
+ import {firstValueFrom, of} from 'rxjs';
+ 
+ import {Workflow} from '../models';
++import requests from './requests';
+ import {WorkflowsService} from './workflows-service';
+ 
+ jest.mock('./requests');
+@@ -24,6 +25,12 @@ describe('workflow service', () => {
+ 
+     afterEach(() => jest.restoreAllMocks());
+ 
++    test('delete keeps the existing URL when no UID was supplied', async () => {
++        const request = jest.spyOn(requests, 'delete').mockImplementation(() => Promise.resolve({body: {}}) as any);
++        await service.delete('hello-world', 'argo');
++        expect(request.mock.calls).toEqual([['api/v1/workflows/argo/hello-world']]);
++    });
++
+     test('getArtifactLogsUrl', () => {
+         expect(service.getArtifactLogsPath(workflow('hello-world', 'argo', 'test-uid'), 'test-node', 'test-container', false)).toBe(
+             'artifact-files/argo/workflows/hello-world/test-node/outputs/test-container-logs'
+```
+
+**File**: `ui/src/shared/services/workflows-service.ts` (modified, +15/-2)
+```diff
+@@ -187,8 +187,21 @@ export const WorkflowsService = {
+         return requests.put(`api/v1/workflows/${namespace}/${name}/terminate`).then(res => res.body as Workflow);
+     },
+ 
+-    delete(name: string, namespace: string): Promise<WorkflowDeleteResponse> {
+-        return requests.delete(`api/v1/workflows/${namespace}/${name}`).then(res => res.body as WorkflowDeleteResponse);
++    delete(name: string, namespace: string, uid?: string): Promise<WorkflowDeleteResponse> {
++        const query = uid ? `?deleteOptions.preconditions.uid=${encodeURIComponent(uid)}` : '';
++        return requests.delete(`api/v1/workflows/${namespace}/${name}${query}`).then(res => res.body as WorkflowDeleteResponse);
++    },
++
++    async deleteLive(workflow: Workflow): Promise<void> {
++        const {name, namespace, uid} = workflow.metadata;
++        try {
++            await WorkflowsService.delete(name, namespace, uid);
++        } catch (reason) {
++            // The selected live workflow is already gone (404) or its name was reused (409).
++            if (reason?.status !== 404 && reason?.status !== 409) {
++                throw reason;
++            }
++        }
+     },
+ 
+     deleteArchived(uid: string, namespace: string): Promise<WorkflowDeleteResponse> {
+```
+
+**File**: `ui/src/workflows/components/workflow-details/workflow-details.tsx` (modified, +8/-5)
+```diff
+@@ -206,15 +206,18 @@ export function WorkflowDetails({history, location, match}: RouteComponentProps<
+                                 .then(async yes => {
+                                     if (!yes) return;
+ 
++                                    let deletionFailed = false;
++                                    const reportDeleteError = (err: Error) => {
++                                        deletionFailed = true;
++                                        setError(err);
++                                    };
+                                     const allPromises = [];
+-                                    if (isWorkflowInCluster(workflow)) {
+-                                        allPromises.push(services.workflows.delete(workflow.metadata.name, workflow.metadata.namespace).catch(setError));
+-                                    }
++                                    allPromises.push(services.workflows.deleteLive(workflow).catch(reportDeleteError));
+                                     if (isArchivedWorkflow(workflow) && (globalDeleteArchived || !isWorkflowInCluster(workflow))) {
+-                                        allPromises.push(services.workflows.deleteArchived(workflow.metadata.uid, workflow.metadata.namespace).catch(setError));
++                                        allPromises.push(services.workflows.deleteArchived(workflow.metadata.uid, workflow.metadata.namespace).catch(reportDeleteError));
+                                     }
+                                     await Promise.all(allPromises);
+-                                    if (error !== null) {
++                                    if (deletionFailed) {
+                                         return;
+                                     }
+ 
+```
+
+**File**: `ui/src/workflows/components/workflows-toolbar/workflows-toolbar.test.tsx` (added, +86/-0)
+```diff
+@@ -0,0 +1,86 @@
++import {fireEvent, render, waitFor} from '@testing-library/react';
++import {NotificationType} from 'argo-ui/src/components/notifications/notifications';
++import {createMemoryHistory} from 'history';
++import React from 'react';
++
++import {Context} from '../../../shared/context';
++import {archivalStatus, Workflow} from '../../../shared/models';
++import requests from '../../../shared/services/requests';
++import {OperationDisabled} from '../../../shared/workflow-operations-map';
++import {WorkflowsToolbar} from './workflows-toolbar';
++
++describe('bulk workflow delete', () => {
++    const liveURL = 'api/v1/workflows/argo/example?deleteOptions.preconditions.uid=selected-uid';
++    const archiveURL = 'api/v1/archived-workflows/selected-uid?namespace=argo';
++
++    afterEach(() => jest.restoreAllMocks());
++
++    function mockDelete(status?: number) {
++        return jest.spyOn(requests, 'delete').mockImplementation(url => {
++            if (url === liveURL && status) {
++                return Promise.reject({status}) as any;
++            }
++            return Promise.resolve({body: {}}) as any;
++        });
++    }
++
++    function workflow(name: string, uid: string, persisted = false): Workflow {
++        return {
++            metadata: {name, namespace: 'argo', uid, labels: persisted ? {[archivalStatus]: 'Persisted'} : {}},
++            spec: {entrypoint: 'example', templates: [{name: 'example'}]}
++        };
++    }
++
++    async function deleteSelected(deleteArchive: boolean, workflows = [workflow('example', 'selected-uid', true)]) {
++        const confirm = jest.fn().mockResolvedValueOnce(true).mockResolvedValueOnce(deleteArchive);
++        const show = jest.fn();
++        const loadWorkflows = jest.fn();
++        const {getByRole} = render(
++            <Context.Provider value={{popup: {confirm, prompt: jest.fn()}, notifications: {show}, navigation: null, history: createMemoryHistory()}}>
++                <WorkflowsToolbar
++                    selectedWorkflows={new Map(workflows.map(wf => [wf.metadata.uid, wf]))}
++                    disabledActions={{} as OperationDisabled}
++                    clearSelection={jest.fn()}
++                    loadWorkflows={loadWorkflows}
++                />
++            </Context.Provider>
++        );
++        fireEvent.click(getByRole('button', {name: 'DELETE'}));
++        await waitFor(() => expect(loadWorkflows).toHaveBeenCalledTimes(1));
++        return {show, confirm};
++    }
++
++    it('deletes the live copy of a persisted workflow even when keeping its archive record', async () => {
++        const request = mockDelete();
++        await deleteSelected(false);
++        expect(request.mock.calls).toEqual([[liveURL]]);
++    });
++
++    it.each([undefined, 404, 409, 403, 500])('deletes the archive independently of the live result (%s)', async status => {
++        const request = mockDelete(status);
++        const {show} = await deleteSelected(true);
++        expect(request.mock.calls).toEqual([[liveURL], [archiveURL]]);
++        expect(show.mock.calls.filter(([notification]) => notification.type === NotificationType.Error)).toHaveLength(status === 403 || status === 500 ? 1 : 0);
++        expect(show).toHaveBeenCalledWith(expect.objectContaining({type: NotificationType.Success}));
++    });
++
++    it.each([404, 409])('ignores an absent live copy when retaining the archive (%s)', async status => {
++        const request = mockDelete(status);
++        const {show} = await deleteSelected(false);
++        expect(request.mock.calls).toEqual([[liveURL]]);
++        expect(show).not.toHaveBeenCalledWith(expect.objectContaining({type: NotificationType.Error}));
++    });
++
++    it('deletes unlabelled workflows without an archive prompt', async () => {
++        const request = mockDelete();
++        const {confirm} = await deleteSelected(false, [workflow('example', 'selected-uid')]);
++        expect(confirm).toHaveBeenCalledTimes(1);
++        expect(request.mock.calls).toEqual([[liveURL]]);
++    });
++
++    it('deletes mixed selections even when one live delete fails', async () => {
++        const request = mockDelete(403);
++        await deleteSelected(true, [workflow('example', 'selected-uid', true), workflow('other', 'other-uid')]);
++        expect(request.mock.calls).toEqual([[liveURL], [archiveURL], ['api/v1/workflows/argo/other?deleteOptions.preconditions.uid=other-uid']]);
++    });
++});
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #18236** (2026-12-23): fix: only open a sync database session when a database is configured (cherry-pick #17889 for 4.1) (@argo-cd-cherry-pick-bot[bot])
-- **PR #18235** (2026-12-23): chore(deps): update module github.com/tidwall/gjson to v1.22.1 (main) (@renovate[bot])
-- **PR #18233** (closed): chore(deps): update module github.com/aws/aws-sdk-go-v2/credentials to v1.22.3 (main) - autoclosed (@renovate[bot])
-- **PR #18231** (2026-12-23): chore(deps): update module github.com/aws/aws-sdk-go-v2/config to v1.34.3 (main) (@renovate[bot])
-- **PR #18230** (2026-12-23): chore(deps): update dependency minimatch to v11.0.22 (main) (@renovate[bot])
-- **PR #18224** (2026-12-22): fix(validate): accept placeholders in DAG task names (cherry-pick #17705 for 4.0) (@Joibel)
+- **PR #18262** (closed): chore(deps): update dependency webpack to v5.114.3 (main) (@renovate[bot])
+- **PR #18260** (2026-12-24): chore(deps): update codecov/codecov-action action to v7.2.0 (main) (@renovate[bot])
+- **PR #18259** (2026-12-23): test(sync): add the fixtures TestUnusedLocksAreDroppedFromMap needs on 4.1 (@Joibel)
+- **PR #18257** (2026-12-24): chore(deps): update module github.com/prometheus/common to v0.75.0 (main) (@renovate[bot])
+- **PR #18256** (2026-12-23): test: reduce contention in TestSaveAndDeleteTokenConcurrent (@Joibel)
+- **PR #18250** (closed): chore(deps): update module k8s.io/client-go to v11 (main) - autoclosed (@renovate[bot])
 
 ---
 
@@ -1882,71 +1960,31 @@ Co-authored-by: Claude Opus 4.8 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(sync): move throttler and lock fixtures into testdata
+## X. controller): label artifact GC pods with the instance ID label key
 
 **RULE**:
-When implementing operations in `workflow/sync/multi_throttler_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `workflow/controller/artifact_gc.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0168a346`: test(sync): move throttler and lock fixtures into testdata. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3cea0e8f`: controller): label artifact GC pods with the instance ID label key. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `workflow/sync/multi_throttler_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `workflow/controller/artifact_gc.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		wfv1.MustUnmarshalWorkflow("@testdata/multi_throttler/running-a.yaml"),
-		wfv1.MustUnmarshalWorkflow("@testdata/multi_throttler/running-b.yaml"))
+		pod.Labels[common.LabelKeyControllerInstanceID] = v
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		wfv1.MustUnmarshalWorkflow(`
-apiVersion: argoproj.io/v1alpha1
-kind: Workflow
-metadata:
-  labels:
-    workflows.argoproj.io/phase: Running
-  name: a
-  namespace: default
-spec:
-  entrypoint: whalesay
-  templates:
-  - name: whalesay
-    container:
-      image: docker/whalesay:latest
-      command: [cowsay]
-      args: ["hello world"]
-status:
-  phase: Running
-  startedAt: "2020-06-19T17:37:05Z"
-`),
-		wfv1.MustUnmarshalWorkflow(`
-apiVersion: argoproj.io/v1alpha1
-kind: Workflow
-metadata:
-  labels:
-    workflows.argoproj.io/phase: Running
-  name: b
-  namespace: default
-spec:
-  entrypoint: whalesay
-  templates:
-  - name: whalesay
-    container:
-      image: docker/whalesay:latest
-      command: [cowsay]
-      args: ["hello world"]
-status:
-  phase: Running
-  startedAt: "2020-06-19T17:37:05Z"
-`))
+		pod.Labels[common.EnvVarInstanceID] = v
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0168a346` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3cea0e8f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

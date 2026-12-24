@@ -21620,3 +21620,6 @@
 | `CYCLE-20261224-BUSP` | `2026-12-24T17:33:37.321Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15782` | Yes (`a2f25694...`) |
 | `CYCLE-20261224-C5L5` | `2026-12-24T17:33:51.305Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15783` | Yes (`06e0ca78...`) |
 | `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T17:34:42.284Z` | `dicklesworthstone-destructive_command_guard` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-005EF1FB` [Domain I] | Yes (`fe654d97...`) |
+| `CYCLE-20261224-TWGB` | `2026-12-24T17:47:39.275Z` | `Qwen/Qwen3-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-8b-learnings.md` | Yes (`672a89f5...`) |
+| `CYCLE-20261224-U1JC` | `2026-12-24T17:47:45.864Z` | `InsertKoinIO/koin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15784` | Yes (`fefd165e...`) |
+| `CYCLE-20261224-U48R` | `2026-12-24T17:47:49.371Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15785` | Yes (`6fa4961b...`) |

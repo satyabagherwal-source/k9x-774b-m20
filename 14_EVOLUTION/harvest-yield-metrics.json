@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T17:33:51.321Z",
-  "total_cycles_completed": 20289,
-  "total_learnings_persisted": 20289,
-  "total_rules_promoted": 17071,
+  "last_updated": "2026-12-24T17:47:49.384Z",
+  "total_cycles_completed": 20292,
+  "total_learnings_persisted": 20292,
+  "total_rules_promoted": 17073,
   "history": [
-    {
-      "timestamp": "2026-12-23T21:15:43.810Z",
-      "repository": "SupersonicLabs/Julia-1",
-      "learningId": "learn-huggingface-supersoniclabs-julia-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T21:15:47.397Z",
-      "repository": "FalkorDB/FalkorDB",
-      "learningId": "learn-github-falkordb-falkordb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T21:15:55.566Z",
-      "repository": "siderolabs/talos",
-      "learningId": "learn-github-siderolabs-talos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T21:32:09.685Z",
       "repository": "apple/LensVLM-9B",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-24T17:33:51.321Z",
       "repository": "ytsaurus/ytsaurus",
       "learningId": "learn-github-ytsaurus-ytsaurus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T17:47:39.289Z",
+      "repository": "Qwen/Qwen3-8B",
+      "learningId": "learn-huggingface-qwen-qwen3-8b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T17:47:45.878Z",
+      "repository": "InsertKoinIO/koin",
+      "learningId": "learn-github-insertkoinio-koin",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T17:47:49.384Z",
+      "repository": "argoproj/argo-workflows",
+      "learningId": "learn-github-argoproj-argo-workflows",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

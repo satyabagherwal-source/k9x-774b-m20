@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T17:34:46.118Z",
+  "last_updated": "2026-12-24T17:48:01.317Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-24T16:54:50.825Z",
@@ -98,7 +98,7 @@
       "staged_for_review": 1
     },
     "argoproj-argo-workflows-learnings.md": {
-      "processed_at": "2026-12-23T10:01:13.169Z",
+      "processed_at": "2026-12-24T17:47:56.202Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2583,7 +2583,7 @@
       "staged_for_review": 0
     },
     "hf-qwen-qwen3-8b-learnings.md": {
-      "processed_at": "2026-12-19T19:20:10.796Z",
+      "processed_at": "2026-12-24T17:47:53.568Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4683,7 +4683,7 @@
       "staged_for_review": 0
     },
     "insertkoinio-koin-learnings.md": {
-      "processed_at": "2026-12-12T07:07:05.688Z",
+      "processed_at": "2026-12-24T17:47:54.402Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5293,7 +5293,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 13494,
+  "total_dossiers_evaluated": 13497,
   "total_canonical_promoted": 1195,
-  "total_staged_for_review": 9955
+  "total_staged_for_review": 9957
 }

@@ -21653,3 +21653,6 @@ Every entry in this ledger must capture:
 | `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `d1c5b176` | Multi-dimensional audit evidence | 2026-12-24T17:33:37.330Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `6beda50d` | Multi-dimensional audit evidence | 2026-12-24T17:33:51.312Z |
 | `learn-dom-i-005ef1fb` | `project://dicklesworthstone-destructive_command_guard` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md` | 2026-12-24T17:34:42.284Z |
+| `learn-huggingface-qwen-qwen3-8b` | `https://huggingface.co/Qwen/Qwen3-8B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-24T17:47:39.282Z |
+| `learn-github-insertkoinio-koin` | `https://github.com/InsertKoinIO/koin` | `992804d6` | Multi-dimensional audit evidence | 2026-12-24T17:47:45.871Z |
+| `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `c77d93ca` | Multi-dimensional audit evidence | 2026-12-24T17:47:49.377Z |

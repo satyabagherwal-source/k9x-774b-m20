@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T17:33:51.326Z",
+  "last_updated": "2026-12-24T17:47:49.388Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1610,14 +1610,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
-      "content_hash": "e8a960c7da2d748d87872034aed10b13bb9bdd1022ac23c9bdad25b61a9a4247",
-      "verified_at": "2026-12-19T19:19:48.439Z",
+      "content_hash": "672a89f57bcac0de47b894b2e3b7f8e77da0afb42a2ccd423c52fe36fff54e5e",
+      "verified_at": "2026-12-24T17:47:39.292Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T19:19:48.439Z"
+      "last_updated": "2026-12-24T17:47:39.292Z"
     },
     "google/vit-base-patch16-224": {
       "repository": "google/vit-base-patch16-224",
@@ -8991,14 +8991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-workflows",
-      "content_hash": "505214c09b6a8c17bfe61f034ac1f29f5adc484109cc75596b3714f95d29f102",
-      "verified_at": "2026-12-23T09:52:40.363Z",
+      "content_hash": "6fa4961b528e5926be28ac074873791a94ec5b45ec3ce6ec3c396bff664ca3c1",
+      "verified_at": "2026-12-24T17:47:49.387Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T09:52:40.363Z"
+      "last_updated": "2026-12-24T17:47:49.387Z"
     },
     "postgresml/postgresml": {
       "repository": "postgresml/postgresml",
@@ -9966,14 +9966,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-insertkoinio-koin",
-      "content_hash": "67d0c199ab7448984ccf32bb336ea5aa315907e532cde708e7c6bd77a3ebe23b",
-      "verified_at": "2026-12-12T07:06:50.386Z",
+      "content_hash": "fefd165e266aeaf1a5c451077c56ca3ebccfe0b80e31241515469e26a26f7380",
+      "verified_at": "2026-12-24T17:47:45.881Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T07:06:50.386Z"
+      "last_updated": "2026-12-24T17:47:45.881Z"
     },
     "actions/actions-runner-controller": {
       "repository": "actions/actions-runner-controller",

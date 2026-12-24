@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Qwen/Qwen3-8B",
   "source_version": "hf-qwen-qwen3-8b",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T19:19:48.909Z",
+  "timestamp": "2026-12-24T17:47:39.692Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B) (Revision: `hf-qwen-qw`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T19:19:48.909Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T17:47:39.692Z`  
 > **Learning ID**: `learn-huggingface-qwen-qwen3-8b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-qwen-qwen3-8b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T19:19:47.225Z  
+> **Harvest Timestamp**: 2026-12-24T17:47:38.256Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 5206068 downloads | 1580 likes
+- **Stars / Engagement**: 4671433 downloads | 1589 likes
 
 ---
 
