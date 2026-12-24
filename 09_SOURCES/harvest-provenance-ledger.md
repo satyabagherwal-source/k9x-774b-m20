@@ -21508,3 +21508,6 @@ Every entry in this ledger must capture:
 | `learn-github-i18next-react-i18next` | `https://github.com/i18next/react-i18next` | `e4109d64` | Multi-dimensional audit evidence | 2026-12-24T02:38:41.937Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `b27de1cf` | Multi-dimensional audit evidence | 2026-12-24T02:38:48.577Z |
 | `learn-dom-h-2f93a9b2` | `project://i18next-react-i18next` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md` | 2026-12-24T02:39:25.020Z |
+| `learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-12-24T02:52:58.104Z |
+| `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `3f41593f` | Multi-dimensional audit evidence | 2026-12-24T02:53:00.468Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `8b64fdf2` | Multi-dimensional audit evidence | 2026-12-24T02:53:07.952Z |

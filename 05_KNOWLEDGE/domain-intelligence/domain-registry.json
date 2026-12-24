@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T02:39:27.841Z",
+  "last_updated": "2026-12-24T02:53:18.634Z",
   "total_records": 4714,
   "domains": {
     "A": {
@@ -12824,8 +12824,8 @@
       "title": "Research & Knowledge Intelligence: DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-co.md",
       "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
-      "content_hash": "ce22cbd6821ea1096e2fd36d17d9c88933da307a5062535c42bc134c44e1b2ad",
-      "created_at": "2026-12-19T04:58:14.345Z"
+      "content_hash": "758a0e29b3d76731ac8c75f8e4244e857b4b4024d3d3aa4dc2cbcc77ae31a33c",
+      "created_at": "2026-12-24T02:52:58.589Z"
     },
     "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-core-invariants",
@@ -12842,8 +12842,8 @@
       "title": "Research & Knowledge Intelligence: hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-co.md",
       "repository": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings",
-      "content_hash": "229f4df2ff213e0d625b81ec0e851484c4f84d5dc18a62b156dab50acb6c5833",
-      "created_at": "2026-12-19T04:58:33.072Z"
+      "content_hash": "81f29e2a9022cdb27dce9d6d3708690d8717552f75d057b27f16d9fc16f2ebae",
+      "created_at": "2026-12-24T02:53:15.569Z"
     },
     "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-learnings-core-invaria",
@@ -17637,8 +17637,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "1a353cc0bb2443afc86b199e819327d3ffa74808e06b1a2035ac71df1f43fa44",
-      "created_at": "2026-12-22T20:57:17.975Z"
+      "content_hash": "d5bd3e71ed827f81f4c7e1b810463c88c38210e8d2b493b0841622e53881d4d3",
+      "created_at": "2026-12-24T02:53:08.914Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -17748,8 +17748,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "502694e77be334da6b044b991be38a0fc4f24c05f856832a7e878950e53d5e5b",
-      "created_at": "2026-12-22T20:57:27.194Z"
+      "content_hash": "dbfeb91ade3489ebf4f7cf4bab468cca3596a958714341784a1b1f0cf3d38eb6",
+      "created_at": "2026-12-24T02:53:18.634Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",
@@ -23104,8 +23104,8 @@
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "repository": "GitoxideLabs/gitoxide",
-      "content_hash": "307a7ff60d2cc955da811bd0fa79307a6d75e947776eff7121e49c5c70acccdc",
-      "created_at": "2026-12-23T11:15:37.830Z"
+      "content_hash": "3783047b2b4360a9acb4d5e867d5dd77f52cabff12fd14e013ef8e13d55834aa",
+      "created_at": "2026-12-24T02:53:01.437Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants",
@@ -23122,8 +23122,8 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-learnings-architecture-intelligence-gitoxidelabs-gitoxide-.md",
       "repository": "gitoxidelabs-gitoxide-learnings",
-      "content_hash": "ac9ef638a50ad73256288724ba57bd73ff5930a0016595f50ab303ac29b3c24b",
-      "created_at": "2026-12-23T11:20:36.805Z"
+      "content_hash": "0e7e785c1b1f00e5176fe66492c881ac28502f15f943ab31c0558f542b14344e",
+      "created_at": "2026-12-24T02:53:14.113Z"
     },
     "DOM-J-C5E210D6": {
       "record_id": "DOM-J-C5E210D6",

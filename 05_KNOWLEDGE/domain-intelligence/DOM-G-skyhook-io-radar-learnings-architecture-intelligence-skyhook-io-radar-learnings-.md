@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T20:57:26.556Z",
+  "timestamp": "2026-12-24T02:53:17.979Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-skyhook-io-radar-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [skyhook-io-radar-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T20:57:26.556Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T02:53:17.979Z`  
 > **Learning ID**: `LEARN-EVO-skyhook-io-radar-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from skyhook-io-radar-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source**: github ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
-> **Source Version**: `6b80a2cd`  
+> **Source Version**: `8b64fdf2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T20:57:15.146Z  
+> **Timestamp**: 2026-12-24T02:53:05.944Z  
 > **Learning ID**: `learn-github-skyhook-io-radar`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T20:57:15.140Z  
+> **Harvest Timestamp**: 2026-12-24T02:53:05.938Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4530 stars
+- **Stars / Engagement**: 4540 stars
 
 ---
 
@@ -125,6 +125,51 @@ export function InlineVariants() {
       <EmptyState variant="inline" tone="filtered" icon={Funnel} headline="No events in the last 15m" />
     </div>
   )
+}
+
+```
+
+### Core Architecture Module: `cmd/desktop/state_file.go`
+```
+package main
+
+import (
+	"errors"
+	"os"
+	"path/filepath"
+)
+
+// desktopStatePath is where Desktop keeps a small value of its own between
+// launches. Empty when the home folder is unknown.
+func desktopStatePath(name string) string {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return ""
+	}
+	return filepath.Join(home, ".radar", name)
+}
+
+// writeDesktopState replaces the file in one step, so a quit or crash midway
+// leaves the previous value.
+func writeDesktopState(path, text string) error {
+	if path == "" {
+		return errors.New("home folder unknown")
+	}
+	dir := filepath.Dir(path)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
+	}
+	tmp, err := os.CreateTemp(dir, filepath.Base(path)+".*.tmp")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(tmp.Name())
+	_, werr := tmp.WriteString(text + "\n")
+	cerr := tmp.Close()
+	if err := errors.Join(werr, cerr); err != nil {
+		return err
+	}
+	return os.Rename(tmp.Name(), path)
 }
 
 ```
@@ -2232,110 +2277,6 @@ func Page(members []Member, after string, limit int) (page []Member, more bool) 
 
 ```
 
-### Core Architecture Module: `internal/poll/state.go`
-```
-package poll
-
-import (
-	"encoding/json"
-	"errors"
-	"os"
-	"path/filepath"
-	"sync"
-	"time"
-)
-
-// State is what a local Radar remembers about the poll, in ~/.radar/poll.json.
-// A shared Radar keeps none: one viewer's "Not now" must not hide the poll
-// from everyone else, so each browser keeps that state instead.
-type State struct {
-	ShownAt        time.Time `json:"shownAt,omitzero"`
-	NeverAt        time.Time `json:"neverAt,omitzero"`
-	SubmittedRound string    `json:"submittedRound,omitempty"`
-	SubmittedAt    time.Time `json:"submittedAt,omitzero"`
-}
-
-// Store serializes read-modify-write cycles. Several tabs can dismiss, record
-// a showing and submit at nearly the same moment.
-type Store struct {
-	mu   sync.Mutex
-	path string
-}
-
-func NewStore(path string) *Store {
-	return &Store{path: path}
-}
-
-// DefaultPath is ~/.radar/poll.json, or "" when there is no home directory.
-func DefaultPath() string {
-	home, err := os.UserHomeDir()
-	if err != nil {
-		return ""
-	}
-	return filepath.Join(home, ".radar", "poll.json")
-}
-
-func (s *Store) Load() State {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	return s.loadLocked()
-}
-
-// Update applies fn to the current state and saves the result.
-func (s *Store) Update(fn func(*State)) error {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	st := s.loadLocked()
-	fn(&st)
-	return s.saveLocked(st)
-}
-
-func (s *Store) loadLocked() State {
-	if s.path == "" {
-		return State{}
-	}
-	data, err := os.ReadFile(s.path)
-	if err != nil {
-		return State{}
-	}
-	var st State
-	if err := json.Unmarshal(data, &st); err != nil {
-		return State{}
-	}
-	return st
-}
-
-func (s *Store) saveLocked(st State) error {
-	if s.path == "" {
-		return errors.New("no home directory to save poll state in")
-	}
-	dir := filepath.Dir(s.path)
-	if err := os.MkdirAll(dir, 0o755); err != nil {
-		return err
-	}
-	data, err := json.MarshalIndent(st, "", "  ")
-	if err != nil {
-		return err
-	}
-	// A unique temp file per write: two processes sharing ~/.radar (the CLI
-	// and the desktop app) must not clobber each other's half-written file.
-	tmp, err := os.CreateTemp(dir, "poll-*.json.tmp")
-	if err != nil {
-		return err
-	}
-	defer os.Remove(tmp.Name())
-	if _, err := tmp.Write(data); err != nil {
-		tmp.Close()
-		return err
-	}
-	if err := tmp.Close(); err != nil {
-		return err
-	}
-	return os.Rename(tmp.Name(), s.path)
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -2363,224 +2304,1148 @@ func (s *Store) saveLocked(st State) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6b80a2cd` (2026-12-21)
-**Commit Message**: docs: refresh the Radar README with a local quick start and light and dark screenshots (#3387)
+### Incident Patch 1: `141ddc36` (2026-12-23)
+**Commit Message**: Pod debug: choose a permission profile, and stop a debug container (#3413)
 
-## Description
+Radar's **Debug** could not trace processes or read files of an app that
+runs as a non-root user: `ls /proc/1/root` said "Permission denied" and
+`strace -p 1` said "Operation not permitted". A debug container also
+kept running after its terminal closed, with no way to end it from
+Radar. Now the dialog lets people choose what the container may do, and
+the Pod's page can stop it.
 
-[Read the updated
-README](https://github.com/skyhook-io/radar/blob/docs/readme-refresh/README.md)
+**What changes**
 
-The README leads with how to run Radar locally, what it does with
-cluster data, and what comes with the open-source project.
+- The dialog has a **Permission profile** select:
+- **Automatic** (preselected) sends the same request as before, and
+still steps down to restricted settings where Pod Security requires
+them.
+- **General** runs as root with `SYS_PTRACE`, so it can trace processes
+and read the target container's files. On a Pod with `hostPID` the
+dialog warns that this reaches the node.
+- **Restricted** runs as a non-root user with no extra permissions,
+using the target's own user when the Pod sets one. It can read and trace
+the target only when their user and group match.
+- A chosen profile is sent once and never replaced by a weaker one. If a
+cluster policy refuses it, the dialog stays open, says that nothing was
+added to the Pod 
 
-- Follow a stalled checkout rollout through Issues, Topology and
-Timeline, then see how an agent can diagnose it with the same evidence
-over read-only MCP.
-- Find views by task and see Home, Architecture, Applications and
-Timeline in the reader’s preferred color scheme.
-- Keep the full “Why Radar?” explanation, including air-gapped use,
-large clusters, opt-in reporting and shared access with Helm.
-
-## Type of change
-
-- [x] Documentation update
-
-## How has this been tested?
-
-- Checked 133 local references, including section anchors, linked
-documentation and image paths.
-- Compared the rendered README against main in Chromium and WebKit.
-Verified all four light and dark screenshot pairs and checked for broken
-images and horizontal overflow.
-- Ran `git diff --check origin/main...HEAD`. Skipped application tests
-and the app visual-test suite because only 
-
-**File**: `README.md` (modified, +101/-46)
+**File**: `deploy/helm/radar/README.md` (modified, +1/-1)
 ```diff
-@@ -1,13 +1,13 @@
- # Radar
+@@ -1207,7 +1207,7 @@ Disabled by default for security:
+ |---------|-------|-------------|
+ | Secrets | `rbac.secrets: true` | View secrets in resource list without auth or Radar Cloud. Also granted by `rbac.helm` (Helm stores releases in Secrets). With auth or Radar Cloud this setting does nothing: under `rbac.secretAccess: auto` the ServiceAccount gets cluster-wide `get/list/watch` on all Secrets anyway, and every Secret read is re-checked against the requesting user's own RBAC. `rbac.secretAccess: none` or `manual` removes it. |
+ | Terminal | `rbac.podExec: true` | Shell access to pods without auth. With auth or Radar Cloud on, shells run as each signed-in person and need their own `pods/exec`, not this |
+-| Pod Debug | A namespaced grant to `update` core `pods/ephemeralcontainers`, in addition to terminal access and `get pods` | Add an ephemeral toolbox container and open its terminal |
++| Pod Debug | A namespaced grant to `update` core `pods/ephemeralcontainers`, in addition to terminal access and `get pods` | Add an ephemeral toolbox container and open its terminal, as root with process tracing if Radar has sign-in, the person chooses it and no policy refuses |
+ | Port Forward | `rbac.portForward: true` | Radar's own tunnels to services it reads. Radar running in a pod tunnels only to Hubble and Calico Goldmane, when a NetworkPolicy or routing blocks their Service; a Radar reading this cluster through a kubeconfig (`rbacOnly`) also tunnels to Prometheus, Caretta, Argo CD, Kubecost and Agent Substrate. People can't port-forward through Radar running in a pod |
+ | Logs | `rbac.podLogs: true` | View pod logs (**enabled by default**) |
+ | Helm Write | `rbac.helm: true` | Install/upgrade/rollback/uninstall Helm releases. Installs with auth and Cloud off: grants Radar's ServiceAccount create/update/patch/delete on all resource types, since Helm runs as it. Under auth or cloud-mode Helm runs as the signed-in user, so the ServiceAccount gets no write grant; instead two ClusterRoles are emitted for people, which Radar Cloud binds through `cloud.defaultRbac` (cluster-wide, or per namespace with `rbac.namespaces`): `radar-helm`, bound to owner and member, with create/update/patch/delete on CRDs, Namespaces, StorageClasses, CSIDrivers, VolumeAttachments, PriorityClasses, RuntimeClasses and PodDisruptionBudgets (deleting a CRD deletes every object of that kind); and `radar-helm-admin`, bound to owner only, with the same verbs on RBAC objects, webhook configurations, ValidatingAdmissionPolicies and their bindings, and APIServices. It has no `bind` or `escalate`, so RBAC writes can't grant what the owner lacks, but a mutating webhook can rewrite Pods as they are created, kube-system too unless the provider protects it, and validating webhook and policy writes can remove those admission controls, so treat owners as cluster administrators. Separately, without `rbac.namespaces` the default `edit` binding lets members (and owners) act as Radar's own ServiceAccount, which can impersonate any user or group |
+```
+
+**File**: `deploy/helm/radar/files/impersonation-ceiling.yaml` (modified, +1/-1)
+```diff
+@@ -413,7 +413,7 @@ capabilities:
+   # Terminals, MCP exec_pod and the file browser go through pods/exec:
+   # WebSocket first (get), SPDY fallback (create) (pkg/k8score/exec.go:49,
+   # pkg/remotecommand/remotecommand.go:17,21, internal/server/copy.go:81).
+-  # Pod debug containers (pkg/k8score/ephemeral.go:95). CNPG sessions and
++  # Pod debug containers (pkg/k8score/ephemeral.go:116). CNPG sessions and
+   # backend signals (internal/cnpg/sessions.go:49). Radar sends no attach
+   # requests, and port-forward stays off.
+   shell:
+```
+
+**File**: `docs/authentication.md` (modified, +10/-0)
+```diff
+@@ -226,6 +226,16 @@ Two things still hold on a shared listener without authentication:
+    - connecting the cluster to Radar Cloud, which outlasts the request, needs an
+      explicit acknowledgement.
  
--**The missing open-source Kubernetes UI, with a built-in MCP server for your AI agent.**
--<br>Single binary. No account required. Free forever.
-+**The missing Kubernetes interface for humans and agents.**
-+<br>Open source. Single binary. No account required. Free forever.
++**Pod Debug** needs `create pods/exec` and `update pods/ephemeralcontainers`.
++The chart's default values don't give them to Radar's ServiceAccount; binding
++them, or `rbac.helm: true`, does, and a kubeconfig identity may already have
++them. Everyone who reaches Radar can then start a debug container, with the
++Automatic or Restricted profile only: Radar refuses General here, since in a Pod
++with `hostPID` it can read the node's files and trace its processes. Everyone
++who can open a terminal in a running debug container can also stop it, whoever
++started it. Radar refuses to start node debug here too. `--disable-exec` turns
++all of this off. Removing a node debug Pod works in every case.
++
+ **Before turning sign-in off**, or disconnecting a release from Radar Cloud,
+ check two Helm values. With sign-in and Radar Cloud off, everyone who reaches
+ Radar acts as its ServiceAccount, and `rbac.helm: true` then gives that account
+```
+
+**File**: `docs/in-cluster.md` (modified, +12/-0)
+```diff
+@@ -510,6 +510,8 @@ For a selected Pod, Radar checks named exec and ephemeral-container update permi
  
--🌐 **[radarhq.io](https://radarhq.io)** · [Docs](https://radarhq.io/docs) · [Benchmarks](https://radarhq.io/benchmark) · [Releases](https://github.com/skyhook-io/radar/releases) · [Slack](https://radarhq.io/slack)
-+**[Quick start](#quick-start)** · [radarhq.io](https://radarhq.io) · [Docs](https://radarhq.io/docs) · [Benchmarks](https://radarhq.io/benchmark) · [Releases](https://github.com/skyhook-io/radar/releases) · [Slack](https://radarhq.io/slack)
+ To open a fresh shell in an existing container, open the Pod and choose **Open terminal** under **Running debug containers**. This requires Pod read and exec access. Closing the tab and opening it again uses the same container.
  
--Radar shows you what's broken in a Kubernetes cluster, why, and what changed: issues, topology, a timeline of events and resource changes, Helm, GitOps, traffic, audit, and upgrade impact. Your AI agent reads the same cluster data and relationships through Radar's MCP server, and Radar can run an AI investigation for you with the agent CLI you already use. It runs on your laptop as a `kubectl` plugin or desktop app, or in-cluster with Helm.
-+Radar's **dashboard** and built-in **MCP server** share one live graph of your cluster. When a rollout stalls, [follow the failing Pod](#topology) back to its Deployment, [inspect the diff](#timeline), or [ask your agent](#ai-agents-mcp-server-and-ai-investigations) what changed.
++The container keeps running until you choose **Stop** there, its main program exits, or the Pod is deleted. Kubernetes has no call to stop one, so Radar runs a short command inside it, with the same access as a terminal, and signals only processes it can prove belong to that container. It sends no signal to the app. A debugger that ends without detaching can crash the app, so quit it before you stop its container. Radar refuses to stop a container when it sees a debugger or tracer in it attached to the app, but it can miss one, for example in a privileged container that manages its own cgroups. When Radar can't stop a container, it says why. Usually the image has no shell, or the container was added without a target and its main program ignores the signals, as busybox `sh` does. Radar also refuses when a `privileged` or `SYS_ADMIN` container could have joined the app's namespaces and cgroup, and Radar can't tell the two apart.
++
+ The **Debug** action launches a throwaway container (ephemeral container on a pod, or a privileged pod on a node) using `busybox:latest` by default. If the built-in restricted Pod Security Standard rejects the default pod debug container, Radar retries with a restricted-compatible Linux security context using the target/pod non-root UID, or UID `65532` by default, so custom images used in restricted namespaces must work as a non-root user. In air-gapped or private-registry clusters where the default image can't be pulled, point it at a reachable mirror:
  
--<a href="https://www.producthunt.com/products/radar-7?embed=true&utm_source=badge-top-post-badge&utm_medium=badge&utm_campaign=badge-radar-42edb7b0-e388-4fa8-9ba5-4876c2c0d638" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=1130618&theme=neutral&period=daily" alt="Radar - The missing open-source Kubernetes UI | Product Hunt" width="250" height="54" /></a>
-+Run Radar locally as a `kubectl` plugin or desktop app, or [in-cluster with Helm](#in-cluster-deployment).
+ ```yaml
+@@ -520,6 +522,16 @@ debug:
  
- [![CI](https://github.com/skyhook-io/radar/actions/workflows/ci.yml/badge.svg)](https://github.com/skyhook-io/radar/actions/workflows/ci.yml)
- [![CodeQL](https://github.com/skyhook-io/radar/actions/workflows/codeql.yml/badge.svg)](https://github.com/skyhook-io/radar/actions/workflows/codeql.yml)
-@@ -20,101 +20,138 @@ Radar shows you what's broken in a Kubernetes cluster, why, and what changed: is
- <details>
- <summary><b>Table of contents</b></summary>
+ Radar doesn't attach image-pull secrets to debug containers or pods — ephemeral containers inherit the target pod's, and node debug pods rely on the `default` namespace's ServiceAccount / node registry config — so the image must be pullable without Radar supplying credentials.
  
--- [Why Radar?](#why-radar) · [Debugging in the UI](#debugging-in-the-ui)
--- [AI agents: MCP server and AI investigations](#ai-agents-mcp-server-and-ai-investigations) — Connect your agent · AI investigations · Benchmarks
--- [Installation](#installation)
--- [Usage](#usage)
--- [Views](#views) — Issues · Topology · Resources · Image Filesystem · Timeline · Helm · Compare · TLS · GitOps · Traffic · Metrics · Capacity · GPUs · Cost · Audit · Network path · Upgrade impact · RBAC · Auth
--- [Supported Resources & Integrations](#supported-resources--integrations)
--- [Keyboard Shortcuts](#keyboard-shortcuts)
--- [Security](#security)
--- [Community and support](#community-and-support)
--- [Development](#development) · [Contributing](#contributing)
-+- [Quick start](#quick-start) · [Why Radar?](#why-radar) · [Debugging in the UI](#debugging-in-the-ui)
-+- [AI agents](#ai-agents-mcp-server-and-ai-investigations) · [Connect your agent](#connect-your-agent) · [AI investigations](#ai-investigations) · [Benchmarks](#benchmarks)
-+- [Installation](#installation) · [Usage and flags](#usage) · [Keyboard shortcuts](#keyboard-shortcuts)
-+- [Views](#views)
-+  - **Debugging** · [Issues](#issues) · [Topology](#topology) · [Resources](#resources) · [Image filesystem](#image-filesystem-viewer) · [Timeline](#timeline)
-+  - **Delivery** · [Applications](#applications) · [Helm](#helm) · [Compare resources](#compare-resources) · [GitOps](#gitops)
-+  - **Networking** · [Traffic](#traffic) · [Network path](#network-path-diagnose) · [TLS](#tls-certificate-management)
-+  - **Operations** · [Metrics](#workload-metrics) · [Capacity](#capacity-karpenter--kueue) · [GPUs](#gpus) · [Cost](#cost-insights) · [Audit](#cluster-audit) · [Upgrade impact](#kubernetes-upgrade-impact)
-+  - **Security** · [Image vulnerabilities](#vulnerabilities-in-deployed-images) · [RBAC](#access-control-rbac-visibility) · [Authentication](#authentication)
-+- [Supported resources and integrations](#supported-resources--integrations) · [Security](#security)
-+- [Community and support](#community-and-support) · [Development](#development) · [Contributing](#contributing)
++When you debug a Pod, **Permission profile** sets what the debug container may do:
++
++| Profile | What it sets | Use it to |
++|---|---|---|
++| Automatic (default) | Nothing extra. If the restricted Pod Security Standard rejects that, the Restricted settings | Open a shell next to the container and check its network |
++| General | The root user and the `SYS_PTRACE` capability | Trace processes and read files of a container that doesn't run as root. Its files are under `/proc/<pid>/root`, where `<pid>` is one of its processes: `1`, unless the Pod sets `shareProcessNamespace` or `hostPID` |
++| Restricted | The target's non-root user if the Pod sets one, otherwise user `65532`. No capabilities and no privilege escalation. The Pod's seccomp profile, or the runtime's default if the Pod sets none or `Unconfined` | Debug where a policy refuses the others, or in a Pod that sets `runAsNonRoot`. When its user and group match the target's, as they usually do if the Pod sets both, it can read the target's files, and trace it if the node allows `ptrace` |
++
++Namespaces that enforce the baseline or restricted Pod Security Standard refuse General. Radar then shows the refusal and adds nothing to the Pod: it never falls back from a profile you chose. Unlike `kubectl debug --profile=general`, General always runs as root, because an added capability has no effect for a non-root user. In a Pod with `hostPID` it reaches every process on the node and, through them, the node's files. A debug container keeps running after you close its terminal, until you stop it, and anyone who may exec into the Pod can use it. To see the target's processes, the container runtime must support targeting a container. A Radar that others can reach without sign-in refuses General, and node debug too. A profile doesn't add tools such as `strace`: choose an image that has them. Radar's log has a line for each request it acts on, with the debug container's name, profile and outcome.
++
+ ### CRD Permissions
  
- </details>
+ Radar reads CRDs from many popular tools. Common CRD groups can be toggled individually:
+```
+
+**File**: `internal/auth/middleware.go` (modified, +10/-0)
+```diff
+@@ -262,6 +262,10 @@ type AuditActionDetails struct {
+ 	RequestedName string
+ 	SelectedUID   string
+ 	Node          string
++	// DebugContainer names the ephemeral container a request asked to add or
++	// stop, and Profile is the permission profile it asked for when adding.
++	DebugContainer string
++	Profile        string
+ 	// File is a file a write targets; Directory and Bytes describe it.
+ 	// Never the file's contents.
+ 	Directory string
+@@ -296,6 +300,12 @@ func AuditLogAction(r *http.Request, details AuditActionDetails) {
+ 	if details.Node != "" {
+ 		line += fmt.Sprintf(" node=%q", details.Node)
+ 	}
++	if details.DebugContainer != "" {
++		line += fmt.Sprintf(" debugContainer=%q", details.DebugContainer)
++	}
++	if details.Profile != "" {
++		line += fmt.Sprintf(" profile=%q", details.Profile)
++	}
+ 	if details.File != "" {
+ 		line += fmt.Sprintf(" dir=%q file=%q bytes=%d", details.Directory, details.File, details.Bytes)
+ 	}
+```
+
+**File**: `internal/auth/middleware_test.go` (modified, +14/-11)
+```diff
+@@ -966,27 +966,30 @@ func TestAuditLogActionOptionalFieldsAreGeneric(t *testing.T) {
+ 	base := `[audit] user="local-kubeconfig" groups=[] action="example" path="/api/example" kind="ConfigMap" api_group="" ns="shop" name="web" container="app" variable="TOKEN" source="test" outcome="done"`
+ 	code := 0
+ 	for _, tc := range []struct {
+-		name          string
+-		executable    string
+-		argumentCount int
+-		commandHash   string
+-		code          *int
+-		duration      time.Duration
+-		dir           string
+-		file          string
+-		bytes         int64
+-		suffix        string
++		name           string
++		executable     string
++		argumentCount  int
++		commandHash    string
++		code           *int
++		duration       time.Duration
++		dir            string
++		file           string
++		bytes          int64
++		profile        string
++		debugContainer string
++		suffix         string
+ 	}{
+ 		{name: "unset"},
+ 		{name: "command metadata", executable: "printf", argumentCount: 1, commandHash: "digest", suffix: ` executable="printf" argumentCount=1 commandHash="digest"`},
+ 		{name: "zero exit", code: &code, suffix: ` exitCode=0`},
+ 		{name: "duration", duration: time.Second, suffix: ` duration=1s`},
+ 		{name: "file", dir: "/data", file: "a.txt", bytes: 3, suffix: ` dir="/data" file="a.txt" bytes=3`},
++		{name: "profile", profile: "general", debugContainer: "debug-1", suffix: ` debugContainer="debug-1" profile="general"`},
+ 		{name: "all", executable: "true", commandHash: "digest", code: &code, duration: time.Second, suffix: ` executable="true" argumentCount=0 commandHash="digest" exitCode=0 duration=1s`},
+ 	} {
+ 		t.Run(tc.name, func(t *testing.T) {
+ 			output.Reset()
+-			AuditLogAction(request, AuditActionDetails{Kind: "ConfigMap", Action: "example", Namespace: "shop", Name: "web", Container: "app", Variable: "TOKEN", Source: "test", Outcome: "done", Executable: tc.executable, ArgumentCount: tc.argumentCount, CommandHash: tc.commandHash, ExitCode: tc.code, Duration: tc.duration, Directory: tc.dir, File: tc.file, Bytes: tc.bytes})
++			AuditLogAction(request, AuditActionDetails{Kind: "ConfigMap", Action: "example", Namespace: "shop", Name: "web", Container: "app", Variable: "TOKEN", Source: "test", Outcome: "done", Executable: tc.executable, ArgumentCount: tc.argumentCount, CommandHash: tc.commandHash, ExitCode: tc.code, Duration: tc.duration, Directory: tc.dir, File: tc.file, Bytes: tc.bytes, Profile: tc.profile, DebugContainer: tc.debugContainer})
+ 			_, line, found := strings.Cut(output.String(), "[audit]")
+ 			if !found || "[audit]"+strings.TrimSuffix(line, "\n") != base+tc.suffix {
+ 				t.Fatalf("line=%q want=%q", output.String(), base+tc.suffix)
+```
+
+**File**: `internal/k8s/capabilities.go` (modified, +7/-2)
+```diff
+@@ -158,8 +158,9 @@ type Capabilities struct {
+ 	// doesn't impersonate (sign-in off, or user-token mode).
+ 	Impersonation *ImpersonationCapability `json:"impersonation,omitempty"`
+ 	// NodeDebug is whether the node terminal can run: Radar creates its debug
+-	// pod in default and execs into it. Constrained impersonation only; absent
+-	// otherwise, where the node terminal follows exec.
++	// pod in default and execs into it. Set under constrained impersonation, and
++	// false on a shared Radar without sign-in; absent otherwise, where the node
++	// terminal follows exec.
+ 	NodeDebug *bool `json:"nodeDebug,omitempty"`
+ 	// Reasons says why each false capability above is false, keyed by its
+ 	// JSON name ("exec", "workloadWrites.deployments"). Constrained
+@@ -255,6 +256,10 @@ type FeatureCapabilities struct {
+ 	// names.
+ 	IssueCorrelation bool `json:"issueCorrelation"`
+ 	PodDebugAccess   bool `json:"podDebugAccess"`
++	// POST /api/pods/{namespace}/{name}/debug accepts {profile}; an older Radar
++	// ignores it and starts an Automatic container.
++	PodDebugProfiles bool `json:"podDebugProfiles"`
++	PodDebugStop     bool `json:"podDebugStop"`    // POST /api/pods/{namespace}/{name}/debug/stop
+ 	PodEnvironment   bool `json:"podEnvironment"`  // GET /api/pods/{namespace}/{name}/environment
+ 	PolicyResource   bool `json:"policyResource"`  // GET /api/policy/resource/{kind}/{namespace}/{name}
+ 	WorkloadHistory  bool `json:"workloadHistory"` // GET /api/workloads/{kind}/{namespace}/{name}/history
+```
+
+**File**: `internal/resourceactions/catalog.go` (modified, +3/-1)
+```diff
+@@ -95,6 +95,7 @@ const (
+ 	// Pod interactive, debug, file, env, and port-forward sessions.
+ 	ActionPodExec              ActionID = "core/Pod/exec"
+ 	ActionPodDebug             ActionID = "core/Pod/debug"
++	ActionPodDebugStop         ActionID = "core/Pod/debug-stop"
+ 	ActionPodUploadFile        ActionID = "core/Pod/upload-file"
+ 	ActionPodEditFile          ActionID = "core/Pod/edit-file"
+ 	ActionPodSaveFile          ActionID = "core/Pod/save-file"
+@@ -276,9 +277,10 @@ func registerExistingCatalog(r *Registry) error {
+ 		catalogEntry(FamilyNode, nodeTarget, "debug"),
+ 		catalogEntry(FamilyNode, nodeTarget, "debug-cleanup"),
  
- <p align="center">
--  <img src="docs/screenshot.png" alt="Radar home view for one cluster: pod, deployment and node health, resource utilization, topology, Helm releases, timeline, traffic, and unhealthy workloads" width="800">
-+  <picture>
-+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/home-dark.webp">
-+    <img src="docs/screenshots/hom
+-		// Pod interactive, debug, file, env, and port-forward sessions (8) + Pod eviction (1).
++		// Pod interactive, debug, file, env, and port-forward sessions (9) + Pod eviction (1).
+ 		catalogEntry(FamilyPodSession, podTarget, "exec"),
+ 		catalogEntry(FamilyPodSession, podTarget, "debug"),
++		catalogEntry(FamilyPodSession, podTarget, "debug-stop"),
+ 		catalogEntry(FamilyPodSession, podTarget, "upload-file"),
+ 		catalogEntry(FamilyPodSession, podTarget, "edit-file"),
+ 		catalogEntry(FamilyPodSession, podTarget, "save-file"),
 ```
 
 ---
 
-### Incident Patch 2: `79f67623` (2026-12-21)
-**Commit Message**: fix(k8s-ui): type-check in consumers without strictNullChecks (#3383)
+### Incident Patch 2: `15af2721` (2026-12-23)
+**Commit Message**: fix(keda): show pause states the way KEDA applies them (#3420)
 
-## Description
+Radar's pause state for KEDA ScaledObjects and ScaledJobs was often
+wrong, and its pages disagreed, because each matched only some of KEDA's
+pause annotations and values.
 
-`@skyhook-io/k8s-ui` ships its TypeScript source, so consumers compile
-it with their own settings. Version 1.25.0 fails to type-check in a
-Next.js app that has `strict: false`:
+On a test cluster with KEDA 2.21.1, main showed:
 
-- **`ApplicationDetail`, `WorkloadView`:** without `strictNullChecks`,
-checking `extraViews` / `extraTabs` doesn't narrow the props union, so
-the select callback only accepts built-in views. The calls that pass a
-host's own view now cast the callback.
-- **`CreateResourceDialog`:** `!result.ok` doesn't narrow the result
-there; `result.ok === false` does.
-- **`K8sResourceNode`:** the Argo CD and Flux logos were used as plain
-strings. Next.js imports images as objects, so they now go through the
-existing `assetUrl()` helper. Without it the logos would also fail to
-load.
+- a paused ScaledJob (`paused: "True"`) as a green **Active**, and as a
+healthy **Succeeded** in Applications
+- a workload held at a fixed replica count as `Ready` / `healthy` in AI
+summaries, with a link to an HPA that KEDA had deleted
+- a scale-in-only pause as plain **Paused**
+- after a resume KEDA hadn't processed: **Paused**, with advice to
+remove an annotation that was already gone
+- a red "1 failing" condition on healthy scalers, because `Paused=False`
+counted as a failure
 
-No behavior change in Radar itself.
+## What changes
 
-## Type of change
+The list, detail pages, topology and AI summaries now share one rule
+that follows KEDA's own code. Applications uses it for ScaledJobs.
 
-- [x] Bug fix (non-breaking change that fixes an issue)
+- **States:** Paused, Scale-in paused, Scale-out paused, Scale-in/out
+paused, plus **Pause requested** and **Resume requested** while KEDA
+hasn't confirmed the change.
+- **Notice on the detail page:** says what is paused, at how many
+replicas, and which annotations to remov
 
-## How has this been tested?
-
-- k8s-ui `tsc` passes, and so do the 5,298 web tests related to the
-changed files.
-- With these changes applied to 1.25.0, the Next.js app type-checks and
-its production build passes.
-
-**File**: `packages/k8s-ui/src/components/applications/ApplicationDetail.tsx` (modified, +5/-2)
+**File**: `docs/integrations.md` (modified, +27/-1)
 ```diff
-@@ -186,6 +186,9 @@ export type ApplicationView = "overview" | "deploys" | "topology" | "history";
+@@ -472,7 +472,7 @@ Radar has first-class renderers for **AWS (CAPA)**, **GCP (CAPG)**, and **Azure
+ - Polling interval and cooldown period
+ - Trigger list with type and metadata
+ - Generated HPA name
+-- Pause state detection (supports all 3 annotation variants)
++- Pause state, and whether KEDA has confirmed it (see [Pause states](#keda-pause-states))
  
- /** A built-in view, or the id of one of the host's `extraViews`. */
- export type ApplicationDetailView = ApplicationView | (string & {});
-+// Hosts with extraViews pass this callback. Consumers that compile this source
-+// without strictNullChecks can't narrow the props union to it, hence the casts.
-+type SelectDetailView = (view: ApplicationDetailView, options?: { replace?: boolean }) => void;
+ <p align="center">
+   <img src="screenshots/integrations/keda-scaledobject-detail.png" alt="ScaledObject Detail" width="800">
+@@ -481,6 +481,7 @@ Radar has first-class renderers for **AWS (CAPA)**, **GCP (CAPG)**, and **Azure
  
- /** A host-supplied app tab. Extra tabs follow the built-ins and Cost by default, before `viewOrder` is applied. */
- export interface ApplicationExtraView {
-@@ -609,7 +612,7 @@ export function ApplicationDetail({
-   const setView = useCallback(
-     (view: ApplicationDetailView) => {
-       setInternalCostSelected(false);
--      if (extraViews && onSelectView) onSelectView(view);
-+      if (extraViews && onSelectView) (onSelectView as SelectDetailView)(view);
-       else if (onSelectView && isBuiltInApplicationView(view)) onSelectView(view);
-       else if (!onSelectView) {
-         if (waitingForWorkload) onSelectWorkload?.(null);
-@@ -693,7 +696,7 @@ export function ApplicationDetail({
-       return;
-     }
-     if (selectedWorkload || costSelected || !resolvedView || resolvedView === requestedView) return;
--    if (extraViews && onSelectView) onSelectView(resolvedView, { replace: true });
-+    if (extraViews && onSelectView) (onSelectView as SelectDetailView)(resolvedView, { replace: true });
-     else if (onSelectView && isBuiltInApplicationView(resolvedView)) onSelectView(resolvedView, { replace: true });
-     else if (!onSelectView) setInternalView(resolvedView);
-   }, [costSelected, extraViews, hostKeyIsStale, onSelectView, onSelectWorkload, requestedView, resolvedView, selectedWorkload, selectedWorkloadKey, unavailable, selectionLoading]);
-```
-
-**File**: `packages/k8s-ui/src/components/shared/CreateResourceDialog.tsx` (modified, +1/-1)
-```diff
-@@ -251,7 +251,7 @@ export function CreateResourceDialog({
-       // every path out of this function has to leave it in a sane state — the
-       // ones that return early below would otherwise strand it on screen.
-       setImporting(null)
--      if (!result.ok) {
-+      if (result.ok === false) { // not !result.ok: consumers without strictNullChecks don't narrow on it
-         setSuccess(null)
-         setError(result.message)
-         return
-```
-
-**File**: `packages/k8s-ui/src/components/topology/K8sResourceNode.tsx` (modified, +6/-2)
-```diff
-@@ -27,8 +27,12 @@ import { Tooltip } from '../ui/Tooltip'
- import { Badge } from '../ui/Badge'
- import { AuditBadgeTooltip, type AuditBadgeMessage } from '../audit/AuditBadgeTooltip'
- import { SEVERITY_TEXT_CLASS } from '../checks/severity'
--import argoCdLogo from '../../assets/gitops/argocd.png'
--import fluxLogo from '../../assets/gitops/flux.svg'
-+import argoCdLogoAsset from '../../assets/gitops/argocd.png'
-+import fluxLogoAsset from '../../assets/gitops/flux.svg'
-+import { assetUrl } from '../../utils/asset-url'
+ **ScaledJob Detail View:**
+ - Status conditions
++- Pause state, and whether KEDA has confirmed it
+ - Job target reference
+ - Scaling strategy (default, custom, accurate, eager)
+ - Success/failure limits
+@@ -499,6 +500,31 @@ Radar has first-class renderers for **AWS (CAPA)**, **GCP (CAPG)**, and **Azure
+   <br><em>ScaledObject Resource Browser — Status, target workload, trigger count, and replica range</em>
+ </p>
+ 
++### KEDA pause states
 +
-+const argoCdLogo = assetUrl(argoCdLogoAsset)
-+const fluxLogo = assetUrl(fluxLogoAsset)
++Radar reads KEDA's pause annotations the way KEDA does. The resource list, detail pages, topology and AI summaries all use the same rule. Applications uses it for ScaledJobs: a confirmed pause shows as Paused unless the latest Job is running, failed or can't be scheduled.
++
++| Annotation (`autoscaling.keda.sh/…`) | Effect |
++|---|---|
++| `paused` | Stops scaling and keeps the current replicas. A ScaledJob starts no new Jobs. |
++| `paused-replicas: "N"` | Stops scaling and holds the workload at N. It pauses whatever its value, even next to `paused: "false"`. ScaledObject only. |
++| `paused-scale-in`, `paused-scale-out` | Stop one direction only (KEDA 2.18 and later). During a scale-out pause triggers can't start Pods from 0. KEDA can still raise the workload to its minimum, but not from 0 while a trigger is active or when `idleReplicaCount` is set. ScaledObject only. |
++
++A value that isn't a boolean, such as `yes` or an empty string, counts as true for `paused` and the two one-way annotations. KEDA 2.12 pauses on `paused` whatever its value, even `"false"`; Radar follows the newer rule.
++
++| Status | Meaning |
++|---|---|
++| Paused | KEDA confirmed the pause. AI summaries add a held count: `Paused at 3 replicas`, or `Paused, 3 replicas requested` while KEDA's status doesn't record that count. Some KEDA versions, including 2.18 and 2.19, can leave out a count the workload already runs. |
++| Scale-in paused, Scale-out paused, Scale-in/out paused | KEDA confirmed a one-way pause. |
++| Pause requested | The annotation is set, but KEDA's status doesn't confirm it yet. AI summaries add a requested count. |
++| Resume requested | No annotation pauses scaling any more, but KEDA still reports `Paused=True`. |
++
++`Ready=False` shows the failure instead of the pause, and an active fallback shows as Fallback. Once KEDA reports a full pause, Radar ignores the Fallback condition, because a fallback no longer changes the replica count. The detail page explains the pause in every case.
++
++KEDA sets the same `Paused=True` for a full and a one-way pause, so switching between them reads as confirmed before KEDA has acted. On KEDA 2.18 and 2.19, going from a one-way pause to `paused: "true"` never takes effect, whether you add it or replace the one-way annotation: KEDA keeps scaling and its HPA stays. Remove both annotations, wait until the status is no longer paused, then set `paused: "true"` again.
++
++KEDA sometimes keeps `Paused=True` after a resume although it is acting on its triggers again ([kedacore/keda#6982](https://github.com/kedacore/keda/issues/6982), reported up to 2.20.1). Radar shows Resume requested there. If the ScaledObject's Last Active keeps updating, KEDA is checking its triggers; its HPA shows the current scaling.
++
+ ### Supported CRDs
  
- // Get actionable tooltip content for health issues
- function getIssueTooltip(issue: string | undefined): React.ReactNode {
+ | CRD | Group | Topology | Detail View | AI Summary |
 ```
 
-**File**: `packages/k8s-ui/src/components/workload/WorkloadView.tsx` (modified, +4/-1)
+**File**: `docs/mcp.md` (modified, +2/-0)
 ```diff
-@@ -104,6 +104,9 @@ export type WorkloadTabType = typeof WORKLOAD_TABS[number]
- /** A built-in tab or a host-supplied tab ID. */
- export type WorkloadDetailTab = WorkloadTabType | (string & {})
- type TabType = WorkloadDetailTab
-+// Hosts with extraTabs pass this callback. Consumers that compile this source
-+// without strictNullChecks can't narrow the props union to it, hence the cast.
-+type SelectDetailTab = (tab: WorkloadDetailTab, options?: { replace?: boolean }) => void
+@@ -1683,6 +1683,8 @@ that provisioning, binding or mounting succeeded.
  
- function isBuiltInTab(tab: TabType): tab is WorkloadTabType {
-   return WORKLOAD_TABS.some((id) => id === tab)
-@@ -674,7 +677,7 @@ export function WorkloadView({
-   const activeTab = controlledTab ?? internalTab
-   const hasExtraTabs = extraTabs !== undefined
-   const notifyTabChange = useCallback((tab: TabType, options?: { replace?: boolean }) => {
--    if (hasExtraTabs) onTabChange?.(tab, options)
-+    if (hasExtraTabs) (onTabChange as SelectDetailTab | undefined)?.(tab, options)
-     else if (isBuiltInTab(tab)) onTabChange?.(tab, options)
-   }, [hasExtraTabs, onTabChange])
-   const handleSetTab = useCallback((tab: TabType) => {
+ A KEDA ScaledObject summary's `target` includes its API group, for example `Deployment (apps)/web`. Missing or empty target kind and API version default to `Deployment` and `apps/v1`; a `Rollout` target without an API version is reported as `Rollout (apps)/worker`.
+ 
++A paused ScaledObject or ScaledJob reports the pause in `status`: `Paused`, `Paused at 3 replicas`, `Scale-in paused`, `Scale-out paused` or `Scale-in/out paused`. `Paused, 3 replicas requested` means scaling is paused but KEDA hasn't recorded that count. `Pause requested`, `Pause requested at 5 replicas` and `Resume requested` mean KEDA hasn't confirmed the change. Its `summaryContext.health` is `neutral`. A failed check (`Ready=False`) is reported instead of any pause. An active fallback is reported as `Fallback` with `unhealthy` health, unless KEDA reports a full pause.
++
+ HPA `hpaSummary.metrics` matches current values to targets by source and selector. Targets without a current value have `status: missing`; unmatched observations have `status: status_only`. Core Namespace metric names use the HPA's namespace.
+ 
+ Resource context exposes routing direction through `exposedBy` (upstream
+```
+
+**File**: `internal/server/applications.go` (modified, +6/-6)
+```diff
+@@ -1404,6 +1404,8 @@ func addScaledJobWorkloads(ctx context.Context, cache *k8s.ResourceCache, namesp
+ 		if batch == nil {
+ 			batch = &appBatchSummary{}
+ 		}
++		pause := health.KEDAPauseOf(sj)
++		batch.Suspended = pause.Full && pause.Reported
+ 		add(sj, "ScaledJob", sj.GetNamespace(), sj.GetName(), sj.GetLabels(), sj.GetAnnotations(),
+ 			scaledJobPrimaryImage(sj), batchHealth(batch, scaledJobHealth(sj)), 0, 0, nil, nil, batch)
+ 	}
+@@ -1714,8 +1716,11 @@ func scaledJobPrimaryImage(sj *unstructured.Unstructured) string {
+ }
+ 
+ func scaledJobHealth(sj *unstructured.Unstructured) packages.Health {
++	if v, ok := health.KEDAScalerVerdict(sj); ok {
++		return levelToPackagesHealth(v.Level)
++	}
+ 	conditions, _, _ := unstructured.NestedSlice(sj.Object, "status", "conditions")
+-	var activeCond, readyCond, pausedCond map[string]any
++	var activeCond, readyCond map[string]any
+ 	for _, raw := range conditions {
+ 		condition, ok := raw.(map[string]any)
+ 		if !ok {
+@@ -1724,15 +1729,10 @@ func scaledJobHealth(sj *unstructured.Unstructured) packages.Health {
+ 		switch condition["type"] {
+ 		case "Active":
+ 			activeCond = condition
+-		case "Paused":
+-			pausedCond = condition
+ 		case "Ready":
+ 			readyCond = condition
+ 		}
+ 	}
+-	if pausedCond != nil && pausedCond["status"] == "True" {
+-		return packages.HealthNeutral
+-	}
+ 	if readyCond != nil {
+ 		switch readyCond["status"] {
+ 		case "False":
+```
+
+**File**: `internal/server/applications_scaledjob_test.go` (added, +65/-0)
+```diff
+@@ -0,0 +1,65 @@
++package server
++
++import (
++	"context"
++	"testing"
++	"time"
++
++	"github.com/skyhook-io/radar/internal/k8s"
++	"github.com/skyhook-io/radar/pkg/health"
++	"github.com/skyhook-io/radar/pkg/packages"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
++	"k8s.io/apimachinery/pkg/runtime"
++	"k8s.io/apimachinery/pkg/runtime/schema"
++	dynamicfake "k8s.io/client-go/dynamic/fake"
++	"k8s.io/client-go/kubernetes/fake"
++)
++
++func TestApplicationsPausedScaledJob(t *testing.T) {
++	scaledJob := func(name, ready, paused string) *unstructured.Unstructured {
++		return &unstructured.Unstructured{Object: map[string]any{
++			"apiVersion": "keda.sh/v1alpha1", "kind": "ScaledJob",
++			"metadata": map[string]any{"namespace": "shop", "name": name, "annotations": map[string]any{health.KEDAPausedAnnotation: "True"}},
++			"status": map[string]any{"conditions": []any{
++				map[string]any{"type": "Ready", "status": ready},
++				map[string]any{"type": "Active", "status": "True"},
++				map[string]any{"type": "Paused", "status": paused},
++			}},
++		}}
++	}
++	useTestResourceCache(t, fake.NewClientset())
++	gvr := schema.GroupVersionResource{Group: "keda.sh", Version: "v1alpha1", Resource: "scaledjobs"}
++	dyn := dynamicfake.NewSimpleDynamicClientWithCustomListKinds(runtime.NewScheme(), map[schema.GroupVersionResource]string{gvr: "ScaledJobList"},
++		scaledJob("paused", "True", "True"), scaledJob("requested", "True", "False"), scaledJob("failed", "False", "True"))
++	if err := k8s.InitTestDynamicResourceCache(dyn, []k8s.APIResource{{Group: gvr.Group, Version: gvr.Version, Name: gvr.Resource, Kind: "ScaledJob", Namespaced: true, IsCRD: true, Verbs: []string{"get", "list", "watch"}}}); err != nil {
++		t.Fatal(err)
++	}
++	t.Cleanup(k8s.ResetTestDynamicState)
++	dc := k8s.GetDynamicResourceCache()
++	if err := dc.EnsureWatching(gvr); err != nil || !dc.WaitForSync(gvr, 2*time.Second) {
++		t.Fatalf("cache not ready: %v", err)
++	}
++
++	type state struct {
++		health    packages.Health
++		suspended bool
++	}
++	got := map[string]state{}
++	add := func(_ any, _, _, name string, _, _ map[string]string, _ string, h packages.Health, _, _ int, _ *metav1.LabelSelector, _ *health.WorkloadRolloutActivity, batch *appBatchSummary) {
++		got[name] = state{h, batch.Suspended}
++	}
++	lastRunSucceeded := map[string]*appBatchSummary{"shop/paused": {LatestRunPhase: "Succeeded"}}
++	addScaledJobWorkloads(context.Background(), k8s.GetResourceCache(), []string{"shop"}, add, lastRunSucceeded)
++
++	want := map[string]state{
++		"paused":    {packages.HealthNeutral, true},
++		"requested": {packages.HealthNeutral, false},
++		"failed":    {packages.HealthUnhealthy, false},
++	}
++	for name, w := range want {
++		if got[name] != w {
++			t.Errorf("%s = %+v, want %+v", name, got[name], w)
++		}
++	}
++}
+```
+
+**File**: `packages/k8s-ui/src/components/applications/ApplicationDetail.test.tsx` (modified, +19/-0)
+```diff
+@@ -821,6 +821,25 @@ describe("ApplicationDetail shell", () => {
+     expect(html).not.toContain("canary/checkout-api");
+   });
+ 
++  it("ranks a paused batch workload above its last success but below a blocked or failed run", () => {
++    const row = (kind: string, name: string, latestRunPhase: string) => ({
++      kind, name, namespace: "prod", workload_class: "job" as const, health: "neutral", ready: 0, desired: 0, restarts: 0,
++      batch: { suspended: true, retainedRuns: 1, latestRunPhase },
++    });
++    const html = renderDetail({ app: { key: "batch", name: "batch", health: "neutral", workload_class: "job", workloads: [
++      row("ScaledJob", "paused-worker", "Succeeded"),
++      row("CronJob", "suspended-cron", "Succeeded"),
++      row("ScaledJob", "blocked-worker", "Scheduling blocked"),
++      row("CronJob", "failed-cron", "Failed"),
++    ] } });
++    const matrix = html.split("<tbody>")[1].split("<tr").slice(1);
++    const status = (name: string) => matrix.find((tr) => tr.includes(name))?.match(/Paused|Suspended|Scheduling blocked|Failed|Succeeded/)?.[0];
++    expect(status("paused-worker")).toBe("Paused");
++    expect(status("suspended-cron")).toBe("Suspended");
++    expect(status("blocked-worker")).toBe("Scheduling blocked");
++    expect(status("failed-cron")).toBe("Failed");
++  });
++
+   it("shows batch activity and injected operational issues on the application overview", () => {
+     const batchApp: AppRow = {
+       key: "app:prod:batch",
+```
+
+**File**: `packages/k8s-ui/src/components/applications/ApplicationDetail.tsx` (modified, +4/-1)
+```diff
+@@ -2543,9 +2543,12 @@ function workloadRuntimeStatus(workload: AppWorkload): {
+     return { label: "Running", health: "neutral" };
+   if (batch.latestRunPhase === "Failed" || batch.latestRunPhase === "Error")
+     return { label: "Failed", health: "unhealthy" };
++  if (batch.latestRunPhase === "Scheduling blocked")
++    return { label: "Scheduling blocked", health: "degraded" };
++  if (batch.suspended)
++    return { label: workload.kind === "ScaledJob" ? "Paused" : "Suspended", health: "neutral" };
+   if (batch.latestRunPhase === "Succeeded")
+     return { label: "Succeeded", health: "healthy" };
+-  if (batch.suspended) return { label: "Suspended", health: "neutral" };
+   return { label: "Idle", health: "neutral" };
+ }
+ 
+```
+
+**File**: `packages/k8s-ui/src/components/applications/ApplicationsView.tsx` (modified, +1/-20)
+```diff
+@@ -796,24 +796,5 @@ export function ApplicationsView({ entries: allEntries, variant, onSelect, title
+ }
+ 
+ function firstBatchSignal(rows: AppRow[]) {
+-  let best = null as ReturnType<typeof batchSignalForApp>
+-  const rank = (tone: string | undefined) => {
+-    switch (tone) {
+-      case 'rose':
+-        return 5
+-      case 'amber':
+-        return 4
+-      case 'sky':
+-        return 3
+-      case 'emerald':
+-        return 2
+-      default:
+-        return 0
+-    }
+-  }
+-  for (const row of rows) {
+-    const signal = batchSignalForApp(row)
+-    if (signal && rank(signal.tone) > rank(best?.tone)) best = signal
+-  }
+-  return best
++  return batchSignalForApp({ workloads: rows.flatMap((row) => row.workloads ?? []) })
+ }
+```
+
+**File**: `packages/k8s-ui/src/components/resources/ResourcesView.tsx` (modified, +2/-2)
+```diff
+@@ -1122,7 +1122,7 @@ const KNOWN_COLUMNS: Record<string, Column[]> = {
+   scaledobjects: [
+     { key: 'name', label: 'Name' },
+     { key: 'namespace', label: 'Namespace', width: 'w-36' },
+-    { key: 'status', label: 'Status', width: 'w-24' },
++    { key: 'status', label: 'Status', width: 'w-36' },
+     { key: 'target', label: 'Target', width: 'w-48', tooltip: 'Scale target workload' },
+     { key: 'replicas', label: 'Replicas', width: 'w-28', tooltip: 'Min-Max replica range' },
+     { key: 'triggerTypes', label: 'Trigger Types', width: 'w-40' },
+@@ -1559,7 +1559,7 @@ const KNOWN_COLUMNS: Record<string, Column[]> = {
+   scaledjobs: [
+     { key: 'name', label: 'Name' },
+     { key: 'namespace', label: 'Namespace', width: 'w-36' },
+-    { key: 'status', label: 'Status', width: 'w-24' },
++    { key: 'status', label: 'Status', width: 'w-36' },
+     { key: 'target', label: 'Job Target', width: 'w-48' },
+     { key: 'strategy', label: 'Strategy', width: 'w-28', tooltip: 'Controls how queue length and running or pending Jobs determine how many new Jobs KEDA creates' },
+     { key: 'triggerTypes', label: 'Trigger Types', width: 'w-40' },
+```
+
+---
+
+### Incident Patch 3: `1bc035e0` (2026-12-23)
+**Commit Message**: fix(desktop): offer only updates that have files for this install (#3416)
+
+## What was wrong
+
+Radar Desktop compared version numbers only. v1.24.2 is GitHub's latest
+release but has no desktop files, so every desktop user on an older
+version is offered it, clicks **Update Now** and gets an error. v1.20.3
+did the same for macOS only. It also happens for a while after every
+release, because the desktop files are published after the command-line
+ones.
+
+## What changes
+
+A desktop install is offered a release only when that release has the
+files this install needs:
+
+| Install | Needs |
+|---|---|
+| macOS, Windows, Linux tarball | its archive and
+`checksums-desktop.txt`, which is uploaded last |
+| the same, in a folder Radar can't write to | its archive |
+| AppImage | the `.AppImage` |
+| `.deb` / `.rpm` | both packages, because Radar can't tell which one it
+came from |
+
+When the newest release lacks them, Radar offers the newest earlier
+release that has them, if that is newer than what is running. Otherwise
+it offers nothing, and **Help > Check for Updates** says "No desktop
+update yet". Files still being uploaded don't count.
+
+| Radar | Before | After |
+|---|---|---|
+| 1.24.0 | <img
+src=
+
+**File**: `docs/configuration.md` (modified, +6/-4)
+```diff
+@@ -1697,13 +1697,16 @@ output) for plain text. URLs, tokens, and suggested commands remain unstyled.
+ ### What Radar sends
+ 
+ Until you connect a cluster to Cloud, Radar makes these outbound requests,
+-all to Skyhook, none containing your resources, logs or events:
++none containing your resources, logs or events. They go to Skyhook unless noted:
+ 
+ - **Update check** — to `releases.skyhook.io`, with the Radar version, OS/arch,
+   install method, whether it is running locally or in-cluster, and the
+   installation timestamp when Radar can determine it. Radar caches the release
+   result for one hour. Development builds skip the browser relay and use
+   release-only lookups when fetching release metadata.
++  When that host can't be reached, or the newest release has no file for your
++  Radar Desktop install, Radar reads the releases from `api.github.com`.
++  **Update Now** in Radar Desktop downloads from GitHub.
+ - **[Anonymous usage stats](usage-stats.md)**: once a day, strictly opt-in.
+ - **Cloud dialog copy** — only when you *open* the Cloud dialog, to fetch the
+   current terms shown in it. It names which kind of setup footer the dialog
+@@ -1739,9 +1742,8 @@ Disable automatic version checks with `--no-version-check`,
+ including Desktop launched from Finder or the Dock. These controls stop both
+ automatic release lookups and the in-cluster browser relay. Desktop's Help >
+ Check for Updates remains available and makes one fresh lookup when clicked,
+-including when automatic checks are disabled. It reports an available update,
+-an up-to-date installation or a lookup failure, and leaves the automatic-check
+-setting unchanged. `DO_NOT_TRACK` does not
++including when automatic checks are disabled. It reports what it found and
++leaves the automatic-check setting unchanged. `DO_NOT_TRACK` does not
+ change version checks; [usage stats](usage-stats.md) are controlled separately.
+ 
+ For Helm deployments, use the chart's existing environment-variable support:
+```
+
+**File**: `internal/updater/updater.go` (modified, +5/-16)
+```diff
+@@ -5,7 +5,6 @@ import (
+ 	"fmt"
+ 	"log"
+ 	"path/filepath"
+-	"runtime"
+ 	"strings"
+ 	"sync"
+ 
+@@ -76,6 +75,7 @@ func (u *Updater) StartDownload(parentCtx context.Context) error {
+ 
+ 	u.state = StateDownloading
+ 	u.progress = 0
++	u.version = ""
+ 	u.err = nil
+ 	u.assetPath = ""
+ 
+@@ -97,26 +97,15 @@ func (u *Updater) doDownload(ctx context.Context) {
+ 		u.mu.Unlock()
+ 	}()
+ 
+-	// Fetch latest release
+-	log.Printf("[updater] Fetching latest release...")
+-	release, err := version.FetchRelease(ctx)
++	log.Printf("[updater] Looking for the newest desktop release...")
++	release, asset, err := version.FetchDesktopUpdate(ctx)
+ 	if err != nil {
+-		u.setError(fmt.Errorf("fetch release: %w", err))
++		u.setError(err)
+ 		return
+ 	}
+-
+-	targetVersion := strings.TrimPrefix(release.TagName, "v")
+ 	u.mu.Lock()
+-	u.version = targetVersion
++	u.version = strings.TrimPrefix(release.TagName, "v")
+ 	u.mu.Unlock()
+-
+-	// Find matching desktop asset
+-	asset := version.FindDesktopAsset(release, runtime.GOOS, runtime.GOARCH)
+-	if asset == nil {
+-		u.setError(fmt.Errorf("no desktop build found for %s/%s in release %s",
+-			runtime.GOOS, runtime.GOARCH, release.TagName))
+-		return
+-	}
+ 	log.Printf("[updater] Found asset: %s (%d bytes)", asset.Name, asset.Size)
+ 
+ 	// Download to updates dir
+```
+
+**File**: `internal/version/desktop_release_test.go` (added, +217/-0)
+```diff
+@@ -0,0 +1,217 @@
++package version
++
++import (
++	"context"
++	"encoding/json"
++	"net/http"
++	"net/http/httptest"
++	"strings"
++	"testing"
++	"time"
++)
++
++var desktopFiles = []string{
++	"radar-desktop_TAG_darwin_universal.zip",
++	"radar-desktop_TAG_linux_amd64.AppImage",
++	"radar-desktop_TAG_linux_amd64.deb",
++	"radar-desktop_TAG_linux_amd64.rpm",
++	"radar-desktop_TAG_linux_amd64.tar.gz",
++	"radar-desktop_TAG_windows_amd64.zip",
++}
++
++func cliRelease(tag string) *githubRelease {
++	r := releaseWithAssets(tag, "checksums.txt", "radar_"+tag+"_darwin_arm64.tar.gz", "radar_"+tag+"_linux_amd64.tar.gz", "radar_"+tag+"_windows_amd64.zip")
++	r.HTMLURL = "https://example.test/" + tag
++	return r
++}
++
++// fullRelease has every desktop file except those whose name contains one of
++// the without strings.
++func fullRelease(tag string, without ...string) *githubRelease {
++	r := cliRelease(tag)
++next:
++	for _, f := range append([]string{desktopChecksums}, desktopFiles...) {
++		for _, w := range without {
++			if strings.Contains(f, w) {
++				continue next
++			}
++		}
++		r.Assets = append(r.Assets, githubAsset{Name: strings.ReplaceAll(f, "TAG", tag), State: "uploaded"})
++	}
++	return r
++}
++
++type fakeGitHub struct {
++	latest     *githubRelease
++	list       []*githubRelease
++	listStatus int
++	listCalls  int
++}
++
++func (f *fakeGitHub) start(t *testing.T, current, goos, goarch, manual string) {
++	t.Helper()
++	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		if r.URL.Path != "/list" {
++			_ = json.NewEncoder(w).Encode(f.latest)
++			return
++		}
++		f.listCalls++
++		if f.listStatus != 0 {
++			w.Header().Set("X-RateLimit-Remaining", "0")
++			w.WriteHeader(f.listStatus)
++			return
++		}
++		_ = json.NewEncoder(w).Encode(f.list)
++	}))
++	t.Setenv("RADAR_DISABLE_VERSION_CHECK", "")
++	prevReleases, prevGitHub, prevList, prevCurrent, prevPlatform, prevDesktop := releasesURL, githubURL, githubListURL, Current, desktopPlatform, isDesktop
++	releasesURL, githubURL, githubListURL = srv.URL+"/latest", srv.URL+"/latest", srv.URL+"/list"
++	desktopPlatform.os, desktopPlatform.arch = goos, goarch
++	SetCurrent(current)
++	SetDesktop(true)
++	SetManualUpdate(manual)
++	resetUpdateCache()
++	t.Cleanup(func() {
++		srv.Close()
++		releasesURL, githubURL, githubListURL, desktopPlatform = prevReleases, prevGitHub, prevList, prevPlatform
++		SetCurrent(prevCurrent)
++		SetDesktop(prevDesktop)
++		SetManualUpdate("")
++		resetUpdateCache()
++	})
++}
++
++func TestDesktopIsOfferedOnlyAReleaseItCanInstall(t *testing.T) {
++	uploading := fullRelease("v1.24.2")
++	for i := range uploading.Assets {
++		if strings.HasSuffix(uploading.Assets[i].Name, "_darwin_universal.zip") {
++			uploading.Assets[i].State = "starter"
++		}
++	}
++	prerelease := fullRelease("v1.24.2-rc.1")
++	prerelease.Prerelease = true
++	draft := fullRelease("v1.24.2")
++	draft.Draft = true
++	older := []*githubRelease{fullRelease("v1.24.0"), fullRelease("v1.24.1"), fullRelease("v1.23.1")}
++
++	for _, tc := range []struct {
++		name         string
++		current      string
++		goos, goarch string
++		manual       string
++		latest       *githubRelease
++		list         []*githubRelease
++		want         string
++		offered      bool
++		listCalls    int
++	}{
++		{name: "complete release needs no second request", current: "1.24.1", goos: "darwin", goarch: "arm64", latest: fullRelease("v1.24.2"), want: "1.24.2", offered: true},
++		{name: "already on the newest", current: "1.24.2", goos: "darwin", goarch: "arm64", latest: cliRelease("v1.24.2"), want: "1.24.2"},
++		{name: "CLI files only, an earlier release is newer", current: "1.24.0", goos: "darwin", goarch: "arm64", latest: cliRelease("v1.24.2"), list: older, want: "1.24.1", offered: true, listCalls: 1},
++		{name: "CLI files only, nothing newer to install", current: "1.24.1", goos: "windows", goarch: "amd64", latest: cliRelease("v1.24.2"), list: older, want: "1.24.1", listCalls: 1},
++		{name: "one platform missing: that platform waits", current: "1.24.1", goos: "darwin", goarch: "arm64", latest: fullRelease("v1.24.2", "darwin"), list: older, want: "1.24.1", listCalls: 1},
++		{name: "one platform missing: the others update", current: "1.24.1", goos: "linux", goarch: "amd64", latest: fullRelease("v1.24.2", "darwin"), want: "1.24.2", offered: true},
++		{name: "checksums not uploaded yet", current: "1.24.1", goos: "linux", goarch: "amd64", latest: fullRelease("v1.24.2", desktopChecksums), list: older, want: "1.24.1", listCalls: 1},
++		{name: "file still uploading", current: "1.24.1", goos: "darwin", goarch: "arm64", latest: uploading, list: older, want: "1.24.1", listCalls: 1},
++		{name: "AppImage missing", current: "1.24.0", goos: "linux", goarch: "amd64", manual: "appimage", latest: fullRelease("v1.24.2", "AppImage"), list: older, want: "1.24.1", offered: true, listCalls: 1},
++		{name: "AppImage needs only its own file", current: "1.24.1", goos: "linux", goarch: "amd64", manual: "appimage", latest: fullRelease("v1.24.2", "tar.gz", desktopChecksums), 
+```
+
+**File**: `internal/version/download.go` (modified, +147/-74)
+```diff
+@@ -6,6 +6,7 @@ import (
+ 	"crypto/sha256"
+ 	"encoding/hex"
+ 	"encoding/json"
++	"errors"
+ 	"fmt"
+ 	"io"
+ 	"log"
+@@ -15,83 +16,178 @@ import (
+ 	"runtime"
+ 	"strings"
+ 	"time"
++
++	"github.com/Masterminds/semver/v3"
+ )
+ 
+ // githubAsset represents a single file attached to a GitHub release.
+ type githubAsset struct {
+ 	Name               string `json:"name"`
+ 	BrowserDownloadURL string `json:"browser_download_url"`
+ 	Size               int64  `json:"size"`
++	State              string `json:"state"`
+ }
+ 
+-// githubReleaseWithAssets extends the release with asset information.
+-type githubReleaseWithAssets struct {
+-	TagName string        `json:"tag_name"`
+-	HTMLURL string        `json:"html_url"`
+-	Body    string        `json:"body"`
+-	Assets  []githubAsset `json:"assets"`
+-}
++// uploaded is false for a file still being uploaded or left by a failed upload.
++func (a *githubAsset) uploaded() bool { return a.State == "uploaded" }
+ 
+-// FetchRelease fetches the latest release from GitHub including assets.
+-func FetchRelease(ctx context.Context) (*githubReleaseWithAssets, error) {
+-	client := &http.Client{Timeout: 15 * time.Second}
+-	req, err := http.NewRequestWithContext(ctx, "GET",
+-		"https://api.github.com/repos/skyhook-io/radar/releases/latest", nil)
+-	if err != nil {
+-		return nil, fmt.Errorf("create request: %w", err)
++// desktopChecksums is the checksums file of the desktop release assets.
++const desktopChecksums = "checksums-desktop.txt"
++
++// desktopPlatform is the platform whose desktop files are looked for.
++var desktopPlatform = struct{ os, arch string }{runtime.GOOS, runtime.GOARCH}
++
++// FetchDesktopUpdate finds the release the in-app updater should install, by
++// the same rule the update check uses to offer one, and its file for this
++// platform.
++func FetchDesktopUpdate(ctx context.Context) (*githubRelease, *githubAsset, error) {
++	if IsDevelopmentBuild() {
++		return nil, nil, fmt.Errorf("a development build (%s) does not update itself", Current)
+ 	}
+-	req.Header.Set("User-Agent", fmt.Sprintf("radar/%s", Current))
++	ctx, cancel := context.WithTimeout(ctx, 15*time.Second)
++	defer cancel()
+ 
+-	resp, err := client.Do(req)
++	var latest githubRelease
++	if err := getGitHubJSON(ctx, githubURL, &latest); err != nil {
++		return nil, nil, err
++	}
++	release, err := newestDesktopRelease(ctx, &latest)
+ 	if err != nil {
+-		return nil, fmt.Errorf("fetch release: %w", err)
++		return nil, nil, err
+ 	}
+-	defer resp.Body.Close()
++	if release != nil {
++		newer, err := isNewerVersion(release.TagName, Current)
++		if err != nil {
++			return nil, nil, err
++		}
++		if asset := FindDesktopAsset(release, desktopPlatform.os, desktopPlatform.arch); newer && asset != nil {
++			return release, asset, nil
++		}
++	}
++	return nil, nil, errors.New("no newer Radar is available for this computer yet")
++}
+ 
+-	if resp.StatusCode != http.StatusOK {
+-		return nil, fmt.Errorf("GitHub API returned %d", resp.StatusCode)
++// newestDesktopRelease returns latest when this desktop install can update to
++// it, or when it isn't newer than the running version anyway. Otherwise it
++// returns the newest earlier stable release this install can use, or nil when
++// there is none.
++//
++// A release is published with its CLI files first and its desktop files minutes
++// later, or never when a desktop build fails. Nothing above latest is
++// considered. To withdraw a release for good, delete it or mark it a
++// prerelease: one only passed over by moving GitHub's "Latest" mark back can be
++// picked again here once a later release is Latest.
++func newestDesktopRelease(ctx context.Context, latest *githubRelease) (*githubRelease, error) {
++	newer, err := isNewerVersion(latest.TagName, Current)
++	if err != nil {
++		return nil, fmt.Errorf("version comparison failed: %w", err)
++	}
++	if !newer || hasDesktopBuild(latest) {
++		return latest, nil
++	}
++	limit, err := semver.NewVersion(latest.TagName)
++	if err != nil {
++		return nil, fmt.Errorf("parse latest version %q: %w", latest.TagName, err)
+ 	}
+ 
+-	var release githubReleaseWithAssets
+-	if err := json.NewDecoder(resp.Body).Decode(&release); err != nil {
+-		return nil, fmt.Errorf("decode release: %w", err)
++	var releases []githubRelease
++	if err := getGitHubJSON(ctx, githubListURL, &releases); err != nil {
++		return nil, err
++	}
++	var best *githubRelease
++	var bestVersion *semver.Version
++	for i := range releases {
++		r := &releases[i]
++		if r.Draft || r.Prerelease || !IsReleaseVersion(r.TagName) || !hasDesktopBuild(r) {
++			continue
++		}
++		v, err := semver.NewVersion(r.TagName)
++		if err != nil || v.GreaterThan(limit) || (best != nil && !v.GreaterThan(bestVersion)) {
++			continue
++		}
++		best, bestVersion = r, v
+ 	}
+-	return &release, nil
++	found := "no recent release has one"
++	if best != nil {
++		found = "using " + best.TagName
++	}
++	log.Printf("[version] %s has no desktop build for %s/%s; %s", latest.TagName, desktopPlatform.os, desktopPlatform.arch, found)
++	return best, nil
+ }
+ 
+-// FindDesktopAsset finds 
+```
+
+**File**: `internal/version/download_test.go` (modified, +3/-3)
+```diff
+@@ -31,10 +31,10 @@ func TestChecksumForMissingAsset(t *testing.T) {
+ }
+ 
+ // releaseWithAssets lists assets the way GitHub returns them: alphabetically.
+-func releaseWithAssets(tag string, names ...string) *githubReleaseWithAssets {
+-	r := &githubReleaseWithAssets{TagName: tag}
++func releaseWithAssets(tag string, names ...string) *githubRelease {
++	r := &githubRelease{TagName: tag}
+ 	for _, n := range names {
+-		r.Assets = append(r.Assets, githubAsset{Name: n})
++		r.Assets = append(r.Assets, githubAsset{Name: n, State: "uploaded"})
+ 	}
+ 	return r
+ }
+```
+
+**File**: `internal/version/version.go` (modified, +32/-7)
+```diff
+@@ -24,6 +24,8 @@ import (
+ var (
+ 	releasesURL = "https://releases.skyhook.io/radar/latest"
+ 	githubURL   = "https://api.github.com/repos/skyhook-io/radar/releases/latest"
++	// Ten is far more than the releases in a row that could lack a desktop build.
++	githubListURL = "https://api.github.com/repos/skyhook-io/radar/releases?per_page=10"
+ 
+ 	// Current is the current version of Radar, set at build time
+ 	Current = "dev"
+@@ -75,16 +77,23 @@ type UpdateInfo struct {
+ 	// manager) or "download" (Radar can't write to its folder). Empty: the
+ 	// in-app updater works.
+ 	ManualUpdate string `json:"manualUpdate,omitempty"`
+-	Error        string `json:"error,omitempty"`
++	// PendingVersion is a newer release that has no file for this desktop
++	// install yet. LatestVersion is then the newest one it can use, or empty
++	// when there is none or Error says it couldn't be looked up.
++	PendingVersion string `json:"pendingVersion,omitempty"`
++	Error          string `json:"error,omitempty"`
+ 	// Added by WithProductHuntLaunch, not by the lookup.
+ 	ProductHuntLaunch *launchday.Launch `json:"productHuntLaunch,omitempty"`
+ }
+ 
+ // githubRelease represents a GitHub release response
+ type githubRelease struct {
+-	TagName string `json:"tag_name"`
+-	HTMLURL string `json:"html_url"`
+-	Body    string `json:"body"`
++	TagName    string        `json:"tag_name"`
++	HTMLURL    string        `json:"html_url"`
++	Body       string        `json:"body"`
++	Draft      bool          `json:"draft"`
++	Prerelease bool          `json:"prerelease"`
++	Assets     []githubAsset `json:"assets"`
+ 	// Added by releases.skyhook.io; absent from GitHub's own response.
+ 	ProductHuntLaunch *launchday.Launch `json:"productHuntLaunch,omitempty"`
+ }
+@@ -403,9 +412,25 @@ func fetchLatestRelease(ctx context.Context, options checkOptions) *UpdateInfo {
+ 		}
+ 	}
+ 
+-	result.LatestVersion = strings.TrimPrefix(release.TagName, "v")
+-	result.ReleaseURL = release.HTMLURL
+-	result.ReleaseNotes = truncateNotes(release.Body, 500)
++	latest := &release
++	if method == InstallDesktop && !IsDevelopmentBuild() {
++		latest, err = newestDesktopRelease(ctx, &release)
++		if newer, _ := isNewerVersion(release.TagName, Current); newer && (latest == nil || latest.TagName != release.TagName) {
++			result.PendingVersion = strings.TrimPrefix(release.TagName, "v")
++		}
++		if err != nil {
++			result.Error = err.Error()
++			log.Printf("[version] %s", result.Error)
++			return result
++		}
++		if latest == nil {
++			return result
++		}
++	}
++
++	result.LatestVersion = strings.TrimPrefix(latest.TagName, "v")
++	result.ReleaseURL = latest.HTMLURL
++	result.ReleaseNotes = truncateNotes(latest.Body, 500)
+ 	// An unreleased build (git describe of a commit past a tag, a dirty tree)
+ 	// parses as a prerelease of its tag, so the tag would always read as newer.
+ 	if IsDevelopmentBuild() {
+```
+
+**File**: `web/src/api/client.ts` (modified, +18/-1)
+```diff
+@@ -2266,7 +2266,11 @@ export interface VersionInfo {
+    * because Radar can't write to its folder. Absent: Update Now works.
+    */
+   manualUpdate?: 'appimage' | 'package' | 'download';
++  /** A newer release with no file for this desktop install yet. */
++  pendingVersion?: string;
+   error?: string;
++  /** Set here, not by the server, on a failed check: whether the last successful one offered an update. */
++  lastOffered?: boolean;
+   productHuntLaunch?: { enabled: boolean; url: string; start: string; end: string };
+ }
+ 
+@@ -2313,11 +2317,24 @@ export async function triggerDailyUpdateCheck(
+   })
+ }
+ 
+-function versionCheckQueryOptions(apiBase: string) {
++function keepLastOffer(previous: unknown, next: unknown): VersionInfo {
++  const [before, info] = [previous as VersionInfo | undefined, next as VersionInfo]
++  if (!before || !info.error) return info
++  return { ...info, lastOffered: before.error ? before.lastOffered : before.updateAvailable }
++}
++
++export function versionCheckQueryOptions(apiBase: string) {
+   return {
+     queryKey: ["version-check", apiBase],
+     queryFn: () => fetchJSON<VersionInfo>('/version-check'),
++    structuralSharing: keepLastOffer,
+     staleTime: 60 * 60 * 1000, // 1 hour
++    // A visible desktop window finds a pending release's files without a
++    // restart. A failed check can't say whether one is still pending.
++    refetchInterval: (query: { state: { data?: VersionInfo } }) => {
++      const info = query.state.data
++      return info?.installMethod === 'desktop' && (info.pendingVersion || info.error) ? 60 * 60 * 1000 : false as const
++    },
+     retry: false, // Don't retry on failure
+   };
+ }
+```
+
+**File**: `web/src/api/version-check.test.ts` (modified, +65/-1)
+```diff
+@@ -1,5 +1,7 @@
++// @vitest-environment jsdom
+ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+-import { markDailyUpdateCheckAttempt, triggerDailyUpdateCheck, utcDay } from './client'
++import { QueryClient, QueryObserver } from '@tanstack/react-query'
++import { markDailyUpdateCheckAttempt, triggerDailyUpdateCheck, utcDay, versionCheckQueryOptions, type VersionInfo } from './client'
+ 
+ function memoryStorage() {
+   const values = new Map<string, string>()
+@@ -9,6 +11,68 @@ function memoryStorage() {
+   }
+ }
+ 
++describe('version check polling', () => {
++  const interval = (data?: Partial<VersionInfo>) =>
++    versionCheckQueryOptions('/api').refetchInterval({ state: { data: data as VersionInfo | undefined } })
++
++  it('checks again hourly on desktop while a release has no file yet or the check failed', () => {
++    const hour = 60 * 60 * 1000
++    expect(interval()).toBe(false)
++    expect(interval({ installMethod: 'desktop', latestVersion: '1.2.3', pendingVersion: '1.3.0' })).toBe(hour)
++    expect(interval({ installMethod: 'desktop', error: 'GitHub API returned 500' })).toBe(hour)
++    expect(interval({ installMethod: 'desktop', latestVersion: '1.3.0', updateAvailable: true })).toBe(false)
++    expect(interval({ installMethod: 'homebrew', error: 'GitHub API returned 500' })).toBe(false)
++  })
++
++  it('finds the files of a pending release after a failed check in between', async () => {
++    vi.useFakeTimers()
++    const answers: Partial<VersionInfo>[] = [
++      { installMethod: 'desktop', latestVersion: '1.2.3', pendingVersion: '1.3.0' },
++      { installMethod: 'desktop', error: 'GitHub API returned 500' },
++      { installMethod: 'desktop', latestVersion: '1.3.0', updateAvailable: true },
++    ]
++    const queryFn = vi.fn(async () => answers[Math.min(queryFn.mock.calls.length, answers.length) - 1] as VersionInfo)
++    const client = new QueryClient()
++    const observer = new QueryObserver(client, { ...versionCheckQueryOptions('/api'), queryFn })
++    const stop = observer.subscribe(() => {})
++    try {
++      await vi.advanceTimersByTimeAsync(2 * 60 * 60 * 1000 + 1000)
++      expect(observer.getCurrentResult().data?.updateAvailable).toBe(true)
++      await vi.advanceTimersByTimeAsync(3 * 60 * 60 * 1000)
++      expect(queryFn).toHaveBeenCalledTimes(3)
++    } finally {
++      stop()
++      client.clear()
++      vi.useRealTimers()
++    }
++  })
++})
++
++describe('the last offer across failed checks', () => {
++  it('is dropped by a check that offers nothing, until a new offer', () => {
++    const client = new QueryClient()
++    const key = ['version-check', '/api']
++    const stop = new QueryObserver(client, { ...versionCheckQueryOptions('/api'), enabled: false }).subscribe(() => {})
++    // The manual check writes its result the same way.
++    const after = (info: Partial<VersionInfo>) => {
++      client.setQueryData(key, info)
++      return client.getQueryData<VersionInfo>(key)?.lastOffered
++    }
++    const failed = { updateAvailable: false, error: 'GitHub API returned 500' }
++    expect(after(failed)).toBeUndefined()
++    after({ updateAvailable: true, latestVersion: '1.3.0' })
++    expect(after(failed)).toBe(true)
++    expect(after(failed)).toBe(true)
++    after({ updateAvailable: false, latestVersion: '1.2.3' })
++    expect(after(failed)).toBe(false)
++    expect(after(failed)).toBe(false)
++    after({ updateAvailable: true, latestVersion: '1.3.1' })
++    expect(after(failed)).toBe(true)
++    stop()
++    client.clear()
++  })
++})
++
+ describe('daily update checks', () => {
+   it('uses UTC days', () => {
+     expect(utcDay(new Date('2026-08-29T23:59:59-07:00'))).toBe('2026-08-30')
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3387** (2026-12-21): docs: refresh the Radar README with a local quick start and light and dark screenshots (@nadaverell)
-- **PR #3386** (2026-12-21): Report machine vCPU in /api/vitals and accept Hub admission messages (@hisco)
-- **PR #3383** (2026-12-21): fix(k8s-ui): type-check in consumers without strictNullChecks (@nadaverell)
-- **PR #3382** (2026-12-21): chore(topology): remove legacy Network Flow (view=traffic) topology mode (@nadaverell)
-- **PR #3379** (2026-12-21): feat(architecture): scoped K8s objects drill-down, anatomy tree, zoom transition, and anchor highlight (@nadaverell)
-- **PR #3378** (2026-12-20): fix(redact): hide passwords that start with = (redact v0.2.0) (@nadaverell)
+- **PR #3440** (2026-12-23): feat(keda): pause, resume and set replicas from the ScaledObject and ScaledJob pages (@nadaverell)
+- **PR #3439** (2026-12-23): ci(desktop): keep the desktop build files for 3 days (@nadaverell)
+- **PR #3438** (2026-12-23): feat(storage): VolumeAttachments show whether a volume attached, and why not (@nadaverell)
+- **PR #3436** (2026-12-23): feat(external-secrets): add a page and table columns for PushSecret (@nadaverell)
+- **PR #3435** (2026-12-23): deps: batch soaked dependency updates (2026-12-23) (@nadaverell)
+- **PR #3433** (2026-12-23): fix(portforward): keep the local port of automatic forwards from being taken by another program (@nadaverell)
 
 ---
 
@@ -2600,44 +3465,31 @@ its production build passes.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: refresh the Radar README with a local quick start and light and dark scree
+## X. Pod debug: choose a permission profile, and stop a debug container
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `deploy/helm/radar/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6b80a2cd`: docs: refresh the Radar README with a local quick start and light and dark screenshots. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `141ddc36`: Pod debug: choose a permission profile, and stop a debug container. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `deploy/helm/radar/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-**The missing Kubernetes interface for humans and agents.**
-<br>Open source. Single binary. No account required. Free forever.
-**[Quick start](#quick-start)** · [radarhq.io](https://radarhq.io) · [Docs](https://radarhq.io/docs) · [Benchmarks](https://radarhq.io/benchmark) · [Releases](https://github.com/skyhook-io/radar/releases) · [Slack](https://radarhq.io/slack)
-Radar's **dashboard** and built-in **MCP server** share one live graph of your cluster. When a rollout stalls, [follow the failing Pod](#topology) back to its Deployment, [inspect the diff](#timeline), or [ask your agent](#ai-agents-mcp-server-and-ai-investigations) what changed.
-Run Radar locally as a `kubectl` plugin or desktop app, or [in-cluster with Helm](#in-cluster-deployment).
-- [Quick start](#quick-start) · [Why Radar?](#why-radar) · [Debugging in the UI](#debugging-in-the-ui)
-- [AI agents](#ai-agents-mcp-server-and-ai-investigations) · [Connect your agent](#connect-your-agent) · [AI investigations](#ai-investigations) · [Benchmarks](#benchmarks)
-- [Installation](#installation) · [Usage and flags](#usage) · [Keyboard shortcuts](#keyboard-shortcuts)
-- [Views](#views)
-  - **Debugging** · [Issues](#issues) · [Topol
+| Pod Debug | A namespaced grant to `update` core `pods/ephemeralcontainers`, in addition to terminal access and `get pods` | Add an ephemeral toolbox container and open its terminal, as root with process tracing if Radar has sign-in, the person chooses it and no policy refuses |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-**The missing open-source Kubernetes UI, with a built-in MCP server for your AI agent.**
-<br>Single binary. No account required. Free forever.
-🌐 **[radarhq.io](https://radarhq.io)** · [Docs](https://radarhq.io/docs) · [Benchmarks](https://radarhq.io/benchmark) · [Releases](https://github.com/skyhook-io/radar/releases) · [Slack](https://radarhq.io/slack)
-Radar shows you what's broken in a Kubernetes cluster, why, and what changed: issues, topology, a timeline of events and resource changes, Helm, GitOps, traffic, audit, and upgrade impact. Your AI agent reads the same cluster data and relationships through Radar's MCP server, and Radar can run an AI investigation for you with the agent CLI you already use. It runs on your laptop as a `kubectl` plugin or desktop app, or in-cluster with Helm.
-<a href="https://www.producthunt.com/products/radar-7?embed=true&utm_source=badge-top-post-badge&utm_medium=badge&utm_campaign=badge-radar-42edb7b0-e388-4fa8-9ba5-4876c2c0d638" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=1130618&theme=neutral&period=daily" alt="Radar - The missing open-source Kubernetes UI | Product Hunt" width="250" he
+| Pod Debug | A namespaced grant to `update` core `pods/ephemeralcontainers`, in addition to terminal access and `get pods` | Add an ephemeral toolbox container and open its terminal |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6b80a2cd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `141ddc36` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

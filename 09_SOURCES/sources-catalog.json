@@ -645,8 +645,8 @@
     "sourceUrl": "https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
     "sourceVersion": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
     "license": "Open-Source",
-    "contentHash": "6b33035f2ec2302f7ef20f48e591724e8acc18f0dfc6a54cb376f33376b187fc",
-    "lastHarvestedAt": "2026-12-19T04:58:13.965Z",
+    "contentHash": "273e3b8f6a4ad3fb57ea89bf6ef8ed64dc0c2d0cf27355335c2cd67af6e3e7e5",
+    "lastHarvestedAt": "2026-12-24T02:52:58.104Z",
     "learningId": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf"
   },
   "hf-canberkkkkkk-ema-lightning": {
@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "6b80a2cd",
+    "sourceVersion": "8b64fdf2",
     "license": "Apache-2.0",
-    "contentHash": "464ecd9c9144a8cbd00b9409c8bed7a9bdb4d0d23c2a7cd3d0f3233e22c20c97",
-    "lastHarvestedAt": "2026-12-22T20:57:17.099Z",
+    "contentHash": "bd8abbae6f88dccba34c5818c527954c98089d240a760d88d6b5d842d7198ac9",
+    "lastHarvestedAt": "2026-12-24T02:53:07.952Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {
@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "48bb0953",
+    "sourceVersion": "3f41593f",
     "license": "Apache-2.0",
-    "contentHash": "9699c5691f0ba61eb187876fd74ea929689c59478be852bf0ec6997af5b1d681",
-    "lastHarvestedAt": "2026-12-23T11:15:37.089Z",
+    "contentHash": "2fcd68da8d9b39600a7c574ef2d8b9cff7847f77980f2227984c7645bb02abf8",
+    "lastHarvestedAt": "2026-12-24T02:53:00.468Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {

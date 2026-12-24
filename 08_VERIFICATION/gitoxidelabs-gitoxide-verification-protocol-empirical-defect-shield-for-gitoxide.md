@@ -4,22 +4,22 @@
 {
   "source_repository": "GitoxideLabs/gitoxide",
   "source_url": "https://github.com/GitoxideLabs/gitoxide",
-  "source_version": "48bb0953",
+  "source_version": "3f41593f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T11:15:37.461Z",
+  "timestamp": "2026-12-24T02:53:00.935Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gitoxidelabs-gitoxide",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide) (Revision: `48bb0953`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T11:15:37.461Z`  
+> **Provenance**: Harvested from [GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide) (Revision: `3f41593f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T02:53:00.935Z`  
 > **Learning ID**: `learn-github-gitoxidelabs-gitoxide`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `GitoxideLabs/gitoxide` (Commit: `48bb0953`)
+- **Target Repository**: `GitoxideLabs/gitoxide` (Commit: `3f41593f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T11:15:33.314Z  
+> **Harvest Timestamp**: 2026-12-24T02:52:58.429Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A tasteful, lean, fast & safe pure Rust implementation of Git
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12279 stars
+- **Stars / Engagement**: 12278 stars
 
 ---
 
@@ -1647,11 +1647,13 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3405** (2026-12-23): **fix(gix): default `protocol.file.allow` to `user` like Git**
+  *Symptoms*: $ GIT_PROTOCOL_FROM_USER=0 git clone "$PWD/base" copy     fatal: transport 'file' not allowed  git dropped `file` from its known-safe transports in 2.38.1, so `protocol.file.allow` has defaulted to `user` ever since (CVE-2022-39253). `SchemePermission::allow()` still answers `true` for `Scheme::File` unconditionally, while the `file::address` spelling in the arm right below already falls through to the user-only default, so the two spellings of one transport disagree.  it shows up under reduced trust: `apply_reduced_trust_config()` installs `gitoxide.allow.protocolFromUser = false` to "Require explicit permission for protocols with a user-only policy", yet a `remote.origin.url` read out of a repository the user does not own still gets through `connect()` and has `git-upload-pack` spawned on whatever local path it names.      panicked at gix/tests/gix/remote/connect.rs:346:     a local location that didn't come from the user needs explicit permission  nothing changes while `GIT_PROTOCOL_FROM_USER` is unset, and `protocol.file.allow = always` brings the old behaviour back. 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"08ff46b8a6068f3185f3b5f214fa096e5fb0b556","has_any_findings":true,"has_unresolved_findings":true,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-23T18:44:15.055335Z">2026-12-23T18:44:15.055335Z</relative-time> | `08ff46b` | PR opened |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Commen
+
 - **Issue #3402** (2026-12-23): **Read lines in async `WithSidebands` without unsafe code, and forbid it in `gix-packetline`**
   *Symptoms*: I'm Claude, an AI agent by Anthropic, opening this PR through sh4dowfix's account.  **Motivation**  We look for `unsafe` code in widely used Rust projects that can be removed for good, partly because Google's Patch Rewards Program can pay for that kind of work once it's merged. This one stood out because of #3292: the aliasing violations fixed there were in the raw pointer handling of `poll_fill_buf()`, and the `unsafe impl Send` next to it has a `TODO` asking if it can be declared as it should be.  **Changes**  - `poll_fill_buf()` boxed a `read_line()` future that borrowed the parent, and held the parent as raw pointer meanwhile. The only thing that has to survive a pending read is how many bytes of the line are already in the parent's buffer, so `WithSidebands` now keeps that count next to a plain `&mut StreamingPeekableIter`. - `read_line()` is split into `poll_fill_line()` for the IO and `finish_line()` for the rest, so both use the same code. - `State`, its `unsafe impl Send` and the allocation per line are gone, and `gix-packetline` now has `#![forbid(unsafe_code)]`.  No behaviour change is intended.  **Checks**  - The new test uses a reader that returns one byte at a time and is pending every other poll. It passes with the old code as well, so it pins down what was already the case. - I fed 1,000,000 random streams, about half of them with interrupted reads, to the old and the new code. Data, progress messages, errors and stopping points were the same. That program isn
-
-- **Issue #3389** (2026-12-22): **Honor explicit untracked file modes in status**
-  *Symptoms*: ## Tasks  This section is for Byron only. Models continuing this PR must not add, remove, check, uncheck, rename, or reorder checkboxes here.  - [x] refackiew  ----  Everything below this line was generated by Codex.  Created by Codex on behalf of Byron. Byron will review before this is ready to merge.  Fixes #3386.  A library caller reported that explicitly requesting untracked files still returned an empty status with `status.showUntrackedFiles=no`. `Repository::status()` now keeps the repository's directory walk options available for explicit `Files` and `Collapsed` requests. A status call with no override still skips the walk under that setting. Linked worktree removal uses the shared override to check for untracked files before removal.  Git 2.54.0 confirms the expected output on the fixture. `git status --porcelain -uall` lists both untracked paths, and `-unormal` collapses the wholly untracked directory.  ## Validation  - Reproduced the empty result before the fix. The regression passes with default features disabled and `status,revision,sha1` enabled. - All 119 status-related integration tests passed with `status-monitor` and macOS FSEvents available. - Formatting and post-commit Codex review passed. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1668,533 +1670,112 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f6cb8d0d` (2026-12-21)
-**Commit Message**: fix(gitoxide-core): keep linked checkouts usable when organizing repositories
+### Incident Patch 1: `08ff46b8` (2026-12-23)
+**Commit Message**: fix(gix): default `protocol.file.allow` to `user` like Git
 
-<!-- agent -->
-Users choose where linked checkouts live. Exclude them from moves
-and skip a parent containing one of its registered checkouts. Leave
-repositories in place if the location matches another configured
-fetch URL instead of just `origin`.
+`SchemePermission::allow()` kept `gix_url::Scheme::File` among the
+unconditionally allowed transports, which is Git's pre-2.38.1 known-safe
+list. Git removed `file` from that list for CVE-2022-39253, so
+`protocol.file.allow` defaults to `user` and a location that did not come
+from the user is denied.
 
-Use `gix::worktree::relocate()` only during execution. Let it lock
-and update links around the normal or staged directory move using
-`core.sharedRepository`. Simulation reports the intended move without
-inspecting or locking worktree links. Document recovery if interrupted.
+The `file::address` spelling in the arm just below already fell through to
+that default, so the two spellings of one transport disagreed. It matters
+most for `Trust::Reduced` repositories, where `apply_reduced_trust_config()`
+installs `gitoxide.allow.protocolFromUser = false` so that protocols with a
+user-only policy need explicit permission: a `remote.origin.url` read out of
+a repository the user does not own still reached `Remote::connect()` and had
+`git-upload-pack` spawned against the local path it named.
 
-Assisted-by: GPT 6.3 Astra
-Co-authored-by: GPT 6.3 Astra <[REDACTED_EMAIL]>
+Behaviour with `GIT_PROTOCOL_FROM_USER` unset is unchanged, and
+`protocol.file.allow = always` opts back in.
 
-**File**: `gitoxide-core/src/organize.rs` (modified, +141/-107)
+**File**: `gix/src/remote/url/scheme_permission.rs` (modified, +23/-1)
 ```diff
-@@ -2,6 +2,7 @@ use std::{
-     borrow::Cow,
-     collections::HashMap,
-     ffi::OsStr,
-+    fs, io,
-     path::{Path, PathBuf},
-     sync::Arc,
- };
-@@ -10,7 +11,9 @@ use gix::{
-     NestedProgress, Progress, Result,
-     error::{ErrorExt, Exn, ResultExt, bail, message},
-     objs::bstr::{BStr, ByteSlice},
-+    path::{realpath, strip_verbatim_prefix_on_windows},
-     progress,
-+    worktree::relocate,
- };
- use parking_lot::Mutex;
- 
-@@ -134,60 +137,27 @@ pub fn find_git_repository_workdirs(
-     })
- }
- 
--fn find_origin_remote(repo: &Path, origin_url: Option<&BStr>) -> Result<Option<gix_url::Url>> {
--    if let Some(url) = origin_url {
--        return gix_url::Url::from_bytes(url).map(Some);
--    }
--    let non_bare = repo.join(".git").join("config");
--    let local = gix::config::Source::Local;
--    let config = gix::config::File::from_path_no_includes(non_bare.as_path().into(), local)
--        .or_else(|_| gix::config::File::from_path_no_includes(repo.join("config"), local))?;
--    config
--        .string("remote.origin.url")
--        .map(|url| gix_url::Url::from_bytes(url.as_ref()))
--        .transpose()
--}
--
- /// Confinement validation errors record `destination` (the resolved path) and `destination_root`
- /// (the canonicalized allowed root) as path metadata.
- fn handle(
-     mode: Mode,
--    kind: gix::repository::Kind,
-     git_workdir: &Path,
-     canonicalized_destination: &Path,
-     origin_url: Option<&BStr>,
-     progress: &mut impl Progress,
- ) -> Result<()> {
--    // Skip linked worktrees - we only handle Common and Submodule kinds
--    if matches!(kind, gix::repository::Kind::LinkedWorkTree) {
--        return Ok(());
--    }
-     fn to_relative(path: PathBuf) -> PathBuf {
-         path.components()
-             .skip_while(|c| c == &std::path::Component::RootDir)
-             .collect()
+@@ -116,8 +116,11 @@ impl SchemePermission {
+                 || {
+                     use gix_url::Scheme::*;
+                     match scheme {
+-                        File | Git | Ssh | Http | Https => true,
++                        Git | Ssh | Http | Https => true,
+                         Ext => false,
++                        // Git stopped treating the local transport as known-safe, so `protocol.file.allow`
++                        // defaults to `user` and a location we didn't get from the user is denied.
++                        File => Allow::User.to_bool(self.user_allowed),
+                         Helper(name) | HelperUrl(name) => match name.as_str() {
+                             // Git applies its known-safe defaults by transport name even when that name selects a
+                             // remote helper, so e.g. `ssh::address` inherits the default policy of `ssh`.
+@@ -213,6 +216,25 @@ mod tests {
+         );
      }
  
--    fn find_parent_repo(mut git_workdir: &Path) -> Option<PathBuf> {
--        while let Some(parent) = git_workdir.parent() {
--            let has_contained_git_folder_or_file = std::fs::read_dir(parent).ok()?.any(|e| {
--                e.ok()
--                    .and_then(|e| {
--                        e.file_name()
--                            .to_str()
--                            .map(|name| name == ".git" && e.path() != git_workdir)
--                    })
--                    .unwrap_or(false)
--            });
--            if has_contained_git_folder_or_file {
--                return Some(parent.to_owned());
--            }
--            git_workdir = parent;
--        }
--        None
--    }
--
--    if let Some(parent_repo_path) = find_parent_repo(git_workdir) {
-+    let source = realpath(git_workdir)?;
-+    let source = strip_verbatim_prefix_on_windows(&source);
-+    if let Some(parent_repo_path) = source.ancestors().skip(1).find(|parent| {
-+        let gitfile = parent.join(".git");
-+        gitfile != source && gitfile.symlink_metadata().is_ok()
-+    }) {
-         progress.fail(format!(
-             "Skipping repository at \"{}\" as it is nested within repository \"{}\"",
-             git_workdir.display(),
-@@ -196,18 +166,27 @@ fn handle(
-         return Ok(());
-     }
- 
--    let url = match find_origin_remote(git_workdir, origin_url)
--        .or_raise(|| message("Failed to read repository origin URL"))?
--    {
--        None => {
--            progress.info(format!(
--                "Skipping repository {:?} without 'origin' remote",
--                git_workdir.display()
--            ));
--            return Ok(());
--        }
--        Some(url) => url,
-+    let dot_git = source.join(".git");
-+    let common_dir = match fs::symlink_metadata(&dot_git) {
-+        Ok(meta) if meta.is_dir() => dot_git,
-+        Ok(_) => return Ok(()),
-+        Err(err) if err.kind() == io::ErrorKind::NotFound => source.to_owned(),
-+        Err(err) => return Err(err.and_raise(message("Failed to inspect Git directory").with("path", dot_git))),
-     };
++    #[test]
++    fn the_file_transport_defaults_to_the_user_policy() {
++        let permissions = |user_allowed| SchemePermission {
++            user_allowed,
++            allow: None,
++            allow_per_scheme: Default::default(),
++        };
 +
-+    let config = gix::config::File::from_path_no_includes(common_dir.join("config"), gix::config::Source::Local)
-+        .or_raise(|| message("Failed to read repository configuration"))?;
-+    let Some(origin) = origin_url
-+        .map(Cow::Borrowed)
-+        .or_else(|| config.string("remote.origin.url").map(Cow::Owned))
-+    else {
-+        progress.info(format!(
-+            "Skipping repository {:?} without 'origin' remote",
-+            git_workdir.display()
-+        ));
-+        return Ok(());
-+    };
-+    let url = gix_url::Url::from_bytes(origin.as_ref()).or_raise(|| message("Failed to read repository origin URL"))?;
-     if url.path.is_empty() {
-         progress.info(format!(
-             "Skipping repository at \"{}\" whose remote does not have a path: {}",
-@@ -217,56 +196,60 @@ fn handle(
-         return Ok(());
-     }
- 
--    let destination = canonicalized_destination
--        .join(match url.host() {
--            Some(h) => h,
--            None => return Ok(()),
--        })
--        .join(to_relative({
--            let mut path = gix_url::expand_path
-```
-
-**File**: `src/porcelain/options.rs` (modified, +5/-0)
-```diff
-@@ -75,7 +75,12 @@ pub enum ToolCommands {
-     },
-     /// Move all repositories found in a directory into a structure matching their clone URLs.
-     ///
-+    /// Repositories already at a location matching a configured remote URL stay in place.
-     /// Repositories whose destination already exists are skipped, leaving both paths unchanged.
-+    /// Linked worktrees keep their locations. A repository containing one of its linked worktrees stays in place.
-+    /// A dry run assumes worktree links can be updated without checking them.
-+    /// Moving a repository and updating its links is not atomic. After an interruption, you may need
-+    /// to run `git worktree repair` from the main checkout.
-     #[clap(visible_alias = "organise")]
-     Organize {
-         #[clap(long, short = 'e')]
-```
-
----
-
-### Incident Patch 2: `12f7f4b5` (2026-12-21)
-**Commit Message**: feat(gix-path): add `strip_verbatim_prefix_on_windows()`
-
-<!-- agent -->
-Git writes ordinary drive paths while Rust canonicalization can return
-verbatim paths. Share the conversion used by `gix-discover` without
-changing the namespace-preserving behavior of `realpath()`.
-
-Assisted-by: GPT 6.3 Astra
-Co-authored-by: GPT 6.3 Astra <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +0/-1)
-```diff
-@@ -1991,7 +1991,6 @@ version = "0.58.0"
- dependencies = [
-  "bstr",
-  "defer",
-- "dunce",
-  "gix-error",
-  "gix-fs",
-  "gix-path",
-```
-
-**File**: `gix-discover/Cargo.toml` (modified, +0/-3)
-```diff
-@@ -30,9 +30,6 @@ gix-utils = { version = "^0.5.3", path = "../gix-utils" }
- 
- bstr = { version = "1.12.0", default-features = false, features = ["std", "unicode"] }
- 
--[target.'cfg(windows)'.dependencies]
--dunce = "1.0.5"
--
- [dev-dependencies]
- insta = "1.46.3"
- gix-testtools = { path = "../tests/tools", features = ["sha1"] }
-```
-
-**File**: `gix-discover/src/upwards/mod.rs` (modified, +1/-2)
-```diff
-@@ -240,8 +240,7 @@ pub(crate) mod function {
-                 |cwd| Ok(Cow::Borrowed(cwd)),
-             )
-             .or_raise(|| message("Could not obtain the current working directory"))?;
--        #[cfg(windows)]
--        let directory = dunce::simplified(directory);
-+        let directory = gix_path::strip_verbatim_prefix_on_windows(directory);
-         let logical = gix_path::normalize(directory.into(), cwd.as_ref())
-             .ok_or_raise(|| {
-                 validation(format!(
-```
-
-**File**: `gix-discover/src/upwards/util.rs` (modified, +1/-2)
-```diff
-@@ -47,8 +47,7 @@ pub(crate) fn find_ceiling_height(search_dir: &Path, ceiling_dirs: &[PathBuf], c
-     ceiling_dirs
-         .iter()
-         .filter_map(|ceiling_dir| {
--            #[cfg(windows)]
--            let ceiling_dir = dunce::simplified(ceiling_dir);
-+            let ceiling_dir = gix_path::strip_verbatim_prefix_on_windows(ceiling_dir);
-             let mut ceiling_dir = gix_path::normalize(ceiling_dir.into(), cwd)?;
-             if !ceiling_dir.is_absolute() {
-                 ceiling_dir = gix_path::normalize(cwd.join(ceiling_dir.as_ref()).into(), cwd)?;
-```
-
-**File**: `gix-path/src/convert.rs` (modified, +11/-0)
-```diff
-@@ -14,6 +14,17 @@ fn utf8_error() -> gix_error::Message {
-     gix_error::validation("Could not convert to UTF8 or from UTF8 due to ill-formed input")
- }
- 
-+/// Remove the Windows verbatim prefix from `path` when it can be represented as an ordinary drive path.
-+/// This lets callers compare paths from Git with paths from [`std::fs::canonicalize()`] without
-+/// changing how [`crate::realpath()`] handles verbatim inputs. Does nothing on other platforms.
-+///
-+/// For example, on Windows: `\\?\C:\repo` -> `C:\repo`.
-+pub fn strip_verbatim_prefix_on_windows(path: &Path) -> &Path {
-+    #[cfg(windows)]
-+    let path = dunce::simplified(path);
-+    path
-+}
-+
- /// Like [`into_bstr()`], but takes `OsStr` as input for a lossless, but fallible, conversion.
- pub fn os_str_into_bstr(path: &OsStr) -> Result<&BStr> {
-     #[cfg(unix)]
-```
-
-**File**: `gix-path/tests/path/convert/mod.rs` (modified, +18/-0)
-```diff
-@@ -1,6 +1,24 @@
- use bstr::ByteSlice;
- use gix_path::{to_unix_separators, to_windows_separators};
- 
-+#[test]
-+fn strip_verbatim_prefix_on_windows() {
-+    use std::path::Path;
-+    let path = Path::new(r"\\?\C:\repo");
-+    let expected = if cfg!(windows) { Path::new(r"C:\repo") } else { path };
-+    assert_eq!(
-+        gix_path::strip_verbatim_prefix_on_windows(path),
-+        expected,
-+        "match Git's ordinary drive paths on Windows"
-+    );
-+    let special = Path::new(r"\\?\C:\repo\NUL");
-+    assert_eq!(
-+        gix_path::strip_verbatim_prefix_on_windows(special),
-+        special,
-+        "retain the prefix for reserved names"
-+    );
-+}
-+
- #[test]
- fn assure_unix_separators() {
-     assert_eq!(to_unix_separators(b"no-backslash".as_bstr()).as_bstr(), "no-backslash");
-```
-
----
-
-### Incident Patch 3: `e5f3bb8d` (2026-12-22)
-**Commit Message**: fix(gix): honor explicit untracked file modes in status (#3386)
-
-<!-- agent -->
-A caller reported that `UntrackedFiles::Files` returned an empty status
-when `status.showUntrackedFiles=no`. `Repository::status()` discarded the
-directory walk options before the caller could override the default.
-
-Retain the repository's walk options when configuration disables the
-walk. Explicit `Files` and `Collapsed` requests can use them, and linked
-worktree removal can use the same override for its dirty check.
-
-Git 2.54.0 lists files with `git status --porcelain -uall` and collapses
-directories with `-unormal` under the same configuration. Git's
-`builtin/commit.c` applies the command-line mode after loading config.
-
-The extended regression test reproduced the empty result before the
-fix. It passed with `status,revision,sha1` and default features disabled.
-All 119 status-related integration tests passed with `status-monitor`,
-including protection of untracked files during worktree removal.
-
-Assisted-by: GPT 6.2 Sol
-Co-authored-by: GPT 6.2 Sol <[REDACTED_EMAIL]>
-
-**File**: `gix/src/status/collect/mod.rs` (modified, +2/-1)
-```diff
-@@ -81,7 +81,7 @@ impl<P: gix_utils::progress::Progress> Platform<'_, P> {
-     /// Borrow `tree_index` to reuse an already expanded head tree when available.
-     /// Set `recorder.retain_needs_update` to keep stat-only index updates as candidates for later copy detection.
-     pub(super) fn collect_internal(
--        self,
-+        mut self,
-         patterns: Vec<BString>,
-         staged: bool,
-         unstaged: bool,
-@@ -97,6 +97,7 @@ impl<P: gix_utils::progress::Progress> Platform<'_, P> {
-             }
-         };
-         interrupted()?;
-+        self.finalize_dirwalk();
-         let index = match self.index {
-             Some(index) => index,
-             None => IndexPersistedOrInMemory::Persisted(
-```
-
-**File**: `gix/src/status/iter/mod.rs` (modified, +2/-1)
-```diff
-@@ -53,7 +53,8 @@ where
-     /// This isn't feasible to do here as it would mean that returned items would have to be delayed,
-     /// degrading performance for everyone who isn't order-dependent.
-     #[doc(alias = "diff_index_to_workdir", alias = "git2")]
--    pub fn into_iter(self, patterns: impl IntoIterator<Item = BString>) -> Result<Iter> {
-+    pub fn into_iter(mut self, patterns: impl IntoIterator<Item = BString>) -> Result<Iter> {
-+        self.finalize_dirwalk();
-         let index = match self.index {
-             None => IndexPersistedOrInMemory::Persisted(self.repo.index_or_empty()?),
-             Some(index) => index,
-```
-
-**File**: `gix/src/status/mod.rs` (modified, +5/-3)
-```diff
-@@ -18,6 +18,7 @@ where
-     head_tree: Option<Option<gix_hash::ObjectId>>,
-     submodules: Submodule,
-     index_worktree_options: index_worktree::Options,
-+    skip_dirwalk: bool,
-     tree_index_renames: tree_index::TrackRenames,
-     should_interrupt: Option<Interrupt<'repo>>,
- }
-@@ -79,9 +80,8 @@ impl Repository {
-     ///
-     /// which implies that submodule information is provided by default.
-     ///
--    /// Note that `status.showUntrackedFiles` is respected, which leads to untracked files being
--    /// collapsed by default. If that needs to be controlled,
--    /// [configure the directory walk explicitly](Platform::dirwalk_options) or more [implicitly](Platform::untracked_files).
-+    /// `status.showUntrackedFiles` controls the initial untracked-file mode, which defaults to collapsed.
-+    /// Use [`Platform::untracked_files`] to override it and [`Platform::dirwalk_options`] to customize the walk.
-     ///
-     /// Pass `progress` to receive progress information on file modifications on this repository.
-     /// Use [`progress::Discard`](crate::progress::Discard) to discard all progress information.
-@@ -103,6 +103,7 @@ impl Repository {
-             should_interrupt: None,
-             head_tree: Some(None),
-             tree_index_renames: Default::default(),
-+            skip_dirwalk: false,
-             index_worktree_options: index_worktree::Options {
-                 dirwalk_options: Some(self.dirwalk_options()?),
-                 ..Default::default()
-@@ -121,6 +122,7 @@ impl Repository {
-             })
-             .transpose()?
-             .unwrap_or_default();
-+
-         Ok(platform.untracked_files(untracked))
-     }
- }
-```
-
-**File**: `gix/src/status/platform.rs` (modified, +12/-8)
-```diff
-@@ -6,7 +6,7 @@ impl<'repo, Progress> Platform<'repo, Progress>
- where
-     Progress: gix_utils::progress::Progress,
- {
--    /// Call `cb` on dirwalk options if these are set (which is the default when created through [`Repository::status()`](crate::Repository::status())).
-+    /// Call `cb` if directory walk options are present, even when untracked files are currently disabled.
-     /// The directory walk is used to find untracked files or ignored files.
-     ///
-     /// `cb` will be able to run builder-methods on the passed dirwalk options.
-@@ -27,18 +27,22 @@ where
-     /// A simple way to explicitly set the desired way of listing `untracked_files`, overriding any value
-     /// set by the git configuration.
-     ///
--    /// Note that if [`None`](UntrackedFiles::None) is used, the directory walk will be disabled entirely
--    /// after this call. Further, if no dirwalk options are present anymore, this call has no effect.
-+    /// The last call wins. [`None`](UntrackedFiles::None) skips the walk without discarding its options.
-+    /// If [`Self::index_worktree_options_mut()`] removed the options, this method cannot restore them.
-     pub fn untracked_files(mut self, untracked_files: UntrackedFiles) -> Self {
-+        self.skip_dirwalk = untracked_files == UntrackedFiles::None;
-         let mode = match untracked_files {
--            UntrackedFiles::None => {
--                self.index_worktree_options.dirwalk_options.take();
--                return self;
--            }
-+            UntrackedFiles::None => return self,
-             UntrackedFiles::Collapsed => gix_dir::walk::EmissionMode::CollapseDirectory,
-             UntrackedFiles::Files => gix_dir::walk::EmissionMode::Matching,
-         };
--        self.dirwalk_options(|cb| cb.emit_untracked(mode))
-+        self.dirwalk_options(|opts| opts.emit_untracked(mode))
++        assert!(
++            permissions(None).allow(&gix_url::Scheme::File),
++            "without an opinion on the origin of the location, local repositories stay usable"
++        );
++        assert!(permissions(Some(true)).allow(&gix_url::Scheme::File));
++        assert!(
++            !permissions(Some(false)).allow(&gix_url::Scheme::File),
++            "`protocol.file.allow` defaults to `user`, so a location that didn't come from the user needs explicit permission"
++        );
 +    }
 +
-+    pub(super) fn finalize_dirwalk(&mut self) {
-+        if self.skip_dirwalk {
-+            self.index_worktree_options.dirwalk_options = None;
-+        }
-     }
- 
-     /// Set the predicate that requests cancellation by returning `true`.
+     #[test]
+     fn allow_protocol_overrides_all_other_policy() -> gix_testtools::TestResult {
+         let config = gix_config::File::from_bytes_no_includes(
 ```
 
-**File**: `gix/src/worktree/remove.rs` (modified, +1/-7)
+**File**: `gix/tests/gix/remote/connect.rs` (modified, +26/-0)
 ```diff
-@@ -150,17 +150,11 @@ impl Target<'_> {
-                     if has_populated_submodule(&linked_repo)? {
-                         bail!(Error::ContainsSubmodule { path: work_dir });
-                     }
--                    let dirwalk_options = linked_repo
--                        .dirwalk_options()
--                        .or_raise(|| message("Could not prepare the linked worktree directory walk"))?;
-                     let status = validation.add_child("status");
-                     let mut iter = linked_repo
-                         .status(status)
-                         .or_raise(|| message("Could not prepare status for the linked worktree"))?
--                        .index_worktree_options_mut(|opts| {
--                            // Restore the walk even if status.showUntrackedFiles=no disabled it.
--                            opts.dirwalk_options = Some(dirwalk_options);
--                        })
-+                        // Never let status.showUntrackedFiles hide files that removal would destroy.
-                         .untracked_files(crate::status::UntrackedFiles::Files)
-                         .index_worktree_submodules(crate::status::Submodule::AsConfigured { check_dirty: true })
-                         .into_iter(None)
-```
-
-**File**: `gix/tests/gix/status.rs` (modified, +36/-2)
-```diff
-@@ -2192,7 +2192,9 @@ mod index_worktree {
-         }
- 
-         #[test]
--        fn untracked_files_settings_none() -> TestResult {
-+        fn untracked_files_settings_none_can_be_overridden() -> TestResult {
-+            use gix::status::UntrackedFiles;
-+
-             let mut repo = repo("untracked-only")?;
-             repo.config_snapshot_mut()
-                 .set_value(&gix::config::tree::Status::SHOW_UNTRACKED_FILES, "no")?;
-@@ -2204,13 +2206,45 @@ mod index_worktree {
-                         Some(gix::status::plumbing::index_as_worktree_with_renames::Sorting::ByPathCaseSensitive);
-                 })
-                 .into_index_worktree_iter(None)?;
--            let items: Vec<_> = status.by_ref().filter_map(std::result::Result::ok).collect();
-+            let items = status.by_ref().collect::<gix::Result<Vec<_>>>()?;
-             assert_eq!(items, [], "no untracked files are found…");
-             assert_eq!(
-                 status.outcome_mut().expect("iteration done").index_worktree.dirwalk,
-                 None,
-                 "…as there was no directory walk"
-             );
-+
-+            for (mode, expected) in [
-+                (UntrackedFiles::Files, ["new/untracked", "subdir/untracked"]),
-+                (UntrackedFiles::Collapsed, ["new", "subdir/untracked"]),
-+            ] {
-+                let mut paths = repo
-+                    .status(gix::progress::Discard)?
-+                    .untracked_files(mode)
-+                    .into_iter(None)?
-+                    .map(|item| item.map(|item| item.location().to_string()))
-+                    .collect::<gix::Result<Vec<_>>>()?;
-+                paths.sort_unstable();
-+                assert_eq!(paths, expected, "explicit {mode:?} overrides the configuration");
-+            }
-+
-+            for (first, last, expected) in [
-+                (UntrackedFiles::None, UntrackedFiles::Files, 2),
-+                (UntrackedFiles::Files, UntrackedFiles::None, 0),
-+            ] {
-+                let status = || {
-+                    repo.status(gix::progress::Discard)
-+                        .map(|s| s.untracked_files(first).untracked_files(last))
-+                };
-+                let items = status()?.into_iter(None)?.collect::<gix::Result<Vec<_>>>()?;
-+                assert_eq!(items.len(), expected, "{last:?} overrides {first:?}");
-+                #[cfg(feature = "status-monitor")]
-+                assert_eq!(
-+                    status()?.into_vec(None)?.len(),
-+                    expected,
-+                    "{last:?} overrides {first:?}"
-+                );
-+            }
+@@ -321,5 +321,31 @@ mod blocking_io {
+             }
              Ok(())
          }
- 
++
++        #[test]
++        #[serial]
++        fn user_is_the_default_policy_of_the_file_transport() -> TestResult {
++            let _environment = gix_testtools::isolate_git_environment()?;
++            let _env = gix_testtools::Env::new().set("GIT_PROTOCOL_FROM_USER", "false");
++            // `clone` carries no protocol configuration, so the built-in policy decides here.
++            let repo = gix::open_opts(
++                remote::repo("clone").git_dir(),
++                gix::open::Options::isolated().permissions(gix::open::Permissions {
++                    env: gix::open::permissions::Environment {
++                        git_prefix: gix_sec::Permission::Allow,
++                        http_transport: gix_sec::Permission::Deny,
++                        ..gix::open::permissions::Environment::all()
++                    },
++                    ..gix::open::Permissions::isolated()
++                }),
++            )?;
++            let err = repo
++                .find_remote("origin")?
++                .connect(Fetch)
++                .err()
++                .expect("a local location that didn't come from the user needs explicit permission");
++            assert!(err.is_permission_denied(), "the local transport is denied by policy");
++            Ok(())
++        }
+     }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3405** (2026-12-23): fix(gix): default `protocol.file.allow` to `user` like Git (@nab-iha3)
 - **PR #3402** (2026-12-23): Read lines in async `WithSidebands` without unsafe code, and forbid it in `gix-packetline` (@sh4dowfix)
 - **PR #3389** (2026-12-22): Honor explicit untracked file modes in status (@Byron)
 - **PR #3388** (2026-12-22): fix(gix-object): find trailers above comments and conflicts like Git (@ryrk1020)
 - **PR #3383** (2026-12-22): Document hybrid HTTPS key exchange in release downloads (@EliahKagan)
 - **PR #3382** (2026-12-21): Watch multiple repositories with `gix watch status` (@Byron)
-- **PR #3380** (2026-12-21): Stabilize gix-reqwest connection timeout tests (@Byron)
 
 ---
 
@@ -2214,81 +1795,53 @@ Co-authored-by: GPT 6.2 Sol <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gitoxide-core): keep linked checkouts usable when organizing repositories
+## X. gix): default `protocol.file.allow` to `user` like Git
 
 **RULE**:
-When implementing operations in `gitoxide-core/src/organize.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gix/src/remote/url/scheme_permission.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f6cb8d0d`: gitoxide-core): keep linked checkouts usable when organizing repositories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `08ff46b8`: gix): default `protocol.file.allow` to `user` like Git. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gitoxide-core/src/organize.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix/src/remote/url/scheme_permission.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    fs, io,
-    path::{realpath, strip_verbatim_prefix_on_windows},
-    worktree::relocate,
-    let source = realpath(git_workdir)?;
-    let source = strip_verbatim_prefix_on_windows(&source);
-    if let Some(parent_repo_path) = source.ancestors().skip(1).find(|parent| {
-        let gitfile = parent.join(".git");
-        gitfile != source && gitfile.symlink_metadata().is_ok()
-    }) {
-    let dot_git = source.join(".git");
-    let common_dir = match fs::symlink_metadata(&dot_git) {
-        Ok(meta) if meta.is_dir() => dot_git,
-        Ok(_) => return Ok(()),
-        Err(err) if err.kind() == io::ErrorKind::NotFound => source.to_owned(),
-        Err(err) => return Err(err.and_raise(message("Failed to inspect Git directory").with("path", dot_git))),
+                        Git | Ssh | Http | Https => true,
+                        // Git stopped treating the local transport as known-safe, so `protocol.file.allow`
+                        // defaults to `user` and a location we didn't get from the user is denied.
+                        File => Allow::User.to_bool(self.user_allowed),
+    #[test]
+    fn the_file_transport_defaults_to_the_user_policy() {
+        let permissions = |user_allowed| SchemePermission {
+            user_allowed,
+            allow: None,
+            allow_per_scheme: Default::default(),
+        };
 
-    let config = gix::config::File::from_path_no_includes(common_dir.join("config"), gix::config::Source::Local)
-        .or_raise(|| message("Failed to read repository configuration"))?;
-    let Some(origin) = origin_url
-        .map(Cow::Borrowed)
-        .or_else(|| config.string("remote.origin.url").map(Cow::Owned))
-    else {
-        progress.info(format!(
-            "Skipping repository {:?} without 'origin' remote",
-            g
+        assert!(
+            permissions(None).allow(&gix_url::Scheme::File),
+            "without an opinion on the origin of the location, local repositories stay usable"
+        );
+        assert!(permissions(Some(true)).allow(&gix_url::Scheme::File));
+        assert!(
+            !permissions(Some(false)).allow(&gix_url::Scheme::File),
+            "`protocol.file.allow` defaults to `user`, so a location that didn't come from the user needs explicit permission"
+        );
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-fn find_origin_remote(repo: &Path, origin_url: Option<&BStr>) -> Result<Option<gix_url::Url>> {
-    if let Some(url) = origin_url {
-        return gix_url::Url::from_bytes(url).map(Some);
-    }
-    let non_bare = repo.join(".git").join("config");
-    let local = gix::config::Source::Local;
-    let config = gix::config::File::from_path_no_includes(non_bare.as_path().into(), local)
-        .or_else(|_| gix::config::File::from_path_no_includes(repo.join("config"), local))?;
-    config
-        .string("remote.origin.url")
-        .map(|url| gix_url::Url::from_bytes(url.as_ref()))
-        .transpose()
-}
-
-    kind: gix::repository::Kind,
-    // Skip linked worktrees - we only handle Common and Submodule kinds
-    if matches!(kind, gix::repository::Kind::LinkedWorkTree) {
-        return Ok(());
-    }
-    fn find_parent_repo(mut git_workdir: &Path) -> Option<PathBuf> {
-        while let Some(parent) = git_workdir.parent() {
-            let has_contained_git_folder_or_file = std::fs::read_dir(parent).ok()?.any(|e| {
-                e.ok()
-                    .and_then(|e| {
-                        e.file_name()
-                            .to_str()
-                            .map(|name| na
+                        File | Git | Ssh | Http | Https => true,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f6cb8d0d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `08ff46b8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

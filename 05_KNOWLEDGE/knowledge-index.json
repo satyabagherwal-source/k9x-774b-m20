@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T02:39:28.202Z",
+  "last_updated": "2026-12-24T02:53:19.067Z",
   "total_verified_learnings": 9398,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40327,
+  "total_items": 40332,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216330,7 +216330,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
       "source_version": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-      "content_hash": "6b33035f2ec2302f7ef20f48e591724e8acc18f0dfc6a54cb376f33376b187fc",
+      "content_hash": "273e3b8f6a4ad3fb57ea89bf6ef8ed64dc0c2d0cf27355335c2cd67af6e3e7e5",
       "dossier_path": "07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md",
       "promoted_rules": [],
@@ -216339,7 +216339,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T04:58:13.594Z",
+      "verified_at": "2026-12-24T02:52:57.505Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216356,9 +216356,9 @@
       "title": "Research & Knowledge Intelligence: DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF Core Invariants",
       "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
       "source_version": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-      "content_hash": "ce22cbd6821ea1096e2fd36d17d9c88933da307a5062535c42bc134c44e1b2ad",
+      "content_hash": "758a0e29b3d76731ac8c75f8e4244e857b4b4024d3d3aa4dc2cbcc77ae31a33c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T04:58:14.345Z"
+      "persisted_at": "2026-12-24T02:52:58.589Z"
     },
     "learn-github-karakeep-app-karakeep": {
       "learning_id": "learn-github-karakeep-app-karakeep",
@@ -216501,9 +216501,9 @@
       "title": "Research & Knowledge Intelligence: hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings Core Invariants",
       "repository": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "229f4df2ff213e0d625b81ec0e851484c4f84d5dc18a62b156dab50acb6c5833",
+      "content_hash": "81f29e2a9022cdb27dce9d6d3708690d8717552f75d057b27f16d9fc16f2ebae",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T04:58:33.072Z"
+      "persisted_at": "2026-12-24T02:53:15.569Z"
     },
     "candidate_directive-docker-pin-node-js-to-24-22-3-for-the-november-2026-security-release": {
       "item_id": "candidate_directive-docker-pin-node-js-to-24-22-3-for-the-november-2026-security-release",
@@ -238302,8 +238302,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "6b80a2cd",
-      "content_hash": "464ecd9c9144a8cbd00b9409c8bed7a9bdb4d0d23c2a7cd3d0f3233e22c20c97",
+      "source_version": "8b64fdf2",
+      "content_hash": "bd8abbae6f88dccba34c5818c527954c98089d240a760d88d6b5d842d7198ac9",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -238481,6 +238481,11 @@
           "number": 15504,
           "title": "refresh the Radar README with a local quick start and light and dark scree",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15705,
+          "title": "Pod debug: choose a permission profile, and stop a debug container",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238488,7 +238493,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T20:57:16.621Z",
+      "verified_at": "2026-12-24T02:53:07.452Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238530,10 +238535,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "6b80a2cd",
-      "content_hash": "1a353cc0bb2443afc86b199e819327d3ffa74808e06b1a2035ac71df1f43fa44",
+      "source_version": "8b64fdf2",
+      "content_hash": "d5bd3e71ed827f81f4c7e1b810463c88c38210e8d2b493b0841622e53881d4d3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T20:57:17.975Z"
+      "persisted_at": "2026-12-24T02:53:08.914Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar",
@@ -238542,10 +238547,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "6b80a2cd",
-      "content_hash": "863b520168dd3f83c31a2b370262d2e7e93d8124c6e3b62c29087f6e4fd77609",
+      "source_version": "8b64fdf2",
+      "content_hash": "80c3661de3b7f5d29476b4b53882414e67dc86bea6f6e6411fe0554c9efd814f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T20:57:18.434Z"
+      "persisted_at": "2026-12-24T02:53:09.376Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -238579,9 +238584,9 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "502694e77be334da6b044b991be38a0fc4f24c05f856832a7e878950e53d5e5b",
+      "content_hash": "dbfeb91ade3489ebf4f7cf4bab468cca3596a958714341784a1b1f0cf3d38eb6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T20:57:27.194Z"
+      "persisted_at": "2026-12-24T02:53:18.634Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings",
@@ -238591,9 +238596,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "5236811ce922f000f022c039e5217eef8181971e7f3911d9ba5a484f240289dc",
+      "content_hash": "b572c674ccc39725ca91c1dc8758311f668e06a7e22263a295ead7cb7838d90d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T20:57:27.635Z"
+      "persisted_at": "2026-12-24T02:53:19.067Z"
     },
     "learn-huggingface-qwen-qwen3-vl-8b-instruct": {
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
@@ -263913,8 +263918,8 @@
       "slug": "gitoxidelabs-gitoxide",
       "platform": "github",
       "source_url": "https://github.com/GitoxideLabs/gitoxide",
-      "source_version": "48bb0953",
-      "content_hash": "9699c5691f0ba61eb187876fd74ea929689c59478be852bf0ec6997af5b1d681",
+      "source_version": "3f41593f",
+      "content_hash": "2fcd68da8d9b39600a7c574ef2d8b9cff7847f77980f2227984c7645bb02abf8",
       "dossier_path": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "promoted_rules": [
@@ -264082,6 +264087,11 @@
           "number": 15604,
           "title": "keep linked checkouts usable when organizing repositories",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15704,
+          "title": "default `protocol.file.allow` to `user` like Git",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -264089,7 +264099,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T11:15:36.713Z",
+      "verified_at": "2026-12-24T02:52:59.951Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264131,10 +264141,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "48bb0953",
-      "content_hash": "307a7ff60d2cc955da811bd0fa79307a6d75e947776eff7121e49c5c70acccdc",
+      "source_version": "3f41593f",
+      "content_hash": "3783047b2b4360a9acb4d5e867d5dd77f52cabff12fd14e013ef8e13d55834aa",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T11:15:37.830Z"
+      "persisted_at": "2026-12-24T02:53:01.437Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide",
@@ -264143,10 +264153,10 @@
       "relative_path": "08_VERIFICATION/gitoxidelabs-gitoxide-verification-protocol-empirical-defect-shield-for-gitoxide.md",
       "title": "Verification Protocol: Empirical Defect Shield for GitoxideLabs/gitoxide",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "48bb0953",
-      "content_hash": "61921919ee9ba737ceb8ffd17402105dfe7dd6c246c2808b8fa8677929efff30",
+      "source_version": "3f41593f",
+      "content_hash": "30d8aec03735a4877f33564f2e44c2e5f886420b77e76e9c66fa404bf3a02ae0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T11:15:38.183Z"
+      "persisted_at": "2026-12-24T02:53:01.994Z"
     },
     "learn-github-melnixdev-seo-crawl-audit": {
       "learning_id": "learn-github-melnixdev-seo-crawl-audit",
@@ -264328,9 +264338,9 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac9ef638a50ad73256288724ba57bd73ff5930a0016595f50ab303ac29b3c24b",
+      "content_hash": "0e7e785c1b1f00e5176fe66492c881ac28502f15f943ab31c0558f542b14344e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T11:20:36.805Z"
+      "persisted_at": "2026-12-24T02:53:14.113Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning",
@@ -264340,9 +264350,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gitoxidelabs-gitoxide-learnings",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "18e5add4ce64e38d808813899366f66aed52df9cd24ec7d9c96d22c752e4c229",
+      "content_hash": "f4c960e6ac33290d067cf286106ae2c47dd6f27ceb2cbbaca82669c02971147d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T11:20:37.141Z"
+      "persisted_at": "2026-12-24T02:53:14.549Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv",
@@ -567432,6 +567442,70 @@
       "content_hash": "5bc5a881986b2b2c4cda7e1e8638d35d62e415a4a45e9e30807c055497b906d6",
       "domain_letter": "H",
       "persisted_at": "2026-12-24T02:39:27.438Z"
+    },
+    "rule-15704": {
+      "learning_id": "rule-15704",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15704,
+      "title": "default `protocol.file.allow` to `user` like Git",
+      "source_url": "https://github.com/GitoxideLabs/gitoxide",
+      "source_version": "3f41593f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T02:52:59.951Z"
+    },
+    "candidate_directive-default-protocol-file-allow-to-user-like-git": {
+      "item_id": "candidate_directive-default-protocol-file-allow-to-user-like-git",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VDZA-default-protocol-file-allow-to-user-like-git.md",
+      "title": "default `protocol.file.allow` to `user` like Git",
+      "repository": "GitoxideLabs/gitoxide",
+      "source_version": "3f41593f",
+      "content_hash": "46f9b9a277dd9a8ad2fea8c17e4508d6daa23082f234eb1d635df465263fbb9e",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-24T02:53:00.935Z"
+    },
+    "rule-15705": {
+      "learning_id": "rule-15705",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15705,
+      "title": "Pod debug: choose a permission profile, and stop a debug container",
+      "source_url": "https://github.com/skyhook-io/radar",
+      "source_version": "8b64fdf2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T02:53:07.452Z"
+    },
+    "candidate_directive-pod-debug-choose-a-permission-profile-and-stop-a-debug-container": {
+      "item_id": "candidate_directive-pod-debug-choose-a-permission-profile-and-stop-a-debug-container",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VRAD-pod-debug-choose-a-permission-profile-and-stop-a-debug-container.md",
+      "title": "Pod debug: choose a permission profile, and stop a debug container",
+      "repository": "skyhook-io-radar-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4f48659c6a3c835053fa15815c8efca14cb47c801c65da057a048576c347265d",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-24T02:53:18.182Z"
+    },
+    "candidate_directive-gix-default-protocol-file-allow-to-user-like-git": {
+      "item_id": "candidate_directive-gix-default-protocol-file-allow-to-user-like-git",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VNS7-gix-default-protocol-file-allow-to-user-like-git.md",
+      "title": "gix): default `protocol.file.allow` to `user` like Git",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "51577010c0d1a11dca37ae124defda5ded7d76c6393e5341df6287ed9f486b3f",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-24T02:53:13.640Z"
     }
   },
   "ai-builder-brain": {

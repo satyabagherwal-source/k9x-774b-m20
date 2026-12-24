@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T02:38:52.431Z",
-    "lastVerified": "2026-12-24T02:38:52.431Z",
+    "lastChecked": "2026-12-24T02:53:12.383Z",
+    "lastVerified": "2026-12-24T02:53:12.383Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -248,12 +248,12 @@
     "lastVerified": "2026-12-23T16:33:49.481Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T01:54:26.391Z",
-    "lastVerified": "2026-12-24T01:54:26.391Z",
+    "lastChecked": "2026-12-24T02:53:09.563Z",
+    "lastVerified": "2026-12-24T02:53:09.563Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -262,7 +262,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "16eda191"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -1128,9 +1129,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-23T19:42:52.175Z",
+    "lastChecked": "2026-12-24T02:53:04.433Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-23T19:42:52.175Z"
+    "lastVerified": "2026-12-24T02:53:04.433Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -2814,5 +2815,70 @@
     "lastChecked": "2026-12-24T02:38:45.310Z",
     "revisionIdentifier": "2b290b34",
     "lastVerified": "2026-12-24T02:38:45.310Z"
+  },
+  "gitoxidelabs-gitoxide": {
+    "name": "GitoxideLabs/gitoxide",
+    "officialUrl": "https://github.com/GitoxideLabs/gitoxide",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-24T02:52:58.429Z",
+    "lastVerified": "2026-12-24T02:52:58.429Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-gitoxidelabs-gitoxide",
+    "contentHash": "2fcd68da8d9b39600a7c574ef2d8b9cff7847f77980f2227984c7645bb02abf8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
+    "name": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+    "officialUrl": "https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T02:52:56.876Z",
+    "lastVerified": "2026-12-24T02:52:56.876Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
+    "contentHash": "273e3b8f6a4ad3fb57ea89bf6ef8ed64dc0c2d0cf27355335c2cd67af6e3e7e5",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "oblador-react-native-animatable": {
+    "name": "react-native-animatable",
+    "officialUrl": "https://github.com/oblador/react-native-animatable",
+    "lastChecked": "2026-12-24T02:52:59.689Z",
+    "revisionIdentifier": "dfd74137",
+    "lastVerified": "2026-12-24T02:52:59.689Z"
+  },
+  "skyhook-io-radar": {
+    "name": "skyhook-io/radar",
+    "officialUrl": "https://github.com/skyhook-io/radar",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-24T02:53:05.938Z",
+    "lastVerified": "2026-12-24T02:53:05.938Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-skyhook-io-radar",
+    "contentHash": "bd8abbae6f88dccba34c5818c527954c98089d240a760d88d6b5d842d7198ac9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 16,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "neuron-core-neuron-ai": {
+    "name": "neuron-ai",
+    "officialUrl": "https://github.com/neuron-core/neuron-ai",
+    "lastChecked": "2026-12-24T02:53:06.787Z",
+    "revisionIdentifier": "0d6a0201",
+    "lastVerified": "2026-12-24T02:53:06.787Z"
   }
 }
