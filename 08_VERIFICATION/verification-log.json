@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-0IHC",
-    "timestamp": "2026-12-22T03:21:39.216Z",
-    "repository": "Xudong-Huang/may",
-    "learningId": "learn-github-xudong-huang-may",
-    "contentHash": "01b203a66c256d2a36c5c53cfee3c3e7b9889e46ed629ed7534002cc866e952c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-0MAC",
-    "timestamp": "2026-12-22T03:21:44.148Z",
-    "repository": "chrisbanes/skills",
-    "learningId": "learn-github-chrisbanes-skills",
-    "contentHash": "908358e4e9835e2afe8775e8b2e0f20a7e50ef6550c7241b7d9636cc01ad99f4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-KB96",
     "timestamp": "2026-12-22T03:37:02.970Z",
     "repository": "lodestones/Kromoss",
@@ -7492,6 +7462,36 @@
     "contentHash": "5645a30ce9dff326bc0ab4ca91d598a549df99d19c3a69efdd131b9d8b9b3ae8",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-R7HD",
+    "timestamp": "2026-12-24T00:57:47.425Z",
+    "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+    "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
+    "contentHash": "192308be73dba06a78b9ba05ba7e1703f1a7e3c2abecea21b779ce39774cfaaf",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-RJX9",
+    "timestamp": "2026-12-24T00:58:03.549Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "61246f412f50c5966d20d31ecc99609c80f07c8dd6469e631af5fbf778005095",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -545,8 +545,8 @@
     "sourceUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
     "sourceVersion": "hf-xiaomimimo-mimo-v2.6-pro-rl",
     "license": "Open-Source",
-    "contentHash": "f26dffb1a1090437c810255e5344edab2362d11ea029828919f5ffe5ecb5ef12",
-    "lastHarvestedAt": "2026-12-19T03:09:59.981Z",
+    "contentHash": "192308be73dba06a78b9ba05ba7e1703f1a7e3c2abecea21b779ce39774cfaaf",
+    "lastHarvestedAt": "2026-12-24T00:57:47.431Z",
     "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl"
   },
   "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "e263ca71",
+    "sourceVersion": "34190341",
     "license": "Apache-2.0",
-    "contentHash": "253e45fafa623b4edbe1105be4d40f3f69e7b904b0d2bd651e20e697609bbb8e",
-    "lastHarvestedAt": "2026-12-23T23:58:02.121Z",
+    "contentHash": "61246f412f50c5966d20d31ecc99609c80f07c8dd6469e631af5fbf778005095",
+    "lastHarvestedAt": "2026-12-24T00:58:03.555Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {

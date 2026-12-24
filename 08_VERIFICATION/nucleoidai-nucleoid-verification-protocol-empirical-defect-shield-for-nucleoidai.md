@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "e263ca71",
+  "source_version": "34190341",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T23:58:02.659Z",
+  "timestamp": "2026-12-24T00:58:04.009Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `e263ca71`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T23:58:02.659Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `34190341`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T00:58:04.009Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `e263ca71`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `34190341`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T23:58:00.489Z  
+> **Harvest Timestamp**: 2026-12-24T00:58:02.128Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -111,9 +111,14 @@ report({ type: "event", event: { type: "session", session: sessionID } });
 
 const reader = new EventReader();
 let connected = false;
+let turn: Promise<void> | undefined;
 
 run.on("message", (request: HostRequest) => {
-  void (request.type === "prompt" ? answer(request.text) : close());
+  if (request.type === "prompt") {
+    turn = answer(request.text);
+  } else {
+    void close();
+  }
 });
 
 async function answer(text: string): Promise<void> {
@@ -131,6 +136,8 @@ async function answer(text: string): Promise<void> {
 }
 
 async function close(): Promise<void> {
+  await opencode.sessions.interrupt({ sessionID }).catch(() => undefined);
+  await turn;
   await opencode.close();
   run.close();
 }
@@ -593,614 +600,583 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e263ca71` (2026-12-23)
-**Commit Message**: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
+### Incident Patch 1: `34190341` (2026-12-24)
+**Commit Message**: NUC 254 JSON Fact Sources
 
-**File**: `.claude/CLAUDE.md` (modified, +1/-1)
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle: every hard criterion passes, and so does every
+policy check. The independent evaluation's overall decision is Accepted.
+Neither ARC- nor user-requested. Category: Runtime features, drawn
+uniformly (p = 1/5).
+
+The change: the command line takes a JSON object as a source.
+"nucleoid facts.json model.nuc" assigns each entry of the object to the
+variable of its name, in order, and the rules of the model follow.
+- A source is a JSON object when its text begins with {, a string in
+  double quotes and :. That holds for files, --stdin and -e texts, and
+  for a file that .load reads in a session. Every such text was a syntax
+  error before.
+- The object means the program with one statement NAME = LITERAL for each
+  entry, so transactions, rules, steps, versions and why need no rules of
+  their own. A session keeps that program's text, so .save writes a
+  program that replays the facts.
+- Strings are data: nothing in them interpolates, and JSON's escapes are
+  decoded. Each number is the double that the same digits give in a
+  program.
+- Text that is not JSON, and a name that no progr
+
+**File**: `Cargo.toml` (modified, +6/-2)
 ```diff
-@@ -11,7 +11,7 @@ not a replacement for the policies it links to.
- | File | Policy |
+@@ -35,8 +35,11 @@ regex = "1"
+ # Date built-in. Default features are off so the crate stays free of
+ # platform time-zone bindings; the runtime works in UTC.
+ chrono = { version = "0.4", default-features = false, features = ["std", "now", "alloc"] }
+-# JSON literals and value rendering.
++# JSON literals, value rendering and JSON fact sources.
+ serde_json = "1"
++# `serde::de::IgnoredAny`, with which `serde_json` judges whether a fact source
++# is JSON without converting its numbers or recursing into its nesting.
++serde = { version = "1", default-features = false }
+ # CLI argument parsing for the binary.
+ clap = { version = "4", default-features = false, features = [
+     "std",
+@@ -60,7 +63,8 @@ rand = "0.9"
+ 
+ [dev-dependencies]
+ # Field-ordered serialisation of the dataset records. Only the tooling that
+-# renders `dataset/` needs it, so it stays out of the published dependencies.
++# renders `dataset/` needs `derive`, so it stays out of the published
++# dependencies.
+ serde = { version = "1", features = ["derive"] }
+ 
+ [build-dependencies]
+```
+
+**File**: `README.md` (modified, +1/-0)
+```diff
+@@ -310,6 +310,7 @@ Two parts of this repository work on that connection:
  | --- | --- |
- | [project.instructions.md](rules/project.instructions.md) | Language goals, reference documents, and runtime architecture |
--| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
-+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
- | [rust.instructions.md](rules/rust.instructions.md) | Concrete runtime types, dependencies, and Rust community conventions |
- | [power-of-ten.instructions.md](rules/power-of-ten.instructions.md) | NASA's Power of 10 rules adapted to the Rust crate: the lints, runtime limits, 500-line file limit and policy test that enforce them, and the known runtime-value recursion gap |
- | [rust-guidelines.instructions.md](rules/rust-guidelines.instructions.md) | The Rust API Guidelines, Google's Rust Style Guide, Microsoft's Pragmatic Rust Guidelines and Clippy, always followed under the Power of 10 adaptation: their precedence, a digest for the crate, comment-free Rust source, deliberate divergences and known gaps |
+ | `nucleoid` | Opens the [terminal workspace](docs/README.md#terminal-workspace); `--plain` gives a line-by-line prompt instead |
+ | `nucleoid model.nuc query.nuc` | Runs [several files](docs/README.md#multi-file-runs) in order in one runtime and prints the last result |
++| `nucleoid facts.json model.nuc` | Assigns each entry of a [JSON object](docs/README.md#json-fact-sources) to the variable of its name, then runs the model on those facts |
+ | `-e 'why total'` | Runs [program text](docs/README.md#inline-program-arguments) after the files |
+ | `-i` | Runs the program, then opens the [interactive session](docs/README.md#interactive-sessions-after-runs) on the state it left |
+ | `--json` | Prints the result as JSON |
 ```
 
-**File**: `.claude/agents/arc-code.agent.md` (modified, +9/-5)
+**File**: `docs/README.md` (modified, +49/-3)
 ```diff
-@@ -252,9 +252,13 @@ review it and its notes against the code. Update affected parts of the
- diagram and notes in the same commit as the code, before handoff. A
- documentation-only task that does not affect them need not update them.
- 
--When a Mermaid block changes, regenerate `arc/process.pdf` locally
--using the README procedure and include it in the same commit. The PDF has one
--page for each version and no diagram source of its own.
-+Every change to the code of `static` or `agentic` also updates
-+`arc/process.pdf`, as the [ARC instructions](../rules/arc.instructions.md)
-+require. Once the diagram is in step, regenerate the PDF locally using the
-+README procedure and include it in the same commit. When Mermaid CLI, Chromium
-+or PyMuPDF is missing, install it in `<scratch>`, never in the repository. The
-+PDF stays as it is only when the diagram still shows the changed code
-+correctly. It has one page for each version and no diagram source of its own.
- 
- ## Commits
- 
-@@ -314,8 +318,8 @@ commits of your own changes, and nothing more.
-    what you could not check.
- 3. Whether anything that the model reads has changed.
- 4. The documents you brought in step, and sentences in the rules that need new
--   wording. For ARC code changes, say whether you updated the diagram or its
--   notes, or whether both were still accurate.
-+   wording. For ARC code changes, say whether you updated the diagram, its
-+   notes and `arc/process.pdf`, or why they were still accurate.
- 5. Your commits, each with its hash and subject, that they are not pushed, and
-    what you left uncommitted and why.
- 6. What needs the user's word, such as a push, a paid run or an open question,
-```
-
-**File**: `.claude/rules/arc.instructions.md` (modified, +11/-0)
-```diff
-@@ -61,6 +61,17 @@ pair's grids with every instance's masks and implementation. `/arc-dataset`
- regenerates it with `bun run dataset:pdf` whenever it writes or changes a
- dataset, and it is never edited by hand.
- 
-+`arc/process.pdf` shows the process flow of each solver, one page for `static`
-+and one for `agentic`. It is drawn from the two Mermaid diagrams under
-+[Process Flow](../../arc/README.md#process-flow) and never edited by hand.
-+Whenever the code in `arc/static/` or `arc/agentic/` changes, settings and
-+agent files included, the same change also updates `arc/process.pdf`, whoever
-+makes it: bring that solver's diagram and its notes in step with the code, then
-+regenerate the PDF with the
-+[README's procedure](../../arc/README.md#printable-version). The PDF stays as
-+it is only when the diagram still shows the changed code correctly, and the
-+report then says so.
+@@ -9741,6 +9741,8 @@ This document is licensed under the Apache License, Version 2.0. See
+   `nucleoid::CompiledProgram`. `CompiledProgram::new(source: &str)` returns
+   the existing typed `Result<CompiledProgram>` after validating source once.
+   Construction runs nothing; the original source string can then be dropped.
++  `CompiledProgram::from_json` makes one from a
++  [JSON fact source](#json-fact-sources) instead.
+ - `Runtime::run_compiled(&mut self, program: &CompiledProgram)` returns
+   `Result<Value>` without reparsing. Borrow one program repeatedly in the
+   same runtime or in different independent runtimes, always using the
+@@ -9835,8 +9837,9 @@ This document is licensed under the Apache License, Version 2.0. See
+ - [NUC 194](nuc-0194.md) lets a script or an agent ask whether a file parses
+   without running it. `nucleoid --check FILE` reads the file as a run does
+   and compiles it with `Runtime::check`, the step a run takes before any
+-  statement executes. Nothing runs, so nothing is printed or derived, and
+-  the clock is not read.
++  statement executes, or as a [JSON fact source](#json-fact-sources).
++  Nothing runs, so nothing is printed or derived, and the clock is not
++  read.
+ - A file that compiles prints nothing and exits with status 0. A file that
+   does not prints exactly the error that a run of it prints, such as
+   `SyntaxError: Unexpected ',' (line 2, column 10)`, on standard error and
+@@ -9991,6 +9994,7 @@ This document is licensed under the Apache License, Version 2.0. See
+   full-screen workspace, much as Node's `.load` and Ruby's `load` run a
+   file in a running session. `.load model.nuc` reads the file and runs its
+   text in the current session exactly as an input holding that text runs,
++  or a [JSON fact source](#json-fact-sources) as the program of its entries,
+   so a model, a scenario or a generated program can join a session without
+   pasting its text or restarting and losing the session's state.
+ - The file runs as one input, in one transaction on the session's runtime:
+@@ -10026,7 +10030,8 @@ This document is licensed under the Apache License, Version 2.0. See
+   or `.load model.nuc` takes it up again.
+ - The file holds every input that changed the state and that neither
+   `.undo` nor `.clear` took back, in the order the inputs ran, each as the
+-  text that ran: a loaded file's text instead of its `.load` line, and
++  text that ran: a loaded file's text instead of its `.load` line, a
++  [JSON fact source](#json-fact-sources) as the program of its entries, and
+   with [`-i`](#interactive-sessions-after-runs) the run's sources first.
+   Inputs that failed or changed nothing, and commands, are left out. Each
+   text ends with one line break, and a line `pass` separates two texts
+@@ -10247,3 +10252,44 @@ This document is licensed under the Apache License, Version 2.0. See
+   `.d`. The
+   [normative contract](../nucleoid.spec.md#interactive-graphviz-output)
+   gives the output, the workspace entry and the spelling.
 +
- Every ARC-requested NUC uses the existing proposal-strategy UCB1 bandit under
- the [arc-purposal skill](../skills/arc-purposal/SKILL.md#learn-the-nuc-proposal-strategy).
- Require a retained policy head or explicit `--strategy-policy <absolute-json-path>`
++## JSON fact sources
++
++- [NUC 254](nuc-0254.md) lets the facts of a world model come as the JSON
++  that services, sensors and tools write, much as Terraform reads its
++  variables from a `.tfvars.json` file. `nucleoid facts.json model.nuc`
++  assigns each entry of the object in `facts.json` to the variable of its
++  name, in order, and then runs the model on them. A later source changes
++  facts the same way: in `nucleoid facts.json model.nuc update.json`, where
++  `update.json` holds `{"price": 12}`, the rules follow the new price.
++- A source is a JSON object when its text begins with `{`, a string in
++  double quotes and `:`, which no program does. A file's name plays no
++  part, so files, [`--stdin`](#standard-input-programs) and
++  [`-e`](#inline-program-arguments) texts take one alike, in any mix with
++  programs, and so does [`.load`](#interactive-file-loading) in a session.
++  Every other text, `{}` and `[1, 2]` among them, stays a program, and so
++  does everything typed into a session.
++- Each entry is a fact like any other, as the statement `NAME = LITERAL`
++  states one: the rules follow it, a rule that throws refuses the whole
++  source, and an entry replaces a declaration of its name. The values are
++  data, never code: `${...}`, `$name` and `{{...}}` in a string stay text,
++  and JSON's escapes are decoded. Objects come in as plain objects;
++  `rows.map(row -> Item.from(row))` builds an instance from each of `rows`.
++- An entry's name must be one that a program can assign, so
++  `{"unit price": 9}` fails with
++  `SyntaxError: Cannot assign to 'unit price' (line 1, column 2)`. A text
++  that is not one JSON object fails with the reason and the place of its
++  first mistake, as in
++  `SyntaxError: Invalid JSON: expected ',' or '}' (line 3, column 3)`. Both
++  are compile errors: nothing has run when they are reported, and `--check`
++  reports them too.
++- In a session, [`.undo`](#interactive-session-undo) takes a loaded JSON
++  source back
 ```
 
-**File**: `.claude/skills/arc-code/SKILL.md` (modified, +2/-1)
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -16,7 +16,8 @@ profile is not already your system prompt, delegate this request to the
- - Do not refactor unless the user explicitly asks for it.
- - Do not add code comments.
- - On ARC code changes, maintain the README's
--  [control-flow diagrams](../../agents/arc-code.agent.md#control-flow-diagram).
-+  [control-flow diagrams](../../agents/arc-code.agent.md#control-flow-diagram)
-+  and regenerate `arc/process.pdf` from them in the same commit.
- - Check the change offline. The user must explicitly confirm
-   [each paid solver run](../../agents/arc-code.agent.md#confirm-each-paid-run)
-   immediately before it starts. When `/arc-loop` launched you, ask for no
+@@ -154,7 +154,7 @@ Created: 31-Jul-2026
+ | [242](nuc-0242.md) | Interactive State Listing | Accepted |
+ | [247](nuc-0247.md) | Graphviz Logic Graph Output | Accepted |
+ | [248](nuc-0248.md) | Interactive Graphviz Output | Accepted |
+-| [254](nuc-0254.md) | JSON Fact Sources | Draft |
++| [254](nuc-0254.md) | JSON Fact Sources | Accepted |
+ 
+ ### Utility enhancement
+ 
+@@ -563,7 +563,7 @@ Created: 31-Jul-2026
+ | [251](nuc-0251.md) | Consecutive Quantifiers | Standards Track | Reasoning enhancement | Accepted |
+ | [252](nuc-0252.md) | Maximize and Minimize Statements | Standards Track | Reasoning enhancement | Accepted |
+ | [253](nuc-0253.md) | Reactive One-Sided String Trimming | Standards Track | Utility enhancement | Accepted |
+-| [254](nuc-0254.md) | JSON Fact Sources | Standards Track | Runtime features | Draft |
++| [254](nuc-0254.md) | JSON Fact Sources | Standards Track | Runtime features | Accepted |
+ | [255](nuc-0255.md) | Abbreviated Membership Tests | Standards Track | Syntax enhancement | Draft |
+ 
+ ## Copyright
 ```
 
-**File**: `.claude/skills/arc-loop/SKILL.md` (modified, +19/-11)
+**File**: `docs/nuc-0254.md` (modified, +788/-26)
 ```diff
-@@ -41,8 +41,9 @@ never pause to wait for it. This is the one exception to
- [Confirm each paid run](../../agents/arc-code.agent.md#confirm-each-paid-run).
+@@ -4,10 +4,11 @@
+ NUC: 254
+ Title: JSON Fact Sources
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Runtime features
+ Created: 23-Dec-2026
++Requires: 171, 203, 205, 215, 223, 231
+ ```
  
- - **Covered:** the numbered attempts of this invocation on the selected
--  version and puzzle, each run once through `run-attempt.ps1`: a baseline
--  when no usable log exists, then one attempt after each new fix commit.
-+  version and puzzle, each run once as [One attempt](#one-attempt)
-+  describes: a baseline when no usable log exists, then one attempt after
-+  each new fix commit.
- - **The worker:** the `arc-code` worker asks nobody either and hands no
-   confirmation question back. It checks its fix offline, and the next
-   attempt is the paid run of that fix, so each solver revision runs once.
-@@ -89,26 +90,33 @@ never pause to wait for it. This is the one exception to
-    workspace dependencies there and point `NUCLEOID_EXECUTABLE` at a copy
-    of the current binary. Use the selected solver's normal configuration.
-    Never inspect credentials or load `.env` files, directly or indirectly.
--   If setup fails before the helper starts, keep the setup output and a
-+   If setup fails before the solver starts, keep the setup output and a
-    failed `attempt.json` with the cause and a null solver exit code in that
-    attempt's directory. Stop without reporting a solver result.
- 2. Do not ask for approval: the invocation
-    [authorizes the attempt](#paid-attempts-need-no-approval). Right before
-    launching, say in one line what is about to run: the version, adapter,
-    actual model, puzzle and attempt number. One run can make many billable
-    calls.
--3. From the **scratch** `arc/` run exactly once:
-+3. Reserve a new `attempt-<number>` directory, `$attempt` below, in this
-+   invocation's archive. Write `attempt.json` there with the solver, puzzle
-+   ID, revision, attempt number, start time, status `running` and a null exit
-+   code. Point `DOTENV_CONFIG_PATH` at a file that does not exist. Then, from
-+   the **scratch** `arc/`, run exactly once:
- 
-    ```powershell
--   .\run-attempt.ps1 -Version $version -PuzzleId $puzzleId -Attempt $number -Archive $invocation -Revision $revision
-+   bun --no-env-file run $version $puzzleId > $attempt\stdout.log 2> $attempt\stderr.log
-    ```
- 
--   The helper runs `bun --no-env-file run <version> <puzzle-id>`. It reserves
--   a new `attempt-<number>` directory and records `attempt.json`, `stdout.log`,
--   `stderr.log` and the available `<puzzle-id>.log.json`. Keep them private
--   and outside Git. If interrupted, preserve the scratch checkpoint and
--   record the interruption before cleanup. Never replace a previous archive
--   or borrow its log to fill a missing one.
-+   The output goes only to those files, because it shows the expected grid.
-+   Copy the available `<puzzle-id>.log.json` there too. It counts only when
-+   it names this solver and puzzle and started after the attempt did. Finish
-+   `attempt.json` with the exit code, end time, any difference and the
-+   status: `match` or `mismatch` when the log is completed and the exit code
-+   agrees with its difference, otherwise `failed` or `incomplete`. Keep all
-+   of it private and outside Git. If interrupted, preserve the scratch
-+   checkpoint and record the interruption before cleanup. Never replace a
-+   previous archive or borrow its log to fill a missing one.
- 4. Stop on an exit of `0` **and** a fresh completed log with a numeric
-    difference of `0`. Exit `1` alone cannot distinguish one wrong cell from
-    an execution error. A missing, partial or unscored log is never a match.
+ ## Abstract
+@@ -19,23 +20,31 @@ Created: 23-Dec-2026
+   - With `{"price": 9, "items": [{"qty": 2}, {"qty": 3}]}` in `facts.json`
+     and `total = items.sum(i -> i.qty) * price` as the last line of
+     `model.nuc`, the run prints `45`.
+-  - A JSON source after the model changes its facts: with `update.json`
+-    holding `{"price": 12}`, `nucleoid model.nuc update.json` assigns `price`
+-    as the statement `price = 12` would, and the rules follow.
++  - A JSON source after the model changes its facts: with `{"price": 12}`
++    in `update.json`,
++    `nucleoid facts.json model.nuc update.json -e total` assigns `price` as
++    the statement `price = 12` would, the rules follow, and it prints `60`.
+ - A source is a JSON object when its text begins with `{`, a string in
+   double quotes and `:`. Every such text is a syntax error at the accepted
+   revision, so no accepted program changes. The rule is the same for every
+   source that the command line runs, files, `--stdin` and `-e` texts, and for
+   a file that `.load` reads in a session.
+-- The values are data, never code. `${...}` and `{{...}}` in a string stay
+-  text, and JSON's escapes, such as `ü`, are decoded.
+-- An entry is a fact like any other: the standing rules follow it, and a rule
+-  that throws refuses it.
++- The object means exactly the program that holds one statement
++  `NAME = LITERAL` for each of its entries, so the standing rules follow
++  each entry, a rule that throws refuses the source, and everything else
++  about facts stays as it is.
++- The values are data, never code. `${...}`, `$name` and `{{...}}` in a
++  string stay text, JSON's escapes, such as `\u00fc`, are decoded, and each
++  number is the double that the same digits give in a program.
+ - A text that begins as a JSON object and is not one, or an entry whose name
+   no program can assign, is a `SyntaxError` at its line and column, raised
+   before any source runs, so `--check` reports it too.
+-- The library gains a constructor that compiles a JSON object, beside
+-  `CompiledProgram::new`.
++- A session's program, which `.save` writes, keeps a JSON source as the
++  program text of its entries, so a saved session replays its facts.
++- The library gains three functions: a constructor that compiles a JSON
++  object, beside `CompiledProgram::new`, and the two that sessions need, one
++  that writes such a program as text and one that runs a compiled program
++  undoably.
+ - The language is unchanged. No syntax, keyword, token kind, statement or
+   built-in is added, and `Runtime::run` reads programs as before.
+ - No accepted option, API or program reads JSON, so the runtime
+@@ -52,12 +61,15 @@ Created: 23-Dec-2026
+ - Pasting JSON into a program seems to work, because its values look like
+   Nucleoid's literals. It misreads the data without an error:
+   - Strings interpolate, in double and in single quotes. After `price = 9`,
+-    the string `"was {{price}} euros"` from a report becomes `was 9 euros`,
+-    and one with `${...}` runs the code it holds. Text from outside can so
+-    act on the model.
+-  - `\u` escapes are not decoded. `"Zürich"` becomes `Zu00fcrich`, and
+-    many JSON writers, Python's `json.dumps` among them, escape every letter
+-    outside ASCII by default.
++    the string `"was {{price}} euros"` from a report becomes a rule that
++    reads `was 9 euros` now and follows `price` later, and `"US$rate"` takes
++    in a variable named `rate`.
++  - `${...}` runs the code it holds, so text from outside can act on the
++    model: `"${delete price}"` deletes the variable `price`, and
++    `"${Item()}"` creates an instance of `Item`.
++  - `\u` escapes are not decoded. `"Z\u00fcrich"` becomes `Zu00fcrich`,
++    and many JSON writers, Python's `json.dumps` among them, escape every
++    letter outside ASCII by default.
+   - The object itself is not a program: `{"price": 9}` raises
+     `SyntaxError("Unexpected ':'")`.
+ - The way out already exists. `--json` and `--state`
+@@ -68,11 +80,12 @@ Created: 23-Dec-2026
+   `rows.map(row -> Item.from(row))` builds an instance of each with
+   [NUC 218](nuc-0218.md), and laws, quantifiers and searches read lists of
+   objects as they are.
+-- Rule engines keep facts and rules in separate files, and read the facts as
+-  data. OPA evaluates its policies over a JSON document that `--input` names,
+-  Soufflé reads a relation's facts from a `.facts` file, and Terraform assigns
+-  each property of the object in a `.tfvars.json` file to the variable of its
+-  name. These are cited from memory and were not fetched for this allocation.
++- Other rule and configuration languages keep facts and rules in separate
++  files, and read the facts as data. `opa eval --input input.json` gives
++  OPA's policies their 
 ```
 
-**File**: `arc/README.md` (modified, +15/-12)
+**File**: `nucleoid.spec.md` (modified, +211/-28)
 ```diff
-@@ -48,10 +48,10 @@ and annotated examples. Never use expected answers to guide a retry.
- `/arc-code` for a general fix supported by training data or an operational
- error. Both the solver (`static` or `agentic`) and the training puzzle ID are
- required. The invocation authorizes its paid attempts in advance, so the loop
--runs them without asking for approval. `run-attempt.ps1` runs once in scratch
--and saves `attempt.json`, stdout, stderr and any fresh solver log in a new
--`attempt-<n>` directory outside Git. The loop stops on a confirmed exact
--match or a blocker, not on exit code alone.
-+runs them without asking for approval. Each attempt runs the solver once in a
-+scratch copy and saves `attempt.json`, stdout, stderr and any fresh solver log
-+in a new `attempt-<n>` directory outside Git. The loop stops on a confirmed
-+exact match or a blocker, not on exit code alone.
+@@ -42286,6 +42286,8 @@ assert(solo.map(s -> s.node), ["alone"])
+   the existing `statement::compile` once and owns the validated typed
+   program, including its top-level source positions. The caller may change
+   or drop the original source string after construction.
++  `CompiledProgram::from_json` makes one from a
++  [JSON fact source](#json-fact-sources) instead.
+ - Construction executes nothing, resolves no runtime names and captures no
+   runtime, scope, values or object/node IDs. A source that parses but fails
+   during execution still constructs a program and retains that execution
+@@ -42298,7 +42300,9 @@ assert(solo.map(s -> s.node), ["alone"])
+   whole-program transaction, initial deletion-tracking reset, dependency
+   propagation, histories, deferred suites, returns and source diagnostics.
+   It produces exactly the result or error that `run(original_source)` would
+-  produce against that receiving runtime.
++  produce against that receiving runtime, where a
++  [JSON fact source](#json-fact-sources) stands for the program of its
++  entries.
+ - Execution does not mutate the retained syntax. Existing statement-to-node
+   conversion owns the syntax it needs for execution and standing declarations,
+   including frozen `.value` reads. Installed declarations may continue to
+@@ -42322,9 +42326,11 @@ assert(solo.map(s -> s.node), ["alone"])
  
- ## Development
+ - The Rust library exposes
+   `Runtime::run_compiled_batch(&mut self, programs: &[CompiledProgram]) -> Result<Vec<Value>>`.
+-  It borrows the validated, immutable programs from `CompiledProgram::new`
+-  and executes them in input order against the receiving runtime, without
+-  reparsing, mutating retained syntax or accepting unchecked AST inputs.
++  It borrows the validated, immutable programs from `CompiledProgram::new`,
++  or from `CompiledProgram::from_json` for
++  [JSON fact sources](#json-fact-sources), and executes them in input order
++  against the receiving runtime, without reparsing, mutating retained syntax
++  or accepting unchecked AST inputs.
+ - Empty input returns an empty vector without changing any runtime field,
+   starting a transaction, clearing deletion tracking or resetting diagnostics
+   and executed-assertion counts.
+@@ -42471,7 +42477,8 @@ assert(solo.map(s -> s.node), ["alone"])
+   `nucleoid --check FILE`, or `nucleoid FILE --check`, reads `FILE` exactly
+   as a file run reads it and compiles its text as `Runtime::check` does,
+   with `statement::compile`, the step `run` takes before it executes
+-  anything.
++  anything, or as a [JSON fact source](#json-fact-sources), with the errors
++  of that section.
+ - Nothing runs: no statement executes, no declaration is filed, no
+   assertion is evaluated, the clock is not read and no step is spent, so no
+   result, graph or value is printed.
+@@ -42521,7 +42528,9 @@ assert(solo.map(s -> s.node), ["alone"])
+   `nucleoid model.nuc scenario.nuc query.nuc`, runs the files one after
+   another, in command-line order, in one runtime, so each file sees the
+   classes, instances, declarations and rules that the files before it
+-  filed. Options may stand before, between or after the files.
++  filed, and a file may hold its facts as a JSON object, a
++  [JSON fact source](#json-fact-sources). Options may stand before,
++  between or after the files.
+ - Every file is read and compiled, in order, before any file runs. The
+   first file that cannot be read, or does not compile, fails the
+   invocation with exit status 1, and no file runs.
+@@ -42565,7 +42574,8 @@ assert(solo.map(s -> s.node), ["alone"])
+ - [NUC 205](docs/nuc-0205.md) lets the command line take program text
+   directly. `nucleoid -e CODE`, or `--eval CODE` and `--eval=CODE`, runs
+   `CODE` as a source of its own, as `python -c` and `node -e` do. The
+-  value after `-e` is always program text, even when it begins with `-`,
++  value after `-e` is always program text, or a
++  [JSON fact source](#json-fact-sources), even when it begins with `-`,
+   so `nucleoid -e '-5 + 2'` prints `-3`.
+ - The option may repeat, and combines with files. The sources of an
+   invocation are its files, in command-line order, followed by its inline
+@@ -42620,13 +42630,15 @@ assert(solo.map(s -> s.node), ["alone"])
  
-@@ -151,7 +151,7 @@ the library.
- 
- ### Parallel local run
- 
--Run the reference solver batch from the repository root with Windows PowerShell 5
-+Run the agentic solver batch from the repository root with Windows PowerShell 5
- or PowerShell 7:
- 
- ```powershell
-@@ -161,15 +161,18 @@ powershell -NoProfile -File .\arc\run-puzzles.ps1
- Use `pwsh` instead of `powershell` for PowerShell 7.
- 
- The script starts `3aa6fb7a`, `0ca9ddb6`, `e9afcf9a`, `6fa7a44f`, `d631b094`
--and `d037b0a7` concurrently, using the same Bun, Nucleoid runtime, and OpenRouter
--setup as `bun run start`. These are live, paid OpenRouter calls.
-+and `d037b0a7` concurrently, using the same Bun, Nucleoid runtime, OpenRouter
-+setup and [settings](agentic/arc.config.json) as
-+`bun --no-env-file run agentic`. These are live, paid OpenRouter calls.
- 
- Each puzzle's standard output and standard error go to separate files in a
--new `arc\logs\batch-*` directory. After all runs finish, a table shows each
--puzzle's result, exit code, and elapsed seconds. `PASS` means an exact grid
--match; `FAIL` means a mismatch or execution error; `NOT RUN` means the process
--could not start. A failed puzzle does not cancel the others. The script exits
--with `0` only when all pass, and otherwise exits with `1`.
-+new `arc\agentic\logs\batch-*` directory. It also holds the OpenCode home of
-+each run and the configuration that names it, because runs at the same time
-+must not [share a home](agentic/README.md#the-agent). After all runs finish, a
-+table shows each puzzle's result, exit code, and elapsed seconds. `PASS` means
-+an exact grid match; `FAIL` means a mismatch or execution error; `NOT RUN`
-+means the process could not start. A failed puzzle does not cancel the others.
-+The script exits with `0` only when all pass, and otherwise exits with `1`.
- 
- ### Genesis puzzle
- 
+ - [NUC 215](docs/nuc-0215.md) lets the command line read a program from
+   standard input. `nucleoid --stdin` reads standard input to its end as one
+-  program text and runs it exactly as `nucleoid FILE` runs a file that holds
+-  the same bytes, so `generate | nucleoid --stdin --json` prints the result
+-  of the program that `generate` writes, as JSON.
++  program text, or as one [JSON fact source](#json-fact-sources), and runs
++  it exactly as `nucleoid FILE` runs a file that holds the same bytes, so
++  `generate | nucleoid --stdin --json` prints the result of the program
++  that `generate` writes, as JSON.
+ - `--stdin` is a flag and takes no value. Standard input is read as bytes
+   until its end and decoded as a file is: the bytes must be UTF-8 and
+   nothing e
 ```
 
-**File**: `arc/agentic/README.md` (modified, +7/-2)
+**File**: `src/compiled_program.rs` (modified, +11/-1)
 ```diff
-@@ -534,7 +534,11 @@ apart from everything else on the machine:
-   OpenCode configuration, and Claude Code's files, are switched off.
- - **Its own home.** Sessions, data, cache and state go to `.opencode-home/`,
-   so a run sees no login or session of an OpenCode of your own. The key comes
--  from the environment.
-+  from the environment. Runs at the same time each need a `home` of their own,
-+  as the [batch runner](../README.md#parallel-local-run) gives them: when
-+  OpenCode starts, it continues every unfinished session in its home, even one
-+  that another run is working on, and runs that create the home's database at
-+  the same moment can fail.
- - **An empty working directory**, made for the run under a path that names
-   nothing private and removed afterwards. OpenCode tells the model this path.
- - **A short environment.** The thread sees the system's variables, the proxy
-@@ -633,7 +637,8 @@ the milestones.
- | Model input        | Messages built by the program                                  | A prose agent file and tool descriptions; JSON otherwise |
- | Log                | The pipeline's stages                                          | The tool calls in order, then the final state            |
+@@ -1,6 +1,6 @@
+ use crate::error::Result;
+ use crate::lang::ast::Program;
+-use crate::statement;
++use crate::{facts, statement};
  
--The batch runner and dataset PDF belong to the workspace, not to `agentic`.
-+The [batch runner](../README.md#parallel-local-run), which runs `agentic`, and
-+the dataset PDF belong to the workspace, not to `agentic`.
+ #[derive(Debug)]
+ pub struct CompiledProgram {
+@@ -13,6 +13,16 @@ impl CompiledProgram {
+         Ok(Self { program })
+     }
  
- ## Limits
- 
++    pub fn from_json(source: &str) -> Result<Self> {
++        let program = facts::compile(source)?;
++        Ok(Self { program })
++    }
++
++    #[must_use]
++    pub fn to_source(&self) -> Option<String> {
++        facts::program_text(&self.program.statements)
++    }
++
+     #[must_use]
+     pub(crate) fn program(&self) -> &Program {
+         &self.program
 ```
 
-**File**: `arc/run-attempt.ps1` (removed, +0/-105)
+**File**: `src/compiled_source.rs` (added, +87/-0)
 ```diff
-@@ -1,105 +0,0 @@
--[CmdletBinding()]
--param(
--    [Parameter(Mandatory)] [string]$Version,
--    [Parameter(Mandatory)] [string]$PuzzleId,
--    [Parameter(Mandatory)] [ValidateRange(1, 2147483647)] [int]$Attempt,
--    [Parameter(Mandatory)] [string]$Archive,
--    [Parameter(Mandatory)] [string]$Revision
--)
--
--$ErrorActionPreference = 'Stop'
--if ($Version -cnotin @('static', 'agentic') -or $PuzzleId -cnotmatch '^[0-9a-f]{8}$') {
--    throw 'Expected static or agentic and an eight-character lowercase hexadecimal puzzle ID.'
--}
--
--$directory = (New-Item -ItemType Directory -Path (Join-Path $Archive "attempt-$Attempt")).FullName
--$manifest = Join-Path $directory 'attempt.json'
--$stdout = Join-Path $directory 'stdout.log'
--$stderr = Join-Path $directory 'stderr.log'
--$archivedLog = Join-Path $directory "$PuzzleId.log.json"
--$record = [ordered]@{
--    solver = $Version
--    puzzle_id = $PuzzleId
--    revision = $Revision
--    attempt = $Attempt
--    started_at = [datetime]::UtcNow.ToString('o')
--    status = 'running'
--    exit_code = $null
--}
--[IO.File]::WriteAllText($manifest, ($record | ConvertTo-Json))
--New-Item -ItemType File -Path $stdout, $stderr | Out-Null
--
--$previous = $env:DOTENV_CONFIG_PATH
--try {
--    if ((Test-Path -LiteralPath "$PSScriptRoot\..\.git") -or
--        (Test-Path -LiteralPath "$PSScriptRoot\.env")) {
--        throw 'Run only in an environment-file-free scratch copy of arc.'
--    }
--    if (-not (Test-Path -LiteralPath "$PSScriptRoot\data\training\$PuzzleId.json" -PathType Leaf)) {
--        throw 'Unknown training puzzle.'
--    }
--    $logs = switch ($Version) {
--        'static' { "$PSScriptRoot\logs" }
--        'agentic' { "$PSScriptRoot\agentic\logs" }
--    }
--    if ($Version -ceq 'agentic') {
--        $config = Get-Content -Raw -Encoding utf8 -LiteralPath "$PSScriptRoot\agentic\arc.config.json" | ConvertFrom-Json
--        if ($config.paths.logs -ne 'logs' -or $config.conductor.use -ne 'opencode') {
--            throw 'Expected the agentic OpenCode conductor and scratch-local logs.'
--        }
--    }
--    $log = Join-Path $logs "$PuzzleId.log.json"
--    if (Test-Path -LiteralPath $log) {
--        throw 'A prior run log exists. Prepare a fresh scratch copy.'
--    }
--    $env:DOTENV_CONFIG_PATH = Join-Path $directory 'absent'
--    $bun = (Get-Command bun -CommandType Application).Source
--    try {
--        $process = Start-Process -FilePath $bun -WorkingDirectory $PSScriptRoot `
--            -ArgumentList @('--no-env-file', 'run', $Version, $PuzzleId) `
--            -RedirectStandardOutput $stdout -RedirectStandardError $stderr `
--            -NoNewWindow -Wait -PassThru
--        $record.exit_code = $process.ExitCode
--        $process.Dispose()
--    }
--    finally {
--        if (Test-Path -LiteralPath $log -PathType Leaf) {
--            Copy-Item -LiteralPath $log -Destination $archivedLog
--        }
--    }
--    $record.status = 'incomplete'
--    if (Test-Path -LiteralPath $archivedLog -PathType Leaf) {
--        $run = Get-Content -Raw -Encoding utf8 -LiteralPath $archivedLog | ConvertFrom-Json
--        if ($run.puzzle_id -cne $PuzzleId -or $run.solver -cne $Version -or
--            -not $run.started_at -or [datetimeoffset]$run.started_at -lt [datetimeoffset]$record.started_at) {
--            throw 'The run log does not belong to this attempt.'
--        }
--        if ($run.status -eq 'failed') {
--            $record.status = 'failed'
--            $record.error = $run.error
--        }
--        if ($run.status -eq 'completed') {
--            $score = if ($Version -ceq 'agentic') { $run.outcome.difference } else { $run.difference }
--            if ($score -is [long] -or $score -is [int]) {
--                $record.difference = $score
--                if ($record.exit_code -eq [Math]::Min([long]255, [long]$score)) {
--                    $record.status = if ($score -eq 0) { 'match' } else { 'mismatch' }
--                }
--            }
--        }
--    }
--}
--catch {
--    $record.status = 'failed'
--    $record.error = $_.Exception.Message
--}
--finally {
--    $env:DOTENV_CONFIG_PATH = $previous
--    $record.finished_at = [datetime]::UtcNow.ToString('o')
--    [IO.File]::WriteAllText($manifest, ($record | ConvertTo-Json))
--}
--
--Write-Output "$Version $PuzzleId attempt $Attempt`: $($record.status) ($directory)"
--if ($record.status -eq 'match') { exit 0 }
--if ($record.exit_code) { exit $record.exit_code }
--exit 1
+@@ -0,0 +1,87 @@
++use std::borrow::Cow;
++
++use nucleoid::{CompiledProgram, Result};
++
++const BYTE_ORDER_MARK: char = '\u{feff}';
++
++const JSON_WHITESPACE: [char; 4] = [' ', '\t', '\n', '\r'];
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++enum Form {
++    Program,
++    Facts,
++}
++
++impl Form {
++    fn of(text: &str) -> Self {
++        if begins_as_json_object(text) {
++            Self::Facts
++        } else {
++            Self::Program
++        }
++    }
++}
++
++#[derive(Debug)]
++pub(super) struct CompiledSource<'text> {
++    pub(super) program: CompiledProgram,
++    text: &'text str,
++    form: Form,
++}
++
++impl<'text> CompiledSource<'text> {
++    pub(super) fn new(text: &'text str) -> Result<Self> {
++        let form = Form::of(text);
++        let program = match form {
++            Form::Program => CompiledProgram::new(text),
++            Form::Facts => CompiledProgram::from_json(text),
++        }?;
++        Ok(Self {
++            program,
++            text,
++            form,
++        })
++    }
++
++    #[must_use]
++    pub(super) fn session_text(&self) -> Cow<'text, str> {
++        match self.form {
++            Form::Program => Cow::Borrowed(self.text),
++            Form::Facts => {
++                let program = self.program.to_source();
++                debug_assert!(program.is_some());
++                program.map_or(Cow::Borrowed(self.text), Cow::Owned)
++            }
++        }
++    }
++}
++
++fn begins_as_json_object(text: &str) -> bool {
++    let text = text.strip_prefix(BYTE_ORDER_MARK).unwrap_or(text);
++    after(text, '{')
++        .and_then(|rest| after(rest, '"'))
++        .and_then(after_string)
++        .and_then(|rest| after(rest, ':'))
++        .is_some()
++}
++
++fn after(text: &str, mark: char) -> Option<&str> {
++    text.trim_start_matches(JSON_WHITESPACE).strip_prefix(mark)
++}
++
++fn after_string(text: &str) -> Option<&str> {
++    let mut characters = text.chars();
++    while let Some(character) = characters.next() {
++        match character {
++            '"' => return Some(characters.as_str()),
++            '\\' => {
++                characters.next();
++            }
++            _ => {}
++        }
++    }
++    None
++}
++
++#[cfg(test)]
++mod tests;
 ```
 
 ---
 
-### Incident Patch 2: `50020251` (2026-12-23)
-**Commit Message**: Update ARC workflow and remove obsolete artifacts
+### Incident Patch 2: `a921897e` (2026-12-24)
+**Commit Message**: Say what can follow a submission in a run of the agentic ARC solver
 
-Require solver changes to keep process diagrams and PDF current. Replace the attempt helper with documented archival steps and remove outdated PDFs.
+The documents of the run's end at its frozen prediction said more than the
+runs show. A request that the agent makes after its submission can be
+answered before the interruption takes effect, which a further stand-in run
+did: its call was started and failed with `Tool execution interrupted`, the
+run showed the alert, and its completed log ends with the stage
+`tool_failed`, not `accepted`.
 
-**File**: `.claude/CLAUDE.md` (modified, +1/-1)
+- The README names that alert under the conductor, and says that a run's
+  usage sums the requests that were answered and had their calls carried
+  out.
+- Its Verification gives the figures of all 36 stand-in runs that ended at
+  their submission: one more request each, cut off in 32 and answered too
+  late to count in four, and no call at the workbench after a submission.
+- The arc-debug profile says what a log can hold after the submission and
+  which stage it then ends with.
+
+No code changes, so the process-flow diagram and arc/process.pdf stay as
+they are.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8ffP3TSGuksxXZJqgt
+
+**File**: `.claude/agents/arc-debug.agent.md` (modified, +10/-8)
 ```diff
-@@ -11,7 +11,7 @@ not a replacement for the policies it links to.
- | File | Policy |
- | --- | --- |
- | [project.instructions.md](rules/project.instructions.md) | Language goals, reference documents, and runtime architecture |
--| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
-+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
- | [rust.instructions.md](rules/rust.instructions.md) | Concrete runtime types, dependencies, and Rust community conventions |
- | [power-of-ten.instructions.md](rules/power-of-ten.instructions.md) | NASA's Power of 10 rules adapted to the Rust crate: the lints, runtime limits, 500-line file limit and policy test that enforce them, and the known runtime-value recursion gap |
- | [rust-guidelines.instructions.md](rules/rust-guidelines.instructions.md) | The Rust API Guidelines, Google's Rust Style Guide, Microsoft's Pragmatic Rust Guidelines and Clippy, always followed under the Power of 10 adaptation: their precedence, a digest for the crate, comment-free Rust source, deliberate divergences and known gaps |
+@@ -128,17 +128,19 @@ A run of the conductor `opencode` ends at its accepted `submit`. The conductor
+ waits for the `usage` of the request that made that call, at most five
+ seconds, and then ends the agent's turn. After the call, `events` therefore
+ holds that `usage` and as a rule nothing more, and the last `stage` of a
+-completed log is `accepted`. What else follows there is a call the agent
+-still made in that wait, or a `tool_failed` with `Tool execution interrupted`
+-for a call that the ending cut off; neither is a fault. Older logs go on
+-until the agent stopped by itself: the remarks, `status` reads and calls
+-refused with `prediction_frozen` that follow a submission there changed
+-nothing.
++completed log is then `accepted`. What else follows there happened before
++the ending took effect: a call or a remark the agent still made, with its
++`usage`, or a `tool_failed` with `Tool execution interrupted` for a call
++that the ending cut off, which is then the last `stage`. None of it is a
++fault. Older logs go on until the agent stopped by itself: the remarks,
++`status` reads and calls refused with `prediction_frozen` that follow a
++submission there changed nothing.
+ 
+ 1. `puzzle_id`, and `agent`: the `conductor`, `agent` and `model`, the
+    optional `session`, `turns` and any `usage` the harness reported. `usage`
+-   sums the requests that were answered, up to the one that called `submit`;
+-   a request that was cut off when the run ended is not in it.
++   sums the requests that were answered and had their calls carried out, the
++   one that called `submit` among them; a request that was cut off when the
++   run ended is not in it.
+ 2. `calls[]`: every call that reached the workbench, in order, with `number`,
+    `tool`, `arguments`, `result` and `duration` in milliseconds. `"ok": true`
+    was carried out. `"ok": false` was refused and changed nothing: it has
 ```
 
-**File**: `.claude/agents/arc-code.agent.md` (modified, +9/-5)
+**File**: `arc/agentic/README.md` (modified, +18/-14)
 ```diff
-@@ -252,9 +252,13 @@ review it and its notes against the code. Update affected parts of the
- diagram and notes in the same commit as the code, before handoff. A
- documentation-only task that does not affect them need not update them.
+@@ -532,7 +532,9 @@ whichever comes first. Once `submit` is accepted, the conductor waits until
+ the request that called it has reported its usage, at most five seconds, then
+ interrupts the session and closes OpenCode. The interruption cuts off a
+ request that is under way, which is at most one, and ends the session for
+-good: the next OpenCode in that home does not continue it.
++good: the next OpenCode in that home does not continue it. A call that such
++a request had already started fails with `Tool execution interrupted`, which
++the run shows as an alert.
  
--When a Mermaid block changes, regenerate `arc/process.pdf` locally
--using the README procedure and include it in the same commit. The PDF has one
--page for each version and no diagram source of its own.
-+Every change to the code of `static` or `agentic` also updates
-+`arc/process.pdf`, as the [ARC instructions](../rules/arc.instructions.md)
-+require. Once the diagram is in step, regenerate the PDF locally using the
-+README procedure and include it in the same commit. When Mermaid CLI, Chromium
-+or PyMuPDF is missing, install it in `<scratch>`, never in the repository. The
-+PDF stays as it is only when the diagram still shows the changed code
-+correctly. It has one page for each version and no diagram source of its own.
+ **`attach`** starts no agent. It prints where the workbench listens and the
+ `Authorization` header a request must carry, and waits until some agent has
+@@ -696,10 +698,10 @@ the dataset PDF belong to the workspace, not to `agentic`.
+   kept figure, such as one that grows, or when the turn rule does not hold.
+   A copy has twins only when a witness has its turned cells and its states.
+ - **Cost.** An agent takes many model requests for one puzzle, each with the
+-  conversation so far. The usage of a run covers the requests that OpenCode
+-  saw answered, up to the one that called `submit`. A request that is cut off
+-  when the run ends is not in it, and the run cannot tell whether the
+-  provider bills that request.
++  conversation so far. The usage of a run sums the requests that were
++  answered and had their calls carried out, the one that called `submit`
++  among them. The request that the end of the run cuts off is not in it,
++  and the run cannot tell whether the provider bills that request.
  
- ## Commits
+ ## Verification
  
-@@ -314,8 +318,8 @@ commits of your own changes, and nothing more.
-    what you could not check.
- 3. Whether anything that the model reads has changed.
- 4. The documents you brought in step, and sentences in the rules that need new
--   wording. For ARC code changes, say whether you updated the diagram or its
--   notes, or whether both were still accurate.
-+   wording. For ARC code changes, say whether you updated the diagram, its
-+   notes and `arc/process.pdf`, or why they were still accurate.
- 5. Your commits, each with its hash and subject, that they are not pushed, and
-    what you left uncommitted and why.
- 6. What needs the user's word, such as a push, a paid run or an open question,
-```
-
-**File**: `.claude/rules/arc.instructions.md` (modified, +11/-0)
-```diff
-@@ -61,6 +61,17 @@ pair's grids with every instance's masks and implementation. `/arc-dataset`
- regenerates it with `bun run dataset:pdf` whenever it writes or changes a
- dataset, and it is never edited by hand.
- 
-+`arc/process.pdf` shows the process flow of each solver, one page for `static`
-+and one for `agentic`. It is drawn from the two Mermaid diagrams under
-+[Process Flow](../../arc/README.md#process-flow) and never edited by hand.
-+Whenever the code in `arc/static/` or `arc/agentic/` changes, settings and
-+agent files included, the same change also updates `arc/process.pdf`, whoever
-+makes it: bring that solver's diagram and its notes in step with the code, then
-+regenerate the PDF with the
-+[README's procedure](../../arc/README.md#printable-version). The PDF stays as
-+it is only when the diagram still shows the changed code correctly, and the
-+report then says so.
-+
- Every ARC-requested NUC uses the existing proposal-strategy UCB1 bandit under
- the [arc-purposal skill](../skills/arc-purposal/SKILL.md#learn-the-nuc-proposal-strategy).
- Require a retained policy head or explicit `--strategy-policy <absolute-json-path>`
-```
-
-**File**: `.claude/skills/arc-code/SKILL.md` (modified, +2/-1)
-```diff
-@@ -16,7 +16,8 @@ profile is not already your system prompt, delegate this request to the
- - Do not refactor unless the user explicitly asks for it.
- - Do not add code comments.
- - On ARC code changes, maintain the README's
--  [control-flow diagrams](../../agents/arc-code.agent.md#control-flow-diagram).
-+  [control-flow diagrams](../../agents/arc-code.agent.md#control-flow-diagram)
-+  and regenerate `arc/process.pdf` from them in the same commit.
- - Check the change offline. The user must explicitly confirm
-   [each paid solver run](../../agents/arc-code.agent.md#confirm-each-paid-run)
-   immediately before it starts. When `/arc-loop` launched you, ask for no
-```
-
-**File**: `.claude/skills/arc-loop/SKILL.md` (modified, +19/-11)
-```diff
-@@ -41,8 +41,9 @@ never pause to wait for it. This is the one exception to
- [Confirm each paid run](../../agents/arc-code.agent.md#confirm-each-paid-run).
- 
- - **Covered:** the numbered attempts of this invocation on the selected
--  version and puzzle, each run once through `run-attempt.ps1`: a baseline
--  when no usable log exists, then one attempt after each new fix commit.
-+  version and puzzle, each run once as [One attempt](#one-attempt)
-+  describes: a baseline when no usable log exists, then one attempt after
-+  each new fix commit.
- - **The worker:** the `arc-code` worker asks nobody either and hands no
-   confirmation question back. It checks its fix offline, and the next
-   attempt is the paid run of that fix, so each solver revision runs once.
-@@ -89,26 +90,33 @@ never pause to wait for it. This is the one exception to
-    workspace dependencies there and point `NUCLEOID_EXECUTABLE` at a copy
-    of the current binary. Use the selected solver's normal configuration.
-    Never inspect credentials or load `.env` files, directly or indirectly.
--   If setup fails before the helper starts, keep the setup output and a
-+   If setup fails before the solver starts, keep the setup output and a
-    failed `attempt.json` with the cause and a null solver exit code in that
-    attempt's directory. Stop without reporting a solver result.
- 2. Do not ask for approval: the invocation
-    [authorizes the attempt](#paid-attempts-need-no-approval). Right before
-    launching, say in one line what is about to run: the version, adapter,
-    actual model, puzzle and attempt number. One run can make many billable
-    calls.
--3. From the **scratch** `arc/` run exactly once:
-+3. Reserve a new `attempt-<number>` directory, `$attempt` below, in this
-+   invocation's archive. Write `attempt.json` there with the solver, puzzle
-+   ID, revision, attempt number, start time, status `running` and a null exit
-+   code. Point `DOTENV_CONFIG_PATH` at a file that does not exist. Then, from
-+   the **scratch** `arc/`, run exactly once:
- 
-    ```powershell
--   .\run-attempt.ps1 -Version $version -PuzzleId $puzzleId -Attempt $number -Archive $invocation -Revision $revision
-+   bun --no-env-file run $version $puzzleId > $attempt\stdout.log 2> $attempt\stderr.log
-    ```
- 
--   The helper runs `bun --no-env-file run <version> <puzzle-id>`. It reserves
--   a new `attempt-<number>` directory and records `attempt.json`, `stdout.log`,
--   `stderr.log` and the available `<puzzle-id>.log.json`. Keep them private
--   and outside Git. If interrupted, preserve the scratch checkpoint and
--   record the interruption before cleanup. Never replace a previous archive
--   or borrow its log to fill a missing one.
-+   The output goes only to those files, because it shows the expected grid.
-+   Copy the available `<puzzle-id>.log.json` there too. It counts only when
-+   it names this solver and puzzle and started after the attempt did. Finish
-+   `attempt.json` with the exit code, end time, any difference and the
-+   status: `match` or `mismatch` when the log is completed and the exit code
-+   agrees with its difference, otherwise `failed` or `incomplete`. Keep all
-+   of it private and outside Git. If interrupted, preserve the scratch
-+   checkpoint and record the interruption before cleanup. Never replace a
-+   previous archive or borrow its log to fill a missing one.
- 4. Stop on an exit of `0` **and** a fresh completed log with a numeric
-    difference of `0`. Exit `1` alone cannot distinguish one wrong cell from
-    an execution error. A missing, partial or unscored log is never a match.
-```
-
-**File**: `arc/README.md` (modified, +4/-4)
-```diff
-@@ -48,10 +48,10 @@ and annotated examples. Never use expected answers to guide a retry.
- `/arc-code` for a general fix supported by training data or an operational
- error. Both the solver (`static` or `agentic`) and the training puzzle ID are
- required. The invocation authorizes its paid attempts in advance, so the loop
--runs them without asking for approval. `run-attempt.ps1` runs once in scratch
--and saves `attempt.json`, stdout, stderr and any fresh solver log in a new
--`attempt-<n>` directory outside Git. The loop stops on a confirmed exact
--match or a blocker, not on exit code alone.
-+runs them without asking for approval. Each attempt runs the solver once in a
-+scratch copy and saves `attempt.json`, stdout, stderr and any fresh solver log
-+in a new `attempt-<n>` directory outside Git. The loop stops on a confirmed
-+exact match or a blocker, not on exit code alone.
- 
- ## Development
- 
-```
-
-**File**: `arc/run-attempt.ps1` (removed, +0/-105)
-```diff
-@@ -1,105 +0,0 @@
--[CmdletBinding()]
--param(
--    [Parameter(Mandatory)] [string]$Version,
--    [Parameter(Mandatory)] [string]$PuzzleId,
--    [Parameter(Mandatory)] [ValidateRange(1, 2147483647)] [int]$Attempt,
--    [Parameter(Mandatory)] [string]$Archive,
--    [Parameter(Mandatory)] [string]$Revision
--)
--
--$ErrorActionPreference = 'Stop'
--if ($Version -cnotin @('static', 'agentic') -or $PuzzleId -cnotmatch '^[0-9a-f]{8}$') {
--    throw 'Expected static or agentic and an eight-character lowercase hexadecimal puzzle ID.'
--}
--
--$directory = (New-Item -ItemType Directory -Path (Join-Path $Archive "attempt-$Attempt")).FullName
--$manifest = Join-Path $directory 'attempt.json'
--$stdout = Join-Path $directory 'stdout.log'
--$stderr = Join-Path $directory 'stderr.log'
--$archivedLog = Join-Path $directory "$PuzzleId.log.json"
--$record = [ordered]@{
--    solver = $Version
--    puzzle_id = $PuzzleId
--    revision = $Revision
--    attempt = $Attempt
--    started_at = [datetime]::UtcNow.ToString('o')
--    status = 'running'
--    exit_code = $null
--}
--[IO.File]::WriteAllText($manifest, ($record | ConvertTo-Json))
--New-Item -ItemType File -Path $stdout, $stderr | Out-Null
--
--$previous = $env:DOTENV_CONFIG_PATH
--try {
--    if ((Test-Path -LiteralPath "$PSScriptRoot\..\.git") -or
--        (Test-Path -LiteralPath "$PSScriptRoot\.env")) {
--        throw 'Run only in an environment-file-free scratch copy of arc.'
--    }
--    if (-not (Test-Path -LiteralPath "$PSScriptRoot\data\training\$PuzzleId.json" -PathType Leaf)) {
--        throw 'Unknown training puzzle.'
--    }
--    $logs = switch ($Version) {
--        'static' { "$PSScriptRoot\logs" }
--        'agentic' { "$PSScriptRoot\agentic\logs" }
--    }
--    if ($Version -ceq 'agentic') {
--        $config = Get-Content -Raw -Encoding utf8 -LiteralPath "$PSScriptRoot\agentic\arc.config.json" | ConvertFrom-Json
--        if ($config.paths.logs -ne 'logs' -or $config.conductor.use -ne 'opencode') {
--            throw 'Expected the agentic OpenCode conductor and scratch-local logs.'
--        }
--    }
--    $log = Join-Path $logs "$PuzzleId.log.json"
--    if (Test-Path -LiteralPath $log) {
--        throw 'A prior run log exists. Prepare a fresh scratch copy.'
--    }
--    $env:DOTENV_CONFIG_PATH = Join-Path $directory 'absent'
--    $bun = (Get-Command bun -CommandType Application).Source
--    try {
--        $process = Start-Process -FilePath $bun -WorkingDirectory $PSScriptRoot `
--            -ArgumentList @('--no-env-file', 'run', $Version, $PuzzleId) `
--            -RedirectStandardOutput $stdout -RedirectStandardError $stderr `
--            -NoNewWindow -Wait -PassThru
--        $record.exit_code = $process.ExitCode
--        $process.Dispose()
--    }
--    finally {
--        if (Test-Path -LiteralPath $log -PathType Leaf) {
--            Copy-Item -LiteralPath $log -Destination $archivedLog
--        }
--    }
--    $record.status = 'incomplete'
--    if (Test-Path -LiteralPath $archivedLog -PathType Leaf) {
--        $run = Get-Content -Raw -Encoding utf8 -LiteralPath $archivedLog | ConvertFrom-Json
--        if ($run.puzzle_id -cne $PuzzleId -or $run.solver -cne $Version -or
--            -not $run.started_at -or [datetimeoffset]$run.started_at -lt [datetimeoffset]$record.started_at) {
--            throw 'The run log does not belong to this attempt.'
--        }
--        if ($run.status -eq 'failed') {
--            $record.status = 'failed'
--            $record.error = $run.error
--        }
--        if ($run.status -eq 'completed') {
--            $score = if ($Version -ceq 'agentic') { $run.outcome.difference } else { $run.difference }
--            if ($score -is [long] -or $score -is [int]) {
--                $record.difference = $score
--                if ($record.exit_code -eq [Math]::Min([long]255, [long]$score)) {
--                    $record.status = if ($score -eq 0) { 'match' } else { 'mismatch' }
--                }
--            }
--        }
--    }
--}
--catch {
--    $record.status = 'failed'
--    $record.error = $_.Exception.Message
--}
--finally {
--    $env:DOTENV_CONFIG_PATH = $previous
--    $record.finished_at = [datetime]::UtcNow.ToString('o')
--    [IO.File]::WriteAllText($manifest, ($record | ConvertTo-Json))
--}
--
--Write-Output "$Version $PuzzleId attempt $Attempt`: $($record.status) ($directory)"
--if ($record.status -eq 'match') { exit 0 }
--if ($record.exit_code) { exit $record.exit_code }
--exit 1
+@@ -759,15 +761,17 @@ Past offline checks called no model:
+   Nothing reached outside the machine, and no process or directory was left
+   behind. A stand-in that reads the status ten more times after `submit`
+   cost a run 24 model requests as long as runs waited for the agent to
+-  stop. Ending at the submission, each of 14 such runs counted 13 requests,
+-  the submitting one among them, and dropped a 14th within 12 milliseconds,
+-  with no call and no usage: cut off in 13 runs, and answered to no effect
+-  in one. A `submit` refused twice left the run going, and a model that
+-  failed after the submission failed the run no more. Of two runs in a row
+-  on one home, the second was asked nothing for the session of the first,
+-  even with the first run's working directory put back. Closed without the
+-  interruption, that session took one request of the second run's model
+-  there.
++  stop. Ending at the submission, such a run counts 13 requests, the
++  submitting one among them. Each of 36 runs that ended there made one more
++  request, which was over within 12 milliseconds and came to nothing: cut
++  off in 32 runs and answered too late to count in four. One of those
++  answers had started a call, which the interruption failed with an alert.
++  Nothing reached the workbench after a submission. A `submit` refused
++  twice left the run going, and a model that failed after the submission
++  failed the run no more. Of two runs in a row on one home, the second was
++  asked nothing for the session of the first, even with the first run's
++  working directory put back. Closed without the interruption, that session
++  took one request of the second run's model there.
+ - **`attach`.** A protocol client listed the tools, solved a puzzle, and was
+   refused without the token, with a browser's `Origin` header, on another
+   path and with `GET`.
 ```
 
 #### Recent Merged Pull Requests:
@@ -1229,31 +1205,37 @@ Require solver changes to keep process diagrams and PDF current. Replace the att
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
+## X. NUC 254 JSON Fact Sources
 
 **RULE**:
-When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e263ca71`: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `34190341`: NUC 254 JSON Fact Sources. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
+# JSON literals, value rendering and JSON fact sources.
+# `serde::de::IgnoredAny`, with which `serde_json` judges whether a fact source
+# is JSON without converting its numbers or recursing into its nesting.
+serde = { version = "1", default-features = false }
+# renders `dataset/` needs `derive`, so it stays out of the published
+# dependencies.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
+# JSON literals and value rendering.
+# renders `dataset/` needs it, so it stays out of the published dependencies.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e263ca71` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `34190341` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

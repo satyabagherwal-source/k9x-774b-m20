@@ -21454,3 +21454,5 @@
 | `CYCLE-20261224-5C3G` | `2026-12-24T00:40:46.972Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15695` | Yes (`de3ea8aa...`) |
 | `CYCLE-20261224-5HJ3` | `2026-12-24T00:40:54.015Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md` | Yes (`5645a30c...`) |
 | `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T00:41:29.649Z` | `kgateway-dev-kgateway` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-2EF07527` [Domain D] | Yes (`f9777ca0...`) |
+| `CYCLE-20261224-R7HD` | `2026-12-24T00:57:47.425Z` | `XiaomiMiMo/MiMo-V2.6-Pro-RL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-pro-rl-learnings.md` | Yes (`192308be...`) |
+| `CYCLE-20261224-RJX9` | `2026-12-24T00:58:03.549Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`61246f41...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T00:41:30.357Z",
+  "last_updated": "2026-12-24T00:58:14.937Z",
   "total_records": 4710,
   "domains": {
     "A": {
@@ -10525,8 +10525,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "7654770229ec9d4fba3c5a6e0c0eafa5793375bf733f1b328dc06b5553726b71",
-      "created_at": "2026-12-23T22:54:32.799Z"
+      "content_hash": "1d103a04d8e53836e087dd6666a9abbdb72d1ff4ff55ffcbd1d636bcc0d820a6",
+      "created_at": "2026-12-24T00:58:14.937Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -11962,8 +11962,8 @@
       "title": "Research & Knowledge Intelligence: XiaomiMiMo/MiMo-V2.6-Pro-RL Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomimimo-mimo-v2-6-pro-rl-research-knowledge-intelligence-xiaomimimo-mimo-v.md",
       "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
-      "content_hash": "b73f3dff8b90dcf1d812e35821c5d9ee6cf1fc11bd357f26d1da99752c15b5c0",
-      "created_at": "2026-12-19T03:10:00.357Z"
+      "content_hash": "5b9c17fbc105d37f5b4c2fa1c43eb0ca9e173106574abcc63183daa8cdbefd7f",
+      "created_at": "2026-12-24T00:57:47.912Z"
     },
     "domain_intelligence-architecture-intelligence-appwrite-appwrite-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-appwrite-appwrite-core-invariants",
@@ -12031,8 +12031,8 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomimimo-mimo-v2.6-pro-rl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomimimo-mimo-v2-6-pro-rl-learnings-research-knowledge-intelligence-hf-xiao.md",
       "repository": "hf-xiaomimimo-mimo-v2.6-pro-rl-learnings",
-      "content_hash": "5fc83be2ff02ec13a67d91d1274b9f2737a7e8e3dfb20db18500f7e63a9c2d91",
-      "created_at": "2026-12-19T03:10:22.546Z"
+      "content_hash": "d68ab9b5f8f7a85c3bcbdddaa60c62593a9080f17a9b84e2218c142926a32b43",
+      "created_at": "2026-12-24T00:58:09.125Z"
     },
     "domain_intelligence-architecture-intelligence-appwrite-appwrite-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-appwrite-appwrite-learnings-core-invariants",
@@ -18473,8 +18473,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "ecbc304dfd837445ffc0b7504d904abb55f9e7963ddb272120ac3330d9aabd86",
-      "created_at": "2026-12-23T23:58:03.113Z"
+      "content_hash": "ea7caa33321b5a65ce8383435a48cf3bb1d7a033bc4ce20975981f618f320fcc",
+      "created_at": "2026-12-24T00:58:04.648Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18533,8 +18533,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "a914d1cacca02461132ebd84fbfadb6d0182a44e1e427e79ef67579b42c15a96",
-      "created_at": "2026-12-23T20:47:39.091Z"
+      "content_hash": "6df8f83f440f7e145b8e597808c989145cd6d93b8a63ddafab9acef15ccedf64",
+      "created_at": "2026-12-24T00:58:12.217Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
