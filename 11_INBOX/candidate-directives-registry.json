@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T23:30:09.419Z",
+  "last_updated": "2026-12-24T23:43:16.777Z",
   "directives": [
     {
       "id": "CD-001",
@@ -187813,6 +187813,83 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B03AFE-flaky-settle-budget-in-viewer-tests-afte.md",
       "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-IQVD",
+      "directive_title": "skip password-protected PDFs and unsupported security handlers",
+      "source_repo": "zvec-ai/zvec-grep",
+      "source_commit": "00fc6507",
+      "staged_file": "11_INBOX/candidate-directives/CD-IQVD-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-IUCZ",
+      "directive_title": "stop saving a cut-off page when monolith is killed before it finishes",
+      "source_repo": "linkwarden/linkwarden",
+      "source_commit": "03ef7b7f",
+      "staged_file": "11_INBOX/candidate-directives/CD-IUCZ-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-IX92",
+      "directive_title": "`victoria-logs` ingress certificate for shoot cluster",
+      "source_repo": "gardener/gardener",
+      "source_commit": "1332d9f7",
+      "staged_file": "11_INBOX/candidate-directives/CD-IX92-victoria-logs-ingress-certificate-for-shoot-cluster.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-J0BU",
+      "directive_title": "preserve Touch Bar observers when detaching AccessKit",
+      "source_repo": "ShayanAbbas1/dbdelve",
+      "source_commit": "49cab699",
+      "staged_file": "11_INBOX/candidate-directives/CD-J0BU-preserve-touch-bar-observers-when-detaching-accesskit.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-J1KQ",
+      "directive_title": "Make agentic the default ARC solver and only read static",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "6f6502ce",
+      "staged_file": "11_INBOX/candidate-directives/CD-J1KQ-make-agentic-the-default-arc-solver-and-only-read-static.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-J5NN",
+      "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
+      "source_repo": "zvec-ai-zvec-grep-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-J5NN-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-J8KP",
+      "directive_title": "worker): stop saving a cut-off page when monolith is killed before it finishes",
+      "source_repo": "linkwarden-linkwarden-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-J8KP-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "G"
     }
   ]
 }

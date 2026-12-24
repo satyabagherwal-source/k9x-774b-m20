@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T23:30:10.098Z",
+  "last_updated": "2026-12-24T23:43:17.444Z",
   "total_verified_learnings": 9407,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40652,
+  "total_items": 40666,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ccd5f49b2bcbf4006517f51f2b43de122ba933aca4f91bddd0cb05c72fecb9e",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-24T13:04:52.571Z"
+      "content_hash": "66be9f679d190a3e3baa1fb99593b989acd462251a64eaf466bdef3bc8c80534",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-24T23:43:13.683Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8aaccc8d7ffd6db1ee7e078c6f1d3134606be1c982dc4c91d8d6a130933d9c37",
+      "content_hash": "fbe2611d6debd9b5340e38aa8ee56db7a4dfea122647bca36d8256b73e41e249",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T13:04:52.939Z"
+      "persisted_at": "2026-12-24T23:43:13.966Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -224163,8 +224163,8 @@
       "slug": "gardener-gardener",
       "platform": "github",
       "source_url": "https://github.com/gardener/gardener",
-      "source_version": "4fcc29b7",
-      "content_hash": "c4e8c83b3d31e0ec52f7cbf2641b46d4c717a13e8af59f8991f3e3e46defabee",
+      "source_version": "1332d9f7",
+      "content_hash": "b9952a9a886dc32bad44bb956fc5ac8b1d4d3034f7e5c86392df334575910112",
       "dossier_path": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "promoted_rules": [
@@ -224342,6 +224342,11 @@
           "number": 15654,
           "title": "(hack/tools): Build `logcheck` plugin inside `hack/tools` module for vendoring r",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15827,
+          "title": "`victoria-logs` ingress certificate for shoot cluster",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224349,7 +224354,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T18:17:48.377Z",
+      "verified_at": "2026-12-24T23:43:01.241Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224403,10 +224408,10 @@
       "relative_path": "08_VERIFICATION/gardener-gardener-verification-protocol-empirical-defect-shield-for-gardener-gar.md",
       "title": "Verification Protocol: Empirical Defect Shield for gardener/gardener",
       "repository": "gardener/gardener",
-      "source_version": "4fcc29b7",
-      "content_hash": "8c9e231680a0e35a940fe1169ceb29db8f042c1c068068d7cdc3a70432e59224",
+      "source_version": "1332d9f7",
+      "content_hash": "c0a3f7b1e206be1efbd80a437a32f0d68b5e554233508252af7f3da12143eb31",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T18:17:50.278Z"
+      "persisted_at": "2026-12-24T23:43:02.815Z"
     },
     "rule-8406": {
       "learning_id": "rule-8406",
@@ -234704,8 +234709,8 @@
       "slug": "zvec-ai-zvec-grep",
       "platform": "github",
       "source_url": "https://github.com/zvec-ai/zvec-grep",
-      "source_version": "ef8277ba",
-      "content_hash": "28ea37a068ef29338ffbe22b8c7382f38c72cfffe387726324a04e3845e38a57",
+      "source_version": "00fc6507",
+      "content_hash": "86e4ff703d2fe58f825007b281fca3e3a1b7ecb6e2e4ace0ce80ef630296ed7e",
       "dossier_path": "07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
       "promoted_rules": [
@@ -234823,6 +234828,11 @@
           "number": 15440,
           "title": "reconcile watcher after saved scan rules change",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15825,
+          "title": "skip password-protected PDFs and unsupported security handlers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234830,7 +234840,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T12:00:39.793Z",
+      "verified_at": "2026-12-24T23:42:52.975Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234884,10 +234894,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/zvec-ai-zvec-grep-agent-contract-zvec-ai-zvec-grep-autonomous-specialist-persona.md",
       "title": "Agent Contract: zvec-ai/zvec-grep Autonomous Specialist Persona",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "ef8277ba",
-      "content_hash": "a1a89b7e662911110a78f8085c6ecb7c9514afaf62d5acd310dc9ca7a41333d6",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-22T12:00:41.717Z"
+      "source_version": "00fc6507",
+      "content_hash": "1f63283e7c7325d85f9e5303d9be738aca7fc2fa3b42a4201745c1228cfb6790",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-24T23:42:54.516Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep",
@@ -234896,10 +234906,10 @@
       "relative_path": "08_VERIFICATION/zvec-ai-zvec-grep-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai/zvec-grep",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "ef8277ba",
-      "content_hash": "6c1856caf8a83f6c3b5e1c3872f944a51683dd4acfb16a13961f6b16d26f56be",
+      "source_version": "00fc6507",
+      "content_hash": "dd7e18b5fcdc017b2ae0db912a52f05e7f94c488cccb8373ed1c7ba0972cb16a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T12:00:42.023Z"
+      "persisted_at": "2026-12-24T23:42:54.802Z"
     },
     "learn-huggingface-openbmb-minicpm-ocr-1-0": {
       "learning_id": "learn-huggingface-openbmb-minicpm-ocr-1-0",
@@ -239347,8 +239357,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "0c43ed9f",
-      "content_hash": "6971aff6693e8057b12e2de7c1c3096070fdbb6d3ff076cabe8e5a958f7bd357",
+      "source_version": "6f6502ce",
+      "content_hash": "745fc3305d1290106fc30df11bfbe69d0b6310cf2bac74d52ae4ef6b0866cbfa",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -240271,6 +240281,11 @@
           "number": 15813,
           "title": "Record ARC puzzle 746b3537 and its runs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15821,
+          "title": "Make agentic the default ARC solver and only read static",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240278,7 +240293,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T21:43:38.576Z",
+      "verified_at": "2026-12-24T23:43:06.900Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240332,10 +240347,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "0c43ed9f",
-      "content_hash": "a25331502dc4be18fc62c5a2aff45eb5950c9dc6d9aa2e5a8e7dafae60725aba",
+      "source_version": "6f6502ce",
+      "content_hash": "864081767334085ac163ecabe07234e6821dbd99cfdde2939deee812184052b9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T21:43:40.638Z"
+      "persisted_at": "2026-12-24T23:43:08.666Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242571,10 +242586,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "0c43ed9f",
-      "content_hash": "0e2bcf3dca46b402175ea981871ebc0ebbaade1139dd5bd624d97c56c3d42ca2",
+      "source_version": "6f6502ce",
+      "content_hash": "077c85f5625cc996e2782023481584c3cc47ff8d93fc386f2ca974b31af44d80",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T21:43:40.209Z"
+      "persisted_at": "2026-12-24T23:43:08.063Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -251706,7 +251721,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0",
       "source_version": "hf-conwayresearch-underdog-saluki-27b-1.0",
-      "content_hash": "2aaf91d1ec7179c33ad3e9587604cdfe831534df17e1a192b73bbf69c7c206f9",
+      "content_hash": "b9cec0dd2e9ecb44b5b71251d334b2b3cf03eb9a758e8f9c1e82f33526dd40b0",
       "dossier_path": "07_PROJECT_LEARNING/hf-conwayresearch-underdog-saluki-27b-1.0-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-conwayresearch-underdog-saluki-27b-1.0-learnings.md",
       "promoted_rules": [],
@@ -251715,7 +251730,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T00:52:10.935Z",
+      "verified_at": "2026-12-24T23:42:50.726Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251744,9 +251759,9 @@
       "title": "Research & Knowledge Intelligence: hf-conwayresearch-underdog-saluki-27b-1.0-learnings Core Invariants",
       "repository": "hf-conwayresearch-underdog-saluki-27b-1.0-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b67d96221446597c64b9de69738aeaad02f788bb23cd7df47f29576914dd717",
+      "content_hash": "a7cb2afd2af10c7494296ce6461884f242b203878b701e988243b6ec01a08ac8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T00:52:25.327Z"
+      "persisted_at": "2026-12-24T23:43:14.761Z"
     },
     "domain_intelligence-technical-construction-intelligence-zleap-ai-sag-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zleap-ai-sag-learnings-core-invariants",
@@ -275034,10 +275049,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invaria.md",
       "title": "Research & Knowledge Intelligence: zvec-ai/zvec-grep Core Invariants",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "7a9395e0",
-      "content_hash": "cc98587e89a61500673f6d2a74aa97cc9faa0fb0e8a045657257554706a82027",
+      "source_version": "00fc6507",
+      "content_hash": "f9c2f7d315f0bc88bdd4ef5c552be73a0eb43b9cbbb7a4fd4cccaa4d68bc2d01",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T03:44:37.140Z"
+      "persisted_at": "2026-12-24T23:42:54.197Z"
     },
     "candidate_directive-engine-detect-uv-run-script-shebangs": {
       "item_id": "candidate_directive-engine-detect-uv-run-script-shebangs",
@@ -275059,9 +275074,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "45ec4d04a3c90906cd7d0d8ffaee0490721026308bb413281baba264da8dab72",
+      "content_hash": "d705ef65ef45cb07cfa2bfa977feba2d6569db266b454fa95ead54281b921b8a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T09:56:24.884Z"
+      "persisted_at": "2026-12-24T23:43:13.359Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -375138,10 +375153,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b6837780",
-      "content_hash": "861aa97ab30bdd0cb82d52909482867f214b9d28794eb19625789a990b2fbda4",
+      "source_version": "6f6502ce",
+      "content_hash": "9bab078e6ffbac992edf554dbc713a346f5db20903af68485486ddfa5dcf95c8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T16:26:42.901Z"
+      "persisted_at": "2026-12-24T23:43:08.382Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -384876,9 +384891,9 @@
       "title": "Research & Knowledge Intelligence: LoyalAI/Underdog-Saluki-27B-1.0 Core Invariants",
       "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
       "source_version": "hf-conwayresearch-underdog-saluki-27b-1.0",
-      "content_hash": "b392cf063fde41d40eb05b7b7db5c12f9680f8aa1f46220e4c104985cd14f2dd",
+      "content_hash": "3e33616ae78e0f284e00f6ab326f4e38bf670dc6e5a3ec7a0d955b384f0eb3e8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T00:52:11.649Z"
+      "persisted_at": "2026-12-24T23:42:51.545Z"
     },
     "rule-10831": {
       "learning_id": "rule-10831",
@@ -417941,8 +417956,8 @@
       "slug": "linkwarden-linkwarden",
       "platform": "github",
       "source_url": "https://github.com/linkwarden/linkwarden",
-      "source_version": "9c83eff0",
-      "content_hash": "c51352b67dc0927496ae2f1892f0670f8155adf2e2f5611896a55fbd82e47552",
+      "source_version": "03ef7b7f",
+      "content_hash": "29cf4379f6ac0394a7cc62939e9170d236a4b839a71cc43b361102057b17d81b",
       "dossier_path": "07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md",
       "promoted_rules": [
@@ -417960,6 +417975,11 @@
           "number": 12746,
           "title": "the i18n squash workflow's check and concurrency flaws",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15826,
+          "title": "stop saving a cut-off page when monolith is killed before it finishes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -417967,7 +417987,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T03:22:15.614Z",
+      "verified_at": "2026-12-24T23:42:57.549Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -418021,10 +418041,10 @@
       "relative_path": "08_VERIFICATION/linkwarden-linkwarden-verification-protocol-empirical-defect-shield-for-linkward.md",
       "title": "Verification Protocol: Empirical Defect Shield for linkwarden/linkwarden",
       "repository": "linkwarden/linkwarden",
-      "source_version": "a244b74b",
-      "content_hash": "445f52b2940d312bf24a9d48262568c8e18d747bcd694903ce45bec4b02598b7",
+      "source_version": "03ef7b7f",
+      "content_hash": "b1a601bba188ec98fad9e68182653e736cdf9e15dcab8828c35ce6d82a100bea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T12:03:23.563Z"
+      "persisted_at": "2026-12-24T23:42:59.089Z"
     },
     "rule-11718": {
       "learning_id": "rule-11718",
@@ -418098,9 +418118,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for linkwarden-linkwarden-learnings",
       "repository": "linkwarden-linkwarden-learnings",
       "source_version": "HEAD",
-      "content_hash": "713b1e65b0a70a55d9cc791ae18a99670369299baf41406daf0b0a0696ac1382",
+      "content_hash": "c5ff09c7d00123e19714e5edc22db99cd58acf68f5a158eff29c1106199553ff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T12:03:35.798Z"
+      "persisted_at": "2026-12-24T23:43:17.444Z"
     },
     "rule-11720": {
       "learning_id": "rule-11720",
@@ -475040,10 +475060,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gardener-gardener-architecture-intelligence-gardener-gardener-core-invariants.md",
       "title": "Architecture Intelligence: gardener/gardener Core Invariants",
       "repository": "gardener/gardener",
-      "source_version": "70b70537",
-      "content_hash": "2ee37b7bc185327bc98d8a5005118f21a61ef0a30aaa8c98e81f60aac3856961",
+      "source_version": "1332d9f7",
+      "content_hash": "7c0446f59a7ca1148cb61003f96e31325c70f879c0344169c3eceb865dacbbd4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T04:54:12.654Z"
+      "persisted_at": "2026-12-24T23:43:02.483Z"
     },
     "domain_intelligence-architecture-intelligence-gardener-gardener-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-gardener-gardener-learnings-core-invariants",
@@ -495107,8 +495127,8 @@
       "slug": "shayanabbas1-dbdelve",
       "platform": "github",
       "source_url": "https://github.com/ShayanAbbas1/dbdelve",
-      "source_version": "d1e44d21",
-      "content_hash": "744a6a0f5f0f90bf0479898715493d61fc781c9b3532720556e43b570fbe3a83",
+      "source_version": "49cab699",
+      "content_hash": "84185d1ea94dd31cc3d3b5857a8fb4429f8b539a8da30771520549690afdcc24",
       "dossier_path": "07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md",
       "promoted_rules": [
@@ -495166,6 +495186,11 @@
           "number": 15587,
           "title": "show the Table / JSON switch on the bar above the results",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15828,
+          "title": "preserve Touch Bar observers when detaching AccessKit",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -495173,7 +495198,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T07:42:36.181Z",
+      "verified_at": "2026-12-24T23:43:05.273Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -572289,6 +572314,184 @@
       "content_hash": "c32ac81e528698f6db3b2ed664a51ed79727cc3c77dfddc7987d568c72cd8bd9",
       "domain_letter": "H",
       "persisted_at": "2026-12-24T23:30:06.815Z"
+    },
+    "rule-15825": {
+      "learning_id": "rule-15825",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15825,
+      "title": "skip password-protected PDFs and unsupported security handlers",
+      "source_url": "https://github.com/zvec-ai/zvec-grep",
+      "source_version": "00fc6507",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T23:42:52.975Z"
+    },
+    "candidate_directive-skip-password-protected-pdfs-and-unsupported-security-handlers": {
+      "item_id": "candidate_directive-skip-password-protected-pdfs-and-unsupported-security-handlers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IQVD-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "title": "skip password-protected PDFs and unsupported security handlers",
+      "repository": "zvec-ai/zvec-grep",
+      "source_version": "00fc6507",
+      "content_hash": "d9e3cdcf509c19707e6d19a671f0cd11d27300d52687176648f9dcccaf641ffa",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-24T23:42:53.835Z"
+    },
+    "rule-15826": {
+      "learning_id": "rule-15826",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15826,
+      "title": "stop saving a cut-off page when monolith is killed before it finishes",
+      "source_url": "https://github.com/linkwarden/linkwarden",
+      "source_version": "03ef7b7f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T23:42:57.549Z"
+    },
+    "candidate_directive-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
+      "item_id": "candidate_directive-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IUCZ-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes.md",
+      "title": "stop saving a cut-off page when monolith is killed before it finishes",
+      "repository": "linkwarden/linkwarden",
+      "source_version": "03ef7b7f",
+      "content_hash": "16d241bc28d56d99619b3cf3c404de2077546b10f83d63b46d050b0c0bb757c8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T23:42:58.356Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-linkwarden-linkwarden-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-linkwarden-linkwarden-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-linkwarden-linkwarden-technical-construction-intelligence-linkwarden-linkwarden-.md",
+      "title": "Technical Construction Intelligence: linkwarden/linkwarden Core Invariants",
+      "repository": "linkwarden/linkwarden",
+      "source_version": "03ef7b7f",
+      "content_hash": "4f8c3917bf18df1fdd3ab22bac35efc010219f710296254aab98ff8bfcfa0a3d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T23:42:58.715Z"
+    },
+    "rule-15827": {
+      "learning_id": "rule-15827",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15827,
+      "title": "`victoria-logs` ingress certificate for shoot cluster",
+      "source_url": "https://github.com/gardener/gardener",
+      "source_version": "1332d9f7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T23:43:01.241Z"
+    },
+    "candidate_directive-victoria-logs-ingress-certificate-for-shoot-cluster": {
+      "item_id": "candidate_directive-victoria-logs-ingress-certificate-for-shoot-cluster",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IX92-victoria-logs-ingress-certificate-for-shoot-cluster.md",
+      "title": "`victoria-logs` ingress certificate for shoot cluster",
+      "repository": "gardener/gardener",
+      "source_version": "1332d9f7",
+      "content_hash": "99e0aa02366d63db975f42f268a0701bcf12682c0d6feea84786a93282e9bb29",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T23:43:02.103Z"
+    },
+    "rule-15828": {
+      "learning_id": "rule-15828",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15828,
+      "title": "preserve Touch Bar observers when detaching AccessKit",
+      "source_url": "https://github.com/ShayanAbbas1/dbdelve",
+      "source_version": "49cab699",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T23:43:05.273Z"
+    },
+    "candidate_directive-preserve-touch-bar-observers-when-detaching-accesskit": {
+      "item_id": "candidate_directive-preserve-touch-bar-observers-when-detaching-accesskit",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J0BU-preserve-touch-bar-observers-when-detaching-accesskit.md",
+      "title": "preserve Touch Bar observers when detaching AccessKit",
+      "repository": "ShayanAbbas1/dbdelve",
+      "source_version": "49cab699",
+      "content_hash": "c90db11fb31df87f2effb1de75324eafebda1ae89214305cdc7c44a64ff1645d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T23:43:06.092Z"
+    },
+    "rule-15821": {
+      "learning_id": "rule-15821",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15821,
+      "title": "Make agentic the default ARC solver and only read static",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "6f6502ce",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T23:43:06.900Z"
+    },
+    "candidate_directive-make-agentic-the-default-arc-solver-and-only-read-static": {
+      "item_id": "candidate_directive-make-agentic-the-default-arc-solver-and-only-read-static",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J1KQ-make-agentic-the-default-arc-solver-and-only-read-static.md",
+      "title": "Make agentic the default ARC solver and only read static",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "6f6502ce",
+      "content_hash": "dd730fc75e865b2e3d483525af302719377aca919fb0adf9711f7fb9dadcdac7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T23:43:07.707Z"
+    },
+    "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers": {
+      "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J5NN-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "title": "index): skip password-protected PDFs and unsupported security handlers",
+      "repository": "zvec-ai-zvec-grep-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4d5c9803caecd8bdf18c06f0a0b50513e4eeafc06216148e50158db7e0c91515",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-24T23:43:12.997Z"
+    },
+    "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
+      "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J8KP-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes.md",
+      "title": "worker): stop saving a cut-off page when monolith is killed before it finishes",
+      "repository": "linkwarden-linkwarden-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9d41eda395b8f98a9f875d200a31608f0cc468f225421bb537e133c958518f64",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T23:43:16.777Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-linkwarden-linkwarden-learnings-core-invaria": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-linkwarden-linkwarden-learnings-core-invaria",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-linkwarden-linkwarden-learnings-technical-construction-intelligence-linkwarden-l.md",
+      "title": "Technical Construction Intelligence: linkwarden-linkwarden-learnings Core Invariants",
+      "repository": "linkwarden-linkwarden-learnings",
+      "source_version": "HEAD",
+      "content_hash": "39299bed3397da659a1a7a777e013a00ea72af45761487ea5bf1fd9a173c6ceb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T23:43:17.127Z"
     }
   },
   "ai-builder-brain": {

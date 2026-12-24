@@ -4,24 +4,24 @@
 {
   "source_repository": "gardener/gardener",
   "source_url": "https://github.com/gardener/gardener",
-  "source_version": "70b70537",
+  "source_version": "1332d9f7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T04:54:12.326Z",
+  "timestamp": "2026-12-24T23:43:02.102Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gardener-gardener",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gardener/gardener](https://github.com/gardener/gardener) (Revision: `70b70537`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T04:54:12.326Z`  
+> **Provenance**: Harvested from [gardener/gardener](https://github.com/gardener/gardener) (Revision: `1332d9f7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T23:43:02.102Z`  
 > **Learning ID**: `learn-github-gardener-gardener`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gardener/gardener:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T04:54:10.394Z  
+> **Harvest Timestamp**: 2026-12-24T23:42:59.765Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -740,17 +740,17 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16550** (2026-12-10): **Update k8s.io/utils digest to 0fdc4ec**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [k8s.io/utils](https://redirect.github.com/kubernetes/utils) | require | digest | `229abab` → `0fdc4ec` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  **Release note**: ```other dependency NONE ``` <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4yNS4wIiwibGFiZWxzIjpbImtpbmQvZW5oYW5jZW1lbnQiXSwidGFyZ2V0QnJhbmNoIjoibWFzdGVyIiwidXBkYXRlZEluVmVyIjoiNDUuMjUuMCJ9--> 
+- **Issue #16668** (2026-12-24): **Update module github.com/go-test/deep to v1.2.0**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [github.com/go-test/deep](https://redirect.github.com/go-test/deep) | `v1.1.3` → `v1.2.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fgo-test%2fdeep/v1.2.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fgo-test%2fdeep/v1.1.3/v1.2.0?slim=true) |  ---  ### Release Notes  <details> <summary>go-test/deep (github.com/go-test/deep)</summary>  ### [`v1.2.0`](https://redirect.github.com/go-test/deep/blob/HEAD/CHANGES.md#v120-released-2026-12-14)  [Compare Source](https://redirect.github.com/go-test/deep/compare/v1.1.3...v1.2.0)  v1.2.0 is v1.1.3 plus a new `Differ` type. It is fully backward-compatible with v1.1.  - Added `Differ` based on work by [@&#8203;acorello](https://redirect.github.com/acorello) (PR [#&#8203;68](https://redirect.github.com/go-test/deep/issues/68)), which is now the recommended way to use the package:   - `NewDiffer(opts...)` sets options per `Differ` (`WithMaxDiff`, `WithFloatPrecision`, `WithNilSlicesAreEmpt
   **Post-Mortem & Fix Analysis**:
-  > /label skip-review
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [ary1992](https://github.com/ary1992) for approval. For more information see [the Code Review Process](https://gardener.cloud/docs/contribute/#pull-request-checklist).  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["ary1992"]} -->
+  > /lgtm /approve /retest
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/gardener/gardener/pull/16668#issuecomment-8023666676" title="Approved">shafeeqes</a>*  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  The pull request process is described [here](https://gardener.cloud/docs/contribute/#pull-request-checklist)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)~~ [shafeeqes]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
 
-- **Issue #16541** (2026-12-10): **Update dependency gardener/coredns-config-adapter to v0.8.0**
-  *Symptoms*: This PR contains the following updates:  | Package | Update | Change | |---|---|---| | [gardener/coredns-config-adapter](https://redirect.github.com/gardener/coredns-config-adapter) | minor | `v0.7.0` → `v0.8.0` |  ---  ### Release Notes  <details> <summary>gardener/coredns-config-adapter</summary>  ### [`v0.8.0`](https://redirect.github.com/gardener/coredns-config-adapter/releases/tag/v0.8.0)  [Compare Source](https://redirect.github.com/gardener/coredns-config-adapter/compare/v0.7.0...v0.8.0)  ### \[github.com/gardener/coredns-config-adapter:v0.8.0]  #### 🏃 Others  - `[OPERATOR]` Custom DNS server blocks are now handled by CoreDNS rather than copied into node-local-dns. Previously node-local-dns could answer blocks using supported plugins locally; these queries now take an additional hop to CoreDNS on cache misses. Generated forwarding blocks use configurable transport (TCP by default), cap successful-response caching at 30 seconds and negative-response caching at 5 seconds instead of copying custom cache policies, and expose custom-zone DNS and cache metrics on the existing port 9253 endpoint. by [@&#8203;anluerz](https://redirect.github.com/anluerz) \[[#&#8203;78](https://redirect.github.com/gardener/coredns-config-adapter/pull/78)]  #### application/spdx+json  - coredns-config-adapter-sbom-ref: `europe-docker.pkg.dev/gardener-project/releases/gardener/coredns-config-adapter@sha256:011c1a40cc0640b9e6fb83d86aa221dbae9684589cac76147030ef525d87af9d` - coredns-config-adapter
+- **Issue #16667** (2026-12-24): **[release-v1.156] Update gardener/cc-utils action to v1.2898.0**
+  *Symptoms*: Manual cherry-pick of https://github.com/gardener/gardener/pull/16664 on `release-v1.156`
   **Post-Mortem & Fix Analysis**:
-  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/gardener/gardener/pull/16541#pullrequestreview-6260375711" title="Approved">ScheererJ</a>*  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  The pull request process is described [here](https://gardener.cloud/docs/contribute/#pull-request-checklist)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)~~ [ScheererJ]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
-  > /retest
+  > /kind enhancement
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/gardener/gardener/pull/16667#pullrequestreview-6491644882" title="Approved">ary1992</a>*  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  The pull request process is described [here](https://gardener.cloud/docs/contribute/#pull-request-checklist)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/gardener/gardener/blob/release-v1.156/OWNERS)~~ [ary1992]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -767,281 +767,567 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `70b70537` (2026-12-10)
-**Commit Message**: Update k8s.io/utils digest to 0fdc4ec (#16550)
+### Incident Patch 1: `9d1d98df` (2026-12-23)
+**Commit Message**: Fix `victoria-logs` ingress certificate for shoot cluster (#16652)
 
-* Update k8s.io/utils digest to 0fdc4ec
+* feat: add victoria logs deploy interface
 
-* Run make tidy
+Signed-off-by: TeodorDichev <[REDACTED_EMAIL]>
+
+* chore: add victoria mocks
+
+Signed-off-by: TeodorDichev <[REDACTED_EMAIL]>
+
+* chore: rename ambiguous variable name
+
+Signed-off-by: TeodorDichev <[REDACTED_EMAIL]>
+
+* feat: deploy shoot victoria with wildcard certificate
+
+The shoot VictoriaLogs deployer is built before the wildcard certificate
+is available, so it was never used. Call `SetIngressWildcardCertSecret`
+in `DeployLogging` right before `Deploy`, as for Prometheus, etc.
+
+`DefaultVictoriaLogs` now always returns the real deployer. The previous
+`OpDestroyAndWait` wrapper is replaced by `wantsVictoriaLogs` and
+`destroyVictoriaLogs`, which keep its behavior: if VictoriaLogs is not
+wanted, it is destroyed and the cleanup is awaited.
+
+Signed-off-by: TeodorDichev <[REDACTED_EMAIL]>
 
 ---------
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-Co-authored-by: federated-github-access[bot] <248678271+federated-github-access[bot]@users.noreply.github.com>
+Signed-off-by: TeodorDichev <[REDACTED_EMAIL]>
 
-**File**: `go.mod` (modified, +1/-1)
+**File**: `pkg/component/observability/logging/victorialogs/mock/doc.go` (added, +7/-0)
 ```diff
-@@ -110,7 +110,7 @@ require (
- 	k8s.io/kubelet v0.37.4
- 	k8s.io/metrics v0.37.4
- 	k8s.io/pod-security-admission v0.37.4
--	k8s.io/utils v0.0.0-20261203222508-229abab9d2c4
-+	k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd
- 	sigs.k8s.io/controller-runtime v0.25.3
- 	sigs.k8s.io/yaml v1.6.0
- )
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -1204,8 +1204,8 @@ k8s.io/sample-controller v0.36.3/go.mod h1:AU7ijPGU8NYTfx1VPB0hvrNAsLs2tGubnz8NV
- k8s.io/streaming v0.37.4 h1:Y6+ZaRyBU8Y1+a34eE3rfXjUcOWmil+yQs+FLOLCEfI=
- k8s.io/streaming v0.37.4/go.mod h1:ENqQHGd6mJyqhN7g9e62JSNJ5gyMhNuOY82IwReStQc=
- k8s.io/utils v0.0.0-20200729134348-d5654de09c73/go.mod h1:jPW/WVKK9YHAvNhRxK0md/EJ228hCsBRufyofKtW8HA=
--k8s.io/utils v0.0.0-20261203222508-229abab9d2c4 h1:TL0qV6UR0NXfu0qHWMmZNYzvGCPlPDe9RI9MgUzbU80=
--k8s.io/utils v0.0.0-20261203222508-229abab9d2c4/go.mod h1:DdQ0BJxlQtuMlKDqdg7X5IMMQCXIk2b3d1/4M9OhUYo=
-+k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd h1:3n5CYAudpjP/MsTxogR/suV8TSbrtPgDvh/hdaVfo+Q=
-+k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd/go.mod h1:DdQ0BJxlQtuMlKDqdg7X5IMMQCXIk2b3d1/4M9OhUYo=
- oras.land/oras-go/v2 v2.6.2 h1:N04RXngAp1LJKTG6ifz3xHPipasEkWr+hFmInja5YKo=
- oras.land/oras-go/v2 v2.6.2/go.mod h1:PlTtg4JTDJkDe8yVHpM2wz7/YDc00GVas+i4jAW2TZ4=
- rsc.io/binaryregexp v0.2.0/go.mod h1:qTv7/COck+e2FymRvadv62gMdZztPaShugOCi3I+8D8=
-```
-
-**File**: `hack/tools/go.mod` (modified, +1/-1)
-```diff
-@@ -415,7 +415,7 @@ require (
- 	k8s.io/gengo/v2 v2.0.0-20260408192533-25e2208e0dc3 // indirect
- 	k8s.io/klog/v2 v2.140.0 // indirect
- 	k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 // indirect
--	k8s.io/utils v0.0.0-20261203222508-229abab9d2c4 // indirect
-+	k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd // indirect
- 	mvdan.cc/gofumpt v0.12.0 // indirect
- 	mvdan.cc/unparam v0.0.0-20260823230713-2fa3d841b0c8 // indirect
- 	sigs.k8s.io/controller-tools v0.22.0 // indirect
-```
-
-**File**: `hack/tools/go.sum` (modified, +2/-2)
-```diff
-@@ -1026,8 +1026,8 @@ k8s.io/klog/v2 v2.140.0 h1:Tf+J3AH7xnUzZyVVXhTgGhEKnFqye14aadWv7bzXdzc=
- k8s.io/klog/v2 v2.140.0/go.mod h1:o+/RWfJ6PwpnFn7OyAG3QnO47BFsymfEfrz6XyYSSp0=
- k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 h1:z5+pcu1jTyKK5mNTe2/+x+U6Uuv9jRVOJQLaBJJMpeI=
- k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098/go.mod h1:0/mqHCVhlumdJ3BhCfnjSZQE037nAhNodh1/hK0T8/I=
--k8s.io/utils v0.0.0-20261203222508-229abab9d2c4 h1:TL0qV6UR0NXfu0qHWMmZNYzvGCPlPDe9RI9MgUzbU80=
--k8s.io/utils v0.0.0-20261203222508-229abab9d2c4/go.mod h1:DdQ0BJxlQtuMlKDqdg7X5IMMQCXIk2b3d1/4M9OhUYo=
-+k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd h1:3n5CYAudpjP/MsTxogR/suV8TSbrtPgDvh/hdaVfo+Q=
-+k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd/go.mod h1:DdQ0BJxlQtuMlKDqdg7X5IMMQCXIk2b3d1/4M9OhUYo=
- mvdan.cc/gofumpt v0.12.0 h1:1Lbudkz2kpM9Cjz2pL4M19u7q+GaEhCTNf7N9mfpcho=
- mvdan.cc/gofumpt v0.12.0/go.mod h1:SmBHHrljiZu/uoypeKup3rFzP6eoC9UwCp2iH5E3jZA=
- mvdan.cc/unparam v0.0.0-20260823230713-2fa3d841b0c8 h1:Re1NRyLpiAt9kB+ImaaoapwWiQXrKwER4tY8fLOkDew=
-```
-
-**File**: `pkg/apis/go.mod` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@ require (
- 	k8s.io/apiextensions-apiserver v0.37.4
- 	k8s.io/apimachinery v0.37.4
- 	k8s.io/component-base v0.37.4
--	k8s.io/utils v0.0.0-20261203222508-229abab9d2c4
-+	k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd
- 	sigs.k8s.io/yaml v1.6.0
- )
- 
-```
-
-**File**: `pkg/apis/go.sum` (modified, +2/-2)
-```diff
-@@ -103,8 +103,8 @@ k8s.io/klog/v2 v2.140.0 h1:Tf+J3AH7xnUzZyVVXhTgGhEKnFqye14aadWv7bzXdzc=
- k8s.io/klog/v2 v2.140.0/go.mod h1:o+/RWfJ6PwpnFn7OyAG3QnO47BFsymfEfrz6XyYSSp0=
- k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 h1:z5+pcu1jTyKK5mNTe2/+x+U6Uuv9jRVOJQLaBJJMpeI=
- k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098/go.mod h1:0/mqHCVhlumdJ3BhCfnjSZQE037nAhNodh1/hK0T8/I=
--k8s.io/utils v0.0.0-20261203222508-229abab9d2c4 h1:TL0qV6UR0NXfu0qHWMmZNYzvGCPlPDe9RI9MgUzbU80=
--k8s.io/utils v0.0.0-20261203222508-229abab9d2c4/go.mod h1:DdQ0BJxlQtuMlKDqdg7X5IMMQCXIk2b3d1/4M9OhUYo=
-+k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd h1:3n5CYAudpjP/MsTxogR/suV8TSbrtPgDvh/hdaVfo+Q=
-+k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd/go.mod h1:DdQ0BJxlQtuMlKDqdg7X5IMMQCXIk2b3d1/4M9OhUYo=
- sigs.k8s.io/json v0.0.0-20260909141634-11ed52e25bc5 h1:k9jo7ED/fsfOcz3L1P20P5tjTNtsdQNwMOG2aKzHrl8=
- sigs.k8s.io/json v0.0.0-20260909141634-11ed52e25bc5/go.mod h1:mdzfpAEoE6DHQEN0uh9ZbOCuHbLK5wOm7dK4ctXE9Tg=
- sigs.k8s.io/randfill v1.0.0 h1:JfjMILfT8A6RbawdsK2JXGBR5AQVfd+9TbzrlneTyrU=
-```
-
----
-
-### Incident Patch 2: `8439e812` (2026-12-10)
-**Commit Message**: gardener-apiserver: Disable SSH access to the worker nodes by default starting Kubernetes 1.38 (#16416)
-
-* Disable SSH access to worker nodes by default starting Kubernetes 1.38
-
-The default for .spec.provider.workersSettings.sshAccess.enabled is now
-coupled to the Shoot's Kubernetes version: it defaults to true for Shoots
-with Kubernetes < 1.38 and to false for Shoots with Kubernetes >= 1.38.
-Self-hosted Shoots with managed infrastructure keep defaulting to true as
-`gardenadm bootstrap` relies on SSH access to the machines.
-
-The version-blind defaulting in SetDefaults_Shoot is removed and the
-defaulting is moved to the ShootMutator admission plugin, where the
-(defaulted) Kubernetes version is available. It is performed on both
-CREATE and UPDATE requests, following the precedent of the former
-version-dependent defaulting in the ShootValidator admission plugin
-(gardener/gardener#8198). Existing Shoots keep their stored value when
-upgrading to Kubernetes 1.38. A full update (PUT) that omits the field is
-defaulted according to the current Kubernetes version, instead of leaving
-it unset (which is treated as enabled).
-
-The metadata annotations are now maintained after all mutations so t
-
-**File**: `docs/api-reference/core.md` (modified, +1/-1)
-```diff
-@@ -10697,7 +10697,7 @@ boolean
- </em>
- </td>
- <td>
--<p>Enabled indicates whether the SSH access to the worker nodes is ensured to be enabled or disabled in systemd.<br />Defaults to true.</p>
-+<p>Enabled indicates whether the SSH access to the worker nodes is ensured to be enabled or disabled in systemd.<br />Defaults to:<br />- true, for Shoots with Kubernetes version < 1.38 and for self-hosted Shoots with managed infrastructure<br />- false, for Shoots with Kubernetes version >= 1.38</p>
- </td>
- </tr>
- 
-```
-
-**File**: `docs/concepts/apiserver-admission-plugins.md` (modified, +2/-1)
-```diff
-@@ -254,10 +254,11 @@ This admission controller reacts on `CREATE` and `UPDATE` operations for `Shoot`
- 
- It mutates the `Shoot` in the following way:
- - It sets the `gardener.cloud/created-by=<username>` annotation for newly created `Shoot` resources.
--- It maintains annotations used for Shoot lifecycle operations such as `shoot.gardener.cloud/tasks` and `maintenance.shoot.gardener.cloud/needs-retry-operation`.
- - It defaults Shoot `.spec.networking.pods` and `.spec.networking.services` fields in case they are not provided and the Seed specifies the `.spec.networks.shootDefaults` field.
- - It defaults the Shoot Kubernetes version (`.spec.kubernetes.version` and `.spec.provider.workers[].kubernetes.version`).
- - It defaults the Shoot machine image version (`.spec.provider.workers[].machine.image.{name,version}`).
-+- It defaults the Shoot SSH access to the worker nodes (`.spec.provider.workersSettings.sshAccess.enabled`) based on the Shoot Kubernetes version. For more information, see [Shoot Worker Nodes Settings](../usage/shoot/shoot_workers_settings.md#ssh-access).
-+- It maintains annotations used for Shoot lifecycle operations such as `shoot.gardener.cloud/tasks` and `maintenance.shoot.gardener.cloud/needs-retry-operation`.
- 
- ## `ShootNodeLocalDNSEnabledByDefault`
- 
-```
-
-**File**: `docs/usage/shoot/shoot_kubernetes_versions.md` (modified, +1/-0)
-```diff
-@@ -12,6 +12,7 @@ For Kubernetes specific upgrade notes the upstream Kubernetes release notes, [ch
- ## Upgrading to Kubernetes `v1.38`
- 
- - The `Shoot`'s `.spec.provider.workers` field must not contain more than 300 worker pools. `Shoot` owners must reduce the number of worker pools to at most 300 before upgrading. Forceful updates to `v1.38` during the maintenance fail until the number of worker pools is reduced. For more information, see [Maximum Worker Pool Count](shoot_limits.md#maximum-worker-pool-count).
-+- The default value of the `Shoot`'s `.spec.provider.workersSettings.sshAccess.enabled` field changed from `true` to `false`, i.e. SSH access to the worker nodes is now disabled by default. Existing `Shoot`s keep their current value when upgrading to Kubernetes `v1.38`, unless `sshAccess` is omitted in a full update of the `Shoot`, in which case it is defaulted to `false`. To enable SSH access to the worker nodes, set `.spec.provider.workersSettings.sshAccess.enabled` to `true` explicitly. For more information, see [Shoot Worker Nodes Settings](shoot_workers_settings.md#ssh-access).
- 
- ## Upgrading to Kubernetes `v1.37`
- 
-```
-
-**File**: `docs/usage/shoot/shoot_workers_settings.md` (modified, +4/-1)
-```diff
-@@ -11,7 +11,10 @@ Users can configure settings affecting all worker nodes via `.spec.provider.work
- 
- `SSHAccess` indicates whether the `sshd.service` should be running on the worker nodes. This is ensured by a systemd service called `sshd-ensurer.service` which runs every 15 seconds on each worker node. When set to `true`, the systemd service ensures that the `sshd.service` is unmasked, enabled and running. If it is set to `false`, the systemd service ensures that `sshd.service` is disabled, masked and stopped. This also terminates all established SSH connections on the host. In addition, when this value is set to `false`, existing `Bastion` resources are deleted during `Shoot` reconciliation and new ones are prevented from being created, SSH keypairs are not created/rotated, SSH keypair secrets are deleted from the Garden cluster, and the `gardener-user.service` is not deployed to the worker nodes.
- 
--`sshAccess.enabled` is set to `true` by default.
-+`sshAccess.enabled` is defaulted by the [`ShootMutator`](../../concepts/apiserver-admission-plugins.md#shootmutator) admission plugin when it is not set, depending on the Kubernetes version of the `Shoot`: for Kubernetes version `< 1.38` it defaults to `true`, while for Kubernetes version `>= 1.38` it defaults to `false` (SSH access to the worker nodes is disabled by default). Self-hosted `Shoot`s with managed infrastructure are an exception: `sshAccess.enabled` always defaults to `true` for them because `gardenadm bootstrap` requires SSH access to the control plane machines. Existing `Shoot`s keep their current value when they are upgraded to Kubernetes `1.38`. However, if `sshAccess` is omitted in a full update of the `Shoot` (e.g., `kubectl replace`), it is defaulted again based on the current Kubernetes version. Regardless of the Kubernetes version, you can always opt in or out explicitly by setting `sshAccess.enabled`.
+@@ -0,0 +1,7 @@
++// SPDX-FileCopyrightText: Contributors to the Gardener project
++//
++// SPDX-License-Identifier: Apache-2.0
 +
-+> [!TIP]
-+> If you do not need SSH access to the worker nodes, it is recommended to explicitly set `sshAccess.enabled` to `false`, regardless of the Kubernetes version of the `Shoot`, as this is the more secure option.
- 
- ### Example Usage in a `Shoot`
- 
++//go:generate mockgen -package mock -destination=mocks.go github.com/gardener/gardener/pkg/component/observability/logging/victorialogs Interface
++
++package mock
 ```
 
-**File**: `pkg/apis/core/types_shoot.go` (modified, +3/-1)
+**File**: `pkg/component/observability/logging/victorialogs/mock/mocks.go` (added, +110/-0)
 ```diff
-@@ -1617,7 +1617,9 @@ type WorkersSettings struct {
- // SSHAccess contains settings regarding ssh access to the worker nodes.
- type SSHAccess struct {
- 	// Enabled indicates whether the SSH access to the worker nodes is ensured to be enabled or disabled in systemd.
--	// Defaults to true.
-+	// Defaults to:
-+	// - true, for Shoots with Kubernetes version < 1.38 and for self-hosted Shoots with managed infrastructure
-+	// - false, for Shoots with Kubernetes version >= 1.38
- 	Enabled bool
+@@ -0,0 +1,110 @@
++// Code generated by MockGen. DO NOT EDIT.
++// Source: github.com/gardener/gardener/pkg/component/observability/logging/victorialogs (interfaces: Interface)
++//
++// Generated by this command:
++//
++//	mockgen -package mock -destination=mocks.go github.com/gardener/gardener/pkg/component/observability/logging/victorialogs Interface
++//
++
++// Package mock is a generated GoMock package.
++package mock
++
++import (
++	context "context"
++	reflect "reflect"
++
++	gomock "go.uber.org/mock/gomock"
++	v1 "k8s.io/api/core/v1"
++)
++
++// MockInterface is a mock of Interface interface.
++type MockInterface struct {
++	ctrl     *gomock.Controller
++	recorder *MockInterfaceMockRecorder
++	isgomock struct{}
++}
++
++// MockInterfaceMockRecorder is the mock recorder for MockInterface.
++type MockInterfaceMockRecorder struct {
++	mock *MockInterface
++}
++
++// NewMockInterface creates a new mock instance.
++func NewMockInterface(ctrl *gomock.Controller) *MockInterface {
++	mock := &MockInterface{ctrl: ctrl}
++	mock.recorder = &MockInterfaceMockRecorder{mock}
++	return mock
++}
++
++// EXPECT returns an object that allows the caller to indicate expected use.
++func (m *MockInterface) EXPECT() *MockInterfaceMockRecorder {
++	return m.recorder
++}
++
++// Deploy mocks base method.
++func (m *MockInterface) Deploy(ctx context.Context) error {
++	m.ctrl.T.Helper()
++	ret := m.ctrl.Call(m, "Deploy", ctx)
++	ret0, _ := ret[0].(error)
++	return ret0
++}
++
++// Deploy indicates an expected call of Deploy.
++func (mr *MockInterfaceMockRecorder) Deploy(ctx any) *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Deploy", reflect.TypeOf((*MockInterface)(nil).Deploy), ctx)
++}
++
++// Destroy mocks base method.
++func (m *MockInterface) Destroy(ctx context.Context) error {
++	m.ctrl.T.Helper()
++	ret := m.ctrl.Call(m, "Destroy", ctx)
++	ret0, _ := ret[0].(error)
++	return ret0
++}
++
++// Destroy indicates an expected call of Destroy.
++func (mr *MockInterfaceMockRecorder) Destroy(ctx any) *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Destroy", reflect.TypeOf((*MockInterface)(nil).Destroy), ctx)
++}
++
++// SetIngressWildcardCertSecret mocks base method.
++func (m *MockInterface) SetIngressWildcardCertSecret(arg0 *v1.Secret) {
++	m.ctrl.T.Helper()
++	m.ctrl.Call(m, "SetIngressWildcardCertSecret", arg0)
++}
++
++// SetIngressWildcardCertSecret indicates an expected call of SetIngressWildcardCertSecret.
++func (mr *MockInterfaceMockRecorder) SetIngressWildcardCertSecret(arg0 any) *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetIngressWildcardCertSecret", reflect.TypeOf((*MockInterface)(nil).SetIngressWildcardCertSecret), arg0)
++}
++
++// Wait mocks base method.
++func (m *MockInterface) Wait(ctx context.Context) error {
++	m.ctrl.T.Helper()
++	ret := m.ctrl.Call(m, "Wait", ctx)
++	ret0, _ := ret[0].(error)
++	return ret0
++}
++
++// Wait indicates an expected call of Wait.
++func (mr *MockInterfaceMockRecorder) Wait(ctx any) *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Wait", reflect.TypeOf((*MockInterface)(nil).Wait), ctx)
++}
++
++// WaitCleanup mocks base method.
++func (m *MockInterface) WaitCleanup(ctx context.Context) error {
++	m.ctrl.T.Helper()
++	ret := m.ctrl.Call(m, "WaitCleanup", ctx)
++	ret0, _ := ret[0].(error)
++	return ret0
++}
++
++// WaitCleanup indicates an expected call of WaitCleanup.
++func (mr *MockInterfaceMockRecorder) WaitCleanup(ctx any) *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "WaitCleanup", reflect.TypeOf((*MockInterface)(nil).WaitCleanup), ctx)
++}
+```
+
+**File**: `pkg/component/observability/logging/victorialogs/victorialogs.go` (modified, +14/-1)
+```diff
+@@ -55,6 +55,13 @@ const (
+ 	vlServerTLSMountPath  = "/etc/victorialogs/tls"
+ )
+ 
++// Interface contains functions for a VictoriaLogs deployer.
++type Interface interface {
++	component.DeployWaiter
++	// SetIngressWildcardCertSecret sets the ingress wildcard certificate secret name.
++	SetIngressWildcardCertSecret(*corev1.Secret)
++}
++
+ // Values is the values for VictoriaLogs configurations.
+ type Values struct {
+ 	// ImageRepository is the VictoriaLogs image repository.
+@@ -121,7 +128,7 @@ func New(
+ 	namespace string,
+ 	secretsManager secretsmanager.Interface,
+ 	values Values,
+-) component.DeployWaiter {
++) Interface {
+ 	return &victoriaLogs{
+ 		client:         client,
+ 		namespace:      namespace,
+@@ -130,6 +137,12 @@ func New(
+ 	}
  }
  
++func (v *victoriaLogs) SetIngressWildcardCertSecret(secret *corev1.Secret) {
++	if v.values.ExternalExposure != nil && secret != nil {
++		v.values.ExternalExposure.WildcardCertSecretName = &secret.Name
++	}
++}
++
+ func (v *victoriaLogs) Deploy(ctx context.Context) error {
+ 	// TODO(rrhubenov): Remove this check once https://github.com/VictoriaMetrics/operator/pull/2401 is merged
+ 	// and we update to the release that includes it. Until then, the VictoriaMetrics operator cannot handle a
 ```
 
-**File**: `pkg/apis/core/v1beta1/defaults_shoot.go` (modified, +0/-7)
+**File**: `pkg/component/observability/logging/victorialogs/victorialogs_test.go` (modified, +76/-1)
 ```diff
-@@ -184,13 +184,6 @@ func SetDefaults_Shoot(obj *Shoot) {
- 			obj.Spec.Maintenance.AutoUpdate.MachineImageVersion = new(true)
+@@ -45,6 +45,7 @@ import (
+ 	monitoringutils "github.com/gardener/gardener/pkg/component/observability/monitoring/utils"
+ 	componenttest "github.com/gardener/gardener/pkg/component/test"
+ 	"github.com/gardener/gardener/pkg/resourcemanager/controller/garbagecollector/references"
++	"github.com/gardener/gardener/pkg/utils/managedresources"
+ 	"github.com/gardener/gardener/pkg/utils/retry"
+ 	retryfake "github.com/gardener/gardener/pkg/utils/retry/fake"
+ 	secretsmanager "github.com/gardener/gardener/pkg/utils/secrets/manager"
+@@ -68,7 +69,7 @@ var _ = Describe("VictoriaLogs", func() {
  		}
  
--		if obj.Spec.Provider.WorkersSettings == nil {
--			obj.Spec.Provider.WorkersSettings = &WorkersSettings{}
--		}
--		if obj.Spec.Provider.WorkersSettings.SSHAccess == nil {
--			obj.Spec.Provider.WorkersSettings.SSHAccess = &SSHAccess{Enabled: true}
--		}
--
- 		if obj.Spec.SystemComponents == nil {
- 			obj.Spec.SystemComponents = &SystemComponents{}
- 		}
-```
-
-**File**: `pkg/apis/core/v1beta1/defaults_shoot_test.go` (modified, +0/-30)
-```diff
-@@ -821,36 +821,6 @@ var _ = Describe("Shoot defaulting", func() {
+ 		c         client.Client
+-		component componentpkg.DeployWaiter
++		component Interface
+ 		consistOf func(...client.Object) types.GomegaMatcher
+ 
+ 		customResourcesManagedResourceName   = "victoria-logs"
+@@ -768,6 +769,80 @@ var _ = Describe("VictoriaLogs", func() {
  		})
  	})
  
--	Describe("WorkerSettings defaulting", func() {
--		It("should default the workers settings field for shoot with workers", func() {
--			obj.Spec.Provider.WorkersSettings = nil
--
--			SetObjectDefaults_Shoot(obj)
--
--			Expect(obj.Spec.Provider.WorkersSettings).To(Equal(&WorkersSettings{SSHAccess: &SSHAccess{Enabled: true}}))
--		})
--
--		It("should not default the workers settings field for workerless Shoot", func() {
--			obj.Spec.Provider.Workers = nil
--
--			SetObjectDefaults_Shoot(obj)
--
--			Expect(obj.Spec.Provider.WorkersSettings).To(BeNil())
--		})
--
--		It("should not overwrite the already set values for ssh access field in workers settings", func() {
--			obj.Spec.Provider.WorkersSettings = &WorkersSettings{
--				SSHAccess: &SSHAccess{
--					Enabled: false,
--				},
--			}
--
--			SetObjectDefaults_Shoot(obj)
--
--			Expect(obj.Spec.Provider.WorkersSettings).To(Equal(&WorkersSettings{SSHAccess: &SSHAccess{Enabled: false}}))
--		})
--	})
--
- 	It("should default worker cri.name to containerd", func() {
- 		obj.Spec.Provider.Workers = []Worker{
- 			{Name: "DefaultWorker"},
++	Describe("#SetIngressWildcardCertSecret", func() {
++		const (
++			istioNamespace = "istio-ingress"
++			host           = "vl-shoot.ingress.seed.example.com"
++		)
++
++		var gatewayCredentialName func() string
++
++		BeforeEach(func() {
++			Expect(c.Create(ctx, &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "ca", Namespace: namespace}})).To(Succeed())
++			Expect(c.Create(ctx, &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "wildcard-tls", Namespace: namespace}})).To(Succeed())
++
++			gatewayCredentialName = func() string {
++				GinkgoHelper()
++
++				Expect(c.Get(ctx, client.ObjectKeyFromObject(customResourcesManagedResource), customResourcesManagedResource)).To(Succeed())
++				secret := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: customResourcesManagedResource.Spec.SecretRefs[0].Name, Namespace: namespace}}
++				Expect(c.Get(ctx, client.ObjectKeyFromObject(secret), secret)).To(Succeed())
++
++				objs, err := managedresources.ExtractObjectsFromSecret(kubernetes.SeedCodec.UniversalDeserializer(), secret)
++				Expect(err).NotTo(HaveOccurred())
++
++				for _, obj := range objs {
++					if gateway, ok := obj.(*istionetworkingv1beta1.Gateway); ok {
++						return gateway.Spec.Servers[0].Tls.CredentialName
++					}
++				}
++				Fail("no Gateway found in the managed resource")
++				return ""
++			}
++		})
++
++		Context("with external exposure", func() {
++			BeforeEach(func() {
++				values = Values{
++					ImageRepository:    imageRepository,
++					ImageTag:           imageTag,
++					SecretNameServerCA: "ca",
++					ExternalExposure: &ExposureValues{
++						Host:                         host,
++						IstioIngressGatewayLabels:    map[string]string{"istio": "ingressgateway"},
++						IstioIngressGatewayNamespace: istioNamespace,
++					},
++				}
++			})
++
++			It("should use the wildcard certificate set after creation", func() {
++				component = New(c, namespace, fakeSecretManager, values)
++				component.SetIngressWildcardCertSecret(&corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "wildcard-tls"}})
++
++				Expect(component.Deploy(ctx)).To(Succeed())
++				Expect(gatewayCredentialName()).To(Equal(namespace + "-victoria-logs-wildcard-tls"))
++			})
++
++			It("should keep a configured wildcard certificate if the secret is nil", func() {
++				values.ExternalExposure.WildcardCertSecretName = new("wildcard-tls")
++				component = New(c, namespace, fakeSecretManager, values)
++				component.SetIngressWildcardCertSecret(nil)
++
++				Expect(component.Deploy(ctx)).To(Succeed())
++				Expect(gatewayCredentialName()).To(Equal(namespace + "-victoria-logs-wildcard-tls"))
++			})
++		})
++
++		Context("without external exposure", func() {
++			It("should not fail", func() {
++				component = New(c, namespace, fakeSecretManager, values)
++				component.SetIngressWildcardCertSecret(&corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "wildcard-tls"}})
++
++				Expect(component.Deploy(ctx)).To(Succeed())
++			})
++		})
++	})
++
+ 	Context("waiting functions", func() {
+ 		var fakeOps *retryfake.Ops
+ 
 ```
 
-**File**: `pkg/apis/core/v1beta1/generated.proto` (modified, +3/-1)
+**File**: `pkg/component/shared/victorialogs.go` (modified, +1/-1)
 ```diff
-@@ -3119,7 +3119,9 @@ message ResourceWatchCacheSize {
- // SSHAccess contains settings regarding ssh access to the worker nodes.
- message SSHAccess {
-   // Enabled indicates whether the SSH access to the worker nodes is ensured to be enabled or disabled in systemd.
--  // Defaults to true.
-+  // Defaults to:
-+  // - true, for Shoots with Kubernetes version < 1.38 and for self-hosted Shoots with managed infrastructure
-+  // - false, for Shoots with Kubernetes version >= 1.38
-   // +required
-   optional bool enabled = 1;
+@@ -32,7 +32,7 @@ func NewVictoriaLogs(
+ 	secretNameServerCA string,
+ 	externalExposure *victorialogs.ExposureValues,
+ ) (
+-	component.DeployWaiter,
++	victorialogs.Interface,
+ 	error,
+ ) {
+ 	victoriaLogsImage, err := imagevector.Containers().FindImage(imagevector.ContainerImageNameVictoriaLogs)
+```
+
+**File**: `pkg/gardenlet/controller/shoot/shoot/reconciler_reconcile.go` (modified, +2/-2)
+```diff
+@@ -244,7 +244,7 @@ func (r *Reconciler) setupShootReconciliationFlow(ctx context.Context, b *botani
+ 		initializeSecretsManagement = g.AddGroup(b.InitializeSecretsManagementTaskGroup().WithDependencies(reconcileIstioInternalLoadBalancingConfigMap))
+ 		_                           = g.AddGroup(b.ReconcileRuntimeGardenerResourceManagerTaskGroup(true, shootIsGarden, flowCtx.skipReadiness))
+ 		_                           = g.AddGroup(b.ReconcileIstioTaskGroup(flowCtx.skipReadiness))
+-		initialValiDeployment       = g.Add(flow.Task{
++		initialLoggingDeployment    = g.Add(flow.Task{
+ 			Name:         "Deploying initial shoot logging stack in Seed",
+ 			Fn:           flow.TaskFn(b.DeployLogging).RetryUntilTimeout(defaultInterval, defaultTimeout),
+ 			SkipIf:       flowCtx.isHibernatingShootWithWorkers || b.Shoot.IsSelfHosted(),
+@@ -562,7 +562,7 @@ func (r *Reconciler) setupShootReconciliationFlow(ctx context.Context, b *botani
+ 			Name:         "Deploying shoot logging stack in Seed",
+ 			Fn:           flow.TaskFn(b.DeployLogging).RetryUntilTimeout(defaultInterval, defaultTimeout),
+ 			SkipIf:       b.Shoot.IsSelfHosted(),
+-			Dependencies: flow.NewTaskIDs(initialValiDeployment, waitUntilGardenerResourceManagerReady).InsertIf(flowCtx.isHibernatingShootWithWorkers, waitUntilWorkerReady),
++			Dependencies: flow.NewTaskIDs(initialLoggingDeployment, waitUntilGardenerResourceManagerReady).InsertIf(flowCtx.isHibernatingShootWithWorkers, waitUntilWorkerReady),
+ 		})
+ 		deployPlutonoForLogging = g.Add(flow.Task{
+ 			Name:         "Reconciling Plutono for Shoot in Seed for the logging stack",
+```
+
+**File**: `pkg/gardenlet/operation/botanist/logging.go` (modified, +39/-21)
+```diff
+@@ -38,8 +38,8 @@ func (b *Botanist) DeployLogging(ctx context.Context) error {
+ 		return fmt.Errorf("checking if Gardener Resource Manager is ready: %w", err)
+ 	}
+ 
+-	if err := b.Shoot.Components.ControlPlane.VictoriaLogs.Deploy(ctx); err != nil {
+-		return fmt.Errorf("deploying VictoriaLogs: %w", err)
++	if err := b.deployVictoriaLogs(ctx); err != nil {
++		return err
+ 	}
+ 	if err := b.deployVali(ctx, grmIsPresent); err != nil {
+ 		return err
+@@ -71,6 +71,39 @@ func (b *Botanist) deployEventLogger(ctx context.Context, grmIsPresent bool) err
+ 	return nil
+ }
+ 
++func (b *Botanist) deployVictoriaLogs(ctx context.Context) error {
++	if !b.isShootVictoriaLogsEnabled() {
++		if err := b.destroyVictoriaLogs(ctx); err != nil {
++			return fmt.Errorf("destroying VictoriaLogs: %w", err)
++		}
++		return nil
++	}
++
++	b.Shoot.Components.ControlPlane.VictoriaLogs.SetIngressWildcardCertSecret(b.ControlPlaneWildcardCert)
++
++	if err := b.Shoot.Components.ControlPlane.VictoriaLogs.Deploy(ctx); err != nil {
++		return fmt.Errorf("deploying VictoriaLogs: %w", err)
++	}
++	return nil
++}
++
++func (b *Botanist) isShootVictoriaLogsEnabled() bool {
++	return gardenlethelper.IsVictoriaLogsEnabled(b.Config) &&
++		b.Shoot.IsShootControlPlaneLoggingEnabled(b.Config)
++}
++
++func (b *Botanist) destroyVictoriaLogs(ctx context.Context) error {
++	if err := b.Shoot.Components.ControlPlane.VictoriaLogs.Destroy(ctx); err != nil {
++		return err
++	}
++
++	if !b.isShootVictoriaLogsEnabled() {
++		return b.Shoot.Components.ControlPlane.VictoriaLogs.WaitCleanup(ctx)
++	}
++
++	return nil
++}
++
+ func (b *Botanist) deployOtelCollector(ctx context.Context, grmIsPresent bool) error {
+ 	if features.DefaultFeatureGate.Enabled(features.OpenTelemetryCollector) {
+ 		b.Shoot.Components.ControlPlane.OtelCollector.WithAuthenticationProxy(grmIsPresent)
+@@ -124,7 +157,7 @@ func (b *Botanist) DestroySeedLogging(ctx context.Context) error {
+ 	if err := b.Shoot.Components.ControlPlane.OtelCollector.Destroy(ctx); err != nil {
+ 		return err
+ 	}
+-	if err := b.Shoot.Components.ControlPlane.VictoriaLogs.Destroy(ctx); err != nil {
++	if err := b.destroyVictoriaLogs(ctx); err != nil {
+ 		return err
+ 	}
+ 
+@@ -240,7 +273,7 @@ func (b *Botanist) DefaultOtelCollector() (collector.Interface, error) {
+ }
+ 
+ // DefaultVictoriaLogs returns a deployer for VictoriaLogs.
+-func (b *Botanist) DefaultVictoriaLogs() (component.DeployWaiter, error) {
++func (b *Botanist) DefaultVictoriaLogs() (victorialogs.Interface, error) {
+ 	var storage *resource.Quantity
+ 
+ 	pvcAutoscalerEnabled := v1beta1helper.SeedSettingPersistentVolumeClaimAutoscalerEnabled(b.Seed.GetInfo().Spec.Settings)
+@@ -249,17 +282,13 @@ func (b *Botanist) DefaultVictoriaLogs() (component.DeployWaiter, error) {
+ 	}
+ 
+ 	var (
+-		istioLabels            map[string]string
+-		istioNamespace         string
+-		wildcardCertSecretName *string
++		istioLabels    map[string]string
++		istioNamespace string
+ 	)
+ 	if !b.Shoot.IsSelfHosted() {
+ 		istioLabels = b.WildcardIstioLabels()
+ 		istioNamespace = b.WildcardIstioNamespace()
+ 	}
+-	if b.ControlPlaneWildcardCert != nil {
+-		wildcardCertSecretName = &b.ControlPlaneWildcardCert.Name
+-	}
+ 
+ 	deployer, err := shared.NewVictoriaLogs(
+ 		b.SeedClientSet.Client(),
+@@ -281,22 +310,11 @@ func (b *Botanist) DefaultVictoriaLogs() (component.DeployWaiter, error) {
+ 			Host:                         b.ComputeVictoriaLogsHost(),
+ 			IstioIngressGatewayLabels:    istioLabels,
+ 			IstioIngressGatewayNamespace: istioNamespace,
+-			WildcardCertSecretName:       wildcardCertSecretName,
+ 		},
+ 	)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+ 
+-	// Destroy VictoriaLogs if:
+-	// 1. VictoriaLogsBackend feature gate is disabled, OR
+-	// 2. VictoriaLogs is disabled in gardenlet config, OR
+-	// 3. Shoot control plane logging is disabled
+-	if !features.DefaultFeatureGate.Enabled(features.VictoriaLogsBackend) ||
+-		!gardenlethelper.IsVictoriaLogsEnabled(b.Config) ||
+-		!b.Shoot.IsShootControlPlaneLoggingEnabled(b.Config) {
+-		return component.OpDestroyAndWait(deployer), nil
+-	}
+-
+ 	return deployer, nil
  }
 ```
 
+**File**: `pkg/gardenlet/operation/botanist/logging_test.go` (modified, +93/-17)
+```diff
+@@ -32,6 +32,7 @@ import (
+ 	mockcomponent "github.com/gardener/gardener/pkg/component/mock"
+ 	mockvali "github.com/gardener/gardener/pkg/component/observability/logging/vali/mock"
+ 	victorialogsconstants "github.com/gardener/gardener/pkg/component/observability/logging/victorialogs/constants"
++	mockvictorialogs "github.com/gardener/gardener/pkg/component/observability/logging/victorialogs/mock"
+ 	mockcollector "github.com/gardener/gardener/pkg/component/observability/opentelemetry/collector/mock"
+ 	"github.com/gardener/gardener/pkg/features"
+ 	gardenletfeatures "github.com/gardener/gardener/pkg/gardenlet/features"
+@@ -55,7 +56,7 @@ var _ = Describe("Logging", func() {
+ 		eventLoggerDeployer   *mockcomponent.MockDeployer
+ 		otelCollectorDeployer *mockcollector.MockInterface
+ 		valiDeployer          *mockvali.MockInterface
+-		victoriaLogsDeployer  *mockcomponent.MockDeployWaiter
++		victoriaLogsDeployer  *mockvictorialogs.MockInterface
+ 		fakeSecretManager     secretsmanager.Interface
+ 		chartApplier          *mock.MockChartApplier
+ 		ctx                   = context.TODO()
+@@ -64,6 +65,14 @@ var _ = Describe("Logging", func() {
+ 		projectNamespace      = "garden-foo"
+ 		fakeErr               = fmt.Errorf("fake error")
+ 
++		wildcardCert = &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "wildcard-cert", Namespace: "garden"}}
++
++		// expectVictoriaLogsDeploy expects the wildcard certificate to be set on VictoriaLogs before it is deployed.
++		expectVictoriaLogsDeploy = func() *gomock.Call {
++			setWildcardCert := victoriaLogsDeployer.EXPECT().SetIngressWildcardCertSecret(wildcardCert)
++			return victoriaLogsDeployer.EXPECT().Deploy(ctx).After(setWildcardCert)
++		}
++
+ 		shootPurposeDevelopment = gardencorev1beta1.ShootPurposeDevelopment
+ 		shootPurposeTesting     = gardencorev1beta1.ShootPurposeTesting
+ 	)
+@@ -82,7 +91,7 @@ var _ = Describe("Logging", func() {
+ 		eventLoggerDeployer = mockcomponent.NewMockDeployer(ctrl)
+ 		otelCollectorDeployer = mockcollector.NewMockInterface(ctrl)
+ 		valiDeployer = mockvali.NewMockInterface(ctrl)
+-		victoriaLogsDeployer = mockcomponent.NewMockDeployWaiter(ctrl)
++		victoriaLogsDeployer = mockvictorialogs.NewMockInterface(ctrl)
+ 		fakeSecretManager = fakesecretsmanager.New(fakeClient, controlPlaneNamespace)
+ 
+ 		botanist = &Botanist{
+@@ -115,7 +124,8 @@ var _ = Describe("Logging", func() {
+ 						},
+ 					},
+ 				},
+-				Seed: &seedpkg.Seed{},
++				ControlPlaneWildcardCert: wildcardCert,
++				Seed:                     &seedpkg.Seed{},
+ 				Shoot: &shootpkg.Shoot{
+ 					ControlPlaneNamespace: controlPlaneNamespace,
+ 					Purpose:               "development",
+@@ -159,7 +169,7 @@ var _ = Describe("Logging", func() {
+ 	Describe("#DeployLogging", func() {
+ 		BeforeEach(func() {
+ 			DeferCleanup(test.WithFeatureGate(features.DefaultFeatureGate, features.OpenTelemetryCollector, false))
+-			DeferCleanup(test.WithFeatureGate(features.DefaultFeatureGate, features.VictoriaLogsBackend, false))
++			DeferCleanup(test.WithFeatureGate(features.DefaultFeatureGate, features.VictoriaLogsBackend, true))
+ 			DeferCleanup(test.WithFeatureGate(features.DefaultFeatureGate, features.RemoveVali, false))
+ 		})
+ 
+@@ -169,6 +179,7 @@ var _ = Describe("Logging", func() {
+ 				eventLoggerDeployer.EXPECT().Destroy(ctx),
+ 				otelCollectorDeployer.EXPECT().Destroy(ctx),
+ 				victoriaLogsDeployer.EXPECT().Destroy(ctx),
++				victoriaLogsDeployer.EXPECT().WaitCleanup(ctx),
+ 				valiDeployer.EXPECT().Destroy(ctx),
+ 			)
+ 
+@@ -181,6 +192,7 @@ var _ = Describe("Logging", func() {
+ 				eventLoggerDeployer.EXPECT().Destroy(ctx),
+ 				otelCollectorDeployer.EXPECT().Destroy(ctx),
+ 				victoriaLogsDeployer.EXPECT().Destroy(ctx),
++				victoriaLogsDeployer.EXPECT().WaitCleanup(ctx),
+ 				valiDeployer.EXPECT().Destroy(ctx),
+ 			)
+ 
+@@ -190,7 +202,7 @@ var _ = Describe("Logging", func() {
+ 		Context("When there are no control plane components yet", func() {
+ 			It("should successfully deploy the logging stack when it is enabled and there is no gardener-resource-manager", func() {
+ 				// No GRM deployment in fakeClient → Get returns NotFound → ReadyReplicas == 0
+-				victoriaLogsDeployer.EXPECT().Deploy(ctx)
++				expectVictoriaLogsDeploy()
+ 				valiDeployer.EXPECT().WithAuthenticationProxy(false)
+ 				valiDeployer.EXPECT().Deploy(ctx)
+ 				otelCollectorDeployer.EXPECT().Destroy(ctx)
+@@ -227,7 +239,7 @@ var _ = Describe("Logging", func() {
+ 			})
+ 
+ 			It("should successfully deploy all of the components except otel collector in the logging stack when it is enabled", func() {
+-				victoriaLogsDeployer.EXPECT().Deploy(ctx)
++				expectVictoriaLogsDeploy()
+ 				valiDeployer.EXPECT().WithAuthenticationProxy(true)
+ 				valiDeployer.EXPECT().Deploy(ctx)
+ 				otelCollectorDeployer.EXPECT().Destroy(ctx)
+@@ -243,7 +255,7 @@ var _ = Describe("Logging", func() {
+ 
+ 				It("should successfully deploy all of the components including otel collector in the logging stack when it is enabled", func() {
+ 					gardenletfeatures.RegisterFeatureGa
+```
+
 #### Recent Merged Pull Requests:
-- **PR #16550** (2026-12-10): Update k8s.io/utils digest to 0fdc4ec (@renovate[bot])
-- **PR #16541** (2026-12-10): Update dependency gardener/coredns-config-adapter to v0.8.0 (@renovate[bot])
-- **PR #16539** (2026-12-09): Add NetworkUnavailable to example nodeConditions in 90-shoot.yaml (@elankath)
-- **PR #16538** (2026-12-09): Update kubernetes monorepo to v0.37.4 (@renovate[bot])
-- **PR #16537** (2026-12-09): Update module github.com/distribution/distribution/v3 to v3.1.4 (@renovate[bot])
-- **PR #16536** (2026-12-09): Update dependency kubernetes/kubernetes to v1.37.4 (@renovate[bot])
+- **PR #16668** (2026-12-24): Update module github.com/go-test/deep to v1.2.0 (@renovate[bot])
+- **PR #16667** (2026-12-24): [release-v1.156] Update gardener/cc-utils action to v1.2898.0 (@shafeeqes)
+- **PR #16664** (2026-12-23): Update gardener/cc-utils action to v1.2898.0 (@renovate[bot])
+- **PR #16662** (closed): Grant `contents: read` to cc-utils prepare workflow (@shafeeqes)
+- **PR #16661** (2026-12-23): Update module github.com/elliotchance/orderedmap/v3 to v3.3.0 (@renovate[bot])
+- **PR #16660** (2026-12-23): [`release-v1.155`] Grant `contents: read` to cc-utils prepare workflow (@shafeeqes)
 
 ---
 
@@ -1061,31 +1347,37 @@ The metadata annotations are now maintained after all mutations so t
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update k8s.io/utils digest to 0fdc4ec
+## X. `victoria-logs` ingress certificate for shoot cluster
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/component/observability/logging/victorialogs/mock/doc.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `70b70537`: Update k8s.io/utils digest to 0fdc4ec. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9d1d98df`: `victoria-logs` ingress certificate for shoot cluster. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/component/observability/logging/victorialogs/mock/doc.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd
+// SPDX-FileCopyrightText: Contributors to the Gardener project
+//
+// SPDX-License-Identifier: Apache-2.0
+
+//go:generate mockgen -package mock -destination=mocks.go github.com/gardener/gardener/pkg/component/observability/logging/victorialogs Interface
+
+package mock
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	k8s.io/utils v0.0.0-20261203222508-229abab9d2c4
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `70b70537` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9d1d98df` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

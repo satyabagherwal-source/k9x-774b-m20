@@ -1175,8 +1175,8 @@
     "sourceUrl": "https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0",
     "sourceVersion": "hf-conwayresearch-underdog-saluki-27b-1.0",
     "license": "Open-Source",
-    "contentHash": "2aaf91d1ec7179c33ad3e9587604cdfe831534df17e1a192b73bbf69c7c206f9",
-    "lastHarvestedAt": "2026-12-20T00:52:11.305Z",
+    "contentHash": "b9cec0dd2e9ecb44b5b71251d334b2b3cf03eb9a758e8f9c1e82f33526dd40b0",
+    "lastHarvestedAt": "2026-12-24T23:42:51.146Z",
     "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0"
   },
   "hf-google-gemma-4-26b-a4b-it": {
@@ -2235,8 +2235,8 @@
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceVersion": "6f6502ce",
     "license": "Apache-2.0",
-    "contentHash": "afe17d91285e73725559a4ead11846f4d75fee47e4dddd311c877a46105240b8",
-    "lastHarvestedAt": "2026-12-24T22:49:40.026Z",
+    "contentHash": "745fc3305d1290106fc30df11bfbe69d0b6310cf2bac74d52ae4ef6b0866cbfa",
+    "lastHarvestedAt": "2026-12-24T23:43:07.316Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -6893,10 +6893,10 @@
     "repository": "gardener/gardener",
     "platform": "github",
     "sourceUrl": "https://github.com/gardener/gardener",
-    "sourceVersion": "4fcc29b7",
+    "sourceVersion": "1332d9f7",
     "license": "Apache-2.0",
-    "contentHash": "c4e8c83b3d31e0ec52f7cbf2641b46d4c717a13e8af59f8991f3e3e46defabee",
-    "lastHarvestedAt": "2026-12-23T18:17:48.875Z",
+    "contentHash": "b9952a9a886dc32bad44bb956fc5ac8b1d4d3034f7e5c86392df334575910112",
+    "lastHarvestedAt": "2026-12-24T23:43:01.706Z",
     "learningId": "learn-github-gardener-gardener"
   },
   "nirdiamant-rag_techniques": {
@@ -7133,10 +7133,10 @@
     "repository": "zvec-ai/zvec-grep",
     "platform": "github",
     "sourceUrl": "https://github.com/zvec-ai/zvec-grep",
-    "sourceVersion": "ef8277ba",
+    "sourceVersion": "00fc6507",
     "license": "Apache-2.0",
-    "contentHash": "28ea37a068ef29338ffbe22b8c7382f38c72cfffe387726324a04e3845e38a57",
-    "lastHarvestedAt": "2026-12-22T12:00:40.376Z",
+    "contentHash": "86e4ff703d2fe58f825007b281fca3e3a1b7ecb6e2e4ace0ce80ef630296ed7e",
+    "lastHarvestedAt": "2026-12-24T23:42:53.435Z",
     "learningId": "learn-github-zvec-ai-zvec-grep"
   },
   "jetbrains-kotlinconf-app": {
@@ -7483,10 +7483,10 @@
     "repository": "linkwarden/linkwarden",
     "platform": "github",
     "sourceUrl": "https://github.com/linkwarden/linkwarden",
-    "sourceVersion": "9c83eff0",
+    "sourceVersion": "03ef7b7f",
     "license": "AGPL-3.0",
-    "contentHash": "c51352b67dc0927496ae2f1892f0670f8155adf2e2f5611896a55fbd82e47552",
-    "lastHarvestedAt": "2026-12-21T03:22:16.175Z",
+    "contentHash": "29cf4379f6ac0394a7cc62939e9170d236a4b839a71cc43b361102057b17d81b",
+    "lastHarvestedAt": "2026-12-24T23:42:57.964Z",
     "learningId": "learn-github-linkwarden-linkwarden"
   },
   "databendlabs-databend": {
@@ -14773,10 +14773,10 @@
     "repository": "ShayanAbbas1/dbdelve",
     "platform": "github",
     "sourceUrl": "https://github.com/ShayanAbbas1/dbdelve",
-    "sourceVersion": "d1e44d21",
+    "sourceVersion": "49cab699",
     "license": "GPL-3.0",
-    "contentHash": "744a6a0f5f0f90bf0479898715493d61fc781c9b3532720556e43b570fbe3a83",
-    "lastHarvestedAt": "2026-12-23T07:42:36.641Z",
+    "contentHash": "84185d1ea94dd31cc3d3b5857a8fb4429f8b539a8da30771520549690afdcc24",
+    "lastHarvestedAt": "2026-12-24T23:43:05.681Z",
     "learningId": "learn-github-shayanabbas1-dbdelve"
   },
   "hf-steelmanlabs-dexter-1-0.8b": {

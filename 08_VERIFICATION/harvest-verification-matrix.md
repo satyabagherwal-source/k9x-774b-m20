@@ -21695,3 +21695,9 @@
 | `CYCLE-20261224-1THM` | `2026-12-24T23:29:44.074Z` | `Qwen/Qwen3-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md` | Yes (`5c33cf13...`) |
 | `CYCLE-20261224-1ZHZ` | `2026-12-24T23:29:51.863Z` | `NativeScript/NativeScript` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15823` | Yes (`73631a78...`) |
 | `CYCLE-20261224-269X` | `2026-12-24T23:30:00.645Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15824` | Yes (`41f01381...`) |
+| `CYCLE-20261224-IOSJ` | `2026-12-24T23:42:51.139Z` | `LoyalAI/Underdog-Saluki-27B-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-saluki-27b-1.0-learnings.md` | Yes (`b9cec0dd...`) |
+| `CYCLE-20261224-IQK4` | `2026-12-24T23:42:53.428Z` | `zvec-ai/zvec-grep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15825` | Yes (`86e4ff70...`) |
+| `CYCLE-20261224-IU1Y` | `2026-12-24T23:42:57.958Z` | `linkwarden/linkwarden` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15826` | Yes (`29cf4379...`) |
+| `CYCLE-20261224-IWXV` | `2026-12-24T23:43:01.699Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15827` | Yes (`b9952a9a...`) |
+| `CYCLE-20261224-J00A` | `2026-12-24T23:43:05.674Z` | `ShayanAbbas1/dbdelve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15828` | Yes (`84185d1e...`) |
+| `CYCLE-20261224-J19P` | `2026-12-24T23:43:07.309Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15821` | Yes (`745fc330...`) |

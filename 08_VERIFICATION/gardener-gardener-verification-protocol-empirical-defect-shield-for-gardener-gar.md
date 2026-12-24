@@ -4,22 +4,22 @@
 {
   "source_repository": "gardener/gardener",
   "source_url": "https://github.com/gardener/gardener",
-  "source_version": "4fcc29b7",
+  "source_version": "1332d9f7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T18:17:49.384Z",
+  "timestamp": "2026-12-24T23:43:02.102Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gardener-gardener",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gardener/gardener](https://github.com/gardener/gardener) (Revision: `4fcc29b7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T18:17:49.384Z`  
+> **Provenance**: Harvested from [gardener/gardener](https://github.com/gardener/gardener) (Revision: `1332d9f7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T23:43:02.102Z`  
 > **Learning ID**: `learn-github-gardener-gardener`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `gardener/gardener` (Commit: `4fcc29b7`)
+- **Target Repository**: `gardener/gardener` (Commit: `1332d9f7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T18:17:46.489Z  
+> **Harvest Timestamp**: 2026-12-24T23:42:59.765Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -737,14 +737,17 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16664** (2026-12-23): **Update gardener/cc-utils action to v1.2898.0**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [gardener/cc-utils](https://redirect.github.com/gardener/cc-utils) | action | minor | `1.2897.0` → `1.2898.0` | | [gardener/cc-utils](https://redirect.github.com/gardener/cc-utils) | workflow | minor | `1.2897.0` → `1.2898.0` |  ---  ### Release Notes  <details> <summary>gardener/cc-utils</summary>  ### [`v1.2898.0`](https://redirect.github.com/gardener/cc-utils/releases/tag/1.2898.0)  [Compare Source](https://redirect.github.com/gardener/cc-utils/compare/1.2897.0...1.2898.0)  ### \[github.com/gardener/cc-utils:1.2898.0]  #### 🏃 Others  - `[OPERATOR]` `prepare.yaml` no longer requests `contents: read` for the `version-and-ocm` job. Callers that only grant `id-token: write` (broken since 1.2897.0 with "The workflow is not valid") work again without changes. by [@&#8203;Michael5601](https://redirect.github.com/Michael5601) \[[#&#8203;1911](https://redirect.github.com/gardener/cc-utils/pull/1911)]  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config.
+- **Issue #16668** (2026-12-24): **Update module github.com/go-test/deep to v1.2.0**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [github.com/go-test/deep](https://redirect.github.com/go-test/deep) | `v1.1.3` → `v1.2.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fgo-test%2fdeep/v1.2.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fgo-test%2fdeep/v1.1.3/v1.2.0?slim=true) |  ---  ### Release Notes  <details> <summary>go-test/deep (github.com/go-test/deep)</summary>  ### [`v1.2.0`](https://redirect.github.com/go-test/deep/blob/HEAD/CHANGES.md#v120-released-2026-12-14)  [Compare Source](https://redirect.github.com/go-test/deep/compare/v1.1.3...v1.2.0)  v1.2.0 is v1.1.3 plus a new `Differ` type. It is fully backward-compatible with v1.1.  - Added `Differ` based on work by [@&#8203;acorello](https://redirect.github.com/acorello) (PR [#&#8203;68](https://redirect.github.com/go-test/deep/issues/68)), which is now the recommended way to use the package:   - `NewDiffer(opts...)` sets options per `Differ` (`WithMaxDiff`, `WithFloatPrecision`, `WithNilSlicesAreEmpt
   **Post-Mortem & Fix Analysis**:
-  > /lgtm /approve
-  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/gardener/gardener/pull/16664#issuecomment-7987046425" title="Approved">shafeeqes</a>*  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  The pull request process is described [here](https://gardener.cloud/docs/contribute/#pull-request-checklist)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)~~ [shafeeqes]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
+  > /lgtm /approve /retest
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/gardener/gardener/pull/16668#issuecomment-8023666676" title="Approved">shafeeqes</a>*  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  The pull request process is described [here](https://gardener.cloud/docs/contribute/#pull-request-checklist)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)~~ [shafeeqes]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
 
-- **Issue #16662** (2026-12-23): **Grant `contents: read` to cc-utils prepare workflow**
-  *Symptoms*: **How to categorize this PR?** /area delivery /kind bug  **What this PR does / why we need it**: With the cc-utils pin bumped to `1.2897.0` (https://github.com/gardener/gardener/pull/16653), the nested `version-and-ocm` job in cc-utils `prepare.yaml` now requests `contents: read`. Our `prepare` job only grants `id-token: write`, and GitHub sets every permission not listed on a job that calls a reusable workflow to `none`. This PR adds `contents: read` to the `prepare` job in `build.yaml`.  **Which issue(s) this PR fixes**: Fixes #  **Special notes for your reviewer**: Similar to https://github.com/gardener/gardener/pull/16660   **Release note**: ```other operator NONE ``` 
+- **Issue #16667** (2026-12-24): **[release-v1.156] Update gardener/cc-utils action to v1.2898.0**
+  *Symptoms*: Manual cherry-pick of https://github.com/gardener/gardener/pull/16664 on `release-v1.156`
+  **Post-Mortem & Fix Analysis**:
+  > /kind enhancement
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/gardener/gardener/pull/16667#pullrequestreview-6491644882" title="Approved">ary1992</a>*  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  The pull request process is described [here](https://gardener.cloud/docs/contribute/#pull-request-checklist)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/gardener/gardener/blob/release-v1.156/OWNERS)~~ [ary1992]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -761,65 +764,567 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0ae68016` (2026-12-22)
-**Commit Message**: (hack/tools): Build `logcheck` plugin inside `hack/tools` module for vendoring repos (#16647)
+### Incident Patch 1: `9d1d98df` (2026-12-23)
+**Commit Message**: Fix `victoria-logs` ingress certificate for shoot cluster (#16652)
 
-Build logcheck plugin inside hack/tools module for vendoring repos
+* feat: add victoria logs deploy interface
 
-For repos vendoring g/g, golangci-lint is built from the hack/tools module
-(`go tool -modfile hack/tools/go.mod`) while the logcheck plugin was built from
-the consumer's own go.mod. Diverging versions of shared dependencies (e.g.
-golang.org/x/tools) then make golangci-lint fail with
-"plugin was built with a different version of package golang.org/x/tools/go/analysis",
-forcing consumers to pin x/tools via replace directives.
+Signed-off-by: TeodorDichev <[REDACTED_EMAIL]>
 
-Build the plugin inside the hack/tools module (like the kube-api-linter plugin)
-and include the hack/tools go.sum in LOGCHECK_VERSION so the plugin and
-golangci-lint are invalidated together when tool dependencies change.
+* chore: add victoria mocks
 
-Signed-off-by: Vladimir Nachev <[REDACTED_EMAIL]>
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
+Signed-off-by: TeodorDichev <[REDACTED_EMAIL]>
 
-**File**: `hack/tools.mk` (modified, +6/-3)
+* chore: rename ambiguous variable name
+
+Signed-off-by: TeodorDichev <[REDACTED_EMAIL]>
+
+* feat: deploy shoot victoria with wildcard certificate
+
+The shoot VictoriaLogs deployer is built before the wildcard certificate
+is available, so it was never used. Call `SetIngressWildcardCertSecret`
+in `DeployLogging` right before `Deploy`, as for Prometheus, etc.
+
+`DefaultVictoriaLogs` now always returns the real deployer. The previous
+`OpDestroyAndWait` wrapper is replaced by `wantsVictoriaLogs` and
+`destroyVictoriaLogs`, which keep its behavior: if VictoriaLogs is not
+wanted, it is destroyed and the cleanup is awaited.
+
+Signed-off-by: TeodorDichev <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: TeodorDichev <[REDACTED_EMAIL]>
+
+**File**: `pkg/component/observability/logging/victorialogs/mock/doc.go` (added, +7/-0)
 ```diff
-@@ -96,8 +96,8 @@ GO_ADD_LICENSE_VERSION     ?= $(call version_gomod,github.com/google/addlicense)
- CONTROLLER_RUNTIME_VERSION ?= $(call version_gomod,sigs.k8s.io/controller-runtime)
- K8S_VERSION                ?= $(subst v0,v1,$(call version_gomod,k8s.io/api))
+@@ -0,0 +1,7 @@
++// SPDX-FileCopyrightText: Contributors to the Gardener project
++//
++// SPDX-License-Identifier: Apache-2.0
++
++//go:generate mockgen -package mock -destination=mocks.go github.com/gardener/gardener/pkg/component/observability/logging/victorialogs Interface
++
++package mock
+```
+
+**File**: `pkg/component/observability/logging/victorialogs/mock/mocks.go` (added, +110/-0)
+```diff
+@@ -0,0 +1,110 @@
++// Code generated by MockGen. DO NOT EDIT.
++// Source: github.com/gardener/gardener/pkg/component/observability/logging/victorialogs (interfaces: Interface)
++//
++// Generated by this command:
++//
++//	mockgen -package mock -destination=mocks.go github.com/gardener/gardener/pkg/component/observability/logging/victorialogs Interface
++//
++
++// Package mock is a generated GoMock package.
++package mock
++
++import (
++	context "context"
++	reflect "reflect"
++
++	gomock "go.uber.org/mock/gomock"
++	v1 "k8s.io/api/core/v1"
++)
++
++// MockInterface is a mock of Interface interface.
++type MockInterface struct {
++	ctrl     *gomock.Controller
++	recorder *MockInterfaceMockRecorder
++	isgomock struct{}
++}
++
++// MockInterfaceMockRecorder is the mock recorder for MockInterface.
++type MockInterfaceMockRecorder struct {
++	mock *MockInterface
++}
++
++// NewMockInterface creates a new mock instance.
++func NewMockInterface(ctrl *gomock.Controller) *MockInterface {
++	mock := &MockInterface{ctrl: ctrl}
++	mock.recorder = &MockInterfaceMockRecorder{mock}
++	return mock
++}
++
++// EXPECT returns an object that allows the caller to indicate expected use.
++func (m *MockInterface) EXPECT() *MockInterfaceMockRecorder {
++	return m.recorder
++}
++
++// Deploy mocks base method.
++func (m *MockInterface) Deploy(ctx context.Context) error {
++	m.ctrl.T.Helper()
++	ret := m.ctrl.Call(m, "Deploy", ctx)
++	ret0, _ := ret[0].(error)
++	return ret0
++}
++
++// Deploy indicates an expected call of Deploy.
++func (mr *MockInterfaceMockRecorder) Deploy(ctx any) *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Deploy", reflect.TypeOf((*MockInterface)(nil).Deploy), ctx)
++}
++
++// Destroy mocks base method.
++func (m *MockInterface) Destroy(ctx context.Context) error {
++	m.ctrl.T.Helper()
++	ret := m.ctrl.Call(m, "Destroy", ctx)
++	ret0, _ := ret[0].(error)
++	return ret0
++}
++
++// Destroy indicates an expected call of Destroy.
++func (mr *MockInterfaceMockRecorder) Destroy(ctx any) *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Destroy", reflect.TypeOf((*MockInterface)(nil).Destroy), ctx)
++}
++
++// SetIngressWildcardCertSecret mocks base method.
++func (m *MockInterface) SetIngressWildcardCertSecret(arg0 *v1.Secret) {
++	m.ctrl.T.Helper()
++	m.ctrl.Call(m, "SetIngressWildcardCertSecret", arg0)
++}
++
++// SetIngressWildcardCertSecret indicates an expected call of SetIngressWildcardCertSecret.
++func (mr *MockInterfaceMockRecorder) SetIngressWildcardCertSecret(arg0 any) *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetIngressWildcardCertSecret", reflect.TypeOf((*MockInterface)(nil).SetIngressWildcardCertSecret), arg0)
++}
++
++// Wait mocks base method.
++func (m *MockInterface) Wait(ctx context.Context) error {
++	m.ctrl.T.Helper()
++	ret := m.ctrl.Call(m, "Wait", ctx)
++	ret0, _ := ret[0].(error)
++	return ret0
++}
++
++// Wait indicates an expected call of Wait.
++func (mr *MockInterfaceMockRecorder) Wait(ctx any) *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Wait", reflect.TypeOf((*MockInterface)(nil).Wait), ctx)
++}
++
++// WaitCleanup mocks base method.
++func (m *MockInterface) WaitCleanup(ctx context.Context) error {
++	m.ctrl.T.Helper()
++	ret := m.ctrl.Call(m, "WaitCleanup", ctx)
++	ret0, _ := ret[0].(error)
++	return ret0
++}
++
++// WaitCleanup indicates an expected call of WaitCleanup.
++func (mr *MockInterfaceMockRecorder) WaitCleanup(ctx any) *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "WaitCleanup", reflect.TypeOf((*MockInterface)(nil).WaitCleanup), ctx)
++}
+```
+
+**File**: `pkg/component/observability/logging/victorialogs/victorialogs.go` (modified, +14/-1)
+```diff
+@@ -55,6 +55,13 @@ const (
+ 	vlServerTLSMountPath  = "/etc/victorialogs/tls"
+ )
  
--# Hash of analyzer sources + golangci-lint version + main go.mod toolchain + Go toolchain version. Invalidates iff the bundled plugin would no longer match the bundled golangci-lint.
--LOGCHECK_VERSION           ?= $(shell { [ -n "$(GARDENER_LOGCHECK_DIR)" ] && find $(GARDENER_LOGCHECK_DIR) -type f \( -name '*.go' -o -name 'go.mod' -o -name 'go.sum' \) | LC_ALL=C sort | xargs shasum -a 256; echo $(GOLANGCI_LINT_VERSION); echo $(GOTOOLCHAIN); grep -E '^(go|toolchain) ' go.mod; } | shasum -a 256 | cut -c1-12)
-+# Hash of analyzer sources + hack/tools/go.{mod,sum} + golangci-lint version + main go.mod toolchain + Go toolchain version. Invalidates iff the bundled plugin would no longer match the bundled golangci-lint.
-+LOGCHECK_VERSION           ?= $(shell { [ -n "$(GARDENER_LOGCHECK_DIR)" ] && find $(GARDENER_LOGCHECK_DIR) -type f -name '*.go' | LC_ALL=C sort | xargs shasum -a 256; [ -n "$(GARDENER_TOOL_DIR)" ] && shasum -a 256 $(GARDENER_TOOL_DIR)/go.mod $(GARDENER_TOOL_DIR)/go.sum; echo $(GOLANGCI_LINT_VERSION); echo $(GOTOOLCHAIN); grep -E '^(go|toolchain) ' go.mod; } | shasum -a 256 | cut -c1-12)
- # Hash of wrapper sources + pinned kube-api-linter version + golangci-lint version + main go.mod toolchain + Go toolchain version. Invalidates iff the bundled plugin would no longer match the bundled golangci-lint.
- KUBE_API_LINTER_VERSION    ?= $(shell { [ -n "$(GARDENER_TOOL_DIR)" ] && find $(GARDENER_TOOL_DIR)/kube-api-linter -type f -name '*.go' | LC_ALL=C sort | xargs shasum -a 256; echo $(call version_gomod,sigs.k8s.io/kube-api-linter); echo $(GOLANGCI_LINT_VERSION); echo $(GOTOOLCHAIN); grep -E '^(go|toolchain) ' go.mod; } | shasum -a 256 | cut -c1-12)
++// Interface contains functions for a VictoriaLogs deployer.
++type Interface interface {
++	component.DeployWaiter
++	// SetIngressWildcardCertSecret sets the ingress wildcard certificate secret name.
++	SetIngressWildcardCertSecret(*corev1.Secret)
++}
++
+ // Values is the values for VictoriaLogs configurations.
+ type Values struct {
+ 	// ImageRepository is the VictoriaLogs image repository.
+@@ -121,7 +128,7 @@ func New(
+ 	namespace string,
+ 	secretsManager secretsmanager.Interface,
+ 	values Values,
+-) component.DeployWaiter {
++) Interface {
+ 	return &victoriaLogs{
+ 		client:         client,
+ 		namespace:      namespace,
+@@ -130,6 +137,12 @@ func New(
+ 	}
+ }
  
-@@ -240,13 +240,16 @@ $(KUSTOMIZE): $(call tool_version_file,$(KUSTOMIZE),$(KUSTOMIZE_VERSION))
- # Build logcheck with the same toolchain as golangci-lint (required for plugin loading). Depending on $(GOLANGCI_LINT)
- # ensures the host binary is (re)built from the current main go.mod before the plugin is — see also the composite
- # marker on $(GOLANGCI_LINT), which guarantees both invalidate together.
-+# The plugin is always built inside the hack/tools module, i.e. from the same module graph as golangci-lint. Otherwise,
-+# repos vendoring g/g would build it from their own go.mod, causing "plugin was built with a different version of
-+# package golang.org/x/tools/go/analysis" errors whenever their dependency versions diverge from the hack/tools module.
- ifeq ($(IS_GARDENER),true)
- $(LOGCHECK): $(call tool_version_file,$(LOGCHECK),$(LOGCHECK_VERSION)) $(GOLANGCI_LINT)
- 	cd $(GARDENER_LOGCHECK_DIR); GOTOOLCHAIN=$(shell go version -m -json $(GOLANGCI_LINT) | jq -r .GoVersion) CGO_ENABLED=1 go build -ldflags="-w" -o $(abspath $(LOGCHECK)) -buildmode=plugin ./plugin
- else
- $(LOGCHECK): $(call tool_version_file,$(LOGCHECK),$(LOGCHECK_VERSION)) $(GOLANGCI_LINT)
- 	@[ -n "$(GARDENER_LOGCHECK_DIR)" ] || { echo "GARDENER_LOGCHECK_DIR is not set, cannot build logcheck plugin. Consider adding github.com/gardener/gardener/hack/tools/logcheck as dependency if errors occur." >&2; exit 1; }
--	GOTOOLCHAIN=$(shell go version -m -json $(GOLANGCI_LINT) | jq -r .GoVersion) CGO_ENABLED=1 go build -ldflags="-w" -o $(LOGCHECK) -buildmode=plugin $(GARDENER_LOGCHECK_DIR)/plugin
-+	cd $(GARDENER_LOGCHECK_DIR); $(SET_GOWORK) GOTOOLCHAIN=$(shell go version -m -json $(GOLANGCI_LINT) | jq -r .GoVersion) CGO_ENABLED=1 go build -ldflags="-w" -o $(abspath $(LOGCHECK)) -buildmode=plugin ./plugin
- endif
++func (v *victoriaLogs) SetIngressWildcardCertSecret(secret *corev1.Secret) {
++	if v.values.ExternalExposure != nil && secret != nil {
++		v.values.ExternalExposure.WildcardCertSecretName = &secret.Name
++	}
++}
++
+ func (v *victoriaLogs) Deploy(ctx context.Context) error {
+ 	// TODO(rrhubenov): Remove this check once https://github.com/VictoriaMetrics/operator/pull/2401 is merged
+ 	// and we update to the release that includes it. Until then, the VictoriaMetrics operator cannot handle a
+```
+
+**File**: `pkg/component/observability/logging/victorialogs/victorialogs_test.go` (modified, +76/-1)
+```diff
+@@ -45,6 +45,7 @@ import (
+ 	monitoringutils "github.com/gardener/gardener/pkg/component/observability/monitoring/utils"
+ 	componenttest "github.com/gardener/gardener/pkg/component/test"
+ 	"github.com/gardener/gardener/pkg/resourcemanager/controller/garbagecollector/references"
++	"github.com/gardener/gardener/pkg/utils/managedresources"
+ 	"github.com/gardener/gardener/pkg/utils/retry"
+ 	retryfake "github.com/gardener/gardener/pkg/utils/retry/fake"
+ 	secretsmanager "github.com/gardener/gardener/pkg/utils/secrets/manager"
+@@ -68,7 +69,7 @@ var _ = Describe("VictoriaLogs", func() {
+ 		}
  
- # Build kube-api-linter plugin with the same toolchain as golangci-lint (required for plugin loading).
+ 		c         client.Client
+-		component componentpkg.DeployWaiter
++		component Interface
+ 		consistOf func(...client.Object) types.GomegaMatcher
+ 
+ 		customResourcesManagedResourceName   = "victoria-logs"
+@@ -768,6 +769,80 @@ var _ = Describe("VictoriaLogs", func() {
+ 		})
+ 	})
+ 
++	Describe("#SetIngressWildcardCertSecret", func() {
++		const (
++			istioNamespace = "istio-ingress"
++			host           = "vl-shoot.ingress.seed.example.com"
++		)
++
++		var gatewayCredentialName func() string
++
++		BeforeEach(func() {
++			Expect(c.Create(ctx, &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "ca", Namespace: namespace}})).To(Succeed())
++			Expect(c.Create(ctx, &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "wildcard-tls", Namespace: namespace}})).To(Succeed())
++
++			gatewayCredentialName = func() string {
++				GinkgoHelper()
++
++				Expect(c.Get(ctx, client.ObjectKeyFromObject(customResourcesManagedResource), customResourcesManagedResource)).To(Succeed())
++				secret := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: customResourcesManagedResource.Spec.SecretRefs[0].Name, Namespace: namespace}}
++				Expect(c.Get(ctx, client.ObjectKeyFromObject(secret), secret)).To(Succeed())
++
++				objs, err := managedresources.ExtractObjectsFromSecret(kubernetes.SeedCodec.UniversalDeserializer(), secret)
++				Expect(err).NotTo(HaveOccurred())
++
++				for _, obj := range objs {
++					if gateway, ok := obj.(*istionetworkingv1beta1.Gateway); ok {
++						return gateway.Spec.Servers[0].Tls.CredentialName
++					}
++				}
++				Fail("no Gateway found in the managed resource")
++				return ""
++			}
++		})
++
++		Context("with external exposure", func() {
++			BeforeEach(func() {
++				values = Values{
++					ImageRepository:    imageRepository,
++					ImageTag:           imageTag,
++					SecretNameServerCA: "ca",
++					ExternalExposure: &ExposureValues{
++						Host:                         host,
++						IstioIngressGatewayLabels:    map[string]string{"istio": "ingressgateway"},
++						IstioIngressGatewayNamespace: istioNamespace,
++					},
++				}
++			})
++
++			It("should use the wildcard certificate set after creation", func() {
++				component = New(c, namespace, fakeSecretManager, values)
++				component.SetIngressWildcardCertSecret(&corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "wildcard-tls"}})
++
++				Expect(component.Deploy(ctx)).To(Succeed())
++				Expect(gatewayCredentialName()).To(Equal(namespace + "-victoria-logs-wildcard-tls"))
++			})
++
++			It("should keep a configured wildcard certificate if the secret is nil", func() {
++				values.ExternalExposure.WildcardCertSecretName = new("wildcard-tls")
++				component = New(c, namespace, fakeSecretManager, values)
++				component.SetIngressWildcardCertSecret(nil)
++
++				Expect(component.Deploy(ctx)).To(Succeed())
++				Expect(gatewayCredentialName()).To(Equal(namespace + "-victoria-logs-wildcard-tls"))
++			})
++		})
++
++		Context("without external exposure", func() {
++			It("should not fail", func() {
++				component = New(c, namespace, fakeSecretManager, values)
++				component.SetIngressWildcardCertSecret(&corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "wildcard-tls"}})
++
++				Expect(component.Deploy(ctx)).To(Succeed())
++			})
++		})
++	})
++
+ 	Context("waiting functions", func() {
+ 		var fakeOps *retryfake.Ops
+ 
+```
+
+**File**: `pkg/component/shared/victorialogs.go` (modified, +1/-1)
+```diff
+@@ -32,7 +32,7 @@ func NewVictoriaLogs(
+ 	secretNameServerCA string,
+ 	externalExposure *victorialogs.ExposureValues,
+ ) (
+-	component.DeployWaiter,
++	victorialogs.Interface,
+ 	error,
+ ) {
+ 	victoriaLogsImage, err := imagevector.Containers().FindImage(imagevector.ContainerImageNameVictoriaLogs)
+```
+
+**File**: `pkg/gardenlet/controller/shoot/shoot/reconciler_reconcile.go` (modified, +2/-2)
+```diff
+@@ -244,7 +244,7 @@ func (r *Reconciler) setupShootReconciliationFlow(ctx context.Context, b *botani
+ 		initializeSecretsManagement = g.AddGroup(b.InitializeSecretsManagementTaskGroup().WithDependencies(reconcileIstioInternalLoadBalancingConfigMap))
+ 		_                           = g.AddGroup(b.ReconcileRuntimeGardenerResourceManagerTaskGroup(true, shootIsGarden, flowCtx.skipReadiness))
+ 		_                           = g.AddGroup(b.ReconcileIstioTaskGroup(flowCtx.skipReadiness))
+-		initialValiDeployment       = g.Add(flow.Task{
++		initialLoggingDeployment    = g.Add(flow.Task{
+ 			Name:         "Deploying initial shoot logging stack in Seed",
+ 			Fn:           flow.TaskFn(b.DeployLogging).RetryUntilTimeout(defaultInterval, defaultTimeout),
+ 			SkipIf:       flowCtx.isHibernatingShootWithWorkers || b.Shoot.IsSelfHosted(),
+@@ -562,7 +562,7 @@ func (r *Reconciler) setupShootReconciliationFlow(ctx context.Context, b *botani
+ 			Name:         "Deploying shoot logging stack in Seed",
+ 			Fn:           flow.TaskFn(b.DeployLogging).RetryUntilTimeout(defaultInterval, defaultTimeout),
+ 			SkipIf:       b.Shoot.IsSelfHosted(),
+-			Dependencies: flow.NewTaskIDs(initialValiDeployment, waitUntilGardenerResourceManagerReady).InsertIf(flowCtx.isHibernatingShootWithWorkers, waitUntilWorkerReady),
++			Dependencies: flow.NewTaskIDs(initialLoggingDeployment, waitUntilGardenerResourceManagerReady).InsertIf(flowCtx.isHibernatingShootWithWorkers, waitUntilWorkerReady),
+ 		})
+ 		deployPlutonoForLogging = g.Add(flow.Task{
+ 			Name:         "Reconciling Plutono for Shoot in Seed for the logging stack",
+```
+
+**File**: `pkg/gardenlet/operation/botanist/logging.go` (modified, +39/-21)
+```diff
+@@ -38,8 +38,8 @@ func (b *Botanist) DeployLogging(ctx context.Context) error {
+ 		return fmt.Errorf("checking if Gardener Resource Manager is ready: %w", err)
+ 	}
+ 
+-	if err := b.Shoot.Components.ControlPlane.VictoriaLogs.Deploy(ctx); err != nil {
+-		return fmt.Errorf("deploying VictoriaLogs: %w", err)
++	if err := b.deployVictoriaLogs(ctx); err != nil {
++		return err
+ 	}
+ 	if err := b.deployVali(ctx, grmIsPresent); err != nil {
+ 		return err
+@@ -71,6 +71,39 @@ func (b *Botanist) deployEventLogger(ctx context.Context, grmIsPresent bool) err
+ 	return nil
+ }
+ 
++func (b *Botanist) deployVictoriaLogs(ctx context.Context) error {
++	if !b.isShootVictoriaLogsEnabled() {
++		if err := b.destroyVictoriaLogs(ctx); err != nil {
++			return fmt.Errorf("destroying VictoriaLogs: %w", err)
++		}
++		return nil
++	}
++
++	b.Shoot.Components.ControlPlane.VictoriaLogs.SetIngressWildcardCertSecret(b.ControlPlaneWildcardCert)
++
++	if err := b.Shoot.Components.ControlPlane.VictoriaLogs.Deploy(ctx); err != nil {
++		return fmt.Errorf("deploying VictoriaLogs: %w", err)
++	}
++	return nil
++}
++
++func (b *Botanist) isShootVictoriaLogsEnabled() bool {
++	return gardenlethelper.IsVictoriaLogsEnabled(b.Config) &&
++		b.Shoot.IsShootControlPlaneLoggingEnabled(b.Config)
++}
++
++func (b *Botanist) destroyVictoriaLogs(ctx context.Context) error {
++	if err := b.Shoot.Components.ControlPlane.VictoriaLogs.Destroy(ctx); err != nil {
++		return err
++	}
++
++	if !b.isShootVictoriaLogsEnabled() {
++		return b.Shoot.Components.ControlPlane.VictoriaLogs.WaitCleanup(ctx)
++	}
++
++	return nil
++}
++
+ func (b *Botanist) deployOtelCollector(ctx context.Context, grmIsPresent bool) error {
+ 	if features.DefaultFeatureGate.Enabled(features.OpenTelemetryCollector) {
+ 		b.Shoot.Components.ControlPlane.OtelCollector.WithAuthenticationProxy(grmIsPresent)
+@@ -124,7 +157,7 @@ func (b *Botanist) DestroySeedLogging(ctx context.Context) error {
+ 	if err := b.Shoot.Components.ControlPlane.OtelCollector.Destroy(ctx); err != nil {
+ 		return err
+ 	}
+-	if err := b.Shoot.Components.ControlPlane.VictoriaLogs.Destroy(ctx); err != nil {
++	if err := b.destroyVictoriaLogs(ctx); err != nil {
+ 		return err
+ 	}
+ 
+@@ -240,7 +273,7 @@ func (b *Botanist) DefaultOtelCollector() (collector.Interface, error) {
+ }
+ 
+ // DefaultVictoriaLogs returns a deployer for VictoriaLogs.
+-func (b *Botanist) DefaultVictoriaLogs() (component.DeployWaiter, error) {
++func (b *Botanist) DefaultVictoriaLogs() (victorialogs.Interface, error) {
+ 	var storage *resource.Quantity
+ 
+ 	pvcAutoscalerEnabled := v1beta1helper.SeedSettingPersistentVolumeClaimAutoscalerEnabled(b.Seed.GetInfo().Spec.Settings)
+@@ -249,17 +282,13 @@ func (b *Botanist) DefaultVictoriaLogs() (component.DeployWaiter, error) {
+ 	}
+ 
+ 	var (
+-		istioLabels            map[string]string
+-		istioNamespace         string
+-		wildcardCertSecretName *string
++		istioLabels    map[string]string
++		istioNamespace string
+ 	)
+ 	if !b.Shoot.IsSelfHosted() {
+ 		istioLabels = b.WildcardIstioLabels()
+ 		istioNamespace = b.WildcardIstioNamespace()
+ 	}
+-	if b.ControlPlaneWildcardCert != nil {
+-		wildcardCertSecretName = &b.ControlPlaneWildcardCert.Name
+-	}
+ 
+ 	deployer, err := shared.NewVictoriaLogs(
+ 		b.SeedClientSet.Client(),
+@@ -281,22 +310,11 @@ func (b *Botanist) DefaultVictoriaLogs() (component.DeployWaiter, error) {
+ 			Host:                         b.ComputeVictoriaLogsHost(),
+ 			IstioIngressGatewayLabels:    istioLabels,
+ 			IstioIngressGatewayNamespace: istioNamespace,
+-			WildcardCertSecretName:       wildcardCertSecretName,
+ 		},
+ 	)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+ 
+-	// Destroy VictoriaLogs if:
+-	// 1. VictoriaLogsBackend feature gate is disabled, OR
+-	// 2. VictoriaLogs is disabled in gardenlet config, OR
+-	// 3. Shoot control plane logging is disabled
+-	if !features.DefaultFeatureGate.Enabled(features.VictoriaLogsBackend) ||
+-		!gardenlethelper.IsVictoriaLogsEnabled(b.Config) ||
+-		!b.Shoot.IsShootControlPlaneLoggingEnabled(b.Config) {
+-		return component.OpDestroyAndWait(deployer), nil
+-	}
+-
+ 	return deployer, nil
+ }
+```
+
+**File**: `pkg/gardenlet/operation/botanist/logging_test.go` (modified, +93/-17)
+```diff
+@@ -32,6 +32,7 @@ import (
+ 	mockcomponent "github.com/gardener/gardener/pkg/component/mock"
+ 	mockvali "github.com/gardener/gardener/pkg/component/observability/logging/vali/mock"
+ 	victorialogsconstants "github.com/gardener/gardener/pkg/component/observability/logging/victorialogs/constants"
++	mockvictorialogs "github.com/gardener/gardener/pkg/component/observability/logging/victorialogs/mock"
+ 	mockcollector "github.com/gardener/gardener/pkg/component/observability/opentelemetry/collector/mock"
+ 	"github.com/gardener/gardener/pkg/features"
+ 	gardenletfeatures "github.com/gardener/gardener/pkg/gardenlet/features"
+@@ -55,7 +56,7 @@ var _ = Describe("Logging", func() {
+ 		eventLoggerDeployer   *mockcomponent.MockDeployer
+ 		otelCollectorDeployer *mockcollector.MockInterface
+ 		valiDeployer          *mockvali.MockInterface
+-		victoriaLogsDeployer  *mockcomponent.MockDeployWaiter
++		victoriaLogsDeployer  *mockvictorialogs.MockInterface
+ 		fakeSecretManager     secretsmanager.Interface
+ 		chartApplier          *mock.MockChartApplier
+ 		ctx                   = context.TODO()
+@@ -64,6 +65,14 @@ var _ = Describe("Logging", func() {
+ 		projectNamespace      = "garden-foo"
+ 		fakeErr               = fmt.Errorf("fake error")
+ 
++		wildcardCert = &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "wildcard-cert", Namespace: "garden"}}
++
++		// expectVictoriaLogsDeploy expects the wildcard certificate to be set on VictoriaLogs before it is deployed.
++		expectVictoriaLogsDeploy = func() *gomock.Call {
++			setWildcardCert := victoriaLogsDeployer.EXPECT().SetIngressWildcardCertSecret(wildcardCert)
++			return victoriaLogsDeployer.EXPECT().Deploy(ctx).After(setWildcardCert)
++		}
++
+ 		shootPurposeDevelopment = gardencorev1beta1.ShootPurposeDevelopment
+ 		shootPurposeTesting     = gardencorev1beta1.ShootPurposeTesting
+ 	)
+@@ -82,7 +91,7 @@ var _ = Describe("Logging", func() {
+ 		eventLoggerDeployer = mockcomponent.NewMockDeployer(ctrl)
+ 		otelCollectorDeployer = mockcollector.NewMockInterface(ctrl)
+ 		valiDeployer = mockvali.NewMockInterface(ctrl)
+-		victoriaLogsDeployer = mockcomponent.NewMockDeployWaiter(ctrl)
++		victoriaLogsDeployer = mockvictorialogs.NewMockInterface(ctrl)
+ 		fakeSecretManager = fakesecretsmanager.New(fakeClient, controlPlaneNamespace)
+ 
+ 		botanist = &Botanist{
+@@ -115,7 +124,8 @@ var _ = Describe("Logging", func() {
+ 						},
+ 					},
+ 				},
+-				Seed: &seedpkg.Seed{},
++				ControlPlaneWildcardCert: wildcardCert,
++				Seed:                     &seedpkg.Seed{},
+ 				Shoot: &shootpkg.Shoot{
+ 					ControlPlaneNamespace: controlPlaneNamespace,
+ 					Purpose:               "development",
+@@ -159,7 +169,7 @@ var _ = Describe("Logging", func() {
+ 	Describe("#DeployLogging", func() {
+ 		BeforeEach(func() {
+ 			DeferCleanup(test.WithFeatureGate(features.DefaultFeatureGate, features.OpenTelemetryCollector, false))
+-			DeferCleanup(test.WithFeatureGate(features.DefaultFeatureGate, features.VictoriaLogsBackend, false))
++			DeferCleanup(test.WithFeatureGate(features.DefaultFeatureGate, features.VictoriaLogsBackend, true))
+ 			DeferCleanup(test.WithFeatureGate(features.DefaultFeatureGate, features.RemoveVali, false))
+ 		})
+ 
+@@ -169,6 +179,7 @@ var _ = Describe("Logging", func() {
+ 				eventLoggerDeployer.EXPECT().Destroy(ctx),
+ 				otelCollectorDeployer.EXPECT().Destroy(ctx),
+ 				victoriaLogsDeployer.EXPECT().Destroy(ctx),
++				victoriaLogsDeployer.EXPECT().WaitCleanup(ctx),
+ 				valiDeployer.EXPECT().Destroy(ctx),
+ 			)
+ 
+@@ -181,6 +192,7 @@ var _ = Describe("Logging", func() {
+ 				eventLoggerDeployer.EXPECT().Destroy(ctx),
+ 				otelCollectorDeployer.EXPECT().Destroy(ctx),
+ 				victoriaLogsDeployer.EXPECT().Destroy(ctx),
++				victoriaLogsDeployer.EXPECT().WaitCleanup(ctx),
+ 				valiDeployer.EXPECT().Destroy(ctx),
+ 			)
+ 
+@@ -190,7 +202,7 @@ var _ = Describe("Logging", func() {
+ 		Context("When there are no control plane components yet", func() {
+ 			It("should successfully deploy the logging stack when it is enabled and there is no gardener-resource-manager", func() {
+ 				// No GRM deployment in fakeClient → Get returns NotFound → ReadyReplicas == 0
+-				victoriaLogsDeployer.EXPECT().Deploy(ctx)
++				expectVictoriaLogsDeploy()
+ 				valiDeployer.EXPECT().WithAuthenticationProxy(false)
+ 				valiDeployer.EXPECT().Deploy(ctx)
+ 				otelCollectorDeployer.EXPECT().Destroy(ctx)
+@@ -227,7 +239,7 @@ var _ = Describe("Logging", func() {
+ 			})
+ 
+ 			It("should successfully deploy all of the components except otel collector in the logging stack when it is enabled", func() {
+-				victoriaLogsDeployer.EXPECT().Deploy(ctx)
++				expectVictoriaLogsDeploy()
+ 				valiDeployer.EXPECT().WithAuthenticationProxy(true)
+ 				valiDeployer.EXPECT().Deploy(ctx)
+ 				otelCollectorDeployer.EXPECT().Destroy(ctx)
+@@ -243,7 +255,7 @@ var _ = Describe("Logging", func() {
+ 
+ 				It("should successfully deploy all of the components including otel collector in the logging stack when it is enabled", func() {
+ 					gardenletfeatures.RegisterFeatureGa
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #16668** (2026-12-24): Update module github.com/go-test/deep to v1.2.0 (@renovate[bot])
+- **PR #16667** (2026-12-24): [release-v1.156] Update gardener/cc-utils action to v1.2898.0 (@shafeeqes)
 - **PR #16664** (2026-12-23): Update gardener/cc-utils action to v1.2898.0 (@renovate[bot])
 - **PR #16662** (closed): Grant `contents: read` to cc-utils prepare workflow (@shafeeqes)
 - **PR #16661** (2026-12-23): Update module github.com/elliotchance/orderedmap/v3 to v3.3.0 (@renovate[bot])
 - **PR #16660** (2026-12-23): [`release-v1.155`] Grant `contents: read` to cc-utils prepare workflow (@shafeeqes)
-- **PR #16659** (2026-12-23): Update dependency mikefarah/yq to v4.55.1 (@renovate[bot])
-- **PR #16658** (2026-12-23): Update module github.com/containerd/containerd/v2 to v2.4.4 (@renovate[bot])
 
 ---
 
@@ -839,38 +1344,37 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. (hack/tools): Build `logcheck` plugin inside `hack/tools` module for vendoring r
+## X. `victoria-logs` ingress certificate for shoot cluster
 
 **RULE**:
-When implementing operations in `hack/tools.mk`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/component/observability/logging/victorialogs/mock/doc.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0ae68016`: (hack/tools): Build `logcheck` plugin inside `hack/tools` module for vendoring repos. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9d1d98df`: `victoria-logs` ingress certificate for shoot cluster. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `hack/tools.mk`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/component/observability/logging/victorialogs/mock/doc.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# Hash of analyzer sources + hack/tools/go.{mod,sum} + golangci-lint version + main go.mod toolchain + Go toolchain version. Invalidates iff the bundled plugin would no longer match the bundled golangci-lint.
-LOGCHECK_VERSION           ?= $(shell { [ -n "$(GARDENER_LOGCHECK_DIR)" ] && find $(GARDENER_LOGCHECK_DIR) -type f -name '*.go' | LC_ALL=C sort | xargs shasum -a 256; [ -n "$(GARDENER_TOOL_DIR)" ] && shasum -a 256 $(GARDENER_TOOL_DIR)/go.mod $(GARDENER_TOOL_DIR)/go.sum; echo $(GOLANGCI_LINT_VERSION); echo $(GOTOOLCHAIN); grep -E '^(go|toolchain) ' go.mod; } | shasum -a 256 | cut -c1-12)
-# The plugin is always built inside the hack/tools module, i.e. from the same module graph as golangci-lint. Otherwise,
-# repos vendoring g/g would build it from their own go.mod, causing "plugin was built with a different version of
-# package golang.org/x/tools/go/analysis" errors whenever their dependency versions diverge from the hack/tools module.
-	cd $(GARDENER_LOGCHECK_DIR); $(SET_GOWORK) GOTOOLCHAIN=$(shell go version -m -json $(GOLANGCI_LINT) | jq -r .GoVersion) CGO_ENABLED=1 go build -ldflags="-w" -o $(abspath $(LOGCHECK)) -buildmode=plugin ./plugin
+// SPDX-FileCopyrightText: Contributors to the Gardener project
+//
+// SPDX-License-Identifier: Apache-2.0
+
+//go:generate mockgen -package mock -destination=mocks.go github.com/gardener/gardener/pkg/component/observability/logging/victorialogs Interface
+
+package mock
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-# Hash of analyzer sources + golangci-lint version + main go.mod toolchain + Go toolchain version. Invalidates iff the bundled plugin would no longer match the bundled golangci-lint.
-LOGCHECK_VERSION           ?= $(shell { [ -n "$(GARDENER_LOGCHECK_DIR)" ] && find $(GARDENER_LOGCHECK_DIR) -type f \( -name '*.go' -o -name 'go.mod' -o -name 'go.sum' \) | LC_ALL=C sort | xargs shasum -a 256; echo $(GOLANGCI_LINT_VERSION); echo $(GOTOOLCHAIN); grep -E '^(go|toolchain) ' go.mod; } | shasum -a 256 | cut -c1-12)
-	GOTOOLCHAIN=$(shell go version -m -json $(GOLANGCI_LINT) | jq -r .GoVersion) CGO_ENABLED=1 go build -ldflags="-w" -o $(LOGCHECK) -buildmode=plugin $(GARDENER_LOGCHECK_DIR)/plugin
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0ae68016` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9d1d98df` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

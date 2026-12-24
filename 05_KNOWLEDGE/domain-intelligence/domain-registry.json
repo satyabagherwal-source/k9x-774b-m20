@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T23:30:09.819Z",
-  "total_records": 4752,
+  "last_updated": "2026-12-24T23:43:17.127Z",
+  "total_records": 4754,
   "domains": {
     "A": {
       "total": 60,
@@ -2632,7 +2632,7 @@
       ]
     },
     "H": {
-      "total": 1295,
+      "total": 1297,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3928,7 +3928,9 @@
         "domain_intelligence-technical-construction-intelligence-wasasquatch-was-node-suite-comfyui-core-inva",
         "DOM-H-9AD56A3C",
         "domain_intelligence-technical-construction-intelligence-wasasquatch-was-node-suite-comfyui-learnings",
-        "DOM-H-BFDB9D8C"
+        "DOM-H-BFDB9D8C",
+        "domain_intelligence-technical-construction-intelligence-linkwarden-linkwarden-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-linkwarden-linkwarden-learnings-core-invaria"
       ]
     },
     "I": {
@@ -18515,8 +18517,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "0e2bcf3dca46b402175ea981871ebc0ebbaade1139dd5bd624d97c56c3d42ca2",
-      "created_at": "2026-12-24T21:43:40.209Z"
+      "content_hash": "077c85f5625cc996e2782023481584c3cc47ff8d93fc386f2ca974b31af44d80",
+      "created_at": "2026-12-24T23:43:08.063Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -20393,8 +20395,8 @@
       "title": "Research & Knowledge Intelligence: hf-conwayresearch-underdog-saluki-27b-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-saluki-27b-1-0-learnings-research-knowledge-intellige.md",
       "repository": "hf-conwayresearch-underdog-saluki-27b-1.0-learnings",
-      "content_hash": "6b67d96221446597c64b9de69738aeaad02f788bb23cd7df47f29576914dd717",
-      "created_at": "2026-12-20T00:52:25.327Z"
+      "content_hash": "a7cb2afd2af10c7494296ce6461884f242b203878b701e988243b6ec01a08ac8",
+      "created_at": "2026-12-24T23:43:14.761Z"
     },
     "domain_intelligence-technical-construction-intelligence-zleap-ai-sag-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zleap-ai-sag-learnings-core-invariants",
@@ -25914,8 +25916,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai/zvec-grep Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invaria.md",
       "repository": "zvec-ai/zvec-grep",
-      "content_hash": "cc98587e89a61500673f6d2a74aa97cc9faa0fb0e8a045657257554706a82027",
-      "created_at": "2026-12-10T03:44:37.140Z"
+      "content_hash": "f9c2f7d315f0bc88bdd4ef5c552be73a0eb43b9cbbb7a4fd4cccaa4d68bc2d01",
+      "created_at": "2026-12-24T23:42:54.197Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -25923,8 +25925,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "45ec4d04a3c90906cd7d0d8ffaee0490721026308bb413281baba264da8dab72",
-      "created_at": "2026-12-12T09:56:24.884Z"
+      "content_hash": "d705ef65ef45cb07cfa2bfa977feba2d6569db266b454fa95ead54281b921b8a",
+      "created_at": "2026-12-24T23:43:13.359Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -49290,8 +49292,8 @@
       "title": "Research & Knowledge Intelligence: LoyalAI/Underdog-Saluki-27B-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-saluki-27b-1-0-research-knowledge-intelligence-loyala.md",
       "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
-      "content_hash": "b392cf063fde41d40eb05b7b7db5c12f9680f8aa1f46220e4c104985cd14f2dd",
-      "created_at": "2026-12-20T00:52:11.649Z"
+      "content_hash": "3e33616ae78e0f284e00f6ab326f4e38bf670dc6e5a3ec7a0d955b384f0eb3e8",
+      "created_at": "2026-12-24T23:42:51.545Z"
     },
     "domain_intelligence-quality-verification-intelligence-kividbio-kividb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kividbio-kividb-core-invariants",
@@ -66516,8 +66518,8 @@
       "title": "Architecture Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gardener-gardener-architecture-intelligence-gardener-gardener-core-invariants.md",
       "repository": "gardener/gardener",
-      "content_hash": "2ee37b7bc185327bc98d8a5005118f21a61ef0a30aaa8c98e81f60aac3856961",
-      "created_at": "2026-12-11T04:54:12.654Z"
+      "content_hash": "7c0446f59a7ca1148cb61003f96e31325c70f879c0344169c3eceb865dacbbd4",
+      "created_at": "2026-12-24T23:43:02.483Z"
     },
     "domain_intelligence-architecture-intelligence-gardener-gardener-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gardener-gardener-learnings-core-invariants",
@@ -70253,8 +70255,8 @@
       "title": "Architecture Intelligence: ShayanAbbas1/dbdelve Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-shayanabbas1-dbdelve-architecture-intelligence-shayanabbas1-dbdelve-core-invaria.md",
       "repository": "ShayanAbbas1/dbdelve",
-      "content_hash": "2d2abdb281c8b10b4ee9e29f026e7ef834a5bc5652d410ebbffb6fa8d07c0acf",
-      "created_at": "2026-12-12T18:40:15.492Z"
+      "content_hash": "bdfafe401a61a1ad62e92caa2d088d82fd7a7b7ce84b29c75f6e16e8d1bfcb49",
+      "created_at": "2026-12-24T23:43:06.476Z"
     },
     "domain_intelligence-architecture-intelligence-shayanabbas1-dbdelve-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-shayanabbas1-dbdelve-learnings-core-invariants",
@@ -86349,6 +86351,24 @@
       "repository": "mobilenativefoundation-store-learnings",
       "content_hash": "ff9241fd760a8e514c97c10bfd2be6d232ab7148bf4afcde2edede4090d80644",
       "created_at": "2026-12-24T22:13:39.643Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-linkwarden-linkwarden-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-linkwarden-linkwarden-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: linkwarden/linkwarden Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-linkwarden-linkwarden-technical-construction-intelligence-linkwarden-linkwarden-.md",
+      "repository": "linkwarden/linkwarden",
+      "content_hash": "4f8c3917bf18df1fdd3ab22bac35efc010219f710296254aab98ff8bfcfa0a3d",
+      "created_at": "2026-12-24T23:42:58.715Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-linkwarden-linkwarden-learnings-core-invaria": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-linkwarden-linkwarden-learnings-core-invaria",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: linkwarden-linkwarden-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-linkwarden-linkwarden-learnings-technical-construction-intelligence-linkwarden-l.md",
+      "repository": "linkwarden-linkwarden-learnings",
+      "content_hash": "39299bed3397da659a1a7a777e013a00ea72af45761487ea5bf1fd9a173c6ceb",
+      "created_at": "2026-12-24T23:43:17.127Z"
     }
   }
 }

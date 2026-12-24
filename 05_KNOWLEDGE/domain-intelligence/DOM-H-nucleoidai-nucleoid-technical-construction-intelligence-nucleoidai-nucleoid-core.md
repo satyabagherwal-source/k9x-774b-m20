@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "0c43ed9f",
+  "source_version": "6f6502ce",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T21:43:39.721Z",
+  "timestamp": "2026-12-24T23:43:07.706Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `0c43ed9f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T21:43:39.721Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `6f6502ce`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T23:43:07.706Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T21:43:36.775Z  
+> **Harvest Timestamp**: 2026-12-24T23:43:05.940Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -50,6 +50,205 @@ The following architectural invariants have been empirically discovered and reco
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `arc/agentic/src/conductor/opencode-worker.ts`
+```
+import { registerHooks } from "node:module";
+import { parentPort, workerData } from "node:worker_threads";
+import { messageOf } from "../core/errors.ts";
+import { describe, EventReader, PROGRESS_EVENTS } from "./opencode-events.ts";
+import type { HostReport, HostRequest, HostSettings } from "./opencode-host.ts";
+
+/**
+ * The thread that hosts OpenCode for `OpenCodeHost`: one OpenCode, one
+ * session, and one message after another.
+ */
+
+registerHooks({
+  resolve(specifier, context, next) {
+    if (specifier === "@ff-labs/fff-node") {
+      throw new Error("The agent has no files to search");
+    }
+    return next(specifier, context);
+  },
+});
+const { Model, OpenCode } = await import("@opencode/sdk");
+
+/** The session's title; with a title given, OpenCode asks no model for one. */
+const title = "arc3";
+
+/** The name `opencode.jsonc` gives the workbench, which its tools start with. */
+const workbench = "arc";
+
+/** How many seconds OpenCode may take to reach the workbench. */
+const connectLimit = 30;
+
+if (!parentPort) {
+  throw new Error("This module runs in a worker thread");
+}
+const run = parentPort;
+const { config, directory, database, agent, model } =
+  workerData as HostSettings;
+const location = { directory };
+
+const opencode = await OpenCode.create({
+  // Only the agent's directory configures OpenCode: neither the working
+  // directory nor Claude Code's files do.
+  config: { directory: config, project: false, claude: false },
+  instructions: { claude: false },
+  database: { path: database },
+  // The configuration names the model, and the agent has no files to watch.
+  models: { fetch: false },
+  fs: { filewatcher: false },
+  fetch: inOrder(process.env.ARC_WORKBENCH_URL),
+});
+
+const { id, providerID, variant } = Model.Ref.parse(model);
+const { id: sessionID } = await opencode.sessions.create({
+  title,
+  agent,
+  model: { id, providerID, ...(variant === undefined ? {} : { variant }) },
+  location,
+});
+report({ type: "event", event: { type: "session", session: sessionID } });
+
+const reader = new EventReader();
+let connected = false;
+let turn: Promise<void> | undefined;
+
+run.on("message", (request: HostRequest) => {
+  if (request.type === "prompt") {
+    turn = answer(request.text);
+  } else {
+    void close();
+  }
+});
+
+async function answer(text: string): Promise<void> {
+  let error: string | undefined;
+  try {
+    if (!connected) {
+      await connect();
+      connected = true;
+    }
+    await converse(text);
+  } catch (reason) {
+    error = messageOf(reason);
+  }
+  report({ type: "stopped", error });
+}
+
+async function close(): Promise<void> {
+  await opencode.sessions.interrupt({ sessionID }).catch(() => undefined);
+  await turn;
+  await opencode.close();
+  run.close();
+}
+
+/**
+ * Waits until OpenCode has the workbench's tools. Left to itself it waits two
+ * seconds and then asks the model without them.
+ */
+async function connect(): Promise<void> {
+  const changes = opencode.events.subscribe({
+    types: ["mcp.status.changed"],
+    signal: AbortSignal.timeout(connectLimit * 1000),
+  });
+
+  // The first event only tells that the subscription stands.
+  for await (const _change of changes) {
+    const { data: servers } = await opencode.mcp.list({ location });
+    const status = servers.find(({ name }) => name === workbench)?.status;
+    switch (status?.status) {
+      case "connected":
+        return;
+      case "failed":
+      case "needs_auth":
+        throw new Error(`it cannot reach the workbench: ${status.error}`);
+      case "disabled":
+        throw new Error("its configuration disables the workbench");
+    }
+  }
+  throw new Error(
+    `it did not reach the workbench, the server "${workbench}" of its configuration, within ${connectLimit} seconds`,
+  );
+}
+
+/** Gives the agent one message and follows it until it stops. */
+async function converse(text: string): Promise<void> {
+  const events = opencode.events.subscribe({
+    types: [
+      ...PROGRESS_EVENTS,
+      "permission.asked",
+      "session.execution.succeeded",
+      "session.execution.failed",
+      "session.execution.interrupted",
+    ],
+  });
+
+  for await (const event of events) {
+    if (event.type === "server.connected") {
+      // The subscription stands, so no event of the answer is missed.
+      await opencode.sessions.prompt({ sessionID, text });
+      continue;
+    }
+    if (event.data.sessionID !== sessionID) {
+      continue;
+    }
+    switch (event.type) {
+      case "session.execution.succeeded":
+        return;
+      case "session.execution.failed":
+        throw new Error(describe(event.data.error));
+      case "session.execution.interrupted":
+        throw new Error(
+          `the conversation was interrupted: ${event.data.reason}`,
+        );
+      case "permission.asked":
+        // A call that the agent's permissions leave to a person would wait for
+        // an answer that nobody gives.
+        await opencode.permission.reply({
+          sessionID,
+          requestID: event.data.id,
+          decision: "reject",
+          message: "permission_not_granted",
+        });
+        break;
+      default: {
+        const progress = reader.read(event);
+        if (progress) {
+          report({ type: "event", event: progress });
+        }
+      }
+    }
+  }
+  throw new Error("it ended the conversation's events early");
+}
+
+/**
+ * A `fetch` that sends the requests to one address one after another. Node
+ * opens a connection for each request under way, so the calls the model makes
+ * together would otherwise reach the workbench in any order.
+ */
+function inOrder(address: string | undefined): typeof fetch {
+  let last: Promise<unknown> = Promise.resolve();
+
+  return (input, init) => {
+    const url: string = input instanceof Request ? input.url : String(input);
+    if (url !== address) {
+      return fetch(input, init);
+    }
+    const response: Promise<Response> = last.then(() => fetch(input, init));
+    last = response.catch(() => undefined);
+    return response;
+  };
+}
+
+function report(message: HostReport): void {
+  run.postMessage(message);
+}
+
+```
 
 ### Core Architecture Module: `arc/agentic/src/core/decorators/index.ts`
 ```
@@ -404,286 +603,349 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0c43ed9f` (2026-12-24)
-**Commit Message**: Record ARC puzzle 746b3537 and its runs
+### Incident Patch 1: `6f6502ce` (2026-12-24)
+**Commit Message**: Make agentic the default ARC solver and only read static
 
-The dataset itself is in e457243f: one object for each color band, and a
-rule that gives every band its place among the bands, counted with
-`count ... in ...`. That commit also added the count description to
-arc/arc.ebnf.
+No agent runs static on a puzzle any more. It is a frozen reference that
+is only read, and the approval for paid runs covers agentic alone.
 
-This commit adds the progress record and regenerates arc/dataset.pdf,
-whose merged version left this dataset out. It also corrects the
-README's count of the datasets whose implementations name a kind.
+- The ARC instructions, the index and both ARC agents say so.
+- /arc-dataset makes its scored run and every further run with agentic.
+  Each run gets a configuration of its own, because runs that share an
+  OpenCode home get into each other's sessions.
+- bun start in arc/ and the ARC Benchmark workflow default to agentic.
+  The default puzzle that /arc-dataset sets is now the one in
+  arc/agentic/arc.config.json, which takes over 746b3537.
+- The READMEs and arc/process.pdf show the new commands.
 
-No NUC was requested. The scored run of static exited with 1 on an error
-of the solver, before any prediction, so it has no difference: three
-training objects had come back without an implementation. Nine further
-runs followed. All three of agentic matched exactly. Of six on static,
-two matched exactly, one was wrong by 35, and three lost their
-connection.
+Nothing in arc/static/ changes. dataset:pdf, type checking and linting
+still use its files.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 Claude-Session: https://claude.ai/code/session_01AJtz8fn8rCNtfRKDKrwY4v
 
-**File**: `arc/README.md` (modified, +1/-1)
+**File**: `.claude/CLAUDE.md` (modified, +1/-1)
 ```diff
-@@ -632,7 +632,7 @@ from which its rules select the block's kind, as the paragraphs on kinds below
- describe. In [the dataset grammar](arc.ebnf), a list literal in a constructor
- argument has at least two items, including in nested lists.
- 
--This paragraph holds for thirty-five of the 36 datasets; the next one
-+This paragraph holds for thirty-six of the 37 datasets; the next one
- describes `dataset.27a28665.json`, whose rules select the kind.
- Every class takes `kind: str = 'default'` first. The constructor starts with
- `this.kind is kind`, then assigns `x`, `y`, `width`, `height`, `orientation`,
-```
-
-**File**: `arc/docs/ARC-NUC-746b3537.md` (added, +259/-0)
-```diff
-@@ -0,0 +1,259 @@
-+# ARC-NUC-746b3537 -- Color Bands to Cells
-+
-+Progress record for ARC training puzzle `746b3537`: its instruction dataset,
-+the solver and Nucleoid changes it needed, its runs, and what is still open.
-+
-+| Item | Status |
-+| --- | --- |
-+| Puzzle | [`data/training/746b3537.json`](../data/training/746b3537.json) |
-+| Instruction dataset | [`dataset.746b3537.json`](../dataset/dataset.746b3537.json): the puzzle's 5 original training pairs and its test pair, 22 whole-band instances; committed as `e457243f` |
-+| Output canvas | `FIT` |
-+| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use the count descriptions of [NUC 235](../../docs/nuc-0235.md), the quantifier `any` of [NUC 62](../../docs/nuc-0062.md), the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), and the interpolated message of [NUC 187](../../docs/nuc-0187.md); the quote-free NUC that the datasets' quotes call for was not started, because the invocation had no strategy policy (`strategy_policy_required`) |
-+| Solver changes | None applied; two are suggested for the frozen `static`, not applied: refuse a training object without an implementation, and limit the length of an answer |
-+| Solver runs | 10 local runs on 24-Dec-2026: the scored run of `static` ended on an error before a prediction, exit 1; of six further `static` runs, two matched exactly, one was wrong by 35, and three lost their connection; all three runs of `agentic` matched exactly |
-+| Updated | 24-Dec-2026 |
-+
-+## Puzzle
-+
-+Every training input is filled from edge to edge by bands of one color each.
-+The bands of a grid either all run across it or all run down it, and each is
-+one or two cells thick. The output keeps one cell of every band, in the bands'
-+order, so stacked bands give a single column and bands side by side a single
-+row:
-+
-+| Training pair | Input, rows by columns | Bands | Output, rows by columns |
-+| --- | --- | --- | --- |
-+| 1 | 3 by 3 | 3 stacked | 3 by 1 |
-+| 2 | 3 by 3 | 3 side by side | 1 by 3 |
-+| 3 | 3 by 5 | 4 side by side, one of them 2 columns thick | 1 by 4 |
-+| 4 | 4 by 2 | 3 stacked, one of them 2 rows thick | 3 by 1 |
-+| 5 | 6 by 4 | 4 stacked, two of them 2 rows thick | 4 by 1 |
-+
-+Two bands may share a color: in the first pair, color 1 lies on both sides of
-+color 2 and gives the output two cells.
-+
-+The training pairs also fit another reading, which drops every row and column
-+that repeats the one before it. The arc-dataset worker chose the bands, the
-+figures seen first, from the training pairs, before it read the test pair. It
-+reported that the unchanged rules reproduce the test pair.
-+
-+`/arc-dataset` chose this puzzle by default. Among the 368 training puzzles
-+other than the genesis puzzle `3aa6fb7a` and those with a dataset, its largest
-+training matrix has the fewest cells, 24, as do those of `b1948b0a` and
-+`4c4377d9`. All its training matrices together have the fewest of the three, 82
-+cells against 108 and 144.
-+
-+## Gestalt overview
-+
-+- **Whole grid.** Each input is a small canvas of color stripes without any
-+  background, and each output is a single row or column of colored cells.
-+- **Figures.** The bands, each seen whole: one color, reaching from one edge
-+  of the canvas to the opposite one.
-+- **Relations.** Only the order of the bands along the canvas. Neither their
-+  thickness nor their length nor their color relates them.
-+- **Change.** Every band shrinks to one cell and the cells close up in the same
-+  order, so the output lists the colors of the bands.
-+- **World model.** One object per band, the level seen first. It expresses the
-+  whole transformation, so nothing goes down to rows, columns, or cells.
-+
-+## Dataset
-+
-+The dataset holds the five original training pairs in source order, followed at
-+the same level by the puzzle's test pair, which the same rules annotate. Every
-+object takes the standard entries and `color`. One validation rule and one
-+conditional class-level block state the whole transformation:
-+
-+```nuc
-+class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):
-+
-+if any other in Object: other.x@first is not $Object.x@first and other.y@first is not $Object.y@first:
-+    throw 'Band {{$Object.id}} must start in the same row or column as every other band'
-+
-+if $Object.kind is l9100:
-+    $Object.x is count other in Object: other.x@first < $Object.x@first
-+    $Object.y is count other in Object: other.y@first < $Object.y@first
-+    $Object.width is 1
-+    $Object.height is 1
-+    $Object.orientation is 0
-+    $Object.volume is $Object.width * $Object.height
-+```
-+
-+A band's place in the output is the number of bands that start before it:
-+
-+- The two counts cover both directions without a case for either. Stacked bands
-+  all start in column 0, so `x` is 0 and `y` is the band's rank from the top.
-+  For bands
-```
-
----
-
-### Incident Patch 2: `9b193c92` (2026-12-24)
-**Commit Message**: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
-
-**File**: `.github/workflows/test.yml` (modified, +1/-1)
-```diff
-@@ -39,4 +39,4 @@ jobs:
-           RUSTDOCFLAGS: -D warnings
- 
-       - name: Run tests
--        run: cargo test --all-features --locked
-+        run: cargo test --no-fail-fast --all-features --locked
-```
-
-**File**: `arc/README.md` (modified, +154/-86)
-```diff
-@@ -511,9 +511,12 @@ pairs do not classify, constructed with `kind=unknown` and annotated by the
- same rules. At the user's request, an unknown object is not drawn: its output
- instance is empty, unless the dataset's own logic for unknown objects says
- otherwise. In `dataset.27a28665.json`, whose kinds are block shapes, the use
--case is a block whose shape none of its pairs shows, and its own `unknown`
--case gives that block's point color 0 and no cell, as its paragraph below
--describes. The rules of `dataset.0ca9ddb6.json`, `dataset.c8f0f002.json`, and
-+case is a block whose shape none of its pairs shows. Its implementation names
-+no kind, because that dataset's rules select every block's kind from three
-+counts of its cells: no selection fits the block, so it stays `unknown`, and
-+the dataset's own `unknown` case gives its point color 0 and no cell, as its
-+paragraph below describes.
-+The rules of `dataset.0ca9ddb6.json`, `dataset.c8f0f002.json`, and
- `dataset.0d3d703e.json` compare an object's own color with the colors of
- their training pairs, so an object whose color is not one of those colors is
- unknown: each of their use cases holds an object of a training shape in a
-@@ -625,18 +628,19 @@ Some transformations also need a flat list of colors (`parts`) or coordinate
- pairs (`points` or `holes`). These are descriptive properties, not pixel
- matrices. So are the three counts of a block's cells in
- `dataset.27a28665.json`, `center_volume`, `corner_volume` and `square_volume`,
--which its kind definitions read, as the paragraphs on validation rules below
-+from which its rules select the block's kind, as the paragraphs on kinds below
- describe. In [the dataset grammar](arc.ebnf), a list literal in a constructor
- argument has at least two items, including in nested lists.
- 
-+This paragraph holds for thirty-five of the 36 datasets; the next one
-+describes `dataset.27a28665.json`, whose rules select the kind.
- Every class takes `kind: str = 'default'` first. The constructor starts with
- `this.kind is kind`, then assigns `x`, `y`, `width`, `height`, `orientation`,
- `volume` and any descriptive properties in parameter order. The default names
- no geometry. Every implementation passes its object's kind first, such as
--`kind=l9100`, `kind=l4262` for a block shape of `dataset.27a28665.json`, or
-+`kind=l9100`, or
- `kind=unknown` for the object of a use case, so no pair's object takes the
--default. Except in `dataset.27a28665.json`, whose size rules shrink every
--block to its output point, each transformation starts with a kind guard
-+default. Each transformation starts with a kind guard
- such as `if $Object.kind is l9100:`. Other conditions join the kind test
- with `and`. No rule assigns `kind`, and an `if` body never
- holds a `$Object.kind is ...` statement, so every object keeps its input kind in
-@@ -650,6 +654,32 @@ precede required parameters such as `x`, and every implementation names its
- arguments. A kind acts as a child class that the implementation assigns once
- and the rules only read. The property was called `tag` until 24-Nov-2026.
- 
-+In `dataset.27a28665.json` the rules select the kind, since 24-Dec-2026. The
-+user asked that the model say what an object has and that Nucleoid decide
-+what the object is, and this dataset is the trial of it.
-+The class takes no `kind`, so no implementation names one
-+and no input state holds one. The declarations open with the fallback
-+`$Object.kind is unknown`, and one selection for each kind follows, which
-+reads the three counts of the block's cells:
-+
-+```nuc
-+if $Object.center_volume is 1 and $Object.corner_volume is 4 and $Object.square_volume is 0:
-+    $Object.kind is l2404
-+```
-+
-+A class-level rule that assigns a property overrides an earlier rule for it
-+wherever its own condition holds, so a block whose counts fit a selection
-+takes that kind, and every other block keeps `unknown`. The fallback
-+therefore comes first: after the selections it would leave every block
-+`unknown`. The selections name different counts, so at most one fits a block,
-+and their order among themselves changes nothing. Each output state carries
-+the kind that the rules selected, and the cases that give a kind its code
-+read that live kind; anchored with `@first` they would read the fallback's
-+`unknown`. A kind that an implementation names anyway is overwritten by the
-+rules. A wrong count is not refused: it selects another kind or none, as the
-+paragraph on the dataset's kind validation below describes. No other dataset
-+selects its kinds by rule.
-+
- A dataset has a validation rule only when its transformation depends on an
- assumption that a correctly measured object can still break. Fourteen of the
- 37 datasets have one. It opens their `declarations` as a class-level `if`
-@@ -693,37 +723,57 @@ for an object of another kind, which otherwise keeps its input state or, as
- transforms each object on its own needs no relation between objects, and a
- property that no rule reads needs no bo
-```
-
-**File**: `arc/dataset/dataset.27a28665.json` (modified, +29/-27)
-```diff
-@@ -1,10 +1,12 @@
- {
--  "class_declaration": "class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, center_volume: int, corner_volume: int, square_volume: int):\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.center_volume is center_volume\n    this.corner_volume is corner_volume\n    this.square_volume is square_volume",
-+  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, center_volume: int, corner_volume: int, square_volume: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.center_volume is center_volume\n    this.corner_volume is corner_volume\n    this.square_volume is square_volume",
-   "declarations": [
--    "if $Object.kind is l4262 and ($Object.center_volume is not 0 or $Object.corner_volume is not 1 or $Object.square_volume is not 0):\n    throw 'Block {{$Object.id}} must have an empty center, one corner cell and no 2 by 2 square to be l4262'",
--    "if $Object.kind is l2404 and ($Object.center_volume is not 1 or $Object.corner_volume is not 4 or $Object.square_volume is not 0):\n    throw 'Block {{$Object.id}} must have a filled center, four corner cells and no 2 by 2 square to be l2404'",
--    "if $Object.kind is l3743 and ($Object.center_volume is not 1 or $Object.corner_volume is not 2 or $Object.square_volume is not 4):\n    throw 'Block {{$Object.id}} must have a filled center, two corner cells and a 2 by 2 square to be l3743'",
--    "if $Object.kind is l1707 and ($Object.center_volume is not 1 or $Object.corner_volume is not 0 or $Object.square_volume is not 0):\n    throw 'Block {{$Object.id}} must have a filled center, no corner cell and no 2 by 2 square to be l1707'",
-+    "$Object.kind is unknown",
-+    "if $Object.center_volume is 0 and $Object.corner_volume is 1 and $Object.square_volume is 0:\n    $Object.kind is l4262",
-+    "if $Object.center_volume is 1 and $Object.corner_volume is 4 and $Object.square_volume is 0:\n    $Object.kind is l2404",
-+    "if $Object.center_volume is 1 and $Object.corner_volume is 2 and $Object.square_volume is 4:\n    $Object.kind is l3743",
-+    "if $Object.center_volume is 1 and $Object.corner_volume is 0 and $Object.square_volume is 0:\n    $Object.kind is l1707",
-+    "if $Object.kind is not unknown and ($Object.width@first is not 3 or $Object.height@first is not 3 or $Object.volume@first is not 5):\n    throw 'Block {{$Object.id}} of kind {{$Object.kind}} must have five cells in a 3 by 3 box'",
-     "$Object.width is 1",
-     "$Object.height is 1",
-     "if $Object.kind is l4262:\n    $Object.fill_color is 1",
-@@ -36,8 +38,8 @@
-           "output_instance_matrix": [
-             [1]
-           ],
--          "implementation": "o3fc7d6382a47 is Object(kind=l4262, x=0, y=0, width=3, height=3, orientation=0, volume=5, center_volume=0, corner_volume=1, square_volume=0)",
--          "input_value": {"center_volume":0,"corner_volume":1,"height":3,"id":"o3fc7d6382a47","kind":"l4262","orientation":0,"square_volume":0,"volume":5,"width":3,"x":0,"y":0},
-+          "implementation": "o3fc7d6382a47 is Object(x=0, y=0, width=3, height=3, orientation=0, volume=5, center_volume=0, corner_volume=1, square_volume=0)",
-+          "input_value": {"center_volume":0,"corner_volume":1,"height":3,"id":"o3fc7d6382a47","orientation":0,"square_volume":0,"volume":5,"width":3,"x":0,"y":0},
-           "output_value": {"center_volume":0,"corner_volume":1,"fill_color":1,"height":1,"id":"o3fc7d6382a47","kind":"l4262","orientation":0,"square_volume":0,"volume":1,"width":1,"x":0,"y":0}
-         }
-       ]
-@@ -62,8 +64,8 @@
-           "output_instance_matrix": [
-             [2]
-           ],
--          "implementation": "o4eb5795d0cdd is Object(kind=l2404, x=0, y=0, width=3, height=3, orientation=0, volume=5, center_volume=1, corner_volume=4, square_volume=0)",
--          "input_value": {"center_volume":1,"corner_volume":4,"height":3,"id":"o4eb5795d0cdd","kind":"l2404","orientation":0,"square_volume":0,"volume":5,"width":3,"x":0,"y":0},
-+          "implementation": "o4eb5795d0cdd is Object(x=0, y=0, width=3, height=3, orientation=0, volume=5, center_volume=1, corner_volume=4, square_volume=0)",
-+          "input_value": {"center_volume":1,"corner_volume":4,"height":3,"id":"o4eb5795d0cdd","orientation":0,"square_volume":0,"volume":5,"width":3,"x":0,"y":0},
-           "output_value": {"center_volume":1,"corner_volume":4,"fill_color":2,"height":1,"id":"o4eb5795d0cdd","kind":"l2404","orientation":0,"square_volume":0,"volume":1,"width":1,"x":0,"y":0}
-         }
-       ]
-@@ -88,8 +90,8 @@
-           "output_instance_matrix": [
-             [2]
-           ],
--          "implementation": "o6601704d7bf6 is Object(kind=l2404, x=0, y=0, wi
-```
-
-**File**: `arc/docs/ARC-NUC-27a28665.md` (modified, +932/-55)
-```diff
-@@ -6,11 +6,11 @@ the solver and Nucleoid changes it needed, its runs, and what is still open.
- | Item | Status |
+@@ -11,7 +11,7 @@ not a replacement for the policies it links to.
+ | File | Policy |
  | --- | --- |
- | Puzzle | [`data/training/27a28665.json`](../data/training/27a28665.json) |
--| Instruction dataset | [`dataset.27a28665.json`](../dataset/dataset.27a28665.json): the puzzle's 7 original training pairs and its 3 test pairs, one whole-block instance each, followed by one synthesized use case of kind `unknown` (11 instances); version 7 since 24-Dec-2026 adds three counts of each block's cells to the class and four kind definitions, which refuse a block whose counts contradict its kind; version 6 since 27-Nov-2026, which the user committed as `a880e06d`, gives each kind its own `if` case, an `unknown` block color 0 and no cell, and every output state its block's kind; version 5 of 26-Nov-2026 gave a kind outside its code table color 0, where version 4 of the same day stopped with an error; version 3, which `88c781d` committed, had replaced version 2's 50 cell instances, which had replaced version 1 before any run; version 3 gained a shared orientation comment on 6-Nov-2026, descriptive `implementation` comments on 7-Nov-2026, letter colors and then number colors again on 8-Nov-2026, the `is` assignments of NUC 93 and bare words on 8-Nov-2026, `volume` on 17-Nov-2026, an optional tag on 22-Nov-2026, and `kind` for `tag` on 24-Nov-2026, the day the user also removed every dataset's comments |
-+| Instruction dataset | [`dataset.27a28665.json`](../dataset/dataset.27a28665.json): the puzzle's 7 original training pairs and its 3 test pairs, one whole-block instance each, followed by one synthesized use case of kind `unknown` (11 instances); version 8 of 24-Dec-2026, committed that day at the user's request, lets the rules select each block's kind from three counts of its cells, so no implementation names a kind, and validates a selected kind against the block's box and volume; version 7 of the same day, committed as `66e7a311`, added the three counts to the class and four kind definitions, which refused a block whose counts contradict the kind its implementation names; version 6 since 27-Nov-2026, which the user committed as `a880e06d`, gives each kind its own `if` case, an `unknown` block color 0 and no cell, and every output state its block's kind; version 5 of 26-Nov-2026 gave a kind outside its code table color 0, where version 4 of the same day stopped with an error; version 3, which `88c781d` committed, had replaced version 2's 50 cell instances, which had replaced version 1 before any run; version 3 gained a shared orientation comment on 6-Nov-2026, descriptive `implementation` comments on 7-Nov-2026, letter colors and then number colors again on 8-Nov-2026, the `is` assignments of NUC 93 and bare words on 8-Nov-2026, `volume` on 17-Nov-2026, an optional tag on 22-Nov-2026, and `kind` for `tag` on 24-Nov-2026, the day the user also removed every dataset's comments |
- | Output canvas | `FIT` |
--| Nucleoid enhancements | None requested, so no proposal strategy was selected for the dataset; version 7's kind definitions use the specification's class-level `throw` and the interpolated message of [NUC 187](../../docs/nuc-0187.md); version 6's rules use the `is` comparisons of [NUC 86](../../docs/nuc-0086.md), the item words of [NUC 95](../../docs/nuc-0095.md), and the conditional expression of [NUC 59](../../docs/nuc-0059.md); version 5's also used the nullish coalescing of [NUC 60](../../docs/nuc-0060.md) and the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), and version 4's the specification's class-level `throw`; version 2's also used the `any` quantifier of [NUC 62](../../docs/nuc-0062.md), the `**` of [NUC 64](../../docs/nuc-0064.md), the population count of [NUC 73](../../docs/nuc-0073.md), and the property selector of [NUC 79](../../docs/nuc-0079.md); the quote-free NUC for the `kind` default was not started, because no strategy policy was supplied |
-+| Nucleoid enhancements | None requested, so no proposal strategy was selected for the dataset; version 8's selections and kind validation use class-level rules, the specification's class-level `throw`, the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md) and the interpolated message of [NUC 187](../../docs/nuc-0187.md), all of which other datasets use already; version 7's kind definitions used the same `throw` and message; version 6's rules use the `is` comparisons of [NUC 86](../../docs/nuc-0086.md), the item words of [NUC 95](../../docs/nuc-0095.md), and the conditional expression of [NUC 59](../../docs/nuc-0059.md); version 5's also used the nullish coalescing of [NUC 60](../../docs/nuc-0060.md) and the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), and version 4's the specification's class-level `throw`; version 2's also used the `any` quantifier of [NUC 62](../../docs/nuc-0062.md), the `**` of [NUC 64
+ | [project.instructions.md](rules/project.instructions.md) | Language goals, reference documents, and runtime architecture |
+-| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the reference solver `static`, which is frozen so that no agent changes it, the `arc-improver` agent, which improves the solver `agentic` but not its main algorithm or a dataset, the paid runs that every ARC agent makes without human approval, as many as possible and with no limit on number or cost, and no automated ARC tests |
++| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the default solver `agentic`, which every run uses, the reference solver `static`, which is frozen and only read, so that no agent changes it or runs it on a puzzle, the `arc-improver` agent, which improves the solver `agentic` but not its main algorithm or a dataset, the paid runs of `agentic` that every ARC agent makes without human approval, as many as possible and with no limit on number or cost, and no automated ARC tests |
+ | [rust.instructions.md](rules/rust.instructions.md) | Concrete runtime types, dependencies, and Rust community conventions |
+ | [power-of-ten.instructions.md](rules/power-of-ten.instructions.md) | NASA's Power of 10 rules adapted to the Rust crate: the lints, runtime limits, 500-line file limit and policy test that enforce them, and the known runtime-value recursion gap |
+ | [rust-guidelines.instructions.md](rules/rust-guidelines.instructions.md) | The Rust API Guidelines, Google's Rust Style Guide, Microsoft's Pragmatic Rust Guidelines and Clippy, always followed under the Power of 10 adaptation: their precedence, a digest for the crate, comment-free Rust source, deliberate divergences and known gaps |
+```
+
+**File**: `.claude/agents/arc-dataset.agent.md` (modified, +3/-2)
+```diff
+@@ -406,8 +406,9 @@ your own: that run is the first run of your dataset. Otherwise, once the
+ offline checks pass, make as many solver runs as help to verify the dataset or
+ an idea about it. They need no approval and have no limit on number or cost,
+ under the ARC instructions'
+-[rule](../rules/arc.instructions.md#paid-runs-need-no-approval). Make each run
+-in a scratch copy of `arc/`, and report it with its result:
++[rule](../rules/arc.instructions.md#paid-runs-need-no-approval). Run `agentic`,
++the default solver, and never `static`. Make each run in a scratch copy of
++`arc/`, and report it with its result:
+ 
+ - Copy no environment file, nor anything else that Git ignores. Name a copy of
+   the Nucleoid executable in `NUCLEOID_EXECUTABLE`, since the copied code does
+```
+
+**File**: `.claude/agents/arc-improver.agent.md` (modified, +2/-1)
+```diff
+@@ -32,7 +32,8 @@ a finding to start from. Otherwise the evidence decides.
+   Improve how `agentic` carries out these parts. Report an idea that needs
+   another algorithm, such as a model that writes the answer grid, a search
+   over programs or a vote among predictions.
+-- **`arc/static/`**, which is frozen. Read it to see how it does a step.
++- **`arc/static/`**, which is frozen. Read it to see how it does a step, and
++  never run it on a puzzle.
+ - **The datasets:** everything in `arc/dataset/`, its code included,
+   `arc/dataset.pdf`, `arc/arc.ebnf` and the puzzles in `arc/data/`. When a
+   dataset is at fault, report it for `/arc-dataset`.
+```
+
+**File**: `.claude/rules/arc.instructions.md` (modified, +34/-23)
+```diff
+@@ -5,27 +5,36 @@ applyTo: "**"
+ # ARC project and solver proposals
+ 
+ These rules apply when working on `arc/`, its LLM exchanges, or its associated
+-ARC records. The solver in `arc/agentic/` lets an agent manage its flow:
+-`arc/agentic/src/flow.ts` opens a workbench of tools on the puzzle, and an
+-OpenCode agent, whose instructions are `arc/agentic/agent/agents/solver.md`,
+-decides which tool comes next. [arc/README.md](../../arc/README.md) describes
+-it.
++ARC records. The solver in `arc/agentic/` is the default solver: every run uses
++it, and wherever no solver is named, `agentic` is meant. It lets an agent
++manage its flow: `arc/agentic/src/flow.ts` opens a workbench of tools on the
++puzzle, and an OpenCode agent, whose instructions are
++`arc/agentic/agent/agents/solver.md`, decides which tool comes next.
++[arc/README.md](../../arc/README.md) describes it.
+ 
+ The solver in `arc/static/` is the reference solver, a fixed pipeline whose
+-code decides each step and calls the model itself. **It is frozen.** Until the
+-user lifts the freeze, no agent changes anything in `arc/static/`: no code,
+-prompt, setting or package file, and not for a fix, a rename or formatting
+-either. Changes to a solver go to `arc/agentic/`, and a task or a fix that
+-would need a change in `arc/static/` is reported instead of made. Use it as a
+-reference: read it to see how a step is done, and run it to compare a result
+-with.
++code decides each step and calls the model itself. **It is frozen, and it is
++only there to be read.** Until the user lifts this, every agent follows three
++rules:
++
++- **Read it** to see how a step is done.
++- **Never run it on a puzzle.** Each such run makes paid model calls. Make none
++  as a scored or a further run, none to compare a result with, and none through
++  the ARC Benchmark workflow.
++- **Never change it.** Nothing in `arc/static/` changes: no code, prompt,
++  setting or package file, and not for a fix, a rename or formatting either.
++  Changes to a solver go to `arc/agentic/`, and a task or a fix that would need
++  a change in `arc/static/` is reported instead of made.
++
++The scripts that solve no puzzle, such as `dataset:pdf`, type checking and
++linting, still use its files.
+ 
+ Run an ARC proposal with `/arc-dataset [<puzzle-id>]`, which selects a default
+ puzzle when the ID is omitted. The
+ [`arc-dataset` agent](../agents/arc-dataset.agent.md) that it launches writes
+ the puzzle's instruction dataset, any Nucleoid enhancement that dataset
+ requires goes through the NUC stages, and its outcome follows the automatic
+-acceptance rule, with one solver run whose exact match makes it Accepted.
++acceptance rule, with one `agentic` run whose exact match makes it Accepted.
+ Whenever a quote is used in `arc/dataset/`, the command also triggers
+ `/nuc-proposal` to propose a version without it, under the
+ [skill's quote step](../skills/arc-dataset/SKILL.md#propose-quote-free-spellings);
+@@ -45,11 +54,11 @@ is done, it commits and pushes its own changes under the
+ it does just that and commits nothing.
+ `/arc-dataset` never changes the solver in `arc/`, neither its TypeScript nor
+ its agent in `arc/agentic/agent/`, except that it sets the default `puzzle_id`
+-in `arc/arc.config.json` to the puzzle it runs; that default only selects the
+-puzzle for a bare `bun start` and is not solver logic. It orchestrates its
+-approach between the `arc-dataset` agent and `/nuc-proposal` and, when the
+-solver would need a change, suggests that change at the end of the process.
+-Agent-configuration changes alone do not launch a solver run.
++in `arc/agentic/arc.config.json` to the puzzle it runs; that default only
++selects the puzzle for a bare `bun start` and is not solver logic. It
++orchestrates its approach between the `arc-dataset` agent and `/nuc-proposal`
++and, when the solver would need a change, suggests that change at the end of
++the process. Agent-configuration changes alone do not launch a solver run.
+ 
+ The [`arc-improver` agent](../agents/arc-improver.agent.md) improves the
+ solver in `arc/agentic/`: its loop, its data flow, its validation and its use
+@@ -80,7 +89,7 @@ makes it: bring that solver's diagram and its notes in step with the code, then
+ regenerate the PDF with the
+ [README's procedure](../../arc/README.md#printable-version). The PDF stays as
+ it is only when the diagram still shows the changed code correctly, and the
+-report then says so.
++report then says so. A new default `puzzle_id` changes no diagram.
+ 
+ Every ARC-requested NUC uses the existing proposal-strategy UCB1 bandit under
+ the [arc-dataset skill](../skills/arc-dataset/SKILL.md#learn-the-nuc-proposal-strategy).
+@@ -204,17 +213,19 @@ of its evaluation, and otherwise it is Accepted or Automatic-Accepted; only a
+ failed hard criterion rejects it, under the
+ [ARC-requested proposal rule](proposals.instructions.md#arc-requested-proposals-caller-only).
+ Do not read or expose credentials, or alter provider/model settings merely to
+-manufacture 
+```
+
+**File**: `.claude/rules/proposals.instructions.md` (modified, +1/-1)
+```diff
+@@ -417,7 +417,7 @@ the puzzle's one solver run against the frozen candidate, as the
+ under the [automatic acceptance rule](#automatic-acceptance-caller-only):
+ 
+ - A failed hard criterion: Rejected, whatever the run shows.
+-- Otherwise, `bun start <puzzle-id>` exits with `0`, an exact match: Accepted,
++- Otherwise, that run of `agentic` exits with `0`, an exact match: Accepted,
+   regardless of the evaluator's decision.
+ - Otherwise, any other exit status, a timeout at the skill's 30-minute limit,
+   or no run: Accepted when the evaluator's overall decision is Accepted, and
+```
+
+**File**: `.claude/skills/arc-dataset/SKILL.md` (modified, +52/-30)
+```diff
+@@ -46,14 +46,14 @@ for an audit, a repair or added test pairs of existing datasets, do only that:
+ ## Keep the solver unchanged
+ 
+ Never change the solvers in `arc/`: no `.ts` file there, such as
+-`static/arc.ts` or `static/src/flow.ts`, is added, edited, or removed, nothing
++`agentic/arc.ts` or `agentic/src/flow.ts`, is added, edited, or removed, nothing
+ in `agentic/agent/`, the agent's instructions and its model settings, changes,
+-and neither does any setting in `arc.config.json` except the solver's default
+-puzzle, which the [run step](#run-the-puzzle) sets. Orchestrate the approach
+-between the `arc-dataset` agent and `/nuc-proposal` alone. In `arc/`, only six
+-things change: the puzzle's dataset and its README paragraph, both written by
+-that agent, the dataset PDF `arc/dataset.pdf`, which it regenerates with
+-`bun --no-env-file run dataset:pdf`, that default, the
++and neither does any setting in `agentic/arc.config.json` except the solver's
++default puzzle, which the [run step](#run-the-puzzle) sets. Orchestrate the
++approach between the `arc-dataset` agent and `/nuc-proposal` alone. In `arc/`,
++only six things change: the puzzle's dataset and its README paragraph, both
++written by that agent, the dataset PDF `arc/dataset.pdf`, which it regenerates
++with `bun --no-env-file run dataset:pdf`, that default, the
+ [dataset grammar](#keep-the-dataset-grammar) `arc/arc.ebnf`, and the puzzle's
+ [progress record](#document-the-progress) in `arc/docs/`. A NUC candidate
+ changes nothing there. When the solver would need a change, finish the process
+@@ -164,9 +164,10 @@ to every `arc-dataset` agent too. A quote is a single- or double-quoted string
+ literal that the runtime lexer reads in a code field, `class_declaration`,
+ `declarations` or an instance's `implementation`; the JSON file's own quotes and
+ `#` comments are not quotes. The dataset writes a literal as a bare word
+-wherever the run's runtime, run as `arc/static/src/lib/nucleoid.ts` runs it,
+-reads that word as the same value, as NUC 86, NUC 93 and NUC 94 read `right` in
+-`if $Object.repeat_direction is right:`, `$Object.repeat_direction is right` and
++wherever the run's runtime, run as `arc/agentic/src/nucleoid/process.ts` runs
++it, reads that word as the same value, as NUC 86, NUC 93 and NUC 94 read
++`right` in `if $Object.repeat_direction is right:`,
++`$Object.repeat_direction is right` and
+ `$Object.repeat_direction is right if $Object.wide else down`. The arc-dataset
+ profile's quoted default, `kind: str = 'default'`, is a quote that accepted
+ Nucleoid cannot do without, because it rejects a bare parameter default with
+@@ -328,25 +329,38 @@ The only other NUC an invocation prepares is its
+ 
+ ## Run the puzzle
+ 
++Every run is a run of `agentic`, the default solver. Never run `static` on a
++puzzle, not even to compare a result with.
++
+ Before the run, make the puzzle the solver's default puzzle: in
+-`arc/arc.config.json`, replace only the value of `puzzle_id` with the puzzle
+-ID, keeping every other line, and record the previous value in the session
+-workspace. A bare `bun start` then loads this puzzle. The default only selects
+-that puzzle; it is not solver logic, and the run below names its puzzle
++`arc/agentic/arc.config.json`, replace only the value of `puzzle_id` with the
++puzzle ID, keeping every other line, and record the previous value in the
++session workspace. A bare `bun start` then loads this puzzle. The default only
++selects that puzzle; it is not solver logic, and the run below names its puzzle
+ explicitly, so setting it changes nothing around the run. A skipped run leaves
+ the default unchanged.
+ 
+ The scored run is one live solver run, which makes paid OpenRouter calls. It
+ needs no approval, under the ARC instructions'
+ [rule](../../rules/arc.instructions.md#paid-runs-need-no-approval): never ask
+ before it. With dependencies installed from the committed lockfile, run
+-`bun start <puzzle-id>` from `arc/` under a 30-minute limit. In PowerShell 7.4
+-or later:
++`agentic` on the puzzle from `arc/` under a 30-minute limit.
++
++Give the run a configuration of its own: a copy of
++`arc/agentic/arc.config.json` that changes only `paths.logs` and
++`conductor.options.home`, both to new directories in the session workspace.
++Runs that [share a home](../../../arc/agentic/README.md#the-agent) get into each
++other's sessions, and the logs in the checkout are the user's. In PowerShell
++7.4 or later:
+ 
+     "runner $PID"
++    $config = Get-Content -Raw agentic\arc.config.json | ConvertFrom-Json
++    $config.paths.logs = '<workspace>\run-logs'
++    $config.conductor.options.home = '<workspace>\run-home'
++    $config | ConvertTo-Json -Depth 10 | Set-Content '<workspace>\run.config.json'
+     $options = @{
+       FilePath = 'bun'
+-      ArgumentList = 'start', '<puzzle-id>'
++      ArgumentList = '--no-env-file', 'run', 'agentic', '<puzzle-id>', '--config', '"<workspace>\run.config.json"'
+       NoNewWindow = $true
+       PassThru = $true
+       Redire
+```
+
+**File**: `.github/workflows/arc.yml` (modified, +2/-2)
+```diff
+@@ -7,10 +7,10 @@ on:
+       version:
+         description: Solver version
+         type: choice
+-        default: static
++        default: agentic
+         options:
+-          - static
+           - agentic
++          - static
+ 
+ permissions:
+   contents: read
+```
+
+**File**: `arc/README.md` (modified, +33/-29)
+```diff
+@@ -6,17 +6,21 @@
+ [PDF](dataset.pdf). See the [process flow](#process-flow) of each version or
+ the [printable version](process.pdf).
+ 
+-| Command in `arc/`                         | Solver                                                                               | Run logs        |
+-| ----------------------------------------- | ------------------------------------------------------------------------------------ | --------------- |
+-| `bun run static <id>` or `bun start <id>` | [static](static/), the reference solver: fixed pipeline with direct OpenRouter calls | `logs/`         |
+-| `bun run agentic <id>`                    | [agentic](agentic/README.md): an OpenCode agent chooses workbench tools              | `agentic/logs/` |
++| Command in `arc/`                          | Solver                                                                                                | Run logs        |
++| ------------------------------------------ | ----------------------------------------------------------------------------------------------------- | --------------- |
++| `bun start <id>` or `bun run agentic <id>` | [agentic](agentic/README.md), the default solver: an OpenCode agent chooses workbench tools           | `agentic/logs/` |
++| `bun run static <id>`                      | [static](static/), the reference solver, kept to be read: fixed pipeline with direct OpenRouter calls | `logs/`         |
+ 
+ **Solving a puzzle makes paid model requests.** Omit the ID to use the
+-solver's default puzzle. Each solver also has a local `start` script.
+-Both use `arc/.env` by default. Set `OPENROUTER_API_KEY` there or in
+-the process environment. Existing process variables take precedence.
+-The ARC agents make these runs without asking for approval and without a limit
+-on their number or cost, under the
++solver's default puzzle: `puzzle_id` in
++[`agentic/arc.config.json`](agentic/arc.config.json), which
++[`/arc-dataset`](#arc-dataset-command) sets to each puzzle it runs, or for
++`static` in [`arc.config.json`](arc.config.json). Each solver also has a local
++`start` script. Both use `arc/.env` by default. Set `OPENROUTER_API_KEY` there
++or in the process environment. Existing process variables take precedence.
++
++The ARC agents run `agentic` without asking for approval and without a limit on
++number or cost. They never run `static` on a puzzle. Both rules are in the
+ [ARC instructions](../.claude/rules/arc.instructions.md#paid-runs-need-no-approval).
+ 
+ The former `arc/` solver, later `ref/` and then `v0/`, now lives in `static/`,
+@@ -86,8 +90,8 @@ name, for example "Use the arc-improver agent to work on the loop".
+ ### Reference solver
+ 
+ The following terminal and pipeline notes describe the reference solver.
+-It is now frozen: nothing in `static/` changes any more, and it stays as the
+-reference to read and to compare a result with.
++It is frozen and only there to be read: nothing in `static/` changes any more,
++and the ARC agents never run it on a puzzle.
+ The implementation in `static/` runs directly on Node.js using
+ `tsx`, without generating JavaScript files. Primitive values carry inline
+ `string`, `number`, or `boolean` annotations on parameters, including callback
+@@ -138,12 +142,10 @@ See OpenRouter's
+ and [prompt caching](https://openrouter.ai/docs/guides/best-practices/prompt-caching)
+ documentation for the distinction.
+ 
+-`bun start` and `bun run static` load the default `puzzle_id` from the
+-workspace [`arc.config.json`](arc.config.json). This setting is independent of
+-the agentic solver's [configuration](agentic/arc.config.json).
+-[`/arc-dataset`](#arc-dataset-command) sets that default to each puzzle it
+-runs. Pass a puzzle ID, for example `bun run start 0d3d703e`,
+-to load `data\training\0d3d703e.json`. This makes live OpenRouter calls; type
++`bun run static` loads the default `puzzle_id` from the workspace
++[`arc.config.json`](arc.config.json), which only this solver reads. Pass a
++puzzle ID, for example `bun run static 0d3d703e`, to load
++`data\training\0d3d703e.json`. This makes live OpenRouter calls; type
+ checking, linting, and offline inspection do not require model calls.
+ 
+ The fixed pipeline uses the full [instruction library](#instruction-datasets).
+@@ -201,12 +203,12 @@ jobs (default `5`) running at a time. Change the workflow-level
+ puzzles are listed. These are live, paid OpenRouter solver benchmarks, not
+ automated ARC tests.
+ 
+-The `version` input picks the solver that runs the listed puzzles: `static`,
+-the default, or `agentic`. The run's name and the heading of its table name
++The `version` input picks the solver that runs the listed puzzles: `agentic`,
++the default, or `static`. The run's name and the heading of its table name
+ the version. From the command line, this starts a run of the agentic solver:
+ 
+ ```powershell
+-gh workflow run arc.yml -f version=agentic
++gh workflow run arc.yml
+ ```
+ 
+ The agentic solver allows a run one hour, so the workflow's thirty minutes end
+@@ -36
 ```
 
 #### Recent Merged Pull Requests:
@@ -712,31 +974,31 @@ Claude-Session: https://claude.ai/code/session_01AJtz8fn8rCNtfRKDKrwY4v
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Record ARC puzzle 746b3537 and its runs
+## X. Make agentic the default ARC solver and only read static
 
 **RULE**:
-When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0c43ed9f`: Record ARC puzzle 746b3537 and its runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6f6502ce`: Make agentic the default ARC solver and only read static. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-This paragraph holds for thirty-six of the 37 datasets; the next one
+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the default solver `agentic`, which every run uses, the reference solver `static`, which is frozen and only read, so that no agent changes it or runs it on a puzzle, the `arc-improver` agent, which improves the solver `agentic` but not its main algorithm or a dataset, the paid runs of `agentic` that every ARC agent makes without human approval, as many as possible and with no limit on number or cost, and no automated ARC tests |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-This paragraph holds for thirty-five of the 36 datasets; the next one
+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the reference solver `static`, which is frozen so that no agent changes it, the `arc-improver` agent, which improves the solver `agentic` but not its main algorithm or a dataset, the paid runs that every ARC agent makes without human approval, as many as possible and with no limit on number or cost, and no automated ARC tests |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0c43ed9f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6f6502ce` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

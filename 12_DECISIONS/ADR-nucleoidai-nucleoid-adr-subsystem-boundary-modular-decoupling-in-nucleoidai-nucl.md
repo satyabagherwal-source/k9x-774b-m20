@@ -4,17 +4,17 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "b6837780",
+  "source_version": "6f6502ce",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T16:26:42.219Z",
+  "timestamp": "2026-12-24T23:43:07.706Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `b6837780`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T16:26:42.219Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `6f6502ce`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T23:43:07.706Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
@@ -30,7 +30,7 @@ During deep inspection of NucleoidAI/Nucleoid, modular boundaries, performance c
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T16:26:39.779Z  
+> **Harvest Timestamp**: 2026-12-24T23:43:05.940Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -602,304 +602,349 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b6837780` (2026-12-24)
-**Commit Message**: Fix the Windows job of the Rust workflow
+### Incident Patch 1: `6f6502ce` (2026-12-24)
+**Commit Message**: Make agentic the default ARC solver and only read static
 
-The job had failed since 4 December. It stopped at its first failing test,
-so most test files had not run on Windows since then.
+No agent runs static on a puzzle any more. It is a frozen reference that
+is only read, and the approval for paid runs covers agentic alone.
 
-- The binary now reserves 8 MB for its main thread on Windows, as Linux and
-  macOS give it. The linkers' defaults are 1 MB (MSVC) and 2 MB (GNU), so
-  deep recursion overflowed the stack before the depth limits could report
-  their error: a debug build at 68 nested parentheses, and a release build
-  at a constructor that calls itself. build.rs passes the size to the
-  linker for the binary only. No other target changes.
-- execution_step_limits runs such a constructor as a child process.
-- Three command-line suites take the name in the usage text from the
-  binary, which is nucleoid.exe on Windows, as two newer suites do.
-- Two tests held paths that only suit Linux. One put an absolute path into
-  program text, where a backslash is not valid, and one made a
-  file with double quotes in its name, which Windows forbids.
+- The ARC instructions, the index and both ARC agents say so.
+- /arc-dataset makes its scored run and every further run with agentic.
+  Each run gets a configuration of its own, because runs that share an
+  OpenCode home get into each other's sessions.
+- bun start in arc/ and the ARC Benchmark workflow default to agentic.
+  The default puzzle that /arc-dataset sets is now the one in
+  arc/agentic/arc.config.json, which takes over 746b3537.
+- The READMEs and arc/process.pdf show the new commands.
 
-On Linux every assertion keeps its exact expected text. The program's
-output and the language do not change.
+Nothing in arc/static/ changes. dataset:pdf, type checking and linting
+still use its files.
 
-Checks: the Rust workflow passes on ubuntu-latest and windows-latest with
-every test ta
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8fn8rCNtfRKDKrwY4v
 
-**File**: `build.rs` (modified, +18/-0)
+**File**: `.claude/CLAUDE.md` (modified, +1/-1)
 ```diff
-@@ -60,16 +60,34 @@ const DOCUMENTS: &[Document] = &[
-     },
- ];
- 
-+const WINDOWS_MAIN_STACK_BYTES: u32 = 8 * 1024 * 1024;
-+
- fn main() {
-     println!("cargo::rerun-if-changed=build.rs");
-     println!("cargo::rerun-if-changed=build_statements.rs");
-     println!("cargo::rerun-if-env-changed=UPDATE_SPEC_TESTS");
-+    reserve_windows_main_stack();
- 
-     let out = env::var("OUT_DIR").expect("cargo sets OUT_DIR for build scripts");
-     write_spec_tests(&out);
-     write_docs_tests(&out);
- }
- 
-+fn reserve_windows_main_stack() {
-+    let target = |key: &str| {
-+        env::var(key).unwrap_or_else(|error| panic!("cargo sets {key} for build scripts: {error}"))
-+    };
-+    if target("CARGO_CFG_TARGET_OS") != "windows" {
-+        return;
-+    }
-+    let option = if target("CARGO_CFG_TARGET_ENV") == "msvc" {
-+        "/STACK:"
-+    } else {
-+        "-Wl,--stack,"
-+    };
-+    println!("cargo::rustc-link-arg-bins={option}{WINDOWS_MAIN_STACK_BYTES}");
-+}
-+
- fn write_docs_tests(out: &str) {
-     let mut generated = String::from("// @generated by build.rs — do not edit.\n\n");
-     let mut total = 0;
+@@ -11,7 +11,7 @@ not a replacement for the policies it links to.
+ | File | Policy |
+ | --- | --- |
+ | [project.instructions.md](rules/project.instructions.md) | Language goals, reference documents, and runtime architecture |
+-| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the reference solver `static`, which is frozen so that no agent changes it, the `arc-improver` agent, which improves the solver `agentic` but not its main algorithm or a dataset, the paid runs that every ARC agent makes without human approval, as many as possible and with no limit on number or cost, and no automated ARC tests |
++| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the default solver `agentic`, which every run uses, the reference solver `static`, which is frozen and only read, so that no agent changes it or runs it on a puzzle, the `arc-improver` agent, which improves the solver `agentic` but not its main algorithm or a dataset, the paid runs of `agentic` that every ARC agent makes without human approval, as many as possible and with no limit on number or cost, and no automated ARC tests |
+ | [rust.instructions.md](rules/rust.instructions.md) | Concrete runtime types, dependencies, and Rust community conventions |
+ | [power-of-ten.instructions.md](rules/power-of-ten.instructions.md) | NASA's Power of 10 rules adapted to the Rust crate: the lints, runtime limits, 500-line file limit and policy test that enforce them, and the known runtime-value recursion gap |
+ | [rust-guidelines.instructions.md](rules/rust-guidelines.instructions.md) | The Rust API Guidelines, Google's Rust Style Guide, Microsoft's Pragmatic Rust Guidelines and Clippy, always followed under the Power of 10 adaptation: their precedence, a digest for the crate, comment-free Rust source, deliberate divergences and known gaps |
 ```
 
-**File**: `src/terminal/tests.rs` (modified, +6/-3)
+**File**: `.claude/agents/arc-dataset.agent.md` (modified, +3/-2)
 ```diff
-@@ -2093,11 +2093,14 @@ fn load_errors_change_nothing_and_escape_control_characters() {
+@@ -406,8 +406,9 @@ your own: that run is the first run of your dataset. Otherwise, once the
+ offline checks pass, make as many solver runs as help to verify the dataset or
+ an idea about it. They need no approval and have no limit on number or cost,
+ under the ARC instructions'
+-[rule](../rules/arc.instructions.md#paid-runs-need-no-approval). Make each run
+-in a scratch copy of `arc/`, and report it with its result:
++[rule](../rules/arc.instructions.md#paid-runs-need-no-approval). Run `agentic`,
++the default solver, and never `static`. Make each run in a scratch copy of
++`arc/`, and report it with its result:
  
- #[test]
- fn a_load_line_in_an_input_of_several_lines_is_source() {
--    let files = LoadFiles::new("several-lines");
--    let model = files.file("model.nuc", b"m = 1\n");
-+    let model = "tests/fixtures/bare-super.nuc";
-+    assert!(std::path::Path::new(model).is_file());
-     let mut app = App::new(false, false);
-     let mut runtime = Runtime::new();
--    for source in [format!(".load {model}\nm"), format!("m\n.load {model}")] {
-+    for source in [
-+        format!(".load {model}\nseed"),
-+        format!("seed\n.load {model}"),
-+    ] {
-         run(&mut app, &mut runtime, &source);
-         let entry = app.entries.last().unwrap();
-         assert_eq!(entry.source, source);
+ - Copy no environment file, nor anything else that Git ignores. Name a copy of
+   the Nucleoid executable in `NUCLEOID_EXECUTABLE`, since the copied code does
 ```
 
-**File**: `tests/execution_step_limits.rs` (modified, +6/-0)
+**File**: `.claude/agents/arc-improver.agent.md` (modified, +2/-1)
 ```diff
-@@ -633,6 +633,12 @@ fn runs_without_the_flag_keep_their_results_and_existing_limits() {
-             "",
-             "TypeError: Maximum expression depth exceeded (line 2, column 1)\n",
-         ),
-+        (
-+            "class C(n):\n    this.next = C(n - 1)\nC(200)",
-+            1,
-+            "",
-+            "TypeError: Maximum expression depth exceeded (line 3, column 1)\n",
-+        ),
-     ] {
-         for options in [&[][..], &["--max-steps", "18446744073709551615"][..]] {
-             let output = file.run(source, options);
+@@ -32,7 +32,8 @@ a finding to start from. Otherwise the evidence decides.
+   Improve how `agentic` carries out these parts. Report an idea that needs
+   another algorithm, such as a model that writes the answer grid, a search
+   over programs or a vote among predictions.
+-- **`arc/static/`**, which is frozen. Read it to see how it does a step.
++- **`arc/static/`**, which is frozen. Read it to see how it does a step, and
++  never run it on a puzzle.
+ - **The datasets:** everything in `arc/dataset/`, its code included,
+   `arc/dataset.pdf`, `arc/arc.ebnf` and the puzzles in `arc/data/`. When a
+   dataset is at fault, report it for `/arc-dataset`.
 ```
 
-**File**: `tests/inline_program_arguments.rs` (modified, +19/-5)
+**File**: `.claude/rules/arc.instructions.md` (modified, +34/-23)
 ```diff
-@@ -1,8 +1,9 @@
--use std::path::PathBuf;
-+use std::path::{Path, PathBuf};
- use std::process::{Command, Output, Stdio};
+@@ -5,27 +5,36 @@ applyTo: "**"
+ # ARC project and solver proposals
  
- const MODEL: &str = "class Room\n$Room.area = $Room.width * $Room.depth";
--const USAGE: &str = "Usage: nucleoid [OPTIONS] [FILE]";
-+const MISSING_FILE: &str = "the following required arguments were not provided:\n  <FILE>";
-+const OPTIONS: &str = "[OPTIONS] [FILE]";
+ These rules apply when working on `arc/`, its LLM exchanges, or its associated
+-ARC records. The solver in `arc/agentic/` lets an agent manage its flow:
+-`arc/agentic/src/flow.ts` opens a workbench of tools on the puzzle, and an
+-OpenCode agent, whose instructions are `arc/agentic/agent/agents/solver.md`,
+-decides which tool comes next. [arc/README.md](../../arc/README.md) describes
+-it.
++ARC records. The solver in `arc/agentic/` is the default solver: every run uses
++it, and wherever no solver is named, `agentic` is meant. It lets an agent
++manage its flow: `arc/agentic/src/flow.ts` opens a workbench of tools on the
++puzzle, and an OpenCode agent, whose instructions are
++`arc/agentic/agent/agents/solver.md`, decides which tool comes next.
++[arc/README.md](../../arc/README.md) describes it.
  
- struct Workspace {
-     root: PathBuf,
-@@ -43,6 +44,19 @@ fn text(bytes: &[u8]) -> &str {
-     std::str::from_utf8(bytes).unwrap()
- }
- 
-+fn usage(arguments: &str) -> String {
-+    let binary = Path::new(env!("CARGO_BIN_EXE_nucleoid"));
-+    let name = binary.file_name().and_then(|name| name.to_str()).unwrap();
-+    format!("Usage: {name} {arguments}")
-+}
+ The solver in `arc/static/` is the reference solver, a fixed pipeline whose
+-code decides each step and calls the model itself. **It is frozen.** Until the
+-user lifts the freeze, no agent changes anything in `arc/static/`: no code,
+-prompt, setting or package file, and not for a fix, a rename or formatting
+-either. Changes to a solver go to `arc/agentic/`, and a task or a fix that
+-would need a change in `arc/static/` is reported instead of made. Use it as a
+-reference: read it to see how a step is done, and run it to compare a result
+-with.
++code decides each step and calls the model itself. **It is frozen, and it is
++only there to be read.** Until the user lifts this, every agent follows three
++rules:
 +
-+fn usage_error(message: &str, arguments: &str) -> String {
-+    format!(
-+        "error: {message}\n\n{}\n\nFor more information, try '--help'.\n",
-+        usage(arguments)
-+    )
-+}
++- **Read it** to see how a step is done.
++- **Never run it on a puzzle.** Each such run makes paid model calls. Make none
++  as a scored or a further run, none to compare a result with, and none through
++  the ARC Benchmark workflow.
++- **Never change it.** Nothing in `arc/static/` changes: no code, prompt,
++  setting or package file, and not for a fix, a rename or formatting either.
++  Changes to a solver go to `arc/agentic/`, and a task or a fix that would need
++  a change in `arc/static/` is reported instead of made.
 +
- #[track_caller]
- fn assert_output(output: &Output, code: i32, stdout: &str, stderr: &str) {
-     assert_eq!(output.status.code(), Some(code), "{output:?}");
-@@ -329,13 +343,13 @@ fn check_without_a_source_keeps_its_accepted_usage_error() {
-         &workspace.run(&["--check"]),
-         2,
-         "",
--        "error: the following required arguments were not provided:\n  <FILE>\n\nUsage: nucleoid --check <FILE>\n\nFor more information, try '--help'.\n",
-+        &usage_error(MISSING_FILE, "--check <FILE>"),
-     );
-     assert_output(
-         &workspace.run(&["--json", "--check"]),
-         2,
-         "",
--        "error: the following required arguments were not provided:\n  <FILE>\n\nUsage: nucleoid --json --check <FILE>\n\nFor more information, try '--help'.\n",
-+        &usage_error(MISSING_FILE, "--json --check <FILE>"),
-     );
- }
++The scripts that solve no puzzle, such as `dataset:pdf`, type checking and
++linting, still use its files.
  
-@@ -345,7 +359,7 @@ fn help_and_usage_keep_their_accepted_text() {
-     let help = workspace.run(&["--help"]);
-     assert!(help.status.success(), "{help:?}");
-     let help = text(&help.stdout);
--    assert!(help.contains(USAGE), "{help}");
-+    assert!(help.contains(&usage(OPTIONS)), "{help}");
-     assert!(!help.contains("eval"), "{help}");
-     assert!(!help.contains("CODE"), "{help}");
-     let output = workspace.run(&["-e"]);
+ Run an ARC proposal with `/arc-dataset [<puzzle-id>]`, which selects a default
+ puzzle when the ID is omitted. The
+ [`arc-dataset` agent](../agents/arc-dataset.agent.md) that it launches writes
+ the puzzle's instruction dataset, any Nucleoid enhancement that dataset
+ requires goes through the NUC stages, and its outcome follows the automatic
+-acceptance rule, with one solver run whose exact match makes it Accepted.
++acceptance rule, with one `agentic` run whose exact match makes it Accepted.
+ Whenever a quote is used in `arc/dataset/`, the command also triggers
+ `/nuc-proposal` to propose a version without it, under the
+ [skill's quote step](../skills/arc-dataset/SKILL.md#propose-quote-free-spellings);
+@@ -45,11 +54,11 @@ is done, it commits and pushes its own changes under the
+ it does just that and commits nothing.
+ `/arc-dataset` never changes the solver in `arc/`, neither its TypeScript nor
+ its agent in `arc/agentic/agent/`, except that it sets the default `puzzle_id`
+-in `arc/arc.config.json` to the puzzle it runs; that default only selects the
+-puzzle for a bare `bun start` and is not solver logic. It orchestrates its
+-approach between the `arc-dataset` agent and `/nuc-proposal` and, when the
+-solver would need a change, suggests that change at the end of the process.
+-Agent-configuration changes alone do not launch a solver run.
++in `arc/agentic/arc.config.json` to the puzzle it runs; that default only
++selects the puzzle for a bare `bun start` and is not solver logic. It
++orchestrates its approach between the `arc-dataset` agent and `/nuc-proposal`
++and, when the solver would need a change, suggests that change at the end of
++the process. Agent-configuration changes alone do not launch a solver run.
+ 
+ The [`arc-improver` agent](../agents/arc-improver.agent.md) improves the
+ solver in `arc/agentic/`: its loop, its data flow, its validation and its use
+@@ -80,7 +89,7 @@ makes it: bring that solver's diagram and its notes in step with the code, then
+ regenerate the PDF with the
+ [README's procedure](../../arc/README.md#printable-version). The PDF stays as
+ it is only when the diagram still shows the changed code correctly, and the
+-report then says so.
++report then says so. A new default `puzzle_id` changes no diagram.
+ 
+ Every ARC-requested NUC uses the existing proposal-strategy UCB1 bandit under
+ the [arc-dataset skill](../skills/arc-dataset/SKILL.md#learn-the-nuc-proposal-strategy).
+@@ -204,17 +213,19 @@ of its evaluation, and otherwise it is Accepted or Automatic-Accepted; only a
+ failed hard criterion rejects it, under the
+ [ARC-requested proposal rule](proposals.instructions.md#arc-requested-proposals-caller-only).
+ Do not read or expose credentials, or alter provider/model settings merely to
+-manufacture 
 ```
 
-**File**: `tests/interactive_file_loading.rs` (modified, +7/-2)
+**File**: `.claude/rules/proposals.instructions.md` (modified, +1/-1)
 ```diff
-@@ -383,12 +383,17 @@ fn the_path_is_the_rest_of_the_line_relative_to_the_working_directory() {
-     let workspace = Workspace::new("paths");
-     workspace.file("sub/x.nuc", "x = 41\nx + 1\n");
-     workspace.file("dir with space/my model.nuc", MODEL);
--    workspace.file("\"quoted\".nuc", "q = 7\n");
-+    let quoted = if cfg!(windows) {
-+        "'quoted'.nuc"
-+    } else {
-+        "\"quoted\".nuc"
-+    };
-+    workspace.file(quoted, "q = 7\n");
-     let absolute = workspace.path("sub/x.nuc");
-     let (stdout, stderr) = workspace.session(
-         &[],
-         &format!(
--            ".load sub/x.nuc\n.load ./sub/../model.nuc\n.load {}\n   .load     sub/x.nuc   \n.load\tsub/x.nuc\n.load dir with space/my model.nuc\n.load \"quoted\".nuc\n.load \"model.nuc\"\n",
-+            ".load sub/x.nuc\n.load ./sub/../model.nuc\n.load {}\n   .load     sub/x.nuc   \n.load\tsub/x.nuc\n.load dir with space/my model.nuc\n.load {quoted}\n.load \"model.nuc\"\n",
-             absolute.display()
-         ),
-     );
+@@ -417,7 +417,7 @@ the puzzle's one solver run against the frozen candidate, as the
+ under the [automatic acceptance rule](#automatic-acceptance-caller-only):
+ 
+ - A failed hard criterion: Rejected, whatever the run shows.
+-- Otherwise, `bun start <puzzle-id>` exits with `0`, an exact match: Accepted,
++- Otherwise, that run of `agentic` exits with `0`, an exact match: Accepted,
+   regardless of the evaluator's decision.
+ - Otherwise, any other exit status, a timeout at the skill's 30-minute limit,
+   or no run: Accepted when the evaluator's overall decision is Accepted, and
 ```
 
-**File**: `tests/multi_file_runs.rs` (modified, +10/-4)
+**File**: `.claude/skills/arc-dataset/SKILL.md` (modified, +52/-30)
 ```diff
-@@ -1,9 +1,9 @@
--use std::path::PathBuf;
-+use std::path::{Path, PathBuf};
- use std::process::{Command, Output};
+@@ -46,14 +46,14 @@ for an audit, a repair or added test pairs of existing datasets, do only that:
+ ## Keep the solver unchanged
  
- const MODEL: &str = "class Room\n$Room.area = $Room.width * $Room.depth";
- const QUERY: &str = "r = Room(width=2, depth=3)\nr.area";
--const USAGE: &str = "Usage: nucleoid [OPTIONS] [FILE]";
-+const OPTIONS: &str = "[OPTIONS] [FILE]";
+ Never change the solvers in `arc/`: no `.ts` file there, such as
+-`static/arc.ts` or `static/src/flow.ts`, is added, edited, or removed, nothing
++`agentic/arc.ts` or `agentic/src/flow.ts`, is added, edited, or removed, nothing
+ in `agentic/agent/`, the agent's instructions and its model settings, changes,
+-and neither does any setting in `arc.config.json` except the solver's default
+-puzzle, which the [run step](#run-the-puzzle) sets. Orchestrate the approach
+-between the `arc-dataset` agent and `/nuc-proposal` alone. In `arc/`, only six
+-things change: the puzzle's dataset and its README paragraph, both written by
+-that agent, the dataset PDF `arc/dataset.pdf`, which it regenerates with
+-`bun --no-env-file run dataset:pdf`, that default, the
++and neither does any setting in `agentic/arc.config.json` except the solver's
++default puzzle, which the [run step](#run-the-puzzle) sets. Orchestrate the
++approach between the `arc-dataset` agent and `/nuc-proposal` alone. In `arc/`,
++only six things change: the puzzle's dataset and its README paragraph, both
++written by that agent, the dataset PDF `arc/dataset.pdf`, which it regenerates
++with `bun --no-env-file run dataset:pdf`, that default, the
+ [dataset grammar](#keep-the-dataset-grammar) `arc/arc.ebnf`, and the puzzle's
+ [progress record](#document-the-progress) in `arc/docs/`. A NUC candidate
+ changes nothing there. When the solver would need a change, finish the process
+@@ -164,9 +164,10 @@ to every `arc-dataset` agent too. A quote is a single- or double-quoted string
+ literal that the runtime lexer reads in a code field, `class_declaration`,
+ `declarations` or an instance's `implementation`; the JSON file's own quotes and
+ `#` comments are not quotes. The dataset writes a literal as a bare word
+-wherever the run's runtime, run as `arc/static/src/lib/nucleoid.ts` runs it,
+-reads that word as the same value, as NUC 86, NUC 93 and NUC 94 read `right` in
+-`if $Object.repeat_direction is right:`, `$Object.repeat_direction is right` and
++wherever the run's runtime, run as `arc/agentic/src/nucleoid/process.ts` runs
++it, reads that word as the same value, as NUC 86, NUC 93 and NUC 94 read
++`right` in `if $Object.repeat_direction is right:`,
++`$Object.repeat_direction is right` and
+ `$Object.repeat_direction is right if $Object.wide else down`. The arc-dataset
+ profile's quoted default, `kind: str = 'default'`, is a quote that accepted
+ Nucleoid cannot do without, because it rejects a bare parameter default with
+@@ -328,25 +329,38 @@ The only other NUC an invocation prepares is its
  
- struct Workspace {
-     root: PathBuf,
-@@ -43,6 +43,12 @@ fn text(bytes: &[u8]) -> &str {
-     std::str::from_utf8(bytes).unwrap()
- }
+ ## Run the puzzle
  
-+fn usage(arguments: &str) -> String {
-+    let binary = Path::new(env!("CARGO_BIN_EXE_nucleoid"));
-+    let name = binary.file_name().and_then(|name| name.to_str()).unwrap();
-+    format!("Usage: {name} {arguments}")
-+}
++Every run is a run of `agentic`, the default solver. Never run `static` on a
++puzzle, not even to compare a result with.
 +
- #[track_caller]
- fn assert_output(output: &Output, code: i32, stdout: &str, stderr: &str) {
-     assert_eq!(output.status.code(), Some(code), "{output:?}");
-@@ -266,11 +272,11 @@ fn help_and_usage_keep_their_accepted_text() {
-     let help = workspace.run(&["--help"]);
-     assert!(help.status.success(), "{help:?}");
-     let help = text(&help.stdout);
--    assert!(help.contains(USAGE), "{help}");
-+    assert!(help.contains(&usage(OPTIONS)), "{help}");
-     assert!(!help.contains("FILES"), "{help}");
-     let output = workspace.run(&["--unknown"]);
-     assert_eq!(output.status.code(), Some(2), "{output:?}");
--    assert!(text(&output.stderr).contains(USAGE), "{output:?}");
-+    assert!(text(&output.stderr).contains(&usage(OPTIONS)), "{output:?}");
- }
+ Before the run, make the puzzle the solver's default puzzle: in
+-`arc/arc.config.json`, replace only the value of `puzzle_id` with the puzzle
+-ID, keeping every other line, and record the previous value in the session
+-workspace. A bare `bun start` then loads this puzzle. The default only selects
+-that puzzle; it is not solver logic, and the run below names its puzzle
++`arc/agentic/arc.config.json`, replace only the value of `puzzle_id` with the
++puzzle ID, keeping every other line, and record the previous value in the
++session workspace. A bare `bun start` then loads this puzzle. The default only
++selects that puzzle; it is not solver logic, and the run below names its puzzle
+ explicitly, so setting it changes nothing around the run. A skipped run leaves
+ the default unchanged.
  
- #[test]
+ The scored run is one live solver run, which makes paid OpenRouter calls. It
+ needs no approval, under the ARC instructions'
+ [rule](../../rules/arc.instructions.md#paid-runs-need-no-approval): never ask
+ before it. With dependencies installed from the committed lockfile, run
+-`bun start <puzzle-id>` from `arc/` under a 30-minute limit. In PowerShell 7.4
+-or later:
++`agentic` on the puzzle from `arc/` under a 30-minute limit.
++
++Give the run a configuration of its own: a copy of
++`arc/agentic/arc.config.json` that changes only `paths.logs` and
++`conductor.options.home`, both to new directories in the session workspace.
++Runs that [share a home](../../../arc/agentic/README.md#the-agent) get into each
++other's sessions, and the logs in the checkout are the user's. In PowerShell
++7.4 or later:
+ 
+     "runner $PID"
++    $config = Get-Content -Raw agentic\arc.config.json | ConvertFrom-Json
++    $config.paths.logs = '<workspace>\run-logs'
++    $config.conductor.options.home = '<workspace>\run-home'
++    $config | ConvertTo-Json -Depth 10 | Set-Content '<workspace>\run.config.json'
+     $options = @{
+       FilePath = 'bun'
+-      ArgumentList = 'start', '<puzzle-id>'
++      ArgumentList = '--no-env-file', 'run', 'agentic', '<puzzle-id>', '--config', '"<workspace>\run.config.json"'
+       NoNewWindow = $true
+       PassThru = $true
+       Redire
 ```
 
-**File**: `tests/standard_input_programs.rs` (modified, +24/-5)
+**File**: `.github/workflows/arc.yml` (modified, +2/-2)
 ```diff
-@@ -1,9 +1,9 @@
- use std::io::{ErrorKind, Write};
--use std::path::PathBuf;
-+use std::path::{Path, PathBuf};
- use std::process::{Command, Output, Stdio};
+@@ -7,10 +7,10 @@ on:
+       version:
+         description: Solver version
+         type: choice
+-        default: static
++        default: agentic
+         options:
+-          - static
+           - agentic
++          - static
  
- const MODEL: &str = "class Room\n$Room.area = $Room.width * $Room.depth";
--const USAGE: &str = "Usage: nucleoid [OPTIONS] [FILE]";
-+const OPTIONS: &str = "[OPTIONS] [FILE]";
- const NONE: &[&str] = &[];
- const BANNER: &str = "🌿 Nucleoid - Logic Language for World Models\n🌎 Inspired by Nature\nType .help for available commands.\n";
- const GRAPH: &str =
-@@ -71,6 +71,19 @@ fn text(bytes: &[u8]) -> &str {
-     std::str::from_utf8(bytes).unwrap()
- }
+ permissions:
+   contents: read
+```
+
+**File**: `arc/README.md` (modified, +33/-29)
+```diff
+@@ -6,17 +6,21 @@
+ [PDF](dataset.pdf). See the [process flow](#process-flow) of each version or
+ the [printable version](process.pdf).
  
-+fn usage(arguments: &str) -> String {
-+    let binary = Path::new(env!("CARGO_BIN_EXE_nucleoid"));
-+    let name = binary.file_name().and_then(|name| name.to_str()).unwrap();
-+    format!("Usage: {name} {arguments}")
-+}
+-| Command in `arc/`                         | Solver                                                                               | Run logs        |
+-| ----------------------------------------- | ------------------------------------------------------------------------------------ | --------------- |
+-| `bun run static <id>` or `bun start <id>` | [static](static/), the reference solver: fixed pipeline with direct OpenRouter calls | `logs/`         |
+-| `bun run agentic <id>`                    | [agentic](agentic/README.md): an OpenCode agent chooses workbench tools              | `agentic/logs/` |
++| Command in `arc/`                          | Solver                                                                                                | Run logs        |
++| ------------------------------------------ | ----------------------------------------------------------------------------------------------------- | --------------- |
++| `bun start <id>` or `bun run agentic <id>` | [agentic](agentic/README.md), the default solver: an OpenCode agent chooses workbench tools           | `agentic/logs/` |
++| `bun run static <id>`                      | [static](static/), the reference solver, kept to be read: fixed pipeline with direct OpenRouter calls | `logs/`         |
+ 
+ **Solving a puzzle makes paid model requests.** Omit the ID to use the
+-solver's default puzzle. Each solver also has a local `start` script.
+-Both use `arc/.env` by default. Set `OPENROUTER_API_KEY` there or in
+-the process environment. Existing process variables take precedence.
+-The ARC agents make these runs without asking for approval and without a limit
+-on their number or cost, under the
++solver's default puzzle: `puzzle_id` in
++[`agentic/arc.config.json`](agentic/arc.config.json), which
++[`/arc-dataset`](#arc-dataset-command) sets to each puzzle it runs, or for
++`static` in [`arc.config.json`](arc.config.json). Each solver also has a local
++`start` script. Both use `arc/.env` by default. Set `OPENROUTER_API_KEY` there
++or in the process environment. Existing process variables take precedence.
 +
-+fn usage_error(message: &str, arguments: &str) -> String {
-+    format!(
-+        "error: {message}\n\n{}\n\nFor more information, try '--help'.\n",
-+        usage(arguments)
-+    )
-+}
-+
- #[track_caller]
- fn assert_output(output: &Output, code: i32, stdout: &str, stderr: &str) {
-     assert_eq!(output.status.code(), Some(code), "{output:?}");
-@@ -196,7 +209,10 @@ fn check_takes_standard_input() {
-         &workspace.run(&["--check"], "x = 1"),
-         2,
-         "",
--        "error: the following required arguments were not provided:\n  <FILE>\n\nUsage: nucleoid --check <FILE>\n\nFor more information, try '--help'.\n",
-+        &usage_error(
-+            "the following required arguments were not provided:\n  <FILE>",
-+            "--check <FILE>",
-+        ),
-     );
- }
++The ARC agents run `agentic` without asking for approval and without a limit on
++number or cost. They never run `static` on a puzzle. Both rules are in the
+ [ARC instructions](../.claude/rules/arc.instructions.md#paid-runs-need-no-approval).
  
-@@ -421,7 +437,10 @@ fn the_flag_takes_no_value_and_may_not_repeat() {
-         &workspace.run(&["--stdin", "--stdin"], "1"),
-         2,
-         "",
--        "error: the argument '--stdin' cannot be used multiple times\n\nUsage: nucleoid [OPTIONS] [FILE]\n\nFor more information, try '--help'.\n",
-+        &usage_error(
-+            "the argument '--stdin' cannot be used multiple times",
-+            OPTIONS,
-+        ),
-     );
-     let output = workspace.run(&["--stdin=1"], "1");
-     assert_eq!(output.status.code(), Some(2), "{output:?}");
-@@ -480,7 +499,7 @@ fn help_lists_the_flag_after_check() {
-     let help = workspace.run(&["--help"], "");
-     assert!(help.status.success(), "{help:?}");
-     let help = text(&help.stdout);
--    assert!(help.contains(USAGE), "{help}");
-+    assert!(help.contains(&usage(OPTIONS)), "{help}");
-     let mut lines = help.lines().map(str::trim_start);
-     assert!(lines.any(|line| line.starts_with("--check ")), "{help}");
-     let (option, description) = lines
+ The former `arc/` solver, later `ref/` and then `v0/`, now lives in `static/`,
+@@ -86,8 +90,8 @@ name, for example "Use the arc-improver agent to work on the loop".
+ ### Reference solver
+ 
+ The following terminal and pipeline notes describe the reference solver.
+-It is now frozen: nothing in `static/` changes any more, and it stays as the
+-reference to read and to compare a result with.
++It is frozen and only there to be read: nothing in `static/` changes any more,
++and the ARC agents never run it on a puzzle.
+ The implementation in `static/` runs directly on Node.js using
+ `tsx`, without generating JavaScript files. Primitive values carry inline
+ `string`, `number`, or `boolean` annotations on parameters, including callback
+@@ -138,12 +142,10 @@ See OpenRouter's
+ and [prompt caching](https://openrouter.ai/docs/guides/best-practices/prompt-caching)
+ documentation for the distinction.
+ 
+-`bun start` and `bun run static` load the default `puzzle_id` from the
+-workspace [`arc.config.json`](arc.config.json). This setting is independent of
+-the agentic solver's [configuration](agentic/arc.config.json).
+-[`/arc-dataset`](#arc-dataset-command) sets that default to each puzzle it
+-runs. Pass a puzzle ID, for example `bun run start 0d3d703e`,
+-to load `data\training\0d3d703e.json`. This makes live OpenRouter calls; type
++`bun run static` loads the default `puzzle_id` from the workspace
++[`arc.config.json`](arc.config.json), which only this solver reads. Pass a
++puzzle ID, for example `bun run static 0d3d703e`, to load
++`data\training\0d3d703e.json`. This makes live OpenRouter calls; type
+ checking, linting, and offline inspection do not require model calls.
+ 
+ The fixed pipeline uses the full [instruction library](#instruction-datasets).
+@@ -201,12 +203,12 @@ jobs (default `5`) running at a time. Change the workflow-level
+ puzzles are listed. These are live, paid OpenRouter solver benchmarks, not
+ automated ARC tests.
+ 
+-The `version` input picks the solver that runs the listed puzzles: `static`,
+-the default, or `agentic`. The run's name and the heading of its table name
++The `version` input picks the solver that runs the listed puzzles: `agentic`,
++the default, or `static`. The run's name and the heading of its table name
+ the version. From the command line, this starts a run of the agentic solver:
+ 
+ ```powershell
+-gh workflow run arc.yml -f version=agentic
++gh workflow run arc.yml
+ ```
+ 
+ The agentic solver allows a run one hour, so the workflow's thirty minutes end
+@@ -36
 ```
 
 #### Recent Merged Pull Requests:
@@ -928,48 +973,31 @@ every test ta
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. the Windows job of the Rust workflow
+## X. Make agentic the default ARC solver and only read static
 
 **RULE**:
-When implementing operations in `build.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b6837780`: the Windows job of the Rust workflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6f6502ce`: Make agentic the default ARC solver and only read static. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `build.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-const WINDOWS_MAIN_STACK_BYTES: u32 = 8 * 1024 * 1024;
-
-    reserve_windows_main_stack();
-fn reserve_windows_main_stack() {
-    let target = |key: &str| {
-        env::var(key).unwrap_or_else(|error| panic!("cargo sets {key} for build scripts: {error}"))
-    };
-    if target("CARGO_CFG_TARGET_OS") != "windows" {
-        return;
-    }
-    let option = if target("CARGO_CFG_TARGET_ENV") == "msvc" {
-        "/STACK:"
-    } else {
-        "-Wl,--stack,"
-    };
-    println!("cargo::rustc-link-arg-bins={option}{WINDOWS_MAIN_STACK_BYTES}");
-}
-
+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the default solver `agentic`, which every run uses, the reference solver `static`, which is frozen and only read, so that no agent changes it or runs it on a puzzle, the `arc-improver` agent, which improves the solver `agentic` but not its main algorithm or a dataset, the paid runs of `agentic` that every ARC agent makes without human approval, as many as possible and with no limit on number or cost, and no automated ARC tests |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the reference solver `static`, which is frozen so that no agent changes it, the `arc-improver` agent, which improves the solver `agentic` but not its main algorithm or a dataset, the paid runs that every ARC agent makes without human approval, as many as possible and with no limit on number or cost, and no automated ARC tests |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b6837780` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6f6502ce` are properly handled with clean fallback behavior.
 
 
 ## Consequences

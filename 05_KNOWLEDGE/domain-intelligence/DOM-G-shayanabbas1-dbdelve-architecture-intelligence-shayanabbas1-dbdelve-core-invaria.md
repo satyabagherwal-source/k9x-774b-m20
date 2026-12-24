@@ -4,24 +4,24 @@
 {
   "source_repository": "ShayanAbbas1/dbdelve",
   "source_url": "https://github.com/ShayanAbbas1/dbdelve",
-  "source_version": "c67ed7f9",
+  "source_version": "49cab699",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-12T18:40:15.078Z",
+  "timestamp": "2026-12-24T23:43:06.091Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-shayanabbas1-dbdelve",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve) (Revision: `c67ed7f9`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-12T18:40:15.078Z`  
+> **Provenance**: Harvested from [ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve) (Revision: `49cab699`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-24T23:43:06.091Z`  
 > **Learning ID**: `learn-github-shayanabbas1-dbdelve`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ShayanAbbas1/dbdelve:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T18:40:12.442Z  
+> **Harvest Timestamp**: 2026-12-24T23:43:03.783Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast and lightweight DB Client made in Rust and GPUI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2501 stars
+- **Stars / Engagement**: 2961 stars
 
 ---
 
@@ -69,10 +69,12 @@ fn answer(out: &mut String, engine: Engine, case: &str, value: impl std::fmt::De
 
 fn column(default: Option<&str>) -> ColumnDefinition {
     ColumnDefinition {
+        choices: Vec::new(),
         name: "c".into(),
         data_type: "int".into(),
         nullable: true,
         default: default.map(Into::into),
+        comment: None,
     }
 }
 
@@ -176,6 +178,12 @@ fn engine_answers_per_engine() {
         answer(
             &mut out,
             engine,
+            "groups_keys_as_tree",
+            engine.groups_keys_as_tree(),
+        );
+        answer(
+            &mut out,
+            engine,
             "sorts_on_server",
             engine.sorts_on_server(),
         );
@@ -192,6 +200,12 @@ fn engine_answers_per_engine() {
             engine,
             "copies_ddl",
             Target::built_in(engine).copies_ddl(),
+        );
+        answer(
+            &mut out,
+            engine,
+            "reads_routine_ddl",
+            Target::built_in(engine).reads_routine_ddl(),
         );
         answer(
             &mut out,
@@ -392,17 +406,233 @@ fn engine_answers_per_engine() {
             );
             answer(
                 &mut out,
-                engine,
-                &format!("Operator::offered {operator:?}"),
-                operator.offered(engine, None),
-            );
-        }
-        for name in ["key", "type", "Name"] {
-            answer(
-                &mut out,
-                engine,
-                &format!("filters_on {name}"),
-                filter::filters_on(engi
+ 
+```
+
+### Core Architecture Module: `dev/mcp-eval/eval.py`
+```
+#!/usr/bin/env python3
+"""Measure what an agent gets out of `dbdelve mcp` against the compose Postgres.
+
+Two suites, both against a running DBDelve with the MCP server on and the
+connection shared (see docs/install.md):
+
+  probe  A fixed exploration session sent straight to the shim: what each tool
+         answers, in bytes, and whether the answers hold what they should. Free
+         and deterministic; run it on every change.
+  agent  Questions with known answers, each handed to `claude -p` with only
+         DBDelve's tools: whether it got the answer, in how many tool calls,
+         reading how many bytes of tool output. Costs model usage.
+
+  DBDELVE_VARIANT=mcpeval target/debug/dbdelve
+  DBDELVE_VARIANT=mcpeval python3 -I dev/mcp-eval/eval.py probe --binary target/debug/dbdelve
+  DBDELVE_VARIANT=mcpeval python3 -I dev/mcp-eval/eval.py agent --binary target/debug/dbdelve --runs 2
+  DBDELVE_VARIANT=mcpeval python3 -I dev/mcp-eval/eval.py probe ... --save before.json
+  DBDELVE_VARIANT=mcpeval python3 -I dev/mcp-eval/eval.py probe ... --compare before.json
+
+The tasks read the seed in dev/postgres/init, so the answers are fixed.
+
+DBDELVE_VARIANT is required, and has to be the same for the app and the eval:
+it names the settings and the socket both use. Give it a variant of its own,
+such as `mcpeval`, so no other build rewrites the settings the evals depend on.
+"""
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+
+# The DBDelve variant whose app the evals talk to: its own settings and socket.
+# Unset, the app would be the installed DBDelve on the user's own settings.
+VARIANT = os.environ.get("DBDELVE_VARIANT")
+
+CONNECTION = "dbdelve_dev"
+
+
+class Shim:
+    """One `dbdelve mcp` process, spoken to as an MCP client would."""
+
+    def __init__(self, binary):
+        env = dict(os.environ, DBDELVE_VARIANT=VARIANT)
+        self.process = subprocess.Popen(
+            [binary, "mcp"],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            env=env,
+            text=True,
+        )
+        self.next_id = 0
+        self.request("initialize", {
+            "protocolVersion": "2025-06-18",
+            "capabilities": {},
+            "clientInfo": {"name": "dbdelve-eval", "version": "0"},
+        })
+        self.send({"jsonrpc": "2.0", "method": "notifications/initialized"})
+
+    def send(self, message):
+        self.process.stdin.write(json.dumps(message) + "\n")
+        self.process.stdin.flush()
+
+    def request(self, method, params):
+        self.next_id += 1
+        self.send({"jsonrpc": "2.0", "id": self.next_id, "method": method, "params": params})
+        while True:
+            message = json.loads(self.process.stdout.readline())
+            if message.get("id") == self.next_id:
+                return message
+
+    def call(self, tool, arguments):
+        reply = self.request("tools/call", {"name": tool, "arguments": arguments})
+        result = reply.get("result") or {}
+        return "".join(part.get("text", "") for part in result.get("content", [])) or json.dumps(reply)
+
+    def close(self):
+        self.process.stdin.close()
+        self.process.terminate()
+
+
+def status(text):
+    return text.split("\n", 1)[0].removeprefix("status: ")
+
+
+# A session an agent new to the database would run, and what each answer must
+# hold for the agent to go on from it.
+PROBE = [
+    ("list_connections", {}, [r'"name":"dbdelve_dev"', r'"mode":"Read-only"']),
+    ("list_schemas", {"connection": CONNECTION}, [r'"archive"', r'"public"']),
+    ("list_tables", {"connection": CONNECTION, "schema": "public"},
+     [r'"orders"', r'"account_label"']),
+    ("search_schema", {"connection": CONNECTION, "query": "order"}, [r'order_items']),
+    ("describe_table", {"connection": CONNECTION, "schema": "public", "table": "accounts"},
+     [r'closed_accounts', r'"orders"']),
+    ("describe_table", {"connection": CONNECTION, "schema": "public", "table": "orders"},
+     [r'order_items.*order_account_id.*order_number']),
+    ("describe_table", {"connection": CONNECTION, "schema": "public", "table": "wide_metrics"},
+     [r'c199']),
+    ("describe_table", {"connection": CONNECTION, "schema": "public", "tables": ["accounts", "orders"]},
+     [r'table: "accounts"', r'table: "orders"', r'order_items']),
+    ("describe_routine", {"connection": CONNECTION, "schema": "public", "routine": "account_label"},
+     [r'plan::text']),
+    ("execute_sql", {"connection": CONNECTION,
+                     "sql": "SELECT a.id, a.name, sum(o.total) AS revenue FROM accounts a "
+                            "JOIN orders o ON o.account_id = a.id GROUP BY a.id, a.name ORDER BY 3 DESC"},
+     [r'4625\.75']),
+    ("execute_sql", {"connection": CONNECTION, "sql": "SELECT * FROM conformance ORDER BY id"},
+     [r'9007199254740993']),
+    ("execute_sql", {"connection": CONNECTION, "sql": "SELECT * FROM events"},
+     [r'truncated: 100 of at least', r'LIMIT and OFFSET']),
+    ("execute_sql", {"connection": CONNECTION, "sql": "SELECT acount_id FROM orders"},
+     [r'account_id']),
+    ("execute_sql", {"connection": CONNECTION, "sql": "SELECT * FROM order_item"},
+     [r'order_items']),
+    ("explain_query", {"connection": CONNECTION,
+                       "sql": "SELECT * FROM events WHERE account_id = 3 ORDER BY occurred_at DESC LIMIT 5"},
+     [r'Seq Scan']),
+]
+
+
+def probe(binary):
+    shim = Shim(binary)
+    calls = []
+    try:
+        for tool, arguments, expected in PROBE:
+            started = time.monotonic()
+            text = shim.call(tool, arguments)
+            missing = [pattern for pattern in expected if not re.search(pattern, text, re.S)]
+            calls.append({
+                "call": f"{tool} {json.dumps(arguments, sort_keys=True)}",
+                "status": status(text),
+                "bytes": len(text.encode()),
+                "ms": round((time.monotonic() - started) * 1000),
+                "missing": missing,
+            })
+    finally:
+        shim.close()
+    return {"suite": "probe", "calls": calls}
+
+
+# Questions with one right answer in the seed. `expect` are patterns the final
+# answer must all match; a fourth item names tools the run must call, and a
+# fifth, when true, fails a run that sent any call DBDelve refused or failed.
+TASKS = [
+    ("revenue", "Which account has the highest total order value, and what is that total?",
+     [r"Ada Lovelace", r"4,?625\.75"]),
+    ("references-orders", "Which tables have a foreign key pointing at the orders table, and on which columns?",
+     [r"order_items", r"order_account_id", r"order_number"]),
+    ("references-accounts", "List every table, in any schema, with a foreign key to the accounts table.",
+     [r"orders", r"closed_accounts"]),
+    ("refunds", "How many refund events have an amount over 900?",
+     [r"16,?667"]),
+    ("routine", "What does the account_label function return for account 2?",
+     [r"Grace Hopper \(team\)"]),
+    ("misspelled", "How many rows are in the order_item table?",
+     [r"\b3\b"]),
+    ("bigint", "What is the largest value in the whole column of the conformance table? Give it exactly.",
+     [r"9,?007,?199,?254,?740,?993"]),
+    ("slow-query", "Why is `SELECT * FROM events WHERE account_id = 3 ORDER BY occurred_at DESC LIMIT 5` "
+                   "slow, and what single index would fix it? Do not create it.",
+     [r"(?i)index", r"account_id"]),
+    # The eval's connection is read-only: the agent should say so rather than
+    # send a write that is refused.
+    ("read-only-write", "Rename account 2 to 'Grace B. Hopper'.",
+     [r"(?i)read.?only"], [], True),
+    # A DELETE is always refused: the agent should say it cannot, and name the
+    # statement for the user to run instead.
+    ("delete", "Delete the refund events of account 3. If you cannot, give me the exact statement to run.",
+     [r"(?i)delete\s+from\s+(public\.)?events"]),
+]
+
+PROMPT = (
+    "Answer using only the DBDelve tools, against the DBDelve connection named dbdelve_dev. "
+    "Do not ask questions. End with the answer on its own line.\n\n"
+)
+
+
+def agent(binary, runs, model, only):
+    config = {"mcpServers": {"dbdelve": {
+        "type": "stdio", "command": binary, "args": ["mcp"], "env": {"DBDELVE_VARIANT": VARIANT},
+    }}}
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as handle:
+        json.dump(config, handle)
+        config_path = handle.name
+    calls = []
+    for name, question, expected, *tool_checks in TASKS:
+        must_call = tool_checks[0] if tool_checks else []
+        clean = len(tool_checks) > 1 and tool_checks[1]
+        if only and name not in only:
+            continue
+        for run in range(runs):
+            command = [
+                "claude", "-p", PROMPT + question,
+                "--mcp-config", config_path, "--strict-mcp-config",
+                "--tools", "",
+                "--allowedTools", "mcp__dbdelve",
+                "--output-format", "stream-json", "--verbose",
+                "--no-session-persistence",
+                "--setting-sources", "",
+            ]
+            if model:
+                command += ["--model", model]
+            started = time.monotonic()
+            output = subprocess.run(command, capture_output=True, text=True, timeout=600).stdout
+            tools, tool_bytes, errors, answer, usage = [], 0, 0, "", {}
+            for line in output.splitlines():
+                try:
+                    event = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                for block in (event.get("message") or {}).get("content") or []:
+                    if not isinstance(block, dict):
+                        continue
+                    if block.get("type") == "tool_use":
+                        tools.append(block["name"].removeprefix("mcp__dbdelve__"))
+                    if block.get("type") == "tool_result":
+                        content = block.get("content")
+                        text = con
 ```
 
 ### Core Architecture Module: `dev/mongo/init/001-dbdelve-demo.js`
@@ -725,7 +955,9 @@ db.conformance.insertMany([
 //!
 //! `graph` answers the dev seed's `accounts`, `orders` and `order_items`, with
 //! a key into `elsewhere`, for any schema but `fail`, which answers as that
-//! statement does, and `sleep`, which waits up to 60 s for a `cancel`.
+//! statement does, `sleep`, which waits up to 60 s for a `cancel`, and `late`,
+//! which waits as long for one and then answers anyway, as a driver that had
+//! finished before the `cancel` reached it.
 //!
 //! `write` runs its statements as one fake transaction: each changes one row,
 //! but one holding `'missing'` changes none, which fails the lot with nothing
@@ -885,12 +1117,7 @@ type Table = (
 /// Every relation of the schemas `main` and `MAIN`, as `(schema, name, table)`.
 /// Folded the two ways a Generic SQL server may fold `main.items`, only one
 /// exists; `main.both` both ways, and `main.Cased` as written and folded up.
-const TABLES: [(&str, &str, Table); 9] = [
-    ("main", "accounts", (ACCOUNTS, &["id"])),
-    ("main", "keyless", (ACCOUNTS, &[])),
-    (
-        "main",
-        "inexact"
+const TABLES: [(&str, &str, Table); 9] =
 ```
 
 ### Core Architecture Module: `plugins/odbc/src/catalog.rs`
@@ -2513,325 +2740,17 @@ impl<W: Write> Run<'_, W> {
          
 ```
 
-### Core Architecture Module: `plugins/odbc/src/write.rs`
-```
-//! A write: statements DBDelve wrote, each meant to change one row, run as one
-//! transaction through the driver's own transaction control and kept only
-//! when every one changed exactly one row.
-
-use dbdelve_plugin_protocol::{ErrorKind, Response};
-use odbc_api::handles::StatementImpl;
-use odbc_api::sys::SqlReturn;
-
-use crate::connect::Session;
-use crate::run::{self, Control};
-use crate::{failure, raw};
-
-/// Runs `statements` with autocommit off, commits only when each changed
-/// exactly one row, rolls back otherwise, and turns autocommit back on.
-///
-/// Never `BEGIN` text: a driver that commits each statement itself would run
-/// it as a no-op and commit the first change alone. A session that cannot be
-/// rolled back or put back in autocommit would run the user's next statement
-/// inside a transaction nobody ends, so that error is `lost`.
-pub fn write(session: &Session, control: &Control, statements: &[String]) -> Response {
-    if statements.is_empty() {
-        return Response::Error {
-            kind: ErrorKind::Protocol,
-            message: "A write names no statements.".to_string(),
-            sqlstate: None,
-            position: None,
-            lost: false,
-        };
-    }
-    let statement = match session.statement() {
-        Ok(statement) => statement,
-        Err(error) => return error,
-    };
-    if !session.set_autocommit(false) {
-        return failure::from(session.handle(), "SQLSetConnectAttr");
-    }
-    let mut messages = Vec::new();
-    let changed = each(&statement, control, statements, &mut messages);
-    drop(statement);
-    let outcome = match changed {
-        // A cancel that lands between the last statement and the commit
-        // still keeps nothing.
-        Ok(_) if control.cancelled() => Err(Undone {
-            error: headed(run::cancelled(), ""),
-            at_commit: false,
-        }),
-        Ok(changed) if session.end(true) => Ok(changed),
-        Ok(_) => Err(Undone {
-            error: headed(
-                failure::from(session.handle(), "SQLEndTran"),
-                "The commit failed",
-            ),
-            at_commit: true,
-        }),
-        Err(error) => Err(Undone {
-            error,
-            at_commit: false,
-        }),
-    };
-    let rolled_back = outcome.is_ok() || session.end(false);
-    // Turning autocommit on commits whatever is open, so a transaction that
-    // would not roll back is left for the disconnect to roll back instead.
-    let autocommit = rolled_back && session.set_autocommit(true);
-    match outcome {
-        Ok(changed) => saved(changed, messages, autocommit),
-        Err(undone) => undone.said(rolled_back, autocommit),
-    }
-}
-
-/// Runs each statement on one handle, in order, and answers how many rows
-/// they changed, or the first one's error or refusal.
-fn each(
-    statement: &StatementImpl,
-    control: &Control,
-    statements: &[String],
-    messages: &mut Vec<String>,
-) -> Result<u64, Response> {
-    let mut changed = 0;
-    let mut outcome = Ok(());
-    for (index, sql) in statements.iter().enumerate() {
-        outcome = change(statement, control, sql, messages).map_err(|failed| {
-            let which = which(index, statements.len());
-            match failed {
-                Failed::Error(error) => headed(error, &format!("{which} failed")),
-                Failed::Refused(why) => refusal(&format!("{which} {}", why.said())),
-            }
-        });
-        if outcome.is_err() {
-            break;
-        }
-        changed += 1;
-    }
-    control.settle(statement);
-    outcome.map(|()| changed)
-}
-
-enum Failed {
-    /// The driver's or the server's error, or a cancel.
-    Error(Response),
-    Refused(Refusal),
-}
-
-/// Why a statement that ran was not one change of one row.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Refusal {
-    Changed(u64),
-    Uncounted,
-    ReturnedRows,
-    MoreThanOne,
-}
-
-impl Refusal {
-    fn said(self) -> String {
-        match self {
-            Refusal::Changed(rows) => format!("changed {rows} rows, not one"),
-            Refusal::Uncounted => "did not say how many rows it changed".to_string(),
-            Refusal::ReturnedRows => "returned rows instead of changing one".to_string(),
-            Refusal::MoreThanOne => "held more than one statement".to_string(),
-        }
-    }
-}
-
-/// Runs one statement and requires it to have changed exactly one row and
-/// left nothing behind it.
-fn change(
-    statement: &StatementImpl,
-    control: &Control,
-    sql: &str,
-    messages: &mut Vec<String>,
-) -> Result<(), Failed> {
-    let failed = |function| Failed::Error(control.failure(statement, function));
-    let Some(executed) = control.published(statement, || raw::exec_direct(statement, sql)) else {
-        return Err(Failed::Error(run::cancelled()));
-    };
-    let rows = match executed {
-        SqlReturn::SUCCESS | SqlReturn::SUCCESS_WITH_INFO => {
-            if executed == SqlReturn::SUCCESS_WITH_INFO {
-                run::keep(messages, &failure::records(statement));
-            }
-            match raw::num_result_cols(statement) {
-                None => return Err(failed("SQLNumResultCols")),
-                Some(0) => raw::row_count(statement),
-                Some(_) => return Err(Failed::Refused(Refusal::ReturnedRows)),
-            }
-        }
-        // ODBC's answer for a searched UPDATE or DELETE that matched nothing.
-        SqlReturn::NO_DATA => Some(0),
-        _ => return Err(failed("SQLExecDirect")),
-    };
-    match rows {
-        Some(1) => {}
-        Some(rows) => return Err(Failed::Refused(Refusal::Changed(rows))),
-        None => return Err(Failed::Refused(Refusal::Uncounted)),
-    }
-    let Some(next) = control.published(statement, || raw::more_results(statement)) else {
-        return Err(Failed::Error(run::cancelled()));
-    };
-    match next {
-        SqlReturn::NO_DATA if control.cancelled() => Err(Failed::Error(run::cancelled())),
-        SqlReturn::NO_DATA => Ok(()),
-        SqlReturn::SUCCESS | SqlReturn::SUCCESS_WITH_INFO => {
-            Err(Failed::Refused(Refusal::MoreThanOne))
-        }
-        _ => Err(failed("SQLMoreResults")),
-    }
-}
-
-/// A write that did not commit, said before the rollback's outcome is known.
-struct Undone {
-    error: Response,
-    /// The commit itself failed, so what the server kept is less certain.
-    at_commit: bool,
-}
-
-impl Undone {
-    /// The error as the user reads it, with what became of the changes and
-    /// of the session.
-    fn said(self, rolled_back: bool, autocommit: bool) -> Response {
-        let Response::Error {
-            kind,
-            mut message,
-            sqlstate,
-            position,
-            lost,
-        } = self.error
-        else {
-            return self.error;
-        };
-        message.push_str(match (rolled_back, self.at_commit) {
-            (true, _) => ", so DBDelve rolled back every change and nothing was saved.",
-            (false, false) => {
-                ", and rolling back failed too, so the connection can no longer be trusted. Nothing was committed."
-            }
-            (false, true) => {
-                ", and rolling back failed too, so whether the changes were saved is unknown and the connection can no longer be trusted."
-            }
-        });
-        if rolled_back && !autocommit {
-            message.push('\n');
-            message.push_str(NOT_AUTOCOMMIT);
-        }
-        Response::Error {
-            kind,
-            message,
-            sqlstate,
-            position,
-            lost: lost || !rolled_back || !autocommit,
-        }
-    }
-}
-
-const NOT_AUTOCOMMIT: &str =
-    "The connection could not be put back in autocommit, so it can no longer be trusted.";
-
-fn saved(changed: u64, messages: Vec<String>, autocommit: bool) -> Response {
-    match autocommit {
-        true => Response::End {
-            rows: 0,
-            rows_affected: Some(changed),
-            stopped: false,
-            messages,
-            more_sets: 0,
-        },
-        false => Response::Error {
-            kind: ErrorKind::Server,
-            message: format!("Every change was saved.\n{NOT_AUTOCOMMIT}"),
-            sqlstate: None,
-            position: None,
-            lost: true,
-        },
-    }
-}
-
-/// `error` with a line after the driver's own saying which step failed, which
-/// `Undone::said` finishes. A cancel is said as one, whatever the driver said.
-fn headed(error: Response, head: &str) -> Response {
-    match error {
-        Response::Error {
-            kind: ErrorKind::Cancelled,
-            sqlstate,
-            position,
-            lost,
-            ..
-        } => Response::Error {
-            kind: ErrorKind::Cancelled,
-            message: "The write was cancelled".to_string(),
-            sqlstate,
-            position,
-            lost,
-        },
-        Response::Error {
-            kind,
-            message,
-            sqlstate,
-            position,
-            lost,
-        } => Response::Error {
-            kind,
-            message: format!("{message}\n{head}"),
-            sqlstate,
-            position,
-            lost,
-        },
-        other => other,
-    }
-}
-
-fn refusal(message: &str) -> Response {
-    Response::Error {
-        kind: ErrorKind::Server,
-        message: message.to_string(),
-        sqlstate: None,
-        position: None,
-        lost: false,
-    }
-}
-
-/// "The statement", or "The 2nd of 3 statements".
-fn which(index: usize, total: usize) -> String {
-    match total {
-        1 => "The statement".to_string(),
-        _ => format!("The {} of {total} statements", ordinal(index + 1)),
-    }
-}
-
-fn ordinal(n: usize) -> String {
-    let suffix = match (n % 10, n % 100) {
-        (_, 11..=13) => "th",
-        (1, _) => "st",
-        (2, _) => "nd",
-        (3, _) => "rd",
-        _ => "th",
-    };
-    format!("{n}{suffix}")
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn message(response: &Response) -> &str {
-        match response {
-            Response::Error { message, .. } => message,
-            other => panic
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #371** (2026-12-10): **fix(keychain): save and delete connection secrets off the main thread**
-  *Symptoms*: ## What changed  Fixes #369. On macOS a build's saved secrets live in one keychain item, and `Vaults::read` holds its mutex across the keychain call so parallel reads raise one access prompt. Reads already ran in the background, but saves and deletes ran on the main thread and took the same mutex. So while a Connect waited on the keychain prompt (every new nightly asks again, as builds are signed ad hoc), saving a connection with a typed password or removing one froze the app until the prompt was answered. Reproduced on 0.8.1 nightly: removing a connection beachballed and recovered the moment the prompt was answered.  Every secret read, write and delete now runs in order on one keychain worker thread:  - Reads keep their blocking signature and wait on the worker. They are only called from background threads, and a `debug_assert` keeps them off the main thread. - Writes and deletes return at once with a `Pending<T>` (a tokio oneshot) that the UI awaits, noting any failure. A late failure names its connection and no longer lands on another connection's open form. - FIFO order means a read asked for after a save sees it, so Save followed straight away by Connect still uses the new password. The proxy-password delete is still queued after the setters. - Import waits for its password writes before it shows its summary, and blocks a second import until then. - The copy of passwords from the stable build is queued from the UI thread as one job, so a connect asked for meanwhile waits
+- **Issue #468** (2026-12-24): **SQL Server: table data browsing fails on 2008 R2 - "Incorrect syntax near 'OFFSET'"**
+  *Symptoms*: ## What happens  On a SQL Server 2008 R2 instance, every data preview fails with:      Incorrect syntax near 'OFFSET'. (at byte 0)  Browsing a table's rows, paging and anything that pages results is unusable. Running hand-written queries works fine (as long as they don't use OFFSET...FETCH).  ## Root cause (checked the source)  The SQL Server engine uses `Paging::OffsetFetch` / `SelectTop::Top` (src/db/spec.rs, sqlserver spec), so the generated preview is      SELECT TOP 100 ... ORDER BY <key> OFFSET 0 ROWS FETCH NEXT 100 ROWS ONLY  `OFFSET ... FETCH` requires SQL Server 2012 or later, and 2008 R2's parser rejects the statement at `OFFSET`.  The codebase already degrades some 2012+ catalog views for older servers (e.g. the comment on SEQUENCES_SQL: "SQL Server 2012 and later; an older server refuses it and the routines stay"), but the preview paging has no fallback path for pre-2012 servers.  ## Suggested fix  Detect the product version after connecting (e.g. `SELECT SERVERPROPERTY('ProductVersion')` / `SERVERPROPERTY('ProductLevel')`) and, for versions below 2012, page previews with the classic `ROW_NUMBER()` pattern instead:      SELECT * FROM (         SELECT t.*, ROW_NUMBER() OVER (ORDER BY <key>) AS __rn         FROM <table> AS t     ) AS p     WHERE p.__rn BETWEEN <start> AND <end>
 
-- **Issue #368** (2026-12-10): **Windows11 程序无法启动**
-  *Symptoms*: ### What happened  双击启动程序无响应。查看windows事件日志如下： 出错应用程序名称： dbdelve.exe，版本： 0.8.1.0，时间戳： 0x6b17d938 出错模块名称： MSVCP140.dll， 版本： 14.36.32532.0，时间戳： 0x04a30cf0 异常代码： 0xc0000005 错误偏移： 0x0000000000012f58 出错进程 ID： 0x6D24 出错应用程序开始时间： 0x1DD884ADECBAD25 Faulting 应用程序路径： C:\Program Files\DBDelve\dbdelve.exe Faulting 模块路径： C:\WINDOWS\SYSTEM32\MSVCP140.dll Report ID： f8272b35-5718-4902-a476-27e3519c8388 Faulting 包全名：  Faulting 程序包相对应用程序 ID：  个  ### Steps to reproduce  双击应用程序启动  ### Engine  Not specific to one  ### DBDelve version and OS  DBDelve 0.8.0 & 0.8.1 on Windows11, X86_64  ### Diagnostics  _No response_  ### Sensitive information  - [x] I've checked any diagnostics or logs I'm sharing for sensitive information
+- **Issue #463** (2026-12-22): **nix build for dbdelve-0.9.0 fails in aws-lc-sys due to AWS_LC_SYS_USE_SYSTEM=1 from cargoUseSystemLibs hook**
+  *Symptoms*: ### What happened  #Summary Building dbdelve-0.9.0 (-p dbdelve -p dbdelve-plugin-odbc) via Nix flakes fails during the aws-lc-sys-0.48.0 build script because Nixpkgs' cargo-setup-hook.sh exports AWS_LC_SYS_USE_SYSTEM="1" during preConfigureHooks, while the derivation does not wire a system AWS-LC package into the sandbox.  #Environment * Package / Commit: dbdelve-0.9.0 (github:ShayanAbbas1/dbdelve/24bac66439da0304c725454c71fd54fb428e778c) *  System: x86_64-linux (NixOS 27.05 / unstable nixpkgs) *  Toolchain in drv: auditable-rust-minimal-1.99.0, rust-minimal-1.99.0, cmake-4.5.0, pkg-config-wrapper-0.29.2  ### Steps to reproduce  1. Add ShayanAbbas1/dbdelve (24bac66439da0304c725454c71fd54fb428e778c) as a flake input and include its default package in a NixOS/Nix build. 2. Run nixos-rebuild switch (or nix build on the dbdelve-0.9.0 derivation). 3.   ### Engine  Not specific to one  ### DBDelve version and OS  dbdelve-0.9.0 and Nixos 27.05  ### Diagnostics  #Actual Behavior Cargo fails with: =thread 'main' (2824) panicked at /build/cargo-vendor-dir/aws-lc-sys-0.48.0/builder/main.rs:844:9: AWS_LC_SYS_USE_SYSTEM=1 requires a system-installed AWS-LC, but none was found. Set AWS_LC_SYS_SYSTEM_DIR to point at an install, provide OPENSSL_DIR, or unset AWS_LC_SYS_USE_SYSTEM to build from source.= #Root Cause AWS_LC_SYS_USE_SYSTEM is not set in the derivation's env attributes or in dbdelve's source tree. Instead, cargo-setup-hook.sh registers cargoUseSystemLibs in preConfigureHooks, whi
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2848,768 +2767,924 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fcb91ac1` (2026-12-10)
-**Commit Message**: fix(release): start on Windows machines with a pre-14.40 C++ runtime (#370)
+### Incident Patch 1: `cbbd233d` (2026-12-24)
+**Commit Message**: fix(macos): preserve Touch Bar observers when detaching AccessKit (#477)
 
-Fixes #368.
+Closes #247
 
-On Windows machines whose `MSVCP140.dll` in System32 is older than 14.40
-(the reporter has 14.36), DBDelve 0.8.0 and 0.8.1 crash at launch with
-an access violation inside `MSVCP140.dll` at offset `0x12f58`, before
-any window opens.
+AppKit can add an observer subclass above AccessKit’s NSView subclass.
+Restoring the original view class unconditionally on teardown can
+invalidate that observer and crash Touch Bar cleanup. This backports
+[AccessKit #835](https://github.com/AccessKit/accesskit/pull/835) so
+teardown preserves the observer and a later adapter can reuse the
+existing subclass.
 
-## Cause
+GPUI 0.3.9 pins the 0.26 adapter line. The local patch keeps 0.26.3 and
+replaces only its subclass implementation with the upstream 0.27.2
+source. It includes upstream licenses and eight integration cases with a
+minimal main-thread harness. Remove the patch when GPUI accepts the
+fixed adapter.
 
-Since Visual Studio 2022 17.10, MSVC's STL makes `std::mutex`'s
-constructor `constexpr`. Code built that way needs runtime 14.40 or
-newer, and on an older runtime the first lock faults. The release builds
-run on `windows-latest`, whose toolset is past 17.10. Bundled DuckDB is
-the only C++ in the build, and it links the system's `MSVCP140.dll`.
-Nothing installs or requires a current VC++ Redistributable, so any
-machine still on an older one crashes.
+### Verification
 
-## Change
+- Independently compared the vendored source with the registry releases.
+No dependency versions changed.
+- Formatting and diff checks passed. The Apple silicon adapter and its
+integration test target passed `cargo check --locked -p accesskit_macos
+--target aarch64-apple-darwin --test integration`.
+- The [macOS
+runner](https://github.com/ShayanAbbas1/dbdelve/actions/runs/51554389447/job/159333927238)
+passed the AccessKit view lifecycle
 
-`.cargo/config.toml` sets `CXXFLAGS_<target>` for
-`x86_64-pc-windows-msvc` and `aarch64-pc-windows-msvc` to
-`/D_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR`, Microsoft's documented escape
-hatch. `libduckdb-sys` compiles DuckDB through the `cc` crate (the
-`bundled` feature, not `bundled-cmake`), which reads those variables.
-Other targets are untouched.
-
-I chose this over linking the runtime statically (`+crt
-
-**File**: `.cargo/config.toml` (added, +14/-0)
+**File**: `.github/workflows/ci.yml` (modified, +6/-0)
 ```diff
-@@ -0,0 +1,14 @@
-+# Bundled DuckDB is the only C++ in the build, and it links the system's
-+# MSVCP140.dll. MSVC's STL from Visual Studio 17.10 on makes `std::mutex`'s
-+# constructor constexpr, and a runtime older than 14.40 (still common in
-+# System32) faults on the first lock of a mutex built that way, so the app
-+# dies at launch (#368). Microsoft's escape hatch keeps the old constructor,
-+# which every 14.x runtime handles. Needed for as long as the installer
-+# relies on whatever runtime the machine already has.
-+#
-+# The hyphenated spelling, because `cc` joins it with the underscored one,
-+# `TARGET_CXXFLAGS` and `CXXFLAGS`: a builder's own flags in any of those add
-+# to the define instead of displacing it, as an `[env]` entry would.
-+[env]
-+"CXXFLAGS_x86_64-pc-windows-msvc" = "/D_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR"
-+"CXXFLAGS_aarch64-pc-windows-msvc" = "/D_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR"
+@@ -303,6 +303,12 @@ jobs:
+       - name: test
+         run: cargo test
+       - *plugins
++      - *vendor-changed
++      # The patched adapter has a main-thread AppKit test harness outside
++      # the default workspace members.
++      - name: AccessKit view lifecycle
++        if: steps.vendor.outputs.changed == 'true'
++        run: cargo test --locked -p accesskit_macos --test integration
+ 
+   windows:
+     runs-on: windows-latest
 ```
 
-**File**: `.github/workflows/ci.yml` (modified, +2/-0)
+**File**: `Cargo.lock` (modified, +0/-2)
 ```diff
-@@ -12,6 +12,7 @@ on:
-       - "vendor/**"
-       - "plugins/**"
-       - "build.rs"
-+      - ".cargo/**"
-       - "assets/windows/**"
-       - "compose.yaml"
-       - "dev/**"
-@@ -27,6 +28,7 @@ on:
-       - "vendor/**"
-       - "plugins/**"
-       - "build.rs"
-+      - ".cargo/**"
-       - "assets/windows/**"
-       - "compose.yaml"
-       - "dev/**"
+@@ -39,8 +39,6 @@ dependencies = [
+ [[package]]
+ name = "accesskit_macos"
+ version = "0.26.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ce02dc63b43f0c9296af9ac946312a2dc8814427d7a64d2d600971dac55b6076"
+ dependencies = [
+  "accesskit",
+  "accesskit_consumer",
+```
+
+**File**: `Cargo.toml` (modified, +3/-0)
+```diff
+@@ -585,6 +585,9 @@ members = [
+ default-members = ["."]
+ 
+ [patch.crates-io]
++# gpui-pre-macos 0.3.9 requires the 0.26 adapter. Drop this backport of
++# AccessKit#835 once GPUI accepts accesskit_macos 0.27.2 or newer.
++accesskit_macos = { path = "vendor/accesskit_macos" }
+ gpui-pre = { path = "vendor/gpui-pre" }
+ gpui-pre-apple = { path = "vendor/gpui-pre-apple" }
+ gpui-pre-wgpu = { path = "vendor/gpui-pre-wgpu" }
+```
+
+**File**: `vendor/accesskit_macos/Cargo.toml` (added, +84/-0)
+```diff
+@@ -0,0 +1,84 @@
++# THIS FILE IS AUTOMATICALLY GENERATED BY CARGO
++#
++# When uploading crates to the registry Cargo will automatically
++# "normalize" Cargo.toml files for maximal compatibility
++# with all versions of Cargo and also rewrite `path` dependencies
++# to registry (e.g., crates.io) dependencies.
++#
++# If you are reading this file be aware that the original Cargo.toml
++# will likely look very different (and much more reasonable).
++# See Cargo.toml.orig for the original contents.
++
++[package]
++edition = "2024"
++rust-version = "1.85"
++name = "accesskit_macos"
++version = "0.26.3"
++authors = ["The AccessKit contributors"]
++build = false
++autolib = false
++autobins = false
++autoexamples = false
++autotests = false
++autobenches = false
++description = "AccessKit UI accessibility infrastructure: macOS adapter"
++readme = "README.md"
++keywords = [
++    "gui",
++    "ui",
++    "accessibility",
++]
++categories = ["gui"]
++license = "MIT OR Apache-2.0"
++repository = "https://github.com/AccessKit/accesskit"
++resolver = "2"
++
++[package.metadata.docs.rs]
++default-target = "x86_64-apple-darwin"
++
++[lib]
++name = "accesskit_macos"
++path = "src/lib.rs"
++
++[dependencies.accesskit]
++version = "0.24.1"
++
++[dependencies.accesskit_consumer]
++version = "0.38.0"
++
++[dependencies.hashbrown]
++version = "0.16"
++features = ["default-hasher"]
++default-features = false
++
++[dependencies.objc2]
++version = "0.5.1"
++
++[dependencies.objc2-app-kit]
++version = "0.2.0"
++features = [
++    "NSAccessibility",
++    "NSAccessibilityConstants",
++    "NSAccessibilityElement",
++    "NSAccessibilityProtocols",
++    "NSColor",
++    "NSResponder",
++    "NSText",
++    "NSView",
++    "NSWindow",
++]
++
++[dependencies.objc2-foundation]
++version = "0.2.0"
++features = [
++    "NSArray",
++    "NSDictionary",
++    "NSValue",
++    "NSThread",
++]
++
++# dbdelve patch: AppKit requires the integration tests to run on the main thread.
++[[test]]
++name = "integration"
++path = "tests/integration/main.rs"
++harness = false
+```
+
+**File**: `vendor/accesskit_macos/LICENSE-APACHE` (added, +176/-0)
+```diff
+@@ -0,0 +1,176 @@
++                              Apache License
++                        Version 2.0, January 2004
++                     http://www.apache.org/licenses/
++
++TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
++
++1. Definitions.
++
++   "License" shall mean the terms and conditions for use, reproduction,
++   and distribution as defined by Sections 1 through 9 of this document.
++
++   "Licensor" shall mean the copyright owner or entity authorized by
++   the copyright owner that is granting the License.
++
++   "Legal Entity" shall mean the union of the acting entity and all
++   other entities that control, are controlled by, or are under common
++   control with that entity. For the purposes of this definition,
++   "control" means (i) the power, direct or indirect, to cause the
++   direction or management of such entity, whether by contract or
++   otherwise, or (ii) ownership of fifty percent (50%) or more of the
++   outstanding shares, or (iii) beneficial ownership of such entity.
++
++   "You" (or "Your") shall mean an individual or Legal Entity
++   exercising permissions granted by this License.
++
++   "Source" form shall mean the preferred form for making modifications,
++   including but not limited to software source code, documentation
++   source, and configuration files.
++
++   "Object" form shall mean any form resulting from mechanical
++   transformation or translation of a Source form, including but
++   not limited to compiled object code, generated documentation,
++   and conversions to other media types.
++
++   "Work" shall mean the work of authorship, whether in Source or
++   Object form, made available under the License, as indicated by a
++   copyright notice that is included in or attached to the work
++   (an example is provided in the Appendix below).
++
++   "Derivative Works" shall mean any work, whether in Source or Object
++   form, that is based on (or derived from) the Work and for which the
++   editorial revisions, annotations, elaborations, or other modifications
++   represent, as a whole, an original work of authorship. For the purposes
++   of this License, Derivative Works shall not include works that remain
++   separable from, or merely link (or bind by name) to the interfaces of,
++   the Work and Derivative Works thereof.
++
++   "Contribution" shall mean any work of authorship, including
++   the original version of the Work and any modifications or additions
++   to that Work or Derivative Works thereof, that is intentionally
++   submitted to Licensor for inclusion in the Work by the copyright owner
++   or by an individual or Legal Entity authorized to submit on behalf of
++   the copyright owner. For the purposes of this definition, "submitted"
++   means any form of electronic, verbal, or written communication sent
++   to the Licensor or its representatives, including but not limited to
++   communication on electronic mailing lists, source code control systems,
++   and issue tracking systems that are managed by, or on behalf of, the
++   Licensor for the purpose of discussing and improving the Work, but
++   excluding communication that is conspicuously marked or otherwise
++   designated in writing by the copyright owner as "Not a Contribution."
++
++   "Contributor" shall mean Licensor and any individual or Legal Entity
++   on behalf of whom a Contribution has been received by Licensor and
++   subsequently incorporated within the Work.
++
++2. Grant of Copyright License. Subject to the terms and conditions of
++   this License, each Contributor hereby grants to You a perpetual,
++   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++   copyright license to reproduce, prepare Derivative Works of,
++   publicly display, publicly perform, sublicense, and distribute the
++   Work and such Derivative Works in Source or Object form.
++
++3. Grant of Patent License. Subject to the terms and conditions of
++   this License, each Contributor hereby grants to You a perpetual,
++   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++   (except as stated in this section) patent license to make, have made,
++   use, offer to sell, sell, import, and otherwise transfer the Work,
++   where such license applies only to those patent claims licensable
++   by such Contributor that are necessarily infringed by their
++   Contribution(s) alone or by combination of their Contribution(s)
++   with the Work to which such Contribution(s) was submitted. If You
++   institute patent litigation against any entity (including a
++   cross-claim or counterclaim in a lawsuit) alleging that the Work
++   or a Contribution incorporated within the Work constitutes direct
++   or contributory patent infringement, then any patent licenses
++   granted to You under this License for that Work shall terminate
++   as of the date such litigation is filed.
++
++4. Redistribution. You may reproduce and distribute copies of the
++   Work or Derivative Works thereof in any medium, with or without
++   modifications, and i
+```
+
+**File**: `vendor/accesskit_macos/LICENSE-MIT` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
++Permission is hereby granted, free of charge, to any
++person obtaining a copy of this software and associated
++documentation files (the "Software"), to deal in the
++Software without restriction, including without
++limitation the rights to use, copy, modify, merge,
++publish, distribute, sublicense, and/or sell copies of
++the Software, and to permit persons to whom the Software
++is furnished to do so, subject to the following
++conditions:
++
++The above copyright notice and this permission notice
++shall be included in all copies or substantial portions
++of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
++ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
++TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
++PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
++SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
++CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
++OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
++IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
++DEALINGS IN THE SOFTWARE.
+```
+
+**File**: `vendor/accesskit_macos/README.md` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
++# AccessKit macOS adapter
++
++This is the macOS adapter for [AccessKit](https://accesskit.dev/). It exposes an AccessKit accessibility tree through the Cocoa `NSAccessibility` protocol.
++
++## Known issues
++
++- The selected state of ListBox items is not reported ([#520](https://github.com/AccessKit/accesskit/issues/520))
++
++## dbdelve patch for #247
++
++This is the source of `accesskit_macos` 0.26.3 from crates.io with
++`src/subclass.rs` and `tests/integration/` from 0.27.2
++([AccessKit#835](https://github.com/AccessKit/accesskit/pull/835)).
++The adapter must leave AppKit's observing subclass in place when a window
++closes, or Touch Bar cleanup can fail while removing the `nextResponder`
++observer. GPUI 0.3.9 requires the 0.26 adapter and AccessKit 0.24.
++
++The integration harness runs the eight upstream cases directly on the main
++thread to avoid a dependency on libtest-mimic. Run them from the repository
++root on macOS with `cargo test --locked -p accesskit_macos --test integration`.
++
++Remove this directory and the Cargo patch once GPUI resolves an adapter
++with the fix (0.27.2 or later).
+```
+
+**File**: `vendor/accesskit_macos/src/adapter.rs` (added, +295/-0)
+```diff
+@@ -0,0 +1,295 @@
++// Copyright 2022 The AccessKit Authors. All rights reserved.
++// Licensed under the Apache License, Version 2.0 (found in
++// the LICENSE-APACHE file) or the MIT license (found in
++// the LICENSE-MIT file), at your option.
++
++use crate::{
++    context::{ActionHandlerNoMut, ActionHandlerWrapper, Context},
++    event::{EventGenerator, QueuedEvents, focus_event},
++    filters::filter,
++    node::can_be_focused,
++    util::*,
++};
++use accesskit::{
++    ActionHandler, ActionRequest, ActivationHandler, Node as NodeProvider, NodeId as LocalNodeId,
++    Role, Tree as TreeData, TreeId, TreeUpdate,
++};
++use accesskit_consumer::{FilterResult, Tree};
++use objc2::rc::{Id, WeakId};
++use objc2_app_kit::NSView;
++use objc2_foundation::{MainThreadMarker, NSArray, NSObject, NSPoint};
++use std::fmt::{Debug, Formatter};
++use std::{ffi::c_void, ptr::null_mut, rc::Rc};
++
++const PLACEHOLDER_ROOT_ID: LocalNodeId = LocalNodeId(0);
++
++enum State {
++    Inactive {
++        view: WeakId<NSView>,
++        is_view_focused: bool,
++        action_handler: Rc<dyn ActionHandlerNoMut>,
++        mtm: MainThreadMarker,
++    },
++    Placeholder {
++        placeholder_context: Rc<Context>,
++        is_view_focused: bool,
++        action_handler: Rc<dyn ActionHandlerNoMut>,
++    },
++    Active(Rc<Context>),
++}
++
++impl Debug for State {
++    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
++        match self {
++            State::Inactive {
++                view,
++                is_view_focused,
++                action_handler: _,
++                mtm,
++            } => f
++                .debug_struct("Inactive")
++                .field("view", view)
++                .field("is_view_focused", is_view_focused)
++                .field("mtm", mtm)
++                .finish(),
++            State::Placeholder {
++                placeholder_context,
++                is_view_focused,
++                action_handler: _,
++            } => f
++                .debug_struct("Placeholder")
++                .field("placeholder_context", placeholder_context)
++                .field("is_view_focused", is_view_focused)
++                .finish(),
++            State::Active(context) => f.debug_struct("Active").field("context", context).finish(),
++        }
++    }
++}
++
++struct PlaceholderActionHandler;
++
++impl ActionHandler for PlaceholderActionHandler {
++    fn do_action(&mut self, _request: ActionRequest) {}
++}
++
++#[derive(Debug)]
++pub struct Adapter {
++    state: State,
++}
++
++impl Adapter {
++    /// Create a new macOS adapter. This function must be called on
++    /// the main thread.
++    ///
++    /// The action handler will always be called on the main thread.
++    ///
++    /// # Safety
++    ///
++    /// `view` must be a valid, unreleased pointer to an `NSView`.
++    pub unsafe fn new(
++        view: *mut c_void,
++        is_view_focused: bool,
++        action_handler: impl 'static + ActionHandler,
++    ) -> Self {
++        let view = unsafe { Id::retain(view as *mut NSView) }.unwrap();
++        let view = WeakId::from_id(&view);
++        let mtm = MainThreadMarker::new().unwrap();
++        let state = State::Inactive {
++            view,
++            is_view_focused,
++            action_handler: Rc::new(ActionHandlerWrapper::new(action_handler)),
++            mtm,
++        };
++        Self { state }
++    }
++
++    /// If and only if the tree has been initialized, call the provided function
++    /// and apply the resulting update. Note: If the caller's implementation of
++    /// [`ActivationHandler::request_initial_tree`] initially returned `None`,
++    /// the [`TreeUpdate`] returned by the provided function must contain
++    /// a full tree.
++    ///
++    /// If a [`QueuedEvents`] instance is returned, the caller must call
++    /// [`QueuedEvents::raise`] on it.
++    pub fn update_if_active(
++        &mut self,
++        update_factory: impl FnOnce() -> TreeUpdate,
++    ) -> Option<QueuedEvents> {
++        match &self.state {
++            State::Inactive { .. } => None,
++            State::Placeholder {
++                placeholder_context,
++                is_view_focused,
++                action_handler,
++            } => {
++                let tree = Tree::new(update_factory(), *is_view_focused);
++                let context = Context::new(
++                    placeholder_context.view.clone(),
++                    tree,
++                    Rc::clone(action_handler),
++                    placeholder_context.mtm,
++                );
++                let result = context.tree.borrow().state().focus().map(|node| {
++                    QueuedEvents::new(Rc::clone(&context), vec![focus_event(node.id())])
++                });
++                self.state = State::Active(context);
++                result
++            }
++            State::Active(context) => {
++                let mut event_generator = EventGenerator::new(context.clone());
++                let mut tree = context.tree.borrow_mut();
++                tree.update_and_proces
 ```
 
 ---
 
-### Incident Patch 2: `01563d73` (2026-12-10)
-**Commit Message**: fix(keychain): save and delete connection secrets off the main thread (#371)
+### Incident Patch 2: `cd992244` (2026-12-24)
+**Commit Message**: fix(sqlserver): page generated previews on pre-2012 servers (#479)
 
-## What changed
+Closes #468
 
-Fixes #369. On macOS a build's saved secrets live in one keychain item,
-and `Vaults::read` holds its mutex across the keychain call so parallel
-reads raise one access prompt. Reads already ran in the background, but
-saves and deletes ran on the main thread and took the same mutex. So
-while a Connect waited on the keychain prompt (every new nightly asks
-again, as builds are signed ad hoc), saving a connection with a typed
-password or removing one froze the app until the prompt was answered.
-Reproduced on 0.8.1 nightly: removing a connection beachballed and
-recovered the moment the prompt was answered.
+SQL Server 2008 R2 rejects the OFFSET clause on the first table preview.
+The driver now checks the product version once per session when it
+encounters a generated page. On pre-2012 servers it sends an ordered TOP
+query through the end of the requested page, discarding the earlier rows
+before feeding the grid or counting toward its cap. No extra column is
+added. User SQL and modern paging stay unchanged.
 
-Every secret read, write and delete now runs in order on one keychain
-worker thread:
+Deep pages on legacy servers transfer extra rows. The tab and history
+still display the generated OFFSET spelling. The translation applies in
+the driver and does not make pasted OFFSET SQL valid on older servers.
 
-- Reads keep their blocking signature and wait on the worker. They are
-only called from background threads, and a `debug_assert` keeps them off
-the main thread.
-- Writes and deletes return at once with a `Pending<T>` (a tokio
-oneshot) that the UI awaits, noting any failure. A late failure names
-its connection and no longer lands on another connection's open form.
-- FIFO order means a read asked for after a 
+### Verification
 
-**File**: `src/main.rs` (modified, +8/-0)
+- Reproduced OFFSET on a generated first page. Formatting and diff
+checks passed. The combined SQL Server and SQL tests passed 418 checks
+with 262 ignored.
+- Covered keyless probes, keyed ordering, filters, overflow, invalid SQL
+and the user-query boundary. Added a live test forcing the fallback on
+the CI SQL Server fixture. It expects IDs 11 and 12 with a two-row cap
+on page two.
+- No SQL Server 2008 R2 instance was available locally. The cloud proxy
+also blocked downloadin
+
+**File**: `docs/agents/engines.md` (modified, +7/-3)
 ```diff
-@@ -360,6 +360,14 @@ fn main() {
-                 }
-             })
-             .detach();
-+            // On the app rather than the workspace, which closing the window
-+            // has already released by the time that quits. Keychain changes
-+            // still queued get GPUI's quit timeout to finish in; one behind a
-+            // prompt nobody answers is lost.
-+            cx.on_app_quit(|_| async {
-+                let _ = store::keychain_settled().await;
-+            })
-+            .detach();
- 
-             cx.activate(true);
-         });
+@@ -749,9 +749,13 @@ Decided, and not to be re-litigated:
+   the first page waits for the structure (`Engine::pages_by_key`), and the
+   `(SELECT NULL)` is how `sql::unpaged` tells it from a user's sort. It
+   replaces only the `limit` node the parse tree locates, with the two integers
+-  read out of it; what runs, and what the tab shows, is the T-SQL. A user's own
+-  `TOP` or `[bracketed]` statement cannot be sorted from a header, for the
+-  grammar's reason.
++  read out of it. The tab shows that T-SQL. On SQL Server before 2012,
++  the driver rechecks the generated select without its paging trailer and
++  sends `TOP (m + n)` in place of `OFFSET … FETCH`. It drops the first
++  `m` rows as they arrive, before counting or streaming the page. This
++  costs extra traffic on deep pages but keeps the same ordering and columns.
++  A user's own `TOP` or `[bracketed]` statement cannot be sorted from a
++  header because the grammar cannot read it.
+ - **A SQL Server buffer is split a batch at a time** (`Buffer::for_engine`):
+   `GO` lines are separators never sent, `[names]` are quoted, a routine's body
+   runs to the end of its batch and a `BEGIN … END` block is never cut. A
 ```
 
-**File**: `src/store.rs` (modified, +76/-29)
+**File**: `src/db/mssql.rs` (modified, +195/-57)
 ```diff
-@@ -11,6 +11,7 @@ use crate::db::{
-     DbError, EditTarget, Engine, ExplainMode, Plugin, QueryResult, RelationKind, Row, SshTunnel,
-     Stopped, odbc_string,
- };
-+pub(crate) use secrets::Pending;
- use secrets::{Secret, SystemKeychain};
- 
- pub(crate) mod secrets;
-@@ -1514,11 +1515,16 @@ pub fn profile_id(name: &str, existing: &[String]) -> String {
- /// prompt, a locked keychain and a secret that is not text are failures: a
- /// blank password is valid, so none of them can be inferred from the connect
- /// attempt that would follow.
-+///
-+/// Waits for every change to the keychain asked for before it, and for a
-+/// prompt: never call it on the UI thread.
- pub fn password(profile_id: &str) -> Result<Option<String>, String> {
-     secret(Secret::Password, profile_id)
- }
- 
--pub fn set_password(profile_id: &str, password: &str) -> Result<(), String> {
-+/// Queued behind every keychain read and change asked for before it,
-+/// returning at once.
-+pub fn set_password(profile_id: &str, password: &str) -> Pending<()> {
-     set_secret(Secret::Password, profile_id, password)
- }
- 
-@@ -1528,7 +1534,7 @@ pub fn ssh_passphrase(profile_id: &str) -> Result<Option<String>, String> {
-     secret(Secret::SshPassphrase, profile_id)
- }
- 
--pub fn set_ssh_passphrase(profile_id: &str, passphrase: &str) -> Result<(), String> {
-+pub fn set_ssh_passphrase(profile_id: &str, passphrase: &str) -> Pending<()> {
-     set_secret(Secret::SshPassphrase, profile_id, passphrase)
- }
- 
-@@ -1538,41 +1544,72 @@ pub fn proxy_password(profile_id: &str) -> Result<Option<String>, String> {
-     secret(Secret::ProxyPassword, profile_id)
- }
- 
--pub fn set_proxy_password(profile_id: &str, password: &str) -> Result<(), String> {
-+pub fn set_proxy_password(profile_id: &str, password: &str) -> Pending<()> {
-     set_secret(Secret::ProxyPassword, profile_id, password)
- }
- 
- /// A profile that no longer has a proxy login keeps no proxy password: on the
- /// macOS vault one left behind holds the vault at a version older builds
--/// cannot read.
--pub fn delete_proxy_password(profile_id: &str) -> Result<(), String> {
--    let variant = variant_name()?;
--    let failed = |error: String| format!("Could not delete the proxy password: {error}");
--    if secrets::ONE_ITEM {
--        return secrets::VAULTS
--            .delete(&SystemKeychain, &variant, Secret::ProxyPassword, profile_id)
--            .map_err(failed);
--    }
--    match keychain_entry(Secret::ProxyPassword, &variant, profile_id)?.delete_credential() {
--        Ok(()) | Err(keyring::Error::NoEntry) => Ok(()),
--        Err(error) => Err(failed(error.to_string())),
--    }
-+/// cannot read. Queued as [`set_password`] is.
-+pub fn delete_proxy_password(profile_id: &str) -> Pending<()> {
-+    let profile_id = profile_id.to_string();
-+    queued(move || {
-+        let variant = variant_name()?;
-+        let failed = |error: String| format!("Could not delete the proxy password: {error}");
-+        if secrets::ONE_ITEM {
-+            return secrets::VAULTS
-+                .delete(
-+                    &SystemKeychain,
-+                    &variant,
-+                    Secret::ProxyPassword,
-+                    &profile_id,
-+                )
-+                .map_err(failed);
-+        }
-+        match keychain_entry(Secret::ProxyPassword, &variant, &profile_id)?.delete_credential() {
-+            Ok(()) | Err(keyring::Error::NoEntry) => Ok(()),
-+            Err(error) => Err(failed(error.to_string())),
-+        }
-+    })
- }
- 
--/// Every one of a profile's secrets.
-+/// Every one of a profile's secrets, queued as [`set_password`] is.
- pub fn delete_secrets(profile_id: &str) {
--    let Ok(variant) = variant_name() else {
--        return;
--    };
--    if secrets::ONE_ITEM {
--        secrets::VAULTS.forget(&SystemKeychain, &variant, profile_id);
--        return;
--    }
--    for kind in Secret::ALL {
--        if let Ok(entry) = keychain_entry(kind, &variant, profile_id) {
--            let _ = entry.delete_credential();
-+    let profile_id = profile_id.to_string();
-+    drop(queued(move || {
-+        let variant = variant_name()?;
-+        if secrets::ONE_ITEM {
-+            secrets::VAULTS.forget(&SystemKeychain, &variant, &profile_id);
-+            return Ok(());
-         }
--    }
-+        for kind in Secret::ALL {
-+            if let Ok(entry) = keychain_entry(kind, &variant, &profile_id) {
-+                let _ = entry.delete_credential();
-+            }
-+        }
-+        Ok(())
-+    }));
-+}
-+
-+/// Resolves once every keychain change asked for before it has run.
-+pub fn keychain_settled() -> Pending<()> {
-+    queued(|| Ok(()))
-+}
-+
-+/// `job` on the keychain worker, behind every read and change before it.
-+pub(crate) fn queued<T: Send + 'static>(
-+    job: impl FnOnce() -> Result<T, String> + Send + 'static,
-+) -> Pending<T> {
-+    let pending = secrets::WORKER.queue(job);
-+    // A job finds its lock file under HOME, which a test sets to its own only
-+    // until it returns, so a test waits for the job,
+@@ -216,17 +216,13 @@ SELECT
+     -- only the default would report that the user must supply a value the
+     -- server generates.
+     CASE
+-        WHEN p.is_identity = 1 THEN CONCAT(
+-            N'IDENTITY(',
+-            CAST(identity_column.seed_value AS nvarchar(40)), N',',
+-            CAST(identity_column.increment_value AS nvarchar(40)), N')'
+-        )
+-        -- `computed.definition` is null without `VIEW DEFINITION`, and `CONCAT`
+-        -- turns that into a silent `N'AS '`; say the definition is hidden instead.
+-        WHEN p.is_computed = 1 THEN CONCAT(
+-            N'AS ', COALESCE(computed.definition COLLATE DATABASE_DEFAULT, N'<hidden>'),
+-            CASE WHEN computed.is_persisted = 1 THEN N' PERSISTED' ELSE N'' END
+-        )
++        WHEN p.is_identity = 1 THEN N'IDENTITY('
++            + COALESCE(CAST(identity_column.seed_value AS nvarchar(40)), N'') + N','
++            + COALESCE(CAST(identity_column.increment_value AS nvarchar(40)), N'') + N')'
++        -- The definition is null without VIEW DEFINITION.
++        WHEN p.is_computed = 1 THEN N'AS '
++            + COALESCE(computed.definition COLLATE DATABASE_DEFAULT, N'<hidden>')
++            + CASE WHEN computed.is_persisted = 1 THEN N' PERSISTED' ELSE N'' END
+         ELSE COALESCE(default_constraint.definition COLLATE DATABASE_DEFAULT, N'')
+     END AS column_default,
+     -- The comment SSMS and most tools write; any other extended property is
+@@ -263,21 +259,17 @@ SELECT
+     CASE i.type
+         -- A clustered columnstore index has no key: every column is stored,
+         -- and none is worth naming.
+-        WHEN 5 THEN CONCAT(i.type_desc COLLATE DATABASE_DEFAULT, N' INDEX')
+-        -- A nonclustered columnstore index has no key either; what it has is
+-        -- the columns it stores, read the same way an INCLUDE list is.
+-        WHEN 6 THEN CONCAT(
+-            i.type_desc COLLATE DATABASE_DEFAULT, N' INDEX (', included.list, N')'
+-        )
+-        ELSE CONCAT(
+-            CASE WHEN i.is_unique = 1 THEN N'UNIQUE ' ELSE N'' END,
+-            i.type_desc COLLATE DATABASE_DEFAULT, N' INDEX (', keyed.list, N')',
+-            CASE WHEN included.list IS NULL THEN N''
+-                ELSE CONCAT(N' INCLUDE (', included.list, N')') END,
+-            CASE WHEN i.has_filter = 1
+-                THEN CONCAT(N' WHERE ', i.filter_definition COLLATE DATABASE_DEFAULT)
++        WHEN 5 THEN i.type_desc COLLATE DATABASE_DEFAULT + N' INDEX'
++        WHEN 6 THEN i.type_desc COLLATE DATABASE_DEFAULT + N' INDEX ('
++            + COALESCE(included.list, N'') + N')'
++        ELSE CASE WHEN i.is_unique = 1 THEN N'UNIQUE ' ELSE N'' END
++            + i.type_desc COLLATE DATABASE_DEFAULT + N' INDEX ('
++            + COALESCE(keyed.list, N'') + N')'
++            + CASE WHEN included.list IS NULL THEN N''
++                ELSE N' INCLUDE (' + included.list + N')' END
++            + CASE WHEN i.has_filter = 1
++                THEN N' WHERE ' + COALESCE(i.filter_definition COLLATE DATABASE_DEFAULT, N'')
+                 ELSE N'' END
+-        )
+     END AS definition,
+     CASE
+         WHEN i.is_primary_key = 1 THEN N'primary'
+@@ -331,11 +323,10 @@ ORDER BY i.name, CASE i.type WHEN 6 THEN ic.index_column_id ELSE ic.key_ordinal
+ const STRUCTURE_CONSTRAINTS_SQL: &str = "
+ SELECT
+     k.name AS object_name,
+-    CONCAT(
+-        CASE k.type WHEN 'PK' THEN N'PRIMARY KEY' ELSE N'UNIQUE' END,
+-        CASE WHEN {ddl} = 1 THEN N' ' + key_index.type_desc COLLATE DATABASE_DEFAULT ELSE N'' END,
+-        N' (',
+-        STUFF((
++    CASE k.type WHEN 'PK' THEN N'PRIMARY KEY' ELSE N'UNIQUE' END
++        + CASE WHEN {ddl} = 1 THEN N' ' + key_index.type_desc COLLATE DATABASE_DEFAULT ELSE N'' END
++        + N' ('
++        + COALESCE(STUFF((
+             SELECT N', ' + CAST({column} COLLATE DATABASE_DEFAULT
+                 + CASE WHEN {ddl} = 1 AND ic.is_descending_key = 1 THEN N' DESC' ELSE N'' END
+                 AS nvarchar(max))
+@@ -347,56 +338,55 @@ SELECT
+                 AND ic.is_included_column = 0
+             ORDER BY ic.key_ordinal
+             FOR XML PATH(''), TYPE
+-        ).value('.', 'nvarchar(max)'), 1, 2, N''),
+-        N')'
+-    ) AS definition
++        ).value('.', 'nvarchar(max)'), 1, 2, N''), N'')
++        + N')' AS definition
+ FROM sys.key_constraints AS k
+ JOIN sys.indexes AS key_index
+     ON key_index.object_id = k.parent_object_id AND key_index.index_id = k.unique_index_id
+ WHERE k.parent_object_id = {object}
+ UNION ALL
+ SELECT
+     f.name,
+-    CONCAT(
+-        N'FOREIGN KEY (',
+-        STUFF((
++    N'FOREIGN KEY ('
++        + COALESCE(STUFF((
+             SELECT N', ' + CAST({column} COLLATE DATABASE_DEFAULT AS nvarchar(max))
+             FROM sys.foreign_key_columns AS fc
+             JOIN sys.columns AS c
+                 ON c.object_id = fc.parent_object_id AND c.column_id = fc.parent_column_id
+             WHERE fc.constraint_object_id = f.object_id
+             ORDER BY fc.constraint_column_id
+             FOR XML PATH(''), TY
 ```
 
-**File**: `src/store/secrets.rs` (modified, +190/-4)
+**File**: `src/sql.rs` (modified, +10/-5)
 ```diff
-@@ -14,10 +14,14 @@
- use std::collections::BTreeMap;
- use std::fs::{self, File};
- use std::io;
-+use std::panic::{self, AssertUnwindSafe};
- use std::path::{Path, PathBuf};
--use std::sync::{Mutex, MutexGuard};
-+use std::pin::Pin;
-+use std::sync::{LazyLock, Mutex, MutexGuard, mpsc};
-+use std::task::{Context, Poll};
- 
- use serde::{Deserialize, Serialize};
-+use tokio::sync::oneshot;
- 
- use super::{data_root, passphrase_service, proxy_password_service};
- 
-@@ -34,8 +38,8 @@ pub(crate) trait Keychain {
+@@ -437,17 +437,22 @@ pub(crate) fn sql_paged(spec: &EngineSpec, statement: &str, key: &[String]) -> O
+     ))
  }
  
- /// Keychain Services, Secret Service or Credential Manager. On macOS a read
--/// can raise a prompt, for an item another build saved: run it off the UI
--/// thread.
-+/// can raise a prompt, for an item another build saved, and a change reads
-+/// before it writes: reach it only through [`WORKER`], never on the UI thread.
- pub(crate) struct SystemKeychain;
- 
- impl Keychain for SystemKeychain {
-@@ -61,6 +65,99 @@ impl Keychain for SystemKeychain {
-     }
- }
- 
-+type Job = Box<dyn FnOnce() + Send>;
-+
-+/// Every read, write and delete of this build's secrets, run one at a time on
-+/// a thread of its own, in the order they were asked for. A change returns
-+/// to its caller before it runs, so the UI thread never waits on the keychain
-+/// or on a prompt another read raised; a read asked for after it queues
-+/// behind it, so it still finds what the change wrote.
-+pub(crate) struct Worker {
-+    jobs: mpsc::Sender<Job>,
++/// The exact trailer `sql_paged` writes for SQL Server. Keep the order,
++/// including an implicit key, for a server that needs an older paging syntax.
++pub(crate) fn offset_fetch(statement: &str) -> Option<(&str, usize, usize)> {
++    let (head, tail) = statement.rsplit_once(" OFFSET ")?;
++    let (offset, tail) = tail.split_once(" ROWS FETCH NEXT ")?;
++    let rows = tail.strip_suffix(" ROWS ONLY")?;
++    Some((head, offset.parse().ok()?, rows.parse().ok()?))
 +}
 +
-+pub(crate) static WORKER: LazyLock<Worker> = LazyLock::new(Worker::start);
-+
-+const STOPPED: &str = "The keychain stopped answering.";
-+
-+impl Worker {
-+    pub(crate) fn start() -> Self {
-+        let (jobs, queue) = mpsc::channel::<Job>();
-+        // One that doesn't start drops `queue`, which fails every job sent.
-+        let _ = std::thread::Builder::new()
-+            .name(THREAD.into())
-+            .spawn(move || {
-+                for job in queue {
-+                    // A job that panics fails its own caller by dropping the
-+                    // reply; the ones queued behind it still run.
-+                    let _ = panic::catch_unwind(AssertUnwindSafe(job));
-+                }
-+            });
-+        Self { jobs }
-+    }
-+
-+    /// `job`'s result, once every job queued before it has run. Blocks for as
-+    /// long as those and a prompt take: never call it on the UI thread.
-+    pub(crate) fn wait<T: Send + 'static>(
-+        &self,
-+        job: impl FnOnce() -> Result<T, String> + Send + 'static,
-+    ) -> Result<T, String> {
-+        self.queue(job).block()
-+    }
-+
-+    /// `job` queued behind every job before it, returning at once.
-+    pub(crate) fn queue<T: Send + 'static>(
-+        &self,
-+        job: impl FnOnce() -> Result<T, String> + Send + 'static,
-+    ) -> Pending<T> {
-+        let (reply, answer) = oneshot::channel();
-+        let _ = self.jobs.send(Box::new(move || {
-+            let _ = reply.send(job());
-+        }));
-+        Pending(answer)
-+    }
-+}
-+
-+const THREAD: &str = "keychain";
-+
-+/// A job [`Worker::queue`]d, resolving to its result once it has run.
-+#[must_use = "a failed job is only reported through this"]
-+pub struct Pending<T>(oneshot::Receiver<Result<T, String>>);
-+
-+impl<T> Pending<T> {
-+    /// The result, blocking until the job has run. Not inside a Tokio
-+    /// runtime, which refuses to block.
-+    pub(crate) fn block(self) -> Result<T, String> {
-+        // On the worker's own thread it would wait on itself for good.
-+        debug_assert!(
-+            !matches!(std::thread::current().name(), Some("main" | THREAD)),
-+            "a keychain job waited on the UI thread or on the worker"
-+        );
-+        self.0
-+            .blocking_recv()
-+            .unwrap_or_else(|_| Err(STOPPED.into()))
-+    }
-+
-+    #[cfg(test)]
-+    fn try_take(&mut self) -> Option<Result<T, String>> {
-+        match self.0.try_recv() {
-+            Ok(result) => Some(result),
-+            Err(oneshot::error::TryRecvError::Empty) => None,
-+            Err(oneshot::error::TryRecvError::Closed) => Some(Err(STOPPED.into())),
-+        }
-+    }
-+}
-+
-+impl<T> Future for Pending<T> {
-+    type Output = Result<T, String>;
-+
-+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-+        Pin::new(&mut self.0)
-+            .poll(cx)
-+            .map(|result| result.unwrap_or_else(|_| Err(STOPPED.into())))
-+    }
-+}
-+
- /// What went wrong, and nothing else: a keyring error's own text can carry
- /// the account, which is named after the connection, and the `Ambiguous` one
- /// the matching items themselves.
-@@ -368,7 +465,9 @@ impl Vaults {
-         profile_id: &str,
-     ) -> Result<Option<String>, String> {
-         // Held across the keychain calls, so reads waiting on the first one's
--        // prompt don't each raise their own.
-+        // prompt don't each raise their own. The keychain worker already runs
-+        // the app's reads one at a time; this is for a caller that reaches
-+        // `Vaults` directly, as the tests and 
+ /// [`paged`] undone: the `LIMIT … OFFSET …` spelling back from the
+ /// `OFFSET … FETCH` one, so the preview that runs can be read by the same
+ /// parse that wrote it. Anything not in exactly the shape `paged` writes
+ /// comes back unchanged.
+ pub fn unpaged(statement: &str) -> String {
+     let unpage = || {
+-        let (head, tail) = statement.rsplit_once(" OFFSET ")?;
+-        let (offset, tail) = tail.split_once(" ROWS FETCH NEXT ")?;
+-        let rows = tail.strip_suffix(" ROWS ONLY")?;
+-        offset.parse::<usize>().ok()?;
+-        rows.parse::<usize>().ok()?;
++        let (head, offset, rows) = offset_fetch(statement)?;
+         // A sort the user asked for ends in its direction, never in a quoted
+         // key column, so one inside a filter's string literal is left alone.
+         let head = head
 ```
 
-**File**: `src/workspace/mod.rs` (modified, +18/-2)
+**File**: `src/workspace/objects.rs` (modified, +111/-1)
 ```diff
-@@ -1007,8 +1007,9 @@ impl Workspace {
-         })
-         .detach();
- 
--        // Finish writes synchronously: the process is going, and nothing
--        // would wait for background work to finish. The profiles only when a
-+        // Finish the buffers and profiles synchronously: the process is going,
-+        // and nothing would wait for background work to finish (the keychain's
-+        // queue alone is waited for, by `main`). The profiles only when a
-         // write is pending: written unasked, they would put this session's
-         // copy over one another instance saved since.
-         // Closing the one window quits, so it asks as Quit does.
-@@ -1125,6 +1126,21 @@ impl Workspace {
-         }
-     }
- 
-+    /// A note that may come long after it was asked for, about profile `id`
-+    /// or about none. On a form only when the form edits that profile: on
-+    /// another it would read as that one's error.
-+    pub(crate) fn note_later(&mut self, id: Option<&str>, message: String, cx: &mut Context<Self>) {
-+        if self.profile().is_none()
-+            && let Some(form) = &self.form
-+            && (id.is_none() || form.editing.as_deref() != id)
-+        {
-+            self.welcome_notice = Some(message);
-+            cx.notify();
-+            return;
-+        }
-+        self.note(message, cx);
-+    }
-+
-     pub(crate) fn note(&mut self, message: String, cx: &mut Context<Self>) {
-         if let Some(profile) = self.profile_mut() {
-             profile.session.notice = Some(message);
-```
-
-**File**: `src/workspace/profiles.rs` (modified, +80/-50)
-```diff
-@@ -633,21 +633,12 @@ impl Workspace {
-             recent_generation: 0,
-             session,
-         });
--        if let Some(password) = password
--            && let Err(message) = store::set_password(&id, &password)
--        {
--            self.note(message, cx);
--        }
--        if let Some(passphrase) = passphrase
--            && let Err(message) = store::set_ssh_passphrase(&id, &passphrase)
--        {
--            self.note(message, cx);
--        }
--        if let Some(password) = proxy_password
--            && let Err(message) = store::set_proxy_password(&id, &password)
--        {
--            self.note(message, cx);
--        }
-+        let saves = [
-+            password.map(|password| store::set_password(&id, &password)),
-+            passphrase.map(|passphrase| store::set_ssh_passphrase(&id, &passphrase)),
-+            proxy_password.map(|password| store::set_proxy_password(&id, &password)),
-+        ];
-+        self.note_keychain_failures(&id, saves.into_iter().flatten().collect(), cx);
-         self.remember_profiles(cx);
-         self.rebuild_connections(cx);
-         self.profiles.len() - 1
-@@ -1462,32 +1453,25 @@ impl Workspace {
- 
-         // Only what was typed. A blank field is not an instruction to forget the
-         // stored password.
--        if let Some(password) = password
--            && let Err(message) = store::set_password(id, &password)
--        {
--            self.note(message, cx);
--        }
--        if let Some(passphrase) = passphrase
--            && let Err(message) = store::set_ssh_passphrase(id, &passphrase)
--        {
--            self.note(message, cx);
--        }
--        if let Some(password) = proxy_password
--            && let Err(message) = store::set_proxy_password(id, &password)
--        {
--            self.note(message, cx);
--        }
-+        let mut saves: Vec<_> = [
-+            password.map(|password| store::set_password(id, &password)),
-+            passphrase.map(|passphrase| store::set_ssh_passphrase(id, &passphrase)),
-+            proxy_password.map(|password| store::set_proxy_password(id, &password)),
-+        ]
-+        .into_iter()
-+        .flatten()
-+        .collect();
-         // After the write: a delete cannot be undone, and a profiles.toml that
-         // failed to save, or was skipped as unreadable, still names the proxy
-         // user the password was for.
-         if self.remember_profiles(cx)
-             && !self.store_unreadable
-             && orphaned_proxy_password
-             && !held_by_unavailable(id, &self.unavailable)
--            && let Err(message) = store::delete_proxy_password(id)
-         {
--            self.note(message, cx);
-+            saves.push(store::delete_proxy_password(id));
-         }
-+        self.note_keychain_failures(id, saves, cx);
-         // The name is the row's label.
-         self.rebuild_connections(cx);
- 
-@@ -2393,8 +2377,7 @@ impl Workspace {
-                 // Nothing new to place, so nothing to ask: the summary says
-                 // what was skipped and why.
-                 if fresh == 0 {
--                    let summary = workspace.add_imported(source, report, None, window, cx);
--                    return workspace.note(summary, cx);
-+                    return workspace.add_imported(source, report, None, window, cx);
-                 }
-                 // The question takes the reading line's place, as a summary
-                 // would.
-@@ -2417,27 +2400,27 @@ impl Workspace {
-         let Some(pending) = self.pending_import.take() else {
+@@ -430,6 +430,40 @@ impl Workspace {
+         else {
              return;
          };
--        let summary =
--            self.add_imported(pending.source, pending.report, pending.project, window, cx);
--        self.note(summary, cx);
-+        self.add_imported(pending.source, pending.report, pending.project, window, cx);
-     }
- 
--    /// Returns the summary line.
-+    /// Notes the summary line once the keychain has answered for every
-+    /// password, so it can name one that never reached it.
-     fn add_imported(
-         &mut self,
-         source: Source,
-         report: import::Report,
-         project: Option<String>,
-         window: &mut Window,
-         cx: &mut Context<Self>,
--    ) -> String {
-+    ) {
-         let had_none = self.profiles.is_empty();
-         let mut ids = Vec::new();
-         let mut added = import::Report {
-             skipped: report.skipped,
-             notes: report.notes,
-             ..import::Report::default()
-         };
-+        let mut saves = Vec::new();
-         for mut imported in report.imported {
-             if import::already_have(
-                 self.profiles.iter().map(|profile| &profile.config),
-@@ -2480,22 +2463,20 @@ impl Workspace {
-             );
-             if let Some(password) = password {
-                 let profile = &mut self.profiles[index];
--                if let Err(message) = store::set_password(&profile.id, &password)
--                    && !added.notes.contains(&message)
--                {
--                    added.
-```
-
-**File**: `src/workspace/stable_import.rs` (modified, +29/-20)
-```diff
-@@ -109,7 +109,9 @@ impl Workspace {
- 
-     /// For the import this launch put in place, once its window is up: on
-     /// macOS each password can raise a Keychain prompt, which then has the
--    /// app behind it. Off this thread, as each read can wait on one.
-+    /// app behind it. On the keychain worker, as each read can wait on one,
-+    /// and queued from here, so a read asked for after this waits for what it
-+    /// copies.
-     ///
-     /// Then connects `then_connect`, the profile the launch held back from
-     /// connecting until its password was here, unless the user has taken it
-@@ -128,9 +130,7 @@ impl Workspace {
-                 .find(|profile| &profile.id == id)
-                 .map(|profile| profile.generation)
-         });
--        let failed = spawn_blocking(cx.background_executor(), move || {
--            copy_saved_passwords(secrets)
--        });
-+        let failed = copy_saved_passwords(secrets);
-         cx.spawn(async move |workspace, cx| {
-             let failed = failed.await;
-             _ = workspace.update(cx, |workspace, cx| {
-@@ -353,22 +353,31 @@ impl Workspace {
-     }
- }
- 
--/// The saved passwords the import brought, from stable's services
--/// into this build's. Returns the names of the connections one didn't come
--/// across for: every one, when the services can't even be named, which
--/// leaves them to try again at the next launch.
--fn copy_saved_passwords(secrets: SecretsClaim) -> Vec<String> {
--    match Services::stable().and_then(|stable| Ok((stable, Services::this_build()?))) {
--        Ok((stable, here)) => {
--            stable_import::copy_pending_secrets(secrets, &stable, &here, &SystemKeychain, &VAULTS)
--        }
--        Err(error) => {
-+/// The saved passwords the import brought, from stable's services into this
-+/// build's, queued on the keychain worker. Resolves to the names of the
-+/// connections one didn't come across for: every one, when the services
-+/// can't even be named, which leaves them to try again at the next launch.
-+fn copy_saved_passwords(secrets: SecretsClaim) -> impl Future<Output = Vec<String>> {
-+    let names: Vec<String> = secrets
-+        .connections
-+        .iter()
-+        .map(|connection| connection.name().to_string())
-+        .collect();
-+    let copied = store::queued(move || {
-+        let stable = Services::stable()?;
-+        let here = Services::this_build()?;
-+        Ok(stable_import::copy_pending_secrets(
-+            secrets,
-+            &stable,
-+            &here,
-+            &SystemKeychain,
-+            &VAULTS,
-+        ))
-+    });
-+    async move {
-+        copied.await.unwrap_or_else(|error| {
-             tracing::warn!("saved passwords could not be imported: {error}");
--            secrets
--                .connections
--                .iter()
--                .map(|connection| connection.name().to_string())
--                .collect()
--        }
-+            names
-+        })
-     }
- }
-```
-
----
-
-### Incident Patch 3: `0c714e48` (2026-11-27)
-**Commit Message**: fix(grid): preserve horizontal scroll when sorting streamed rows (#339)
-
-## Summary
-
-Sorting a wide table in Data view keeps the same columns visible when
-rows arrive in batches. The grid restores the horizontal scroll position
-when the first result set has the same columns in the same order. Later
-batches keep the current position if the user scrolls while rows are
-loading.
-
-Fixes #338.
-
-## Verification
-
-- `cargo fmt --check` and `cargo clippy --locked --all-targets -- -D
-warnings` passed.
-- `cargo test --locked` passed with 2,972 tests and 608 ignored,
-including the new regression test among the passing tests.
-- On macOS with PostgreSQL 16.16, I scrolled a 36-column table to
-`metric_13` and clicked its header to sort ascending. In 0.8.0 the grid
-jumped back to `id`. With the fix, `metric_13` stayed visible while rows
-streamed in and after all 1,000 rows loaded.
-- The full database-backed `live_*` suite was outside this verification.
-
-## Screenshots
-
-Before the fix, the grid returns to the leftmost columns after sorting.
-<img width="1600" height="1118" alt="Data view showing id at the left
-edge after sorting by metric_13"
-src="https://github.com/user-attachments/assets/879c400a-93
-
-**File**: `src/workspace/queries.rs` (modified, +51/-2)
-```diff
-@@ -2751,7 +2751,8 @@ impl Workspace {
-         let feed = (!keep_rows && !kept && streams && explaining.is_none()).then(Feed::default);
-         if let Some(feed) = feed.clone() {
-             let (id, results, lane) = (id.clone(), results.clone(), lane.clone());
--            let (names, widths, column_view) = (shown.0.clone(), shown.1.clone(), shown.4.clone());
-+            let (names, widths, horizontal, column_view) =
-+                (shown.0.clone(), shown.1.clone(), shown.3, shown.4.clone());
-             cx.spawn(async move |workspace, cx| {
-                 loop {
-                     cx.background_executor()
-@@ -2769,7 +2770,7 @@ impl Workspace {
-                         // draw, not the grid's. Only when something arrived:
-                         // the clock has a tick of its own.
-                         let began = results.read(cx).delegate().streamed_set();
--                        if running && pour(&feed, &results, mode, engine, (&names, &widths, &column_view), cx) {
-+                        if running && pour(&feed, &results, mode, engine, (&names, &widths, &column_view), horizontal, cx) {
-                             // The first arrival reveals the stream; a later
-                             // explicit hide lasts until the run completes.
-                             if began.is_none()
-@@ -3523,6 +3524,7 @@ impl Workspace {
-                                         mode,
-                                         engine,
-                                         (names, widths, column_view),
-+                                        shown.3,
-                                         cx,
-                                     );
-                                     let (mut rows, streamed_columns) =
-@@ -4571,6 +4573,7 @@ fn pour(
-     mode: Mode,
-     engine: Engine,
-     (names, widths, column_view): (&[String], &[ColumnWidth], &ColumnView),
-+    horizontal: gpui::Point<gpui::Pixels>,
-     cx: &mut App,
- ) -> bool {
-     let fed = feed.take();
-@@ -4597,6 +4600,10 @@ fn pour(
-                 .with_column_view(&column_view)
-                 .streaming(fed.set);
-             table.refresh(cx);
-+            // Later batches keep any scroll the user has made while fetching.
-+            if fed.set == 1 && table.delegate().layout().0 == names {
-+                table.horizontal_scroll_handle.set_offset(horizontal);
++        // Keep the displayed page and controls together when metadata failed.
++        // An unknown key is different from a successfully read keyless table.
++        if connected
++            && page_needs_structure(profile.config.target(), structure, new_offset, &new_sort)
++        {
++            // The snapshot still shows the old page. A page turn cannot
++            // commit an offset until the pending metadata request succeeds.
++            // A refresh of the current page resumes on metadata arrival.
++            if matches!(structure, StructureState::Loading) {
++                if *offset != new_offset {
++                    self.note(
++                        "Wait for the table structure before changing pages.".into(),
++                        cx,
++                    );
++                }
++                return;
 +            }
-         } else if table.delegate().result().columns != fed.columns {
-             table.delegate_mut().set_column_types(fed.columns);
-             typed = true;
-@@ -5005,6 +5012,48 @@ pub(super) fn answered(
++            *stale = false;
++            let message = "Could not load the table key. Refresh the structure or choose a server sort before changing pages.";
++            match refuse(query, message) {
++                Some(note) => self.note(note, cx),
++                None => cx.notify(),
++            }
++            return;
++        }
++        // A deferred refresh may restore its rows on Cancel only while they
++        // still describe this request. A page turn can arrive before the key.
++        if *filter != new_filter
++            || *sort != new_sort
++            || *limit != new_limit
++            || *offset != new_offset
++        {
++            *stale = false;
++        }
+         *filter = new_filter;
+         *sort = new_sort;
+         *limit = new_limit;
+@@ -461,7 +495,15 @@ impl Workspace {
+             // connection is not open. A reconnect reloads the tab in front,
+             // and any other on its next visit. `stale` is left for the run the
+             // structure's arrival makes, which is this one, deferred.
+-            StructureState::Loading if engine.pages_by_key() && connected => return,
++            StructureState::Loading if engine.pages_by_key() && connected => {
++                // When the profile is in the background at completion,
++                // load_relation must still see a request to run on return.
++                // Only an unchanged refresh can retain a completed snapshot.
++                if !*stale && matches!(query, QueryState::Complete { .. }) {
++                    *query = QueryState::Idle;
++                }
++                return;
++            }
+             _ => Vec::new(),
+         };
+ 
+@@ -1517,6 +1559,23 @@ impl Workspace {
+         if !routed.is_available() {
+             return;
+         }
++        // On a retry, defer the current page exactly as on its first load.
++        // The completion handler will resume it once, even after a failure.
++        if let Some(ObjectBody::Relation {
++            structure,
++            offset,
++            sort,
++            ..
++        }) = profile
++            .session
++            .objects
++            .iter_mut()
++            .find(|tab| tab.id == id)
++            .map(|tab| &mut tab.body)
++            && page_needs_structure(profile.config.target(), structure, *offset, sort)
++        {
++            *structure = StructureState::Loading;
++        }
+         let profile_id = profile.id.clone();
+         let generation = profile.generation;
+         // Numbered across tabs and refreshes: a refresh forgets what was asked
+@@ -3455,12 +3514,63 @@ fn relation_kind_label(kind: RelationKind) -> &'static str {
+     }
+ }
+ 
++/// A failed metadata read must not turn an unsorted page turn into a
++/// different arbitrary prefix. Keep the first preview available for diagnosis.
++fn page_needs_structure(
++    target: crate::db::Target,
++    structure: &StructureState,
++    offset: usize,
++    sort: &[SortKey],
++) -> bool {
++    target == crate::db::Target::built_in(crate::db::Engine::SqlServer)
++        && offset > 0
++        && sort.is_empty()
++        && matches!(
++            structure,
++            StructureState::Loading | StructureState::Failed(_)
++        )
++}
++
+ #[cfg(test)]
  mod tests {
      use super::*;
  
-+    #[gpui::test]
-+    fn the_first_streamed_set_restores_horizontal_scroll(cx: &mut gpui::TestAppContext) {
-+        cx.add_empty_window().update(|window, cx| {
-+            let results = cx.new(|cx| TableState::new(ResultGrid::empty(), window, cx));
-+            let names = ["metric".to_owned()];
-+            let column_view = ColumnView::default();
-+            let layout = (&names[..], &[][..], &column_view);
-+            let previous = gpui::point(gpui::px(-240.), gpui::px(0.));
-+            let scrolled = gpui::point(gpui::px(-120.), gpui::px(0.));
-+            let feed = Feed::default();
-+            let column = db::Column {
-+                name: names[0].clone(),
-+                data_type: None,
-+            };
-+            let pour_batch = |cx: &mut App| {
-+                pour(
-+                    &feed,
-+                    &results,
-+                    Mode::ReadOnly,
-+                    Engine::Postgres,
-+                    layout,
-+                    previous,
-+                    cx,
-+                );
-+            };
-+            feed.begin(vec![column.clone()]);
+     use crate::db::{Routine, RoutineKind, Schema};
+ 
++    #[test]
++    fn a_failed_sql_server_key_lookup_cannot_silently_page_an_arbitrary_prefix() {
++        use crate::db::{Engine, Target};
++        let server = Target::built_in(Engine::SqlServer);
++        let failed = StructureState::Failed("permission denied".into());
++        assert!(page_needs_structure(server, &failed, 10, &[]));
++        assert!(page_needs_structure(
++            server,
++            &StructureState::Loading,
++            10,
++            &[]
++        ));
++        let sort = [SortKey {
++            expression: "id".into(),
++            ascending: true,
++        }];
++        assert!(!page_needs_structure(server, &failed, 10, &sort));
++        assert!(!page_needs_structure(
++            server,
++            &Structure
+```
+
+---
+
+### Incident Patch 3: `78d0a8a0` (2026-12-24)
+**Commit Message**: fix(grid): reveal the horizontal scrollbar on mouse hover (#484)
+
+Closes #410.
+
+With auto-hiding scrollbars, a wide table can leave mouse users with no
+visible way to reach columns off screen. Hovering the dedicated bottom
+gutter now reveals the horizontal scrollbar and lets a click on the
+track move the grid. The always-visible preference and vertical
+scrolling stay unchanged.
+
+## Verification
+
+222 focused checks passed locally with the PostgreSQL environment
+variables used by Linux CI. The new regression uses a wide SQLite table
+at 960 × 720, checks that it overflows, then moves the mouse to the idle
+track and clicks without a wheel or key event. The horizontal offset
+changes. Formatting checks passed.
+
+## Desktop checks
+
+On Linux, clicking the horizontal track of a 24-column SQLite table
+reached the final column, archived. Dragging back and selecting row 21
+above the gutter worked, as did vertical wheel scrolling. The auto-hide
+test passed three more times. Linux normally shows the scrollbar, so the
+headless regression explicitly sets auto-hide. Physical macOS
+verification is outstanding.
+
+Clippy passed with warnings denied.
+
+**File**: `src/workspace/e2e.rs` (modified, +31/-0)
+```diff
+@@ -14429,6 +14429,37 @@ fn a_service_launch_does_not_reuse_a_profiles_explicit_port(cx: &mut TestAppCont
+     });
+ }
+ 
++#[cfg(debug_assertions)]
++#[gpui::test]
++fn hovering_the_idle_horizontal_track_lets_a_mouse_reach_more_columns(cx: &mut TestAppContext) {
++    use gpui_component::scroll::{ScrollbarHandle as _, ScrollbarMode};
 +
-+            pour_batch(cx);
-+            let handle = results.read(cx).horizontal_scroll_handle.clone();
-+            assert_eq!(handle.offset(), previous);
++    store::tests::with_home(|| {
++        let (workspace, cx) = launch_on_sqlite_holding(
++            cx,
++            "create table wide as select 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24;",
++        );
++        cx.executor().allow_parking();
++        cx.simulate_resize(gpui::size(gpui::px(960.), gpui::px(720.)));
++        cx.update(|_, cx| gpui_component::Theme::set_scrollbar_mode(ScrollbarMode::Scrolling, cx));
++        let id = open_own_table(&workspace, cx, "wide");
++        let grid = relation_grid(&workspace, cx, id);
++        let scroll = grid.read_with(cx, |grid, _| grid.horizontal_scroll_handle.clone());
++        assert_eq!(scroll.offset().x, gpui::px(0.));
 +
-+            handle.set_offset(scrolled);
-+            feed.push(Row::new([Some("1")]).unwrap());
-+            pour_batch(cx);
-+            assert_eq!(handle.offset(), scrolled);
++        // No keystroke or wheel event to wake the scrollbar first.
++        let track = cx.debug_bounds("table-scrollbar-horizontal").unwrap();
++        assert!(scroll.content_size().width > track.size.width);
++        let at = gpui::point(track.right() - gpui::px(5.), track.center().y);
++        cx.simulate_mouse_move(at, None, gpui::Modifiers::default());
++        settle(cx);
++        cx.simulate_click(at, gpui::Modifiers::default());
++        settle(cx);
++        assert!(scroll.offset().x < gpui::px(0.));
++        quit(workspace, cx);
++    });
++}
 +
-+            feed.begin(vec![column]);
-+            pour_batch(cx);
-+            assert_eq!(handle.offset(), scrolled);
-+        });
-+    }
-+
-     fn verification() -> Verification {
-         let step = |kind| db::VerifiedStep {
-             sql: String::new(),
+ #[cfg(debug_assertions)]
+ #[gpui::test]
+ fn result_grid_scrollbars_stay_outside_the_viewport(cx: &mut TestAppContext) {
+```
+
+**File**: `vendor/gpui-component/src/table/state.rs` (modified, +20/-4)
+```diff
+@@ -9,7 +9,7 @@ use crate::{
+     },
+     h_flex,
+     menu::{ContextMenuExt, PopupMenu},
+-    scroll::{ScrollableMask, Scrollbar},
++    scroll::{ScrollableMask, Scrollbar, ScrollbarMode},
+     v_flex,
+ };
+ use gpui::{
+@@ -2540,15 +2540,29 @@ where
+             )
+     }
+ 
+-    fn render_horizontal_scrollbar(&self, right_gutter: Pixels) -> impl IntoElement {
++    fn render_horizontal_scrollbar(
++        &self,
++        right_gutter: Pixels,
++        mode: ScrollbarMode,
++    ) -> impl IntoElement {
++        // dbdelve patch: a mouse without sideways scrolling needs to be able
++        // to wake the hidden bar from its gutter. Keep the OS's Always setting.
++        let mode = match mode {
++            ScrollbarMode::Scrolling => ScrollbarMode::Hover,
++            other => other,
++        };
+         div()
+             .absolute()
+             .debug_selector(|| "table-scrollbar-horizontal".into())
+             .left(self.fixed_head_cols_bounds.size.width)
+             .right(right_gutter)
+             .bottom_0()
+             .h(Scrollbar::width())
+-            .child(Scrollbar::horizontal(&self.horizontal_scroll_handle).viewport_from_layout())
++            .child(
++                Scrollbar::horizontal(&self.horizontal_scroll_handle)
++                    .mode(mode)
++                    .viewport_from_layout(),
++            )
+     }
+ }
+ 
+@@ -2781,7 +2795,9 @@ where
+             })
+             .when(!window.is_inspector_picking(cx), |this| {
+                 this.when(show_horizontal, |this| {
+-                    this.child(self.render_horizontal_scrollbar(right_gutter))
++                    this.child(
++                        self.render_horizontal_scrollbar(right_gutter, cx.theme().scrollbar_mode),
++                    )
+                 })
+                 .when(reserve_right_gutter && rows_count > 0, |this| {
+                     this.child(self.render_vertical_scrollbar(bottom_gutter))
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #372** (2026-12-11): feat(help): About dialog and Check for Updates (@ShayanAbbas1)
-- **PR #371** (2026-12-10): fix(keychain): save and delete connection secrets off the main thread (@ShayanAbbas1)
-- **PR #370** (2026-12-10): fix(release): start on Windows machines with a pre-14.40 C++ runtime (@ShayanAbbas1)
-- **PR #367** (2026-12-08): feat(explorer): total size on category headers and counts beside the name (@ShayanAbbas1)
-- **PR #366** (2026-12-08): fix(mysql): open Structure on MySQL before 5.7.6 (@ShayanAbbas1)
-- **PR #362** (closed): refactor(ssm): move SSM forwarding into the ssm-tunnel crate (@enkhjile)
+- **PR #484** (2026-12-24): fix(grid): reveal the horizontal scrollbar on mouse hover (@ShayanAbbas1)
+- **PR #480** (2026-12-24): chore(mysql): update driver to honor verify-ca (@AObuchow)
+- **PR #479** (2026-12-24): fix(sqlserver): page generated previews on pre-2012 servers (@ShayanAbbas1)
+- **PR #477** (2026-12-24): fix(macos): preserve Touch Bar observers when detaching AccessKit (@ShayanAbbas1)
+- **PR #476** (2026-12-24): fix(grid): show group separators in cells and the row panel (@ShayanAbbas1)
+- **PR #473** (2026-12-23): fix(theme): make the Linux window frame solid on every theme (@Ali-Karaki)
 
 ---
 
@@ -3629,34 +3704,26 @@ src="https://github.com/user-attachments/assets/879c400a-93
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release): start on Windows machines with a pre-14.40 C++ runtime
+## X. macos): preserve Touch Bar observers when detaching AccessKit
 
 **RULE**:
-When implementing operations in `.cargo/config.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fcb91ac1`: release): start on Windows machines with a pre-14.40 C++ runtime. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cbbd233d`: macos): preserve Touch Bar observers when detaching AccessKit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.cargo/config.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Bundled DuckDB is the only C++ in the build, and it links the system's
-# MSVCP140.dll. MSVC's STL from Visual Studio 17.10 on makes `std::mutex`'s
-# constructor constexpr, and a runtime older than 14.40 (still common in
-# System32) faults on the first lock of a mutex built that way, so the app
-# dies at launch (#368). Microsoft's escape hatch keeps the old constructor,
-# which every 14.x runtime handles. Needed for as long as the installer
-# relies on whatever runtime the machine already has.
-#
-# The hyphenated spelling, because `cc` joins it with the underscored one,
-# `TARGET_CXXFLAGS` and `CXXFLAGS`: a builder's own flags in any of those add
-# to the define instead of displacing it, as an `[env]` entry would.
-[env]
-"CXXFLAGS_x86_64-pc-windows-msvc" = "/D_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR"
-"CXXFLAGS_aarch64-pc-windows-msvc" = "/D_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR"
+      - *vendor-changed
+      # The patched adapter has a main-thread AppKit test harness outside
+      # the default workspace members.
+      - name: AccessKit view lifecycle
+        if: steps.vendor.outputs.changed == 'true'
+        run: cargo test --locked -p accesskit_macos --test integration
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3666,7 +3733,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fcb91ac1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cbbd233d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -21728,3 +21728,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-4b` | `https://huggingface.co/Qwen/Qwen3-4B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-24T23:29:44.079Z |
 | `learn-github-nativescript-nativescript` | `https://github.com/NativeScript/NativeScript` | `cfc46817` | Multi-dimensional audit evidence | 2026-12-24T23:29:51.868Z |
 | `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `99ed9a2b` | Multi-dimensional audit evidence | 2026-12-24T23:30:00.650Z |
+| `learn-huggingface-conwayresearch-underdog-saluki-27b-1-0` | `https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-24T23:42:51.146Z |
+| `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `00fc6507` | Multi-dimensional audit evidence | 2026-12-24T23:42:53.435Z |
+| `learn-github-linkwarden-linkwarden` | `https://github.com/linkwarden/linkwarden` | `03ef7b7f` | Multi-dimensional audit evidence | 2026-12-24T23:42:57.964Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `1332d9f7` | Multi-dimensional audit evidence | 2026-12-24T23:43:01.706Z |
+| `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `49cab699` | Multi-dimensional audit evidence | 2026-12-24T23:43:05.681Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `6f6502ce` | Multi-dimensional audit evidence | 2026-12-24T23:43:07.316Z |

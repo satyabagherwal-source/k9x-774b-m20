@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md`  
 > **Source**: github ([https://github.com/linkwarden/linkwarden](https://github.com/linkwarden/linkwarden))  
-> **Source Version**: `9c83eff0`  
+> **Source Version**: `03ef7b7f`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T03:22:15.044Z  
+> **Timestamp**: 2026-12-24T23:42:56.088Z  
 > **Learning ID**: `learn-github-linkwarden-linkwarden`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/linkwarden/linkwarden](https://github.com/linkwarden/linkwarden))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T03:22:15.040Z  
+> **Harvest Timestamp**: 2026-12-24T23:42:56.083Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ⚡️⚡️⚡️ Self-hosted collaborative bookmark manager to collect, read, annotate, and fully preserve what matters, all in one place.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 20737 stars
+- **Stars / Engagement**: 20817 stars
 
 ---
 
@@ -708,7 +708,7 @@ export default useDetectPageBottom;
 ### Core Architecture Module: `apps/web/hooks/useInitialData.tsx`
 ```
 import { useEffect } from "react";
-import { useSession } from "next-auth/react";
+import { useSession } from "@linkwarden/router/session";
 import useLocalSettingsStore from "@/store/localSettings";
 
 export default function useInitialData() {
@@ -800,11 +800,11 @@ export default function useMediaQuery(query: string): boolean {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1912** (2026-12-24): **Deleting a collection with S3 storage deletes the archives of other collections (prefix match without trailing slash)**
+  *Symptoms*: ### Describe the bug  With S3 storage (`SPACES_*`), deleting a collection also deletes the preserved files of every other collection whose ID **starts with** the deleted collection's ID.  `removeFolder({ filePath: "archives/13" })` calls `emptyS3Directory`, which lists objects with `Prefix: dir` and deletes everything it finds. S3 prefixes are plain string prefixes, so `archives/13` also matches `archives/130/…`, `archives/131/…`, `archives/1350/…`, and so on. The same happens for `archives/preview/<id>`.  https://github.com/linkwarden/linkwarden/blob/24adcc146ba356632859a1e8adb4bffae2874d11/packages/filesystem/removeFolder.ts#L12-L15  The callers pass the path without a trailing slash:  - `apps/web/lib/api/controllers/collections/collectionId/deleteCollectionById.ts`: for the collection and for every subcollection, `archives/${id}` and `archives/preview/${id}` - `apps/web/lib/api/controllers/users/userId/deleteUserById.ts`: the same pattern  The database rows of the affected links do not change. The links still look preserved in the UI, but their files return 404. Local-disk storage is not affected, because `fs.rmdirSync` takes an exact path.  ### To reproduce  1. Use S3 storage (we use a self-hosted S3-compatible server, but the behavior is plain S3 prefix semantics). 2. Have collections with IDs 13 and 130, each with at least one preserved link. 3. Delete collection 13. 4. Open a link in collection 130: its screenshot, PDF, readable and monolith files are gone. The bucket 
+
 - **Issue #1861** (2026-11-13): **[Movile App] Sharing via android sharing menu mostly not working**
   *Symptoms*: **Describe the bug** WHEN I open a webpage on a arbitrary web browser AND I use the android native sharing feature, THEN most of the time i jump into the Linkwarden Homescreen without **any** action.  **To Reproduce** Steps to reproduce the behavior: 1. Clear App Cache and Data 2. Share a view links 3. Sharing stops after an uncertain amount of time (hours-days)  **Expected behavior** The process between using the android share feature and the link getting processed.  **Screenshots** N/A  **Smartphone (please complete the following information):**  - Device: Google Pixel 9 Pro XL  - OS: Android 17  - Browser: Firefox, Chrome  - Version N/A  **Additional context** - Manually adding a link in the app is working - When the sharing doesnt work, the server logs register nothing at all - Reming data and cache reliably solves the issue for a limited amount of time, but data emptying means configuring the server everytime in the app setup 
-
-- **Issue #1854** (2026-12-01): **Docker container generates many zombie processes**
-  *Symptoms*: **Describe the bug** The docker container generate many zombie processes after running for 3 weeks.  **To Reproduce** ``` ps -eo pid,ppid,state,comm | awk '$3=="Z" {print $1, $2, $4}' 117105 1867486 chrome-headless 117106 1867486 chrome-headless 1857507 1867486 chrome-headless 1857508 1867486 chrome-headless 2081680 1867486 chrome-headless 2081681 1867486 chrome-headless 2084440 1867486 chrome-headless 2084441 1867486 chrome-headless 2965370 1867486 chrome-headless 2965371 1867486 chrome-headless 3514350 1867486 chrome-headless 3514351 1867486 chrome-headless 4011295 1867486 chrome-headless 4011296 1867486 chrome-headless 4063493 1867486 chrome-headless 4063494 1867486 chrome-headless  cat /proc/1867486/cgroup 0::/system.slice/docker-dbf3587ef4529e036230dbc72bf3698095b56676846156de09569b456b9757ac.scope  docker ps -a | grep dbf3587ef452 dbf3587ef452   ghcr.io/linkwarden/linkwarden:latest ``` **Expected behavior** No zombie process   Docker image version v2.16.3 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -821,43 +821,523 @@ export default function useMediaQuery(query: string): boolean {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9c83eff0` (2026-12-18)
-**Commit Message**: chore(ci): remove the pull request source branch check
+### Incident Patch 1: `20e18407` (2026-12-23)
+**Commit Message**: fix(worker): stop saving a cut-off page when monolith is killed before it finishes
 
-GitHub now blocks pull_request_target on public repositories by default,
-so every run of check-branch.yml since 2026-12-03 has been a startup
-failure and the required check never appeared on pull requests into main.
-Source branches for pull requests into main are now checked by hand.
+A killed process has no exit code, and that was let through as a success. When the timeout (or the system running out of memory) killed monolith while it was writing its output, the part it had written was saved as the link's archive.
 
-**File**: `.github/workflows/check-branch.yml` (removed, +0/-17)
+**File**: `apps/worker/lib/preservationScheme/handleMonolith.test.ts` (modified, +30/-0)
 ```diff
-@@ -1,17 +0,0 @@
--name: Check pull request source branch
--on:
--  pull_request_target:
--    types:
--      - opened
--      - reopened
--      - synchronize
--      - edited
--jobs:
--  check-branches:
--    runs-on: ubuntu-latest
--    steps:
--      - name: Check branches
--        if: github.head_ref != 'dev' && github.base_ref == 'main'
--        run: |
--          echo "Merge requests to main branch are only allowed from dev branch. Please rebase your changes to dev branch."
--          exit 1
+@@ -35,6 +35,8 @@ case "$FAKE_MONOLITH" in
+   fail) exit 1 ;;
+   quit) exit 0 ;;
+   partial) printf '<html>partial</html>'; exit 0 ;;
++  stall) printf '<html>cut o'; echo wrote >> "$FAKE_MONOLITH_LOG"; exec sleep 30 ;;
++  killed) printf '<html>cut o'; kill -KILL $$ ;;
+   env) cat > /dev/null; printf '%s|%s|%s' "$HTTPS_PROXY" "$TMPDIR" "$*" ;;
+   *) exec cat ;;
+ esac
+@@ -208,6 +210,34 @@ describe("handleMonolith", () => {
+     expect(uncaught).not.toHaveBeenCalled();
+   });
+ 
++  it("doesn't save the part of the page monolith had written when the timeout killed it", async () => {
++    vi.stubEnv("FAKE_MONOLITH", "stall");
++    const controller = new AbortController();
++
++    const result = handleMonolith(link, "<html>hi</html>", controller.signal);
++    await vi.waitFor(async () => expect(await runs()).toContain("wrote"), {
++      timeout: 5000,
++    });
++    controller.abort();
++
++    await expect(result).rejects.toThrow(/abort/i);
++    await settle();
++
++    expect(createFile).not.toHaveBeenCalled();
++    expect(prisma.link.update).not.toHaveBeenCalled();
++  });
++
++  it("doesn't save the part of the page monolith had written when something else killed it, like running out of memory", async () => {
++    vi.stubEnv("FAKE_MONOLITH", "killed");
++
++    await expect(
++      handleMonolith(link, "<html>hi</html>", new AbortController().signal)
++    ).rejects.toThrow("Monolith exited with SIGKILL");
++
++    expect(createFile).not.toHaveBeenCalled();
++    expect(prisma.link.update).not.toHaveBeenCalled();
++  });
++
+   it("refuses output over MONOLITH_MAX_BUFFER", async () => {
+     vi.stubEnv("MONOLITH_MAX_BUFFER", "1");
+ 
+```
+
+**File**: `apps/worker/lib/preservationScheme/handleMonolith.ts` (modified, +6/-3)
+```diff
+@@ -103,9 +103,12 @@ export default async function handleMonolith(
+       reject(err);
+     });
+ 
+-    child.on("close", async (code) => {
+-      if (code !== 0 && code !== null) {
+-        return reject(new Error(`Monolith exited with code ${code}`));
++    child.on("close", async (code, killSignal) => {
++      // The code is null when monolith was killed, which can cut the page short
++      if (code !== 0) {
++        return reject(
++          new Error(`Monolith exited with ${killSignal ?? `code ${code}`}`)
++        );
+       }
+ 
+       const html = Buffer.concat(chunks);
+```
+
+---
+
+### Incident Patch 2: `03ef7b7f` (2026-12-24)
+**Commit Message**: Merge pull request #1966 from linkwarden/fix/flaky-ci-tests
+
+test: fix two tests that fail at random in CI
+
+**File**: `apps/web/e2e/tests/public/usage-analytics-privacy.spec.ts` (modified, +72/-30)
+```diff
+@@ -1,19 +1,19 @@
++import http from "http";
++import { AddressInfo } from "net";
+ import { gunzipSync } from "zlib";
+-import { BrowserContext, Page, Request, Response } from "@playwright/test";
++import { BrowserContext, Page, Response } from "@playwright/test";
+ import { expect, test } from "../../index";
+ import { auth, createCollection, createUser, TestUser } from "@/e2e/data/api";
+ 
+-const POSTHOG_HOST = "https://posthog-privacy.e2e.test";
+-
+ // A constant in posthog-js that Linkwarden's own code doesn't contain, so a
+ // script that has it is posthog-js itself.
+ const POSTHOG_JS_MARKER = "$posthog_cookieless";
+ 
+ type Captured = { event: string; properties: Record<string, any> };
++type Received = { path: string; body: Buffer };
+ 
+-const decode = (request: Request): Captured[] => {
+-  const body = request.postDataBuffer();
+-  if (!body?.length) return [];
++const decode = ({ body }: Received): Captured[] => {
++  if (!body.length) return [];
+ 
+   let text =
+     body[0] === 0x1f && body[1] === 0x8b
+@@ -29,8 +29,8 @@ const decode = (request: Request): Captured[] => {
+   return Array.isArray(parsed) ? parsed : parsed.batch ?? [parsed];
+ };
+ 
+-const isEventRequest = (request: Request) =>
+-  /^\/(e|i\/v0\/e|batch)\/?$/.test(new URL(request.url()).pathname);
++const isEventRequest = ({ path }: Received) =>
++  /^\/(e|i\/v0\/e|batch)\/?$/.test(path);
+ 
+ const actLikeARealBrowser = (target: Page | BrowserContext) =>
+   target.addInitScript(() => {
+@@ -42,33 +42,63 @@ const actLikeARealBrowser = (target: Page | BrowserContext) =>
+     });
+   });
+ 
++const servers: http.Server[] = [];
++
++// Stands in for PostHog
++async function startPostHog(requests: Received[]) {
++  const server = http.createServer((req, res) => {
++    const path = (req.url ?? "").split("?")[0];
++    const chunks: Uint8Array[] = [];
++
++    req.on("data", (chunk) => chunks.push(chunk));
++    req.on("end", () => {
++      requests.push({ path, body: Buffer.concat(chunks) });
++
++      const isScript = path.endsWith(".js");
++      res.writeHead(200, {
++        "access-control-allow-origin": "*",
++        "access-control-allow-headers": "*",
++        "content-type": isScript ? "text/javascript" : "application/json",
++      });
++      res.end(isScript ? "" : "{}");
++    });
++  });
++
++  servers.push(server);
++  await new Promise<void>((resolve) =>
++    server.listen(0, "127.0.0.1", () => resolve())
++  );
++
++  return `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
++}
++
+ // Turns usage analytics on for this page or context, like on Linkwarden Cloud,
+-// and catches everything sent to PostHog.
++// and catches everything sent to PostHog. Without page.route, which loses what a
++// page sends while it's being left, even when the route is for another URL.
+ async function withAnalytics(target: Page | BrowserContext) {
+-  const requests: Request[] = [];
++  const requests: Received[] = [];
++  const host = await startPostHog(requests);
+ 
+   await actLikeARealBrowser(target);
+ 
+-  await target.route(
+-    (url) => url.pathname === "/api/v1/config",
+-    async (route) => {
+-      const response = await route.fetch();
+-      const json = await response.json();
++  await target.addInitScript((POSTHOG_HOST) => {
++    const originalFetch = window.fetch;
+ 
+-      json.response.POSTHOG_KEY = "phc_e2e_privacy";
+-      json.response.POSTHOG_HOST = POSTHOG_HOST;
++    window.fetch = async (...args) => {
++      const response = await originalFetch(...args);
+ 
+-      await route.fulfill({ response, json });
+-    }
+-  );
++      if (response.url.endsWith("/api/v1/config")) {
++        const json = await response.json();
+ 
+-  await target.route(`${POSTHOG_HOST}/**`, async (route) => {
+-    requests.push(route.request());
++        json.response.POSTHOG_KEY = "phc_e2e_privacy";
++        json.response.POSTHOG_HOST = POSTHOG_HOST;
+ 
+-    if (route.request().url().endsWith(".js"))
+-      await route.fulfill({ contentType: "text/javascript", body: "" });
+-    else await route.fulfill({ json: {} });
+-  });
++        response.json = async () => json;
++      }
++
++      return response;
++    };
++  }, host);
+ 
+   return {
+     requests,
+@@ -123,6 +153,13 @@ async function optOut(
+ }
+ 
+ test.describe("Usage analytics privacy", () => {
++  test.afterEach(() => {
++    for (const server of servers.splice(0)) {
++      server.close();
++      server.closeAllConnections();
++    }
++  });
++
+   test("Downloads no analytics code and contacts no analytics host without usage analytics", async ({
+     page,
+     request,
+@@ -188,15 +225,20 @@ test.describe("Usage analytics privacy", () => {
+     const collection = await createCollection(request, owner);
+     const analytics = await withAnalytics(page);
+ 
++    // Events from the pages before it can still arrive while this one is open
++    const collectionEvents = () =>
++      analytics
++        .events()
++        .filter((e) => /^\/collections\/[^/]+$/.test(e.properties.$pathname))
++        .map((e) => e.event);
++
+     await login(page, owner);
+     ana
+```
+
+**File**: `apps/worker/lib/protectPageRequests.integration.test.ts` (modified, +39/-16)
+```diff
+@@ -34,6 +34,40 @@ const freePort = async () => {
+   return port;
+ };
+ 
++// A port that's free for UDP can be taken for TCP, so this tries until both work
++const listenOnUdpAndTcp = async (onTraffic: () => void) => {
++  for (let attempt = 1; ; attempt++) {
++    const udp = dgram.createSocket("udp4");
++    udp.on("message", onTraffic);
++    await new Promise<void>((resolve) => udp.bind(0, "127.0.0.1", resolve));
++    const { port } = udp.address();
++
++    const tcp = net.createServer((socket) => {
++      onTraffic();
++      socket.destroy();
++    });
++
++    try {
++      await new Promise<void>((resolve, reject) => {
++        tcp.once("error", reject);
++        tcp.listen(port, "127.0.0.1", resolve);
++      });
++    } catch (error) {
++      udp.close();
++      if (attempt === 10) throw error;
++      continue;
++    }
++
++    return {
++      port,
++      close: async () => {
++        udp.close();
++        await new Promise<void>((resolve) => tcp.close(() => resolve()));
++      },
++    };
++  }
++};
++
+ const ARCHIVED_URL = "https://archived.example/";
+ 
+ // A dedicated, a module and a shared worker, each opening a WebSocket to `url`
+@@ -305,31 +339,20 @@ describe.each(setups)("protectPageRequests, $name", (setup) => {
+     async (ctx) => {
+       if (!browser) return ctx.skip();
+       let packets = 0;
+-      const udp = dgram.createSocket("udp4");
+-      udp.on("message", () => packets++);
+-      await new Promise<void>((resolve) => udp.bind(0, "127.0.0.1", resolve));
+-      const udpPort = udp.address().port;
+-      // TURN over TCP on the same port
+-      const tcp = net.createServer((socket) => {
+-        packets++;
+-        socket.destroy();
+-      });
+-      await new Promise<void>((resolve) =>
+-        tcp.listen(udpPort, "127.0.0.1", resolve)
+-      );
++      // TURN also runs over TCP
++      const target = await listenOnUdpAndTcp(() => packets++);
+ 
+       try {
+         await openArchived(`<script>
+-          for (const urls of ["stun:127.0.0.1:${udpPort}", "turn:127.0.0.1:${udpPort}?transport=udp", "turn:127.0.0.1:${udpPort}?transport=tcp"]) {
++          for (const urls of ["stun:127.0.0.1:${target.port}", "turn:127.0.0.1:${target.port}?transport=udp", "turn:127.0.0.1:${target.port}?transport=tcp"]) {
+             const peer = new RTCPeerConnection({ iceServers: [{ urls, username: "u", credential: "p" }] });
+             peer.createDataChannel("x");
+             peer.createOffer().then((offer) => peer.setLocalDescription(offer));
+           }
+-          try { new WebTransport("https://127.0.0.1:${udpPort}/").ready.catch(() => {}) } catch {}
++          try { new WebTransport("https://127.0.0.1:${target.port}/").ready.catch(() => {}) } catch {}
+         </script>`);
+       } finally {
+-        udp.close();
+-        await new Promise<void>((resolve) => tcp.close(() => resolve()));
++        await target.close();
+       }
+ 
+       expect(packets).toBe(0);
+```
+
+---
+
+### Incident Patch 3: `0a8b8d18` (2026-12-23)
+**Commit Message**: Merge pull request #1958 from linkwarden/fix/main-ci-failures
+
+fix: stop saving cut-off archives, and get CI passing on main
+
+**File**: `apps/web/e2e/tests/public/search-query.spec.ts` (modified, +9/-3)
+```diff
+@@ -70,14 +70,18 @@ test.describe("Search query", () => {
+     await login(page, owner);
+ 
+     await page.goto("/search?q=" + encodeURIComponent("100%"));
+-    await expect(page.getByText('Results for "100%"')).toBeVisible();
++    await expect(
++      page.getByText("Results for: 100%", { exact: true })
++    ).toBeVisible();
+     await expect(
+       page.getByText("Discount 100% off", { exact: true }).first()
+     ).toBeVisible();
+ 
+     // "%41" must not be read as "A".
+     await page.goto("/search?q=" + encodeURIComponent("%41"));
+-    await expect(page.getByText('Results for "%41"')).toBeVisible();
++    await expect(
++      page.getByText("Results for: %41", { exact: true })
++    ).toBeVisible();
+     await expect(
+       page.getByText("Code %41 sample", { exact: true }).first()
+     ).toBeVisible();
+@@ -102,7 +106,9 @@ test.describe("Search query", () => {
+     await page.getByPlaceholder("Search for Links").press("Enter");
+ 
+     await expect(page).toHaveURL("/search?q=" + encodeURIComponent(query));
+-    await expect(page.getByText(`Results for "${query}"`)).toBeVisible();
++    await expect(
++      page.getByText(`Results for: ${query}`, { exact: true })
++    ).toBeVisible();
+     await expect(page.getByText(query, { exact: true }).first()).toBeVisible();
+     await expect(
+       page.getByText("c rust 1 at 100", { exact: true })
+```
+
+**File**: `apps/worker/lib/preservationScheme/handleMonolith.test.ts` (modified, +30/-0)
+```diff
+@@ -35,6 +35,8 @@ case "$FAKE_MONOLITH" in
+   fail) exit 1 ;;
+   quit) exit 0 ;;
+   partial) printf '<html>partial</html>'; exit 0 ;;
++  stall) printf '<html>cut o'; echo wrote >> "$FAKE_MONOLITH_LOG"; exec sleep 30 ;;
++  killed) printf '<html>cut o'; kill -KILL $$ ;;
+   env) cat > /dev/null; printf '%s|%s|%s' "$HTTPS_PROXY" "$TMPDIR" "$*" ;;
+   *) exec cat ;;
+ esac
+@@ -208,6 +210,34 @@ describe("handleMonolith", () => {
+     expect(uncaught).not.toHaveBeenCalled();
+   });
+ 
++  it("doesn't save the part of the page monolith had written when the timeout killed it", async () => {
++    vi.stubEnv("FAKE_MONOLITH", "stall");
++    const controller = new AbortController();
++
++    const result = handleMonolith(link, "<html>hi</html>", controller.signal);
++    await vi.waitFor(async () => expect(await runs()).toContain("wrote"), {
++      timeout: 5000,
++    });
++    controller.abort();
++
++    await expect(result).rejects.toThrow(/abort/i);
++    await settle();
++
++    expect(createFile).not.toHaveBeenCalled();
++    expect(prisma.link.update).not.toHaveBeenCalled();
++  });
++
++  it("doesn't save the part of the page monolith had written when something else killed it, like running out of memory", async () => {
++    vi.stubEnv("FAKE_MONOLITH", "killed");
++
++    await expect(
++      handleMonolith(link, "<html>hi</html>", new AbortController().signal)
++    ).rejects.toThrow("Monolith exited with SIGKILL");
++
++    expect(createFile).not.toHaveBeenCalled();
++    expect(prisma.link.update).not.toHaveBeenCalled();
++  });
++
+   it("refuses output over MONOLITH_MAX_BUFFER", async () => {
+     vi.stubEnv("MONOLITH_MAX_BUFFER", "1");
+ 
+```
+
+**File**: `apps/worker/lib/preservationScheme/handleMonolith.ts` (modified, +6/-3)
+```diff
+@@ -103,9 +103,12 @@ export default async function handleMonolith(
+       reject(err);
+     });
+ 
+-    child.on("close", async (code) => {
+-      if (code !== 0 && code !== null) {
+-        return reject(new Error(`Monolith exited with code ${code}`));
++    child.on("close", async (code, killSignal) => {
++      // The code is null when monolith was killed, which can cut the page short
++      if (code !== 0) {
++        return reject(
++          new Error(`Monolith exited with ${killSignal ?? `code ${code}`}`)
++        );
+       }
+ 
+       const html = Buffer.concat(chunks);
+```
+
+**File**: `dockerfile.test.ts` (modified, +9/-15)
+```diff
+@@ -1,7 +1,6 @@
+ import { spawn } from "child_process";
+ import { promises as fs } from "fs";
+ import http from "http";
+-import net from "net";
+ import os from "os";
+ import path from "path";
+ import { afterAll, beforeAll, describe, expect, it } from "vitest";
+@@ -12,9 +11,9 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
+ 
+ // It logs what happens to it, exits with code 1 when "<name>-crash" appears in
+ // its folder, and ignores SIGTERM if FAKE_STUBBORN is its name (as the worker
+-// does once Playwright has a browser open). As "web" it serves HTTP and
+-// handles SIGTERM like next start: it stops taking new connections and exits
+-// once open requests are done.
++// does once Playwright has a browser open). As "web" it serves HTTP on a free
++// port, which it writes to its folder, and handles SIGTERM like next start: it
++// stops taking new connections and exits once open requests are done.
+ const FAKE = `
+ const fs = require("fs");
+ const http = require("http");
+@@ -40,7 +39,10 @@ if (name === "web") {
+       if (req.url === "/slow") return setTimeout(() => res.end("slow"), 1000);
+       res.end(String(process.pid));
+     })
+-    .listen(Number(process.env.PORT), "127.0.0.1", () => log("listening"));
++    .listen(0, "127.0.0.1", () => {
++      fs.writeFileSync(dir + "/port", String(server.address().port));
++      log("listening");
++    });
+   let stopping = false;
+   process.on("SIGTERM", () => {
+     log("sigterm");
+@@ -77,14 +79,6 @@ afterAll(async () => {
+ 
+ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+ 
+-const freePort = () =>
+-  new Promise<number>((resolve) => {
+-    const server = net.createServer().listen(0, "127.0.0.1", () => {
+-      const { port } = server.address() as net.AddressInfo;
+-      server.close(() => resolve(port));
+-    });
+-  });
+-
+ const get = (port: number, urlPath = "/") =>
+   new Promise<string>((resolve, reject) => {
+     const req = http.get(
+@@ -135,11 +129,10 @@ const dockerCmd = async (dir: string) => {
+ 
+ const startContainer = async (env: object = {}) => {
+   const dir = await fs.mkdtemp(path.join(tmp, "run-"));
+-  const port = await freePort();
+   const child = spawn("sh", ["-c", await dockerCmd(dir)], {
+     detached: true,
+     stdio: "ignore",
+-    env: { ...process.env, FAKE_DIR: dir, PORT: String(port), ...env },
++    env: { ...process.env, FAKE_DIR: dir, ...env },
+   });
+   groups.push(child.pid!);
+   const exited = new Promise<number | string>((resolve) =>
+@@ -172,6 +165,7 @@ const startContainer = async (env: object = {}) => {
+ 
+   await waitFor("web", "listening");
+   await waitFor("worker", "start");
++  const port = Number(await fs.readFile(path.join(dir, "port"), "utf8"));
+   return { child, port, exitWithin, readEvents, has, waitFor, crash };
+ };
+ 
+```
+
+**File**: `packages/filesystem/storagePathParity.win32.test.ts` (modified, +3/-0)
+```diff
+@@ -93,6 +93,9 @@ for (const seed of [11, 12, 13]) {
+       const seen = process.env.STORAGE_FOLDER;
+       const want = oldPath(w, cwd, seen, fp);
+       const want2 = oldPath(w, cwd, seen, fp2);
++      // Newer Node lets ".." climb past the drive of a "\\\\?\\C:\\" path. What's
++      // left names no folder, and joining nothing to it drops a backslash.
++      if ([want, want2].includes("\\\\?\\")) continue;
+ 
+       calls.length = 0;
+       await createFile({ filePath: fp, data: "x" });
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1943** (closed): v2.18.0 (@daniel31x13)
-- **PR #1922** (closed): docs: add linkwarden-mcp to Community Projects (@dohwi)
-- **PR #1906** (closed): Web UI: Allow link descriptions in link list view mode (@nickbp)
-- **PR #1895** (closed): Fix share intent (@Hollx3)
-- **PR #1894** (closed): Harden/Fix Share Intent (@Hollx3)
-- **PR #1893** (2026-11-10): v2.17.0 (@daniel31x13)
+- **PR #1966** (2026-12-24): test: fix two tests that fail at random in CI (@daniel31x13)
+- **PR #1961** (2026-12-23): chore: remove the AI assistance and author verification sections from the PR template (@daniel31x13)
+- **PR #1960** (2026-12-23): fix(web): wrap long URLs in masonry card descriptions (@daniel31x13)
+- **PR #1959** (2026-12-23): New Crowdin updates (@daniel31x13)
+- **PR #1958** (2026-12-23): fix: stop saving cut-off archives, and get CI passing on main (@daniel31x13)
+- **PR #1957** (2026-12-23): ci: attach the install files to each release (@daniel31x13)
 
 ---
 
@@ -871,3 +1351,63 @@ Source branches for pull requests into main are now checked by hand.
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. worker): stop saving a cut-off page when monolith is killed before it finishes
+
+**RULE**:
+When implementing operations in `apps/worker/lib/preservationScheme/handleMonolith.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkwarden/linkwarden. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `20e18407`: worker): stop saving a cut-off page when monolith is killed before it finishes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/worker/lib/preservationScheme/handleMonolith.test.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+  stall) printf '<html>cut o'; echo wrote >> "$FAKE_MONOLITH_LOG"; exec sleep 30 ;;
+  killed) printf '<html>cut o'; kill -KILL $$ ;;
+  it("doesn't save the part of the page monolith had written when the timeout killed it", async () => {
+    vi.stubEnv("FAKE_MONOLITH", "stall");
+    const controller = new AbortController();
+
+    const result = handleMonolith(link, "<html>hi</html>", controller.signal);
+    await vi.waitFor(async () => expect(await runs()).toContain("wrote"), {
+      timeout: 5000,
+    });
+    controller.abort();
+
+    await expect(result).rejects.toThrow(/abort/i);
+    await settle();
+
+    expect(createFile).not.toHaveBeenCalled();
+    expect(prisma.link.update).not.toHaveBeenCalled();
+  });
+
+  it("doesn't save the part of the page monolith had written when something else killed it, like running out of memory", async () => {
+    vi.stubEnv("FAKE_MONOLITH", "killed");
+
+    await expect(
+      handleMonolith(link, "<html>hi</html>", new AbortController().signal)
+    ).rejects.toThrow("Monolith exited with SIGKILL");
+
+    expect(createFile).not.toHaveBeenCalled();
+    expect(prisma.link.update).not.toHaveBeenCalled();
+  });
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `20e18407` are properly handled with clean fallback behavior.

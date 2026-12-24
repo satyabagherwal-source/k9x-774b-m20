@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md`  
 > **Source**: github ([https://github.com/ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve))  
-> **Source Version**: `d1e44d21`  
+> **Source Version**: `49cab699`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T07:42:35.047Z  
+> **Timestamp**: 2026-12-24T23:43:03.789Z  
 > **Learning ID**: `learn-github-shayanabbas1-dbdelve`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T07:42:35.043Z  
+> **Harvest Timestamp**: 2026-12-24T23:43:03.783Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Fast and lightweight DB Client made in Rust and GPUI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2916 stars
+- **Stars / Engagement**: 2961 stars
 
 ---
 
@@ -186,6 +186,12 @@ fn engine_answers_per_engine() {
             engine,
             "copies_ddl",
             Target::built_in(engine).copies_ddl(),
+        );
+        answer(
+            &mut out,
+            engine,
+            "reads_routine_ddl",
+            Target::built_in(engine).reads_routine_ddl(),
         );
         answer(
             &mut out,
@@ -386,12 +392,7 @@ fn engine_answers_per_engine() {
             );
             answer(
                 &mut out,
-                engine,
-                &format!("Operator::offered {operator:?}"),
-                operator.offered(engine, None),
-            );
-        }
-    
+ 
 ```
 
 ### Core Architecture Module: `dev/mcp-eval/eval.py`
@@ -2731,11 +2732,11 @@ impl<W: Write> Run<'_, W> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #468** (2026-12-24): **SQL Server: table data browsing fails on 2008 R2 - "Incorrect syntax near 'OFFSET'"**
+  *Symptoms*: ## What happens  On a SQL Server 2008 R2 instance, every data preview fails with:      Incorrect syntax near 'OFFSET'. (at byte 0)  Browsing a table's rows, paging and anything that pages results is unusable. Running hand-written queries works fine (as long as they don't use OFFSET...FETCH).  ## Root cause (checked the source)  The SQL Server engine uses `Paging::OffsetFetch` / `SelectTop::Top` (src/db/spec.rs, sqlserver spec), so the generated preview is      SELECT TOP 100 ... ORDER BY <key> OFFSET 0 ROWS FETCH NEXT 100 ROWS ONLY  `OFFSET ... FETCH` requires SQL Server 2012 or later, and 2008 R2's parser rejects the statement at `OFFSET`.  The codebase already degrades some 2012+ catalog views for older servers (e.g. the comment on SEQUENCES_SQL: "SQL Server 2012 and later; an older server refuses it and the routines stay"), but the preview paging has no fallback path for pre-2012 servers.  ## Suggested fix  Detect the product version after connecting (e.g. `SELECT SERVERPROPERTY('ProductVersion')` / `SERVERPROPERTY('ProductLevel')`) and, for versions below 2012, page previews with the classic `ROW_NUMBER()` pattern instead:      SELECT * FROM (         SELECT t.*, ROW_NUMBER() OVER (ORDER BY <key>) AS __rn         FROM <table> AS t     ) AS p     WHERE p.__rn BETWEEN <start> AND <end>
+
 - **Issue #463** (2026-12-22): **nix build for dbdelve-0.9.0 fails in aws-lc-sys due to AWS_LC_SYS_USE_SYSTEM=1 from cargoUseSystemLibs hook**
   *Symptoms*: ### What happened  #Summary Building dbdelve-0.9.0 (-p dbdelve -p dbdelve-plugin-odbc) via Nix flakes fails during the aws-lc-sys-0.48.0 build script because Nixpkgs' cargo-setup-hook.sh exports AWS_LC_SYS_USE_SYSTEM="1" during preConfigureHooks, while the derivation does not wire a system AWS-LC package into the sandbox.  #Environment * Package / Commit: dbdelve-0.9.0 (github:ShayanAbbas1/dbdelve/24bac66439da0304c725454c71fd54fb428e778c) *  System: x86_64-linux (NixOS 27.05 / unstable nixpkgs) *  Toolchain in drv: auditable-rust-minimal-1.99.0, rust-minimal-1.99.0, cmake-4.5.0, pkg-config-wrapper-0.29.2  ### Steps to reproduce  1. Add ShayanAbbas1/dbdelve (24bac66439da0304c725454c71fd54fb428e778c) as a flake input and include its default package in a NixOS/Nix build. 2. Run nixos-rebuild switch (or nix build on the dbdelve-0.9.0 derivation). 3.   ### Engine  Not specific to one  ### DBDelve version and OS  dbdelve-0.9.0 and Nixos 27.05  ### Diagnostics  #Actual Behavior Cargo fails with: =thread 'main' (2824) panicked at /build/cargo-vendor-dir/aws-lc-sys-0.48.0/builder/main.rs:844:9: AWS_LC_SYS_USE_SYSTEM=1 requires a system-installed AWS-LC, but none was found. Set AWS_LC_SYS_SYSTEM_DIR to point at an install, provide OPENSSL_DIR, or unset AWS_LC_SYS_USE_SYSTEM to build from source.= #Root Cause AWS_LC_SYS_USE_SYSTEM is not set in the derivation's env attributes or in dbdelve's source tree. Instead, cargo-setup-hook.sh registers cargoUseSystemLibs in preConfigureHooks, whi
-
-- **Issue #447** (2026-12-21): **Cannot connect without username**
-  *Symptoms*: ### What happened  I'm using postgres DB without username, and I couldn't define the connection without mentioning the username.  ### Steps to reproduce  Install DBDelve try to connect to host:port without username realize that it isn't possible uninstall delve  ### Engine  PostgreSQL  ### DBDelve version and OS  Latest, Macos  ### Diagnostics  _No response_  ### Sensitive information  - [x] I've checked any diagnostics or logs I'm sharing for sensitive information
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2752,379 +2753,924 @@ impl<W: Write> Run<'_, W> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0900594d` (2026-12-22)
-**Commit Message**: fix(grid): show the Table / JSON switch on the bar above the results (#461)
+### Incident Patch 1: `cbbd233d` (2026-12-24)
+**Commit Message**: fix(macos): preserve Touch Bar observers when detaching AccessKit (#477)
 
-## Why
+Closes #247
 
-The Table / JSON switch was a bar of its own over the rows. It appeared
-only once a result with rows had landed, so the grid jumped down as the
-data arrived.
+AppKit can add an observer subclass above AccessKit’s NSView subclass.
+Restoring the original view class unconditionally on teardown can
+invalidate that observer and crash Touch Bar cleanup. This backports
+[AccessKit #835](https://github.com/AccessKit/accesskit/pull/835) so
+teardown preserves the observer and a later adapter can reuse the
+existing subclass.
 
-## What changes
+GPUI 0.3.9 pins the 0.26 adapter line. The local patch keeps 0.26.3 and
+replaces only its subclass implementation with the upstream 0.27.2
+source. It includes upstream licenses and eight integration cases with a
+minimal main-thread harness. Remove the patch when GPUI accepts the
+fixed adapter.
 
-- The switch moves onto the bar that is already drawn above the results:
-  - Query tab: the toolbar, beside the results toggle.
-  - Table tab: the filter bar, just left of Data / Structure.
-- The map's column picker moves with it, since the two shared a row.
-- When the switch is offered is unchanged. A new run still opens as a
-table.
-- JSON's own row (Copy JSON, and Explain's "Row limit reached") stays at
-the top of the JSON pane.
+### Verification
 
-## Focus
+- Independently compared the vendored source with the registry releases.
+No dependency versions changed.
+- Formatting and diff checks passed. The Apple silicon adapter and its
+integration test target passed `cargo check --locked -p accesskit_macos
+--target aarch64-apple-darwin --test integration`.
+- The [macOS
+runner](https://github.com/ShayanAbbas1/dbdelve/actions/runs/51554389447/job/159333927238)
+passed the AccessKit view lifecycle
 
-The JSON pane used to track `Session::view_focus`, which now belongs to
-the toolbar group. The pane now tracks a focus handle of its own,
-`JsonResults::pane`. The render pre-pass in `src/workspace/mod.rs`
-checks that handle, so a run that hides the pane still hands the
-keyboard back. This covers Copy JSON and the editor alike.
-
-Picking Table, which hands the grid the keyboard while the views are
-still offered, is excluded.
-
-## Review notes
-
-- `running_from_copy_json_returns_focus_to_the_q
-
-**File**: `docs/agents/ui.md` (modified, +2/-1)
+**File**: `.github/workflows/ci.yml` (modified, +6/-0)
 ```diff
-@@ -291,7 +291,8 @@ the grid's whole cell (`cell()`), never the clipped `Field::value`.
- The result pane's Map view (`workspace/result_map.rs`) is the same `MapView`
- over every fetched row of one spatial column, in the grid's place beside the
- row panel. The switch offers Map only while the result has a spatial column;
--with several, the switch row picks one by place and name: the place tells
-+with several, the picker beside the switch on the bar above the pane picks
-+one by place and name: the place tells
- apart two of one name (`select a.geom, b.geom`), the name finds it after a run
- moves it.
+@@ -303,6 +303,12 @@ jobs:
+       - name: test
+         run: cargo test
+       - *plugins
++      - *vendor-changed
++      # The patched adapter has a main-thread AppKit test harness outside
++      # the default workspace members.
++      - name: AccessKit view lifecycle
++        if: steps.vendor.outputs.changed == 'true'
++        run: cargo test --locked -p accesskit_macos --test integration
  
+   windows:
+     runs-on: windows-latest
 ```
 
-**File**: `src/views.rs` (modified, +92/-45)
+**File**: `Cargo.lock` (modified, +0/-2)
 ```diff
-@@ -1154,8 +1154,19 @@ fn render_object(
-     let key_tree_controls = engine
-         .groups_keys_as_tree()
-         .then_some((key_tree.enabled, key_delimiter_input.as_ref()));
--    let controls =
--        relation_controls(false, takes_inserts, key_tree_controls, cx).into_any_element();
-+    let controls = div()
-+        .flex_shrink_0()
-+        .flex()
-+        .items_center()
-+        .gap(px(layout::SPACE_SM))
-+        .children(result_view_tabs(&profile.session, cx))
-+        .child(relation_controls(
-+            false,
-+            takes_inserts,
-+            key_tree_controls,
-+            cx,
-+        ))
-+        .into_any_element();
-     div()
-         .size_full()
-         .flex()
-@@ -1754,58 +1765,43 @@ fn render_results(
-     let t = *theme(cx);
-     let grid = results.read(cx).delegate();
-     let shown = session.shown_view(cx);
--    let switch = session.offers_result_views(cx).then(|| {
--        control_row().border_b_1().border_color(t.border).children(
--            ResultView::ALL
--                .into_iter()
--                .filter(|view| session.offers(*view, cx))
--                .map(|view| {
--                    let blocked = session.view_blocked(view, cx);
--                    let selector = format!("{}-results", view.label().to_lowercase());
--                    choice_button(selector.clone(), view.label(), shown == view, t, cx)
--                        .accessibility_label(format!("Show results {}", view.phrase()))
--                        .debug_selector(move || selector)
--                        .disabled(blocked.is_some())
--                        .when_some(blocked, |button, why| button.tooltip(why))
--                        .on_click(cx.listener(move |workspace, _, window, cx| {
--                            workspace.set_result_view(view, window, cx);
--                        }))
--                }),
--        )
--    });
--    // The map takes no keys, so the switch over it holds the keyboard, as it
--    // does over the table; it stays mounted when a message takes the map's
--    // place. JSON has no switch of its own: its pane holds the keyboard.
--    let (switch, json, map) = match (shown, switch) {
--        (ResultView::Json, Some(switch)) if let Some(json) = session.json_results() => {
-+    // The switch between the views sits on the bar above (`result_view_tabs`).
-+    let (json, map) = match shown {
-+        ResultView::Json if let Some(json) = session.json_results() => {
-             // Explain leaves Data in the grid but takes over its status line.
-             let result = grid.result();
-             let capped =
-                 result.capped_from.is_some() || result.stopped == Some(db::Stopped::AtLimit);
--            let controls = switch.child(div().flex_1()).when(
--                matches!(query, QueryState::Explained { .. }) && capped,
--                |bar| {
--                    bar.child(
--                        div()
--                            .text_color(t.text_faint)
--                            .debug_selector(|| "json-row-limit".into())
--                            .child("Row limit reached"),
--                    )
--                },
-+            let controls = control_row()
-+                .border_b_1()
-+                .border_color(t.border)
-+                .child(div().flex_1())
-+                .when(
-+                    matches!(query, QueryState::Explained { .. }) && capped,
-+                    |bar| {
-+                        bar.child(
-+                            div()
-+                                .text_color(t.text_faint)
-+                                .debug_selector(|| "json-row-limit".into())
-+                                .child("Row limit reached"),
-+                        )
-+                    },
+@@ -39,8 +39,6 @@ dependencies = [
+ [[package]]
+ name = "accesskit_macos"
+ version = "0.26.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ce02dc63b43f0c9296af9ac946312a2dc8814427d7a64d2d600971dac55b6076"
+ dependencies = [
+  "accesskit",
+  "accesskit_consumer",
+```
+
+**File**: `Cargo.toml` (modified, +3/-0)
+```diff
+@@ -585,6 +585,9 @@ members = [
+ default-members = ["."]
+ 
+ [patch.crates-io]
++# gpui-pre-macos 0.3.9 requires the 0.26 adapter. Drop this backport of
++# AccessKit#835 once GPUI accepts accesskit_macos 0.27.2 or newer.
++accesskit_macos = { path = "vendor/accesskit_macos" }
+ gpui-pre = { path = "vendor/gpui-pre" }
+ gpui-pre-apple = { path = "vendor/gpui-pre-apple" }
+ gpui-pre-wgpu = { path = "vendor/gpui-pre-wgpu" }
+```
+
+**File**: `vendor/accesskit_macos/Cargo.toml` (added, +84/-0)
+```diff
+@@ -0,0 +1,84 @@
++# THIS FILE IS AUTOMATICALLY GENERATED BY CARGO
++#
++# When uploading crates to the registry Cargo will automatically
++# "normalize" Cargo.toml files for maximal compatibility
++# with all versions of Cargo and also rewrite `path` dependencies
++# to registry (e.g., crates.io) dependencies.
++#
++# If you are reading this file be aware that the original Cargo.toml
++# will likely look very different (and much more reasonable).
++# See Cargo.toml.orig for the original contents.
++
++[package]
++edition = "2024"
++rust-version = "1.85"
++name = "accesskit_macos"
++version = "0.26.3"
++authors = ["The AccessKit contributors"]
++build = false
++autolib = false
++autobins = false
++autoexamples = false
++autotests = false
++autobenches = false
++description = "AccessKit UI accessibility infrastructure: macOS adapter"
++readme = "README.md"
++keywords = [
++    "gui",
++    "ui",
++    "accessibility",
++]
++categories = ["gui"]
++license = "MIT OR Apache-2.0"
++repository = "https://github.com/AccessKit/accesskit"
++resolver = "2"
++
++[package.metadata.docs.rs]
++default-target = "x86_64-apple-darwin"
++
++[lib]
++name = "accesskit_macos"
++path = "src/lib.rs"
++
++[dependencies.accesskit]
++version = "0.24.1"
++
++[dependencies.accesskit_consumer]
++version = "0.38.0"
++
++[dependencies.hashbrown]
++version = "0.16"
++features = ["default-hasher"]
++default-features = false
++
++[dependencies.objc2]
++version = "0.5.1"
++
++[dependencies.objc2-app-kit]
++version = "0.2.0"
++features = [
++    "NSAccessibility",
++    "NSAccessibilityConstants",
++    "NSAccessibilityElement",
++    "NSAccessibilityProtocols",
++    "NSColor",
++    "NSResponder",
++    "NSText",
++    "NSView",
++    "NSWindow",
++]
++
++[dependencies.objc2-foundation]
++version = "0.2.0"
++features = [
++    "NSArray",
++    "NSDictionary",
++    "NSValue",
++    "NSThread",
++]
++
++# dbdelve patch: AppKit requires the integration tests to run on the main thread.
++[[test]]
++name = "integration"
++path = "tests/integration/main.rs"
++harness = false
+```
+
+**File**: `vendor/accesskit_macos/LICENSE-APACHE` (added, +176/-0)
+```diff
+@@ -0,0 +1,176 @@
++                              Apache License
++                        Version 2.0, January 2004
++                     http://www.apache.org/licenses/
++
++TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
++
++1. Definitions.
++
++   "License" shall mean the terms and conditions for use, reproduction,
++   and distribution as defined by Sections 1 through 9 of this document.
++
++   "Licensor" shall mean the copyright owner or entity authorized by
++   the copyright owner that is granting the License.
++
++   "Legal Entity" shall mean the union of the acting entity and all
++   other entities that control, are controlled by, or are under common
++   control with that entity. For the purposes of this definition,
++   "control" means (i) the power, direct or indirect, to cause the
++   direction or management of such entity, whether by contract or
++   otherwise, or (ii) ownership of fifty percent (50%) or more of the
++   outstanding shares, or (iii) beneficial ownership of such entity.
++
++   "You" (or "Your") shall mean an individual or Legal Entity
++   exercising permissions granted by this License.
++
++   "Source" form shall mean the preferred form for making modifications,
++   including but not limited to software source code, documentation
++   source, and configuration files.
++
++   "Object" form shall mean any form resulting from mechanical
++   transformation or translation of a Source form, including but
++   not limited to compiled object code, generated documentation,
++   and conversions to other media types.
++
++   "Work" shall mean the work of authorship, whether in Source or
++   Object form, made available under the License, as indicated by a
++   copyright notice that is included in or attached to the work
++   (an example is provided in the Appendix below).
++
++   "Derivative Works" shall mean any work, whether in Source or Object
++   form, that is based on (or derived from) the Work and for which the
++   editorial revisions, annotations, elaborations, or other modifications
++   represent, as a whole, an original work of authorship. For the purposes
++   of this License, Derivative Works shall not include works that remain
++   separable from, or merely link (or bind by name) to the interfaces of,
++   the Work and Derivative Works thereof.
++
++   "Contribution" shall mean any work of authorship, including
++   the original version of the Work and any modifications or additions
++   to that Work or Derivative Works thereof, that is intentionally
++   submitted to Licensor for inclusion in the Work by the copyright owner
++   or by an individual or Legal Entity authorized to submit on behalf of
++   the copyright owner. For the purposes of this definition, "submitted"
++   means any form of electronic, verbal, or written communication sent
++   to the Licensor or its representatives, including but not limited to
++   communication on electronic mailing lists, source code control systems,
++   and issue tracking systems that are managed by, or on behalf of, the
++   Licensor for the purpose of discussing and improving the Work, but
++   excluding communication that is conspicuously marked or otherwise
++   designated in writing by the copyright owner as "Not a Contribution."
++
++   "Contributor" shall mean Licensor and any individual or Legal Entity
++   on behalf of whom a Contribution has been received by Licensor and
++   subsequently incorporated within the Work.
++
++2. Grant of Copyright License. Subject to the terms and conditions of
++   this License, each Contributor hereby grants to You a perpetual,
++   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++   copyright license to reproduce, prepare Derivative Works of,
++   publicly display, publicly perform, sublicense, and distribute the
++   Work and such Derivative Works in Source or Object form.
++
++3. Grant of Patent License. Subject to the terms and conditions of
++   this License, each Contributor hereby grants to You a perpetual,
++   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++   (except as stated in this section) patent license to make, have made,
++   use, offer to sell, sell, import, and otherwise transfer the Work,
++   where such license applies only to those patent claims licensable
++   by such Contributor that are necessarily infringed by their
++   Contribution(s) alone or by combination of their Contribution(s)
++   with the Work to which such Contribution(s) was submitted. If You
++   institute patent litigation against any entity (including a
++   cross-claim or counterclaim in a lawsuit) alleging that the Work
++   or a Contribution incorporated within the Work constitutes direct
++   or contributory patent infringement, then any patent licenses
++   granted to You under this License for that Work shall terminate
++   as of the date such litigation is filed.
++
++4. Redistribution. You may reproduce and distribute copies of the
++   Work or Derivative Works thereof in any medium, with or without
++   modifications, and i
+```
+
+**File**: `vendor/accesskit_macos/LICENSE-MIT` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
++Permission is hereby granted, free of charge, to any
++person obtaining a copy of this software and associated
++documentation files (the "Software"), to deal in the
++Software without restriction, including without
++limitation the rights to use, copy, modify, merge,
++publish, distribute, sublicense, and/or sell copies of
++the Software, and to permit persons to whom the Software
++is furnished to do so, subject to the following
++conditions:
++
++The above copyright notice and this permission notice
++shall be included in all copies or substantial portions
++of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
++ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
++TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
++PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
++SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
++CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
++OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
++IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
++DEALINGS IN THE SOFTWARE.
+```
+
+**File**: `vendor/accesskit_macos/README.md` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
++# AccessKit macOS adapter
++
++This is the macOS adapter for [AccessKit](https://accesskit.dev/). It exposes an AccessKit accessibility tree through the Cocoa `NSAccessibility` protocol.
++
++## Known issues
++
++- The selected state of ListBox items is not reported ([#520](https://github.com/AccessKit/accesskit/issues/520))
++
++## dbdelve patch for #247
++
++This is the source of `accesskit_macos` 0.26.3 from crates.io with
++`src/subclass.rs` and `tests/integration/` from 0.27.2
++([AccessKit#835](https://github.com/AccessKit/accesskit/pull/835)).
++The adapter must leave AppKit's observing subclass in place when a window
++closes, or Touch Bar cleanup can fail while removing the `nextResponder`
++observer. GPUI 0.3.9 requires the 0.26 adapter and AccessKit 0.24.
++
++The integration harness runs the eight upstream cases directly on the main
++thread to avoid a dependency on libtest-mimic. Run them from the repository
++root on macOS with `cargo test --locked -p accesskit_macos --test integration`.
++
++Remove this directory and the Cargo patch once GPUI resolves an adapter
++with the fix (0.27.2 or later).
+```
+
+**File**: `vendor/accesskit_macos/src/adapter.rs` (added, +295/-0)
+```diff
+@@ -0,0 +1,295 @@
++// Copyright 2022 The AccessKit Authors. All rights reserved.
++// Licensed under the Apache License, Version 2.0 (found in
++// the LICENSE-APACHE file) or the MIT license (found in
++// the LICENSE-MIT file), at your option.
++
++use crate::{
++    context::{ActionHandlerNoMut, ActionHandlerWrapper, Context},
++    event::{EventGenerator, QueuedEvents, focus_event},
++    filters::filter,
++    node::can_be_focused,
++    util::*,
++};
++use accesskit::{
++    ActionHandler, ActionRequest, ActivationHandler, Node as NodeProvider, NodeId as LocalNodeId,
++    Role, Tree as TreeData, TreeId, TreeUpdate,
++};
++use accesskit_consumer::{FilterResult, Tree};
++use objc2::rc::{Id, WeakId};
++use objc2_app_kit::NSView;
++use objc2_foundation::{MainThreadMarker, NSArray, NSObject, NSPoint};
++use std::fmt::{Debug, Formatter};
++use std::{ffi::c_void, ptr::null_mut, rc::Rc};
++
++const PLACEHOLDER_ROOT_ID: LocalNodeId = LocalNodeId(0);
++
++enum State {
++    Inactive {
++        view: WeakId<NSView>,
++        is_view_focused: bool,
++        action_handler: Rc<dyn ActionHandlerNoMut>,
++        mtm: MainThreadMarker,
++    },
++    Placeholder {
++        placeholder_context: Rc<Context>,
++        is_view_focused: bool,
++        action_handler: Rc<dyn ActionHandlerNoMut>,
++    },
++    Active(Rc<Context>),
++}
++
++impl Debug for State {
++    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
++        match self {
++            State::Inactive {
++                view,
++                is_view_focused,
++                action_handler: _,
++                mtm,
++            } => f
++                .debug_struct("Inactive")
++                .field("view", view)
++                .field("is_view_focused", is_view_focused)
++                .field("mtm", mtm)
++                .finish(),
++            State::Placeholder {
++                placeholder_context,
++                is_view_focused,
++                action_handler: _,
++            } => f
++                .debug_struct("Placeholder")
++                .field("placeholder_context", placeholder_context)
++                .field("is_view_focused", is_view_focused)
++                .finish(),
++            State::Active(context) => f.debug_struct("Active").field("context", context).finish(),
++        }
++    }
++}
++
++struct PlaceholderActionHandler;
++
++impl ActionHandler for PlaceholderActionHandler {
++    fn do_action(&mut self, _request: ActionRequest) {}
++}
++
++#[derive(Debug)]
++pub struct Adapter {
++    state: State,
++}
++
++impl Adapter {
++    /// Create a new macOS adapter. This function must be called on
++    /// the main thread.
++    ///
++    /// The action handler will always be called on the main thread.
++    ///
++    /// # Safety
++    ///
++    /// `view` must be a valid, unreleased pointer to an `NSView`.
++    pub unsafe fn new(
++        view: *mut c_void,
++        is_view_focused: bool,
++        action_handler: impl 'static + ActionHandler,
++    ) -> Self {
++        let view = unsafe { Id::retain(view as *mut NSView) }.unwrap();
++        let view = WeakId::from_id(&view);
++        let mtm = MainThreadMarker::new().unwrap();
++        let state = State::Inactive {
++            view,
++            is_view_focused,
++            action_handler: Rc::new(ActionHandlerWrapper::new(action_handler)),
++            mtm,
++        };
++        Self { state }
++    }
++
++    /// If and only if the tree has been initialized, call the provided function
++    /// and apply the resulting update. Note: If the caller's implementation of
++    /// [`ActivationHandler::request_initial_tree`] initially returned `None`,
++    /// the [`TreeUpdate`] returned by the provided function must contain
++    /// a full tree.
++    ///
++    /// If a [`QueuedEvents`] instance is returned, the caller must call
++    /// [`QueuedEvents::raise`] on it.
++    pub fn update_if_active(
++        &mut self,
++        update_factory: impl FnOnce() -> TreeUpdate,
++    ) -> Option<QueuedEvents> {
++        match &self.state {
++            State::Inactive { .. } => None,
++            State::Placeholder {
++                placeholder_context,
++                is_view_focused,
++                action_handler,
++            } => {
++                let tree = Tree::new(update_factory(), *is_view_focused);
++                let context = Context::new(
++                    placeholder_context.view.clone(),
++                    tree,
++                    Rc::clone(action_handler),
++                    placeholder_context.mtm,
 +                );
-+            let json = (
-+                json.pane.clone(),
-+                render_json_results(results, json, controls, window, cx),
-             );
--            let json = render_json_results(results, json, controls, window, cx);
--            (None, Some(json), None)
-+            (Some(json), None)
-         }
--        (ResultView::Map, Some(switch)) => {
--            let (chrome, pane) = crate::workspace::render_result_map(session, results, t, cx);
--            let switch = switch.child(div().flex_1()).child(chrome);
--            (Some(switch), None, Some(pane.into_any_element()))
-+        ResultView::Map => {
-+            let (_, pane) = crate::workspace::render_result_map(session, results, t, cx);
-+            (None, Some(pane.into_any_element()))
-         }
--        (_, switch) => (switch, None, None),
-+        _ => (None, None),
-     };
-     let pane = div().flex_1().min_h_0();
-     let pane = match json {
--        Some(json) => pane.track_focus(&session.view_focus).child(json),
-+        Some((focus, json)) => pane.track_focus(&focus).child(json),
-         None => pane.child(render_result_body(
-             engine,
-             disconnected,
-@@ -1833,13 +1829,62 @@ fn render_results(
-         .f
-```
-
-**File**: `src/workspace/e2e.rs` (modified, +2/-4)
-```diff
-@@ -8683,10 +8683,8 @@ fn running_from_copy_json_returns_focus_to_the_query_editor(cx: &mut TestAppCont
-                 let button = cx.update(|window, cx| {
-                     let pane = results.focus_handle(cx);
-                     pane.focus(window, cx);
--                    // The pane starts with Table, JSON, then Copy JSON.
--                    for _ in 0..3 {
--                        window.focus_next(cx);
--                    }
-+                    // The pane starts with Copy JSON.
-+                    window.focus_next(cx);
-                     assert!(pane.contains_focused(window, cx));
-                     assert!(!json.focus_handle(cx).is_focused(window));
-                     window.focused(cx).unwrap()
-```
-
-**File**: `src/workspace/mod.rs` (modified, +9/-3)
-```diff
-@@ -2172,15 +2172,21 @@ impl Render for Workspace {
-                 return None;
-             }
-             // A run can remove the switch, which holds the keyboard for the
--            // map, and a new result hides the JSON editor, even where it lands
-+            // map, and a new result hides the JSON pane, even where it lands
-             // before a frame could see either go.
-             let session = &profile.session;
-             let view_unmounted = (session.view_focus.contains_focused(window, cx)
-                 && !session.offers_result_views(cx))
-                 || (session
-                     .json_results()
--                    .is_some_and(|json| json.editor.focus_handle(cx).contains_focused(window, cx))
--                    && session.shown_view(cx) != ResultView::Json);
-+                    .is_some_and(|json| json.pane.contains_focused(window, cx))
-+                    && session.shown_view(cx) != ResultView::Json
-+                    // Picking Table hands the grid the keyboard; nothing
-+                    // else leaves it on the handle with the pane gone.
-+                    && !(session.offers_result_views(cx)
-+                        && session
-+                            .active_results()
-+                            .is_some_and(|results| results.focus_handle(cx).is_focused(window))));
-             if !profile.session.editor_needs_focus && !view_unmounted {
-                 return None;
-             }
-```
-
-**File**: `src/workspace/result_map.rs` (modified, +2/-2)
-```diff
-@@ -272,8 +272,8 @@ impl Workspace {
-     }
- }
- 
--/// The Map view's end of the switch row, and the pane it draws in the
--/// grid's place.
-+/// The Map view's controls, drawn beside the result view switch, and the
-+/// pane it draws in the grid's place.
- pub(crate) fn render_result_map(
-     session: &Session,
-     results: &Entity<TableState<ResultGrid>>,
++                let result = context.tree.borrow().state().focus().map(|node| {
++                    QueuedEvents::new(Rc::clone(&context), vec![focus_event(node.id())])
++                });
++                self.state = State::Active(context);
++                result
++            }
++            State::Active(context) => {
++                let mut event_generator = EventGenerator::new(context.clone());
++                let mut tree = context.tree.borrow_mut();
++                tree.update_and_proces
 ```
 
 ---
 
-### Incident Patch 2: `e0b2c4ba` (2026-12-22)
-**Commit Message**: fix(window): set the app icon on X11 windows (#453)
+### Incident Patch 2: `cd992244` (2026-12-24)
+**Commit Message**: fix(sqlserver): page generated previews on pre-2012 servers (#479)
 
-## What
+Closes #468
 
-On Linux the window had no icon of its own, so the title bar and taskbar
-showed a generic placeholder whenever DBDelve ran outside an install
-(e.g. `cargo run`).
+SQL Server 2008 R2 rejects the OFFSET clause on the first table preview.
+The driver now checks the product version once per session when it
+encounters a generated page. On pre-2012 servers it sends an ordered TOP
+query through the end of the requested page, discarding the earlier rows
+before feeding the grid or counting toward its cap. No extra column is
+added. User SQL and modern paging stay unchanged.
 
-## Why
+Deep pages on legacy servers transfer extra rows. The tab and history
+still display the generated OFFSET spelling. The translation applies in
+the driver and does not make pasted OFFSET SQL valid on older servers.
 
-Wayland finds the icon through the `.desktop` entry, matched by app id,
-and that already works. X11 has no such lookup for a bare binary. GPUI's
-X11 backend only shows an icon the window sets itself (`_NET_WM_ICON`),
-and DBDelve never passed one.
+### Verification
 
-## How
+- Reproduced OFFSET on a generated first page. Formatting and diff
+checks passed. The combined SQL Server and SQL tests passed 418 checks
+with 262 ignored.
+- Covered keyless probes, keyed ordering, filters, overflow, invalid SQL
+and the user-query boundary. Added a live test forcing the fallback on
+the CI SQL Server fixture. It expects IDs 11 and 12 with a two-row cap
+on page two.
+- No SQL Server 2008 R2 instance was available locally. The cloud proxy
+also blocked downloadin
 
-- `src/main.rs`: embed the channel's 128px PNG (`dbdelve` or
-`dbdelve-nightly`) and pass it as `WindowOptions::icon` on Linux. A
-failed decode leaves the window without an icon, as before.
-- 128px on purpose: a 256px icon makes the property request larger than
-X11's core request limit (65535 words), so it only works on servers with
-BIG-REQUESTS and would fail window creation on one without. 128px fits
-the core limit, and a test (`the_window_icon_fits_a_core_x11_request`)
-keeps it that way.
-- `Cargo.toml`: add `image` to the Linux-only dependencies, pinned to
-the `0.25.10` GPUI already links, with only the PNG decoder. No new
-crate enters the graph.
-
-Gated on `target_os = "linux"`: GPUI only reads the f
-
-**File**: `Cargo.lock` (modified, +1/-0)
+**File**: `docs/agents/engines.md` (modified, +7/-3)
 ```diff
-@@ -2554,6 +2554,7 @@ dependencies = [
-  "icondata_core",
-  "icondata_lu",
-  "icondata_si",
-+ "image",
-  "insta",
-  "jsonc-parser",
-  "keyring",
+@@ -749,9 +749,13 @@ Decided, and not to be re-litigated:
+   the first page waits for the structure (`Engine::pages_by_key`), and the
+   `(SELECT NULL)` is how `sql::unpaged` tells it from a user's sort. It
+   replaces only the `limit` node the parse tree locates, with the two integers
+-  read out of it; what runs, and what the tab shows, is the T-SQL. A user's own
+-  `TOP` or `[bracketed]` statement cannot be sorted from a header, for the
+-  grammar's reason.
++  read out of it. The tab shows that T-SQL. On SQL Server before 2012,
++  the driver rechecks the generated select without its paging trailer and
++  sends `TOP (m + n)` in place of `OFFSET … FETCH`. It drops the first
++  `m` rows as they arrive, before counting or streaming the page. This
++  costs extra traffic on deep pages but keeps the same ordering and columns.
++  A user's own `TOP` or `[bracketed]` statement cannot be sorted from a
++  header because the grammar cannot read it.
+ - **A SQL Server buffer is split a batch at a time** (`Buffer::for_engine`):
+   `GO` lines are separators never sent, `[names]` are quoted, a routine's body
+   runs to the end of its batch and a `BEGIN … END` block is never cut. A
 ```
 
-**File**: `Cargo.toml` (modified, +2/-0)
+**File**: `src/db/mssql.rs` (modified, +195/-57)
 ```diff
-@@ -503,6 +503,8 @@ tar = { version = "=0.4.46", default-features = false }
- flate2 = "=1.1.9"
- # The desktop accent, through the portal client GPUI already uses.
- ashpd = { version = "=0.13.13", default-features = false, features = ["async-io", "settings"] }
-+# GPUI's X11 window icon is an `image::RgbaImage`: the copy it already links.
-+image = { version = "=0.25.10", default-features = false, features = ["png"] }
- 
- [target.'cfg(target_os = "macos")'.dependencies]
- # The system accent, through the bindings GPUI already uses.
+@@ -216,17 +216,13 @@ SELECT
+     -- only the default would report that the user must supply a value the
+     -- server generates.
+     CASE
+-        WHEN p.is_identity = 1 THEN CONCAT(
+-            N'IDENTITY(',
+-            CAST(identity_column.seed_value AS nvarchar(40)), N',',
+-            CAST(identity_column.increment_value AS nvarchar(40)), N')'
+-        )
+-        -- `computed.definition` is null without `VIEW DEFINITION`, and `CONCAT`
+-        -- turns that into a silent `N'AS '`; say the definition is hidden instead.
+-        WHEN p.is_computed = 1 THEN CONCAT(
+-            N'AS ', COALESCE(computed.definition COLLATE DATABASE_DEFAULT, N'<hidden>'),
+-            CASE WHEN computed.is_persisted = 1 THEN N' PERSISTED' ELSE N'' END
+-        )
++        WHEN p.is_identity = 1 THEN N'IDENTITY('
++            + COALESCE(CAST(identity_column.seed_value AS nvarchar(40)), N'') + N','
++            + COALESCE(CAST(identity_column.increment_value AS nvarchar(40)), N'') + N')'
++        -- The definition is null without VIEW DEFINITION.
++        WHEN p.is_computed = 1 THEN N'AS '
++            + COALESCE(computed.definition COLLATE DATABASE_DEFAULT, N'<hidden>')
++            + CASE WHEN computed.is_persisted = 1 THEN N' PERSISTED' ELSE N'' END
+         ELSE COALESCE(default_constraint.definition COLLATE DATABASE_DEFAULT, N'')
+     END AS column_default,
+     -- The comment SSMS and most tools write; any other extended property is
+@@ -263,21 +259,17 @@ SELECT
+     CASE i.type
+         -- A clustered columnstore index has no key: every column is stored,
+         -- and none is worth naming.
+-        WHEN 5 THEN CONCAT(i.type_desc COLLATE DATABASE_DEFAULT, N' INDEX')
+-        -- A nonclustered columnstore index has no key either; what it has is
+-        -- the columns it stores, read the same way an INCLUDE list is.
+-        WHEN 6 THEN CONCAT(
+-            i.type_desc COLLATE DATABASE_DEFAULT, N' INDEX (', included.list, N')'
+-        )
+-        ELSE CONCAT(
+-            CASE WHEN i.is_unique = 1 THEN N'UNIQUE ' ELSE N'' END,
+-            i.type_desc COLLATE DATABASE_DEFAULT, N' INDEX (', keyed.list, N')',
+-            CASE WHEN included.list IS NULL THEN N''
+-                ELSE CONCAT(N' INCLUDE (', included.list, N')') END,
+-            CASE WHEN i.has_filter = 1
+-                THEN CONCAT(N' WHERE ', i.filter_definition COLLATE DATABASE_DEFAULT)
++        WHEN 5 THEN i.type_desc COLLATE DATABASE_DEFAULT + N' INDEX'
++        WHEN 6 THEN i.type_desc COLLATE DATABASE_DEFAULT + N' INDEX ('
++            + COALESCE(included.list, N'') + N')'
++        ELSE CASE WHEN i.is_unique = 1 THEN N'UNIQUE ' ELSE N'' END
++            + i.type_desc COLLATE DATABASE_DEFAULT + N' INDEX ('
++            + COALESCE(keyed.list, N'') + N')'
++            + CASE WHEN included.list IS NULL THEN N''
++                ELSE N' INCLUDE (' + included.list + N')' END
++            + CASE WHEN i.has_filter = 1
++                THEN N' WHERE ' + COALESCE(i.filter_definition COLLATE DATABASE_DEFAULT, N'')
+                 ELSE N'' END
+-        )
+     END AS definition,
+     CASE
+         WHEN i.is_primary_key = 1 THEN N'primary'
+@@ -331,11 +323,10 @@ ORDER BY i.name, CASE i.type WHEN 6 THEN ic.index_column_id ELSE ic.key_ordinal
+ const STRUCTURE_CONSTRAINTS_SQL: &str = "
+ SELECT
+     k.name AS object_name,
+-    CONCAT(
+-        CASE k.type WHEN 'PK' THEN N'PRIMARY KEY' ELSE N'UNIQUE' END,
+-        CASE WHEN {ddl} = 1 THEN N' ' + key_index.type_desc COLLATE DATABASE_DEFAULT ELSE N'' END,
+-        N' (',
+-        STUFF((
++    CASE k.type WHEN 'PK' THEN N'PRIMARY KEY' ELSE N'UNIQUE' END
++        + CASE WHEN {ddl} = 1 THEN N' ' + key_index.type_desc COLLATE DATABASE_DEFAULT ELSE N'' END
++        + N' ('
++        + COALESCE(STUFF((
+             SELECT N', ' + CAST({column} COLLATE DATABASE_DEFAULT
+                 + CASE WHEN {ddl} = 1 AND ic.is_descending_key = 1 THEN N' DESC' ELSE N'' END
+                 AS nvarchar(max))
+@@ -347,56 +338,55 @@ SELECT
+                 AND ic.is_included_column = 0
+             ORDER BY ic.key_ordinal
+             FOR XML PATH(''), TYPE
+-        ).value('.', 'nvarchar(max)'), 1, 2, N''),
+-        N')'
+-    ) AS definition
++        ).value('.', 'nvarchar(max)'), 1, 2, N''), N'')
++        + N')' AS definition
+ FROM sys.key_constraints AS k
+ JOIN sys.indexes AS key_index
+     ON key_index.object_id = k.parent_object_id AND key_index.index_id = k.unique_index_id
+ WHERE k.parent_object_id = {object}
+ UNION ALL
+ SELECT
+     f.name,
+-    CONCAT(
+-        N'FOREIGN KEY (',
+-        STUFF((
++    N'FOREIGN KEY ('
++        + COALESCE(STUFF((
+             SELECT N', ' + CAST({column} COLLATE DATABASE_DEFAULT AS nvarchar(max))
+             FROM sys.foreign_key_columns AS fc
+             JOIN sys.columns AS c
+                 ON c.object_id = fc.parent_object_id AND c.column_id = fc.parent_column_id
+             WHERE fc.constraint_object_id = f.object_id
+             ORDER BY fc.constraint_column_id
+             FOR XML PATH(''), TY
 ```
 
-**File**: `src/main.rs` (modified, +25/-0)
+**File**: `src/sql.rs` (modified, +10/-5)
 ```diff
-@@ -368,6 +368,9 @@ fn main() {
-                     .filter(|id| !id.is_empty())
-                     .unwrap_or_else(|| channel::Channel::current().slug().into()),
-             ),
-+            // Wayland reads the icon from the desktop entry; only X11 takes it here.
-+            #[cfg(target_os = "linux")]
-+            icon: window_icon(),
-             ..Default::default()
-         };
- 
-@@ -558,6 +561,19 @@ pub(crate) fn app_menus(imports_rows: bool) -> Vec<Menu> {
-     .collect()
+@@ -437,17 +437,22 @@ pub(crate) fn sql_paged(spec: &EngineSpec, statement: &str, key: &[String]) -> O
+     ))
  }
  
-+/// A failed decode leaves the window without an icon rather than failing to open.
-+#[cfg(target_os = "linux")]
-+fn window_icon() -> Option<std::sync::Arc<image::RgbaImage>> {
-+    let png: &[u8] = match channel::Channel::current() {
-+        channel::Channel::Stable => include_bytes!("../assets/linux/icons/dbdelve-128.png"),
-+        channel::Channel::Nightly => {
-+            include_bytes!("../assets/linux/icons/dbdelve-nightly-128.png")
++/// The exact trailer `sql_paged` writes for SQL Server. Keep the order,
++/// including an implicit key, for a server that needs an older paging syntax.
++pub(crate) fn offset_fetch(statement: &str) -> Option<(&str, usize, usize)> {
++    let (head, tail) = statement.rsplit_once(" OFFSET ")?;
++    let (offset, tail) = tail.split_once(" ROWS FETCH NEXT ")?;
++    let rows = tail.strip_suffix(" ROWS ONLY")?;
++    Some((head, offset.parse().ok()?, rows.parse().ok()?))
++}
++
+ /// [`paged`] undone: the `LIMIT … OFFSET …` spelling back from the
+ /// `OFFSET … FETCH` one, so the preview that runs can be read by the same
+ /// parse that wrote it. Anything not in exactly the shape `paged` writes
+ /// comes back unchanged.
+ pub fn unpaged(statement: &str) -> String {
+     let unpage = || {
+-        let (head, tail) = statement.rsplit_once(" OFFSET ")?;
+-        let (offset, tail) = tail.split_once(" ROWS FETCH NEXT ")?;
+-        let rows = tail.strip_suffix(" ROWS ONLY")?;
+-        offset.parse::<usize>().ok()?;
+-        rows.parse::<usize>().ok()?;
++        let (head, offset, rows) = offset_fetch(statement)?;
+         // A sort the user asked for ends in its direction, never in a quoted
+         // key column, so one inside a filter's string literal is left alone.
+         let head = head
+```
+
+**File**: `src/workspace/objects.rs` (modified, +111/-1)
+```diff
+@@ -430,6 +430,40 @@ impl Workspace {
+         else {
+             return;
+         };
++        // Keep the displayed page and controls together when metadata failed.
++        // An unknown key is different from a successfully read keyless table.
++        if connected
++            && page_needs_structure(profile.config.target(), structure, new_offset, &new_sort)
++        {
++            // The snapshot still shows the old page. A page turn cannot
++            // commit an offset until the pending metadata request succeeds.
++            // A refresh of the current page resumes on metadata arrival.
++            if matches!(structure, StructureState::Loading) {
++                if *offset != new_offset {
++                    self.note(
++                        "Wait for the table structure before changing pages.".into(),
++                        cx,
++                    );
++                }
++                return;
++            }
++            *stale = false;
++            let message = "Could not load the table key. Refresh the structure or choose a server sort before changing pages.";
++            match refuse(query, message) {
++                Some(note) => self.note(note, cx),
++                None => cx.notify(),
++            }
++            return;
 +        }
-+    };
-+    let image = image::load_from_memory_with_format(png, image::ImageFormat::Png).ok()?;
-+    Some(std::sync::Arc::new(image.into_rgba8()))
++        // A deferred refresh may restore its rows on Cancel only while they
++        // still describe this request. A page turn can arrive before the key.
++        if *filter != new_filter
++            || *sort != new_sort
++            || *limit != new_limit
++            || *offset != new_offset
++        {
++            *stale = false;
++        }
+         *filter = new_filter;
+         *sort = new_sort;
+         *limit = new_limit;
+@@ -461,7 +495,15 @@ impl Workspace {
+             // connection is not open. A reconnect reloads the tab in front,
+             // and any other on its next visit. `stale` is left for the run the
+             // structure's arrival makes, which is this one, deferred.
+-            StructureState::Loading if engine.pages_by_key() && connected => return,
++            StructureState::Loading if engine.pages_by_key() && connected => {
++                // When the profile is in the background at completion,
++                // load_relation must still see a request to run on return.
++                // Only an unchanged refresh can retain a completed snapshot.
++                if !*stale && matches!(query, QueryState::Complete { .. }) {
++                    *query = QueryState::Idle;
++                }
++                return;
++            }
+             _ => Vec::new(),
+         };
+ 
+@@ -1517,6 +1559,23 @@ impl Workspace {
+         if !routed.is_available() {
+             return;
+         }
++        // On a retry, defer the current page exactly as on its first load.
++        // The completion handler will resume it once, even after a failure.
++        if let Some(ObjectBody::Relation {
++            structure,
++            offset,
++            sort,
++            ..
++        }) = profile
++            .session
++            .objects
++            .iter_mut()
++            .find(|tab| tab.id == id)
++            .map(|tab| &mut tab.body)
++            && page_needs_structure(profile.config.target(), structure, *offset, sort)
++        {
++            *structure = StructureState::Loading;
++        }
+         let profile_id = profile.id.clone();
+         let generation = profile.generation;
+         // Numbered across tabs and refreshes: a refresh forgets what was asked
+@@ -3455,12 +3514,63 @@ fn relation_kind_label(kind: RelationKind) -> &'static str {
+     }
+ }
+ 
++/// A failed metadata read must not turn an unsorted page turn into a
++/// different arbitrary prefix. Keep the first preview available for diagnosis.
++fn page_needs_structure(
++    target: crate::db::Target,
++    structure: &StructureState,
++    offset: usize,
++    sort: &[SortKey],
++) -> bool {
++    target == crate::db::Target::built_in(crate::db::Engine::SqlServer)
++        && offset > 0
++        && sort.is_empty()
++        && matches!(
++            structure,
++            StructureState::Loading | StructureState::Failed(_)
++        )
 +}
 +
  #[cfg(test)]
  mod tests {
-     use std::collections::HashMap;
-@@ -647,4 +663,13 @@ mod tests {
-             connection_config_from(&|name| (name == "PGSERVICE").then(String::new)).unwrap();
-         assert_eq!(config, None);
-     }
-+
-+    /// X11's core request is capped at 65535 words unless BIG-REQUESTS is on, and
-+    /// `_NET_WM_ICON` is the size pair plus one word per pixel.
-+    #[cfg(target_os = "linux")]
+     use super::*;
+ 
+     use crate::db::{Routine, RoutineKind, Schema};
+ 
 +    #[test]
-+    fn the_window_icon_fits_a_core_x11_request() {
-+        let icon = super::window_icon().expect("the bundled icon decodes");
-+        assert!(2 + icon.width() * icon.height() < 65_535 - 8);
-+    }
- }
++    fn a_failed_sql_server_key_lookup_cannot_silently_page_an_arbitrary_prefix() {
++        use crate::db::{Engine, Target};
++        let server = Target::built_in(Engine::SqlServer);
++        let failed = StructureState::Failed("permission denied".into());
++        assert!(page_needs_structure(server, &failed, 10, &[]));
++        assert!(page_needs_structure(
++            server,
++            &StructureState::Loading,
++            10,
++            &[]
++        ));
++        let sort = [SortKey {
++            expression: "id".into(),
++            ascending: true,
++        }];
++        assert!(!page_needs_structure(server, &failed, 10, &sort));
++        assert!(!page_needs_structure(
++            server,
++            &Structure
 ```
 
 ---
 
-### Incident Patch 3: `c2ee8a26` (2026-12-22)
-**Commit Message**: fix(release): opt the Nix build out of nixpkgs' system-libs hook (#465)
+### Incident Patch 3: `78d0a8a0` (2026-12-24)
+**Commit Message**: fix(grid): reveal the horizontal scrollbar on mouse hover (#484)
 
-Fixes #463.
+Closes #410.
 
-nixpkgs' cargo setup hook now registers `cargoUseSystemLibs` by default,
-which exports `AWS_LC_SYS_USE_SYSTEM=1`,
-`LIBSQLITE3_SYS_USE_PKG_CONFIG=1` and friends. `aws-lc-sys` 0.48 then
-panics because no system AWS-LC is in the build, and libsqlite3-sys
-would link the system SQLite instead of the `bundled` one Cargo.toml
-chose for its compile-time options (`column_metadata`).
+With auto-hiding scrollbars, a wide table can leave mouse users with no
+visible way to reach columns off screen. Hovering the dedicated bottom
+gutter now reveals the horizontal scrollbar and lets a click on the
+track move the grid. The always-visible preference and vertical
+scrolling stay unchanged.
 
-`dontCargoUseSystemLibs = true` keeps the hook from registering, so
-every `-sys` crate builds as it did before nixpkgs added it. No release
-needed: the flake is installed from `main`.
+## Verification
 
-**File**: `nix/package.nix` (modified, +6/-0)
+222 focused checks passed locally with the PostgreSQL environment
+variables used by Linux CI. The new regression uses a wide SQLite table
+at 960 × 720, checks that it overflows, then moves the mouse to the idle
+track and clicks without a wheel or key event. The horizontal offset
+changes. Formatting checks passed.
+
+## Desktop checks
+
+On Linux, clicking the horizontal track of a 24-column SQLite table
+reached the final column, archived. Dragging back and selecting row 21
+above the gutter worked, as did vertical wheel scrolling. The auto-hide
+test passed three more times. Linux normally shows the scrollbar, so the
+headless regression explicitly sets auto-hide. Physical macOS
+verification is outstanding.
+
+Clippy passed with warnings denied.
+
+**File**: `src/workspace/e2e.rs` (modified, +31/-0)
 ```diff
-@@ -84,6 +84,12 @@ rustPlatform.buildRustPackage {
+@@ -14429,6 +14429,37 @@ fn a_service_launch_does_not_reuse_a_profiles_explicit_port(cx: &mut TestAppCont
+     });
+ }
  
-   strictDeps = true;
- 
-+  # nixpkgs' cargoUseSystemLibs hook forces system copies of the C libraries
-+  # the crates vendor: aws-lc-sys then panics for want of a system AWS-LC,
-+  # and libsqlite3-sys would link the system SQLite in place of the
-+  # `bundled` one whose compile-time options Cargo.toml chose.
-+  dontCargoUseSystemLibs = true;
++#[cfg(debug_assertions)]
++#[gpui::test]
++fn hovering_the_idle_horizontal_track_lets_a_mouse_reach_more_columns(cx: &mut TestAppContext) {
++    use gpui_component::scroll::{ScrollbarHandle as _, ScrollbarMode};
 +
-   # The Nix Darwin sandbox cannot invoke Xcode's `xcrun metal` compiler;
-   # compile Metal shaders at runtime instead.
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin /* bash */ ''
++    store::tests::with_home(|| {
++        let (workspace, cx) = launch_on_sqlite_holding(
++            cx,
++            "create table wide as select 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24;",
++        );
++        cx.executor().allow_parking();
++        cx.simulate_resize(gpui::size(gpui::px(960.), gpui::px(720.)));
++        cx.update(|_, cx| gpui_component::Theme::set_scrollbar_mode(ScrollbarMode::Scrolling, cx));
++        let id = open_own_table(&workspace, cx, "wide");
++        let grid = relation_grid(&workspace, cx, id);
++        let scroll = grid.read_with(cx, |grid, _| grid.horizontal_scroll_handle.clone());
++        assert_eq!(scroll.offset().x, gpui::px(0.));
++
++        // No keystroke or wheel event to wake the scrollbar first.
++        let track = cx.debug_bounds("table-scrollbar-horizontal").unwrap();
++        assert!(scroll.content_size().width > track.size.width);
++        let at = gpui::point(track.right() - gpui::px(5.), track.center().y);
++        cx.simulate_mouse_move(at, None, gpui::Modifiers::default());
++        settle(cx);
++        cx.simulate_click(at, gpui::Modifiers::default());
++        settle(cx);
++        assert!(scroll.offset().x < gpui::px(0.));
++        quit(workspace, cx);
++    });
++}
++
+ #[cfg(debug_assertions)]
+ #[gpui::test]
+ fn result_grid_scrollbars_stay_outside_the_viewport(cx: &mut TestAppContext) {
+```
+
+**File**: `vendor/gpui-component/src/table/state.rs` (modified, +20/-4)
+```diff
+@@ -9,7 +9,7 @@ use crate::{
+     },
+     h_flex,
+     menu::{ContextMenuExt, PopupMenu},
+-    scroll::{ScrollableMask, Scrollbar},
++    scroll::{ScrollableMask, Scrollbar, ScrollbarMode},
+     v_flex,
+ };
+ use gpui::{
+@@ -2540,15 +2540,29 @@ where
+             )
+     }
+ 
+-    fn render_horizontal_scrollbar(&self, right_gutter: Pixels) -> impl IntoElement {
++    fn render_horizontal_scrollbar(
++        &self,
++        right_gutter: Pixels,
++        mode: ScrollbarMode,
++    ) -> impl IntoElement {
++        // dbdelve patch: a mouse without sideways scrolling needs to be able
++        // to wake the hidden bar from its gutter. Keep the OS's Always setting.
++        let mode = match mode {
++            ScrollbarMode::Scrolling => ScrollbarMode::Hover,
++            other => other,
++        };
+         div()
+             .absolute()
+             .debug_selector(|| "table-scrollbar-horizontal".into())
+             .left(self.fixed_head_cols_bounds.size.width)
+             .right(right_gutter)
+             .bottom_0()
+             .h(Scrollbar::width())
+-            .child(Scrollbar::horizontal(&self.horizontal_scroll_handle).viewport_from_layout())
++            .child(
++                Scrollbar::horizontal(&self.horizontal_scroll_handle)
++                    .mode(mode)
++                    .viewport_from_layout(),
++            )
+     }
+ }
+ 
+@@ -2781,7 +2795,9 @@ where
+             })
+             .when(!window.is_inspector_picking(cx), |this| {
+                 this.when(show_horizontal, |this| {
+-                    this.child(self.render_horizontal_scrollbar(right_gutter))
++                    this.child(
++                        self.render_horizontal_scrollbar(right_gutter, cx.theme().scrollbar_mode),
++                    )
+                 })
+                 .when(reserve_right_gutter && rows_count > 0, |this| {
+                     this.child(self.render_vertical_scrollbar(bottom_gutter))
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #465** (2026-12-22): fix(release): opt the Nix build out of nixpkgs' system-libs hook (@ShayanAbbas1)
-- **PR #464** (2026-12-22): feat(tabs): mark the tab in front with an ink rail instead of a pill (@ShayanAbbas1)
-- **PR #461** (2026-12-22): fix(grid): show the Table / JSON switch on the bar above the results (@ShayanAbbas1)
-- **PR #456** (2026-12-21): fix(postgres): sign in as the system login when no username is given (@ShayanAbbas1)
-- **PR #455** (2026-12-22): feat: replace the app icon with the Dive design (@ShayanAbbas1)
-- **PR #454** (closed): fix(postgres): sign in as the system login when no username is given (@ShayanAbbas1)
+- **PR #484** (2026-12-24): fix(grid): reveal the horizontal scrollbar on mouse hover (@ShayanAbbas1)
+- **PR #480** (2026-12-24): chore(mysql): update driver to honor verify-ca (@AObuchow)
+- **PR #479** (2026-12-24): fix(sqlserver): page generated previews on pre-2012 servers (@ShayanAbbas1)
+- **PR #477** (2026-12-24): fix(macos): preserve Touch Bar observers when detaching AccessKit (@ShayanAbbas1)
+- **PR #476** (2026-12-24): fix(grid): show group separators in cells and the row panel (@ShayanAbbas1)
+- **PR #473** (2026-12-23): fix(theme): make the Linux window frame solid on every theme (@Ali-Karaki)
 
 ---
 
@@ -3144,29 +3690,33 @@ needed: the flake is installed from `main`.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. grid): show the Table / JSON switch on the bar above the results
+## X. macos): preserve Touch Bar observers when detaching AccessKit
 
 **RULE**:
-When implementing operations in `docs/agents/ui.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0900594d`: grid): show the Table / JSON switch on the bar above the results. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cbbd233d`: macos): preserve Touch Bar observers when detaching AccessKit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/agents/ui.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-with several, the picker beside the switch on the bar above the pane picks
-one by place and name: the place tells
+      - *vendor-changed
+      # The patched adapter has a main-thread AppKit test harness outside
+      # the default workspace members.
+      - name: AccessKit view lifecycle
+        if: steps.vendor.outputs.changed == 'true'
+        run: cargo test --locked -p accesskit_macos --test integration
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-with several, the switch row picks one by place and name: the place tells
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0900594d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cbbd233d` are properly handled with clean fallback behavior.

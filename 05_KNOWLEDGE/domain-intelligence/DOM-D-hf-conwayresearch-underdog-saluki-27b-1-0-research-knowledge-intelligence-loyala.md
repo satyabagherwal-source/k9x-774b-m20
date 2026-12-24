@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0",
   "source_version": "hf-conwayresearch-underdog-saluki-27b-1.0",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T00:52:11.648Z",
+  "timestamp": "2026-12-24T23:42:51.544Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [LoyalAI/Underdog-Saluki-27B-1.0](https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0) (Revision: `hf-conwayr`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T00:52:11.648Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T23:42:51.544Z`  
 > **Learning ID**: `learn-huggingface-conwayresearch-underdog-saluki-27b-1-0`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-conwayresearch-underdog-saluki-27b-1.0-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0](https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T00:52:10.399Z  
+> **Harvest Timestamp**: 2026-12-24T23:42:50.129Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 501702 downloads | 695 likes
+- **Stars / Engagement**: 518989 downloads | 694 likes
 
 ---
 
