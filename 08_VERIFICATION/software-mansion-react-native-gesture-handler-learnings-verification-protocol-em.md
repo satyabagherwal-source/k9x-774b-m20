@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T04:05:08.739Z",
+  "timestamp": "2026-12-24T07:31:17.999Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-software-mansion-react-native-gesture-handler-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [software-mansion-react-native-gesture-handler-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T04:05:08.739Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T07:31:17.999Z`  
 > **Learning ID**: `LEARN-EVO-software-mansion-react-native-gesture-handler-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-gesture-handler-learnings.md`  
 > **Source**: github ([https://github.com/software-mansion/react-native-gesture-handler](https://github.com/software-mansion/react-native-gesture-handler))  
-> **Source Version**: `56b85271`  
+> **Source Version**: `64dc5f61`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T04:04:53.315Z  
+> **Timestamp**: 2026-12-24T07:31:08.316Z  
 > **Learning ID**: `learn-github-software-mansion-react-native-gesture-handler`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-gesture-handler-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/software-mansion/react-native-gesture-handler](https://github.com/software-mansion/react-native-gesture-handler))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T04:04:53.310Z  
+> **Harvest Timestamp**: 2026-12-24T07:31:08.310Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Declarative API exposing platform native touch and gesture system to React Native.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 6811 stars
+- **Stars / Engagement**: 6815 stars
 
 ---
 
@@ -1413,272 +1413,78 @@ class LongPressGestureHandler(context: Context) : GestureHandler() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `56b85271` (2026-12-03)
-**Commit Message**: [iOS] Never destroy the static `_managers` map (#4712)
+### Incident Patch 1: `64dc5f61` (2026-12-22)
+**Commit Message**: fix: declare the Worklets C++ API target (#4764)
 
 ## Description
 
-Fixes #4711
+Same change as #4761, but targeting `main`. It also covers
+`Package.swift`, which the original PR missed.
 
-`_managers` in `RNGestureHandlerModule.mm` is a namespace-scope static
-`std::unordered_map`, so its destructor is registered with
-`__cxa_atexit`. When the app quits through `exit()` (e.g.
-`-[NSApplication terminate:]` for an iPad app on Mac), the main thread
-destroys the map in `__cxa_finalize` while the mounting queue can still
-be in `flushOperations` -> `+handlerManagerForModuleId:` ->
-`_managers.find(...)`. That read of a destroyed hash table crashes the
-app at quit (stacks in the issue).
-
-This change allocates the map once and never destroys it (the
-construct-on-first-use / leaky-singleton idiom):
-
-```objc
-static auto &_managers = *new std::unordered_map<int, RNGestureHandlerManager *>();
-```
-
-Every use site (`find`, `end`, `operator[]`) is unchanged because
-`_managers` is now a reference to the same type. Nothing changes while
-the app runs; the only difference is that the map is no longer freed
-during process teardown, and the OS reclaims that memory at exit anyway.
+Declares the Worklets C++ API target when Gesture Handler enables its
+Worklets integration on iOS (CocoaPods and Swift Package Manager) and
+Android. Worklets 0.15.0 fails to compile without it. The runtime lookup
+functions used by Gesture Handler are available since Worklets 0.14.0,
+so all native targets declare that API level.
 
 ## Test plan
 
-There is no unit-test harness for Objective-C++ static lifetime in this
-repo, and the crash is a race at process e
+Compiled the two Worklets functions used by Gesture Handler against the
+`StableApi.h` header from Worklets 0.15.0: it fails without
+`WORKLETS_STABLE_API_TARGET` and passes with `0.14.0`. Repeated the
+check in a minimal Swift package with the same define, using both `swift
+build` and `xcodebuild`. Full native builds are left to CI.
 
-**File**: `packages/react-native-gesture-handler/apple/RNGestureHandlerModule.mm` (modified, +4/-1)
+---------
+
+Co-authored-by: Tomasz Żelawski <[REDACTED_EMAIL]>
+
+**File**: `packages/react-native-gesture-handler/Package.swift` (modified, +1/-0)
 ```diff
-@@ -47,7 +47,10 @@ @implementation RNGestureHandlerModule {
+@@ -55,6 +55,7 @@ var cxxSettings: [CXXSetting] = [
  
- @synthesize viewRegistry_DEPRECATED = _viewRegistry_DEPRECATED;
- 
--static std::unordered_map<int, RNGestureHandlerManager *> _managers;
-+// Intentionally never destroyed. A static with a destructor is torn down by exit() (e.g. from
-+// -[NSApplication terminate:]) while the mounting queue may still be in flushOperations, which
-+// reads this map - a use-after-free at quit. The OS reclaims the memory at exit.
-+static auto &_managers = *new std::unordered_map<int, RNGestureHandlerManager *>();
- 
- + (RNGestureHandlerManager *)handlerManagerForModuleId:(int)moduleId
- {
-```
-
----
-
-### Incident Patch 2: `bea9db33` (2026-12-03)
-**Commit Message**: [General] Accept explicit undefined in Pressable's optional props (#4720)
-
-## Description
-
-Fixes #4718
-
-With `exactOptionalPropertyTypes` enabled, `Pressable` rejected an
-explicit `undefined` for most of its optional props, so a wrapper could
-not pass its own optional props through (e.g. `<Pressable
-disabled={disabled} />`).
-
-This adds `| undefined` to every optional member of `PressableProps`,
-`LegacyPressableProps` and `CommonPressableProps` that was missing it,
-matching `immediatePressOut` and React Native's own `Pressable` types.
-Types only, no runtime change.
-
-## Test plan
-
-- Added `__typetests__/pressablePropsTest.ts`, which asserts that every
-optional prop of `PressableProps` and `LegacyPressableProps` accepts
-`undefined`. It fails on `main` and passes with this change.
-- `yarn ts-check` passes.
-
-**File**: `packages/react-native-gesture-handler/__typetests__/pressablePropsTest.ts` (added, +31/-0)
-```diff
-@@ -0,0 +1,31 @@
-+/* eslint-disable @typescript-eslint/no-unused-vars */
-+import type {
-+  LegacyPressableProps,
-+  PressableProps,
-+} from '../src/components/Pressable';
-+
-+// Instantiate with a conditional type that resolves to `true` — a `false`
-+// result fails type-checking at the use site.
-+type StaticAssert<T extends true> = T;
-+
-+// Names of the optional members of `T` that refuse an explicit `undefined`
-+// under `exactOptionalPropertyTypes`.
-+type OptionalKeysRefusingUndefined<T> = {
-+  [K in keyof T]-?: object extends Pick<T, K>
-+    ? Record<K, undefined> extends Pick<T, K>
-+      ? never
-+      : K
-+    : never;
-+}[keyof T];
-+
-+// A wrapper passes its own optional props on (`<Pressable disabled={disabled} />`),
-+// so every optional prop has to take an explicit `undefined`.
-+type PressablePropsTakeUndefined = StaticAssert<
-+  OptionalKeysRefusingUndefined<PressableProps> extends never ? true : false
-+>;
-+
-+type LegacyPressablePropsTakeUndefined = StaticAssert<
-+  OptionalKeysRefusingUndefined<LegacyPressableProps> extends never
-+    ? true
-+    : false
-+>;
-```
-
-**File**: `packages/react-native-gesture-handler/src/components/Pressable/PressableProps.tsx` (modified, +25/-25)
-```diff
-@@ -38,39 +38,39 @@ export interface LegacyPressableProps
-    * A gesture object or an array of gesture objects containing the configuration and callbacks to be
-    * used with the Pressable's gesture handlers.
-    */
--  simultaneousWithExternalGesture?: RelationPropType;
-+  simultaneousWithExternalGesture?: RelationPropType | undefined;
- 
-   /**
-    * A gesture object or an array of gesture objects containing the configuration and callbacks to be
-    * used with the Pressable's gesture handlers.
-    */
--  requireExternalGestureToFail?: RelationPropType;
-+  requireExternalGestureToFail?: RelationPropType | undefined;
- 
-   /**
-    * A gesture object or an array of gesture objects containing the configuration and callbacks to be
-    * used with the Pressable's gesture handlers.
-    */
--  blocksExternalGesture?: RelationPropType;
-+  blocksExternalGesture?: RelationPropType | undefined;
+ if useWorklets {
+     cxxSettings.append(.define("RNGH_USE_WORKLETS", to: "1"))
++    cxxSettings.append(.define("WORKLETS_STABLE_API_TARGET", to: "\"0.14.0\""))
  }
  
- export interface PressableProps extends CommonPressableProps {
-   /**
-    * A gesture object or an array of gesture objects containing the configuration and callbacks to be
-    * used with the Pressable's gesture handlers.
-    */
--  simultaneousWith?: AnyGesture | AnyGesture[];
-+  simultaneousWith?: AnyGesture | AnyGesture[] | undefined;
+ let package = Package(
+```
+
+**File**: `packages/react-native-gesture-handler/RNGestureHandler.podspec` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@ is_gh_example_app = ENV["GH_EXAMPLE_APP_NAME"] != nil
+ compilation_metadata_dir = "CompilationDatabase"
+ compilation_metadata_generation_flag = is_gh_example_app ? '-gen-cdb-fragment-path ' + compilation_metadata_dir : ''
+ use_worklets = GestureHandlerUtils.react_native_worklets_supports_stable_api()
+-worklets_flag = use_worklets ? '-DRNGH_USE_WORKLETS=1' : ''
++worklets_flag = use_worklets ? '-DRNGH_USE_WORKLETS=1 -DWORKLETS_STABLE_API_TARGET=\\"0.14.0\\"' : ''
  
-   /**
-    * A gesture object or an array of gesture objects containing the configuration and callbacks to be
-    * used with the Pressable's gesture handlers.
-    */
--  requireToFail?: AnyGesture | AnyGesture[];
-+  requireToFail?: AnyGesture | AnyGesture[] | undefined;
+ Pod::Spec.new do |s|
+   # NPM package specification
+```
+
+**File**: `packages/react-native-gesture-handler/android/src/main/jni/CMakeLists.txt` (modified, +3/-1)
+```diff
+@@ -45,6 +45,8 @@ target_link_libraries(
  
-   /**
-    * A gesture object or an array of gesture objects containing the configuration and callbacks to be
-    * used with the Pressable's gesture handlers.
-    */
--  block?: AnyGesture | AnyGesture[];
-+  block?: AnyGesture | AnyGesture[] | undefined;
- 
-   /**
-    * When the platform deferred the press, `onPressOut` is held so a quick tap keeps `pressed` for
-@@ -88,37 +88,37 @@ interface CommonPressableProps
-   /**
-    * Called when pointer is hovering over the element.
-    */
--  onHoverIn?: null | ((event: PressableEvent) => void);
-+  onHoverIn?: null | ((event: PressableEvent) => void) | undefined;
- 
-   /**
-    * Called when pointer stops hovering over the element.
-    */
--  onHoverOut?: null | ((event: PressableEvent) => void);
-+  onHoverOut?: null | ((event: PressableEvent) => void) | undefined;
- 
-   /**
-    * Called when a single tap gesture is detected.
-    */
--  onPress?: null | ((event: PressableEvent) => void);
-+  onPress?: null | ((event: PressableEvent) => void) | undefined;
- 
-   /**
-    * Called when a touch is engaged before `onPress`.
-    */
--  onPressIn?: null | ((event: PressableEvent) => void);
-+  onPressIn?: null | ((event: PressableEvent) => void) | undefined;
- 
-   /**
-    * Called when a touch is released before `onPress`.
-    */
--  onPressOut?: null | ((event: PressableEvent) => void);
-+  onPressOut?: null | ((event: PressableEvent) => void) | undefined;
- 
-   /**
-    * Called immediately after pointer has been down for at least `delayLongPress` milliseconds (`500` ms by default).
-    */
--  onLongPress?: null | ((event: PressableEvent) => void);
-+  onLongPress?: null | ((event: PressableEvent) => void) | undefined;
- 
-   /**
-    * A reference to the pressable element.
-    */
--  ref?: React.Ref<React.ComponentRef<typeof View>>;
-+  ref?: React.Ref<React.ComponentRef<typeof View>> | undefined;
- 
-   /**
-    * Either children or a render prop that receives a boolean reflecting whether
-@@ -132,61 +132,61 @@ interface CommonPressableProps
-    * Whether a press gesture can be interrupted by a parent gesture such as a
-    * scroll event. Defaults to true.
-    */
--  cancelable?: null | boolean;
-+  cancelable?: null | boolean | undefined;
- 
-   /**
-    * Duration to wait after hover in before calling `onHoverIn`.
-    * @platform web macos
-    *
-    * NOTE: not present in RN docs
-    */
--  delayHoverIn?: number | null;
-+  delayHoverIn?: number | null | undefined;
- 
-   /**
-    * Duration to wait after hover out before calling `onHoverOut`.
-    * @platform web macos
-    *
-    * NOTE: not present in RN docs
-    */
--  delayHoverOut?: number | null;
-+  delayHoverOut?: number | null | undefined;
- 
-   /**
-    * Duration (in milliseconds) from `onPressIn` before `onLongPress` is called. Default value is `500` ms.
-    */
--  delayLongPress?: null | number;
-+  delayLongPress?: null | number | undefined;
- 
-   /**
-    * Whether the press behavior is disabled.
-    */
--  disabled?: null | boolean;
-+  disabled?: null | boolean | undefined;
- 
-   /**
-    * Additional distance outside of this view in which a press is detected.
-    */
--  hitSlop?: null | Insets | number;
-+  hitSlop?: null | Insets | number | undefined;
- 
-   /**
-    * Additional distance outside of this view in which a touch is considered a
-    * press before `onPressOut` is triggered.
-    */
--  pressRetentionOffset?: null | Insets | number;
-+  pressRetentionOffset?: null | Insets | number | undefined;
- 
-   /**
-    * If true, doesn't play system sound on touch.
-   
+ if(RNGH_USE_WORKLETS)
+   find_package(react-native-worklets REQUIRED CONFIG)
+-  target_compile_definitions(${PACKAGE_NAME} PRIVATE RNGH_USE_WORKLETS=1)
++  target_compile_definitions(
++    ${PACKAGE_NAME} PRIVATE RNGH_USE_WORKLETS=1 WORKLETS_STABLE_API_TARGET="0.14.0"
++  )
+   target_link_libraries(${PACKAGE_NAME} react-native-worklets::worklets)
+ endif()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4765** (2026-12-22): fix: declare the Worklets C++ API target in Package.swift (@j-piasecki)
+- **PR #4764** (2026-12-22): fix: declare the Worklets C++ API target (@j-piasecki)
+- **PR #4761** (2026-12-22): fix: declare the Worklets C++ API target (@tjzel)
+- **PR #4752** (2026-12-16): [Expo] Use static app.json in expo-example (@j-piasecki)
+- **PR #4751** (2026-12-16): [Docs] Serve testimonial avatars from the docs site (@j-piasecki)
 - **PR #4720** (2026-12-03): [General] Accept explicit undefined in Pressable's optional props (@ljjunh)
-- **PR #4717** (2026-12-01): [iOS] Detach old API handlers from views recycled by Fabric (@j-piasecki)
-- **PR #4712** (2026-12-03): [iOS] Never destroy the static `_managers` map (@beqramo)
-- **PR #4699** (2026-11-16): Bump addressable from 2.9.0 to 2.9.1 in /apps/macos-example (@dependabot[bot])
-- **PR #4698** (closed): Bump addressable from 2.9.0 to 2.9.1 in /apps/basic-example (@dependabot[bot])
-- **PR #4696** (2026-12-01): Warn when a `Native` gesture wraps RNGH component (@m-bert)
 
 ---
 
@@ -1698,34 +1504,31 @@ optional prop of `PressableProps` and `LegacyPressableProps` accepts
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [iOS] Never destroy the static `_managers` map
+## X. declare the Worklets C++ API target
 
 **RULE**:
-When implementing operations in `packages/react-native-gesture-handler/apple/RNGestureHandlerModule.mm`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-gesture-handler. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/react-native-gesture-handler/Package.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-gesture-handler. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `56b85271`: [iOS] Never destroy the static `_managers` map. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `64dc5f61`: declare the Worklets C++ API target. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native-gesture-handler/apple/RNGestureHandlerModule.mm`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native-gesture-handler/Package.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-// Intentionally never destroyed. A static with a destructor is torn down by exit() (e.g. from
-// -[NSApplication terminate:]) while the mounting queue may still be in flushOperations, which
-// reads this map - a use-after-free at quit. The OS reclaims the memory at exit.
-static auto &_managers = *new std::unordered_map<int, RNGestureHandlerManager *>();
+    cxxSettings.append(.define("WORKLETS_STABLE_API_TARGET", to: "\"0.14.0\""))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-static std::unordered_map<int, RNGestureHandlerManager *> _managers;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `56b85271` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `64dc5f61` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

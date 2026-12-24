@@ -885,8 +885,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
     "sourceVersion": "hf-deepseek-ai-deepseek-v4-pro",
     "license": "Open-Source",
-    "contentHash": "9737282b0384b86408e05e7776a23e1308456a3b9a89ff90975537fcd8aa54d8",
-    "lastHarvestedAt": "2026-12-19T10:25:30.808Z",
+    "contentHash": "f7019f4265d880b9be22274a66f98986d9a0f44473fab66497ed4ddb55762da6",
+    "lastHarvestedAt": "2026-12-24T07:31:02.418Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro"
   },
   "hf-tongyi-mai-z-image-turbo": {
@@ -4113,10 +4113,10 @@
     "repository": "clastix/kamaji",
     "platform": "github",
     "sourceUrl": "https://github.com/clastix/kamaji",
-    "sourceVersion": "1991417a",
+    "sourceVersion": "a385a685",
     "license": "Apache-2.0",
-    "contentHash": "c90d0bf0fa8fc1edfc645f574908c83324082f5067f61d0eef3d8dcccedc5402",
-    "lastHarvestedAt": "2026-12-21T20:56:49.226Z",
+    "contentHash": "a01dae17b546cd979cd4fc0fd53cb183f6d34bc389d46f06f297229442466b38",
+    "lastHarvestedAt": "2026-12-24T07:31:12.592Z",
     "learningId": "learn-github-clastix-kamaji"
   },
   "gluesql-gluesql": {
@@ -4793,10 +4793,10 @@
     "repository": "software-mansion/react-native-gesture-handler",
     "platform": "github",
     "sourceUrl": "https://github.com/software-mansion/react-native-gesture-handler",
-    "sourceVersion": "9c70dd03",
+    "sourceVersion": "64dc5f61",
     "license": "MIT",
-    "contentHash": "d4247d9c2260dff277af02c1f0d5b7d263b9a5a97b701192c8c4f023ba78ee50",
-    "lastHarvestedAt": "2026-12-17T02:49:26.182Z",
+    "contentHash": "b7e0cf7bc9e454cc39f6143059ce0ba56eeed072b9347fd701be56ed0c206270",
+    "lastHarvestedAt": "2026-12-24T07:31:10.307Z",
     "learningId": "learn-github-software-mansion-react-native-gesture-handler"
   },
   "aws-aws-cdk": {

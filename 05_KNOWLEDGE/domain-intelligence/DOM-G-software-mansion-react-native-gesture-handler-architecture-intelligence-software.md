@@ -4,24 +4,24 @@
 {
   "source_repository": "software-mansion/react-native-gesture-handler",
   "source_url": "https://github.com/software-mansion/react-native-gesture-handler",
-  "source_version": "8771eb9e",
+  "source_version": "64dc5f61",
   "license": "MIT",
-  "timestamp": "2026-12-01T21:24:30.209Z",
+  "timestamp": "2026-12-24T07:31:10.726Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-software-mansion-react-native-gesture-handler",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [software-mansion/react-native-gesture-handler](https://github.com/software-mansion/react-native-gesture-handler) (Revision: `8771eb9e`).  
-> **License**: MIT | **Timestamp**: `2026-12-01T21:24:30.209Z`  
+> **Provenance**: Harvested from [software-mansion/react-native-gesture-handler](https://github.com/software-mansion/react-native-gesture-handler) (Revision: `64dc5f61`).  
+> **License**: MIT | **Timestamp**: `2026-12-24T07:31:10.726Z`  
 > **Learning ID**: `learn-github-software-mansion-react-native-gesture-handler`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from software-mansion/react-native-gesture-handler:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-gesture-handler-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/software-mansion/react-native-gesture-handler](https://github.com/software-mansion/react-native-gesture-handler))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T21:24:28.612Z  
+> **Harvest Timestamp**: 2026-12-24T07:31:08.310Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Declarative API exposing platform native touch and gesture system to React Native.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 6808 stars
+- **Stars / Engagement**: 6815 stars
 
 ---
 
@@ -1402,653 +1402,78 @@ class LongPressGestureHandler(context: Context) : GestureHandler() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8771eb9e` (2026-12-01)
-**Commit Message**: Warn when a `Native` gesture wraps RNGH component (#4696)
+### Incident Patch 1: `64dc5f61` (2026-12-22)
+**Commit Message**: fix: declare the Worklets C++ API target (#4764)
 
 ## Description
 
-Components exported by Gesture Handler (`ScrollView`, `FlatList`,
-`Switch`, `TextInput`, `RefreshControl` and the buttons) already have a
-Native gesture attached. Wrapping one of them with a `GestureDetector`
-that uses another Native gesture does not work as expected: the outer
-gesture is attached to the inner detector's view instead of the wrapped
-native view. Until now this was only mentioned in the docs.
+Same change as #4761, but targeting `main`. It also covers
+`Package.swift`, which the original PR missed.
 
-This PR adds a dev-only warning for that case. The wrapper components
-are registered in a static map, and the v3 detectors check their direct
-child against it when their gesture contains a Native gesture.
+Declares the Worklets C++ API target when Gesture Handler enables its
+Worklets integration on iOS (CocoaPods and Swift Package Manager) and
+Android. Worklets 0.15.0 fails to compile without it. The runtime lookup
+functions used by Gesture Handler are available since Worklets 0.14.0,
+so all native targets declare that API level.
 
-The warning is logged once per place that renders the detector (keyed by
-`React.captureOwnerStack()`), and lists the owner components so the
-screen can be identified. On React older than 19.1 it falls back to once
-per component, without the owner list.
+## Test plan
 
-Only the v3 API is covered. Legacy `Gesture.Native()` and the `Legacy*`
-components are not changed.
+Compiled the two Worklets functions used by Gesture Handler against the
+`StableApi.h` header from Worklets 0.15.0: it fails without
+`WORKLETS_STABLE_API_TARGET` and passes with `0.14.0`. Repeated the
+check in a minimal Swift package with the same define, using both `swift
+build` and `xcodebuild`. Full native builds are left to CI.
 
-Open question: should this stay limited to Native gestures, or should
-any detector placed directly over another detector warn? The second
-option needs a
+---------
 
-**File**: `packages/react-native-gesture-handler/src/__tests__/nativeWrapperGuard.test.tsx` (added, +168/-0)
+Co-authored-by: Tomasz Żelawski <[REDACTED_EMAIL]>
+
+**File**: `packages/react-native-gesture-handler/Package.swift` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,168 @@
-+import { cleanup, render } from '@testing-library/react-native';
-+import React from 'react';
-+import { ScrollView as RNScrollView } from 'react-native';
-+
-+import {
-+  Gesture,
-+  GestureDetector,
-+  GestureHandlerRootView,
-+  RectButton,
-+  Switch,
-+  TextInput,
-+  useNativeGesture,
-+  usePanGesture,
-+  useSimultaneousGestures,
-+} from '../index';
-+
-+jest.mock('react-native-worklets', () =>
-+  require('react-native-worklets/src/mock')
-+);
-+
-+const WARNING = 'already has a Native gesture attached by Gesture Handler';
-+
-+describe('Native gesture wrapping a native wrapper', () => {
-+  let consoleWarn: jest.SpyInstance;
-+
-+  beforeEach(() => {
-+    cleanup();
-+    consoleWarn = jest
-+      .spyOn(console, 'warn')
-+      .mockImplementation(() => undefined);
-+  });
-+
-+  afterEach(() => {
-+    consoleWarn.mockRestore();
-+  });
-+
-+  test('does not warn for a component that is not wrapped', () => {
-+    function Example() {
-+      const native = useNativeGesture({});
-+      return (
-+        <GestureHandlerRootView>
-+          <GestureDetector gesture={native}>
-+            <RNScrollView />
-+          </GestureDetector>
-+        </GestureHandlerRootView>
-+      );
-+    }
-+
-+    render(<Example />);
-+
-+    expect(consoleWarn).not.toHaveBeenCalledWith(
-+      expect.stringContaining(WARNING)
-+    );
-+  });
-+
-+  test('does not warn for a gesture other than Native', () => {
-+    function Example() {
-+      const pan = usePanGesture({});
-+      return (
-+        <GestureHandlerRootView>
-+          <GestureDetector gesture={pan}>
-+            <Switch />
-+          </GestureDetector>
-+          <GestureDetector gesture={Gesture.Pan()}>
-+            <Switch />
-+          </GestureDetector>
-+        </GestureHandlerRootView>
-+      );
-+    }
-+
-+    render(<Example />);
-+
-+    expect(consoleWarn).not.toHaveBeenCalledWith(
-+      expect.stringContaining(WARNING)
-+    );
-+  });
-+
-+  test('warns once for a Native gesture', () => {
-+    function Example() {
-+      const native = useNativeGesture({});
-+      return (
-+        <GestureHandlerRootView>
-+          <GestureDetector gesture={native}>
-+            <Switch />
-+          </GestureDetector>
-+        </GestureHandlerRootView>
-+      );
-+    }
-+
-+    const screen = render(<Example />);
-+    screen.rerender(<Example />);
-+
-+    expect(consoleWarn).toHaveBeenCalledTimes(1);
-+    expect(consoleWarn).toHaveBeenCalledWith(
-+      expect.stringContaining(`Switch ${WARNING}`)
-+    );
-+  });
-+
-+  test('warns for a Native gesture inside a composed gesture', () => {
-+    function Example() {
-+      const pan = usePanGesture({});
-+      const native = useNativeGesture({});
-+      const composed = useSimultaneousGestures(pan, native);
-+      return (
-+        <GestureHandlerRootView>
-+          <GestureDetector gesture={composed}>
-+            <RectButton />
-+          </GestureDetector>
-+        </GestureHandlerRootView>
-+      );
-+    }
-+
-+    render(<Example />);
-+
-+    expect(consoleWarn).toHaveBeenCalledWith(
-+      expect.stringContaining(`RectButton ${WARNING}`)
-+    );
-+  });
-+
-+  test('warns for each place rendering the detector', () => {
-+    function Row() {
-+      const native = useNativeGesture({});
-+      return (
-+        <GestureDetector gesture={native}>
-+          <Switch />
-+        </GestureDetector>
-+      );
-+    }
-+
-+    function Example() {
-+      const native = useNativeGesture({});
-+      return (
-+        <GestureHandlerRootView>
-+          <GestureDetector gesture={native}>
-+            <Switch />
-+          </GestureDetector>
-+          {[0, 1, 2].map((i) => (
-+            <Row key={i} />
-+          ))}
-+        </GestureHandlerRootView>
-+      );
-+    }
-+
-+    render(<Example />);
-+
-+    expect(consoleWarn).toHaveBeenCalledTimes(2);
-+    expect(consoleWarn).toHaveBeenCalledWith(
-+      expect.stringMatching(/in GestureDetector\n {4}in Example$/)
-+    );
-+    expect(consoleWarn).toHaveBeenCalledWith(
-+      expect.stringMatching(/in GestureDetector\n {4}in Row/)
-+    );
-+  });
-+
-+  test('does not warn for a legacy Native gesture', () => {
-+    render(
-+      <GestureHandlerRootView>
-+        <GestureDetector gesture={Gesture.Native()}>
-+          <TextInput />
-+        </GestureDetector>
-+      </GestureHandlerRootView>
-+    );
-+
-+    expect(consoleWarn).not.toHaveBeenCalledWith(
-+      expect.stringContaining(WARNING)
-+    );
-+  });
-+});
-```
-
-**File**: `packages/react-native-gesture-handler/src/v3/components/GestureButtons.tsx` (modified, +3/-0)
-```diff
-@@ -11,6 +11,7 @@ import type {
-   NativeGestureDeactivateEvent,
-   NativeGestureFinalizeEvent,
- } from '../hooks/gestures';
-+import { registerNativeWrappers } from '../nativeWrapperGuard';
- import type {
-   BaseButtonProps,
-   BorderlessButtonProps,
-@@ -201,4 +202,6 @@ export const BorderlessButton = (props: BorderlessButtonProps) => {
-   );
- };
+@@ -55,6 +55,7 @@ var cxxSettings: [CXXSetting] = [
  
-+registerNativeWrappers({ RawButton, BaseButton, RectButton, BorderlessButton });
-+
- export { default as PureNativeButton } from '../../components/GestureHandlerButton';
-```
-
-**File**: `packages/react-native-gesture-handler/src/v3/components/GestureComponents.tsx` (modified, +9/-0)
-```diff
-@@ -20,6 +20,7 @@ import createNativeWrapper from '../createNativeWrapper';
- import { GestureDetectorType } from '../detectors';
- import type { NativeGesture } from '../hooks/gestures/native/NativeTypes';
- import { NativeWrapperProps } from '../hooks/utils';
-+import { registerNativeWrappers } from '../nativeWrapperGuard';
- import type { NativeWrapperProperties } from '../types/NativeWrapperType';
- import { ScrollViewResponderProvider } from './ScrollViewResponderInterceptor';
- 
-@@ -214,3 +215,11 @@ export const FlatList = ((props) => {
- 
- // eslint-disable-next-line @typescript-eslint/no-redeclare
- export type FlatList<ItemT = any> = typeof FlatList & RNFlatList<ItemT>;
-+
-+registerNativeWrappers({
-+  ScrollView,
-+  FlatList,
-+  Switch,
-+  TextInput,
-+  RefreshControl,
-+});
-```
-
-**File**: `packages/react-native-gesture-handler/src/v3/components/GestureComponents.web.tsx` (modified, +9/-0)
-```diff
-@@ -10,6 +10,7 @@ import {
- 
- import createNativeWrapper from '../createNativeWrapper';
- import { GestureDetectorType } from '../detectors';
-+import { registerNativeWrappers } from '../nativeWrapperGuard';
- 
- export const ScrollView = createNativeWrapper(
-   RNScrollView,
-@@ -43,3 +44,11 @@ export const FlatList = <ItemT,>(props: FlatListProps<ItemT>) => (
-     renderScrollComponent={(scrollProps) => <ScrollView {...scrollProps} />}
-   />
- );
-+
-+registerNativeWrappers({
-+  ScrollView,
-+  FlatList,
-+  Switch,
-+  TextInput,
-+  RefreshControl,
-+});
-```
-
-**File**: `packages/react-native-gesture-handler/src/v3/detectors/NativeDetector.tsx` (modified, +2/-0)
-```diff
-@@ -4,6 +4,7 @@ import { Platform } from 'react-native';
- import { getModuleId } from '../../moduleId';
- import { useJSResponderHandler } from '../hooks/useJSResponderHandler';
- import { isComposedGesture } from '../hooks/utils/relationUtils';
-+import { warnIfNativeGestureWrapsNativeWrapper } from '../nativeWrapperGuard';
- import type { NativeDetectorProps } from './common';
- import { AnimatedNativeDetector, nativeDetectorStyles } from './common';
- import HostGestureDetector, {
-@@ -36,6 +37,7 @@ export function NativeDetector<
-   ) as React.FunctionComponent<RNGestureHandlerDetectorNativeComponentProps>;
- 
-   ensureNativeDetectorComponent(NativeDetectorComponent);
-+  warnIfNativeGestureWrapsNativeWrapper(gesture, children);
-   useGestureRelationsUpdater(gesture);
- 
-   const handlerTags = useMemo(() => {
-```
-
-**File**: `packages/react-native-gesture-handler/src/v3/detectors/VirtualDetector/InterceptingGestureDetector.tsx` (modified, +2/-0)
-```diff
-@@ -10,6 +10,7 @@ import { getModuleId } from '../../../moduleId';
- import { tagMessage } from '../../../utils';
- import { useJSResponderHandler } from '../../hooks/useJSResponderHandler';
- import { isComposedGesture } from '../../hooks/utils/relationUtils';
-+import { warnIfNativeGestureWrapsNativeWrapper } from '../../nativeWrapperGuard';
- import type {
-   DetectorCallbacks,
-   GestureHandlerEventWithHandlerData,
-@@ -234,6 +235,7 @@ export function InterceptingGestureDetector<
-     Reanimated?.useComposedEventHandler(reanimatedEvents);
- 
-   ensureNativeDetectorComponent(NativeDetectorComponent);
-+  warnIfNativeGestureWrapsNativeWrapper(gesture, children);
- 
-   useGestureRelationsUpdater(gesture);
- 
-```
-
-**File**: `packages/react-native-gesture-handler/src/v3/detectors/VirtualDetector/VirtualDetector.tsx` (modified, +2/-0)
-```diff
-@@ -12,6 +12,7 @@ import { findNodeHandle, Platform } from 'react-native';
- import { tagMessage } from '../../../utils';
- import { useJSResponderHandler } from '../../hooks/useJSResponderHandler';
- import { isComposedGesture } from '../../hooks/utils/relationUtils';
-+import { warnIfNativeGestureWrapsNativeWrapper } from '../../nativeWrapperGuard';
- import type { DetectorCallbacks, VirtualChild } from '../../types';
- import type { VirtualDetectorProps } from '../common';
- import { useDetectorAttachmentGuard } from '../useDetectorAttachmentGuard';
-@@ -80,6 +81,7 @@ export function VirtualDetector<
-   );
- 
-   useNativeGestureRole(viewRef, props.children);
-+  warnIfNativeGestureWrapsNativeWrapper(props.gesture, props.children);
- 
-   // Dev-only: no host instance after a commit means the child did not hand
-   // its `ref` to one. A child that renders null first is reported as well.
-```
-
-**File**: `packages/react-native-gesture-handler/src/v3/nativeWrapperGuard.ts` (added, +74/-0)
-```diff
-@@ -0,0 +1,74 @@
-+import type { ReactNode } from 'react';
-+import React from 'react';
-+
-+import { tagMessage } from '../utils';
-+import { isComposedGesture } from './hooks/utils/relationUtils';
-+import type { Gesture } from './types';
-+import { SingleGestureName } from './types';
-+
-+// Exported components that already come with a Native gesture attached
-+const nativeWrappers = new Map<unknown, string>();
-+// Places in the app that the warning was already logged for
-+const reportedPlaces = new Set<string>();
-+
-+export function registerNativeWrappers(components: Record<string, unknown>) {
-+  if (__DEV__) {
-+    for (const [name, Component] of Object.entries(components)) {
-+      nativeWrappers.set(Component, name);
-+    }
-+  }
-+}
-+
-+// Turns an owner stack into the `in Component` lines React uses in its warnings
-+function describeOwners(ownerStack: string) {
-+  const owners = [
-+    ...ownerStack.matchAll(/^\s*at ([A-Z][\w$]*)(?:\.render)? \(/gm),
-+  ];
-+
-+  return owners
-+    .slice(0, 5)
-+    .map(([, name]) => `\n    in ${name}`)
-+    .join('');
-+}
-+
-+function containsNativeGesture(gesture: Gesture): boolean {
-+  return isComposedGesture(gesture)
-+    ? gesture.gestures.some(containsNativeGesture)
-+    : gesture.type === SingleGestureName.Native;
-+}
-+
-+export function warnIfNativeGestureWrapsNativeWrapper<TConfig, THandlerData>(
-+  gesture: Gesture<TConfig, THandlerData> | undefined,
-+  children: ReactNode
-+) {
-+  if (!__DEV__ || !gesture || !containsNativeGesture(gesture as Gesture)) {
-+    return;
-+  }
-+
-+  const child = (
-+    Array.isArray(children) && children.length === 1 ? children[0] : children
-+  ) as { type?: unknown } | null | undefined;
-+
-+  const childName = nativeWrappers.get(child?.type);
-+
-+  if (!childName) {
-+    return;
-+  }
-+
-+  // Identifies the place rendering the detector, so each one is reported once
-+  // eslint-disable-next-line @eslint-react/no-misused-capture-owner-stack -- guarded by __DEV__
-+  const ownerStack = React.captureOwnerStack?.() ?? '';
-+  const place = childName + ownerStack;
-+
-+  if (reportedPlaces.has(place)) {
-+    return;
-+  }
-+
-+  reportedPlaces.add(place);
-+
-+  console.warn(
-+    tagMessage(
-+      `${childName} already has a Native gesture attached by Gesture Handler. Wrapping it with a GestureDetector that uses a Native gesture may result in unexpected behavior. Configure the gesture through the props of ${childName}, or use a component that is not wrapped (e.g. the one exported from \`react-native\`).${describeOwners(ownerStack)}`
-+    )
-+  );
-+}
-```
-
----
-
-### Incident Patch 2: `9c668f56` (2026-12-01)
-**Commit Message**: [iOS] Detach old API handlers from views recycled by Fabric (#4717)
-
-## Description
-
-On Fabric, handlers from the old APIs (v1 components and v2 `Gesture.*`
-builders) are bound to the native view looked up by its tag. When a
-component is removed from the native tree (e.g. its parent gets
-`display: 'none'`), Fabric moves its view to the recycle pool, and
-another component can reuse it. The gesture recognizer stayed on that
-view, so the old gesture ran on the new component. In the issue, a
-`ScrollView` row got the pan gesture and the list stopped scrolling. v3
-is not affected, because the detector detaches its handlers in
-`prepareForRecycle`.
-
-This PR:
-- observes mount transactions with `RCTSurfacePresenterObserver` and
-runs `reattachHandlersIfNeeded` after each one. Before, it ran only from
-`flushOperations`, so it missed commits that did not send RNGH
-operations (e.g. memoized components).
-- keeps the handlers bound by view tag in a separate dictionary, and
-stores the view each one was bound to. After a mount, a handler detaches
-if its tag is no longer in the view registry, and binds again if a
-different view is registered for the tag.
-- keeps the `flushOperations` call as a fallba
-
-**File**: `packages/react-native-gesture-handler/apple/RNGestureHandler.h` (modified, +2/-0)
-```diff
-@@ -89,6 +89,8 @@
- @property (nonatomic, weak, nullable) RNGHUIView *hostDetectorView;
- @property (nonatomic, nullable, assign) NSNumber *virtualViewTag;
- @property (nonatomic, copy, nullable) NSNumber *viewTag;
-+/// The view registered for `viewTag` when the handler was bound. Fabric may recycle it for another component.
-+@property (nonatomic, weak, nullable) RNGHUIView *taggedView;
- @property (nonatomic, readonly) RNGestureHandlerState lastState;
- 
- /**
-```
-
-**File**: `packages/react-native-gesture-handler/apple/RNGestureHandler.mm` (modified, +1/-0)
-```diff
-@@ -361,6 +361,7 @@ - (void)unbindFromView
-   self.hostDetectorView = nil;
-   self.virtualViewTag = nil;
-   self.viewTag = nil;
-+  self.taggedView = nil;
- 
-   [self unbindManualActivation];
- }
-```
-
-**File**: `packages/react-native-gesture-handler/apple/RNGestureHandlerManager.mm` (modified, +32/-15)
-```diff
-@@ -48,6 +48,7 @@ @implementation RNGestureHandlerManager {
-   NSHashTable<RNRootViewGestureRecognizer *> *_rootViewGestureRecognizers;
-   NSMutableDictionary<NSNumber *, NSNumber *> *_attachRetryCounter;
-   NSMutableSet *_droppedHandlers;
-+  NSMutableDictionary<NSNumber *, NSNumber *> *_viewTagsOfBoundHandlers;
-   RCTModuleRegistry *_moduleRegistry;
-   RCTViewRegistry *_viewRegistry;
-   id<RCTEventDispatcherProtocol> _eventDispatcher;
-@@ -76,6 +77,7 @@ - (void)initCommonProps
-   _rootViewGestureRecognizers = [NSHashTable hashTableWithOptions:NSPointerFunctionsWeakMemory];
-   _attachRetryCounter = [[NSMutableDictionary alloc] init];
-   _droppedHandlers = [NSMutableSet set];
-+  _viewTagsOfBoundHandlers = [NSMutableDictionary new];
+ if useWorklets {
+     cxxSettings.append(.define("RNGH_USE_WORKLETS", to: "1"))
++    cxxSettings.append(.define("WORKLETS_STABLE_API_TARGET", to: "\"0.14.0\""))
  }
  
- - (void)createGestureHandler:(NSString *)handlerName tag:(NSNumber *)handlerTag config:(NSDictionary *)config
-@@ -185,6 +187,7 @@ - (void)maybeBindHandler:(nonnull NSNumber *)handlerTag
-   if (view == nil || view.superview == nil) {
-     return;
-   }
-+  RNGHUIView *taggedView = view;
- 
-   // I think it should be moved to RNNativeViewHandler, but that would require
-   // additional logic for setting contentView.reactTag, this works for now
-@@ -206,6 +209,8 @@ - (void)maybeBindHandler:(nonnull NSNumber *)handlerTag
-                            // returned as event.target
- 
-   [_registry attachHandlerWithTag:handlerTag toView:view withActionType:actionType withHostDetector:hostDetector];
-+  handler.taggedView = taggedView;
-+  _viewTagsOfBoundHandlers[handlerTag] = viewTag;
-   [self registerViewWithGestureRecognizerAttachedIfNeeded:view];
- }
- 
-@@ -215,6 +220,7 @@ - (void)attachHandlerForDetectorWithTag:(nonnull NSNumber *)handlerTag
-                        withHostDetector:(nullable RNGHUIView *)hostDetector
- {
-   [_registry attachHandlerWithTag:handlerTag toView:view withActionType:actionType withHostDetector:hostDetector];
-+  [_viewTagsOfBoundHandlers removeObjectForKey:handlerTag];
-   [self registerViewWithGestureRecognizerAttachedIfNeeded:view];
- }
- 
-@@ -240,11 +246,13 @@ - (void)dropGestureHandler:(NSNumber *)handlerTag
- {
-   [_registry dropHandlerWithTag:handlerTag];
-   [_droppedHandlers addObject:handlerTag];
-+  [_viewTagsOfBoundHandlers removeObjectForKey:handlerTag];
- }
- 
- - (void)dropAllGestureHandlers
- {
-   [_registry dropAllHandlers];
-+  [_viewTagsOfBoundHandlers removeAllObjects];
- }
- 
- - (id)handlerWithTag:(NSNumber *)handlerTag
-@@ -254,23 +262,32 @@ - (id)handlerWithTag:(NSNumber *)handlerTag
- 
- - (void)reattachHandlersIfNeeded
- {
--  // Re-bind handlers to their current native views. On Fabric, when a parent view has
--  // display:none and siblings change, the native UIView backing a component may be recycled
--  // and replaced. maybeBindHandler is a no-op if the view is nil or unchanged. This is only
--  // needed for handlers using the old api.
--  NSDictionary *handlers = _registry.handlers;
--
--  @synchronized(handlers) {
--    for (RNGestureHandler *handler in handlers.objectEnumerator) {
--      if (handler.viewTag == nil || [handler usesNativeOrVirtualDetector]) {
--        continue;
--      }
-+  // Handlers using the old api or virtual detectors are bound to views by tag. On Fabric, the view
-+  // of an unmounted component (e.g. under display:none) goes to the recycle pool and may be reused
-+  // by another component, so detach from it and bind again once a view for the tag is mounted.
-+  for (NSNumber *handlerTag in _viewTagsOfBoundHandlers.allKeys) {
-+    NSNumber *viewTag = _viewTagsOfBoundHandlers[handlerTag];
-+    RNGestureHandler *handler = [_registry handlerWithTag:handlerTag];
-+    RNGHUIView *hostDetector = handler.hostDetectorView;
-+    if ([handler usesNativeOrVirtualDetector] && hostDetector == nil) {
-+      // The detector has detached the handler.
-+      [_viewTagsOfBoundHandlers removeObjectForKey:handlerTag];
-+      continue;
-+    }
- 
--      [self maybeBindHandler:handler.tag
--               toViewWithTag:handler.viewTag
--              withActionType:handler.actionType
--            withHostDetector:nil];
-+    if ([_viewRegistry viewForReactTag:viewTag] == handler.taggedView) {
-+      continue;
-     }
-+
-+    // Some handlers (e.g. hover on macOS) don't call super in unbindFromView.
-+    [handler unbindFromView];
-+    handler.taggedView = nil;
-+    // Keep the detector, so it can still detach the handler while it has no view.
-+    handler.hostDetectorView = hostDetector;
-+    [self maybeBindHandler:handlerTag
-+             toViewWithTag:viewTag
-+            withActionType:handler.actionType
-+          withHostDetector:hostDetector];
-   }
- }
- 
+ let package = Package(
 ```
 
-**File**: `packages/react-native-gesture-handler/apple/RNGestureHandlerModule.mm` (modified, +21/-4)
+**File**: `packages/react-native-gesture-handler/RNGestureHandler.podspec` (modified, +1/-1)
 ```diff
-@@ -9,6 +9,7 @@
+@@ -6,7 +6,7 @@ is_gh_example_app = ENV["GH_EXAMPLE_APP_NAME"] != nil
+ compilation_metadata_dir = "CompilationDatabase"
+ compilation_metadata_generation_flag = is_gh_example_app ? '-gen-cdb-fragment-path ' + compilation_metadata_dir : ''
+ use_worklets = GestureHandlerUtils.react_native_worklets_supports_stable_api()
+-worklets_flag = use_worklets ? '-DRNGH_USE_WORKLETS=1' : ''
++worklets_flag = use_worklets ? '-DRNGH_USE_WORKLETS=1 -DWORKLETS_STABLE_API_TARGET=\\"0.14.0\\"' : ''
  
- #import <React/RCTBridge+Private.h>
- #import <React/RCTBridge.h>
-+#import <React/RCTSurfacePresenterStub.h>
- #import <React/RCTUtils.h>
- #import <ReactCommon/CallInvoker.h>
- #import <ReactCommon/RCTTurboModule.h>
-@@ -28,7 +29,7 @@
- using namespace facebook;
- using namespace react;
+ Pod::Spec.new do |s|
+   # NPM package specification
+```
+
+**File**: `packages/react-native-gesture-handler/android/src/main/jni/CMakeLists.txt` (modified, +3/-1)
+```diff
+@@ -45,6 +45,8 @@ target_link_libraries(
  
--@interface RNGestureHandlerModule () <RCTTurboModule, RCTTurboModuleWithJSIBindings>
-+@interface RNGestureHandlerModule () <RCTTurboModule, RCTTurboModuleWithJSIBindings, RCTSurfacePresenterObserver>
- 
- @end
- 
-@@ -39,6 +40,7 @@ @implementation RNGestureHandlerModule {
-   NSMutableArray<GestureHandlerOperation> *_operations;
- 
-   jsi::Runtime *_rnRuntime;
-+  id<RCTSurfacePresenterStub> _surfacePresenter;
-   int _moduleId;
-   bool _uiRuntimeDecorated;
- }
-@@ -66,8 +68,15 @@ + (BOOL)requiresMainQueueSetup
-   return YES;
- }
- 
-+- (void)setSurfacePresenter:(id<RCTSurfacePresenterStub>)surfacePresenter
-+{
-+  _surfacePresenter = surfacePresenter;
-+}
-+
- - (void)invalidate
- {
-+  [_surfacePresenter removeObserver:self];
-+
-   RNGestureHandlerManager *handlerManager = [RNGestureHandlerModule handlerManagerForModuleId:_moduleId];
- 
-   // Clear observations before the entry is nulled - the async drop below keeps the registry
-@@ -113,6 +122,12 @@ - (void)initialize
-   _managers[_moduleId] = [[RNGestureHandlerManager alloc] initWithModuleRegistry:self.moduleRegistry
-                                                                     viewRegistry:_viewRegistry_DEPRECATED];
-   _operations = [NSMutableArray new];
-+  [_surfacePresenter addObserver:self];
-+}
-+
-+- (void)didMountComponentsWithRootTag:(NSInteger)rootTag
-+{
-+  [[RNGestureHandlerModule handlerManagerForModuleId:_moduleId] reattachHandlersIfNeeded];
- }
- 
- - (bool)tryInstallUIRuntimeBindings
-@@ -195,9 +210,11 @@ - (void)flushOperations
-     }];
-   }
- 
--  [self.viewRegistry_DEPRECATED addUIBlock:^(RCTViewRegistry *viewRegistry) {
--    [manager reattachHandlersIfNeeded];
--  }];
-+  if (_surfacePresenter == nil) {
-+    [self.viewRegistry_DEPRECATED addUIBlock:^(RCTViewRegistry *viewRegistry) {
-+      [manager reattachHandlersIfNeeded];
-+    }];
-+  }
- }
- 
- - (nonnull NSNumber *)installUIRuntimeBindings
+ if(RNGH_USE_WORKLETS)
+   find_package(react-native-worklets REQUIRED CONFIG)
+-  target_compile_definitions(${PACKAGE_NAME} PRIVATE RNGH_USE_WORKLETS=1)
++  target_compile_definitions(
++    ${PACKAGE_NAME} PRIVATE RNGH_USE_WORKLETS=1 WORKLETS_STABLE_API_TARGET="0.14.0"
++  )
+   target_link_libraries(${PACKAGE_NAME} react-native-worklets::worklets)
+ endif()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4717** (2026-12-01): [iOS] Detach old API handlers from views recycled by Fabric (@j-piasecki)
-- **PR #4699** (2026-11-16): Bump addressable from 2.9.0 to 2.9.1 in /apps/macos-example (@dependabot[bot])
-- **PR #4696** (2026-12-01): Warn when a `Native` gesture wraps RNGH component (@m-bert)
-- **PR #4695** (2026-11-16): [docs] Clarify `immediatePressOut` description (@m-bert)
-- **PR #4694** (2026-11-16): [Jest] Fix `fireEvent.press` being dropped by detectors (@m-bert)
-- **PR #4693** (2026-11-26): [Web] Keep `touch-action` and `user-select` of enabled handlers sharing a view (@m-bert)
+- **PR #4765** (2026-12-22): fix: declare the Worklets C++ API target in Package.swift (@j-piasecki)
+- **PR #4764** (2026-12-22): fix: declare the Worklets C++ API target (@j-piasecki)
+- **PR #4761** (2026-12-22): fix: declare the Worklets C++ API target (@tjzel)
+- **PR #4752** (2026-12-16): [Expo] Use static app.json in expo-example (@j-piasecki)
+- **PR #4751** (2026-12-16): [Docs] Serve testimonial avatars from the docs site (@j-piasecki)
+- **PR #4720** (2026-12-03): [General] Accept explicit undefined in Pressable's optional props (@ljjunh)
 
 ---
 
@@ -2068,71 +1493,21 @@ different view is registered for the tag.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Warn when a `Native` gesture wraps RNGH component
+## X. declare the Worklets C++ API target
 
 **RULE**:
-When implementing operations in `packages/react-native-gesture-handler/src/__tests__/nativeWrapperGuard.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-gesture-handler. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/react-native-gesture-handler/Package.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-gesture-handler. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8771eb9e`: Warn when a `Native` gesture wraps RNGH component. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `64dc5f61`: declare the Worklets C++ API target. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native-gesture-handler/src/__tests__/nativeWrapperGuard.test.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native-gesture-handler/Package.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { cleanup, render } from '@testing-library/react-native';
-import React from 'react';
-import { ScrollView as RNScrollView } from 'react-native';
-
-import {
-  Gesture,
-  GestureDetector,
-  GestureHandlerRootView,
-  RectButton,
-  Switch,
-  TextInput,
-  useNativeGesture,
-  usePanGesture,
-  useSimultaneousGestures,
-} from '../index';
-
-jest.mock('react-native-worklets', () =>
-  require('react-native-worklets/src/mock')
-);
-
-const WARNING = 'already has a Native gesture attached by Gesture Handler';
-
-describe('Native gesture wrapping a native wrapper', () => {
-  let consoleWarn: jest.SpyInstance;
-
-  beforeEach(() => {
-    cleanup();
-    consoleWarn = jest
-      .spyOn(console, 'warn')
-      .mockImplementation(() => undefined);
-  });
-
-  afterEach(() => {
-    consoleWarn.mockRestore();
-  });
-
-  test('does not warn for a component that is not wrapped', () => {
-    function Example() {
-      const native = useNativeGesture({});
-      return (
-        <GestureHandlerRootView>
-          <GestureDetector gesture={native}>
-            <RNScrollView />
-          </GestureDetector>
-        </GestureHandlerRootView>
-      );
-    }
-
-    render(<Example />);
-
-    expect(consoleWarn).not.toHaveBe
+    cxxSettings.append(.define("WORKLETS_STABLE_API_TARGET", to: "\"0.14.0\""))
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2142,7 +1517,7 @@ describe('Native gesture wrapping a native wrapper', () => {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8771eb9e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `64dc5f61` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

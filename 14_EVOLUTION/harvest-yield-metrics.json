@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T07:15:06.283Z",
-  "total_cycles_completed": 20199,
-  "total_learnings_persisted": 20199,
-  "total_rules_promoted": 17007,
+  "last_updated": "2026-12-24T07:31:12.598Z",
+  "total_cycles_completed": 20202,
+  "total_learnings_persisted": 20202,
+  "total_rules_promoted": 17009,
   "history": [
-    {
-      "timestamp": "2026-12-23T13:05:53.051Z",
-      "repository": "envoyproxy/envoy",
-      "learningId": "learn-github-envoyproxy-envoy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T13:05:54.266Z",
-      "repository": "trufflesecurity/trufflehog",
-      "learningId": "learn-github-trufflesecurity-trufflehog",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T13:25:46.266Z",
-      "repository": "apple/FastFrames-L",
-      "learningId": "learn-huggingface-apple-fastframes-l",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T13:25:55.790Z",
       "repository": "k3s-io/k3s",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-24T07:15:06.283Z",
       "repository": "aome510/spotify-player",
       "learningId": "learn-github-aome510-spotify-player",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T07:31:02.425Z",
+      "repository": "deepseek-ai/DeepSeek-V4-Pro",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T07:31:10.314Z",
+      "repository": "software-mansion/react-native-gesture-handler",
+      "learningId": "learn-github-software-mansion-react-native-gesture-handler",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T07:31:12.598Z",
+      "repository": "clastix/kamaji",
+      "learningId": "learn-github-clastix-kamaji",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

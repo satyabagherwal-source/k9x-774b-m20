@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-DUR3",
-    "timestamp": "2026-12-22T09:35:56.655Z",
-    "repository": "projectcontour/contour",
-    "learningId": "learn-github-projectcontour-contour",
-    "contentHash": "c1fe4f668ee5bb3e440a568026ff0963b97d52d0890f96a6795e3ef9af937494",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-DWNG",
-    "timestamp": "2026-12-22T09:35:59.116Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "9a3f378db9d0bbf1371b0a1c56f2af873ae8d07f678e63e98ba8978b56ea1934",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-6C4Q",
-    "timestamp": "2026-12-22T09:58:05.546Z",
-    "repository": "kube-rs/kube",
-    "learningId": "learn-github-kube-rs-kube",
-    "contentHash": "3a9dabfea8a3a946e4c428f1f33c149a89414834dcc115f4824c2af3eeef4607",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-7J03",
     "timestamp": "2026-12-22T09:59:01.107Z",
     "repository": "ccore/Qwen3.5-4B-3D-Coder",
@@ -7490,6 +7445,51 @@
     "repository": "aome510/spotify-player",
     "learningId": "learn-github-aome510-spotify-player",
     "contentHash": "d2387de521ae14345c551b7508dd423b3405b58f109ea998acb1f4232773e4e2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-SXHN",
+    "timestamp": "2026-12-24T07:31:02.411Z",
+    "repository": "deepseek-ai/DeepSeek-V4-Pro",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
+    "contentHash": "f7019f4265d880b9be22274a66f98986d9a0f44473fab66497ed4ddb55762da6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-T3KS",
+    "timestamp": "2026-12-24T07:31:10.300Z",
+    "repository": "software-mansion/react-native-gesture-handler",
+    "learningId": "learn-github-software-mansion-react-native-gesture-handler",
+    "contentHash": "b7e0cf7bc9e454cc39f6143059ce0ba56eeed072b9347fd701be56ed0c206270",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-T5C9",
+    "timestamp": "2026-12-24T07:31:12.585Z",
+    "repository": "clastix/kamaji",
+    "learningId": "learn-github-clastix-kamaji",
+    "contentHash": "a01dae17b546cd979cd4fc0fd53cb183f6d34bc389d46f06f297229442466b38",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

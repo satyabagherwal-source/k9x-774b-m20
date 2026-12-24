@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T07:15:23.603Z",
+  "last_updated": "2026-12-24T07:31:20.472Z",
   "total_verified_learnings": 9400,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40390,
+  "total_items": 40395,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -227273,13 +227273,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-software-mansion-react-native-",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/software-mansion-react-native-reanimated-learnings-verification-protocol-empiric.md",
-      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-reanimated-learnings",
-      "repository": "software-mansion-react-native-reanimated-learnings",
+      "relative_path": "08_VERIFICATION/software-mansion-react-native-gesture-handler-learnings-verification-protocol-em.md",
+      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-gesture-handler-learnings",
+      "repository": "software-mansion-react-native-gesture-handler-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec082ccda2d8d810f0b7b4351dfefcd6d493a5ab6c9c11225ba4f616f6fa0a83",
+      "content_hash": "ec37b18c20d7ed723561e1a68cb2ee61d731d213a868f99edd594943996ace7e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T01:11:44.967Z"
+      "persisted_at": "2026-12-24T07:31:18.919Z"
     },
     "learn-github-zeromicro-go-zero": {
       "learning_id": "learn-github-zeromicro-go-zero",
@@ -227520,7 +227520,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
       "source_version": "hf-deepseek-ai-deepseek-v4-pro",
-      "content_hash": "9737282b0384b86408e05e7776a23e1308456a3b9a89ff90975537fcd8aa54d8",
+      "content_hash": "f7019f4265d880b9be22274a66f98986d9a0f44473fab66497ed4ddb55762da6",
       "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md",
       "promoted_rules": [],
@@ -227529,7 +227529,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T10:25:30.332Z",
+      "verified_at": "2026-12-24T07:31:01.988Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227546,9 +227546,9 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4-Pro Core Invariants",
       "repository": "deepseek-ai/DeepSeek-V4-Pro",
       "source_version": "hf-deepseek-ai-deepseek-v4-pro",
-      "content_hash": "0248453a4dd6e500b12749da33616fe79c2bdf30c097f6e45a4afbc554a03942",
+      "content_hash": "1d2bceba7b9a980118bbb60eacd2f000956dcce14cedf5b40b10d9ebffc84135",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T10:25:31.338Z"
+      "persisted_at": "2026-12-24T07:31:02.820Z"
     },
     "learn-github-graphprotocol-graph-node": {
       "learning_id": "learn-github-graphprotocol-graph-node",
@@ -228103,9 +228103,9 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4-pro-learnings Core Invariants",
       "repository": "hf-deepseek-ai-deepseek-v4-pro-learnings",
       "source_version": "HEAD",
-      "content_hash": "de614beff68cc26c2f02a6cd54ee5c6c109247a1a79bf30a7a9602e5cc500c3e",
+      "content_hash": "9b81b16d6f26f2d2221accd7f0dcad35c43932201861bc6f799fdb3e89b31008",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T10:26:26.475Z"
+      "persisted_at": "2026-12-24T07:31:17.243Z"
     },
     "candidate_directive-replication-ignore-401-when-listing-labels-of-a-harbor-registry": {
       "item_id": "candidate_directive-replication-ignore-401-when-listing-labels-of-a-harbor-registry",
@@ -237997,8 +237997,8 @@
       "slug": "software-mansion-react-native-gesture-handler",
       "platform": "github",
       "source_url": "https://github.com/software-mansion/react-native-gesture-handler",
-      "source_version": "9c70dd03",
-      "content_hash": "d4247d9c2260dff277af02c1f0d5b7d263b9a5a97b701192c8c4f023ba78ee50",
+      "source_version": "64dc5f61",
+      "content_hash": "b7e0cf7bc9e454cc39f6143059ce0ba56eeed072b9347fd701be56ed0c206270",
       "dossier_path": "07_PROJECT_LEARNING/software-mansion-react-native-gesture-handler-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/software-mansion-react-native-gesture-handler-learnings.md",
       "promoted_rules": [
@@ -238026,6 +238026,11 @@
           "number": 12168,
           "title": "[iOS] Never destroy the static `_managers` map",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15726,
+          "title": "declare the Worklets C++ API target",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238033,7 +238038,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T02:49:25.684Z",
+      "verified_at": "2026-12-24T07:31:09.823Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238075,10 +238080,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-software-mansion-react-native-gesture-handler-architecture-intelligence-software.md",
       "title": "Architecture Intelligence: software-mansion/react-native-gesture-handler Core Invariants",
       "repository": "software-mansion/react-native-gesture-handler",
-      "source_version": "8771eb9e",
-      "content_hash": "792922029aed5c4d505674d0b9dafa4925a922e8573aa8b1d87c7fea771bd348",
+      "source_version": "64dc5f61",
+      "content_hash": "1c9db2be44c03f1fd2149f9d6fccc00364b65938226fddd29012d71184cde89e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T21:24:30.441Z"
+      "persisted_at": "2026-12-24T07:31:11.167Z"
     },
     "learn-github-kumahq-kuma": {
       "learning_id": "learn-github-kumahq-kuma",
@@ -238236,9 +238241,9 @@
       "title": "Architecture Intelligence: software-mansion-react-native-gesture-handler-learnings Core Invariants",
       "repository": "software-mansion-react-native-gesture-handler-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae9747ec848ec53e3d2e376369f6d76872e43768cd6957fbe31d5920b6478433",
+      "content_hash": "6dbf77f8613fa8fcae4390d3af536f6776d3e9e7a5c12e9768a1607cb1a5fbc2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T21:24:42.569Z"
+      "persisted_at": "2026-12-24T07:31:18.593Z"
     },
     "learn-huggingface-deepseek-ai-deepseek-v3-2": {
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v3-2",
@@ -273233,8 +273238,8 @@
       "slug": "clastix-kamaji",
       "platform": "github",
       "source_url": "https://github.com/clastix/kamaji",
-      "source_version": "1991417a",
-      "content_hash": "c90d0bf0fa8fc1edfc645f574908c83324082f5067f61d0eef3d8dcccedc5402",
+      "source_version": "a385a685",
+      "content_hash": "a01dae17b546cd979cd4fc0fd53cb183f6d34bc389d46f06f297229442466b38",
       "dossier_path": "07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
       "promoted_rules": [
@@ -273312,6 +273317,11 @@
           "number": 15331,
           "title": "introduce spec.security",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15727,
+          "title": "honour serviceAccount.create",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -273319,7 +273329,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T20:56:48.477Z",
+      "verified_at": "2026-12-24T07:31:12.121Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273361,10 +273371,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-architecture-intelligence-clastix-kamaji-core-invariants.md",
       "title": "Architecture Intelligence: clastix/kamaji Core Invariants",
       "repository": "clastix/kamaji",
-      "source_version": "1991417a",
-      "content_hash": "37d23a03988124664fad21a761d8931c2f8c1738387e2b7ecd2fc4d433997885",
+      "source_version": "a385a685",
+      "content_hash": "704d828775c7a99622519f9da5688ea007b6a0cd16509a80a833cc8efcede1d8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T20:56:50.250Z"
+      "persisted_at": "2026-12-24T07:31:13.375Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji",
@@ -273373,10 +273383,10 @@
       "relative_path": "08_VERIFICATION/clastix-kamaji-verification-protocol-empirical-defect-shield-for-clastix-kamaji.md",
       "title": "Verification Protocol: Empirical Defect Shield for clastix/kamaji",
       "repository": "clastix/kamaji",
-      "source_version": "1991417a",
-      "content_hash": "33c4a296c58b06ec3a7c723068f47d2c71f005e0063943e91e6c7323146f3774",
+      "source_version": "a385a685",
+      "content_hash": "b739f5e6089d4b15831e933a9bcde331619c939abe23c8b6825459e7960ab597",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T20:56:50.762Z"
+      "persisted_at": "2026-12-24T07:31:13.718Z"
     },
     "candidate_directive-datastore-exclusive-etcd-datastore": {
       "item_id": "candidate_directive-datastore-exclusive-etcd-datastore",
@@ -273398,9 +273408,9 @@
       "title": "Architecture Intelligence: clastix-kamaji-learnings Core Invariants",
       "repository": "clastix-kamaji-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e638b00a15e9136fa7967e5832c87072e7fcc0eb71fa6c72e8e4e403709f670",
+      "content_hash": "612f52e1469177a3552b98a9e21c4208c9b6fe8c71567da9491eb03fd4efc013",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T20:57:01.771Z"
+      "persisted_at": "2026-12-24T07:31:20.147Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji-learnings",
@@ -273410,9 +273420,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clastix-kamaji-learnings",
       "repository": "clastix-kamaji-learnings",
       "source_version": "HEAD",
-      "content_hash": "d83d31b86e08e9b4976bf3c29a5ab35f5e08a7a2757961a9a93111deccf51180",
+      "content_hash": "76b06ada6d64a0718fcb8cd4d9e3b192482313abe4bf0dd76e9494bf22661782",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T20:57:02.231Z"
+      "persisted_at": "2026-12-24T07:31:20.472Z"
     },
     "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants",
@@ -568373,6 +568383,70 @@
       "content_hash": "a9c848547270493d62aa7cb6d8c5932f164709215494aa1c8c778af5d7d2a4fe",
       "domain_letter": "G",
       "persisted_at": "2026-12-24T07:15:18.147Z"
+    },
+    "rule-15726": {
+      "learning_id": "rule-15726",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15726,
+      "title": "declare the Worklets C++ API target",
+      "source_url": "https://github.com/software-mansion/react-native-gesture-handler",
+      "source_version": "64dc5f61",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T07:31:09.824Z"
+    },
+    "candidate_directive-declare-the-worklets-c-api-target": {
+      "item_id": "candidate_directive-declare-the-worklets-c-api-target",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T9O7-declare-the-worklets-c-api-target.md",
+      "title": "declare the Worklets C++ API target",
+      "repository": "software-mansion-react-native-gesture-handler-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8356984fca0d5c4a39e5b9ae6cd494d5bb34ae9c9bb2a41bcd3aa4dcf2961ca7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T07:31:18.199Z"
+    },
+    "rule-15727": {
+      "learning_id": "rule-15727",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15727,
+      "title": "honour serviceAccount.create",
+      "source_url": "https://github.com/clastix/kamaji",
+      "source_version": "a385a685",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T07:31:12.121Z"
+    },
+    "candidate_directive-honour-serviceaccount-create": {
+      "item_id": "candidate_directive-honour-serviceaccount-create",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T5NI-honour-serviceaccount-create.md",
+      "title": "honour serviceAccount.create",
+      "repository": "clastix/kamaji",
+      "source_version": "a385a685",
+      "content_hash": "41b8b46349b009e313057d6b5e73080f619d94ff2ee8261ca90a3b43e9cb0606",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T07:31:12.991Z"
+    },
+    "candidate_directive-helm-honour-serviceaccount-create": {
+      "item_id": "candidate_directive-helm-honour-serviceaccount-create",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TAVX-helm-honour-serviceaccount-create.md",
+      "title": "helm): honour serviceAccount.create",
+      "repository": "clastix-kamaji-learnings",
+      "source_version": "HEAD",
+      "content_hash": "891e117c2855a7c582f4f84c4cbf84ef9e71bc8778e4db9ca36e68f70be7b613",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T07:31:19.774Z"
     }
   },
   "ai-builder-brain": {

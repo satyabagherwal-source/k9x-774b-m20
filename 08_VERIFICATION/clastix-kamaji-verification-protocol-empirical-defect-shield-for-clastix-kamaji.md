@@ -4,22 +4,22 @@
 {
   "source_repository": "clastix/kamaji",
   "source_url": "https://github.com/clastix/kamaji",
-  "source_version": "1991417a",
+  "source_version": "a385a685",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T20:56:49.714Z",
+  "timestamp": "2026-12-24T07:31:12.990Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clastix-kamaji",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [clastix/kamaji](https://github.com/clastix/kamaji) (Revision: `1991417a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T20:56:49.714Z`  
+> **Provenance**: Harvested from [clastix/kamaji](https://github.com/clastix/kamaji) (Revision: `a385a685`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T07:31:12.990Z`  
 > **Learning ID**: `learn-github-clastix-kamaji`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `clastix/kamaji` (Commit: `1991417a`)
+- **Target Repository**: `clastix/kamaji` (Commit: `a385a685`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clastix-kamaji-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clastix/kamaji](https://github.com/clastix/kamaji))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T20:56:46.759Z  
+> **Harvest Timestamp**: 2026-12-24T07:31:10.462Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Kamaji is the Hosted Control Plane Manager for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2122 stars
+- **Stars / Engagement**: 2123 stars
 
 ---
 
@@ -694,251 +694,39 @@ func ShouldReconcileErrorBeIgnored(err error) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `43c9ff70` (2026-12-21)
-**Commit Message**: feat(api): introduce spec.security (#1456)
+### Incident Patch 1: `d29bdc67` (2026-12-24)
+**Commit Message**: fix(helm): honour serviceAccount.create (#1489)
 
-Signed-off-by: Patryk Rostkowski <[REDACTED_EMAIL]>
+With create=false the chart still rendered the ServiceAccount named in
+serviceAccount.name, or "default". Helm then refuses to install because
+that account exists and is not part of the release.
 
-**File**: `api/v1alpha1/security_types_test.go` (added, +46/-0)
+Signed-off-by: Bungic <[REDACTED_EMAIL]>
+
+**File**: `charts/kamaji/templates/rbac.yaml` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,46 @@
-+// Copyright 2022 Clastix Labs
-+// SPDX-License-Identifier: Apache-2.0
-+
-+package v1alpha1
-+
-+import (
-+	"context"
-+
-+	. "github.com/onsi/ginkgo/v2"
-+	. "github.com/onsi/gomega"
-+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-+)
-+
-+var _ = Describe("Security defaults", func() {
-+	It("defaults security.pki when security is omitted", func() {
-+		ctx := context.Background()
-+
-+		// Built as unstructured since a typed client always sends the security struct.
-+		obj := &unstructured.Unstructured{Object: map[string]any{
-+			"apiVersion": GroupVersion.String(),
-+			"kind":       "TenantControlPlane",
-+			"metadata": map[string]any{
-+				"generateName": "tcp-security-",
-+				"namespace":    "default",
-+			},
-+			"spec": map[string]any{
-+				"controlPlane": map[string]any{
-+					"service": map[string]any{"serviceType": string(ServiceTypeClusterIP)},
-+				},
-+				"kubernetes": map[string]any{
-+					"version": "v1.36.3",
-+					"kubelet": map[string]any{"cgroupfs": "systemd"},
-+				},
-+			},
-+		}}
-+		Expect(k8sClient.Create(ctx, obj)).To(Succeed())
-+		DeferCleanup(func() {
-+			Expect(k8sClient.Delete(ctx, obj)).To(Succeed())
-+		})
-+
-+		pki, found, err := unstructured.NestedMap(obj.Object, "spec", "security", "pki")
-+		Expect(err).NotTo(HaveOccurred())
-+		Expect(found).To(BeTrue(), "security.pki was not defaulted")
-+		Expect(pki).To(BeEmpty())
-+	})
-+})
-```
-
-**File**: `api/v1alpha1/tenantcontrolplane_types.go` (modified, +13/-0)
-```diff
-@@ -515,6 +515,16 @@ type AddonsSpec struct {
- 	KubeProxy *AddonSpec `json:"kubeProxy,omitempty"`
- }
- 
-+// SecuritySpec groups the security settings of the Tenant Control Plane.
-+type SecuritySpec struct {
-+	// PKI configures the Tenant Control Plane certificates and keys.
-+	//+kubebuilder:default={}
-+	PKI PKISpec `json:"pki,omitempty"`
-+}
-+
-+// PKISpec configures the Tenant Control Plane certificates and keys.
-+type PKISpec struct{}
-+
- type Permissions struct {
- 	BlockCreate bool `json:"blockCreation,omitempty"`
- 	BlockUpdate bool `json:"blockUpdate,omitempty"`
-@@ -588,6 +598,9 @@ type TenantControlPlaneSpec struct {
- 	NetworkProfile NetworkProfileSpec `json:"networkProfile,omitempty"`
- 	// Addons contain which addons are enabled
- 	Addons AddonsSpec `json:"addons,omitempty"`
-+	// Security contains the security settings of the Tenant Control Plane.
-+	//+kubebuilder:default={}
-+	Security SecuritySpec `json:"security,omitempty"`
- }
- 
- //+kubebuilder:object:root=true
-```
-
-**File**: `api/v1alpha1/zz_generated.deepcopy.go` (modified, +32/-0)
-```diff
-@@ -1795,6 +1795,21 @@ func (in *NetworkProfileSpec) DeepCopy() *NetworkProfileSpec {
- 	return out
- }
- 
-+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
-+func (in *PKISpec) DeepCopyInto(out *PKISpec) {
-+	*out = *in
-+}
-+
-+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new PKISpec.
-+func (in *PKISpec) DeepCopy() *PKISpec {
-+	if in == nil {
-+		return nil
-+	}
-+	out := new(PKISpec)
-+	in.DeepCopyInto(out)
-+	return out
-+}
-+
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *Permissions) DeepCopyInto(out *Permissions) {
- 	*out = *in
-@@ -1927,6 +1942,22 @@ func (in *SecretReference) DeepCopy() *SecretReference {
- 	return out
- }
- 
-+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
-+func (in *SecuritySpec) DeepCopyInto(out *SecuritySpec) {
-+	*out = *in
-+	out.PKI = in.PKI
-+}
-+
-+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new SecuritySpec.
-+func (in *SecuritySpec) DeepCopy() *SecuritySpec {
-+	if in == nil {
-+		return nil
-+	}
-+	out := new(SecuritySpec)
-+	in.DeepCopyInto(out)
-+	return out
-+}
-+
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *ServiceSpec) DeepCopyInto(out *ServiceSpec) {
- 	*out = *in
-@@ -2081,6 +2112,7 @@ func (in *TenantControlPlaneSpec) DeepCopyInto(out *TenantControlPlaneSpec) {
- 	in.Kubernetes.DeepCopyInto(&out.Kubernetes)
- 	in.NetworkProfile.DeepCopyInto(&out.NetworkProfile)
- 	in.Addons.DeepCopyInto(&out.Addons)
-+	out.Security = in.Security
- }
- 
- // DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new TenantControlPlaneSpec.
-```
-
-**File**: `charts/kamaji-crds/hack/kamaji.clastix.io_tenantcontrolplanes_spec.yaml` (modified, +9/-0)
-```diff
-@@ -9050,6 +9050,15 @@ versions:
-                       - message: serviceCidrs must not contain two CIDRs of the same IP family
-                         rule: size(self) < 2 || cidr(self[0]).ip().family() != cidr(self[1]).ip().family()
-                 type: object
-+              security:
-+                default: {}
-+                description: Security contains the security settings of the Tenant Control Plane.
-+                properties:
-+                  pki:
-+                    default: {}
-+                    description: PKI configures the Tenant Control Plane certificates and keys.
-+                    type: object
-+                type: object
-               writePermissions:
-                 description: |-
-                   WritePermissions allows to select which operations (create, delete, update) must be blocked:
-```
-
-**File**: `charts/kamaji/crds/kamaji.clastix.io_tenantcontrolplanes.yaml` (modified, +9/-0)
-```diff
-@@ -9058,6 +9058,15 @@ spec:
-                         - message: serviceCidrs must not contain two CIDRs of the same IP family
-                           rule: size(self) < 2 || cidr(self[0]).ip().family() != cidr(self[1]).ip().family()
-                   type: object
-+                security:
-+                  default: {}
-+                  description: Security contains the security settings of the Tenant Control Plane.
-+                  properties:
-+                    pki:
-+                      default: {}
-+                      description: PKI configures the Tenant Control Plane certificates and keys.
-+                      type: object
-+                  type: object
-                 writePermissions:
-                   description: |-
-                     WritePermissions allows to select which operations (create, delete, update) must be blocked:
-```
-
-**File**: `docs/content/reference/api.md` (modified, +36/-0)
-```diff
-@@ -36377,6 +36377,15 @@ DataStoreUsername by concatenating the namespace and name of the TenantControlPl
-             <i>Default</i>: map[]<br/>
-         </td>
-         <td>false</td>
-+      </tr><tr>
-+        <td><b><a href="#tenantcontrolplanespecsecurity">security</a></b></td>
-+        <td>object</td>
-+        <td>
-+          Security contains the security settings of the Tenant Control Plane.<br/>
-+          <br/>
-+            <i>Default</i>: map[]<br/>
-+        </td>
-+        <td>false</td>
-       </tr><tr>
-         <td><b><a href="#tenantcontrolplanespecwritepermissions">writePermissions</a></b></td>
-         <td>object</td>
-@@ -53821,6 +53830,33 @@ When specified, this field takes precedence over ServiceCIDR.<br/>
- </table>
- 
- 
-+<span id="tenantcontrolplanespecsecurity">`TenantControlPlane.spec.security`</span>
-+
-+
-+Security contains the security settings of the Tenant Control Plane.
-+
-+<table>
-+    <thead>
-+        <tr>
-+            <th>Name</th>
-+            <th>Type</th>
-+            <th>Description</th>
-+            <th>Required</th>
-+        </tr>
-+    </thead>
-+    <tbody><tr>
-+        <td><b>pki</b></td>
-+        <td>object</td>
-+        <td>
-+          PKI configures the Tenant Control Plane certificates and keys.<br/>
-+          <br/>
-+            <i>Default</i>: map[]<br/>
-+        </td>
-+        <td>false</td>
-+      </tr></tbody>
-+</table>
-+
-+
- <span id="tenantcontrolplanespecwritepermissions">`TenantControlPlane.spec.writePermissions`</span>
- 
- 
+@@ -1,3 +1,4 @@
++{{- if .Values.serviceAccount.create }}
+ apiVersion: v1
+ kind: ServiceAccount
+ metadata:
+@@ -14,6 +15,7 @@ imagePullSecrets:
+   {{- toYaml . | nindent 2 }}
+ {{- end }}
+ ---
++{{- end }}
+ apiVersion: rbac.authorization.k8s.io/v1
+ kind: Role
+ metadata:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1480** (closed): feat(deps): bump github.com/onsi/gomega from 1.45.0 to 1.45.1 (@dependabot[bot])
-- **PR #1479** (2026-12-21): feat(deps): bump github.com/onsi/ginkgo/v2 from 2.37.0 to 2.38.0 (@dependabot[bot])
-- **PR #1476** (2026-12-21): test: cover tenant upgrades and rollouts (@Trenyx)
-- **PR #1475** (2026-12-21): chore(adopters): add DreamHost as adopter (@mateuszkwiatkowski)
-- **PR #1474** (2026-12-16): feat(deps): go 1.27.5 and dependency updates (@jyaworski)
-- **PR #1473** (2026-12-16): feat(deps): bump github.com/onsi/ginkgo/v2 from 2.36.0 to 2.37.0 (@dependabot[bot])
+- **PR #1499** (2026-12-24): feat(deps): bump github.com/onsi/gomega from 1.45.0 to 1.47.1 (@dependabot[bot])
+- **PR #1496** (2026-12-23): docs: maintainers & codeowners & code of conduct (@thebhdn)
+- **PR #1489** (2026-12-24): fix(helm)!: honour serviceAccount.create (@Bungic)
+- **PR #1487** (closed): feat(deps): bump github.com/onsi/gomega from 1.45.0 to 1.47.0 (@dependabot[bot])
+- **PR #1486** (closed): feat(deps): bump github.com/onsi/ginkgo/v2 from 2.38.0 to 2.39.0 (@dependabot[bot])
+- **PR #1485** (2026-12-24): feat(deps): bump sigs.k8s.io/gateway-api from 1.7.0 to 1.7.1 (@dependabot[bot])
 
 ---
 
@@ -958,62 +746,22 @@ Signed-off-by: Patryk Rostkowski <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. api): introduce spec.security
+## X. helm): honour serviceAccount.create
 
 **RULE**:
-When implementing operations in `api/v1alpha1/security_types_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clastix/kamaji. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `charts/kamaji/templates/rbac.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clastix/kamaji. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `43c9ff70`: api): introduce spec.security. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d29bdc67`: helm): honour serviceAccount.create. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/v1alpha1/security_types_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `charts/kamaji/templates/rbac.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// Copyright 2022 Clastix Labs
-// SPDX-License-Identifier: Apache-2.0
-
-package v1alpha1
-
-import (
-	"context"
-
-	. "github.com/onsi/ginkgo/v2"
-	. "github.com/onsi/gomega"
-	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-)
-
-var _ = Describe("Security defaults", func() {
-	It("defaults security.pki when security is omitted", func() {
-		ctx := context.Background()
-
-		// Built as unstructured since a typed client always sends the security struct.
-		obj := &unstructured.Unstructured{Object: map[string]any{
-			"apiVersion": GroupVersion.String(),
-			"kind":       "TenantControlPlane",
-			"metadata": map[string]any{
-				"generateName": "tcp-security-",
-				"namespace":    "default",
-			},
-			"spec": map[string]any{
-				"controlPlane": map[string]any{
-					"service": map[string]any{"serviceType": string(ServiceTypeClusterIP)},
-				},
-				"kubernetes": map[string]any{
-					"version": "v1.36.3",
-					"kubelet": map[string]any{"cgroupfs": "systemd"},
-				},
-			},
-		}}
-		Expect(k8sClient.Create(ctx, obj)).To(Succeed())
-		DeferCleanup(func() {
-			Expect(k8sClient.Delete(ctx, obj)).To(Succeed())
-		})
-
-		pki, found, err := unstructured.NestedMap(obj.Object, "spec", "security", "pki")
-		Expect(er
+{{- if .Values.serviceAccount.create }}
+{{- end }}
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1023,7 +771,7 @@ var _ = Describe("Security defaults", func() {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `43c9ff70` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d29bdc67` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T07:15:06.288Z",
+  "last_updated": "2026-12-24T07:31:12.602Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1145,14 +1145,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
-      "content_hash": "9737282b0384b86408e05e7776a23e1308456a3b9a89ff90975537fcd8aa54d8",
-      "verified_at": "2026-12-19T10:25:30.827Z",
+      "content_hash": "f7019f4265d880b9be22274a66f98986d9a0f44473fab66497ed4ddb55762da6",
+      "verified_at": "2026-12-24T07:31:02.428Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T10:25:30.827Z"
+      "last_updated": "2026-12-24T07:31:02.428Z"
     },
     "Tongyi-MAI/Z-Image-Turbo": {
       "repository": "Tongyi-MAI/Z-Image-Turbo",
@@ -6291,14 +6291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clastix-kamaji",
-      "content_hash": "c90d0bf0fa8fc1edfc645f574908c83324082f5067f61d0eef3d8dcccedc5402",
-      "verified_at": "2026-12-21T20:56:49.237Z",
+      "content_hash": "a01dae17b546cd979cd4fc0fd53cb183f6d34bc389d46f06f297229442466b38",
+      "verified_at": "2026-12-24T07:31:12.601Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T20:56:49.237Z"
+      "last_updated": "2026-12-24T07:31:12.601Z"
     },
     "gluesql/gluesql": {
       "repository": "gluesql/gluesql",
@@ -7311,14 +7311,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-software-mansion-react-native-gesture-handler",
-      "content_hash": "d4247d9c2260dff277af02c1f0d5b7d263b9a5a97b701192c8c4f023ba78ee50",
-      "verified_at": "2026-12-17T02:49:26.207Z",
+      "content_hash": "b7e0cf7bc9e454cc39f6143059ce0ba56eeed072b9347fd701be56ed0c206270",
+      "verified_at": "2026-12-24T07:31:10.317Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T02:49:26.207Z"
+      "last_updated": "2026-12-24T07:31:10.317Z"
     },
     "aws/aws-cdk": {
       "repository": "aws/aws-cdk",

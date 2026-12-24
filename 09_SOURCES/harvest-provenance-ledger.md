@@ -21558,3 +21558,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-minimaxai-minimax-h3` | `https://huggingface.co/MiniMaxAI/MiniMax-H3` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-24T07:01:29.766Z |
 | `learn-huggingface-qwen-qwen3-8-flash-next` | `https://huggingface.co/Qwen/Qwen3.8-Flash-Next` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-24T07:15:03.686Z |
 | `learn-github-aome510-spotify-player` | `https://github.com/aome510/spotify-player` | `2cf53b5f` | Multi-dimensional audit evidence | 2026-12-24T07:15:06.277Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-pro` | `https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-24T07:31:02.418Z |
+| `learn-github-software-mansion-react-native-gesture-handler` | `https://github.com/software-mansion/react-native-gesture-handler` | `64dc5f61` | Multi-dimensional audit evidence | 2026-12-24T07:31:10.307Z |
+| `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `a385a685` | Multi-dimensional audit evidence | 2026-12-24T07:31:12.592Z |

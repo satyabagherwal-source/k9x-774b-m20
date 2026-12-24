@@ -21525,3 +21525,6 @@
 | `CYCLE-20261224-QXPC` | `2026-12-24T07:01:29.760Z` | `MiniMaxAI/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md` | Yes (`1da874a7...`) |
 | `CYCLE-20261224-8DPH` | `2026-12-24T07:15:03.653Z` | `Qwen/Qwen3.8-Flash-Next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-flash-next-learnings.md` | Yes (`ef9ff8ab...`) |
 | `CYCLE-20261224-8FQ7` | `2026-12-24T07:15:06.271Z` | `aome510/spotify-player` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15725` | Yes (`d2387de5...`) |
+| `CYCLE-20261224-SXHN` | `2026-12-24T07:31:02.411Z` | `deepseek-ai/DeepSeek-V4-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md` | Yes (`f7019f42...`) |
+| `CYCLE-20261224-T3KS` | `2026-12-24T07:31:10.300Z` | `software-mansion/react-native-gesture-handler` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15726` | Yes (`b7e0cf7b...`) |
+| `CYCLE-20261224-T5C9` | `2026-12-24T07:31:12.585Z` | `clastix/kamaji` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15727` | Yes (`a01dae17...`) |
