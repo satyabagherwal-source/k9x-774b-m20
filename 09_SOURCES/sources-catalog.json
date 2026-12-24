@@ -975,8 +975,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Llama-2-7b",
     "sourceVersion": "hf-meta-llama-llama-2-7b",
     "license": "Open-Source",
-    "contentHash": "aa9c03e65d2f60b0277e55f7aa083913b37f5d9b4c48de50c400ab070de64a7d",
-    "lastHarvestedAt": "2026-12-19T13:39:22.825Z",
+    "contentHash": "b39cec0375e974bfd5626a34fadb307411d725d92271d28aaf0cf6f64645891c",
+    "lastHarvestedAt": "2026-12-24T11:19:52.849Z",
     "learningId": "learn-huggingface-meta-llama-llama-2-7b"
   },
   "hf-mistralai-mixtral-8x7b-instruct-v0.1": {
@@ -3053,10 +3053,10 @@
     "repository": "RustCrypto/hashes",
     "platform": "github",
     "sourceUrl": "https://github.com/RustCrypto/hashes",
-    "sourceVersion": "b5c9ce30",
+    "sourceVersion": "6c863bdc",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "75a054ff94818ecf79e1c51570310c2992018988707aaf8f7b5e97208624659e",
-    "lastHarvestedAt": "2026-12-18T18:05:22.033Z",
+    "contentHash": "ad651a8f09664b6659072c8f46130c53f09755b0da487a69c20e25b72efb9c86",
+    "lastHarvestedAt": "2026-12-24T11:20:05.057Z",
     "learningId": "learn-github-rustcrypto-hashes"
   },
   "onlook-dev-onlook": {
@@ -4673,10 +4673,10 @@
     "repository": "sfu-db/connector-x",
     "platform": "github",
     "sourceUrl": "https://github.com/sfu-db/connector-x",
-    "sourceVersion": "0e60c324",
+    "sourceVersion": "244f14fd",
     "license": "MIT",
-    "contentHash": "261b8a188a4ae2ffd7dfb42bce01514511fae488b008a6f15753b6635338b76b",
-    "lastHarvestedAt": "2026-12-22T21:12:24.899Z",
+    "contentHash": "99eef3d3e7910ef2301d218c5d3cf4d4aea355de0b4dd95fe480ab35a5da682b",
+    "lastHarvestedAt": "2026-12-24T11:20:07.496Z",
     "learningId": "learn-github-sfu-db-connector-x"
   },
   "stenciljs-core": {
@@ -4903,10 +4903,10 @@
     "repository": "encoredev/encore",
     "platform": "github",
     "sourceUrl": "https://github.com/encoredev/encore",
-    "sourceVersion": "365bfd42",
+    "sourceVersion": "60eb09d2",
     "license": "MPL-2.0",
-    "contentHash": "bbeec282bf85561405c8e8171cc7e2fc0d39560f51aaa6d0f4fc2b64ef2fc381",
-    "lastHarvestedAt": "2026-12-23T04:05:36.473Z",
+    "contentHash": "87927a5b80ce7e5d9ac47598d685a7ec13c300f81c7c73fedc9f56a7413ad0c8",
+    "lastHarvestedAt": "2026-12-24T11:20:02.373Z",
     "learningId": "learn-github-encoredev-encore"
   },
   "rqlite-rqlite": {
@@ -15438,5 +15438,15 @@
     "contentHash": "91bc6e90eeae7e25870fbd321a9789f07a63905eb16116af75cab5049f969fba",
     "lastHarvestedAt": "2026-12-24T10:14:21.497Z",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf"
+  },
+  "hf-tencent-hy4.1-flash": {
+    "repository": "tencent/Hy4.1-flash",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/tencent/Hy4.1-flash",
+    "sourceVersion": "hf-tencent-hy4.1-flash",
+    "license": "Open-Source",
+    "contentHash": "5f4ca54d564d7a1b967e8c22c6442351327cac4f658bbc2297fb82f43e79b824",
+    "lastHarvestedAt": "2026-12-24T11:22:57.556Z",
+    "learningId": "learn-huggingface-tencent-hy4-1-flash"
   }
 }

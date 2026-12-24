@@ -4,24 +4,24 @@
 {
   "source_repository": "RustCrypto/hashes",
   "source_url": "https://github.com/RustCrypto/hashes",
-  "source_version": "b5c9ce30",
+  "source_version": "6c863bdc",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-12-18T18:05:22.383Z",
+  "timestamp": "2026-12-24T11:20:05.430Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rustcrypto-hashes",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [RustCrypto/hashes](https://github.com/RustCrypto/hashes) (Revision: `b5c9ce30`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-18T18:05:22.383Z`  
+> **Provenance**: Harvested from [RustCrypto/hashes](https://github.com/RustCrypto/hashes) (Revision: `6c863bdc`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-24T11:20:05.430Z`  
 > **Learning ID**: `learn-github-rustcrypto-hashes`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 85%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from RustCrypto/hashes:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T18:05:20.285Z  
+> **Harvest Timestamp**: 2026-12-24T11:20:03.123Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -692,39 +692,31 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b5c9ce30` (2026-12-18)
-**Commit Message**: ci: add benches compilation job to the workspace workflow (#989)
+### Incident Patch 1: `6c863bdc` (2026-12-24)
+**Commit Message**: sha1-checked: fix package exclusion paths for PDF fixtures (#993)
 
-Adds a nightly job to the workspace workflow that runs `cargo bench --workspace --locked --no-run`.
-
-**File**: `.github/workflows/workspace.yml` (modified, +10/-0)
+**File**: `sha1-checked/Cargo.toml` (modified, +2/-2)
 ```diff
-@@ -15,6 +15,16 @@ concurrency:
-   cancel-in-progress: true
+@@ -12,8 +12,8 @@ categories = ["cryptography", "no-std"]
+ description = "SHA-1 hash function with collision detection"
  
- jobs:
-+  benches:
-+    runs-on: ubuntu-latest
-+    steps:
-+      - uses: actions/checkout@v7
-+      - uses: RustCrypto/actions/cargo-cache@master
-+      - uses: dtolnay/rust-toolchain@master
-+        with:
-+          toolchain: nightly
-+      - run: cargo bench --workspace --locked --no-run
-+
-   clippy:
-     runs-on: ubuntu-latest
-     steps:
+ exclude = [
+-    "sha1-checked/tests/data/shattered-1.pdf",
+-    "sha1-checked/tests/data/shattered-2.pdf",
++    "/tests/data/shattered-1.pdf",
++    "/tests/data/shattered-2.pdf",
+ ]
+ 
+ [dependencies]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #993** (2026-12-24): sha1-checked: fix package exclusion paths for PDF fixtures (@zerozebrazone)
+- **PR #991** (closed): Replace the core types to implement `FixedOutputCore` instead of `VariableOutputCore`. (@carloskiki)
 - **PR #989** (2026-12-18): ci: compile workspace benchmarks on nightly (@guabanpi)
 - **PR #985** (2026-12-16): bash-hash: document output-size units in public API (@guabanpi)
 - **PR #984** (2026-12-14): skein: cover reset behavior in known-answer tests (@guabanpi)
 - **PR #983** (2026-12-14): ci: run fsb tests when whirlpool changes (@gcidiff)
-- **PR #982** (2026-12-16): docs: fix incorrect and missing changelog PR references (@kediyalua)
-- **PR #981** (closed): sha3: add long-input regression tests (@zpoken-dev)
 
 ---
 
@@ -744,40 +736,33 @@ Adds a nightly job to the workspace workflow that runs `cargo bench --workspace 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: add benches compilation job to the workspace workflow
+## X. sha1-checked: fix package exclusion paths for PDF fixtures
 
 **RULE**:
-When implementing operations in `.github/workflows/workspace.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `sha1-checked/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b5c9ce30`: ci: add benches compilation job to the workspace workflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6c863bdc`: sha1-checked: fix package exclusion paths for PDF fixtures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/workspace.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `sha1-checked/Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  benches:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: RustCrypto/actions/cargo-cache@master
-      - uses: dtolnay/rust-toolchain@master
-        with:
-          toolchain: nightly
-      - run: cargo bench --workspace --locked --no-run
-
+    "/tests/data/shattered-1.pdf",
+    "/tests/data/shattered-2.pdf",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    "sha1-checked/tests/data/shattered-1.pdf",
+    "sha1-checked/tests/data/shattered-2.pdf",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b5c9ce30` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6c863bdc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

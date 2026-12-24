@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T11:03:30.019Z",
-  "total_records": 4727,
+  "last_updated": "2026-12-24T11:23:41.470Z",
+  "total_records": 4729,
   "domains": {
     "A": {
       "total": 60,
@@ -1684,7 +1684,7 @@
       ]
     },
     "F": {
-      "total": 223,
+      "total": 225,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1908,7 +1908,9 @@
         "domain_intelligence-design-intelligence-jordond-materialkolor-core-invariants",
         "domain_intelligence-design-intelligence-jordond-materialkolor-learnings-core-invariants",
         "domain_intelligence-design-intelligence-meta-llama-llama-2-7b-chat-hf-core-invariants",
-        "domain_intelligence-design-intelligence-hf-meta-llama-llama-2-7b-chat-hf-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-hf-meta-llama-llama-2-7b-chat-hf-learnings-core-invariants",
+        "domain_intelligence-design-intelligence-tencent-hy4-1-flash-core-invariants",
+        "domain_intelligence-design-intelligence-hf-tencent-hy4-1-flash-learnings-core-invariants"
       ]
     },
     "G": {
@@ -10605,8 +10607,8 @@
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "repository": "encoredev/encore",
-      "content_hash": "5cb954b12a050f651798e7647875fc697b390f7ce1ac0ce0a59180e767a1f02a",
-      "created_at": "2026-12-23T04:05:37.870Z"
+      "content_hash": "b281e88cc05f8855a2de4093fb3c7808501f807149f539adbf4a8def770afa18",
+      "created_at": "2026-12-24T11:20:03.108Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants",
@@ -10692,8 +10694,8 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-learnings-technical-construction-intelligence-encoredev-encore-.md",
       "repository": "encoredev-encore-learnings",
-      "content_hash": "2f10a721f9da068c501460ad8539a08a4facf343c92efa9521972918b5709fcb",
-      "created_at": "2026-12-23T04:05:51.611Z"
+      "content_hash": "2d5027f4f59718a0c0081b5c2c28a4ec69890885326a25145712e48140908464",
+      "created_at": "2026-12-24T11:23:41.470Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -34291,8 +34293,8 @@
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "repository": "RustCrypto/hashes",
-      "content_hash": "c00a30229155eaca143ba8ee9b332dc654db69e66037946a24d29007dae7d435",
-      "created_at": "2026-12-18T18:05:22.681Z"
+      "content_hash": "d1442f97511bc36328cd8fd525293cf484fb05822992f4788c92a5a73ff4dc5d",
+      "created_at": "2026-12-24T11:20:05.789Z"
     },
     "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants",
@@ -34846,8 +34848,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-research-knowledge-intelligence-meta-llama-llama-2-7b-c.md",
       "repository": "meta-llama/Llama-2-7b",
-      "content_hash": "8e23f59e7b866c20a31822e8238a9c89eb0aee985e9f3f735ba3348f7fb5a101",
-      "created_at": "2026-12-13T23:10:49.893Z"
+      "content_hash": "26be2cfdec00dcbf4eb26ef8f72aa1d466cfb6e0d007968070eebe86a2638f16",
+      "created_at": "2026-12-24T11:19:53.245Z"
     },
     "DOM-J-3CA866B9": {
       "record_id": "DOM-J-3CA866B9",
@@ -34903,8 +34905,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-learnings-research-knowledge-intelligence-hf-meta-llama.md",
       "repository": "hf-meta-llama-llama-2-7b-learnings",
-      "content_hash": "e7bd5e48257708a875982406fdb24ed150fcbde362e7d3c094e84177ec3bd865",
-      "created_at": "2026-12-13T23:11:03.847Z"
+      "content_hash": "d6a664b97a4f8841312182aab421145675fe436525368686b66990c1d92cc446",
+      "created_at": "2026-12-24T11:23:39.297Z"
     },
     "DOM-H-DAFF8DAE": {
       "record_id": "DOM-H-DAFF8DAE",
@@ -41954,8 +41956,8 @@
       "title": "Architecture Intelligence: sfu-db/connector-x Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sfu-db-connector-x-architecture-intelligence-sfu-db-connector-x-core-invariants.md",
       "repository": "sfu-db/connector-x",
-      "content_hash": "5b61604e589b78889f0cbb9873d02ae31aa209a52f82c5be832ccb2be46c1f0b",
-      "created_at": "2026-12-17T16:31:57.329Z"
+      "content_hash": "77616111dc1e407906372759e550dcde7b4f3ae2e8f12283fce83d6663d6dc3c",
+      "created_at": "2026-12-24T11:20:08.227Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -85861,6 +85863,24 @@
       "repository": "hf-meta-llama-llama-2-7b-chat-hf-learnings",
       "content_hash": "4f0d33af3e31af13a4505a439094f5f9bb8c7a93bdbd4a7a581c0c736358481f",
       "created_at": "2026-12-24T10:39:28.174Z"
+    },
+    "domain_intelligence-design-intelligence-tencent-hy4-1-flash-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-tencent-hy4-1-flash-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: tencent/Hy4.1-flash Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-tencent-hy4-1-flash-design-intelligence-tencent-hy4-1-flash-core-invariants.md",
+      "repository": "tencent/Hy4.1-flash",
+      "content_hash": "f260069e83605e0f3e360c831d53845ba289d8d2ea85287e583a347d2b124721",
+      "created_at": "2026-12-24T11:22:58.459Z"
+    },
+    "domain_intelligence-design-intelligence-hf-tencent-hy4-1-flash-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-hf-tencent-hy4-1-flash-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: hf-tencent-hy4.1-flash-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-tencent-hy4-1-flash-learnings-design-intelligence-hf-tencent-hy4-1-flash-lear.md",
+      "repository": "hf-tencent-hy4.1-flash-learnings",
+      "content_hash": "bbd35789b1cd5666aba1659d807e10ed7f735bb141c9dee12722822869561b04",
+      "created_at": "2026-12-24T11:23:36.907Z"
     }
   }
 }

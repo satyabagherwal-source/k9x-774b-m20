@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T10:14:27.080Z",
+  "updated_at": "2026-12-24T11:23:40.413Z",
   "stats": {
-    "total_discovered": 22431,
-    "approved_pending_harvest": 21338,
+    "total_discovered": 22434,
+    "approved_pending_harvest": 21339,
     "harvested_count": 0,
-    "rejected_count": 1093,
+    "rejected_count": 1095,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21282,
+      "COMMUNITY_AND_EXPERT": 21285,
       "OFFICIAL_DOCUMENTATION": 682,
       "STANDARDS_AND_SPECIFICATIONS": 258,
       "ENGINEERING_BLOGS": 16,
@@ -485863,6 +485863,58 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings.md",
         "fileName": "hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings.md"
+      }
+    },
+    "SRC-C25D7C5D4990": {
+      "id": "SRC-C25D7C5D4990",
+      "url": "https://huggingface.co/tencent/Hy4.1-flash",
+      "title": "https://huggingface.co/tencent/Hy4.1-flash",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T11:23:35.109Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-tencent-hy4.1-flash-learnings.md",
+        "fileName": "hf-tencent-hy4.1-flash-learnings.md"
+      }
+    },
+    "SRC-38BEFF6B96E1": {
+      "id": "SRC-38BEFF6B96E1",
+      "url": "http://127.0.0.1:1/%7B*rest",
+      "title": "http://127.0.0.1:1/%7B*rest",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-24T11:23:40.167Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/encoredev-encore-learnings.md",
+        "fileName": "encoredev-encore-learnings.md"
+      }
+    },
+    "SRC-F6598853416B": {
+      "id": "SRC-F6598853416B",
+      "url": "http://127.0.0.1:2/journal?a=b",
+      "title": "http://127.0.0.1:2/journal?a=b",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-24T11:23:40.413Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/encoredev-encore-learnings.md",
+        "fileName": "encoredev-encore-learnings.md"
       }
     }
   }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T04:05:50.901Z",
+  "timestamp": "2026-12-24T11:23:40.863Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-encoredev-encore-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [encoredev-encore-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T04:05:50.901Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T11:23:40.863Z`  
 > **Learning ID**: `LEARN-EVO-encoredev-encore-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source**: github ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
-> **Source Version**: `365bfd42`  
+> **Source Version**: `60eb09d2`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T04:05:33.756Z  
+> **Timestamp**: 2026-12-24T11:20:00.521Z  
 > **Learning ID**: `learn-github-encoredev-encore`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T04:05:33.749Z  
+> **Harvest Timestamp**: 2026-12-24T11:20:00.516Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Encore lets AI agents ship to production safely, at scale, in your own cloud.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 12868 stars
+- **Stars / Engagement**: 12871 stars
 
 ---
 
@@ -1731,559 +1731,322 @@ impl Variant {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `365bfd42` (2026-12-22)
-**Commit Message**: cli: build a workspace's Rust services with one cargo build (#2899)
+### Incident Patch 1: `6eb373aa` (2026-12-23)
+**Commit Message**: fix(mcp): show the requested path in trace views (#2907)
 
-Each Rust service got its own `cargo build`, so in a workspace the
-builds queued on the shared target dir lock and each one recompiled the
-SDK and every shared dependency whose features differed. From a cold
-target dir, three services took 977 s one after another. One `cargo
-build -p a -p b -p c` of the same workspace takes 412 s (416 crates
-compiled instead of 510).
+In the MCP trace app, every request to a catch-all endpoint was listed
+as `POST /{*rest}`, so you could not tell which path was called. The
+trace list, waterfall and metric exemplar traces now show the requested
+path, such as `POST /journal`.
 
-Now services in the same workspace with the same build env are built by
-one cargo build, and each service's diagnostics go to that service's
-log. That unifies dependency features across services. A service that
-needs only its own can keep a separate build by leaving the workspace
-(`exclude`) or setting a `build.cmd`. Services also build separately as
-before when their packages share a bin name, they aren't their package's
-root, or they have their own `.cargo/config.toml` /
-`rust-toolchain.toml`. The SDK's integration features are app-wide, so
-those don't change for anyone. Waiting for the shared build and taking a
-concurrency permit go through one helper, so callers can't take them in
-the wrong order and deadlock.
+The path was already in the trace data. A gateway's own spans record
+only the route, because the gateway does not know which path values are
+sensitive. Those spans now take the path recorded by the service the
+request was sent to, where sensitive values are already redacted.
 
-Tested with new tests that build re
+The route is still in the span details as `http.route`. "Ask the agent
+about this span" still uses the span's original name, so text from a
+caller's path does not end up in the person's message.
 
-**File**: `crates/encore_cli/src/cargo_build.rs` (modified, +1/-0)
+Known limit: if a gateway rewrites a bare catch-all (`/{*rest}` to
+`/v1/{*rest}`), its span shows the rewritten path.
+
+The label lives in `pkg/mcpapps/bridge.js`, which Encore Cloud copies.
+The matching Cloud change should merge after this one.
+
+## Verification
+
+- Rendered the app in Chrome with a recorded trace from a real local
+app. All five request spans went from `POST /{*rest}` to `POST
+/journal`.
+- Four new tests in
+
+**File**: `crates/encore_cli/src/daemon/mcp/apps/metrics.html` (modified, +1/-1)
 ```diff
-@@ -121,6 +121,7 @@ mod tests {
-             .map(|name| BuiltBinary {
-                 name: name.to_string(),
-                 executable: PathBuf::from(format!("/target/debug/{name}")),
-+                manifest_path: PathBuf::from("/Cargo.toml"),
-             })
-             .collect()
-     }
+@@ -358,7 +358,7 @@ <h2>${esc(label)}</h2>
+       for (const root of trace.spans) walk(root, 0);
+       const rows = spans.map((s) => `
+         <tr>
+-          <td class="name" style="padding-left:${8 + s.depth * 14}px">${s.status === "error" ? '<span class="danger">●</span> ' : ""}${esc(s.name)}</td>
++          <td class="name" style="padding-left:${8 + s.depth * 14}px">${s.status === "error" ? '<span class="danger">●</span> ' : ""}${esc(spanLabel(s))}</td>
+           <td class="num">+${esc(num(s.start_ms))} ms</td>
+           <td class="num">${esc(num(s.duration_ms))} ms</td>
+         </tr>`).join("");
 ```
 
-**File**: `crates/encore_cli/src/daemon/build/DESIGN.md` (modified, +38/-1)
+**File**: `crates/encore_cli/src/daemon/mcp/apps/trace.html` (modified, +6/-4)
 ```diff
-@@ -103,7 +103,8 @@ hard error asking for `{name}`). Applies to both `docker` sinks and `oci`'s
- build commands get plus, for a service, `ENCORE_SERVICE` and
- `ENCORE_OUTPUT_DIR` (its staged release). The buildx backend runs a
- `build.before` on the host before the container build; a service with a
--`build.after` is built by the daemonless backend.
-+`build.after` is built by the daemonless backend. The Rust services one
-+`cargo build` builds (below) each run their `build.before` before it.
+@@ -184,7 +184,7 @@ <h1 id="title">Trace</h1>
+         td.textContent = text;
+         return td;
+       };
+-      const root = cell("root", t.root || t.trace_id);
++      const root = cell("root", t.root ? requestLabel(t.root, t.path) : t.trace_id);
+       if (t.error) {
+         row.className = "failed";
+         const dot = document.createElement("span");
+@@ -260,7 +260,7 @@ <h1 id="title">Trace</h1>
+       }
+       const status = s.status_message ? [["status", s.status_message]] : [];
+       rows.push({
+-        span: true, kind: kindOf(s), label: s.name, start_ms: s.start_ms, dur_ms: s.duration_ms,
++        span: true, kind: kindOf(s), name: s.name, label: spanLabel(s), start_ms: s.start_ms, dur_ms: s.duration_ms,
+         self_ms: s.self_ms, parent_missing: s.parent_missing, error: s.status === "error",
+         attrs: [...status, ...Object.entries(s.attributes)], depth,
+       });
+@@ -277,7 +277,7 @@ <h1 id="title">Trace</h1>
+     const timed = rows.filter((s) => !s.omitted);
+     const total = Math.max(data.duration_ms || 0, ...timed.map((s) => s.start_ms + s.dur_ms), 0.001);
+     const spans = rows.filter((s) => s.span).length;
+-    $("title").textContent = data.spans.length ? data.spans[0].name : `Trace ${data.trace_id}`;
++    $("title").textContent = data.spans.length ? spanLabel(data.spans[0]) : `Trace ${data.trace_id}`;
+     $("total").textContent = `${ms(total)} · ${spans} spans`;
+     $("back").classList.toggle("hidden", !list);
  
- ```json
- "build": { "before": "bun install --frozen-lockfile && bun run build" }
-@@ -155,6 +156,42 @@ The strategy produces ordered layers; the packager maps them:
- Layer order puts rarely-changing content (deps) below frequently-changing
- content (compiled) for cache reuse.
- 
-+### The Rust services of a workspace
-+
-+The Rust services a build stages on the host (`dist`, `--native`, and every
-+image of several services) that are members of one cargo workspace are built
-+by one `cargo build --release -p <package>...` in its root
-+(`cargo_workspace.rs`), rather than a `cargo build` each. Their builds share
-+the workspace's target directory, whose lock made them run one after another,
-+and each compiled again every dependency its package's dependencies give other
-+features. A build that starts from no target directory compiled the SDK and
-+everything under it once per such service: three services whose dependencies
-+each gave it other features took 977 s from cold, one build of them 412 s.
-+
-+One build unifies features over the packages it selects, so each binary has
-+the features any of them give a dependency, as `cargo build --workspace` does.
-+A service whose binary must have only its own gets a build of its own when
-+its package is left out of the workspace (`exclude`, or a `[workspace]` of
-+its own) or it has a `build.cmd`. So do services whose build environments
-+(their `.env` and `--build-env` values) differ from the others', services
-+whose packages have a binary of the same name, which one target directory
-+holds one of, a service whose directory is not its package's, and a service
-+with a `.cargo/config.toml` or `rust-toolchain.toml` of its own (in its
-+directory or between it and the workspace's root), which cargo and rustup
-+read from the directory they run in up, so a build in the workspace's root
-+does not.
-+
-+The SDK's integration features are named through each member's name for the
-+SDK, all on the one command line: cargo accepts `encore-dev/aws` across
-+several packages when any of them depends on a crate by that name. Each
-+member's `build.before` runs before the build, in its staging directory, and
-+one whose hook fails is left out of it. The first member to stage runs the
-+build, under one permit of the concurrency limit; the others wait for it
-+holding none. Cargo's output is the first member's, each member's own
-+diagnostics its own (from `--message-format=json`). The build stops at the
-+first error, so a member that does not compile fails them all: its reason
-+says it does not compile, the others' that the build they share failed.
-+
- ### Python source
- 
- A Python release ships its service's source, so what it holds is decided by
+@@ -332,7 +332,9 @@ <h2>${esc(span.label)}</h2>
+     if (!$("ask")) return;
+     const asked = $("asked");
+     $("ask").addEventListener("click", async () => {
+-      const what = `${span.kind} span "${span.label}" in trace ${shown.trace_id}`;
++      // The span's own name, not its label: the path is the caller's text,
++      // which must not go into the person's message.
++      const what = `${span.kind} span "${span.name ?? span.label}" in trace ${shown.trace_id}`;
+       const facts = `${span.dur_ms > 0 ? `it took ${ms(span.dur_ms)}, ` : ""}starting ${ms(span.start_ms)} into the trace${span.error ? ", and it failed" : ""}`;
+       try {
+         await app.message(`Look at the ${what}: ${facts}. What is it doing, and is anything wrong with it?`);
 ```
 
-**File**: `crates/encore_cli/src/daemon/build/cargo_workspace.rs` (added, +756/-0)
+**File**: `crates/encore_cli/src/daemon/mcp/apps/views.test.mjs` (modified, +116/-0)
 ```diff
-@@ -0,0 +1,756 @@
-+//! Building the Rust services of a cargo workspace with one `cargo build`.
-+//!
-+//! A Rust service built on its own runs a `cargo build` of its own. The
-+//! services of one workspace share its target directory, whose lock makes
-+//! their builds run one after another, and each build compiles again every
-+//! dependency its package's dependencies give other features: a build that
-+//! starts from no target directory compiles the SDK and all it depends on
-+//! once for each such service. So the services of a
-+//! workspace that are built on this host are built by one
-+//! `cargo build -p <package>...`, which compiles each dependency once, with
-+//! the features all of them give it.
-+//!
-+//! Each of their binaries then has those features too. A service whose binary
-+//! must have only its own is left out of the workspace, or builds with a
-+//! `build.cmd` of its own. Built on their own too are services whose build
-+//! environments differ, which one build cannot run in, services whose
-+//! packages have binaries of the same name, which one target directory holds
-+//! only one of, and services with a cargo config or toolchain file of their
-+//! own, which a build in the workspace's root does not read.
+@@ -181,6 +181,122 @@ test("trace list values remain literal text even in a malformed host reply", asy
+   assert.equal(cells[3].textContent, spans);
+ });
+ 
++// A span of a request, as `traces_get` answers with it.
++const span = (name, kind, attributes, ...children) => ({
++  name,
++  kind,
++  attributes,
++  children,
++  start_ms: 0,
++  duration_ms: 1,
++  self_ms: 0,
++  status: "unset"
++});
++const target = { "encore.target.service.name": "web" };
++const labels = (html) =>
++  [...html.matchAll(/<span class="label">([^<]*)<\/span>/g)]
++    .map(([, label]) => label)
++    .slice(1);
 +
-+use std::collections::{BTreeMap, HashMap, HashSet};
-+use std::path::{Path, PathBuf};
-+use std::process::Stdio;
-+use std::sync::Arc;
++test("the trace list shows the path requested in place of its route", async () => {
++  for (const [root, path, shown] of [
++    ["POST /{*rest}", "/journal", "POST /journal"],
++    ["GET /orders/{id}", "/orders/7", "GET /orders/7"],
++    ["GET /orders/:id", "/orders/7", "GET /orders/7"],
++    ["GET /files/{rest...}", "/files/a/b", "GET /files/a/b"],
++    ["GET", "/missing", "GET /missing"],
++    // The service saw another path than the one requested of the gateway.
++    ["POST /api/{*rest}", "/journal", "POST /api/{*rest}"],
++    ["GET /orders/{id}", "/orders/7/items", "GET /orders/{id}"],
++    ["GET /orders/{id}", undefined, "GET /orders/{id}"],
++    ["orders.Orders/Get", "/orders.Orders/Get", "orders.Orders/Get"]
++  ]) {
++    const { elements } = await view("trace", input, {
++      traces: [{ ...traces.traces[0], root, path }]
++    });
++    assert.equal(elements["trace-rows"].rows[0].cells[0].textContent, shown);
++  }
++});
 +
-+use tokio::process::Command;
-+use tokio::sync::OnceCell;
++test("a gateway's spans show the path its target service recorded", async () => {
++  const name = "POST /{*rest}";
++  const relayed = { ...target, "url.path": "/{*rest}" };
++  const { elements } = await view("trace", input, {
++    trace_id: "abc",
++    spans: [
++      span(
++        name,
++        "server",
++        relayed,
++        span(
++          name,
++          "client",
++          { ...target, "url.full": "http://127.0.0.1:1/{*rest}" },
++          span(
++            name,
++            "server",
++            { ...target, "url.path": "/journal" },
++            span(
++              name,
++              "client",
++              { ...target, "url.full": "http://127.0.0.1:2/journal?a=b" },
++              span(
++                name,
++                "server",
++                { "url.path": "/journal" },
++                span("INSERT visits", "client", {
++                  "db.system.name": "postgresql"
++                })
++              )
++            )
++          )
++        )
++      )
++    ]
++  });
++  assert.equal(elements.title.textContent, "POST /journal");
++  assert.deepEqual(labels(elements.trace.innerHTML), [
++    ...Array(5).fill("POST /journal"),
++    "INSERT visits"
++  ]);
++});
 +
-+use super::{BuildEnv, BuildStatus, BuildTx, ServiceBuild, TaskCx};
++test("a path withheld as sensitive is not taken from another request", async () => {
++  const name = "GET /{*rest}";
++  const withheld = { ...target, "url.path": "/{*rest}" };
++  const { elements } = await view("trace", input, {
++    trace_id: "abc",
++    spans: [
++      span(
++        name,
++        "server",
++        withheld,
++        span(
++          name,
++          "server",
++          { "url.path": "/{*rest}" },
++          span(name, "client", { "url.full": "https://example.com/other" })
++        )
++      )
++    ]
++  });
++  assert.deepEqual(labels(elements.trace.innerHTML), [
++    name,
++    name,
++    "GET /other"
++  ]);
++});
 +
-+/// The services of one workspace that one `cargo build` builds.
-+pub(super) struct Group {
-+    /// The workspace's root, which cargo runs in.
-+    dir: PathBuf,
-+    /// In the order of their names.
-+    members: Vec<Member>,
-+    /// What every member's build runs in, which is the same for all of them.
-+    env: BuildEnv,
-+    tx: BuildTx,
-+    /// The executables of each member's package, or why it failed, once the
-+    /// build has run.
-+    built: OnceCell<HashMap<String, Result<Vec<PathBuf>, String>>>,
++test("a requested path is never markup", async () => {
++  const path = "/<img src=x>";
++  const { elements: e } = await view("trace", input, {
++    trace_id: "abc",
++    spans: [span("GET /{*rest}", "server", { "url.path": path })]
++  });
++  assert.equal(e.title.textContent, `GET ${path}`);
++  assert.doesNotMatch(e.trace.innerHTML, /<img/);
++});
++
+ test("older traces can time out, go Back, and refresh the original filtered list", async () => {
+   const args = { ...input, errors: true, limit: 10 };
+   const {
+```
+
+**File**: `pkg/mcpapps/README.md` (modified, +2/-1)
+```diff
+@@ -5,7 +5,8 @@ What every MCP app view of Encore's is built on, whichever server serves it:
+ - `common.css`: the look of Encore's dashboards (the webapp's colours,
+   type and shapes), in the host's light or dark mode.
+ - `bridge.js`: the view's side of the MCP Apps protocol (`app.start`,
+-  `app.callTool`, `app.message`, ...).
++  `app.callTool`, `app.message`, ...), and what the views word alike, such as
++  a request's span (`spanLabel`).
+ 
+ A view's page has `<!-- encore:shared -->` in its `<head>`, and the server
+ puts both files in its place before serving the page.
+```
+
+**File**: `pkg/mcpapps/bridge.js` (modified, +43/-0)
+```diff
+@@ -210,3 +210,46 @@ function esc(text) {
+     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+   );
+ }
++
++// Whether `path` is one the route template `route` matches: `{id}` and `:id`
++// match a segment, `{*rest}`, `{rest...}` and `*rest` what is left.
++function matchesRoute(route, path) {
++  const want = route.split("/");
++  const got = path.split("/");
++  for (const [i, segment] of want.entries()) {
++    if (/^(\{\*.*\}|\{.*\.\.\.\}|\*.*)$/.test(segment)) return got.length > i;
++    if (/^:|\{.*\}/.test(segment) ? !got[i] : segment !== got[i]) return false;
++  }
++  return want.length === got.length;
 +}
 +
-+struct Member {
-+    service: String,
-+    spec: ServiceBuild,
-+    /// The name of its package, which `-p` selects.
-+    package: String,
-+    /// Its package's manifest, canonical, which cargo's messages name.
-+    manifest: PathBuf,
-+    /// The features compiling the build's integrations into its runtime.
-+    features: Vec<String>,
++// A request's name, `POST /orders/{id}`, with the path that was requested in
++// place of its route. A name that is no route `path` matches stays as it is.
++function requestLabel(name, path) {
++  const [, method, route] = /^([A-Z]+)(?: (\/\S*))?$/.exec(name) || [];
++  if (!method || typeof path !== "string" || !path) return name;
++  return route && !matchesRoute(route, path) ? name : `${method} ${path}`;
 +}
 +
-+/// The groups the Rust services among `services`, those built on this host,
-+/// are built in, by service name: the services of each workspace that build
-+/// in the same environment, but those built on their own. A workspace with
-+/// only one such service has no group.
-+pub(super) async fn plan<'a>(
-+    services: impl IntoIterator<Item = (&'a String, &'a ServiceBuild)>,
-+    cx: &TaskCx,
-+    tx: &BuildTx,
-+) -> HashMap<String, Arc<Group>> {
-+    let mut candidates: BTreeMap<_, Vec<(&String, &ServiceBuild)>> = BTreeMap::new();
-+    for (name, spec) in services {
-+        let encore_parser::ir::BuildConfig::Rust(_) = &spec.build else {
-+            continue;
-+        };
-+        // A service in a package's subdirectory is built as the package
-+        // above it is, which this does not select it by.
-+        if !spec.root_dir.join("Cargo.toml").is_file() {
-+            continue;
-+        }
-+        let Some(workspace) = crate::daemon::rust::workspace_manifest(&spec.root_dir) else {
-+            continue;
-+        };
-+        // Cargo and rustup read these from the directory they run in up,
-+        // so one in the service's directory, or between it and the
-+        // workspace's, applies to a build in it but not to one in the
-+        // workspace's.
-+        let own_config = spec
-+            .root_dir
-+            .ancestors()
-+            .take_while(|dir| Some(*dir) != workspace.parent())
-+            .any(|dir| {
-+                [
-+                    ".cargo/config.toml",
-+                    ".cargo/config",
-+                    "rust-toolchain.toml",
-+                    "rust-toolchain",
-+                ]
-+                .iter()
-+                .any(|file| dir.join(file).is_file())
-+            });
-+        if own_config {
-+            continue;
-+        }
-+        let dotenv = cx.dotenv.get(name).cloned().unwrap_or_default();
-+        candidates
-+            .entry((workspace, dotenv))
-+            .or_default()
-+            .push((name, spec));
-+    }
-+
-+    let mut groups = HashMap::new();
-+    for ((workspace, dotenv), mut services) in candidates {
-+        if services.len() < 2 {
-+            continue;
-+        }
-+        services.sort_by_key(|(name, _)| *name);
-+        let dir = workspace
-+            .parent()
-+            .expect("a manifest is in a directory")
-+            .to_path_buf();
-+        let env = cx.env.with_dotenv(dotenv);
-+        // Without it, each builds on its own, and its build says what is
-+        // wrong with the workspace.
-+        let Some(packages) = metadata(&dir, &env).await else {
-+            continue;
-+        };
-+      
-```
-
-**File**: `crates/encore_cli/src/daemon/build/mod.rs` (modified, +113/-37)
-```diff
-@@ -20,7 +20,7 @@ use std::sync::Arc;
- 
- use anyhow::Context as _;
- use tokio::io::{AsyncBufReadExt, AsyncRead, BufReader};
--use tokio::sync::{Semaphore, mpsc};
-+use tokio::sync::{OwnedSemaphorePermit, Semaphore, mpsc};
- use tokio::task::JoinSet;
- use tokio_stream::Stream;
- use tokio_stream::wrappers::ReceiverStream;
-@@ -41,6 +41,7 @@ use super::pb::{
- 
- mod build_env_file;
- mod buildx;
-+mod cargo_workspace;
- pub(crate) mod check;
- mod frontends;
- pub(crate) mod hooks;
-@@ -961,7 +962,7 @@ async fn run_all(params: StartParams, tx: Tx, cancel: CancellationToken) -> i32
-     // Build under a shared concurrency limit: each service stages into a fresh
-     // `release/<service>/` directory, and for image outputs each image is then
-     // assembled from its services.
--    let cx = TaskCx {
-+    let mut cx = TaskCx {
-         sem: Arc::new(Semaphore::new(permits)),
-         platform: Arc::new(platform),
-         integrations: Arc::new(integrations),
-@@ -987,9 +988,38 @@ async fn run_all(params: StartParams, tx: Tx, cancel: CancellationToken) -> i32
-         gateway_csrf: Arc::new(packaging::declared_gateway_csrf(&parsed.meta)),
-         worker_subscriptions: packaging::declared_worker_subscriptions(&parsed.meta).into(),
-         topics: packaging::declared_topics(&parsed.meta).into(),
-+        cargo_groups: Default::default(),
-         cancel: cancel.clone(),
-     };
-     let image_count = images.len();
-+    let by_name: HashMap<String, ServiceBuild> = specs.iter().cloned().collect();
-+    let jobs: Vec<ImageJob> = images
-+        .into_iter()
-+        .map(|image| ImageJob {
-+            config: configs.remove(&image.name),
-+            members: image
-+                .members
-+                .iter()
-+                .map(|m| (m.clone(), by_name[m].clone()))
-+                .collect(),
-+            step: package_steps[&image.name].clone(),
-+            labels: image_labels(&image, revision.as_deref()),
-+            bins: Arc::clone(bins.as_ref().expect("resolved for image outputs")),
-+            image,
-+        })
-+        .collect();
-+    // The Rust services staged on this host, which the buildx backend does
-+    // not build, are built with the others of their workspace.
-+    let native: Vec<(&String, &ServiceBuild)> = if image_count == 0 {
-+        specs.iter().map(|(name, spec)| (name, spec)).collect()
-+    } else {
-+        jobs.iter()
-+            .filter(|job| buildx_service(&job.members, &job.step).is_none())
-+            .flat_map(|job| job.members.iter().map(|(name, spec)| (name, spec)))
-+            .collect()
-+    };
-+    let cargo_groups = cargo_workspace::plan(native, &cx, &tx).await;
-+    cx.cargo_groups = Arc::new(cargo_groups);
-     let mut set: JoinSet<Outcome> = JoinSet::new();
-     // The frontends beside the services, under the same limit.
-     if let Some(out) = &frontends_out {
-@@ -1003,7 +1033,7 @@ async fn run_all(params: StartParams, tx: Tx, cancel: CancellationToken) -> i32
-             });
-         }
-     }
--    if images.is_empty() {
-+    if image_count == 0 {
-         for (name, spec) in specs.clone() {
-             // Scope the handle to this service: all its output/state is tagged
-             // with its name (no `[service] ` prefix), so the TUI buckets it.
-@@ -1012,21 +1042,7 @@ async fn run_all(params: StartParams, tx: Tx, cancel: CancellationToken) -> i32
-             set.spawn(async move { build_dist(&name, &spec, &cx, &tx).await });
-         }
-     } else {
--        let by_name: HashMap<String, ServiceBuild> = specs.iter().cloned().collect();
--        let bins = bins.expect("resolved for image outputs");
--        for image in images {
--            let job = ImageJob {
--                config: configs.remove(&image.name),
--                members: image
--                    .members
--                    .iter()
--                    .map(|m| (m.clone(), by_name[m].clone()))
--                    .collect(),
--                step: package_steps[&image.name].clone(),
--                labels: image_labels(&image, revision.as_deref()),
--                bins: Arc::clone(&bins),
--                image,
--            };
-+        for job in jobs {
-             let cx = cx.clone();
-             let tx = tx.clone();
-             set.spawn(async move { build_image(job, &cx, &tx).await });
-@@ -1316,6 +1332,9 @@ struct TaskCx {
-     /// container spec carries.
-     worker_subscriptions: Arc<[encore_lib::runtimepb::WorkerSubscription]>,
-     topics: Arc<[encore_lib::runtimepb::Topic]>,
-+    /// The `cargo build` each Rust service built with others of its
-+    /// workspace is built by, by service name.
-+    cargo_groups: Arc<HashMap<String, Arc<cargo_workspace::Group>>>,
-     cancel: CancellationToken,
- }
- 
-@@ -1585,13 +1604,17 @@ fn parsed_app(snapshot: Snapshot, app_root: &Path, color: bool) -> anyhow::Resul
- /// Builds a service for `dist`: stages its release layout, which is the
- /// artifact.
- async fn build_dist(name: &str, spec: &ServiceBuild, cx: &TaskCx, tx: &BuildTx) -> Outcome 
-```
-
-**File**: `crates/encore_cli/src/daemon/build/strategy.rs` (modified, +76/-32)
-```diff
-@@ -8,7 +8,9 @@
- //!   historical behavior; the escape hatch for any language).
- //! - **Go** — `go build -o <dest>/<service>[.exe] <package>`.
- //! - **Rust** — `cargo build --release` in the service's own target directory,
--//!   copying only the produced binary to `<dest>/<service>[.exe]`.
-+//!   copying only the produced binary to `<dest>/<service>[.exe]`; or the
-+//!   binary one `cargo build` of its workspace's services built
-+//!   ([`super::cargo_workspace`]).
- //! - **TypeScript** — bundle the entrypoints with `rolldown` and assemble a
- //!   flat, self-contained `node_modules` (via the `encore_ts_build` crate).
- //! - **Python** — copy the service source plus its dependency manifests and
-@@ -75,6 +77,10 @@ pub(super) struct BuildCtx<'a> {
-     /// runtimes for all its services ([`BuildOutput::runtimes`]), rather than
-     /// for a `dist` release, which holds its own.
-     pub shared_runtimes: bool,
-+    /// The executables of a Rust service's package, when the `cargo build`
-+    /// of its workspace's services built them
-+    /// ([`super::cargo_workspace`]); `None` builds them with one of its own.
-+    pub cargo_built: Option<&'a [PathBuf]>,
-     /// The environment every subprocess this build spawns runs in — the
-     /// requesting CLI's, not the daemon's (see [`super::BuildEnv`]). Also the
-     /// source for build configuration read from the environment, so what the
-@@ -1019,16 +1025,21 @@ impl BuildStrategy for RustBuild {
-         // cache is reused and stays out of the release output), locating the
-         // produced binary from cargo's JSON artifact messages. Only the binary
-         // ships: copy it to `<dest>/<service>`, preserving a Windows .exe suffix.
--        let mut args = vec![
--            "build".to_string(),
--            "--release".to_string(),
--            "--message-format=json-render-diagnostics".to_string(),
--        ];
--        match crate::daemon::rust::integrations_arg(cx.root_dir, cx.integrations) {
--            Ok(features) => args.extend(features),
--            Err(warning) => cx.tx.errline(warning).await,
--        }
--        let executables = run_cargo_artifacts(cx, &args).await?;
-+        let executables = match cx.cargo_built {
-+            Some(executables) => executables.to_vec(),
-+            None => {
-+                let mut args = vec![
-+                    "build".to_string(),
-+                    "--release".to_string(),
-+                    "--message-format=json-render-diagnostics".to_string(),
-+                ];
-+                match crate::daemon::rust::integrations_arg(cx.root_dir, cx.integrations) {
-+                    Ok(features) => args.extend(features),
-+                    Err(warning) => cx.tx.errline(warning).await,
-+                }
-+                run_cargo_artifacts(cx, &args).await?
-+            }
-+        };
-         let bin_name = |exe: &PathBuf| {
-             exe.file_stem()
-                 .map(|s| s.to_string_lossy().into_owned())
-@@ -2081,10 +2092,53 @@ async fn run_cargo_artifacts(
-     cx: &BuildCtx<'_>,
-     args: &[String],
- ) -> Result<Vec<PathBuf>, BuildError> {
-+    let (status, executables) = run_cargo(
-+        cx.env,
-+        cx.root_dir,
-+        args,
-+        cx.tx.clone(),
-+        cx.cancel,
-+        |mut lines| async move {
-+            let mut executables = Vec::new();
-+            while let Ok(Some(line)) = lines.next_line().await {
-+                if let Some(built) = crate::daemon::rust::BuiltBinary::from_message(&line) {
-+                    executables.push(built.executable);
-+                }
-+            }
-+            executables
-+        },
-+    )
-+    .await?;
-+    match status.success() {
-+        true => Ok(executables),
-+        false => Err(BuildError::CommandFailed(status.code().unwrap_or(1))),
-+    }
++// The path a span's request was for. A gateway's own spans have only its
++// route when it does not know which of the path's values are sensitive, so
++// theirs is the one recorded further in, by the service it sent the request to:
++// a few spans in at most, which also ends the search where parents form a cycle.
++function requestPath(span, depth = 8) {
++  const { "url.path": path, "url.full": url, "encore.target.service.name": target } = span.attributes;
++  const own = path ?? /^[a-z][a-z0-9+.-]*:\/\/[^/?#]*([^?#]*)/i.exec(url)?.[1];
++  if (typeof own === "string" && own && !/\{.*\}/.test(own)) return own;
++  if (!target || !depth) return undefined;
++  for (const child of span.children || []) {
++    const to = child.attributes["encore.target.service.name"];
++    if (to !== target && (to || child.kind !== "server")) continue;
++    const found = requestPath(child, depth - 1);
++    if (found) return found;
++  }
++  return undefined;
 +}
 +
-+/// The lines of a cargo command's stdout.
-+pub(super) type CargoStdout = tokio::io::Lines<tokio::io::BufReader<tokio::process::ChildStdout>>;
-+
-+/// Runs cargo with `args` in `dir`, streaming its stderr (progress, and
-+/// diagnostics unless `args` ask for them on stdout) to `stderr` while `read`
-+/// reads its stdout, and returns how it exited with what `read` made of it.
-+/// Cancelling `cancel` kills it.
-+pub(super) async fn run_cargo<T, F, Fut>(
-+    env: &super::BuildEnv,
-+    dir: &Path,
-+    args: &[String],
-+    stderr: BuildTx,
-+    cancel: &CancellationToken,
-+    read: F,
-+) -> Result<(std::process::ExitStatus, T), BuildError>
-+where
-+    T: Send + 'static,
-+    F: FnOnce(CargoStdout) -> Fut,
-+    Fut: std::future::Future<Output = T> + Send + 'static,
-+{
-     let mut cmd = Command::new("cargo");
--    cx.env.apply(&mut cmd);
-+    env.apply(&mut cmd);
-     cmd.args(args)
--        .current_dir(cx.root_dir)
-+        .current_dir(dir)
-         .stdin(Stdio::null())
-         .stdout(Stdio::piped())
-         .stderr(Stdio::piped())
-@@ -2098,39 +2152,26 @@ async fn run_cargo_artifacts(
- 
-     let err_pump = tokio::spawn(super::pump(
-         child.stderr.take().expect("stderr is pi
++// What a span is shown as: its name, with the path requested for its route.
++function spanLabel(span) {
++  return requestLabel(span.name, requestPath(span));
++}
 ```
 
-**File**: `crates/encore_cli/src/daemon/rust.rs` (modified, +32/-15)
+---
+
+### Incident Patch 2: `60eb09d2` (2026-12-23)
+**Commit Message**: fix(mcp): expose cloud onboarding tools before sign-in
+
+Refresh the bundled catalog from Platform 344dde73d so signed-out
+clients can discover AWS setup and AWS/GCP account linking. Check both
+names in the browser consent test.
+
+**File**: `crates/encore_cli/src/mcp_stdio/cloud/tests.rs` (modified, +2/-0)
 ```diff
-@@ -42,22 +42,33 @@ pub(crate) fn integrations_arg(
-     root_dir: &Path,
-     integrations: &BTreeSet<Integration>,
- ) -> Result<Option<String>, String> {
-+    let features = integration_features(root_dir, integrations)?;
-+    Ok((!features.is_empty()).then(|| format!("--features={}", features.join(","))))
-+}
-+
-+/// The features compiling `integrations` into the runtime of the package in
-+/// `root_dir`, each named through the name it depends on the SDK by
-+/// (`encore-dev/aws`): what [`integrations_arg`] enables, with its warning.
-+pub(crate) fn integration_features(
-+    root_dir: &Path,
-+    integrations: &BTreeSet<Integration>,
-+) -> Result<Vec<String>, String> {
-     if integrations.is_empty() {
--        return Ok(None);
--    }
--    let features: Vec<&str> = integrations.iter().map(|&i| feature(i)).collect();
--    match features_arg(root_dir, &features) {
--        Some(arg) => Ok(Some(arg)),
--        None => {
--            let integrations: Vec<String> = integrations.iter().map(ToString::to_string).collect();
--            Err(format!(
--                "warning: this service does not depend on the Rust SDK \
--                 (`encore-dev`) directly, so its runtime will be built with the integrations \
--                 enabled by its own features rather than {}",
--                integrations.join(", ")
--            ))
--        }
-+        return Ok(Vec::new());
-     }
-+    let Some(dep) = encore_dependency(root_dir) else {
-+        let integrations: Vec<String> = integrations.iter().map(ToString::to_string).collect();
-+        return Err(format!(
-+            "warning: this service does not depend on the Rust SDK \
-+             (`encore-dev`) directly, so its runtime will be built with the integrations \
-+             enabled by its own features rather than {}",
-+            integrations.join(", ")
-+        ));
-+    };
-+    Ok(integrations
-+        .iter()
-+        .map(|&i| format!("{dep}/{}", feature(i)))
-+        .collect())
- }
+@@ -108,6 +108,8 @@ async fn local_routes_and_cloud_calls_across_browser_consent() {
+     }));
+     let names: HashSet<_> = listed.iter().map(|t| t["name"].as_str().unwrap()).collect();
+     assert_eq!(listed.len(), names.len());
++    assert!(names.contains("cloud_aws_setup"));
++    assert!(names.contains("cloud_integrations_connect"));
  
- /// The name the package in `root_dir` depends on the Rust SDK, the
-@@ -133,6 +144,8 @@ pub(crate) struct BuiltBinary {
-     pub name: String,
-     /// The executable cargo wrote, in its target directory.
-     pub executable: PathBuf,
-+    /// The manifest of the package the binary is of.
-+    pub manifest_path: PathBuf,
- }
- 
- impl BuiltBinary {
-@@ -147,6 +160,8 @@ impl BuiltBinary {
-             target: Option<Target>,
-             #[serde(default)]
-             executable: Option<PathBuf>,
-+            #[serde(default)]
-+            manifest_path: PathBuf,
-         }
-         #[derive(serde::Deserialize)]
-         struct Target {
-@@ -163,6 +178,7 @@ impl BuiltBinary {
-         Some(Self {
-             name: target.name,
-             executable: msg.executable?,
-+            manifest_path: msg.manifest_path,
-         })
-     }
- }
-@@ -195,12 +211,13 @@ mod tests {
- 
-     #[test]
-     fn a_binary_is_read_from_its_artifact_message() {
--        let bin = r#"{"reason":"compiler-artifact","package_id":"path+file:///app/svc#0.1.0","target":{"kind":["bin"],"crate_types":["bin"],"name":"svc","src_path":"/app/svc/src/main.rs"},"filenames":["/app/target/debug/svc"],"executable":"/app/target/debug/svc","fresh":true}"#;
-+        let bin = r#"{"reason":"compiler-artifact","package_id":"path+file:///app/svc#0.1.0","manifest_path":"/app/svc/Cargo.toml","target":{"kind":["bin"],"crate_types":["bin"],"name":"svc","src_path":"/app/svc/src/main.rs"},"filenames":["/app/target/debug/svc"],"executable":"/app/target/debug/svc","fresh":true}"#;
-         assert_eq!(
-             BuiltBinary::from_message(bin),
-             Some(BuiltBinary {
-                 name: "svc".to_string(),
-                 executable: PathBuf::from("/app/target/debug/svc"),
-+                manifest_path: PathBuf::from("/app/svc/Cargo.toml"),
-             })
-         );
-         for other in [
+     let env_list = listed
+         .iter()
+```
+
+**File**: `crates/encore_cli/src/mcp_stdio/cloud_tools.json` (modified, +10/-6)
+```diff
+@@ -1,19 +1,23 @@
+ [
+ {"annotations":{"destructiveHint":true,"idempotentHint":false,"openWorldHint":false,"readOnlyHint":false},"description":"Call an endpoint of a deployed Encore v2 service. Returns HTTP status, headers, trailers, base64 response body and trace ID. Requests can change app state. Before a call with side effects, confirm the endpoint and environment with the user unless they already authorized this specific action.","inputSchema":{"properties":{"app_slug":{"description":"The slug of the app to use","type":"string"},"body":{"description":"UTF-8 request body, such as a JSON document.","type":"string"},"conversation_id":{"description":"The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics.","type":"string"},"env_name":{"description":"The name of the env to use","type":"string"},"headers":{"additionalProperties":{"type":"string"},"type":"object"},"method":{"description":"HTTP method; defaults to GET.","type":"string"},"path":{"description":"Request path with optional query string, starting with /.","type":"string"},"service":{"description":"Deployed Encore v2 service name.","type":"string"}},"required":["app_slug","env_name","service","path"],"type":"object"},"name":"api_call"},
+ {"annotations":{"destructiveHint":false,"idempotentHint":true,"openWorldHint":false,"readOnlyHint":true},"description":"Retrieve the API schema for services deployed in an environment. Returns service names and, optionally, endpoints with their kind, HTTP methods, path, access type and the gateways that route to them, and request/response schemas as TypeScript-like types, with the named types they reference under 'types'. A request schema separates the path, query, header, cookie and body parameters. APIs a service declares with a spec document (OpenAPI, gRPC, GraphQL) or as an HTTP passthrough are listed under 'apis'. Use names to filter by specific services or endpoints (e.g. 'myservice' or 'myservice.MyEndpoint').","inputSchema":{"properties":{"app_slug":{"description":"The slug of the app to use","type":"string"},"conversation_id":{"description":"The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics.","type":"string"},"env_name":{"description":"The name of the env to use","type":"string"},"include_endpoints":{"description":"Whether to include endpoint information","type":"boolean"},"include_schemas":{"description":"Whether to include schema information","type":"boolean"},"names":{"description":"List of service names to fetch. If empty, all services are fetched","items":{"type":"string"},"type":"array"}},"required":["app_slug","env_name"],"type":"object"},"name":"api_describe"},
+-{"annotations":{"destructiveHint":false,"idempotentHint":false,"openWorldHint":false,"readOnlyHint":false},"description":"Plan creation of an Encore Platform app and its staging environment with dry_run=true. Apply with dry_run=false, the same arguments and the returned plan_id to receive the permanent app ID and slug. Show the user this plan, ask whether to apply it, and wait for their explicit confirmation before calling this tool with dry_run=false.","inputSchema":{"properties":{"app_root":{"description":"Directory containing encore.app.json relative to the repository root. Defaults to the repository root.","type":"string"},"conversation_id":{"description":"The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics.","type":"string"},"dry_run":{"description":"Explicitly set true to plan or false to apply the reviewed plan.","type":"boolean"},"idempotency_key":{"description":"Unique key of 1 to 128 bytes. Reuse it with the same arguments after a lost response within 24 hours.","type":"string"},"name":{"description":"Slug-shaped name for the new app. Encore appends a random suffix to form its permanent slug.","type":"string"},"org_slug":{"description":"The slug of the organization to use","type":"string"},"plan_id":{"description":"On apply, the plan_id returned by this tool for the same target and arguments.","type":"string"}},"required":["dry_run","org_slug","name","idempotency_key"],"type":"object"},"name":"app_create"},
++{"annotations":{"destructiveHint":false,"idempotentHint":false,"openWorldHint":false,"readOnlyHint":false},"description":"Plan creation of an Encore Platform app and its staging environment with dry_run=true. Apply with dry_run=false, the same arguments and the returned plan_id to receive the permanent app ID and slug. Replaying a completed request requires apps.view on the created app. Show the user this plan, ask whether to apply it, and wait for their explicit confirmation before calling this tool with dry_run=false.",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2908** (2026-12-23): fix(mcp): expose cloud onboarding tools before sign-in (@jaglyserx)
+- **PR #2907** (2026-12-23): fix(mcp): show the requested path in trace views (@simon-johansson)
 - **PR #2905** (closed): Explain the first staging deploy and match the Python SDK to the CLI (@simon-johansson)
 - **PR #2904** (2026-12-21): Correct the Go v2 API reference and remove the duplicate env entry (@marcuskohlberg)
 - **PR #2903** (2026-12-21): cli: surface relevant guides for multi-resource docs searches (@simon-johansson)
 - **PR #2902** (closed): fix(rust): let SQLx connect through the Postgres Unix socket (@simon-johansson)
-- **PR #2901** (2026-12-21): log collector: prevent a shutdown panic when a sink times out (@simon-johansson)
-- **PR #2900** (2026-12-21): Remove early access notices for the Python and Rust SDKs (@marcuskohlberg)
 
 ---
 
@@ -2303,31 +2066,31 @@ Tested with new tests that build re
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli: build a workspace's Rust services with one cargo build
+## X. mcp): show the requested path in trace views
 
 **RULE**:
-When implementing operations in `crates/encore_cli/src/cargo_build.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/encore_cli/src/daemon/mcp/apps/metrics.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `365bfd42`: cli: build a workspace's Rust services with one cargo build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6eb373aa`: mcp): show the requested path in trace views. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/encore_cli/src/cargo_build.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/encore_cli/src/daemon/mcp/apps/metrics.html`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                manifest_path: PathBuf::from("/Cargo.toml"),
+          <td class="name" style="padding-left:${8 + s.depth * 14}px">${s.status === "error" ? '<span class="danger">●</span> ' : ""}${esc(spanLabel(s))}</td>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          <td class="name" style="padding-left:${8 + s.depth * 14}px">${s.status === "error" ? '<span class="danger">●</span> ' : ""}${esc(s.name)}</td>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `365bfd42` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6eb373aa` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

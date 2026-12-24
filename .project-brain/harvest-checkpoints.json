@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T11:03:18.732Z",
+  "last_updated": "2026-12-24T11:22:57.567Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1280,14 +1280,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-llama-llama-2-7b",
-      "content_hash": "aa9c03e65d2f60b0277e55f7aa083913b37f5d9b4c48de50c400ab070de64a7d",
-      "verified_at": "2026-12-19T13:39:22.837Z",
+      "content_hash": "b39cec0375e974bfd5626a34fadb307411d725d92271d28aaf0cf6f64645891c",
+      "verified_at": "2026-12-24T11:19:52.859Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T13:39:22.837Z"
+      "last_updated": "2026-12-24T11:19:52.859Z"
     },
     "mistralai/Mixtral-8x7B-Instruct-v0.1": {
       "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
@@ -4701,14 +4701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustcrypto-hashes",
-      "content_hash": "75a054ff94818ecf79e1c51570310c2992018988707aaf8f7b5e97208624659e",
-      "verified_at": "2026-12-18T18:05:22.042Z",
+      "content_hash": "ad651a8f09664b6659072c8f46130c53f09755b0da487a69c20e25b72efb9c86",
+      "verified_at": "2026-12-24T11:20:05.067Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T18:05:22.042Z"
+      "last_updated": "2026-12-24T11:20:05.067Z"
     },
     "onlook-dev/onlook": {
       "repository": "onlook-dev/onlook",
@@ -7131,14 +7131,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sfu-db-connector-x",
-      "content_hash": "261b8a188a4ae2ffd7dfb42bce01514511fae488b008a6f15753b6635338b76b",
-      "verified_at": "2026-12-22T21:12:24.911Z",
+      "content_hash": "99eef3d3e7910ef2301d218c5d3cf4d4aea355de0b4dd95fe480ab35a5da682b",
+      "verified_at": "2026-12-24T11:20:07.505Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T21:12:24.911Z"
+      "last_updated": "2026-12-24T11:20:07.505Z"
     },
     "stenciljs/core": {
       "repository": "stenciljs/core",
@@ -7476,14 +7476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-encoredev-encore",
-      "content_hash": "bbeec282bf85561405c8e8171cc7e2fc0d39560f51aaa6d0f4fc2b64ef2fc381",
-      "verified_at": "2026-12-23T04:05:36.495Z",
+      "content_hash": "87927a5b80ce7e5d9ac47598d685a7ec13c300f81c7c73fedc9f56a7413ad0c8",
+      "verified_at": "2026-12-24T11:20:02.382Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T04:05:36.495Z"
+      "last_updated": "2026-12-24T11:20:02.382Z"
     },
     "rqlite/rqlite": {
       "repository": "rqlite/rqlite",
@@ -23369,6 +23369,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-24T10:14:21.510Z"
+    },
+    "tencent/Hy4.1-flash": {
+      "repository": "tencent/Hy4.1-flash",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-tencent-hy4-1-flash",
+      "content_hash": "5f4ca54d564d7a1b967e8c22c6442351327cac4f658bbc2297fb82f43e79b824",
+      "verified_at": "2026-12-24T11:22:57.567Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-24T11:22:57.567Z"
     }
   },
   "repos": {

@@ -21588,3 +21588,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meta-llama-llama-2-7b-chat-hf` | `https://huggingface.co/meta-llama/Llama-2-7b-chat-hf` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-24T10:39:20.530Z |
 | `learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1` | `https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-24T11:03:02.247Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `f8261515` | Multi-dimensional audit evidence | 2026-12-24T11:03:18.720Z |
+| `learn-huggingface-meta-llama-llama-2-7b` | `https://huggingface.co/meta-llama/Llama-2-7b` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-24T11:19:52.849Z |
+| `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `60eb09d2` | Multi-dimensional audit evidence | 2026-12-24T11:20:02.373Z |
+| `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `6c863bdc` | Multi-dimensional audit evidence | 2026-12-24T11:20:05.057Z |
+| `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `244f14fd` | Multi-dimensional audit evidence | 2026-12-24T11:20:07.496Z |
+| `learn-huggingface-tencent-hy4-1-flash` | `https://huggingface.co/tencent/Hy4.1-flash` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-24T11:22:57.556Z |

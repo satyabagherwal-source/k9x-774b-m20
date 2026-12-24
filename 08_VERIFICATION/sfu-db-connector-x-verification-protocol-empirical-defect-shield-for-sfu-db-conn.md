@@ -4,22 +4,22 @@
 {
   "source_repository": "sfu-db/connector-x",
   "source_url": "https://github.com/sfu-db/connector-x",
-  "source_version": "0e60c324",
+  "source_version": "244f14fd",
   "license": "MIT",
-  "timestamp": "2026-12-22T21:12:25.421Z",
+  "timestamp": "2026-12-24T11:20:07.881Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sfu-db-connector-x",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `0e60c324`).  
-> **License**: MIT | **Timestamp**: `2026-12-22T21:12:25.421Z`  
+> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `244f14fd`).  
+> **License**: MIT | **Timestamp**: `2026-12-24T11:20:07.881Z`  
 > **Learning ID**: `learn-github-sfu-db-connector-x`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `sfu-db/connector-x` (Commit: `0e60c324`)
+- **Target Repository**: `sfu-db/connector-x` (Commit: `244f14fd`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sfu-db/connector-x](https://github.com/sfu-db/connector-x))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T21:12:22.529Z  
+> **Harvest Timestamp**: 2026-12-24T11:20:05.568Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -47,6 +47,729 @@ PROVENANCE_END -->
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `connectorx-python/src/pandas/transports/tdengine.rs`
+```
+use crate::errors::ConnectorXPythonError;
+use crate::pandas::destination::PandasDestination;
+use crate::pandas::typesystem::PandasTypeSystem;
+use chrono::{DateTime, Utc};
+use connectorx::{
+    impl_transport,
+    sources::tdengine::{TDengineSource, TDengineTypeSystem},
+    typesystem::TypeConversion,
+};
+use rust_decimal::prelude::*;
+
+#[allow(dead_code)]
+pub struct TDenginePandasTransport<'py>(&'py ());
+
+impl_transport!(
+    name = TDenginePandasTransport<'tp>,
+    error = ConnectorXPythonError,
+    systems = TDengineTypeSystem => PandasTypeSystem,
+    route = TDengineSource => PandasDestination<'tp>,
+    mappings = {
+        { Timestamp[DateTime<Utc>]   => DateTime[DateTime<Utc>]   | conversion auto }
+        { Bool[bool]                 => Bool[bool]                | conversion auto }
+        { TinyInt[i8]                => I64[i64]                  | conversion auto }
+        { SmallInt[i16]              => I64[i64]                  | conversion auto }
+        { Int[i32]                   => I64[i64]                  | conversion auto }
+        { BigInt[i64]                => I64[i64]                  | conversion auto }
+        { UTinyInt[u8]               => I64[i64]                  | conversion auto }
+        { USmallInt[u16]             => I64[i64]                  | conversion auto }
+        { UInt[u32]                  => I64[i64]                  | conversion auto }
+        { UBigInt[u64]               => U64[u64]                  | conversion auto }
+        { Float[f32]                 => F64[f64]                  | conversion auto }
+        { Double[f64]                => F64[f64]                  | conversion auto }
+        { Decimal[Decimal]           => F64[f64]                  | conversion option }
+        { VarChar[String]            => String[String]            | conversion auto }
+        { NChar[String]              => String[String]            | conversion none }
+        { Json[String]               => String[String]            | conversion none }
+        { Other[String]              => String[String]            | conversion none }
+        { VarBinary[Vec<u8>]         => Bytes[Vec<u8>]            | conversion auto }
+        { Geometry[Vec<u8>]          => Bytes[Vec<u8>]            | conversion none }
+    }
+);
+
+impl<'py> TypeConversion<Decimal, f64> for TDenginePandasTransport<'py> {
+    fn convert(val: Decimal) -> f64 {
+        val.to_f64()
+            .unwrap_or_else(|| panic!("cannot convert decimal {:?} to float64", val))
+    }
+}
+
+```
+
+### Core Architecture Module: `connectorx/src/sources/tdengine/errors.rs`
+```
+use thiserror::Error;
+
+/// Errors raised by the TDengine source.
+#[derive(Error, Debug)]
+pub enum TDengineSourceError {
+    /// Generic ConnectorX error.
+    #[error(transparent)]
+    ConnectorXError(#[from] crate::errors::ConnectorXError),
+
+    /// The connection string is not a valid URL.
+    #[error(transparent)]
+    UrlParseError(#[from] url::ParseError),
+
+    /// A user name or password in the URL is not valid percent-encoded UTF-8.
+    #[error(transparent)]
+    UrlDecodeError(#[from] std::string::FromUtf8Error),
+
+    /// The HTTP request to taosAdapter failed.
+    #[error("TDengine request failed: {0}")]
+    Http(#[from] Box<ureq::Error>),
+
+    /// The response of taosAdapter is not the JSON it should be.
+    #[error("TDengine returned an unexpected response: {0}")]
+    BadResponse(String),
+
+    /// TDengine rejected the query.
+    #[error("TDengine error {code:#06x}: {desc}")]
+    Server {
+        /// TDengine error code.
+        code: i64,
+        /// Error message from the server.
+        desc: String,
+    },
+
+    /// A value does not match the column type TDengine reported.
+    #[error("cannot read {value} as {ty} (row {row}, column {col})")]
+    BadValue {
+        /// The value as received.
+        value: String,
+        /// The Rust type the value was read as.
+        ty: &'static str,
+        /// Row index within the partition.
+        row: usize,
+        /// Column index.
+        col: usize,
+    },
+
+    /// Any other error.
+    #[error(transparent)]
+    Other(#[from] anyhow::Error),
+}
+
+```
+
+### Core Architecture Module: `connectorx/src/sources/tdengine/mod.rs`
+```
+//! Source implementation for [TDengine](https://github.com/taosdata/TDengine).
+//!
+//! Queries go to the REST endpoint of taosAdapter (`/rest/sql`, port 6041 by default), so
+//! neither the native client library (`libtaos`) nor a WebSocket stack is needed. taosAdapter
+//! answers each query with one JSON document holding the column names, their types and all
+//! rows; ConnectorX parallelises large reads by partitioning the query.
+
+mod errors;
+mod typesystem;
+
+pub use self::errors::TDengineSourceError;
+pub use self::typesystem::TDengineTypeSystem;
+
+use crate::{
+    data_order::DataOrder,
+    errors::ConnectorXError,
+    sources::{PartitionParser, Produce, Source, SourcePartition},
+    sql::{count_query, limit0_query, CXQuery},
+};
+use base64::Engine;
+use chrono::{DateTime, Utc};
+use fehler::{throw, throws};
+use rust_decimal::Decimal;
+use serde::Deserialize;
+use serde_json::Value;
+use sqlparser::dialect::GenericDialect;
+use std::io::BufReader;
+use std::str::FromStr;
+use std::sync::Arc;
+use url::Url;
+
+/// Port taosAdapter listens on unless the URL names another one.
+pub const DEFAULT_PORT: u16 = 6041;
+const DEFAULT_USER: &str = "root";
+const DEFAULT_PASSWORD: &str = "taosdata";
+/// URL query parameters handed on to taosAdapter.
+const FORWARDED_PARAMS: &[&str] = &["tz", "token"];
+
+/// Whether a `taos…://` URL scheme asks for TLS: `taos+https`, `taos+wss`, `taosws+https`,
+/// `taosws+wss` and `taoswss` do, `taos`, `taosws` and `taos+ws` don't.
+fn scheme_uses_tls(scheme: &str) -> bool {
+    scheme == "taoswss" || scheme.ends_with("+https") || scheme.ends_with("+wss")
+}
+
+/// Undo the percent-encoding of a URL component (user, password, database).
+#[throws(TDengineSourceError)]
+fn decode(component: &str) -> String {
+    urlencoding::decode(component)?.into_owned()
+}
+
+/// HTTP client for the REST interface of taosAdapter.
+#[derive(Debug)]
+pub struct TDengineClient {
+    agent: ureq::Agent,
+    endpoint: Url,
+    authorization: Option<String>,
+}
+
+/// One answer of taosAdapter.
+#[derive(Debug, Default)]
+pub struct TDengineResult {
+    /// Column names.
+    pub names: Vec<String>,
+    /// Column type names as TDengine spells them (`INT UNSIGNED`, `DECIMAL(10,3)`, ...).
+    pub types: Vec<String>,
+    /// The rows, one JSON value per column.
+    pub data: Vec<Vec<Value>>,
+}
+
+#[derive(Deserialize)]
+struct RawResult {
+    code: i64,
+    #[serde(default)]
+    desc: Option<String>,
+    #[serde(default)]
+    column_meta: Vec<Vec<Value>>,
+    #[serde(default)]
+    data: Vec<Vec<Value>>,
+}
+
+impl TDengineClient {
+    /// Build a client from a `taos://user:password@host:port/database?tz=...` URL.
+    ///
+    /// Without credentials TDengine's defaults (`root`/`taosdata`) are used; a `token` parameter
+    /// (TDengine Cloud) replaces them. A `tz` parameter is handed on to taosAdapter, where it
+    /// sets the time zone of the session.
+    #[throws(TDengineSourceError)]
+    pub fn from_url(url: &Url) -> Self {
+        let tls = scheme_uses_tls(url.scheme());
+        let host = url.host_str().unwrap_or("localhost");
+        let port = url.port().unwrap_or(if tls { 443 } else { DEFAULT_PORT });
+        let mut endpoint = Url::parse(&format!(
+            "{}://{}:{}/rest/sql",
+            if tls { "https" } else { "http" },
+            host,
+            port
+        ))?;
+        let database = url
+            .path_segments()
+            .and_then(|mut segments| segments.find(|s| !s.is_empty()))
+            .map(decode)
+            .transpose()?;
+        if let Some(database) = database {
+            endpoint
+                .path_segments_mut()
+                .map_err(|_| TDengineSourceError::BadResponse("invalid endpoint".into()))?
+                .push(&database);
+        }
+
+        let mut has_token = false;
+        {
+            let mut pairs = endpoint.query_pairs_mut();
+            for (key, value) in url.query_pairs() {
+                if FORWARDED_PARAMS.contains(&key.as_ref()) {
+                    has_token |= key == "token";
+                    pairs.append_pair(&key, &value);
+                }
+            }
+        }
+        if endpoint.query() == Some("") {
+            endpoint.set_query(None);
+        }
+
+        let authorization = if has_token && url.username().is_empty() {
+            None
+        } else {
+            let (user, password) = match url.username() {
+                "" => (DEFAULT_USER.to_string(), DEFAULT_PASSWORD.to_string()),
+                user => (decode(user)?, decode(url.password().unwrap_or(""))?),
+            };
+            let encoded =
+                base64::engine::general_purpose::STANDARD.encode(format!("{user}:{password}"));
+            Some(format!("Basic {encoded}"))
+        };
+
+        let agent = ureq::Agent::config_builder()
+            .http_status_as_error(false)
+            .build()
+            .new_agent();
+
+        Self {
+            agent,
+            endpoint,
+            authorization,
+        }
+    }
+
+    /// The REST endpoint queries are sent to.
+    pub fn endpoint(&self) -> &Url {
+        &self.endpoint
+    }
+
+    /// Run one SQL statement and return its whole result.
+    #[throws(TDengineSourceError)]
+    pub fn query(&self, sql: &str) -> TDengineResult {
+        let mut request = self.agent.post(self.endpoint.as_str());
+        if let Some(authorization) = &self.authorization {
+            request = request.header("Authorization", authorization);
+        }
+        let response = request.send(sql).map_err(Box::new)?;
+        let status = response.status();
+        let reader = BufReader::new(response.into_body().into_reader());
+        let raw: RawResult = match serde_json::from_reader(reader) {
+            Ok(raw) => raw,
+            Err(e) => throw!(TDengineSourceError::BadResponse(format!(
+                "HTTP {status}, body is not a TDengine result: {e}"
+            ))),
+        };
+        if raw.code != 0 {
+            throw!(TDengineSourceError::Server {
+                code: raw.code,
+                desc: raw.desc.unwrap_or_default(),
+            });
+        }
+        let mut result = TDengineResult {
+            data: raw.data,
+            ..Default::default()
+        };
+        for meta in raw.column_meta {
+            match (meta.first(), meta.get(1)) {
+                (Some(Value::String(name)), Some(Value::String(ty))) => {
+                    result.names.push(name.clone());
+                    result.types.push(ty.clone());
+                }
+                _ => throw!(TDengineSourceError::BadResponse(format!(
+                    "column_meta entry {meta:?}"
+                ))),
+            }
+        }
+        result
+    }
+
+    /// Run a `COUNT(*)` query and return the count.
+    #[throws(TDengineSourceError)]
+    fn count(&self, query: &CXQuery<String>) -> usize {
+        let cquery = count_query(query, &GenericDialect {})?;
+        let result = self.query(cquery.as_str())?;
+        match result.data.first().and_then(|row| row.first()) {
+            None => 0,
+            Some(value) => value
+                .as_u64()
+                .ok_or_else(|| TDengineSourceError::BadResponse(format!("row count {value}")))?
+                as usize,
+        }
+    }
+}
+
+/// Source that reads from TDengine through taosAdapter's REST interface.
+pub struct TDengineSource {
+    client: Arc<TDengineClient>,
+    origin_query: Option<String>,
+    queries: Vec<CXQuery<String>>,
+    names: Vec<String>,
+    schema: Vec<TDengineTypeSystem>,
+}
+
+impl TDengineSource {
+    /// Connect to the server given by a `taos://` (or `taosws://`) URL.
+    #[throws(TDengineSourceError)]
+    pub fn new(conn: &str) -> Self {
+        let url = Url::parse(conn)?;
+        Self {
+            client: Arc::new(TDengineClient::from_url(&url)?),
+            origin_query: None,
+            queries: vec![],
+            names: vec![],
+            schema: vec![],
+        }
+    }
+}
+
+impl Source for TDengineSource
+where
+    TDengineSourcePartition:
+        SourcePartition<TypeSystem = TDengineTypeSystem, Error = TDengineSourceError>,
+{
+    const DATA_ORDERS: &'static [DataOrder] = &[DataOrder::RowMajor];
+    type Partition = TDengineSourcePartition;
+    type TypeSystem = TDengineTypeSystem;
+    type Error = TDengineSourceError;
+
+    #[throws(TDengineSourceError)]
+    fn set_data_order(&mut self, data_order: DataOrder) {
+        if !matches!(data_order, DataOrder::RowMajor) {
+            throw!(ConnectorXError::UnsupportedDataOrder(data_order));
+        }
+    }
+
+    fn set_queries<Q: ToString>(&mut self, queries: &[CXQuery<Q>]) {
+        self.queries = queries.iter().map(|q| q.map(Q::to_string)).collect();
+    }
+
+    fn set_origin_query(&mut self, query: Option<String>) {
+        self.origin_query = query;
+    }
+
+    #[throws(TDengineSourceError)]
+    fn fetch_metadata(&mut self) {
+        assert!(!self.queries.is_empty());
+        let l0query = limit0_query(&self.queries[0], &GenericDialect {})?;
+        let result = self.client.query(l0query.as_str())?;
+        self.schema = result
+            .types
+            .iter()
+            .map(|t| TDengineTypeSystem::from_type_name(t))
+            .collect();
+        self.names = result.names;
+    }
+
+    #[throws(TDengineSourceError)]
+    fn result_rows(&mut self) -> Option<usize> {
+        match &self.origin_query {
+            Some(q) => Some(self.client.count(&CXQuery::Naked(q.clone()))?),
+            None => None,
+        }
+    }
+
+    fn names(&self) -> Vec<String> {
+        self.names.clone()
+    }
+
+    fn schema(&self) -> Vec<Self::TypeSystem> {
+        self.schema.clone()
+    }
+
+    #[throws(TDengineSourceError)]
+    fn partition(self) -> Vec<Self::Partition> {
+        self.queries
+            .into_iter()
+            .map(|query| TDengineSourcePartition {
+                client: self.client.clone(),
+                query,
+                ncols: self.schema.len(),
+                nrows: 0,
+            })
+            .collect()
+    }
+}
+
+/// One partition of a [`TDengineSource`].
+pub struct TDengineSourcePartition {
+    client: Arc<TDengineClient>,
+    query:
+```
+
+### Core Architecture Module: `connectorx/src/sources/tdengine/typesystem.rs`
+```
+use chrono::{DateTime, Utc};
+use rust_decimal::Decimal;
+
+/// Column types of the TDengine source. The `bool` is `true` when the column is nullable; every
+/// TDengine column is read as nullable, because only the first column of a table is guaranteed
+/// non-null and a query can compute anything.
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub enum TDengineTypeSystem {
+    /// `TIMESTAMP` (any database precision), read as `DateTime<Utc>`.
+    Timestamp(bool),
+    /// `BOOL`, read as `bool`.
+    Bool(bool),
+    /// `TINYINT`, read as `i8`.
+    TinyInt(bool),
+    /// `SMALLINT`, read as `i16`.
+    SmallInt(bool),
+    /// `INT`, read as `i32`.
+    Int(bool),
+    /// `BIGINT`, read as `i64`.
+    BigInt(bool),
+    /// `TINYINT UNSIGNED`, read as `u8`.
+    UTinyInt(bool),
+    /// `SMALLINT UNSIGNED`, read as `u16`.
+    USmallInt(bool),
+    /// `INT UNSIGNED`, read as `u32`.
+    UInt(bool),
+    /// `BIGINT UNSIGNED`, read as `u64`.
+    UBigInt(bool),
+    /// `FLOAT`, read as `f32`.
+    Float(bool),
+    /// `DOUBLE`, read as `f64`.
+    Double(bool),
+    /// `DECIMAL(p, s)`, read as `Decimal`.
+    Decimal(bool),
+    /// `VARCHAR` (also spelled `BINARY`), read as `String`.
+    VarChar(bool),
+    /// `NCHAR`, read as `String`.
+    NChar(bool),
+    /// `JSON` (only allowed as a tag), read as its JSON text.
+    Json(bool),
+    /// `VARBINARY`, read as `Vec<u8>`.
+    VarBinary(bool),
+    /// `GEOMETRY`, read as its WKB bytes (`Vec<u8>`).
+    Geometry(bool),
+    /// Any other type, read as text.
+    Other(bool),
+}
+
+impl_typesystem! {
+    system = TDengineTypeSystem,
+    mappings = {
+        { Timestamp => DateTime<Utc> }
+        { Bool => bool }
+        { TinyInt => i8 }
+        { SmallInt => i16 }
+        { Int => i32 }
+        { BigInt => i64 }
+        { UTinyInt => u8 }
+        { USmallInt => u16 }
+        { UInt => u32 }
+        { UBigInt => u64 }
+        { Float => f32 }
+        { Double => f64 }
+        { Decimal => Decimal }
+        { VarChar | NChar | Json | Other => String }
+        { VarBinary | Geometry => Vec<u8> }
+    }
+}
+
+impl TDengineTypeSystem {
+    /// Map a type name from the `column_meta` of a taosAdapter response, such as `INT UNSIGNED`
+    /// or `DECIMAL(10,3)`, to a column type.
+    pub fn from_type_name(name: &str) -> Self {
+        use TDengineTypeSystem::*;
+        let upper = name.trim().to_ascii_uppercase();
+        let base = upper.split('(').next().unwrap_or("").trim();
+        let base = base.split_whitespace().collect::<Vec<_>>().join(" ");
+        match base.as_str() {
+            "TIMESTAMP" => Timestamp(true),
+            "BOOL" => Bool(true),
+            "TINYINT" => TinyInt(true),
+            "SMALLINT" => SmallInt(true),
+            "INT" => Int(true),
+            "BIGINT" => BigInt(true),
+            "TINYINT UNSIGNED" => UTinyInt(true),
+            "SMALLINT UNSIGNED" => USmallInt(true),
+            "INT UNSIGNED" => UInt(true),
+            "BIGINT UNSIGNED" => UBigInt(true),
+            "FLOAT" => Float(true),
+            "DOUBLE" => Double(true),
+            "DECIMAL" => Decimal(true),
+            "VARCHAR" | "BINARY" => VarChar(true),
+            "NCHAR" => NChar(true),
+            "JSON" => Json(true),
+            "VARBINARY" => VarBinary(true),
+            "GEOMETRY" => Geometry(true),
+            _ => Other(true),
+        }
+    }
+
+    /// Whether ConnectorX can split a query on a column of this type: the integer types and
+    /// `TIMESTAMP` (as its integer value in the database precision). Floating-point columns are
+    /// supported too; their range is widened to whole numbers.
+    pub fn is_partitionable(&self) -> bool {
+        use TDengineTypeSystem::*;
+        matches!(
+            self,
+            Timestamp(_)
+                | TinyInt(_)
+                | SmallInt(_)
+                | Int(_)
+                | BigInt(_)
+                | UTinyInt(_)
+                | USmallInt(_)
+                | UInt(_)
+                | UBigInt(_)
+                | Float(_)
+                | Double(_)
+        )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::TDengineTypeSystem::{self, *};
+
+    #[test]
+    fn maps_every_type_name() {
+        for (name, expected) in [
+            ("TIMESTAMP", Timestamp(true)),
+            ("BOOL", Bool(true)),
+            ("TINYINT", TinyInt(true)),
+            ("SMALLINT", SmallInt(true)),
+            ("INT", Int(true)),
+            ("BIGINT", BigInt(true)),
+            ("TINYINT UNSIGNED", UTinyInt(true)),
+            ("SMALLINT UNSIGNED", USmallInt(true)),
+            ("INT UNSIGNED", UInt(true)),
+            ("BIGINT UNSIGNED", UBigInt(true)),
+            ("FLOAT", Float(true)),
+            ("DOUBLE", Double(true)),
+            ("DECIMAL(10,3)", Decimal(true)),
+            ("DECIMAL(38, 10)", Decimal(true)),
+            ("VARCHAR", VarChar(true)),
+            ("BINARY", VarChar(true)),
+            ("NCHAR", NChar(true)),
+            ("JSON", Json(true)),
+            ("VARBINARY", VarBinary(true)),
+            ("GEOMETRY", Geometry(true)),
+            ("BLOB", Other(true)),
+            ("SOMETHING NEW", Other(true)),
+            // Case and spacing are not significant.
+            ("  int   unsigned ", UInt(true)),
+            ("decimal(5,2)", Decimal(true)),
+        ] {
+            assert_eq!(TDengineTypeSystem::from_type_name(name), expected, "{name}");
+        }
+    }
+
+    #[test]
+    fn only_numbers_and_timestamps_are_partitionable() {
+        for name in ["TIMESTAMP", "INT", "BIGINT UNSIGNED", "DOUBLE"] {
+            assert!(TDengineTypeSystem::from_type_name(name).is_partitionable());
+        }
+        for name in [
+            "BOOL",
+            "VARCHAR",
+            "NCHAR",
+            "JSON",
+            "DECIMAL(10,2)",
+            "GEOMETRY",
+        ] {
+            assert!(!TDengineTypeSystem::from_type_name(name).is_partitionable());
+        }
+    }
+}
+
+```
+
+### Core Architecture Module: `connectorx/src/transports/tdengine_arrow.rs`
+```
+//! Transport from TDengine Source to Arrow Destination.
+
+use crate::{
+    destinations::arrow::{typesystem::ArrowTypeSystem, ArrowDestination, ArrowDestinationError},
+    sources::tdengine::{TDengineSource, TDengineSourceError, TDengineTypeSystem},
+    typesystem::TypeConversion,
+};
+use chrono::{DateTime, Utc};
+use rust_decimal::Decimal;
+use thiserror::Error;
+
+/// Errors raised while moving data from the TDengine source to the Arrow destination.
+#[derive(Error, Debug)]
+pub enum TDengineArrowTransportError {
+    /// Error from the TDengine source.
+    #[error(transparent)]
+    Source(#[from] TDengineSourceError),
+
+    /// Error from the Arrow destination.
+    #[error(transparent)]
+    Destination(#[from] ArrowDestinationError),
+
+    /// Generic ConnectorX error.
+    #[error(transparent)]
+    ConnectorX(#[from] crate::errors::ConnectorXError),
+}
+
+/// Convert TDengine data types to Arrow data types.
+pub struct TDengineArrowTransport;
+
+impl_transport!(
+    name = TDengineArrowTransport,
+    error = TDengineArrowTransportError,
+    systems = TDengineTypeSystem => ArrowTypeSystem,
+    route = TDengineSource => ArrowDestination,
+    mappings = {
+        { Timestamp[DateTime<Utc>]   => DateTimeTz[DateTime<Utc>]   | conversion auto }
+        { Bool[bool]                 => Boolean[bool]               | conversion auto }
+        { TinyInt[i8]                => Int8[i8]                    | conversion auto }
+        { SmallInt[i16]              => Int16[i16]                  | conversion auto }
+        { Int[i32]                   => Int32[i32]                  | conversion auto }
+        { BigInt[i64]                => Int64[i64]                  | conversion auto }
+        { UTinyInt[u8]               => UInt8[u8]                   | conversion auto }
+        { USmallInt[u16]             => UInt16[u16]                 | conversion auto }
+        { UInt[u32]                  => UInt32[u32]                 | conversion auto }
+        { UBigInt[u64]               => UInt64[u64]                 | conversion auto }
+        { Float[f32]                 => Float32[f32]                | conversion auto }
+        { Double[f64]                => Float64[f64]                | conversion auto }
+        { Decimal[Decimal]           => Decimal[Decimal]            | conversion auto }
+        { VarChar[String]            => LargeUtf8[String]           | conversion auto }
+        { NChar[String]              => LargeUtf8[String]           | conversion none }
+        { Json[String]               => LargeUtf8[String]           | conversion none }
+        { Other[String]              => LargeUtf8[String]           | conversion none }
+        { VarBinary[Vec<u8>]         => LargeBinary[Vec<u8>]        | conversion auto }
+        { Geometry[Vec<u8>]          => LargeBinary[Vec<u8>]        | conversion none }
+    }
+);
+
+```
+
+### Core Architecture Module: `connectorx/src/transports/tdengine_arrowstream.rs`
+```
+//! Transport from TDengine Source to the streaming Arrow Destination.
+
+use crate::{
+    destinations::arrowstream::{
+        typesystem::ArrowTypeSystem, ArrowDestination, ArrowDestinationError,
+    },
+    sources::tdengine::{TDengineSource, TDengineSourceError, TDengineTypeSystem},
+    typesystem::TypeConversion,
+};
+use chrono::{DateTime, Utc};
+use rust_decimal::Decimal;
+use thiserror::Error;
+
+/// Errors raised while moving data from the TDengine source to the streaming Arrow destination.
+#[derive(Error, Debug)]
+pub enum TDengineArrowTransportError {
+    /// Error from the TDengine source.
+    #[error(transparent)]
+    Source(#[from] TDengineSourceError),
+
+    /// Error from the streaming Arrow destination.
+    #[error(transparent)]
+    Destination(#[from] ArrowDestinationError),
+
+    /// Generic ConnectorX error.
+    #[error(transparent)]
+    ConnectorX(#[from] crate::errors::ConnectorXError),
+}
+
+/// Convert TDengine data types to Arrow data types.
+pub struct TDengineArrowTransport;
+
+impl_transport!(
+    name = TDengineArrowTransport,
+    error = TDengineArrowTransportError,
+    systems = TDengineTypeSystem => ArrowTypeSystem,
+    route = TDengineSource => ArrowDestination,
+    mappings = {
+        { Timestamp[DateTime<Utc>]   => DateTimeTz[DateTime<Utc>]   | conversion auto }
+        { Bool[bool]                 => Boolean[bool]               | conversion auto }
+        { TinyInt[i8]                => Int8[i8]                    | conversion auto }
+        { SmallInt[i16]              => Int16[i16]                  | conversion auto }
+        { Int[i32]                   => Int32[i32]                  | conversion auto }
+        { BigInt[i64]                => Int64[i64]                  | conversion auto }
+        { UTinyInt[u8]               => UInt8[u8]                   | conversion auto }
+        { USmallInt[u16]             => UInt16[u16]                 | conversion auto }
+        { UInt[u32]                  => UInt32[u32]                 | conversion auto }
+        { UBigInt[u64]               => UInt64[u64]                 | conversion auto }
+        { Float[f32]                 => Float32[f32]                | conversion auto }
+        { Double[f64]                => Float64[f64]                | conversion auto }
+        { Decimal[Decimal]           => Decimal[Decimal]            | conversion auto }
+        { VarChar[String]            => LargeUtf8[String]           | conversion auto }
+        { NChar[String]              => LargeUtf8[String]           | conversion none }
+        { Json[String]               => LargeUtf8[String]           | conversion none }
+        { Other[String]              => LargeUtf8[String]           | conversion none }
+        { VarBinary[Vec<u8>]         => LargeBinary[Vec<u8>]        | conversion auto }
+        { Geometry[Vec<u8>]          => LargeBinary[Vec<u8>]        | conversion none }
+    }
+);
+
+```
 
 ### Core Architecture Module: `connectorx/src/utils.rs`
 ```
@@ -535,581 +1258,6 @@ if __name__ == "__main__":
 
 ```
 
-### Core Architecture Module: `benchmarks/ddos-pandas-chunk.py`
-```
-"""
-Usage:
-    tpch-pandas-chunk.py [--conn=<conn>] [--csize=<csize>] [--driver=<driver>]
-
-Options:
-    --conn=<conn>             The connection url to use [default: POSTGRES].
-    --csize=<csize>           Chunk size [default: 1000].
-    --driver=<driver>         The driver to use using sqlalchemy: https://docs.sqlalchemy.org/en/14/core/engines.html.
-    -h --help                 Show this screen.
-    --version                 Show version.
-"""
-
-import os
-from contexttimer import Timer
-from docopt import docopt
-import pandas as pd
-from sqlalchemy import create_engine
-from sqlalchemy.engine.url import make_url
-import time
-
-if __name__ == "__main__":
-    args = docopt(__doc__, version="1.0")
-    conn = os.environ[args["--conn"]]
-    chunksize = int(args["--csize"])
-    driver = args.get("--driver", None)
-    conn = make_url(conn)
-    if driver is not None:
-        conn = conn.set(drivername=driver)
-    if conn.drivername == "sqlite":
-        conn = conn.set(database="/" + conn.database)
-
-    print(f"chunksize: {chunksize}, conn url: {str(conn)}")
-
-    with Timer() as timer:
-        engine = create_engine(conn)
-        conn = engine.connect().execution_options(
-            stream_results=True, max_row_buffer=chunksize)
-        dfs = []
-        with Timer() as stream_timer:
-            for df in pd.read_sql("SELECT * FROM DDOS", conn, chunksize=chunksize):
-                dfs.append(df)
-        print(f"time iterate batches: {stream_timer.elapsed}")
-        df = pd.concat(dfs)
-    print(f"time in total: {timer.elapsed}s")
-    time.sleep(3) # capture peak memory
-
-    conn.close()
-    print(df)
-    print(df.info(memory_usage="deep"))
-    #  print(df._data.blocks)
-
-    #  print("======")
-    #  print(len(dfs))
-    #  for d in dfs:
-    #      print(d.info(memory_usage="deep"))
-    #      print(d._data.blocks)
-    #      break
-
-```
-
-### Core Architecture Module: `benchmarks/ddos-pandas.py`
-```
-"""
-Usage:
-  tpch-pandas.py [--conn=<conn>] [--driver=<driver>]
-
-Options:
-  --conn=<conn>             The connection url to use [default: POSTGRES_URL].
-  --driver=<driver>         The driver to use using sqlalchemy: https://docs.sqlalchemy.org/en/14/core/engines.html.
-  -h --help                 Show this screen.
-  --version                 Show version.
-
-Drivers:
-  PostgreSQL: postgresql, postgresql+psycopg2
-  MySQL: mysql, mysql+mysqldb, mysql+pymysql
-  Redshift: postgresql, redshift, redshift+psycopg2
-
-"""
-
-import os
-
-from contexttimer import Timer
-from sqlalchemy import create_engine
-from docopt import docopt
-import pandas as pd
-import sqlite3
-from clickhouse_driver import connect
-from sqlalchemy.engine.url import make_url
-
-if __name__ == "__main__":
-    args = docopt(__doc__, version="1.0")
-    table = "DDOS"
-    driver = args.get("--driver", None)
-    conn = os.environ[args["--conn"]]
-    conn = make_url(conn)
-
-    if conn.drivername == "sqlite":
-        conn = sqlite3.connect(str(conn)[9:])
-    elif driver == "clickhouse":
-        # clickhouse-driver uses native protocol: 9000
-        conn = conn.set(drivername=driver, port=9000)
-        conn = connect(str(conn))
-    else:  # go with sqlalchemy
-        if driver is not None:
-            conn = conn.set(drivername=driver)
-        print(f"conn url: {str(conn)}")
-        engine = create_engine(conn)
-        conn = engine.connect()
-
-    with Timer() as timer:
-        df = pd.read_sql(
-            f"SELECT * FROM {table}",
-            conn,
-        )
-    print(f"[Total] {timer.elapsed:.2f}s")
-    conn.close()
-
-    print(df)
-    print([(c, df[c].dtype) for c in df.columns])
-
-```
-
-### Core Architecture Module: `benchmarks/ddos-turbodbc.py`
-```
-"""
-Usage:
-  tpch-turbodbc.py [--driver=<driver>] [--ret=<ret>]
-
-Options:
-  --driver=<driver>         ODBC driver to use [default: PostgreSQL].
-  --ret=<ret>               The return type [default: pandas-numpy].
-  -h --help                 Show this screen.
-  --version                 Show version.
-
-"""
-
-import os
-
-from docopt import docopt
-from turbodbc import connect, make_options
-import pandas as pd
-from contexttimer import Timer
-
-if __name__ == "__main__":
-    args = docopt(__doc__, version="Naval Fate 2.0")
-    table = "DDOS"
-    driver = args["--driver"]
-    ret = args["--ret"]
-    query = f"SELECT * FROM {table}"
-
-    with Timer() as gtimer:
-        with Timer() as timer:
-            if driver == "MSSQL":
-                options = make_options(prefer_unicode=True)
-                connection = connect(
-                    dsn=driver, uid=os.environ["MSSQL_USER"], pwd=os.environ["MSSQL_PASSWORD"], turbodbc_options=options)
-            else:
-                connection = connect(dsn=driver)
-            cursor = connection.cursor()
-        print(f"connect: {timer.elapsed}")
-        with Timer() as timer:
-            cursor.execute(query)
-        print(f"execute: {timer.elapsed}")
-        if ret == "pandas-numpy":
-            with Timer() as timer:
-                data = cursor.fetchallnumpy()
-            print(f"fetchallnumpy: {timer.elapsed}")
-            with Timer() as timer:
-                df = pd.DataFrame(data=data)
-            print(f"convert to pandas: {timer.elapsed}")
-        elif ret == "pandas-arrow":
-            with Timer() as timer:
-                data = cursor.fetchallarrow()
-            print(f"fetchallarrow: {timer.elapsed}")
-            with Timer() as timer:
-                # to be fair with other benchmarks, generate consolidate blocks and convert date
-                df = data.to_pandas(split_blocks=False, date_as_object=False)
-            print(f"convert to pandas: {timer.elapsed}")
-        else:
-            assert ret == "arrow"
-            with Timer() as timer:
-                df = cursor.fetchallarrow()
-            print(f"fetchallarrow: {timer.elapsed}")
-
-    print(f"time in total: {gtimer.elapsed}")
-    print(df)
-    print([(c, df[c].dtype) for c in df.columns])
-
-```
-
-### Core Architecture Module: `benchmarks/head-to-head.py`
-```
-"""Head-to-head: read one Postgres or MySQL table into Python with ConnectorX, ADBC and DuckDB.
-
-Every measurement runs in a fresh subprocess, so peak RSS is not polluted by earlier runs.
-The timed section covers connecting and reading; imports are excluded.
-
-Usage:
-  python head-to-head.py bench --url URL --table SCHEMA.TABLE [--repeat 5] [--json out.json]
-  python head-to-head.py run --url URL --table SCHEMA.TABLE --tool TOOL --ret RET [--partitions N]
-
-The database comes from the URL scheme: postgresql:// or mysql://.
-
-Workloads: scan (SELECT * FROM table, the default) and join (lineitem JOIN orders, run by the
-server; needs the orders table, see run_head_to_head.sh load-orders).
-
-Tools:  cx (ConnectorX),
-        adbc (adbc-driver-postgresql; for MySQL the ADBC Driver Foundry driver, `dbc install mysql`),
-        duckdb (DuckDB postgres / mysql extension; for join, DuckDB joins the scanned tables itself),
-        duckdb-pass (join only: postgres_query / mysql_query passthrough, the server joins)
-Rets:   arrow (pyarrow.Table), pandas, polars, stream (Arrow record batches, consumed and dropped)
-
-Requires: connectorx adbc-driver-postgresql adbc-driver-manager pyarrow pandas polars duckdb
-"""
-
-import argparse
-import json
-import platform
-import resource
-import statistics
-import subprocess
-import sys
-import time
-from urllib.parse import urlsplit
-
-PARTITION_COL = "l_orderkey"
-CHECK_COL = "l_extendedprice"
-
-# "join" workload: a join the server executes, returning a large result (about 57% of lineitem).
-JOIN_SQL = (
-    "SELECT l.*, o.o_custkey, o.o_orderdate, o.o_orderpriority"
-    " FROM {schema}.lineitem l JOIN {schema}.orders o ON l.l_orderkey = o.o_orderkey"
-    " WHERE o.o_orderdate >= DATE '1995-01-01'"
-)
-
-
-def queries(workload: str, table: str) -> tuple[str, str]:
-    """The query sent to the server, and the same query in DuckDB over the attached database."""
-    if workload == "join":
-        schema = table.split(".")[0]
-        return JOIN_SQL.format(schema=schema), JOIN_SQL.format(schema=f"src.{schema}")
-    return f"SELECT * FROM {table}", f"SELECT * FROM src.{table}"
-
-
-def peak_rss_mb() -> float:
-    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    # ru_maxrss is bytes on macOS, kilobytes on Linux.
-    return rss / 2**20 if platform.system() == "Darwin" else rss / 2**10
-
-
-def is_mysql(url: str) -> bool:
-    return urlsplit(url).scheme == "mysql"
-
-
-def duckdb_attach(url: str) -> str:
-    """The ATTACH statement for DuckDB's postgres or mysql extension."""
-    p = urlsplit(url)
-    if is_mysql(url):
-        dsn = f"host={p.hostname} port={p.port or 3306} user={p.username} password={p.password}"
-        return f"ATTACH '{dsn}' AS src (TYPE mysql, READ_ONLY)"
-    dsn = (
-        f"host={p.hostname} port={p.port or 5432} user={p.username} "
-        f"password={p.password} dbname={p.path.lstrip('/')}"
-    )
-    return f"ATTACH '{dsn}' AS src (TYPE postgres, READ_ONLY)"
-
-
-def adbc_connect(url: str):
-    if is_mysql(url):
-        import adbc_driver_manager.dbapi
-
-        # Driver installed with `dbc install mysql` (ADBC Driver Foundry).
-        return adbc_driver_manager.dbapi.connect(driver="mysql", db_kwargs={"uri": url})
-    import adbc_driver_postgresql.dbapi
-
-    return adbc_driver_postgresql.dbapi.connect(url)
-
-
-def read(tool: str, ret: str, url: str, table: str, partitions: int, workload: str = "scan"):
-    query, duck_query = queries(workload, table)
-    if tool == "cx":
-        import connectorx as cx
-
-        kwargs = {}
-        if partitions > 1:
-            kwargs = dict(partition_on=PARTITION_COL, partition_num=partitions)
-        if ret == "stream":
-            reader = cx.read_sql(url, query, return_type="arrow_stream", **kwargs)
-            return consume(reader)
-        return cx.read_sql(url, query, return_type=ret, **kwargs)
-
-    if tool == "adbc":
-        with adbc_connect(url) as conn, conn.cursor() as cur:
-            cur.execute(query)
-            if ret == "stream":
-                return consume(cur.fetch_record_batch())
-            table_ = cur.fetch_arrow_table()
-        if ret == "pandas":
-            return table_.to_pandas()
-        if ret == "polars":
-            import polars as pl
-
-            return pl.from_arrow(table_)
-        return table_
-
-    if tool in ("duckdb", "duckdb-pass"):
-        import duckdb
-
-        con = duckdb.connect()
-        con.execute("LOAD mysql" if is_mysql(url) else "LOAD postgres")
-        con.execute(duckdb_attach(url))
-        if tool == "duckdb":
-            # DuckDB runs the query itself over the attached tables (scans with pushdown, local
-            # joins). Both extensions expose the source's schemas (MySQL: databases) as src.<schema>.
-            rel = con.sql(duck_query)
-        else:
-            # Passthrough: the server runs the query, DuckDB only receives the result.
-            fn = "mysql_query" if is_mysql(url) else "postgres_query"
-            rel = con.sql(f"SELECT * FROM {fn}('src', '{query.replace(chr(39), chr(39) * 2)}')")
-        if ret == "stream":
-            return consume(rel.to_arrow_reader())
-        if ret == "pandas":
-            return rel.df()
-        if ret == "polars":
-            return rel.pl()
-        return rel.to_arrow_table()
-
-    raise SystemExit(f"unknown tool {tool}")
-
-
-def consume(reader) -> dict:
-    """Drain a RecordBatchReader without keeping the batches."""
-    rows, total, dtype = 0, 0.0, None
-    for batch in reader:
-        rows += batch.num_rows
-        col = batch.column(batch.schema.get_field_index(CHECK_COL))
-        dtype = str(col.type)
-        total += float(sum_column(col))
-    return {"rows": rows, "sum": total, "type": dtype}
-
-
-def sum_column(col) -> float:
-    import pyarrow as pa
-    import pyarrow.compute as pc
-
-    if pa.types.is_decimal(col.type) and col.type.bit_width < 128:
-        # e.g. decimal64 from the ADBC MySQL driver: pyarrow has no sum kernel for it yet
-        col = col.cast(pa.decimal128(col.type.precision, col.type.scale))
-    if pa.types.is_decimal(col.type) or pa.types.is_floating(col.type):
-        return pc.sum(col).as_py() or 0
-    # e.g. opaque extension types: fall back to the storage values as strings
-    storage = col.storage if isinstance(col, pa.ExtensionArray) else col
-    return float(sum(float(v) for v in storage.to_pylist() if v is not None))
-
-
-def summarize(result) -> dict:
-    if isinstance(result, dict):
-        return result
-    module = type(result).__module__
-    if module.startswith("pyarrow"):
-        col = result.column(CHECK_COL)
-        return {
-            "rows": result.num_rows,
-            "sum": float(sum(sum_column(c) for c in col.chunks)),
-            "type": str(col.type),
-        }
-    if module.startswith("polars"):
-        col = result[CHECK_COL]
-        # Go through Arrow: polars cannot cast extension types (ADBC's opaque NUMERIC) to float.
-        return {"rows": result.height, "sum": float(sum_column(col.to_arrow())), "type": str(col.dtype)}
-    col = result[CHECK_COL]  # pandas
-    return {"rows": len(result), "sum": float(col.astype(float).sum()), "type": str(col.dtype)}
-
-
-def cmd_run(args) -> None:
-    # Import the tool's packages before timing so import cost is excluded.
-    adbc_module = "adbc_driver_manager.dbapi" if is_mysql(args.url) else "adbc_driver_postgresql.dbapi"
-    modules = {"cx": "connectorx", "adbc": adbc_module, "duckdb": "duckdb", "duckdb-pass": "duckdb"}
-    __import__(modules[args.tool])
-    import pyarrow, pandas, polars  # noqa: F401,E401
-
-    base = peak_rss_mb()
-    start = time.perf_counter()
-    result = read(args.tool, args.ret, args.url, args.table, args.partitions, args.workload)
-    seconds = time.perf_counter() - start
-    peak = peak_rss_mb()
-    out = summarize(result)
-    out.update(seconds=seconds, peak_rss_mb=peak, base_rss_mb=base)
-    print(json.dumps(out))
-
-
-CONFIGS = [
-    ("cx", 1), ("cx", 4), ("cx", 8),
-    ("adbc", 1),
-    ("duckdb", 1),
-]
-RETS = ["arrow", "pandas", "polars", "stream"]
-
-
-TOOLS = ["cx", "adbc", "duckdb", "duckdb-pass"]
-
-
-def cmd_bench(args) -> None:
-    results = []
-    # Passthrough only differs from a plain DuckDB scan when the server has real work to do.
-    configs = CONFIGS + ([("duckdb-pass", 1)] if args.workload == "join" else [])
-    for ret in args.rets:
-        for tool, parts in configs:
-            if args.tools and tool not in args.tools:
-                continue
-            runs = []
-            for _ in range(args.repeat):
-                proc = subprocess.run(
-                    [sys.executable, __file__, "run", "--url", args.url, "--table", args.table,
-                     "--tool", tool, "--ret", ret, "--partitions", str(parts),
-                     "--workload", args.workload],
-                    capture_output=True, text=True,
-                )
-                if proc.returncode != 0:
-                    err = (proc.stderr.strip().splitlines() or ["?"])[-1]
-                    runs = [{"error": err}]
-                    break
-                runs.append(json.loads(proc.stdout.strip().splitlines()[-1]))
-            row = {"tool": tool, "partitions": parts, "ret": ret, "workload": args.workload}
-            if "error" in runs[0]:
-                row["error"] = runs[0]["error"]
-            else:
-                row.update(
-                    seconds=statistics.median(r["seconds"] for r in runs),
-                    seconds_min=min(r["seconds"] for r in runs),
-                    seconds_max=max(r["seconds"] for r in runs),
-                    peak_rss_mb=statistics.median(r["peak_rss_mb"] for r in runs),
-                    added_rss_mb=statistics.median(r["peak_rss_mb"] - r["base_rss_mb"] for r in runs),
-                    rows=runs[0]["rows"], sum=runs[0]["sum"], type=runs[0]["type"],
-                )
-            results.append(row)
-            print(format_row(row), flush=True)
-    if args.json:
-        with open(args.json, "w") as f:
-            json.dump(results, f, indent=2)
-
-
-def format_row(r) -> str:
-    label = f"{r['tool']}" + (
-```
-
-### Core Architecture Module: `benchmarks/tpch-cx-aw.py`
-```
-"""
-Usage:
-  tpch-cx-aw.py [--protocol=<protocol>] [--conn=<conn>] [--ret=<ret>] <num>
-
-Options:
-  --protocol=<protocol>  The protocol to use [default: binary].
-  --conn=<conn>          The connection url to use [default: POSTGRES_URL].
-  --ret=<ret>            The return type [default: pandas].
-  -h --help              Show this screen.
-  --version              Show version.
-"""
-import os
-
-import connectorx as cx
-from contexttimer import Timer
-from docopt import docopt
-
-
-if __name__ == "__main__":
-    args = docopt(__doc__, version="Naval Fate 2.0")
-    conn = os.environ[args["--conn"]]
-    table = os.environ["TPCH_TABLE"]
-    part_num = int(args["<num>"])
-    ret = args["--ret"]
-
-    print(f"[CX-AW] conn: {conn}, part_num: {part_num}, return: {ret}")
-
-    with Timer() as gtimer:
-        with Timer() as timer:
-            if part_num > 1:
-                data = cx.read_sql(
-                    conn,
-                    f"""SELECT * FROM {table}""",
-                    partition_on="L_ORDERKEY",
-                    partition_num=int(args["<num>"]),
-                    protocol=args["--protocol"],
-                    return_type="arrow",
-                )
-            else:
-                data = cx.read_sql(
-                    conn,
-                    f"""SELECT * FROM {table}""",
-                    protocol=args["--protocol"],
-                    return_type="arrow",
-                )
-        print("got arrow:", timer.elapsed)
-        if ret == "pandas":
-            with Timer() as timer:
-                df = data.to_pandas(split_blocks=False, date_as_object=False)
-            print("convert to pandas:", timer.elapsed)
-
-    print(f"time in total: {gtimer.elapsed}")
-    print(df)
-
-```
-
-### Core Architecture Module: `benchmarks/tpch-cx.py`
-```
-"""
-Usage:
-  tpch-cx.py [--protocol=<protocol>] [--conn=<conn>] [--ret=<ret>] <num>
-
-Options:
-  --protocol=<protocol>  The protocol to use [default: binary].
-  --conn=<conn>          The connection url to use [default: POSTGRES_URL].
-  --ret=<ret>            The return type [default: pandas].
-  -h --help              Show this screen.
-  --version              Show version.
-"""
-import os
-
-import connectorx as cx
-from contexttimer import Timer
-from docopt import docopt
-import pandas as pd
-import modin.pandas as mpd
-import dask.dataframe as dd
-import polars as pl
-import pyarrow as pa
-
-
-def describe(df):
-    if isinstance(df, pd.DataFrame):
-        print(df.head())
-    elif isinstance(df, mpd.DataFrame):
-        print(df.head())
-    elif isinstance(df, pl.DataFrame):
-        print(df.head())
-    elif isinstance(df, dd.DataFrame):
-        print(df.head())
-    elif isinstance(df, pa.Table):
-        print(df.slice(0, 10).to_pandas())
-    else:
-        raise ValueError("unknown type")
-
-
-if __name__ == "__main__":
-    args = docopt(__doc__, version="Naval Fate 2.0")
-    conn = os.environ[args["--conn"]]
-    table = os.environ["TPCH_TABLE"]
-    part_num = int(args["<num>"])
-
-    with Timer() as timer:
-        if part_num > 1:
-            df = cx.read_sql(
-                conn,
-                f"""SELECT * FROM {table}""",
-                partition_on="L_ORDERKEY",
-                partition_num=int(args["<num>"]),
-                protocol=args["--protocol"],
-                return_type=args["--ret"],
-            )
-        else:
-            df = cx.read_sql(
-                conn,
-                f"""SELECT * FROM {table}""",
-                protocol=args["--protocol"],
-                return_type=args["--ret"],
-            )
-    print("time in total:", timer.elapsed)
-    
-    print(type(df), len(df))
-    describe(df)
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1137,1194 +1285,180 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8982a8b4` (2026-12-22)
-**Commit Message**: fix(mssql): option to replace bytes invalid in the column's code page
+### Incident Patch 1: `7cb2f3a7` (2026-12-23)
+**Commit Message**: test(mssql): make the sequential GUID test data deterministic
 
-A VARCHAR, CHAR or TEXT value holding bytes its collation's code page can't
-decode (e.g. UTF-8 written into a Chinese_Taiwan_Stroke_CI_AS / Big5 column)
-failed the read with a bare "Encoding error: invalid sequence" on Tiberius,
-while mssql-tds silently replaced the bytes with U+FFFD.
+NEWSEQUENTIALID() changes its step with the clock, sometimes in the middle of
+an INSERT, so test_mssql_partition_on_guid_is_balanced failed now and then.
 
-Add the `encoding_errors=strict|replace` URL parameter, named after Python's
-`bytes.decode(errors=...)`:
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-- strict (default) fails the read. mssql-tds now decodes non-Unicode values
-  itself from the raw bytes it keeps, so it no longer changes them without
-  notice, and its error names the column, code page and encoding. Tiberius
-  decodes inside the crate while parsing the row and names neither, so on
-  that error ConnectorX asks SQL Server (sys.dm_exec_describe_first_result_set)
-  for the non-Unicode columns' collations and code pages. Both errors point
-  to encoding_errors=replace, CAST(col AS NVARCHAR(...)) and VARBINARY to see
-  the bytes.
-- replace substitutes U+FFFD for each invalid sequence (mssql-tds only).
-  Tiberius never exposes the bytes, so it rejects the option with an
-  explanation.
-
-Unknown values are rejected. sc
-
-**File**: `connectorx-python/connectorx/tests/test_mssql.py` (modified, +83/-0)
+**File**: `connectorx-python/connectorx/tests/test_mssql.py` (modified, +1/-1)
 ```diff
-@@ -646,3 +646,86 @@ def test_mssql_partitioned_pre_execution_queries(mssql_url: str, driver: str) ->
-         cx.mssql_driver = previous
-     assert len(df) > 0
-     assert set(df["level"]) == {1}
-+
-+
-+# test_big5's columns use code page 950 (Big5); rows 2 and 3 hold bytes that are not valid
-+# Big5 (#620). See scripts/mssql.sql.
-+BIG5_QUERY = "SELECT test_int, test_varchar, test_char, test_text FROM test_big5"
-+
-+
-+def _with_encoding_errors(url: str, value: str) -> str:
-+    return url + ("&" if "?" in url else "?") + f"encoding_errors={value}"
-+
-+
-+def _read_big5(url: str, driver: str, return_type: str, **kwargs) -> pd.DataFrame:
-+    previous = cx.mssql_driver
-+    cx.mssql_driver = driver
-+    try:
-+        result = read_sql(url, BIG5_QUERY, return_type=return_type, **kwargs)
-+    finally:
-+        cx.mssql_driver = previous
-+    if return_type == "arrow":
-+        result = result.to_pandas()
-+    return result.sort_values("test_int", ignore_index=True)
-+
-+
-+@pytest.mark.parametrize("driver", ["mssql-tds", "tiberius"])
-+@pytest.mark.parametrize("encoding_errors", [None, "strict", "replace"])
-+def test_mssql_valid_big5_text(mssql_url: str, driver: str, encoding_errors) -> None:
-+    if driver == "tiberius" and encoding_errors == "replace":
-+        pytest.skip("the Tiberius driver rejects encoding_errors=replace")
-+    url = mssql_url
-+    if encoding_errors is not None:
-+        url = _with_encoding_errors(url, encoding_errors)
-+    previous = cx.mssql_driver
-+    cx.mssql_driver = driver
-+    try:
-+        df = read_sql(url, BIG5_QUERY + " WHERE test_int = 1")
-+    finally:
-+        cx.mssql_driver = previous
-+    assert df["test_varchar"].tolist() == ["中文"]
-+    assert df["test_char"].tolist() == ["中文  "]
-+    assert df["test_text"].tolist() == ["中文"]
-+
-+
-+@pytest.mark.parametrize("driver", ["mssql-tds", "tiberius"])
-+@pytest.mark.parametrize("return_type", ["pandas", "arrow"])
-+@pytest.mark.parametrize("encoding_errors", [None, "strict"])
-+def test_mssql_invalid_code_page_bytes_fail_by_default(
-+    mssql_url: str, driver: str, return_type: str, encoding_errors
-+) -> None:
-+    url = mssql_url
-+    if encoding_errors is not None:
-+        url = _with_encoding_errors(url, encoding_errors)
-+    with pytest.raises(RuntimeError) as excinfo:
-+        _read_big5(url, driver, return_type)
-+    message = str(excinfo.value)
-+    for part in ["test_varchar", "code page 950", "encoding_errors=replace", "AS NVARCHAR"]:
-+        assert part in message, message
-+
-+
-+@pytest.mark.parametrize("return_type", ["pandas", "arrow"])
-+@pytest.mark.parametrize("partition_num", [None, 2])
-+def test_mssql_invalid_code_page_bytes_replace(
-+    mssql_url: str, return_type: str, partition_num
-+) -> None:
-+    kwargs = {}
-+    if partition_num is not None:
-+        kwargs = {"partition_on": "test_int", "partition_num": partition_num}
-+    df = _read_big5(
-+        _with_encoding_errors(mssql_url, "replace"), "mssql-tds", return_type, **kwargs
-+    )
-+    assert df["test_varchar"].tolist() == ["中文", "\ufffd0", "\ufffd"]
-+    assert df["test_char"].tolist()[:2] == ["中文  ", "蝜\ufffd\ufffd"]
-+    assert pd.isna(df["test_char"][2])
-+    assert df["test_text"].tolist() == ["中文", "\ufffd0", "\ufffd"]
-+
-+
-+def test_mssql_tiberius_rejects_encoding_errors_replace(mssql_url: str) -> None:
-+    with pytest.raises(RuntimeError, match="not supported by the Tiberius driver"):
-+        _read_big5(_with_encoding_errors(mssql_url, "replace"), "tiberius", "pandas")
-+
-+
-+def test_mssql_encoding_errors_rejects_unknown_values(mssql_url: str) -> None:
-+    with pytest.raises(RuntimeError, match="invalid encoding_errors value"):
-+        read_sql(_with_encoding_errors(mssql_url, "ignore"), "SELECT 1 AS x")
+@@ -867,7 +867,7 @@ def test_mssql_encoding_errors_rejects_unknown_values(mssql_url: str) -> None:
+         read_sql(_with_encoding_errors(mssql_url, "ignore"), "SELECT 1 AS x")
+ 
+ 
+-# The GUID tables hold 1000 NEWID() and 300 NEWSEQUENTIALID() values, and the row with id 0
++# The GUID tables hold 1000 NEWID() and 300 sequential values, and the row with id 0
+ # has a NULL GUID: partitioned reads leave it out, as for NULLs in integer partition columns.
+ # pandas with partition_num=1 is left out until #1277 is fixed: it returns a zeroed row for each
+ # NULL partition key, for integer columns too.
 ```
 
-**File**: `connectorx/src/sources/mssql/mod.rs` (modified, +102/-1)
+**File**: `connectorx/tests/test_mssql.rs` (modified, +1/-1)
 ```diff
-@@ -107,6 +107,63 @@ pub(crate) fn reject_domain_login(user: &str) -> Result<(), MsSQLSourceError> {
-     .into())
- }
- 
-+/// URL parameter choosing what happens to bytes a non-Unicode (`VARCHAR`, `CHAR`, `TEXT`)
-+/// column's code page can't decode (#620).
-+pub const ENCODING_ERRORS: &str = "encoding_errors";
-+
-+/// What to do with bytes that are not valid in a non-Unicode column's code page, set by the
-+/// `encoding_errors` URL parameter. The names follow the `errors` argument of Python's
-+/// `bytes.decode`.
-+#[derive(Copy, Clone, Debug, Default, Eq, PartialEq)]
-+pub enum EncodingErrors {
-+    /// Fail the read (the default): no value is changed without notice.
-+    #[default]
-+    Strict,
-+    /// Replace each invalid byte sequence with U+FFFD, like Python's `errors="replace"`.
-+    Replace,
-+}
-+
-+impl EncodingErrors {
-+    /// The URL value naming this choice.
-+    pub fn as_str(self) -> &'static str {
-+        match self {
-+            EncodingErrors::Strict => "strict",
-+            EncodingErrors::Replace => "replace",
-+        }
-+    }
-+
-+    /// The `encoding_errors` given in a URL query, `strict` if none. The last one wins and
-+    /// values are case-insensitive; anything other than `strict` or `replace` is an error.
-+    pub fn from_url(url: &url::Url) -> Result<Self, MsSQLSourceError> {
-+        let Some(value) = url
-+            .query_pairs()
-+            .filter(|(key, _)| key == ENCODING_ERRORS)
-+            .last()
-+            .map(|(_, value)| value)
-+        else {
-+            return Ok(Self::default());
-+        };
-+        match value.to_ascii_lowercase().as_str() {
-+            "strict" => Ok(EncodingErrors::Strict),
-+            "replace" => Ok(EncodingErrors::Replace),
-+            _ => Err(anyhow::anyhow!(
-+                "invalid {ENCODING_ERRORS} value {value:?}: expected \"strict\" or \"replace\""
-+            )
-+            .into()),
-+        }
-+    }
-+}
-+
-+/// How to avoid the error for a value that is not valid in its column's code page.
-+pub(crate) fn invalid_code_page_hint(column: &str) -> String {
-+    format!(
-+        "Add `{ENCODING_ERRORS}=replace` to the connection URL to read invalid bytes as U+FFFD \
-+         (mssql-tds driver only), let SQL Server convert the value with \
-+         `CAST({column} AS NVARCHAR(<length>))`, or fix the stored data. \
-+         `CAST({column} AS VARBINARY(<length>))` shows the stored bytes."
-+    )
-+}
-+
- /// Run the first connect of a source, giving up after the URL's `connect_timeout` if it has one.
- /// Without the parameter the connect is bounded only by the driver and the OS.
- async fn with_connect_timeout<T, E>(
-@@ -128,7 +185,51 @@ async fn with_connect_timeout<T, E>(
- 
- #[cfg(test)]
- mod tests {
--    use super::is_trusted_connection;
-+    use super::{is_trusted_connection, EncodingErrors};
-+
-+    fn encoding_errors(query: &str) -> Result<EncodingErrors, String> {
-+        let url = url::Url::parse(&format!("mssql://user:pw@localhost/db{query}")).unwrap();
-+        EncodingErrors::from_url(&url).map_err(|e| e.to_string())
-+    }
-+
-+    #[test]
-+    fn encoding_errors_defaults_to_strict() {
-+        assert_eq!(encoding_errors(""), Ok(EncodingErrors::Strict));
-+        assert_eq!(encoding_errors("?encrypt=true"), Ok(EncodingErrors::Strict));
-+    }
-+
-+    #[test]
-+    fn encoding_errors_accepts_strict_and_replace_in_any_case() {
-+        for (query, expected) in [
-+            ("?encoding_errors=strict", EncodingErrors::Strict),
-+            ("?encoding_errors=STRICT", EncodingErrors::Strict),
-+            ("?encoding_errors=replace", EncodingErrors::Replace),
-+            (
-+                "?encrypt=true&encoding_errors=Replace",
-+                EncodingErrors::Replace,
-+            ),
-+            // the last one wins
-+            (
-+                "?encoding_errors=replace&encoding_errors=strict",
-+                EncodingErrors::Strict,
-+            ),
-+        ] {
-+            assert_eq!(encoding_errors(query), Ok(expected), "{query}");
-+            assert_eq!(
-+                encoding_errors(&format!("?encoding_errors={}", expected.as_str())),
-+                Ok(expected)
-+            );
-+        }
-+    }
-+
-+    #[test]
-+    fn encoding_errors_rejects_other_values() {
-+        for value in ["", "ignore", "lossy", "true"] {
-+            let err = encoding_errors(&format!("?encoding_errors={value}")).unwrap_err();
-+            assert!(err.contains("invalid encoding_errors value"), "{err}");
-+            assert!(err.contains("\"strict\" or \"replace\""), "{err}");
-+        }
-+    }
- 
-     #[test]
-     fn trusted_connection_accepts_odbc_spellings() {
+@@ -725,7 +725,7 @@ fn test_mssql_guid_partition() {
+             let sizes = partition_sizes(&dburl, &queries);
+             assert_eq!(sizes.iter().sum::<usize>(), rows as usize, "{table}/{num}");
+             eprintln!("{table} partition_num={num}: {sizes:?}");
+-            // Random GUIDs (NEWID) and sequential ones from one batch (NEWSEQUENTIALID) both
++            // Random GUIDs (NEWID) and sequential ones with a fixed step both
+             // spread evenly over their key range.
+             let even = rows as usize / num;
+             for size in sizes {
 ```
 
-**File**: `connectorx/src/sources/mssql/tds_impl.rs` (modified, +64/-3)
+**File**: `docs/databases/mssql.md` (modified, +3/-4)
 ```diff
-@@ -33,6 +33,7 @@
- use super::driver;
- use super::errors::MsSQLSourceError;
- use super::typesystem::{FloatN, IntN, MsSQLTypeSystem};
-+use super::EncodingErrors;
- use crate::constants::DB_BUFFER_SIZE;
- use crate::{
-     data_order::DataOrder,
-@@ -53,6 +54,7 @@ use mssql_tds::datatypes::column_values::{
-     ColumnValues, SqlDate, SqlDateTime, SqlDateTime2, SqlDateTimeOffset, SqlSmallDateTime, SqlTime,
- };
- use mssql_tds::datatypes::decoder::DecimalParts;
-+use mssql_tds::datatypes::sql_string::{EncodingType, SqlString};
- use mssql_tds::datatypes::sqldatatypes::TdsDataType;
- use rust_decimal::Decimal;
- use sqlparser::dialect::MsSqlDialect;
-@@ -671,6 +673,8 @@ impl MsSQLSource {
-     pub fn new(rt: Arc<Runtime>, conn: &str, nconn: usize) -> Self {
-         debug!("mssql source using driver: {:?}", driver::active_driver());
-         let conn_url = Url::parse(conn)?;
-+        // Reject a bad `encoding_errors` before connecting; partitions read it again.
-+        EncodingErrors::from_url(&conn_url)?;
-         let pool = connection_pool(&rt, &conn_url, nconn)?;
- 
-         Self {
-@@ -780,6 +784,7 @@ where
-             );
-             partition.pool = Some(self.pool.clone());
-             partition.pre_execution_queries = self.pre_execution_queries.clone();
-+            partition.names = self.names.clone();
-             ret.push(partition);
-         }
-         ret
-@@ -811,6 +816,8 @@ pub struct MsSQLSourcePartition {
-     nrows: usize,
-     ncols: usize,
-     pre_execution_queries: Vec<String>,
-+    /// Column names, for error messages; empty for a standalone partition.
-+    names: Vec<String>,
- }
- 
- impl MsSQLSourcePartition {
-@@ -830,6 +837,7 @@ impl MsSQLSourcePartition {
-             nrows: 0,
-             ncols: schema.len(),
-             pre_execution_queries: vec![],
-+            names: vec![],
-         }
-     }
- 
-@@ -865,10 +873,14 @@ impl SourcePartition for MsSQLSourcePartition {
- 
-     #[throws(MsSQLSourceError)]
-     fn parser<'a>(&'a mut self) -> Self::Parser<'a> {
-+        let encoding_errors = EncodingErrors::from_url(&self.conn_url)?;
-         let mut client = self.connection()?;
-         self.rt
-             .block_on(client.execute(self.query.as_str().to_string(), ()))?;
--        MsSQLSourceParser::new(self.rt.clone(), client, self.schema.len())
-+        let mut parser = MsSQLSourceParser::new(self.rt.clone(), client, self.schema.len());
-+        parser.encoding_errors = encoding_errors;
-+        parser.names = self.names.clone();
-+        parser
-     }
- 
-     fn nrows(&self) -> usize {
-@@ -914,6 +926,8 @@ pub struct MsSQLSourceParser {
-     current_col: usize,
-     current_row: usize,
-     is_finished: bool,
-+    encoding_errors: EncodingErrors,
-+    names: Vec<String>,
- }
- 
- impl MsSQLSourceParser {
-@@ -926,6 +940,8 @@ impl MsSQLSourceParser {
-             current_row: 0,
-             current_col: 0,
-             is_finished: false,
-+            encoding_errors: EncodingErrors::Strict,
-+            names: vec![],
-         }
-     }
- 
-@@ -965,8 +981,16 @@ impl<'a> PartitionParser<'a> for MsSQLSourceParser {
-             match self.rt.block_on(self.client.next_row())? {
-                 Some(row) => {
-                     let mut cells = Vec::with_capacity(row.len());
--                    for value in row {
--                        cells.push(column_value_to_cell(value)?);
-+                    for (cidx, value) in row.into_iter().enumerate() {
-+                        let cell = match value {
-+                            ColumnValues::String(s) => TdsCell::Str(decode_string(
-+                                s,
-+                                self.encoding_errors,
-+                                self.names.get(cidx).map(String::as_str),
-+                            )?),
-+                            value => column_value_to_cell(value)?,
-+                        };
-+                        cells.push(cell);
-                     }
-                     self.rowbuf.push(cells);
-                 }
-@@ -983,6 +1007,43 @@ impl<'a> PartitionParser<'a> for MsSQLSourceParser {
-     }
- }
- 
-+/// Decodes a character value. A non-Unicode (`VARCHAR`, `CHAR`, `TEXT`) value is decoded
-+/// here rather than by `SqlString::to_utf8_string`, which always replaces bytes invalid in
-+/// the column's code page with U+FFFD: with `encoding_errors=strict` such a value fails the
-+/// read instead (#620). `column` names the column in that error.
-+#[throws(MsSQLSourceError)]
-+fn decode_string(value: SqlString, errors: EncodingErrors, column: Option<&str>) -> String {
-+    let (bytes, encoding_type) = value.into_parts();
-+    let encoding = match encoding_type {
-+        EncodingType::LcidBased(_) | EncodingType::Utf8 => encoding_type.resolved_encoding(),
-+        // UTF-16 (NVARCHAR, NCHAR, NTEXT) has no code page.
-+        EncodingType::Utf16 | EncodingType::DelayedSet => None,
-+    };
-+    let Some(encoding) = encoding else {
-+        return Ok(SqlString::decode(&bytes, encoding_type));
-+    };
-+    let (text, had_errors) = enc
-```
-
-**File**: `connectorx/src/sources/mssql/tiberius_impl.rs` (modified, +166/-2)
-```diff
-@@ -7,6 +7,7 @@
- use super::driver;
- use super::errors::MsSQLSourceError;
- use super::typesystem::{FloatN, IntN, MsSQLTypeSystem, TiberiusDateTimeUtc};
-+use super::EncodingErrors;
- use crate::constants::DB_BUFFER_SIZE;
- use crate::utils::OwningHandle;
- use crate::{
-@@ -145,6 +146,16 @@ impl MsSQLSource {
-     pub fn new(rt: Arc<Runtime>, conn: &str, nconn: usize) -> Self {
-         debug!("mssql source using driver: {:?}", driver::active_driver());
-         let url = Url::parse(conn)?;
-+        if EncodingErrors::from_url(&url)? == EncodingErrors::Replace {
-+            // Tiberius decodes VARCHAR, CHAR and TEXT values itself, strictly, while it parses
-+            // the row; ConnectorX never sees the bytes, so it can't replace invalid ones.
-+            throw!(anyhow!(
-+                "{}=replace is not supported by the Tiberius driver, which decodes non-Unicode \
-+                 values strictly. Use the default mssql-tds driver (`cx.mssql_driver = \
-+                 \"mssql-tds\"`), or read the column with `CAST(col AS NVARCHAR(<length>))`.",
-+                super::ENCODING_ERRORS
-+            ));
-+        }
-         let config = mssql_config(&url)?;
-         let connect_timeout = crate::utils::connect_timeout(&url)?;
-         let manager = bb8_tiberius::ConnectionManager::new(config);
-@@ -285,6 +296,7 @@ where
-             let mut partition =
-                 MsSQLSourcePartition::new(self.pool.clone(), self.rt.clone(), &query, &self.schema);
-             partition.pre_execution_queries = self.pre_execution_queries.clone();
-+            partition.names = self.names.clone();
-             ret.push(partition);
-         }
-         ret
-@@ -300,6 +312,8 @@ pub struct MsSQLSourcePartition {
-     nrows: usize,
-     ncols: usize,
-     pre_execution_queries: Vec<String>,
-+    /// Column names, for error messages; empty for a standalone partition.
-+    names: Vec<String>,
- }
- 
- impl MsSQLSourcePartition {
-@@ -318,6 +332,7 @@ impl MsSQLSourcePartition {
-             nrows: 0,
-             ncols: schema.len(),
-             pre_execution_queries: vec![],
-+            names: vec![],
-         }
-     }
- }
-@@ -360,7 +375,14 @@ impl SourcePartition for MsSQLSourcePartition {
-                 )
-             });
- 
--        MsSQLSourceParser::new(self.rt.handle(), rows, &self.schema)
-+        let mut parser = MsSQLSourceParser::new(self.rt.handle(), rows, &self.schema);
-+        parser.code_page_context = Some(CodePageContext {
-+            pool: self.pool.clone(),
-+            pre_execution_queries: self.pre_execution_queries.clone(),
-+            query: self.query.as_str().to_string(),
-+            columns: code_page_columns(&self.names, &self.schema),
-+        });
-+        parser
-     }
- 
-     fn nrows(&self) -> usize {
-@@ -381,9 +403,150 @@ pub struct MsSQLSourceParser<'a> {
-     current_col: usize,
-     current_row: usize,
-     is_finished: bool,
-+    /// Used only to explain a value Tiberius can't decode.
-+    code_page_context: Option<CodePageContext>,
-+}
-+
-+/// What [`invalid_code_page_error`] needs to name the column, collation and code page.
-+struct CodePageContext {
-+    pool: Pool<ConnectionManager>,
-+    pre_execution_queries: Vec<String>,
-+    query: String,
-+    /// Names of the VARCHAR, CHAR and TEXT columns, if SQL Server can't describe them.
-+    columns: Vec<String>,
-+}
-+
-+/// A non-Unicode column of a result: name, collation and code page, as far as known.
-+type CodePageColumn = (String, Option<String>, Option<i32>);
-+
-+/// Names of the columns whose values Tiberius decodes with a code page: VARCHAR, CHAR, TEXT.
-+fn code_page_columns(names: &[String], schema: &[MsSQLTypeSystem]) -> Vec<String> {
-+    names
-+        .iter()
-+        .zip(schema)
-+        .filter(|(_, ty)| {
-+            matches!(
-+                ty,
-+                MsSQLTypeSystem::Varchar(_) | MsSQLTypeSystem::Char(_) | MsSQLTypeSystem::Text(_)
-+            )
-+        })
-+        .map(|(name, _)| name.clone())
-+        .collect()
-+}
-+
-+/// Asks SQL Server for the collation and code page of each non-Unicode column of `query`:
-+/// Tiberius's public column metadata has no collation. Uses a dedicated connection, as the
-+/// pool's may all be busy, the failed one included.
-+async fn describe_code_page_columns(
-+    context: &CodePageContext,
-+) -> Result<Vec<CodePageColumn>, MsSQLSourceError> {
-+    let mut conn = context.pool.dedicated_connection().await?;
-+    for pre_query in &context.pre_execution_queries {
-+        conn.simple_query(pre_query.as_str())
-+            .await?
-+            .into_results()
-+            .await?;
-+    }
-+    let rows = conn
-+        .query(
-+            "SELECT name, collation_name, \
-+             CAST(COLLATIONPROPERTY(collation_name, 'CodePage') AS int) \
-+             FROM sys.dm_exec_describe_first_result_set(@P1, NULL, 0) \
-+             WHERE collation_name IS NOT NULL AND system_type_name NOT LIKE 'n%' \
-+             ORDER BY column_ordinal",
-+            &[&context.query.as_str()],
-+        )
-+
-```
-
-**File**: `connectorx/tests/test_mssql.rs` (modified, +115/-0)
-```diff
-@@ -487,3 +487,118 @@ pub fn verify_arrow_results(result: Vec<RecordBatch>) {
-         }
-     }
- }
-+
-+/// Non-Unicode columns holding bytes that are not valid in their code page (#620): Big5
-+/// (code page 950) columns of `test_big5`, filled byte for byte by `scripts/mssql.sql`.
-+mod invalid_code_page_bytes {
-+    use super::*;
-+    use url::Url;
-+
-+    fn conn(encoding_errors: Option<&str>) -> String {
-+        let mut url = Url::parse(&test_db::mssql_url()).unwrap();
-+        if let Some(value) = encoding_errors {
-+            url.query_pairs_mut().append_pair("encoding_errors", value);
-+        }
-+        url.to_string()
-+    }
-+
-+    /// Reads `test_varchar`, `test_char` and `test_text` of the rows matching `filter`.
-+    fn read(conn: &str, filter: &str) -> Result<Vec<Vec<Option<String>>>, String> {
-+        let rt = Arc::new(Runtime::new().unwrap());
-+        let mut source = MsSQLSource::new(rt, conn, 1).map_err(|e| e.to_string())?;
-+        source.set_queries(&[CXQuery::naked(format!(
-+            "SELECT test_varchar, test_char, test_text FROM test_big5 \
-+             WHERE {filter} ORDER BY test_int"
-+        ))]);
-+        source.fetch_metadata().map_err(|e| e.to_string())?;
-+        let mut partitions = source.partition().map_err(|e| e.to_string())?;
-+        let mut parser = partitions[0].parser().map_err(|e| e.to_string())?;
-+        let mut rows = Vec::new();
-+        loop {
-+            let (n, finished) = parser.fetch_next().map_err(|e| e.to_string())?;
-+            for _ in 0..n {
-+                let mut row = Vec::new();
-+                for _ in 0..3 {
-+                    let value = parser
-+                        .parse::<Option<&str>>()
-+                        .map_err(|e| e.to_string())?
-+                        .map(str::to_owned);
-+                    row.push(value);
-+                }
-+                rows.push(row);
-+            }
-+            if finished {
-+                return Ok(rows);
-+            }
-+        }
-+    }
-+
-+    fn strs(row: &[Option<&str>]) -> Vec<Option<String>> {
-+        row.iter().map(|v| v.map(str::to_owned)).collect()
-+    }
-+
-+    #[test]
-+    fn valid_big5_text_is_unchanged() {
-+        for errors in [None, Some("strict"), Some("replace")] {
-+            if errors == Some("replace") && cfg!(not(feature = "src_mssql_tds")) {
-+                continue;
-+            }
-+            let rows = read(&conn(errors), "test_int = 1").unwrap();
-+            assert_eq!(
-+                rows,
-+                vec![strs(&[Some("中文"), Some("中文  "), Some("中文")])],
-+                "{errors:?}"
-+            );
-+        }
-+    }
-+
-+    #[test]
-+    fn strict_fails_with_an_explanation() {
-+        for errors in [None, Some("strict"), Some("STRICT")] {
-+            let err = read(&conn(errors), "test_int = 2").unwrap_err();
-+            for part in [
-+                "test_varchar",
-+                "code page 950",
-+                "encoding_errors=replace",
-+                "AS NVARCHAR",
-+            ] {
-+                assert!(
-+                    err.contains(part),
-+                    "{errors:?}: {part:?} missing from: {err}"
-+                );
-+            }
-+        }
-+    }
-+
-+    #[cfg(feature = "src_mssql_tds")]
-+    #[test]
-+    fn replace_substitutes_u_fffd() {
-+        let rows = read(&conn(Some("replace")), "test_int > 1").unwrap();
-+        assert_eq!(
-+            rows,
-+            vec![
-+                strs(&[
-+                    Some("\u{FFFD}0"),
-+                    Some("蝜\u{FFFD}\u{FFFD}"),
-+                    Some("\u{FFFD}0")
-+                ]),
-+                strs(&[Some("\u{FFFD}"), None, Some("\u{FFFD}")]),
-+            ]
-+        );
-+    }
-+
-+    #[cfg(not(feature = "src_mssql_tds"))]
-+    #[test]
-+    fn tiberius_rejects_replace() {
-+        let err = read(&conn(Some("replace")), "test_int = 1").unwrap_err();
-+        assert!(err.contains("encoding_errors=replace"), "{err}");
-+        assert!(err.contains("mssql-tds"), "{err}");
-+    }
-+
-+    #[test]
-+    fn unknown_value_is_rejected() {
-+        let err = read(&conn(Some("ignore")), "test_int = 1").unwrap_err();
-+        assert!(err.contains("encoding_errors"), "{err}");
-+        assert!(err.contains("strict") && err.contains("replace"), "{err}");
-+    }
-+}
-```
-
-**File**: `docs/databases/mssql.md` (modified, +30/-0)
-```diff
-@@ -57,6 +57,36 @@ its low-level types are not interchangeable with backend-specific types.
-     * Example: `mssql://host:port/db?encrypt=true&trust_server_certificate_ca=/path/to/ca-cert.crt`
- * By adding `connect_timeout=<seconds>` to connection uri parameter, connecting gives up after that many seconds instead of waiting up to 30 seconds for the connection pool. See [Connection timeout](../api.md#connection-timeout).
-     * Example: `mssql://host:port/db?connect_timeout=5`
-+* `encoding_errors=strict|replace` chooses what happens to a `VARCHAR`, `CHAR` or `TEXT` value holding bytes that are not valid in its column's code page. See [Bytes invalid in a column's code page](#bytes-invalid-in-a-columns-code-page).
-+    * Example: `mssql://host:port/db?encoding_errors=replace`
-+
-+### Bytes invalid in a column's code page
-+
-+SQL Server stores non-Unicode `VARCHAR`, `CHAR` and `TEXT` values as bytes in
-+the code page of the column's collation, e.g. code page 950 (Big5) for
-+`Chinese_Taiwan_Stroke_CI_AS`, and ConnectorX decodes them with that code page.
-+SQL Server doesn't check those bytes, so a column can hold bytes the code page
-+can't decode, typically UTF-8 or another encoding written by an application.
-+The `encoding_errors` URL parameter says what to do with such a value, using
-+the names of Python's `bytes.decode(errors=...)`:
-+
-+| `encoding_errors` | Effect |
-+|:------------------|:-------|
-+| `strict` (default) | The read fails with an error naming the column and its code page. No value is changed without notice. |
-+| `replace` | Each invalid byte sequence becomes U+FFFD (`�`), like `bytes.decode(..., "replace")`. Valid text is unchanged. `mssql-tds` driver only. |
-+
-+The Tiberius driver decodes these values itself while parsing a row, so
-+ConnectorX never sees the bytes: it supports `strict` only and rejects
-+`replace`. It can't tell which column of a row failed either, so its error
-+lists the result's non-Unicode columns with their collations and code pages.
-+
-+Other ways around the error:
-+
-+* Let SQL Server convert the value: `SELECT CAST(col AS NVARCHAR(100)) AS col ...`.
-+  It substitutes `?` for, or drops, bytes it can't convert, so the result can
-+  differ from `replace`.
-+* Inspect the stored bytes with `CAST(col AS VARBINARY(100))`, and fix the data
-+  or store it in `NVARCHAR` columns.
- 
- ### `mssql-tds` backend details
+@@ -164,10 +164,9 @@ SQL Server does not sort GUIDs the way they read. For
+ first, then `b8 b9`, then `b7 b6`, `b5 b4` and `b3 b2 b1 b0`, bytes compared unsigned.
+ ConnectorX reads `MIN` and `MAX` of the column, splits that range into `partition_num` equal
+ ranges in this order, and reads each with `'<guid>' <= col AND col < '<guid>'`. Random
+-(`NEWID()`) GUIDs spread evenly over the partitions, and so do sequential
+-(`NEWSEQUENTIALID()`) ones generated since the server's machine last started. After a
+-restart the sequence can start again from a lower value, so sequential GUIDs from several
+-runs can leave some partitions larger than others. To skip the `MIN`/`MAX` query, give the range as two GUID strings, both included:
++(`NEWID()`) GUIDs spread evenly over the partitions. Sequential (`NEWSEQUENTIALID()`) ones usually do so
++too, but the gaps between them vary, and after a restart of the server's machine the sequence
++can start again from a lower value, so some partitions can be larger than others. To skip the `MIN`/`MAX` query, give the range as two GUID strings, both included:
+ `partition_range=("<min guid>", "<max guid>")`. As with numeric columns, rows whose partition
+ column is NULL are not read.
  
 ```
 
-**File**: `scripts/mssql.sql` (modified, +18/-0)
+**File**: `scripts/mssql.sql` (modified, +7/-4)
 ```diff
-@@ -68,6 +68,24 @@ INSERT INTO test_types VALUES (0, -32768, -2147483648, -9223372036854775808, NUL
- INSERT INTO test_types VALUES (255, 32767, 2147483647, 9223372036854775807, -1.18E-38, -2.23E-308, 0, NULL, '23:59:59', '2020-12-31 23:59:59 +00:00', NULL, '2038-12-31 01:00:00', NULl, 2.2, 2, 'varchar2', 'char2', CONVERT(VARBINARY(10), '1234'), CONVERT(BINARY(5), '12'), NULL, 't', 'nt', NULL, 922337203685477.5807, 214748.3647);
- INSERT INTO test_types VALUES (NULL, NULL, NULL, NULL, 3.40E+38, 1.79E+308, 123.1234567, '9999-12-31', NULL, '2021-01-28 12:30:30 +01:00', '2079-06-05 23:00:00', NULL, '9999-12-31 14:30:30.54321', NULL, NULL, 'varchar3', 'char3', CONVERT(VARBINARY(10), ''), CONVERT(BINARY(5), ''), '12', NULL, NULL, '86b49b84-96b2-11eb-9298-3e22fbb9fe9d', -922337203685477.5808, -214748.3648);
+@@ -95,10 +95,13 @@ FROM sys.all_objects a CROSS JOIN sys.all_objects b;
+ INSERT INTO test_guid_random VALUES (0, NULL);
  
-+-- Big5 (code page 950) columns holding bytes that are not valid Big5 (#620). Binary
-+-- values are stored byte for byte; casting a string would convert it to Big5 first.
-+DROP TABLE IF EXISTS test_big5;
-+
-+CREATE TABLE test_big5(
-+    test_int INTEGER NOT NULL,
-+    test_varchar VARCHAR(20) COLLATE Chinese_Taiwan_Stroke_CI_AS,
-+    test_char CHAR(6) COLLATE Chinese_Taiwan_Stroke_CI_AS,
-+    test_text TEXT COLLATE Chinese_Taiwan_Stroke_CI_AS
-+);
-+
-+-- 1: valid Big5 for 中文; 2: a lead byte followed by an invalid trail byte, and UTF-8 for 繁體;
-+-- 3: a lone 0x80. TEXT takes no binary value, so it is copied from the VARCHAR column.
-+INSERT INTO test_big5 VALUES (1, 0xA4A4A4E5, 0xA4A4A4E5, NULL);
-+INSERT INTO test_big5 VALUES (2, 0xA430, 0xE7B981E9AB94, NULL);
-+INSERT INTO test_big5 VALUES (3, 0x80, NULL, NULL);
-+UPDATE test_big5 SET test_text = test_varchar;
-+
+ DROP TABLE IF EXISTS test_guid_seq;
+-CREATE TABLE test_guid_seq(id INT NOT NULL, g UNIQUEIDENTIFIER NULL DEFAULT NEWSEQUENTIALID());
+-INSERT INTO test_guid_seq(id)
+-SELECT TOP (300) ROW_NUMBER() OVER (ORDER BY (SELECT NULL))
+-FROM sys.all_objects a CROSS JOIN sys.all_objects b;
++CREATE TABLE test_guid_seq(id INT NOT NULL, g UNIQUEIDENTIFIER NULL);
++-- Like NEWSEQUENTIALID(), but with a fixed step: the server's depends on the clock and can change
++-- in the middle of an INSERT, which makes the sizes of the partitions random.
++INSERT INTO test_guid_seq(id, g)
++SELECT id, CAST(CAST(0x3E430CAF + 6 * id AS BINARY(4)) + 0x6BF31014834B00CB2164D757 AS UNIQUEIDENTIFIER)
++FROM (SELECT TOP (300) CAST(ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) AS INT) AS id
++      FROM sys.all_objects a CROSS JOIN sys.all_objects b) AS n;
+ INSERT INTO test_guid_seq(id, g) VALUES (0, NULL);
+ 
  CREATE FUNCTION increment(@val int)  
- RETURNS int   
- AS   
 ```
 
 ---
 
-### Incident Patch 2: `37407905` (2026-12-22)
-**Commit Message**: feat: connect_timeout URL parameter for every pooled source
+### Incident Patch 2: `244f14fd` (2026-12-24)
+**Commit Message**: Merge pull request #1284 from basil-k-aji-dev/fix/redshift-explicit-protocol
 
-Every source built its connection pool with only max_size set, so the
-pool's default 30 s connection timeout applied. With wrong credentials
-or an unreachable host, read_sql kept retrying for 30 s before failing
-with "timed out waiting for connection". On Postgres that message said
-only "db error", which hid the server's reason (#710), and Oracle users
-could not shorten the wait at all (#656).
+fix: rewrite redshift:// URLs when a protocol is given
 
-A `connect_timeout=<seconds>` query parameter (libpq's name; a whole
-number of seconds, where 0 means no limit as in libpq) now sets the pool's connection
-timeout for Postgres, MySQL, SQLite, Oracle and SQL Server (Tiberius and
-mssql-tds). Without it nothing changes.
-
-- Postgres: tokio-postgres keeps reading the parameter for its TCP
-  connect. ConnectorX checks the value first: 0 means no
-  timeout as in libpq, but tokio-postgres would also take negatives
-  that way, so those are errors. The raw COPY connection
-  also bounds its handshake with the timeout, so a server that accepts
-  the connection but never answers can no longer hang it.
-- MySQL: the mysql crate rejects unknown parameters, so the parameter
-  is stripped. It also b
-
-**File**: `connectorx/Cargo.toml` (modified, +1/-0)
+**File**: `connectorx-python/connectorx/__init__.py` (modified, +5/-3)
 ```diff
-@@ -83,6 +83,7 @@ tokio = { version = "1", features = [
-   "rt",
-   "rt-multi-thread",
-   "net",
-+  "time",
- ], optional = true }
- tokio-util = { version = "0.7", features = ["compat"], optional = true }
- urlencoding = { version = "2.1", optional = true }
+@@ -68,12 +68,14 @@
+ def rewrite_conn(
+     conn: str | ConnectionUrl, protocol: Protocol | None = None
+ ) -> tuple[str, Protocol]:
++    backend, connection_details = conn.split(":", 1) if conn else ("", "")
++    is_redshift = "redshift" in backend and "-iam" not in backend
++    if is_redshift:
++        conn = f"postgresql:{connection_details}"
+     if not protocol:
+         # note: redshift/clickhouse are not compatible with the 'binary' protocol, and use other database
+         # drivers to connect. set a compatible protocol and masquerade as the appropriate backend.
+-        backend, connection_details = conn.split(":", 1) if conn else ("", "")
+-        if "redshift" in backend and "-iam" not in backend:
+-            conn = f"postgresql:{connection_details}"
++        if is_redshift:
+             protocol = "cursor"
+         elif backend.split("+")[0] == "vertica":
+             # Vertica speaks the PostgreSQL protocol, but only 'simple' can read its results.
 ```
 
-**File**: `connectorx/src/constants.rs` (modified, +4/-0)
+**File**: `connectorx-python/connectorx/tests/test_redshift.py` (modified, +7/-1)
 ```diff
-@@ -72,3 +72,7 @@ pub const DUCKDB_JDBC_DRIVER: &str = "org.duckdb.DuckDBDriver";
+@@ -5,7 +5,7 @@
+ import pytest
+ from pandas.testing import assert_frame_equal
  
- /// Connection string query parameter that selects the ConnectorX protocol (e.g. `binary`, `csv`).
- pub const CONNECTORX_PROTOCOL: &str = "cxprotocol";
+-from .. import read_sql, ConnectionUrl
++from .. import read_sql, rewrite_conn, ConnectionUrl
+ from . import STR_DTYPE
+ 
+ 
+@@ -143,3 +143,9 @@ def test_read_sql_on_utf8(redshift_url: str) -> None:
+ )
+ def test_connection_url(redshift_url: str) -> None:
+     test_read_sql_on_utf8(ConnectionUrl(redshift_url))
 +
-+/// Connection string query parameter that bounds, in whole seconds, how long a source waits for
-+/// its database connections (libpq's name). The pool default of 30 seconds applies without it.
-+pub const CONNECT_TIMEOUT: &str = "connect_timeout";
-```
-
-**File**: `connectorx/src/partition.rs` (modified, +3/-1)
-```diff
-@@ -651,7 +651,9 @@ fn sqlite_get_partition_range(conn: &Url, query: &str, col: &str) -> (i64, i64)
-     // remove the first "sqlite://" manually since url.path is not correct for windows and for relative path.
-     // The path is percent-encoded (as the Python ConnectionUrl helper does), so decode it the same way
-     // SQLiteSource::new does; otherwise e.g. `C%3A%5C...` on Windows opens the wrong file.
--    let path = urlencoding::decode(&conn.as_str()[9..]).map_err(|e| anyhow!(e))?;
-+    // `connect_timeout` is not part of the file name.
-+    let (path, _) = crate::sources::sqlite::split_connect_timeout(&conn.as_str()[9..])?;
-+    let path = urlencoding::decode(&path).map_err(|e| anyhow!(e))?;
-     let conn = Connection::open(path.as_ref())?;
-     // SQLite only optimize min max queries when there is only one aggregation
-     // https://www.sqlite.org/optoverview.html#minmax
-```
-
-**File**: `connectorx/src/sources/mssql/mod.rs` (modified, +19/-0)
-```diff
-@@ -107,6 +107,25 @@ pub(crate) fn reject_domain_login(user: &str) -> Result<(), MsSQLSourceError> {
-     .into())
- }
- 
-+/// Run the first connect of a source, giving up after the URL's `connect_timeout` if it has one.
-+/// Without the parameter the connect is bounded only by the driver and the OS.
-+async fn with_connect_timeout<T, E>(
-+    timeout: Option<std::time::Duration>,
-+    connect: impl std::future::Future<Output = Result<T, E>>,
-+) -> Result<Result<T, E>, MsSQLSourceError> {
-+    match timeout {
-+        None => Ok(connect.await),
-+        Some(timeout) => tokio::time::timeout(timeout, connect).await.map_err(|_| {
-+            anyhow::anyhow!(
-+                "could not connect to SQL Server within {}s ({})",
-+                timeout.as_secs(),
-+                crate::constants::CONNECT_TIMEOUT
-+            )
-+            .into()
-+        }),
-+    }
-+}
 +
- #[cfg(test)]
- mod tests {
-     use super::is_trusted_connection;
-```
-
-**File**: `connectorx/src/sources/mssql/tds_impl.rs` (modified, +7/-6)
-```diff
-@@ -392,18 +392,19 @@ fn connection_pool(rt: &Runtime, url: &Url, nconn: usize) -> Pool<ConnectionMana
-         .ok_or_else(|| anyhow!("MsSQL pool size must be between 1 and {}", u32::MAX))?;
-     // Fail on unsupported URL options even before the first checkout.
-     build_client_context(url)?;
-+    let connect_timeout = crate::utils::connect_timeout(url)?;
-     let manager = ConnectionManager { url: url.clone() };
-     rt.block_on(async {
-         // Connect once before building the pool. The pool connects lazily, and a failing connect
-         // inside `get` is retried until bb8's 30 s timeout and then reported only as "timed out",
-         // which hides errors such as a failed login (#432). Connecting here returns the server's
-         // error at once; the connection is then handed to the pool instead of being wasted.
--        let first = manager.connect().await?;
--        let pool = Pool::builder()
--            .max_size(max_size)
--            .test_on_check_out(true)
--            .build(manager)
--            .await?;
-+        let first = super::with_connect_timeout(connect_timeout, manager.connect()).await??;
-+        let mut builder = Pool::builder().max_size(max_size).test_on_check_out(true);
-+        if let Some(timeout) = connect_timeout {
-+            builder = builder.connection_timeout(timeout);
-+        }
-+        let pool = builder.build(manager).await?;
-         // Only fails if the pool has no room, which `max_size >= 1` rules out, or if the
-         // connection broke meanwhile; either way the pool opens a new one on demand.
-         let _ = pool.add(first);
-```
-
-**File**: `connectorx/src/sources/mssql/tiberius_impl.rs` (modified, +10/-2)
-```diff
-@@ -146,14 +146,22 @@ impl MsSQLSource {
-         debug!("mssql source using driver: {:?}", driver::active_driver());
-         let url = Url::parse(conn)?;
-         let config = mssql_config(&url)?;
-+        let connect_timeout = crate::utils::connect_timeout(&url)?;
-         let manager = bb8_tiberius::ConnectionManager::new(config);
-         // Connect once before building the pool. The pool connects lazily, and a failing connect
-         // inside `get` is retried until bb8's 30 s timeout and then reported only as "Timed out
-         // in bb8", which hides the server's error, e.g. a failed login or integrated
-         // authentication without a Kerberos ticket (#432, #685). bb8 0.7 can't adopt the
-         // connection, so it is closed again; the mssql-tds driver hands it to its pool.
--        rt.block_on(bb8_07::ManageConnection::connect(&manager))?;
--        let pool = rt.block_on(Pool::builder().max_size(nconn as u32).build(manager))?;
-+        rt.block_on(super::with_connect_timeout(
-+            connect_timeout,
-+            bb8_07::ManageConnection::connect(&manager),
-+        ))??;
-+        let mut builder = Pool::builder().max_size(nconn as u32);
-+        if let Some(timeout) = connect_timeout {
-+            builder = builder.connection_timeout(timeout);
-+        }
-+        let pool = rt.block_on(builder.build(manager))?;
- 
-         Self {
-             rt,
-```
-
-**File**: `connectorx/src/sources/mysql/connection.rs` (modified, +48/-3)
-```diff
-@@ -1,4 +1,5 @@
- use super::errors::MySQLSourceError;
-+use crate::constants::CONNECT_TIMEOUT;
- use r2d2_mysql::mysql::{Opts, OptsBuilder, SslOpts};
- use std::collections::HashMap;
- use std::path::PathBuf;
-@@ -20,6 +21,9 @@ const SSL_PARAMS: &[&str] = &["ssl-mode", "sslmode", "ssl-ca"];
- /// that Unix socket, so a forwarded port such as `127.0.0.1:9999` lands on the local
- /// server. An explicit TCP port disables that automatic preference. A URL that sets
- /// `socket` or `prefer_socket`, and a URL with no port, keeps the parsed driver value.
-+///
-+/// ConnectorX's `connect_timeout` (seconds) is removed too. Unless the URL sets the driver's
-+/// own `tcp_connect_timeout_ms`, it also bounds the TCP connect.
- pub fn build_opts(conn: &str) -> Result<OptsBuilder, MySQLSourceError> {
-     let url = Url::parse(conn)?;
- 
-@@ -29,7 +33,13 @@ pub fn build_opts(conn: &str) -> Result<OptsBuilder, MySQLSourceError> {
-         .collect();
-     let ssl_opts = ssl_opts_from_params(&params)?;
- 
--    let mut builder = OptsBuilder::from_opts(Opts::from_url(strip_ssl_params(&url).as_str())?);
-+    let opts = Opts::from_url(strip_cx_params(&url).as_str())?;
-+    let mut builder = match crate::utils::connect_timeout(&url)? {
-+        Some(timeout) if opts.get_tcp_connect_timeout().is_none() => {
-+            OptsBuilder::from_opts(opts).tcp_connect_timeout(Some(timeout))
-+        }
-+        _ => OptsBuilder::from_opts(opts),
-+    };
-     if explicit_tcp_port_without_socket_choice(&url) {
-         builder = builder.prefer_socket(false);
-     }
-@@ -82,10 +92,13 @@ fn ssl_opts_from_params(
-     Ok(Some(ssl_opts))
- }
- 
--fn strip_ssl_params(url: &Url) -> Url {
-+/// The URL without the SSL parameters and `connect_timeout`, which the `mysql` crate rejects.
-+fn strip_cx_params(url: &Url) -> Url {
-     let kept: Vec<(String, String)> = url
-         .query_pairs()
--        .filter(|(k, _)| !SSL_PARAMS.contains(&k.to_ascii_lowercase().as_str()))
-+        .filter(|(k, _)| {
-+            k != CONNECT_TIMEOUT && !SSL_PARAMS.contains(&k.to_ascii_lowercase().as_str())
-+        })
-         .map(|(k, v)| (k.into_owned(), v.into_owned()))
-         .collect();
- 
-@@ -217,4 +230,36 @@ mod tests {
-         assert_eq!(socket.get_socket(), Some("/tmp/mysql.sock"));
-         assert_eq!(socket.get_prefer_socket(), driver.get_prefer_socket());
-     }
-+
-+    #[test]
-+    fn connect_timeout_is_stripped_and_bounds_the_tcp_connect() {
-+        // The mysql crate rejects parameters it doesn't know, so this would fail if it were kept.
-+        let opts: Opts = build_opts("mysql://user:pass@host:3306/db?connect_timeout=3")
-+            .unwrap()
-+            .into();
-+        assert_eq!(
-+            opts.get_tcp_connect_timeout(),
-+            Some(std::time::Duration::from_secs(3))
-+        );
-+        // The driver's own parameter takes precedence.
-+        let opts: Opts = build_opts(
-+            "mysql://user:pass@host:3306/db?connect_timeout=3&tcp_connect_timeout_ms=500",
-+        )
-+        .unwrap()
-+        .into();
-+        assert_eq!(
-+            opts.get_tcp_connect_timeout(),
-+            Some(std::time::Duration::from_millis(500))
-+        );
-+        let opts: Opts = build_opts("mysql://user:pass@host:3306/db").unwrap().into();
-+        assert_eq!(opts.get_tcp_connect_timeout(), None);
-+    }
-+
-+    #[test]
-+    fn invalid_connect_timeout_is_an_error() {
-+        let err = build_opts("mysql://user:pass@host:3306/db?connect_timeout=-1")
-+            .unwrap_err()
-+            .to_string();
-+        assert!(err.contains("connect_timeout"), "{err}");
-+    }
- }
-```
-
-**File**: `connectorx/src/sources/mysql/mod.rs` (modified, +2/-1)
-```diff
-@@ -115,8 +115,9 @@ impl<P> MySQLSource<P> {
-     /// Create a source with a pool of up to `nconn` connections.
-     #[throws(MySQLSourceError)]
-     pub fn new(conn: &str, nconn: usize) -> Self {
-+        let connect_timeout = crate::utils::connect_timeout(&url::Url::parse(conn)?)?;
-         let manager = MySqlConnectionManager::new(build_opts(conn)?);
--        let pool = crate::sources::pool::builder(nconn).build(manager)?;
-+        let pool = crate::sources::pool::builder(nconn, connect_timeout).build(manager)?;
- 
-         Self {
-             pool,
++@pytest.mark.parametrize("protocol", [None, "cursor"])
++def test_redshift_url_is_read_as_postgres(protocol: str | None) -> None:
++    conn, _ = rewrite_conn("redshift://u:p@h:5439/db", protocol)
++    assert conn == "postgresql://u:p@h:5439/db"
 ```
 
 ---
 
-### Incident Patch 3: `f49ab3ed` (2026-12-22)
-**Commit Message**: fix(mssql): explain that DOMAIN\user (NTLM) logins aren't supported
+### Incident Patch 3: `6b7bb922` (2026-12-24)
+**Commit Message**: Merge pull request #1286 from basil-k-aji-dev/fix/semicolon-trailing-whitespace
 
-A URL like `mssql://DOMAIN%5Cuser:pw@host/db` names a Windows domain
-login, which needs NTLM. Neither driver can do NTLM with an explicit
-username and password off Windows: mssql-tds only has SQL Server
-password auth, integrated auth as the current user and Entra methods,
-and Tiberius's `AuthMethod::windows` exists only on Windows. ConnectorX
-sent the login as SQL Server auth, so users got `Login failed for user
-'DOMAIN\user'` (18456), or with Tiberius a pool timeout hiding it.
+fix: strip a trailing semicolon followed by whitespace
 
-Reject a backslash in the decoded username before connecting, wherever
-SQL Server password auth would be used, with an error that says why and
-points to SQL Server logins or `trusted_connection=true`. Tiberius on
-Windows uses `AuthMethod::windows` (tiberius's default `winauth`
-feature) for such logins instead. Usernames without a backslash and
-trusted connections are unchanged. Document the limitation.
-
-Refs #627.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `connectorx/src/sources/mssql/mod.rs` (modified, +25/-0)
+**File**: `connectorx-python/connectorx/__init__.py` (modified, +1/-0)
 ```diff
-@@ -82,6 +82,31 @@ pub(crate) fn is_trusted_connection(value: &str) -> bool {
-     matches!(value.to_ascii_lowercase().as_str(), "true" | "yes" | "1")
- }
+@@ -754,6 +754,7 @@ def remove_ending_semicolon(query: str) -> str:
+       SQL query
  
-+/// Rejects a Windows domain login (`DOMAIN\\user`) that would otherwise be sent as SQL Server
-+/// password authentication.
-+///
-+/// That is an NTLM login, and neither driver can do NTLM with an explicit username and password
-+/// on Linux or macOS (Tiberius can on Windows, and uses it there). Sent as SQL Server auth, the
-+/// server only answers `Login failed for user 'DOMAIN\\user'` (18456), or Tiberius's pool hides
-+/// even that behind a timeout (#627). Fail before connecting and say why instead.
-+pub(crate) fn reject_domain_login(user: &str) -> Result<(), MsSQLSourceError> {
-+    if !user.contains('\\') {
-+        return Ok(());
-+    }
-+    let hint = if cfg!(all(windows, feature = "src_mssql_tiberius")) {
-+        " On Windows, the Tiberius driver (`cx.mssql_driver = \"tiberius\"`) supports domain \
-+         logins."
-+    } else {
-+        ""
-+    };
-+    Err(anyhow::anyhow!(
-+        "`{user}` is a Windows domain (NTLM) login, which ConnectorX can't use with a username \
-+         and password. Use a SQL Server login, or integrated authentication \
-+         (`trusted_connection=true`, Kerberos) without credentials in the URL.{hint}"
+     """
++    query = query.rstrip()
+     if query.endswith(";"):
+         query = query[:-1]
+     return query
+```
+
+**File**: `connectorx-python/connectorx/tests/test_postgres.py` (modified, +11/-0)
+```diff
+@@ -1066,6 +1066,17 @@ def test_postgres_semicolon_support_str_query(postgres_url: str) -> None:
+     assert_frame_equal(df, expected, check_names=True)
+ 
+ 
++def test_postgres_semicolon_with_trailing_whitespace(postgres_url: str) -> None:
++    query = "SELECT test_name FROM test_types;\n"
++    df = read_sql(postgres_url, query)
++    expected = pd.DataFrame(
++        data={
++            "test_name": pd.Series(["0", "21", "someName", "101203203-1212323-22131235", None], dtype=STR_DTYPE),
++        },
 +    )
-+    .into())
-+}
++    assert_frame_equal(df, expected, check_names=True)
 +
- #[cfg(test)]
- mod tests {
-     use super::is_trusted_connection;
-```
-
-**File**: `connectorx/src/sources/mssql/tds_impl.rs` (modified, +45/-0)
-```diff
-@@ -134,6 +134,8 @@ fn build_client_context(url: &Url) -> (String, ClientContext) {
-             debug!("mssql-tds auth through sqlserver authentication");
-             context.tds_authentication_method = TdsAuthenticationMethod::Password;
-             context.user_name = decode(url.username())?.into_owned();
-+            // mssql-tds has no NTLM with explicit credentials (#627).
-+            super::reject_domain_login(&context.user_name)?;
-             context.password = decode(url.password().unwrap_or(""))?.into_owned();
-         }
-     }
-@@ -239,6 +241,49 @@ mod configuration_tests {
-         }
-     }
- 
-+    #[test]
-+    fn domain_login_is_rejected_with_an_explanation() {
-+        for query in ["", "?trusted_connection=false"] {
-+            let url = Url::parse(&format!("mssql://DOMAIN%5Cuser:pw@localhost/db{query}")).unwrap();
-+            let err = build_client_context(&url)
-+                .err()
-+                .expect("DOMAIN\\user must be rejected");
-+            let msg = err.to_string();
-+            assert!(msg.contains("`DOMAIN\\user`"), "{msg}");
-+            assert!(msg.contains("Windows domain (NTLM) login"), "{msg}");
-+        }
-+    }
 +
-+    #[test]
-+    fn sql_server_login_is_unchanged() {
-+        let url = Url::parse("mssql://user:p%40ss@localhost/db").unwrap();
-+        let (_, context) = build_client_context(&url).unwrap();
-+        assert!(matches!(
-+            context.tds_authentication_method,
-+            TdsAuthenticationMethod::Password
-+        ));
-+        assert_eq!(context.user_name, "user");
-+        assert_eq!(context.password, "p@ss");
-+    }
-+
-+    #[test]
-+    fn trusted_connection_without_credentials_is_unchanged() {
-+        let url = Url::parse("mssql://localhost/db?trusted_connection=true").unwrap();
-+        let (_, context) = build_client_context(&url).unwrap();
-+        if cfg!(any(windows, feature = "integrated-auth-gssapi")) {
-+            assert!(matches!(
-+                context.tds_authentication_method,
-+                TdsAuthenticationMethod::SSPI
-+            ));
-+        } else {
-+            assert!(matches!(
-+                context.tds_authentication_method,
-+                TdsAuthenticationMethod::Password
-+            ));
-+            assert_eq!(context.user_name, "");
-+        }
-+    }
-+
-     #[test]
-     fn tls_mapping_preserves_explicit_encryption_and_trust() {
-         for (encrypt, mode) in [
-```
-
-**File**: `connectorx/src/sources/mssql/tiberius_impl.rs` (modified, +69/-11)
-```diff
-@@ -95,19 +95,10 @@ pub fn mssql_config(url: &Url) -> Config {
-             debug!("mssql auth through trusted connection!");
-             config.authentication(AuthMethod::Integrated);
-         }
--        _ => {
--            debug!("mssql auth through sqlserver authentication");
--            config.authentication(AuthMethod::sql_server(
--                decode(url.username())?.into_owned(),
--                decode(url.password().unwrap_or(""))?.into_owned(),
--            ));
--        }
-+        _ => config.authentication(credentials_auth(url)?),
-     };
-     #[cfg(all(not(windows), not(feature = "integrated-auth-gssapi")))]
--    config.authentication(AuthMethod::sql_server(
--        decode(url.username())?.into_owned(),
--        decode(url.password().unwrap_or(""))?.into_owned(),
--    ));
-+    config.authentication(credentials_auth(url)?);
- 
-     match params.get("trust_server_certificate") {
-         Some(v) if v.to_lowercase() == "true" => config.trust_cert(),
-@@ -131,6 +122,23 @@ pub fn mssql_config(url: &Url) -> Config {
-     config
- }
- 
-+/// Authentication from the URL's username and password: SQL Server authentication, or, on
-+/// Windows, NTLM for a `DOMAIN\\user` login. Elsewhere Tiberius has no NTLM with explicit
-+/// credentials, so a domain login is rejected with an explanation (#627).
-+fn credentials_auth(url: &Url) -> Result<AuthMethod, MsSQLSourceError> {
-+    let user = decode(url.username())?.into_owned();
-+    let password = decode(url.password().unwrap_or(""))?.into_owned();
-+    // `AuthMethod::windows` needs tiberius's `winauth` feature, which is on by default.
-+    #[cfg(windows)]
-+    if user.contains('\\') {
-+        debug!("mssql auth through windows (NTLM) authentication");
-+        return Ok(AuthMethod::windows(user, password));
-+    }
-+    super::reject_domain_login(&user)?;
-+    debug!("mssql auth through sqlserver authentication");
-+    Ok(AuthMethod::sql_server(user, password))
-+}
-+
- impl MsSQLSource {
-     /// Create a source with a pool of up to `nconn` connections.
-     #[throws(MsSQLSourceError)]
-@@ -498,3 +506,53 @@ impl<'r, 'a> Produce<'r, Option<DateTime<Utc>>> for MsSQLSourceParser<'a> {
-         value.map(|v| v.0)
-     }
- }
-+
-+#[cfg(test)]
-+mod auth_tests {
-+    use super::*;
-+
-+    #[cfg(not(windows))]
-+    #[test]
-+    fn domain_login_is_rejected_with_an_explanation() {
-+        for query in ["", "?trusted_connection=false"] {
-+            let url = Url::parse(&format!("mssql://DOMAIN%5Cuser:pw@localhost/db{query}")).unwrap();
-+            let err = mssql_config(&url)
-+                .err()
-+                .expect("DOMAIN\\user must be rejected");
-+            let msg = err.to_string();
-+            assert!(msg.contains("`DOMAIN\\user`"), "{msg}");
-+            assert!(msg.contains("Windows domain (NTLM) login"), "{msg}");
-+        }
-+    }
-+
-+    #[test]
-+    fn sql_server_login_is_unchanged() {
-+        let url = Url::parse("mssql://user:p%40ss@localhost/db").unwrap();
-+        assert!(mssql_config(&url).is_ok());
-+    }
-+
-+    #[test]
-+    fn trusted_connection_without_credentials_is_unchanged() {
-+        let url = Url::parse("mssql://localhost/db?trusted_connection=true").unwrap();
-+        assert!(mssql_config(&url).is_ok());
-+    }
-+
-+    #[test]
-+    fn credentials_select_sql_server_auth() {
-+        let url = Url::parse("mssql://user:p%40ss@localhost/db").unwrap();
-+        assert_eq!(
-+            credentials_auth(&url).unwrap(),
-+            AuthMethod::sql_server("user", "p@ss")
-+        );
-+    }
-+
-+    #[cfg(windows)]
-+    #[test]
-+    fn domain_login_uses_windows_auth() {
-+        let url = Url::parse("mssql://DOMAIN%5Cuser:pw@localhost/db").unwrap();
-+        assert_eq!(
-+            credentials_auth(&url).unwrap(),
-+            AuthMethod::windows("DOMAIN\\user", "pw")
-+        );
-+    }
-+}
-```
-
-**File**: `docs/databases/mssql.md` (modified, +1/-0)
-```diff
-@@ -48,6 +48,7 @@ its low-level types are not interchangeable with backend-specific types.
- ### Connection Parameters
- * By adding `trusted_connection=true` to connection uri parameter, windows authentication will be enabled. `yes` and `1` (in any case) are accepted too, the spellings ODBC and SQLAlchemy `mssql+pyodbc` URLs use. 
-     * Example: `mssql://host:port/db?trusted_connection=true`
-+* Windows domain logins (`DOMAIN\user`, written `DOMAIN%5Cuser` in the URL) use NTLM, which ConnectorX does not support with a username and password: such a URL is rejected before connecting. Use a SQL Server login, or `trusted_connection=true` without credentials in the URL to log in as the current Windows or Kerberos user. The one exception is the Tiberius driver on Windows (`cx.mssql_driver = "tiberius"`), which logs in to a domain account with NTLM.
- * By adding `encrypt=true` to connection uri parameter, SQLServer will use SSL encryption. 
-     * Example: `mssql://host:port/db?encrypt=true&trusted_connection=true`
- * By adding `trust_server_certificate=true` to connection uri parameter, the SQLServer certificate will not be validated and it is accepted as-is. 
+ def test_postgres_semicolon_list_queries(postgres_url: str) -> None:
+     queries = [
+         "SELECT * FROM test_table WHERE test_int < 2;",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1286** (2026-12-24): fix: strip a trailing semicolon followed by whitespace (@basil-k-aji-dev)
+- **PR #1284** (2026-12-24): fix: rewrite redshift:// URLs when a protocol is given (@basil-k-aji-dev)
+- **PR #1282** (2026-12-23): feat: query parameters (@tschm)
+- **PR #1281** (2026-12-23): feat(postgres): read interval columns (@tschm)
+- **PR #1280** (2026-12-23): fix(mssql): count and partition UNION ALL and OPTION (...) queries (@tschm)
 - **PR #1278** (2026-12-22): fix: count each partition, so pandas never returns zero rows for NULL… (@tschm)
-- **PR #1276** (2026-12-22): fix(mssql): encoding_errors option for bytes invalid in the column's code page (@tschm)
-- **PR #1275** (2026-12-22): feat(mssql): partition on uniqueidentifier columns (@tschm)
-- **PR #1274** (2026-12-22): feat(python): return Arrow results through the PyCapsule stream interface (@tschm)
-- **PR #1273** (2026-12-22): fix(postgres): read varchar[]/text[] into pandas; parse array text properly in csv/simple (@tschm)
-- **PR #1272** (2026-12-22): feat(postgres): read PostGIS geometry and geography as WKB (@tschm)
 
 ---
 
@@ -2344,13 +1478,13 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mssql): option to replace bytes invalid in the column's code page
+## X. test(mssql): make the sequential GUID test data deterministic
 
 **RULE**:
 When implementing operations in `connectorx-python/connectorx/tests/test_mssql.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8982a8b4`: mssql): option to replace bytes invalid in the column's code page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7cb2f3a7`: test(mssql): make the sequential GUID test data deterministic. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `connectorx-python/connectorx/tests/test_mssql.py`.
@@ -2358,47 +1492,17 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-
-
-# test_big5's columns use code page 950 (Big5); rows 2 and 3 hold bytes that are not valid
-# Big5 (#620). See scripts/mssql.sql.
-BIG5_QUERY = "SELECT test_int, test_varchar, test_char, test_text FROM test_big5"
-
-
-def _with_encoding_errors(url: str, value: str) -> str:
-    return url + ("&" if "?" in url else "?") + f"encoding_errors={value}"
-
-
-def _read_big5(url: str, driver: str, return_type: str, **kwargs) -> pd.DataFrame:
-    previous = cx.mssql_driver
-    cx.mssql_driver = driver
-    try:
-        result = read_sql(url, BIG5_QUERY, return_type=return_type, **kwargs)
-    finally:
-        cx.mssql_driver = previous
-    if return_type == "arrow":
-        result = result.to_pandas()
-    return result.sort_values("test_int", ignore_index=True)
-
-
-@pytest.mark.parametrize("driver", ["mssql-tds", "tiberius"])
-@pytest.mark.parametrize("encoding_errors", [None, "strict", "replace"])
-def test_mssql_valid_big5_text(mssql_url: str, driver: str, encoding_errors) -> None:
-    if driver == "tiberius" and encoding_errors == "replace":
-        pytest.skip("the Tiberius driver rejects encoding_errors=replace")
-    url = mssql_url
-    if encoding_errors is not None:
-        url = _with_encoding_e
+# The GUID tables hold 1000 NEWID() and 300 sequential values, and the row with id 0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+# The GUID tables hold 1000 NEWID() and 300 NEWSEQUENTIALID() values, and the row with id 0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8982a8b4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7cb2f3a7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

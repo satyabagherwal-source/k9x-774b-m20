@@ -24919,5 +24919,17 @@
     "downloads": 3037,
     "qualityScore": 3910,
     "discoveredAt": "2026-12-24T10:08:34.562Z"
+  },
+  {
+    "name": "tencent/Hy4.1-flash",
+    "fullName": "tencent/Hy4.1-flash",
+    "url": "https://huggingface.co/tencent/Hy4.1-flash",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: tencent/Hy4.1-flash (188 likes, 6 downloads)",
+    "likes": 188,
+    "downloads": 6,
+    "qualityScore": 1886,
+    "discoveredAt": "2026-12-24T11:17:35.653Z"
   }
 ]

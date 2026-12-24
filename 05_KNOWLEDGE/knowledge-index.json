@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T11:03:30.454Z",
-  "total_verified_learnings": 9401,
+  "last_updated": "2026-12-24T11:23:41.828Z",
+  "total_verified_learnings": 9402,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40447,
+  "total_items": 40465,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112370,10 +112370,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "repository": "encoredev/encore",
-      "source_version": "365bfd42",
-      "content_hash": "5cb954b12a050f651798e7647875fc697b390f7ce1ac0ce0a59180e767a1f02a",
+      "source_version": "60eb09d2",
+      "content_hash": "b281e88cc05f8855a2de4093fb3c7808501f807149f539adbf4a8def770afa18",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T04:05:37.870Z"
+      "persisted_at": "2026-12-24T11:20:03.108Z"
     },
     "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona",
@@ -112394,10 +112394,10 @@
       "relative_path": "08_VERIFICATION/encoredev-encore-verification-protocol-empirical-defect-shield-for-encoredev-enc.md",
       "title": "Verification Protocol: Empirical Defect Shield for encoredev/encore",
       "repository": "encoredev/encore",
-      "source_version": "365bfd42",
-      "content_hash": "2cb3425ec19b411bfa66ac4dafc915248dde388aee03cf5fe6776b95bcf31031",
+      "source_version": "60eb09d2",
+      "content_hash": "a9a63d8acc8aa6d468771aaf7a6a9614ccf3d6956f09b0e9ec21e09d647e0236",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T04:05:38.384Z"
+      "persisted_at": "2026-12-24T11:20:03.445Z"
     },
     "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335": {
       "item_id": "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335",
@@ -112515,9 +112515,9 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f10a721f9da068c501460ad8539a08a4facf343c92efa9521972918b5709fcb",
+      "content_hash": "2d5027f4f59718a0c0081b5c2c28a4ec69890885326a25145712e48140908464",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T04:05:51.611Z"
+      "persisted_at": "2026-12-24T11:23:41.470Z"
     },
     "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona",
@@ -112539,9 +112539,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for encoredev-encore-learnings",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1b2a7bb9a5c3cec2a5f0f74c7960cbcf1acdfcaa5d81d427a68491e5d47adf9",
+      "content_hash": "8596491ed66f056c356198834b465f5878babd876a7bd450c71000bb077dc1a4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T04:05:52.022Z"
+      "persisted_at": "2026-12-24T11:23:41.828Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -232439,7 +232439,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Llama-2-7b",
       "source_version": "hf-meta-llama-llama-2-7b",
-      "content_hash": "aa9c03e65d2f60b0277e55f7aa083913b37f5d9b4c48de50c400ab070de64a7d",
+      "content_hash": "b39cec0375e974bfd5626a34fadb307411d725d92271d28aaf0cf6f64645891c",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-learnings.md",
       "promoted_rules": [
@@ -232479,7 +232479,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T13:39:22.353Z",
+      "verified_at": "2026-12-24T11:19:52.440Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271674,8 +271674,8 @@
       "slug": "sfu-db-connector-x",
       "platform": "github",
       "source_url": "https://github.com/sfu-db/connector-x",
-      "source_version": "0e60c324",
-      "content_hash": "261b8a188a4ae2ffd7dfb42bce01514511fae488b008a6f15753b6635338b76b",
+      "source_version": "244f14fd",
+      "content_hash": "99eef3d3e7910ef2301d218c5d3cf4d4aea355de0b4dd95fe480ab35a5da682b",
       "dossier_path": "07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
       "promoted_rules": [
@@ -271758,6 +271758,11 @@
           "number": 15507,
           "title": "option to replace bytes invalid in the column's code page",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15749,
+          "title": "test(mssql): make the sequential GUID test data deterministic",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -271765,7 +271770,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T21:12:24.340Z",
+      "verified_at": "2026-12-24T11:20:07.031Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271869,10 +271874,10 @@
       "relative_path": "08_VERIFICATION/sfu-db-connector-x-verification-protocol-empirical-defect-shield-for-sfu-db-conn.md",
       "title": "Verification Protocol: Empirical Defect Shield for sfu-db/connector-x",
       "repository": "sfu-db/connector-x",
-      "source_version": "0e60c324",
-      "content_hash": "3c84540595c6df9fe6ebde39fa8b7d8afae4de01b2aad0f128dc9fc15e913680",
+      "source_version": "244f14fd",
+      "content_hash": "f22ab6bbbc0d84652263b364a99ee87f495570c6be29646775d76fc1bebd7bbb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T21:12:26.274Z"
+      "persisted_at": "2026-12-24T11:20:08.534Z"
     },
     "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -316388,8 +316393,8 @@
       "slug": "rustcrypto-hashes",
       "platform": "github",
       "source_url": "https://github.com/RustCrypto/hashes",
-      "source_version": "b5c9ce30",
-      "content_hash": "75a054ff94818ecf79e1c51570310c2992018988707aaf8f7b5e97208624659e",
+      "source_version": "6c863bdc",
+      "content_hash": "ad651a8f09664b6659072c8f46130c53f09755b0da487a69c20e25b72efb9c86",
       "dossier_path": "07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
       "promoted_rules": [
@@ -316462,6 +316467,11 @@
           "number": 14821,
           "title": "add benches compilation job to the workspace workflow",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15748,
+          "title": "fix package exclusion paths for PDF fixtures",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -316469,7 +316479,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T18:05:21.686Z",
+      "verified_at": "2026-12-24T11:20:04.617Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -316511,10 +316521,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "repository": "RustCrypto/hashes",
-      "source_version": "b5c9ce30",
-      "content_hash": "c00a30229155eaca143ba8ee9b332dc654db69e66037946a24d29007dae7d435",
+      "source_version": "6c863bdc",
+      "content_hash": "d1442f97511bc36328cd8fd525293cf484fb05822992f4788c92a5a73ff4dc5d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T18:05:22.681Z"
+      "persisted_at": "2026-12-24T11:20:05.789Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes",
@@ -316523,10 +316533,10 @@
       "relative_path": "08_VERIFICATION/rustcrypto-hashes-verification-protocol-empirical-defect-shield-for-rustcrypto-h.md",
       "title": "Verification Protocol: Empirical Defect Shield for RustCrypto/hashes",
       "repository": "RustCrypto/hashes",
-      "source_version": "b5c9ce30",
-      "content_hash": "4f6408530405653c00b18bfecd44ca1cbc71cc22d9f65c7ca51354b8b3297374",
+      "source_version": "6c863bdc",
+      "content_hash": "09ea37e961caed0737685b19b0a5ae2c1251c7b5b82dbd94fbd29e40c81c30b9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T18:05:23.018Z"
+      "persisted_at": "2026-12-24T11:20:06.122Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-o2sh-onefetch-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-o2sh-onefetch-learnings",
@@ -318370,9 +318380,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b Core Invariants",
       "repository": "meta-llama/Llama-2-7b",
       "source_version": "hf-meta-llama-llama-2-7b",
-      "content_hash": "8e23f59e7b866c20a31822e8238a9c89eb0aee985e9f3f735ba3348f7fb5a101",
+      "content_hash": "26be2cfdec00dcbf4eb26ef8f72aa1d466cfb6e0d007968070eebe86a2638f16",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T23:10:49.893Z"
+      "persisted_at": "2026-12-24T11:19:53.245Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-2-7b-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-2-7b-learnings-core-invarian",
@@ -318382,9 +318392,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-learnings Core Invariants",
       "repository": "hf-meta-llama-llama-2-7b-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7bd5e48257708a875982406fdb24ed150fcbde362e7d3c094e84177ec3bd865",
+      "content_hash": "d6a664b97a4f8841312182aab421145675fe436525368686b66990c1d92cc446",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T23:11:03.847Z"
+      "persisted_at": "2026-12-24T11:23:39.297Z"
     },
     "rule-9292": {
       "learning_id": "rule-9292",
@@ -347072,10 +347082,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sfu-db-connector-x-architecture-intelligence-sfu-db-connector-x-core-invariants.md",
       "title": "Architecture Intelligence: sfu-db/connector-x Core Invariants",
       "repository": "sfu-db/connector-x",
-      "source_version": "9d670fad",
-      "content_hash": "5b61604e589b78889f0cbb9873d02ae31aa209a52f82c5be832ccb2be46c1f0b",
+      "source_version": "244f14fd",
+      "content_hash": "77616111dc1e407906372759e550dcde7b4f3ae2e8f12283fce83d6663d6dc3c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T16:31:57.329Z"
+      "persisted_at": "2026-12-24T11:20:08.227Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -359389,8 +359399,8 @@
       "slug": "encoredev-encore",
       "platform": "github",
       "source_url": "https://github.com/encoredev/encore",
-      "source_version": "13df7d0b",
-      "content_hash": "19c02e0dd1a6394e6fcded5347499bea7bc690ec14a2ed8c8721214b6724675a",
+      "source_version": "60eb09d2",
+      "content_hash": "87927a5b80ce7e5d9ac47598d685a7ec13c300f81c7c73fedc9f56a7413ad0c8",
       "dossier_path": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "promoted_rules": [
@@ -359483,6 +359493,11 @@
           "number": 15353,
           "title": "log collector: prevent a shutdown panic when a sink times out",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15747,
+          "title": "show the requested path in trace views",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -359490,7 +359505,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T23:18:11.420Z",
+      "verified_at": "2026-12-24T11:20:01.922Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -569221,6 +569236,265 @@
       "content_hash": "f8ec0caf64e063bab159882a5187c4fb7bddc8f6dbaf34da43e420ac9dc317d7",
       "domain_letter": "H",
       "persisted_at": "2026-12-24T11:03:26.785Z"
+    },
+    "rule-15747": {
+      "learning_id": "rule-15747",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15747,
+      "title": "show the requested path in trace views",
+      "source_url": "https://github.com/encoredev/encore",
+      "source_version": "60eb09d2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T11:20:01.922Z"
+    },
+    "candidate_directive-show-the-requested-path-in-trace-views": {
+      "item_id": "candidate_directive-show-the-requested-path-in-trace-views",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZFLZ-show-the-requested-path-in-trace-views.md",
+      "title": "show the requested path in trace views",
+      "repository": "encoredev/encore",
+      "source_version": "60eb09d2",
+      "content_hash": "4c9b49e9a4252c22ae46ba8d5590d4a894b007b892ea3a8e7ad7c251fc3b7dcc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T11:20:02.760Z"
+    },
+    "rule-15748": {
+      "learning_id": "rule-15748",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15748,
+      "title": "fix package exclusion paths for PDF fixtures",
+      "source_url": "https://github.com/RustCrypto/hashes",
+      "source_version": "6c863bdc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T11:20:04.617Z"
+    },
+    "candidate_directive-fix-package-exclusion-paths-for-pdf-fixtures": {
+      "item_id": "candidate_directive-fix-package-exclusion-paths-for-pdf-fixtures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZHO5-fix-package-exclusion-paths-for-pdf-fixtures.md",
+      "title": "fix package exclusion paths for PDF fixtures",
+      "repository": "RustCrypto/hashes",
+      "source_version": "6c863bdc",
+      "content_hash": "80db29decc0c027c8abef5cb6dfd6b4a6b6b64109f1c9ad5a89bcb73072934aa",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T11:20:05.430Z"
+    },
+    "rule-15749": {
+      "learning_id": "rule-15749",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15749,
+      "title": "test(mssql): make the sequential GUID test data deterministic",
+      "source_url": "https://github.com/sfu-db/connector-x",
+      "source_version": "244f14fd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T11:20:07.031Z"
+    },
+    "candidate_directive-test-mssql-make-the-sequential-guid-test-data-deterministic": {
+      "item_id": "candidate_directive-test-mssql-make-the-sequential-guid-test-data-deterministic",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZJK8-test-mssql-make-the-sequential-guid-test-data-deterministic.md",
+      "title": "test(mssql): make the sequential GUID test data deterministic",
+      "repository": "sfu-db/connector-x",
+      "source_version": "244f14fd",
+      "content_hash": "7814c1717c89d8911c6615b792c8d758e6125b4f6a446cb28996c2fb6bd8f6f9",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-24T11:20:07.881Z"
+    },
+    "learn-huggingface-tencent-hy4-1-flash": {
+      "learning_id": "learn-huggingface-tencent-hy4-1-flash",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "tencent/Hy4.1-flash",
+      "repository": "tencent/Hy4.1-flash",
+      "slug": "hf-tencent-hy4.1-flash",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/tencent/Hy4.1-flash",
+      "source_version": "hf-tencent-hy4.1-flash",
+      "content_hash": "5f4ca54d564d7a1b967e8c22c6442351327cac4f658bbc2297fb82f43e79b824",
+      "dossier_path": "07_PROJECT_LEARNING/hf-tencent-hy4.1-flash-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-tencent-hy4.1-flash-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 15750,
+          "title": "Dual-Tier Group-Gated Sparse Key Compression",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15751,
+          "title": "Coprime Modular Hashing for Multi-Head N-gram Embeddings",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15752,
+          "title": "Strict FP32 Final Logit Upcast Boundary",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-24T11:22:57.131Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-15750": {
+      "learning_id": "rule-15750",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15750,
+      "title": "Dual-Tier Group-Gated Sparse Key Compression",
+      "source_url": "https://huggingface.co/tencent/Hy4.1-flash",
+      "source_version": "hf-tencent-hy4.1-flash",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T11:22:57.131Z"
+    },
+    "rule-15751": {
+      "learning_id": "rule-15751",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15751,
+      "title": "Coprime Modular Hashing for Multi-Head N-gram Embeddings",
+      "source_url": "https://huggingface.co/tencent/Hy4.1-flash",
+      "source_version": "hf-tencent-hy4.1-flash",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T11:22:57.131Z"
+    },
+    "rule-15752": {
+      "learning_id": "rule-15752",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15752,
+      "title": "Strict FP32 Final Logit Upcast Boundary",
+      "source_url": "https://huggingface.co/tencent/Hy4.1-flash",
+      "source_version": "hf-tencent-hy4.1-flash",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T11:22:57.131Z"
+    },
+    "domain_intelligence-design-intelligence-tencent-hy4-1-flash-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-tencent-hy4-1-flash-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-tencent-hy4-1-flash-design-intelligence-tencent-hy4-1-flash-core-invariants.md",
+      "title": "Design Intelligence: tencent/Hy4.1-flash Core Invariants",
+      "repository": "tencent/Hy4.1-flash",
+      "source_version": "hf-tencent-hy4.1-flash",
+      "content_hash": "f260069e83605e0f3e360c831d53845ba289d8d2ea85287e583a347d2b124721",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-24T11:22:58.459Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-tencent-hy4-1-flash": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tencent-hy4-1-flash",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-tencent-hy4-1-flash-verification-protocol-empirical-defect-shield-for-tencent.md",
+      "title": "Verification Protocol: Empirical Defect Shield for tencent/Hy4.1-flash",
+      "repository": "tencent/Hy4.1-flash",
+      "source_version": "hf-tencent-hy4.1-flash",
+      "content_hash": "33151b0d681348ddac138fdae2c7dec0ec7b6f8fb40a752b1cfb80f05c8f01b3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-24T11:22:58.767Z"
+    },
+    "candidate_directive-dual-tier-group-gated-sparse-key-compression": {
+      "item_id": "candidate_directive-dual-tier-group-gated-sparse-key-compression",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3ZWW-dual-tier-group-gated-sparse-key-compression.md",
+      "title": "Dual-Tier Group-Gated Sparse Key Compression",
+      "repository": "hf-tencent-hy4.1-flash-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f736f52850beb2fbafbbcec49b73c16a7cf6d8636d2bc12c00bcc733c890b5d0",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-24T11:23:35.698Z"
+    },
+    "candidate_directive-coprime-modular-hashing-for-multi-head-n-gram-embeddings": {
+      "item_id": "candidate_directive-coprime-modular-hashing-for-multi-head-n-gram-embeddings",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3ZWX-coprime-modular-hashing-for-multi-head-n-gram-embeddings.md",
+      "title": "Coprime Modular Hashing for Multi-Head N-gram Embeddings",
+      "repository": "hf-tencent-hy4.1-flash-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a36a965b5bb5c183011057b0892c650776168ffe082bb4deaf750ddef331b65d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T11:23:36.102Z"
+    },
+    "candidate_directive-strict-fp32-final-logit-upcast-boundary": {
+      "item_id": "candidate_directive-strict-fp32-final-logit-upcast-boundary",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3ZWX-strict-fp32-final-logit-upcast-boundary.md",
+      "title": "Strict FP32 Final Logit Upcast Boundary",
+      "repository": "hf-tencent-hy4.1-flash-learnings",
+      "source_version": "HEAD",
+      "content_hash": "73c41c502a8c60294e9dad3c355faf99496d34ed6861d44be58f552d8dac048e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T11:23:36.504Z"
+    },
+    "domain_intelligence-design-intelligence-hf-tencent-hy4-1-flash-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-hf-tencent-hy4-1-flash-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-tencent-hy4-1-flash-learnings-design-intelligence-hf-tencent-hy4-1-flash-lear.md",
+      "title": "Design Intelligence: hf-tencent-hy4.1-flash-learnings Core Invariants",
+      "repository": "hf-tencent-hy4.1-flash-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bbd35789b1cd5666aba1659d807e10ed7f735bb141c9dee12722822869561b04",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-24T11:23:36.907Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-tencent-hy4-1-flash-learnin": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-tencent-hy4-1-flash-learnin",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-tencent-hy4-1-flash-learnings-verification-protocol-empirical-defect-shield-f.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-tencent-hy4.1-flash-learnings",
+      "repository": "hf-tencent-hy4.1-flash-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0ea974dcc8ec22303e382ffe7cb55a05608eddb40dfe2731229b5b0946412391",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-24T11:23:38.164Z"
+    },
+    "candidate_directive-mcp-show-the-requested-path-in-trace-views": {
+      "item_id": "candidate_directive-mcp-show-the-requested-path-in-trace-views",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4427-mcp-show-the-requested-path-in-trace-views.md",
+      "title": "mcp): show the requested path in trace views",
+      "repository": "encoredev-encore-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d1ec3437830db539e84b5367b7532dbef28fcceeb0b2ebceca3e1777f4fb56cc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T11:23:41.072Z"
     }
   },
   "ai-builder-brain": {
