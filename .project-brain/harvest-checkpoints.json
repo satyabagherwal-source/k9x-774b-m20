@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T00:11:48.947Z",
+  "last_updated": "2026-12-24T00:25:02.961Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -650,14 +650,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
-      "content_hash": "60fe0957555259448c21a5eb3d05944118bf1ff238e90aa1c0305b353ae1a881",
-      "verified_at": "2026-12-19T02:42:40.886Z",
+      "content_hash": "6d500f56bfc821c392edce65f5eb430e983b71ac4218bbd9dae817ad4bb3d162",
+      "verified_at": "2026-12-24T00:24:51.068Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T02:42:40.886Z"
+      "last_updated": "2026-12-24T00:24:51.068Z"
     },
     "unsloth/Qwen-Image-2.1-GGUF": {
       "repository": "unsloth/Qwen-Image-2.1-GGUF",
@@ -3561,14 +3561,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-smallstep-cli",
-      "content_hash": "2ec61358f4a313009d3d15fba92d09839587db93502643e2763f5372435ec6c7",
-      "verified_at": "2026-12-16T03:38:05.214Z",
+      "content_hash": "bacfa0311671f7ac596a174af434b4fe9ca9f02dc06201c010edf81a91631563",
+      "verified_at": "2026-12-24T00:25:02.960Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T03:38:05.214Z"
+      "last_updated": "2026-12-24T00:25:02.960Z"
     },
     "Ontos-AI/knowhere": {
       "repository": "Ontos-AI/knowhere",
@@ -4341,14 +4341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-karmada-io-karmada",
-      "content_hash": "b19ead3a5f05723046c7a962ea038d8d1f9cc95ee90edf170b42dfb033990180",
-      "verified_at": "2026-12-22T18:18:53.869Z",
+      "content_hash": "dab069e120c4864145d028922099879d27bc17d2a0b7c30c76ed2a90cd1e2576",
+      "verified_at": "2026-12-24T00:25:02.320Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T18:18:53.869Z"
+      "last_updated": "2026-12-24T00:25:02.320Z"
     },
     "milvus-io/bootcamp": {
       "repository": "milvus-io/bootcamp",
@@ -5451,14 +5451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ratatui-ratatui",
-      "content_hash": "ae7d88c1079a2d9e96349222121c6cfac119def107339e9ddb50af67cab6f798",
-      "verified_at": "2026-12-18T05:08:23.002Z",
+      "content_hash": "8f1db37637501e497bf66c3f619d3fb495753d1800a8a680e7984e9ffb05c973",
+      "verified_at": "2026-12-24T00:24:54.302Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T05:08:23.002Z"
+      "last_updated": "2026-12-24T00:24:54.302Z"
     },
     "invertase/react-native-firebase": {
       "repository": "invertase/react-native-firebase",

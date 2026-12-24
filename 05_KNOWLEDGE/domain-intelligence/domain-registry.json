@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T00:11:58.822Z",
+  "last_updated": "2026-12-24T00:25:14.166Z",
   "total_records": 4709,
   "domains": {
     "A": {
@@ -11805,8 +11805,8 @@
       "title": "Research & Knowledge Intelligence: akatz-ai/MiniMax-H3-Character-Swap-LoRA Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akatz-ai-minimax-h3-character-swap-lora-research-knowledge-intelligence-akatz.md",
       "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
-      "content_hash": "45d7acb5795c9b9e5f6bb6cd76961a4baaef0aa96f41adc91a7256219d13c32b",
-      "created_at": "2026-12-19T02:42:41.319Z"
+      "content_hash": "0b1442d1db735788e377d871b6dd9f8cd3da7abad8711b3f057cc09a27f0eff2",
+      "created_at": "2026-12-24T00:24:51.465Z"
     },
     "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-core-invariants",
@@ -11865,8 +11865,8 @@
       "title": "Research & Knowledge Intelligence: hf-akatz-ai-minimax-h3-character-swap-lora-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akatz-ai-minimax-h3-character-swap-lora-learnings-research-knowledge-intellig.md",
       "repository": "hf-akatz-ai-minimax-h3-character-swap-lora-learnings",
-      "content_hash": "2f8535995aad7195bcb4b16de269d5370c0e023d12d25caa9e7df6f427ae6b49",
-      "created_at": "2026-12-19T02:43:32.336Z"
+      "content_hash": "0d1b4e743c294477a0225e494d310a5c5742d228c42e0e606a9f4cc8e7b25779",
+      "created_at": "2026-12-24T00:25:12.754Z"
     },
     "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria",
@@ -27693,8 +27693,8 @@
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "repository": "ratatui/ratatui",
-      "content_hash": "6b12daa4cf1bf71a849f842d9f2a5a86a74a0457678d43fe746b154fa1fc6095",
-      "created_at": "2026-12-18T05:08:23.688Z"
+      "content_hash": "fb786c992fa546fb4c8c6e67750015c1b34d2ed3865ceb8719e90ac5e6d9d478",
+      "created_at": "2026-12-24T00:24:55.095Z"
     },
     "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants",
@@ -27702,8 +27702,8 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-learnings-architecture-intelligence-ratatui-ratatui-learnings-co.md",
       "repository": "ratatui-ratatui-learnings",
-      "content_hash": "c1344896cd9ffd335d951e605e715fd2e95712d8ae6de9d97673b31f24f15b55",
-      "created_at": "2026-12-18T05:08:44.120Z"
+      "content_hash": "bc34b7b24d65c8ac30a77ab151c5f3690cf4adcd41f6f0bd487982829ef2e42d",
+      "created_at": "2026-12-24T00:25:11.647Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",
@@ -34030,8 +34030,8 @@
       "title": "Technical Construction Intelligence: smallstep/cli Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-smallstep-cli-technical-construction-intelligence-smallstep-cli-core-invariants.md",
       "repository": "smallstep/cli",
-      "content_hash": "e5dcecb55d1498804a011806407b2c0a98da440965efda2a0518210ca340e5cd",
-      "created_at": "2026-12-16T03:38:05.656Z"
+      "content_hash": "a47edcfac752f9e3a581efeeb83c4bf03ce96c945dada365a6ff085f9627b80d",
+      "created_at": "2026-12-24T00:25:03.738Z"
     },
     "domain_intelligence-technical-construction-intelligence-smallstep-cli-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-smallstep-cli-learnings-core-invariants",
@@ -34048,8 +34048,8 @@
       "title": "Architecture Intelligence: karmada-io/karmada Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-karmada-io-karmada-architecture-intelligence-karmada-io-karmada-core-invariants.md",
       "repository": "karmada-io/karmada",
-      "content_hash": "94341ac3de04151c87635cb037f801edbb9ec5c62b390e6fe3547349815718c3",
-      "created_at": "2026-12-22T18:18:54.781Z"
+      "content_hash": "da3d79c74c58103f3cd68892515607a0993af42cb8d35c66ae126deb5340afba",
+      "created_at": "2026-12-24T00:25:03.118Z"
     },
     "domain_intelligence-architecture-intelligence-karmada-io-karmada-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-karmada-io-karmada-learnings-core-invariants",
@@ -34057,8 +34057,8 @@
       "title": "Architecture Intelligence: karmada-io-karmada-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-karmada-io-karmada-learnings-architecture-intelligence-karmada-io-karmada-learni.md",
       "repository": "karmada-io-karmada-learnings",
-      "content_hash": "636e8205a7136b6a4199ed7d1365c494d5d3da42b72e27f54afe96887de8bb56",
-      "created_at": "2026-12-22T18:19:08.810Z"
+      "content_hash": "21c0658a76768f0054453f3269a3f5b8a1a2cbaca28dfca8920bcabfeba0c311",
+      "created_at": "2026-12-24T00:25:14.166Z"
     },
     "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-reanimated-core-": {
       "record_id": "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-reanimated-core-",

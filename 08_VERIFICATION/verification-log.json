@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-JQXK",
-    "timestamp": "2026-12-22T02:40:37.400Z",
-    "repository": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
-    "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4",
-    "contentHash": "e76f09240cf373cff01967e7f4ca463b684cf913738a8bbd8803141333d9523f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-JYHI",
-    "timestamp": "2026-12-22T02:40:47.190Z",
-    "repository": "architect/architect",
-    "learningId": "learn-github-architect-architect",
-    "contentHash": "b23bb0a673a9ff5230a6e032e95f972d9d1999487eecd15adf6ca33615f3a3be",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-1UUD",
-    "timestamp": "2026-12-22T02:54:42.277Z",
-    "repository": "reflection/Beam-1.0-501B-A23B",
-    "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b",
-    "contentHash": "a17e6fb6963fc8bddc2a39c145727df5ab96b8e750599d637e2c255f01b790ae",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-206G",
-    "timestamp": "2026-12-22T02:54:49.192Z",
-    "repository": "mikepenz/multiplatform-markdown-renderer",
-    "learningId": "learn-github-mikepenz-multiplatform-markdown-renderer",
-    "contentHash": "abbee01b952c7b895dee3caff7f658e93f31e52b108c6bedadbadaf2e2233207",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-GBWK",
     "timestamp": "2026-12-22T03:05:57.572Z",
     "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
@@ -7492,6 +7432,66 @@
     "contentHash": "2161f384d0d5ac6f223ec727fa870ee180d501c03e7c3df15b14a824df3f1af2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-KUI3",
+    "timestamp": "2026-12-24T00:24:51.051Z",
+    "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
+    "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
+    "contentHash": "6d500f56bfc821c392edce65f5eb430e983b71ac4218bbd9dae817ad4bb3d162",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-KWZU",
+    "timestamp": "2026-12-24T00:24:54.282Z",
+    "repository": "ratatui/ratatui",
+    "learningId": "learn-github-ratatui-ratatui",
+    "contentHash": "8f1db37637501e497bf66c3f619d3fb495753d1800a8a680e7984e9ffb05c973",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-L36N",
+    "timestamp": "2026-12-24T00:25:02.303Z",
+    "repository": "karmada-io/karmada",
+    "learningId": "learn-github-karmada-io-karmada",
+    "contentHash": "dab069e120c4864145d028922099879d27bc17d2a0b7c30c76ed2a90cd1e2576",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-L3LA",
+    "timestamp": "2026-12-24T00:25:02.830Z",
+    "repository": "smallstep/cli",
+    "learningId": "learn-github-smallstep-cli",
+    "contentHash": "bacfa0311671f7ac596a174af434b4fe9ca9f02dc06201c010edf81a91631563",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

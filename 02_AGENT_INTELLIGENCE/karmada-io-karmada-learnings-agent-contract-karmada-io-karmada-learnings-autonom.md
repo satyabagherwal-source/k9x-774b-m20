@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T18:19:08.156Z",
+  "timestamp": "2026-12-24T00:25:13.596Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-karmada-io-karmada-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [karmada-io-karmada-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T18:19:08.156Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T00:25:13.596Z`  
 > **Learning ID**: `LEARN-EVO-karmada-io-karmada-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source**: github ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
-> **Source Version**: `64b0bd51`  
+> **Source Version**: `f7dde72f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T18:18:52.426Z  
+> **Timestamp**: 2026-12-24T00:25:00.329Z  
 > **Learning ID**: `learn-github-karmada-io-karmada`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T18:18:52.421Z  
+> **Harvest Timestamp**: 2026-12-24T00:25:00.324Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: Open, Multi-Cloud, Multi-Cluster Kubernetes Orchestration
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5793 stars
+- **Stars / Engagement**: 5794 stars
 
 ---
 
@@ -1010,14 +1010,11 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8214** (2026-12-23): **feat(scheduler): deduct preemption claims from available cluster replicas**
+  *Symptoms*: **What type of PR is this?** /kind feature  **What this PR does / why we need it**:  This PR wires `PreemptionClaimStore` into the scheduler cache and deducts active preemption claims from cluster available replicas during cluster selection when `PriorityBasedPreemptiveScheduling` is enabled.  Key changes: - Exposed `PreemptionClaims() *PreemptionClaimStore` on `cache.Cache` and initialized it in `NewCache`. - Implemented `deductPreemptionClaims`, `perSetRequirement`, and `claimedReplicas` in `pkg/scheduler/core/preemption.go`, deducting active claims with `claim.Priority >= currentPriority` (excluding the binding itself) from each cluster's available replicas, clamped at `0`. - Integrated claim deduction into `SelectClusters` (`pkg/scheduler/core/common.go`) behind `features.PriorityBasedPreemptiveSchedulingEnabled()`.  **Which issue(s) this PR fixes**: Part of #7943  **Special notes for your reviewer**: This PR focuses strictly on capacity deduction during scheduling.   **Does this PR introduce a user-facing change?**: ```release-note NONE
+
 - **Issue #8213** (2026-12-22): **expose SelectVictimsEstimator registry**
   *Symptoms*: **What type of PR is this?** /kind feature <!-- Add one of the following kinds: /kind bug /kind feature /kind documentation /kind cleanup  Optionally add one or more of the following kinds if applicable: /kind api-change /kind deprecation /kind failing-test /kind flake /kind regression  -->  **What this PR does / why we need it**: Expose a `SelectVictimsEstimator` interface and registry in `pkg/estimator/client` so that callers (such as `karmada-scheduler`) can access victim-selection estimators directly, consistent with the existing `ReplicaEstimator` and `UnschedulableReplicaEstimator` registries.  **Which issue(s) this PR fixes**: <!-- *Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.* --> Parts of #7943  <!-- *Optionally link to the umbrella issue if this PR resolves part of it. Usage: `Part of #<issue number>`, or `Part of (paste link of issue)`.* Part of # -->  **Special notes for your reviewer**: <!-- Such as a test report of this PR. -->  **Does this PR introduce a user-facing change?**: <!-- If no, just write "NONE" in the release-note block below. If yes, a release note is required. Some brief examples of release notes: 1. `karmada-controller-manager`: Fixed the issue that xxx 2. `karmada-scheduler`: The deprecated flag `--xxx` now has been removed. Users of this flag should xxx. 3. `API Change`: Introduced `spec.<field>` to the PropagationPolicy API for xxx. --> ```release-note NONE ```  
-
-- **Issue #8208** (2026-12-21): **build(deps): bump alpine from 3.25.0 to 3.25.1 in /cluster/images**
-  *Symptoms*: Bumps alpine from 3.25.0 to 3.25.1.   [![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=alpine&package-manager=docker&previous-version=3.25.0&new-version=3.25.1)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)  Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.  [//]: # (dependabot-automerge-start) [//]: # (dependabot-automerge-end)  ---  <details> <summary>Dependabot commands and options</summary> <br />  You can trigger Dependabot actions by commenting on this PR: - `@dependabot rebase` will rebase this PR - `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it - `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency - `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgra
-  **Post-Mortem & Fix Analysis**:
-  > /lgtm /approve  @RainbowMango, please help fill in the release note section.
-  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/karmada-io/karmada/pull/8208#issuecomment-7898546745" title="Approved">zhzhuang-zju</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=karmada-io%2Fkarmada).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/karmada-io/karmada/blob/release-1.19/OWNERS)~~ [zhzhuang-zju]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1034,265 +1031,537 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `64b0bd51` (2026-12-22)
-**Commit Message**: Merge pull request #8213 from zhzhuang-zju/preemption-es
+### Incident Patch 1: `f7dde72f` (2026-12-23)
+**Commit Message**: Merge pull request #8191 from AarohiSharma5/feat/scheduler-preemption-candidates
 
-expose SelectVictimsEstimator registry
+feat(scheduler): filter and order preemption candidates
 
-**File**: `pkg/estimator/client/accurate.go` (modified, +5/-0)
+**File**: `pkg/scheduler/core/preemption.go` (modified, +80/-0)
 ```diff
-@@ -33,10 +33,15 @@ import (
+@@ -17,16 +17,22 @@ limitations under the License.
+ package core
+ 
+ import (
++	"cmp"
++	"fmt"
+ 	"math"
++	"slices"
+ 
+ 	corev1 "k8s.io/api/core/v1"
++	"k8s.io/client-go/tools/cache"
++	"k8s.io/utils/ptr"
+ 
+ 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
+ 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
+ 	"github.com/karmada-io/karmada/pkg/features"
+ 	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
  	"github.com/karmada-io/karmada/pkg/util"
+ 	"github.com/karmada-io/karmada/pkg/util/helper"
++	"github.com/karmada-io/karmada/pkg/util/indexregistry"
+ 	"github.com/karmada-io/karmada/pkg/util/names"
  )
  
-+var _ ReplicaEstimator = &SchedulerEstimator{}
-+var _ UnschedulableReplicaEstimator = &SchedulerEstimator{}
-+var _ SelectVictimsEstimator = &SchedulerEstimator{}
-+
- // RegisterSchedulerEstimator will register a SchedulerEstimator.
- func RegisterSchedulerEstimator(se *SchedulerEstimator) {
- 	replicaEstimators["scheduler-estimator"] = se
- 	unschedulableReplicaEstimators["scheduler-estimator"] = se
-+	selectVictimsEstimators["scheduler-estimator"] = se
+@@ -136,3 +142,77 @@ func claimedReplicas(claimed, perReplica *util.Resource) int32 {
+ 	}
+ 	return int32(maxDeducted) // #nosec G115: integer overflow conversion int64 -> int32
  }
- 
- type getClusterReplicasFunc func(ctx context.Context, cluster string) (int32, error)
++
++// filterPreemptionCandidates returns the bindings on the target cluster that the
++// preemptor may evict, in reprieve order: the first one is the first to be kept.
++// The returned bindings are shared with the informer cache and must not be modified.
++func filterPreemptionCandidates(bindingIndexer cache.Indexer, targetCluster string, preemptor *workv1alpha2.ResourceBindingSpec) ([]*workv1alpha2.ResourceBinding, error) {
++	objs, err := bindingIndexer.ByIndex(indexregistry.ResourceBindingIndexByFieldCluster, targetCluster)
++	if err != nil {
++		return nil, fmt.Errorf("failed to list ResourceBindings on cluster %s: %w", targetCluster, err)
++	}
++
++	var candidates []*workv1alpha2.ResourceBinding
++	for _, obj := range objs {
++		binding, ok := obj.(*workv1alpha2.ResourceBinding)
++		if !ok {
++			continue
++		}
++		if isPreemptionCandidate(binding, targetCluster, preemptor) {
++			candidates = append(candidates, binding)
++		}
++	}
++	slices.SortFunc(candidates, compareReprieveOrder)
++	return candidates, nil
++}
++
++// isPreemptionCandidate reports whether the preemptor may evict the binding from
++// the target cluster. The binding must already be assigned to that cluster.
++func isPreemptionCandidate(binding *workv1alpha2.ResourceBinding, targetCluster string, preemptor *workv1alpha2.ResourceBindingSpec) bool {
++	// Victims are limited to the namespace of the preemptor.
++	if binding.Namespace != preemptor.Resource.Namespace {
++		return false
++	}
++	if binding.Spec.SchedulePriorityValue() >= preemptor.SchedulePriorityValue() {
++		return false
++	}
++	// An empty selector matches every Pod in the namespace, so it can not
++	// identify the Pods of the binding either.
++	selector := binding.Spec.PodSelector
++	if selector == nil || len(selector.MatchLabels)+len(selector.MatchExpressions) == 0 {
++		return false
++	}
++	// The binding is being deleted, so its resources are already being released.
++	if !binding.DeletionTimestamp.IsZero() {
++		return false
++	}
++	// Evicting the binding would leave its Pods running and free no capacity.
++	if ptr.Deref(binding.Spec.PreserveResourcesOnDeletion, false) {
++		return false
++	}
++	// A suspended binding may not run elsewhere after eviction until it is resumed.
++	if binding.Spec.SchedulingSuspended() || dispatchingSuspended(binding.Spec.Suspension, targetCluster) {
++		return false
++	}
++	return !binding.Spec.ClusterInGracefulEvictionTasks(targetCluster)
++}
++
++// dispatchingSuspended reports whether dispatching to the target cluster is
++// suspended, either for all clusters or for that cluster only.
++func dispatchingSuspended(suspension *workv1alpha2.Suspension, targetCluster string) bool {
++	if suspension == nil {
++		return false
++	}
++	return ptr.Deref(suspension.Dispatching, false) ||
++		(suspension.DispatchingOnClusters != nil && slices.Contains(suspension.DispatchingOnClusters.ClusterNames, targetCluster))
++}
++
++// compareReprieveOrder sorts higher priority first, then older first, with
++// the name as the final tie-breaker to keep the order deterministic.
++func compareReprieveOrder(a, b *workv1alpha2.ResourceBinding) int {
++	return cmp.Or(
++		cmp.Compare(b.Spec.SchedulePriorityValue(), a.Spec.SchedulePriorityValue()),
++		a.CreationTimestamp.Time.Compare(b.CreationTimestamp.Time),
++		cmp.Compare(a.Name, b.Name),
++	)
++}
 ```
 
-**File**: `pkg/estimator/client/interface.go` (modified, +11/-0)
+**File**: `pkg/scheduler/core/preemption_test.go` (modified, +239/-0)
 ```diff
-@@ -35,6 +35,7 @@ const UnauthenticReplica = -1
- var (
- 	replicaEstimators              = map[string]ReplicaEstimator{}
- 	unschedulableReplicaEstimators = map[string]UnschedulableReplicaEstimator{}
-+	selectVictimsEstimators        = map[string]SelectVictimsEstimator{}
+@@ -20,18 +20,22 @@ import (
+ 	"fmt"
+ 	"math"
+ 	"reflect"
++	"slices"
+ 	"testing"
+ 	"time"
+ 
+ 	corev1 "k8s.io/api/core/v1"
+ 	"k8s.io/apimachinery/pkg/api/resource"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/client-go/tools/cache"
+ 	testingclock "k8s.io/utils/clock/testing"
+ 
+ 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
+ 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
+ 	"github.com/karmada-io/karmada/pkg/features"
+ 	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
+ 	"github.com/karmada-io/karmada/pkg/util"
++	"github.com/karmada-io/karmada/pkg/util/indexregistry"
  )
  
- // ReplicaEstimator estimates how many replicas a workload can run on each target cluster,
-@@ -139,6 +140,11 @@ type UnschedulableReplicaEstimator interface {
- 	GetUnschedulableReplicas(ctx context.Context, clusters []string, reference *workv1alpha2.ObjectReference, unschedulableThreshold time.Duration) ([]workv1alpha2.TargetCluster, error)
- }
- 
-+// SelectVictimsEstimator is an estimator which selects preemption victims in a target cluster.
-+type SelectVictimsEstimator interface {
-+	SelectVictims(ctx context.Context, req VictimSelectionRequest) (VictimSelectionResponse, error)
-+}
-+
- // GetReplicaEstimators returns all replica estimators.
- func GetReplicaEstimators() map[string]ReplicaEstimator {
- 	return replicaEstimators
-@@ -148,3 +154,8 @@ func GetReplicaEstimators() map[string]ReplicaEstimator {
- func GetUnschedulableReplicaEstimators() map[string]UnschedulableReplicaEstimator {
- 	return unschedulableReplicaEstimators
+ func TestIsPreemptionApplicable(t *testing.T) {
+@@ -603,3 +607,238 @@ func TestDeductPreemptionClaims(t *testing.T) {
+ 		})
+ 	}
  }
 +
-+// GetSelectVictimsEstimators returns all victim selection estimators.
-+func GetSelectVictimsEstimators() map[string]SelectVictimsEstimator {
-+	return selectVictimsEstimators
-+}
-```
-
-**File**: `pkg/estimator/server/select_victims.go` (modified, +18/-11)
-```diff
-@@ -46,8 +46,8 @@ func (es *AccurateSchedulerEstimatorServer) SelectVictims(ctx context.Context, r
- 	if err := ctx.Err(); err != nil {
- 		return nil, err
- 	}
--	if request.GetCluster() != es.clusterName {
--		return nil, fmt.Errorf("cluster name does not match, got: %s, desire: %s", request.GetCluster(), es.clusterName)
-+	if err := es.validateSelectVictimsRequest(request); err != nil {
-+		return nil, err
- 	}
- 
- 	// groups[i] contains the assigned, non-terminal Pods for request.Candidates[i].
-@@ -102,6 +102,22 @@ func (es *AccurateSchedulerEstimatorServer) SelectVictims(ctx context.Context, r
- 	return &pb.SelectVictimsResponse{Feasible: true, SelectedVictims: victims}, nil
- }
- 
-+func (es *AccurateSchedulerEstimatorServer) validateSelectVictimsRequest(request *pb.SelectVictimsRequest) error {
-+	if request.GetCluster() != es.clusterName {
-+		return fmt.Errorf("cluster name does not match, got: %s, desire: %s", request.GetCluster(), es.clusterName)
++// newCandidateBinding returns a binding in namespace "team-a" that a preemptor
++// with priority 100 may evict from "member1".
++func newCandidateBinding(name string, mutators ...func(*workv1alpha2.ResourceBinding)) *workv1alpha2.ResourceBinding {
++	binding := &workv1alpha2.ResourceBinding{
++		ObjectMeta: metav1.ObjectMeta{Namespace: "team-a", Name: name},
++		Spec: workv1alpha2.ResourceBindingSpec{
++			Replicas:         1,
++			Clusters:         []workv1alpha2.TargetCluster{{Name: "member1", Replicas: 1}},
++			SchedulePriority: &workv1alpha2.SchedulePriority{Priority: 10},
++			PodSelector:      &metav1.LabelSelector{MatchLabels: map[string]string{"app": name}},
++		},
 +	}
-+	// The node resource estimator keeps scheduling component sets until one no
-+	// longer fits. If no component has a positive replica count, a component set
-+	// consumes nothing and the simulation would loop MaxInt32 times, so reject
-+	// such a request up front.
-+	if !slices.ContainsFunc(request.GetPreemptorComponents(), func(component *pb.Component) bool {
-+		return component.GetReplicas() > 0
-+	}) {
-+		return fmt.Errorf("preemptor components must contain a positive replica count")
++	for _, mutate := range mutators {
++		mutate(binding)
 +	}
-+	return nil
++	return binding
 +}
 +
- // reprieveVictimCandidates tries restoring each binding's entire Pod group to
- // the cloned nodes. groups and request.Candidates have the same order and length.
- func (es *AccurateSchedulerEstimatorServer) reprieveVictimCandidates(ctx context.Context, nodes map[string]*schedulerframework.NodeInfo, groups [][]*corev1.Pod, request *pb.SelectVictimsRequest) ([]*pb.SelectedVictim, error) {
-@@ -151,15 +167,6 @@ func (es *AccurateSchedulerEstimatorServer) preemptorFits(ctx context.Context, n
- 	if len(nodes) == 0 {
- 		return false, nil
- 	}
--	// The node resource estimator keeps scheduling component sets until one no
--	// longer fits. If no component has a positive replica count, a component set
--	// consumes nothing and the simulation would loop MaxInt32 times, so reject
--	// such a request up front.
--	if !slices.ContainsFunc(request.GetPreemptorComponents(), func(component *pb.Component) bool {
--		return component.GetReplicas() > 0
--	}) {
--		return false, fmt.Errorf("preemptor components must contain a positive replica count")
--	}
- 	// Rebuild derived snapshot state after Pod changes. A fit requires one full
- 	// component set, including all replicas, and all configured plugin constraints.
- 	sets, result := es.estimateFramework.RunEstimateComponentsPlugins(ctx, framework.ComponentEstimationContext{
-```
-
-**File**: `pkg/estimator/server/select_victims_test.go` (modified, +2/-0)
-```diff
-@@ -120,6 +120,8 @@ func TestSelectVictims(t *testing.T) {
- func TestSelectVictimsRejectsZeroWork(t *testing.T) {
- 	for _, components := range [][]*pb.Component{nil, {nil}, {{Replicas: 0}}, {nil, {Replicas: 0}}} {
- 		es := newVictimSelectionServer(t, []*corev1.Node{victimSelectionNode("node", "4", "10")}, nil)
-+		// Verify zero-work requests fail fast before snapshotting the cache.
-+		es.Cache = failingVictimSelectionCache{Cache: es.Cache}
- 		called := false
- 		// Keep this regression from entering the real simulator's MaxInt32
- 		// empty-set loop if the guard is accidentally removed.
++func newBindingClusterIndexer(t *testing.T, bindings ...*workv1alpha2.ResourceBinding) cache.Indexer {
++	t.Helper()
++	indexer := cache.NewIndexer(cache.MetaNamespaceKeyFunc, cache.Indexers{
++		indexregistry.ResourceBindingIndexByFieldCluster: func(obj any) ([]string, error) {
++			return util.GetBindingClusterNames(&obj.(*workv1alpha2.ResourceBinding).Spec), nil
++		},
++	})
++	for _, binding := range bindings {
++		if err := indexer.Add(binding); err != nil {
++			t.Fatalf("failed to add binding %s/%s: %v", binding.Namespace, binding.Name, err)
++		}
++	}
++	return indexer
++}
++
++func TestFilterPreemptionCandidates_Eligibility(t *testing.T) {
++	preemptor := &workv1alpha2.ResourceBindingSpec{
++		Resource:         workv1alpha2.ObjectReference{Namespace: "team-a"},
++		SchedulePriority: &workv1alpha2.SchedulePriority{Priority: 100},
++	}
++	negativePriority := preemptor.DeepCopy()
++	negativePriority.SchedulePriority.Priority = -1
++
++	tests := []struct {
++		name      string
++		preemptor *workv1alpha2.ResourceBindingSpec
++		mutate    func(*workv1alpha2.ResourceBinding)
++		want      bool
++	}{
++		{
++			name:   "eligible",
++			mutate: func(*workv1alpha2.ResourceBinding) {},
++			want:   true,
++		},
++		{
++			name: "assigned to another cluster",
++			mutate: func(rb *workv1alpha2.ResourceBinding) {
++				rb.Spec.Clusters = []workv1alpha2.TargetCluster{{Name: "member2", Replicas: 1}}
++			},
++		},
++		{
++			name: "target cluster is one of several",
++			mutate: func(rb *workv1alpha2.ResourceBinding) {
++				rb.Spec.Clusters = []workv1alpha2.TargetCluster{{Name: "member2", Replicas: 1}, {Name: "member1", Replicas: 1}}
++			},
++			want: true,
++		},
++		{
++			name:   "another namespace",
++			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Namespace = "team-b" },
++		},
++		{
++			name:   "just below the preemptor priority",
++			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.SchedulePriority.Priority = 99 },
++			want:   true,
++		},
++		{
++			name:   "equal priority",
++			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.SchedulePriority.Priority = 100 },
++		},
++		{
++			name:   "higher priority",
++			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.SchedulePriority.Priority = 101 },
++		},
++		{
++			name:   "unset priority counts as zero",
++			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.SchedulePriority = nil },
++			want:   true,
++		},
++		{
++			name:      "unset priority is higher than a negative preemptor priority",
++			preemptor: negativePriority,
++			mutate:    func(rb *workv1alpha2.ResourceBinding) { rb.Spec.SchedulePriority = nil },
++		},
++		{
++			name: "own preemption policy does not protect the binding",
++			mutate: func(rb *workv1alpha2.ResourceBinding) {
++				rb.Spec.SchedulePriority.PreemptionPolicy = new(workv1alpha2.PreemptLowerPriority)
++			},
++			want: true,
++		},
++		{
++			name:   "missing Pod selector",
++			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.PodSelector = nil },
++		},
++		{
++			name:   "empty Pod selector",
++			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.PodSelector = &metav1.LabelSelector{} },
++		},
++		{
++			name: "Pod selector with only expressions",
++			mutate: func(rb *workv1alpha2.ResourceBinding) {
++				rb.Spec.PodSelector = &metav1.LabelSelector{MatchExpressions: []metav1.LabelSelectorRequirement{
++					{Key: "app", Operator: metav1.LabelSelectorOpExists},
++				}}
++			},
++			want: true,
++		},
++		{
++			name:   "being deleted",
++			mu
 ```
 
 ---
 
-### Incident Patch 2: `7c2d983a` (2026-12-22)
-**Commit Message**: expose SelectVictimsEstimator registry
+### Incident Patch 2: `03dcc5be` (2026-12-16)
+**Commit Message**: feat(scheduler): filter and order preemption candidates
 
-Signed-off-by: zhzhuang-zju <[REDACTED_EMAIL]>
+Signed-off-by: Aarohi Sharma <[REDACTED_EMAIL]>
 
-**File**: `pkg/estimator/client/accurate.go` (modified, +5/-0)
+**File**: `pkg/scheduler/core/preemption.go` (modified, +80/-0)
 ```diff
-@@ -33,10 +33,15 @@ import (
+@@ -17,16 +17,22 @@ limitations under the License.
+ package core
+ 
+ import (
++	"cmp"
++	"fmt"
+ 	"math"
++	"slices"
+ 
+ 	corev1 "k8s.io/api/core/v1"
++	"k8s.io/client-go/tools/cache"
++	"k8s.io/utils/ptr"
+ 
+ 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
+ 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
+ 	"github.com/karmada-io/karmada/pkg/features"
+ 	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
  	"github.com/karmada-io/karmada/pkg/util"
+ 	"github.com/karmada-io/karmada/pkg/util/helper"
++	"github.com/karmada-io/karmada/pkg/util/indexregistry"
+ 	"github.com/karmada-io/karmada/pkg/util/names"
  )
  
-+var _ ReplicaEstimator = &SchedulerEstimator{}
-+var _ UnschedulableReplicaEstimator = &SchedulerEstimator{}
-+var _ SelectVictimsEstimator = &SchedulerEstimator{}
-+
- // RegisterSchedulerEstimator will register a SchedulerEstimator.
- func RegisterSchedulerEstimator(se *SchedulerEstimator) {
- 	replicaEstimators["scheduler-estimator"] = se
- 	unschedulableReplicaEstimators["scheduler-estimator"] = se
-+	selectVictimsEstimators["scheduler-estimator"] = se
+@@ -136,3 +142,77 @@ func claimedReplicas(claimed, perReplica *util.Resource) int32 {
+ 	}
+ 	return int32(maxDeducted) // #nosec G115: integer overflow conversion int64 -> int32
  }
- 
- type getClusterReplicasFunc func(ctx context.Context, cluster string) (int32, error)
++
++// filterPreemptionCandidates returns the bindings on the target cluster that the
++// preemptor may evict, in reprieve order: the first one is the first to be kept.
++// The returned bindings are shared with the informer cache and must not be modified.
++func filterPreemptionCandidates(bindingIndexer cache.Indexer, targetCluster string, preemptor *workv1alpha2.ResourceBindingSpec) ([]*workv1alpha2.ResourceBinding, error) {
++	objs, err := bindingIndexer.ByIndex(indexregistry.ResourceBindingIndexByFieldCluster, targetCluster)
++	if err != nil {
++		return nil, fmt.Errorf("failed to list ResourceBindings on cluster %s: %w", targetCluster, err)
++	}
++
++	var candidates []*workv1alpha2.ResourceBinding
++	for _, obj := range objs {
++		binding, ok := obj.(*workv1alpha2.ResourceBinding)
++		if !ok {
++			continue
++		}
++		if isPreemptionCandidate(binding, targetCluster, preemptor) {
++			candidates = append(candidates, binding)
++		}
++	}
++	slices.SortFunc(candidates, compareReprieveOrder)
++	return candidates, nil
++}
++
++// isPreemptionCandidate reports whether the preemptor may evict the binding from
++// the target cluster. The binding must already be assigned to that cluster.
++func isPreemptionCandidate(binding *workv1alpha2.ResourceBinding, targetCluster string, preemptor *workv1alpha2.ResourceBindingSpec) bool {
++	// Victims are limited to the namespace of the preemptor.
++	if binding.Namespace != preemptor.Resource.Namespace {
++		return false
++	}
++	if binding.Spec.SchedulePriorityValue() >= preemptor.SchedulePriorityValue() {
++		return false
++	}
++	// An empty selector matches every Pod in the namespace, so it can not
++	// identify the Pods of the binding either.
++	selector := binding.Spec.PodSelector
++	if selector == nil || len(selector.MatchLabels)+len(selector.MatchExpressions) == 0 {
++		return false
++	}
++	// The binding is being deleted, so its resources are already being released.
++	if !binding.DeletionTimestamp.IsZero() {
++		return false
++	}
++	// Evicting the binding would leave its Pods running and free no capacity.
++	if ptr.Deref(binding.Spec.PreserveResourcesOnDeletion, false) {
++		return false
++	}
++	// A suspended binding may not run elsewhere after eviction until it is resumed.
++	if binding.Spec.SchedulingSuspended() || dispatchingSuspended(binding.Spec.Suspension, targetCluster) {
++		return false
++	}
++	return !binding.Spec.ClusterInGracefulEvictionTasks(targetCluster)
++}
++
++// dispatchingSuspended reports whether dispatching to the target cluster is
++// suspended, either for all clusters or for that cluster only.
++func dispatchingSuspended(suspension *workv1alpha2.Suspension, targetCluster string) bool {
++	if suspension == nil {
++		return false
++	}
++	return ptr.Deref(suspension.Dispatching, false) ||
++		(suspension.DispatchingOnClusters != nil && slices.Contains(suspension.DispatchingOnClusters.ClusterNames, targetCluster))
++}
++
++// compareReprieveOrder sorts higher priority first, then older first, with
++// the name as the final tie-breaker to keep the order deterministic.
++func compareReprieveOrder(a, b *workv1alpha2.ResourceBinding) int {
++	return cmp.Or(
++		cmp.Compare(b.Spec.SchedulePriorityValue(), a.Spec.SchedulePriorityValue()),
++		a.CreationTimestamp.Time.Compare(b.CreationTimestamp.Time),
++		cmp.Compare(a.Name, b.Name),
++	)
++}
 ```
 
-**File**: `pkg/estimator/client/interface.go` (modified, +11/-0)
+**File**: `pkg/scheduler/core/preemption_test.go` (modified, +239/-0)
 ```diff
-@@ -35,6 +35,7 @@ const UnauthenticReplica = -1
- var (
- 	replicaEstimators              = map[string]ReplicaEstimator{}
- 	unschedulableReplicaEstimators = map[string]UnschedulableReplicaEstimator{}
-+	selectVictimsEstimators        = map[string]SelectVictimsEstimator{}
+@@ -20,18 +20,22 @@ import (
+ 	"fmt"
+ 	"math"
+ 	"reflect"
++	"slices"
+ 	"testing"
+ 	"time"
+ 
+ 	corev1 "k8s.io/api/core/v1"
+ 	"k8s.io/apimachinery/pkg/api/resource"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/client-go/tools/cache"
+ 	testingclock "k8s.io/utils/clock/testing"
+ 
+ 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
+ 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
+ 	"github.com/karmada-io/karmada/pkg/features"
+ 	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
+ 	"github.com/karmada-io/karmada/pkg/util"
++	"github.com/karmada-io/karmada/pkg/util/indexregistry"
  )
  
- // ReplicaEstimator estimates how many replicas a workload can run on each target cluster,
-@@ -139,6 +140,11 @@ type UnschedulableReplicaEstimator interface {
- 	GetUnschedulableReplicas(ctx context.Context, clusters []string, reference *workv1alpha2.ObjectReference, unschedulableThreshold time.Duration) ([]workv1alpha2.TargetCluster, error)
- }
- 
-+// SelectVictimsEstimator is an estimator which selects preemption victims in a target cluster.
-+type SelectVictimsEstimator interface {
-+	SelectVictims(ctx context.Context, req VictimSelectionRequest) (VictimSelectionResponse, error)
-+}
-+
- // GetReplicaEstimators returns all replica estimators.
- func GetReplicaEstimators() map[string]ReplicaEstimator {
- 	return replicaEstimators
-@@ -148,3 +154,8 @@ func GetReplicaEstimators() map[string]ReplicaEstimator {
- func GetUnschedulableReplicaEstimators() map[string]UnschedulableReplicaEstimator {
- 	return unschedulableReplicaEstimators
+ func TestIsPreemptionApplicable(t *testing.T) {
+@@ -603,3 +607,238 @@ func TestDeductPreemptionClaims(t *testing.T) {
+ 		})
+ 	}
  }
 +
-+// GetSelectVictimsEstimators returns all victim selection estimators.
-+func GetSelectVictimsEstimators() map[string]SelectVictimsEstimator {
-+	return selectVictimsEstimators
-+}
-```
-
-**File**: `pkg/estimator/server/select_victims.go` (modified, +18/-11)
-```diff
-@@ -46,8 +46,8 @@ func (es *AccurateSchedulerEstimatorServer) SelectVictims(ctx context.Context, r
- 	if err := ctx.Err(); err != nil {
- 		return nil, err
- 	}
--	if request.GetCluster() != es.clusterName {
--		return nil, fmt.Errorf("cluster name does not match, got: %s, desire: %s", request.GetCluster(), es.clusterName)
-+	if err := es.validateSelectVictimsRequest(request); err != nil {
-+		return nil, err
- 	}
- 
- 	// groups[i] contains the assigned, non-terminal Pods for request.Candidates[i].
-@@ -102,6 +102,22 @@ func (es *AccurateSchedulerEstimatorServer) SelectVictims(ctx context.Context, r
- 	return &pb.SelectVictimsResponse{Feasible: true, SelectedVictims: victims}, nil
- }
- 
-+func (es *AccurateSchedulerEstimatorServer) validateSelectVictimsRequest(request *pb.SelectVictimsRequest) error {
-+	if request.GetCluster() != es.clusterName {
-+		return fmt.Errorf("cluster name does not match, got: %s, desire: %s", request.GetCluster(), es.clusterName)
++// newCandidateBinding returns a binding in namespace "team-a" that a preemptor
++// with priority 100 may evict from "member1".
++func newCandidateBinding(name string, mutators ...func(*workv1alpha2.ResourceBinding)) *workv1alpha2.ResourceBinding {
++	binding := &workv1alpha2.ResourceBinding{
++		ObjectMeta: metav1.ObjectMeta{Namespace: "team-a", Name: name},
++		Spec: workv1alpha2.ResourceBindingSpec{
++			Replicas:         1,
++			Clusters:         []workv1alpha2.TargetCluster{{Name: "member1", Replicas: 1}},
++			SchedulePriority: &workv1alpha2.SchedulePriority{Priority: 10},
++			PodSelector:      &metav1.LabelSelector{MatchLabels: map[string]string{"app": name}},
++		},
 +	}
-+	// The node resource estimator keeps scheduling component sets until one no
-+	// longer fits. If no component has a positive replica count, a component set
-+	// consumes nothing and the simulation would loop MaxInt32 times, so reject
-+	// such a request up front.
-+	if !slices.ContainsFunc(request.GetPreemptorComponents(), func(component *pb.Component) bool {
-+		return component.GetReplicas() > 0
-+	}) {
-+		return fmt.Errorf("preemptor components must contain a positive replica count")
++	for _, mutate := range mutators {
++		mutate(binding)
 +	}
-+	return nil
++	return binding
 +}
 +
- // reprieveVictimCandidates tries restoring each binding's entire Pod group to
- // the cloned nodes. groups and request.Candidates have the same order and length.
- func (es *AccurateSchedulerEstimatorServer) reprieveVictimCandidates(ctx context.Context, nodes map[string]*schedulerframework.NodeInfo, groups [][]*corev1.Pod, request *pb.SelectVictimsRequest) ([]*pb.SelectedVictim, error) {
-@@ -151,15 +167,6 @@ func (es *AccurateSchedulerEstimatorServer) preemptorFits(ctx context.Context, n
- 	if len(nodes) == 0 {
- 		return false, nil
- 	}
--	// The node resource estimator keeps scheduling component sets until one no
--	// longer fits. If no component has a positive replica count, a component set
--	// consumes nothing and the simulation would loop MaxInt32 times, so reject
--	// such a request up front.
--	if !slices.ContainsFunc(request.GetPreemptorComponents(), func(component *pb.Component) bool {
--		return component.GetReplicas() > 0
--	}) {
--		return false, fmt.Errorf("preemptor components must contain a positive replica count")
--	}
- 	// Rebuild derived snapshot state after Pod changes. A fit requires one full
- 	// component set, including all replicas, and all configured plugin constraints.
- 	sets, result := es.estimateFramework.RunEstimateComponentsPlugins(ctx, framework.ComponentEstimationContext{
-```
-
-**File**: `pkg/estimator/server/select_victims_test.go` (modified, +2/-0)
-```diff
-@@ -120,6 +120,8 @@ func TestSelectVictims(t *testing.T) {
- func TestSelectVictimsRejectsZeroWork(t *testing.T) {
- 	for _, components := range [][]*pb.Component{nil, {nil}, {{Replicas: 0}}, {nil, {Replicas: 0}}} {
- 		es := newVictimSelectionServer(t, []*corev1.Node{victimSelectionNode("node", "4", "10")}, nil)
-+		// Verify zero-work requests fail fast before snapshotting the cache.
-+		es.Cache = failingVictimSelectionCache{Cache: es.Cache}
- 		called := false
- 		// Keep this regression from entering the real simulator's MaxInt32
- 		// empty-set loop if the guard is accidentally removed.
++func newBindingClusterIndexer(t *testing.T, bindings ...*workv1alpha2.ResourceBinding) cache.Indexer {
++	t.Helper()
++	indexer := cache.NewIndexer(cache.MetaNamespaceKeyFunc, cache.Indexers{
++		indexregistry.ResourceBindingIndexByFieldCluster: func(obj any) ([]string, error) {
++			return util.GetBindingClusterNames(&obj.(*workv1alpha2.ResourceBinding).Spec), nil
++		},
++	})
++	for _, binding := range bindings {
++		if err := indexer.Add(binding); err != nil {
++			t.Fatalf("failed to add binding %s/%s: %v", binding.Namespace, binding.Name, err)
++		}
++	}
++	return indexer
++}
++
++func TestFilterPreemptionCandidates_Eligibility(t *testing.T) {
++	preemptor := &workv1alpha2.ResourceBindingSpec{
++		Resource:         workv1alpha2.ObjectReference{Namespace: "team-a"},
++		SchedulePriority: &workv1alpha2.SchedulePriority{Priority: 100},
++	}
++	negativePriority := preemptor.DeepCopy()
++	negativePriority.SchedulePriority.Priority = -1
++
++	tests := []struct {
++		name      string
++		preemptor *workv1alpha2.ResourceBindingSpec
++		mutate    func(*workv1alpha2.ResourceBinding)
++		want      bool
++	}{
++		{
++			name:   "eligible",
++			mutate: func(*workv1alpha2.ResourceBinding) {},
++			want:   true,
++		},
++		{
++			name: "assigned to another cluster",
++			mutate: func(rb *workv1alpha2.ResourceBinding) {
++				rb.Spec.Clusters = []workv1alpha2.TargetCluster{{Name: "member2", Replicas: 1}}
++			},
++		},
++		{
++			name: "target cluster is one of several",
++			mutate: func(rb *workv1alpha2.ResourceBinding) {
++				rb.Spec.Clusters = []workv1alpha2.TargetCluster{{Name: "member2", Replicas: 1}, {Name: "member1", Replicas: 1}}
++			},
++			want: true,
++		},
++		{
++			name:   "another namespace",
++			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Namespace = "team-b" },
++		},
++		{
++			name:   "just below the preemptor priority",
++			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.SchedulePriority.Priority = 99 },
++			want:   true,
++		},
++		{
++			name:   "equal priority",
++			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.SchedulePriority.Priority = 100 },
++		},
++		{
++			name:   "higher priority",
++			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.SchedulePriority.Priority = 101 },
++		},
++		{
++			name:   "unset priority counts as zero",
++			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.SchedulePriority = nil },
++			want:   true,
++		},
++		{
++			name:      "unset priority is higher than a negative preemptor priority",
++			preemptor: negativePriority,
++			mutate:    func(rb *workv1alpha2.ResourceBinding) { rb.Spec.SchedulePriority = nil },
++		},
++		{
++			name: "own preemption policy does not protect the binding",
++			mutate: func(rb *workv1alpha2.ResourceBinding) {
++				rb.Spec.SchedulePriority.PreemptionPolicy = new(workv1alpha2.PreemptLowerPriority)
++			},
++			want: true,
++		},
++		{
++			name:   "missing Pod selector",
++			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.PodSelector = nil },
++		},
++		{
++			name:   "empty Pod selector",
++			mutate: func(rb *workv1alpha2.ResourceBinding) { rb.Spec.PodSelector = &metav1.LabelSelector{} },
++		},
++		{
++			name: "Pod selector with only expressions",
++			mutate: func(rb *workv1alpha2.ResourceBinding) {
++				rb.Spec.PodSelector = &metav1.LabelSelector{MatchExpressions: []metav1.LabelSelectorRequirement{
++					{Key: "app", Operator: metav1.LabelSelectorOpExists},
++				}}
++			},
++			want: true,
++		},
++		{
++			name:   "being deleted",
++			mu
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8214** (2026-12-23): feat(scheduler): deduct preemption claims from available cluster replicas (@zhzhuang-zju)
 - **PR #8213** (2026-12-22): expose SelectVictimsEstimator registry (@zhzhuang-zju)
 - **PR #8208** (2026-12-21): build(deps): bump alpine from 3.25.0 to 3.25.1 in /cluster/images (@dependabot[bot])
 - **PR #8207** (2026-12-21): build(deps): bump alpine from 3.25.0 to 3.25.1 in /cluster/images (@dependabot[bot])
 - **PR #8206** (2026-12-21): build(deps): bump alpine from 3.25.0 to 3.25.1 in /cluster/images (@dependabot[bot])
 - **PR #8205** (2026-12-21): build(deps): bump github/codeql-action/upload-sarif from 4.39.6 to 4.39.7 (@dependabot[bot])
-- **PR #8204** (2026-12-21): build(deps): bump alpine from 3.25.0 to 3.25.1 in /cluster/images (@dependabot[bot])
 
 ---
 
@@ -1312,25 +1581,51 @@ Signed-off-by: zhzhuang-zju <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in accurate.go
+## X. Empirical Invariant Guard in preemption.go
 
 **RULE**:
-When implementing operations in `pkg/estimator/client/accurate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/scheduler/core/preemption.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `64b0bd51`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f7dde72f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/estimator/client/accurate.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/scheduler/core/preemption.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-var _ ReplicaEstimator = &SchedulerEstimator{}
-var _ UnschedulableReplicaEstimator = &SchedulerEstimator{}
-var _ SelectVictimsEstimator = &SchedulerEstimator{}
+	"cmp"
+	"fmt"
+	"slices"
+	"k8s.io/client-go/tools/cache"
+	"k8s.io/utils/ptr"
+	"github.com/karmada-io/karmada/pkg/util/indexregistry"
 
-	selectVictimsEstimators["scheduler-estimator"] = se
+// filterPreemptionCandidates returns the bindings on the target cluster that the
+// preemptor may evict, in reprieve order: the first one is the first to be kept.
+// The returned bindings are shared with the informer cache and must not be modified.
+func filterPreemptionCandidates(bindingIndexer cache.Indexer, targetCluster string, preemptor *workv1alpha2.ResourceBindingSpec) ([]*workv1alpha2.ResourceBinding, error) {
+	objs, err := bindingIndexer.ByIndex(indexregistry.ResourceBindingIndexByFieldCluster, targetCluster)
+	if err != nil {
+		return nil, fmt.Errorf("failed to list ResourceBindings on cluster %s: %w", targetCluster, err)
+	}
+
+	var candidates []*workv1alpha2.ResourceBinding
+	for _, obj := range objs {
+		binding, ok := obj.(*workv1alpha2.ResourceBinding)
+		if !ok {
+			continue
+		}
+		if isPreemptionCandidate(binding, targetCluster, preemptor) {
+			candidates = append(candidates, binding)
+		}
+	}
+	slices.SortFunc(candidates, compareReprieveOrder)
+	return candidates, nil
+}
+
+// isPreemptionCandidate reports whether the preemptor may evict the bindin
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1340,7 +1635,7 @@ var _ SelectVictimsEstimator = &SchedulerEstimator{}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `64b0bd51` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f7dde72f` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

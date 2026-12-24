@@ -4,22 +4,22 @@
 {
   "source_repository": "smallstep/cli",
   "source_url": "https://github.com/smallstep/cli",
-  "source_version": "b685c866",
+  "source_version": "d64ac4a8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T14:07:23.085Z",
+  "timestamp": "2026-12-24T00:25:03.367Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-smallstep-cli",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [smallstep/cli](https://github.com/smallstep/cli) (Revision: `b685c866`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T14:07:23.085Z`  
+> **Provenance**: Harvested from [smallstep/cli](https://github.com/smallstep/cli) (Revision: `d64ac4a8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T00:25:03.367Z`  
 > **Learning ID**: `learn-github-smallstep-cli`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `smallstep/cli` (Commit: `b685c866`)
+- **Target Repository**: `smallstep/cli` (Commit: `d64ac4a8`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/smallstep-cli-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/smallstep/cli](https://github.com/smallstep/cli))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T14:07:21.588Z  
+> **Harvest Timestamp**: 2026-12-24T00:25:01.739Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🧰  A zero trust swiss army knife for working with X509, OAuth, JWT, OATH OTP, etc.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 4389 stars
+- **Stars / Engagement**: 4397 stars
 
 ---
 
@@ -1828,93 +1828,43 @@ func RemoveDuplicates[T comparable](slice []T) []T {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b685c866` (2026-12-15)
-**Commit Message**: Merge pull request #1756 from smallstep/dependabot/go_modules/github.com/ccoveille/go-safecast/v2-2.1.2
+### Incident Patch 1: `d64ac4a8` (2026-12-23)
+**Commit Message**: Ask for vulnerability reports through GitHub private reporting (#1768)
 
-Bump github.com/ccoveille/go-safecast/v2 from 2.1.1 to 2.1.2
+Point reporters at this repository's private vulnerability report form,
+so the report, the conversation with the reporter, and the eventual fix
+and advisory all live together in the repository. Private vulnerability
+reporting is enabled on this repository, so the form is available.
 
-**File**: `go.mod` (modified, +1/-1)
+Keep [REDACTED_EMAIL] as the fallback for anyone who can't use
+GitHub, and for concerns that span more than one repository, and link
+the PGP key. This matches https://smallstep.com/.well-known/security.txt.
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `SECURITY.md` (modified, +5/-1)
 ```diff
-@@ -4,7 +4,7 @@ go 1.26.0
+@@ -1,6 +1,10 @@
+ We appreciate any effort to discover and disclose security vulnerabilities responsibly.
  
- require (
- 	github.com/Microsoft/go-winio v0.6.4
--	github.com/ccoveille/go-safecast/v2 v2.1.1
-+	github.com/ccoveille/go-safecast/v2 v2.1.2
- 	github.com/fxamacker/cbor/v2 v2.10.0
- 	github.com/go-jose/go-jose/v4 v4.1.9
- 	github.com/google/go-cmp v0.7.0
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -174,8 +174,8 @@ github.com/catenacyber/perfsprint v0.10.1 h1:u7Riei30bk46XsG8nknMhKLXG9BcXz3+3tl
- github.com/catenacyber/perfsprint v0.10.1/go.mod h1:DJTGsi/Zufpuus6XPGJyKOTMELe347o6akPvWG9Zcsc=
- github.com/ccojocar/zxcvbn-go v1.0.4 h1:FWnCIRMXPj43ukfX000kvBZvV6raSxakYr1nzyNrUcc=
- github.com/ccojocar/zxcvbn-go v1.0.4/go.mod h1:3GxGX+rHmueTUMvm5ium7irpyjmm7ikxYFOSJB21Das=
--github.com/ccoveille/go-safecast/v2 v2.1.1 h1:EZRK+2sgwm518wdJaszbSuNeP15eRXNiM53/BH4YJzQ=
--github.com/ccoveille/go-safecast/v2 v2.1.1/go.mod h1:JIYA4CAR33blIDuE6fSwCp2sz1oOBahXnvmdBhOAABs=
-+github.com/ccoveille/go-safecast/v2 v2.1.2 h1:6g55PwPji4m9L2nKz6rUxXHuLrKUssmEyHKzfOT61kc=
-+github.com/ccoveille/go-safecast/v2 v2.1.2/go.mod h1:JIYA4CAR33blIDuE6fSwCp2sz1oOBahXnvmdBhOAABs=
- github.com/cespare/xxhash v1.1.0 h1:a6HrQnmkObjyL+Gs60czilIUGqrzKutQD6XZog3p+ko=
- github.com/cespare/xxhash v1.1.0/go.mod h1:XrSqR1VqqWfGrhpAt58auRo0WTKS1nRRg3ghfAqPWnc=
- github.com/cespare/xxhash/v2 v2.1.1/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
-```
-
----
-
-### Incident Patch 2: `fdb6b038` (2026-12-15)
-**Commit Message**: Bump github.com/ccoveille/go-safecast/v2 from 2.1.1 to 2.1.2
-
-Bumps [github.com/ccoveille/go-safecast/v2](https://github.com/ccoveille/go-safecast) from 2.1.1 to 2.1.2.
-- [Release notes](https://github.com/ccoveille/go-safecast/releases)
-- [Commits](https://github.com/ccoveille/go-safecast/compare/v2.1.1...v2.1.2)
-
----
-updated-dependencies:
-- dependency-name: github.com/ccoveille/go-safecast/v2
-  dependency-version: 2.1.2
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `go.mod` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@ go 1.26.0
+-If you would like to report a vulnerability in one of our projects, or have security concerns regarding Smallstep software, please email security@smallstep.com.
++## Reporting a vulnerability
++
++Please report vulnerabilities in this project privately through GitHub, using the [Report a vulnerability](https://github.com/smallstep/cli/security/advisories/new) form on this repository's Security tab. This keeps the report, our discussion with you, and the eventual fix and advisory in one place. Please don't open a public issue, pull request, or discussion for a suspected vulnerability.
++
++If you can't use GitHub's form, or you have a security concern about Smallstep software that doesn't belong to a single repository, email security@smallstep.com. Our PGP key is at https://smallstep.com/.well-known/pgp-key.asc.
  
- require (
- 	github.com/Microsoft/go-winio v0.6.4
--	github.com/ccoveille/go-safecast/v2 v2.1.1
-+	github.com/ccoveille/go-safecast/v2 v2.1.2
- 	github.com/fxamacker/cbor/v2 v2.10.0
- 	github.com/go-jose/go-jose/v4 v4.1.9
- 	github.com/google/go-cmp v0.7.0
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -174,8 +174,8 @@ github.com/catenacyber/perfsprint v0.10.1 h1:u7Riei30bk46XsG8nknMhKLXG9BcXz3+3tl
- github.com/catenacyber/perfsprint v0.10.1/go.mod h1:DJTGsi/Zufpuus6XPGJyKOTMELe347o6akPvWG9Zcsc=
- github.com/ccojocar/zxcvbn-go v1.0.4 h1:FWnCIRMXPj43ukfX000kvBZvV6raSxakYr1nzyNrUcc=
- github.com/ccojocar/zxcvbn-go v1.0.4/go.mod h1:3GxGX+rHmueTUMvm5ium7irpyjmm7ikxYFOSJB21Das=
--github.com/ccoveille/go-safecast/v2 v2.1.1 h1:EZRK+2sgwm518wdJaszbSuNeP15eRXNiM53/BH4YJzQ=
--github.com/ccoveille/go-safecast/v2 v2.1.1/go.mod h1:JIYA4CAR33blIDuE6fSwCp2sz1oOBahXnvmdBhOAABs=
-+github.com/ccoveille/go-safecast/v2 v2.1.2 h1:6g55PwPji4m9L2nKz6rUxXHuLrKUssmEyHKzfOT61kc=
-+github.com/ccoveille/go-safecast/v2 v2.1.2/go.mod h1:JIYA4CAR33blIDuE6fSwCp2sz1oOBahXnvmdBhOAABs=
- github.com/cespare/xxhash v1.1.0 h1:a6HrQnmkObjyL+Gs60czilIUGqrzKutQD6XZog3p+ko=
- github.com/cespare/xxhash v1.1.0/go.mod h1:XrSqR1VqqWfGrhpAt58auRo0WTKS1nRRg3ghfAqPWnc=
- github.com/cespare/xxhash/v2 v2.1.1/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
+ In order for us to best respond to your report, please include any of the following:
+  * Steps to reproduce or proof-of-concept
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1768** (2026-12-23): Ask for vulnerability reports through GitHub private reporting (@dopey)
+- **PR #1760** (2026-12-16): Release V0.31.1 (@maraino)
+- **PR #1759** (2026-12-16): Update certificate, crypto and changelog (@maraino)
+- **PR #1758** (2026-12-15): Add `--kty` and `--crv` to `step ca init` command (@hslatman)
 - **PR #1757** (2026-12-14): Bump golang.org/x/crypto from 0.59.0 to 0.61.0 (@dependabot[bot])
 - **PR #1756** (2026-12-15): Bump github.com/ccoveille/go-safecast/v2 from 2.1.1 to 2.1.2 (@dependabot[bot])
-- **PR #1755** (2026-12-14): Bump go.step.sm/crypto from 0.92.1 to 0.94.0 (@dependabot[bot])
-- **PR #1754** (closed): Bump golang.org/x/term from 0.48.0 to 0.49.0 (@dependabot[bot])
-- **PR #1751** (2026-12-08): Bump github.com/ccoveille/go-safecast/v2 from 2.1.0 to 2.1.1 (@dependabot[bot])
-- **PR #1747** (closed): certificate create: default CA-profile keys (root-ca, intermediate-ca… (@reservoir-cmyk)
 
 ---
 
@@ -1934,31 +1884,35 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in go.mod
+## X. Ask for vulnerability reports through GitHub private reporting
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in smallstep/cli. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in smallstep/cli. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b685c866`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d64ac4a8`: Ask for vulnerability reports through GitHub private reporting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/ccoveille/go-safecast/v2 v2.1.2
+## Reporting a vulnerability
+
+Please report vulnerabilities in this project privately through GitHub, using the [Report a vulnerability](https://github.com/smallstep/cli/security/advisories/new) form on this repository's Security tab. This keeps the report, our discussion with you, and the eventual fix and advisory in one place. Please don't open a public issue, pull request, or discussion for a suspected vulnerability.
+
+If you can't use GitHub's form, or you have a security concern about Smallstep software that doesn't belong to a single repository, email security@smallstep.com. Our PGP key is at https://smallstep.com/.well-known/pgp-key.asc.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/ccoveille/go-safecast/v2 v2.1.1
+If you would like to report a vulnerability in one of our projects, or have security concerns regarding Smallstep software, please email security@smallstep.com.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b685c866` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d64ac4a8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

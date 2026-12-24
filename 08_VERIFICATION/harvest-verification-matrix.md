@@ -21446,3 +21446,7 @@
 | `CYCLE-20261224-3SOH` | `2026-12-24T00:11:35.537Z` | `deepseek-ai/DeepSeek-V4.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md` | Yes (`ef22611e...`) |
 | `CYCLE-20261224-3Z6C` | `2026-12-24T00:11:43.956Z` | `invertase/react-native-firebase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15691` | Yes (`4ebd2431...`) |
 | `CYCLE-20261224-430J` | `2026-12-24T00:11:48.931Z` | `openziti/zrok` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15692` | Yes (`2161f384...`) |
+| `CYCLE-20261224-KUI3` | `2026-12-24T00:24:51.051Z` | `akatz-ai/MiniMax-H3-Character-Swap-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md` | Yes (`6d500f56...`) |
+| `CYCLE-20261224-KWZU` | `2026-12-24T00:24:54.282Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15693` | Yes (`8f1db376...`) |
+| `CYCLE-20261224-L36N` | `2026-12-24T00:25:02.303Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15694` | Yes (`dab069e1...`) |
+| `CYCLE-20261224-L3LA` | `2026-12-24T00:25:02.830Z` | `smallstep/cli` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/smallstep-cli-learnings.md` | Yes (`bacfa031...`) |

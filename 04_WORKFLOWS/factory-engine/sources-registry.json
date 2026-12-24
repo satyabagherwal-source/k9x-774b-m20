@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T00:11:53.249Z",
-    "lastVerified": "2026-12-24T00:11:53.249Z",
+    "lastChecked": "2026-12-24T00:25:06.891Z",
+    "lastVerified": "2026-12-24T00:25:06.891Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -111,9 +111,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-23T23:24:39.207Z",
+    "lastChecked": "2026-12-24T00:25:02.147Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-23T23:24:39.207Z"
+    "lastVerified": "2026-12-24T00:25:02.147Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -375,11 +375,21 @@
     "lastVerified": "2026-12-23T17:09:03.292Z"
   },
   "smallstep-cli": {
-    "name": "cli",
+    "name": "smallstep/cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-23T17:09:05.804Z",
-    "revisionIdentifier": "af04dfbc",
-    "lastVerified": "2026-12-23T17:09:05.804Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-24T00:25:01.739Z",
+    "lastVerified": "2026-12-24T00:25:01.739Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-smallstep-cli",
+    "contentHash": "bacfa0311671f7ac596a174af434b4fe9ca9f02dc06201c010edf81a91631563",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -2253,5 +2263,70 @@
     "lastChecked": "2026-12-24T00:11:43.979Z",
     "revisionIdentifier": "5bca5be7",
     "lastVerified": "2026-12-24T00:11:43.979Z"
+  },
+  "ratatui-ratatui": {
+    "name": "ratatui/ratatui",
+    "officialUrl": "https://github.com/ratatui/ratatui",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-24T00:24:52.331Z",
+    "lastVerified": "2026-12-24T00:24:52.331Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-ratatui-ratatui",
+    "contentHash": "8f1db37637501e497bf66c3f619d3fb495753d1800a8a680e7984e9ffb05c973",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 18,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-akatz-ai-minimax-h3-character-swap-lora": {
+    "name": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
+    "officialUrl": "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T00:24:49.978Z",
+    "lastVerified": "2026-12-24T00:24:49.978Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
+    "contentHash": "6d500f56bfc821c392edce65f5eb430e983b71ac4218bbd9dae817ad4bb3d162",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "wix-detox": {
+    "name": "Detox",
+    "officialUrl": "https://github.com/wix/Detox",
+    "lastChecked": "2026-12-24T00:24:53.275Z",
+    "revisionIdentifier": "667efcb6",
+    "lastVerified": "2026-12-24T00:24:53.275Z"
+  },
+  "karmada-io-karmada": {
+    "name": "karmada-io/karmada",
+    "officialUrl": "https://github.com/karmada-io/karmada",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-24T00:25:00.324Z",
+    "lastVerified": "2026-12-24T00:25:00.324Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-karmada-io-karmada",
+    "contentHash": "dab069e120c4864145d028922099879d27bc17d2a0b7c30c76ed2a90cd1e2576",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "zilliztech-attu": {
+    "name": "attu",
+    "officialUrl": "https://github.com/zilliztech/attu",
+    "lastChecked": "2026-12-24T00:24:59.639Z",
+    "revisionIdentifier": "d51e1c78",
+    "lastVerified": "2026-12-24T00:24:59.639Z"
   }
 }

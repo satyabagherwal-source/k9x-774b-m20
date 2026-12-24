@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T00:11:59.271Z",
+  "last_updated": "2026-12-24T00:25:14.761Z",
   "total_verified_learnings": 9397,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40297,
+  "total_items": 40301,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114243,9 +114243,9 @@
       "title": "Research & Knowledge Intelligence: akatz-ai/MiniMax-H3-Character-Swap-LoRA Core Invariants",
       "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
       "source_version": "hf-akatz-ai-minimax-h3-character-swap-lora",
-      "content_hash": "45d7acb5795c9b9e5f6bb6cd76961a4baaef0aa96f41adc91a7256219d13c32b",
+      "content_hash": "0b1442d1db735788e377d871b6dd9f8cd3da7abad8711b3f057cc09a27f0eff2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T02:42:41.319Z"
+      "persisted_at": "2026-12-24T00:24:51.465Z"
     },
     "candidate_directive-ecosystem-qa-redact-the-run-result-in-a-step-of-its-own-also-after-a-crash": {
       "item_id": "candidate_directive-ecosystem-qa-redact-the-run-result-in-a-step-of-its-own-also-after-a-crash",
@@ -114303,9 +114303,9 @@
       "title": "Research & Knowledge Intelligence: hf-akatz-ai-minimax-h3-character-swap-lora-learnings Core Invariants",
       "repository": "hf-akatz-ai-minimax-h3-character-swap-lora-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f8535995aad7195bcb4b16de269d5370c0e023d12d25caa9e7df6f427ae6b49",
+      "content_hash": "0d1b4e743c294477a0225e494d310a5c5742d228c42e0e606a9f4cc8e7b25779",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T02:43:32.336Z"
+      "persisted_at": "2026-12-24T00:25:12.754Z"
     },
     "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria",
@@ -286554,8 +286554,8 @@
       "slug": "ratatui-ratatui",
       "platform": "github",
       "source_url": "https://github.com/ratatui/ratatui",
-      "source_version": "87dd4e3b",
-      "content_hash": "ae7d88c1079a2d9e96349222121c6cfac119def107339e9ddb50af67cab6f798",
+      "source_version": "ad88481b",
+      "content_hash": "8f1db37637501e497bf66c3f619d3fb495753d1800a8a680e7984e9ffb05c973",
       "dossier_path": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "promoted_rules": [
@@ -286643,6 +286643,11 @@
           "number": 14732,
           "title": "send only the color that changed",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15693,
+          "title": "build(deps): bump rand from 0.10.4 to 0.10.5",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -286650,7 +286655,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T05:08:22.589Z",
+      "verified_at": "2026-12-24T00:24:53.806Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286692,10 +286697,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "repository": "ratatui/ratatui",
-      "source_version": "87dd4e3b",
-      "content_hash": "6b12daa4cf1bf71a849f842d9f2a5a86a74a0457678d43fe746b154fa1fc6095",
+      "source_version": "ad88481b",
+      "content_hash": "fb786c992fa546fb4c8c6e67750015c1b34d2ed3865ceb8719e90ac5e6d9d478",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T05:08:23.688Z"
+      "persisted_at": "2026-12-24T00:24:55.095Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui",
@@ -286704,10 +286709,10 @@
       "relative_path": "08_VERIFICATION/ratatui-ratatui-verification-protocol-empirical-defect-shield-for-ratatui-ratatu.md",
       "title": "Verification Protocol: Empirical Defect Shield for ratatui/ratatui",
       "repository": "ratatui/ratatui",
-      "source_version": "87dd4e3b",
-      "content_hash": "9b98c62a21e3d7da4644b88a5744bcb9b758536ffe678048acd882ddb7352e96",
+      "source_version": "ad88481b",
+      "content_hash": "b058abef718965d054aab9898c437ac8cf0aeaa81164ca6da3a3efc6cd6f213d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T05:08:24.047Z"
+      "persisted_at": "2026-12-24T00:24:55.425Z"
     },
     "rule-8825": {
       "learning_id": "rule-8825",
@@ -286781,9 +286786,9 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "c1344896cd9ffd335d951e605e715fd2e95712d8ae6de9d97673b31f24f15b55",
+      "content_hash": "bc34b7b24d65c8ac30a77ab151c5f3690cf4adcd41f6f0bd487982829ef2e42d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T05:08:44.120Z"
+      "persisted_at": "2026-12-24T00:25:11.647Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings",
@@ -286793,9 +286798,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ratatui-ratatui-learnings",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "c844934afae4b3d8fe8c3d9040f54434fa6aacad8d48e3aa15e52faaa5b48fbf",
+      "content_hash": "ed95131e440c381bbd21ab42b9466cae38e2c1322c59a39f31dc1cef6cd904da",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T05:08:44.406Z"
+      "persisted_at": "2026-12-24T00:25:11.967Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",
@@ -287130,8 +287135,8 @@
       "slug": "karmada-io-karmada",
       "platform": "github",
       "source_url": "https://github.com/karmada-io/karmada",
-      "source_version": "64b0bd51",
-      "content_hash": "b19ead3a5f05723046c7a962ea038d8d1f9cc95ee90edf170b42dfb033990180",
+      "source_version": "f7dde72f",
+      "content_hash": "dab069e120c4864145d028922099879d27bc17d2a0b7c30c76ed2a90cd1e2576",
       "dossier_path": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "promoted_rules": [
@@ -287214,6 +287219,11 @@
           "number": 15272,
           "title": "build(deps): bump softprops/action-gh-release from 3.0.5 to 3.0.6",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15694,
+          "title": "Empirical Invariant Guard in preemption.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -287221,7 +287231,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T18:18:53.338Z",
+      "verified_at": "2026-12-24T00:25:01.805Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287275,10 +287285,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/karmada-io-karmada-agent-contract-karmada-io-karmada-autonomous-specialist-perso.md",
       "title": "Agent Contract: karmada-io/karmada Autonomous Specialist Persona",
       "repository": "karmada-io/karmada",
-      "source_version": "64b0bd51",
-      "content_hash": "7540db857bf40a963f03750701024ffc301d07ff5e1a9016cac209c7c2660f3f",
+      "source_version": "f7dde72f",
+      "content_hash": "65fa5124721bc810dade90fdc23ad1a05168bc715e05522367228583b71b4a62",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T18:18:55.265Z"
+      "persisted_at": "2026-12-24T00:25:03.448Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada",
@@ -287338,9 +287348,9 @@
       "title": "Agent Contract: karmada-io-karmada-learnings Autonomous Specialist Persona",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "76206872b6b86245284470ea54962bc8b027040feca8c35003e73728acacb84e",
+      "content_hash": "d9e9187dba3773f568baa744a4f114aba1272292995fa3d12327df6a2de58bed",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T18:19:09.237Z"
+      "persisted_at": "2026-12-24T00:25:14.484Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada-learnings",
@@ -287350,9 +287360,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for karmada-io-karmada-learnings",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "43a9e6f8c5c9b3ec7165ead70b5f0e4d801179d6df0371ca0fa458c7419dabaf",
+      "content_hash": "6b651bcb2454c66a9847fc939ec4d72891f3b3337888b55711af04a2526dd2fd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T18:19:09.617Z"
+      "persisted_at": "2026-12-24T00:25:14.761Z"
     },
     "learn-github-digitalbazaar-pyld": {
       "learning_id": "learn-github-digitalbazaar-pyld",
@@ -309702,7 +309712,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA",
       "source_version": "hf-akatz-ai-minimax-h3-character-swap-lora",
-      "content_hash": "60fe0957555259448c21a5eb3d05944118bf1ff238e90aa1c0305b353ae1a881",
+      "content_hash": "6d500f56bfc821c392edce65f5eb430e983b71ac4218bbd9dae817ad4bb3d162",
       "dossier_path": "07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md",
       "promoted_rules": [],
@@ -309711,7 +309721,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T02:42:40.480Z",
+      "verified_at": "2026-12-24T00:24:50.632Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -315542,8 +315552,8 @@
       "slug": "smallstep-cli",
       "platform": "github",
       "source_url": "https://github.com/smallstep/cli",
-      "source_version": "af04dfbc",
-      "content_hash": "2ec61358f4a313009d3d15fba92d09839587db93502643e2763f5372435ec6c7",
+      "source_version": "d64ac4a8",
+      "content_hash": "bacfa0311671f7ac596a174af434b4fe9ca9f02dc06201c010edf81a91631563",
       "dossier_path": "07_PROJECT_LEARNING/smallstep-cli-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/smallstep-cli-learnings.md",
       "promoted_rules": [
@@ -315568,7 +315578,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T03:38:04.625Z",
+      "verified_at": "2026-12-24T00:25:02.338Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -315584,10 +315594,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-smallstep-cli-technical-construction-intelligence-smallstep-cli-core-invariants.md",
       "title": "Technical Construction Intelligence: smallstep/cli Core Invariants",
       "repository": "smallstep/cli",
-      "source_version": "af04dfbc",
-      "content_hash": "e5dcecb55d1498804a011806407b2c0a98da440965efda2a0518210ca340e5cd",
+      "source_version": "d64ac4a8",
+      "content_hash": "a47edcfac752f9e3a581efeeb83c4bf03ce96c945dada365a6ff085f9627b80d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T03:38:05.656Z"
+      "persisted_at": "2026-12-24T00:25:03.738Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-smallstep-cli": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-smallstep-cli",
@@ -315596,10 +315606,10 @@
       "relative_path": "08_VERIFICATION/smallstep-cli-verification-protocol-empirical-defect-shield-for-smallstep-cli.md",
       "title": "Verification Protocol: Empirical Defect Shield for smallstep/cli",
       "repository": "smallstep/cli",
-      "source_version": "b685c866",
-      "content_hash": "8c37b28d3e7ccc5e9fbf8de6c3a9e01e529e5797bfed46d5d168c99fb49c63db",
+      "source_version": "d64ac4a8",
+      "content_hash": "fcb42b544aba4c9449e0f6cb6f4ebb90401f852d2bc8329f0ba15a4f69cbd6ea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T14:07:23.663Z"
+      "persisted_at": "2026-12-24T00:25:04.092Z"
     },
     "rule-9246": {
       "learning_id": "rule-9246",
@@ -315746,10 +315756,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-karmada-io-karmada-architecture-intelligence-karmada-io-karmada-core-invariants.md",
       "title": "Architecture Intelligence: karmada-io/karmada Core Invariants",
       "repository": "karmada-io/karmada",
-      "source_version": "64b0bd51",
-      "content_hash": "94341ac3de04151c87635cb037f801edbb9ec5c62b390e6fe3547349815718c3",
+      "source_version": "f7dde72f",
+      "content_hash": "da3d79c74c58103f3cd68892515607a0993af42cb8d35c66ae126deb5340afba",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T18:18:54.781Z"
+      "persisted_at": "2026-12-24T00:25:03.118Z"
     },
     "candidate_directive-helm-allow-initial-cert-provisioning-on-upgrade-in-auto-cert-mode": {
       "item_id": "candidate_directive-helm-allow-initial-cert-provisioning-on-upgrade-in-auto-cert-mode",
@@ -315771,9 +315781,9 @@
       "title": "Architecture Intelligence: karmada-io-karmada-learnings Core Invariants",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "636e8205a7136b6a4199ed7d1365c494d5d3da42b72e27f54afe96887de8bb56",
+      "content_hash": "21c0658a76768f0054453f3269a3f5b8a1a2cbaca28dfca8920bcabfeba0c311",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T18:19:08.810Z"
+      "persisted_at": "2026-12-24T00:25:14.166Z"
     },
     "rule-9249": {
       "learning_id": "rule-9249",
@@ -566987,6 +566997,58 @@
       "content_hash": "c17efc548f22b47dcba7ac4cb8b0e1c04ee845659b2ae85b24d67c2e42483fb7",
       "domain_letter": "K",
       "persisted_at": "2026-12-24T00:11:58.822Z"
+    },
+    "rule-15693": {
+      "learning_id": "rule-15693",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15693,
+      "title": "build(deps): bump rand from 0.10.4 to 0.10.5",
+      "source_url": "https://github.com/ratatui/ratatui",
+      "source_version": "ad88481b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T00:24:53.806Z"
+    },
+    "candidate_directive-build-deps-bump-rand-from-0-10-4-to-0-10-5": {
+      "item_id": "candidate_directive-build-deps-bump-rand-from-0-10-4-to-0-10-5",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LA3S-build-deps-bump-rand-from-0-10-4-to-0-10-5.md",
+      "title": "build(deps): bump rand from 0.10.4 to 0.10.5",
+      "repository": "ratatui-ratatui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "48aa3c9f50d1de225e171a502d9af913efc50c749ebfa70293ecf20105a8742d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T00:25:11.273Z"
+    },
+    "rule-15694": {
+      "learning_id": "rule-15694",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15694,
+      "title": "Empirical Invariant Guard in preemption.go",
+      "source_url": "https://github.com/karmada-io/karmada",
+      "source_version": "f7dde72f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T00:25:01.805Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-preemption-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-preemption-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LC21-empirical-invariant-guard-in-preemption-go.md",
+      "title": "Empirical Invariant Guard in preemption.go",
+      "repository": "karmada-io-karmada-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b7e5fbae67696e4bff80f85dca1ee3e07e72d9e129b9a4dcedf6d140b2dac328",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-24T00:25:13.801Z"
     }
   },
   "ai-builder-brain": {

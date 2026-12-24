@@ -21479,3 +21479,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-deepseek-ai-deepseek-v4-1-flash` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-24T00:11:35.543Z |
 | `learn-github-invertase-react-native-firebase` | `https://github.com/invertase/react-native-firebase` | `bd559f68` | Multi-dimensional audit evidence | 2026-12-24T00:11:43.962Z |
 | `learn-github-openziti-zrok` | `https://github.com/openziti/zrok` | `0cd93b9d` | Multi-dimensional audit evidence | 2026-12-24T00:11:48.936Z |
+| `learn-huggingface-akatz-ai-minimax-h3-character-swap-lora` | `https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA` | `hf-akatz-a` | Multi-dimensional audit evidence | 2026-12-24T00:24:51.058Z |
+| `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `ad88481b` | Multi-dimensional audit evidence | 2026-12-24T00:24:54.289Z |
+| `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `f7dde72f` | Multi-dimensional audit evidence | 2026-12-24T00:25:02.309Z |
+| `learn-github-smallstep-cli` | `https://github.com/smallstep/cli` | `d64ac4a8` | Multi-dimensional audit evidence | 2026-12-24T00:25:02.838Z |

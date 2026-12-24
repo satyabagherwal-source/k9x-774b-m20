@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T00:11:48.943Z",
-  "total_cycles_completed": 20126,
-  "total_learnings_persisted": 20126,
-  "total_rules_promoted": 16969,
+  "last_updated": "2026-12-24T00:25:02.956Z",
+  "total_cycles_completed": 20130,
+  "total_learnings_persisted": 20130,
+  "total_rules_promoted": 16971,
   "history": [
-    {
-      "timestamp": "2026-12-23T05:21:04.213Z",
-      "repository": "tickernelz/opencode-mem",
-      "learningId": "learn-github-tickernelz-opencode-mem",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T05:35:15.632Z",
-      "repository": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T05:35:18.149Z",
-      "repository": "unhappychoice/gitlogue",
-      "learningId": "learn-github-unhappychoice-gitlogue",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T05:35:22.366Z",
-      "repository": "abue-ammar/tinycast",
-      "learningId": "learn-github-abue-ammar-tinycast",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T05:47:41.137Z",
       "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
@@ -1403,6 +1375,34 @@
       "repository": "openziti/zrok",
       "learningId": "learn-github-openziti-zrok",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T00:24:51.065Z",
+      "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
+      "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T00:24:54.299Z",
+      "repository": "ratatui/ratatui",
+      "learningId": "learn-github-ratatui-ratatui",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T00:25:02.317Z",
+      "repository": "karmada-io/karmada",
+      "learningId": "learn-github-karmada-io-karmada",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T00:25:02.956Z",
+      "repository": "smallstep/cli",
+      "learningId": "learn-github-smallstep-cli",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
