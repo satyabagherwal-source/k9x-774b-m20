@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF",
   "source_version": "hf-venastine-research-xing4.0-29b-a4b-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T16:11:37.847Z",
+  "timestamp": "2026-12-24T14:13:57.060Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Venastine-Research/Xing4.0-29B-A4B-GGUF](https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF) (Revision: `hf-venasti`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T16:11:37.847Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T14:13:57.060Z`  
 > **Learning ID**: `learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF](https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T16:11:36.471Z  
+> **Harvest Timestamp**: 2026-12-24T14:13:55.229Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 9017 downloads | 166 likes
+- **Stars / Engagement**: 7920 downloads | 148 likes
 
 ---
 

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T04:46:03.019Z",
+  "timestamp": "2026-12-24T14:14:34.018Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectdiscovery-nuclei-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectdiscovery-nuclei-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T04:46:03.019Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T14:14:34.018Z`  
 > **Learning ID**: `LEARN-EVO-projectdiscovery-nuclei-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `0a172787`  
+> **Source Version**: `464f8b02`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T04:45:49.588Z  
+> **Timestamp**: 2026-12-24T14:14:18.713Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T04:45:49.583Z  
+> **Harvest Timestamp**: 2026-12-24T14:14:18.705Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33996 stars
+- **Stars / Engagement**: 34005 stars
 
 ---
 
@@ -2027,158 +2027,378 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0a172787` (2026-12-24)
-**Commit Message**: fix(operators): make CompileMatchers and CompileExtractors idempotent (#9128)
+### Incident Patch 1: `464f8b02` (2026-12-24)
+**Commit Message**: record detected versions in -auto-tech (#8984)
 
-**File**: `pkg/operators/extractors/compile.go` (modified, +6/-0)
+* record versions the tech templates detect in -auto-tech
+
+* accept the version extractor names tech templates use
+
+* read the version of outdated plugins and resolve version conflicts once
+
+---------
+
+Signed-off-by: Dwi Siswanto <[REDACTED_EMAIL]>
+Co-authored-by: Dwi Siswanto <[REDACTED_EMAIL]>
+
+**File**: `internal/runner/auto_tech.go` (modified, +121/-16)
 ```diff
-@@ -54,6 +54,12 @@ func (e *Extractor) CompileExtractors() error {
+@@ -65,21 +65,24 @@ func (r *Runner) executeWithDetectedTech(executorOpts *protocols.ExecutorOptions
+ 	// below. Take that digest before BindTech narrows the profiles so the saved
+ 	// positions still match the list the resumed scan iterates.
+ 	r.savedInputsDigest()
+-	var bound int
++	var bound, versioned int
+ 	var bindErr error
+ 	r.inputProvider.Iterate(func(input *contextargs.MetaInput) bool {
+-		tech := detected.of(input)
++		tech, versions := detected.of(input)
+ 		if len(tech) == 0 {
+ 			return true
+ 		}
+ 		bound++
+-		bindErr = profiles.BindTech(input, tech)
++		if len(versions) > 0 {
++			versioned++
++		}
++		bindErr = profiles.BindTech(input, tech, versions)
+ 		return bindErr == nil
+ 	})
+ 	if bindErr != nil {
+ 		return nil, bindErr
+ 	}
+-	r.Logger.Info().Msgf("Detected tech on %d targets, skipping templates bound to other products there", bound)
++	r.Logger.Info().Msgf("Detected tech on %d targets (a version on %d), skipping templates bound to other products there", bound, versioned)
+ 	if len(rest) == 0 {
+ 		return results, nil
+ 	}
+@@ -93,32 +96,58 @@ func (r *Runner) executeWithDetectedTech(executorOpts *protocols.ExecutorOptions
+ // detectedTech collects, per target, the names the tech templates matched:
+ // matcher names (tech-detect reports products that way), declared products,
+ // and template ids without -detect. Extra names only select more templates.
++// A result of a version extractor (see detectedVersion) also records that
++// version for its names.
+ //
+ // An origin-scoped template runs once per origin, so what it detects is kept
+ // for the origin and applies to every target there.
+ type detectedTech struct {
+ 	originScoped map[string]struct{}
++	versionOnly  map[string]struct{}
+ 	mu           sync.Mutex
+-	byTarget     map[detectedKey][]string
+-	byOrigin     map[detectedKey][]string
++	byTarget     map[detectedKey]*techFacts
++	byOrigin     map[detectedKey]*techFacts
+ }
+ 
+ type detectedKey struct {
+ 	input string
+ 	ip    string
+ }
+ 
++// techFacts are the names and versions detected on one target or origin. A
++// name keeps every version detected for it; the target profile drops the
++// ones that disagree once names are normalized, as "Tomcat" and "tomcat" are
++// the same product.
++type techFacts struct {
++	names    []string
++	versions map[string][]string
++}
++
++func (f *techFacts) addVersion(name, version string) {
++	if f.versions == nil {
++		f.versions = make(map[string][]string)
++	}
++	if !slices.Contains(f.versions[name], version) {
++		f.versions[name] = append(f.versions[name], version)
++	}
++}
++
+ func newDetectedTech(fingerprints []*templates.Template) *detectedTech {
+ 	originScoped := make(map[string]struct{})
++	versionOnly := make(map[string]struct{})
+ 	for _, template := range fingerprints {
+ 		if template.IsOriginScoped() {
+ 			originScoped[template.ID] = struct{}{}
+ 		}
++		if extractsOnlyVersion(template) {
++			versionOnly[template.ID] = struct{}{}
++		}
+ 	}
+ 	return &detectedTech{
+ 		originScoped: originScoped,
+-		byTarget:     make(map[detectedKey][]string),
+-		byOrigin:     make(map[detectedKey][]string),
++		versionOnly:  versionOnly,
++		byTarget:     make(map[detectedKey]*techFacts),
++		byOrigin:     make(map[detectedKey]*techFacts),
+ 	}
+ }
+ 
+@@ -144,21 +173,97 @@ func (d *detectedTech) add(input *contextargs.MetaInput, results []*output.Resul
+ 		if product, ok := result.Info.Metadata["product"].(string); ok && product != "" {
+ 			tech = append(tech, product)
+ 		}
++		byKey, key := d.byTarget, targetKey(input)
+ 		if _, ok := d.originScoped[result.TemplateID]; ok {
+-			d.byOrigin[originKey(input)] = append(d.byOrigin[originKey(input)], tech...)
+-		} else {
+-			d.byTarget[targetKey(input)] = append(d.byTarget[targetKey(input)], tech...)
++			byKey, key = d.byOrigin, originKey(input)
++		}
++		facts := byKey[key]
++		if facts == nil {
++			facts = &techFacts{}
++			byKey[key] = facts
++		}
++		facts.names = append(facts.names, tech...)
++		if version := d.detectedVersion(result); version != "" {
++			for _, name := range tech {
++				facts.addVersion(name, version)
++			}
+ 		}
+ 	}
+ }
+ 
+-// of returns what was detected on input and on its origin.
+-func (d *detectedTech) of(input *contextargs.MetaInput) []string {
++// detectedVersion is the version a result reports, or "" when it reports
++// none or several. Only a version extractor counts, named as the tech
++// templates name them: version, detected_version, or version_ and a suffix
++// (version_by_generator). A result of a named matcher carries no extractor
++// name and every extractor's values mixed, so it counts only when the
++// template's one visible extractor is a version extractor, as in the
++// WordPress plugin templates, whose outdated_version matcher fires exactly
++// on the targets a version matters for.
++func (d *detectedTech) detectedVersion(result *output.ResultEvent) string {
++	_, versionOnly := d.versionOnly[result.TemplateID]
++	if !isVersionExtractor(result.ExtractorName) && (result.ExtractorName != "" || !versionOnly) {
++		return ""
++	}
+```
+
+**File**: `internal/runner/auto_tech_test.go` (modified, +62/-3)
+```diff
+@@ -13,6 +13,8 @@ import (
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/core"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/input/targetprofile"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/model"
++	"github.com/projectdiscovery/nuclei/v3/pkg/operators"
++	"github.com/projectdiscovery/nuclei/v3/pkg/operators/extractors"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/progress"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
+@@ -36,9 +38,66 @@ func TestDetectedTechCollectsNamesPerTarget(t *testing.T) {
+ 	// run once for the origin, on whichever target claimed it
+ 	detected.add(metaInput("https://a.example/app"), []*output.ResultEvent{{TemplateID: "root-detect", MatcherName: "jetty", MatcherStatus: true}})
+ 
+-	require.Equal(t, []string{"jetty", "nginx", "root", "tech", "tomcat"}, detected.of(metaInput("https://a.example/app")))
+-	require.Equal(t, []string{"jetty", "root"}, detected.of(metaInput("https://a.example/other")), "a sibling gets what its origin showed")
+-	require.Empty(t, detected.of(metaInput("https://b.example")))
++	require.Equal(t, []string{"jetty", "nginx", "root", "tech", "tomcat"}, names(detected.of(metaInput("https://a.example/app"))))
++	require.Equal(t, []string{"jetty", "root"}, names(detected.of(metaInput("https://a.example/other"))), "a sibling gets what its origin showed")
++	require.Empty(t, names(detected.of(metaInput("https://b.example"))))
++}
++
++func TestDetectedTechRecordsVersions(t *testing.T) {
++	rootDetect := &templates.Template{ID: "root-detect", RequestsHTTP: []*httpprotocol.Request{{Path: []string{"{{RootURL}}/"}}}}
++	detected := newDetectedTech([]*templates.Template{rootDetect})
++	jenkins := model.Info{Metadata: map[string]any{"product": "jenkins"}}
++	detected.add(metaInput("https://a.example/app"), []*output.ResultEvent{
++		{TemplateID: "jenkins-detect", MatcherStatus: true, Info: jenkins, ExtractorName: "version", ExtractedResults: []string{" 2.150.1 ", "2.150.1"}},
++		{TemplateID: "tomcat-detect", MatcherStatus: true, ExtractorName: "build", ExtractedResults: []string{"9.0.1"}},
++		{TemplateID: "wordpress-detect", MatcherStatus: true, ExtractorName: "version_by_generator", ExtractedResults: []string{"6.4.2"}},
++		{TemplateID: "wordpress-detect", MatcherStatus: true, ExtractorName: "version_by_js", ExtractedResults: []string{"6.4.2"}},
++		{TemplateID: "akismet-detect", MatcherStatus: true, ExtractorName: "detected_version", ExtractedResults: []string{"5.3"}},
++		{TemplateID: "grafana-detect", MatcherStatus: true, ExtractorName: "versionless", ExtractedResults: []string{"10.0.0"}},
++		{TemplateID: "tech-detect", MatcherName: "nginx", MatcherStatus: true, ExtractedResults: []string{"1.25.3"}},
++		{TemplateID: "php-detect", MatcherStatus: true, ExtractorName: "version", ExtractedResults: []string{"8.1.0", "8.2.0"}},
++		{TemplateID: "gitlab-detect", MatcherStatus: false, ExtractorName: "version", ExtractedResults: []string{"16.0.0"}},
++	})
++	// the origin shows another jetty version than the target; both are kept
++	// for the target profile to drop
++	detected.add(metaInput("https://a.example/app"), []*output.ResultEvent{{TemplateID: "jetty-detect", MatcherStatus: true, ExtractorName: "version", ExtractedResults: []string{"9.4.0"}}})
++	detected.add(metaInput("https://a.example/app"), []*output.ResultEvent{{TemplateID: "root-detect", MatcherName: "jetty", MatcherStatus: true, ExtractorName: "version", ExtractedResults: []string{"10.0.0"}}})
++
++	_, versions := detected.of(metaInput("https://a.example/app"))
++	require.Equal(t, map[string][]string{"jenkins": {"2.150.1"}, "wordpress": {"6.4.2"}, "akismet": {"5.3"}, "root": {"10.0.0"}, "jetty": {"9.4.0", "10.0.0"}}, versions)
++	_, versions = detected.of(metaInput("https://a.example/other"))
++	require.Equal(t, map[string][]string{"root": {"10.0.0"}, "jetty": {"10.0.0"}}, versions, "a sibling gets what its origin showed")
++}
++
++func TestDetectedTechReadsVersionOfVersionOnlyTemplates(t *testing.T) {
++	akismet := versionTemplate("akismet-detect", &extractors.Extractor{Name: "internal_detected_version", Internal: true}, &extractors.Extractor{Name: "detected_version"})
++	mixed := versionTemplate("mixed-detect", &extractors.Extractor{Name: "detected_version"}, &extractors.Extractor{Name: "build"})
++	detected := newDetectedTech([]*templates.Template{akismet, mixed})
++	// an outdated plugin fires the named outdated_version matcher, so the
++	// result has a matcher name and no extractor name
++	detected.add(metaInput("https://a.example"), []*output.ResultEvent{
++		{TemplateID: "akismet-detect", MatcherName: "outdated_version", MatcherStatus: true, ExtractedResults: []string{"4.0"}},
++		{TemplateID: "mixed-detect", MatcherName: "outdated_version", MatcherStatus: true, ExtractedResults: []string{"1.0", "r42"}},
++		{TemplateID: "plain-detect", MatcherName: "outdated_version", MatcherStatus: true, ExtractedResults: []string{"2.0"}},
++	})
++	_, versions := detected.of(metaInput("https://a.example")
+```
+
+**File**: `pkg/input/targetprofile/registry.go` (modified, +12/-5)
+```diff
+@@ -136,18 +136,25 @@ func (r *Registry) Merge(input *contextargs.MetaInput, selection *Selection) {
+ }
+ 
+ // BindTech narrows input to the templates tech selects, as a `tech` target
+-// line would. An input bound by a target line keeps its selection, also when a
+-// plain duplicate widened it to every template: a union with tech would widen
+-// a selection, replacing it would drop what the line asked for.
+-func (r *Registry) BindTech(input *contextargs.MetaInput, tech []string) error {
++// line would, and records the versions detected for some of that tech. An
++// input bound by a target line keeps its selection, also when a plain
++// duplicate widened it to every template: a union with tech would widen a
++// selection, replacing it would drop what the line asked for.
++func (r *Registry) BindTech(input *contextargs.MetaInput, tech []string, versions map[string][]string) error {
+ 	r.mu.Lock()
+ 	defer r.mu.Unlock()
+ 
+ 	key := keyOf(input)
+ 	if _, bound := r.targets[key]; bound {
+ 		return nil
+ 	}
+-	compiled, err := r.internRule(selector{keyTech: tech})
++	sel := selector{keyTech: tech}
++	for name, detected := range versions {
++		for _, version := range detected {
++			sel[keyTechVersion] = append(sel[keyTechVersion], name+techVersionSeparator+version)
++		}
++	}
++	compiled, err := r.internRule(sel)
+ 	if err != nil {
  		return err
  	}
- 
-+	// Reset compiled slices so repeated calls to CompileExtractors are idempotent
-+	// and do not share backing arrays with cached templates.
-+	e.regexCompiled = nil
-+	e.jsonCompiled = nil
-+	e.dslCompiled = nil
-+
- 	// Compile the regexes
- 	for _, regex := range e.Regex {
- 		if cached, err := cache.Regex().GetIFPresent(regex); err == nil && cached != nil {
 ```
 
-**File**: `pkg/operators/extractors/compile_test.go` (modified, +26/-0)
+**File**: `pkg/input/targetprofile/registry_test.go` (modified, +32/-3)
 ```diff
-@@ -163,3 +163,29 @@ func TestCompileExtractorsReportsInvalidJSONQuery(t *testing.T) {
- 		})
- 	}
+@@ -265,8 +265,8 @@ func TestTechTokens(t *testing.T) {
+ func TestBindTechNarrowsOnlyTargetsWithoutASelection(t *testing.T) {
+ 	r := NewRegistry(templatesDir)
+ 	profiled := bindLine(t, r, `{"target": "https://a.example", "tags": ["thinkphp"]}`)
+-	require.NoError(t, r.BindTech(input(profiled), []string{"tomcat"}))
+-	require.NoError(t, r.BindTech(input("https://b.example"), []string{"tomcat-detect", "Apache Tomcat"}))
++	require.NoError(t, r.BindTech(input(profiled), []string{"tomcat"}, nil))
++	require.NoError(t, r.BindTech(input("https://b.example"), []string{"tomcat-detect", "Apache Tomcat"}, nil))
+ 	r.Prepare(allTemplates)
+ 
+ 	require.Equal(t, []string{"thinkphp-rce"}, selected(t, r, profiled), "its own selection is kept")
+@@ -278,8 +278,37 @@ func TestBindTechKeepsALineWidenedByAPlainDuplicate(t *testing.T) {
+ 	r := NewRegistry(templatesDir)
+ 	target := bindLine(t, r, `{"target": "https://a.example", "tags": ["thinkphp"]}`)
+ 	r.Merge(input(target), nil)
+-	require.NoError(t, r.BindTech(input(target), []string{"tomcat"}))
++	require.NoError(t, r.BindTech(input(target), []string{"tomcat"}, nil))
+ 	r.Prepare(allTemplates)
+ 
+ 	require.Len(t, selected(t, r, target), len(allTemplates), "the union runs everything, thinkphp-rce included")
  }
 +
-+func TestCompileExtractorsIdempotent(t *testing.T) {
-+	re := &Extractor{
-+		Type:  ExtractorTypeHolder{ExtractorType: RegexExtractor},
-+		Regex: []string{"([a-z]+)", "([0-9]+)"},
-+	}
-+	require.NoError(t, re.CompileExtractors())
-+	require.NoError(t, re.CompileExtractors())
-+	require.Len(t, re.regexCompiled, 2)
++func TestTechVersionsKeepWholeNames(t *testing.T) {
++	require.Equal(t, map[string]string{"apache-tomcat": "9.0.1", "apache": "2.4.1", "jenkins": "2.150.1"},
++		techVersions([]string{"Apache Tomcat=9.0.1", "jenkins=2.150.1", "apache=2.4.1", "broken", "empty="}),
++		"a version belongs to the whole name, not its words")
++	require.Equal(t, map[string]string{"jenkins": "2.150.1"}, techVersions([]string{"jenkins=2.150.1", "tomcat=9.0.1", "Tomcat=10.1.0"}), "a name two pairs disagree on is dropped")
++}
 +
-+	je := &Extractor{
-+		Type: ExtractorTypeHolder{ExtractorType: JSONExtractor},
-+		JSON: []string{".a", ".b"},
-+	}
-+	require.NoError(t, je.CompileExtractors())
-+	require.NoError(t, je.CompileExtractors())
-+	require.Len(t, je.jsonCompiled, 2)
++func TestBindTechKeepsVersionsPerTarget(t *testing.T) {
++	r := NewRegistry(templatesDir)
++	require.NoError(t, r.BindTech(input("https://a.example"), []string{"tomcat"}, map[string][]string{"tomcat": {"9.0.1"}}))
++	require.NoError(t, r.BindTech(input("https://b.example"), []string{"tomcat"}, map[string][]string{"tomcat": {"10.1.0"}}))
++	require.NoError(t, r.BindTech(input("https://c.example"), []string{"tomcat"}, nil))
++	require.NoError(t, r.BindTech(input("https://d.example"), []string{"tomcat"}, map[string][]string{"tomcat": {"9.0.1"}, "Tomcat": {"10.1.0"}, "jenkins": {"2.150.1"}}))
 +
-+	de := &Extractor{
-+		Type: ExtractorTypeHolder{ExtractorType: DSLExtractor},
-+		DSL:  []string{"body", "status_code"},
++	versionOf := func(target string) map[string]string {
++		return r.For(input(target)).(*Selection).rules[0].versions
 +	}
-+	require.NoError(t, de.CompileExtractors())
-+	require.NoError(t, de.CompileExtractors())
-+	require.Len(t, de.dslCompiled, 2)
++	require.Equal(t, map[string]string{"tomcat": "9.0.1"}, versionOf("https://a.example"))
++	require.Equal(t, map[string]string{"tomcat": "10.1.0"}, versionOf("https://b.example"))
++	require.Nil(t, versionOf("https://c.example"))
++	require.Equal(t, map[string]string{"jenkins": "2.150.1"}, versionOf("https://d.example"), "spellings of one product that disagree leave its version unknown")
++}
++
++func TestTargetLineCannotSetTechVersion(t *testing.T) {
++	r := NewRegistry(templatesDir)
++	_, err := r.ParseLine(`{"target": "https://a.example", "tech": ["tomcat"], "tech-version": ["tomcat=1.0"]}`)
++	require.ErrorContains(t, err, "unknown keys tech-version")
 +}
 ```
 
-**File**: `pkg/operators/matchers/compile.go` (modified, +14/-0)
+**File**: `pkg/input/targetprofile/rule.go` (modified, +31/-0)
 ```diff
-@@ -18,10 +18,17 @@ func (matcher *Matcher) CompileMatchers() error {
+@@ -19,6 +19,8 @@ type rule struct {
+ 	filter *index.Filter
+ 	paths  []string
+ 	tech   map[string]struct{}
++	// versions maps a tech token to the version detected for it.
++	versions map[string]string
+ }
  
- 	// Support hexadecimal encoding for matchers too. hexWords records which words
- 	// decoded to raw bytes, so matching folds those as bytes and the rest as text.
-+	// Preserve prior hexWords marks so recompiling (for example after cloning
-+	// from the compiled template cache) does not hex-decode already-decoded words.
-+	prevHexWords := matcher.hexWords
- 	matcher.hexWords = nil
- 	if matcher.Encoding == "hex" {
- 		matcher.hexWords = make([]bool, len(matcher.Words))
- 		for i, word := range matcher.Words {
-+			if i < len(prevHexWords) && prevHexWords[i] {
-+				matcher.hexWords[i] = true
-+				continue
-+			}
- 			// A word that does not decode is left as written. Published templates
- 			// set encoding: hex next to plain words ("xfiles", "SQLDB2RA") and next
- 			// to odd-length byte prefixes ("030000130ed"), so refusing them breaks
-@@ -68,6 +75,13 @@ func (matcher *Matcher) CompileMatchers() error {
- 		matcher.Part = "body"
+ func compileRule(sel selector, templatesDir string) (*rule, error) {
+@@ -66,6 +68,8 @@ func compileRule(sel selector, templatesDir string) (*rule, error) {
+ 		}
  	}
  
-+	// Reset compiled slices so repeated calls to CompileMatchers are idempotent
-+	// and do not share backing arrays with cached templates.
-+	matcher.regexCompiled = nil
-+	matcher.offsetRegexCompiled = nil
-+	matcher.binaryDecoded = nil
-+	matcher.dslCompiled = nil
++	r.versions = techVersions(sel[keyTechVersion])
 +
- 	// Compile the regexes (with shared cache)
- 	for _, regex := range matcher.Regex {
- 		compiled, err := compileRegex(regex)
+ 	key, err := canonicalKey(sel)
+ 	if err != nil {
+ 		return nil, err
+@@ -128,6 +132,33 @@ func techTokens(tech string) []string {
+ 	return tokens
+ }
+ 
++// techVersions maps the normalized name of each name=version pair to its
++// version. Unlike techTokens it skips the single words of a name: a version
++// narrows the selection, and Apache Tomcat's version is not Apache's. A name
++// two pairs give different versions is dropped, as its version is unknown.
++func techVersions(pairs []string) map[string]string {
++	if len(pairs) == 0 {
++		return nil
++	}
++	versions := make(map[string]string)
++	conflicting := make(map[string]struct{})
++	for _, pair := range pairs {
++		name, version, ok := strings.Cut(pair, techVersionSeparator)
++		token := normalizeTech(strings.ReplaceAll(name, ":", " "))
++		if !ok || version == "" || token == "" {
++			continue
++		}
++		if known, seen := versions[token]; seen && known != version {
++			conflicting[token] = struct{}{}
++		}
++		versions[token] = version
++	}
++	for token := range conflicting {
++		delete(versions, token)
++	}
++	return versions
++}
++
+ // normalizeTech maps a product or tag to its token form ("Apache_Tomcat" and
+ // "apache tomcat" both become apache-tomcat).
+ func normalizeTech(tech string) string {
 ```
 
-**File**: `pkg/operators/matchers/compile_test.go` (modified, +56/-0)
+**File**: `pkg/input/targetprofile/selector.go` (modified, +5/-0)
 ```diff
-@@ -62,3 +62,59 @@ func TestCompileMatchersDSLTrailingBackslash(t *testing.T) {
- 	require.NoError(t, yaml.Unmarshal([]byte("type: dsl\ndsl:\n  - \"body == 'x\\\\'\"\n"), &operator))
- 	require.ErrorContains(t, operator.CompileMatchers(), "Unclosed string literal")
- }
+@@ -43,6 +43,11 @@ const (
+ 	keyType            = "type"
+ 	keyExcludeType     = "exclude-type"
+ 	keyTech            = "tech"
 +
-+func TestCompileMatchersIdempotent(t *testing.T) {
-+	// Regex, binary, and DSL compiled slices must not double on a second compile.
-+	offset := 2
-+	rm := &Matcher{
-+		Type:   MatcherTypeHolder{MatcherType: RegexMatcher},
-+		Regex:  []string{"^abc$", "def"},
-+		Offset: &offset,
-+	}
-+	require.NoError(t, rm.CompileMatchers())
-+	require.NoError(t, rm.CompileMatchers())
-+	require.Len(t, rm.regexCompiled, 2)
-+	require.Len(t, rm.offsetRegexCompiled, 2)
-+
-+	bm := &Matcher{
-+		Type:   MatcherTypeHolder{MatcherType: BinaryMatcher},
-+		Binary: []string{"4142", "4344"},
-+	}
-+	require.NoError(t, bm.CompileMatchers())
-+	require.NoError(t, bm.CompileMatchers())
-+	require.Equal(t, []string{"AB", "CD"}, bm.binaryDecoded)
-+
-+	dm := &Matcher{
-+		Type: MatcherTypeHolder{MatcherType: DSLMatcher},
-+		DSL:  []string{"true", "1 == 1"},
-+	}
-+	require.NoError(t, dm.CompileMatchers())
-+	require.NoError(t, dm.CompileMatchers())
-+	require.Len(t, dm.dslCompiled, 2)
-+
-+	// Hex words decoded on the first compile must not be hex-decoded a second time.
-+	hm := &Matcher{
-+		Type:     MatcherTypeHolder{MatcherType: WordsMatcher},
-+		Words:    []string{"4142", "xfiles"},
-+		Encoding: "hex",
-+	}
-+	require.NoError(t, hm.CompileMatchers())
-+	require.Equal(t, []string{"AB", "xfiles"}, hm.Words)
-+	require.Equal(t, []bool{true, false}, hm.hexWords)
-+	require.NoError(t, hm.CompileMatchers())
-+	require.Equal(t, []string{"AB", "xfiles"}, hm.Words)
-+	require.Equal(t, []bool{true, false}, hm.hexWords)
-+
-+	// Case-insensitive hex words also remain idempotent across recompiles.
-+	hcm := &Matcher{
-+		Type:            MatcherTypeHolder{MatcherType: WordsMatcher},
-+		Words:           []string{"4142"},
-+		Encoding:        "hex",
-+		CaseInsensitive: true,
-+	}
-+	require.NoError(t, hcm.CompileMatchers())
-+	require.Equal(t, []string{"ab"}, hcm.Words)
-+	require.NoError(t, hcm.CompileMatchers())
-+	require.Equal(t, []string{"ab"}, hcm.Words)
-+	require.Equal(t, []bool{true}, hcm.hexWords)
-+}
++	// keyTechVersion holds name=version pairs -auto-tech detected. It is not a
++	// selector key, so a target line cannot set it.
++	keyTechVersion       = "tech-version"
++	techVersionSeparator = "="
+ )
+ 
+ // selectorKeys are the template selection keys a target line or profile may set.
 ```
 
 #### Recent Merged Pull Requests:
@@ -2207,36 +2427,76 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. operators): make CompileMatchers and CompileExtractors idempotent
+## X. record detected versions in -auto-tech
 
 **RULE**:
-When implementing operations in `pkg/operators/extractors/compile.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/runner/auto_tech.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0a172787`: operators): make CompileMatchers and CompileExtractors idempotent. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `464f8b02`: record detected versions in -auto-tech. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/operators/extractors/compile.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/runner/auto_tech.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Reset compiled slices so repeated calls to CompileExtractors are idempotent
-	// and do not share backing arrays with cached templates.
-	e.regexCompiled = nil
-	e.jsonCompiled = nil
-	e.dslCompiled = nil
+	var bound, versioned int
+		tech, versions := detected.of(input)
+		if len(versions) > 0 {
+			versioned++
+		}
+		bindErr = profiles.BindTech(input, tech, versions)
+	r.Logger.Info().Msgf("Detected tech on %d targets (a version on %d), skipping templates bound to other products there", bound, versioned)
+// A result of a version extractor (see detectedVersion) also records that
+// version for its names.
+	versionOnly  map[string]struct{}
+	byTarget     map[detectedKey]*techFacts
+	byOrigin     map[detectedKey]*techFacts
+// techFacts are the names and versions detected on one target or origin. A
+// name keeps every version detected for it; the target profile drops the
+// ones that disagree once names are normalized, as "Tomcat" and "tomcat" are
+// the same product.
+type techFacts struct {
+	names    []string
+	versions map[string][]string
+}
 
+func (f *techFacts) addVersion(name, version string) {
+	if f.versions == nil {
+		f.versions = make(map[string][]string)
+	}
+	if !slices.Contains(f.versions[name], version) {
+		f.versions[name] = append(f.versions[name], version)
+	}
+}
+
+	versionOnly := make(map[string]struct{})
+		if extractsOnlyVersion(template) {
+			versionOnly[template.ID] = struct{}{}
+		}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	var bound int
+		tech := detected.of(input)
+		bindErr = profiles.BindTech(input, tech)
+	r.Logger.Info().Msgf("Detected tech on %d targets, skipping templates bound to other products there", bound)
+	byTarget     map[detectedKey][]string
+	byOrigin     map[detectedKey][]string
+		byTarget:     make(map[detectedKey][]string),
+		byOrigin:     make(map[detectedKey][]string),
+			d.byOrigin[originKey(input)] = append(d.byOrigin[originKey(input)], tech...)
+		} else {
+			d.byTarget[targetKey(input)] = append(d.byTarget[targetKey(input)], tech...)
+// of returns what was detected on input and on its origin.
+func (d *detectedTech) of(input *contextargs.MetaInput) []string {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0a172787` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `464f8b02` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

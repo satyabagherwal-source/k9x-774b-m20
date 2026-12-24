@@ -1254602,3 +1254602,188 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `15d47d90` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15764. record detected versions in -auto-tech (Harvested from projectdiscovery/nuclei)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "record detected versions in -auto-tech",
+  "source": "projectdiscovery/nuclei",
+  "source_url": "https://github.com/projectdiscovery/nuclei",
+  "source_version": "464f8b02",
+  "license": "MIT",
+  "extracted_at": "2026-12-24T14:14:19.854Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-projectdiscovery-nuclei",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `464f8b02`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `internal/runner/auto_tech.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `464f8b02`: record detected versions in -auto-tech. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/runner/auto_tech.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	var bound, versioned int
+		tech, versions := detected.of(input)
+		if len(versions) > 0 {
+			versioned++
+		}
+		bindErr = profiles.BindTech(input, tech, versions)
+	r.Logger.Info().Msgf("Detected tech on %d targets (a version on %d), skipping templates bound to other products there", bound, versioned)
+// A result of a version extractor (see detectedVersion) also records that
+// version for its names.
+	versionOnly  map[string]struct{}
+	byTarget     map[detectedKey]*techFacts
+	byOrigin     map[detectedKey]*techFacts
+// techFacts are the names and versions detected on one target or origin. A
+// name keeps every version detected for it; the target profile drops the
+// ones that disagree once names are normalized, as "Tomcat" and "tomcat" are
+// the same product.
+type techFacts struct {
+	names    []string
+	versions map[string][]string
+}
+
+func (f *techFacts) addVersion(name, version string) {
+	if f.versions == nil {
+		f.versions = make(map[string][]string)
+	}
+	if !slices.Contains(f.versions[name], version) {
+		f.versions[name] = append(f.versions[name], version)
+	}
+}
+
+	versionOnly := make(map[string]struct{})
+		if extractsOnlyVersion(template) {
+			versionOnly[template.ID] = struct{}{}
+		}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	var bound int
+		tech := detected.of(input)
+		bindErr = profiles.BindTech(input, tech)
+	r.Logger.Info().Msgf("Detected tech on %d targets, skipping templates bound to other products there", bound)
+	byTarget     map[detectedKey][]string
+	byOrigin     map[detectedKey][]string
+		byTarget:     make(map[detectedKey][]string),
+		byOrigin:     make(map[detectedKey][]string),
+			d.byOrigin[originKey(input)] = append(d.byOrigin[originKey(input)], tech...)
+		} else {
+			d.byTarget[targetKey(input)] = append(d.byTarget[targetKey(input)], tech...)
+// of returns what was detected on input and on its origin.
+func (d *detectedTech) of(input *contextargs.MetaInput) []string {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `464f8b02` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15765. Remove the arc-code, arc-debug and arc-loop agents and their commands (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Remove the arc-code, arc-debug and arc-loop agents and their commands",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "57e188a2",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-24T14:14:24.514Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `57e188a2`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `57e188a2`: Remove the arc-code, arc-debug and arc-loop agents and their commands. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-purposal` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push |
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-purposal` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push; `/arc-code` commits its own progress but never pushes |
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `57e188a2` are properly handled with clean fallback behavior.

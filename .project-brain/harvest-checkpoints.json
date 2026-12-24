@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T13:49:01.587Z",
+  "last_updated": "2026-12-24T14:14:25.742Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1415,14 +1415,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-      "content_hash": "70ca3f8d94413c08a2d3dee958fce65a71ef0bb1fa7bf126858792b2ee02d2c0",
-      "verified_at": "2026-12-19T16:11:37.496Z",
+      "content_hash": "ee6c00daf89ef51da902f18505347bf08c6350f249d3199ada23fc4ae1c5e990",
+      "verified_at": "2026-12-24T14:13:56.503Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T16:11:37.496Z"
+      "last_updated": "2026-12-24T14:13:56.503Z"
     },
     "NaiveAI/Naive-N0.5-Flash": {
       "repository": "NaiveAI/Naive-N0.5-Flash",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "66549bdc1bca25d5c53d7ecb9e98198dedfed0ac96969070bb42a1295dee0e53",
-      "verified_at": "2026-12-24T12:32:53.222Z",
+      "content_hash": "0b951611802f2d370d7680da35b2b33fdd1461ad96e5fcf0e59a54bc01c9c1dc",
+      "verified_at": "2026-12-24T14:14:25.742Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T12:32:53.222Z"
+      "last_updated": "2026-12-24T14:14:25.742Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "b64f6bdde6e3bdd9a901820c24e5a5d34f718e05a6c47474183e3c2abe730895",
-      "verified_at": "2026-12-24T04:45:51.346Z",
+      "content_hash": "475e99fe4619a6a19af50021d26e3efb8b85cd76321d3cfa5ffa735d3088db0c",
+      "verified_at": "2026-12-24T14:14:21.121Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T04:45:51.346Z"
+      "last_updated": "2026-12-24T14:14:21.121Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -7641,14 +7641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-arangodb-arangodb",
-      "content_hash": "db539fdb6fd1bc8621ea5cb0b70af908c0cc5c72418b484b2c2a2ba3210ddf97",
-      "verified_at": "2026-12-22T22:57:21.935Z",
+      "content_hash": "909ef8b054fac5a92e9ad1524d59c3562912f4aa7112fd62db75fc9802ebce31",
+      "verified_at": "2026-12-24T14:14:21.201Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T22:57:21.935Z"
+      "last_updated": "2026-12-24T14:14:21.201Z"
     },
     "chakra-ui/ark": {
       "repository": "chakra-ui/ark",

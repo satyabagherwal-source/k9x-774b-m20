@@ -21579,3 +21579,7 @@
 | `CYCLE-20261224-AY4J` | `2026-12-24T13:48:58.051Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15761` | Yes (`456741ac...`) |
 | `CYCLE-20261224-AZPN` | `2026-12-24T13:49:00.107Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15762` | Yes (`50cdf5ec...`) |
 | `CYCLE-20261224-B0U7` | `2026-12-24T13:49:01.567Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15763` | Yes (`90dc0bc4...`) |
+| `CYCLE-20261224-72BO` | `2026-12-24T14:13:56.484Z` | `Venastine-Research/Xing4.0-29B-A4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md` | Yes (`ee6c00da...`) |
+| `CYCLE-20261224-7LBH` | `2026-12-24T14:14:21.101Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15764` | Yes (`475e99fe...`) |
+| `CYCLE-20261224-7LDO` | `2026-12-24T14:14:21.180Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 10489` | Yes (`909ef8b0...`) |
+| `CYCLE-20261224-7OVU` | `2026-12-24T14:14:25.722Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15765` | Yes (`0b951611...`) |

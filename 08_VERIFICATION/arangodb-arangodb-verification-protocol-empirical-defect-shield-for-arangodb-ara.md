@@ -4,22 +4,22 @@
 {
   "source_repository": "arangodb/arangodb",
   "source_url": "https://github.com/arangodb/arangodb",
-  "source_version": "14e2dcf5",
+  "source_version": "8f70b7c6",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-22T22:57:22.300Z",
+  "timestamp": "2026-12-24T14:14:21.772Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-arangodb-arangodb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [arangodb/arangodb](https://github.com/arangodb/arangodb) (Revision: `14e2dcf5`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-22T22:57:22.300Z`  
+> **Provenance**: Harvested from [arangodb/arangodb](https://github.com/arangodb/arangodb) (Revision: `8f70b7c6`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-24T14:14:21.772Z`  
 > **Learning ID**: `learn-github-arangodb-arangodb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `arangodb/arangodb` (Commit: `14e2dcf5`)
+- **Target Repository**: `arangodb/arangodb` (Commit: `8f70b7c6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T22:57:20.317Z  
+> **Harvest Timestamp**: 2026-12-24T14:14:19.472Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🥑 ArangoDB is a native multi-model database with flexible data models for documents, graphs, and key-values. Build high performance applications using a convenient SQL-like query language or JavaScript extensions.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 14316 stars
+- **Stars / Engagement**: 14313 stars
 
 ---
 
@@ -1652,11 +1652,11 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23987** (2026-12-22): **fix double counting of export test failures - 3.12**
-  *Symptoms*: ### Scope & Purpose  Backport of #23904.  Fixes the export test runner counting a single execution exception twice in the aggregate failure counter (`results.failed`): the redundant increment in the exception handler of `js/client/modules/@arangodb/testsuites/export.js` is removed, so the aggregate count matches the per-test failures.  - [x] :hankey: Bugfix  #### Related Information  - [x] GitHub issue / Jira ticket: #23727 
+- **Issue #24000** (2026-12-24): **Fix use after free in walker**
+  *Symptoms*: ### Scope & Purpose  Inserting a node later on invalidates the iterators kept, so we just keep ref/ptr to the each of the pair - [ ] :hankey: Bugfix - [ ] :pizza: New feature - [ ] :fire: Performance improvement - [ ] :hammer: Refactoring/simplification  ### Checklist  - [ ] Tests   - [ ] **Regression tests**   - [ ] C++ **Unit tests**   - [ ] **integration tests**   - [ ] **resilience tests** - [ ] :book: CHANGELOG entry made - [ ] :books: documentation written (release notes, API changes, ...) - [ ] Backports   - [ ] Backport for 3.12.0: *(Please link PR)*   - [ ] Backport for 3.11: *(Please link PR)*   - [ ] Backport for 3.10: *(Please link PR)*  #### Related Information  *(Please reference tickets / specification / other PRs etc)*  - [ ] Docs PR:  - [ ] Enterprise PR: - [ ] GitHub issue / Jira ticket: - [ ] Design document:  
 
-- **Issue #23985** (2026-12-22): **Generate fipsmodule.cnf at image build time**
-  *Symptoms*: ### Scope & Purpose  The FIPS Docker image (`arangodb/core-fips*`) generated `/opt/ssl/fipsmodule.cnf` in its entrypoint. The Kubernetes operator starts `arangod` directly and never runs the entrypoint, so the file was missing: with `FEDRAMP_HIGH=on` (which forces `--server.fips-enable`) the server failed with `Failed to load OpenSSL FIPS configuration`.  This PR generates `fipsmodule.cnf` when the image is built (`openssl fipsinstall -pedantic`, as before). With the 3.5.9 FIPS provider, the file holds only the settings and the checksum of `fips.so` (no `install-mac`/`install-status`; the self-tests run on every load), so it is identical on every machine. That is the same file the entrypoint generated (checked: `-pedantic` with and without `-self_test_onload` produces byte-identical output).  - The entrypoint no longer generates the file; with `USE_FIPS` set it still adds `--server.fips-enable=true`. - `/opt/ssl` no longer needs to be group-writable for OpenShift, and read-only root filesystems work. - Docs of `--server.fips-enable` and CONTRIBUTING.md updated.  Tested manually: an image based on `core-fips-preview:4.0.0` with the file generated at build time, `arangod` started directly (no entrypoint), `FEDRAMP_HIGH=on`, `--read-only`: starts with `server.fips-enable: true` and is ready for business.  - [x] :hankey: Bugfix - [ ] :pizza: New feature - [ ] :fire: Performance improvement - [x] :hammer: Refactoring/simplification  ### Checklist  - [ ] Tests   - [ ] **Regression 
+- **Issue #23996** (2026-12-24): **[4.0.1] Update the product image base pins to the 2026-12-24 snapshot**
+  *Symptoms*: The infrastructure pipeline found updates for the Ubuntu part of the product images (arangodb/core and arangodb/client-tools, without ArangoDB) since the pins of `devel`, pinned them in VERSIONS and recorded them in the CHANGELOG. The nightly and release pipelines of `devel` build the images with these pins.  ### Why  - **Security:** fixes 3 CVEs (3 medium). - **Updates:** 1 source package, below.  | CVE | Priority | CVSS | Source package | Fixed in | Notice | |---|---|---|---|---|---| | [CVE-2026-146837](https://ubuntu.com/security/CVE-2026-146837) | medium | 7 | glibc | 2.43-2ubuntu2.9 | [USN-9923-1](https://ubuntu.com/security/notices/USN-9923-1) | | [CVE-2026-146838](https://ubuntu.com/security/CVE-2026-146838) | medium | 7.4 | glibc | 2.43-2ubuntu2.9 | [USN-9923-1](https://ubuntu.com/security/notices/USN-9923-1) | | [CVE-2026-148716](https://ubuntu.com/security/CVE-2026-148716) | medium | 3.1 | glibc | 2.43-2ubuntu2.9 | [USN-9923-1](https://ubuntu.com/security/notices/USN-9923-1) |  | Source package | VERSIONS | New | Changes | |---|---|---|---| | [glibc](https://launchpad.net/ubuntu/+source/glibc/2.43-2ubuntu2.9) | 2.43-2ubuntu2.8 | 2.43-2ubuntu2.9 | SECURITY UPDATE: arbitrary message catalog load location via LANG var ([CVE-2026-146837](https://ubuntu.com/security/CVE-2026-146837))<br>SECURITY UPDATE: buffer overflow in wcrtomb, wcsrtombs with CP1255 ([CVE-2026-146838](https://ubuntu.com/security/CVE-2026-146838))<br>SECURITY UPDATE: crash via crafted DNS response with
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1673,194 +1673,258 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `08f8027a` (2026-12-22)
-**Commit Message**: [BTS-2566] Fix growth detection in wal_cleanup test (#23973)
+### Incident Patch 1: `8f70b7c6` (2026-12-24)
+**Commit Message**: Merge pull request #24000 from arangodb/bug-fix/fix-use-after-free-walker
 
-* [BTS-2566] Fix growth detection in wal_cleanup test
+Fix use after free in walker
 
-* [BTS-2566] add a wal flush
-
----------
-
-Co-authored-by: Rhea <[REDACTED_EMAIL]>
-
-**File**: `tests/js/client/wal_cleanup/wal-cluster-nocov.js` (modified, +3/-1)
+**File**: `arangod/Aql/ExecutionNode/ExecutionNode.cpp` (modified, +3/-1)
 ```diff
-@@ -75,10 +75,11 @@ function WalCleanupSuite () {
-       if (peak === null) {
-         peak = count;
-       } else if (steps[step] === 'growth') {
-+        // measure growth from the lowest count since the last drop
-         if (count > peak) {
--          peak = count;
-           step++;
-         }
-+        peak = count;
-       } else if (count > peak) {
-         peak = count;
-       } else if (count < peak) {
-@@ -120,6 +121,7 @@ function WalCleanupSuite () {
-         for (let i = 0; i < 20; ++i) {
-           c.insert(docs);
-         }
-+        require("internal").wal.flush(true, true);
-       };
- 
-       const agents = IM.getInstancesRole(instanceRole.agent);
-```
-
----
-
-### Incident Patch 2: `f5464ce3` (2026-12-21)
-**Commit Message**: [BTS-2566] fix flaky test wal_cleanup (#23930)
-
-* bts-2566-wal_cleanup_flaky
-
-* Give wal_cleanup more time on aarch64
-
----------
-
-Co-authored-by: Vadim Kondratev <[REDACTED_EMAIL]>
-
-**File**: `tests/js/client/wal_cleanup/wal-cluster-nocov.js` (modified, +28/-8)
-```diff
-@@ -38,22 +38,40 @@ const {
- 
- const cn = "UnitTestsWalCleanup";
- 
-+// getMetric() matches by prefix, which would also sum up
-+// rocksdb_archived_wal_files_size, so match the exact series name here
-+let getArchivedWalFiles = function(instance) {
-+  const re = /^rocksdb_archived_wal_files(\{[^}]*\})?\s+([0-9.]+)\s*$/;
-+  for (const line of instance.getAllMetric('').split('\n')) {
-+    const match = line.match(re);
-+    if (match !== null) {
-+      return Number(match[2]);
-+    }
-+  }
-+  return NaN;
-+};
-+
- function WalCleanupSuite () {
-   'use strict';
- 
--  // the second drop proves files archived after the first cleanup get deleted
-+  // the second drop proves files archived after the first cleanup get deleted.
-+  // archived files can get pruned within seconds (on agents there is no
-+  // replication holding them back), so insertData must be short enough
-+  // that every growth and every shrinkage is sampled at least once
-   let run = function(insertData, getPrunableCount) {
-     const steps = ['growth', 'shrinkage', 'growth', 'shrinkage'];
-     let step = 0;
-     let peak = null;
--    const timeout = versionHas('tsan') ? 1200 : 600;
-+    const timeout = (versionHas('tsan') || versionHas('arm')) ? 1200 : 600;
-     let time = require("internal").time;
-     const start = time();
-+    let count = null;
- 
-     while (true) {
-       insertData();
- 
--      let count = getPrunableCount();
-+      count = getPrunableCount();
-+      assertFalse(isNaN(count), "archived WAL files metric not found");
-       if (peak === null) {
-         peak = count;
-       } else if (steps[step] === 'growth') {
-@@ -72,7 +90,9 @@ function WalCleanupSuite () {
-         break;
-       }
- 
--      assertFalse(time() - start > timeout, "time's up for this test!");
-+      assertFalse(time() - start > timeout,
-+                  `time's up for this test! waiting for ${steps[step]} ` +
-+                  `(step ${step}), peak: ${peak}, archived WAL files: ${count}`);
-     }
+@@ -818,7 +818,9 @@ bool ExecutionNode::walk(WalkerWorker<ExecutionNode>& worker) {
    };
  
-@@ -97,7 +117,7 @@ function WalCleanupSuite () {
- 
-       let insertData = function() {
-         let c = db._collection(cn);
--        for (let i = 0; i < 200; ++i) {
-+        for (let i = 0; i < 20; ++i) {
-           c.insert(docs);
-         }
-       };
-@@ -110,7 +130,7 @@ function WalCleanupSuite () {
-         try {
-           db._drop(cn);
-           db._create(cn);
--          run(insertData, () => agent.getMetric("rocksdb_archived_wal_files"));
-+          run(insertData, () => getArchivedWalFiles(agent));
-         } finally {
-           db._drop(cn);
-         }
-@@ -137,7 +157,7 @@ function WalCleanupSuite () {
-       let insertData = function() {
-         coordinator.toThisInstance(() => {
-           let c = db._collection(cn);
--          for (let i = 0; i < 250; ++i) {
-+          for (let i = 0; i < 25; ++i) {
-             c.insert(docs);
-           }
-         });
-@@ -147,7 +167,7 @@ function WalCleanupSuite () {
-         coordinator.toThisInstance(() => {
-           db._drop(cn);
-           db._create(cn, { numberOfShards: dbservers.length });
--          run(insertData, () => dbserver.getMetric("rocksdb_archived_wal_files"));
-+          run(insertData, () => getArchivedWalFiles(dbserver));
-         });
-       } finally {
-         IM.reconnectMe();
+   while (!nodes.empty()) {
+-    auto& [n, state] = nodes.back();
++    // n is a copy, because pushing to nodes invalidates references into it
++    auto* const n = nodes.back().first;
++    auto& state = nodes.back().second;
+     switch (state) {
+       case State::Pending: {
+         if (isShared(n) && ++parentsArrived[n] < n->_parents.size()) {
 ```
 
-**File**: `tests/tests.yml` (modified, +3/-0)
+**File**: `tests/Aql/NodeWalkerTest.cpp` (modified, +15/-0)
 ```diff
-@@ -749,10 +749,13 @@
-     options:
-       type: cluster
-       priority: 2500
-+      # on aarch64 and with tsan the test waits up to 1200 s per server role
-+      timeLimit: 3600
-     requires:
-       full: true
-     args:
-       dumpAgencyOnError: true
-+      oneTestTimeout: 3000
+@@ -433,4 +433,19 @@ TEST_F(NodeWalkerTest, many_stacked_diamonds_visit_each_node_once) {
+   verifyTopologicalWalk(returnNode.front());
+ }
  
- # Common Full Tests
- - communication:
++TEST_F(NodeWalkerTest, chain_longer_than_the_buffered_entries) {
++  std::vector<ExecutionNode::NodeType> types(
++      5000, ExecutionNode::NodeType::CALCULATION);
++  types.front() = ExecutionNode::NodeType::RETURN;
++  types.back() = ExecutionNode::NodeType::SINGLETON;
++  auto chain = buildBranch(types, nullptr, nullptr);
++
++  TestWalker walker{};
++  chain.front()->walk(walker);
++
++  ExpectedVisits tester;
++  tester.addExpectedBackAndForth(chain);
++  tester.verify(walker._visitedNode);
++}
++
+ }  // namespace arangodb::tests::aql
 ```
 
 ---
 
-### Incident Patch 3: `14e2dcf5` (2026-12-22)
-**Commit Message**: fix double counting of export execution exceptions (#23904)
+### Incident Patch 2: `23a6febf` (2026-12-24)
+**Commit Message**: Fix use after free in walker
 
-Co-authored-by: ParthAggarwal16 <[REDACTED_EMAIL]>
-
-**File**: `js/client/modules/@arangodb/testsuites/export.js` (modified, +0/-1)
+**File**: `arangod/Aql/ExecutionNode/ExecutionNode.cpp` (modified, +3/-1)
 ```diff
-@@ -401,7 +401,6 @@ class exportRunner extends trs.runInArangoshRunner {
-             message: ex,
-             duration: time() - tStart
-           };
--          results.failed += 1;
-         }
-         if (testCase.hasOwnProperty('validate')) {
-           print(GREEN + Date() + " Revalidating " + testCase.name + RESET);
+@@ -818,7 +818,9 @@ bool ExecutionNode::walk(WalkerWorker<ExecutionNode>& worker) {
+   };
+ 
+   while (!nodes.empty()) {
+-    auto& [n, state] = nodes.back();
++    // n is a copy, because pushing to nodes invalidates references into it
++    auto* const n = nodes.back().first;
++    auto& state = nodes.back().second;
+     switch (state) {
+       case State::Pending: {
+         if (isShared(n) && ++parentsArrived[n] < n->_parents.size()) {
+```
+
+**File**: `tests/Aql/NodeWalkerTest.cpp` (modified, +15/-0)
+```diff
+@@ -433,4 +433,19 @@ TEST_F(NodeWalkerTest, many_stacked_diamonds_visit_each_node_once) {
+   verifyTopologicalWalk(returnNode.front());
+ }
+ 
++TEST_F(NodeWalkerTest, chain_longer_than_the_buffered_entries) {
++  std::vector<ExecutionNode::NodeType> types(
++      5000, ExecutionNode::NodeType::CALCULATION);
++  types.front() = ExecutionNode::NodeType::RETURN;
++  types.back() = ExecutionNode::NodeType::SINGLETON;
++  auto chain = buildBranch(types, nullptr, nullptr);
++
++  TestWalker walker{};
++  chain.front()->walk(walker);
++
++  ExpectedVisits tester;
++  tester.addExpectedBackAndForth(chain);
++  tester.verify(walker._visitedNode);
++}
++
+ }  // namespace arangodb::tests::aql
+```
+
+---
+
+### Incident Patch 3: `733511ae` (2026-12-23)
+**Commit Message**: Merge pull request #23975 from arangodb/bug-fix/bm-1948-escape-arangosearch-metrics
+
+[BM-1948] Escape arangosearch metrics
+
+**File**: `CHANGELOG` (modified, +3/-0)
+```diff
+@@ -27,6 +27,9 @@
+   CVE-2026-144716, CVE-2026-148636, CVE-2026-150246, CVE-2026-151128 and
+   CVE-2026-151129.
+ 
++* COR-1356: Escape the View GUID in the view label of ArangoSearch link
++  metrics.
++
+ * Updated ArangoDB Starter to v0.20.1.
+ 
+ * ES-3035: Fixed the handling of velocypack data in ArangoSearch during
+```
+
+**File**: `arangod/IResearch/IResearchLink.cpp` (modified, +1/-1)
+```diff
+@@ -102,7 +102,7 @@ T getMetric(IResearchLink const& link) {
+ std::string getLabels(IResearchLink const& link) {
+   return absl::StrCat(  // clang-format off
+       "db=\"", metrics::escapeLabelValue(link.getDbName()), "\","
+-      "view=\"", link.getViewId(), "\","
++      "view=\"", metrics::escapeLabelValue(link.getViewId()), "\","
+       "collection=\"", metrics::escapeLabelValue(link.getCollectionName()),
+       "\",index_id=\"", link.index().id().id(), "\","
+       "shard=\"", link.getShardName(), "\"");  // clang-format on
+```
+
+**File**: `arangod/IResearch/IResearchLinkCoordinator.cpp` (modified, +4/-3)
+```diff
+@@ -36,6 +36,7 @@
+ #include "Indexes/IndexFactory.h"
+ #include "Logger/Logger.h"
+ #include "Logger/LogMacros.h"
++#include "Metrics/Builder.h"
+ #include "Metrics/ClusterMetricsFeature.h"
+ #include "Metrics/Metric.h"
+ #include "Metrics/MetricKey.h"
+@@ -80,9 +81,9 @@ IResearchDataStore::Stats IResearchLinkCoordinator::getStats() const {
+   }
+   auto& metrics = data->metrics;
+   auto labels = absl::StrCat(  // clang-format off
+-      "db=\"", getDbName(), "\","
+-      "view=\"", getViewId(), "\","
+-      "collection=\"", getCollectionName(), "\","
++      "db=\"", metrics::escapeLabelValue(getDbName()), "\","
++      "view=\"", metrics::escapeLabelValue(getViewId()), "\","
++      "collection=\"", metrics::escapeLabelValue(getCollectionName()), "\","
+       "index_id=\"", id().id(), "\"");  // clang-format on
+   return {
+       metrics.get<std::uint64_t>("arangodb_search_num_docs", labels),
+```
+
+**File**: `tests/js/client/server_parameters/test-metrics-label-escaping.js` (modified, +46/-3)
+```diff
+@@ -1,5 +1,5 @@
+ /*jshint globalstrict:false, strict:false */
+-/* global getOptions, assertTrue */
++/* global getOptions, assertEqual, assertTrue */
+ 
+ // //////////////////////////////////////////////////////////////////////////////
+ // / DISCLAIMER
+@@ -32,9 +32,13 @@ const jsunity = require('jsunity');
+ const internal = require('internal');
+ const db = require('@arangodb').db;
+ const { instanceRole } = require('@arangodb/testutils/instance');
++const { checkIndexMetrics } = require('@arangodb/test-helper-common');
+ const IM = global.instanceManager;
+ 
+ const cn = "UnitTestsMetricsLabels";
++const vn = "UnitTestsMetricsLabelsView";
++const quotedCn = 'UnitTests"Metrics\\Labels';
++const quotedCnView = "UnitTestsMetricsLabelsQuotedCollectionView";
+ const metricName = "arangodb_search_num_docs";
+ 
+ // legal index names under extended names and how they must appear in a label
+@@ -43,6 +47,9 @@ const indexes = [
+   { name: 'broken"', label: 'index="broken\\""' },
+ ];
+ 
++// the view GUID is taken from the caller's globallyUniqueId
++const view = { guid: 'v",injected="1\\', label: 'view="v\\",injected=\\"1\\\\"' };
++
+ const metricLines = () => {
+   const role = internal.isCluster() ? instanceRole.dbserver : instanceRole.single;
+   let lines = [];
+@@ -53,17 +60,40 @@ const metricLines = () => {
+   return lines;
+ };
+ 
++const assertLinkFiguresAreReported = (collectionName) => {
++  if (internal.isCluster()) {
++    IM.triggerMetrics();
++  }
++  checkIndexMetrics(() => {
++    const link = db._collection(collectionName).indexes(true, true)
++      .find((index) => index.type === 'arangosearch');
++    assertEqual(1, link.figures.numDocs, link);
++  });
++};
++
+ function testSuite() {
+   return {
+-    setUp: function () {
++    setUpAll: function () {
+       let c = db._create(cn);
+       indexes.forEach((index, i) => {
+         c.ensureIndex({ type: 'inverted', name: index.name, fields: ['f' + i] });
+       });
++      db._createView(vn, 'arangosearch', {
++        globallyUniqueId: view.guid,
++        links: { [cn]: { includeAllFields: true } },
++      });
+       c.insert([{ f0: 1, f1: 1 }]);
++
++      db._create(quotedCn).insert({ f0: 1 });
++      db._createView(quotedCnView, 'arangosearch', {
++        links: { [quotedCn]: { includeAllFields: true } },
++      });
+     },
+ 
+-    tearDown: function () {
++    tearDownAll: function () {
++      db._dropView(quotedCnView);
++      db._drop(quotedCn);
++      db._dropView(vn);
+       db._drop(cn);
+     },
+ 
+@@ -73,6 +103,19 @@ function testSuite() {
+         assertTrue(lines.some((line) => line.includes(index.label)), lines);
+       });
+     },
++
++    testViewGuidIsEscapedInLabels: function () {
++      const lines = metricLines();
++      assertTrue(lines.some((line) => line.includes(view.label)), lines);
++    },
++
++    testLinkFiguresAreReportedForEscapedViewGuid: function () {
++      assertLinkFiguresAreReported(cn);
++    },
++
++    testLinkFiguresAreReportedForEscapedCollectionName: function () {
++      assertLinkFiguresAreReported(quotedCn);
++    },
+   };
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #24000** (2026-12-24): Fix use after free in walker (@jbajic)
+- **PR #23996** (2026-12-24): [4.0.1] Update the product image base pins to the 2026-12-24 snapshot (@arangodb-coredb-infrastructure[bot])
+- **PR #23990** (2026-12-23): [BM-1948] [3.12] Escape arangosearch metrics (@jbajic)
+- **PR #23989** (2026-12-23): Feature 3.12/rbac for start local cluster (@neunhoef)
 - **PR #23987** (2026-12-22): fix double counting of export test failures - 3.12 (@KVS85)
 - **PR #23985** (2026-12-22): Generate fipsmodule.cnf at image build time (@KVS85)
-- **PR #23980** (2026-12-22): python-test image: drop the Sphinx docs packages, check driver dependencies (@KVS85)
-- **PR #23977** (2026-12-22): Infrastructure pipeline: pin-images-base, docutils 0.23.2 in the python-test image (@KVS85)
-- **PR #23974** (2026-12-22): [BTS-2566] Fix growth detection in wal_cleanup test - 3.12 (@KVS85)
-- **PR #23973** (2026-12-22): [BTS-2566] Fix growth detection in wal_cleanup test (@KVS85)
 
 ---
 
@@ -1880,33 +1944,33 @@ Co-authored-by: ParthAggarwal16 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BTS-2566] Fix growth detection in wal_cleanup test
+## X. Empirical Invariant Guard in ExecutionNode.cpp
 
 **RULE**:
-When implementing operations in `tests/js/client/wal_cleanup/wal-cluster-nocov.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arangod/Aql/ExecutionNode/ExecutionNode.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `08f8027a`: [BTS-2566] Fix growth detection in wal_cleanup test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8f70b7c6`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/js/client/wal_cleanup/wal-cluster-nocov.js`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `arangod/Aql/ExecutionNode/ExecutionNode.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        // measure growth from the lowest count since the last drop
-        peak = count;
-        require("internal").wal.flush(true, true);
+    // n is a copy, because pushing to nodes invalidates references into it
+    auto* const n = nodes.back().first;
+    auto& state = nodes.back().second;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-          peak = count;
+    auto& [n, state] = nodes.back();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `08f8027a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8f70b7c6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T15:40:58.107Z",
+  "timestamp": "2026-12-24T14:14:39.892Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-arangodb-arangodb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [arangodb-arangodb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T15:40:58.107Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T14:14:39.892Z`  
 > **Learning ID**: `LEARN-EVO-arangodb-arangodb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source**: github ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
-> **Source Version**: `1ad8ee0e`  
+> **Source Version**: `8f70b7c6`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T15:40:51.025Z  
+> **Timestamp**: 2026-12-24T14:14:19.479Z  
 > **Learning ID**: `learn-github-arangodb-arangodb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T15:40:49.426Z  
+> **Harvest Timestamp**: 2026-12-24T14:14:19.472Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 🥑 ArangoDB is a native multi-model database with flexible data models for documents, graphs, and key-values. Build high performance applications using a convenient SQL-like query language or JavaScript extensions.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 14318 stars
+- **Stars / Engagement**: 14313 stars
 
 ---
 
@@ -1666,11 +1666,11 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23966** (2026-12-21): **BM-1949: Disable wildcard determinization tests on sanitized builds**
-  *Symptoms*: ### Scope & Purpose  This PR disables the wildcard determinization tests on sanitized builds.  - [ ] :hankey: Bugfix - [ ] :pizza: New feature - [ ] :fire: Performance improvement - [ ] :hammer: Refactoring/simplification  ### Checklist  - [ ] Tests   - [ ] **Regression tests**   - [ ] C++ **Unit tests**   - [ ] **integration tests**   - [ ] **resilience tests** - [ ] :book: CHANGELOG entry made - [ ] :books: documentation written (release notes, API changes, ...) - [ ] Backports   - [X] Backport for 3.12.0: https://github.com/arangodb/arangodb/pull/23967   - [ ] Backport for 3.11: *(Please link PR)*   - [ ] Backport for 3.10: *(Please link PR)*  #### Related Information  *(Please reference tickets / specification / other PRs etc)*  - [ ] Docs PR:  - [ ] Enterprise PR: - [X] GitHub issue / Jira ticket: https://arango.businessmap.io/ctrl_board/28/cards/1949/details/ - [ ] Design document:  
+- **Issue #24000** (2026-12-24): **Fix use after free in walker**
+  *Symptoms*: ### Scope & Purpose  Inserting a node later on invalidates the iterators kept, so we just keep ref/ptr to the each of the pair - [ ] :hankey: Bugfix - [ ] :pizza: New feature - [ ] :fire: Performance improvement - [ ] :hammer: Refactoring/simplification  ### Checklist  - [ ] Tests   - [ ] **Regression tests**   - [ ] C++ **Unit tests**   - [ ] **integration tests**   - [ ] **resilience tests** - [ ] :book: CHANGELOG entry made - [ ] :books: documentation written (release notes, API changes, ...) - [ ] Backports   - [ ] Backport for 3.12.0: *(Please link PR)*   - [ ] Backport for 3.11: *(Please link PR)*   - [ ] Backport for 3.10: *(Please link PR)*  #### Related Information  *(Please reference tickets / specification / other PRs etc)*  - [ ] Docs PR:  - [ ] Enterprise PR: - [ ] GitHub issue / Jira ticket: - [ ] Design document:  
 
-- **Issue #23965** (2026-12-21): **Fix ASan issue in ReceivedShadowRowsSharingValueTest**
-  *Symptoms*: ### Scope & Purpose  3.12 backport #23964  
+- **Issue #23996** (2026-12-24): **[4.0.1] Update the product image base pins to the 2026-12-24 snapshot**
+  *Symptoms*: The infrastructure pipeline found updates for the Ubuntu part of the product images (arangodb/core and arangodb/client-tools, without ArangoDB) since the pins of `devel`, pinned them in VERSIONS and recorded them in the CHANGELOG. The nightly and release pipelines of `devel` build the images with these pins.  ### Why  - **Security:** fixes 3 CVEs (3 medium). - **Updates:** 1 source package, below.  | CVE | Priority | CVSS | Source package | Fixed in | Notice | |---|---|---|---|---|---| | [CVE-2026-146837](https://ubuntu.com/security/CVE-2026-146837) | medium | 7 | glibc | 2.43-2ubuntu2.9 | [USN-9923-1](https://ubuntu.com/security/notices/USN-9923-1) | | [CVE-2026-146838](https://ubuntu.com/security/CVE-2026-146838) | medium | 7.4 | glibc | 2.43-2ubuntu2.9 | [USN-9923-1](https://ubuntu.com/security/notices/USN-9923-1) | | [CVE-2026-148716](https://ubuntu.com/security/CVE-2026-148716) | medium | 3.1 | glibc | 2.43-2ubuntu2.9 | [USN-9923-1](https://ubuntu.com/security/notices/USN-9923-1) |  | Source package | VERSIONS | New | Changes | |---|---|---|---| | [glibc](https://launchpad.net/ubuntu/+source/glibc/2.43-2ubuntu2.9) | 2.43-2ubuntu2.8 | 2.43-2ubuntu2.9 | SECURITY UPDATE: arbitrary message catalog load location via LANG var ([CVE-2026-146837](https://ubuntu.com/security/CVE-2026-146837))<br>SECURITY UPDATE: buffer overflow in wcrtomb, wcsrtombs with CP1255 ([CVE-2026-146838](https://ubuntu.com/security/CVE-2026-146838))<br>SECURITY UPDATE: crash via crafted DNS response with
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1687,56 +1687,258 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ad8ee0e` (2026-12-21)
-**Commit Message**: Merge pull request #23966 from arangodb/BM-1949-disable-determinization-tests-on-sanitized-builds
+### Incident Patch 1: `8f70b7c6` (2026-12-24)
+**Commit Message**: Merge pull request #24000 from arangodb/bug-fix/fix-use-after-free-walker
 
-BM-1949: Disable wildcard determinization tests on sanitized builds
+Fix use after free in walker
 
-
-
----
-
-### Incident Patch 2: `64550825` (2026-12-21)
-**Commit Message**: BM-1949: Disable wildcard determinization tests on sanitized builds
-
-
-
----
-
-### Incident Patch 3: `8dbdd21a` (2026-12-21)
-**Commit Message**: Merge pull request #23965 from arangodb/bugfix/ReceivedShadowRowsSharingValueTest-asan-issue
-
-Fix ASan issue in ReceivedShadowRowsSharingValueTest
-
-**File**: `tests/Aql/AqlItemBlockTest.cpp` (modified, +6/-2)
+**File**: `arangod/Aql/ExecutionNode/ExecutionNode.cpp` (modified, +3/-1)
 ```diff
-@@ -616,11 +616,15 @@ TEST_F(ReceivedShadowRowsSharingValueTest, clone_for_scatter) {
+@@ -818,7 +818,9 @@ bool ExecutionNode::walk(WalkerWorker<ExecutionNode>& worker) {
+   };
  
- TEST_F(ReceivedShadowRowsSharingValueTest, move_into_separate_output_blocks) {
-   auto received = receiveTwoShadowRowsSharingValue();
-+  // OutputAqlItemRow holds references to the register sets, so they must
-+  // outlive it
-+  RegIdSet const outputRegisters{};
-   RegIdFlatSetStack const registersToKeep{RegIdFlatSet{0}, RegIdFlatSet{0}};
-+  RegIdFlatSet const registersToClear{};
+   while (!nodes.empty()) {
+-    auto& [n, state] = nodes.back();
++    // n is a copy, because pushing to nodes invalidates references into it
++    auto* const n = nodes.back().first;
++    auto& state = nodes.back().second;
+     switch (state) {
+       case State::Pending: {
+         if (isShared(n) && ++parentsArrived[n] < n->_parents.size()) {
+```
+
+**File**: `tests/Aql/NodeWalkerTest.cpp` (modified, +15/-0)
+```diff
+@@ -433,4 +433,19 @@ TEST_F(NodeWalkerTest, many_stacked_diamonds_visit_each_node_once) {
+   verifyTopologicalWalk(returnNode.front());
+ }
  
-   auto moveShadowRow = [&](size_t row) {
--    OutputAqlItemRow output{itemBlockManager.requestBlock(1, 1), RegIdSet{},
--                            registersToKeep, RegIdFlatSet{}};
-+    OutputAqlItemRow output{itemBlockManager.requestBlock(1, 1),
-+                            outputRegisters, registersToKeep, registersToClear};
-     ShadowAqlItemRow source{received, row};
-     output.moveRow(source);
-     output.advanceRow();
++TEST_F(NodeWalkerTest, chain_longer_than_the_buffered_entries) {
++  std::vector<ExecutionNode::NodeType> types(
++      5000, ExecutionNode::NodeType::CALCULATION);
++  types.front() = ExecutionNode::NodeType::RETURN;
++  types.back() = ExecutionNode::NodeType::SINGLETON;
++  auto chain = buildBranch(types, nullptr, nullptr);
++
++  TestWalker walker{};
++  chain.front()->walk(walker);
++
++  ExpectedVisits tester;
++  tester.addExpectedBackAndForth(chain);
++  tester.verify(walker._visitedNode);
++}
++
+ }  // namespace arangodb::tests::aql
+```
+
+---
+
+### Incident Patch 2: `23a6febf` (2026-12-24)
+**Commit Message**: Fix use after free in walker
+
+**File**: `arangod/Aql/ExecutionNode/ExecutionNode.cpp` (modified, +3/-1)
+```diff
+@@ -818,7 +818,9 @@ bool ExecutionNode::walk(WalkerWorker<ExecutionNode>& worker) {
+   };
+ 
+   while (!nodes.empty()) {
+-    auto& [n, state] = nodes.back();
++    // n is a copy, because pushing to nodes invalidates references into it
++    auto* const n = nodes.back().first;
++    auto& state = nodes.back().second;
+     switch (state) {
+       case State::Pending: {
+         if (isShared(n) && ++parentsArrived[n] < n->_parents.size()) {
+```
+
+**File**: `tests/Aql/NodeWalkerTest.cpp` (modified, +15/-0)
+```diff
+@@ -433,4 +433,19 @@ TEST_F(NodeWalkerTest, many_stacked_diamonds_visit_each_node_once) {
+   verifyTopologicalWalk(returnNode.front());
+ }
+ 
++TEST_F(NodeWalkerTest, chain_longer_than_the_buffered_entries) {
++  std::vector<ExecutionNode::NodeType> types(
++      5000, ExecutionNode::NodeType::CALCULATION);
++  types.front() = ExecutionNode::NodeType::RETURN;
++  types.back() = ExecutionNode::NodeType::SINGLETON;
++  auto chain = buildBranch(types, nullptr, nullptr);
++
++  TestWalker walker{};
++  chain.front()->walk(walker);
++
++  ExpectedVisits tester;
++  tester.addExpectedBackAndForth(chain);
++  tester.verify(walker._visitedNode);
++}
++
+ }  // namespace arangodb::tests::aql
+```
+
+---
+
+### Incident Patch 3: `733511ae` (2026-12-23)
+**Commit Message**: Merge pull request #23975 from arangodb/bug-fix/bm-1948-escape-arangosearch-metrics
+
+[BM-1948] Escape arangosearch metrics
+
+**File**: `CHANGELOG` (modified, +3/-0)
+```diff
+@@ -27,6 +27,9 @@
+   CVE-2026-144716, CVE-2026-148636, CVE-2026-150246, CVE-2026-151128 and
+   CVE-2026-151129.
+ 
++* COR-1356: Escape the View GUID in the view label of ArangoSearch link
++  metrics.
++
+ * Updated ArangoDB Starter to v0.20.1.
+ 
+ * ES-3035: Fixed the handling of velocypack data in ArangoSearch during
+```
+
+**File**: `arangod/IResearch/IResearchLink.cpp` (modified, +1/-1)
+```diff
+@@ -102,7 +102,7 @@ T getMetric(IResearchLink const& link) {
+ std::string getLabels(IResearchLink const& link) {
+   return absl::StrCat(  // clang-format off
+       "db=\"", metrics::escapeLabelValue(link.getDbName()), "\","
+-      "view=\"", link.getViewId(), "\","
++      "view=\"", metrics::escapeLabelValue(link.getViewId()), "\","
+       "collection=\"", metrics::escapeLabelValue(link.getCollectionName()),
+       "\",index_id=\"", link.index().id().id(), "\","
+       "shard=\"", link.getShardName(), "\"");  // clang-format on
+```
+
+**File**: `arangod/IResearch/IResearchLinkCoordinator.cpp` (modified, +4/-3)
+```diff
+@@ -36,6 +36,7 @@
+ #include "Indexes/IndexFactory.h"
+ #include "Logger/Logger.h"
+ #include "Logger/LogMacros.h"
++#include "Metrics/Builder.h"
+ #include "Metrics/ClusterMetricsFeature.h"
+ #include "Metrics/Metric.h"
+ #include "Metrics/MetricKey.h"
+@@ -80,9 +81,9 @@ IResearchDataStore::Stats IResearchLinkCoordinator::getStats() const {
+   }
+   auto& metrics = data->metrics;
+   auto labels = absl::StrCat(  // clang-format off
+-      "db=\"", getDbName(), "\","
+-      "view=\"", getViewId(), "\","
+-      "collection=\"", getCollectionName(), "\","
++      "db=\"", metrics::escapeLabelValue(getDbName()), "\","
++      "view=\"", metrics::escapeLabelValue(getViewId()), "\","
++      "collection=\"", metrics::escapeLabelValue(getCollectionName()), "\","
+       "index_id=\"", id().id(), "\"");  // clang-format on
+   return {
+       metrics.get<std::uint64_t>("arangodb_search_num_docs", labels),
+```
+
+**File**: `tests/js/client/server_parameters/test-metrics-label-escaping.js` (modified, +46/-3)
+```diff
+@@ -1,5 +1,5 @@
+ /*jshint globalstrict:false, strict:false */
+-/* global getOptions, assertTrue */
++/* global getOptions, assertEqual, assertTrue */
+ 
+ // //////////////////////////////////////////////////////////////////////////////
+ // / DISCLAIMER
+@@ -32,9 +32,13 @@ const jsunity = require('jsunity');
+ const internal = require('internal');
+ const db = require('@arangodb').db;
+ const { instanceRole } = require('@arangodb/testutils/instance');
++const { checkIndexMetrics } = require('@arangodb/test-helper-common');
+ const IM = global.instanceManager;
+ 
+ const cn = "UnitTestsMetricsLabels";
++const vn = "UnitTestsMetricsLabelsView";
++const quotedCn = 'UnitTests"Metrics\\Labels';
++const quotedCnView = "UnitTestsMetricsLabelsQuotedCollectionView";
+ const metricName = "arangodb_search_num_docs";
+ 
+ // legal index names under extended names and how they must appear in a label
+@@ -43,6 +47,9 @@ const indexes = [
+   { name: 'broken"', label: 'index="broken\\""' },
+ ];
+ 
++// the view GUID is taken from the caller's globallyUniqueId
++const view = { guid: 'v",injected="1\\', label: 'view="v\\",injected=\\"1\\\\"' };
++
+ const metricLines = () => {
+   const role = internal.isCluster() ? instanceRole.dbserver : instanceRole.single;
+   let lines = [];
+@@ -53,17 +60,40 @@ const metricLines = () => {
+   return lines;
+ };
+ 
++const assertLinkFiguresAreReported = (collectionName) => {
++  if (internal.isCluster()) {
++    IM.triggerMetrics();
++  }
++  checkIndexMetrics(() => {
++    const link = db._collection(collectionName).indexes(true, true)
++      .find((index) => index.type === 'arangosearch');
++    assertEqual(1, link.figures.numDocs, link);
++  });
++};
++
+ function testSuite() {
+   return {
+-    setUp: function () {
++    setUpAll: function () {
+       let c = db._create(cn);
+       indexes.forEach((index, i) => {
+         c.ensureIndex({ type: 'inverted', name: index.name, fields: ['f' + i] });
+       });
++      db._createView(vn, 'arangosearch', {
++        globallyUniqueId: view.guid,
++        links: { [cn]: { includeAllFields: true } },
++      });
+       c.insert([{ f0: 1, f1: 1 }]);
++
++      db._create(quotedCn).insert({ f0: 1 });
++      db._createView(quotedCnView, 'arangosearch', {
++        links: { [quotedCn]: { includeAllFields: true } },
++      });
+     },
+ 
+-    tearDown: function () {
++    tearDownAll: function () {
++      db._dropView(quotedCnView);
++      db._drop(quotedCn);
++      db._dropView(vn);
+       db._drop(cn);
+     },
+ 
+@@ -73,6 +103,19 @@ function testSuite() {
+         assertTrue(lines.some((line) => line.includes(index.label)), lines);
+       });
+     },
++
++    testViewGuidIsEscapedInLabels: function () {
++      const lines = metricLines();
++      assertTrue(lines.some((line) => line.includes(view.label)), lines);
++    },
++
++    testLinkFiguresAreReportedForEscapedViewGuid: function () {
++      assertLinkFiguresAreReported(cn);
++    },
++
++    testLinkFiguresAreReportedForEscapedCollectionName: function () {
++      assertLinkFiguresAreReported(quotedCn);
++    },
+   };
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23966** (2026-12-21): BM-1949: Disable wildcard determinization tests on sanitized builds (@k0ushal)
-- **PR #23965** (2026-12-21): Fix ASan issue in ReceivedShadowRowsSharingValueTest (@mpoeter)
-- **PR #23964** (2026-12-21): [3.12] Fix ASan issue in ReceivedShadowRowsSharingValueTest (@mpoeter)
-- **PR #23962** (closed): [BM-246] [3.12] Fix fox bundle (@jbajic)
-- **PR #23958** (2026-12-21): [BTS-2665] Update ArangoDB Starter to v0.20.1 (@KVS85)
-- **PR #23956** (2026-12-18): [3.12] CODEOWNERS: point the QA paths at team-coredb-qrm (@MarkusReadius)
+- **PR #24000** (2026-12-24): Fix use after free in walker (@jbajic)
+- **PR #23996** (2026-12-24): [4.0.1] Update the product image base pins to the 2026-12-24 snapshot (@arangodb-coredb-infrastructure[bot])
+- **PR #23990** (2026-12-23): [BM-1948] [3.12] Escape arangosearch metrics (@jbajic)
+- **PR #23989** (2026-12-23): Feature 3.12/rbac for start local cluster (@neunhoef)
+- **PR #23987** (2026-12-22): fix double counting of export test failures - 3.12 (@KVS85)
+- **PR #23985** (2026-12-22): Generate fipsmodule.cnf at image build time (@KVS85)
 
 ---
 
@@ -1756,37 +1958,33 @@ Fix ASan issue in ReceivedShadowRowsSharingValueTest
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in AqlItemBlockTest.cpp
+## X. Empirical Invariant Guard in ExecutionNode.cpp
 
 **RULE**:
-When implementing operations in `tests/Aql/AqlItemBlockTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arangod/Aql/ExecutionNode/ExecutionNode.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8dbdd21a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8f70b7c6`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/Aql/AqlItemBlockTest.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `arangod/Aql/ExecutionNode/ExecutionNode.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  // OutputAqlItemRow holds references to the register sets, so they must
-  // outlive it
-  RegIdSet const outputRegisters{};
-  RegIdFlatSet const registersToClear{};
-    OutputAqlItemRow output{itemBlockManager.requestBlock(1, 1),
-                            outputRegisters, registersToKeep, registersToClear};
+    // n is a copy, because pushing to nodes invalidates references into it
+    auto* const n = nodes.back().first;
+    auto& state = nodes.back().second;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    OutputAqlItemRow output{itemBlockManager.requestBlock(1, 1), RegIdSet{},
-                            registersToKeep, RegIdFlatSet{}};
+    auto& [n, state] = nodes.back();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8dbdd21a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8f70b7c6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

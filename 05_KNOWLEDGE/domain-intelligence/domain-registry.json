@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T13:49:11.874Z",
+  "last_updated": "2026-12-24T14:14:40.584Z",
   "total_records": 4731,
   "domains": {
     "A": {
@@ -16958,8 +16958,8 @@
       "title": "Research & Knowledge Intelligence: Venastine-Research/Xing4.0-29B-A4B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-venastine-research-xing4-0-29b-a4b-gguf-research-knowledge-intelligence-venas.md",
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-      "content_hash": "bc1908215269abdde4e2df470ebc032d880053b14cf3e50af47705cac70e9482",
-      "created_at": "2026-12-19T16:11:37.848Z"
+      "content_hash": "807e1af291cd5c9305b9ec6b2141a0f9f2736cfa451dc3780b20e64478127dd7",
+      "created_at": "2026-12-24T14:13:57.061Z"
     },
     "domain_intelligence-architecture-intelligence-helixdb-helix-db-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-helixdb-helix-db-core-invariants",
@@ -17018,8 +17018,8 @@
       "title": "Research & Knowledge Intelligence: hf-venastine-research-xing4.0-29b-a4b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-venastine-research-xing4-0-29b-a4b-gguf-learnings-research-knowledge-intellig.md",
       "repository": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
-      "content_hash": "a4bde424dedacaa51b1aaefbbf10c3c175f3b72a9ff50754ce5004464c13c04e",
-      "created_at": "2026-12-19T16:12:00.912Z"
+      "content_hash": "ed290d03360e48cd41ccc3b04d8b86129455e20147eb884f3c89befe24f3c3a0",
+      "created_at": "2026-12-24T14:14:31.425Z"
     },
     "domain_intelligence-architecture-intelligence-helixdb-helix-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-helixdb-helix-db-learnings-core-invariants",
@@ -18494,8 +18494,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "071087c547eaf7d428f79b7e8e720cda3f9011dcdbbc9be2d300d7234ad79997",
-      "created_at": "2026-12-24T11:03:19.651Z"
+      "content_hash": "278bbbcb0d77d4e76c36784359ab26b7c55358d4912fb7eb5cb19f91baa2be2d",
+      "created_at": "2026-12-24T14:14:26.726Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18884,8 +18884,8 @@
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "repository": "arangodb/arangodb",
-      "content_hash": "470163052f337f0cf1b8ec8c6eeb343923a0ff711fc4fc57bf8194a9f21dfba7",
-      "created_at": "2026-12-22T22:57:22.658Z"
+      "content_hash": "36db5c4d56bf44d758d05741f01d779d4463e216585632694c43a9ad73cec631",
+      "created_at": "2026-12-24T14:14:22.259Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -18953,8 +18953,8 @@
       "title": "Technical Construction Intelligence: arangodb-arangodb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-learnings-technical-construction-intelligence-arangodb-arangod.md",
       "repository": "arangodb-arangodb-learnings",
-      "content_hash": "91e45acf24828f6e2cbdc175592283a754a2406d42d27458f2e6b3e9e032234d",
-      "created_at": "2026-12-21T15:40:58.661Z"
+      "content_hash": "8abc9840f78c15fd8290d00a05c5e31d398dc0cc76067e9b20e4fd27e9bc76e2",
+      "created_at": "2026-12-24T14:14:40.584Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-3-core-invariants",
@@ -22629,8 +22629,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "fbcc553b4bbcd8ae8a6ed8c493111cd321d9f68a75592ea3ccf2d993e69f037d",
-      "created_at": "2026-12-24T04:46:03.565Z"
+      "content_hash": "508be8d5f7da8eea6b2cfbfd1e3b9af17f6f9bde772de41e3db5898c3d179f2c",
+      "created_at": "2026-12-24T14:14:34.713Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",

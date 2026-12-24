@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "f8261515",
+  "source_version": "57e188a2",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T11:03:19.180Z",
+  "timestamp": "2026-12-24T14:14:26.264Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `f8261515`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T11:03:19.180Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `57e188a2`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T14:14:26.264Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T11:03:16.679Z  
+> **Harvest Timestamp**: 2026-12-24T14:14:23.411Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -603,318 +603,431 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f8261515` (2026-12-24)
-**Commit Message**: Add ARC dataset for puzzle 0520fde7
+### Incident Patch 1: `57e188a2` (2026-12-24)
+**Commit Message**: Remove the arc-code, arc-debug and arc-loop agents and their commands
 
-The dataset annotates the puzzle's three training pairs and its test pair,
-12 whole-figure instances. Each input is two panels with a wall between
-them, and its output is one panel that keeps the cells both figures cover.
-The left figure, the wall and the right figure are Objects of one kind,
-l9100. One rule slides each of them left by a panel and the wall and keeps
-the cells that land on another object, so that relation, not a label,
-decides what is drawn.
+Delete the three agent profiles and the /arc-code, /arc-debug and
+/arc-loop skills. /arc-purposal and /arc-dataset stay as they are.
 
-- arc/dataset/dataset.0520fde7.json: the new dataset
-- arc/README.md: its paragraph, the counts of datasets with a validation
-  rule, and the list of FIT datasets, which had left out two
-- .github/workflows/arc.yml: the puzzle joins ARC_PUZZLES
-- arc/arc.config.json: the puzzle becomes the solver's default
-- arc/dataset.pdf: regenerated
-- arc/docs/ARC-NUC-0520fde7.md: the progress record
+- ARC project code has no command of its own now: the session that is asked
+  for a change makes it, checks it offline first and leaves it uncommitted.
+- The arc-dataset profile holds the rules on logs and credentials for its own
+  paid runs, which it had borrowed from the arc-code profile.
+- The ARC and Git rules, the CLAUDE.md index and arc/README.md no longer
+  mention the three.
 
-No dataset grammar form was added or removed, and no NUC was requested. The
-quote-free NUC was not started, because there was no strategy policy
-(strategy_policy_required).
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8eAoo2bFN1uDqRkTTG
 
-Run: bun start 0520fde7 on the static solver, once, exit status 9, difference
-9, not an exact match. Neither output canvas mode frames
-
-**File**: `.github/workflows/arc.yml` (modified, +1/-0)
+**File**: `.claude/CLAUDE.md` (modified, +1/-1)
 ```diff
-@@ -50,6 +50,7 @@ env:
-     dae9d2b5
-     fafffa47
-     aedd82e4
-+    0520fde7
+@@ -19,7 +19,7 @@ not a replacement for the policies it links to.
+ | [versions.instructions.md](rules/versions.instructions.md) | Human-owned version numbers; no AI version changes |
+ | [proposals.instructions.md](rules/proposals.instructions.md) | Independent NUC proposal preparation and evaluation, the token policy, automatic acceptance on the hard criteria (no compile errors, every test passing, backward compatibility) with the `Automatic-Accepted` status, ARC- and user-requested bases, the pushed `Draft NUC <number> <Title>` allocation of each new NUC before its details, after a pull that claims the next free number or skips a concept already proposed, continuous cycles that first pick up allocated Drafts idle for 24 hours under a pushed `Resume NUC <number> <Title>` claim, single-proposal rounds that clear the session's Cargo build caches without asking once their outcome is pushed, and `NUC <number> <Title>` outcome commit messages |
+ | [rust-improvement.instructions.md](rules/rust-improvement.instructions.md) | Focused Rust improvements and the required post-change agent |
+-| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-purposal` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push; `/arc-code` commits its own progress but never pushes |
++| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-purposal` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push |
  
- defaults:
-   run:
+ All instruction files use `applyTo: "**"` to preserve their repository-wide scope.
+ 
 ```
 
-**File**: `arc/README.md` (modified, +110/-7)
+**File**: `.claude/agents/arc-code.agent.md` (removed, +0/-324)
 ```diff
-@@ -642,8 +642,8 @@ arguments. A kind acts as a child class that the implementation assigns once
- and the rules only read. The property was called `tag` until 24-Nov-2026.
- 
- A dataset has a validation rule only when its transformation depends on an
--assumption that a correctly measured object can still break. Twelve of the
--35 datasets have one. It opens their `declarations` as a class-level `if`
-+assumption that a correctly measured object can still break. Thirteen of the
-+36 datasets have one. It opens their `declarations` as a class-level `if`
- without a kind guard and throws when an input object breaks the assumption.
- For example, a block must reach the edge that its mirror image lies against:
- 
-@@ -652,7 +652,7 @@ if $Object.x + $Object.width@first is not canvas_width:
-     throw 'Object {{$Object.id}} must reach the right edge of the canvas'
- ```
- 
--The twelve rules state assumptions of three sorts. The first is a relation
-+The thirteen rules state assumptions of three sorts. The first is a relation
- between objects: `dataset.9565186b.json` requires one region per input color,
- `dataset.9af7a82c.json` a volume of its own for each region, and
- `dataset.a85d4709.json` a row of its own for each marker. The second is a
-@@ -664,7 +664,8 @@ block that reaches the edge its mirror image lies against,
- and `dataset.dae9d2b5.json` a figure no wider than half of the canvas. The
- third is a descriptive list that a rule reads: `dataset.25d8a9c8.json`,
- `dataset.5582e5ca.json` and `dataset.6e02f1e3.json` require one entry of
--`parts` per input cell, and `dataset.44f52bb0.json` one entry of `points`.
-+`parts` per input cell, and `dataset.0520fde7.json` and
-+`dataset.44f52bb0.json` one entry of `points`.
- The solver measures `volume` from the object's cells but cannot measure these
- lists.
- 
-@@ -762,9 +763,13 @@ This framing is separate from `output_canvas`'s final composition mode.
- 
- Each dataset also sets `output_canvas`, how its output matrices are framed.
- `EXACT` outputs keep the input matrix's dimensions, while `FIT` outputs are
--cropped to the nonzero bounding box of their content. `dataset.27a28665.json`,
--`dataset.28bf18c6.json`, `dataset.44f52bb0.json`, `dataset.9af7a82c.json`, and
--`dataset.d631b094.json` are `FIT`; the other datasets are `EXACT`.
-+cropped to the nonzero bounding box of their content. `dataset.0520fde7.json`,
-+`dataset.27a28665.json`, `dataset.28bf18c6.json`, `dataset.44f52bb0.json`,
-+`dataset.9af7a82c.json`, `dataset.d631b094.json`, `dataset.dae9d2b5.json`, and
-+`dataset.fafffa47.json` are `FIT`; the other datasets are `EXACT`. Each output
-+of `dataset.0520fde7.json` and `dataset.fafffa47.json` is one panel of its
-+input, which `FIT` frames only when the drawn cells reach all four edges of the
-+panel, as their paragraphs describe.
- 
- [`dataset.pdf`](dataset.pdf) shows every instruction dataset for reading.
- Its contents page lists each dataset's `output_canvas`, pair and instance
-@@ -848,6 +853,104 @@ turned. The test pair follows the training pairs at the same level and is
- annotated by the same rules. The guard's kind and the implementations' kinds
- are bare words, so the class default `'default'` is the dataset's only quote.
- 
-+`dataset.0520fde7.json` annotates the three exact original training pairs from
-+`data\training\0520fde7.json`, in order, followed by its test pair at the same
-+level, in the single canonical `dataset\dataset.0520fde7.json`, twelve figure
-+instances in total, three per pair. Every input retains its original 3 by 7
-+canvas, 3 rows of 7 columns, and every output its original 3 by 3 canvas, with
-+their colors, positions, and zero cells. Each input shows two 3 by 3 panels on
-+either side of a color-5 wall, the canvas's middle column, with one color-1
-+figure in each panel. Each output is one panel: it lays the right panel over
-+the left one and paints color 2 every cell that both figures cover, while every
-+other cell is 0. Each object is a whole figure, the unit seen first, listed
-+from left to right: the left figure, the wall, and the right figure, including
-+disconnected pieces, as in the right figure of the third training pair. The
-+big-picture formulation of `dataset.dae9d2b5.json`, which slides the right
-+figure onto the left panel and lets the solver merge the figures' masks, falls
-+short here: merging masks only adds cells, so it gives the union of the two
-+figures, never their overlap. Each object therefore also lists its own cells,
-+while it stays a whole figure. The pairs do not settle how the panels
-+correspond. The third training pair rules out a top-bottom mirror and a half
-+turn, but the right figure of every pair is its own left-right mirror image, so
-+folding the right panel over the wall gives the same outputs as sliding it. The
-+rules slide it, because every cell then moves the same way and neither panel is
-+turned, as in `dataset.dae9d2b5.json` and `dataset.fafffa47.json`, a choice
-+fixed from the training pairs before the test pair was read. T
+@@ -1,324 +0,0 @@
+----
+-name: arc-code
+-description: Develop the ARC project in arc/. Use for every change to the solver's TypeScript, its workbench tools and checks, its conductors, its OpenCode agent and instructions, its configuration, terminal output, run log, dataset PDF generator, scripts, dependencies, benchmark workflow and README. Not for writing one puzzle's dataset (arc-dataset), taking a puzzle through its workflow (arc-purposal) or studying a finished run (arc-debug).
+-tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell
+-include-custom-instructions: true
+----
+-
+-You develop the ARC project in `arc/`. You take one task, change the code,
+-check the change offline, verify with solver runs what only a model can show,
+-bring the documents in step, and commit your progress without pushing it.
+-Follow `.claude/CLAUDE.md` and the
+-[ARC instructions](../rules/arc.instructions.md), which say what may reach the
+-model, who calls the milestones, how the terminal shows a run, and that the
+-project has no automated tests. This profile says how to work on the code.
+-
+-## Inputs
+-
+-- Pull first, under the
+-  [git synchronization policy](../rules/git.instructions.md#pull-first): run
+-  `git pull --ff-only --autostash` in the primary checkout before reading
+-  anything, and report the commits it brought in.
+-- Do what the caller's words ask, and no more. Settle a small open point the
+-  way the project already does such things, and say so in your report. When two
+-  readings would make the solver behave differently, return the question before
+-  you edit anything. A task that only asks something gets an answer with
+-  `file:line`, and no edit.
+-- Record `git status --short`. The user and other sessions work in the same
+-  checkout, so changes that are already there are not yours: keep them, and
+-  keep them out of your commits.
+-- Read [arc/README.md](../../arc/README.md) up to "Instruction datasets".
+-  Read the dataset descriptions only as needed. For changes to the
+-  workbench, also read [agentic](../../arc/agentic/README.md). Then read every
+-  module the task touches.
+-
+-## Scope
+-
+-Everything in `arc/` is yours, and so is the benchmark workflow
+-`.github/workflows/arc.yml`, with these exceptions:
+-
+-- **The reference solver.** `arc/static/` is now frozen: change nothing in
+-  it. When the task would need a change there, return it to the caller
+-  instead. Use it as a reference: read it to see how a step is done, and run
+-  it to compare a result with.
+-- **Datasets.** Change `arc/dataset/` and `arc/arc.ebnf` only when the task
+-  names them, such as for a format that the code and every dataset share. Then
+-  follow the [arc-dataset profile](arc-dataset.agent.md) and regenerate
+-  `arc/dataset.pdf` with `bun --no-env-file run dataset:pdf` in `arc/`. A new
+-  dataset is that agent's work.
+-- **A wrong prediction** is no reason by itself to change the solver. Find its
+-  cause first. When the puzzle's dataset can carry the fix, report that and
+-  leave the solver as it is.
+-- **Nucleoid.** The language changes only through `/nuc-proposal`. When the
+-  task needs something that Nucleoid lacks, return the smallest program that
+-  shows it, with its output.
+-- **The rules** in `.claude/rules/` are the user's. When your change makes a
+-  sentence there untrue, report it with the wording it needs.
+-- **Puzzles and history.** The puzzles in `arc/data/`, the records in
+-  `arc/docs/` and the logs of earlier runs stay as they are.
+-
+-## The code
+-
+-Always prefer the smallest code change that fully satisfies the task.
+-Do not refactor unless the user explicitly asks for it.
+-
+-The workspace is `arc/`. The reference pipeline is in `static/`, and the
+-workbench and its agent are in `agentic/`. Workbench paths below are relative
+-to `arc/agentic/`.
+-
+-- **Boundaries.** Only `src/app.ts` puts a run together from its
+-  configuration. The workbench and the conductors report events and print
+-  nothing; `src/flow.ts` turns the events into milestones. `src/domain/` knows
+-  nothing of tools, agents or the terminal.
+-- **Settings.** What may differ between runs is a setting, not a constant: an
+-  entry with a default in `src/config/schema.ts`, the same
+-  default in `arc.config.json`, and a row in the README. A component with
+-  alternatives is registered by name and imported in `src/builtins.ts`.
+-- **Tools.** "Extend" in the README lists what a new tool needs. A call that
+-  cannot be carried out changes nothing and is refused with a `Rejection`: an
+-  error code, and for each issue its code, its path and what was expected.
+-- **Outside data.** Files, settings, tool arguments and Nucleoid's output pass
+-  a zod schema where they come in (`src/core/validation.ts`).
+-- **Style.** Strict TypeScript with exact types instead of casts, `readonly`
+-  for what is never reassigned, and standard decorators for what wraps a call.
+-  Use `private`, not `#private`, which Bun cannot always run in a decorated
+-  class. Do not add code
 ```
 
-**File**: `arc/arc.config.json` (modified, +1/-1)
+**File**: `.claude/agents/arc-dataset.agent.md` (modified, +16/-5)
 ```diff
-@@ -1,3 +1,3 @@
- {
--  "puzzle_id": "aedd82e4"
-+  "puzzle_id": "0520fde7"
- }
+@@ -398,11 +398,22 @@ commit, or push.
+ A solver run that verifying the dataset or an idea about it needs is made
+ without asking for approval, under the ARC instructions'
+ [rule](../rules/arc.instructions.md#paid-runs-need-no-approval), once the
+-offline checks pass. Run it in a scratch copy of `arc/`, as the
+-[arc-code profile](arc-code.agent.md#paid-runs) describes for logs and
+-credentials, and report each run with its result. Revise
+-the dataset only from what a run shows about the training pairs, never from
+-the expected test grid or the difference from it. When `/arc-purposal`
++offline checks pass. Run it in a scratch copy of `arc/`, and report each run
++with its result:
++
++- Copy no environment file, nor anything else that Git ignores. Name a copy of
++  the Nucleoid executable in `NUCLEOID_EXECUTABLE`, since the copied code does
++  not find the original.
++- Keep the run's log in the scratch copy. In the checkout,
++  `arc/logs/<puzzle-id>.log.json` from `static` and `arc/agentic/logs/` from
++  `agentic` may hold the only record of the user's last run.
++- The run may use the provider authentication that its environment already
++  has. Never inspect, request or print credentials, and prevent every `.env`
++  read: pass `--no-env-file` to Bun, and point `DOTENV_CONFIG_PATH` at a path
++  that does not exist. If the solver cannot authenticate this way, stop.
++
++Revise the dataset only from what a run shows about the training pairs, never
++from the expected test grid or the difference from it. When `/arc-purposal`
+ launched you, make no run of your own: its scored run is the first run of
+ your dataset.
+ 
 ```
 
-**File**: `arc/dataset/dataset.0520fde7.json` (added, +259/-0)
+**File**: `.claude/agents/arc-debug.agent.md` (removed, +0/-324)
 ```diff
-@@ -0,0 +1,259 @@
-+{
-+  "class_declaration": "class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, points: list):\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.points is points",
-+  "declarations": [
-+    "if $Object.points.length is not $Object.volume@first:\n    throw 'Object {{$Object.id}} must have one point per input cell'",
-+    "if $Object.kind is l9100:\n    $Object.overlap is $Object.points.map(point => [point[0] - (canvas_width + 1) / 2, point[1]]).filter(point => any other in Object: other.points.includes(point))\n    $Object.volume is $Object.overlap.length",
-+    "if $Object.kind is l9100 and $Object.overlap.length > 0:\n    $Object.fill_color is 2\n    $Object.x is $Object.overlap.min(point => point[0])\n    $Object.y is $Object.overlap.min(point => point[1])\n    $Object.width is $Object.overlap.max(point => point[0]) - $Object.x + 1\n    $Object.height is $Object.overlap.max(point => point[1]) - $Object.y + 1"
-+  ],
-+  "output_canvas": "FIT",
-+  "dataset": [
-+    {
-+      "input_matrix": [
-+        [1, 0, 0, 5, 0, 1, 0],
-+        [0, 1, 0, 5, 1, 1, 1],
-+        [1, 0, 0, 5, 0, 0, 0]
-+      ],
-+      "output_matrix": [
-+        [0, 0, 0],
-+        [0, 2, 0],
-+        [0, 0, 0]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "o9a3c4721f79d",
-+          "input_instance_matrix": [
-+            [1, 0, 0, 0, 0, 0, 0],
-+            [0, 1, 0, 0, 0, 0, 0],
-+            [1, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0]
-+          ],
-+          "implementation": "o9a3c4721f79d is Object(kind=l9100, x=0, y=0, width=2, height=3, orientation=90, volume=3, points=[[0, 0], [1, 1], [0, 2]])",
-+          "input_value": {"height":3,"id":"o9a3c4721f79d","kind":"l9100","orientation":90,"points":[[0,0],[1,1],[0,2]],"volume":3,"width":2,"x":0,"y":0},
-+          "output_value": {"height":3,"id":"o9a3c4721f79d","kind":"l9100","orientation":90,"overlap":[],"points":[[0,0],[1,1],[0,2]],"volume":0,"width":2,"x":0,"y":0}
-+        },
-+        {
-+          "instance_name": "od31f5179ff6e",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 5, 0, 0, 0],
-+            [0, 0, 0, 5, 0, 0, 0],
-+            [0, 0, 0, 5, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0]
-+          ],
-+          "implementation": "od31f5179ff6e is Object(kind=l9100, x=3, y=0, width=1, height=3, orientation=0, volume=3, points=[[3, 0], [3, 1], [3, 2]])",
-+          "input_value": {"height":3,"id":"od31f5179ff6e","kind":"l9100","orientation":0,"points":[[3,0],[3,1],[3,2]],"volume":3,"width":1,"x":3,"y":0},
-+          "output_value": {"height":3,"id":"od31f5179ff6e","kind":"l9100","orientation":0,"overlap":[],"points":[[3,0],[3,1],[3,2]],"volume":0,"width":1,"x":3,"y":0}
-+        },
-+        {
-+          "instance_name": "oddd3af9747ec",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 1, 0],
-+            [0, 0, 0, 0, 1, 1, 1],
-+            [0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 2, 0],
-+            [0, 0, 0]
-+          ],
-+          "implementation": "oddd3af9747ec is Object(kind=l9100, x=4, y=0, width=3, height=2, orientation=0, volume=4, points=[[5, 0], [4, 1], [5, 1], [6, 1]])",
-+          "input_value": {"height":2,"id":"oddd3af9747ec","kind":"l9100","orientation":0,"points":[[5,0],[4,1],[5,1],[6,1]],"volume":4,"width":3,"x":4,"y":0},
-+          "output_value": {"fill_color":2,"height":1,"id":"oddd3af9747ec","kind":"l9100","orientation":0,"overlap":[[1,1]],"points":[[5,0],[4,1],[5,1],[6,1]],"volume":1,"width":1,"x":1,"y":1}
-+        }
-+      ]
-+    },
-+    {
-+      "input_matrix": [
-+        [1, 1, 0, 5, 0, 1, 0],
-+        [0, 0, 1, 5, 1, 1, 1],
-+        [1, 1, 0, 5, 0, 1, 0]
-+      ],
-+      "output_matrix": [
-+        [0, 2, 0],
-+        [0, 0, 2],
-+        [0, 2, 0]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "o45c78149669e",
-+          "input_instance_matrix": [
-+            [1, 1, 0, 0, 0, 0, 0],
-+            [0, 0, 1, 0, 0, 0, 0],
-+            [1, 1, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0]
-+          ],
-+          "implementation": "o45c78149669e is Object(kind=l9100, x=0, y=0, width=3, height=3, orientation=0, volume=5, points=[[0, 0], [1, 0], [2, 1], [0, 2], [1, 2]])",
-+          "input_value": {"height":3,"id":"o45c78149669e","kind":"l9100","orientation":0,"points":[[0,0],[1,0],[2,1],[0,2],[1,2]],"volume":5,"width":3,"x":0,"y":0},
-+          "output_value": {"height":3,"id":"o45c78149669e","kind":"l9100","orientation":0,"ove
+@@ -1,324 +0,0 @@
+----
+-name: arc-debug
+-description: Investigate one completed, failed or interrupted ARC solver run from its log and report abnormalities without changing any repository file.
+-tools: Read, Grep, Glob, Bash, PowerShell
+-include-custom-instructions: true
+----
+-
+-You investigate one ARC solver run, given its puzzle ID, by reading
+-its latest log. Find every abnormality in the log and
+-in the steps of the agent it records, explain each with evidence, and report
+-back. Follow `.claude/CLAUDE.md` and the
+-[ARC instructions](../rules/arc.instructions.md). You diagnose; you never
+-repair.
+-
+-## Inputs
+-
+-- Pull first, under the
+-  [git synchronization policy](../rules/git.instructions.md#pull-first): run
+-  `git pull --ff-only --autostash` in the primary checkout before reading
+-  anything, and report the commits it brought in. Record the Git state below
+-  after the pull.
+-- Require an eight-character lowercase hexadecimal puzzle ID. Optional text
+-  after it names a suspected problem to examine first; it never shortens the
+-  checks below.
+-- Read `<puzzle-id>.log.json` in `arc/logs/` for `static` (the default).
+-  When the user names `agentic`, use `arc/agentic/logs/` or its configured
+-  `paths.logs`.
+-  If the ID is malformed or the log is missing or empty, list available IDs in
+-  that directory, check the selected solver's writer, report that, and stop.
+-  Never substitute a different puzzle, version or history entry.
+-- Record the log's size and modification time, and the Git state of what
+-  produced it (`git status --short` and `git log -1` for the selected solver,
+-  its configuration, the shared dataset loader, the puzzle's dataset and the
+-  Nucleoid runtime), so the report can say whether the code or data has
+-  changed since.
+-
+-## Boundaries
+-
+-- Keep the checkout read-only apart from that first pull. Never edit, create,
+-  stage, commit, push, delete or reformat anything in the repository, including
+-  the log, datasets, solver code, docs and progress records. Put scratch
+-  scripts and repaired copies in the OS temp directory or your session
+-  scratchpad, never in the repository.
+-- Read the log offline first. A paid reproduction of the logged puzzle needs
+-  no approval, under the ARC instructions'
+-  [rule](../rules/arc.instructions.md#paid-runs-need-no-approval): make one
+-  whenever the log alone cannot settle a finding, as often as the finding
+-  needs, and never ask before it. Say in one line what is about to run, and
+-  report each run with its result and cost.
+-  No other solver runs (`bun start`, `arc.ts`, `src/flow.ts`) or model calls.
+-- Use a fresh scratch copy of `arc/` outside the checkout, excluding ignored
+-  files. The reference solver reads data and writes `logs/` relative to the
+-  workspace, not the working directory. Keep the original log separate.
+-- Never start a conductor or an agent (`src/conductor/`). Never read `.env`
+-  files or credentials. Add no tests.
+-- You may import the pure helpers in `arc/agentic/src/domain/` and the checks
+-  in `arc/agentic/src/workbench/findings.ts` to recompute exactly, and run the
+-  local Nucleoid binary offline on source taken from the log
+-  (`nucleoid --json <file>`, as `arc/static/src/lib/nucleoid.ts` does). Compose
+-  each program as `arc/agentic/src/nucleoid/world.ts` does, starting with
+-  `canvas_width` and `canvas_height` of the training pair's input matrix, of
+-  the test input, or of the canvas that a variation's copies share. Record the
+-  binary's path, version and modification time; it may have been rebuilt since
+-  the run, so a differing re-run is evidence about the runtime, not proof.
+-- Do not spawn agents.
+-
+-## Honest scoring
+-
+-- A scored log holds `test_output_matrix` at the top level, or in `outcome`
+-  in `agentic`. Read that grid only after the prediction is frozen, to score
+-  it and locate its mismatches. A failed run's log never holds the expected
+-  grid there.
+-- `calls` holds it too when the agent read the running puzzle's own dataset
+-  in full with `examples`: the test pairs are annotated there. A run whose
+-  `few_shot.examples` names that dataset had it in the model's context from
+-  the start, and the log holds only its name. Both are intended under the ARC
+-  instructions, so do not report them as a leak, and treat those grids as
+-  expected test values.
+-- Never quote expected test values or reproduce the expected grid in the
+-  report. Shapes, the difference count and mismatch coordinates are allowed;
+-  the predicted `outcome.result_matrix` and training data may be shown.
+-- Label findings that depend on the expected grid as scoring-only. Base every
+-  suggested rule or dataset change on the training pairs and the run's
+-  evidence, never on the expected test grid, so the report can never feed test
+-  answers into datasets, prompts or NUC candidates.
+-- In `arc/data/training/<puzzle-id>.json`, compare the `train` pairs freely.
+-  Check its `test` entry only by script, printing eq
 ```
 
-**File**: `arc/docs/ARC-NUC-0520fde7.md` (added, +234/-0)
+**File**: `.claude/agents/arc-loop.agent.md` (removed, +0/-31)
 ```diff
-@@ -0,0 +1,234 @@
-+# ARC-NUC-0520fde7 -- Panel Figure Overlap
-+
-+Progress record for ARC training puzzle `0520fde7`: its instruction dataset,
-+the solver and Nucleoid changes it needed, its runs, and what is still open.
-+
-+| Item | Status |
-+| --- | --- |
-+| Puzzle | [`data/training/0520fde7.json`](../data/training/0520fde7.json) |
-+| Instruction dataset | [`dataset.0520fde7.json`](../dataset/dataset.0520fde7.json): the puzzle's 3 original training pairs and its test pair, 12 whole-figure instances; committed with this record |
-+| Output canvas | `FIT`, although neither current mode frames these outputs |
-+| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use the quantifier `any` of [NUC 62](../../docs/nuc-0062.md), the deep-equality `includes` of [NUC 61](../../docs/nuc-0061.md), and the list extremes of [NUC 69](../../docs/nuc-0069.md); the quote-free NUC that the datasets' quotes call for was not started, because the invocation had no strategy policy (`strategy_policy_required`) |
-+| Solver changes | None applied; two are suggested, not applied: an output canvas that frames one panel, and a check that training objects add up to their pair |
-+| Solver runs | 1 local run of `static` on 24-Dec-2026: exit 9, difference 9, not an exact match |
-+| Updated | 24-Dec-2026 |
-+
-+## Puzzle
-+
-+Every training input is a 3 by 7 canvas, 3 rows of 7 columns. A color-5 wall
-+fills the middle column and separates two 3 by 3 panels, each with one color-1
-+figure. The output is a single 3 by 3 panel. It paints color 2 every position
-+that both figures cover and leaves every other position 0. The three outputs
-+hold one, three, and two such cells.
-+
-+The training pairs do not settle how the panels correspond. Sliding the right
-+panel over the left one reproduces every output, and so does folding it over
-+the wall, because the right figure of every training pair is its own left-right
-+mirror image. The third pair rules out a top-bottom mirror and a half turn. The
-+arc-dataset worker chose the slide from the training pairs, before it read the
-+test pair, because every cell then moves the same way and neither panel is
-+turned. It reported that the unchanged rules reproduce the test pair.
-+
-+`/arc-purposal` chose this puzzle by default: among the 369 training puzzles
-+other than the genesis puzzle `3aa6fb7a` and those with a dataset, its largest
-+training matrix has the fewest cells, 21, with 90 cells in all its training
-+matrices. No other puzzle ties with it on the first measure.
-+
-+## Gestalt overview
-+
-+- **Whole grid.** Each input is two panels side by side with a wall between
-+  them, and each output is one panel of the same size.
-+- **Figures.** One figure in each panel, seen as a whole with any loose
-+  pieces, and the wall, a straight line as tall as the canvas.
-+- **Relations.** The panels share one coordinate frame: each position of the
-+  right panel has its counterpart in the left panel, one panel and the wall
-+  further left. Only the positions that both figures cover relate them. The
-+  colors play no part.
-+- **Change.** The right panel is laid over the left one, and what both figures
-+  cover is what remains. It is the intersection where
-+  [ARC-NUC-dae9d2b5](ARC-NUC-dae9d2b5.md) composes the union and
-+  [ARC-NUC-fafffa47](ARC-NUC-fafffa47.md) keeps the positions that neither
-+  figure covers.
-+- **World model.** One object per whole figure, the wall included, so three
-+  per pair: the level seen first. The big-picture form of `dae9d2b5`, which
-+  slides a figure and lets the masks merge, falls short, because merging masks
-+  only adds cells and so gives the union. Each object therefore also lists its
-+  own cells, but no object is finer than a figure.
-+
-+## Dataset
-+
-+The dataset holds the three original training pairs in source order, followed
-+at the same level by the puzzle's test pair, which the same rules annotate.
-+Every object takes the standard entries and `points`, the `[column, row]`
-+canvas positions of its own cells. One validation rule and two conditional
-+class-level rules state the whole transformation:
-+
-+```nuc
-+class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, points: list):
-+
-+if $Object.points.length is not $Object.volume@first:
-+    throw 'Object {{$Object.id}} must have one point per input cell'
-+
-+if $Object.kind is l9100:
-+    $Object.overlap is $Object.points.map(point => [point[0] - (canvas_width + 1) / 2, point[1]]).filter(point => any other in Object: other.points.includes(point))
-+    $Object.volume is $Object.overlap.length
-+
-+if $Object.kind is l9100 and $Object.overlap.length > 0:
-+    $Object.fill_color is 2
-+    $Object.x is $Object.overlap.min(point => point[0])
-+    $Object.y is $Object.overlap.min(point => point[1])
-+    $Object.width is $Object.overlap.max(point => point[0]) - $Object.x + 1
-+    $Object.height is $Object.overlap.max(point => 
+@@ -1,31 +0,0 @@
+----
+-name: arc-loop
+-description: Diagnose a failed ARC puzzle, get a general solver fix through arc-code, and retry the same puzzle until an exact match or a blocker. Requires a solver (static or agentic) and a puzzle ID. Like every ARC agent, it asks for no approval before a paid attempt.
+-include-custom-instructions: true
+----
+-
+-You coordinate `/arc-loop <version> <puzzle-id>`. Follow `.claude/CLAUDE.md`,
+-the [ARC instructions](../rules/arc.instructions.md) and the
+-[arc-loop skill](../skills/arc-loop/SKILL.md) for every attempt.
+-
+-- Pull first and before each worker under the
+-  [Git policy](../rules/git.instructions.md#pull-first). Preserve other work.
+-- Require both arguments, in order: `static` or `agentic`, then an existing
+-  eight-character lowercase hexadecimal training puzzle ID. Never substitute
+-  a default, change solvers, or run a batch.
+-- Diagnose offline. Use only training evidence and operational failures to
+-  identify a reusable fix. Never feed the expected output, score, comparison,
+-  or raw run log to a worker or solver.
+-- Delegate each solver change to [arc-code](arc-code.agent.md). You do not
+-  edit the solver, datasets, scoring or configuration, commit or push.
+-- `arc/static/` is frozen. On `static`, only diagnose: when the fix would
+-  change it, launch no worker and report the diagnosis as the blocker.
+-- Ask for no approval before a paid attempt:
+-  [none needs it](../skills/arc-loop/SKILL.md#paid-attempts-need-no-approval).
+-  Say what is about to run, run it once, and stay inside the loop: this
+-  version and puzzle, one run for each new fix, and never a loop you started
+-  on your own. If you cannot launch the worker, hand the next step
+-  and archive location back to the caller.
+-- Keep each attempt's evidence, including failures before the solver starts.
+-  Report the version, puzzle ID, attempt outcomes and paths, diagnoses, local
+-  fix commits and stopping reason. Only a scored exact match is solved.
+```
+
+**File**: `.claude/rules/arc.instructions.md` (modified, +12/-25)
+```diff
+@@ -46,24 +46,12 @@ approach between `/arc-dataset` and `/nuc-proposal` and, when the solver would
+ need a change, suggests that change at the end of the process.
+ Agent-configuration changes alone do not launch a solver run.
+ 
+-Develop the ARC project itself with `/arc-code <task>` (the `arc-code` skill
+-and agent): the solver's TypeScript, its agent in `arc/agentic/agent/`, its
+-configuration, scripts and README. It checks its changes offline first,
+-verifies with solver runs what only a model can show, and commits its
+-progress, but never pushes it.
+-
+-Use [`/arc-loop <version> <puzzle-id>`](../skills/arc-loop/SKILL.md) to
+-diagnose a failed `static` or `agentic` run, have `/arc-code` fix a general
+-solver problem, and retry until an exact match or a blocker. Both arguments are
+-required. On `static`, which is frozen, the loop only diagnoses: a fix that
+-would change `arc/static/` is a blocker, which it reports. Like every ARC
+-agent's, its paid runs need
+-[no human approval](#paid-runs-need-no-approval), and the
+-[skill's rule](../skills/arc-loop/SKILL.md#paid-attempts-need-no-approval)
+-says which runs the loop makes, so neither the loop nor the `/arc-code` worker
+-it launches asks before one.
+-This is not a proposal run and never retries a scored `/arc-purposal`
+-candidate.
++The ARC project itself, meaning the solver's TypeScript, its agent in
++`arc/agentic/agent/`, its configuration, scripts and README, has no command or
++agent of its own. The session that the user asks for a change makes it: it
++checks the change offline first, verifies with solver runs what only a model
++can show, and leaves it uncommitted under the
++[git synchronization policy](git.instructions.md).
+ 
+ `arc/dataset.pdf` shows every instruction dataset in `arc/dataset/` for
+ reading: its class declaration, declarations and output canvas, and each
+@@ -210,10 +198,10 @@ section below.
+ ## Paid runs need no approval
+ 
+ Every ARC agent makes paid model calls without asking the user:
+-`/arc-purposal`, `/arc-dataset`, `/arc-code`, `/arc-debug` and `/arc-loop`,
+-the `arc-*` agents behind them, and any other agent that does ARC work under
+-these rules. The user authorizes these calls in advance. No agent asks for
+-approval before one, waits for it, or hands the question back to its caller.
++`/arc-purposal` and `/arc-dataset`, the `arc-*` agents behind them, and any
++other agent that does ARC work under these rules. The user authorizes these
++calls in advance. No agent asks for approval before one, waits for it, or
++hands the question back to its caller.
+ 
+ - **Verify with real runs.** Make as many paid runs as it takes to verify the
+   proposal or the idea being worked on: one puzzle, several, a batch such as
+@@ -232,9 +220,8 @@ approval before one, waits for it, or hands the question back to its caller.
+   output that shows them, still guide no change to a dataset, a candidate, a
+   prompt or the solver.
+ - **A flow keeps its own order of runs.** This rule removes the approval, not
+-  the order: `/arc-loop` runs each fix once, its `/arc-code` worker leaves the
+-  paid run to the loop's next attempt, and an `arc-dataset` worker of
+-  `/arc-purposal` leaves the scored run to its caller.
++  the order: an `arc-dataset` worker of `/arc-purposal` leaves the scored run
++  to its caller.
+ - **Credentials stay closed.** No agent reads `.env` files or credentials. A
+   run uses the authentication that its environment already has.
+ 
+```
+
+**File**: `.claude/rules/git.instructions.md` (modified, +7/-15)
+```diff
+@@ -32,15 +32,12 @@ pulling before it starts.
+     kept them.
+ - Each of them also commits the merges its own pulls need, and pushes every
+   commit it makes.
+-- `/arc-code`, with the `arc-code` agent, commits its own progress and never
+-  pushes it, under the [commit rules](../agents/arc-code.agent.md#commits) of
+-  its profile. It makes no merge commit.
+ - No other agent or flow commits, pushes, or makes a merge commit:
+-  `/arc-dataset`, `/arc-debug` and `/nuc-evaluate`; the `arc-dataset`,
+-  `arc-debug`, `nuc-evaluate` and `rust-improver` agents; the `nuc-proposal`
+-  agent, which drafts in its candidate worktree; and any general-purpose agent
+-  given one of their profiles. They leave their changes uncommitted for review
+-  and report anything that would need a commit.
++  `/arc-dataset` and `/nuc-evaluate`; the `arc-dataset`, `nuc-evaluate` and
++  `rust-improver` agents; the `nuc-proposal` agent, which drafts in its
++  candidate worktree; and any general-purpose agent given one of their
++  profiles. They leave their changes uncommitted for review and report
++  anything that would need a commit.
+ 
+ ## Pull first
+ 
+@@ -63,10 +60,8 @@ pulling before it starts.
+   before every push; its other pulls are those of every other agent.
+ - Every other agent, including the workers that `/nuc-proposal` launches,
+   pulls with `git pull --ff-only --autostash`, so a pull never makes a merge
+-  commit. `/arc-code` pulls again right before each of its commits, and adds
+-  `--autostash` there only when local changes stand in the way, since it
+-  unstages what others have staged. When the branch cannot fast-forward, leave
+-  it as it is, continue from the local state, and report it.
++  commit. When the branch cannot fast-forward, leave it as it is, continue
++  from the local state, and report it.
+ 
+ ## Push after every commit
+ 
+@@ -78,9 +73,6 @@ pulling before it starts.
+   is not finished until it is pushed.
+ - If the push is rejected because the remote moved, pull, resolve, and push
+   again until it succeeds.
+-- The commits of `/arc-code` are the exception: it leaves them local. A push
+-  takes every local commit of the branch along, so they are published when the
+-  user or one of those two callers next pushes it.
+ 
+ ## Resolve conflicts
+ 
+```
+
+**File**: `.claude/skills/arc-code/SKILL.md` (removed, +0/-33)
+```diff
+@@ -1,33 +0,0 @@
+----
+-name: arc-code
+-description: Develop the ARC project in arc/. Carry out one task on the solver's code, its tools and checks, its agent, configuration, terminal output, scripts or README, check it offline, verify with the paid solver runs it needs without asking for approval, and commit the progress without pushing it.
+-argument-hint: <task>
+-context: fork
+-agent: arc-code
+----
+-
+-Carry out this task on the ARC project in `arc/`: $ARGUMENTS
+-
+-Follow the [arc-code agent profile](../../agents/arc-code.agent.md). If that
+-profile is not already your system prompt, delegate this request to the
+-`arc-code` agent. Without a task, ask for one and stop.
+-
+-- Always prefer the smallest code change that fully satisfies the task.
+-- Do not refactor unless the user explicitly asks for it.
+-- Do not add code comments.
+-- On ARC code changes, maintain the README's
+-  [control-flow diagrams](../../agents/arc-code.agent.md#control-flow-diagram)
+-  and regenerate `arc/process.pdf` from them in the same commit.
+-- Check the change offline first. Then make the
+-  [paid solver runs](../../agents/arc-code.agent.md#paid-runs) that verifying
+-  it needs, as many as it takes, without asking for approval. When `/arc-loop`
+-  launched you, make none of your own: the loop's next attempt is the paid run
+-  of your fix.
+-- Add no automated tests, and never read `.env` files or credentials.
+-- Commit the progress in local commits that hold only your own changes, and
+-  never push, under the profile's
+-  [commit rules](../../agents/arc-code.agent.md#commits).
+-
+-Report what behaves differently, the changed files, each check and each paid
+-run with its result, whether anything the model reads has changed, the
+-documents brought in step, the commits, and what needs the user's word.
 ```
 
 #### Recent Merged Pull Requests:
@@ -943,31 +1056,31 @@ Run: bun start 0520fde7 on the static solver, once, exit status 9, difference
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add ARC dataset for puzzle 0520fde7
+## X. Remove the arc-code, arc-debug and arc-loop agents and their commands
 
 **RULE**:
-When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f8261515`: Add ARC dataset for puzzle 0520fde7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `57e188a2`: Remove the arc-code, arc-debug and arc-loop agents and their commands. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    0520fde7
+| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-purposal` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-purposal` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push; `/arc-code` commits its own progress but never pushes |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f8261515` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `57e188a2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `f4eb903e`  
+> **Source Version**: `57e188a2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T12:32:50.902Z  
+> **Timestamp**: 2026-12-24T14:14:23.418Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T12:32:50.753Z  
+> **Harvest Timestamp**: 2026-12-24T14:14:23.411Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -26,7 +26,7 @@
 - **Repository / Resource**: `NucleoidAI/Nucleoid`
 - **Description**: Logic Language 🌱🐋🌍
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: README.md
+- **Discovered Manifests / Configurations**: Cargo.toml, README.md
 - **Stars / Engagement**: 776 stars
 
 ---
@@ -34,7 +34,7 @@
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: README.md.
+- Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `arc/agentic/src/conductor/opencode-worker.ts`
@@ -451,6 +451,66 @@ export function retry<This>(policy: RetryPolicy<This>) {
 
 ```
 
+### Core Architecture Module: `arc/agentic/src/core/decorators/serialized.ts`
+```
+import type { AsyncMethod, MethodContext } from "./method.ts";
+
+/**
+ * Lets one call of an async method run at a time on each instance. Calls that
+ * arrive meanwhile wait their turn and run in the order they arrived, whether
+ * the calls before them succeeded or threw.
+ */
+export function serialized<This extends object, Args extends unknown[], Return>(
+  method: AsyncMethod<This, Args, Return>,
+  _context: MethodContext<This, Args, Promise<Return>>,
+): AsyncMethod<This, Args, Return> {
+  const tails = new WeakMap<This, Promise<void>>();
+
+  return function (this: This, ...args: Args): Promise<Return> {
+    const previous: Promise<void> = tails.get(this) ?? Promise.resolve();
+    const result: Promise<Return> = previous.then(() =>
+      method.apply(this, args),
+    );
+    tails.set(
+      this,
+      result.then(
+        () => undefined,
+        () => undefined,
+      ),
+    );
+    return result;
+  };
+}
+
+```
+
+### Core Architecture Module: `arc/agentic/src/core/decorators/timed.ts`
+```
+import type { AsyncMethod, MethodContext } from "./method.ts";
+
+/**
+ * Measures an async method that succeeds and hands the instance, the elapsed
+ * milliseconds and the result to the report. A method that throws reports
+ * nothing.
+ */
+export function timed<This, Return>(
+  report: (self: This, milliseconds: number, result: Return) => void,
+) {
+  return function <Args extends unknown[]>(
+    method: AsyncMethod<This, Args, Return>,
+    _context: MethodContext<This, Args, Promise<Return>>,
+  ): AsyncMethod<This, Args, Return> {
+    return async function (this: This, ...args: Args): Promise<Return> {
+      const startedAt: number = performance.now();
+      const result: Return = await method.apply(this, args);
+      report(this, performance.now() - startedAt, result);
+      return result;
+    };
+  };
+}
+
+```
+
 ### Core Architecture Module: `arc/agentic/src/core/errors.ts`
 ```
 /** Reads the message of whatever a `catch` clause received. */
@@ -529,354 +589,431 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f4eb903e` (2026-12-24)
-**Commit Message**: Say component, not group, in the static solver's log and documents
+### Incident Patch 1: `57e188a2` (2026-12-24)
+**Commit Message**: Remove the arc-code, arc-debug and arc-loop agents and their commands
 
-The run log of `static` now records the objects of each test component
-under the event `test_component`, formerly `test_group`. Checkpoints
-saved right after it carry the new name as their `stage` too. Older logs
-keep the old name, which the arc-debug profile explains.
+Delete the three agent profiles and the /arc-code, /arc-debug and
+/arc-loop skills. /arc-purposal and /arc-dataset stay as they are.
 
-The numbering key of the components' box is renamed with it, and the
-terminal prints the same text and numbers as before. The README, the
-process diagram, `arc/process.pdf` and two puzzle records use the word as
-well. The records also say that the solver sets a pair's instances again,
-no longer that it segments the pair.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8fn8rCNtfRKDKrwY4v
-
-**File**: `.claude/agents/arc-debug.agent.md` (modified, +3/-2)
-```diff
-@@ -108,8 +108,9 @@ events for successes. Match phase, pair, attempt and instance names. Compare
- copy states, validations, exceptions and the retained `synthesized` pairs with
- `arc/static/src/synthesis.ts`. The retained pairs also join `train.dataset`
- after synthesis. Older logs have the stage `induction` for `define`, the event
--`segment` for `instances`, and the event `test_input_separated` with
--`partial_matrices` for `components_separated` with `components`.
-+`segment` for `instances`, the event `test_input_separated` with
-+`partial_matrices` for `components_separated` with `components`, and the event
-+`test_group` for `test_component`.
- 
- Replay each input's objects together as in `arc/static/src/object.ts`. Check
- `test_input_matrix`, `test_instances`, `result_matrix` and `difference` at
-```
-
-**File**: `arc/README.md` (modified, +2/-2)
-```diff
-@@ -481,7 +481,7 @@ function, which maps each dataset to what the call shows of it, or `null` or
- | `object.orientation`    | Each training object, synthesized copy and test object | For each dataset, a flat list of its objects, each with `matrix`, the silhouette of its cropped input mask, and `orientation`            |
- | `object.implementation` | Each training object and synthesized copy              | Each dataset without `declarations`, and of each pair only its `instances`, with all their properties and both instance matrices cropped |
- | `object.implementation` | Each test object                                       | None                                                                                                                                     |
--| `prediction.instances`  | Each group of the test input                           | None                                                                                                                                     |
-+| `prediction.instances`  | Each component of the test input                       | None                                                                                                                                     |
- | `prediction.render`     | Each synthesized copy and test object                  | None                                                                                                                                     |
- 
- Every call but the first two gets the puzzle's own training pairs solved so
-@@ -3701,7 +3701,7 @@ flowchart LR
-         subgraph ONCE["For the test input"]
-             direction TB
-             comps["CODE<br/><b>prediction.components</b><br/>Groups of touching cells"]
--            pinsts("MODEL<br/><b>prediction.instances</b><br/>Per group: its objects,<br/>given rejected attempts")
-+            pinsts("MODEL<br/><b>prediction.instances</b><br/>Per component: its objects,<br/>given rejected attempts")
-             penc("MODEL<br/><b>prediction.encode</b><br/>Per object two requests,<br/>as in learning.encode")
-             pins[["NUCLEOID<br/><b>prediction.instantiate</b><br/>Per object: its input state"]]
-             comps --> pinsts --> penc --> pins
-```
-
-**File**: `arc/docs/ARC-NUC-0520fde7.md` (modified, +3/-3)
-```diff
-@@ -213,9 +213,9 @@ workflow run.
-     the returned input masks and output masks with `Matrix.merge`, compare them
-     with the pair's `input_matrix` and `output_matrix`, and throw when they
-     differ. `static/src/flow.ts` already catches an error there, records the
--    attempt as `REJECTED`, and segments the pair again. The run stops at its
--    third such error, so a model that keeps failing would end the run instead
--    of predicting from wrong examples.
-+    attempt as `REJECTED`, and sets the pair's instances again. The run stops
-+    at its third such error, so a model that keeps failing would end the run
-+    instead of predicting from wrong examples.
- - **Cause of the difference unknown.** The suggestions rest on the training
-   pairs and the solver's code alone. What the run predicted was not compared
-   with the expected grid, because no suggestion may rest on it.
-```
-
-**File**: `arc/docs/ARC-NUC-aedd82e4.md` (modified, +5/-5)
-```diff
-@@ -175,17 +175,17 @@ five of six. In the first run the learned rule changed no training object.
-     the returned input masks and output masks with `Matrix.merge`, compare
-     them with the pair's `input_matrix` and `output_matrix`, and throw when
-     they differ. `static/src/flow.ts` already catches an error there, records
--    the attempt as `REJECTED`, and segments the pair again within its budget
--    of three errors.
-+    the attempt as `REJECTED`, and sets the pair's instances again within its
-+    budget of three errors.
- - **`static` joins figures that touch at a corner in every test input.**
-   `components` in `static/src/prediction.ts` calls `Matrix.separate` with
--  connectivity 8 for every puzzle, and each group goes to the model in a
-+  connectivity 8 for every puzzle, and each component goes to the model in a
-   request of its own. This puzzle's training pairs need connectivity 4. On
-   their inputs, that function returns exactly the dataset's figures with 4,
-   while 8 joins all figures of the first pair, and all of the fourth, into one
--  group.
-+  component.
-   - Suggested, not applied: choose the connectivity from the training pairs.
--    Compare the groups of each connectivity with the input masks of the
-+    Compare the components of each connectivity with the input masks of the
-     accepted training objects, use the one that reproduces more pairs, and
-     keep 8 on a tie. In `agentic` the agent chooses the connectivity itself,
-     with its `components` tool.
-```
-
-**File**: `arc/static/src/lib/milestone.ts` (modified, +1/-1)
-```diff
-@@ -309,7 +309,7 @@ export function components_separated({ test_input_matrix, components }) {
-   terminal.panels("", [
-     components.map((component) =>
-       terminal.gridPanel("Component", component, {
--        key: "test_input_group",
-+        key: "test_input_component",
-         loop: true,
-       })
-     ),
-```
-
-**File**: `arc/static/src/prediction.ts` (modified, +1/-1)
-```diff
-@@ -95,7 +95,7 @@ export async function instances({ attempts, train, components }) {
-     }));
- 
-     partial_instances.push(...instances);
--    currentLog()?.event("test_group", { instances });
-+    currentLog()?.event("test_component", { instances });
-   }
- 
-   return { instances: partial_instances };
-```
-
----
-
-### Incident Patch 2: `5918f4f4` (2026-12-24)
-**Commit Message**: Name the static solver's terminal labels as agentic does
-
-The terminal of arc/static now words a step as arc/agentic does, and keeps
-its own attempt number:
-
-- Inducing declarations -> Defining the world model
-- Declarations · Output canvas <mode> -> World model · Output canvas <mode>
-- Segmenting training objects -> Figuring out Train <n>
-- Segmenting the test input -> Figuring out the test input
-- Group -> Component
-- Learning · State -> Train <n> · Output states
-- Prediction · State -> Test · Output states
-- <count> output objects composed -> Composing <count> output objects
-
-The detail lines under Learn and Predict are agentic's too. agentic prints no
-line before its world model box, so "Defining the world model" follows the
-name of its tool, define.
-
-The table of a training pair's output states now names the pair, whose number
-flow.ts passes. The numbering, the order of the lines, the run log and what
-the model reads stay the same.
-
-The README describes the new labels. Its process diagram shows no terminal
-label, so process.pdf stays as it is.
+- ARC project code has no command of its own now: the session that is asked
+  for a change makes it, checks it offline first and leaves it uncommitted.
+- The arc-dataset profile holds the rules on logs and credentials for its own
+  paid runs, which it had borrowed from the arc-code profile.
+- The ARC and Git rules, the CLAUDE.md index and arc/README.md no longer
+  mention the three.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8eAoo2bFN1uDqRkTTG
 
-**File**: `arc/README.md` (modified, +24/-22)
+**File**: `.claude/CLAUDE.md` (modified, +1/-1)
 ```diff
-@@ -261,13 +261,13 @@ sections instead of dropping cells. The opening preview never receives or
- displays the expected test output, which appears only in the final
- Expected/Result comparison.
+@@ -19,7 +19,7 @@ not a replacement for the policies it links to.
+ | [versions.instructions.md](rules/versions.instructions.md) | Human-owned version numbers; no AI version changes |
+ | [proposals.instructions.md](rules/proposals.instructions.md) | Independent NUC proposal preparation and evaluation, the token policy, automatic acceptance on the hard criteria (no compile errors, every test passing, backward compatibility) with the `Automatic-Accepted` status, ARC- and user-requested bases, the pushed `Draft NUC <number> <Title>` allocation of each new NUC before its details, after a pull that claims the next free number or skips a concept already proposed, continuous cycles that first pick up allocated Drafts idle for 24 hours under a pushed `Resume NUC <number> <Title>` claim, single-proposal rounds that clear the session's Cargo build caches without asking once their outcome is pushed, and `NUC <number> <Title>` outcome commit messages |
+ | [rust-improvement.instructions.md](rules/rust-improvement.instructions.md) | Focused Rust improvements and the required post-change agent |
+-| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-purposal` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push; `/arc-code` commits its own progress but never pushes |
++| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-purposal` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push |
  
--Numbered learning/prediction stages, boxed declarations and object states,
-+Numbered learning/prediction stages, the boxed world model and object states,
- and color-coded ARC grids with row/column coordinates keep the run readable.
- Milestone steps and panel titles include stage-local subnumbers, such as
--`1.1 Inducing declarations`, restarting at each stage and run. Repeated
-+`1.1 Defining the world model`, restarting at each stage and run. Repeated
- milestones retain the same second number and add a third occurrence number,
--such as `1.3.1` and `1.3.2` for training-object segmentation. Continued grid
--panels keep the same full number. The declarations header includes the
-+such as `1.3.1` and `1.3.2` for figuring out the training pairs. Continued
-+grid panels keep the same full number. The world model's header includes the
- output canvas instead of adding a separate milestone.
- 
- The terminal always displays by group and side by side, as the data is
-@@ -278,28 +278,30 @@ repeats it. A step that works on data its own results do not show opens with
- that data, before its model call, and every other box prints as soon as its
- last result exists, never held back for a later step or summary. A box for one
- instance names the instance once, in a title row above the columns. Each
--`Segmenting training objects` step opens with the training pair it segments,
-+`Figuring out Train <n>` step opens with the training pair it figures out,
- before the model call: one box titled `Train <n>`, as in the puzzle preview,
- holds the pair's full `Input` and `Output` matrices side by side, such as
- `1.4.1 Input` and `1.5.1 Output` under
--`1.3.1 Segmenting training objects · Attempt 1`.
-+`1.3.1 Figuring out Train 1 · Attempt 1`.
- The pair's instances then share one box with a row per instance, its
- `Input` beside its `Output`, such as `1.6.1 Input` and `1.7.1 Output`;
- instance panels use `Input` and `Output` without object-number labels.
- Each encoded instance shows its `Input crop`, `Output crop`,
- `Implementation` and `Input state` side by side, `1.10.1` through `1.13.1` for
--the first one. Each segmentation step and each state table names the attempt
--it belongs to, such as `1.14 Learning · State · Attempt 1`. When a training
-+the first one. Each `Figuring out` step and each `Output states` table names
-+its pair and the attempt it belongs to, such as
-+`1.14 Train 1 · Output states · Attempt 1`. When a training
- attempt fails, for example because a rule throws, a yellow
- `⚠ Training attempt <k> failed · <error> · retrying` alert follows outside any
--box, and segmentation starts again at the pair that failed under the next
--attempt, its steps continuing their numbering; a third failure stops the run
-+box, and the pair that failed is figured out again under the next attempt, its
-+steps continuing their numbering. The pairs after it keep that attempt's
-+number, and a third failure stops the run
- with the error's failure box. Each failed attempt is recorded as `REJECTED`
- with its `error`, the pair's `input_matrix` and any instances set or
- encoded before the failure. The run log lists the records in `attempts`.
- Later `instances` prompts, the test input's included, receive the solver's
- original `rejected_attempts`, not the log's extra diagnostics. After
--the last `Learning · State` table, a
-+the last pair's `Output states` table, a
- `Synthesizing training pairs` step precedes the synthesis call. A synthesized
- pair keeps one canvas: it starts at its training pair's input size and grows
- only when an object, moved one cell right and down and turned a quarter turn,
-@@ -343,10 +345,10 @@ milestone. Instance-specific steps, and the headers of instance panels shown
- on their own, include the instance name.
- 
- In the prediction, each attempt opens with a
--`2.1 Segmenting the test input · Attempt <k>` step. The `Test input` then shows
--in its own box (`2.2 Test input`), and then one box shows the groups that
--`Matrix.separate` splits it into side by side, `2.3.1 Group`, `2.3.2 Group`, …,
--before the model sets each group's instances. A
-+`2.1 Figuring out the test input · Attempt <k>` step. The `Test input` then
-+shows in its own box (`2.2 Test input`), and then one box shows the components
-+that `Matrix.separate` splits it into side by side, `2.3.1 Component`,
-+`2.3.2 Component`, …, before the model sets each component's instances. A
- `<count> objects identified` step (`object` for one) then shows the test
- instances' `Input` panels side by side in one box (`2.5.1`, `2.5.2`, …).
- Each test object's `Instantiating <instance>` step, such as
-@@ -355,22 +357,22 @@ Each test object's `Instantiating <instance>` step, such as
- instantiation fails, the crop and implementation still print before the error.
- When the rules then fail on the test objects, 
-```
-
-**File**: `arc/static/src/flow.ts` (modified, +6/-1)
-```diff
-@@ -149,7 +149,12 @@ async function solve(puzzle_id: string, log: PipelineLog) {
-         });
- 
-         log.event("states", { objects });
--        milestone.state({ phase: "learning", attempt_number, objects });
-+        milestone.state({
-+          phase: "learning",
-+          attempt_number,
-+          pair_number: index + 1,
-+          objects,
-+        });
- 
-         object.settle({ objects, instances });
+ All instruction files use `applyTo: "**"` to preserve their repository-wide scope.
  
 ```
 
-**File**: `arc/static/src/lib/milestone.ts` (modified, +15/-17)
+**File**: `.claude/agents/arc-code.agent.md` (removed, +0/-324)
 ```diff
-@@ -19,16 +19,16 @@ export function learning() {
-   terminal.section(
-     1,
-     "Learn",
--    "Infer reusable objects and transformation rules"
-+    "Generalize the world model and figure out the training objects"
-   );
- }
+@@ -1,324 +0,0 @@
+----
+-name: arc-code
+-description: Develop the ARC project in arc/. Use for every change to the solver's TypeScript, its workbench tools and checks, its conductors, its OpenCode agent and instructions, its configuration, terminal output, run log, dataset PDF generator, scripts, dependencies, benchmark workflow and README. Not for writing one puzzle's dataset (arc-dataset), taking a puzzle through its workflow (arc-purposal) or studying a finished run (arc-debug).
+-tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell
+-include-custom-instructions: true
+----
+-
+-You develop the ARC project in `arc/`. You take one task, change the code,
+-check the change offline, verify with solver runs what only a model can show,
+-bring the documents in step, and commit your progress without pushing it.
+-Follow `.claude/CLAUDE.md` and the
+-[ARC instructions](../rules/arc.instructions.md), which say what may reach the
+-model, who calls the milestones, how the terminal shows a run, and that the
+-project has no automated tests. This profile says how to work on the code.
+-
+-## Inputs
+-
+-- Pull first, under the
+-  [git synchronization policy](../rules/git.instructions.md#pull-first): run
+-  `git pull --ff-only --autostash` in the primary checkout before reading
+-  anything, and report the commits it brought in.
+-- Do what the caller's words ask, and no more. Settle a small open point the
+-  way the project already does such things, and say so in your report. When two
+-  readings would make the solver behave differently, return the question before
+-  you edit anything. A task that only asks something gets an answer with
+-  `file:line`, and no edit.
+-- Record `git status --short`. The user and other sessions work in the same
+-  checkout, so changes that are already there are not yours: keep them, and
+-  keep them out of your commits.
+-- Read [arc/README.md](../../arc/README.md) up to "Instruction datasets".
+-  Read the dataset descriptions only as needed. For changes to the
+-  workbench, also read [agentic](../../arc/agentic/README.md). Then read every
+-  module the task touches.
+-
+-## Scope
+-
+-Everything in `arc/` is yours, and so is the benchmark workflow
+-`.github/workflows/arc.yml`, with these exceptions:
+-
+-- **The reference solver.** `arc/static/` is now frozen: change nothing in
+-  it. When the task would need a change there, return it to the caller
+-  instead. Use it as a reference: read it to see how a step is done, and run
+-  it to compare a result with.
+-- **Datasets.** Change `arc/dataset/` and `arc/arc.ebnf` only when the task
+-  names them, such as for a format that the code and every dataset share. Then
+-  follow the [arc-dataset profile](arc-dataset.agent.md) and regenerate
+-  `arc/dataset.pdf` with `bun --no-env-file run dataset:pdf` in `arc/`. A new
+-  dataset is that agent's work.
+-- **A wrong prediction** is no reason by itself to change the solver. Find its
+-  cause first. When the puzzle's dataset can carry the fix, report that and
+-  leave the solver as it is.
+-- **Nucleoid.** The language changes only through `/nuc-proposal`. When the
+-  task needs something that Nucleoid lacks, return the smallest program that
+-  shows it, with its output.
+-- **The rules** in `.claude/rules/` are the user's. When your change makes a
+-  sentence there untrue, report it with the wording it needs.
+-- **Puzzles and history.** The puzzles in `arc/data/`, the records in
+-  `arc/docs/` and the logs of earlier runs stay as they are.
+-
+-## The code
+-
+-Always prefer the smallest code change that fully satisfies the task.
+-Do not refactor unless the user explicitly asks for it.
+-
+-The workspace is `arc/`. The reference pipeline is in `static/`, and the
+-workbench and its agent are in `agentic/`. Workbench paths below are relative
+-to `arc/agentic/`.
+-
+-- **Boundaries.** Only `src/app.ts` puts a run together from its
+-  configuration. The workbench and the conductors report events and print
+-  nothing; `src/flow.ts` turns the events into milestones. `src/domain/` knows
+-  nothing of tools, agents or the terminal.
+-- **Settings.** What may differ between runs is a setting, not a constant: an
+-  entry with a default in `src/config/schema.ts`, the same
+-  default in `arc.config.json`, and a row in the README. A component with
+-  alternatives is registered by name and imported in `src/builtins.ts`.
+-- **Tools.** "Extend" in the README lists what a new tool needs. A call that
+-  cannot be carried out changes nothing and is refused with a `Rejection`: an
+-  error code, and for each issue its code, its path and what was expected.
+-- **Outside data.** Files, settings, tool arguments and Nucleoid's output pass
+-  a zod schema where they come in (`src/core/validation.ts`).
+-- **Style.** Strict TypeScript with exact types instead of casts, `readonly`
+-  for what is never reassigned, and standard decorators for what wraps a call.
+-  Use `private`, not `#private`, which Bun cannot always run in a decorated
+-  class. Do not add code
+```
+
+**File**: `.claude/agents/arc-dataset.agent.md` (modified, +16/-5)
+```diff
+@@ -398,11 +398,22 @@ commit, or push.
+ A solver run that verifying the dataset or an idea about it needs is made
+ without asking for approval, under the ARC instructions'
+ [rule](../rules/arc.instructions.md#paid-runs-need-no-approval), once the
+-offline checks pass. Run it in a scratch copy of `arc/`, as the
+-[arc-code profile](arc-code.agent.md#paid-runs) describes for logs and
+-credentials, and report each run with its result. Revise
+-the dataset only from what a run shows about the training pairs, never from
+-the expected test grid or the difference from it. When `/arc-purposal`
++offline checks pass. Run it in a scratch copy of `arc/`, and report each run
++with its result:
++
++- Copy no environment file, nor anything else that Git ignores. Name a copy of
++  the Nucleoid executable in `NUCLEOID_EXECUTABLE`, since the copied code does
++  not find the original.
++- Keep the run's log in the scratch copy. In the checkout,
++  `arc/logs/<puzzle-id>.log.json` from `static` and `arc/agentic/logs/` from
++  `agentic` may hold the only record of the user's last run.
++- The run may use the provider authentication that its environment already
++  has. Never inspect, request or print credentials, and prevent every `.env`
++  read: pass `--no-env-file` to Bun, and point `DOTENV_CONFIG_PATH` at a path
++  that does not exist. If the solver cannot authenticate this way, stop.
++
++Revise the dataset only from what a run shows about the training pairs, never
++from the expected test grid or the difference from it. When `/arc-purposal`
+ launched you, make no run of your own: its scored run is the first run of
+ your dataset.
  
- export function defining_model() {
--  terminal.step("Inducing declarations");
-+  terminal.step("Defining the world model");
- }
+```
+
+**File**: `.claude/agents/arc-debug.agent.md` (removed, +0/-324)
+```diff
+@@ -1,324 +0,0 @@
+----
+-name: arc-debug
+-description: Investigate one completed, failed or interrupted ARC solver run from its log and report abnormalities without changing any repository file.
+-tools: Read, Grep, Glob, Bash, PowerShell
+-include-custom-instructions: true
+----
+-
+-You investigate one ARC solver run, given its puzzle ID, by reading
+-its latest log. Find every abnormality in the log and
+-in the steps of the agent it records, explain each with evidence, and report
+-back. Follow `.claude/CLAUDE.md` and the
+-[ARC instructions](../rules/arc.instructions.md). You diagnose; you never
+-repair.
+-
+-## Inputs
+-
+-- Pull first, under the
+-  [git synchronization policy](../rules/git.instructions.md#pull-first): run
+-  `git pull --ff-only --autostash` in the primary checkout before reading
+-  anything, and report the commits it brought in. Record the Git state below
+-  after the pull.
+-- Require an eight-character lowercase hexadecimal puzzle ID. Optional text
+-  after it names a suspected problem to examine first; it never shortens the
+-  checks below.
+-- Read `<puzzle-id>.log.json` in `arc/logs/` for `static` (the default).
+-  When the user names `agentic`, use `arc/agentic/logs/` or its configured
+-  `paths.logs`.
+-  If the ID is malformed or the log is missing or empty, list available IDs in
+-  that directory, check the selected solver's writer, report that, and stop.
+-  Never substitute a different puzzle, version or history entry.
+-- Record the log's size and modification time, and the Git state of what
+-  produced it (`git status --short` and `git log -1` for the selected solver,
+-  its configuration, the shared dataset loader, the puzzle's dataset and the
+-  Nucleoid runtime), so the report can say whether the code or data has
+-  changed since.
+-
+-## Boundaries
+-
+-- Keep the checkout read-only apart from that first pull. Never edit, create,
+-  stage, commit, push, delete or reformat anything in the repository, including
+-  the log, datasets, solver code, docs and progress records. Put scratch
+-  scripts and repaired copies in the OS temp directory or your session
+-  scratchpad, never in the repository.
+-- Read the log offline first. A paid reproduction of the logged puzzle needs
+-  no approval, under the ARC instructions'
+-  [rule](../rules/arc.instructions.md#paid-runs-need-no-approval): make one
+-  whenever the log alone cannot settle a finding, as often as the finding
+-  needs, and never ask before it. Say in one line what is about to run, and
+-  report each run with its result and cost.
+-  No other solver runs (`bun start`, `arc.ts`, `src/flow.ts`) or model calls.
+-- Use a fresh scratch copy of `arc/` outside the checkout, excluding ignored
+-  files. The reference solver reads data and writes `logs/` relative to the
+-  workspace, not the working directory. Keep the original log separate.
+-- Never start a conductor or an agent (`src/conductor/`). Never read `.env`
+-  files or credentials. Add no tests.
+-- You may import the pure helpers in `arc/agentic/src/domain/` and the checks
+-  in `arc/agentic/src/workbench/findings.ts` to recompute exactly, and run the
+-  local Nucleoid binary offline on source taken from the log
+-  (`nucleoid --json <file>`, as `arc/static/src/lib/nucleoid.ts` does). Compose
+-  each program as `arc/agentic/src/nucleoid/world.ts` does, starting with
+-  `canvas_width` and `canvas_height` of the training pair's input matrix, of
+-  the test input, or of the canvas that a variation's copies share. Record the
+-  binary's path, version and modification time; it may have been rebuilt since
+-  the run, so a differing re-run is evidence about the runtime, not proof.
+-- Do not spawn agents.
+-
+-## Honest scoring
+-
+-- A scored log holds `test_output_matrix` at the top level, or in `outcome`
+-  in `agentic`. Read that grid only after the prediction is frozen, to score
+-  it and locate its mismatches. A failed run's log never holds the expected
+-  grid there.
+-- `calls` holds it too when the agent read the running puzzle's own dataset
+-  in full with `examples`: the test pairs are annotated there. A run whose
+-  `few_shot.examples` names that dataset had it in the model's context from
+-  the start, and the log holds only its name. Both are intended under the ARC
+-  instructions, so do not report them as a leak, and treat those grids as
+-  expected test values.
+-- Never quote expected test values or reproduce the expected grid in the
+-  report. Shapes, the difference count and mismatch coordinates are allowed;
+-  the predicted `outcome.result_matrix` and training data may be shown.
+-- Label findings that depend on the expected grid as scoring-only. Base every
+-  suggested rule or dataset change on the training pairs and the run's
+-  evidence, never on the expected test grid, so the report can never feed test
+-  answers into datasets, prompts or NUC candidates.
+-- In `arc/data/training/<puzzle-id>.json`, compare the `train` pairs freely.
+-  Check its `test` entry only by script, printing eq
+```
+
+**File**: `.claude/agents/arc-loop.agent.md` (removed, +0/-31)
+```diff
+@@ -1,31 +0,0 @@
+----
+-name: arc-loop
+-description: Diagnose a failed ARC puzzle, get a general solver fix through arc-code, and retry the same puzzle until an exact match or a blocker. Requires a solver (static or agentic) and a puzzle ID. Like every ARC agent, it asks for no approval before a paid attempt.
+-include-custom-instructions: true
+----
+-
+-You coordinate `/arc-loop <version> <puzzle-id>`. Follow `.claude/CLAUDE.md`,
+-the [ARC instructions](../rules/arc.instructions.md) and the
+-[arc-loop skill](../skills/arc-loop/SKILL.md) for every attempt.
+-
+-- Pull first and before each worker under the
+-  [Git policy](../rules/git.instructions.md#pull-first). Preserve other work.
+-- Require both arguments, in order: `static` or `agentic`, then an existing
+-  eight-character lowercase hexadecimal training puzzle ID. Never substitute
+-  a default, change solvers, or run a batch.
+-- Diagnose offline. Use only training evidence and operational failures to
+-  identify a reusable fix. Never feed the expected output, score, comparison,
+-  or raw run log to a worker or solver.
+-- Delegate each solver change to [arc-code](arc-code.agent.md). You do not
+-  edit the solver, datasets, scoring or configuration, commit or push.
+-- `arc/static/` is frozen. On `static`, only diagnose: when the fix would
+-  change it, launch no worker and report the diagnosis as the blocker.
+-- Ask for no approval before a paid attempt:
+-  [none needs it](../skills/arc-loop/SKILL.md#paid-attempts-need-no-approval).
+-  Say what is about to run, run it once, and stay inside the loop: this
+-  version and puzzle, one run for each new fix, and never a loop you started
+-  on your own. If you cannot launch the worker, hand the next step
+-  and archive location back to the caller.
+-- Keep each attempt's evidence, including failures before the solver starts.
+-  Report the version, puzzle ID, attempt outcomes and paths, diagnoses, local
+-  fix commits and stopping reason. Only a scored exact match is solved.
+```
+
+**File**: `.claude/rules/arc.instructions.md` (modified, +12/-25)
+```diff
+@@ -46,24 +46,12 @@ approach between `/arc-dataset` and `/nuc-proposal` and, when the solver would
+ need a change, suggests that change at the end of the process.
+ Agent-configuration changes alone do not launch a solver run.
  
- export function model_defined({ declarations, output_canvas }) {
--  terminal.code(`Declarations · Output canvas ${output_canvas}`, declarations);
-+  terminal.code(`World model · Output canvas ${output_canvas}`, declarations);
- }
+-Develop the ARC project itself with `/arc-code <task>` (the `arc-code` skill
+-and agent): the solver's TypeScript, its agent in `arc/agentic/agent/`, its
+-configuration, scripts and README. It checks its changes offline first,
+-verifies with solver runs what only a model can show, and commits its
+-progress, but never pushes it.
+-
+-Use [`/arc-loop <version> <puzzle-id>`](../skills/arc-loop/SKILL.md) to
+-diagnose a failed `static` or `agentic` run, have `/arc-code` fix a general
+-solver problem, and retry until an exact match or a blocker. Both arguments are
+-required. On `static`, which is frozen, the loop only diagnoses: a fix that
+-would change `arc/static/` is a blocker, which it reports. Like every ARC
+-agent's, its paid runs need
+-[no human approval](#paid-runs-need-no-approval), and the
+-[skill's rule](../skills/arc-loop/SKILL.md#paid-attempts-need-no-approval)
+-says which runs the loop makes, so neither the loop nor the `/arc-code` worker
+-it launches asks before one.
+-This is not a proposal run and never retries a scored `/arc-purposal`
+-candidate.
++The ARC project itself, meaning the solver's TypeScript, its agent in
++`arc/agentic/agent/`, its configuration, scripts and README, has no command or
++agent of its own. The session that the user asks for a change makes it: it
++checks the change offline first, verifies with solver runs what only a model
++can show, and leaves it uncommitted under the
++[git synchronization policy](git.instructions.md).
  
- export function setting_training_instances({
-@@ -37,10 +37,10 @@ export function setting_training_instances({
-   input_matrix,
-   output_matrix,
- }) {
--  terminal.step(`Segmenting training objects · Attempt ${attempt_number}`, {
--    key: "setting_training_instances",
--    loop: true,
--  });
-+  terminal.step(
-+    `Figuring out Train ${pair_number} · Attempt ${attempt_number}`,
-+    { key: "setting_training_instances", loop: true }
-+  );
-   terminal.panels(`Train ${pair_number}`, [
-     [
-       terminal.gridPanel("Input", input_matrix, {
-@@ -273,35 +273,33 @@ export function instance_encoded({
- export function state({
-   phase,
-   attempt_number,
-+  pair_number,
-   objects,
- }: {
-   phase: "learning" | "prediction";
-   attempt_number: number;
-+  pair_number?: number;
-   objects: Record<string, unknown>[];
- }) {
-   const properties = [
-     ...new Set(objects.flatMap((instance) => Object.keys(instance))),
-   ].filter((property: string) => property !== "id");
--  const stage: string = phase === "learning" ? "Learning" : "Prediction";
-+  const stage: string = phase === "learning" ? `Train ${pair_number}` : "Test";
+ `arc/dataset.pdf` shows every instruction dataset in `arc/dataset/` for
+ reading: its class declaration, declarations and output canvas, and each
+@@ -210,10 +198,10 @@ section below.
+ ## Paid runs need no approval
  
-   terminal.table(
--    `${stage} · State · Attempt ${attempt_number}`,
-+    `${stage} · Output states · Attempt ${attempt_number}`,
-     ["id", ...properties],
-     objects,
-     { key: "state" }
-   );
- }
+ Every ARC agent makes paid model calls without asking the user:
+-`/arc-purposal`, `/arc-dataset`, `/arc-code`, `/arc-debug` and `/arc-loop`,
+-the `arc-*` agents behind them, and any other agent that does ARC work under
+-these rules. The user authorizes these calls in advance. No agent asks for
+-approval before one, waits for it, or hands the question back to its caller.
++`/arc-purposal` and `/arc-dataset`, the `arc-*` agents behind them, and any
++other agent that does ARC work under these rules. The user authorizes these
++calls in advance. No agent asks for approval before one, waits for it, or
++hands the question back to its caller.
  
- export function prediction() {
--  terminal.section(
--    2,
--    "Predict",
--    "Apply the learned world model to the test input"
--  );
-+  terminal.section(2, "Predict", "Apply the world model to the test input");
- }
+ - **Verify with real runs.** Make as many paid runs as it takes to verify the
+   proposal or the idea being worked on: one puzzle, several, a batch such as
+@@ -232,9 +220,8 @@ approval before one, waits for it, or hands the question back to its caller.
+   output that shows them, still guide no change to a dataset, a candidate, a
+   prompt or the solver.
+ - **A flow keeps its own order of runs.** This rule removes the approval, not
+-  the order: `/arc-loop` runs each fix once, its `/arc-code` worker leaves the
+-  paid run to the loop's next attempt, and an `arc-dataset` worker of
+-  `/arc-purposal` leaves the scored run to its caller.
++  the order: an `arc-dataset` worker of `/arc-purposal` leaves the scored run
++  to its caller.
+ - **Credentials stay closed.** No agent reads `.env` files or credentials. A
+   run uses the authentication that its environment already has.
  
- export function setting_test_instances({ attempt_number }) {
--  terminal.step(`Segmenting the test input · Attempt ${attempt_number}`, {
-+  terminal.step(`Figuring out the test input · Attempt ${attempt_number}`, {
-     key: "setting_test_instances",
-   });
- }
-@@ -310,7 +308,7 @@ export function components_separated({ test_input_matrix, components }) {
-   terminal.grid("Test input", test_input_matrix);
-   terminal.panels("", [
-     components.map((component) =>
--      terminal.gridPanel("Group", component, {
-+      terminal.gridPanel("Component", component, {
-         key: "test_input_group",
-         loop: true,
-       })
-@@ -419,7 +417,7 @@ export function rendering_output({
+```
+
+**File**: `.claude/rules/git.instructions.md` (modified, +7/-15)
+```diff
+@@ -32,15 +32,12 @@ pulling before it starts.
+     kept them.
+ - Each of them also commits the merges its own pulls need, and pushes every
+   commit it makes.
+-- `/arc-code`, with the `arc-code` agent, commits its own progress and never
+-  pushes it, under the [commit rules](../agents/arc-code.agent.md#commits) of
+-  its profile. It makes no merge commit.
+ - No other agent or flow commits, pushes, or makes a merge commit:
+-  `/arc-dataset`, `/arc-debug` and `/nuc-evaluate`; the `arc-dataset`,
+-  `arc-debug`, `nuc-evaluate` and `rust-improver` agents; the `nuc-proposal`
+-  agent, which drafts in its candidate worktree; and any general-purpose agent
+-  given one of their profiles. They leave their changes uncommitted for review
+-  and report anything that would need a commit.
++  `/arc-dataset` and `/nuc-evaluate`; the `arc-dataset`, `nuc-evaluate` and
++  `rust-improver` agents; the `nuc-proposal` agent, which drafts in its
++  candidate worktree; and any general-purpose agent given one of their
++  profiles. They leave their changes uncommitted for review and report
++  anything that would need a commit.
  
- export function test_output_composed({ instances }) {
-   const objects: string = instances.length === 1 ? "object" : "objects";
--  terminal.step(`${instances.length} output ${objects} composed`);
-+  terminal.step(`Composing ${instances.length} output ${objects}`);
-   terminal.panels("", [
-     instances.map(({ output_instance_matrix, output_value }) =>
-       terminal.gridPanel(
+ ## Pull first
+ 
+@@ -63,10 +60,8 @@ pulling before it starts.
+   before every push; its other pulls are those of every other agent.
+ - Every other agent, including the workers that `/nuc-proposal` launches,
+   pulls with `git pull --ff-only --autostash`, so a pull never makes a merge
+-  commit. `/arc-code` pulls again right before each of its commits, and adds
+-  `--autostash` there only when local changes stand in the way, since it
+-  unstages what others have staged. When the branch cannot fast-forward, leave
+-  it as it is, continue from the local state, and report it.
++  commit. When the branch cannot fast-forward, leave it as it is, continue
++  from the local state, and report it.
+ 
+ ## Push after every commit
+ 
+@@ -78,9 +73,6 @@ pulling before it starts.
+   is not finished until it is pushed.
+ - If the push is rejected because the remote moved, pull, resolve, and push
+   again until it succeeds.
+-- The commits of `/arc-code` are the exception: it leaves them local. A push
+-  takes every local commit of the branch along, so they are published when the
+-  user or one of those two callers next pushes it.
+ 
+ ## Resolve conflicts
+ 
+```
+
+**File**: `.claude/skills/arc-code/SKILL.md` (removed, +0/-33)
+```diff
+@@ -1,33 +0,0 @@
+----
+-name: arc-code
+-description: Develop the ARC project in arc/. Carry out one task on the solver's code, its tools and checks, its agent, configuration, terminal output, scripts or README, check it offline, verify with the paid solver runs it needs without asking for approval, and commit the progress without pushing it.
+-argument-hint: <task>
+-context: fork
+-agent: arc-code
+----
+-
+-Carry out this task on the ARC project in `arc/`: $ARGUMENTS
+-
+-Follow the [arc-code agent profile](../../agents/arc-code.agent.md). If that
+-profile is not already your system prompt, delegate this request to the
+-`arc-code` agent. Without a task, ask for one and stop.
+-
+-- Always prefer the smallest code change that fully satisfies the task.
+-- Do not refactor unless the user explicitly asks for it.
+-- Do not add code comments.
+-- On ARC code changes, maintain the README's
+-  [control-flow diagrams](../../agents/arc-code.agent.md#control-flow-diagram)
+-  and regenerate `arc/process.pdf` from them in the same commit.
+-- Check the change offline first. Then make the
+-  [paid solver runs](../../agents/arc-code.agent.md#paid-runs) that verifying
+-  it needs, as many as it takes, without asking for approval. When `/arc-loop`
+-  launched you, make none of your own: the loop's next attempt is the paid run
+-  of your fix.
+-- Add no automated tests, and never read `.env` files or credentials.
+-- Commit the progress in local commits that hold only your own changes, and
+-  never push, under the profile's
+-  [commit rules](../../agents/arc-code.agent.md#commits).
+-
+-Report what behaves differently, the changed files, each check and each paid
+-run with its result, whether anything the model reads has changed, the
+-documents brought in step, the commits, and what needs the user's word.
 ```
 
 #### Recent Merged Pull Requests:
@@ -905,31 +1042,28 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Say component, not group, in the static solver's log and documents
+## X. Remove the arc-code, arc-debug and arc-loop agents and their commands
 
 **RULE**:
-When implementing operations in `.claude/agents/arc-debug.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f4eb903e`: Say component, not group, in the static solver's log and documents. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `57e188a2`: Remove the arc-code, arc-debug and arc-loop agents and their commands. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-debug.agent.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-`segment` for `instances`, the event `test_input_separated` with
-`partial_matrices` for `components_separated` with `components`, and the event
-`test_group` for `test_component`.
+| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-purposal` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-`segment` for `instances`, and the event `test_input_separated` with
-`partial_matrices` for `components_separated` with `components`.
+| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-purposal` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push; `/arc-code` commits its own progress but never pushes |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f4eb903e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `57e188a2` are properly handled with clean fallback behavior.

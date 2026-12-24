@@ -21612,3 +21612,7 @@ Every entry in this ledger must capture:
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `7fd225f7` | Multi-dimensional audit evidence | 2026-12-24T13:48:58.058Z |
 | `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `68018f47` | Multi-dimensional audit evidence | 2026-12-24T13:49:00.113Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `15d47d90` | Multi-dimensional audit evidence | 2026-12-24T13:49:01.573Z |
+| `learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf` | `https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF` | `hf-venasti` | Multi-dimensional audit evidence | 2026-12-24T14:13:56.490Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `464f8b02` | Multi-dimensional audit evidence | 2026-12-24T14:14:21.108Z |
+| `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `8f70b7c6` | Multi-dimensional audit evidence | 2026-12-24T14:14:21.187Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `57e188a2` | Multi-dimensional audit evidence | 2026-12-24T14:14:25.729Z |

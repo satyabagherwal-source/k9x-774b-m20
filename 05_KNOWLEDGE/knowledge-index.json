@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T13:49:12.280Z",
+  "last_updated": "2026-12-24T14:14:41.000Z",
   "total_verified_learnings": 9402,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40487,
+  "total_items": 40490,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -236053,7 +236053,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF",
       "source_version": "hf-venastine-research-xing4.0-29b-a4b-gguf",
-      "content_hash": "70ca3f8d94413c08a2d3dee958fce65a71ef0bb1fa7bf126858792b2ee02d2c0",
+      "content_hash": "ee6c00daf89ef51da902f18505347bf08c6350f249d3199ada23fc4ae1c5e990",
       "dossier_path": "07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md",
       "promoted_rules": [],
@@ -236062,7 +236062,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T16:11:37.052Z",
+      "verified_at": "2026-12-24T14:13:55.986Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236079,9 +236079,9 @@
       "title": "Research & Knowledge Intelligence: Venastine-Research/Xing4.0-29B-A4B-GGUF Core Invariants",
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
       "source_version": "hf-venastine-research-xing4.0-29b-a4b-gguf",
-      "content_hash": "bc1908215269abdde4e2df470ebc032d880053b14cf3e50af47705cac70e9482",
+      "content_hash": "807e1af291cd5c9305b9ec6b2141a0f9f2736cfa451dc3780b20e64478127dd7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T16:11:37.848Z"
+      "persisted_at": "2026-12-24T14:13:57.061Z"
     },
     "learn-github-helixdb-helix-db": {
       "learning_id": "learn-github-helixdb-helix-db",
@@ -236284,9 +236284,9 @@
       "title": "Research & Knowledge Intelligence: hf-venastine-research-xing4.0-29b-a4b-gguf-learnings Core Invariants",
       "repository": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "a4bde424dedacaa51b1aaefbbf10c3c175f3b72a9ff50754ce5004464c13c04e",
+      "content_hash": "ed290d03360e48cd41ccc3b04d8b86129455e20147eb884f3c89befe24f3c3a0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T16:12:00.912Z"
+      "persisted_at": "2026-12-24T14:14:31.425Z"
     },
     "candidate_directive-docs-fix-audit-findings-across-helixdb-cloud-cli-and-foundry": {
       "item_id": "candidate_directive-docs-fix-audit-findings-across-helixdb-cloud-cli-and-foundry",
@@ -239282,8 +239282,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "f4eb903e",
-      "content_hash": "66549bdc1bca25d5c53d7ecb9e98198dedfed0ac96969070bb42a1295dee0e53",
+      "source_version": "57e188a2",
+      "content_hash": "0b951611802f2d370d7680da35b2b33fdd1461ad96e5fcf0e59a54bc01c9c1dc",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -240191,6 +240191,11 @@
           "number": 15755,
           "title": "Say component, not group, in the static solver's log and documents",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15765,
+          "title": "Remove the arc-code, arc-debug and arc-loop agents and their commands",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240198,7 +240203,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T12:32:52.633Z",
+      "verified_at": "2026-12-24T14:14:25.125Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240252,10 +240257,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "f4eb903e",
-      "content_hash": "0724366a66b644df85df0b685a3899bbcab81a782a2debf6dff888b5b634ca0e",
+      "source_version": "57e188a2",
+      "content_hash": "333e6093c341c27ded3edb4d13d9b5df3293b5ad089ba0f63a77471131df9d8f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T12:32:54.998Z"
+      "persisted_at": "2026-12-24T14:14:27.500Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242491,10 +242496,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "f8261515",
-      "content_hash": "071087c547eaf7d428f79b7e8e720cda3f9011dcdbbc9be2d300d7234ad79997",
+      "source_version": "57e188a2",
+      "content_hash": "278bbbcb0d77d4e76c36784359ab26b7c55358d4912fb7eb5cb19f91baa2be2d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T11:03:19.651Z"
+      "persisted_at": "2026-12-24T14:14:26.726Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -244289,8 +244294,8 @@
       "slug": "arangodb-arangodb",
       "platform": "github",
       "source_url": "https://github.com/arangodb/arangodb",
-      "source_version": "14e2dcf5",
-      "content_hash": "db539fdb6fd1bc8621ea5cb0b70af908c0cc5c72418b484b2c2a2ba3210ddf97",
+      "source_version": "8f70b7c6",
+      "content_hash": "909ef8b054fac5a92e9ad1524d59c3562912f4aa7112fd62db75fc9802ebce31",
       "dossier_path": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "promoted_rules": [
@@ -244347,7 +244352,7 @@
         {
           "number": 10489,
           "title": "Empirical Invariant Guard in ExecutionNode.cpp",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 10824,
@@ -244435,7 +244440,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T22:57:21.530Z",
+      "verified_at": "2026-12-24T14:14:20.651Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244477,10 +244482,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "repository": "arangodb/arangodb",
-      "source_version": "14e2dcf5",
-      "content_hash": "470163052f337f0cf1b8ec8c6eeb343923a0ff711fc4fc57bf8194a9f21dfba7",
+      "source_version": "8f70b7c6",
+      "content_hash": "36db5c4d56bf44d758d05741f01d779d4463e216585632694c43a9ad73cec631",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T22:57:22.658Z"
+      "persisted_at": "2026-12-24T14:14:22.259Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb",
@@ -244489,10 +244494,10 @@
       "relative_path": "08_VERIFICATION/arangodb-arangodb-verification-protocol-empirical-defect-shield-for-arangodb-ara.md",
       "title": "Verification Protocol: Empirical Defect Shield for arangodb/arangodb",
       "repository": "arangodb/arangodb",
-      "source_version": "14e2dcf5",
-      "content_hash": "baa0f5c191860f9fb07a4c9ab1603aad009196a675612eb8ae0b7a5137235bc7",
+      "source_version": "8f70b7c6",
+      "content_hash": "9549489b46511971c4b3cebcadf1f4bf9d7757888bd67aac1c55836e193ab56f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T22:57:23.000Z"
+      "persisted_at": "2026-12-24T14:14:22.691Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -244538,9 +244543,9 @@
       "title": "Technical Construction Intelligence: arangodb-arangodb-learnings Core Invariants",
       "repository": "arangodb-arangodb-learnings",
       "source_version": "HEAD",
-      "content_hash": "91e45acf24828f6e2cbdc175592283a754a2406d42d27458f2e6b3e9e032234d",
+      "content_hash": "8abc9840f78c15fd8290d00a05c5e31d398dc0cc76067e9b20e4fd27e9bc76e2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T15:40:58.661Z"
+      "persisted_at": "2026-12-24T14:14:40.584Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb-learnings",
@@ -244550,9 +244555,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for arangodb-arangodb-learnings",
       "repository": "arangodb-arangodb-learnings",
       "source_version": "HEAD",
-      "content_hash": "e61a63652717ea635c60d71de3416a2d3209ff38b3fb79f44b09833abb49c099",
+      "content_hash": "16d4f9643184fdd15a8fce041060e0dc78b406b21d8ecd40fcfdffdf510ba6d8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T15:40:58.956Z"
+      "persisted_at": "2026-12-24T14:14:41.000Z"
     },
     "learn-huggingface-zai-org-glm-5-3": {
       "learning_id": "learn-huggingface-zai-org-glm-5-3",
@@ -262202,9 +262207,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "fbcc553b4bbcd8ae8a6ed8c493111cd321d9f68a75592ea3ccf2d993e69f037d",
+      "content_hash": "508be8d5f7da8eea6b2cfbfd1e3b9af17f6f9bde772de41e3db5898c3d179f2c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T04:46:03.565Z"
+      "persisted_at": "2026-12-24T14:14:34.713Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -262214,9 +262219,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "c05504b107f97051119d3f06c47f0ee3236b7cb8aa6e981902f7584076aa498a",
+      "content_hash": "88d512faa07f18596bf71316adbfe4bc9c6931d887dcdce358706a37f7bcbedb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T04:46:03.860Z"
+      "persisted_at": "2026-12-24T14:14:35.135Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -370752,25 +370757,25 @@
       "rule_number": 10489,
       "title": "Empirical Invariant Guard in ExecutionNode.cpp",
       "source_url": "https://github.com/arangodb/arangodb",
-      "source_version": "7dcb28d3",
+      "source_version": "8f70b7c6",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-25T08:13:20.049Z"
+      "verified_at": "2026-12-24T14:14:20.651Z"
     },
     "candidate_directive-empirical-invariant-guard-in-executionnode-cpp": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-executionnode-cpp",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JUD7-empirical-invariant-guard-in-executionnode-cpp.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7ZZV-empirical-invariant-guard-in-executionnode-cpp.md",
       "title": "Empirical Invariant Guard in ExecutionNode.cpp",
       "repository": "arangodb-arangodb-learnings",
       "source_version": "HEAD",
-      "content_hash": "33030b28a0bc54f8ac0f7b6673eb000fc53d12120d2d4bf1e460f28e9185e96f",
+      "content_hash": "f86e318dfb773f6b282e14395d78bc884579b36c803b595b118430d3b2f3d8d6",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T08:13:30.620Z"
+      "persisted_at": "2026-12-24T14:14:40.125Z"
     },
     "candidate_directive-nuc-144-nullish-value-assignment": {
       "item_id": "candidate_directive-nuc-144-nullish-value-assignment",
@@ -374898,10 +374903,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "f4eb903e",
-      "content_hash": "5b25f8f3008c6ba4cf8c461f791a1aa743e7d65ac545f5db6081d629e85f445f",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-24T12:32:54.632Z"
+      "source_version": "57e188a2",
+      "content_hash": "51e2fcbe2a019e10b43efca1cca399df8b2264f6e32a175e6c3f24656eb9f864",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T14:14:27.138Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -569827,6 +569832,44 @@
       "content_hash": "f2c3a2a5eaa012f5df02ea72513489a351dd303e1469bd111143afd161e9d1e0",
       "domain_letter": "B",
       "persisted_at": "2026-12-24T13:49:08.709Z"
+    },
+    "rule-15765": {
+      "learning_id": "rule-15765",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15765,
+      "title": "Remove the arc-code, arc-debug and arc-loop agents and their commands",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "57e188a2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T14:14:25.125Z"
+    },
+    "candidate_directive-remove-the-arc-code-arc-debug-and-arc-loop-agents-and-their-commands": {
+      "item_id": "candidate_directive-remove-the-arc-code-arc-debug-and-arc-loop-agents-and-their-commands",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7PAV-remove-the-arc-code-arc-debug-and-arc-loop-agents-and-their-commands.md",
+      "title": "Remove the arc-code, arc-debug and arc-loop agents and their commands",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "57e188a2",
+      "content_hash": "2f2f10f3bf9b749889d707450d36d815ca65c3f5e8155c6e57e9fe17fdda0805",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T14:14:26.265Z"
+    },
+    "candidate_directive-record-detected-versions-in-auto-tech": {
+      "item_id": "candidate_directive-record-detected-versions-in-auto-tech",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7VGR-record-detected-versions-in-auto-tech.md",
+      "title": "record detected versions in -auto-tech",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "83bf82e093828fa0f59e72bfc0f5b33e8f7bd6137313513c7934f54f98bf4847",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T14:14:34.252Z"
     }
   },
   "ai-builder-brain": {
