@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T00:25:10.398Z",
+  "updated_at": "2026-12-24T00:40:57.858Z",
   "stats": {
-    "total_discovered": 22293,
-    "approved_pending_harvest": 21207,
+    "total_discovered": 22295,
+    "approved_pending_harvest": 21208,
     "harvested_count": 0,
-    "rejected_count": 1086,
+    "rejected_count": 1087,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21153,
+      "COMMUNITY_AND_EXPERT": 21155,
       "OFFICIAL_DOCUMENTATION": 676,
       "STANDARDS_AND_SPECIFICATIONS": 257,
       "ENGINEERING_BLOGS": 16,
@@ -482876,6 +482876,43 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
         "fileName": "ratatui-ratatui-learnings.md"
+      }
+    },
+    "SRC-52BD6B5D5CB9": {
+      "id": "SRC-52BD6B5D5CB9",
+      "url": "https://runtime.jcode.sh/",
+      "title": "https://runtime.jcode.sh/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T00:40:57.685Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
+        "fileName": "1jehuang-jcode-learnings.md"
+      }
+    },
+    "SRC-82FCE57B8ED2": {
+      "id": "SRC-82FCE57B8ED2",
+      "url": "http://127.0.0.1:8788/",
+      "title": "http://127.0.0.1:8788/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-24T00:40:57.858Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
+        "fileName": "1jehuang-jcode-learnings.md"
       }
     }
   }

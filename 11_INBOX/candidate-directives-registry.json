@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T00:25:13.801Z",
+  "last_updated": "2026-12-24T00:40:58.329Z",
   "directives": [
     {
       "id": "CD-001",
@@ -184846,6 +184846,26 @@
       "source_repo": "karmada-io-karmada",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1D6F9B-empirical-invariant-guard-in-preemption-.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-5KUV",
+      "directive_title": "Serialize HOME overrides in the Bash pre-dispatch regression tests",
+      "source_repo": "1jehuang-jcode-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5KUV-serialize-home-overrides-in-the-bash-pre-dispatch-regression-tests.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-484855",
+      "directive_title": "Serialize HOME overrides in the Bash pre-dispatch regression tests",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "1jehuang-jcode",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-484855-serialize-home-overrides-in-the-bash-pre.md",
       "staged_date": "2026-12-24"
     }
   ]

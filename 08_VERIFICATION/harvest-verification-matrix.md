@@ -21450,3 +21450,7 @@
 | `CYCLE-20261224-KWZU` | `2026-12-24T00:24:54.282Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15693` | Yes (`8f1db376...`) |
 | `CYCLE-20261224-L36N` | `2026-12-24T00:25:02.303Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15694` | Yes (`dab069e1...`) |
 | `CYCLE-20261224-L3LA` | `2026-12-24T00:25:02.830Z` | `smallstep/cli` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/smallstep-cli-learnings.md` | Yes (`bacfa031...`) |
+| `CYCLE-20261224-5AMV` | `2026-12-24T00:40:45.079Z` | `unsloth/Qwen-Image-2.1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md` | Yes (`53f09ceb...`) |
+| `CYCLE-20261224-5C3G` | `2026-12-24T00:40:46.972Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15695` | Yes (`de3ea8aa...`) |
+| `CYCLE-20261224-5HJ3` | `2026-12-24T00:40:54.015Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md` | Yes (`5645a30c...`) |
+| `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T00:41:29.649Z` | `kgateway-dev-kgateway` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-2EF07527` [Domain D] | Yes (`f9777ca0...`) |

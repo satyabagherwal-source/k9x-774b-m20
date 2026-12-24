@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-GBWK",
-    "timestamp": "2026-12-22T03:05:57.572Z",
-    "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
-    "learningId": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
-    "contentHash": "a12bce84003d71d3e9441eaf971599271a114ac3acc7bdc1160512b7d54ad8c6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-GDLL",
-    "timestamp": "2026-12-22T03:05:59.769Z",
-    "repository": "ntex-rs/ntex",
-    "learningId": "learn-github-ntex-rs-ntex",
-    "contentHash": "37bb11455fddc56e32a17b2ed736130ac4fe7d3b4ecc024196e72939f71ca2e3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-0GGL",
-    "timestamp": "2026-12-22T03:21:36.597Z",
-    "repository": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
-    "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8",
-    "contentHash": "400d93c3bd675b0a9956975aeaedcf96a5a706d88111a9c2b3e1d9df6bc062b1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-0IHC",
     "timestamp": "2026-12-22T03:21:39.216Z",
     "repository": "Xudong-Huang/may",
@@ -7490,6 +7445,51 @@
     "repository": "smallstep/cli",
     "learningId": "learn-github-smallstep-cli",
     "contentHash": "bacfa0311671f7ac596a174af434b4fe9ca9f02dc06201c010edf81a91631563",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-5AMV",
+    "timestamp": "2026-12-24T00:40:45.079Z",
+    "repository": "unsloth/Qwen-Image-2.1-GGUF",
+    "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
+    "contentHash": "53f09cebf743ad97ed802991874e2988aa7682fb37fd5773f91722bcee313245",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-5C3G",
+    "timestamp": "2026-12-24T00:40:46.972Z",
+    "repository": "1jehuang/jcode",
+    "learningId": "learn-github-1jehuang-jcode",
+    "contentHash": "de3ea8aa8e01af78736297685c5c256924d1be0ae2facff1d9c64a0a828e18d0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-5HJ3",
+    "timestamp": "2026-12-24T00:40:54.015Z",
+    "repository": "kgateway-dev/kgateway",
+    "learningId": "learn-github-kgateway-dev-kgateway",
+    "contentHash": "5645a30ce9dff326bc0ab4ca91d598a549df99d19c3a69efdd131b9d8b9b3ae8",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

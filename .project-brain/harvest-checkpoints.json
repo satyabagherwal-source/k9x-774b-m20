@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T00:25:02.961Z",
+  "last_updated": "2026-12-24T00:40:54.033Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -665,14 +665,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
-      "content_hash": "656a78ca44ac763b7afae6d0a81420f93a5aee1457113b1014e1b24775a800ba",
-      "verified_at": "2026-12-19T02:55:55.439Z",
+      "content_hash": "53f09cebf743ad97ed802991874e2988aa7682fb37fd5773f91722bcee313245",
+      "verified_at": "2026-12-24T00:40:45.095Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T02:55:55.439Z"
+      "last_updated": "2026-12-24T00:40:45.095Z"
     },
     "XiaomiMiMo/MiMo-V2.6-Pro-RL": {
       "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
@@ -4401,14 +4401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kgateway-dev-kgateway",
-      "content_hash": "d103047a919eaa8ed81f2e63329f9086f180980b936ba6b2aa456c55bc37c3e1",
-      "verified_at": "2026-12-22T18:37:06.804Z",
+      "content_hash": "5645a30ce9dff326bc0ab4ca91d598a549df99d19c3a69efdd131b9d8b9b3ae8",
+      "verified_at": "2026-12-24T00:40:54.032Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T18:37:06.804Z"
+      "last_updated": "2026-12-24T00:40:54.032Z"
     },
     "freenet/freenet-core": {
       "repository": "freenet/freenet-core",
@@ -5541,14 +5541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-1jehuang-jcode",
-      "content_hash": "87b469656cd81f05ed5f3752a6c7472e71baff88cbf3f62c52176c9f4030b8fa",
-      "verified_at": "2026-12-23T08:16:35.163Z",
+      "content_hash": "de3ea8aa8e01af78736297685c5c256924d1be0ae2facff1d9c64a0a828e18d0",
+      "verified_at": "2026-12-24T00:40:46.988Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T08:16:35.163Z"
+      "last_updated": "2026-12-24T00:40:46.988Z"
     },
     "wix/Detox": {
       "repository": "wix/Detox",

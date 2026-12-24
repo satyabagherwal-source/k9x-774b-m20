@@ -21483,3 +21483,7 @@ Every entry in this ledger must capture:
 | `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `ad88481b` | Multi-dimensional audit evidence | 2026-12-24T00:24:54.289Z |
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `f7dde72f` | Multi-dimensional audit evidence | 2026-12-24T00:25:02.309Z |
 | `learn-github-smallstep-cli` | `https://github.com/smallstep/cli` | `d64ac4a8` | Multi-dimensional audit evidence | 2026-12-24T00:25:02.838Z |
+| `learn-huggingface-unsloth-qwen-image-2-1-gguf` | `https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-24T00:40:45.085Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `cb62a153` | Multi-dimensional audit evidence | 2026-12-24T00:40:46.979Z |
+| `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `087ccb4f` | Multi-dimensional audit evidence | 2026-12-24T00:40:54.021Z |
+| `learn-dom-d-2ef07527` | `project://kgateway-dev-kgateway` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md` | 2026-12-24T00:41:29.649Z |

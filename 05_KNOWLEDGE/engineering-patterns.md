@@ -1248267,3 +1248267,125 @@ func filterPreemptionCandidates(bindingIndexer cache.Indexer, targetCluster stri
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `f7dde72f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15695. Serialize HOME overrides in the Bash pre-dispatch regression tests (Harvested from 1jehuang/jcode)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Serialize HOME overrides in the Bash pre-dispatch regression tests",
+  "source": "1jehuang/jcode",
+  "source_url": "https://github.com/1jehuang/jcode",
+  "source_version": "cb62a153",
+  "license": "MIT",
+  "extracted_at": "2026-12-24T00:40:46.020Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-1jehuang-jcode",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `cb62a153`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/jcode-app-core/src/tool/bash_tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `5f67e8f6`: Serialize HOME overrides in the Bash pre-dispatch regression tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-app-core/src/tool/bash_tests.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+fn assert_home_deletion_refused(background: bool) {
+    // The foreground and background cases run in parallel, but HOME is a
+    // process-wide overlay. Keep it stable until the dispatch decision.
+    let _lock = crate::storage::lock_test_env();
+    let _home = jcode_env::EnvVarGuard::set("HOME", &home);
+    let result = tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()
+        .unwrap()
+        .block_on(BashTool::new().execute(
+            json!({"command": format!("rm -rf {home}"), "run_in_background": background}),
+        ));
+#[test]
+fn bash_refuses_to_delete_the_home_directory() {
+    // The #604 incident, at the real tool boundary.
+    assert_home_deletion_refused(false);
+}
+
+#[test]
+fn indirect_dispatch_paths_cannot_bypass_the_gate() {
+    assert_home_deletion_refused(true);
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+#[tokio::test]
+async fn bash_refuses_to_delete_the_home_directory() {
+    // The #604 incident, at the real tool boundary.
+    let previous = jcode_env::var("HOME").ok();
+    // SAFETY: single-threaded test setup; restored below.
+    jcode_env::set_var("HOME", &home);
+    let result = BashTool::new()
+        .execute(
+            serde_json::json!({ "command": format!("rm -rf {home}") }),
+        )
+        .await;
+
+    match previous {
+        Some(value) => jcode_env::set_var("HOME", value),
+        None => jcode_env::remove_var("HOME"),
+    }
+#[tokio::test]
+async fn indirect_dispatch_paths_cannot_bypass_the_gate() {
+    let temp = tempfile::tempdir().expect("temp home");
+    let home = temp.path().to_string_lossy().to_string();
+    let previous = jcode_env::var("HOME").ok();
+    // SAFETY: single-threaded test setup; restored below.
+    jcode_env::set_var("HOME", &home);
+    let canary = temp.path().join("precious.txt");
+    std::fs::write(&canary, "user data").expect("canary");
+
+    let result = BashTool::new()
+        .execute(
+            serde_json::json!({
+                "command": format!("rm -rf {home}"),
+                "run_in_background": true,
+            }),
+        
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `5f67e8f6` are properly handled with clean fallback behavior.

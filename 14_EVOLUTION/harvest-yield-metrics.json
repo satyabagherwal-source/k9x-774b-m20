@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T00:25:02.956Z",
-  "total_cycles_completed": 20130,
-  "total_learnings_persisted": 20130,
-  "total_rules_promoted": 16971,
+  "last_updated": "2026-12-24T00:40:54.029Z",
+  "total_cycles_completed": 20133,
+  "total_learnings_persisted": 20133,
+  "total_rules_promoted": 16972,
   "history": [
-    {
-      "timestamp": "2026-12-23T05:47:41.137Z",
-      "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
-      "learningId": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T05:47:43.087Z",
-      "repository": "fallow-rs/fallow",
-      "learningId": "learn-github-fallow-rs-fallow",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T05:47:52.563Z",
-      "repository": "microsoft/agent-governance-toolkit",
-      "learningId": "learn-github-microsoft-agent-governance-toolkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T05:47:56.198Z",
       "repository": "volcengine/OpenViking",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-24T00:25:02.956Z",
       "repository": "smallstep/cli",
       "learningId": "learn-github-smallstep-cli",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T00:40:45.092Z",
+      "repository": "unsloth/Qwen-Image-2.1-GGUF",
+      "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T00:40:46.985Z",
+      "repository": "1jehuang/jcode",
+      "learningId": "learn-github-1jehuang-jcode",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T00:40:54.029Z",
+      "repository": "kgateway-dev/kgateway",
+      "learningId": "learn-github-kgateway-dev-kgateway",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

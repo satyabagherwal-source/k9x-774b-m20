@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T00:25:06.891Z",
-    "lastVerified": "2026-12-24T00:25:06.891Z",
+    "lastChecked": "2026-12-24T00:40:57.241Z",
+    "lastVerified": "2026-12-24T00:40:57.241Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -172,8 +172,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T23:41:11.375Z",
-    "lastVerified": "2026-12-23T23:41:11.375Z",
+    "lastChecked": "2026-12-24T00:40:56.828Z",
+    "lastVerified": "2026-12-24T00:40:56.828Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -469,9 +469,9 @@
   "nolabs-ai-nono": {
     "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
-    "lastChecked": "2026-12-23T17:26:51.195Z",
+    "lastChecked": "2026-12-24T00:40:51.611Z",
     "revisionIdentifier": "d51bd46b",
-    "lastVerified": "2026-12-23T17:26:51.195Z"
+    "lastVerified": "2026-12-24T00:40:51.611Z"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -2328,5 +2328,70 @@
     "lastChecked": "2026-12-24T00:24:59.639Z",
     "revisionIdentifier": "d51e1c78",
     "lastVerified": "2026-12-24T00:24:59.639Z"
+  },
+  "1jehuang-jcode": {
+    "name": "1jehuang/jcode",
+    "officialUrl": "https://github.com/1jehuang/jcode",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-24T00:40:45.123Z",
+    "lastVerified": "2026-12-24T00:40:45.123Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-1jehuang-jcode",
+    "contentHash": "de3ea8aa8e01af78736297685c5c256924d1be0ae2facff1d9c64a0a828e18d0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-unsloth-qwen-image-2.1-gguf": {
+    "name": "unsloth/Qwen-Image-2.1-GGUF",
+    "officialUrl": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T00:40:44.140Z",
+    "lastVerified": "2026-12-24T00:40:44.140Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
+    "contentHash": "53f09cebf743ad97ed802991874e2988aa7682fb37fd5773f91722bcee313245",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nozbe-watermelondb": {
+    "name": "WatermelonDB",
+    "officialUrl": "https://github.com/Nozbe/WatermelonDB",
+    "lastChecked": "2026-12-24T00:40:46.800Z",
+    "revisionIdentifier": "5c463222",
+    "lastVerified": "2026-12-24T00:40:46.800Z"
+  },
+  "kgateway-dev-kgateway": {
+    "name": "kgateway-dev/kgateway",
+    "officialUrl": "https://github.com/kgateway-dev/kgateway",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-24T00:40:53.125Z",
+    "lastVerified": "2026-12-24T00:40:53.125Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kgateway-dev-kgateway",
+    "contentHash": "5645a30ce9dff326bc0ab4ca91d598a549df99d19c3a69efdd131b9d8b9b3ae8",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "pinecone-io-examples": {
+    "name": "examples",
+    "officialUrl": "https://github.com/pinecone-io/examples",
+    "lastChecked": "2026-12-24T00:40:54.323Z",
+    "revisionIdentifier": "22ceec40",
+    "lastVerified": "2026-12-24T00:40:54.323Z"
   }
 }
