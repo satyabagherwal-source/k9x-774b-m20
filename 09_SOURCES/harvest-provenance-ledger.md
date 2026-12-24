@@ -21504,3 +21504,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-24T02:07:22.712Z |
 | `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `1181776d` | Multi-dimensional audit evidence | 2026-12-24T02:07:24.921Z |
 | `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-24T02:20:45.464Z |
+| `learn-huggingface-unsloth-qwen3-8-27b-gguf` | `https://huggingface.co/unsloth/Qwen3.8-27B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-24T02:38:36.352Z |
+| `learn-github-i18next-react-i18next` | `https://github.com/i18next/react-i18next` | `e4109d64` | Multi-dimensional audit evidence | 2026-12-24T02:38:41.937Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `b27de1cf` | Multi-dimensional audit evidence | 2026-12-24T02:38:48.577Z |
+| `learn-dom-h-2f93a9b2` | `project://i18next-react-i18next` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md` | 2026-12-24T02:39:25.020Z |

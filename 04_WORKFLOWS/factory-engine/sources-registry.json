@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T02:20:54.233Z",
-    "lastVerified": "2026-12-24T02:20:54.233Z",
+    "lastChecked": "2026-12-24T02:38:52.431Z",
+    "lastVerified": "2026-12-24T02:38:52.431Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -168,12 +168,12 @@
     "lastVerified": "2026-12-23T16:12:33.945Z"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T01:38:15.846Z",
-    "lastVerified": "2026-12-24T01:38:15.846Z",
+    "lastChecked": "2026-12-24T02:38:47.837Z",
+    "lastVerified": "2026-12-24T02:38:47.837Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -182,7 +182,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "0d2e25e4"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1037,14 +1038,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T19:29:09.086Z",
-    "lastVerified": "2026-12-23T19:29:09.086Z",
+    "lastChecked": "2026-12-24T02:38:46.744Z",
+    "lastVerified": "2026-12-24T02:38:46.744Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "6cd63d3fc745895b3941b63c7f205bb0763b7c8f0e4d3e4a9e888af209e25340",
+    "contentHash": "c61a94b451cc148db02ffe27bdf98a91ad2308a48d48a0d1feba8f4abf83c2c9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2758,5 +2759,60 @@
     "lastChecked": "2026-12-24T02:20:51.751Z",
     "revisionIdentifier": "70d811de",
     "lastVerified": "2026-12-24T02:20:51.751Z"
+  },
+  "o2sh-onefetch": {
+    "name": "onefetch",
+    "officialUrl": "https://github.com/o2sh/onefetch",
+    "lastChecked": "2026-12-24T02:38:32.808Z",
+    "revisionIdentifier": "c16b3a71",
+    "lastVerified": "2026-12-24T02:38:32.808Z"
+  },
+  "hf-unsloth-qwen3.8-27b-gguf": {
+    "name": "unsloth/Qwen3.8-27B-GGUF",
+    "officialUrl": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T02:38:35.339Z",
+    "lastVerified": "2026-12-24T02:38:35.339Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
+    "contentHash": "52b4f08616b2c685ae61432c80c6842a0fb19698a84b56bf9ec4ecdcc21e20df",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "i18next-react-i18next": {
+    "name": "i18next/react-i18next",
+    "officialUrl": "https://github.com/i18next/react-i18next",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-24T02:38:41.012Z",
+    "lastVerified": "2026-12-24T02:38:41.012Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-i18next-react-i18next",
+    "contentHash": "a6d75c7d682a75c456f219433ebda2ca9bf312354f948795e3949b8d6cfd8e55",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kumahq-kuma": {
+    "name": "kuma",
+    "officialUrl": "https://github.com/kumahq/kuma",
+    "lastChecked": "2026-12-24T02:38:40.326Z",
+    "revisionIdentifier": "2af6f363",
+    "lastVerified": "2026-12-24T02:38:40.326Z"
+  },
+  "tensorchord-pgvecto.rs": {
+    "name": "pgvecto.rs",
+    "officialUrl": "https://github.com/tensorchord/pgvecto.rs",
+    "lastChecked": "2026-12-24T02:38:45.310Z",
+    "revisionIdentifier": "2b290b34",
+    "lastVerified": "2026-12-24T02:38:45.310Z"
   }
 }

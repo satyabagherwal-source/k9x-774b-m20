@@ -21471,3 +21471,7 @@
 | `CYCLE-20261224-8P5D` | `2026-12-24T02:07:22.705Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md` | Yes (`6317320b...`) |
 | `CYCLE-20261224-8QUR` | `2026-12-24T02:07:24.915Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15702` | Yes (`a0af392d...`) |
 | `CYCLE-20261224-PWK2` | `2026-12-24T02:20:45.458Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md` | Yes (`23c8f363...`) |
+| `CYCLE-20261224-CUUX` | `2026-12-24T02:38:36.345Z` | `unsloth/Qwen3.8-27B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md` | Yes (`52b4f086...`) |
+| `CYCLE-20261224-CZ62` | `2026-12-24T02:38:41.930Z` | `i18next/react-i18next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/i18next-react-i18next-learnings.md` | Yes (`a6d75c7d...`) |
+| `CYCLE-20261224-D4AI` | `2026-12-24T02:38:48.570Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15703` | Yes (`c61a94b4...`) |
+| `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T02:39:25.020Z` | `i18next-react-i18next` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-2F93A9B2` [Domain H] | Yes (`99608a9d...`) |

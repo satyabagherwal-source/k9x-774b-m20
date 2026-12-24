@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T02:20:59.150Z",
+  "last_updated": "2026-12-24T02:39:27.438Z",
   "directives": [
     {
       "id": "CD-001",
@@ -185098,6 +185098,28 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1E932C-agent-give-the-darwin-x64-plugin-smoke-a.md",
       "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-D4L4",
+      "directive_title": "say when the node stops answering",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "b27de1cf",
+      "staged_file": "11_INBOX/candidate-directives/CD-D4L4-say-when-the-node-stops-answering.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-DYA6",
+      "directive_title": "dashboard): say when the node stops answering",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DYA6-dashboard-say-when-the-node-stops-answering.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
     }
   ]
 }

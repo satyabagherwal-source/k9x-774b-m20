@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-M02D",
-    "timestamp": "2026-12-22T04:34:21.013Z",
-    "repository": "rook/rook",
-    "learningId": "learn-github-rook-rook",
-    "contentHash": "f4a7d54aa389ad74b054c1cc81b47e5f612d6317d766b7ff19467082dcb0c05c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-M1SF",
-    "timestamp": "2026-12-22T04:34:23.247Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "e819c751864b5780b58a043e96f559dae5ec51b2102032d42f95a61fc7f17a2b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-409N",
-    "timestamp": "2026-12-22T04:48:21.083Z",
-    "repository": "XHToken/Spark-X2.6-4B",
-    "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b",
-    "contentHash": "f8e2190c4ca178d5f688c6d401140367c7cf642d4cb62380816daf92bed20c01",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-498X",
     "timestamp": "2026-12-22T04:48:32.721Z",
     "repository": "trufflesecurity/trufflehog",
@@ -7492,6 +7447,51 @@
     "contentHash": "23c8f3633985a52494d2912a09e21939374b1046264acab6c17db179df8885fc",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-CUUX",
+    "timestamp": "2026-12-24T02:38:36.345Z",
+    "repository": "unsloth/Qwen3.8-27B-GGUF",
+    "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
+    "contentHash": "52b4f08616b2c685ae61432c80c6842a0fb19698a84b56bf9ec4ecdcc21e20df",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-CZ62",
+    "timestamp": "2026-12-24T02:38:41.930Z",
+    "repository": "i18next/react-i18next",
+    "learningId": "learn-github-i18next-react-i18next",
+    "contentHash": "a6d75c7d682a75c456f219433ebda2ca9bf312354f948795e3949b8d6cfd8e55",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-D4AI",
+    "timestamp": "2026-12-24T02:38:48.570Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "c61a94b451cc148db02ffe27bdf98a91ad2308a48d48a0d1feba8f4abf83c2c9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

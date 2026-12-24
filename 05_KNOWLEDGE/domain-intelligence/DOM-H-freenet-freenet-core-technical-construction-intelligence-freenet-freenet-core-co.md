@@ -4,24 +4,24 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "e472fc3d",
+  "source_version": "b27de1cf",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-23T19:29:11.707Z",
+  "timestamp": "2026-12-24T02:38:48.952Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `e472fc3d`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-23T19:29:11.707Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `b27de1cf`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-24T02:38:48.952Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 85%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet/freenet-core:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T19:29:09.086Z  
+> **Harvest Timestamp**: 2026-12-24T02:38:46.744Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1752,11 +1752,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #6928** (2026-12-24): **fix(dashboard): say when the node stops answering**
+  *Symptoms*: ## Problem  If the node stops while its dashboard is open, the page keeps showing the last good state ("Up 23s", "Connected to 55 peers") and never says so. A user whose node has crashed sees it as still running. The refresh code only logged a failed refresh to the browser console. A node that hung without replying also stopped the page refreshing for good, because a refresh had no time limit.  ## Approach  - After three failed refreshes in a row, a banner says the page cannot reach the Freenet node, when the node last answered, and that the numbers are from then. One or two failures do not trigger it. The tab title and icon change too, so a background tab shows it. - When the node answers, the banner clears and the page updates by itself. - The banner is a live alert region whose text changes once per outage, so it is not announced again on every retry. - A refresh gives up if no reply starts within 10 seconds or the download takes over 60 seconds. A slow link still works. - A refresh counts as answered only if it is a 2xx reply containing `<main>`, so a proxy's error page is not swapped in as the dashboard. - Dashboard pages are sent with `no-store`. Otherwise going Back could show an old cached copy and give the wrong "last answered" time. `contract_html_is_served_no_store_and_assets_are_not` used `/` as its example of a page without `no-store`, so that assertion changed.  ## Testing  - New `dashboard-connection.spec.ts`: 11 tests in Chromium, Firefox and WebKit covering a
+
 - **Issue #6926** (2026-12-23): **fix(hosting): stop shedding contracts for code when it cannot help**
   *Symptoms*: ## Problem  Since #6920, a node whose contract code fills its disk budget sheds a batch of unsubscribed contracts on every tick that refuses a write. It never checked that this could work. When the code belongs to subscribed contracts, or to no contract at all (orphaned blobs, #5281), the node lost every eligible copy and still refused writes.  ## Solution  - **Room check.** Contracts are shed for their code only if shedding every eligible one would make room for the smallest write refused since the last recompute. The sizes come from the blobs on disk, read in the existing off-thread disk walk and only while code fills the budget. - **Progress check.** Shedding pauses after three batches in a row whose code was not deleted, which happens when an index row still refers to it. It resumes when some of that code is deleted, starts afresh when the pressure ends, and otherwise tries one batch a day. One stuck blob does not stop it. - The doc comment on `reclaim_compile_cache_before_budget_shrink` read as if a refused write skipped the debounce condition. It does not, and the comment now says so.  Known limits: code shed but not yet deleted counts as staying, so a tight node can skip a tick and log that shedding would not make room. Three undeletable blobs in a row slow a small node to one batch a day.  ## Network effect  Only nodes that are refusing writes with code filling the disk change behaviour. Those that shedding cannot help keep their unsubscribed copies. This changes the 
-
-- **Issue #6925** (2026-12-23): **fix: show moved Delta sites when Delta was already used here**
-  *Symptoms*: ## Problem After "Move to my peer", the moved Delta sites did not appear if Delta had already been used on the peer. The import kept the peer's own site list and dropped the moved one, so the sites' data arrived but nothing listed them.  ## Solution The import now merges Delta's site list with the one already on the peer, building on #6923, so sites from both appear. The peer's own entries are kept. The change is in `secret_export/key_list.rs` and its callers, and works with and without `--overwrite`. The import page text and `docs/secrets-at-rest.md` are updated to match.  Someone already affected can repeat the move once their peer runs a release with this fix.  ## Testing - New regression tests in `secret_export` fail without the fix. All 47 tests in the module pass, and eight deliberate breaks of the new code were each caught. - `cargo test -p freenet --lib --bins` passes; clippy on all targets and the format check are clean. - Live check with the published Delta app on scratch nodes, using CLI export and import: the peer's own site and both moved sites were listed, with and without `--overwrite`. The hosted import page itself was not run; its only change is one sentence of text.  ## Fixes No GitHub issue. Follow-up to #6923.  [AI-assisted - Claude] 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1773,951 +1773,553 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ecf775be` (2026-12-23)
-**Commit Message**: fix: show moved River rooms when River was already opened here (#6923)
+### Incident Patch 1: `b27de1cf` (2026-12-24)
+**Commit Message**: fix(dashboard): say when the node stops answering (#6928)
 
-**File**: `crates/core/src/bin/commands/secrets_cmd.rs` (modified, +3/-1)
+**File**: `crates/core/src/server/client_api.rs` (modified, +8/-10)
 ```diff
-@@ -324,7 +324,9 @@ pub struct ImportArgs {
-     #[clap(long, num_args = 0..=1, default_missing_value = "")]
-     pub into_user: Option<String>,
-     /// Overwrite an existing secret at the same delegate+id. Without this an
--    /// existing value is left untouched and reported as skipped.
-+    /// existing value is left untouched and reported as skipped. A delegate's
-+    /// own list of its keys (River has one) is combined either way, so that data
-+    /// from both sides stays visible.
-     #[clap(long)]
-     pub overwrite: bool,
- }
-```
-
-**File**: `crates/core/src/contract/handler.rs` (modified, +1/-0)
-```diff
-@@ -1658,6 +1658,7 @@ pub(crate) enum ContractHandlerEvent {
-         key_kind: BundleKeyKind,
-         /// Collision policy: `false` skips+reports an entry whose secret already
-         /// exists; `true` overwrites it (the prior value is snapshotted first).
-+        /// A delegate's own key list is combined either way (`import_bundle`).
-         overwrite: bool,
-     },
-     /// Response to an `ImportSecrets` request: the per-entry import accounting,
-```
-
-**File**: `crates/core/src/server/client_api/assets/hosted_import_page.html` (modified, +3/-2)
-```diff
-@@ -24,8 +24,9 @@ <h1>Import your data</h1>
-         <a href="/" class="btn btn-secondary" id="cancel-link">Cancel</a>
-       </div>
-       <p class="note">
--        Your existing data on this peer is never overwritten. Anything that
--        already exists here is kept as it is.
-+        Your existing data on this peer is never overwritten. River shows your
-+        rooms from both places. Anything else that already exists here is kept
-+        as it is.
-       </p>
-     </main>
-     <script>{script}</script>
-```
-
-**File**: `crates/core/src/server/client_api/assets/hosted_import_page.js` (modified, +14/-2)
-```diff
-@@ -65,9 +65,21 @@
-           var msg =
-             'Imported ' + imported + (imported === 1 ? ' item.' : ' items.');
-           if (kept) {
--            msg += ' ' + kept + ' already existed here and were kept.';
-+            msg +=
-+              ' ' +
-+              kept +
-+              (kept === 1 ? ' item was' : ' items were') +
-+              " already on this peer, so this peer's version was kept.";
-           }
--          setStatus(msg + ' You can now open Freenet.', 'ok');
-+          // The website still has everything, and the access key is the only
-+          // way back to it, so ask for a check before the user drops the key.
-+          setStatus(
-+            msg +
-+              ' If River or another app is already open here, reload it.' +
-+              ' Keep your access key until you have checked that everything' +
-+              ' you moved is here.',
-+            'ok',
-+          );
-           btn.textContent = 'Done';
-         } else {
-           var reason = (res.body || '').trim();
-```
-
-**File**: `crates/core/src/server/client_api/hosted_import.rs` (modified, +1/-0)
-```diff
-@@ -111,6 +111,7 @@ pub(crate) const BUNDLE_KEY_KIND_HEADER: &str = "x-freenet-bundle-key-kind";
- 
- /// Header controlling collision handling: `true` overwrites an existing secret,
- /// anything else (default) skips + reports it. Off unless explicitly opted in.
-+/// A delegate's own key list is combined either way (see `import_bundle`).
- const OVERWRITE_HEADER: &str = "x-freenet-import-overwrite";
- 
- /// `authToken` cookie / bearer name used by the per-contract web shell (see
-```
-
-**File**: `crates/core/src/server/client_api/hosted_migrate.rs` (modified, +4/-2)
-```diff
-@@ -31,7 +31,8 @@
- //!    source (`web.freenet.org` or `try.freenet.org`, https, default port) — a strict SSRF
- //!    guard — then imports it into `Local` with `overwrite=false`
- //!    (NON-DESTRUCTIVE: a secret already present locally is kept and reported
--//!    in `skipped`, never clobbered).
-+//!    in `skipped`, never clobbered; a delegate's own list of its keys is
-+//!    combined with the bundle's instead, so the app can find the moved data).
- //!
- //! # Why the durable token never leaves the hosting node
- //!
-@@ -669,7 +670,8 @@ async fn pull_import_handler(req: axum::extract::Request) -> Response {
-     };
- 
-     // Non-destructive: overwrite=false. A secret already present locally is kept
--    // and reported in `skipped`, never clobbered. (TODO(#4592): an optional
-+    // and reported in `skipped`, never clobbered; only a delegate's list of its
-+    // own keys gains the moved ones (see `secret_export::import_bundle`). (TODO(#4592): an optional
-     // pre-import snapshot could add belt-and-suspenders, deferred for v1 since
-     // import is already non-destructive.)
-     match run_import(&op_manager, bundle, key, key_kind, false).await {
-```
-
-**File**: `crates/core/src/wasm_runtime/secret_export.rs` (modified, +423/-4)
-```diff
-@@ -74,6 +74,9 @@ use zeroize::{Zeroize, Zeroizing};
- 
- use super::secrets_store::{ExportSecretEntry, SecretScope, SecretsStore, UserSecretContext};
- 
-+mod key_list;
-+use key_list::Collision;
-+
- /// File magic. Lets `import` reject an obviously-wrong file (a truncated
- /// download, a different format) before attempting any crypto.
- const MAGIC: &[u8; 4] = b"FNSX";
-@@ -266,7 +269,8 @@ pub enum ExportError {
- /// Outcome of an import: per-entry placed/skipped accounting.
- #[derive(Default, PartialEq, Eq)]
- pub struct ImportReport {
--    /// Secrets newly written (or overwritten, when `overwrite` was set).
-+    /// Secrets newly written (or overwritten, when `overwrite` was set),
-+    /// counting a key list that gained keys from the bundle.
-     pub imported: usize,
-     /// Secrets skipped because a value already existed and `overwrite` was
-     /// false. Each is `(delegate_bs58, secret_bs58)`.
-@@ -550,6 +554,12 @@ fn export_bundle_with_limits(
- /// [`ImportReport::skipped`]; when true, it is overwritten (the prior value is
- /// snapshotted first).
- ///
-+/// The exception is a delegate's own list of its keys (see [`key_list`]): when
-+/// both sides have one, the two are combined whatever `overwrite` says. Keeping
-+/// either side's list whole would leave the other side's secrets stored but
-+/// invisible to the app. A stored list in a form this node does not know cannot
-+/// be combined and follows `overwrite`.
-+///
- /// Atomicity is limited to the DECRYPT phase: [`open_bundle`] is all-or-nothing,
- /// so a wrong passphrase/token or a corrupt bundle fails before ANY write. The
- /// per-entry WRITE loop is NOT transactional — if entry K fails to write,
-@@ -611,11 +621,30 @@ pub fn import_bundle(
-         parsed.push((delegate, secret_hash));
-     }
- 
--    // SECOND PASS — every entry is now known well-formed; write them.
-+    // SECOND PASS — every entry is now known well-formed; write them. Key lists
-+    // go last, so an import that fails partway never lists a key whose value
-+    // did not land.
-+    let (lists, values): (Vec<_>, Vec<_>) = payload
-+        .entries
-+        .iter()
-+        .zip(parsed)
-+        .partition(|(entry, _)| key_list::is_key_list(&entry.plaintext));
-     let mut report = ImportReport::default();
--    for (entry, (delegate, secret_hash)) in payload.entries.iter().zip(parsed) {
--        let plaintext = Zeroizing::new(entry.plaintext.clone());
-+    for (entry, (delegate, secret_hash)) in values.into_iter().chain(lists) {
-         let scope = target_scope.as_scope();
-+        let entry_plaintext = || Zeroizing::new(entry.plaintext.clone());
-+        let (plaintext, overwrite) = match key_list::resolve(
-+            store,
-+            &delegate,
-+            &secret_hash,
-+            target_scope,
-+            &entry.plaintext,
-+            overwrite,
-+        ) {
-+            Collision::Combined(list) => (list, true),
-+            Collision::KeepStored => (entry_plaintext(), false),
-+            Collision::Ordinary => (entry_plaintext(), overwrite),
-+        };
-         let wrote = store
-             .import_secret_by_hash(&delegate, &secret_hash, scope, plaintext, overwrite)
-             .map_err(|e| ExportError::Runtime(e.to_string()))?;
-@@ -1476,6 +1505,396 @@ mod test {
-         assert_eq!(actual, 3, "must abort the instant count crosses the cap");
-     }
- 
-+    /// River's names for its secrets: `<app contract id>:<key>`, with the key
-+    /// list under `<app contract id>:::key_index`.
-+    const APP: &str = "raAqMhMG7KUpXBU2SxgCQ3Vh4PYjttxdSWd9ftV7RLv";
-+
-+    fn app_secret(key: &str) -> SecretsId {
-+        SecretsId::new(format!("{APP}:{key}").into_bytes())
-+    }
-+
-+    fn key_list_secret() -> SecretsId {
-+        app_secret("::key_index")
-+    }
-+
-+    /// Encode a key list the way River's chat delegate does (its `KeyIndex`
-+    /// holding `ChatDelegateKey(Vec<u8>)` items). Written out here rather than
-+    /// through the code under test, so the test pins the format River stores.
-+    fn river_key_list(keys: &[&str]) -> Vec<u8> {
-+        #[derive(Serialize)]
-+        struct ChatDelegateKey(Vec<u8>);
-+        #[derive(Serialize)]
-+        struct KeyIndex {
-+            keys: Vec<ChatDelegateKey>,
-+        }
-+        let index = KeyIndex {
-+            keys: keys
-+                .iter()
-+                .map(|k| ChatDelegateKey(k.as_bytes().to_vec()))
-+                .collect(),
-+        };
-+        let mut out = Vec::new();
-+        ciborium::ser::into_writer(&index, &mut out).unwrap();
-+        out
-+    }
-+
-+    fn put(store: &mut SecretsStore, scope: SecretScope<'_>, id: &SecretsId, value: &[u8]) {
-+        store
-+            .store_secret(delegate(8).key(), id, scope, Zeroizing::new(value.to_vec()))
-+            .unwrap();
-+    }
-+
-+    /// Store `rooms` in `store` as River does: each value, then the key list.
-+    fn put_river(store: &mut SecretsStore, rooms: &[(&str, &[u8])]) {
-+        for (key, value) in rooms {
-+            put(store, SecretScope::Local,
-```
-
-**File**: `crates/core/src/wasm_runtime/secret_export/key_list.rs` (added, +173/-0)
-```diff
-@@ -0,0 +1,173 @@
-+//! Combining a delegate's own list of its keys on import.
-+//!
-+//! A delegate that serves a key-value store to its app cannot enumerate its
-+//! secrets on older nodes, so it keeps the list of stored keys in a secret of
-+//! its own. River's chat delegate stores it as `<app contract id>:::key_index`,
-+//! the CBOR map `{"keys": [<key bytes>, ...]}`, and shows only the rooms listed
-+//! there.
-+//!
-+//! Import treats every other secret as opaque: on a collision one side wins. For
-+//! the key list that loses data from the user's point of view. Someone who
-+//! opened River on their own peer and then moved their rooms there kept the
-+//! peer's list, so the moved rooms were stored and never shown, while the import
-+//! reported success. The list is therefore the one secret that is combined. An
-+//! app that keeps its list in another form still gets the ordinary rule.
-+//!
-+//! The fix is here rather than in River's delegate because changing that
-+//! delegate's code changes its key, and it would not help the delegates already
-+//! deployed.
-+
-+use std::collections::HashSet;
-+
-+use freenet_stdlib::prelude::{DelegateKey, SecretsId};
-+use serde::{Deserialize, Serialize};
-+use zeroize::{Zeroize, Zeroizing};
-+
-+use super::TargetScope;
-+use crate::wasm_runtime::secrets_store::SecretsStore;
-+
-+/// How the raw name of a key list ends.
-+const KEY_LIST_NAME_SUFFIX: &[u8] = b"::key_index";
-+
-+/// The stored form of a key list. Unknown fields make it something else, which
-+/// is left alone rather than rewritten without them.
-+#[derive(Serialize, Deserialize)]
-+#[serde(deny_unknown_fields)]
-+struct KeyList {
-+    keys: Vec<Vec<u8>>,
-+}
-+
-+/// Decrypted bytes, so wiped like the rest of the import's plaintext.
-+impl Drop for KeyList {
-+    fn drop(&mut self) {
-+        self.keys.zeroize();
-+    }
-+}
-+
-+impl KeyList {
-+    /// `None` unless `bytes` is exactly one key list.
-+    fn decode(mut bytes: &[u8]) -> Option<Self> {
-+        let list = ciborium::de::from_reader(&mut bytes).ok()?;
-+        bytes.is_empty().then_some(list)
-+    }
-+
-+    fn encode(&self) -> Option<Zeroizing<Vec<u8>>> {
-+        let mut out = Zeroizing::new(Vec::new());
-+        ciborium::ser::into_writer(self, &mut *out).ok()?;
-+        Some(out)
-+    }
-+}
-+
-+/// Whether `plaintext` has the form of a key list.
-+pub(super) fn is_key_list(plaintext: &[u8]) -> bool {
-+    KeyList::decode(plaintext).is_some()
-+}
-+
-+/// What to do with a bundle entry, given what is stored under its name.
-+pub(super) enum Collision {
-+    /// Apply the ordinary collision rule.
-+    Ordinary,
-+    /// Keep the stored value whatever `overwrite` says.
-+    KeepStored,
-+    /// Store this list: the stored keys in their order, then the new ones.
-+    Combined(Zeroizing<Vec<u8>>),
-+}
-+
-+/// Decide how to import `incoming` over what is stored under its name.
-+///
-+/// Two key lists are combined. The exception is a stored list that already has
-+/// every key, which the ordinary rule keeps; with `overwrite` it is combined
-+/// too, since that rule would drop the stored keys the bundle lacks.
-+pub(super) fn resolve(
-+    store: &SecretsStore,
-+    delegate: &DelegateKey,
-+    secret_hash: &[u8; 32],
-+    target_scope: &TargetScope,
-+    incoming: &[u8],
-+    overwrite: bool,
-+) -> Collision {
-+    let Some(incoming) = KeyList::decode(incoming) else {
-+        return Collision::Ordinary;
-+    };
-+    // Nothing stored, or a value that cannot be read: nothing to combine with.
-+    let Ok(stored) = store.read_secret_by_hash(delegate, secret_hash, &target_scope.as_scope())
-+    else {
-+        return Collision::Ordinary;
-+    };
-+    let named_key_list = match raw_name(store, delegate, secret_hash, target_scope) {
-+        Ok(name) => name.map(|name| name.ends_with(KEY_LIST_NAME_SUFFIX)),
-+        // The stored value may be a key list, which replacing would lose, or
-+        // something else, which must not be combined. Importing again once the
-+        // names are readable settles it.
-+        Err(e) => {
-+            tracing::warn!(
-+                delegate = %delegate.encode(),
-+                error = %e,
-+                "Import kept a stored secret that may be a key list: the secret names are \
-+                 unreadable. Import again to add the moved data"
-+            );
-+            return Collision::KeepStored;
-+        }
-+    };
-+    let Some(mut list) = KeyList::decode(&stored) else {
-+        if named_key_list == Some(true) {
-+            tracing::warn!(
-+                delegate = %delegate.encode(),
-+                replaced = overwrite,
-+                "Import could not combine a delegate's key list: the stored one has an unknown \
-+                 format. The app may not show data from the side whose list was dropped"
-+            );
-+        }
-+        return Collision::Ordinary;
-+    };
-+    if named_key_list == Some(false) {
-+        return Collision::Ordinary;
-+    }
-+
-+    let before = list.keys.len();
-+    let additions: Vec<Vec<u8>> = {
-+
-```
-
----
-
-### Incident Patch 2: `e472fc3d` (2026-12-23)
-**Commit Message**: fix: show moved Delta sites when Delta was already used here (#6925)
-
-**File**: `crates/core/src/bin/commands/secrets_cmd.rs` (modified, +2/-2)
-```diff
-@@ -325,8 +325,8 @@ pub struct ImportArgs {
-     pub into_user: Option<String>,
-     /// Overwrite an existing secret at the same delegate+id. Without this an
-     /// existing value is left untouched and reported as skipped. A delegate's
--    /// own list of its keys (River has one) is combined either way, so that data
--    /// from both sides stays visible.
-+    /// own list of what it holds (River's rooms, Delta's sites) is combined
-+    /// either way, so that data from both sides stays visible.
-     #[clap(long)]
-     pub overwrite: bool,
- }
-```
-
-**File**: `crates/core/src/contract/handler.rs` (modified, +2/-1)
-```diff
-@@ -1658,7 +1658,8 @@ pub(crate) enum ContractHandlerEvent {
-         key_kind: BundleKeyKind,
-         /// Collision policy: `false` skips+reports an entry whose secret already
-         /// exists; `true` overwrites it (the prior value is snapshotted first).
--        /// A delegate's own key list is combined either way (`import_bundle`).
-+        /// A delegate's own list of what it holds is combined either way
-+        /// (`import_bundle`).
-         overwrite: bool,
-     },
-     /// Response to an `ImportSecrets` request: the per-entry import accounting,
-```
-
-**File**: `crates/core/src/server/client_api/assets/hosted_import_page.html` (modified, +2/-2)
-```diff
-@@ -25,8 +25,8 @@ <h1>Import your data</h1>
-       </div>
-       <p class="note">
-         Your existing data on this peer is never overwritten. River shows your
--        rooms from both places. Anything else that already exists here is kept
--        as it is.
-+        rooms, and Delta your sites, from both places. Anything else that already
-+        exists here is kept as it is.
-       </p>
-     </main>
-     <script>{script}</script>
-```
-
-**File**: `crates/core/src/server/client_api/hosted_import.rs` (modified, +2/-1)
-```diff
-@@ -111,7 +111,8 @@ pub(crate) const BUNDLE_KEY_KIND_HEADER: &str = "x-freenet-bundle-key-kind";
- 
- /// Header controlling collision handling: `true` overwrites an existing secret,
- /// anything else (default) skips + reports it. Off unless explicitly opted in.
--/// A delegate's own key list is combined either way (see `import_bundle`).
-+/// A delegate's own list of what it holds is combined either way (see
-+/// `import_bundle`).
- const OVERWRITE_HEADER: &str = "x-freenet-import-overwrite";
- 
- /// `authToken` cookie / bearer name used by the per-contract web shell (see
-```
-
-**File**: `crates/core/src/server/client_api/hosted_migrate.rs` (modified, +3/-3)
-```diff
-@@ -31,7 +31,7 @@
- //!    source (`web.freenet.org` or `try.freenet.org`, https, default port) — a strict SSRF
- //!    guard — then imports it into `Local` with `overwrite=false`
- //!    (NON-DESTRUCTIVE: a secret already present locally is kept and reported
--//!    in `skipped`, never clobbered; a delegate's own list of its keys is
-+//!    in `skipped`, never clobbered; a delegate's own list of what it holds is
- //!    combined with the bundle's instead, so the app can find the moved data).
- //!
- //! # Why the durable token never leaves the hosting node
-@@ -670,8 +670,8 @@ async fn pull_import_handler(req: axum::extract::Request) -> Response {
-     };
- 
-     // Non-destructive: overwrite=false. A secret already present locally is kept
--    // and reported in `skipped`, never clobbered; only a delegate's list of its
--    // own keys gains the moved ones (see `secret_export::import_bundle`). (TODO(#4592): an optional
-+    // and reported in `skipped`, never clobbered; only a delegate's own list
-+    // of what it holds gains the moved items (see `secret_export::import_bundle`). (TODO(#4592): an optional
-     // pre-import snapshot could add belt-and-suspenders, deferred for v1 since
-     // import is already non-destructive.)
-     match run_import(&op_manager, bundle, key, key_kind, false).await {
-```
-
-**File**: `crates/core/src/wasm_runtime/secret_export.rs` (modified, +392/-7)
-```diff
-@@ -270,7 +270,7 @@ pub enum ExportError {
- #[derive(Default, PartialEq, Eq)]
- pub struct ImportReport {
-     /// Secrets newly written (or overwritten, when `overwrite` was set),
--    /// counting a key list that gained keys from the bundle.
-+    /// counting a list that was combined with the bundle's.
-     pub imported: usize,
-     /// Secrets skipped because a value already existed and `overwrite` was
-     /// false. Each is `(delegate_bs58, secret_bs58)`.
-@@ -554,8 +554,9 @@ fn export_bundle_with_limits(
- /// [`ImportReport::skipped`]; when true, it is overwritten (the prior value is
- /// snapshotted first).
- ///
--/// The exception is a delegate's own list of its keys (see [`key_list`]): when
--/// both sides have one, the two are combined whatever `overwrite` says. Keeping
-+/// The exception is a delegate's own list of what it holds, as River and Delta
-+/// keep (see [`key_list`]): when both sides have one, the two are combined
-+/// whatever `overwrite` says. Keeping
- /// either side's list whole would leave the other side's secrets stored but
- /// invisible to the app. A stored list in a form this node does not know cannot
- /// be combined and follows `overwrite`.
-@@ -621,14 +622,14 @@ pub fn import_bundle(
-         parsed.push((delegate, secret_hash));
-     }
- 
--    // SECOND PASS — every entry is now known well-formed; write them. Key lists
--    // go last, so an import that fails partway never lists a key whose value
--    // did not land.
-+    // SECOND PASS — every entry is now known well-formed; write them. Lists of
-+    // keys or sites go last, so an import that fails partway never lists one
-+    // whose value did not land.
-     let (lists, values): (Vec<_>, Vec<_>) = payload
-         .entries
-         .iter()
-         .zip(parsed)
--        .partition(|(entry, _)| key_list::is_key_list(&entry.plaintext));
-+        .partition(|(entry, (_, secret_hash))| key_list::is_list(secret_hash, &entry.plaintext));
-     let mut report = ImportReport::default();
-     for (entry, (delegate, secret_hash)) in values.into_iter().chain(lists) {
-         let scope = target_scope.as_scope();
-@@ -1895,6 +1896,390 @@ mod test {
+@@ -4767,22 +4767,20 @@ mod tests {
          }
-     }
  
-+    /// The name Delta's delegate stores its site list under.
-+    fn site_list_secret() -> SecretsId {
-+        SecretsId::new(b"delta:known_sites".to_vec())
-+    }
-+
-+    /// One entry of Delta's site list, declared as in Delta (`KnownSiteRecord`)
-+    /// rather than taken from the code under test, so the tests pin the format
-+    /// Delta stores.
-+    #[derive(Serialize)]
-+    struct DeltaSite {
-+        prefix: &'static str,
-+        name: &'static str,
-+        is_owner: bool,
-+        contract_key_b58: Option<&'static str>,
-+    }
-+
-+    const REMOVED: &str = "\u{0000}__delta_removed__";
-+
-+    fn owned(prefix: &'static str, name: &'static str) -> DeltaSite {
-+        DeltaSite {
-+            prefix,
-+            name,
-+            is_owner: true,
-+            contract_key_b58: Some("key"),
-+        }
-+    }
-+
-+    fn visited(prefix: &'static str, name: &'static str) -> DeltaSite {
-+        DeltaSite {
-+            is_owner: false,
-+            ..owned(prefix, name)
-+        }
-+    }
-+
-+    /// What Delta keeps in place of a site the user removed.
-+    fn removed(prefix: &'static str) -> DeltaSite {
-+        DeltaSite {
-+            prefix,
-+            name: REMOVED,
-+            is_owner: false,
-+            contract_key_b58: None,
-+        }
-+    }
-+
-+    fn cbor(value: &impl Serialize) -> Vec<u8> {
-+        let mut out = Vec::new();
-+        ciborium::ser::into_writer(value, &mut out).unwrap();
-+        out
-+    }
-+
-+    fn put_sites(store: &mut SecretsStore, sites: &[DeltaSite]) {
-+        put(
-+            store,
-+            SecretScope::Local,
-+            &site_list_secret(),
-+            &cbor(&sites),
-+        );
-+    }
-+
-+    /// A bundle holding Delta's site list as the raw bytes `list`.
-+    async fn site_list_bundle(list: &[u8]) -> Vec<u8> {
-+        let tmp = tempfile::tempdir().unwrap();
-+        let mut store = new_store(tmp.path()).await;
-+        put(&mut store, SecretScope::Local, &site_list_secret(), list);
-+        export_bundle(&store, SecretScope::Local, &PASS).unwrap()
-+    }
-+
-+    /// Import a bundle listing `website` into a peer listing `peer`, and return
-+    /// the peer's list afterwards with the report.
-+    async fn move_sites(
-+        website: &[DeltaSite],
-+        peer: &[DeltaSite],
-+        overwrite: bool,
-+    ) -> (Vec<u8>, ImportReport) {
-+        let bundle = site_list_bundle(&cbor(&website)).await;
-+        let tmp = tempfile::tempdir().unwrap();
-+        let mut store = new_store(tmp.path()).await;
-+        put_sites(&mut store, peer);
-+        let report =
-+            import_bundle(&mut store, &bundle, &PASS, &TargetScope::Local, overwrite).unwrap();
-+        (local(&store, &site_list_secret()), report)
-+    }
-+
-+    /// The file name a live Delta node gave this secret. If the name hash the
-+    /// import looks for 
-```
-
-**File**: `crates/core/src/wasm_runtime/secret_export/key_list.rs` (modified, +141/-11)
-```diff
-@@ -1,4 +1,4 @@
--//! Combining a delegate's own list of its keys on import.
-+//! Combining a delegate's own list of what it holds on import.
- //!
- //! A delegate that serves a key-value store to its app cannot enumerate its
- //! secrets on older nodes, so it keeps the list of stored keys in a secret of
-@@ -10,14 +10,19 @@
- //! the key list that loses data from the user's point of view. Someone who
- //! opened River on their own peer and then moved their rooms there kept the
- //! peer's list, so the moved rooms were stored and never shown, while the import
--//! reported success. The list is therefore the one secret that is combined. An
--//! app that keeps its list in another form still gets the ordinary rule.
-+//! reported success.
- //!
--//! The fix is here rather than in River's delegate because changing that
-+//! Delta has the same fault with its list of sites, which its delegate stores as
-+//! `delta:known_sites`, a CBOR array of [`SiteRecord`]s. These two lists are
-+//! therefore the only secrets that are combined. An app that keeps its list in
-+//! another form still gets the ordinary rule.
-+//!
-+//! The fix is here rather than in the apps' delegates because changing a
- //! delegate's code changes its key, and it would not help the delegates already
--//! deployed.
-+//! deployed. Nor could an app recover afterwards: the import drops the losing
-+//! list, and a bundle holds only the hashes of secret names.
- 
--use std::collections::HashSet;
-+use std::collections::{HashMap, HashSet};
- 
- use freenet_stdlib::prelude::{DelegateKey, SecretsId};
- use serde::{Deserialize, Serialize};
-@@ -58,9 +63,53 @@ impl KeyList {
-     }
- }
- 
--/// Whether `plaintext` has the form of a key list.
--pub(super) fn is_key_list(plaintext: &[u8]) -> bool {
--    KeyList::decode(plaintext).is_some()
-+/// The raw name of Delta's site list. It has no app prefix, so the hash in a
-+/// bundle identifies it, unlike a key list.
-+const SITE_LIST_NAME: &[u8] = b"delta:known_sites";
-+
-+/// The name Delta gives the record it keeps in place of a removed site.
-+const REMOVED_SITE_NAME: &str = "\u{0000}__delta_removed__";
-+
-+fn is_site_list_name(secret_hash: &[u8; 32]) -> bool {
-+    SecretsId::new(SITE_LIST_NAME.to_vec()).hash() == secret_hash
-+}
-+
-+/// One site in Delta's list, in the stored form of its `KnownSiteRecord`. As in
-+/// [`KeyList`], unknown fields make it something else.
-+#[derive(Serialize, Deserialize)]
-+#[serde(deny_unknown_fields)]
-+struct SiteRecord {
-+    prefix: String,
-+    name: String,
-+    is_owner: bool,
-+    /// Early versions of Delta did not store this.
-+    #[serde(default)]
-+    contract_key_b58: Option<String>,
-+}
-+
-+impl Drop for SiteRecord {
-+    fn drop(&mut self) {
-+        self.prefix.zeroize();
-+        self.name.zeroize();
-+        self.contract_key_b58.zeroize();
-+    }
-+}
-+
-+impl SiteRecord {
-+    fn is_removed(&self) -> bool {
-+        self.name == REMOVED_SITE_NAME
-+    }
-+}
-+
-+/// `None` unless `bytes` is exactly one site list.
-+fn decode_sites(mut bytes: &[u8]) -> Option<Vec<SiteRecord>> {
-+    let sites = ciborium::de::from_reader(&mut bytes).ok()?;
-+    bytes.is_empty().then_some(sites)
-+}
-+
-+/// Whether a bundle entry is a list to write after the values it refers to.
-+pub(super) fn is_list(secret_hash: &[u8; 32], plaintext: &[u8]) -> bool {
-+    is_site_list_name(secret_hash) || KeyList::decode(plaintext).is_some()
- }
- 
- /// What to do with a bundle entry, given what is stored under its name.
-@@ -69,15 +118,16 @@ pub(super) enum Collision {
-     Ordinary,
-     /// Keep the stored value whatever `overwrite` says.
-     KeepStored,
--    /// Store this list: the stored keys in their order, then the new ones.
-+    /// Store this list: the stored items in their order, then the new ones.
-     Combined(Zeroizing<Vec<u8>>),
- }
- 
- /// Decide how to import `incoming` over what is stored under its name.
- ///
- /// Two key lists are combined. The exception is a stored list that already has
- /// every key, which the ordinary rule keeps; with `overwrite` it is combined
--/// too, since that rule would drop the stored keys the bundle lacks.
-+/// too, since that rule would drop the stored keys the bundle lacks. Delta's
-+/// site list goes to [`resolve_sites`].
- pub(super) fn resolve(
-     store: &SecretsStore,
-     delegate: &DelegateKey,
-@@ -86,6 +136,16 @@ pub(super) fn resolve(
-     incoming: &[u8],
-     overwrite: bool,
- ) -> Collision {
-+    if is_site_list_name(secret_hash) {
-+        return resolve_sites(
-+            store,
-+            delegate,
-+            secret_hash,
-+            target_scope,
-+            incoming,
-+            overwrite,
-+        );
-+    }
-     let Some(incoming) = KeyList::decode(incoming) else {
-         return Collision::Ordinary;
-     };
-@@ -150,6 +210,76 @@ pub(super) fn resolve(
-         .map_or(Collision::KeepStored, Collision::Combined)
- }
- 
-+/// [`resolve`] for Delta's site list.
-+///
-+/// The rules are those Delta uses to carry its list to a new version of its
-+/// delegate (`me
-```
-
-**File**: `docs/secrets-at-rest.md` (modified, +8/-2)
-```diff
-@@ -412,14 +412,20 @@ bundle FILE, by contrast, is never written in plaintext.
- 
- **Collision handling.** On import, a secret that already exists at the
- same delegate+id is left untouched and reported as skipped, unless
--`--overwrite` is passed. The one exception is a delegate's own list of its
-+`--overwrite` is passed. There are two exceptions, both lists an app reads to
-+find its other secrets. The first is a delegate's own list of its
- keys (a secret named `<app>:::key_index` holding the CBOR map
- `{"keys": [...]}`, as River's chat delegate keeps): the two lists are combined,
- with or without `--overwrite`, because either list alone would hide the other
- side's secrets from the app. A secret whose name the node does not know (one
- that arrived in an earlier import, for example) is judged by its form alone. A
- stored list in a form the node does not know cannot be combined and follows the
--ordinary rule. For `--local` imports, `--overwrite` snapshots the
-+ordinary rule. The second is Delta's list of sites (the secret named
-+`delta:known_sites`, a CBOR array of site records). It is combined in the same
-+way, by site: the stored record wins, a site removed on the importing node stays
-+removed, and a site owned on either side is listed as owned.
-+
-+For `--local` imports, `--overwrite` snapshots the
- prior value first (unconditionally, even if content matches, because foreign
- data is landing on top of local data) and then thins snapshot history per
- the retention policy. For `--into-user` imports, snapshots are disabled
-```
-
----
-
-### Incident Patch 3: `8b4bf336` (2026-12-23)
-**Commit Message**: fix(hosting): stop shedding contracts for code when it cannot help (#6926)
-
-**File**: `crates/core/src/ring/hosting.rs` (modified, +582/-36)
-```diff
-@@ -96,7 +96,7 @@ pub(crate) use disk_usage::{
- pub(crate) use disk_usage::{
-     available_bytes as disk_available_bytes, du_walk as disk_directory_size_bytes,
- };
--use freenet_stdlib::prelude::{ContractInstanceId, ContractKey};
-+use freenet_stdlib::prelude::{CodeHash, ContractInstanceId, ContractKey};
- use parking_lot::RwLock;
- use std::collections::HashSet;
- use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-@@ -964,6 +964,40 @@ pub(crate) struct StateHashToken {
-     epoch: u64,
- }
- 
-+/// [`HostingManager::smallest_refused_write`] when no write was refused.
-+const NO_REFUSED_WRITE: u64 = u64::MAX;
-+
-+/// Batches of contracts shed for their code (#5652) without any of that code
-+/// being deleted, after which shedding pauses. Deletion runs asynchronously, so
-+/// one or two are normal.
-+const MAX_FUTILE_CODE_SHEDS: u32 = 3;
-+
-+/// Budget recomputes (one a minute, so a day) after which a paused shed tries
-+/// one more batch, so that a few undeletable blobs cannot stop it for good.
-+const CODE_SHED_RETRY_TICKS: u32 = 24 * 60;
-+
-+/// What shedding contracts for their code (#5652) can achieve, measured by
-+/// [`HostingManager::survey_code_shed`] while code fills the disk budget and
-+/// reset once it no longer does.
-+#[derive(Default)]
-+struct CodeShed {
-+    /// On-disk code that evicting every eligible contract would free.
-+    evictable_code_bytes: u64,
-+    /// State and parameters of those contracts.
-+    evictable_state_bytes: u64,
-+    /// Code that shedding left without a hosted copy, kept until its blob is
-+    /// gone. Bounded by the blobs on disk.
-+    awaiting_deletion: HashSet<CodeHash>,
-+    /// Batches that added to `awaiting_deletion` since any of it was deleted.
-+    /// Counts batches, not time: a blob that is never deleted must not stop
-+    /// the shed while other code is deleted, nor add up while nothing is shed.
-+    futile_batches: u32,
-+    /// Surveys since `futile_batches` reached [`MAX_FUTILE_CODE_SHEDS`].
-+    paused_ticks: u32,
-+    /// Why the last wanted shed was skipped, so each reason is logged once.
-+    skip_logged: Option<&'static str>,
-+}
-+
- /// Growth refusals counted by [`HostingManager::admit_state_update`] (#4868).
- #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
- pub(crate) struct RefusedGrowthCounts {
-@@ -1262,12 +1296,16 @@ pub(crate) struct HostingManager {
-     /// Eviction charges state and parameters, not code, so the disk axis alone
-     /// cannot act then.
-     code_pressure_readings: AtomicU64,
--    /// A disk admission was refused since the last budget recompute.
--    disk_write_refused: AtomicBool,
-+    /// Growth in bytes of the smallest write refused since the last budget
-+    /// recompute, or [`NO_REFUSED_WRITE`].
-+    smallest_refused_write: AtomicU64,
-     /// Set by a recompute when code pressure has lasted
--    /// [`DISK_BUDGET_SHRINK_WINDOW`] readings and writes are being refused;
--    /// the next sweep then sheds one batch to free code.
-+    /// [`DISK_BUDGET_SHRINK_WINDOW`] readings, writes are being refused and
-+    /// `code_shed` says shedding can help; the next sweep then sheds one batch
-+    /// to free code.
-     code_shed_due: AtomicBool,
-+    /// What shedding contracts for their code can achieve.
-+    code_shed: parking_lot::Mutex<CodeShed>,
- 
-     /// Bounded in-memory collector for per-contract eviction observations and
-     /// forwarded-GET outcome observations (#6636).
-@@ -1351,8 +1389,9 @@ impl HostingManager {
-             startup_grace_until: parking_lot::Mutex::new(None),
-             disk_budget_debounce: parking_lot::Mutex::new(DiskBudgetDebounce::default()),
-             code_pressure_readings: AtomicU64::new(0),
--            disk_write_refused: AtomicBool::new(false),
-+            smallest_refused_write: AtomicU64::new(NO_REFUSED_WRITE),
-             code_shed_due: AtomicBool::new(false),
-+            code_shed: parking_lot::Mutex::new(CodeShed::default()),
-             observations: parking_lot::Mutex::new(HostingObservations::new()),
-             alt_retrievability: RwLock::new(estimators::AltRetrievabilityEstimator::new()),
+         // Routes outside the contract subtree keep their own cache policy. The
+-        // node's homepage is HTML, so it is the case that catches the layer
+-        // being widened to the whole router; the node's own pages are out of
+-        // scope (#4289). The notification worker is deliberately cacheable.
++        // notification worker is deliberately cacheable. The homepage used to be
++        // the case that caught the layer being widened to the whole router. It
++        // now sends `no-store` itself (`dashboard_html_response`), as the node's
++        // other pages do, so widening the layer would no longer change them;
++        // `no_store_html`'s own test pins that it wraps only its routes.
+         // (Whether the 404 fallback is wrapped depends on merge order here, so
+         // `no_store_html`'s own test pins that.)
+         let resp = get("/freenet-notify-sw.js".to_string(), None).await;
+         assert_eq!(resp.status(), StatusCode::OK);
+         assert_eq!(cache_control(&resp).as_deref(), Some("max-age=3600"));
+-        for (uri, status) in [("/", StatusCode::OK), ("/v1/version", StatusCode::OK)] {
++        for (uri, expected) in [("/", Some("no-store")), ("/v1/version", None)] {
+             let resp = get(uri.to_string(), None).await;
+-            assert_eq!(resp.status(), status, "{uri}");
+-            assert_ne!(
+-                cache_control(&resp).as_deref(),
+-                Some("no-store"),
+-                "{uri} is outside the contract subtree and must not get its no-store"
+-            );
++            assert_eq!(resp.status(), StatusCode::OK, "{uri}");
++            assert_eq!(cache_control(&resp).as_deref(), expected, "{uri}");
          }
-@@ -1588,14 +1627,14 @@ impl HostingManager {
-     /// 3. The downward shrink is confirmed by the `DiskBudgetDebounce` window
-     ///    (note: the initial post-startup tick with `window == None` is
-     ///    un-debounced, matching `recompute_effective_budget`) AND either:
--    ///    - `projected_debounced < target_state` (existing hosted state up to
--    ///      `configured_state_cap` would be evicted), OR
--    ///    - `stats.total_bytes >= admission_budget` (the disk budget, plus
--    ///      [`WRITE_ADMISSION_HEADROOM_BYTES`] while the mount has room) with
--    ///      `projected_debounced <= raw_effective`
--    ///      or a write refused since the last recompute (#5652)
--    ///      (pre-write admission is already wedged, including when `current_state <= 16 MiB`
--    ///      and `raw_state_ceiling` hit `MIN_STATE_DISK_FLOOR_BYTES`).
-+    ///    - state squ
+ 
+         node.abort();
 ```
 
-**File**: `crates/core/src/ring/hosting/cache.rs` (modified, +26/-2)
+**File**: `crates/core/src/server/connection_monitor.test.mjs` (added, +92/-0)
 ```diff
-@@ -1228,8 +1228,9 @@ impl<T: TimeSource> HostingCache<T> {
-     /// can be reclaimed once all its copies are gone (#5652). Codes with the
-     /// fewest copies go first, then the least recently used.
-     ///
--    /// Writes stay refused if all the code filling the disk belongs to, or is
--    /// shared with, subscribed contracts: those are not dropped for this.
-+    /// Writes stay refused if too much of the code filling the disk belongs to,
-+    /// or is shared with, subscribed contracts: those are not dropped for this.
-+    /// The caller checks that first, with [`Self::evictable_state_by_code`].
-     pub(crate) fn evict_for_code<G>(
-         &mut self,
-         subscriber_counts: G,
-@@ -1287,6 +1288,29 @@ impl<T: TimeSource> HostingCache<T> {
-         self.evict_victims(victims, &sub_snapshot, own_location, now)
-     }
- 
-+    /// Per hosted code, the state and parameter bytes of its copies, or `None`
-+    /// if any copy is subscribed, which [`Self::evict_for_code`] never picks.
-+    pub(crate) fn evictable_state_by_code<G>(
-+        &self,
-+        subscriber_counts: G,
-+    ) -> HashMap<CodeHash, Option<u64>>
-+    where
-+        G: Fn(&ContractKey) -> (usize, usize),
-+    {
-+        let mut by_code = HashMap::new();
-+        for (key, entry) in &self.contracts {
-+            let (local, downstream) = subscriber_counts(key);
-+            let bytes = by_code.entry(*key.code_hash()).or_insert(Some(0u64));
-+            *bytes = match (*bytes, SubscriptionTier::from_counts(local, downstream)) {
-+                (Some(sum), SubscriptionTier::Unsubscribed) => {
-+                    Some(sum.saturating_add(entry.size_bytes))
-+                }
-+                _ => None,
-+            };
-+        }
-+        by_code
-+    }
+@@ -0,0 +1,92 @@
++// Executable behavioural test for the dashboard's "has the node stopped
++// answering?" rule in `home_page/assets/dashboard.js`.
++//
++// The factory between the `connection-monitor:BEGIN`/`:END` markers is extracted
++// verbatim and driven with a fake clock. What the page then DOES about it (the
++// banner, the tab title and icon) needs a browser and is covered by
++// `tests/playwright/tests/dashboard-connection.spec.ts`.
++//
++// Run via `npm test` in crates/core/src/server (wired into the lint-assets CI
++// job). No dependencies beyond Node's stdlib. Exits non-zero on any mismatch.
 +
-     /// Pre-check whether a passive transit [`AdmissionPolicy::Offer`] for
-     /// `(key, size_bytes)` should be admitted under the unified 6-axis solver
-     /// without displacing any subscribed incumbent or equal-or-higher-value
-```
-
-**File**: `crates/core/src/ring/hosting/disk_usage.rs` (modified, +11/-1)
-```diff
-@@ -82,7 +82,7 @@ use std::path::{Path, PathBuf};
- use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
- use std::time::{Duration, SystemTime};
- 
--use freenet_stdlib::prelude::ContractKey;
-+use freenet_stdlib::prelude::{CodeHash, ContractKey};
- use parking_lot::Mutex;
- 
- use crate::tracing::event_kind::{STATE_SIZE_BUCKET_COUNT, state_size_bucket};
-@@ -834,6 +834,16 @@ impl DiskUsageTracker {
-             .store(du_walk_wasm(&self.paths.contracts_dir), Ordering::Relaxed);
-     }
- 
-+    /// Size of the blob `ContractStore` keeps for `code`, or 0 if there is none.
-+    pub(crate) fn wasm_blob_bytes(&self, code: &CodeHash) -> u64 {
-+        let path = self
-+            .paths
-+            .contracts_dir
-+            .join(code.encode())
-+            .with_extension("wasm");
-+        std::fs::metadata(path).map_or(0, |meta| meta.len())
-+    }
++import { readFileSync } from 'node:fs';
++import { fileURLToPath } from 'node:url';
++import { dirname, join } from 'node:path';
++import assert from 'node:assert/strict';
 +
-     /// Re-measure the wasmtime compile-cache total by `du`-walking its dir.
-     /// Wasmtime writes the cache opaquely, so this re-walk (not a delta) is the
-     /// only way to account for it.
++const here = dirname(fileURLToPath(import.meta.url));
++const src = readFileSync(join(here, 'home_page/assets/dashboard.js'), 'utf8');
++const region = src.match(
++  /\/\* connection-monitor:BEGIN \*\/([\s\S]*?)\/\* connection-monitor:END \*\//,
++);
++assert.ok(region, 'dashboard.js must keep the connection-monitor markers');
++const createConnectionMonitor = new Function(
++  `${region[1]}\nreturn createConnectionMonitor;`,
++)();
++
++function makeWorld() {
++  const world = { now: 1000, events: [] };
++  world.monitor = createConnectionMonitor({
++    now: () => world.now,
++    onLost: (since) => world.events.push(`lost since ${since}`),
++    onRecovered: () => world.events.push('recovered'),
++  });
++  return world;
++}
++
++// Two failures in a row are not enough, and an answer starts the count again.
++{
++  const w = makeWorld();
++  for (let i = 0; i < 5; i++) {
++    w.monitor.failed();
++    w.monitor.failed();
++    w.monitor.answered();
++  }
++  assert.deepEqual(w.events, [], 'short interruptions are never reported');
++}
++
++// The third failure reports the loss, once, dated from the last answer.
++{
++  const w = makeWorld();
++  w.now = 6000;
++  w.monitor.answered();
++  for (let i = 0; i < 10; i++) {
++    w.now += 5000;
++    w.monitor.failed();
++    assert.equal(w.events.length, i < 2 ? 0 : 1, `after failure ${i + 1}`);
++  }
++  assert.deepEqual(w.events, ['lost since 6000']);
++
++  // Recovery is reported once, and a second outage is reported afresh.
++  w.now = 90000;
++  w.monitor.answered();
++  w.now = 95000;
++  w.monitor.answered();
++  assert.deepEqual(w.events.slice(1), ['recovered']);
++  for (let i = 0; i < 3; i++) w.monitor.failed();
++  assert.deepEqual(w.events.slice(2), ['lost since 95000']);
++}
++
++// With no refresh answered yet, the page load itself was the last answer.
++{
++  const w = makeWorld();
++  w.now = 50000;
++  for (let i = 0; i < 3; i++) w.monitor.failed();
++  assert.deepEqual(w.events, ['lost since 1000']);
++}
++
++// A suspicion is "being confirmed" only between the first failure and the
++// verdict: the scheduler polls faster during it, so it must not last.
++{
++  const w = makeWorld();
++  const seen = [w.monitor.isConfirming()];
++  for (let i = 0; i < 4; i++) {
++    w.monitor.failed();
++    seen.push(w.monitor.isConfirming());
++  }
++  w.monitor.answered();
++  seen.push(w.monitor.isConfirming());
++  assert.deepEqual(seen, [false, true, true, false, false, false]);
++}
++
++console.log('createConnectionMonitor: all checks passed');
 ```
 
-**File**: `docs/design/hosting-eviction.md` (modified, +1/-1)
+**File**: `crates/core/src/server/dashboard_refresh.test.mjs` (modified, +24/-1)
 ```diff
-@@ -16,7 +16,7 @@ Hosting retention and transit offer admission are governed by one unified multi-
+@@ -151,12 +151,13 @@ function makeFakeRefresh() {
+ function makeWorld({ hidden }) {
+   const timers = makeFakeTimers();
+   const fake = makeFakeRefresh();
+-  const vis = { hidden };
++  const vis = { hidden, confirming: false };
+   const scheduler = createRefreshScheduler({
+     setTimeout: timers.setTimeout,
+     clearTimeout: timers.clearTimeout,
+     refresh: fake.refresh,
+     isHidden: () => vis.hidden,
++    isConfirmingOutage: () => vis.confirming,
+   });
+   return { timers, fake, vis, scheduler };
+ }
+@@ -320,6 +321,28 @@ const HIDDEN_MS = 60000;
+   );
+ }
  
- - **Objective.** Each hosted contract's expected retrievability loss if dropped is `B_i = lambda_i * (1 - P_alt(d_i))`, where `lambda_i` is the discounted Gamma-Poisson posterior read rate (`H = 4 days`, separating local client+delegate reads from transit reads with online empirical-Bayes negative-binomial MoM priors fitted over Tier-0 unsubscribed contracts using post-admission Tier-0 reads only) and `P_alt(d_i)` is the monotone non-decreasing PAV alternative-retrievability curve fitted from unbiased `!was_hosted` forwarded-GET outcomes and evaluated with prequential Brier skill (`SkillTracker`), with `P_alt(d_i)` gently blending up to 25% of the cold-start prior floor beyond `d = 0.06` so outer-ring misses cannot flatten `P_alt` below the blended prior floor (or inflate `loss_weight` above the corresponding cap) across `[0.06, 0.50]`.
- - **Six resource ceilings.** An 8-pass coordinate-ascent Lagrangian dual computes non-negative shadow prices `p_r >= 0` across six ceilings: disk state bytes (`disk_budget - wasm_bytes - compile_cache_bytes`, fixing `#5652` while state is what can be shed; see "Code pressure" below for when code is not), resident memory overhead (`1/8` of host/cgroup memory limit, `#5647`, with `--hosting-mem-share` retired as a hidden no-op), update CPU rate, broadcast fan-out bandwidth rate (wired live to `LiveBandwidthControl`), broadcast update message rate, and the Tier-0 (unsubscribed) hosted-contract count bound (`DEFAULT_MAX_TIER0_HOSTED_CONTRACTS = 8,192`, derived as half of `MAX_CACHED_INTEREST_HASHES_PER_PEER = 16,384` and strictly below `MAX_ADVERTISED_CONTRACTS_PER_NEIGHBOR = 65,536`). Subscribed (Tier 1/2) copies are never counted against `Tier0ContractCount` and never evicted by it.
--- **Code pressure (`#5652`).** No ceiling charges code. When code (plus the compile cache's floor) has left no room above the state floor for three recomputes, and a disk admission was refused since the last one, the sweep also sheds 1/32 of the unsubscribed contracts, choosing only code that no subscribed contract shares (fewest copies first, then least recently used). Never during `STARTUP_SHRINK_GRACE`. Writes stay refused if the code filling the disk all belongs to, or is shared with, subscribed contracts.
-+- **Code pressure (`#5652`).** No ceiling charges code. When code (plus the compile cache's floor) has left no room above the state floor for three recomputes, and a disk admission was refused since the last one, the sweep also sheds 1/32 of the unsubscribed contracts, choosing only code that no subscribed contract shares (fewest copies first, then least recently used). Never during `STARTUP_SHRINK_GRACE`. Nothing is shed for code if shedding every eligible contract would still not make room for the smallest write refused, because too much of the code is subscribed, shared with a subscribed contract, or used by no contract (orphaned blobs, `#5281`), or if three batches in a row freed no code because nothing they left unhosted was deleted (shedding resumes when some of it is, and otherwise tries one batch a day). Writes then stay refused.
- - **Zero slack eviction.** Apart from code pressure above, when all six ceilings have headroom, all shadow prices are `0.0` and zero contracts are evicted.
- - **Subscription-first tiering.** Unsubscribed contracts (Tier 0) are always evicted before downstream-subscribed contracts (Tier 1), which are always evicted before locally-subscribed contracts (Tier 2). Within a tier, victims are ordered ascending by net score `B_i - sum_r p_r * C_{i,r}` with deterministic `recency_seq` and key-bytes tiebreaks.
- - **Transit offers (`AdmissionPolicy::Offer`, `#4735`).** Non-terminus transit PUT hops and non-subscribing transit GET return paths evaluate `evaluate_offer` before storing: they admit under slack or when strictly beating Tier 0 victims, never displacing subscribed incumbents or higher-value Tier 0 incumbents. Recently evicted contracts' ongoing CPU/bandwidth/message costs are remembered in a bounded decaying LRU (`PostEvictionCostHistory`, cap 1024, `H = 4 days`) so storm contracts re-offered on transit are priced honestly without a binary quarantine.
++// --- 5. A hidden tab whose last refresh failed retries at the visible cadence
++//        until the outage is confirmed or over, then backs off again. --------
++{
++  const { timers, fake, vis, scheduler } = makeWorld({ hidden: true });
++  scheduler.scheduleRefresh();
++  await timers.advance(HIDDEN_MS);
++  vis.confirming = true; // that refresh failed
++  await fake.settleAll();
++  check(
++    timers.delays.at(-1) === VISIBLE_MS,
++    `confirming: hidden tab retries at ${VISIBLE_MS}ms, got ${timers.delays.at(-1)}`,
++  );
++  await timers.advance(VISIBLE_MS);
++  check(fake.started === 2, 'confirming: the quick retry ran');
++  vis.confirming = false;
++  await fake.settleAll();
++  check(
++    timers.delays.at(-1) === HIDDEN_MS,
++    `confirming: hidden cadence resumes, got ${timers.delays.at(-1)}`,
++  );
++}
++
+ if (failures > 0) {
+   console.error(`\ncreateRefreshScheduler: ${failures} check(s) FAILED`);
+   process.exit(1);
+```
+
+**File**: `crates/core/src/server/home_page.rs` (modified, +19/-1)
+```diff
+@@ -104,6 +104,11 @@ pub(super) const RABBIT_SVG_PATH: &str = concat!(
+ /// Wrap a dashboard HTML page with anti-framing and MIME-sniffing headers so
+ /// the local/hosted status UI (including the secret import modal) cannot be
+ /// embedded in a cross-origin iframe.
++///
++/// `no-store` because the page shows the node's state at one moment, and
++/// `dashboard.js` takes loading it as proof that the node answered just now.
++/// Without it, Back shows an old copy from the browser's cache and dates it to
++/// the moment of going back.
+ fn dashboard_html_response(body: String) -> impl IntoResponse {
+     (
+         [
+@@ -119,6 +124,10 @@ fn dashboard_html_response(body: String) -> impl IntoResponse {
+                 axum::http::header::X_CONTENT_TYPE_OPTIONS,
+                 axum::http::HeaderValue::from_static("nosniff"),
+             ),
++            (
++                axum::http::header::CACHE_CONTROL,
++                axum::http::HeaderValue::from_static("no-store"),
++            ),
+         ],
+         Html(body),
+     )
+@@ -6422,7 +6431,8 @@ mod tests {
+     #[tokio::test]
+     async fn dashboard_html_routes_set_anti_framing_headers() {
+         use axum::http::header::{
+-            CONTENT_SECURITY_POLICY, CONTENT_TYPE, X_CONTENT_TYPE_OPTIONS, X_FRAME_OPTIONS,
++            CACHE_CONTROL, CONTENT_SECURITY_POLICY, CONTENT_TYPE, X_CONTENT_TYPE_OPTIONS,
++            X_FRAME_OPTIONS,
+         };
+ 
+         let responses = [
+@@ -6466,6 +6476,14 @@ mod tests {
+                 Some("nosniff"),
+                 "{route} must set X-Content-Type-Options: nosniff"
+             );
++            assert_eq!(
++                resp.headers()
++                    .get(CACHE_CONTROL)
++                    .and_then(|v| v.to_str().ok()),
++                Some("no-store"),
++                "{route} must not be cached: dashboard.js takes a page load as \
++                 proof that the node answered"
++            );
+             let ct = resp
+                 .headers()
+                 .get(CONTENT_TYPE)
+```
+
+**File**: `crates/core/src/server/home_page/assets/dashboard.js` (modified, +170/-9)
+```diff
+@@ -1022,7 +1022,11 @@ function runImport() {
+      can never silently no-op against an already-spent timer id;
+    - hidden tabs poll at HIDDEN_REFRESH_MS, visible tabs at
+      VISIBLE_REFRESH_MS (#3353), and becoming visible refreshes immediately
+-     unless a refresh is already running (then it just reschedules). */
++     unless a refresh is already running (then it just reschedules);
++   - a hidden tab whose last refresh failed retries at VISIBLE_REFRESH_MS
++     until the outage is confirmed or over, so that its title and icon change
++     sooner (browsers may still slow the timers of a long-hidden tab).
++     createConnectionMonitor limits this to two quick retries per outage. */
+ /* refresh-scheduler:BEGIN */
+ function createRefreshScheduler(deps) {
+   var VISIBLE_REFRESH_MS = 5000;
+@@ -1037,7 +1041,9 @@ function createRefreshScheduler(deps) {
+   var refreshQueued = false;
+ 
+   function currentRefreshInterval() {
+-    return deps.isHidden() ? HIDDEN_REFRESH_MS : VISIBLE_REFRESH_MS;
++    return deps.isHidden() && !deps.isConfirmingOutage()
++      ? HIDDEN_REFRESH_MS
++      : VISIBLE_REFRESH_MS;
+   }
+ 
+   function refreshDashboard() {
+@@ -1117,6 +1123,101 @@ function createRefreshScheduler(deps) {
+ }
+ /* refresh-scheduler:END */
+ 
++/* Decides when the node counts as not answering. Self-contained, with its
++   dependencies injected, so connection_monitor.test.mjs can extract and drive
++   it under Node.
++
++   One failed refresh means little (a busy node, a laptop waking up, a quick
++   restart), so the loss is reported on the third in a row. In a visible tab
++   that is about 15 seconds after a crash and 45 after a hang, or sooner if the
++   reader keeps switching to the tab, which refreshes it each time. onLost gets the time of the last
++   answer. It and onRecovered each run once per outage, which is what keeps a
++   screen reader from hearing the banner again on every retry. */
++/* connection-monitor:BEGIN */
++function createConnectionMonitor(deps) {
++  var FAILURES_BEFORE_LOST = 3;
++  var failures = 0;
++  /* The page itself came from the node, so loading it was an answer. */
++  var lastAnswerAt = deps.now();
++
++  return {
++    failed: function () {
++      failures += 1;
++      if (failures === FAILURES_BEFORE_LOST) deps.onLost(lastAnswerAt);
++    },
++    answered: function () {
++      var wasLost = failures >= FAILURES_BEFORE_LOST;
++      failures = 0;
++      lastAnswerAt = deps.now();
++      if (wasLost) deps.onRecovered();
++    },
++    isConfirming: function () {
++      return failures > 0 && failures < FAILURES_BEFORE_LOST;
++    },
++  };
++}
++/* connection-monitor:END */
++
++/* A white cross on a red disc: told apart from the status rabbit by shape, not
++   only by colour. */
++var LOST_ICON =
++  "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>" +
++  "<circle cx='16' cy='16' r='16' fill='%23c62828'/>" +
++  "<path d='M10 10L22 22M22 10L10 22' stroke='white' stroke-width='4' stroke-linecap='round'/></svg>";
++
++/* The "cannot reach the node" banner. Built here rather than in the HTML
++   templates because every dashboard page (home, routing, peer, contract and
++   their not-found pages) refreshes itself with this script. It goes in at load,
++   empty: a screen reader announces text that arrives in a live region it
++   already knows. So it is never `hidden`, which would remove it from the
++   accessibility tree; style.css collapses it while it is empty. */
++function createConnectionBanner() {
++  var banner = document.createElement('div');
++  banner.id = 'connection-banner';
++  banner.className = 'connection-banner';
++  banner.setAttribute('role', 'alert');
++  var header = document.querySelector('header');
++  if (header) header.insertAdjacentElement('afterend', banner);
++  return banner;
++}
++
++function setTabIcon(href) {
++  var icon = document.querySelector('link[rel="icon"]');
++  if (!icon) {
++    icon = document.createElement('link');
++    icon.rel = 'icon';
++    document.head.appendChild(icon);
++  }
++  icon.setAttribute('href', href);
++}
++
++function showNodeLost(banner, lastAnswerAt) {
++  /* With the date: the page may sit open for days. */
++  var since = new Date(lastAnswerAt).toLocaleString([], {
++    month: 'short',
++    day: 'numeric',
++    hour: 'numeric',
++    minute: '2-digit',
++  });
++  banner.textContent =
++    'This page cannot reach the Freenet node. The node last answered ' +
++    since +
++    ', and the numbers below are from then. This page will update by itself when the node answers again.';
++  document.title = '\u26A0 Node not responding';
++  setTabIcon(LOST_ICON);
++  /* "Up 23s" sits above the banner, so "the numbers below" does not cover it. */
++  var uptime = document.querySelector('.uptime');
++  if (uptime) uptime.textContent = 'Not responding';
++}
++
++/* The title, icon and uptime come back with the refresh that ended the outage.
++   Only the home page declares an icon, so elsewhere put back a blank one:
++   browsers disagree on whether removing th
+```
+
+**File**: `crates/core/src/server/home_page/assets/style.css` (modified, +21/-0)
+```diff
+@@ -452,6 +452,27 @@ main {
+   font-weight: 500;
+   text-align: center;
+ }
++/* "This page cannot reach the Freenet node", from dashboard.js. It sticks to the
++ * top because the numbers it warns about are further down, and its background
++ * is opaque because they scroll underneath it. */
++.connection-banner {
++  position: sticky;
++  top: 0;
++  z-index: 2;
++  background: color-mix(in srgb, var(--fn-danger) 15%, var(--fn-canvas));
++  border-bottom: 2px solid
++    color-mix(in srgb, var(--fn-danger) 50%, var(--fn-canvas));
++  color: var(--fn-danger);
++  padding: 0.6rem 1.5rem;
++  font-size: 0.9rem;
++  font-weight: 500;
++  text-align: center;
++}
++/* Not `display: none`: see createConnectionBanner in dashboard.js. */
++.connection-banner:empty {
++  padding: 0;
++  border: 0;
++}
+ .attempts {
+   color: var(--text-muted);
+   font-size: 0.8rem;
+```
+
+**File**: `crates/core/src/server/package.json` (modified, +1/-1)
+```diff
+@@ -11,7 +11,7 @@
+     "lint:prettier": "prettier --check \"**/assets/**/*.{js,css,html}\"",
+     "lint:eslint": "eslint \"**/assets/**/*.js\"",
+     "format": "prettier --write \"**/assets/**/*.{js,css,html}\"",
+-    "test": "node base58_encode.test.mjs && node dashboard_refresh.test.mjs && node dashboard_tabs.test.mjs && node bandwidth_control.test.mjs && node shell_bridge_notifications.test.mjs && node shell_bridge_geolocation.test.mjs && node shell_bridge_reload.test.mjs && node shell_bridge_permission_ws.test.mjs && node shell_bridge_perm_label.test.mjs && node connecting_recovery.test.mjs && node notify_sw.test.mjs && node update_check.test.mjs && node table_filter.test.mjs && node theme_preference.test.mjs && node shell_bridge_clean_urls.test.mjs && node hosted_bar.test.mjs && node domains_page.test.mjs && node identity_handoff.test.mjs && node hosted_busy_page.test.mjs"
++    "test": "node base58_encode.test.mjs && node dashboard_refresh.test.mjs && node connection_monitor.test.mjs && node dashboard_tabs.test.mjs && node bandwidth_control.test.mjs && node shell_bridge_notifications.test.mjs && node shell_bridge_geolocation.test.mjs && node shell_bridge_reload.test.mjs && node shell_bridge_permission_ws.test.mjs && node shell_bridge_perm_label.test.mjs && node connecting_recovery.test.mjs && node notify_sw.test.mjs && node update_check.test.mjs && node table_filter.test.mjs && node theme_preference.test.mjs && node shell_bridge_clean_urls.test.mjs && node hosted_bar.test.mjs && node domains_page.test.mjs && node identity_handoff.test.mjs && node hosted_busy_page.test.mjs"
+   },
+   "devDependencies": {
+     "@eslint/js": "^10.0.1",
+```
+
+**File**: `crates/core/tests/playwright/tests/dashboard-connection.spec.ts` (added, +313/-0)
+```diff
+@@ -0,0 +1,313 @@
++import { test, expect, type Page, type Route } from "@playwright/test";
++
++// What the dashboard says when the node stops answering while the page is open.
++//
++// It used to say nothing: `fetchAndSwapDashboard` (dashboard.js) wrote a failed
++// refresh to the console and left the last good state up, so a crashed node
++// still read "Connected to 55 peers". These run in a browser because the
++// behaviour is all browser: fetch failures, the tab title and icon, a sticky
++// banner, and how often a live region changes. The counting rule on its own is
++// tested in `src/server/connection_monitor.test.mjs`.
++//
++// The node under test is shared by every spec, so it is not stopped. Instead the
++// page's refresh request is refused, left hanging, or answered by a stand-in
++// for a proxy whose node is down. The page clock is driven by hand so that the
++// five-second refreshes do not cost real time.
++
++const shellUrl = process.env.FREENET_SHELL_URL;
++const origin = shellUrl ? new URL(shellUrl).origin : undefined;
++
++test.skip(
++  !shellUrl,
++  "FREENET_SHELL_URL is not set — run via `cargo test --test playwright_shell`",
++);
++
++type Reply = "answer" | "refuse" | "hang" | "bad gateway" | "login page";
++
++/// Open `path`, then take over its refresh requests. `replies` is consumed one
++/// refresh at a time; when it runs out, `link.then` applies.
++async function openWithLink(page: Page, path = "/", time?: Date) {
++  const link = { attempts: 0, replies: [] as Reply[], then: "answer" as Reply };
++  await page.clock.install({ time });
++  await page.goto(`${origin}${path}`, { waitUntil: "domcontentloaded" });
++  await page.route(
++    (url) => url.origin === origin && url.pathname === path,
++    async (route) => {
++      const reply = link.replies.shift() ?? link.then;
++      link.attempts++;
++      if (reply === "refuse") return route.abort("connectionrefused");
++      if (reply === "hang") return;
++      if (reply === "bad gateway") {
++        return route.fulfill({
++          status: 502,
++          contentType: "text/html",
++          body: "<title>502 Bad Gateway</title><main>Bad Gateway</main>",
++        });
++      }
++      if (reply === "login page") {
++        return route.fulfill({
++          status: 200,
++          contentType: "text/html",
++          body: "<title>Sign in</title><p>Sign in</p>",
++        });
++      }
++      return route.continue();
++    },
++  );
++  // Every text the banner has ever shown, however briefly. A screen reader
++  // announces a live region when it changes, so this is also what it hears.
++  await page.evaluate(() => {
++    const w = window as unknown as { bannerLog: string[] };
++    w.bannerLog = [];
++    const banner = document.getElementById("connection-banner");
++    if (!banner) return;
++    new MutationObserver(() => {
++      w.bannerLog.push(banner.textContent ?? "");
++    }).observe(banner, {
++      attributes: true,
++      childList: true,
++      characterData: true,
++      subtree: true,
++    });
++  });
++  return link;
++}
++
++type Link = Awaited<ReturnType<typeof openWithLink>>;
++
++const bannerLog = (page: Page) =>
++  page.evaluate(() => (window as unknown as { bannerLog: string[] }).bannerLog);
++
++/// Let page time run until `n` refreshes in total have been sent.
++async function untilAttempts(page: Page, link: Link, n: number) {
++  await expect
++    .poll(
++      async () => {
++        await page.clock.runFor(1000);
++        return link.attempts;
++      },
++      { intervals: [50] },
++    )
++    .toBeGreaterThanOrEqual(n);
++}
++
++/// Let page time run until the banner shows.
++async function untilBanner(page: Page) {
++  await expect
++    .poll(
++      async () => {
++        await page.clock.runFor(1000);
++        return page.locator("#connection-banner").isVisible();
++      },
++      { intervals: [50] },
++    )
++    .toBe(true);
++}
++
++const iconHref = (page: Page) =>
++  page.evaluate(
++    () => document.querySelector('link[rel="icon"]')?.getAttribute("href"),
++  );
++
++test.describe("dashboard when the node stops answering", () => {
++  test("says so, once, in the page and in the tab, and recovers by itself", async ({
++    page,
++  }) => {
++    const link = await openWithLink(page);
++    const banner = page.locator("#connection-banner");
++    // Takes no space, but is already a live region a screen reader can know.
++    await expect(banner).toBeHidden();
++    await expect(page.getByRole("alert").and(banner)).toHaveCount(1);
++    const title = await page.title();
++    const icon = await iconHref(page);
++    await expect(page.locator(".uptime")).toHaveText(/^Up /);
++
++    link.then = "refuse";
++    await untilBanner(page);
++    expect(link.attempts).toBe(3);
++
++    // Found by role: the banner has to be exposed as an alert, not only styled.
++    await expect(
++      page.getByRole("alert").filter({ hasText: "cannot reach" }),
++    ).toHaveText(
++      /^This page cannot reach the Freenet node\. The node last answered .*\d.*, and the numbers below are from then
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6928** (2026-12-24): fix(dashboard): say when the node stops answering (@sanity)
 - **PR #6926** (2026-12-23): fix(hosting): stop shedding contracts for code when it cannot help (@sanity)
 - **PR #6925** (2026-12-23): fix: show moved Delta sites when Delta was already used here (@sanity)
 - **PR #6924** (2026-12-23): fix: limit the session actor result cache by bytes (@sanity)
 - **PR #6923** (2026-12-23): fix: show moved River rooms when River was already opened here (@sanity)
 - **PR #6922** (2026-12-23): fix: publish a contract that a delegate PUTs (@sanity)
-- **PR #6921** (2026-12-23): fix(service): keep a system node off after service disable --system (@sanity)
 
 ---
 
@@ -2737,33 +2339,47 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. show moved River rooms when River was already opened here
+## X. dashboard): say when the node stops answering
 
 **RULE**:
-When implementing operations in `crates/core/src/bin/commands/secrets_cmd.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/server/client_api.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ecf775be`: show moved River rooms when River was already opened here. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b27de1cf`: dashboard): say when the node stops answering. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/bin/commands/secrets_cmd.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/server/client_api.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// existing value is left untouched and reported as skipped. A delegate's
-    /// own list of its keys (River has one) is combined either way, so that data
-    /// from both sides stays visible.
+        // notification worker is deliberately cacheable. The homepage used to be
+        // the case that caught the layer being widened to the whole router. It
+        // now sends `no-store` itself (`dashboard_html_response`), as the node's
+        // other pages do, so widening the layer would no longer change them;
+        // `no_store_html`'s own test pins that it wraps only its routes.
+        for (uri, expected) in [("/", Some("no-store")), ("/v1/version", None)] {
+            assert_eq!(resp.status(), StatusCode::OK, "{uri}");
+            assert_eq!(cache_control(&resp).as_deref(), expected, "{uri}");
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /// existing value is left untouched and reported as skipped.
+        // node's homepage is HTML, so it is the case that catches the layer
+        // being widened to the whole router; the node's own pages are out of
+        // scope (#4289). The notification worker is deliberately cacheable.
+        for (uri, status) in [("/", StatusCode::OK), ("/v1/version", StatusCode::OK)] {
+            assert_eq!(resp.status(), status, "{uri}");
+            assert_ne!(
+                cache_control(&resp).as_deref(),
+                Some("no-store"),
+                "{uri} is outside the contract subtree and must not get its no-store"
+            );
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ecf775be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b27de1cf` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

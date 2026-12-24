@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T02:21:00.066Z",
+  "last_updated": "2026-12-24T02:39:28.202Z",
   "total_verified_learnings": 9398,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40324,
+  "total_items": 40327,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "e472fc3d",
-      "content_hash": "61296f5b15eb96f724e54ca2db9bc12ac22e577cbc05c1787b431384c13fa018",
+      "source_version": "b27de1cf",
+      "content_hash": "78d28c48b8b9779f23f6fe1e565a64b4f3cb7a56fcf3355c9c42da848345cf41",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T19:29:12.186Z"
+      "persisted_at": "2026-12-24T02:38:49.294Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "e472fc3d",
-      "content_hash": "73412198541eddb6b4a14d4bc1f02dd810d99c8c700ae619e6a95b20c125f617",
+      "source_version": "b27de1cf",
+      "content_hash": "3aea4fb308016c6e994c3f15a4e2272f846cf0a0e1f045e4cb844d26640fa718",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T19:29:12.711Z"
+      "persisted_at": "2026-12-24T02:38:49.644Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "8cb51421e4a97556eb311c93a7414f35ab35a924552e28086e183197a691ac5c",
+      "content_hash": "97acc6841e19f242a3839d23942fdbb826f9ffdbf01f275cecd1cf556e1299bd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T19:29:21.851Z"
+      "persisted_at": "2026-12-24T02:39:27.841Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "d938629ade262adf2ac8180f6fb81da8d2de3c02d91aa1104a0dab612d671628",
+      "content_hash": "e3c2205787f814b02b2610bba925f5441079a77beb1361a0d4910a3368bae38b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T19:29:22.302Z"
+      "persisted_at": "2026-12-24T02:39:28.202Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -215257,7 +215257,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
       "source_version": "hf-unsloth-qwen3.8-27b-gguf",
-      "content_hash": "8794629eebf05eb5ffff6ce43879b7e0696dd0e32984432620a2af5e435a0ee0",
+      "content_hash": "52b4f08616b2c685ae61432c80c6842a0fb19698a84b56bf9ec4ecdcc21e20df",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md",
       "promoted_rules": [
@@ -215287,7 +215287,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T04:43:21.719Z",
+      "verified_at": "2026-12-24T02:38:35.940Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215304,9 +215304,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen3.8-27B-GGUF Core Invariants",
       "repository": "unsloth/Qwen3.8-27B-GGUF",
       "source_version": "hf-unsloth-qwen3.8-27b-gguf",
-      "content_hash": "37d82e58e9350d0697b0d239eacd72e70378a3a7b81c04fc3cdc088b4c9e741d",
+      "content_hash": "15f8e2b9658db599185218043de03e4393485f05a54ef7fcaac7a2fa3826595e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T04:43:22.540Z"
+      "persisted_at": "2026-12-24T02:38:36.732Z"
     },
     "learn-github-open-policy-agent-opa": {
       "learning_id": "learn-github-open-policy-agent-opa",
@@ -216281,9 +216281,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen3.8-27b-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-qwen3.8-27b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "19d1312657e527c6ee9aeae4bab8a77d2bff8b0990a18bf38a977c4ccfcd3747",
+      "content_hash": "2b29ef96ce7c32fe263752fb1bbce6204f3ddf9bf10743b898be94a2b4c53643",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T04:43:41.234Z"
+      "persisted_at": "2026-12-24T02:38:53.108Z"
     },
     "candidate_directive-ast-fix-negative-number-location-text-for": {
       "item_id": "candidate_directive-ast-fix-negative-number-location-text-for",
@@ -225615,8 +225615,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "e472fc3d",
-      "content_hash": "6cd63d3fc745895b3941b63c7f205bb0763b7c8f0e4d3e4a9e888af209e25340",
+      "source_version": "b27de1cf",
+      "content_hash": "c61a94b451cc148db02ffe27bdf98a91ad2308a48d48a0d1feba8f4abf83c2c9",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -226224,6 +226224,11 @@
           "number": 15662,
           "title": "show moved River rooms when River was already opened here",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15703,
+          "title": "say when the node stops answering",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226231,7 +226236,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T19:29:10.603Z",
+      "verified_at": "2026-12-24T02:38:48.187Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229051,8 +229056,8 @@
       "slug": "i18next-react-i18next",
       "platform": "github",
       "source_url": "https://github.com/i18next/react-i18next",
-      "source_version": "2b3bc3be",
-      "content_hash": "d380092c1a9f134d9e45127be471c53f06bc4c29f062a8a649ee9e94bd02cd4b",
+      "source_version": "e4109d64",
+      "content_hash": "a6d75c7d682a75c456f219433ebda2ca9bf312354f948795e3949b8d6cfd8e55",
       "dossier_path": "07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
       "promoted_rules": [
@@ -229092,7 +229097,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T07:03:47.166Z",
+      "verified_at": "2026-12-24T02:38:41.543Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229134,10 +229139,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-i18next-react-i18next-technical-construction-intelligence-i18next-react-i18next-.md",
       "title": "Technical Construction Intelligence: i18next/react-i18next Core Invariants",
       "repository": "i18next/react-i18next",
-      "source_version": "2b3bc3be",
-      "content_hash": "a1e8d048940ed0be6a5b561a2fbc26753cfc6b6873df0443fc127e58ebb133f7",
+      "source_version": "e4109d64",
+      "content_hash": "82b8df7800cfa7ac9842ca01ab7949b9a2a0fcc887afae5c37c431a129ce4e29",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T07:03:48.588Z"
+      "persisted_at": "2026-12-24T02:38:42.323Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-i18next-react-i18next": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-i18next-react-i18next",
@@ -230101,9 +230106,9 @@
       "title": "Technical Construction Intelligence: i18next-react-i18next-learnings Core Invariants",
       "repository": "i18next-react-i18next-learnings",
       "source_version": "HEAD",
-      "content_hash": "6be1aa1738bf3b2d81233f2be90d8a4205a05dba2f436bbd99b19cfdf0ea01e2",
+      "content_hash": "32fdf22a0031465a8844b331cba94a7ac2495b09426beec92982e6a035d6b7b1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T07:03:54.715Z"
+      "persisted_at": "2026-12-24T02:39:26.335Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-i18next-react-i18next-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-i18next-react-i18next-learning",
@@ -567389,6 +567394,44 @@
       "content_hash": "e4a3065878c4a22c6e568c339e7fa74aa7ad6ace03449dc74a9effecfbe96175",
       "domain_letter": "G",
       "persisted_at": "2026-12-24T02:07:35.397Z"
+    },
+    "rule-15703": {
+      "learning_id": "rule-15703",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15703,
+      "title": "say when the node stops answering",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "b27de1cf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T02:38:48.187Z"
+    },
+    "candidate_directive-say-when-the-node-stops-answering": {
+      "item_id": "candidate_directive-say-when-the-node-stops-answering",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D4L4-say-when-the-node-stops-answering.md",
+      "title": "say when the node stops answering",
+      "repository": "freenet/freenet-core",
+      "source_version": "b27de1cf",
+      "content_hash": "1d9842081a1fe6f8de90af1551ee648f20681190ed69059e96e0e79a61991c72",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T02:38:48.953Z"
+    },
+    "candidate_directive-dashboard-say-when-the-node-stops-answering": {
+      "item_id": "candidate_directive-dashboard-say-when-the-node-stops-answering",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DYA6-dashboard-say-when-the-node-stops-answering.md",
+      "title": "dashboard): say when the node stops answering",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5bc5a881986b2b2c4cda7e1e8638d35d62e415a4a45e9e30807c055497b906d6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T02:39:27.438Z"
     }
   },
   "ai-builder-brain": {

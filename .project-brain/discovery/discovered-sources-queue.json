@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T02:07:34.924Z",
+  "updated_at": "2026-12-24T02:39:25.787Z",
   "stats": {
-    "total_discovered": 22332,
-    "approved_pending_harvest": 21245,
+    "total_discovered": 22333,
+    "approved_pending_harvest": 21246,
     "harvested_count": 0,
     "rejected_count": 1087,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21187,
+      "COMMUNITY_AND_EXPERT": 21188,
       "OFFICIAL_DOCUMENTATION": 681,
       "STANDARDS_AND_SPECIFICATIONS": 257,
       "ENGINEERING_BLOGS": 16,
@@ -483727,6 +483727,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clementtsang-bottom-learnings.md",
         "fileName": "clementtsang-bottom-learnings.md"
+      }
+    },
+    "SRC-3BA8A3D9F3BB": {
+      "id": "SRC-3BA8A3D9F3BB",
+      "url": "https://react.i18next.com/latest/usetranslation-hook",
+      "title": "https://react.i18next.com/latest/usetranslation-hook",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T02:39:25.787Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
       }
     }
   }

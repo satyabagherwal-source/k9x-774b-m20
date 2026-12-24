@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T02:20:45.475Z",
+  "last_updated": "2026-12-24T02:38:48.586Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -785,14 +785,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
-      "content_hash": "8794629eebf05eb5ffff6ce43879b7e0696dd0e32984432620a2af5e435a0ee0",
-      "verified_at": "2026-12-19T04:43:22.181Z",
+      "content_hash": "52b4f08616b2c685ae61432c80c6842a0fb19698a84b56bf9ec4ecdcc21e20df",
+      "verified_at": "2026-12-24T02:38:36.361Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T04:43:22.181Z"
+      "last_updated": "2026-12-24T02:38:36.361Z"
     },
     "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF": {
       "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "6cd63d3fc745895b3941b63c7f205bb0763b7c8f0e4d3e4a9e888af209e25340",
-      "verified_at": "2026-12-23T19:29:11.240Z",
+      "content_hash": "c61a94b451cc148db02ffe27bdf98a91ad2308a48d48a0d1feba8f4abf83c2c9",
+      "verified_at": "2026-12-24T02:38:48.585Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T19:29:11.240Z"
+      "last_updated": "2026-12-24T02:38:48.585Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -6276,14 +6276,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-i18next-react-i18next",
-      "content_hash": "d380092c1a9f134d9e45127be471c53f06bc4c29f062a8a649ee9e94bd02cd4b",
-      "verified_at": "2026-12-20T07:03:47.649Z",
+      "content_hash": "a6d75c7d682a75c456f219433ebda2ca9bf312354f948795e3949b8d6cfd8e55",
+      "verified_at": "2026-12-24T02:38:41.946Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T07:03:47.649Z"
+      "last_updated": "2026-12-24T02:38:41.946Z"
     },
     "clastix/kamaji": {
       "repository": "clastix/kamaji",

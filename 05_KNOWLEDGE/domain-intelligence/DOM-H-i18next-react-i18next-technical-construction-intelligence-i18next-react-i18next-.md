@@ -4,24 +4,24 @@
 {
   "source_repository": "i18next/react-i18next",
   "source_url": "https://github.com/i18next/react-i18next",
-  "source_version": "2b3bc3be",
+  "source_version": "e4109d64",
   "license": "MIT",
-  "timestamp": "2026-12-20T07:03:48.143Z",
+  "timestamp": "2026-12-24T02:38:42.322Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-i18next-react-i18next",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [i18next/react-i18next](https://github.com/i18next/react-i18next) (Revision: `2b3bc3be`).  
-> **License**: MIT | **Timestamp**: `2026-12-20T07:03:48.143Z`  
+> **Provenance**: Harvested from [i18next/react-i18next](https://github.com/i18next/react-i18next) (Revision: `e4109d64`).  
+> **License**: MIT | **Timestamp**: `2026-12-24T02:38:42.322Z`  
 > **Learning ID**: `learn-github-i18next-react-i18next`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 82%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from i18next/react-i18next:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/i18next-react-i18next-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/i18next/react-i18next](https://github.com/i18next/react-i18next))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T07:03:46.077Z  
+> **Harvest Timestamp**: 2026-12-24T02:38:41.012Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: react-i18next connects i18next to React: useTranslation and Trans in your components, the same translation files and t() as everywhere else.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 10076 stars
+- **Stars / Engagement**: 10077 stars
 
 ---
 
@@ -940,7 +940,6 @@ export type ErrorCode =
   | 'TRANS_INVALID_VAR'
   | 'TRANS_INVALID_COMPONENTS'
   | 'USE_T_BEFORE_READY'
-  | 'SUSPENDED_WHILE_LOADING'
   | 'I18N_NOT_INITIALIZED'
   | 'ICU_TRANS_RENDER_ERROR'
   | 'GLOBAL_INSTANCE_ON_SERVER';
@@ -1040,197 +1039,109 @@ declare module 'react' {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aa522b3c` (2026-12-19)
-**Commit Message**: build
+### Incident Patch 1: `7162fc64` (2026-12-21)
+**Commit Message**: fix(warnings): useTranslation no longer logs SUSPENDED_WHILE_LOADING when it suspends (#1957)
 
-**File**: `react-i18next.js` (modified, +10/-3)
+The hook cannot see whether a <Suspense> boundary is above it, so the
+warning (development and debug: true only, since 17.0.10) also told apps
+that had one to add one. A suspend without a boundary still shows React's
+own error (React 18 on a synchronous update, renderToString) or nothing
+until the namespace loads (React 19 in the browser); the useTranslation
+docs name that error and both fixes. The ErrorCode type no longer lists
+it: a code search found no TypeScript code that compares to it.
+
+**File**: `TransWithoutContext.d.ts` (modified, +0/-1)
 ```diff
-@@ -1466,12 +1466,18 @@
-     return tokens;
-   };
- 
-+  const getChildDeclarations = declaration => {
-+    const children = declaration?.props?.children;
-+    if (Array.isArray(children)) return children;
-+    if (children && typeof children === 'object' && children.type !== undefined && !React.isValidElement(children)) return [children];
-+    return undefined;
-+  };
-   const renderDeclarationNode = (declaration, children, childDeclarations) => {
-     const {
-       type,
-       props = {}
-     } = declaration;
--    if (props.children && Array.isArray(props.children) && childDeclarations) {
-+    if (getChildDeclarations(declaration) && childDeclarations) {
-       const {
-         children: _childrenToRemove,
-         ...propsWithoutChildren
-@@ -1499,8 +1505,9 @@
-         return declarations;
-       }
-       const parentFrame = stack[stack.length - 1];
--      if (parentFrame.declaration.props?.children && Array.isArray(parentFrame.declaration.props.children)) {
--        return parentFrame.declaration.props.children;
-+      const childDeclarations = getChildDeclarations(parentFrame.declaration);
-+      if (childDeclarations) {
-+        return childDeclarations;
-       }
-       return parentFrame.declarations;
-     };
+@@ -123,7 +123,6 @@ export type ErrorCode =
+   | 'TRANS_INVALID_VAR'
+   | 'TRANS_INVALID_COMPONENTS'
+   | 'USE_T_BEFORE_READY'
+-  | 'SUSPENDED_WHILE_LOADING'
+   | 'I18N_NOT_INITIALIZED'
+   | 'ICU_TRANS_RENDER_ERROR'
+   | 'GLOBAL_INSTANCE_ON_SERVER';
 ```
 
-**File**: `react-i18next.min.js` (modified, +1/-1)
+**File**: `src/useTranslation.js` (modified, +3/-11)
 ```diff
-@@ -1 +1 @@
--!function(e,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports,require("react"),require("i18next")):"function"==typeof define&&define.amd?define(["exports","react","i18next"],t):t((e="undefined"!=typeof globalThis?globalThis:e||self).ReactI18next={},e.React,e.i18next)}(this,function(e,t,n){"use strict";const r={area:!0,base:!0,br:!0,col:!0,embed:!0,hr:!0,img:!0,input:!0,link:!0,meta:!0,param:!0,source:!0,track:!0,wbr:!0,"!doctype":!0,"!DOCTYPE":!0},s=/\s([^'"/\s><]+?)[\s/>]|([^\s=]+)=\s?("[^"]*"|'[^']*')/g;function i(e){const t={type:"tag",name:"",voidElement:!1,attrs:{},children:[]},n=e.match(/<\/?([^\s]+?)[/\s>]/);if(n&&(t.name=n[1],(r[n[1]]||"/"===e.charAt(e.length-2))&&(t.voidElement=!0),t.name.startsWith("!--"))){const t=e.indexOf("--\x3e");return{type:"comment",comment:-1!==t?e.slice(4,t):""}}const i=new RegExp(s);let a=null;for(;a=i.exec(e),null!==a;)if(a[0].trim())if(a[1]){const e=a[1].trim();let n=[e,null];const r=e.indexOf("=");r>-1&&(n=[e.slice(0,r),e.slice(r+1)]),t.attrs[n[0]]=n[1],i.lastIndex--}else a[2]&&(t.attrs[a[2]]=a[3].trim().substring(1,a[3].length-1));return t}const a=/<!--[\s\S]*?-->|<[a-zA-Z0-9\-!/](?:"[^"]*"|'[^']*'|[^'">])*>/g,o=/<\/?([^\s]+?)[/\s>]/,c=/^\s*$/,l=/^(script|style)$/i,u="\0",p=Object.create(null);function d(e){e.forEach(function(e){if("text"!==e.type)if("comment"!==e.type){for(const t in e.attrs){const n=e.attrs[t];"string"==typeof n&&n.indexOf(u)>-1&&(e.attrs[t]=n.split(u).join("<"))}e.children.length&&d(e.children)}else e.comment=e.comment.split(u).join("<");else e.content=e.content.split(u).join("<")})}function f(e,t){switch(t.type){case"text":return e+t.content;case"tag":{const n=t.voidElement&&"!doctype"!==t.name.toLowerCase()?"/>":">";return e+="<"+t.name+(t.attrs?function(e){const t=[];for(const n in e)null===e[n]?t.push(n):t.push(n+'="'+String(e[n]).replace(/"/g,"&quot;")+'"');return t.length?" "+t.join(" "):""}(t.attrs):"")+n,t.voidElement?e:e+t.children.reduce(f,"")+"</"+t.name+">"}case"comment":return e+="\x3c!--"+t.comment+"--\x3e"}}var g={parse:function(e,t){const n=t&&t.components||p,r=t&&t.allowedTags;let s=!1;if(r){const t="function"==typeof r?r:function(e){return r.indexOf(e)>-1};let n,i="",c=0;for(a.lastIndex=0;n=a.exec(e);){const r=n[0];i+=e.slice(c,n.index);const l=r.match(o);r.startsWith("\x3c!--")||l&&t(l[1])?(i+=r,c=n.index+r.length):(s=!0,i+=u,c=n.index+1,a.lastIndex=c)}e=i+e.slice(c)}const f=[],g=[];let m,h,y=-1,x=!1,b=0;if(0!==e.indexOf("<")){const t=e.indexOf("<");f.push({type:"text",content:-1===t?e:e.substring(0,t)})}const E=[];let v;for(;v=a.exec(e);)E.push(v);return E.forEach(function(e,t){const n=e[0];if(!n)return;if(n.startsWith("\x3c!--"))return;let r=0,s=0,i=-1,a=null;for(let e=0;e<n.length;e++){const t=n.charAt(e);a?t===a&&(a=null):'"'===t||"'"===t?a=t:"<"===t?(r++,2===r&&(i=e)):">"===t&&s++}const o=i>-1&&/[a-zA-Z0-9\-!/]/.test(n.charAt(i+1));if(r>s&&o){const e=n.substring(0,i),r=n.substring(e.length);E[t][0]=r,E[t].index+=e.length}}),E.forEach(function(t,r){const s=t[0];if(!s)return;const a=t.index;if(a<b)return;if(x){if(s!=="</"+m.name+">")return;x=!1}const o="/"!==s.charAt(1),u=s.startsWith("\x3c!--"),p=a+s.length,d=e.charAt(p),v=E[r+1];let N,I;if("<"===d&&v){const t=e.substring(p,v.index);N=t.split("<").length>t.split(">").length}if(u){const t=i(s);if(y<0)return f.push(t),f;I=g[y],I.children.push(t);const n=e.slice(p,v?v.index:void 0);return n.length>0&&I.children.push({type:"text",content:n}),f}if(o){y++,m=i(s),"tag"===m.type&&n[m.name]&&(m.type="component",x=!0);let t=!1;if(!x&&!m.voidElement&&l.test(m.name)){t=!0,h||(h=e.toLowerCase());const n=h.indexOf("</"+m.name.toLowerCase()+">",p),r=-1===n?e.length:n,s=e.slice(p,r);s&&m.children.push({type:"text",content:s}),b=r}m.voidElement||x||t||!d||"<"===d||m.children.push({type:"text",content:e.slice(p,v?v.index:void 0)}),0===y&&f.push(m),I=g[y-1],I&&I.children.push(m),g[y]=m}if((!o||m.voidElement)&&(y>-1&&(m.voidElement||m.name===s.slice(2,-1))&&(y--,m=-1===y?f:g[y]),!x&&("<"!==d||N)&&d)){I=-1===y?f:g[y].children;const t=v?v.index:-1;let n=e.slice(p,-1===t?void 0:t);c.test(n)&&(n=" "),(t>-1&&y+I.length>=0||" "!==n)&&I.push({type:"text",content:n})}}),s&&d(f),f},stringify:function(e){return e.reduce(function(e,t){return e+f("",t)},"")}};const m=(e,t,n,r)=>{const s=[n,{code:t,...r||{}}];if(e?.services?.logger?.forward)return e.services.logger.forward(s,"warn","react-i18next::",!0);S(s[0])&&(s[0]=`react-i18next:: ${s[0]}`),e?.services?.logger?.warn?e.services.logger.warn(...s):console?.warn&&console.warn(...s)},h=new WeakMap,y=new Set,x=(e,t,n,r)=>{if(S(n)){let t=y;const r=e?.services?.logger||e;if(O(r)&&(t=h.get(r),t||h.set(r,t=new Set)),t.has(n))return;t.add(n)}m(e,t,n,r)},b=()=>{try{return!1}catch(e){return!1}},E=(e,t)=>()=>{e.isInitialized?t():e.once("initialized",()=>t())},v=(e,t,n)=>{e.loadNamespaces(t,E(e,n))},N=(e,t,n,r)=>{if(S(n)&&(n=[n]),e.options.preload&&e.options.preload.indexOf(t)>-1)return v(e,n,r);n.forEach(t=>{e.options.ns.indexOf(t)<0&&e.o
+@@ -16,7 +16,6 @@ import {
+   hasLoadedNamespace,
+   isString,
+   isObject,
+-  inDevelopment,
+ } from './utils.js';
+ 
+ const notReadyT = (k, optsOrDefaultValue) => {
+@@ -260,16 +259,9 @@ export const useTranslation = (ns, props = {}) => {
+     return arr;
+   }, [t, finalI18n, ready, finalI18n.resolvedLanguage, finalI18n.language, finalI18n.languages]);
+ 
+-  if (i18n && useSuspense && !ready) {
+-    if (inDevelopment()) {
+-      warnOnce(
+-        i18n,
+-        'SUSPENDED_WHILE_LOADING',
+-        'useTranslation: suspended while translations are loading (useSuspense is true by default). Add a <Suspense> boundary above this component, or set react.useSuspense: false in the i18next init options. https://react.i18next.com/latest/usetranslation-hook',
+-      );
+-    }
+-    throw pendingTranslationLoad;
+-  }
++  // suspends into the nearest <Suspense> boundary; nothing is logged, since the hook cannot see
++  // whether there is one (#1957)
++  if (i18n && useSuspense && !ready) throw pendingTranslationLoad;
+ 
+   return ret;
+ };
 ```
 
----
-
-### Incident Patch 2: `ff2342f1` (2026-12-19)
-**Commit Message**: fix(IcuTrans): a single child declaration in props.children works like a one-element array (#1956)
-
-The types allow props.children to be one declaration or an array of them,
-but renderTranslation read only arrays: the nested tag rendered the outer
-component again, and an empty tag threw while React rendered, outside
-IcuTrans's fallback. A React element or another object without a type
-(a portal, a Set) in props.children renders as before.
-
-**File**: `src/IcuTransUtils/renderTranslation.js` (modified, +26/-6)
+**File**: `test/useTranslation.suspenseWarning.spec.jsx` (added, +45/-0)
 ```diff
-@@ -4,6 +4,28 @@ import { TranslationParserError } from './TranslationParserError.js';
- import { tokenize } from './tokenizer.js';
- import { decodeHtmlEntities } from './htmlEntityDecoder.js';
- 
-+/**
-+ * The child declarations of a declaration: `props.children` as an array, a single declaration
-+ * (`{ type, props }`, as the types allow) wrapped in one. Anything else (a string, a React
-+ * element, an object without a `type` such as a portal or a Set) is no declaration and returns
-+ * undefined.
-+ *
-+ * @param {Object} declaration
-+ * @returns {Array<Object>|undefined}
-+ */
-+const getChildDeclarations = (declaration) => {
-+  const children = declaration?.props?.children;
-+  if (Array.isArray(children)) return children;
-+  if (
-+    children &&
-+    typeof children === 'object' &&
-+    children.type !== undefined &&
-+    !React.isValidElement(children)
-+  )
-+    return [children];
-+  return undefined;
-+};
+@@ -0,0 +1,45 @@
++import { describe, it, vitest, expect, afterEach } from 'vitest';
++import { cleanup, render, screen } from '@testing-library/react';
++import { Suspense } from 'react';
++import i18n from './i18n';
++import { useTranslation } from '../src/useTranslation';
 +
- /**
-  * Render a React element tree from a declaration node and its children
-  *
-@@ -17,7 +39,7 @@ const renderDeclarationNode = (declaration, children, childDeclarations) => {
- 
-   // If props contain a children declaration AND we have childDeclarations to work with,
-   // we need to recursively render the content with those child declarations
--  if (props.children && Array.isArray(props.children) && childDeclarations) {
-+  if (getChildDeclarations(declaration) && childDeclarations) {
-     // The children array contains the parsed content from inside this tag
-     // We need to rebuild the translation string and re-parse it with child declarations
-     // For now, we'll use the children directly as they're already parsed
-@@ -97,11 +119,9 @@ export const renderTranslation = (translation, declarations = []) => {
-     const parentFrame = stack[stack.length - 1];
- 
-     // If the parent declaration has children declarations, use those
--    if (
--      parentFrame.declaration.props?.children &&
--      Array.isArray(parentFrame.declaration.props.children)
--    ) {
--      return parentFrame.declaration.props.children;
-+    const childDeclarations = getChildDeclarations(parentFrame.declaration);
-+    if (childDeclarations) {
-+      return childDeclarations;
-     }
- 
-     // Otherwise, use the parent's declarations array
-```
-
-**File**: `test/IcuTrans/utils/renderTranslation.single-children.spec.jsx` (added, +49/-0)
-```diff
-@@ -0,0 +1,49 @@
-+import { describe, it, expect } from 'vitest';
-+import React from 'react';
-+import { renderToStaticMarkup } from 'react-dom/server';
++vitest.unmock('../src/useTranslation');
 +
-+import { renderTranslation } from '../../../src/IcuTransUtils';
-+
-+const html = (translation, declarations) =>
-+  renderToStaticMarkup(<>{renderTranslation(translation, declarations)}</>);
-+
-+describe('renderTranslation with a single child declaration (not an array)', () => {
-+  it('uses it for the nested tag, like a one-element array', () => {
-+    const single = [{ type: 'ul', props: { className: 'x', children: { type: 'li' } } }];
-+    expect(html('<0><0>a</0></0>', single)).toBe('<ul class="x"><li>a</li></ul>');
++// #1957: suspending is what useSuspense: true does; inside a <Suspense> boundary that is the
++// intended setup, so nothing is logged (the hook cannot see whether a boundary is above it)
++describe('useTranslation suspending inside a Suspense boundary', () => {
++  afterEach(() => {
++    cleanup();
++    vitest.restoreAllMocks();
 +  });
 +
-+  it('renders an empty tag without rendering the declaration itself', () => {
-+    expect(html('<0></0>', [{ type: 'ul', props: { children: { type: 'li' } } }])).toBe(
-+      '<ul></ul>',
++  it('logs no warning while a namespace loads on demand', async () => {
++    vitest.spyOn(console, 'log').mockImplementation(() => {});
++    const warn = vitest.spyOn(console, 'warn').mockImplementation(() => {});
++    const instance = i18n.createInstance();
++    instance
++      .use({
++        type: 'backend',
++        init() {},
++        read: (lng, ns, callback) =>
++          setTimeout(() => callback(null, { nested: { title: `${ns} title` } }), 10),
++      })
++      .init({ lng: 'en', fallbackLng: 'en', debug: true });
++
++    function App() {
++      const { t } = useTranslation('common', { i18n: instance, keyPrefix: 'nested' });
++      return <p>{t('title')}</p>;
++    }
++    render(
++      <Suspense fallback="loading">
++        <App />
++      </Suspense>,
 +    );
-+  });
++    expect(screen.getByText('loading')).toBeInTheDocument();
++    expect(await screen.findByText('common title')).toBeInTheDocument();
 +
-+  it('works at every level: single in single, single in an array, with props', () => {
-+    const singleInSingle = [
-+      { type: 'ul', props: { children: { type: 'li', props: { children: { type: 'b' } } } } },
-+    ];
-+    expect(html('<0><0><0>z</0></0></0>', singleInSingle)).toBe('<ul><li><b>z</b></li></ul>');
-+
-+    const singleInArray = [
-+      { type: 'ul', props: { children: [{ type: 'li', props: { children: { type: 'b' } } }] } },
-+    ];
-+    expect(html('<0><0><0>z</0></0></0>', singleInArray)).toBe('<ul><li><b>z</b></li></ul>');
-+    expect(html('<0><0></0></0>', singleInArray)).toBe('<ul><li></li></ul>');
-+
-+    const withProps = [{ type: 'ul', props: { children: { type: 'li', props: { id: 'y' } } } }];
-+    expect(html('<0><0>a</0></0>', withProps)).toBe('<ul><li id="y">a</li></ul>');
-+  });
-+
-+  it('keeps a React element in props.children as it was (no declaration)', () => {
-+    const decl = [{ type: 'a', props: { children: <b>el</b> } }];
-+    expect(html('<0></0>', decl)).toBe('<a><b>el</b></a>');
-+    expect(html('<0>x</0>', decl)).toBe('<a>x</a>');
-+  });
-+
-+  it('keeps an object without a `type` in props.children as it was (no declaration)', () => {
-+    const decl = [{ type: 'a', props: { children: new Set(['s1', 's2']) } }];
-+    expect(html('<0></0>', decl)).toBe('<a>s1s2</a>');
-+    expect(html('<0><0>y</0></0>', decl)).toBe('<a><a>y</a></a>');
++    // no react-i18next warning at all, whatever its code
++    expect(warn.mock.calls.filter((args) => String(args[0]).includes('react-i18next'))).toEqual([]);
 +  });
 +});
-```
-
----
-
-### Incident Patch 3: `7a359fee` (2026-12-18)
-**Commit Message**: test(types): a per-call keyPrefix on the t of useTranslation, '' for none (#1955)
-
-**File**: `test/typescript/selector-custom-types/useTranslation.test.ts` (modified, +10/-0)
-```diff
-@@ -95,6 +95,16 @@ describe('useTranslation', () => {
-       // @ts-expect-error
-       assertType<string>(t('abc'));
-     });
-+
-+    // #1955
-+    it("overrides the prefix per call, '' for none", () => {
-+      const { t } = useTranslation('alternate', { keyPrefix: 'foobar.deep' });
-+
-+      expectTypeOf(t(($) => $.baz, { keyPrefix: '' })).toEqualTypeOf<'baz'>();
-+      expectTypeOf(t(($) => $.barfoo, { keyPrefix: 'foobar' })).toEqualTypeOf<'barfoo'>();
-+      // @ts-expect-error `deeper` is missing under `foobar`
-+      assertType(t(($) => $.deeper.deeeeeper, { keyPrefix: 'foobar' }));
-+    });
-   });
- 
-   describe('with selector function as `keyPrefix`', () => {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1253,48 +1164,6 @@ IcuTrans's fallback. A React element or another object without a type
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Empirical Invariant Guard in react-i18next.js
-
-**RULE**:
-When implementing operations in `react-i18next.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in i18next/react-i18next. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `aa522b3c`: build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `react-i18next.js`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```javascript
-// Verified production-grade fix pattern:
-  const getChildDeclarations = declaration => {
-    const children = declaration?.props?.children;
-    if (Array.isArray(children)) return children;
-    if (children && typeof children === 'object' && children.type !== undefined && !React.isValidElement(children)) return [children];
-    return undefined;
-  };
-    if (getChildDeclarations(declaration) && childDeclarations) {
-      const childDeclarations = getChildDeclarations(parentFrame.declaration);
-      if (childDeclarations) {
-        return childDeclarations;
-```
-
-**NEGATIVE CONSTRAINT**:
-```javascript
-// Induced defect failure mode:
-    if (props.children && Array.isArray(props.children) && childDeclarations) {
-      if (parentFrame.declaration.props?.children && Array.isArray(parentFrame.declaration.props.children)) {
-        return parentFrame.declaration.props.children;
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aa522b3c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

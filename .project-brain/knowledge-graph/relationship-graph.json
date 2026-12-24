@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-24T01:11:39.576Z",
+  "updated_at": "2026-12-24T02:39:25.014Z",
   "statistics": {
-    "total_nodes": 1202,
-    "total_edges": 419,
+    "total_nodes": 1203,
+    "total_edges": 421,
     "domain_distribution": {
       "D": 572,
       "M": 1,
-      "H": 324,
+      "H": 325,
       "J": 42,
       "K": 107,
       "L": 34,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 405,
+      "CONSTRAINED_BY_ARCHITECTURE": 407,
       "VERIFIED_BY_TEST": 10,
       "STYLED_BY_DESIGN": 4
     }
@@ -26791,6 +26791,30 @@
       ],
       "created_at": "2026-12-24T01:11:39.576Z",
       "updated_at": "2026-12-24T01:11:39.576Z"
+    },
+    "DOM-H-2F93A9B2": {
+      "id": "DOM-H-2F93A9B2",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): i18next/react-i18next",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/i18next-react-i18next-learnings.md`  \n> **Source**: github ([https://github.com/i18n -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/i18next-react-i18next-learnings.md`  \n> **Source**: github ([https://github.com/i18n",
+      "confidence": 0.71,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://i18next-react-i18next/i18next-react-i18next-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-24T02:38:53.409Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (i18next-react-i18next)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "M",
+        "D"
+      ],
+      "created_at": "2026-12-24T02:39:25.014Z",
+      "updated_at": "2026-12-24T02:39:25.014Z"
     }
   },
   "edges": [
@@ -30983,6 +31007,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-6316FEEE [D] with Domain M",
       "created_at": "2026-12-23T22:06:13.275Z"
+    },
+    {
+      "id": "EDGE-8A25BDBBC047",
+      "sourceId": "DOM-H-2F93A9B2",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-2F93A9B2 [H] with Domain M",
+      "created_at": "2026-12-24T02:39:25.014Z"
+    },
+    {
+      "id": "EDGE-4ABF90F15DE4",
+      "sourceId": "DOM-H-2F93A9B2",
+      "targetId": "NODE-D-domain-bridge-d",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-2F93A9B2 [H] with Domain D",
+      "created_at": "2026-12-24T02:39:25.014Z"
     }
   ]
 }
