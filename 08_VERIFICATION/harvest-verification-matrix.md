@@ -21575,3 +21575,7 @@
 | `CYCLE-20261224-E7DB` | `2026-12-24T13:23:30.383Z` | `Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md` | Yes (`30dc91bf...`) |
 | `CYCLE-20261224-EILW` | `2026-12-24T13:23:44.948Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15759` | Yes (`446b6cab...`) |
 | `CYCLE-20261224-EK60` | `2026-12-24T13:23:46.968Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15760` | Yes (`8f317d85...`) |
+| `CYCLE-20261224-ANAI` | `2026-12-24T13:48:44.010Z` | `pablodawson/MiniMax-H3-360-Orbit-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md` | Yes (`d8d3a87d...`) |
+| `CYCLE-20261224-AY4J` | `2026-12-24T13:48:58.051Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15761` | Yes (`456741ac...`) |
+| `CYCLE-20261224-AZPN` | `2026-12-24T13:49:00.107Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15762` | Yes (`50cdf5ec...`) |
+| `CYCLE-20261224-B0U7` | `2026-12-24T13:49:01.567Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15763` | Yes (`90dc0bc4...`) |

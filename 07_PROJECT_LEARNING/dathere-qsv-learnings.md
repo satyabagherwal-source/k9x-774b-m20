@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `1431f4ea`  
+> **Source Version**: `15d47d90`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T03:30:21.273Z  
+> **Timestamp**: 2026-12-24T13:48:58.836Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T03:30:21.265Z  
+> **Harvest Timestamp**: 2026-12-24T13:48:58.826Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2225,138 +2225,186 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1431f4ea` (2026-12-24)
-**Commit Message**: fix(split): don't seek past the last record with --chunks on an indexed CSV (#5232)
+### Incident Patch 1: `15d47d90` (2026-12-24)
+**Commit Message**: fix(tojsonl): keep two-value text columns as text, write 00 as 0 (#5233)
 
-* fix(split): don't seek past the last record with --chunks on an indexed CSV
+* fix(tojsonl): keep two-value text columns as text, write 00 as 0
 
-Rounding the chunk size up can leave fewer chunks than requested, and
-the workers for the missing ones failed, stopping the split early.
+boolcheck returned the same marker for null and for any other text, so a
+column of 1 and pending matched the 1/null rule and became true/false.
+All-zero integers such as 00 were written as is, which is not valid JSON.
+
+* docs(tojsonl): clarify that null means an empty value in boolean inference
+
+Literal text such as NULL or N/A no longer pairs with 1, t or y, so those
+columns stay strings. Say so in the usage text, help and CHANGELOG.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* test(split): cover header-only indexed CSVs, link #5232 in the changelog
+* docs(tojsonl): list the exact values accepted for boolean inference
 
-An indexed CSV with only a header must give a header-only 0.csv with
-both --chunks and --size, like an unindexed one.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* test(split): check exit codes in the header-only index test
-
-The old --chunks failure could still leave the expected 0.csv behind,
-so checking only the files could miss it.
+The usage text said only the first character of a value mattered. Multi-character
+values must be the full words true, false, yes or no.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ---------
 
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 Co-authored-by: Joel Natividad <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -85,6 +85,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `diff` rejects a `--key` or `--sort-columns` index past the last column. An out-of-range `--key` index was ignored: `diff -k 5` on a 2-column file reported no differences and exited 0, `-k 0,5` matched rows on column 0 only, and adding `--drop-equal-fields` panicked. An out-of-range `--sort-columns` index was ignored too, leaving the output unsorted. `qsv-diff` also returns an error for a key column missing from a record ([qsv-diff#3](https://github.com/dathere/qsv-diff/pull/3), [#5239](https://github.com/dathere/qsv/pull/5239)).
- - `diff` no longer misses a change that only moves the boundary between fields, such as `map,1,23` → `map,12,3`. It reported the rows as equal and printed only the header. `csv-diff` hashed each record's fields joined with no separator, so both rows hashed `map123`. Compound `--key` values (`1|23` vs `12|3`) collided the same way. qsv now uses `qsv-diff`, which also hashes the field count and each field's length. `diff` now also rejects two CSVs with different column counts up front. It used to ignore an extra all-empty column, and with a non-empty one it hid the column under `--drop-equal-columns` or failed partway through the output ([#5231](https://github.com/dathere/qsv/pull/5231), fixes [#5221](https://github.com/dathere/qsv/issues/5221)).
- - `moarstats` and `pragmastat` now reject `--help`, `--weight` and cache-discarding `--cache-threshold` values in `--stats-options` when generating a baseline on disk. These options could leave an older stats CSV in place and cause both commands to report stale results ([#5234](https://github.com/dathere/qsv/pull/5234), fixes [#5222](https://github.com/dathere/qsv/issues/5222)).
-+- `split --chunks` on an indexed CSV no longer fails with "invalid record index" when the rows fill fewer chunks than requested (e.g. 10 rows in 6 chunks). It could stop before writing every row: 1,000 rows in 300 chunks left some of them out. It now writes the same files as without an index ([#5232](https://github.com/dathere/qsv/pull/5232)).
+@@ -88,6 +88,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `split --chunks` on an indexed CSV no longer fails with "invalid record index" when the rows fill fewer chunks than requested (e.g. 10 rows in 6 chunks). It could stop before writing every row: 1,000 rows in 300 chunks left some of them out. It now writes the same files as without an index ([#5232](https://github.com/dathere/qsv/pull/5232)).
  - `stats --weight --percentiles` no longer returns the value one rank too high when a percentile falls exactly on a cumulative-weight boundary. Float rounding made the target slightly too large (`0.07 × 100` is `7.000000000000001`), so with unit weights on 1..100, p7, p14, p28, p55 and p56 returned 8, 15, 29, 56 and 57. The target is now the smaller of `p / 100 × total` and `p × total / 100`, which is exact for integer weights, and p100 is the total weight itself. With fractional weights a percentile on an exact boundary can still land one rank late, because the running sum of the weights rounds too ([#5226](https://github.com/dathere/qsv/pull/5226), fixes [#5225](https://github.com/dathere/qsv/issues/5225)).
  - `cat rowskey` now stops before writing a record with non-empty fields beyond its own file’s header. It used to silently discard those values. Use `--flexible` to keep that behavior. Extra empty fields are still ignored, short records are padded, and `--no-headers` keeps every field ([#5220](https://github.com/dathere/qsv/pull/5220)).
++- `tojsonl` no longer turns a two-value text column into booleans when one value is `1`, `t`, `true`, `y` or `yes`. Any other text was treated like an empty value, so `1`/`pending` became `true`/`false` and `pending` was lost. An empty value still counts as false, but literal text such as `NULL` or `N/A` no longer does: `1`/`NULL` and `y`/`NA` columns, which used to become booleans, now stay strings ([#5233](https://github.com/dathere/qsv/pull/5233)).
++- `tojsonl` writes `00` in an integer column as `0`. It was written as is, which isn't valid JSON ([#5233](https://github.com/dathere/qsv/pull/5233)).
  - `stats --cache-threshold 0` now works in read-only input directories. It no longer writes a stats CSV beside the input just to delete it. The same applies to deprecated negative thresholds ending in 5 ([#5217](https://github.com/dathere/qsv/pull/5217), refs [#5214](https://github.com/dathere/qsv/issues/5214)).
+ - `stats` no longer fails when it isn't permitted to write its cache: the input is in a read-only directory or on a read-only mount. Other write failures, such as a full disk, are still errors. It returns the stats without a cache, and warns only if a cache was asked for (`--stats-jsonl`, `--cache-threshold 1`) or the run was slow enough to earn one. `frequency` and `schema --stdout`, which run `stats` internally, work there too. `moarstats` and `pragmastat` still need a writable directory when they have to recompute the stats, because they read `<FILESTEM>.stats.csv` from disk. `scoresql` warns that its score may be inaccurate when it can't refresh a stale stats cache there. Options that write a file beside the input still need one too (`schema` without `--stdout`, `--frequency-jsonl`, `--cache-schema`) ([#5218](https://github.com/dathere/qsv/pull/5218), fixes [#5214](https://github.com/dathere/qsv/issues/5214)).
+ - `geoconvert` GeoJSON → GeoJSONL output is valid JSON again: every feature after the first had a stray comma before its geometry (`"geometry": ,{…}`). geozero's GeoJSON reader passes each feature's index as its geometry's, and the GeoJSONL writer took that as a cue for a separator ([#5202](https://github.com/dathere/qsv/pull/5202), fixes [#5201](https://github.com/dathere/qsv/issues/5201)).
 ```
 
-**File**: `src/cmd/split.rs` (modified, +4/-2)
+**File**: `docs/help/tojsonl.md` (modified, +5/-2)
 ```diff
-@@ -410,12 +410,14 @@ impl Args {
-         #[allow(clippy::cast_precision_loss)]
-         let nchunks = if let Some(flag_chunks) = self.flag_chunks {
-             chunk_size = (idx_count as f64 / flag_chunks as f64).ceil() as usize;
--            flag_chunks
-+            // rounding chunk_size up can leave fewer chunks than requested, and
-+            // a chunk that starts past the last record can't be seeked to
-+            util::num_of_chunks(idx_count as usize, chunk_size)
-         } else {
-             chunk_size = self.flag_size;
-             util::num_of_chunks(idx_count as usize, self.flag_size)
-         };
--        if nchunks == 1 {
-+        if nchunks <= 1 {
-             // there's only one chunk, we can just do a sequential split
-             // which has less overhead and better error handling
-             return self.sequential_split();
-```
-
-**File**: `tests/test_split.rs` (modified, +61/-0)
-```diff
-@@ -1650,6 +1650,67 @@ id,name,value
- //   B5/U-extra — multi-word filter commands are passed verbatim to the shell.
- // ---------------------------------------------------------------------------
+@@ -16,9 +16,12 @@ Smartly converts CSV to a newline-delimited JSON (JSONL/NDJSON).
+ By computing stats on the CSV first, it "smartly" infers the appropriate JSON data type
+ for each column (string, number, boolean, null).
  
+-It will infer a column as boolean if its cardinality is 2, and the first character of
+-the values are one of the following case-insensitive combinations:  
++It will infer a column as boolean if its cardinality is 2, and its values are one of
++the following case-insensitive combinations:  
+ t/f; t/null; 1/0; 1/null; y/n & y/null are treated as true/false.
++The full words true, false, yes & no can be used in place of t, f, y & n.
++Here, null means an empty value. Any other text, like "NULL" or "N/A", is not treated
++as null, so a column with the values 1 and NULL stays a string column.
+ 
+ The `tojsonl` command will reuse a `stats.csv.data.jsonl` file if it exists and is
+ current (i.e. stats generated with --cardinality and --infer-dates options) and will
+```
+
+**File**: `src/cmd/tojsonl.rs` (modified, +20/-5)
+```diff
+@@ -4,9 +4,12 @@ Smartly converts CSV to a newline-delimited JSON (JSONL/NDJSON).
+ By computing stats on the CSV first, it "smartly" infers the appropriate JSON data type
+ for each column (string, number, boolean, null).
+ 
+-It will infer a column as boolean if its cardinality is 2, and the first character of
+-the values are one of the following case-insensitive combinations:
++It will infer a column as boolean if its cardinality is 2, and its values are one of
++the following case-insensitive combinations:
+   t/f; t/null; 1/0; 1/null; y/n & y/null are treated as true/false.
++The full words true, false, yes & no can be used in place of t, f, y & n.
++Here, null means an empty value. Any other text, like "NULL" or "N/A", is not treated
++as null, so a column with the values 1 and NULL stays a string column.
+ 
+ The `tojsonl` command will reuse a `stats.csv.data.jsonl` file if it exists and is
+ current (i.e. stats generated with --cardinality and --infer-dates options) and will
+@@ -352,6 +355,14 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                                 }
+                             },
+                             JsonlType::Null => "null",
++                            // stats infers all-zero values like "00" as Integer, but JSON
++                            // numbers can't have leading zeros
++                            JsonlType::Integer
++                                if field.len() > 1
++                                    && field.trim_start_matches(['-', '0']).is_empty() =>
++                            {
++                                "0"
++                            },
+                             JsonlType::Integer => field,
+                             JsonlType::Number => {
+                                 if field.is_empty() {
+@@ -420,20 +431,24 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+ /// check if a field is a boolean
+ /// by checking the first character of the field
+ /// and the field's domain is true/false, yes/no
++/// returns '_' for an empty field (null) and '*' for any other value,
++/// so a value like "pending" isn't mistaken for the null in 1/null
+ fn boolcheck(field_str: &str, lowercase_buffer: &mut String) -> char {
+     let mut chars = field_str.chars();
+-    let mut first_char = chars.next().unwrap_or('_');
++    let Some(mut first_char) = chars.next() else {
++        return '_';
++    };
+     first_char.make_ascii_lowercase();
+ 
+     if field_str.len() < 2 {
+-        return first_char;
++        return if first_char == '_' { '*' } else { first_char };
+     }
+ 
+     // we use to_lowercase_into to avoid allocations for this function
+     // which is called in a hot loop
+     util::to_lowercase_into(field_str, lowercase_buffer);
+     match lowercase_buffer.as_str() {
+         "true" | "false" | "yes" | "no" => first_char,
+-        _ => '_',
++        _ => '*',
+     }
+ }
+```
+
+**File**: `tests/test_tojsonl.rs` (modified, +49/-0)
+```diff
+@@ -434,6 +434,55 @@ fn tojsonl_boolean_y_null() {
+     assert_eq!(got, expected);
+ }
+ 
++// only an empty value pairs up with t/1/y as null, any other text keeps the column a string
 +#[test]
-+fn split_chunks_idx_fewer_chunks_than_requested() {
-+    // 10 rows in 6 chunks is 2 rows/chunk, so only 5 chunks have any rows
-+    for chunks in ["6", "20"] {
-+        let wrk = Workdir::new("split_chunks_idx_fewer_chunks_than_requested");
-+        let mut rows = vec![svec!["n"]];
-+        rows.extend((0..10).map(|i| vec![i.to_string()]));
-+        wrk.create("in.csv", rows.clone());
-+        wrk.create_indexed("in_idx.csv", rows);
++#[serial]
++fn tojsonl_not_boolean_truthy_and_text() {
++    let wrk = Workdir::new("tojsonl_not_boolean_truthy_and_text");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["status", "answer", "flag", "ok", "mark", "active"],
++            svec!["1", "yes", "Y", "t", "1", "1"],
++            svec!["pending", "unknown", "N/A", "error", "_", ""],
++            svec!["1", "yes", "Y", "t", "1", "1"],
++        ],
++    );
 +
-+        for (input, outdir) in [("in.csv", "seq"), ("in_idx.csv", "par")] {
-+            let mut cmd = wrk.command("split");
-+            cmd.args(["--chunks", chunks])
-+                .arg(wrk.path(outdir))
-+                .arg(input);
-+            wrk.run(&mut cmd);
-+        }
++    let mut cmd = wrk.command("tojsonl");
++    cmd.arg("in.csv");
 +
-+        let read_chunks = |outdir: &str| {
-+            let mut files: Vec<(String, String)> = std::fs::read_dir(wrk.path(outdir))
-+                .unwrap()
-+                .map(|entry| {
-+                    let path = entry.unwrap().path();
-+                    let name = path.file_name().unwrap().to_string_lossy().into_owned();
-+                    (name, std::fs::read_to_string(path).unwrap())
-+                })
-+                .collect();
-+            files.sort();
-+            files
-+        };
-+
-+        let expected_files = if chunks == "6" { 5 } else { 10 };
-+        let par = read_chunks("par");
-+        assert_eq!(par.len(), expected_files);
-+        assert_eq!(par, read_chunks("seq"));
-+    }
++    let got: String = wrk.stdout_on_success(&mut cmd);
++    let expected = r#"{"status":"1","answer":"yes","flag":"Y","ok":"t","mark":"1","active":true}
++{"status":"pending","answer":"unknown","flag":"N/A","ok":"error","mark":"_","active":false}
++{"status":"1","answer":"yes","flag":"Y","ok":"t","mark":"1","active":true}"#;
++    assert_eq!(got, expected);
 +}
 +
 +#[test]
-+fn split_idx_headers_only() {
-+    for (i, args) in [["--chunks", "3"], ["--size", "3"]].into_iter().enumerate() {
-+        let wrk = Workdir::new(&format!("split_idx_headers_only_{i}"));
-+        wrk.create("in.csv", vec![svec!["n"]]);
++#[serial]
++fn tojsonl_integer_all_zeros_is_valid_json() {
++    let wrk = Workdir::new("tojsonl_integer_all_zeros_is_valid_json");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["a", "b"],
++            svec!["00", "-10"],
++            svec!["1", "000"],
++            svec!["5", "0"],
++        ],
++    );
 +
-+        let mut cmd = wrk.command("index");
-+        cmd.arg("in.csv");
-+        wrk.assert_success(&mut cmd);
++    let mut cmd = wrk.command("tojsonl");
++    cmd.arg("in.csv");
 +
-+        let mut cmd = wrk.command("split");
-+        cmd.args(args).arg(wrk.path("out")).arg("in.csv");
-+        wrk.assert_success(&mut cmd);
-+
-+        let files: Vec<_> = std::fs::read_dir(wrk.path("out"))
-+            .unwrap()
-+            .map(|entry| entry.unwrap().file_name())
-+            .collect();
-+        assert_eq!(files, ["0.csv"], "{args:?}");
-+        split_eq!(wrk, "out/0.csv", "n\n");
-+    }
++    let got: String = wrk.stdout_on_success(&mut cmd);
++    let expected = r#"{"a":0,"b":-10}
++{"a":1,"b":0}
++{"a":5,"b":0}"#;
++    assert_eq!(got, expected);
 +}
 +
  #[test]
- fn split_chunks_zero_rejected() {
-     // Regression: parallel_split previously divided by zero; both code paths
+ #[serial]
+ fn tojsonl_nested() {
 ```
 
 #### Recent Merged Pull Requests:
@@ -2385,13 +2433,13 @@ Co-authored-by: Joel Natividad <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. split): don't seek past the last record with --chunks on an indexed CSV
+## X. tojsonl): keep two-value text columns as text, write 00 as 0
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1431f4ea`: split): don't seek past the last record with --chunks on an indexed CSV. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `15d47d90`: tojsonl): keep two-value text columns as text, write 00 as 0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2399,7 +2447,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `split --chunks` on an indexed CSV no longer fails with "invalid record index" when the rows fill fewer chunks than requested (e.g. 10 rows in 6 chunks). It could stop before writing every row: 1,000 rows in 300 chunks left some of them out. It now writes the same files as without an index ([#5232](https://github.com/dathere/qsv/pull/5232)).
+- `tojsonl` no longer turns a two-value text column into booleans when one value is `1`, `t`, `true`, `y` or `yes`. Any other text was treated like an empty value, so `1`/`pending` became `true`/`false` and `pending` was lost. An empty value still counts as false, but literal text such as `NULL` or `N/A` no longer does: `1`/`NULL` and `y`/`NA` columns, which used to become booleans, now stay strings ([#5233](https://github.com/dathere/qsv/pull/5233)).
+- `tojsonl` writes `00` in an integer column as `0`. It was written as is, which isn't valid JSON ([#5233](https://github.com/dathere/qsv/pull/5233)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2409,4 +2458,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1431f4ea` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `15d47d90` are properly handled with clean fallback behavior.

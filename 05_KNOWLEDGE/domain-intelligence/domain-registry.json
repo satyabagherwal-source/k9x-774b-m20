@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T13:23:58.296Z",
+  "last_updated": "2026-12-24T13:49:11.874Z",
   "total_records": 4731,
   "domains": {
     "A": {
@@ -10474,8 +10474,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "8f4e62bb4e91e1a30209295f4f25ad2d460567c751051ade9f31e2883382917f",
-      "created_at": "2026-12-24T04:32:39.863Z"
+      "content_hash": "173ee7f5d3578816fff1cd1e8e5b39b7521e487fd88bd7fb486ed6ddab51a026",
+      "created_at": "2026-12-24T13:48:59.140Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -10492,8 +10492,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "9fcb176d05da6f2f10126ac1594130fc8f1291b6b5351604177f33fe0ec5cda1",
-      "created_at": "2026-12-24T04:32:46.544Z"
+      "content_hash": "7727431c322a5708e3cf5479b61178134aa2d3a35ba6a05cfc4915680da11d22",
+      "created_at": "2026-12-24T13:49:09.179Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -14788,8 +14788,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "7d69c2e8aa65dcc49e5840ef19bd054faa8e4c8e4cec9ad8574344164975509d",
-      "created_at": "2026-12-24T03:30:24.457Z"
+      "content_hash": "f69d1d905e0d21f0ec72d439ea3540e9d1ce896824b395051767c1980c653b5a",
+      "created_at": "2026-12-24T13:49:02.623Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -16769,8 +16769,8 @@
       "title": "Research & Knowledge Intelligence: pablodawson/MiniMax-H3-360-Orbit-LoRA Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pablodawson-minimax-h3-360-orbit-lora-research-knowledge-intelligence-pabloda.md",
       "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
-      "content_hash": "afe2feda1e7bbf1b29725ccd36b98a44e9769ef7bef91ba2d02fb70edd09bba0",
-      "created_at": "2026-12-14T00:24:36.812Z"
+      "content_hash": "bf9396e3d14343aed713481761aa61dbe867d23ca08636e44d26bd12c05f7563",
+      "created_at": "2026-12-24T13:48:44.575Z"
     },
     "domain_intelligence-architecture-intelligence-matthart1983-netwatch-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-matthart1983-netwatch-core-invariants",
@@ -16898,8 +16898,8 @@
       "title": "Research & Knowledge Intelligence: hf-pablodawson-minimax-h3-360-orbit-lora-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pablodawson-minimax-h3-360-orbit-lora-learnings-research-knowledge-intelligen.md",
       "repository": "hf-pablodawson-minimax-h3-360-orbit-lora-learnings",
-      "content_hash": "9e115b8b69416d07bf0a76355237da4455cdf023283c186317d6e6a0b9698007",
-      "created_at": "2026-12-14T00:24:53.843Z"
+      "content_hash": "c2ceb441275728d243b4ea215d0c61ba6ecc2be5b469b7b046672a98c1e2f672",
+      "created_at": "2026-12-24T13:49:06.948Z"
     },
     "DOM-K-2852CE47": {
       "record_id": "DOM-K-2852CE47",
@@ -18755,8 +18755,8 @@
       "title": "Quality & Verification Intelligence: apple/foundationdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-quality-verification-intelligence-apple-foundationdb-core-inv.md",
       "repository": "apple/foundationdb",
-      "content_hash": "1dcd7306c335c904d1ad597d1e29bdfe146982ff7b4ba93f2d49ea1008617a10",
-      "created_at": "2026-12-22T22:44:17.683Z"
+      "content_hash": "e0088f52c7caa88abf1b48f59572234fc621a40497d57ce7796de4c74a39de71",
+      "created_at": "2026-12-24T13:49:01.159Z"
     },
     "DOM-F-0C4992D6": {
       "record_id": "DOM-F-0C4992D6",
@@ -18857,8 +18857,8 @@
       "title": "Quality & Verification Intelligence: apple-foundationdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-learnings-quality-verification-intelligence-apple-foundationd.md",
       "repository": "apple-foundationdb-learnings",
-      "content_hash": "ef313a7a4b0685a4eed43611653d17997bb14fda769dd7a85fec514e435fbd00",
-      "created_at": "2026-12-22T22:44:26.517Z"
+      "content_hash": "6686f2abd55f51895dec519b123f8081c04f2343c65e4abaab24a75e62d29ecd",
+      "created_at": "2026-12-24T13:49:11.874Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baai-bge-large-en-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baai-bge-large-en-v1-5-core-invariants",

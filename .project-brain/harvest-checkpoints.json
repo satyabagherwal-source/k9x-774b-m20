@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T13:23:46.985Z",
+  "last_updated": "2026-12-24T13:49:01.587Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1400,14 +1400,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
-      "content_hash": "f944d25b559704af1607225c3a5622fd4498a09cb9d6901b0063e6a704d3885c",
-      "verified_at": "2026-12-19T15:35:58.612Z",
+      "content_hash": "d8d3a87d8cd8d8f522ebba0bde398d53afbc84bc0981102e1a7b0b01be53948e",
+      "verified_at": "2026-12-24T13:48:44.028Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T15:35:58.612Z"
+      "last_updated": "2026-12-24T13:48:44.028Z"
     },
     "Venastine-Research/Xing4.0-29B-A4B-GGUF": {
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "16c3909468007e42ad23d4bcaebd58307c0265a74995f605e57e0d443e7b9279",
-      "verified_at": "2026-12-24T03:30:23.506Z",
+      "content_hash": "90dc0bc4152758888f41c421edb56a72fa6742216d6d47c8bcbd444dcbf53ff7",
+      "verified_at": "2026-12-24T13:49:01.586Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T03:30:23.506Z"
+      "last_updated": "2026-12-24T13:49:01.586Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "55c8cb5870e88ccc9055b5f3952dcacfb9f96cb1696fe8b0e98f01e922cf87da",
-      "verified_at": "2026-12-24T04:32:39.224Z",
+      "content_hash": "456741ac20732df0d3e202e1d36c1abde285a33e1398cbcd88e3d6100096cce3",
+      "verified_at": "2026-12-24T13:48:58.072Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T04:32:39.224Z"
+      "last_updated": "2026-12-24T13:48:58.072Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -7581,14 +7581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apple-foundationdb",
-      "content_hash": "21520803d567847a3adaa1de92e44de31d2ed20f802f521f2142125f8d6434c6",
-      "verified_at": "2026-12-22T22:44:16.662Z",
+      "content_hash": "50cdf5ecef77460ed2c77fea78f7c906d7f4964e1a48452478d5710f49588d9f",
+      "verified_at": "2026-12-24T13:49:00.127Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T22:44:16.662Z"
+      "last_updated": "2026-12-24T13:49:00.127Z"
     },
     "kucherenko/jscpd": {
       "repository": "kucherenko/jscpd",

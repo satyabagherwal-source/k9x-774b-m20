@@ -1254308,3 +1254308,297 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `e44e1828` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15761. use longest prefix matching for hybrid subnet groups (Harvested from cilium/cilium)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "use longest prefix matching for hybrid subnet groups",
+  "source": "cilium/cilium",
+  "source_url": "https://github.com/cilium/cilium",
+  "source_version": "7fd225f7",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-24T13:48:56.829Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-cilium-cilium",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `7fd225f7`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `cilium-cli/utils/features/utils.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `7bd7b9bd`: cilium-cli: use longest prefix matching for hybrid subnet groups. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cilium-cli/utils/features/utils.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	"github.com/cilium/cilium/pkg/container/bitlpm"
+	trie := bitlpm.NewCIDRTrie[uint32]()
+		trie.Upsert(entry.Key, entry.Value)
+	_, group1, ok1 := trie.LongestPrefixMatch(parsedIP1)
+	_, group2, ok2 := trie.LongestPrefixMatch(parsedIP2)
+	return ok1 && ok2 && group1 == group2
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	var group1, group2 uint32
+		if entry.Key.Contains(parsedIP1) {
+			group1 = entry.Value
+		}
+		if entry.Key.Contains(parsedIP2) {
+			group2 = entry.Value
+		}
+		if group1 != 0 && group1 == group2 {
+			return true
+		}
+	return false
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `7bd7b9bd` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15762. Restart RYWDisable regression scenario on transient errors (Harvested from apple/foundationdb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Restart RYWDisable regression scenario on transient errors",
+  "source": "apple/foundationdb",
+  "source_url": "https://github.com/apple/foundationdb",
+  "source_version": "68018f47",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-24T13:48:58.507Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-apple-foundationdb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [apple/foundationdb](https://github.com/apple/foundationdb) (Revision: `68018f47`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `fdbserver/workloads/RYWDisable.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `307f42a0`: Restart RYWDisable regression scenario on transient errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `fdbserver/workloads/RYWDisable.cpp`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+		// Every attempt needs a clean user keyspace, so any error other than the conflict under test makes the
+		// attempt inconclusive. Restart the whole scenario with fresh transactions instead; this also covers the
+		// reader failing with transaction_too_old or commit_unknown_result.
+		while (true) {
+			try {
+				{
+					while (true) {
+						Error err;
+						try {
+							clearTr.clear(normalKeys);
+							co_await clearTr.commit();
+							break;
+						} catch (Error& e) {
+							err = e;
+						}
+						co_await clearTr.onError(err);
+					ReadYourWritesTransaction reader(cx);
+					reader.setOption(FDBTransactionOptions::READ_YOUR_WRITES_DISABLE);
+					Key key = co_await reader.getKey(firstGreaterOrEqual(""_sr));
+					ASSERT(key == normalKeys.end);
+					reader.set("rywdisable/test-key"_sr, ""_sr);
+
+					ReadYourWritesTransaction systemWriter(cx);
+					while (true) {
+						Error err;
+						try {
+							// ACCESS_SYSTEM_KEYS is not a persistent option, so onError drops it.
+							systemWriter.setOption(FDBTransactionOptions::ACCESS_SYSTEM_KEYS);
+							systemWriter.set("\xff\x02/rywdisable-test"_sr, ""_sr);
+							co_await systemWriter.commit();
+							break;
+						} catch (Error& e) {
+		
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+		{
+			// Restart the scenario if the reader's commit outcome is unknown, since every attempt needs a clean user
+			// keyspace. A definite conflict means the regression is back, so it is not retried.
+			while (true) {
+				while (true) {
+					Error err;
+					try {
+						clearTr.clear(normalKeys);
+						co_await clearTr.commit();
+						break;
+					} catch (Error& e) {
+						err = e;
+					co_await clearTr.onError(err);
+				}
+
+				ReadYourWritesTransaction reader(cx);
+				reader.setOption(FDBTransactionOptions::READ_YOUR_WRITES_DISABLE);
+				Key key = co_await reader.getKey(firstGreaterOrEqual(""_sr));
+				ASSERT(key == normalKeys.end);
+				reader.set("rywdisable/test-key"_sr, ""_sr);
+				ReadYourWritesTransaction systemWriter(cx);
+				while (true) {
+					Error err;
+					try {
+						// ACCESS_SYSTEM_KEYS is not a persistent option, so onError drops it.
+						systemWriter.setOption(FDBTransactionOptions::ACCESS_SYSTEM_KEYS);
+						systemWriter.set("\xff\x02/rywdisable-test"_sr, ""_sr);
+						co_await systemWriter.commit();
+						break;
+					} catch (Error& e) {
+						err = e;
+					co_await systemWriter.onError(err);
+				}
+				try {
+					break;
+				} catch (Error& e) {
+					if (e.code()
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `307f42a0` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15763. keep two-value text columns as text, write 00 as 0 (Harvested from dathere/qsv)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "keep two-value text columns as text, write 00 as 0",
+  "source": "dathere/qsv",
+  "source_url": "https://github.com/dathere/qsv",
+  "source_version": "15d47d90",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-24T13:49:00.441Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dathere-qsv",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `15d47d90`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `15d47d90`: tojsonl): keep two-value text columns as text, write 00 as 0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+- `tojsonl` no longer turns a two-value text column into booleans when one value is `1`, `t`, `true`, `y` or `yes`. Any other text was treated like an empty value, so `1`/`pending` became `true`/`false` and `pending` was lost. An empty value still counts as false, but literal text such as `NULL` or `N/A` no longer does: `1`/`NULL` and `y`/`NA` columns, which used to become booleans, now stay strings ([#5233](https://github.com/dathere/qsv/pull/5233)).
+- `tojsonl` writes `00` in an integer column as `0`. It was written as is, which isn't valid JSON ([#5233](https://github.com/dathere/qsv/pull/5233)).
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `15d47d90` are properly handled with clean fallback behavior.

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T04:32:46.067Z",
+  "timestamp": "2026-12-24T13:49:08.479Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T04:32:46.067Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T13:49:08.479Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `c3a409a6`  
+> **Source Version**: `7fd225f7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T04:32:37.652Z  
+> **Timestamp**: 2026-12-24T13:48:55.725Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T04:32:37.648Z  
+> **Harvest Timestamp**: 2026-12-24T13:48:55.718Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26057 stars
+- **Stars / Engagement**: 26061 stars
 
 ---
 
@@ -1288,14 +1288,13 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50958** (2026-12-23): **chore(deps): update auto-merge-trusted-deps (v1.20)**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [cert-manager/cert-manager](https://redirect.github.com/cert-manager/cert-manager) |  | minor | `v1.21.3` → `v1.22.0` | | google/cloud-sdk ([changelog](https://cloud.google.com/sdk/docs/release-notes)) |  | patch | `596.0.0` → `596.0.1` | | [kubernetes/kubernetes](https://redirect.github.com/kubernetes/kubernetes) |  | minor | `v1.37.4` → `v1.38.0` | | quay.io/cilium/cilium-envoy |  | patch | `v1.39.6-1797429936-be3ad306cce229ce1db92133f22896ce20ebaae8` → `v1.39.6-1798030650-7e137f9073d22514d9eae45fde868fc9830f74e1` | | quay.io/cilium/cilium-envoy | stage | patch | `v1.39.6-1797429936-be3ad306cce229ce1db92133f22896ce20ebaae8` → `v1.39.6-1798030650-7e137f9073d22514d9eae45fde868fc9830f74e1` |  ---  ### Release Notes  <details> <summary>cert-manager/cert-manager</summary>  ### [`v1.22.0`](https://redirect.github.com/cert-manager/cert-manager/releases/tag/v1.22.0)  [Compare Source](https://redirect.github.com/cert-manager/cert-manager/compare/v1.21.4...v1.22.0-beta.0)  cert-manager is the easiest way to automatically manage certificates in Kubernetes and OpenShift clusters.  cert-manager 1.22 changes the default ECDSA curve to P-384, adds alpha support for ML-DSA (post-quantum) private keys, and adds an experimental Helm option to use the external Vault issuer. It also gives you more control over ACME Renewal Information (ARI) and DNS-01 checks, and it validates Certificates and Issu
-
-- **Issue #50945** (2026-12-23): **hive: early return in reconciler metrics when metrics are disabled**
-  *Symptoms*: When reconciler metrics are disabled (which is the case by default), the existing code is still trying to maintain the various metrics even if those are disabled and allocates 5 times per reconciliation.  This number of allocations is relatively small but across many many reconciliation this can quickly adds up.  For instance, with the stock settings of the loadbalancer benchmark with 50k services and 10 iterations, it represents around 5M allocations or ~5% of the total allocations saved.  I used an LLM to dive into memory profiling out of the loadbalancer benchmark to try to reduce the allocation number (to optimize its performance since it would help both at the allocation time and the GC), and then triaged the finding/cleaned the code etc although in that specific case I didn't had to clean anything since it's pretty straightforward.
+- **Issue #50959** (2026-12-24): **loadbalancer/benchmark: add memory profiling and allocation stats**
+  *Symptoms*: This PR adds memory profiling and allocations number to the lb benchmark output. I am using this to track down/optimize the number of allocations (and I will send a few PRs related to that shortly!).  See each individual commits for a bit more details on the actual implementation
   **Post-Mortem & Fix Analysis**:
   > /test
-  > /test
+
+- **Issue #50958** (2026-12-23): **chore(deps): update auto-merge-trusted-deps (v1.20)**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [cert-manager/cert-manager](https://redirect.github.com/cert-manager/cert-manager) |  | minor | `v1.21.3` → `v1.22.0` | | google/cloud-sdk ([changelog](https://cloud.google.com/sdk/docs/release-notes)) |  | patch | `596.0.0` → `596.0.1` | | [kubernetes/kubernetes](https://redirect.github.com/kubernetes/kubernetes) |  | minor | `v1.37.4` → `v1.38.0` | | quay.io/cilium/cilium-envoy |  | patch | `v1.39.6-1797429936-be3ad306cce229ce1db92133f22896ce20ebaae8` → `v1.39.6-1798030650-7e137f9073d22514d9eae45fde868fc9830f74e1` | | quay.io/cilium/cilium-envoy | stage | patch | `v1.39.6-1797429936-be3ad306cce229ce1db92133f22896ce20ebaae8` → `v1.39.6-1798030650-7e137f9073d22514d9eae45fde868fc9830f74e1` |  ---  ### Release Notes  <details> <summary>cert-manager/cert-manager</summary>  ### [`v1.22.0`](https://redirect.github.com/cert-manager/cert-manager/releases/tag/v1.22.0)  [Compare Source](https://redirect.github.com/cert-manager/cert-manager/compare/v1.21.4...v1.22.0-beta.0)  cert-manager is the easiest way to automatically manage certificates in Kubernetes and OpenShift clusters.  cert-manager 1.22 changes the default ECDSA curve to P-384, adds alpha support for ML-DSA (post-quantum) private keys, and adds an experimental Helm option to use the external Vault issuer. It also gives you more control over ACME Renewal Information (ARI) and DNS-01 checks, and it validates Certificates and Issu
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1312,61 +1311,191 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `852d029d` (2026-12-12)
-**Commit Message**: cilium-dbg: fix setHostPrefix typo in install-cni-binaries test
+### Incident Patch 1: `7bd7b9bd` (2026-12-21)
+**Commit Message**: cilium-cli: use longest prefix matching for hybrid subnet groups
 
-The test table's field for setting the HOST_PREFIX environment variable
-was named setHostPrefx. Rename it; no functional change.
+SameSubnet returned true as soon as both addresses matched a broad
+prefix, even when a more specific prefix assigned one to another group.
+This made hybrid encryption connectivity-test expectations disagree
+with the kernel's LPM lookup.
 
-Signed-off-by: Will Murnane <[REDACTED_EMAIL]>
+Use the existing CIDR trie to resolve each address before comparing its
+group. Retain focused regression tests for overlaps, duplicate prefixes,
+and unmatched addresses.
 
-**File**: `cilium-dbg/cmd/install_cni_binaries_test.go` (modified, +10/-10)
+Fixes: b584d8e02aca ("connectivity-test: add support for hybrid routing in encryption tests")
+AIL: 4
+Signed-off-by: Potato <[REDACTED_EMAIL]>
+
+**File**: `cilium-cli/utils/features/utils.go` (modified, +6/-11)
 ```diff
-@@ -28,25 +28,25 @@ const (
+@@ -6,6 +6,7 @@ package features
+ import (
+ 	"net/netip"
  
- func TestCniBinDirFromEnv(t *testing.T) {
- 	tests := []struct {
--		name         string
--		cniDir       string
--		setCniDir    bool
--		hostPrefix   string
--		setHostPrefx bool
--		expected     string
-+		name          string
-+		cniDir        string
-+		setCniDir     bool
-+		hostPrefix    string
-+		setHostPrefix bool
-+		expected      string
- 	}{
- 		{name: "default", expected: "/host/opt/cni/bin"},
- 		{name: "cni_dir", cniDir: "/custom/cni", setCniDir: true, expected: "/custom/cni/bin"},
--		{name: "cni_dir wins over host_prefix", cniDir: "/custom/cni", setCniDir: true, hostPrefix: "/hp", setHostPrefx: true, expected: "/custom/cni/bin"},
--		{name: "host_prefix", hostPrefix: "/hp", setHostPrefx: true, expected: "/hp/opt/cni/bin"},
--		{name: "empty values fall back to default", cniDir: "", setCniDir: true, hostPrefix: "", setHostPrefx: true, expected: "/host/opt/cni/bin"},
-+		{name: "cni_dir wins over host_prefix", cniDir: "/custom/cni", setCniDir: true, hostPrefix: "/hp", setHostPrefix: true, expected: "/custom/cni/bin"},
-+		{name: "host_prefix", hostPrefix: "/hp", setHostPrefix: true, expected: "/hp/opt/cni/bin"},
-+		{name: "empty values fall back to default", cniDir: "", setCniDir: true, hostPrefix: "", setHostPrefix: true, expected: "/host/opt/cni/bin"},
++	"github.com/cilium/cilium/pkg/container/bitlpm"
+ 	"github.com/cilium/cilium/pkg/subnet/topology"
+ )
+ 
+@@ -135,18 +136,12 @@ func SameSubnet(ip1, ip2, topologyStr string) bool {
+ 		return false
  	}
- 	for _, tt := range tests {
- 		t.Run(tt.name, func(t *testing.T) {
- 			if tt.setCniDir {
- 				t.Setenv(envCNIPath, tt.cniDir)
- 			}
--			if tt.setHostPrefx {
-+			if tt.setHostPrefix {
- 				t.Setenv(envHostPrefix, tt.hostPrefix)
- 			}
- 			require.Equal(t, tt.expected, cniBinDirFromEnv())
+ 
+-	var group1, group2 uint32
++	trie := bitlpm.NewCIDRTrie[uint32]()
+ 	for _, entry := range entries {
+-		if entry.Key.Contains(parsedIP1) {
+-			group1 = entry.Value
+-		}
+-		if entry.Key.Contains(parsedIP2) {
+-			group2 = entry.Value
+-		}
+-		if group1 != 0 && group1 == group2 {
+-			return true
+-		}
++		trie.Upsert(entry.Key, entry.Value)
+ 	}
+ 
+-	return false
++	_, group1, ok1 := trie.LongestPrefixMatch(parsedIP1)
++	_, group2, ok2 := trie.LongestPrefixMatch(parsedIP2)
++	return ok1 && ok2 && group1 == group2
+ }
+```
+
+**File**: `cilium-cli/utils/features/utils_test.go` (modified, +49/-0)
+```diff
+@@ -64,6 +64,55 @@ func TestSameSubnet(t *testing.T) {
+ 		topology string
+ 		expected bool
+ 	}{
++		{
++			name:     "overlap IPv4 broad first",
++			ip1:      "10.1.1.1",
++			ip2:      "10.2.1.1",
++			topology: "10.0.0.0/8;10.1.0.0/16",
++			expected: false,
++		},
++		{
++			name:     "overlap IPv4 both addresses resolve to the same narrower group",
++			ip1:      "10.1.1.1",
++			ip2:      "10.1.2.1",
++			topology: "10.0.0.0/8;10.1.0.0/16",
++			expected: true,
++		},
++		{
++			name:     "IPv4 default prefix",
++			ip1:      "10.1.1.1",
++			ip2:      "192.168.1.1",
++			topology: "0.0.0.0/0",
++			expected: true,
++		},
++		{
++			name:     "IPv6 default with exception",
++			ip1:      "fd00::1",
++			ip2:      "2001:db8::1",
++			topology: "::/0;fd00::/8",
++			expected: false,
++		},
++		{
++			name:     "repeated prefix last group wins",
++			ip1:      "10.1.1.1",
++			ip2:      "192.168.1.1",
++			topology: "10.0.0.0/8,192.168.0.0/16;10.0.0.0/8",
++			expected: false,
++		},
++		{
++			name:     "noncanonical prefix last group wins",
++			ip1:      "10.1.1.1",
++			ip2:      "192.168.1.1",
++			topology: "10.0.0.1/8,192.168.0.0/16;10.0.0.2/8",
++			expected: false,
++		},
++		{
++			name:     "neither address matches a configured prefix",
++			ip1:      "192.0.2.1",
++			ip2:      "198.51.100.1",
++			topology: "10.0.0.0/8",
++			expected: false,
++		},
+ 		{
+ 			name:     "empty topology",
+ 			ip1:      "10.0.0.1",
+```
+
+---
+
+### Incident Patch 2: `4b93d3be` (2026-12-18)
+**Commit Message**: loadbalancer/benchmark: add memory profiling
+
+In order to be able to optimize memory/allocation issues let's add a
+memory profile option similarly to the existing cpu profile one.
+
+Signed-off-by: Arthur Outhenin-Chalandre <[REDACTED_EMAIL]>
+
+**File**: `pkg/loadbalancer/benchmark/cmd/main.go` (modified, +13/-0)
+```diff
+@@ -7,6 +7,7 @@ import (
+ 	"flag"
+ 	"log/slog"
+ 	"os"
++	"runtime"
+ 	"runtime/pprof"
+ 
+ 	"github.com/cilium/cilium/pkg/loadbalancer"
+@@ -30,6 +31,7 @@ var reflectorWaitTime = flag.Duration("reflector-wait-time", loadbalancer.Defaul
+ 	"maximum time the loadbalancer reflector waits before emitting a partial event batch")
+ 
+ var cpuprofile = flag.String("cpuprofile", "", "write cpu profile to `file`")
++var memprofile = flag.String("memprofile", "", "write memory profile to `file`")
+ var loglevel = flag.String("log-level", "error", "log-level")
+ var validate = flag.Bool("validate", false, "validate results (load test rather than benchmark)")
+ 
+@@ -63,4 +65,15 @@ func main() {
+ 		LogLevel:                         level,
+ 		Validate:                         *validate,
+ 	})
++	if *memprofile != "" {
++		f, err := os.Create(*memprofile)
++		if err != nil {
++			logging.Fatal(slog.Default(), "could not create memory profile: ", err)
++		}
++		defer f.Close()
++		runtime.GC()
++		if err := pprof.WriteHeapProfile(f); err != nil {
++			logging.Fatal(slog.Default(), "could not write memory profile: ", err)
++		}
++	}
+ }
+```
+
+---
+
+### Incident Patch 3: `8090259e` (2026-12-11)
+**Commit Message**: datapath: downgrade foreign node IP log to debug
+
+Signed-off-by: Alex Castilio dos Santos <[REDACTED_EMAIL]>
+
+**File**: `pkg/datapath/linux/node_ids.go` (modified, +1/-1)
+```diff
+@@ -205,7 +205,7 @@ func (n *linuxNodeHandler) deallocateNodeIDLocked(nodeID uint16, nodeIPs map[str
+ 	for ip := range n.nodeIPsByIDs[nodeID] {
+ 		// Check that only IPs of this node had this node ID.
+ 		if _, isIPOfOldNode := nodeIPs[ip]; !isIPOfOldNode {
+-			n.log.Error("Found a foreign IP address with the ID of the current node",
++			n.log.Debug("Found a foreign IP address with the ID of the current node",
+ 				logfields.NodeName, nodeName,
+ 				logfields.IPAddr, ip,
+ 				logfields.NodeID, nodeID,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50959** (2026-12-24): loadbalancer/benchmark: add memory profiling and allocation stats (@MrFreezeex)
 - **PR #50958** (2026-12-23): chore(deps): update auto-merge-trusted-deps (v1.20) (@cilium-renovate[bot])
 - **PR #50945** (closed): hive: early return in reconciler metrics when metrics are disabled (@MrFreezeex)
 - **PR #50943** (2026-12-23): dpgen: pick up `bpf/*.o` instead of only `bpf/bpf_*.o` (@ti-mo)
 - **PR #50934** (2026-12-22): policy: keep Baseline tier when a Normal-tier Pass verdict is present (@nbusseneau)
 - **PR #50928** (closed): gateway-api: wait for L4 EPs before marking Gateways programmed (@mhofstetter)
-- **PR #50925** (2026-12-21): ci: capture Gateway API sysdumps before test cleanup (@mhofstetter)
 
 ---
 
@@ -1386,49 +1515,46 @@ Signed-off-by: Will Murnane <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cilium-dbg: fix setHostPrefix typo in install-cni-binaries test
+## X. cilium-cli: use longest prefix matching for hybrid subnet groups
 
 **RULE**:
-When implementing operations in `cilium-dbg/cmd/install_cni_binaries_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cilium-cli/utils/features/utils.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `852d029d`: cilium-dbg: fix setHostPrefix typo in install-cni-binaries test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7bd7b9bd`: cilium-cli: use longest prefix matching for hybrid subnet groups. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cilium-dbg/cmd/install_cni_binaries_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cilium-cli/utils/features/utils.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		name          string
-		cniDir        string
-		setCniDir     bool
-		hostPrefix    string
-		setHostPrefix bool
-		expected      string
-		{name: "cni_dir wins over host_prefix", cniDir: "/custom/cni", setCniDir: true, hostPrefix: "/hp", setHostPrefix: true, expected: "/custom/cni/bin"},
-		{name: "host_prefix", hostPrefix: "/hp", setHostPrefix: true, expected: "/hp/opt/cni/bin"},
-		{name: "empty values fall back to default", cniDir: "", setCniDir: true, hostPrefix: "", setHostPrefix: true, expected: "/host/opt/cni/bin"},
-			if tt.setHostPrefix {
+	"github.com/cilium/cilium/pkg/container/bitlpm"
+	trie := bitlpm.NewCIDRTrie[uint32]()
+		trie.Upsert(entry.Key, entry.Value)
+	_, group1, ok1 := trie.LongestPrefixMatch(parsedIP1)
+	_, group2, ok2 := trie.LongestPrefixMatch(parsedIP2)
+	return ok1 && ok2 && group1 == group2
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		name         string
-		cniDir       string
-		setCniDir    bool
-		hostPrefix   string
-		setHostPrefx bool
-		expected     string
-		{name: "cni_dir wins over host_prefix", cniDir: "/custom/cni", setCniDir: true, hostPrefix: "/hp", setHostPrefx: true, expected: "/custom/cni/bin"},
-		{name: "host_prefix", hostPrefix: "/hp", setHostPrefx: true, expected: "/hp/opt/cni/bin"},
-		{name: "empty values fall back to default", cniDir: "", setCniDir: true, hostPrefix: "", setHostPrefx: true, expected: "/host/opt/cni/bin"},
-			if tt.setHostPrefx {
+	var group1, group2 uint32
+		if entry.Key.Contains(parsedIP1) {
+			group1 = entry.Value
+		}
+		if entry.Key.Contains(parsedIP2) {
+			group2 = entry.Value
+		}
+		if group1 != 0 && group1 == group2 {
+			return true
+		}
+	return false
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `852d029d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7bd7b9bd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

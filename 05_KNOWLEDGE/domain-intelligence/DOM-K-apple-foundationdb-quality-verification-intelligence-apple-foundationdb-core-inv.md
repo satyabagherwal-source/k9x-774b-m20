@@ -4,24 +4,24 @@
 {
   "source_repository": "apple/foundationdb",
   "source_url": "https://github.com/apple/foundationdb",
-  "source_version": "da2067a3",
+  "source_version": "68018f47",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T22:44:17.154Z",
+  "timestamp": "2026-12-24T13:49:00.681Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apple-foundationdb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apple/foundationdb](https://github.com/apple/foundationdb) (Revision: `da2067a3`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T22:44:17.154Z`  
+> **Provenance**: Harvested from [apple/foundationdb](https://github.com/apple/foundationdb) (Revision: `68018f47`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T13:49:00.681Z`  
 > **Learning ID**: `learn-github-apple-foundationdb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apple/foundationdb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T22:44:14.240Z  
+> **Harvest Timestamp**: 2026-12-24T13:48:57.269Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: FoundationDB - the open source, distributed, transactional key-value store
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 16971 stars
+- **Stars / Engagement**: 16975 stars
 
 ---
 
@@ -1964,78 +1964,419 @@ constexpr std::string_view to_string(WaitState st) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `da2067a3` (2026-12-22)
-**Commit Message**: Go bindings: fix misaligned read of the string array in futureStringSlice (#14900)
+### Incident Patch 1: `307f42a0` (2026-12-04)
+**Commit Message**: Restart RYWDisable regression scenario on transient errors
 
-Co-authored-by: Michael Stack <[REDACTED_EMAIL]>
-
-**File**: `bindings/go/src/fdb/fdb_test.go` (modified, +27/-0)
+**File**: `fdbserver/workloads/RYWDisable.cpp` (modified, +97/-89)
 ```diff
-@@ -25,6 +25,7 @@ package fdb_test
- import (
- 	"fmt"
- 	"os"
-+	"strings"
- 	"testing"
+@@ -48,110 +48,118 @@ struct RYWDisableWorkload : TestWorkload {
+ 	// Regression test for #14478: a getKey that runs past the end of the user keyspace must not conflict with
+ 	// system key writes, but writes in the user keyspace must still conflict.
+ 	Future<Void> getKeyConflictTest(Database cx) {
+-		{
+-			// Restart the scenario if the reader's commit outcome is unknown, since every attempt needs a clean user
+-			// keyspace. A definite conflict means the regression is back, so it is not retried.
+-			while (true) {
+-				while (true) {
++		// Every attempt needs a clean user keyspace, so any error other than the conflict under test makes the
++		// attempt inconclusive. Restart the whole scenario with fresh transactions instead; this also covers the
++		// reader failing with transaction_too_old or commit_unknown_result.
++		while (true) {
++			try {
++				{
+ 					ReadYourWritesTransaction clearTr(cx);
+-					Error err;
+-					try {
+-						clearTr.clear(normalKeys);
+-						co_await clearTr.commit();
+-						break;
+-					} catch (Error& e) {
+-						err = e;
++					while (true) {
++						Error err;
++						try {
++							clearTr.clear(normalKeys);
++							co_await clearTr.commit();
++							break;
++						} catch (Error& e) {
++							err = e;
++						}
++						co_await clearTr.onError(err);
+ 					}
+-					co_await clearTr.onError(err);
+-				}
+-
+-				ReadYourWritesTransaction reader(cx);
+-				reader.setOption(FDBTransactionOptions::READ_YOUR_WRITES_DISABLE);
+-				Key key = co_await reader.getKey(firstGreaterOrEqual(""_sr));
+-				ASSERT(key == normalKeys.end);
+-				reader.set("rywdisable/test-key"_sr, ""_sr);
  
- 	"github.com/apple/foundationdb/bindings/go/src/fdb"
-@@ -431,3 +432,29 @@ func ExampleDatabase_GetClientStatus() {
+-				ReadYourWritesTransaction systemWriter(cx);
+-				while (true) {
+-					Error err;
+-					try {
+-						// ACCESS_SYSTEM_KEYS is not a persistent option, so onError drops it.
+-						systemWriter.setOption(FDBTransactionOptions::ACCESS_SYSTEM_KEYS);
+-						systemWriter.set("\xff\x02/rywdisable-test"_sr, ""_sr);
+-						co_await systemWriter.commit();
+-						break;
+-					} catch (Error& e) {
+-						err = e;
++					ReadYourWritesTransaction reader(cx);
++					reader.setOption(FDBTransactionOptions::READ_YOUR_WRITES_DISABLE);
++					Key key = co_await reader.getKey(firstGreaterOrEqual(""_sr));
++					ASSERT(key == normalKeys.end);
++					reader.set("rywdisable/test-key"_sr, ""_sr);
++
++					ReadYourWritesTransaction systemWriter(cx);
++					while (true) {
++						Error err;
++						try {
++							// ACCESS_SYSTEM_KEYS is not a persistent option, so onError drops it.
++							systemWriter.setOption(FDBTransactionOptions::ACCESS_SYSTEM_KEYS);
++							systemWriter.set("\xff\x02/rywdisable-test"_sr, ""_sr);
++							co_await systemWriter.commit();
++							break;
++						} catch (Error& e) {
++							err = e;
++						}
++						co_await systemWriter.onError(err);
+ 					}
+-					co_await systemWriter.onError(err);
+-				}
  
- 	// Output:
- }
-+
-+// The client returns the address array unaligned, which used to fail the race
-+// detector's pointer checks.
-+func TestLocalityGetAddressesForKey(t *testing.T) {
-+	fdb.MustAPIVersion(API_VERSION)
-+	db := fdb.MustOpenDefault()
-+
-+	_, err := db.Transact(func(tr fdb.Transaction) (interface{}, error) {
-+		addresses, err := tr.LocalityGetAddressesForKey(fdb.Key("locality")).Get()
-+		if err != nil {
-+			return nil, err
-+		}
-+		if len(addresses) == 0 {
-+			t.Error("expected at least one address")
-+		}
-+		for _, address := range addresses {
-+			if !strings.Contains(address, ".") {
-+				t.Errorf("unexpected address %q", address)
-+			}
-+		}
-+		return nil, nil
-+	})
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+}
+-				try {
++					// A conflict here is the regression the test guards against, so it must fail rather than
++					// restart. The outer catch rethrows not_committed for exactly that reason.
+ 					co_await reader.commit();
+-					break;
+-				} catch (Error& e) {
+-					if (e.code() != error_code_commit_unknown_result) {
+-						throw;
+-					}
+-				}
+-			}
+ 
+-			ReadYourWritesTransaction cleanup(cx);
+-			while (true) {
+-				Error err;
+-				try {
+-					cleanup.setOption(FDBTransactionOptions::ACCESS_SYSTEM_KEYS);
+-					cleanup.clear("\xff\x02/rywdisable-test"_sr);
+-					co_await cleanup.commit();
+-					break;
+-				} catch (Error& e) {
+-					err = e;
++					ReadYourWritesTransaction cleanup(cx);
++					while (true) {
++						Error err;
++						try {
++							cleanup.setOption(FDBTransactionOptions::ACCESS_SYSTEM_KEYS);
++							cleanup.clear("\xff\x02/rywdisable-test"_sr);
++							co_await cleanup.commit();
++							break;
++						} catch (Error& e) {
++							err = e;
++						}
++						co_await cleanup.onError(err);
++					}
+ 				}
+-				co_await cleanup.onError(err);
+-			}
+-		}
+ 
+-		while (true) {
+-			ReadYourWritesTransaction clearAgain(cx);
+-			Error err;
+-			try {
+-				clearAgain.clear(normalKeys);
+-				co_await clearAgain.commit();
+-				break;
+-			} catch (Error& e) {
+-				err = e;
+-			}
+-			co_await clearAgain.onError(err);
+-		}
++				{
++					ReadYourWritesTransaction clearAgain(cx);
++					while (true) {
++						Error err;
++						try {
++							clearAgain.clear(normalKeys);
++							co_await clearAgain.commit();
++							break;
++						} catch (Error& e) {
++							err = e;
++						}
++						co_await clearAgain.onError(err);
++					}
+ 
+-		{
+-			ReadYourWritesTransaction reader(cx);
+-			reader.setOption(FDBTransactionOptions::READ_YOUR_WRITES_DISABLE);
+-			Key key = co_await reader.getKey(firstGreaterOrEqual(""_sr));
+-			ASSERT(key == normalKeys.end);
+-			reader.set("rywdisable/test-key"_sr, ""_sr);
++					ReadYourWritesTransaction reader(cx);
++					reader.setOption(FDBTransactionOptions::READ_YOUR_WRITES_DISABLE);
++					Key key = co_await reader.getKey(firstGreaterOrEqual(""_sr));
++					ASSERT(key == normalKeys.end);
++					reader.set("rywdisable/test-key
 ```
 
-**File**: `bindings/go/src/fdb/futures.go` (modified, +5/-1)
+---
+
+### Incident Patch 2: `85c6eec6` (2026-12-03)
+**Commit Message**: Retry RYWDisable regression test transactions
+
+**File**: `fdbserver/workloads/RYWDisable.cpp` (modified, +79/-22)
 ```diff
-@@ -449,8 +449,12 @@ func (f *futureStringSlice) Get() ([]string, error) {
+@@ -48,33 +48,81 @@ struct RYWDisableWorkload : TestWorkload {
+ 	// Regression test for #14478: a getKey that runs past the end of the user keyspace must not conflict with
+ 	// system key writes, but writes in the user keyspace must still conflict.
+ 	Future<Void> getKeyConflictTest(Database cx) {
+-		ReadYourWritesTransaction clearTr(cx);
+-		clearTr.clear(normalKeys);
+-		co_await clearTr.commit();
+-
+ 		{
+-			ReadYourWritesTransaction reader(cx);
+-			reader.setOption(FDBTransactionOptions::READ_YOUR_WRITES_DISABLE);
+-			Key key = co_await reader.getKey(firstGreaterOrEqual(""_sr));
+-			ASSERT(key == normalKeys.end);
+-			reader.set("rywdisable/test-key"_sr, ""_sr);
++			// Restart the scenario if the reader's commit outcome is unknown, since every attempt needs a clean user
++			// keyspace. A definite conflict means the regression is back, so it is not retried.
++			while (true) {
++				while (true) {
++					ReadYourWritesTransaction clearTr(cx);
++					Error err;
++					try {
++						clearTr.clear(normalKeys);
++						co_await clearTr.commit();
++						break;
++					} catch (Error& e) {
++						err = e;
++					}
++					co_await clearTr.onError(err);
++				}
++
++				ReadYourWritesTransaction reader(cx);
++				reader.setOption(FDBTransactionOptions::READ_YOUR_WRITES_DISABLE);
++				Key key = co_await reader.getKey(firstGreaterOrEqual(""_sr));
++				ASSERT(key == normalKeys.end);
++				reader.set("rywdisable/test-key"_sr, ""_sr);
  
- 	ret := make([]string, int(count))
+-			ReadYourWritesTransaction systemWriter(cx);
+-			systemWriter.setOption(FDBTransactionOptions::ACCESS_SYSTEM_KEYS);
+-			systemWriter.set("\xff\x02/rywdisable-test"_sr, ""_sr);
+-			co_await systemWriter.commit();
++				ReadYourWritesTransaction systemWriter(cx);
++				while (true) {
++					Error err;
++					try {
++						// ACCESS_SYSTEM_KEYS is not a persistent option, so onError drops it.
++						systemWriter.setOption(FDBTransactionOptions::ACCESS_SYSTEM_KEYS);
++						systemWriter.set("\xff\x02/rywdisable-test"_sr, ""_sr);
++						co_await systemWriter.commit();
++						break;
++					} catch (Error& e) {
++						err = e;
++					}
++					co_await systemWriter.onError(err);
++				}
  
-+	// The C client does not align this array for pointers, so copy each element
-+	// into an aligned variable before using it.
-+	var str *C.char
- 	for i := 0; i < int(count); i++ {
--		ret[i] = C.GoString((*C.char)(*(**C.char)(unsafe.Pointer(uintptr(unsafe.Pointer(strings)) + uintptr(i*8)))))
-+		C.memcpy(unsafe.Pointer(&str), unsafe.Pointer(uintptr(unsafe.Pointer(strings))+uintptr(i)*unsafe.Sizeof(str)), C.size_t(unsafe.Sizeof(str)))
-+		ret[i] = C.GoString(str)
+-			co_await reader.commit();
++				try {
++					co_await reader.commit();
++					break;
++				} catch (Error& e) {
++					if (e.code() != error_code_commit_unknown_result) {
++						throw;
++					}
++				}
++			}
+ 
+ 			ReadYourWritesTransaction cleanup(cx);
+-			cleanup.setOption(FDBTransactionOptions::ACCESS_SYSTEM_KEYS);
+-			cleanup.clear("\xff\x02/rywdisable-test"_sr);
+-			co_await cleanup.commit();
++			while (true) {
++				Error err;
++				try {
++					cleanup.setOption(FDBTransactionOptions::ACCESS_SYSTEM_KEYS);
++					cleanup.clear("\xff\x02/rywdisable-test"_sr);
++					co_await cleanup.commit();
++					break;
++				} catch (Error& e) {
++					err = e;
++				}
++				co_await cleanup.onError(err);
++			}
+ 		}
+ 
+-		ReadYourWritesTransaction clearAgain(cx);
+-		clearAgain.clear(normalKeys);
+-		co_await clearAgain.commit();
++		while (true) {
++			ReadYourWritesTransaction clearAgain(cx);
++			Error err;
++			try {
++				clearAgain.clear(normalKeys);
++				co_await clearAgain.commit();
++				break;
++			} catch (Error& e) {
++				err = e;
++			}
++			co_await clearAgain.onError(err);
++		}
+ 
+ 		{
+ 			ReadYourWritesTransaction reader(cx);
+@@ -84,8 +132,17 @@ struct RYWDisableWorkload : TestWorkload {
+ 			reader.set("rywdisable/test-key"_sr, ""_sr);
+ 
+ 			ReadYourWritesTransaction writer(cx);
+-			writer.set("rywdisable/other-key"_sr, ""_sr);
+-			co_await writer.commit();
++			while (true) {
++				Error err;
++				try {
++					writer.set("rywdisable/other-key"_sr, ""_sr);
++					co_await writer.commit();
++					break;
++				} catch (Error& e) {
++					err = e;
++				}
++				co_await writer.onError(err);
++			}
+ 
+ 			bool committed = true;
+ 			try {
+```
+
+---
+
+### Incident Patch 3: `07fe2387` (2026-11-11)
+**Commit Message**: Read-your-writes: fix spurious getKey conflicts with system keys
+
+**File**: `fdbclient/ReadYourWrites.cpp` (modified, +20/-2)
+```diff
+@@ -188,9 +188,27 @@ class RYWImpl {
  	}
  
- 	return ret, nil
+ 	static Future<Key> readThrough(ReadYourWritesTransaction* ryw, GetKeyReq read, Snapshot snapshot) {
+-		Key key = co_await ryw->tr.getKey(read.key, snapshot);
++		// Read as a snapshot so the underlying transaction doesn't derive a conflict range from a result that we may
++		// clip below. getKey can run past the end of the user keyspace, and that range would cover system keys the
++		// transaction cannot observe.
++		Key key = co_await ryw->tr.getKey(read.key, Snapshot::True);
+ 		if (ryw->getMaxReadKey() < key)
+-			co_return ryw->getMaxReadKey(); // Filter out results in the system keys if they are not accessible
++			key = ryw->getMaxReadKey(); // Filter out results in the system keys if they are not accessible
++
++		if (!snapshot) {
++			KeyRangeRef range;
++			if (read.key.offset <= 0) {
++				range = KeyRangeRef(key,
++				                    read.key.orEqual ? keyAfter(read.key.getKey(), ryw->arena)
++				                                     : KeyRef(ryw->arena, read.key.getKey()));
++			} else {
++				range = KeyRangeRef(read.key.orEqual ? keyAfter(read.key.getKey(), ryw->arena)
++				                                     : KeyRef(ryw->arena, read.key.getKey()),
++				                    keyAfter(key, ryw->arena));
++			}
++			if (!range.empty())
++				ryw->tr.addReadConflictRange(range);
++		}
+ 		co_return key;
+ 	}
+ 
+```
+
+**File**: `fdbserver/workloads/RYWDisable.cpp` (modified, +56/-0)
+```diff
+@@ -21,6 +21,7 @@
+ #include "fdbclient/NativeAPI.h"
+ #include "fdbserver/core/TesterInterface.h"
+ #include "fdbclient/ReadYourWrites.h"
++#include "fdbclient/SystemData.h"
+ #include "fdbserver/tester/workloads.h"
+ 
+ struct RYWDisableWorkload : TestWorkload {
+@@ -44,7 +45,62 @@ struct RYWDisableWorkload : TestWorkload {
+ 		return Void();
+ 	}
+ 
++	// Regression test for #14478: a getKey that runs past the end of the user keyspace must not conflict with
++	// system key writes, but writes in the user keyspace must still conflict.
++	Future<Void> getKeyConflictTest(Database cx) {
++		ReadYourWritesTransaction clearTr(cx);
++		clearTr.clear(normalKeys);
++		co_await clearTr.commit();
++
++		{
++			ReadYourWritesTransaction reader(cx);
++			reader.setOption(FDBTransactionOptions::READ_YOUR_WRITES_DISABLE);
++			Key key = co_await reader.getKey(firstGreaterOrEqual(""_sr));
++			ASSERT(key == normalKeys.end);
++			reader.set("rywdisable/test-key"_sr, ""_sr);
++
++			ReadYourWritesTransaction systemWriter(cx);
++			systemWriter.setOption(FDBTransactionOptions::ACCESS_SYSTEM_KEYS);
++			systemWriter.set("\xff\x02/rywdisable-test"_sr, ""_sr);
++			co_await systemWriter.commit();
++
++			co_await reader.commit();
++
++			ReadYourWritesTransaction cleanup(cx);
++			cleanup.setOption(FDBTransactionOptions::ACCESS_SYSTEM_KEYS);
++			cleanup.clear("\xff\x02/rywdisable-test"_sr);
++			co_await cleanup.commit();
++		}
++
++		ReadYourWritesTransaction clearAgain(cx);
++		clearAgain.clear(normalKeys);
++		co_await clearAgain.commit();
++
++		{
++			ReadYourWritesTransaction reader(cx);
++			reader.setOption(FDBTransactionOptions::READ_YOUR_WRITES_DISABLE);
++			Key key = co_await reader.getKey(firstGreaterOrEqual(""_sr));
++			ASSERT(key == normalKeys.end);
++			reader.set("rywdisable/test-key"_sr, ""_sr);
++
++			ReadYourWritesTransaction writer(cx);
++			writer.set("rywdisable/other-key"_sr, ""_sr);
++			co_await writer.commit();
++
++			bool committed = true;
++			try {
++				co_await reader.commit();
++			} catch (Error& e) {
++				committed = false;
++				ASSERT(e.code() == error_code_not_committed);
++			}
++			ASSERT(!committed);
++		}
++	}
++
+ 	Future<Void> _start(Database cx) {
++		co_await getKeyConflictTest(cx);
++
+ 		double testStart = now();
+ 
+ 		while (true) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14928** (closed): [release-7.4] Restore range files with one clear per transaction, and skip it when the span is empty (@nos-a)
+- **PR #14927** (closed): [release-7.4] Stop audit tasks that outlive their audit or their data distributor (@nos-a)
+- **PR #14926** (closed): [release-7.4] Add CompareBackups workload for dual-backup validation (@nos-a)
+- **PR #14925** (closed): [release-7.4] Make the validate_restore audit retry transient reads and compare through a common boundary (@nos-a)
+- **PR #14910** (2026-12-22): bindings/python: fix tuple tests for python3 (@HugeFanOfElon)
 - **PR #14909** (2026-12-21): [release-8.0] DD: disable the periodic location metadata audit by default (@akshay-v-kaushik)
-- **PR #14900** (2026-12-22): Go bindings: fix misaligned read of the string array in futureStringSlice (@stevenk05)
-- **PR #14885** (2026-12-18): Check for a null boundary verifier in the Redwood btree unit test (@jmslocum16)
-- **PR #14884** (2026-12-22): [release-8.0] Backport #14883: Write TraceEvents before co_await where coroutine conversions delayed them (@sburkule1)
-- **PR #14883** (2026-12-17): Write TraceEvents before co_await where coroutine conversions delayed them (@sburkule1)
-- **PR #14880** (2026-12-18): Correct the Java getMappedRange transaction requirements (@arnav-ag)
 
 ---
 
@@ -2055,57 +2396,99 @@ Co-authored-by: Michael Stack <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Go bindings: fix misaligned read of the string array in futureStringSlice
+## X. Restart RYWDisable regression scenario on transient errors
 
 **RULE**:
-When implementing operations in `bindings/go/src/fdb/fdb_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fdbserver/workloads/RYWDisable.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `da2067a3`: Go bindings: fix misaligned read of the string array in futureStringSlice. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `307f42a0`: Restart RYWDisable regression scenario on transient errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `bindings/go/src/fdb/fdb_test.go`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `fdbserver/workloads/RYWDisable.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-	"strings"
+		// Every attempt needs a clean user keyspace, so any error other than the conflict under test makes the
+		// attempt inconclusive. Restart the whole scenario with fresh transactions instead; this also covers the
+		// reader failing with transaction_too_old or commit_unknown_result.
+		while (true) {
+			try {
+				{
+					while (true) {
+						Error err;
+						try {
+							clearTr.clear(normalKeys);
+							co_await clearTr.commit();
+							break;
+						} catch (Error& e) {
+							err = e;
+						}
+						co_await clearTr.onError(err);
+					ReadYourWritesTransaction reader(cx);
+					reader.setOption(FDBTransactionOptions::READ_YOUR_WRITES_DISABLE);
+					Key key = co_await reader.getKey(firstGreaterOrEqual(""_sr));
+					ASSERT(key == normalKeys.end);
+					reader.set("rywdisable/test-key"_sr, ""_sr);
 
-// The client returns the address array unaligned, which used to fail the race
-// detector's pointer checks.
-func TestLocalityGetAddressesForKey(t *testing.T) {
-	fdb.MustAPIVersion(API_VERSION)
-	db := fdb.MustOpenDefault()
-
-	_, err := db.Transact(func(tr fdb.Transaction) (interface{}, error) {
-		addresses, err := tr.LocalityGetAddressesForKey(fdb.Key("locality")).Get()
-		if err != nil {
-			return nil, err
-		}
-		if len(addresses) == 0 {
-			t.Error("expected at least one address")
-		}
-		for _, address := range addresses {
-			if !strings.Contains(address, ".") {
-				t.Errorf("unexpected address %q", address)
-			}
-		}
-		return nil, nil
-	})
-	if err != nil {
-		t.Fatal(err)
-	}
-}
+					ReadYourWritesTransaction systemWriter(cx);
+					while (true) {
+						Error err;
+						try {
+							// ACCESS_SYSTEM_KEYS is not a persistent option, so onError drops it.
+							systemWriter.setOption(FDBTransactionOptions::ACCESS_SYSTEM_KEYS);
+							systemWriter.set("\xff\x02/rywdisable-test"_sr, ""_sr);
+							co_await systemWriter.commit();
+							break;
+						} catch (Error& e) {
+		
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+		{
+			// Restart the scenario if the reader's commit outcome is unknown, since every attempt needs a clean user
+			// keyspace. A definite conflict means the regression is back, so it is not retried.
+			while (true) {
+				while (true) {
+					Error err;
+					try {
+						clearTr.clear(normalKeys);
+						co_await clearTr.commit();
+						break;
+					} catch (Error& e) {
+						err = e;
+					co_await clearTr.onError(err);
+				}
+
+				ReadYourWritesTransaction reader(cx);
+				reader.setOption(FDBTransactionOptions::READ_YOUR_WRITES_DISABLE);
+				Key key = co_await reader.getKey(firstGreaterOrEqual(""_sr));
+				ASSERT(key == normalKeys.end);
+				reader.set("rywdisable/test-key"_sr, ""_sr);
+				ReadYourWritesTransaction systemWriter(cx);
+				while (true) {
+					Error err;
+					try {
+						// ACCESS_SYSTEM_KEYS is not a persistent option, so onError drops it.
+						systemWriter.setOption(FDBTransactionOptions::ACCESS_SYSTEM_KEYS);
+						systemWriter.set("\xff\x02/rywdisable-test"_sr, ""_sr);
+						co_await systemWriter.commit();
+						break;
+					} catch (Error& e) {
+						err = e;
+					co_await systemWriter.onError(err);
+				}
+				try {
+					break;
+				} catch (Error& e) {
+					if (e.code()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `da2067a3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `307f42a0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -21608,3 +21608,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw` | `https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | `hf-infatos` | Multi-dimensional audit evidence | 2026-12-24T13:23:30.388Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `198e9459` | Multi-dimensional audit evidence | 2026-12-24T13:23:44.954Z |
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `cd6a13b7` | Multi-dimensional audit evidence | 2026-12-24T13:23:46.973Z |
+| `learn-huggingface-pablodawson-minimax-h3-360-orbit-lora` | `https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA` | `hf-pabloda` | Multi-dimensional audit evidence | 2026-12-24T13:48:44.016Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `7fd225f7` | Multi-dimensional audit evidence | 2026-12-24T13:48:58.058Z |
+| `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `68018f47` | Multi-dimensional audit evidence | 2026-12-24T13:49:00.113Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `15d47d90` | Multi-dimensional audit evidence | 2026-12-24T13:49:01.573Z |

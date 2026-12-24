@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA",
   "source_version": "hf-pablodawson-minimax-h3-360-orbit-lora",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T00:24:36.811Z",
+  "timestamp": "2026-12-24T13:48:44.573Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pablodawson/MiniMax-H3-360-Orbit-LoRA](https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA) (Revision: `hf-pabloda`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T00:24:36.811Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T13:48:44.573Z`  
 > **Learning ID**: `learn-huggingface-pablodawson-minimax-h3-360-orbit-lora`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA](https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T00:24:35.391Z  
+> **Harvest Timestamp**: 2026-12-24T13:48:42.812Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-video
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 21440 downloads | 580 likes
+- **Stars / Engagement**: 20656 downloads | 588 likes
 
 ---
 

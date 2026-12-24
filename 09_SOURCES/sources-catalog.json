@@ -1065,8 +1065,8 @@
     "sourceUrl": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA",
     "sourceVersion": "hf-pablodawson-minimax-h3-360-orbit-lora",
     "license": "Open-Source",
-    "contentHash": "f944d25b559704af1607225c3a5622fd4498a09cb9d6901b0063e6a704d3885c",
-    "lastHarvestedAt": "2026-12-19T15:35:58.600Z",
+    "contentHash": "d8d3a87d8cd8d8f522ebba0bde398d53afbc84bc0981102e1a7b0b01be53948e",
+    "lastHarvestedAt": "2026-12-24T13:48:44.016Z",
     "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora"
   },
   "hf-venastine-research-xing4.0-29b-a4b-gguf": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "1431f4ea",
+    "sourceVersion": "15d47d90",
     "license": "NOASSERTION",
-    "contentHash": "16c3909468007e42ad23d4bcaebd58307c0265a74995f605e57e0d443e7b9279",
-    "lastHarvestedAt": "2026-12-24T03:30:23.495Z",
+    "contentHash": "90dc0bc4152758888f41c421edb56a72fa6742216d6d47c8bcbd444dcbf53ff7",
+    "lastHarvestedAt": "2026-12-24T13:49:01.573Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "c3a409a6",
+    "sourceVersion": "7fd225f7",
     "license": "Apache-2.0",
-    "contentHash": "55c8cb5870e88ccc9055b5f3952dcacfb9f96cb1696fe8b0e98f01e922cf87da",
-    "lastHarvestedAt": "2026-12-24T04:32:39.217Z",
+    "contentHash": "456741ac20732df0d3e202e1d36c1abde285a33e1398cbcd88e3d6100096cce3",
+    "lastHarvestedAt": "2026-12-24T13:48:58.058Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -4973,10 +4973,10 @@
     "repository": "apple/foundationdb",
     "platform": "github",
     "sourceUrl": "https://github.com/apple/foundationdb",
-    "sourceVersion": "da2067a3",
+    "sourceVersion": "68018f47",
     "license": "Apache-2.0",
-    "contentHash": "21520803d567847a3adaa1de92e44de31d2ed20f802f521f2142125f8d6434c6",
-    "lastHarvestedAt": "2026-12-22T22:44:16.649Z",
+    "contentHash": "50cdf5ecef77460ed2c77fea78f7c906d7f4964e1a48452478d5710f49588d9f",
+    "lastHarvestedAt": "2026-12-24T13:49:00.113Z",
     "learningId": "learn-github-apple-foundationdb"
   },
   "kucherenko-jscpd": {
