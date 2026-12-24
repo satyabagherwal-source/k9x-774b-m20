@@ -21633,3 +21633,7 @@
 | `CYCLE-20261224-UQYZ` | `2026-12-24T18:16:18.443Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15788` | Yes (`9c488306...`) |
 | `CYCLE-20261224-USMV` | `2026-12-24T18:16:20.599Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15789` | Yes (`c8fe6f62...`) |
 | `CYCLE-20261224-FB7P` | `2026-12-24T18:32:17.797Z` | `google/gemma-4-31B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-31b-it-learnings.md` | Yes (`196052ae...`) |
+| `CYCLE-20261224-1AD0` | `2026-12-24T18:49:23.124Z` | `sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings.md` | Yes (`ee91250e...`) |
+| `CYCLE-20261224-1GR5` | `2026-12-24T18:49:31.409Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15790` | Yes (`e457889d...`) |
+| `CYCLE-20261224-1ID7` | `2026-12-24T18:49:33.499Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15638` | Yes (`87dca3a2...`) |
+| `CYCLE-20261224-1MC0` | `2026-12-24T18:49:38.640Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15791` | Yes (`cd2be865...`) |

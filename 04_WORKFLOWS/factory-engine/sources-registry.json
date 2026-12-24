@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-24T17:47:50.956Z",
+    "lastChecked": "2026-12-24T18:49:34.697Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-24T17:47:50.956Z"
+    "lastVerified": "2026-12-24T18:49:34.697Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T18:32:29.012Z",
-    "lastVerified": "2026-12-24T18:32:29.012Z",
+    "lastChecked": "2026-12-24T18:49:43.330Z",
+    "lastVerified": "2026-12-24T18:49:43.330Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -905,9 +905,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-24T09:36:38.484Z",
+    "lastChecked": "2026-12-24T18:49:29.473Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-24T09:36:38.484Z"
+    "lastVerified": "2026-12-24T18:49:29.473Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -6013,5 +6013,80 @@
     "lastChecked": "2026-12-24T18:32:26.516Z",
     "revisionIdentifier": "d38f9793",
     "lastVerified": "2026-12-24T18:32:26.516Z"
+  },
+  "sentrux-sentrux": {
+    "name": "sentrux",
+    "officialUrl": "https://github.com/sentrux/sentrux",
+    "lastChecked": "2026-12-24T18:49:19.435Z",
+    "revisionIdentifier": "6f8ff3c1",
+    "lastVerified": "2026-12-24T18:49:19.435Z"
+  },
+  "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
+    "name": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+    "officialUrl": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T18:49:21.994Z",
+    "lastVerified": "2026-12-24T18:49:21.994Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
+    "contentHash": "ee91250e2c4bb177911f011bd6f181d7cecbda8bb02fdd1960075f1528f6a6d6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kotest-kotest": {
+    "name": "kotest/kotest",
+    "officialUrl": "https://github.com/kotest/kotest",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-24T18:49:29.421Z",
+    "lastVerified": "2026-12-24T18:49:29.421Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kotest-kotest",
+    "contentHash": "e457889d4f673fa932b4e1717e7d1ee61fc3efee72840ae9400244fe7c63cc5c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "open-policy-agent-opa": {
+    "name": "open-policy-agent/opa",
+    "officialUrl": "https://github.com/open-policy-agent/opa",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-24T18:49:31.843Z",
+    "lastVerified": "2026-12-24T18:49:31.843Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-open-policy-agent-opa",
+    "contentHash": "87dca3a2b5deea8a8aaabc52fbd037a8dcf871619edaecf77ac06d745c5ec4f5",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "vespa-engine-vespa": {
+    "name": "vespa-engine/vespa",
+    "officialUrl": "https://github.com/vespa-engine/vespa",
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-24T18:49:36.633Z",
+    "lastVerified": "2026-12-24T18:49:36.633Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-vespa-engine-vespa",
+    "contentHash": "cd2be865c7fb816374d428fbc4a5b410a01d65f110eed19747d6b0fcc408e70d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

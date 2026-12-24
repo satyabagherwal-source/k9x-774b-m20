@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
   "source_version": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T20:15:08.764Z",
+  "timestamp": "2026-12-24T18:49:23.607Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sentence-transformers/paraphrase-multilingual-mpnet-base-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2) (Revision: `hf-sentenc`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T20:15:08.764Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T18:49:23.607Z`  
 > **Learning ID**: `learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T20:15:07.148Z  
+> **Harvest Timestamp**: 2026-12-24T18:49:21.994Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: sentence-similarity
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 8659606 downloads | 498 likes
+- **Stars / Engagement**: 8788646 downloads | 499 likes
 
 ---
 

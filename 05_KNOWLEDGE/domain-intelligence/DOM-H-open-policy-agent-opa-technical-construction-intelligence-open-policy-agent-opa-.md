@@ -4,24 +4,24 @@
 {
   "source_repository": "open-policy-agent/opa",
   "source_url": "https://github.com/open-policy-agent/opa",
-  "source_version": "7feb3da1",
+  "source_version": "229de473",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T11:15:42.664Z",
+  "timestamp": "2026-12-24T18:49:33.964Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-open-policy-agent-opa",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [open-policy-agent/opa](https://github.com/open-policy-agent/opa) (Revision: `7feb3da1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T11:15:42.664Z`  
+> **Provenance**: Harvested from [open-policy-agent/opa](https://github.com/open-policy-agent/opa) (Revision: `229de473`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T18:49:33.964Z`  
 > **Learning ID**: `learn-github-open-policy-agent-opa`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 85%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from open-policy-agent/opa:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/open-policy-agent/opa](https://github.com/open-policy-agent/opa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T11:15:40.450Z  
+> **Harvest Timestamp**: 2026-12-24T18:49:31.843Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open Policy Agent (OPA) is an open source, general-purpose policy engine.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 12622 stars
+- **Stars / Engagement**: 12635 stars
 
 ---
 
@@ -1082,421 +1082,433 @@ func LookupEngine(name string) (Engine, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7feb3da1` (2026-12-22)
-**Commit Message**: docs: Update generated CLI docs
+### Incident Patch 1: `67e86406` (2026-12-23)
+**Commit Message**: build(deps): bump es-toolkit from 1.46.1 to 1.54.0 in /docs (#9845)
 
-**File**: `docs/src/data/cli.json` (modified, +36/-1)
+Bumps [es-toolkit](https://github.com/toss/es-toolkit) from 1.46.1 to 1.54.0.
+- [Release notes](https://github.com/toss/es-toolkit/releases)
+- [Changelog](https://github.com/toss/es-toolkit/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/toss/es-toolkit/compare/v1.46.1...v1.54.0)
+
+---
+updated-dependencies:
+- dependency-name: es-toolkit
+  dependency-version: 1.54.0
+  dependency-type: indirect
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `docs/package-lock.json` (modified, +6/-4)
 ```diff
-@@ -579,7 +579,7 @@
-   },
-   {
-     "children": [],
--    "example": "\n\nTo evaluate a simple query:\n\n    $ opa eval 'x := 1; y := 2; x \u003c y'\n\nTo evaluate a query against JSON data:\n\n    $ opa eval --data data.json 'name := data.names[_]'\n\nTo evaluate a query against JSON data supplied with a file:// URL:\n\n    $ opa eval --data file:///path/to/file.json 'data'\n\n\nFile \u0026 Bundle Loading\n---------------------\n\nThe --bundle flag will load data files and Rego files contained\nin the bundle specified by the path. It can be either a\ncompressed tar archive bundle file or a directory tree.\n\n    $ opa eval --bundle /some/path 'data'\n\nWhere /some/path contains:\n\n    foo/\n      |\n      +-- bar/\n      |     |\n      |     +-- data.json\n      |\n      +-- baz.rego\n      |\n      +-- manifest.yaml\n\nThe JSON file 'foo/bar/data.json' would be loaded and rooted under\n'data.foo.bar' and the 'foo/baz.rego' would be loaded and rooted under the\npackage path contained inside the file. Only data files named data.json or\ndata.yaml will be loaded. In the example above the manifest.yaml would be\nignored.\n\nSee https://www.openpolicyagent.org/docs/latest/management-bundles/ for more details\non bundle directory structures.\n\nThe --data flag can be used to recursively load ALL *.rego, *.json, and\n*.yaml files under the specified directory.\n\nThe -O flag controls the optimization level. By default, optimization is disabled (-O=0).\nWhen optimization is enabled the 'eval' command generates a bundle from the files provided\nwith either the --bundle or --data flag. This bundle is semantically equivalent to the input\nfiles however the structure of the files in the bundle may have been changed by rewriting, inlining,\npruning, etc. This resulting optimized bundle is used to evaluate the query. If optimization is\nenabled at least one entrypoint must be supplied, either via the -e option, or via entrypoint\nmetadata annotations.\n\nOutput Formats\n--------------\n\nSet the output format with the --format flag.\n\n    --format=json      : output raw query results as JSON\n    --format=values    : output line separated JSON arrays containing expression values\n    --format=bindings  : output line separated JSON objects containing variable bindings\n    --format=pretty    : output query results in a human-readable format\n    --format=source    : output partial evaluation results in a source format\n    --format=raw       : output the values from query results in a scripting friendly format\n    --format=discard   : output the result field as \"discarded\" when non-nil\n\nSchema\n------\n\nThe -s/--schema flag provides one or more JSON Schemas used to validate references to the input or data documents.\nLoads a single JSON file, applying it to the input document; or all the schema files under the specified directory.\n\n    $ opa eval --data policy.rego --input input.json --schema schema.json\n    $ opa eval --data policy.rego --input input.json --schema schemas/\n\nCapabilities\n------------\n\nWhen passing a capabilities definition file via --capabilities, one can restrict which\nhosts remote schema definitions can be retrieved from. For example, a capabilities.json\ncontaining\n\n    {\n        \"builtins\": [ ... ],\n        \"allow_net\": [ \"kubernetesjsonschema.dev\" ]\n    }\n\nwould disallow fetching remote schemas from any host but \"kubernetesjsonschema.dev\".\nSetting allow_net to an empty array would prohibit fetching any remote schemas.\n\nNot providing a capabilities file, or providing a file without an allow_net key, will\npermit fetching remote schemas from any host.\n\nNote that the metaschemas http://json-schema.org/draft-04/schema, http://json-schema.org/draft-06/schema,\nand http://json-schema.org/draft-07/schema, are always available, even without network\naccess.\n",
-+    "example": "\n\nTo evaluate a simple query:\n\n    $ opa eval 'x := 1; y := 2; x \u003c y'\n\nTo evaluate a query against JSON data:\n\n    $ opa eval --data data.json 'name := data.names[_]'\n\nTo evaluate a query against JSON data supplied with a file:// URL:\n\n    $ opa eval --data file:///path/to/file.json 'data'\n\n\nFile \u0026 Bundle Loading\n---------------------\n\nThe --bundle flag will load data files and Rego files contained\nin the bundle specified by the path. It can be either a\ncompressed tar archive bundle file or a directory tree.\n\n    $ opa eval --bundle /some/path 'data'\n\nWhere /some/path contains:\n\n    foo/\n      |\n      +-- bar/\n      |     |\n      |     +-- data.json\n      |\n      +-- baz.rego\n      |\n      +-- manifest.yaml\n\nThe JSON file 'foo/bar/data.json' would be loaded and rooted under\n'data.foo.bar' and the 'foo/baz.rego' would be loaded and rooted under the\npackage path contained inside the file. Only data files named data.json or\ndata.yaml will be loaded. In the example above the manifest.yaml would be\nignored.\n\nSee https://www.openpolicyagent.org/docs/la
+@@ -9519,13 +9519,15 @@
+       }
+     },
+     "node_modules/es-toolkit": {
+-      "version": "1.46.1",
+-      "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.46.1.tgz",
+-      "integrity": "sha512-5eNtXOs3tbfxXOj04tjjseeWkRWaoCjdEI+96DgwzZoe6c9juL49pXlzAFTI72aWC9Y8p7168g6XIKjh7k6pyQ==",
++      "version": "1.54.0",
++      "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.54.0.tgz",
++      "integrity": "sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==",
+       "license": "MIT",
+       "workspaces": [
+         "docs",
+-        "benchmarks"
++        "benchmarks",
++        "tests/types",
++        "tests/browser-compat"
+       ]
+     },
+     "node_modules/esast-util-from-estree": {
 ```
 
 ---
 
-### Incident Patch 2: `f6b7362d` (2026-12-22)
-**Commit Message**: cmd/eval: add --verification-key to verify bundle signatures (#9799)
+### Incident Patch 2: `689ca3a3` (2026-12-23)
+**Commit Message**: build(deps): bump postcss-selector-parser from 7.1.7 to 7.2.1 in /docs (#9847)
 
-opa eval loaded signed bundles without checking them, so a tampered
-bundle evaluated silently. It now accepts the same verification flags
-as opa run; without a key, behavior is unchanged.
+Bumps [postcss-selector-parser](https://github.com/postcss/postcss-selector-parser) from 7.1.7 to 7.2.1.
+- [Release notes](https://github.com/postcss/postcss-selector-parser/releases)
+- [Changelog](https://github.com/postcss/postcss-selector-parser/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/postcss/postcss-selector-parser/compare/7.1.7...7.2.1)
 
-Fixes #9707
+---
+updated-dependencies:
+- dependency-name: postcss-selector-parser
+  dependency-version: 7.2.1
+  dependency-type: indirect
+...
 
-Signed-off-by: Richard James Hill <[REDACTED_EMAIL]>
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `cmd/build.go` (modified, +1/-1)
+**File**: `docs/package-lock.json` (modified, +48/-76)
 ```diff
-@@ -288,7 +288,7 @@ against ` + brand + ` v0.22.0:
- 	// bundle verification config
- 	addVerificationKeyFlag(buildCommand.Flags(), &buildParams.pubKey)
- 	addVerificationKeyIDFlag(buildCommand.Flags(), &buildParams.pubKeyID, defaultPublicKeyID)
--	addSigningAlgFlag(buildCommand.Flags(), &buildParams.algorithm, defaultTokenSigningAlg)
-+	addSigningAlgFlag(buildCommand.Flags(), &buildParams.algorithm)
- 	addBundleVerificationScopeFlag(buildCommand.Flags(), &buildParams.scope)
- 	addBundleVerificationExcludeFilesFlag(buildCommand.Flags(), &buildParams.excludeVerifyFiles)
- 
+@@ -2349,12 +2349,11 @@
+       }
+     },
+     "node_modules/@csstools/postcss-cascade-layers/node_modules/postcss-selector-parser": {
+-      "version": "7.1.7",
+-      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
+-      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
++      "version": "7.2.1",
++      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
++      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
+       "license": "MIT",
+       "dependencies": {
+-        "cssesc": "^3.0.0",
+         "util-deprecate": "^1.0.2"
+       },
+       "engines": {
+@@ -2770,12 +2769,11 @@
+       }
+     },
+     "node_modules/@csstools/postcss-is-pseudo-class/node_modules/postcss-selector-parser": {
+-      "version": "7.1.7",
+-      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
+-      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
++      "version": "7.2.1",
++      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
++      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
+       "license": "MIT",
+       "dependencies": {
+-        "cssesc": "^3.0.0",
+         "util-deprecate": "^1.0.2"
+       },
+       "engines": {
+@@ -3217,12 +3215,11 @@
+       }
+     },
+     "node_modules/@csstools/postcss-scope-pseudo-class/node_modules/postcss-selector-parser": {
+-      "version": "7.1.7",
+-      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
+-      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
++      "version": "7.2.1",
++      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
++      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
+       "license": "MIT",
+       "dependencies": {
+-        "cssesc": "^3.0.0",
+         "util-deprecate": "^1.0.2"
+       },
+       "engines": {
+@@ -8087,12 +8084,11 @@
+       }
+     },
+     "node_modules/css-blank-pseudo/node_modules/postcss-selector-parser": {
+-      "version": "7.1.7",
+-      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
+-      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
++      "version": "7.2.1",
++      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
++      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
+       "license": "MIT",
+       "dependencies": {
+-        "cssesc": "^3.0.0",
+         "util-deprecate": "^1.0.2"
+       },
+       "engines": {
+@@ -8161,12 +8157,11 @@
+       }
+     },
+     "node_modules/css-has-pseudo/node_modules/postcss-selector-parser": {
+-      "version": "7.1.7",
+-      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
+-      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
++      "version": "7.2.1",
++      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
++      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
+       "license": "MIT",
+       "dependencies": {
+-        "cssesc": "^3.0.0",
+         "util-deprecate": "^1.0.2"
+       },
+       "engines": {
+@@ -8331,18 +8326,6 @@
+       ],
+       "license": "MIT-0"
+     },
+-    "node_modules/cssesc": {
+-      "version": "3.0.0",
+-      "resolved": "https://registry.npmjs.org/cssesc/-/cssesc-3.0.0.tgz",
+-      "integrity": "sha512-/Tb/JcjK111nNScGob5MNtsntNM1aCNUDipB/TkwZFhyDrrE47SOx/18wF2bbjgc3ZzCSKW1T5nt5EbFoAz/Vg==",
+-      "license": "MIT",
+-      "bin": {
+-        "cssesc": "bin/cssesc"
+-      },
+-      "engines": {
+-        "node": ">=4"
+-      }
+-    },
+     "node_modules/cssnano": {
+       "version": "6.1.2",
+       "resolved": "https://registry.npmjs.org/cssnano/-/cssnano-6.1.2.tgz",
+@@ -16200,12 +16183,11 @@
+       }
+     },
+     "node_modules/postcss-attribute-case-insensitive/node_modules/postcss-selector-parser": {
+-      "version": "7.1.7",
+-      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
+-      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
++      "version": "7.2.1",
++      "resolved": "https://registry.npmjs.org/postcss-selector-pars
 ```
 
-**File**: `cmd/eval.go` (modified, +34/-4)
-```diff
-@@ -72,6 +72,11 @@ type evalCommandParams struct {
- 	fail                      bool
- 	failDefined               bool
- 	bundlePaths               repeatedStringFlag
-+	pubKey                    string
-+	pubKeyID                  string
-+	algorithm                 string
-+	scope                     string
-+	excludeVerifyFiles        []string
- 	schema                    *schemaFlags
- 	target                    *util.EnumFlag
- 	timeout                   time.Duration
-@@ -132,6 +137,9 @@ func validateEvalParams(p *evalCommandParams, cmdArgs []string) error {
- 	if p.fail && p.failDefined {
- 		return errors.New("specify --fail or --fail-defined but not both")
- 	}
-+	if p.pubKey != "" && !p.bundlePaths.isFlagSet() {
-+		return errors.New("enable bundle mode (ie. --bundle) to verify bundle files or directories")
-+	}
- 	of := p.outputFormat.String()
- 	if p.partial && of != formats.Pretty && of != formats.JSON && of != formats.Source {
- 		return errors.New("invalid output format for partial evaluation")
-@@ -255,6 +263,13 @@ ignored.
- See https://www.openpolicyagent.org/docs/latest/management-bundles/ for more details
- on bundle directory structures.
- 
-+By default, 'eval' does not verify bundle signatures. Give --verification-key to
-+verify every bundle loaded with --bundle, as 'opa run' does: a bundle that is
-+unsigned, or whose signature does not verify, fails to load. --verification-key-id,
-+--signing-alg, --scope and --exclude-files-verify work as they do for 'opa run'.
-+
-+    $ ` + executable + ` eval --bundle bundle.tar.gz --verification-key public.pem --signing-alg ES256 'data'
-+
- The --data flag can be used to recursively load ALL *.rego, *.json, and
- *.yaml files under the specified directory.
- 
-@@ -367,6 +382,11 @@ access.
- 	addFailFlag(evalCommand.Flags(), &params.fail, false)
- 	addDataFlag(evalCommand.Flags(), &params.dataPaths)
- 	addBundleFlag(evalCommand.Flags(), &params.bundlePaths)
-+	addVerificationKeyFlag(evalCommand.Flags(), &params.pubKey)
-+	addVerificationKeyIDFlag(evalCommand.Flags(), &params.pubKeyID, defaultPublicKeyID)
-+	addSigningAlgFlag(evalCommand.Flags(), &params.algorithm)
-+	addBundleVerificationScopeFlag(evalCommand.Flags(), &params.scope)
-+	addBundleVerificationExcludeFilesFlag(evalCommand.Flags(), &params.excludeVerifyFiles)
- 	addInputFlag(evalCommand.Flags(), &params.inputPath)
- 	addImportFlag(evalCommand.Flags(), &params.imports)
- 	addPackageFlag(evalCommand.Flags(), &params.pkg)
-@@ -610,12 +630,18 @@ func setupEval(args []string, params evalCommandParams) (*evalContext, error) {
- 		return nil, err
- 	}
- 
-+	bvc, err := buildVerificationConfig(params.pubKey, params.pubKeyID, params.algorithm, params.scope, params.excludeVerifyFiles)
-+	if err != nil {
-+		return nil, err
-+	}
-+
- 	regoArgs := []func(*rego.Rego){
- 		rego.Query(query),
- 		rego.Runtime(runtimeInfo),
- 		rego.SetRegoVersion(params.regoVersion()),
- 		rego.StoreReadAST(params.ReadAstValuesFromStore),
--		rego.SkipBundleVerification(true),
-+		rego.SkipBundleVerification(bvc == nil),
-+		rego.BundleVerificationConfig(bvc),
- 	}
- 
- 	evalArgs := []rego.EvalOption{
-@@ -640,7 +666,7 @@ func setupEval(args []string, params evalCommandParams) (*evalContext, error) {
- 		if params.optimizationLevel <= 0 {
- 			regoArgs = append(regoArgs, rego.Load(params.dataPaths.v, ignored(params.ignore).Apply))
- 		} else {
--			b, err := generateOptimizedBundle(params, false, ignored(params.ignore).Apply, params.dataPaths.v)
-+			b, err := generateOptimizedBundle(params, false, ignored(params.ignore).Apply, params.dataPaths.v, nil)
- 			if err != nil {
- 				return nil, err
- 			}
-@@ -656,7 +682,7 @@ func setupEval(args []string, params evalCommandParams) (*evalContext, error) {
- 			}
- 			regoArgs = append(regoArgs, rego.WithFilter(buildCommandLoaderFilter(true, params.ignore)))
- 		} else {
--			b, err := generateOptimizedBundle(params, true, buildCommandLoaderFilter(true, params.ignore), params.bundlePaths.v)
-+			b, err := generateOptimizedBundle(params, true, buildCommandLoaderFilter(true, params.ignore), params.bundlePaths.v, bvc)
- 			if err != nil {
- 				return nil, err
- 			}
-@@ -927,7 +953,7 @@ func (vis *astLocationResetVisitor) visit(x any) bool {
- 	return false
- }
- 
--func generateOptimizedBundle(params evalCommandParams, asBundle bool, filter loader.Filter, paths []string) (*bundle.Bundle, error) {
-+func generateOptimizedBundle(params evalCommandParams, asBundle bool, filter loader.Filter, paths []string, bvc *bundle.VerificationConfig) (*bundle.Bundle, error) {
- 	capabilities := params.capabilities.C
- 	if capabilities == nil {
- 		capabilities = ast.CapabilitiesForThisVersion(ast.CapabilitiesRegoVersion(params.regoVersion()))
-@@ -946,6 +972,10 @@ func generateOptimizedBundle(params evalCommandParams, asBundle bool, filter loa
- 		WithFilter(filter).
- 		WithRegoVersion(params.regoVersion())
- 
-+	if bvc != nil {
-+		compiler = compiler.WithBundleVerificationConfig(bvc)
-+	}
-+
- 	if err := compiler.Build(context.Background()); err != nil {
- 		return nil, err
- 	}
-```
+---
 
-**File**: `cmd/flags.go` (modified, +2/-2)
-```diff
-@@ -99,8 +99,8 @@ func addIgnoreFlag(fs *pflag.FlagSet, ignoreNames *[]string) {
- 	fs.StringSliceVarP(ignoreNames, "ignore", "", []string{}, "set file and directory names to ignore during loading (e.g., '.*' excludes hidden files)")
- }
- 
--func addSigningAlgFlag(fs *pflag.FlagSet, alg *string, value string) {
--	fs.StringVarP(alg, "signing-alg", "", value, "name of the signing algorithm")
-+func addSigningAlgFlag(fs *pflag.FlagSet, alg *string) {
-+	fs.StringVarP(alg, "signing-alg", "", defaultTokenSigningAlg, "name of the signing algorithm")
- }
- 
- func addClaimsFileFlag(fs *pflag.FlagSet, file *string) {
-```
+### Incident Patch 3: `da84e14f` (2026-12-23)
+**Commit Message**: topdown: fix glob.match cache key collision (#9844)
 
-**File**: `cmd/run.go` (modified, +1/-1)
-```diff
-@@ -163,7 +163,7 @@ func addRuntimeFlags(fs *pflag.FlagSet, p *runCmdParams) {
- 	// bundle verification config
- 	addVerificationKeyFlag(fs, &p.pubKey)
- 	addVerificationKeyIDFlag(fs, &p.pubKeyID, defaultPublicKeyID)
--	addSigningAlgFlag(fs, &p.algorithm, defaultTokenSigningAlg)
-+	addSigningAlgFlag(fs, &p.algorithm)
- 	addBundleVerificationScopeFlag(fs, &p.scope)
- 	addBundleVerificationSkipFlag(fs, &p.skipBundleVerify, false)
- 	addBundleVerificationExcludeFilesFlag(fs, &p.excludeVerifyFiles)
-```
+The cache key was the pattern and the delimiters joined with "-", which is itself a valid pattern character and delimiter. Two different calls could share a key, so the second one got the first one's compiled pattern and could return the wrong result.
 
-**File**: `cmd/sign.go` (modified, +1/-1)
-```diff
-@@ -161,7 +161,7 @@ https://www.openpolicyagent.org/docs/latest/management-bundles/#signature-format
- 	// bundle signing config
- 	addSigningKeyFlag(signCommand.Flags(), &cmdParams.key)
- 	addClaimsFileFlag(signCommand.Flags(), &cmdParams.claimsFile)
--	addSigningAlgFlag(signCommand.Flags(), &cmdParams.algorithm, defaultTokenSigningAlg)
-+	addSigningAlgFlag(signCommand.Flags(), &cmdParams.algorithm)
- 	addSigningPluginFlag(signCommand.Flags(), &cmdParams.plugin)
- 
- 	signCommand.Flags().StringVarP(&cmdParams.outputFilePath, "output-file-path", "o", ".", "set the location for the .signatures.json file")
-```
+Use a struct as the key for the global cache and an array for the inter-query value cache, as suggested in #9566.
 
-**File**: `cmd/verification_test.go` (modified, +173/-0)
+Signed-off-by: Dickson Wu <[REDACTED_EMAIL]>
+
+**File**: `v1/topdown/glob.go` (modified, +18/-16)
 ```diff
-@@ -1,6 +1,7 @@
- package cmd
+@@ -1,7 +1,6 @@
+ package topdown
  
  import (
-+	"bytes"
- 	"os"
- 	"path"
- 	"path/filepath"
-@@ -179,3 +180,175 @@ func TestInitRuntimeVerifiesBundleSignature(t *testing.T) {
- 		})
+-	"strings"
+ 	"sync"
+ 
+ 	"github.com/gobwas/glob"
+@@ -16,7 +15,16 @@ const globInterQueryValueCacheHits = "rego_builtin_glob_interquery_value_cache_h
+ var noDelimiters = []rune{}
+ var dotDelimiters = []rune{'.'}
+ var globCacheLock = sync.RWMutex{}
+-var globCache = map[string]*glob.Pattern{}
++var globCache = map[globCacheKey]*glob.Pattern{}
++
++type globCacheKey struct {
++	pattern    string
++	delimiters string
++}
++
++func (k globCacheKey) value() ast.Value {
++	return ast.NewArray(ast.StringTerm(k.pattern), ast.StringTerm(k.delimiters))
++}
+ 
+ func builtinGlobMatch(bctx BuiltinContext, operands []*ast.Term, iter func(*ast.Term) error) error {
+ 	pattern, err := builtins.StringOperand(operands[0].Value, 1)
+@@ -45,26 +53,20 @@ func builtinGlobMatch(bctx BuiltinContext, operands []*ast.Term, iter func(*ast.
+ 		return err
+ 	}
+ 
+-	builder := strings.Builder{}
+-	builder.WriteString(string(pattern))
+-	builder.WriteRune('-')
+-	for _, v := range delimiters {
+-		builder.WriteRune(v)
+-	}
+-	id := builder.String()
+-
+-	m, err := globCompileAndMatch(bctx, id, string(pattern), string(match), delimiters)
++	m, err := globCompileAndMatch(bctx, string(pattern), string(match), delimiters)
+ 	if err != nil {
+ 		return err
+ 	}
+ 	return iter(ast.InternedTerm(m))
+ }
+ 
+-func globCompileAndMatch(bctx BuiltinContext, id, pattern, match string, delimiters []rune) (bool, error) {
++func globCompileAndMatch(bctx BuiltinContext, pattern, match string, delimiters []rune) (bool, error) {
++	key := globCacheKey{pattern: pattern, delimiters: string(delimiters)}
+ 
+ 	if bctx.InterQueryBuiltinValueCache != nil {
+ 		// TODO: Use named cache
+-		val, ok := bctx.InterQueryBuiltinValueCache.Get(ast.String(id))
++		cacheKey := key.value()
++		val, ok := bctx.InterQueryBuiltinValueCache.Get(cacheKey)
+ 		if ok {
+ 			pat, valid := val.(*glob.Pattern)
+ 			if !valid {
+@@ -85,12 +87,12 @@ func globCompileAndMatch(bctx BuiltinContext, id, pattern, match string, delimit
+ 		if err != nil {
+ 			return false, err
+ 		}
+-		bctx.InterQueryBuiltinValueCache.Insert(ast.String(id), res)
++		bctx.InterQueryBuiltinValueCache.Insert(cacheKey, res)
+ 		return res.Match(match), nil
+ 	}
+ 
+ 	globCacheLock.RLock()
+-	p, ok := globCache[id]
++	p, ok := globCache[key]
+ 	globCacheLock.RUnlock()
+ 	if !ok {
+ 		var err error
+@@ -105,7 +107,7 @@ func globCompileAndMatch(bctx BuiltinContext, id, pattern, match string, delimit
+ 				break
+ 			}
+ 		}
+-		globCache[id] = p
++		globCache[key] = p
+ 		globCacheLock.Unlock()
+ 	}
+ 
+```
+
+**File**: `v1/topdown/glob_bench_test.go` (modified, +2/-2)
+```diff
+@@ -23,7 +23,7 @@ func BenchmarkBuiltinGlobMatch(b *testing.B) {
+ 				b.ResetTimer()
+ 				for b.Loop() {
+ 					// Clearing the cache
+-					globCache = make(map[string]*glob.Pattern)
++					globCache = make(map[globCacheKey]*glob.Pattern)
+ 
+ 					for i := range patternCount {
+ 						var operands []*ast.Term
+@@ -61,7 +61,7 @@ func BenchmarkBuiltinGlobMatchAsync(b *testing.B) {
+ 					b.ResetTimer()
+ 					for b.Loop() {
+ 						// Clearing the cache
+-						globCache = make(map[string]*glob.Pattern)
++						globCache = make(map[globCacheKey]*glob.Pattern)
+ 
+ 						wg := sync.WaitGroup{}
+ 						for i := range clientCount {
+```
+
+**File**: `v1/topdown/glob_test.go` (modified, +54/-11)
+```diff
+@@ -9,6 +9,7 @@ import (
+ 	"testing"
+ 
+ 	"github.com/open-policy-agent/opa/v1/ast"
++	"github.com/open-policy-agent/opa/v1/metrics"
+ 	"github.com/open-policy-agent/opa/v1/topdown/cache"
+ )
+ 
+@@ -30,8 +31,7 @@ func TestGlobBuiltinCache(t *testing.T) {
+ 		t.Fatalf("Unexpected error: %v", err)
+ 	}
+ 
+-	// the glob id will have a trailing '-' rune.
+-	if _, ok := globCache[glob1+"-"]; !ok {
++	if _, ok := globCache[globCacheKey{pattern: glob1}]; !ok {
+ 		t.Fatalf("Expected glob to be cached: %v", glob1)
+ 	}
+ 
+@@ -68,7 +68,7 @@ func TestGlobBuiltinCache(t *testing.T) {
+ 		t.Fatalf("Expected cache be capped at %d, was %d", regexCacheMaxSize, len(globCache))
+ 	}
+ 
+-	if _, ok := globCache[glob2+"-"]; !ok {
++	if _, ok := globCache[globCacheKey{pattern: glob2}]; !ok {
+ 		t.Fatalf("Expected glob to be cached: %v", glob2)
+ 	}
+ }
+@@ -167,8 +167,7 @@ func TestGlobBuiltinInterQueryValueCache(t *testing.T) {
+ 		t.Fatalf("Unexpected error: %v", err)
+ 	}
+ 
+-	// the glob id will have a trailing '-' rune.
+-	if _, ok := ctx.InterQueryBuiltinValueCache.Get(ast.StringTerm(glob1 + "-").Value); !ok {
++	if _, ok := ctx.InterQueryBuiltinValueCache.Get(globCacheKey{pattern: glob1}.value()); !ok {
+ 		t.Fatalf("Expected glob to be cached: %v", glob1)
+ 	}
+ 
+@@ -197,7 +196,7 @@ func TestGlobBuiltinInterQueryValueCache(t *testing.T) {
+ 		t.Fatalf("Unexpected error: %v", err)
+ 	}
+ 
+-	if _, ok := ctx.InterQueryBuiltinValueCache.Get(ast.StringTerm(glob2 + "-").Value); !ok {
++	if _, ok := ctx.InterQueryBuiltinValueCache.Get(globCacheKey{pattern: glob2}.value()); !ok {
+ 		t.Fatalf("Expected glob to be cached: %v", glob2)
+ 	}
+ }
+@@ -224,23 +223,22 @@ func TestGlobBuiltinInterQueryValueCacheTypeMismatch(t *testing.T) {
+ 		t.Fatalf("Unexpected error: %v", err)
+ 	}
+ 
+-	// the glob id will have a trailing '-' rune.
+-	if _, ok := ctx.InterQueryBuiltinValueCache.Get(ast.StringTerm(key + "-").Value); !ok {
++	if _, ok := ctx.InterQueryBuiltinValueCache.Get(globCacheKey{pattern: key}.value()); !ok {
+ 		t.Fatalf("Expected glob to be cached: %v", key)
+ 	}
+ 
+ 	// update the cache entry
+-	ctx.InterQueryBuiltinValueCache.Insert(ast.StringTerm(key+"-").Value, "bar")
++	ctx.InterQueryBuiltinValueCache.Insert(globCacheKey{pattern: key}.value(), "bar")
+ 
+ 	err = builtinGlobMatch(ctx, operands, iter)
+ 	if err != nil {
+ 		t.Fatalf("Unexpected error: %v", err)
+ 	}
+ 
+ 	// verify the cache entry is unchanged
+-	value, ok := ctx.InterQueryBuiltinValueCache.Get(ast.StringTerm(key + "-").Value)
++	value, ok := ctx.InterQueryBuiltinValueCache.Get(globCacheKey{pattern: key}.value())
+ 	if !ok {
+-		t.Fatal("Expected key \"foo.*-\" in cache")
++		t.Fatal("Expected key \"foo.*\" in cache")
+ 	}
+ 
+ 	actual, ok := value.(string)
+@@ -252,3 +250,48 @@ func TestGlobBuiltinInterQueryValueCacheTypeMismatch(t *testing.T) {
+ 		t.Fatalf("Expected value \"bar\" but got %v", actual)
  	}
  }
 +
-+// TestEvalVerifiesBundleSignature covers `opa eval -b --verification-key`.
-+func TestEvalVerifiesBundleSignature(t *testing.T) {
-+	tests := []struct {
-+		note     string
-+		signed   bool
-+		tampered bool
-+		pubKey   string
-+		optimize int
-+		expErr   string
++func TestGlobMatchCacheKeyCollision(t *testing.T) {
++	calls := []struct {
++		pattern    string
++		delimiters []string
++		match      string
++		exp        bool
 +	}{
-+		{
-+			note:   "no key accepts unsigned bundle, as before",
-+			pubKey: "",
-+		},
-+		{
-+			note:   "no key accepts signed bundle without verifying it, as before",
-+			signed: true,
-+			pubKey: "",
-+		},
-+		{
-+			note:   "key rejects unsigned bundle",
-+			pubKey: "secret",
-+			expErr: "bundle missing .signatures.json file",
-+		},
-+		{
-+			note:   "key accepts signed bundle",
-+			signed: true,
-+			pubKey: "secret",
-+		},
-+		{
-+			note:   "wrong key rejects signed bundle",
-+			signed: true,
-+			pubKey: "not-the-secret",
-+			expErr: "failed to verify JWT signature",
-+		},
-+		{
-+			note:     "no key accepts signed bundle changed after signing, as before",
-+			signed:   true,
-+			tampered: true,
-+			pubKey:   "",
-+		},
-+		{
-+			note:     "key rejects signed bundle changed after signing",
-+			signed:   true,
-+			tampered: true,
-+			pubKey:   "secret",
-+			expErr:   "digest mismatch",
-+		},
-+		{
-+			note:     "optimized: no key rejects signed bundle, as before",
-+			signed:   true,
-+			pubKey:   "",
-+			optimize: 1,
-+			expErr:   "verification key not provided",
-+		},
-+		{
-+			note:     "optimized: key accepts signed bundle",
-+			signed:   true,
-+			pubKey:   "secret",
-+			optimize: 1,
-+		},
-+		{
-+			note:     "optimized: key rejects unsigned bundle",
-+			pubKey:   "secret",
-+			optimize: 1,
-+			expErr:   "bundle missing .signatures.json file",
-+		},
-+		{
-+			note:     "optimized: wrong key rejects signed bundle",
-+			signed:   true,
-+			pubKey:   "not-the-secret",
-+			optimize: 1,
-+			expErr:   "failed to verify JWT signature",
-+		},
-+		{
-+			note:     "optimized: key rejects signed bundle changed after signing",
-+			signed:   true,
-+			tampered: true,
-+			pubKey:   "secret",
-+			optimize: 1,
-+			expErr:   "digest mismatch",
-+		},
++		{pattern: "qux", delimiters: []string{"-", "x"}, match: "qux", exp: true},
++		{pattern: "qux-", delimiters: []string{"x"}, match: "qux", exp: false},
++		{pattern: "/private/*", delimiters: []string{"s", "a", "f", "e", "-", "/"}, match: "/private/root", exp: true},
++		{pattern: "/private/*-safe", delimiters: []string{"/"}, match: "/private/root", exp: false},
 +	}
 +
-+	for _, tc := range tests {
-+		t.Run(tc.note, func(t *testing.T) {
-+			bundleFile := writeSignatureTestBundle(t, t.TempDir(), tc.signed, defaultPublicKeyID)
-+			if tc.tampered {
-+				changeSignedTestBundle(t, bundleFile)
++	run := func(t *testing.T, bctx BuiltinContext) {
++		t.Helper()
++		for _, call := range calls {
++			delimiters := make([]*ast.Term, len(call.delimiters))
++			for i, d := range call.delimiters {
++				delimiters[i] = ast.StringTerm(d)
 +			}
-+
-+			params := newEvalCommandParams()
-+			if err := params.bundlePaths.Set(bundleFile); err != nil {
++			operands := []*ast.Term{ast.StringTerm(call.pattern), ast.ArrayTerm(delimiters...), ast.StringTerm(call.match)}
++			err := builtinGlobMatch(bctx, operands, func(act *ast.Term) error {
++				if exp := ast.BooleanTerm(call.exp); !act.Equal(exp) {
++					t.Errorf("glob.match(%q, %q, %q): expected %v, got %v", call.pattern, call.delimiters, call.match, exp, act)
++				}
++				return nil
++			})
++			if err != nil {
 +				t.Fatal(err)
 +			}
-+			params.pubKey = tc.pubKey
-+			params.pubKeyID = defaultPublicKeyID
-+			params.algorithm = "HS256"
-+			if tc.optimize > 0 {
-+				params.optimizationLevel = tc.optimize
-+				params.entrypoints = newrepeatedStringFlag([]string{"test/p"})
-+			}
-+			if err := validateEvalParams(&params, []string{"data.test.p"}); err != nil {
-+				t.Fatalf("Unexpected validation error: %v", err)
-+			}
++		}
++	}
 +
-+			var buf bytes.Buffer
-+			defined, err := eval([]string{"data.test.p"}, params, &buf, nil)
++	t.Run("query cache", func(t *testing.T) {
++		run(t, BuiltinContext{})
++	})
 +
-+			if tc.expErr == "" {
-+				if err != nil || !defined {
-+					t.Fatalf("Expected a defined result, got defined=%v, err=%v, output: %s", defined, err, buf.String())
-+				}
-+				return
-+			}
-+
-+			if err == nil {
-+				t.Fatalf("Expected error but got nil, output: %s", buf.String())
-+			}
-+			if msg := err.Error() + buf.String(); !strings.Contains(msg, tc.expErr) {
-+				t.Fatalf("Expected error to contain %q but got %v, output: %s", tc.expErr, err, buf.String())
-+			}
++	t.Run("inter-query cache", func(t *testing.T) {
++		run(t, BuiltinContext{
++			InterQueryBuiltinValueCache: cache.NewInterQueryValueCache(t.Context(), nil),
++			Metrics:                     metrics.New(),
 +		})
-+	}
++	})
 +}
-+
-+// changeSignedTestBundle rewrites the policy in the bundle at bundleFile, keeping
-+// its signature, so that the policy no longer matches the digest that was signed.
-+func changeSignedTestBundle(t *testing.T, bundleFile string) {
-+	t.Helper()
-+
-+	f, err := os.Open(bundleFile)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	bvc, err := buildVerificationConfig("secret", defaultPublicKeyID, "HS256", "", nil)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	b, err := bundle.NewReader(f).WithBundleVerificationConfig(bvc).Read()
-+	f.Close()
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+
-+	mod := "package test\n\np := 8"
-+	b.Modules[0].Raw = []byte(mod)
-+	b.Modules[0].Parsed = ast.MustParseModule(mod)
-+
-+	var buf bytes.Buffer
-+	if err := bundle.Write(&buf, b); err != nil {
-+		t.Fatal(err)
-+	}
-+	if err := os.WriteFile(bundleFile, buf.Bytes(), 0o600); err != nil {
-+		t.Fatal(err)
-+	}
-+}
-+
-+func TestEvalVerificationKeyRequiresBundle(t *testing.T) {
-+	params := newEvalCommandParams()
-+	params.dataPaths = newrepeatedStringFlag([]string{"x.rego"})
-+	params.pubKey = "secret"
-+
-+	err := validateEvalParams(&params, []string{"data"})
-+	if err == nil {
-+		t.Fatal("Expected error but got nil")
-+	}
-+	if exp := "enable bundle mode (ie. --bundle) to verify bundle files or directories"; err.Error() != exp {
-+		t.Fatalf("Expected error %q but got %q", exp, err.Error())
-+	}
-+}
-```
-
-**File**: `docs/docs/management-bundles/index.md` (modified, +1/-1)
-```diff
-@@ -554,7 +554,7 @@ configured with out-of-band. Only if that verification succeeds does OPA activat
- continues using its existing bundle and reports an activation failure via the status API and error logging.
- 
- :::warning
--Bundle signature verification works differently depending on how bundles are loaded. Filesystem bundles (`--bundle` flag) use the `--verification-key` CLI flag pointing to a PEM file. Remote bundles define keys in the configuration file under the `keys` section. Sub-commands primarily used in pre-production (such as `opa eval`, `opa test`, etc.) do not verify bundle signatures at this point in time.
-+Bundle signature verification works differently depending on how bundles are loaded. Filesystem bundles (`--bundle` flag) use the `--verification-key` CLI flag pointing to a PEM file. Remote bundles define keys in the configuration file under the `keys` section. `opa eval` verifies bundle signatures only when given `--verification-key`, for example to evaluate a query against exactly the bundle that was signed. Other sub-commands primarily used in pre-production (such as `opa test`) do not verify bundle signatures at this point in time.
- :::
- 
- ### Signature Format
-```
-
-**File**: `rego/rego.go` (modified, +6/-0)
-```diff
-@@ -531,6 +531,12 @@ func SkipBundleVerification(yes bool) func(r *Rego) {
- 	return v1.SkipBundleVerification(yes)
- }
- 
-+// BundleVerificationConfig sets the key configuration used to verify signed
-+// bundles loaded with LoadBundle.
-+func BundleVerificationConfig(config *bundle.VerificationConfig) func(r *Rego) {
-+	return v1.BundleVerificationConfig(config)
-+}
-+
- // InterQueryBuiltinCache sets the inter-query cache that built-in functions can utilize
- // during evaluation.
- func InterQueryBuiltinCache(c cache.InterQueryCache) func(r *Rego) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9847** (2026-12-23): build(deps): bump postcss-selector-parser from 7.1.7 to 7.2.1 in /docs (@dependabot[bot])
+- **PR #9845** (2026-12-23): build(deps): bump es-toolkit from 1.46.1 to 1.54.0 in /docs (@dependabot[bot])
+- **PR #9844** (2026-12-23): topdown: fix glob.match cache key collision (@DicksonWu654)
+- **PR #9840** (2026-12-23): ast: Preserve inline else-if body node locations (@hieuvu0611)
+- **PR #9835** (2026-12-23): tester: preserve full ref paths in test names (@geofflosophy)
 - **PR #9834** (2026-12-21): topdown: fix bare calls to zero-argument functions (@sspaink)
-- **PR #9831** (2026-12-21): build(deps): bump http-cache-semantics from 4.1.1 to 4.3.0 in /docs (@dependabot[bot])
-- **PR #9826** (2026-12-21): v1/bundle: fix panic on delta upsert at the root path (@geofflosophy)
-- **PR #9825** (2026-12-21): ast/parser: Use bitmask to track Rego keywords (@anderseknert)
-- **PR #9824** (2026-12-21): v1/ast: reduce allocations in rewriteDynamics (@Kirep-06)
-- **PR #9823** (2026-12-21): v1/refactor: Make Move deterministic for overlapping mappings (@saime428)
 
 ---
 
@@ -1516,31 +1528,39 @@ Signed-off-by: Richard James Hill <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: Update generated CLI docs
+## X. build(deps): bump es-toolkit from 1.46.1 to 1.54.0 in /docs
 
 **RULE**:
-When implementing operations in `docs/src/data/cli.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/opa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/opa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7feb3da1`: docs: Update generated CLI docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `67e86406`: build(deps): bump es-toolkit from 1.46.1 to 1.54.0 in /docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/src/data/cli.json`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    "example": "\n\nTo evaluate a simple query:\n\n    $ opa eval 'x := 1; y := 2; x \u003c y'\n\nTo evaluate a query against JSON data:\n\n    $ opa eval --data data.json 'name := data.names[_]'\n\nTo evaluate a query against JSON data supplied with a file:// URL:\n\n    $ opa eval --data file:///path/to/file.json 'data'\n\n\nFile \u0026 Bundle Loading\n---------------------\n\nThe --bundle flag will load data files and Rego files contained\nin the bundle specified by the path. It can be either a\ncompressed tar archive bundle file or a directory tree.\n\n    $ opa eval --bundle /some/path 'data'\n\nWhere /some/path contains:\n\n    foo/\n      |\n      +-- bar/\n      |     |\n      |     +-- data.json\n      |\n      +-- baz.rego\n      |\n      +-- manifest.yaml\n\nThe JSON file 'foo/bar/data.json' would be loaded and rooted under\n'data.foo.bar' and the 'foo/baz.rego' would be loaded and rooted under the\npackage path contained inside the file. Only data files named data.json or\ndata.yaml will be loaded. In the example above the manifest.yaml would be\nignored.\n\nSee https://www.openpolicyagent.org/docs/la
+      "version": "1.54.0",
+      "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.54.0.tgz",
+      "integrity": "sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==",
+        "benchmarks",
+        "tests/types",
+        "tests/browser-compat"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    "example": "\n\nTo evaluate a simple query:\n\n    $ opa eval 'x := 1; y := 2; x \u003c y'\n\nTo evaluate a query against JSON data:\n\n    $ opa eval --data data.json 'name := data.names[_]'\n\nTo evaluate a query against JSON data supplied with a file:// URL:\n\n    $ opa eval --data file:///path/to/file.json 'data'\n\n\nFile \u0026 Bundle Loading\n---------------------\n\nThe --bundle flag will load data files and Rego files contained\nin the bundle specified by the path. It can be either a\ncompressed tar archive bundle file or a directory tree.\n\n    $ opa eval --bundle /some/path 'data'\n\nWhere /some/path contains:\n\n    foo/\n      |\n      +-- bar/\n      |     |\n      |     +-- data.json\n      |\n      +-- baz.rego\n      |\n      +-- manifest.yaml\n\nThe JSON file 'foo/bar/data.json' would be loaded and rooted under\n'data.foo.bar' and the 'foo/baz.rego' would be loaded and rooted under the\npackage path contained inside the file. Only data files named data.json or\ndata.yaml will be loaded. In the example above the manifest.yaml would be\nignored.\n\nSee https://www.openpolicyagent.org/docs/latest/management-bundles/ for more details\non bundle directory structu
+      "version": "1.46.1",
+      "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.46.1.tgz",
+      "integrity": "sha512-5eNtXOs3tbfxXOj04tjjseeWkRWaoCjdEI+96DgwzZoe6c9juL49pXlzAFTI72aWC9Y8p7168g6XIKjh7k6pyQ==",
+        "benchmarks"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7feb3da1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `67e86406` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

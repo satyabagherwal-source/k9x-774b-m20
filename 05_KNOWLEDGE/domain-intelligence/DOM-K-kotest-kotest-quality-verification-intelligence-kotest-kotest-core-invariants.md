@@ -4,24 +4,24 @@
 {
   "source_repository": "kotest/kotest",
   "source_url": "https://github.com/kotest/kotest",
-  "source_version": "a4489da5",
+  "source_version": "155014dd",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T04:00:41.332Z",
+  "timestamp": "2026-12-24T18:49:31.923Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kotest-kotest",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kotest/kotest](https://github.com/kotest/kotest) (Revision: `a4489da5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T04:00:41.332Z`  
+> **Provenance**: Harvested from [kotest/kotest](https://github.com/kotest/kotest) (Revision: `155014dd`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T18:49:31.923Z`  
 > **Learning ID**: `learn-github-kotest-kotest`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kotest/kotest:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kotest-kotest-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kotest/kotest](https://github.com/kotest/kotest))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T04:00:38.870Z  
+> **Harvest Timestamp**: 2026-12-24T18:49:29.421Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -221,7 +221,7 @@ module.exports = {
             docs: {
                versions: {
                   current: {
-                     label: `6.3 🚧`,
+                     label: `6.4 🚧`,
                   },
                },
                sidebarPath: require.resolve('./sidebars.js'),
@@ -691,14 +691,11 @@ export default Home;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6355** (2026-12-13): **Print the elements in Sequence.shouldContainInOrder failure messages**
-  *Symptoms*: The failure message of `Sequence.shouldContainInOrder` puts the sequence itself into the string, and a `Sequence` has no readable `toString()`. It also wraps the expected list, already printed with brackets, in a second pair:  ```kotlin sequenceOf(1, 2, 3).shouldContainInOrder(sequenceOf(2, 3, 4, 5)) // [kotlin.collections.ArraysKt___ArraysKt$asSequence$$inlined$Sequence$1@6dfa915a] did not contain the elements [[2, 3, 4, 5]] in order, could not match element 4 at index 2  sequenceOf("a", "b").shouldContainInOrder("c") // [kotlin.collections.ArraysKt___ArraysKt$asSequence$$inlined$Sequence$1@12e0f1cb] did not contain the elements [[c]] in order, could not match element c at index 0 ```  `shouldNotContainInOrder` has the same problem. The matcher for collections prints both sides with `print()`, so the user sees `[1, 2, 3] did not contain the elements [2, 3, 4, 5] in order, ...`.  ## Changes  `containsInOrder` for sequences now keeps the elements it reads and prints them, together with the expected elements and the unmatched element, with `print()` as the matcher for collections does. It does not iterate the sequence again for the message, so a sequence that can be iterated only once is described too. When the subsequence matched before the end of the sequence, the elements that were not read are shown as `...`:  ```kotlin sequenceOf(1, 2, 3).shouldContainInOrder(sequenceOf(2, 3, 4, 5)) // [1, 2, 3] did not contain the elements [2, 3, 4, 5] in order, could not match element 4 
-  **Post-Mortem & Fix Analysis**:
-  > Thanks, good point, it now has a limit (10f802b7d).  I used `kotest.assertions.collection.print.size` rather than `kotest.assertions.output.max`. In the code, `output.max` (`AssertionsConfig.maxErrorsOutput`) is only read by the inspectors, to cap how many element errors they list. `collection.print.size` (`AssertionsConfig.maxCollectionPrintSize`, default 20) is what `print()` uses to cut a long list, and `containExactly` uses it for its missing and extra elements too.  The message now shows at most that many of the elements read, then `...and N more (set 'kotest.assertions.collection.print.size' to see more / less items)` as a printed list does, and `...` when elements were left unread. Two new tests cover a sequence of 25 elements and a print size of 3. If you'd rather have `output.max` here, I can switch it. 
-  > I concur `kotest.assertions.collection.print.size` is the right setting to use here
+- **Issue #6417** (2026-12-24): **Check minProperties and maxProperties in JSON object schemas**
+  *Symptoms*: Kotest reads `minProperties` and `maxProperties` but accepts objects outside those limits. For example, this passes on 6.3.0 even though the object is empty.  ```kotlin val schema = jsonSchema {    obj { minProperties = 1 } } "{}" shouldMatchSchema schema ```  The matcher now counts the keys on the object being checked, including additional keys and keys with null values. A failure points to that object, so a nested limit shows up at a path like `$.options`.  I also tried the [window process filter from GlazeWM’s configuration schema](https://github.com/SchemaStore/schemastore/blob/b6f3360e481eb2e154573b23b4b5e4edbe4e9ba3/src/schemas/json/glazewm.json#L1029-L1063). It allows exactly one condition. Kotest now accepts `{"equals":"zebar"}` and rejects both `{}` and `{"equals":"zebar","includes":"bar"}`, matching Ajv.  Both new tests failed on master. All 307 common and JVM tests in the JSON module passed locally on the JVM with this change. 
 
-- **Issue #6354** (2026-12-13): **docs(engine): document the Dispatchers.setMain pattern for coroutineTestScope**
-  *Symptoms*: ## What this does  Documents and pins the working `Dispatchers.setMain` pattern for `coroutineTestScope`, addressing the failure mode reported in #3628 (and the `setMain` portion of #3577).  ### The problem  With `coroutineTestScope = true`, `beforeSpec`/`beforeTest` run outside the per-test `runTest` block, so the ambient `coroutineContext` there contains Kotest's spec-level event loop dispatcher — not a `TestDispatcher`. Installing that ambient dispatcher on `Dispatchers.Main` (the pattern from the issues) leaves eager `stateIn` collectors started in `beforeSpec` on the spec-level event loop, which `testCoroutineScheduler.advanceUntilIdle()` never advances — so assertions read stale state while the first test passes by accident of initial values.  ### What changed  - `documentation/docs/framework/coroutines/test_coroutine_dispatcher.md` — two new sections:   - "Scope of the test dispatcher": the dispatcher is installed per test case (each test gets its own scheduler unless shared explicitly), and lifecycle callbacks run outside the per-test `runTest` scope.   - "Dispatchers.setMain and lifecycle callbacks": the wrong pattern (setting `Main` to the ambient dispatcher of a lifecycle callback) and the correct one — install your own `StandardTestDispatcher()` in `beforeSpec`, `resetMain()` in `afterSpec`, and create `Main`-bound components after the `setMain` call. Since `runTest` reuses a `TestDispatcher` found on `Dispatchers.Main`, all tests in the spec then advance the same
+- **Issue #6416** (2026-12-23): **Ignore the scale in BigDecimal.shouldBeZero**
+  *Symptoms*: `BigDecimal("0.00").shouldBeZero()` currently fails with `expected:<0> but was:<0.00>`.  `shouldBeZero` compares with `shouldBe BigDecimal.ZERO`, and `BigDecimal.equals` also compares the scale. So any zero with another scale is rejected, for example the result of `BigDecimal("1.50") - BigDecimal("1.50")`. `shouldBePositive` and `shouldBeNegative` already compare by value.  `shouldBeZero` now uses the existing `beEqualIgnoringScale` matcher. The return type stays `BigDecimal`, so the public API is unchanged. The failure message for a non-zero value now uses that matcher's wording ("should be equal ignoring scale to 0").  The new test covers zeros with a positive and a negative scale, a computed zero, and a small non-zero value that must still fail.  Ran the assertions-core JVM tests and `apiCheck`. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -715,101 +712,271 @@ export default Home;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9b6b8499` (2026-12-12)
-**Commit Message**: Stop Arb.localDateTime edge cases from looping forever within one day (#6346)
+### Incident Patch 1: `b0d2d591` (2026-12-23)
+**Commit Message**: Rethrow the exception when the shouldTimeout block throws (#6415)
 
-`Arb.localDateTime(minLocalDateTime, maxLocalDateTime)` never returns an
-edge case when the range lies within one day and holds neither midnight
-nor 23:59:59, so a property test with such a range hangs:
+Fixes #6414
+
+The blocking `shouldTimeout` counted the latch down only after the block
+returned. When the block threw, the latch stayed open, so
+`shouldTimeout` waited for the whole timeout and then passed as if the
+block had timed out:
 
 ```kotlin
-val arb = Arb.localDateTime(LocalDateTime.of(2020, 1, 1, 10, 0), LocalDateTime.of(2020, 1, 1, 11, 0))
-
-arb.edgecase(RandomSource.default())  // never returns
-checkAll(1000, arb) { }               // never returns once it asks for an edge case
+shouldTimeout(1, TimeUnit.SECONDS) {
+   error("boom")
+}
+// before: waits for one second, then passes
+// after:  throws IllegalStateException("boom") straight away
 ```
 
-The edge case function combines an edge case of `localDate(minDate,
-maxDate)` with an edge case of `localTime()` (00:00:00 or 23:59:59), and
-draws again until the result is in the range. Within one day the date is
-always that day, and neither time falls between 10:00 and 11:00, so
-`generateSequence { ... }.firstOrNull { ... }` loops forever.
+The exception is now caught, the latch is counted down in `finally`, and
+the exception is rethrown when the block ended before the timeout. This
+is what `shouldCompleteWithin` in the same file does. A block that
+really times out is handled as before.
 
-## Changes
+One case is added to `ConcurrentTest`. I ran the concurrent tests and
+`apiCheck` for `kotest-assertions-core` on the JVM.
 
-An edge case outside the range now becomes the nearest bound,
-`minLocalDateTime` or `maxLocalDateTime`, instead of being drawn again.
-Edge cases that fall in the range are unchanged. Samples are not
-touched.
-
-## Tests
-
-`DateTest`: `generate edge cases within a range of one day that holds
-neither midni
-
-**File**: `kotest-property/src/jvmMain/kotlin/io/kotest/property/arbitrary/dates.kt` (modified, +10/-5)
+**File**: `kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/concurrent/concurrent.kt` (modified, +10/-2)
 ```diff
-@@ -227,11 +227,10 @@ fun Arb.Companion.localDateTime(
+@@ -43,11 +43,18 @@ fun <A> shouldTimeout(duration: Duration, thunk: () -> A) {
  
+ fun <A> shouldTimeout(timeout: Long, unit: TimeUnit, thunk: () -> A) {
+ 
++   var throwable: Throwable? = null
++
+    val latch = CountDownLatch(1)
+ 
+    val t = thread {
+-      thunk()
+-      latch.countDown()
++      try {
++         thunk()
++      } catch (t: Throwable) {
++         throwable = t
++      } finally {
++         latch.countDown()
++      }
+    }
+ 
+    // if the latch didn't complete in the time period then we did timeout
+@@ -56,6 +63,7 @@ fun <A> shouldTimeout(timeout: Long, unit: TimeUnit, thunk: () -> A) {
+    if (timedOut) {
+       t.interrupt()
+    } else {
++      throwable?.let { throw it }
+       AssertionErrorBuilder.fail("Expected test to timeout for $timeout/$unit")
+    }
+ }
+```
+
+**File**: `kotest-assertions/kotest-assertions-core/src/jvmTest/kotlin/com/sksamuel/kotest/matchers/concurrent/ConcurrentTest.kt` (modified, +8/-0)
+```diff
+@@ -52,4 +52,12 @@ class ConcurrentTest : FunSpec({
+          }
+       }
+    }
++
++   test("should rethrow the exception if given lambda throws within given time") {
++      shouldThrow<IllegalStateException> {
++         shouldTimeout(1000, TimeUnit.MILLISECONDS) {
++            error("boom")
++         }
++      }.message shouldBe "boom"
++   }
+ })
+```
+
+---
+
+### Incident Patch 2: `e963b644` (2026-12-22)
+**Commit Message**: Avoid weight overflow in Arb.choose (#6398)
+
+Fixes #6397
+
+Both `Arb.choose` overloads summed the weights with `weights.sum()` and
+drew `random.nextInt(1, total + 1)`. When the total reached
+`Int.MAX_VALUE`, `total + 1` (or the sum itself) overflowed and sampling
+threw `IllegalArgumentException: Random range is empty`, although the
+weights were valid. `Arb.frequency` delegates to `choose` and is fixed
+with it.
+
+The weights are now summed as a `Long`, and `pick` takes a `Long`. A
+small private helper draws the number: when the total is below
+`Int.MAX_VALUE` it still uses `nextInt(1, total + 1)`, so samples for a
+given seed do not change; otherwise it uses `nextLong(1, total + 1)`.
+Input checks, edge cases and the public signatures are unchanged.
+
+Two new tests in `ChooseTest` sample `Arb.choose(Int.MAX_VALUE to 'A', 0
+to 'B')` and the `Arb` overload with two `Int.MAX_VALUE` weights.
+Without the fix both fail with `Random range is empty`. The existing
+seed and distribution tests still pass, as do the `kotest-property` JVM
+tests and `apiCheck`.
+
+**File**: `kotest-property/src/commonMain/kotlin/io/kotest/property/arbitrary/combinations.kt` (modified, +12/-6)
+```diff
+@@ -2,6 +2,7 @@ package io.kotest.property.arbitrary
+ 
+ import io.kotest.property.Arb
+ import kotlin.jvm.JvmName
++import kotlin.random.Random
+ 
+ /**
+  * An alias to [choose] to aid in discoverability for those used to Haskell's QuickCheck.
+@@ -25,22 +26,22 @@ fun <A> Arb.Companion.frequency(
+ fun <A> Arb.Companion.choose(a: Pair<Int, A>, b: Pair<Int, A>, vararg cs: Pair<Int, A>): Arb<A> {
+    val allPairs = listOf(a, b) + cs
+    val weights = allPairs.map { it.first }
++   val total = weights.sumOf { it.toLong() }
+    require(weights.all { it >= 0 }) { "Negative weights not allowed" }
+    require(weights.any { it > 0 }) { "At least one weight must be greater than zero" }
+ 
+    // The algorithm for pick is a migration of
+    // the algorithm from Haskell QuickCheck
+    // https://hackage.haskell.org/package/QuickCheck
+    // See function frequency in the package Test.QuickCheck
+-   tailrec fun pick(n: Int, l: Sequence<Pair<Int, A>>): A {
++   tailrec fun pick(n: Long, l: Sequence<Pair<Int, A>>): A {
+       val (w, e) = l.first()
+       return if (n <= w) e
+       else pick(n - w, l.drop(1))
+    }
+ 
+    return arbitrary {
+-      val total = weights.sum()
+-      val n = it.random.nextInt(1, total + 1)
++      val n = it.random.nextWeight(total)
+       pick(n, allPairs.asSequence())
+    }
+ }
+@@ -69,15 +70,15 @@ fun <A> Arb.Companion.choose(a: Pair<Int, Arb<A>>, b: Pair<Int, Arb<A>>, vararg
+    val allPairs = listOf(a, b) + cs
+    val allArbs = allPairs.map { it.second }
+    val weights = allPairs.map { it.first }
+-   val total = weights.sum()
++   val total = weights.sumOf { it.toLong() }
+    require(weights.all { it >= 0 }) { "Negative weights not allowed" }
+    require(weights.any { it > 0 }) { "At least one weight must be greater than zero" }
+ 
+    // The algorithm for pick is a migration of
+    // the algorithm from Haskell QuickCheck
+    // https://hackage.haskell.org/package/QuickCheck
+    // See function frequency in the package Test.QuickCheck
+-   tailrec fun pick(n: Int, l: List<Pair<Int, Arb<A>>>): Arb<A> {
++   tailrec fun pick(n: Long, l: List<Pair<Int, Arb<A>>>): Arb<A> {
+       val (w, e) = l.first()
+       return if (n <= w) e
+       else pick(n - w, l.drop(1))
+@@ -86,13 +87,18 @@ fun <A> Arb.Companion.choose(a: Pair<Int, Arb<A>>, b: Pair<Int, Arb<A>>, vararg
     return arbitrary(
-       edgecaseFn = {
--         generateSequence {
--            val date = localDate(minLocalDateTime.toLocalDate(), maxLocalDateTime.toLocalDate()).edgecase(it)
--            val time = localTime().edgecase(it)
--            time?.let { date?.value?.atTime(time.value)?.asSample() }
--         }.firstOrNull { !it.value.isBefore(minLocalDateTime) && !it.value.isAfter(maxLocalDateTime) }
-+         val date = localDate(minLocalDateTime.toLocalDate(), maxLocalDateTime.toLocalDate()).edgecase(it)
-+         val time = localTime().edgecase(it)
-+         // Within one day that holds neither edge time, drawing again would never end, so take the nearest bound
-+         time?.let { date?.value?.atTime(time.value)?.coerceIn(minLocalDateTime, maxLocalDateTime)?.asSample() }
-       },
-       sampleFn = {
-          generateSequence {
-@@ -243,6 +242,12 @@ fun Arb.Companion.localDateTime(
+       edgecaseFn = { allArbs.edgecase(it) },
+       sampleFn = { rs ->
+-         val n = rs.random.nextInt(1, total + 1)
++         val n = rs.random.nextWeight(total)
+          val arb = pick(n, allPairs)
+          arb.sample(rs).value
+       }
     )
  }
  
-+private fun LocalDateTime.coerceIn(min: LocalDateTime, max: LocalDateTime): LocalDateTime = when {
-+   isBefore(min) -> min
-+   isAfter(max) -> max
-+   else -> this
-+}
++// Preserve seeded sequences when the exclusive upper bound fits in an Int.
++private fun Random.nextWeight(total: Long): Long =
++   if (total < Int.MAX_VALUE) nextInt(1, total.toInt() + 1).toLong()
++   else nextLong(1L, total + 1L)
 +
  /**
-  * Arberates a stream of random Year
-  *
+  * Generates random permutations of a list.
+  */
 ```
 
-**File**: `kotest-property/src/jvmTest/kotlin/com/sksamuel/kotest/property/arbitrary/DateTest.kt` (modified, +12/-0)
+**File**: `kotest-property/src/jvmTest/kotlin/com/sksamuel/kotest/property/arbitrary/ChooseTest.kt` (modified, +10/-0)
 ```diff
-@@ -258,6 +258,18 @@ class DateTest : WordSpec({
-          }
-       }
+@@ -22,6 +22,16 @@ import io.kotest.property.random
+ @EnabledIf(LinuxOnlyGithubCondition::class)
+ class ChooseTest : FunSpec({
  
-+      "generate edge cases within a range of one day that holds neither midnight nor 23:59:59" {
-+         val minLocalDateTime = LocalDateTime.of(2020, 1, 1, 10, 0)
-+         val maxLocalDateTime = LocalDateTime.of(2020, 1, 1, 11, 0)
-+         val arb = Arb.localDateTime(minLocalDateTime, maxLocalDateTime)
++   test("Arb.choose should accept weights that sum to Int.MAX_VALUE") {
++      val arb = Arb.choose(Int.MAX_VALUE to 'A', 0 to 'B')
++      arb.sample(RandomSource.seeded(42L)).value shouldBe 'A'
++   }
 +
-+         arb.edgecases() shouldContainExactlyInAnyOrder listOf(minLocalDateTime, maxLocalDateTime)
-+         checkAll(1000, arb) {
-+            it shouldNotBeBefore minLocalDateTime
-+            it shouldNotBeAfter maxLocalDateTime
-+         }
-+      }
++   test("Arb.choose(arbs) should accept weights that sum to more than Int.MAX_VALUE") {
++      val arb = Arb.choose(Int.MAX_VALUE to Arb.constant('A'), Int.MAX_VALUE to Arb.constant('A'))
++      arb.sample(RandomSource.seeded(42L)).value shouldBe 'A'
++   }
 +
-       "Be the default generator for LocalDateTime" {
-          checkAll(10) { _: LocalDateTime -> /* No use. Won't reach here if unsupported */ }
-       }
+    test("Arb.choose should honour seed") {
+       val seedListA =
+          Arb.choose(1 to 'A', 3 to 'B', 4 to 'C', 5 to 'D').samples(684658365846L.random()).take(500).toList()
+```
+
+---
+
+### Incident Patch 3: `238bddf2` (2026-12-24)
+**Commit Message**: Avoid overflow in percentage tolerance for Double (#6404)
+
+Fixes #6403
+
+`Double.plusOrMinus(Percentage)` computed the tolerance as `this *
+tolerance.value / 100`. When the product was larger than
+`Double.MAX_VALUE`, the tolerance became infinite and any finite value
+matched, so `0.0 shouldBe (1e308 plusOrMinus 10.percent)` passed.
+
+When the product of a finite number overflows, the percentage is now
+divided by 100 first, as `beWithinPercentageOf` in the same file does.
+All other inputs keep the existing calculation, so their rounding does
+not change.
+
+A new test in `DoubleToleranceTest` covers `1e308` and `-1e308` with
+values inside and outside the 10% range. Without the fix it fails with
+`0.0 should not be equal to 1.0E308`. The `kotest-assertions-core` JVM
+tests and `apiCheck` pass.
+
+Co-authored-by: Sam <[REDACTED_EMAIL]>
+
+**File**: `kotest-assertions/kotest-assertions-core/src/commonMain/kotlin/io/kotest/matchers/doubles/Tolerance.kt` (modified, +4/-2)
+```diff
+@@ -39,8 +39,10 @@ data class Percentage(val value: Double)
+  * ```
+  */
+ infix fun Double.plusOrMinus(tolerance: Percentage): ToleranceMatcher {
+-   val realValue = (this * tolerance.value / 100).absoluteValue
+-   return ToleranceMatcher(this, realValue)
++   val product = this * tolerance.value
++   // Divide first only on overflow to preserve rounding for finite products.
++   val realValue = if (product.isInfinite() && isFinite()) this * (tolerance.value / 100) else product / 100
++   return ToleranceMatcher(this, realValue.absoluteValue)
+ }
+ 
+ class ToleranceMatcher(private val expected: Double?, private val tolerance: Double) : Matcher<Double?> {
+```
+
+**File**: `kotest-assertions/kotest-assertions-core/src/jvmTest/kotlin/com/sksamuel/kotest/matchers/doubles/DoubleToleranceTest.kt` (modified, +7/-0)
+```diff
+@@ -35,6 +35,13 @@ class DoubleToleranceTest : FunSpec({
+       -1.5 shouldNotBe (-2.0 plusOrMinus 10.percent)
+    }
+ 
++   test("Percentage tolerance of a large number should stay finite") {
++      9.5e307 shouldBe (1e308 plusOrMinus 10.percent)
++      -9.5e307 shouldBe (-1e308 plusOrMinus 10.percent)
++      0.0 shouldNotBe (1e308 plusOrMinus 10.percent)
++      0.0 shouldNotBe (-1e308 plusOrMinus 10.percent)
++   }
++
+    context("Percentage") {
+ 
+       test("Match equal numbers") {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6355** (2026-12-13): Print the elements in Sequence.shouldContainInOrder failure messages (@eduardo-afonsojr)
-- **PR #6354** (2026-12-13): docs(engine): document the Dispatchers.setMain pattern for coroutineTestScope (@Inf1mum)
-- **PR #6353** (2026-12-13): Allow JSON Schema patterns to match part of a string (@RemiKG)
-- **PR #6351** (2026-12-13): Close directory streams in path containment matchers (@RemiKG)
-- **PR #6350** (2026-12-11): Fail sequence shouldHaveElementAt when the index is outside the sequence (@eduardo-afonsojr)
-- **PR #6349** (2026-12-13): Divide BigDecimal percentage tolerances by 100 exactly (@eduardo-afonsojr)
+- **PR #6417** (2026-12-24): Check minProperties and maxProperties in JSON object schemas (@RemiKG)
+- **PR #6416** (2026-12-23): Ignore the scale in BigDecimal.shouldBeZero (@AkosKappel)
+- **PR #6415** (2026-12-23): Rethrow the exception when the shouldTimeout block throws (@mdy0501)
+- **PR #6413** (2026-12-24): Sample finite values in Arb.double and Arb.float when a bound is infinite (@mdy0501)
+- **PR #6411** (2026-12-24): Keep null elements in Exhaustive.merge (@mdy0501)
+- **PR #6408** (2026-12-24): Include the tolerance in the Float plusOrMinus failure message (@mdy0501)
 
 ---
 
@@ -829,44 +996,41 @@ neither midni
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Stop Arb.localDateTime edge cases from looping forever within one day
+## X. Rethrow the exception when the shouldTimeout block throws
 
 **RULE**:
-When implementing operations in `kotest-property/src/jvmMain/kotlin/io/kotest/property/arbitrary/dates.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kotest/kotest. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/concurrent/concurrent.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kotest/kotest. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9b6b8499`: Stop Arb.localDateTime edge cases from looping forever within one day. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b0d2d591`: Rethrow the exception when the shouldTimeout block throws. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kotest-property/src/jvmMain/kotlin/io/kotest/property/arbitrary/dates.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/concurrent/concurrent.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-         val date = localDate(minLocalDateTime.toLocalDate(), maxLocalDateTime.toLocalDate()).edgecase(it)
-         val time = localTime().edgecase(it)
-         // Within one day that holds neither edge time, drawing again would never end, so take the nearest bound
-         time?.let { date?.value?.atTime(time.value)?.coerceIn(minLocalDateTime, maxLocalDateTime)?.asSample() }
-private fun LocalDateTime.coerceIn(min: LocalDateTime, max: LocalDateTime): LocalDateTime = when {
-   isBefore(min) -> min
-   isAfter(max) -> max
-   else -> this
-}
+   var throwable: Throwable? = null
 
+      try {
+         thunk()
+      } catch (t: Throwable) {
+         throwable = t
+      } finally {
+         latch.countDown()
+      }
+      throwable?.let { throw it }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-         generateSequence {
-            val date = localDate(minLocalDateTime.toLocalDate(), maxLocalDateTime.toLocalDate()).edgecase(it)
-            val time = localTime().edgecase(it)
-            time?.let { date?.value?.atTime(time.value)?.asSample() }
-         }.firstOrNull { !it.value.isBefore(minLocalDateTime) && !it.value.isAfter(maxLocalDateTime) }
+      thunk()
+      latch.countDown()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9b6b8499` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b0d2d591` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

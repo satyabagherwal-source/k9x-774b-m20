@@ -4,22 +4,22 @@
 {
   "source_repository": "kotest/kotest",
   "source_url": "https://github.com/kotest/kotest",
-  "source_version": "791f7a2e",
+  "source_version": "155014dd",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-20T21:55:37.771Z",
+  "timestamp": "2026-12-24T18:49:31.923Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kotest-kotest",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kotest/kotest](https://github.com/kotest/kotest) (Revision: `791f7a2e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T21:55:37.771Z`  
+> **Provenance**: Harvested from [kotest/kotest](https://github.com/kotest/kotest) (Revision: `155014dd`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T18:49:31.923Z`  
 > **Learning ID**: `learn-github-kotest-kotest`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kotest/kotest` (Commit: `791f7a2e`)
+- **Target Repository**: `kotest/kotest` (Commit: `155014dd`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kotest-kotest-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kotest/kotest](https://github.com/kotest/kotest))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T21:55:35.580Z  
+> **Harvest Timestamp**: 2026-12-24T18:49:29.421Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Powerful, elegant and flexible test framework for Kotlin with assertions, property testing and data driven tests.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4796 stars
+- **Stars / Engagement**: 4797 stars
 
 ---
 
@@ -218,7 +218,7 @@ module.exports = {
             docs: {
                versions: {
                   current: {
-                     label: `6.3 🚧`,
+                     label: `6.4 🚧`,
                   },
                },
                sidebarPath: require.resolve('./sidebars.js'),
@@ -688,11 +688,11 @@ export default Home;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6381** (2026-12-18): **Bump kotest-skills plugin version to 6.3.0**
-  *Symptoms*: Automated version bump for the kotest-skills plugin as part of the 6.3.0 release.
+- **Issue #6417** (2026-12-24): **Check minProperties and maxProperties in JSON object schemas**
+  *Symptoms*: Kotest reads `minProperties` and `maxProperties` but accepts objects outside those limits. For example, this passes on 6.3.0 even though the object is empty.  ```kotlin val schema = jsonSchema {    obj { minProperties = 1 } } "{}" shouldMatchSchema schema ```  The matcher now counts the keys on the object being checked, including additional keys and keys with null values. A failure points to that object, so a nested limit shows up at a path like `$.options`.  I also tried the [window process filter from GlazeWM’s configuration schema](https://github.com/SchemaStore/schemastore/blob/b6f3360e481eb2e154573b23b4b5e4edbe4e9ba3/src/schemas/json/glazewm.json#L1029-L1063). It allows exactly one condition. Kotest now accepts `{"equals":"zebar"}` and rejects both `{}` and `{"equals":"zebar","includes":"bar"}`, matching Ajv.  Both new tests failed on master. All 307 common and JVM tests in the JSON module passed locally on the JVM with this change. 
 
-- **Issue #6378** (2026-12-19): **Keep the leading zeros of the digest in shouldHaveDigest**
-  *Symptoms*: `String.shouldHaveDigest(algo, digest)` rejects a correct digest when the digest starts with a zero digit:  ```kotlin "jk8ssl".shouldHaveDigest("MD5", "0000000018e6137ac2caab16074784a6") // fails: "jk8ssl" should have MD5 digest "0000000018e6137ac2caab16074784a6" but was "18e6137ac2caab16074784a6"  "jk8ssl".shouldNotHaveDigest("MD5", "0000000018e6137ac2caab16074784a6") // passes ```  `0000000018e6137ac2caab16074784a6` is what `md5 -s jk8ssl` prints. The matcher turns the digest bytes into a `BigInteger` and prints it in hex, and `BigInteger.toString(16)` drops leading zeros. A hex digest always has two characters per byte, so about one correct digest in sixteen (any digest whose first byte is below `0x10`) fails today. The SHA-256 of `"a51"` (`017c05...`) is another example.  The hex string is now padded with zeros to two characters per byte. Digests without a leading zero are compared exactly as before. One behaviour change: a test that passes today because it expects the digest without its leading zeros (for example `"18e6137ac2caab16074784a6"` for `"jk8ssl"`) will fail after this change, and needs the full digest.  ## Tests  A new test in `DigestMatchersTest` checks an MD5 and a SHA-256 digest that start with zeros, that the digest without its zeros no longer matches, and that the failure message prints the full digest. It fails on master and passes with the change.  I ran `./gradlew :kotest-assertions:kotest-assertions-core:jvmTest --tests 'com.sksamuel.kotest.matchers.st
+- **Issue #6416** (2026-12-23): **Ignore the scale in BigDecimal.shouldBeZero**
+  *Symptoms*: `BigDecimal("0.00").shouldBeZero()` currently fails with `expected:<0> but was:<0.00>`.  `shouldBeZero` compares with `shouldBe BigDecimal.ZERO`, and `BigDecimal.equals` also compares the scale. So any zero with another scale is rejected, for example the result of `BigDecimal("1.50") - BigDecimal("1.50")`. `shouldBePositive` and `shouldBeNegative` already compare by value.  `shouldBeZero` now uses the existing `beEqualIgnoringScale` matcher. The return type stays `BigDecimal`, so the public API is unchanged. The failure message for a non-zero value now uses that matcher's wording ("should be equal ignoring scale to 0").  The new test covers zeros with a positive and a negative scale, a computed zero, and a small non-zero value that must still fail.  Ran the assertions-core JVM tests and `apiCheck`. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -709,268 +709,271 @@ export default Home;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `791f7a2e` (2026-12-19)
-**Commit Message**: Keep the leading zeros of the digest in shouldHaveDigest (#6378)
+### Incident Patch 1: `b0d2d591` (2026-12-23)
+**Commit Message**: Rethrow the exception when the shouldTimeout block throws (#6415)
 
-`String.shouldHaveDigest(algo, digest)` rejects a correct digest when
-the digest starts with a zero digit:
+Fixes #6414
+
+The blocking `shouldTimeout` counted the latch down only after the block
+returned. When the block threw, the latch stayed open, so
+`shouldTimeout` waited for the whole timeout and then passed as if the
+block had timed out:
 
 ```kotlin
-"jk8ssl".shouldHaveDigest("MD5", "0000000018e6137ac2caab16074784a6")
-// fails: "jk8ssl" should have MD5 digest "0000000018e6137ac2caab16074784a6" but was "18e6137ac2caab16074784a6"
-
-"jk8ssl".shouldNotHaveDigest("MD5", "0000000018e6137ac2caab16074784a6") // passes
+shouldTimeout(1, TimeUnit.SECONDS) {
+   error("boom")
+}
+// before: waits for one second, then passes
+// after:  throws IllegalStateException("boom") straight away
 ```
 
-`0000000018e6137ac2caab16074784a6` is what `md5 -s jk8ssl` prints. The
-matcher turns the digest bytes into a `BigInteger` and prints it in hex,
-and `BigInteger.toString(16)` drops leading zeros. A hex digest always
-has two characters per byte, so about one correct digest in sixteen (any
-digest whose first byte is below `0x10`) fails today. The SHA-256 of
-`"a51"` (`017c05...`) is another example.
+The exception is now caught, the latch is counted down in `finally`, and
+the exception is rethrown when the block ended before the timeout. This
+is what `shouldCompleteWithin` in the same file does. A block that
+really times out is handled as before.
 
-The hex string is now padded with zeros to two characters per byte.
-Digests without a leading zero are compared exactly as before. One
-behaviour change: a test that passes today because it expects the digest
-without its leading zeros (for example `"18e6137ac2caab16074784a6"` for
-`"jk8ssl"`) will fail after this change, and needs the full digest.
+One case is added to `ConcurrentTest`. I ran the concurrent tests and
+`apiCheck` for `kotest-assertions-core` on the JVM.
 
-**File**: `kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/string/digest.kt` (modified, +1/-1)
+**File**: `kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/concurrent/concurrent.kt` (modified, +10/-2)
 ```diff
-@@ -11,7 +11,7 @@ fun haveDigest(algo: String, digest: String) : Matcher<String?> = neverNullMatch
-    val alg = MessageDigest.getInstance(algo)
-    val result = alg.digest(value.toByteArray())
-    val bigInt = BigInteger(1, result)
--   val output = bigInt.toString(16)
-+   val output = bigInt.toString(16).padStart(result.size * 2, '0')
-    MatcherResult(
-       output == digest,
-       { "${value.print().value} should have $algo digest ${digest.print().value} but was ${output.print().value}" },
+@@ -43,11 +43,18 @@ fun <A> shouldTimeout(duration: Duration, thunk: () -> A) {
+ 
+ fun <A> shouldTimeout(timeout: Long, unit: TimeUnit, thunk: () -> A) {
+ 
++   var throwable: Throwable? = null
++
+    val latch = CountDownLatch(1)
+ 
+    val t = thread {
+-      thunk()
+-      latch.countDown()
++      try {
++         thunk()
++      } catch (t: Throwable) {
++         throwable = t
++      } finally {
++         latch.countDown()
++      }
+    }
+ 
+    // if the latch didn't complete in the time period then we did timeout
+@@ -56,6 +63,7 @@ fun <A> shouldTimeout(timeout: Long, unit: TimeUnit, thunk: () -> A) {
+    if (timedOut) {
+       t.interrupt()
+    } else {
++      throwable?.let { throw it }
+       AssertionErrorBuilder.fail("Expected test to timeout for $timeout/$unit")
+    }
+ }
 ```
 
-**File**: `kotest-assertions/kotest-assertions-core/src/jvmTest/kotlin/com/sksamuel/kotest/matchers/string/DigestMatchersTest.kt` (modified, +11/-0)
+**File**: `kotest-assertions/kotest-assertions-core/src/jvmTest/kotlin/com/sksamuel/kotest/matchers/concurrent/ConcurrentTest.kt` (modified, +8/-0)
 ```diff
-@@ -20,6 +20,17 @@ class DigestMatchersTest : FunSpec({
-       "".shouldHaveDigest("md5", "d41d8cd98f00b204e9800998ecf8427e")
- 
-     }
-+    test("digest that starts with zeros keeps its leading zeros") {
+@@ -52,4 +52,12 @@ class ConcurrentTest : FunSpec({
+          }
+       }
+    }
 +
-+      "jk8ssl".shouldHaveDigest("md5", "0000000018e6137ac2caab16074784a6")
-+      "a51".shouldHaveDigest("SHA-256", "017c056b7227935c083c1584cc5e1013ad823a841a1c0ee0109053b8a55332df")
-+
-+      "jk8ssl".shouldNotHaveDigest("md5", "18e6137ac2caab16074784a6")
-+
-+      shouldThrow<AssertionError> {
-+        "jk8ssl".shouldHaveDigest("md5", "qwerty")
-+      }.message shouldBe "\"jk8ssl\" should have md5 digest \"qwerty\" but was \"0000000018e6137ac2caab16074784a6\""
-+    }
-     test("return correct error message on failure") {
- 
-       shouldThrow<AssertionError> {
++   test("should rethrow the exception if given lambda throws within given time") {
++      shouldThrow<IllegalStateException> {
++         shouldTimeout(1000, TimeUnit.MILLISECONDS) {
++            error("boom")
++         }
++      }.message shouldBe "boom"
++   }
+ })
 ```
 
 ---
 
-### Incident Patch 2: `2a4afe03` (2026-12-19)
-**Commit Message**: allow user dispatcher selection (#6336)
+### Incident Patch 2: `e963b644` (2026-12-22)
+**Commit Message**: Avoid weight overflow in Arb.choose (#6398)
 
-Let a configured CoroutineDispatcherFactory control concurrently
-launched tests (closes #6236)
+Fixes #6397
 
-Since #6227, specs and tests that run concurrently are launched on
-Dispatchers.IO. That replaced the dispatcher a configured
-CoroutineDispatcherFactory had chosen. For example, with
-`ThreadPerSpecCoroutineContextFactory` and
-`TestExecutionMode.Concurrent`, tests no longer ran on the spec's
-dedicated thread.
+Both `Arb.choose` overloads summed the weights with `weights.sum()` and
+drew `random.nextInt(1, total + 1)`. When the total reached
+`Int.MAX_VALUE`, `total + 1` (or the sum itself) overflowed and sampling
+threw `IllegalArgumentException: Random range is empty`, although the
+weights were valid. `Arb.frequency` delegates to `choose` and is fixed
+with it.
 
-The rule now: if a factory is configured, its dispatcher wins, and
-Kotest only picks one (IO, or Default on JS/Wasm) when no factory is
-set.
+The weights are now summed as a `Long`, and `pick` takes a `Long`. A
+small private helper draws the number: when the total is below
+`Int.MAX_VALUE` it still uses `nextInt(1, total + 1)`, so samples for a
+given seed do not change; otherwise it uses `nextLong(1, total + 1)`.
+Input checks, edge cases and the public signatures are unchanged.
 
-Also adds `FixedCoroutineDispatcherFactory(dispatcher)` as an option for
-users to set it in project config
+Two new tests in `ChooseTest` sample `Arb.choose(Int.MAX_VALUE to 'A', 0
+to 'B')` and the `Arb` overload with two `Int.MAX_VALUE` weights.
+Without the fix both fail with `Random range is empty`. The existing
+seed and distribution tests still pass, as do the `kotest-property` JVM
+tests and `apiCheck`.
 
-**File**: `documentation/docs/framework/concurrency6.0.md` (modified, +23/-0)
+**File**: `kotest-property/src/commonMain/kotlin/io/kotest/property/arbitrary/combinations.kt` (modified, +12/-6)
 ```diff
-@@ -289,6 +289,29 @@ This implementation:
- - Uses that thread as the coroutine dispatcher for the spec and all its tests
- - Shuts down the thread when the spec completes
+@@ -2,6 +2,7 @@ package io.kotest.property.arbitrary
  
-+Since 6.3, Kotest also provides `FixedCoroutineDispatcherFactory`, which runs every spec and test on a dispatcher you
-+pass in. Use it when you want to choose the dispatcher that concurrently running tests use:
-+
-+```kotlin
-+import io.kotest.core.config.AbstractProjectConfig
-+import io.kotest.engine.coroutines.FixedCoroutineDispatcherFactory
-+import kotlinx.coroutines.Dispatchers
-+
-+class MyProjectConfig : AbstractProjectConfig() {
-+   override val coroutineDispatcherFactory = FixedCoroutineDispatcherFactory(Dispatchers.IO.limitedParallelism(4))
-+}
-+```
-+
-+The dispatcher stays yours: Kotest does not close it when the run completes.
-+
-+### Interaction with concurrent tests
-+
-+When specs or tests run concurrently (`SpecExecutionMode` or `TestExecutionMode` other than sequential), Kotest
-+launches them on a multi-threaded dispatcher of its own choosing.
-+
-+If a `CoroutineDispatcherFactory` is configured (6.3+), concurrently launched tests stay on the dispatcher the factory
-+chose instead. For example, with `ThreadPerSpecCoroutineContextFactory` every test of a spec runs on that spec's thread.
-+
- ### Custom Implementation Example
+ import io.kotest.property.Arb
+ import kotlin.jvm.JvmName
++import kotlin.random.Random
  
- You can create your own custom implementation to suit your specific needs:
-```
-
-**File**: `kotest-framework/kotest-framework-engine/api/jvm/kotest-framework-engine.api` (modified, +7/-0)
-```diff
-@@ -3970,6 +3970,13 @@ public final class io/kotest/engine/coroutines/CoroutineDispatcherFactoryKt {
- 	public static final fun use (Lio/kotest/engine/coroutines/CoroutineDispatcherFactory;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
- }
- 
-+public final class io/kotest/engine/coroutines/FixedCoroutineDispatcherFactory : io/kotest/engine/coroutines/CoroutineDispatcherFactory {
-+	public fun <init> (Lkotlinx/coroutines/CoroutineDispatcher;)V
-+	public fun close ()V
-+	public fun withDispatcher (Lio/kotest/core/spec/Spec;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-+	public fun withDispatcher (Lio/kotest/core/test/TestCase;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-+}
-+
- public final class io/kotest/engine/coroutines/TestSchedulerKt {
- 	public static final fun getTestScheduler (Lio/kotest/core/test/TestScope;)Lkotlinx/coroutines/test/TestCoroutineScheduler;
- }
-```
-
-**File**: `kotest-framework/kotest-framework-engine/src/commonMain/kotlin/io/kotest/engine/concurrency/engineDispatcher.kt` (modified, +9/-1)
-```diff
-@@ -1,5 +1,6 @@
- package io.kotest.engine.concurrency
- 
-+import io.kotest.engine.coroutines.CoroutineDispatcherFactory
- import kotlinx.coroutines.CoroutineDispatcher
- import kotlinx.coroutines.currentCoroutineContext
- import kotlin.coroutines.AbstractCoroutineContextElement
-@@ -28,6 +29,9 @@ private class ConcurrentSchedulingElement : AbstractCoroutineContextElement(Conc
  /**
-  * Computes the context to launch spec/test coroutines with for the given [concurrency].
-  *
-+ * - a [CoroutineDispatcherFactory] is configured: [EmptyCoroutineContext], so the launched coroutines
-+ *   inherit the dispatcher the factory switched to. The user owns the dispatcher in that case, and
-+ *   overriding it here would move tests off it (eg off the thread of ThreadPerSpecCoroutineContextFactory).
-  * - concurrency > 1: hand off to the real dispatcher (so tests actually run in parallel), and
-  *   mark the hierarchy so nested concurrency == 1 scopes know to confine themselves.
-  * - concurrency == 1 but an ancestor already marked the hierarchy as multi-threaded: explicitly
-@@ -41,7 +45,11 @@ private class ConcurrentSchedulingElement : AbstractCoroutineContextElement(Conc
-  *   stay free of dispatch overhead, since switching dispatcher at all has measurable real-time
-  *   cost that can break tests asserting on tight real-time tolerances.
+  * An alias to [choose] to aid in discoverability for those used to Haskell's QuickCheck.
+@@ -25,22 +26,22 @@ fun <A> Arb.Companion.frequency(
+ fun <A> Arb.Companion.choose(a: Pair<Int, A>, b: Pair<Int, A>, vararg cs: Pair<Int, A>): Arb<A> {
+    val allPairs = listOf(a, b) + cs
+    val weights = allPairs.map { it.first }
++   val total = weights.sumOf { it.toLong() }
+    require(weights.all { it >= 0 }) { "Negative weights not allowed" }
+    require(weights.any { it > 0 }) { "At least one weight must be greater than zero" }
+ 
+    // The algorithm for pick is a migration of
+    // the algorithm from Haskell QuickCheck
+    // https://hackage.haskell.org/package/QuickCheck
+    // See function frequency in the package Test.QuickCheck
+-   tailrec fun pick(n: Int, l: Sequence<Pair<Int, A>>): A {
++   tailrec fun pick(n: Long, l: Sequence<Pair<Int, A>>): A {
+       val (w, e) = l.first()
+       return if (n <= w) e
+       else pick(n - w, l.drop(1))
+    }
+ 
+    return arbitrary {
+-      val total = weights.sum()
+-      val n = it.random.nextInt(1, total + 1)
++      val n = it.random.nextWeight(total)
+       pick(n, allPairs.asSequence())
+    }
+ }
+@@ -69,15 +70,15 @@ fun <A> Arb.Companion.choose(a: Pair<Int, Arb<A>>, b: Pair<Int, Arb<A>>, vararg
+    val allPairs = listOf(a, b) + cs
+    val allArbs = allPairs.map { it.second }
+    val weights = allPairs.map { it.first }
+-   val total = weights.sum()
++   val total = weights.sumOf { it.toLong() }
+    require(weights.all { it >= 0 }) { "Negative weights not allowed" }
+    require(weights.any { it > 0 }) { "At least one weight must be greater than zero" }
+ 
+    // The algorithm for pick is a migration of
+    // the algorithm from Haskell QuickCheck
+    // https://hackage.haskell.org/package/QuickCheck
+    // See function frequency in the package Test.QuickCheck
+-   tailrec fun pick(n: Int, l: List<Pair<Int, Arb<A>>>): Arb<A> {
++   tailrec fun pick(n: Long, l: List<Pair<Int, Arb<A>>>): Arb<A> {
+       val (w, e) = l.first()
+       return if (n <= w) e
+       else pick(n - w, l.drop(1))
+@@ -86,13 +87,18 @@ fun <A> Arb.Companion.choose(a: Pair<Int, Arb<A>>, b: Pair<Int, Arb<A>>, vararg
+    return arbitrary(
+       edgecaseFn = { allArbs.edgecase(it) },
+       sampleFn = { rs ->
+-         val n = rs.random.nextInt(1, total + 1)
++         val n = rs.random.nextWeight(total)
+          val arb = pick(n, allPairs)
+          arb.sample(rs).value
+       }
+    )
+ }
+ 
++// Preserve seeded sequences when the exclusive upper bound fits in an Int.
++private fun Random.nextWeight(total: Long): Long =
++   if (total < Int.MAX_VALUE) nextInt(1, total.toInt() + 1).toLong()
++   else nextLong(1L, total + 1L)
++
+ /**
+  * Generates random permutations of a list.
   */
--internal suspend fun concurrentExecutionContext(concurrency: Int): CoroutineContext {
-+internal suspend fun concurrentExecutionContext(
-+   concurrency: Int,
-+   userDispatcherFactory: CoroutineDispatcherFactory? = null,
-+): CoroutineContext {
-+   if (userDispatcherFactory != null) return EmptyCoroutineContext
-    val ancestorIsConcurrent = currentCoroutineContext()[ConcurrentSchedulingKey] != null
-    return when {
-       concurrency > 1 -> concurrentExecutionDispatcher() + ConcurrentSchedulingElement()
 ```
 
-**File**: `kotest-framework/kotest-framework-engine/src/commonMain/kotlin/io/kotest/engine/coroutines/FixedCoroutineDispatcherFactory.kt` (added, +29/-0)
+**File**: `kotest-property/src/jvmTest/kotlin/com/sksamuel/kotest/property/arbitrary/ChooseTest.kt` (modified, +10/-0)
 ```diff
-@@ -0,0 +1,29 @@
-+package io.kotest.engine.coroutines
-+
-+import io.kotest.core.spec.Spec
-+import io.kotest.core.test.TestCase
-+import kotlinx.coroutines.CoroutineDispatcher
-+import kotlinx.coroutines.withContext
-+
-+/**
-+ * A [CoroutineDispatcherFactory] that runs every spec and test on the given [dispatcher],
-+ * including tests launched concurrently via [io.kotest.engine.concurrency.TestExecutionMode.Concurrent].
-+ *
-+ * Use it to replace the dispatcher Kotest picks for concurrent execution, for example:
-+ *
-+ * ```
-+ * class ProjectConfig : AbstractProjectConfig() {
-+ *    override val coroutineDispatcherFactory = FixedCoroutineDispatcherFactory(Dispatchers.IO.limitedParallelism(4))
-+ * }
-+ * ```
-+ *
-+ * The [dispatcher] is owned by the caller: it is not closed when the test engine completes.
-+ */
-+class FixedCoroutineDispatcherFactory(private val dispatcher: CoroutineDispatcher) : CoroutineDispatcherFactory {
-+
-+   override suspend fun <T> withDispatcher(spec: Spec, f: suspend () -> T): T =
-+      withContext(dispatcher) { f() }
-+
-+   override suspend fun <T> withDispatcher(testCase: TestCase, f: suspend () -> T): T =
-+      withContext(dispatcher) { f() }
-+}
-```
-
-**File**: `kotest-framework/kotest-framework-engine/src/commonMain/kotlin/io/kotest/engine/spec/execution/InstancePerLeafSpecExecutor.kt` (modified, +1/-1)
-```diff
-@@ -74,7 +74,7 @@ internal class InstancePerLeafSpecExecutor(
-       // controls how many tests to execute concurrently
-       val concurrency = context.specConfigResolver.testExecutionMode(seed).concurrency
-       val semaphore = Semaphore(concurrency)
--      val dispatchContext = concurrentExecutionContext(concurrency)
-+      val dispatchContext = concurrentExecutionContext(concurrency, context.specConfigResolver.coroutineDispatcherFactory(seed))
+@@ -22,6 +22,16 @@ import io.kotest.property.random
+ @EnabledIf(LinuxOnlyGithubCondition::class)
+ class ChooseTest : FunSpec({
  
-       // All root test coroutines are launched immediately.
-       // The semaphore will control how many can actually run concurrently.
++   test("Arb.choose should accept weights that sum to Int.MAX_VALUE") {
++      val arb = Arb.choose(Int.MAX_VALUE to 'A', 0 to 'B')
++      arb.sample(RandomSource.seeded(42L)).value shouldBe 'A'
++   }
++
++   test("Arb.choose(arbs) should accept weights that sum to more than Int.MAX_VALUE") {
++      val arb = Arb.choose(Int.MAX_VALUE to Arb.constant('A'), Int.MAX_VALUE to Arb.constant('A'))
++      arb.sample(RandomSource.seeded(42L)).value shouldBe 'A'
++   }
++
+    test("Arb.choose should honour seed") {
+       val seedListA =
+          Arb.choose(1 to 'A', 3 to 'B', 4 to 'C', 5 to 'D').samples(684658365846L.random()).take(500).toList()
 ```
 
-**File**: `kotest-framework/kotest-framework-engine/src/commonMain/kotlin/io/kotest/engine/spec/execution/InstancePerRootSpecExecutor.kt` (modified, +1/-1)
+---
+
+### Incident Patch 3: `238bddf2` (2026-12-24)
+**Commit Message**: Avoid overflow in percentage tolerance for Double (#6404)
+
+Fixes #6403
+
+`Double.plusOrMinus(Percentage)` computed the tolerance as `this *
+tolerance.value / 100`. When the product was larger than
+`Double.MAX_VALUE`, the tolerance became infinite and any finite value
+matched, so `0.0 shouldBe (1e308 plusOrMinus 10.percent)` passed.
+
+When the product of a finite number overflows, the percentage is now
+divided by 100 first, as `beWithinPercentageOf` in the same file does.
+All other inputs keep the existing calculation, so their rounding does
+not change.
+
+A new test in `DoubleToleranceTest` covers `1e308` and `-1e308` with
+values inside and outside the 10% range. Without the fix it fails with
+`0.0 should not be equal to 1.0E308`. The `kotest-assertions-core` JVM
+tests and `apiCheck` pass.
+
+Co-authored-by: Sam <[REDACTED_EMAIL]>
+
+**File**: `kotest-assertions/kotest-assertions-core/src/commonMain/kotlin/io/kotest/matchers/doubles/Tolerance.kt` (modified, +4/-2)
 ```diff
-@@ -65,7 +65,7 @@ internal class InstancePerRootSpecExecutor(
-       // controls how many tests to execute concurrently
-       val concurrency = ctx.specConfigResolver.testExecutionMode(seed).concurrency
-       val semaphore = Semaphore(concurrency)
--      val dispatchContext = concurrentExecutionContext(concurrency)
-+      val dispatchContext = concurrentExecutionContext(concurrency, ctx.specConfigResolver.coroutineDispatcherFactory(seed))
+@@ -39,8 +39,10 @@ data class Percentage(val value: Double)
+  * ```
+  */
+ infix fun Double.plusOrMinus(tolerance: Percentage): ToleranceMatcher {
+-   val realValue = (this * tolerance.value / 100).absoluteValue
+-   return ToleranceMatcher(this, realValue)
++   val product = this * tolerance.value
++   // Divide first only on overflow to preserve rounding for finite products.
++   val realValue = if (product.isInfinite() && isFinite()) this * (tolerance.value / 100) else product / 100
++   return ToleranceMatcher(this, realValue.absoluteValue)
+ }
  
-       // all root test coroutines are launched immediately;
-       // the semaphore will control how many can actually run concurrently
+ class ToleranceMatcher(private val expected: Double?, private val tolerance: Double) : Matcher<Double?> {
 ```
 
-**File**: `kotest-framework/kotest-framework-engine/src/commonMain/kotlin/io/kotest/engine/spec/execution/InstancePerTestSpecExecutor.kt` (modified, +1/-1)
+**File**: `kotest-assertions/kotest-assertions-core/src/jvmTest/kotlin/com/sksamuel/kotest/matchers/doubles/DoubleToleranceTest.kt` (modified, +7/-0)
 ```diff
-@@ -120,7 +120,7 @@ internal class InstancePerTestSpecExecutor(
-       // controls how many tests to execute concurrently
-       val concurrency = context.specConfigResolver.testExecutionMode(seed).concurrency
-       val semaphore = Semaphore(concurrency)
--      val dispatchContext = concurrentExecutionContext(concurrency)
-+      val dispatchContext = concurrentExecutionContext(concurrency, context.specConfigResolver.coroutineDispatcherFactory(seed))
+@@ -35,6 +35,13 @@ class DoubleToleranceTest : FunSpec({
+       -1.5 shouldNotBe (-2.0 plusOrMinus 10.percent)
+    }
  
-       // all root test coroutines are launched immediately;
-       // the semaphore will control how many can actually run concurrently
-```
-
-**File**: `kotest-framework/kotest-framework-engine/src/commonMain/kotlin/io/kotest/engine/spec/execution/SingleInstanceSpecExecutor.kt` (modified, +1/-1)
-```diff
-@@ -48,7 +48,7 @@ internal class SingleInstanceSpecExecutor(private val context: TestEngineContext
-       // controls how many tests to execute concurrently
-       val concurrency = context.specConfigResolver.testExecutionMode(spec).concurrency
-       val semaphore = Semaphore(concurrency)
--      val dispatchContext = concurrentExecutionContext(concurrency)
-+      val dispatchContext = concurrentExecutionContext(concurrency, context.specConfigResolver.coroutineDispatcherFactory(spec))
++   test("Percentage tolerance of a large number should stay finite") {
++      9.5e307 shouldBe (1e308 plusOrMinus 10.percent)
++      -9.5e307 shouldBe (-1e308 plusOrMinus 10.percent)
++      0.0 shouldNotBe (1e308 plusOrMinus 10.percent)
++      0.0 shouldNotBe (-1e308 plusOrMinus 10.percent)
++   }
++
+    context("Percentage") {
  
-       // all root test coroutines are launched immediately;
-       // the semaphore will control how many can actually run concurrently
+       test("Match equal numbers") {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6381** (2026-12-18): Bump kotest-skills plugin version to 6.3.0 (@github-actions[bot])
-- **PR #6378** (2026-12-19): Keep the leading zeros of the digest in shouldHaveDigest (@sikhunit10)
-- **PR #6377** (2026-12-17): per-test Dispatchers.setMain with beforeInvocation under coroutineTestScope (@alfonsoristorato)
-- **PR #6376** (2026-12-17): claude.md refresh (@alfonsoristorato)
-- **PR #6375** (2026-12-17): url matchers docs (@alfonsoristorato)
-- **PR #6374** (2026-12-17): add skill info for new power-assert (@alfonsoristorato)
+- **PR #6417** (2026-12-24): Check minProperties and maxProperties in JSON object schemas (@RemiKG)
+- **PR #6416** (2026-12-23): Ignore the scale in BigDecimal.shouldBeZero (@AkosKappel)
+- **PR #6415** (2026-12-23): Rethrow the exception when the shouldTimeout block throws (@mdy0501)
+- **PR #6413** (2026-12-24): Sample finite values in Arb.double and Arb.float when a bound is infinite (@mdy0501)
+- **PR #6411** (2026-12-24): Keep null elements in Exhaustive.merge (@mdy0501)
+- **PR #6408** (2026-12-24): Include the tolerance in the Float plusOrMinus failure message (@mdy0501)
 
 ---
 
@@ -990,31 +993,41 @@ users to set it in project config
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Keep the leading zeros of the digest in shouldHaveDigest
+## X. Rethrow the exception when the shouldTimeout block throws
 
 **RULE**:
-When implementing operations in `kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/string/digest.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kotest/kotest. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/concurrent/concurrent.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kotest/kotest. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `791f7a2e`: Keep the leading zeros of the digest in shouldHaveDigest. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b0d2d591`: Rethrow the exception when the shouldTimeout block throws. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/string/digest.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/concurrent/concurrent.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-   val output = bigInt.toString(16).padStart(result.size * 2, '0')
+   var throwable: Throwable? = null
+
+      try {
+         thunk()
+      } catch (t: Throwable) {
+         throwable = t
+      } finally {
+         latch.countDown()
+      }
+      throwable?.let { throw it }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-   val output = bigInt.toString(16)
+      thunk()
+      latch.countDown()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `791f7a2e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b0d2d591` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

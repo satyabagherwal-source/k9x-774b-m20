@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T18:32:17.814Z",
+  "last_updated": "2026-12-24T18:49:38.658Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1670,14 +1670,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
-      "content_hash": "b234d022b9ff5c5b7cec805b23394da1ce4d5de26ac1e92cc59197ee7c0754c5",
-      "verified_at": "2026-12-19T20:15:08.324Z",
+      "content_hash": "ee91250e2c4bb177911f011bd6f181d7cecbda8bb02fdd1960075f1528f6a6d6",
+      "verified_at": "2026-12-24T18:49:23.140Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T20:15:08.324Z"
+      "last_updated": "2026-12-24T18:49:23.140Z"
     },
     "Bingsu/adetailer": {
       "repository": "Bingsu/adetailer",
@@ -8931,14 +8931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vespa-engine-vespa",
-      "content_hash": "dd4375a1f2c6732331882a7b067fd2cfb979a27ee25293dad92b1b8ea3c72642",
-      "verified_at": "2026-12-23T02:58:48.375Z",
+      "content_hash": "cd2be865c7fb816374d428fbc4a5b410a01d65f110eed19747d6b0fcc408e70d",
+      "verified_at": "2026-12-24T18:49:38.657Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T02:58:48.375Z"
+      "last_updated": "2026-12-24T18:49:38.657Z"
     },
     "radix-ui/themes": {
       "repository": "radix-ui/themes",
@@ -9291,14 +9291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-policy-agent-opa",
-      "content_hash": "3ecd83cea20d8e53a4622be9d92633aabd5f7d4807e6f0c504e64b0efaf7ed87",
-      "verified_at": "2026-12-23T11:15:42.291Z",
+      "content_hash": "87dca3a2b5deea8a8aaabc52fbd037a8dcf871619edaecf77ac06d745c5ec4f5",
+      "verified_at": "2026-12-24T18:49:33.515Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T11:15:42.291Z"
+      "last_updated": "2026-12-24T18:49:33.515Z"
     },
     "dragonflydb/dragonfly": {
       "repository": "dragonflydb/dragonfly",
@@ -10236,14 +10236,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kotest-kotest",
-      "content_hash": "f0af3d1a8dc44fd63585f589f33af6434caa993f9ad46b554f7ed7cf440ee1a0",
-      "verified_at": "2026-12-20T21:55:37.411Z",
+      "content_hash": "e457889d4f673fa932b4e1717e7d1ee61fc3efee72840ae9400244fe7c63cc5c",
+      "verified_at": "2026-12-24T18:49:31.425Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T21:55:37.411Z"
+      "last_updated": "2026-12-24T18:49:31.425Z"
     },
     "projectcontour/contour": {
       "repository": "projectcontour/contour",

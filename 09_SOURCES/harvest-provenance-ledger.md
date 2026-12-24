@@ -21666,3 +21666,7 @@ Every entry in this ledger must capture:
 | `learn-github-rook-rook` | `https://github.com/rook/rook` | `0625b642` | Multi-dimensional audit evidence | 2026-12-24T18:16:18.450Z |
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `ed7c5a25` | Multi-dimensional audit evidence | 2026-12-24T18:16:20.605Z |
 | `learn-huggingface-google-gemma-4-31b-it` | `https://huggingface.co/google/gemma-4-31B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-24T18:32:17.803Z |
+| `learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-24T18:49:23.129Z |
+| `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `155014dd` | Multi-dimensional audit evidence | 2026-12-24T18:49:31.414Z |
+| `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `229de473` | Multi-dimensional audit evidence | 2026-12-24T18:49:33.505Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `c8ddfca2` | Multi-dimensional audit evidence | 2026-12-24T18:49:38.646Z |

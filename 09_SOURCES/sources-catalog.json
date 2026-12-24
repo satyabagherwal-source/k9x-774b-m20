@@ -1265,8 +1265,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
     "sourceVersion": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
     "license": "Open-Source",
-    "contentHash": "b234d022b9ff5c5b7cec805b23394da1ce4d5de26ac1e92cc59197ee7c0754c5",
-    "lastHarvestedAt": "2026-12-19T20:15:08.305Z",
+    "contentHash": "ee91250e2c4bb177911f011bd6f181d7cecbda8bb02fdd1960075f1528f6a6d6",
+    "lastHarvestedAt": "2026-12-24T18:49:23.129Z",
     "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2"
   },
   "autonomous-ai-openharness": {
@@ -5873,10 +5873,10 @@
     "repository": "vespa-engine/vespa",
     "platform": "github",
     "sourceUrl": "https://github.com/vespa-engine/vespa",
-    "sourceVersion": "2c69519e",
+    "sourceVersion": "c8ddfca2",
     "license": "Apache-2.0",
-    "contentHash": "dd4375a1f2c6732331882a7b067fd2cfb979a27ee25293dad92b1b8ea3c72642",
-    "lastHarvestedAt": "2026-12-23T02:58:48.363Z",
+    "contentHash": "cd2be865c7fb816374d428fbc4a5b410a01d65f110eed19747d6b0fcc408e70d",
+    "lastHarvestedAt": "2026-12-24T18:49:38.646Z",
     "learningId": "learn-github-vespa-engine-vespa"
   },
   "radix-ui-themes": {
@@ -6113,10 +6113,10 @@
     "repository": "open-policy-agent/opa",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/opa",
-    "sourceVersion": "7feb3da1",
+    "sourceVersion": "229de473",
     "license": "Apache-2.0",
-    "contentHash": "3ecd83cea20d8e53a4622be9d92633aabd5f7d4807e6f0c504e64b0efaf7ed87",
-    "lastHarvestedAt": "2026-12-23T11:15:42.282Z",
+    "contentHash": "87dca3a2b5deea8a8aaabc52fbd037a8dcf871619edaecf77ac06d745c5ec4f5",
+    "lastHarvestedAt": "2026-12-24T18:49:33.505Z",
     "learningId": "learn-github-open-policy-agent-opa"
   },
   "dragonflydb-dragonfly": {
@@ -6783,10 +6783,10 @@
     "repository": "kotest/kotest",
     "platform": "github",
     "sourceUrl": "https://github.com/kotest/kotest",
-    "sourceVersion": "791f7a2e",
+    "sourceVersion": "155014dd",
     "license": "Apache-2.0",
-    "contentHash": "f0af3d1a8dc44fd63585f589f33af6434caa993f9ad46b554f7ed7cf440ee1a0",
-    "lastHarvestedAt": "2026-12-20T21:55:37.402Z",
+    "contentHash": "e457889d4f673fa932b4e1717e7d1ee61fc3efee72840ae9400244fe7c63cc5c",
+    "lastHarvestedAt": "2026-12-24T18:49:31.414Z",
     "learningId": "learn-github-kotest-kotest"
   },
   "projectcontour-contour": {

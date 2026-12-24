@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T18:32:34.564Z",
+  "last_updated": "2026-12-24T18:49:52.543Z",
   "total_records": 4741,
   "domains": {
     "A": {
@@ -12773,8 +12773,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "repository": "open-policy-agent/opa",
-      "content_hash": "11f43851a4910c90a6a3962354fc4ca0752159bd297193ee595aed95b93d122c",
-      "created_at": "2026-12-23T11:15:43.006Z"
+      "content_hash": "1078a276bd78196eb50129ca7f7ab13b6c18cde0d95db58db17178c6167b56ac",
+      "created_at": "2026-12-24T18:49:34.476Z"
     },
     "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants",
@@ -12842,8 +12842,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-learnings-technical-construction-intelligence-open-policy-.md",
       "repository": "open-policy-agent-opa-learnings",
-      "content_hash": "c5a9ffca62c2c01594829b1be37c54c3c73e2e0e54dccaf368379bda60835e31",
-      "created_at": "2026-12-23T11:20:40.345Z"
+      "content_hash": "48d261d63c93301219344b7eb8f504bc397c44a7e8e306de263fb3fc61e3d1a0",
+      "created_at": "2026-12-24T18:49:52.543Z"
     },
     "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-",
@@ -13145,11 +13145,11 @@
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
       "domain_letter": "D",
-      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings-researc.md",
-      "repository": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings",
-      "content_hash": "f32d2523ac31b911dbd5b42dd6d050dae6409765261a3d9716fecb187db7465a",
-      "created_at": "2026-12-24T03:30:28.841Z"
+      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings-researc.md",
+      "repository": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings",
+      "content_hash": "ad97905798988bbea7b9f2e7f4fcdbc0c2f45bab7dc45ded5679fe300b569f8d",
+      "created_at": "2026-12-24T18:49:44.196Z"
     },
     "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants",
@@ -18573,8 +18573,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/paraphrase-multilingual-mpnet-base-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-research-knowledg.md",
       "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
-      "content_hash": "b18475fff468e307697f3497f5335cebc6817c07feab4c0ce556502a8fc1789f",
-      "created_at": "2026-12-19T20:15:08.765Z"
+      "content_hash": "462feec8b6b15d5083c3be9da0eb8aab00fafd74368720ab4c253a4acb6e215d",
+      "created_at": "2026-12-24T18:49:23.608Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
@@ -20427,8 +20427,8 @@
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "repository": "vespa-engine/vespa",
-      "content_hash": "97e3933deae06f7fe56a648ec9f189fd0eae3b00fd4a20c648904adca521e06f",
-      "created_at": "2026-12-23T02:58:49.218Z"
+      "content_hash": "477583703e140f267d6d1e566f866ab4855b7b31af780b0fe2fe1bdc58b2cc89",
+      "created_at": "2026-12-24T18:49:39.586Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants",
@@ -32411,8 +32411,8 @@
       "title": "Quality & Verification Intelligence: kotest/kotest Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kotest-kotest-quality-verification-intelligence-kotest-kotest-core-invariants.md",
       "repository": "kotest/kotest",
-      "content_hash": "8352d4f0c544997590bdc228a7d70e6b156753bffcaf8c0b78b22b123d88e9b5",
-      "created_at": "2026-12-14T04:00:41.714Z"
+      "content_hash": "60742200d8def89ec8e17b44a3e1158341d0dd7b65df764e5e771f8daf32a183",
+      "created_at": "2026-12-24T18:49:32.497Z"
     },
     "domain_intelligence-technical-construction-intelligence-trailbaseio-trailbase-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-trailbaseio-trailbase-core-invariants",
@@ -32429,8 +32429,8 @@
       "title": "Quality & Verification Intelligence: kotest-kotest-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kotest-kotest-learnings-quality-verification-intelligence-kotest-kotest-learning.md",
       "repository": "kotest-kotest-learnings",
-      "content_hash": "dad7ac2a357e8e56382eeaa75c969b74535cb8d670ee967f4d8475e76ffdfb1d",
-      "created_at": "2026-12-14T04:00:59.858Z"
+      "content_hash": "c9c4167b6d9a88a08e532084d5c672c102220a88291a9cac195411363c877137",
+      "created_at": "2026-12-24T18:49:47.843Z"
     },
     "domain_intelligence-design-intelligence-unhappychoice-gitlogue-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-unhappychoice-gitlogue-core-invariants",

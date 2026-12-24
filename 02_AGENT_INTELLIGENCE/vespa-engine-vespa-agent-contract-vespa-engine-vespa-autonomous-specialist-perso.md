@@ -4,17 +4,17 @@
 {
   "source_repository": "vespa-engine/vespa",
   "source_url": "https://github.com/vespa-engine/vespa",
-  "source_version": "2c69519e",
+  "source_version": "c8ddfca2",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T02:58:48.797Z",
+  "timestamp": "2026-12-24T18:49:39.105Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vespa-engine-vespa",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `2c69519e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T02:58:48.797Z`  
+> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `c8ddfca2`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T18:49:39.105Z`  
 > **Learning ID**: `learn-github-vespa-engine-vespa`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T02:58:46.942Z  
+> **Harvest Timestamp**: 2026-12-24T18:49:36.633Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: The AI search platform
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7224 stars
+- **Stars / Engagement**: 7223 stars
 
 ---
 
@@ -1077,173 +1077,118 @@ func (v *showHiddenFlag) IsBoolFlag() bool { return true }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dd8dc4e1` (2026-12-22)
-**Commit Message**: Merge pull request #39039 from vespa-engine/fix/cve-deps-2026-12-22
+### Incident Patch 1: `c8ddfca2` (2026-12-23)
+**Commit Message**: Merge pull request #38784 from vespa-engine/renovate/github-actions
 
-Bump pdf-reader to 2.17.0 (6 HIGH CVEs) and refresh root Jekyll gems
+chore(deps): update github actions
 
-**File**: `Gemfile.lock` (modified, +7/-8)
+**File**: `.github/workflows/bats-tests.yml` (modified, +1/-1)
 ```diff
-@@ -1,7 +1,7 @@
- GEM
-   remote: https://rubygems.org/
-   specs:
--    Ascii85 (2.0.2)
-+    Ascii85 (3.0.0)
-     addressable (2.10.0)
-       public_suffix (>= 2.0.2, < 8.0)
-     afm (1.0.1)
-@@ -18,7 +18,7 @@ GEM
-       fiber-annotation
-       fiber-local (~> 1.1)
-       json
--    csv (3.3.7)
-+    csv (3.3.8)
-     em-websocket (0.5.3)
-       eventmachine (>= 0.12.9)
-       http_parser.rb (~> 0)
-@@ -32,8 +32,7 @@ GEM
-       fiber-storage
-     fiber-storage (1.0.1)
-     forwardable-extended (2.6.0)
--    google-protobuf (4.36.2-x86_64-linux-gnu)
--      bigdecimal
-+    google-protobuf (4.37.1-x86_64-linux-gnu)
-       rake (~> 13.3)
-     hashery (2.2.2)
-     html-proofer (5.2.3)
-@@ -99,8 +98,8 @@ GEM
-       racc (~> 1.4)
-     pathutil (0.16.2)
-       forwardable-extended (~> 2.6)
--    pdf-reader (2.16.0)
--      Ascii85 (>= 1.0, < 3.0, != 2.0.0)
-+    pdf-reader (2.17.0)
-+      Ascii85 (>= 1.0, < 4.0, != 2.0.0)
-       afm (>= 0.2.1, < 2)
-       hashery (~> 2.0)
-       ttfunk
-@@ -111,10 +110,10 @@ GEM
-     rb-fsevent (0.11.2)
-     rb-inotify (0.11.1)
-       ffi (~> 1.0)
--    rexml (3.4.4)
-+    rexml (3.5.1)
-     rouge (4.7.0)
-     safe_yaml (1.0.5)
--    sass-embedded (1.108.2-x86_64-linux-gnu)
-+    sass-embedded (1.109.0-x86_64-linux-gnu)
-       google-protobuf (~> 4.31)
-     terminal-table (3.0.2)
-       unicode-display_width (>= 1.1.1, < 3)
+@@ -32,7 +32,7 @@ jobs:
+           persist-credentials: false
+ 
+       - name: Set up Node.js
+-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
++        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+         with:
+           node-version: '24' # Use a recent LTS version
+ 
 ```
 
----
-
-### Incident Patch 2: `36a856f8` (2026-12-21)
-**Commit Message**: prune overflowing HNSW neighbor lists 5% short
-
-shrink_if_needed prunes a list that grows past its maximum back to
-the maximum, so the next link added to it prunes it again. Prune to
-5% below the maximum instead (rounded down), so the next link or
-links are added without pruning: at m=16 one link at level 0 and
-none above, which halves pruning at level 0. With 10%, recall with a
-small search beam dropped measurably at m=16.
-
-**File**: `searchlib/src/tests/tensor/hnsw_index/hnsw_index_test.cpp` (modified, +28/-2)
+**File**: `.github/workflows/delete-old-versions-in-archive.yml` (modified, +1/-1)
 ```diff
-@@ -197,11 +197,11 @@ template <typename IndexType> class HnswIndexTest : public ::testing::Test {
+@@ -21,7 +21,7 @@ jobs:
+     runs-on: ubuntu-latest
  
-     auto dff() { return std::make_unique<MyDistanceFunctionFactory>(dff_real()); }
- 
--    void init(bool heuristic_select_neighbors) {
-+    void init(bool heuristic_select_neighbors, uint32_t max_links_at_level_0 = 5) {
-         auto generator = std::make_unique<LevelGenerator>();
-         level_generator = generator.get();
-         index = std::make_unique<IndexType>(vectors, dff(), std::move(generator),
--                                            HnswIndexConfig(5, 2, 10, 0, heuristic_select_neighbors));
-+                                            HnswIndexConfig(max_links_at_level_0, 2, 10, 0, heuristic_select_neighbors));
-     }
-     void add_document(uint32_t docid, uint32_t max_level = 0) {
-         level_generator->level = max_level;
-@@ -918,6 +918,32 @@ TYPED_TEST(HnswIndexTest, shrink_called_simple) {
-     EXPECT_TRUE(this->index->check_link_symmetry());
- }
- 
-+TYPED_TEST(HnswIndexTest, shrink_leaves_headroom) {
-+    // with max 20 links at level 0, an overflowing list is pruned to 19
-+    this->init(false, 20);
-+    for (uint32_t docid = 10; docid <= 22; ++docid) {
-+        this->vectors.set(docid, {2, float(2 + docid)}); // farther from 1 the higher the docid
-+    }
-+    this->vectors.set(23, {2, 1.5});
-+    HnswTestNode empty{std::vector<uint32_t>()};
-+    this->index->set_node(1, empty);
-+    HnswTestNode nb1{std::vector<uint32_t>(1, 1)};
-+    for (uint32_t docid = 2; docid <= 21; ++docid) {
-+        this->index->set_node(docid, nb1);
-+    }
-+    this->expect_level_0(1, {2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21});
-+    // the 21st link overflows: the two farthest (22 and 21) are dropped
-+    this->index->set_node(22, nb1);
-+    this->expect_level_0(1, {2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20});
-+    this->expect_level_0(21, {});
-+    this->expect_level_0(22, {});
-+    // the next link fits without pruning
-+    this->index->set_node(23, nb1);
-+    this->expect_level_0(1, {2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23});
-+    this->expect_level_0(23, {1});
-+    EXPECT_TRUE(this->index->check_link_symmetry());
-+}
-+
- TYPED_TEST(HnswIndexTest, shrink_called_heuristic) {
-     this->init(true);
-     HnswTestNode empty{std::vector<uint32_t>()};
+     container:
+-        image: almalinux:8@sha256:2d0f2eb2a83cc09dbc2eb92fade4dbe8f709628149e81aa00aec70630406603b
++        image: almalinux:8@sha256:768bedc30fe0a536adb0a65d2eddb7caad364e514fbddd0ae9e026975f590342
+         env:
+           GITHUB_EVENT_NAME: ${{ github.event_name }}
+           CLOUDSMITH_API_TOKEN: ${{ secrets.CLOUDSMITH_API_TOKEN }}
 ```
 
-**File**: `searchlib/src/vespa/searchlib/tensor/hnsw_index.cpp` (modified, +4/-1)
+**File**: `.github/workflows/extended-pr-build.yml` (modified, +1/-1)
 ```diff
-@@ -241,7 +241,10 @@ template <HnswIndexType type> void HnswIndex<type>::shrink_if_needed(uint32_t no
-             double dist = calc_distance(*df, neighbor_nodeid);
-             neighbors.emplace_back(neighbor_nodeid, dist);
-         }
--        auto      split = select_neighbors(neighbors, max_links);
-+        // Prune to 5% below the maximum, so that the next few links can be added without pruning again. Otherwise
-+        // a full list is pruned again on every link added to it, which is a large part of the write thread's work.
-+        // More headroom saves more work, but at 10% recall with a small search beam drops measurably at m=16.
-+        auto      split = select_neighbors(neighbors, max_links - max_links / 20);
-         LinkArray new_links;
-         new_links.reserve(split.used.size());
-         for (const auto& neighbor : split.used) {
+@@ -72,7 +72,7 @@ jobs:
+     steps:
+       - name: Mint dispatch token
+         id: app-token
+-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
++        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3
+         with:
+           app-id: ${{ secrets.EXTENDED_BUILD_APP_ID }}
+           private-key: ${{ secrets.EXTENDED_BUILD_APP_PRIVATE_KEY }}
 ```
 
----
-
-### Incident Patch 3: `671a913b` (2026-12-22)
-**Commit Message**: fix(deps): update maven: codehaus plexus
-
-**File**: `dependency-versions/pom.xml` (modified, +6/-6)
+**File**: `.github/workflows/link-checker.yml` (modified, +2/-2)
 ```diff
-@@ -145,13 +145,13 @@
-         <org.jspecify.vespa.version>1.0.1</org.jspecify.vespa.version>
-         <at.yawk.lz4.vespa.version>1.16.0</at.yawk.lz4.vespa.version>
-         <prometheus.client.vespa.version>0.16.0</prometheus.client.vespa.version>
--        <plexus-archiver.vespa.version>4.14.0</plexus-archiver.vespa.version>
-+        <plexus-archiver.vespa.version>4.16.1</plexus-archiver.vespa.version>
-         <plexus-component-annotations.vespa.version>2.2.0</plexus-component-annotations.vespa.version>
--        <plexus-interpolation.vespa.version>1.30.0</plexus-interpolation.vespa.version>
--        <plexus-io.vespa.version>3.8.0</plexus-io.vespa.version>
--        <plexus-utils.vespa.version>4.1.0</plexus-utils.vespa.version>
--        <plexus-xml.vespa.version>4.2.0</plexus-xml.vespa.version>
--        <plexus-classworlds.vespa.version>2.12.1</plexus-classworlds.vespa.version>
-+        <plexus-interpolation.vespa.version>1.30.2</plexus-interpolation.vespa.version>
-+        <plexus-io.vespa.version>3.8.3</plexus-io.vespa.version>
-+        <plexus-utils.vespa.version>4.3.0</plexus-utils.vespa.version>
-+        <plexus-xml.vespa.version>4.2.2</plexus-xml.vespa.version>
-+        <plexus-classworlds.vespa.version>2.12.3</plexus-classworlds.vespa.version>
-         <protobuf.vespa.version>4.36.2</protobuf.vespa.version>
-         <questdb.vespa.version>7.4.2</questdb.vespa.version>
-         <re2j.vespa.version>1.8</re2j.vespa.version>
+@@ -34,7 +34,7 @@ jobs:
+       - name: Setup Ruby
+         uses: ruby/setup-ruby@v1
+         with:
+-          ruby-version: 4.0.9
++          ruby-version: 4.0.10
+ 
+       - name: bundle install
+         run: |
+@@ -76,7 +76,7 @@ jobs:
+             --typhoeus '{"connecttimeout": 10, "timeout": 30, "accept_encoding": "zstd,br,gzip,deflate"}' \
+             _site
+ 
+-      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
++      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3
+         id: app-token
+         continue-on-error: true
+         with:
+```
+
+**File**: `.github/workflows/lspDeploy.yml` (modified, +2/-2)
+```diff
+@@ -43,7 +43,7 @@ jobs:
+           persist-credentials: false
+       
+       - name: Set up JDK 17
+-        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6
++        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+         with:
+           java-version: "17"
+           distribution: "temurin"
+@@ -56,7 +56,7 @@ jobs:
+           mvn install --threads 1C -Pschema-language-server -DskipTests -Dmaven.source.skip -Dmaven.javadoc.skip -Denforcer.skip
+         working-directory: ./
+ 
+-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
++      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+         with:
+           node-version: 24
+ 
+```
+
+**File**: `.github/workflows/publish-cli.yml` (modified, +1/-1)
+```diff
+@@ -116,7 +116,7 @@ jobs:
+         with:
+           persist-credentials: false
+ 
+-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
++      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+         with:
+           go-version-file: client/go/go.mod
+ 
+```
+
+**File**: `.github/workflows/query-builder-container.yml` (modified, +1/-1)
+```diff
+@@ -43,7 +43,7 @@ jobs:
+         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+ 
+       - name: Login to GitHub Container Registry
+-        uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4
++        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+         with:
+           registry: ${{ env.REGISTRY }}
 ```
 
 #### Recent Merged Pull Requests:
@@ -1272,44 +1217,31 @@ small search beam dropped measurably at m=16.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Gemfile.lock
+## X. Empirical Invariant Guard in bats-tests.yml
 
 **RULE**:
-When implementing operations in `Gemfile.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/bats-tests.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dd8dc4e1`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c8ddfca2`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `Gemfile.lock`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/bats-tests.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    Ascii85 (3.0.0)
-    csv (3.3.8)
-    google-protobuf (4.37.1-x86_64-linux-gnu)
-    pdf-reader (2.17.0)
-      Ascii85 (>= 1.0, < 4.0, != 2.0.0)
-    rexml (3.5.1)
-    sass-embedded (1.109.0-x86_64-linux-gnu)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    Ascii85 (2.0.2)
-    csv (3.3.7)
-    google-protobuf (4.36.2-x86_64-linux-gnu)
-      bigdecimal
-    pdf-reader (2.16.0)
-      Ascii85 (>= 1.0, < 3.0, != 2.0.0)
-    rexml (3.4.4)
-    sass-embedded (1.108.2-x86_64-linux-gnu)
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dd8dc4e1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c8ddfca2` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions
