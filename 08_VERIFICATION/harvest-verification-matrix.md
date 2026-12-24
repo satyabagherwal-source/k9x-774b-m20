@@ -21483,3 +21483,8 @@
 | `CYCLE-20261224-OS2B` | `2026-12-24T03:15:52.211Z` | `facebook/ActionMeshV2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-actionmeshv2-learnings.md` | Yes (`f2be7506...`) |
 | `CYCLE-20261224-OU3F` | `2026-12-24T03:15:54.843Z` | `Cloudflare/clef-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md` | Yes (`803192c0...`) |
 | `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T03:16:36.240Z` | `hf-facebook-actionmeshv2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-9A8D26DC` [Domain D] | Yes (`315ec7c6...`) |
+| `CYCLE-20261224-72M6` | `2026-12-24T03:30:05.694Z` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings.md` | Yes (`821394ac...`) |
+| `CYCLE-20261224-77Z5` | `2026-12-24T03:30:12.641Z` | `berty/berty` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9854` | Yes (`33f081dd...`) |
+| `CYCLE-20261224-7AK0` | `2026-12-24T03:30:15.984Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15707` | Yes (`b8e77141...`) |
+| `CYCLE-20261224-7EEE` | `2026-12-24T03:30:20.966Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15708` | Yes (`19e73822...`) |
+| `CYCLE-20261224-7GCH` | `2026-12-24T03:30:23.489Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15709` | Yes (`16c39094...`) |

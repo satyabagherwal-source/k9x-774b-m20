@@ -21516,3 +21516,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-facebook-actionmeshv2` | `https://huggingface.co/facebook/ActionMeshV2` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-24T03:15:52.216Z |
 | `learn-huggingface-cloudflare-clef-flash` | `https://huggingface.co/Cloudflare/clef-flash` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-24T03:15:54.847Z |
 | `learn-dom-d-9a8d26dc` | `project://hf-facebook-actionmeshv2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-facebook-actionmeshv2-learnings.md` | 2026-12-24T03:16:36.240Z |
+| `learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-24T03:30:05.700Z |
+| `learn-github-berty-berty` | `https://github.com/berty/berty` | `dca0313b` | Multi-dimensional audit evidence | 2026-12-24T03:30:12.647Z |
+| `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `4d21fa0e` | Multi-dimensional audit evidence | 2026-12-24T03:30:15.990Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `7557a91b` | Multi-dimensional audit evidence | 2026-12-24T03:30:20.972Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `1431f4ea` | Multi-dimensional audit evidence | 2026-12-24T03:30:23.495Z |

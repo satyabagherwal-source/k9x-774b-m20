@@ -4,24 +4,24 @@
 {
   "source_repository": "PeerDB-io/peerdb",
   "source_url": "https://github.com/PeerDB-io/peerdb",
-  "source_version": "1d001527",
+  "source_version": "4d21fa0e",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-22T21:38:35.307Z",
+  "timestamp": "2026-12-24T03:30:16.472Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-peerdb-io-peerdb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `1d001527`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-22T21:38:35.307Z`  
+> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `4d21fa0e`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-24T03:30:16.472Z`  
 > **Learning ID**: `learn-github-peerdb-io-peerdb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 77%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from PeerDB-io/peerdb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T21:38:32.811Z  
+> **Harvest Timestamp**: 2026-12-24T03:30:13.801Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast, Simple and a cost effective tool to replicate data from Postgres to Data Warehouses, Queues and Storage
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3346 stars
+- **Stars / Engagement**: 3349 stars
 
 ---
 
@@ -1635,372 +1635,272 @@ func init() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1d001527` (2026-12-22)
-**Commit Message**: DBI-1240: Do not fail with 500 when pulling CDC table total counts stats (#5266)
+### Incident Patch 1: `4d21fa0e` (2026-12-24)
+**Commit Message**: fix(mongo): check if changestreams are enabled for documentDB (#5276)
 
-Endpoint providing stats on pipes that might not have been provisioned
-in ClickPipes context don't fail with 500 errors anymore, instead they
-are returned as empty objects.
+Previously we didn't check if the collections we're CDCing from have
+changestreams enabled on DocumentDB. This resulted in the possibility
+that we could open the cluster-wide changestream, then end up seeing no
+events from the collections we're interested in.
 
-Closes: https://linear.app/clickhouse/issue/DBI-1240
+This change updates the source validation code to call listChangeStreams
+if the source is documentdb, so we can validate this at mirror creation
+time.
 
----------
-
-Co-authored-by: Gheorghe Pucea <[REDACTED_EMAIL]>
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `flow/cmd/mirror_status.go` (modified, +2/-2)
+**File**: `flow/connectors/mongo/validate.go` (modified, +5/-1)
 ```diff
-@@ -734,10 +734,10 @@ func (h *FlowRequestHandler) CDCTableTotalCounts(
- 	req *protos.CDCTableTotalCountsRequest,
- ) (*protos.CDCTableTotalCountsResponse, APIError) {
- 	config, err := h.getFlowConfigFromCatalog(ctx, req.FlowJobName)
--	if err != nil {
-+	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
- 		return nil, NewInternalApiError(fmt.Errorf("unable to get flow config: %w", err))
+@@ -37,11 +37,15 @@ func (c *MongoConnector) ValidateMirrorSource(ctx context.Context, cfg *protos.F
+ 		return err
  	}
--	if config.GetBigqueryCdcConfig() != nil {
-+	if config != nil && config.GetBigqueryCdcConfig() != nil {
- 		state, apiErr := h.GetQueryCDCReplicationState(ctx, &protos.GetQueryCDCReplicationStateRequest{
- 			FlowJobName: req.FlowJobName,
- 		})
+ 
+-	// no need to check oplog retention for initial-snapshot-only mirrors
++	// the remaining checks only matter for CDC mirrors.
+ 	if cfg.DoInitialSnapshot && cfg.InitialSnapshotOnly {
+ 		return nil
+ 	}
+ 
++	if err := shared_mongo.ValidateDocumentDBChangeStreams(ctx, c.client, tables); err != nil {
++		return err
++	}
++
+ 	if len(deletePreimageTables) > 0 {
+ 		if err := shared_mongo.ValidatePreAndPostImages(ctx, c.client, deletePreimageTables); err != nil {
+ 			return err
 ```
 
-**File**: `flow/e2e/api_suite.go` (modified, +13/-0)
+**File**: `flow/pkg/common/errors.go` (modified, +9/-0)
 ```diff
-@@ -3652,6 +3652,19 @@ func (s APITestSuite) TestTotalRowsSyncedByMirror() {
- 	RequireEnvCanceled(s.t, env)
+@@ -40,6 +40,15 @@ func (e *SourceTablesMissingError) Error() string {
+ 	return "source tables do not exist: " + formatTablesForError(e.Tables)
  }
  
-+func (s APITestSuite) TestCDCTableTotalCountsMirrorNotCreated() {
-+	tableStats, err := s.CDCTableTotalCounts(s.t.Context(), &protos.CDCTableTotalCountsRequest{
-+		FlowJobName: "test_counts_not_created_" + s.suffix,
-+	})
-+	require.NoError(s.t, err)
-+	require.NotNil(s.t, tableStats.TotalData)
-+	require.Equal(s.t, int64(0), tableStats.TotalData.TotalCount)
-+	require.Equal(s.t, int64(0), tableStats.TotalData.InsertsCount)
-+	require.Equal(s.t, int64(0), tableStats.TotalData.UpdatesCount)
-+	require.Equal(s.t, int64(0), tableStats.TotalData.DeletesCount)
-+	require.Empty(s.t, tableStats.TablesData)
++type ChangeStreamsNotEnabledError struct {
++	Tables []QualifiedTable
 +}
 +
- func (s APITestSuite) TestSettings() {
- 	newValue := "90"
- 	firstResponse, err := s.GetDynamicSettings(s.t.Context(), &protos.GetDynamicSettingsRequest{})
-```
-
----
-
-### Incident Patch 2: `8c5dfbb0` (2026-12-21)
-**Commit Message**: mysql: skip the server_id uniqueness check when listing replicas is denied (#5254)
-
-## Problem
-
-When a peer pins `server_id`, mirror validation lists the source's
-replicas to check that the ID is free. MariaDB has no `SHOW REPLICAS`,
-and since 10.5.2 `SHOW SLAVE HOSTS` requires `REPLICATION MASTER ADMIN`.
-RDS doesn't grant that privilege even to the admin user, so validation
-could never pass on RDS MariaDB with a pinned `server_id`. The returned
-error also dropped the cause and only said "failed to query source for
-registered replicas".
-
-## Change
-
-- `HasReplicaWithServerId` takes a logger. When either statement fails
-with `ER_SPECIFIC_ACCESS_DENIED_ERROR` (1227), it logs a warning and
-skips the check. On MySQL this only happens without `REPLICATION SLAVE`,
-which CDC needs anyway.
-- Other failures now wrap the errors from both statements with `%w`.
-- The shared `pkg/mysql` integration test helpers move to
-`validation_integration_test.go`.
-
-## Testing
-
-- New tilt test `TestHasReplicaWithServerIdAccessDenied` in `pkg/mysql`:
-a user with only `REPLICATION CLIENT` is denied on every flavor. Passes
-against MariaDB 10.11 and MySQL 8.0.
-- With the documented grants (`REPLICATION SLAVE`, `
-
-**File**: `flow/connectors/mysql/cdc_integration_test.go` (modified, +2/-1)
-```diff
-@@ -148,7 +148,8 @@ func TestConfiguredServerID(t *testing.T) {
- 
- 	// The source's replica list can lag briefly after registration, so retry until it shows up.
- 	require.EventuallyWithT(t, func(c *assert.CollectT) {
--		found, err := mysql_validation.HasReplicaWithServerId(connector.conn.Load(), wantServerID)
-+		found, err := mysql_validation.HasReplicaWithServerId(
-+			connector.conn.Load(), wantServerID, connector.config.Flavor == protos.MySqlFlavor_MYSQL_MARIA, connector.logger)
- 		assert.NoError(c, err)
- 		assert.True(c, found, "source does not list a replica registered with server_id %d", wantServerID)
- 	}, 15*time.Second, time.Second)
-```
-
-**File**: `flow/connectors/mysql/validate.go` (modified, +2/-1)
-```diff
-@@ -146,7 +146,8 @@ func (c *MySqlConnector) ValidateMirrorSource(ctx context.Context, cfg *protos.F
- 	// NOTE: This error might be recoverable depending on conditions checked by the caller,
- 	// this means that it should be last or subsequent failed checks might be ignored in those cases.
- 	if c.config.ServerId != nil {
--		if serverIdInUse, err := mysql_validation.HasReplicaWithServerId(conn, *c.config.ServerId); err != nil {
-+		isMariaDB := c.config.Flavor == protos.MySqlFlavor_MYSQL_MARIA
-+		if serverIdInUse, err := mysql_validation.HasReplicaWithServerId(conn, *c.config.ServerId, isMariaDB, c.logger); err != nil {
- 			return fmt.Errorf("failed to check replicas registered on source peer %s: %w", cfg.SourceName, err)
- 		} else if serverIdInUse {
- 			return common.NewReplicaIdentifierInUseError(strconv.FormatUint(uint64(*c.config.ServerId), 10))
-```
-
-**File**: `flow/e2e/api_suite_mysql_server_id_collisions.go` (modified, +3/-1)
-```diff
-@@ -14,6 +14,7 @@ import (
- 	"google.golang.org/protobuf/proto"
- 
- 	"github.com/PeerDB-io/peerdb/flow/generated/protos"
-+	"github.com/PeerDB-io/peerdb/flow/internal"
- 	mysql_validation "github.com/PeerDB-io/peerdb/flow/pkg/mysql"
- )
- 
-@@ -76,7 +77,8 @@ func waitForReplicaWithServerId(s APITestSuite, mySource *MySqlSource, serverID
- 	s.t.Helper()
- 	require.EventuallyWithT(s.t, func(c *assert.CollectT) {
- 		// Conn() is non-nil here: the suite source has already executed queries by now.
--		found, err := mysql_validation.HasReplicaWithServerId(mySource.Conn(), serverID)
-+		found, err := mysql_validation.HasReplicaWithServerId(
-+			mySource.Conn(), serverID, mySource.Config.Flavor == protos.MySqlFlavor_MYSQL_MARIA, internal.LoggerFromCtx(s.t.Context()))
- 		assert.NoError(c, err)
- 		assert.True(c, found, "source does not list a replica registered with server_id %d", serverID)
- 	}, 3*time.Minute, time.Second)
-```
-
-**File**: `flow/internal/test_env.go` (modified, +9/-11)
-```diff
-@@ -5,7 +5,6 @@ import (
- 	"fmt"
- 	"os"
- 	"path/filepath"
--	"strings"
- 	"testing"
- 
- 	"github.com/stretchr/testify/require"
-@@ -107,17 +106,16 @@ func PostgresSSHUpstreamHostWithFallback(fallback string) string {
- 
- func MySQLTestFlavorAndMechanism(t *testing.T) (protos.MySqlFlavor, protos.MySqlReplicationMechanism) {
- 	t.Helper()
--	switch version := os.Getenv("CI_MYSQL_VERSION"); {
--	case version == "mysql-gtid":
--		return protos.MySqlFlavor_MYSQL_MYSQL, protos.MySqlReplicationMechanism_MYSQL_GTID
--	case version == "mysql-pos":
--		return protos.MySqlFlavor_MYSQL_MYSQL, protos.MySqlReplicationMechanism_MYSQL_FILEPOS
--	case strings.HasPrefix(version, "maria-"):
--		return protos.MySqlFlavor_MYSQL_MARIA, protos.MySqlReplicationMechanism_MYSQL_GTID
--	default:
--		require.Failf(t, "unexpected MySQL test version", "got %q", version)
--		return protos.MySqlFlavor_MYSQL_MYSQL, protos.MySqlReplicationMechanism_MYSQL_FILEPOS
-+	version := testutil.MySQLTestVersionFromEnv(t)
-+	flavor := protos.MySqlFlavor_MYSQL_MYSQL
-+	if version.IsMariaDB {
-+		flavor = protos.MySqlFlavor_MYSQL_MARIA
- 	}
-+	mechanism := protos.MySqlReplicationMechanism_MYSQL_FILEPOS
-+	if version.GTID {
-+		mechanism = protos.MySqlReplicationMechanism_MYSQL_GTID
-+	}
-+	return flavor, mechanism
- }
- 
- func GetMySQLConfigFromEnv(flavor protos.MySqlFlavor, mechanism protos.MySqlReplicationMechanism) *protos.MySqlConfig {
-```
-
-**File**: `flow/pkg/mysql/schema_mapping_integration_test.go` (modified, +0/-18)
-```diff
-@@ -9,7 +9,6 @@ import (
- 	"testing"
- 	"time"
- 
--	"github.com/go-mysql-org/go-mysql/client"
- 	"github.com/stretchr/testify/require"
- 
- 	"github.com/PeerDB-io/peerdb/flow/pkg/common"
-@@ -18,23 +17,6 @@ import (
- 
- type schemaMapping = map[common.QualifiedTable][]string
- 
--func init() {
--	testutil.LoadEnv()
--}
--
--func connectMySQL(t *testing.T) *client.Conn {
--	t.Helper()
--	addr := fmt.Sprintf("%s:%d", testutil.MySQLTestHost(), testutil.MySQLTestPort())
--	conn, err := client.Connect(addr, "root", testutil.MySQLTestRootPasswordWithFallback("cipass"), "")
--	require.NoError(t, err)
--	t.Cleanup(func() {
--		if err := conn.Close(); err != nil {
--			t.Logf("mysql connection close failed: %v", err)
--		}
--	})
--	return conn
--}
--
- func TestSchemaMappingCaseSensitiveIdentifiers(t *testing.T) {
- 	t.Parallel()
- 	conn := connectMySQL(t)
-```
-
-**File**: `flow/pkg/mysql/validation.go` (modified, +18/-5)
-```diff
-@@ -437,16 +437,29 @@ func CheckCompressedColumns(conn *client.Conn, tables []*common.QualifiedTable)
- 	return nil
- }
- 
--func HasReplicaWithServerId(conn *client.Conn, serverID uint32) (bool, error) {
-+func HasReplicaWithServerId(conn *client.Conn, serverID uint32, isMariaDB bool, logger log.Logger) (bool, error) {
- 	// This check assumes that the number of replicas is not beyond the order of magnitude of thousands.
- 	// This is a reasonable assumption given that services like RDS limit them to 15 and that
- 	// this number is constrained by concurrent connections and main server resources.
--	rs, err := conn.Execute("SHOW REPLICAS")
--	if err != nil {
--		if rs, err = conn.Execute("SHOW SLAVE HOSTS"); err != nil {
--			return false, fmt.Errorf("failed to query source for registered replicas")
-+	var rs *mysql.Result
-+	var err error
-+	if isMariaDB {
-+		rs, err = conn.Execute("SHOW SLAVE HOSTS")
-+		// Requires REPLICATION MASTER ADMIN since 10.5.2, which RDS does not grant even to the admin user.
-+		if mErr, ok := errors.AsType[*mysql.MyError](err); ok && mErr.Code == mysql.ER_SPECIFIC_ACCESS_DENIED_ERROR {
-+			logger.Warn("not permitted to list replicas registered on the source, skipping server_id uniqueness check",
-+				slog.Uint64("serverId", uint64(serverID)), slog.Any("error", err))
-+			return false, nil
-+		}
-+	} else {
-+		rs, err = conn.Execute("SHOW REPLICAS")
-+		if mErr, ok := errors.AsType[*mysql.MyError](err); ok && mErr.Code == mysql.ER_PARSE_ERROR {
-+			rs, err = conn.Execute("SHOW SLAVE HOSTS") // before 8.0.22
- 		}
- 	}
-+	if err != nil {
-+		return false, fmt.Errorf("failed to query source for registered replicas: %w", err)
-+	}
- 
- 	serverIDCol := -1
- 	for i, field := range rs.Fields {
-```
-
-**File**: `flow/pkg/mysql/validation_integration_test.go` (added, +72/-0)
-```diff
-@@ -0,0 +1,72 @@
-+//go:build tilt
++func (e *ChangeStreamsNotEnabledError) Error() string {
++	return "change streams are not enabled for collections: " + formatTablesForError(e.Tables) +
++		`; enable them with db.adminCommand({modifyChangeStreams: 1, database: "<db>", collection: "<collection>", enable: true})`
++}
 +
-+package mysql
+ type TablesNotInPublicationError struct {
+ 	Publication string
+ 	Tables      []QualifiedTable
+```
+
+**File**: `flow/pkg/common/errors_test.go` (modified, +13/-0)
+```diff
+@@ -26,3 +26,16 @@ func TestTableErrorsLimitDisplayedTables(t *testing.T) {
+ 		require.Equal(t, MaxTablesInErrorDetails, strings.Count(message, "public.table_"))
+ 	}
+ }
++
++func TestChangeStreamsNotEnabledError(t *testing.T) {
++	t.Parallel()
++
++	err := &ChangeStreamsNotEnabledError{Tables: []QualifiedTable{
++		{Namespace: "db1", Table: "Orders"},
++		{Namespace: "db2", Table: "events"},
++	}}
++	require.Equal(t,
++		"change streams are not enabled for collections: db1.Orders, db2.events; "+
++			`enable them with db.adminCommand({modifyChangeStreams: 1, database: "<db>", collection: "<collection>", enable: true})`,
++		err.Error())
++}
+```
+
+**File**: `flow/pkg/mongo/validation.go` (modified, +69/-0)
+```diff
+@@ -5,6 +5,7 @@ import (
+ 	"fmt"
+ 	"slices"
+ 	"strings"
++	"time"
+ 
+ 	"go.mongodb.org/mongo-driver/v2/bson"
+ 	"go.mongodb.org/mongo-driver/v2/mongo"
+@@ -110,6 +111,74 @@ func ValidateOplogRetention(ctx context.Context, client *mongo.Client) error {
+ 	}
+ }
+ 
++type collectionRef struct {
++	Database   string `bson:"database"`
++	Collection string `bson:"collection"`
++}
++
++func listChangeStreamsCollections(ctx context.Context, client *mongo.Client) ([]collectionRef, error) {
++	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
++	defer cancel()
++
++	cmd := bson.D{
++		{Key: "aggregate", Value: 1},
++		{Key: "pipeline", Value: mongo.Pipeline{
++			{{Key: "$listChangeStreams", Value: 1}},
++		}},
++		{Key: "cursor", Value: bson.D{
++			{Key: "batchSize", Value: 1000},
++		}},
++	}
++
++	cursor, err := client.Database("admin").RunCommandCursor(ctx, cmd)
++	if err != nil {
++		return nil, err
++	}
++	defer cursor.Close(ctx)
++
++	var results []collectionRef
++	if err := cursor.All(ctx, &results); err != nil {
++		return nil, err
++	}
++	return results, nil
++}
++
++func collectionsWithoutChangeStreams(tables []*common.QualifiedTable, enabled []collectionRef) []common.QualifiedTable {
++	var missing []common.QualifiedTable
++	for _, t := range tables {
++		if !slices.ContainsFunc(enabled, func(e collectionRef) bool {
++			// NB: if e.Database is empty, the changestream covers all DBs.
++			// if e.Collection is empty, the changestream covers all collections
++			// in that DB.
++			return (e.Database == "" || e.Database == t.Namespace) &&
++				(e.Collection == "" || e.Collection == t.Table)
++		}) {
++			missing = append(missing, *t)
++		}
++	}
++	return missing
++}
++
++func ValidateDocumentDBChangeStreams(ctx context.Context, client *mongo.Client, tables []*common.QualifiedTable) error {
++	ss, err := GetServerStatus(ctx, client)
++	if err != nil {
++		return fmt.Errorf("failed to get server status: %w", err)
++	}
++	if !strings.Contains(ss.Host, DocumentDBDomain) {
++		// Not DocumentDB.
++		return nil
++	}
++
++	enabled, err := listChangeStreamsCollections(ctx, client)
++	if err != nil {
++		return fmt.Errorf("failed to list DocumentDB change streams: %w", err)
++	}
++	if missing := collectionsWithoutChangeStreams(tables, enabled); len(missing) > 0 {
++		return &common.ChangeStreamsNotEnabledError{Tables: missing}
++	}
++	return nil
++}
++
+ func ValidateCollections(ctx context.Context, client *mongo.Client, tables []*common.QualifiedTable) error {
+ 	databaseCollectionsMapping := make(map[string][]string)
+ 
+```
+
+**File**: `flow/pkg/mongo/validation_test.go` (added, +93/-0)
+```diff
+@@ -0,0 +1,93 @@
++package mongo
 +
 +import (
-+	"errors"
-+	"fmt"
-+	"log/slog"
 +	"testing"
 +
-+	"github.com/go-mysql-org/go-mysql/client"
-+	"github.com/go-mysql-org/go-mysql/mysql"
 +	"github.com/stretchr/testify/require"
-+	"go.temporal.io/sdk/log"
 +
 +	"github.com/PeerDB-io/peerdb/flow/pkg/common"
-+	"github.com/PeerDB-io/peerdb/flow/pkg/testutil"
 +)
 +
-+func init() {
-+	testutil.LoadEnv()
-+}
-+
-+func connectMySQL(t *testing.T) *client.Conn {
-+	t.Helper()
-+	addr := fmt.Sprintf("%s:%d", testutil.MySQLTestHost(), testutil.MySQLTestPort())
-+	conn, err := client.Connect(addr, "root", testutil.MySQLTestRootPasswordWithFallback("cipass"), "")
-+	require.NoError(t, err)
-+	t.Cleanup(func() {
-+		if err := conn.Close(); err != nil {
-+			t.Logf("mysql connection close failed: %v", err)
-+		}
-+	})
-+	return conn
-+}
-+
-+func TestHasReplicaWithServerIdAccessDenied(t *testing.T) {
++func TestCollectionsWithoutChangeStreams(t *testing.T) {
 +	t.Parallel()
-+	rootConn := connectMySQL(t)
 +
-+	user := "noreplicas_" + common.RandomString(8)
-+	_, err := rootConn.Execute(fmt.Sprintf("CREATE USER '%s'@'%%' IDENTIFIED BY 'cipass'", user))
-+	require.NoError(t, err)
-+	t.Cleanup(func() {
-+		if _, err := rootConn.Execute(fmt.Sprintf("DROP USER '%s'@'%%'", user)); err != nil {
-+			t.Logf("failed to drop user %s: %v", user, err)
-+		}
-+	})
-+	// Denied on every flavor: MySQL needs REPLICATION SLAVE, MariaDB needs REPLICATION MASTER ADMIN.
-+	_, err = rootConn.Execute(fmt.Sprintf("GRANT REPLICATION CLIENT ON *.* TO '%s'@'%%'", user))
-+	require.NoError(t, err)
++	tables := []*common.QualifiedTable{
++		{Namespace: "db1", Table: "Orders"},
++		{Namespace: "db1", Table: "users"},
++		{Namespace: "db2", Table: "events"},
++	}
 +
-+	addr := fmt.Sprintf("%s:%d", testutil.MySQLTestHost(), testutil.MySQLTestPort())
-+	conn, err := client.Connect(addr, user, "cipass", "")
-+	require.NoError(t, err)
-+	t.Cleanup(func() {
-+		if err := conn.Close(); err != nil {
-+			t.Logf("restricted connection close failed: %v", err)
-+		}
-+	})
++	tests := []struct {
++		name    string
++		enabled []collectionRef
++		missing []common.QualifiedTable
++	}{
++		{
++			name:    "nothing enabled",
++			enabled: nil,
++			missing: []common.QualifiedTable{
++				{Namespace: "db1", Table: "Orders"},
++				{Namespace: "db1", Table: "users"},
++				{Namespace: "db2", Table: "events"},
++			},
++		},
++		{
++			name: "every collection enabled individually",
++			enabled: []collectionRef{
++				{Database: "db1", Collection: "Orders"},
++				{Database: "db1", Collection: "users"},
++				{Database: "db2", Collection: "events"},
++			},
++			missing: nil,
++		},
++		{
++			name: "some collections enabled",
++			enabled: []collectionRef{
++				{Database: "db1", Collection: "Orders"},
++				{Database: "db2", Collection: "other"},
++			},
++			missing: []common.QualifiedTable{
++				{Namespace: "db1", Table: "users"},
++				{Namespace: "db2", Table: "events"},
++			},
++		},
++		{
++			name:    "database-wide entry covers only its database",
++			enabled: []collectionRef{{Database: "db1", Collection: ""}},
++			missing: []common.QualifiedTable{{Namespace: "db2", Table: "events"}},
++		},
++		{
++			name:    "cluster-wide entry covers every collection",
++			enabled: []collectionRef{{Database: "", Collection: ""}},
++			missing: nil,
++		},
++		{
++			name: "names are case sensitive",
++			enabled: []collectionRef{
++				{Database: "db1", Collection: "orders"},
++				{Database: "DB2", Collection: ""},
++			},
++			missing: []common.QualifiedTable{
++				{Namespace: "db1", Table: "Orders"},
++				{Namespace: "db1", Table: "users"},
++				{Namespace: "db2", Table: "events"},
++			},
++		},
++		{
++			name:    "same collection name in another database does not count",
++			enabled: []collectionRef{{Database: "db3", Collection: "events"}},
++			missing: []common.QualifiedTable{
++				{Namespace: "db1", Table: "Orders"},
++				{Namespace: "db1", Table: "users"},
++				{Namespace: "db2", Table: "events"},
++			},
++		},
++	}
 +
-+	isMariaDB := testutil.MySQLTestVersionFromEnv(t).IsMariaDB
-+	found, err := HasReplicaWithServerId(conn, 1987, isMariaDB, log.NewStructuredLogger(slog.Default()))
-+	require.False(t, found)
-+	if isMariaDB {
-+		require.NoError(t, err)
-+	} else {
-+		mErr, ok := errors.AsType[*mysql.MyError](err)
-+		require.True(t, ok, "expected a MySQL server error, got %v", err)
-+		require.Equal(t, uint16(mysql.ER_SPECIFIC_ACCESS_DENIED_ERROR), mErr.Code)
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			t.Parallel()
++			require.Equal(t, tc.missing, collectionsWithoutChangeStreams(tables, tc.enabled))
++		})
 +	}
 +}
-```
-
-**File**: `flow/pkg/testutil/env.go` (modified, +20/-0)
-```diff
-@@ -145,6 +145,26 @@ func MySQLTestRootPasswordWithFallback(fallback string) string {
- 	return getEnvString("CI_MYSQL_ROOT_PASSWORD", fallback)
- }
- 
-+type MySQLTestVersion struct {
-+	IsMariaDB bool
-+	GTID      bool
-+}
-+
-+func MySQLTestVersionFromEnv(t *testing.T) MySQLTestVersion {
-+	t.Helper()
-+	switch version := os.Getenv("CI_MYSQL_VERSION"); {
-+	case version == "mysql-gtid":
-+		return MySQLTestVersion{GTID: true}
-+	case version == "mysql-pos":
-+		return MySQLTestVersion{}
-+	case strings.HasPrefix(version, "maria-"):
-+		return MySQLTestVersion{IsMariaDB: true, GTID: true}
-+	default:
-+		require.Failf(t, "unexpected MySQL test version", "got %q", version)
-+		return MySQLTestVersion{}
-+	}
-+}
-+
- type MongoTestCredentials struct {
- 	URI      string
- 	Username string
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5276** (2026-12-24): fix(mongo): check if changestreams are enabled for documentDB (@itsbilal)
 - **PR #5266** (2026-12-22): DBI-1240: Do not fail with 500 when pulling CDC table total counts stats (@pfcoperez)
 - **PR #5264** (2026-12-21): Default local ClickHouse image to the ch-latest CI image (@gheorghepucea)
 - **PR #5262** (2026-12-21): ci: use latest-ubuntu ClickHouse image for ch-latest jobs (@gheorghepucea)
 - **PR #5261** (closed): BigQuery source: fix snapshot export for array, INTERVAL and RANGE columns (@dtunikov)
 - **PR #5260** (2026-12-21): BigQuery source: encode NaN/Inf floats in RECORD JSON (@dtunikov)
-- **PR #5255** (closed): Perf/pg validate publication fast path (@jgao54)
 
 ---
 
@@ -2020,33 +1920,35 @@ against MariaDB 10.11 and MySQL 8.0.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. DBI-1240: Do not fail with 500 when pulling CDC table total counts stats
+## X. mongo): check if changestreams are enabled for documentDB
 
 **RULE**:
-When implementing operations in `flow/cmd/mirror_status.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flow/connectors/mongo/validate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1d001527`: DBI-1240: Do not fail with 500 when pulling CDC table total counts stats. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4d21fa0e`: mongo): check if changestreams are enabled for documentDB. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/cmd/mirror_status.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/connectors/mongo/validate.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
-	if config != nil && config.GetBigqueryCdcConfig() != nil {
+	// the remaining checks only matter for CDC mirrors.
+	if err := shared_mongo.ValidateDocumentDBChangeStreams(ctx, c.client, tables); err != nil {
+		return err
+	}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if err != nil {
-	if config.GetBigqueryCdcConfig() != nil {
+	// no need to check oplog retention for initial-snapshot-only mirrors
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1d001527` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4d21fa0e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T03:15:54.857Z",
+  "last_updated": "2026-12-24T03:30:23.507Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -890,14 +890,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
-      "content_hash": "e9f83c594043f25519408593a8466e5b0fb1d1dc391132aabf17b69a40679951",
-      "verified_at": "2026-12-19T05:39:53.098Z",
+      "content_hash": "821394acddd91116d2aa84cd209b5045557e9f866d6cffe7ed7367b935abee2d",
+      "verified_at": "2026-12-24T03:30:05.710Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T05:39:53.098Z"
+      "last_updated": "2026-12-24T03:30:05.710Z"
     },
     "google-bert/bert-base-uncased": {
       "repository": "google-bert/bert-base-uncased",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "e2c6a87a239b76bfe6d887dd41c243e72ee316d459f04894a66429aa836407ee",
-      "verified_at": "2026-12-24T01:38:17.937Z",
+      "content_hash": "16c3909468007e42ad23d4bcaebd58307c0265a74995f605e57e0d443e7b9279",
+      "verified_at": "2026-12-24T03:30:23.506Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T01:38:17.937Z"
+      "last_updated": "2026-12-24T03:30:23.506Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "6d3aca4f7cb9508cf4dcaa04b06977aba39963acc3185a673e708005ab4d82b3",
-      "verified_at": "2026-12-22T14:12:12.418Z",
+      "content_hash": "19e738223f9f06e58e66073ec69e86195b6d135dbc6977248dfb36fb680ba5b4",
+      "verified_at": "2026-12-24T03:30:20.984Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T14:12:12.418Z"
+      "last_updated": "2026-12-24T03:30:20.984Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",
@@ -5481,14 +5481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-peerdb-io-peerdb",
-      "content_hash": "da7d00309eaea0b5bc4ef9f081623329ccda19d998e0709462c37e44151e17b4",
-      "verified_at": "2026-12-22T21:38:34.849Z",
+      "content_hash": "b8e771417153d1689427121b315f78cf25bc47d465dbeacee1cf41844a04eb72",
+      "verified_at": "2026-12-24T03:30:16.002Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T21:38:34.849Z"
+      "last_updated": "2026-12-24T03:30:16.002Z"
     },
     "tailscale/tailscale": {
       "repository": "tailscale/tailscale",
@@ -6576,14 +6576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-berty-berty",
-      "content_hash": "422b1e7b766c3c906b707f3d5b1ca274c9485e7206cf3cf4d01a4497b476b4ab",
-      "verified_at": "2026-12-20T08:07:14.019Z",
+      "content_hash": "33f081ddb5ddd052b91fd506738f369744d7a7c159c31fd3115780fc10811c16",
+      "verified_at": "2026-12-24T03:30:12.658Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T08:07:14.019Z"
+      "last_updated": "2026-12-24T03:30:12.658Z"
     },
     "Agent-Field/agentfield": {
       "repository": "Agent-Field/agentfield",

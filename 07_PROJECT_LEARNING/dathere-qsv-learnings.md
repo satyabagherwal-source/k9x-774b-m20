@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `0d2e25e4`  
+> **Source Version**: `1431f4ea`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T01:38:15.852Z  
+> **Timestamp**: 2026-12-24T03:30:21.273Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T01:38:15.846Z  
+> **Harvest Timestamp**: 2026-12-24T03:30:21.265Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2225,140 +2225,147 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `591d9608` (2026-12-24)
-**Commit Message**: fix(diff): don't hang on headerless CSVs with one rayon thread (#5241)
+### Incident Patch 1: `1431f4ea` (2026-12-24)
+**Commit Message**: fix(split): don't seek past the last record with --chunks on an indexed CSV (#5232)
 
-* fix(diff): don't hang on headerless CSVs with one rayon thread
+* fix(split): don't seek past the last record with --chunks on an indexed CSV
 
-Pin csv-diff to the merge of dathere/csv-diff#12. With
-RAYON_NUM_THREADS=1, the comparison took the pool's only thread while
-waiting for rows from parsers that never got to run.
+Rounding the chunk size up can leave fewer chunks than requested, and
+the workers for the missing ones failed, stopping the split early.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* docs(changelog): cite #5241 for the headerless diff hang
+* test(split): cover header-only indexed CSVs, link #5232 in the changelog
+
+An indexed CSV with only a header must give a header-only 0.csv with
+both --chunks and --size, like an unindexed one.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* test(split): check exit codes in the header-only index test
+
+The old --chunks failure could still leave the expected 0.csv behind,
+so checking only the files could miss it.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ---------
 
 Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Co-authored-by: Joel Natividad <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -79,6 +79,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
-   - Schemas using `[^]` (any character), `[]` (no character) or surrogate escapes such as `\uD83D\uDE00` no longer fail to compile.
-   - **Rows can change between valid and invalid** for a character class where a range ending in an escape is followed by a doubled hyphen, such as `[a-\x7A--a]`. The `--a` was read as a class difference instead of the range `-` to `a`, so values such as `_` were wrongly rejected.
- - `sortcheck` and `extsort` no longer trust the stats cache of a file that differs only in extension. `data.tsv` and `data.tab` share a cache path, so with equal sizes one could be judged by the other's sort order ([#5240](https://github.com/dathere/qsv/pull/5240)).
-+- `diff` no longer hangs when neither CSV has headers and `RAYON_NUM_THREADS=1` is set ([csv-diff#12](https://github.com/dathere/csv-diff/pull/12), [#5241](https://github.com/dathere/qsv/pull/5241)).
- - `diff` rejects a `--key` or `--sort-columns` index past the last column. An out-of-range `--key` index was ignored: `diff -k 5` on a 2-column file reported no differences and exited 0, `-k 0,5` matched rows on column 0 only, and adding `--drop-equal-fields` panicked. An out-of-range `--sort-columns` index was ignored too, leaving the output unsorted. qsv's patched `csv-diff` now also returns an error for a key column missing from a record ([csv-diff#3](https://github.com/dathere/csv-diff/pull/3), [#5239](https://github.com/dathere/qsv/pull/5239)).
- - `diff` no longer misses a change that only moves the boundary between fields, such as `map,1,23` → `map,12,3`. It reported the rows as equal and printed only the header. `csv-diff` hashed each record's fields joined with no separator, so both rows hashed `map123`. Compound `--key` values (`1|23` vs `12|3`) collided the same way. qsv now uses a patched `csv-diff` that also hashes the field count and each field's length. `diff` now also rejects two CSVs with different column counts up front. It used to ignore an extra all-empty column, and with a non-empty one it hid the column under `--drop-equal-columns` or failed partway through the output ([#5231](https://github.com/dathere/qsv/pull/5231), fixes [#5221](https://github.com/dathere/qsv/issues/5221)).
+@@ -85,6 +85,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `diff` rejects a `--key` or `--sort-columns` index past the last column. An out-of-range `--key` index was ignored: `diff -k 5` on a 2-column file reported no differences and exited 0, `-k 0,5` matched rows on column 0 only, and adding `--drop-equal-fields` panicked. An out-of-range `--sort-columns` index was ignored too, leaving the output unsorted. `qsv-diff` also returns an error for a key column missing from a record ([qsv-diff#3](https://github.com/dathere/qsv-diff/pull/3), [#5239](https://github.com/dathere/qsv/pull/5239)).
+ - `diff` no longer misses a change that only moves the boundary between fields, such as `map,1,23` → `map,12,3`. It reported the rows as equal and printed only the header. `csv-diff` hashed each record's fields joined with no separator, so both rows hashed `map123`. Compound `--key` values (`1|23` vs `12|3`) collided the same way. qsv now uses `qsv-diff`, which also hashes the field count and each field's length. `diff` now also rejects two CSVs with different column counts up front. It used to ignore an extra all-empty column, and with a non-empty one it hid the column under `--drop-equal-columns` or failed partway through the output ([#5231](https://github.com/dathere/qsv/pull/5231), fixes [#5221](https://github.com/dathere/qsv/issues/5221)).
  - `moarstats` and `pragmastat` now reject `--help`, `--weight` and cache-discarding `--cache-threshold` values in `--stats-options` when generating a baseline on disk. These options could leave an older stats CSV in place and cause both commands to report stale results ([#5234](https://github.com/dathere/qsv/pull/5234), fixes [#5222](https://github.com/dathere/qsv/issues/5222)).
++- `split --chunks` on an indexed CSV no longer fails with "invalid record index" when the rows fill fewer chunks than requested (e.g. 10 rows in 6 chunks). It could stop before writing every row: 1,000 rows in 300 chunks left some of them out. It now writes the same files as without an index ([#5232](https://github.com/dathere/qsv/pull/5232)).
+ - `stats --weight --percentiles` no longer returns the value one rank too high when a percentile falls exactly on a cumulative-weight boundary. Float rounding made the target slightly too large (`0.07 × 100` is `7.000000000000001`), so with unit weights on 1..100, p7, p14, p28, p55 and p56 returned 8, 15, 29, 56 and 57. The target is now the smaller of `p / 100 × total` and `p × total / 100`, which is exact for integer weights, and p100 is the total weight itself. With fractional weights a percentile on an exact boundary can still land one rank late, because the running sum of the weights rounds too ([#5226](https://github.com/dathere/qsv/pull/5226), fixes [#5225](https://github.com/dathere/qsv/issues/5225)).
+ - `cat rowskey` now stops before writing a record with non-empty fields beyond its own file’s header. It used to silently discard those values. Use `--flexible` to keep that behavior. Extra empty fields are still ignored, short records are padded, and `--no-headers` keeps every field ([#5220](https://github.com/dathere/qsv/pull/5220)).
+ - `stats --cache-threshold 0` now works in read-only input directories. It no longer writes a stats CSV beside the input just to delete it. The same applies to deprecated negative thresholds ending in 5 ([#5217](https://github.com/dathere/qsv/pull/5217), refs [#5214](https://github.com/dathere/qsv/issues/5214)).
 ```
 
-**File**: `Cargo.lock` (modified, +1/-1)
+**File**: `src/cmd/split.rs` (modified, +4/-2)
 ```diff
-@@ -1929,7 +1929,7 @@ dependencies = [
- [[package]]
- name = "csv-diff"
- version = "0.1.2"
--source = "git+https://github.com/dathere/csv-diff?rev=7c066d0d4b869ea7d886c0a853337ab308b8cc62#7c066d0d4b869ea7d886c0a853337ab308b8cc62"
-+source = "git+https://github.com/dathere/csv-diff?rev=ce957512d348f0a46a009e976d882b1d66055f4b#ce957512d348f0a46a009e976d882b1d66055f4b"
- dependencies = [
-  "ahash",
-  "crossbeam-channel",
+@@ -410,12 +410,14 @@ impl Args {
+         #[allow(clippy::cast_precision_loss)]
+         let nchunks = if let Some(flag_chunks) = self.flag_chunks {
+             chunk_size = (idx_count as f64 / flag_chunks as f64).ceil() as usize;
+-            flag_chunks
++            // rounding chunk_size up can leave fewer chunks than requested, and
++            // a chunk that starts past the last record can't be seeked to
++            util::num_of_chunks(idx_count as usize, chunk_size)
+         } else {
+             chunk_size = self.flag_size;
+             util::num_of_chunks(idx_count as usize, self.flag_size)
+         };
+-        if nchunks == 1 {
++        if nchunks <= 1 {
+             // there's only one chunk, we can just do a sequential split
+             // which has less overhead and better error handling
+             return self.sequential_split();
 ```
 
-**File**: `Cargo.toml` (modified, +3/-2)
+**File**: `tests/test_split.rs` (modified, +61/-0)
 ```diff
-@@ -560,8 +560,9 @@ serial_test = { version = "4.0", features = ["file_locks"] }
- # so `diff` reported real changes as equal (#5221). Upstream MR:
- # https://gitlab.com/janriemer/csv-diff/-/merge_requests/42
- # Also returns an error for a key column missing from a record (dathere/csv-diff#3),
--# and can detect duplicate keys (dathere/csv-diff#4).
--csv-diff = { git = "https://github.com/dathere/csv-diff", rev = "7c066d0d4b869ea7d886c0a853337ab308b8cc62" }
-+# can detect duplicate keys (dathere/csv-diff#4), and doesn't hang on headerless CSVs
-+# with one rayon thread (dathere/csv-diff#12).
-+csv-diff = { git = "https://github.com/dathere/csv-diff", rev = "ce957512d348f0a46a009e976d882b1d66055f4b" }
- # polars-readstat-rs depends on these directly; redirect them onto the same git polars
- # revision qsv pins, otherwise a second, incompatible polars tree resolves from crates.io. (#5021)
- polars-core  = { git = "https://github.com/pola-rs/polars", rev = "fb0949a5fa9a057e08b95692af0e17594c4268a6" }
-```
-
-**File**: `tests/test_diff.rs` (modified, +36/-0)
-```diff
-@@ -1561,3 +1561,39 @@ fn diff_check_keys_on_does_not_trust_a_cache_that_says_unique() {
-     let got = wrk.stderr_on_error(&mut cmd);
-     assert!(got.contains("the key at line 3 repeats"), "{got}");
- }
+@@ -1650,6 +1650,67 @@ id,name,value
+ //   B5/U-extra — multi-word filter commands are passed verbatim to the shell.
+ // ---------------------------------------------------------------------------
+ 
++#[test]
++fn split_chunks_idx_fewer_chunks_than_requested() {
++    // 10 rows in 6 chunks is 2 rows/chunk, so only 5 chunks have any rows
++    for chunks in ["6", "20"] {
++        let wrk = Workdir::new("split_chunks_idx_fewer_chunks_than_requested");
++        let mut rows = vec![svec!["n"]];
++        rows.extend((0..10).map(|i| vec![i.to_string()]));
++        wrk.create("in.csv", rows.clone());
++        wrk.create_indexed("in_idx.csv", rows);
++
++        for (input, outdir) in [("in.csv", "seq"), ("in_idx.csv", "par")] {
++            let mut cmd = wrk.command("split");
++            cmd.args(["--chunks", chunks])
++                .arg(wrk.path(outdir))
++                .arg(input);
++            wrk.run(&mut cmd);
++        }
++
++        let read_chunks = |outdir: &str| {
++            let mut files: Vec<(String, String)> = std::fs::read_dir(wrk.path(outdir))
++                .unwrap()
++                .map(|entry| {
++                    let path = entry.unwrap().path();
++                    let name = path.file_name().unwrap().to_string_lossy().into_owned();
++                    (name, std::fs::read_to_string(path).unwrap())
++                })
++                .collect();
++            files.sort();
++            files
++        };
++
++        let expected_files = if chunks == "6" { 5 } else { 10 };
++        let par = read_chunks("par");
++        assert_eq!(par.len(), expected_files);
++        assert_eq!(par, read_chunks("seq"));
++    }
++}
 +
 +#[test]
-+fn diff_no_headers_finishes_with_one_rayon_thread() {
-+    let wrk = Workdir::new("diff_no_headers_finishes_with_one_rayon_thread");
-+    wrk.create_from_string("left.csv", "1,a\n2,b\n");
-+    wrk.create_from_string("right.csv", "1,a\n2,c\n");
++fn split_idx_headers_only() {
++    for (i, args) in [["--chunks", "3"], ["--size", "3"]].into_iter().enumerate() {
++        let wrk = Workdir::new(&format!("split_idx_headers_only_{i}"));
++        wrk.create("in.csv", vec![svec!["n"]]);
 +
-+    let mut cmd = wrk.command("diff");
-+    cmd.env("RAYON_NUM_THREADS", "1").args([
-+        "left.csv",
-+        "right.csv",
-+        "--no-headers-left",
-+        "--no-headers-right",
-+        "-o",
-+        "out.csv",
-+    ]);
++        let mut cmd = wrk.command("index");
++        cmd.arg("in.csv");
++        wrk.assert_success(&mut cmd);
 +
-+    // it used to hang, so don't wait forever
-+    let mut child = cmd.spawn().unwrap();
-+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);
-+    let status = loop {
-+        if let Some(status) = child.try_wait().unwrap() {
-+            break status;
-+        }
-+        if std::time::Instant::now() > deadline {
-+            child.kill().unwrap();
-+            child.wait().unwrap();
-+            panic!("diff did not finish");
-+        }
-+        std::thread::sleep(std::time::Duration::from_millis(50));
-+    };
-+    assert!(status.success());
++        let mut cmd = wrk.command("split");
++        cmd.args(args).arg(wrk.path("out")).arg("in.csv");
++        wrk.assert_success(&mut cmd);
 +
-+    let got = wrk.read_to_string("out.csv").unwrap();
-+    assert_eq!(dos2unix(&got), "diffresult,_col_1,_col_2\n-,2,b\n+,2,c\n");
++        let files: Vec<_> = std::fs::read_dir(wrk.path("out"))
++            .unwrap()
++            .map(|entry| entry.unwrap().file_name())
++            .collect();
++        assert_eq!(files, ["0.csv"], "{args:?}");
++        split_eq!(wrk, "out/0.csv", "n\n");
++    }
 +}
-```
-
----
-
-### Incident Patch 2: `8fd79d5c` (2026-12-24)
-**Commit Message**: ci: run Rustfmt on Linux (#5242)
-
-The check doesn't depend on the OS, and it kept failing because no macOS
-runner was available.
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/rustfmt.yml` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@ permissions:
- jobs:
-   build:
- 
--    runs-on: macos-latest
-+    runs-on: ubuntu-latest
- 
-     steps:
-     - uses: actions/checkout@v7
++
+ #[test]
+ fn split_chunks_zero_rejected() {
+     // Regression: parallel_split previously divided by zero; both code paths
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5244** (2026-12-24): deps(diff): switch from the patched csv-diff to qsv-diff 0.2 (@jqnatividad)
 - **PR #5243** (2026-12-24): perf(diff): pin csv-diff with batched streaming (@jqnatividad)
 - **PR #5242** (2026-12-24): ci: run Rustfmt on Linux (@jqnatividad)
 - **PR #5241** (2026-12-24): fix(diff): don't hang on headerless CSVs with one rayon thread (@jqnatividad)
 - **PR #5240** (2026-12-23): feat(diff)!: add --check-keys to detect duplicate keys (@jqnatividad)
 - **PR #5239** (2026-12-23): fix(diff): reject key and sort column indices that are out of range (@jqnatividad)
-- **PR #5238** (2026-12-23): build(deps): bump hono from 4.13.18 to 4.13.28 in /.claude/skills (@dependabot[bot])
 
 ---
 
@@ -2378,13 +2385,13 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. diff): don't hang on headerless CSVs with one rayon thread
+## X. split): don't seek past the last record with --chunks on an indexed CSV
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `591d9608`: diff): don't hang on headerless CSVs with one rayon thread. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1431f4ea`: split): don't seek past the last record with --chunks on an indexed CSV. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2392,7 +2399,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `diff` no longer hangs when neither CSV has headers and `RAYON_NUM_THREADS=1` is set ([csv-diff#12](https://github.com/dathere/csv-diff/pull/12), [#5241](https://github.com/dathere/qsv/pull/5241)).
+- `split --chunks` on an indexed CSV no longer fails with "invalid record index" when the rows fill fewer chunks than requested (e.g. 10 rows in 6 chunks). It could stop before writing every row: 1,000 rows in 300 chunks left some of them out. It now writes the same files as without an index ([#5232](https://github.com/dathere/qsv/pull/5232)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2402,4 +2409,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `591d9608` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1431f4ea` are properly handled with clean fallback behavior.

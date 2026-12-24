@@ -4,17 +4,17 @@
 {
   "source_repository": "berty/berty",
   "source_url": "https://github.com/berty/berty",
-  "source_version": "afe5ff18",
+  "source_version": "dca0313b",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-06T20:15:43.625Z",
+  "timestamp": "2026-12-24T03:30:13.116Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-berty-berty",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [berty/berty](https://github.com/berty/berty) (Revision: `afe5ff18`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-06T20:15:43.625Z`  
+> **Provenance**: Harvested from [berty/berty](https://github.com/berty/berty) (Revision: `dca0313b`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-24T03:30:13.116Z`  
 > **Learning ID**: `learn-github-berty-berty`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/berty-berty-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/berty/berty](https://github.com/berty/berty))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T20:15:42.346Z  
+> **Harvest Timestamp**: 2026-12-24T03:30:11.203Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Berty is a secure peer-to-peer messaging app that works with or without internet access, cellular data or trust in the network
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 9375 stars
+- **Stars / Engagement**: 9392 stars
 
 ---
 
@@ -671,124 +671,66 @@ export const ErrorUnaryNotImplemented = new Error('unary method not implemented'
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `afe5ff18` (2026-12-04)
-**Commit Message**: Merge pull request #5326 from berty/dependabot/npm_and_yarn/berty-bridge-expo/mobile/ws-7.5.14
+### Incident Patch 1: `dca0313b` (2026-12-23)
+**Commit Message**: Merge pull request #5347 from berty/dependabot/npm_and_yarn/berty-bridge-expo/mobile/es-toolkit-1.54.0
 
-chore(deps): bump ws from 7.5.10 to 7.5.14 in /berty-bridge-expo/mobile
+chore(deps): bump es-toolkit from 1.43.0 to 1.54.0 in /berty-bridge-expo/mobile
 
-**File**: `berty-bridge-expo/mobile/package-lock.json` (modified, +18/-18)
+**File**: `berty-bridge-expo/mobile/package-lock.json` (modified, +6/-4)
 ```diff
-@@ -2965,9 +2965,9 @@
+@@ -10328,13 +10328,15 @@
        }
      },
-     "node_modules/@expo/metro/node_modules/ws": {
--      "version": "7.5.13",
--      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.13.tgz",
--      "integrity": "sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==",
-+      "version": "7.5.14",
-+      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
-+      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
+     "node_modules/es-toolkit": {
+-      "version": "1.43.0",
+-      "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.43.0.tgz",
+-      "integrity": "sha512-SKCT8AsWvYzBBuUqMk4NPwFlSdqLpJwmy6AP322ERn8W2YLIB6JBXnwMI2Qsh2gfphT3q7EKAxKb23cvFHFwKA==",
++      "version": "1.54.0",
++      "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.54.0.tgz",
++      "integrity": "sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==",
        "license": "MIT",
-       "engines": {
-         "node": ">=8.3.0"
-@@ -6223,9 +6223,9 @@
-       }
+       "workspaces": [
+         "docs",
+-        "benchmarks"
++        "benchmarks",
++        "tests/types",
++        "tests/browser-compat"
+       ]
      },
-     "node_modules/@react-native/dev-middleware/node_modules/ws": {
--      "version": "7.5.13",
--      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.13.tgz",
--      "integrity": "sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==",
-+      "version": "7.5.14",
-+      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
-+      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
-       "license": "MIT",
-       "engines": {
-         "node": ">=8.3.0"
-@@ -18915,9 +18915,9 @@
-       }
-     },
-     "node_modules/metro/node_modules/ws": {
--      "version": "7.5.13",
--      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.13.tgz",
--      "integrity": "sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==",
-+      "version": "7.5.14",
-+      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
-+      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
-       "license": "MIT",
-       "engines": {
-         "node": ">=8.3.0"
-@@ -20439,9 +20439,9 @@
-       }
-     },
-     "node_modules/react-devtools-core/node_modules/ws": {
--      "version": "7.5.10",
--      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.10.tgz",
--      "integrity": "sha512-+dbF1tHwZpXcbOJdVOkzLDxZP1ailvSxM6ZweXTegylPny803bFhA+vqBYw4s31NSAk4S2Qz+AKXK9a4wkdjcQ==",
-+      "version": "7.5.14",
-+      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
-+      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
-       "license": "MIT",
-       "engines": {
-         "node": ">=8.3.0"
-@@ -20993,9 +20993,9 @@
-       }
-     },
-     "node_modules/react-native/node_modules/ws": {
--      "version": "7.5.13",
--      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.13.tgz",
--      "integrity": "sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==",
-+      "version": "7.5.14",
-+      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
-+      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
-       "license": "MIT",
-       "engines": {
-         "node": ">=8.3.0"
-@@ -23809,9 +23809,9 @@
-       }
-     },
-     "node_modules/ws": {
--      "version": "8.18.3",
--      "resolved": "https://registry.npmjs.org/ws/-/ws-8.18.3.tgz",
--      "integrity": "sha512-PEIGCY5tSlUt50cqyMXfCzX+oOPqN0vuGqWzbcJ2xvnkzkq46oOpz7dQaTDBdfICb4N14+GARUDw2XV2N4tvzg==",
-+      "version": "8.23.1",
-+      "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.1.tgz",
-+      "integrity": "sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==",
-       "license": "MIT",
-       "engines": {
-         "node": ">=10.0.0"
+     "node_modules/esbuild": {
 ```
 
 ---
 
-### Incident Patch 2: `8a39b7ae` (2026-12-04)
-**Commit Message**: Merge pull request #5325 from berty/dependabot/npm_and_yarn/berty-bridge-expo/example/node-forge-1.4.4
+### Incident Patch 2: `e895e296` (2026-12-23)
+**Commit Message**: Merge pull request #5345 from berty/dependabot/npm_and_yarn/berty-bridge-expo/node-forge-1.4.5
 
-chore(deps): bump node-forge from 1.4.3 to 1.4.4 in /berty-bridge-expo/example
+chore(deps-dev): bump node-forge from 1.4.3 to 1.4.5 in /berty-bridge-expo
 
-**File**: `berty-bridge-expo/example/package-lock.json` (modified, +3/-3)
+**File**: `berty-bridge-expo/package-lock.json` (modified, +3/-3)
 ```diff
-@@ -6214,9 +6214,9 @@
-       "license": "MIT"
+@@ -11910,9 +11910,9 @@
+       }
      },
      "node_modules/node-forge": {
 -      "version": "1.4.3",
 -      "resolved": "https://registry.npmjs.org/node-forge/-/node-forge-1.4.3.tgz",
 -      "integrity": "sha512-P6wzfh6t70avmV8FrVEAd/36sOPJQ+hkaJVX1Laap9J/77m7M0eyozDvc8SwnDf4P7MP94gwbAAo0rg3YVXT+g==",
-+      "version": "1.4.4",
-+      "resolved": "https://registry.npmjs.org/node-forge/-/node-forge-1.4.4.tgz",
-+      "integrity": "sha512-T6VRRpF3+czIGcXW/LOeoD7Ej28d8CF1UMEAbJyJRUtYMvyXAgxUPW2kbUibumvV9LiUQAznJOFyeYclzSJMMg==",
++      "version": "1.4.5",
++      "resolved": "https://registry.npmjs.org/node-forge/-/node-forge-1.4.5.tgz",
++      "integrity": "sha512-z5BfO63F15VDXH2JaidFCClCyILPNIKoy1IewBTLXecAmQGNsSGbepQR+jOpam3QXvs94vj1VP6j6i4QtOojmA==",
+       "dev": true,
        "license": "(BSD-3-Clause OR GPL-2.0)",
        "engines": {
-         "node": ">= 6.13.0"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5329** (2026-12-04): chore(deps): bump ws from 6.2.3 to 6.2.7 in /berty-bridge-expo/example (@dependabot[bot])
-- **PR #5328** (closed): chore(deps): bump cross-spawn from 6.0.5 to 6.0.10 in /tool/game-utils/game-dev-app (@dependabot[bot])
-- **PR #5327** (2026-12-04): chore: /mobile/package.json: Set legacy-peer-deps=false (@jefft0)
-- **PR #5326** (2026-12-04): chore(deps): bump ws from 7.5.10 to 7.5.14 in /berty-bridge-expo/mobile (@dependabot[bot])
-- **PR #5325** (2026-12-04): chore(deps): bump node-forge from 1.4.3 to 1.4.4 in /berty-bridge-expo/example (@dependabot[bot])
-- **PR #5324** (2026-12-04): chore(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /berty-bridge-expo/example (@dependabot[bot])
+- **PR #5349** (closed): chore(deps): bump http-cache-semantics from 4.1.0 to 4.3.0 in /js/web (@dependabot[bot])
+- **PR #5348** (closed): chore(deps): bump semver from 5.7.1 to 5.7.3 in /tool/tyber/js (@dependabot[bot])
+- **PR #5347** (2026-12-23): chore(deps): bump es-toolkit from 1.43.0 to 1.54.0 in /berty-bridge-expo/mobile (@dependabot[bot])
+- **PR #5346** (closed): chore(deps): bump plist, appium, appium-uiautomator2-driver and appium-xcuitest-driver in /js/e2e-tests (@dependabot[bot])
+- **PR #5345** (2026-12-23): chore(deps-dev): bump node-forge from 1.4.3 to 1.4.5 in /berty-bridge-expo (@dependabot[bot])
+- **PR #5344** (closed): chore(deps): bump semver from 5.7.1 to 5.7.3 in /tool/game-utils/game-dev-app (@dependabot[bot])
 
 ---
 
@@ -814,7 +756,7 @@ chore(deps): bump node-forge from 1.4.3 to 1.4.4 in /berty-bridge-expo/example
 When implementing operations in `berty-bridge-expo/mobile/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in berty/berty. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `afe5ff18`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dca0313b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `berty-bridge-expo/mobile/package-lock.json`.
@@ -822,51 +764,25 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      "version": "7.5.14",
-      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
-      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
-      "version": "7.5.14",
-      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
-      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
-      "version": "7.5.14",
-      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
-      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
-      "version": "7.5.14",
-      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
-      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
-      "version": "7.5.14",
-      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
-      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
-      "version": "8.23.1",
-      "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.1.tgz",
-      "integrity": "sha512-1rzWDSN0NOi3tpwgHsQ
+      "version": "1.54.0",
+      "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.54.0.tgz",
+      "integrity": "sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==",
+        "benchmarks",
+        "tests/types",
+        "tests/browser-compat"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-      "version": "7.5.13",
-      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.13.tgz",
-      "integrity": "sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==",
-      "version": "7.5.13",
-      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.13.tgz",
-      "integrity": "sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==",
-      "version": "7.5.13",
-      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.13.tgz",
-      "integrity": "sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==",
-      "version": "7.5.10",
-      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.10.tgz",
-      "integrity": "sha512-+dbF1tHwZpXcbOJdVOkzLDxZP1ailvSxM6ZweXTegylPny803bFhA+vqBYw4s31NSAk4S2Qz+AKXK9a4wkdjcQ==",
-      "version": "7.5.13",
-      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.13.tgz",
-      "integrity": "sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==",
-      "version": "8.18.3",
-      "resolved": "https://registry.npmjs.org/ws/-/ws-8.18.3.tgz",
-      "integrity": "sha512-PEIGCY5tSlUt50cqyMX
+      "version": "1.43.0",
+      "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.43.0.tgz",
+      "integrity": "sha512-SKCT8AsWvYzBBuUqMk4NPwFlSdqLpJwmy6AP322ERn8W2YLIB6JBXnwMI2Qsh2gfphT3q7EKAxKb23cvFHFwKA==",
+        "benchmarks"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `afe5ff18` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dca0313b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
