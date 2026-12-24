@@ -21670,3 +21670,5 @@ Every entry in this ledger must capture:
 | `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `155014dd` | Multi-dimensional audit evidence | 2026-12-24T18:49:31.414Z |
 | `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `229de473` | Multi-dimensional audit evidence | 2026-12-24T18:49:33.505Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `c8ddfca2` | Multi-dimensional audit evidence | 2026-12-24T18:49:38.646Z |
+| `learn-huggingface-bingsu-adetailer` | `https://huggingface.co/Bingsu/adetailer` | `hf-bingsu-` | Multi-dimensional audit evidence | 2026-12-24T19:08:21.849Z |
+| `learn-github-kubeshark-kubeshark` | `https://github.com/kubeshark/kubeshark` | `b0543976` | Multi-dimensional audit evidence | 2026-12-24T19:08:30.595Z |

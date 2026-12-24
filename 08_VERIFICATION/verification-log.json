@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-8PBS",
-    "timestamp": "2026-12-22T20:43:47.128Z",
-    "repository": "tw93/Pake",
-    "learningId": "learn-github-tw93-pake",
-    "contentHash": "dcaf3fbffeb89d6df137524721f5e36748dd79fd0923fb6561d9d9a4d814f463",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-8U6O",
-    "timestamp": "2026-12-22T20:43:53.424Z",
-    "repository": "KeyboardKit/KeyboardKit",
-    "learningId": "learn-github-keyboardkit-keyboardkit",
-    "contentHash": "25ee424d60779274ba1ec9e8c50107288d6337770494234d8480d4865c54f23c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-PUVZ",
     "timestamp": "2026-12-22T20:57:07.487Z",
     "repository": "microsoft/Mage-VL-Cowork",
@@ -7492,6 +7462,36 @@
     "contentHash": "cd2be865c7fb816374d428fbc4a5b410a01d65f110eed19747d6b0fcc408e70d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-PP03",
+    "timestamp": "2026-12-24T19:08:21.843Z",
+    "repository": "Bingsu/adetailer",
+    "learningId": "learn-huggingface-bingsu-adetailer",
+    "contentHash": "7ba3d6c9b2b0f74289b6784085dadb9330db14bd86cde0732ed725feb556e994",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-PVR0",
+    "timestamp": "2026-12-24T19:08:30.588Z",
+    "repository": "kubeshark/kubeshark",
+    "learningId": "learn-github-kubeshark-kubeshark",
+    "contentHash": "7016e90da597f5228d6498645f9edda2a5b9af06695219602295f4e298c82613",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

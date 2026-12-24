@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T18:49:38.653Z",
-  "total_cycles_completed": 20306,
-  "total_learnings_persisted": 20306,
+  "last_updated": "2026-12-24T19:08:30.603Z",
+  "total_cycles_completed": 20308,
+  "total_learnings_persisted": 20308,
   "total_rules_promoted": 17081,
   "history": [
-    {
-      "timestamp": "2026-12-23T22:38:01.719Z",
-      "repository": "paradedb/paradedb",
-      "learningId": "learn-github-paradedb-paradedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T22:54:16.022Z",
-      "repository": "TaichuAI/ZDTaichu5.0-9B",
-      "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T23:07:54.227Z",
       "repository": "Comfy-Org/Qwen-Image-2.1",
@@ -1403,6 +1389,20 @@
       "repository": "vespa-engine/vespa",
       "learningId": "learn-github-vespa-engine-vespa",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T19:08:21.859Z",
+      "repository": "Bingsu/adetailer",
+      "learningId": "learn-huggingface-bingsu-adetailer",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T19:08:30.603Z",
+      "repository": "kubeshark/kubeshark",
+      "learningId": "learn-github-kubeshark-kubeshark",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

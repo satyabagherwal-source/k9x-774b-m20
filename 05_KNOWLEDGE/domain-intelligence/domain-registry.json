@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T18:49:52.543Z",
+  "last_updated": "2026-12-24T19:08:38.825Z",
   "total_records": 4741,
   "domains": {
     "A": {
@@ -18600,8 +18600,8 @@
       "title": "Research & Knowledge Intelligence: Bingsu/adetailer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bingsu-adetailer-research-knowledge-intelligence-bingsu-adetailer-core-invari.md",
       "repository": "Bingsu/adetailer",
-      "content_hash": "77b6d08b5a0a88be04188fb153e88aec72ae739df5ce9b6b558280f0638c5bbb",
-      "created_at": "2026-12-19T20:29:30.897Z"
+      "content_hash": "2fc6eca9b7694c392a17a43060bdaebbe59e5bede1b241e697d966fac9a71cfb",
+      "created_at": "2026-12-24T19:08:22.420Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-events-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-events-core-invariants",
@@ -18729,8 +18729,8 @@
       "title": "Research & Knowledge Intelligence: hf-bingsu-adetailer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bingsu-adetailer-learnings-research-knowledge-intelligence-hf-bingsu-adetaile.md",
       "repository": "hf-bingsu-adetailer-learnings",
-      "content_hash": "e159862e9942dbf7506b8c56a2c3e661c1ca87f33560f20d907c0e146acba09c",
-      "created_at": "2026-12-19T20:29:54.907Z"
+      "content_hash": "ef2dc2313b01497cedb08a66b13908194a292236c25f4e31238fa06c7d0b5140",
+      "created_at": "2026-12-24T19:08:35.055Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-events-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-events-learnings-core-invariants",
@@ -79068,8 +79068,8 @@
       "title": "Technical Construction Intelligence: kubeshark/kubeshark Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kubeshark-kubeshark-technical-construction-intelligence-kubeshark-kubeshark-core.md",
       "repository": "kubeshark/kubeshark",
-      "content_hash": "de7d0bece76bdc1ae2647cc3ec3a8346e310c7453413c1c91dfb48e4db399e93",
-      "created_at": "2026-12-22T05:12:31.901Z"
+      "content_hash": "44be4a93ca15f91420ca2aec7c5afa6ddee87459fd4e8aa0180bc077f7020c80",
+      "created_at": "2026-12-24T19:08:31.147Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeshark-kubeshark-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kubeshark-kubeshark-learnings-core-invariant",
@@ -79077,8 +79077,8 @@
       "title": "Technical Construction Intelligence: kubeshark-kubeshark-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kubeshark-kubeshark-learnings-technical-construction-intelligence-kubeshark-kube.md",
       "repository": "kubeshark-kubeshark-learnings",
-      "content_hash": "6ccccbcf7d483846892f367e74fef30e6a65beaefb003a02c77d75b8315557b9",
-      "created_at": "2026-12-22T05:12:43.423Z"
+      "content_hash": "469063748a61cbbf044cd65625807b8ba13ce75662705a7632236155f9869e3e",
+      "created_at": "2026-12-24T19:08:36.270Z"
     },
     "domain_intelligence-technical-construction-intelligence-bilgem-ai-bilge-9b-base-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-bilgem-ai-bilge-9b-base-core-invariants",
@@ -81148,8 +81148,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "5a783293d9095ac8574fc45b7778c271856dfeae705299e804c733121e7d8b7a",
-      "created_at": "2026-12-24T17:16:25.317Z"
+      "content_hash": "da36a815ec0162a7b1c9b01ec33fbff45bdc03647e31ae96561c71eaad0c4b62",
+      "created_at": "2026-12-24T19:08:38.825Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

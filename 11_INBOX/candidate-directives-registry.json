@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T18:49:52.088Z",
+  "last_updated": "2026-12-24T19:08:38.336Z",
   "directives": [
     {
       "id": "CD-001",
@@ -169983,11 +169983,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-PQ4Q",
+      "id": "CD-Q1Q7",
       "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "source_repo": "zseven-w-op-studio-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-PQ4Q-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q1Q7-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-24",
@@ -187127,6 +187127,15 @@
       "source_repo": "open-policy-agent-opa",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-A1A500-build-deps-bump-es-toolkit-from-1-46-1-t.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-REV-EEB8AE",
+      "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-op-studio",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EEB8AE-agent-give-the-darwin-x64-plugin-smoke-a.md",
       "staged_date": "2026-12-24"
     }
   ]

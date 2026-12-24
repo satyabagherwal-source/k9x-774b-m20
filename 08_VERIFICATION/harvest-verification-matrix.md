@@ -21637,3 +21637,5 @@
 | `CYCLE-20261224-1GR5` | `2026-12-24T18:49:31.409Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15790` | Yes (`e457889d...`) |
 | `CYCLE-20261224-1ID7` | `2026-12-24T18:49:33.499Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15638` | Yes (`87dca3a2...`) |
 | `CYCLE-20261224-1MC0` | `2026-12-24T18:49:38.640Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15791` | Yes (`cd2be865...`) |
+| `CYCLE-20261224-PP03` | `2026-12-24T19:08:21.843Z` | `Bingsu/adetailer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md` | Yes (`7ba3d6c9...`) |
+| `CYCLE-20261224-PVR0` | `2026-12-24T19:08:30.588Z` | `kubeshark/kubeshark` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md` | Yes (`7016e90d...`) |

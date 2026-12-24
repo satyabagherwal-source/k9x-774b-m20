@@ -35,8 +35,8 @@
     "sourceUrl": "https://huggingface.co/Bingsu/adetailer",
     "sourceVersion": "hf-bingsu-adetailer",
     "license": "Open-Source",
-    "contentHash": "f3e85534ca23a544793a85287e01c85c7d40b25fc9bfcc9b9e5bde5185d33401",
-    "lastHarvestedAt": "2026-12-19T20:29:30.357Z",
+    "contentHash": "7ba3d6c9b2b0f74289b6784085dadb9330db14bd86cde0732ed725feb556e994",
+    "lastHarvestedAt": "2026-12-24T19:08:21.849Z",
     "learningId": "learn-huggingface-bingsu-adetailer"
   },
   "hf-lilylilith-qi_2.1_anyangle": {
@@ -6163,10 +6163,10 @@
     "repository": "kubeshark/kubeshark",
     "platform": "github",
     "sourceUrl": "https://github.com/kubeshark/kubeshark",
-    "sourceVersion": "23df2c85",
+    "sourceVersion": "b0543976",
     "license": "Apache-2.0",
-    "contentHash": "efb2f446d93377f10b7e4e6fb438ed453132240be939497a106ead9d3244aef7",
-    "lastHarvestedAt": "2026-12-22T05:12:31.179Z",
+    "contentHash": "7016e90da597f5228d6498645f9edda2a5b9af06695219602295f4e298c82613",
+    "lastHarvestedAt": "2026-12-24T19:08:30.595Z",
     "learningId": "learn-github-kubeshark-kubeshark"
   },
   "duckdb-duckdb": {

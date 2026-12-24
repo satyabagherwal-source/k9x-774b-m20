@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T18:49:38.658Z",
+  "last_updated": "2026-12-24T19:08:30.608Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1685,14 +1685,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-bingsu-adetailer",
-      "content_hash": "f3e85534ca23a544793a85287e01c85c7d40b25fc9bfcc9b9e5bde5185d33401",
-      "verified_at": "2026-12-19T20:29:30.380Z",
+      "content_hash": "7ba3d6c9b2b0f74289b6784085dadb9330db14bd86cde0732ed725feb556e994",
+      "verified_at": "2026-12-24T19:08:21.863Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T20:29:30.380Z"
+      "last_updated": "2026-12-24T19:08:21.863Z"
     },
     "lilylilith/QI_2.1_AnyAngle": {
       "repository": "lilylilith/QI_2.1_AnyAngle",
@@ -9366,14 +9366,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kubeshark-kubeshark",
-      "content_hash": "efb2f446d93377f10b7e4e6fb438ed453132240be939497a106ead9d3244aef7",
-      "verified_at": "2026-12-22T05:12:31.188Z",
+      "content_hash": "7016e90da597f5228d6498645f9edda2a5b9af06695219602295f4e298c82613",
+      "verified_at": "2026-12-24T19:08:30.607Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T05:12:31.188Z"
+      "last_updated": "2026-12-24T19:08:30.607Z"
     },
     "duckdb/duckdb": {
       "repository": "duckdb/duckdb",

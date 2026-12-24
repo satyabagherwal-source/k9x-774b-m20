@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T05:12:42.893Z",
+  "timestamp": "2026-12-24T19:08:36.060Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kubeshark-kubeshark-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kubeshark-kubeshark-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T05:12:42.893Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T19:08:36.060Z`  
 > **Learning ID**: `LEARN-EVO-kubeshark-kubeshark-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kubeshark-kubeshark-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md`  
 > **Source**: github ([https://github.com/kubeshark/kubeshark](https://github.com/kubeshark/kubeshark))  
-> **Source Version**: `23df2c85`  
+> **Source Version**: `b0543976`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T05:12:29.329Z  
+> **Timestamp**: 2026-12-24T19:08:29.403Z  
 > **Learning ID**: `learn-github-kubeshark-kubeshark`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubeshark/kubeshark](https://github.com/kubeshark/kubeshark))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T05:12:29.322Z  
+> **Harvest Timestamp**: 2026-12-24T19:08:29.397Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-powered network observability for Kubernetes. Indexes L4/L7 traffic with full K8s context, decrypts TLS without keys. Queryable by AI agents via MCP and humans via dashboard.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12178 stars
+- **Stars / Engagement**: 12182 stars
 
 ---
 
@@ -735,728 +735,367 @@ func Diff(a, b []string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `23df2c85` (2026-12-21)
-**Commit Message**: Refuse cross-origin and DNS-rebound requests to the local proxy (#1993)
+### Incident Patch 1: `b0543976` (2026-12-23)
+**Commit Message**: mcp: keep downloads out of the working directory and pin the config of child kubeshark commands (#2000)
 
-* fix(proxy): do not expose credentialed Hub responses to any origin
-
-The local Hub proxy answers with the operator's kubeconfig credentials, but
-getRerouteHttpHandlerSelfAPI set Access-Control-Allow-Origin: * together with
-Access-Control-Allow-Credentials: true on every response. Any page the operator
-visits could therefore read Hub API responses fetched with cluster credentials.
-
-Only echo an origin the proxy is willing to answer, and refuse other
-cross-origin requests instead of forwarding them. Requests without an Origin
-header (curl, the CLI, the Hub's own same-origin calls) are unchanged.
-
-Fixes #1991
-
-* Restrict proxy hosts to loopback, IP literals and the bind host
-
-* Confine every proxy route to the Hub service path and the origin check
-
-* Let identity provider form posts reach the SAML and Dex callbacks through the local proxy
-
-* Pass the browser's host to the Hub through the local proxy
-
----------
-
-Co-authored-by: akshaytheflash <[REDACTED_EMAIL]>
-Co-authored-by: Alon Girmonsky <[REDACTED_EMAIL]>
-
-**File**: `kubernetes/proxy.go` (modified, +64/-26)
+**File**: `cmd/createNoFollow_unix.go` (removed, +0/-13)
 ```diff
-@@ -31,28 +31,21 @@ func StartProxy(kubernetesProvider *Provider, proxyHost string, srcPort uint16,
- 		Int("src-port", int(srcPort)).
- 		Msg("Starting proxy...")
- 
--	filter := &proxy.FilterServer{
--		AcceptPaths:   proxy.MakeRegexpArrayOrDie(proxy.DefaultPathAcceptRE),
--		RejectPaths:   proxy.MakeRegexpArrayOrDie(proxy.DefaultPathRejectRE),
--		AcceptHosts:   proxy.MakeRegexpArrayOrDie("^.*"),
--		RejectMethods: proxy.MakeRegexpArrayOrDie(proxy.DefaultMethodRejectRE),
--	}
-+	proxiedPath := getSelfHubProxiedHostAndPath(selfNamespace, selfServiceName)
-+	filter := newProxyFilter(proxyHost, proxiedPath)
- 
- 	proxyHandler, err := proxy.NewProxyHandler(k8sProxyApiPrefix, filter, &kubernetesProvider.clientConfig, time.Second*2, false)
- 	if err != nil {
- 		return nil, err
- 	}
--	mux := http.NewServeMux()
--	mux.Handle(k8sProxyApiPrefix, getRerouteHttpHandlerSelfAPI(proxyHandler, selfNamespace, selfServiceName))
--	mux.Handle("/static/", getRerouteHttpHandlerSelfStatic(proxyHandler, selfNamespace, selfServiceName))
- 
- 	l, err := net.Listen("tcp", fmt.Sprintf("%s:%d", proxyHost, int(srcPort)))
- 	if err != nil {
- 		return nil, err
- 	}
- 
- 	server := &http.Server{
--		Handler: mux,
-+		Handler: getRerouteHttpHandlerSelfAPI(proxyHandler, proxiedPath),
- 	}
- 
- 	go func() {
-@@ -77,31 +70,76 @@ func GetHubUrl() string {
- 	return fmt.Sprintf("%s/api", GetProxyOnPort(config.Config.Tap.Proxy.Front.Port))
- }
- 
--func getRerouteHttpHandlerSelfAPI(proxyHandler http.Handler, selfNamespace string, selfServiceName string) http.Handler {
-+// Only loopback names, IP literals and the bind host are accepted, so a DNS-rebound name cannot reach the proxy.
-+func newProxyFilter(proxyHost string, proxiedPath string) *proxy.FilterServer {
-+	return &proxy.FilterServer{
-+		AcceptPaths: []*regexp.Regexp{regexp.MustCompile("^" + regexp.QuoteMeta(proxiedPath) + "(/|$)")},
-+		RejectPaths: proxy.MakeRegexpArrayOrDie(proxy.DefaultPathRejectRE),
-+		AcceptHosts: []*regexp.Regexp{
-+			regexp.MustCompile(`^localhost$`),
-+			regexp.MustCompile(`^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$`),
-+			regexp.MustCompile(`^\[?[0-9a-fA-F]*:[0-9a-fA-F:.]*\]?$`),
-+			regexp.MustCompile("^" + regexp.QuoteMeta(proxyHost) + "$"),
-+		},
-+		RejectMethods: proxy.MakeRegexpArrayOrDie(proxy.DefaultMethodRejectRE),
-+	}
-+}
-+
-+// Identity providers deliver their response as a form POST from their own origin.
-+var identityProviderCallbackPaths = map[string]bool{
-+	"/saml/acs":     true,
-+	"/dex/callback": true,
-+}
-+
-+func isSameOrigin(origin string, host string) bool {
-+	u, err := url.Parse(origin)
-+	return err == nil && strings.EqualFold(u.Host, host)
-+}
-+
-+func hasDotSegment(path string) bool {
-+	for _, segment := range strings.Split(path, "/") {
-+		if segment == "." || segment == ".." {
-+			return true
-+		}
-+	}
-+	return false
-+}
-+
-+func getRerouteHttpHandlerSelfAPI(proxyHandler http.Handler, proxiedPath string) http.Handler {
- 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
--		w.Header().Set("Access-Control-Allow-Origin", "*")
--		w.Header().Set("Access-Control-Allow-Credentials", "true")
--		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With, x-session-token")
--		w.Header().Set("Access-Control-Allow-Methods", "POST, OPTIONS, GET, PUT, DELETE")
-+		if origin := r.Header.Get("Origin"); origin != "" {
-+			if isSameOrigin(origin, r.Host) {
-+				w.Header().Set("Access-Control-Allow-Origin", origin)
-+				w.Header().Set("Access-Control-Allow-Credentials", "true")
-+				w.Header().Add("Vary", "Origin")
-+				w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With, x-session-token")
-+				w.Header().Set("Access-Control-Allow-Methods", "POST, OPTIONS, GET, PUT, DELETE")
-+			} else if r.Method != http.MethodPost || !identityProviderCallbackPaths[r.URL.Path] {
-+				http.Error(w, "cross-origin requests are not allowed", http.StatusForbidden)
-+				return
-+			}
-+		}
- 
- 		if r.Method == "OPTIONS" {
- 			w.WriteHeader(http.StatusNoContent)
- 			return
- 		}
- 
--		proxiedPath := getSelfHubProxiedHostAndPath(selfNamespace, selfServiceName)
+@@ -1,13 +0,0 @@
+-//go:build !windows
 -
--		//avoid redirecting several times
--		if !strings.Contains(r.URL.Path, proxiedPath) {
--			r.URL.Path = fmt.Sprintf("%s%s", getSelfHubProxiedHostAndPath(selfNamespace, selfServiceName), r.URL.Path)
-+		if hasDotSegment(r.URL.Path) {
-+			http.Error(w, "dot segments are not allowed in the path", http.StatusBadRequest)
-+			return
- 		}
--		proxyHandler.ServeHTTP(w, r)
--	})
--}
- 
--func getRerouteHttpHandlerSelfStatic(proxyHandler http.Handler, selfNamespace string, selfServiceName string) http.Handler {
--	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
--		r.URL.Path = strings.Replace(r.URL.Path, "/static/", fmt.Sprintf("%s/static/", getSelfHubProxiedHostAndPath(selfNamespace, selfServiceName)), 1)
-+		// The API ser
-```
-
-**File**: `kubernetes/proxy_test.go` (added, +224/-0)
-```diff
-@@ -0,0 +1,224 @@
-+package kubernetes
-+
-+import (
-+	"net/http"
-+	"net/http/httptest"
-+	"testing"
-+)
-+
-+var testProxiedPath = getSelfHubProxiedHostAndPath("ns", "svc")
-+
-+func TestRerouteSelfAPIRejectsForeignOrigin(t *testing.T) {
-+	for _, path := range []string{"/api/mcp", "/static/js/main.js", "/static/..%2Fapi/mcp"} {
-+		t.Run(path, func(t *testing.T) {
-+			upstreamCalled := false
-+			upstream := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+				upstreamCalled = true
-+				w.WriteHeader(http.StatusOK)
-+			})
-+
-+			req := httptest.NewRequest(http.MethodGet, "http://127.0.0.1:8899"+path, nil)
-+			req.Header.Set("Origin", "http://evil.example")
-+			rec := httptest.NewRecorder()
-+
-+			getRerouteHttpHandlerSelfAPI(upstream, testProxiedPath).ServeHTTP(rec, req)
-+
-+			if rec.Code != http.StatusForbidden {
-+				t.Fatalf("expected the foreign origin to be refused with 403, got %d", rec.Code)
-+			}
-+			if got := rec.Header().Get("Access-Control-Allow-Origin"); got != "" {
-+				t.Fatalf("a foreign origin was allowed to read the response: Access-Control-Allow-Origin = %q", got)
-+			}
-+			if got := rec.Header().Get("Access-Control-Allow-Credentials"); got != "" {
-+				t.Fatalf("credentials were allowed for a foreign origin: %q", got)
-+			}
-+			if upstreamCalled {
-+				t.Fatalf("the request was forwarded upstream")
-+			}
-+		})
-+	}
-+}
-+
-+func TestRerouteSelfAPIAcceptsIdentityProviderFormPost(t *testing.T) {
-+	tests := []struct {
-+		name      string
-+		method    string
-+		path      string
-+		origin    string
-+		forwarded bool
-+	}{
-+		{name: "saml acs", method: http.MethodPost, path: "/saml/acs", origin: "https://idp.example", forwarded: true},
-+		{name: "saml acs opaque origin", method: http.MethodPost, path: "/saml/acs", origin: "null", forwarded: true},
-+		{name: "dex callback", method: http.MethodPost, path: "/dex/callback", origin: "https://idp.example", forwarded: true},
-+		{name: "saml acs read", method: http.MethodGet, path: "/saml/acs", origin: "https://idp.example", forwarded: false},
-+		{name: "saml acs preflight", method: http.MethodOptions, path: "/saml/acs", origin: "https://idp.example", forwarded: false},
-+		{name: "below saml acs", method: http.MethodPost, path: "/saml/acs/x", origin: "https://idp.example", forwarded: false},
-+		{name: "hub api", method: http.MethodPost, path: "/api/mcp", origin: "https://idp.example", forwarded: false},
-+	}
-+
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			upstreamCalled := false
-+			upstream := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+				upstreamCalled = true
-+				w.WriteHeader(http.StatusOK)
-+			})
-+
-+			req := httptest.NewRequest(tc.method, "http://127.0.0.1:8899"+tc.path, nil)
-+			req.Header.Set("Origin", tc.origin)
-+			rec := httptest.NewRecorder()
-+
-+			getRerouteHttpHandlerSelfAPI(upstream, testProxiedPath).ServeHTTP(rec, req)
-+
-+			if upstreamCalled != tc.forwarded {
-+				t.Fatalf("%s %s from %q: forwarded = %v, want %v (status %d)", tc.method, tc.path, tc.origin, upstreamCalled, tc.forwarded, rec.Code)
-+			}
-+			if got := rec.Header().Get("Access-Control-Allow-Origin"); got != "" {
-+				t.Fatalf("a foreign origin was allowed to read the response: Access-Control-Allow-Origin = %q", got)
-+			}
-+		})
-+	}
-+}
-+
-+func TestRerouteSelfAPIAllowsSameOrigin(t *testing.T) {
-+	upstream := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		w.WriteHeader(http.StatusOK)
-+	})
-+
-+	req := httptest.NewRequest(http.MethodGet, "http://127.0.0.1:8899/api/mcp", nil)
-+	req.Header.Set("Origin", "http://127.0.0.1:8899")
-+	rec := httptest.NewRecorder()
-+
-+	getRerouteHttpHandlerSelfAPI(upstream, testProxiedPath).ServeHTTP(rec, req)
-+
-+	if rec.Code != http.StatusOK {
-+		t.Fatalf("expected the same origin to work, got %d", rec.Code)
-+	}
-+	if got := rec.Header().Get("Access-Control-Allow-Origin"); got != "http://127.0.0.1:8899" {
-+		t.Fatalf("expected the request origin to be echoed, got %q", got)
-+	}
-+	if got := rec.Header().Get("Access-Control-Allow-Credentials"); got != "true" {
-+		t.Fatalf("expected credentials to stay allowed for the same origin, got %q", got)
-+	}
-+}
-+
-+func TestRerouteSelfAPIForwardsBrowserHost(t *testing.T) {
-+	forwardedHost := ""
-+	upstream := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		forwardedHost = r.Header.Get("X-Forwarded-Host")
-+	})
-+
-+	req := httptest.NewRequest(http.MethodGet, "http://127.0.0.1:8899/api/ws", nil)
-+	req.Header.Set("Origin", "http://127.0.0.1:8899")
-+	req.Header.Set("X-Forwarded-Host", "evil.example")
-+	rec := httptest.NewRecorder()
-+
-+	getRerouteHttpHandlerSelfAPI(upstream, testProxiedPath).ServeHTTP(rec, req)
-+
-+	if forwardedHost != "127.0.0.1:8899" {
-+		t.Fatalf("X-Forwarded-Host = %q, want the host the browser connected to", forwardedHost)
-+	}
-+}
-+
-+func TestRerouteSelfAPIConfinesPathToHubService(t *testing.T) {
-+	tests := []struct {
-+		name     string
-+		target   string
-+		wantPath string
-+	}{
-+		{name: "hub api", target: "/api/mcp", wa
-```
-
----
-
-### Incident Patch 2: `f3a32429` (2026-12-21)
-**Commit Message**: Prevent Hub credentials from following cross-origin redirects (#1987)
-
-* Prevent Hub credentials from following cross-origin redirects
-
-* Allow same-host HTTPS upgrades in the Hub redirect check
-
----------
-
-Co-authored-by: Alon Girmonsky <[REDACTED_EMAIL]>
-
-**File**: `cmd/mcpRunner.go` (modified, +1/-1)
-```diff
-@@ -903,7 +903,7 @@ func (s *mcpServer) callDownloadFile(args map[string]any) (string, bool) {
- 	// The default s.httpClient has a 30s total timeout which would fail for large files (up to 10GB).
- 	// This client sets only connection-level timeouts and lets the body stream without a deadline.
- 	downloadClient := &http.Client{
--		CheckRedirect: utils.StopOnSSORedirect,
-+		CheckRedirect: utils.CheckHubRedirect,
- 		Transport: utils.HubAuthTransportWithTokenSource(s.tokenSource, config.Config.License, &http.Transport{
- 			TLSHandshakeTimeout:   10 * time.Second,
- 			ResponseHeaderTimeout: 30 * time.Second,
-```
-
-**File**: `internal/connect/hub.go` (modified, +0/-98)
-```diff
-@@ -1,20 +1,13 @@
- package connect
- 
- import (
--	"bytes"
--	"encoding/json"
- 	"fmt"
--	"io"
- 	"net/http"
--	"net/url"
+-package cmd
+-
+-import (
 -	"os"
- 	"time"
- 
--	"github.com/kubeshark/kubeshark/config"
- 	"github.com/kubeshark/kubeshark/utils"
- 
- 	"github.com/rs/zerolog/log"
--	v1 "k8s.io/api/core/v1"
- )
- 
- type Connector struct {
-@@ -64,94 +57,3 @@ func (connector *Connector) isReachable(path string) (bool, error) {
- 		return true, nil
- 	}
- }
+-	"syscall"
+-)
 -
--func (connector *Connector) PostWorkerPodToHub(pod *v1.Pod) {
--	postWorkerUrl := fmt.Sprintf("%s/pods/worker", connector.url)
--
--	if podMarshalled, err := json.Marshal(pod); err != nil {
--		log.Error().Err(err).Msg("Failed to marshal the Worker pod:")
--	} else {
--		ok := false
--		for !ok {
--			var resp *http.Response
--			if resp, err = utils.Post(postWorkerUrl, "application/json", bytes.NewBuffer(podMarshalled), connector.client, config.Config.License); err != nil || resp.StatusCode != http.StatusOK {
--				if _, ok := err.(*url.Error); ok {
--					break
--				}
--				log.Warn().Err(err).Msg("Failed sending the Worker pod to Hub. Retrying...")
--			} else {
--				log.Debug().Interface("worker-pod", pod).Msg("Reported worker pod to Hub:")
--				return
--			}
--			time.Sleep(DefaultSleep)
--		}
--	}
--}
--
--type postLicenseRequest struct {
--	License string `json:"license"`
--}
--
--func (connector *Connector) PostLicense(license string) {
--	postLicenseUrl := fmt.Sprintf("%s/license", connector.url)
--
--	payload := postLicenseRequest{
--		License: license,
--	}
--
--	if payloadMarshalled, err := json.Marshal(payload); err != nil {
--		log.Error().Err(err).Msg("Failed to marshal the payload:")
--	} else {
--		ok := false
--		for !ok {
--			var resp *http.Response
--			if resp, err = utils.Post(postLicenseUrl, "application/json", bytes.NewBuffer(payloadMarshalled), connector.client, config.Config.License); err != nil || resp.StatusCode != http.StatusOK {
--				if _, ok := err.(*url.Error); ok {
--					break
--				}
--				log.Warn().Err(err).Msg("Failed sending the license to Hub. Retrying...")
--			} else {
--				log.Debug().Str("license", license).Msg("Reported license to Hub:")
--				return
--			}
--			time.Sleep(DefaultSleep)
--		}
--	}
--}
--
--func (connector *Connector) PostPcapsMerge(out *os.File) {
--	postEnvUrl := fmt.Sprintf("%s/pcaps/merge", connector.url)
--
--	if envMarshalled, err := json.Marshal(map[string]string{"query": ""}); err != nil {
--		log.Error().Err(err).Msg("Failed to marshal the env:")
--	} else {
--		ok := false
--		for !ok {
--			var resp *http.Response
--			if resp, err = utils.Post(postEnvUrl, "application/json", bytes.NewBuffer(envMarshalled), connector.client, config.Config.License); err != nil || resp.StatusCode != http.StatusOK {
--				if _, ok := err.(*url.Error); ok {
--					break
--				}
--				log.Warn().Err(err).Msg("Failed exported PCAP download. Retrying...")
--			} else {
--				defer resp.Body.Close()
--
--				// Check server response
--				if resp.StatusCode != http.StatusOK {
--					log.Error().Str("status", resp.Status).Err(err).Msg("Failed exported PCAP download.")
--					return
--				}
--
--				// Writer the body to file
--				_, err = io.Copy(out, resp.Body)
--				if err != nil {
--					log.Error().Err(err).Msg("Failed writing PCAP export:")
--					return
--				}
--				log.Info().Str("path", out.Name()).Msg("Downloaded exported PCAP:")
--				return
--			}
--			time.Sleep(DefaultSleep)
--		}
--	}
+-// createNoFollow creates or truncates name for writing, refusing a symlink as the final component.
+-func createNoFollow(name string) (*os.File, error) {
+-	return os.OpenFile(name, os.O_WRONLY|os.O_CREATE|os.O_TRUNC|syscall.O_NOFOLLOW, 0o644)
 -}
 ```
 
-**File**: `mcp/README.md` (modified, +7/-0)
+**File**: `cmd/createNoFollow_windows.go` (removed, +0/-8)
 ```diff
-@@ -112,6 +112,13 @@ expires the server reports a clear `401 ... token expired/invalid` message — r
- and restart. Proxy mode (default, with kube access) mints the `kubeshark-cli`
- token automatically and **auto-renews** it, so long-running sessions don't expire.
- 
-+Hub requests follow redirects only within the original origin (scheme, hostname,
-+and effective port), plus an upgrade from `http` on port 80 to `https` on port 443
-+of the same hostname. Other cross-origin redirects, including HTTPS-to-HTTP
-+downgrades, fail before sending Hub credentials or tool-call bodies to the destination.
-+Use the final Hub URL with `--url` rather than an address that redirects to another
-+origin. SSO redirects (302/303) still return an authentication-required response.
-+
- #### With Destructive Operations
- 
- ```json
+@@ -1,8 +0,0 @@
+-package cmd
+-
+-import "os"
+-
+-// createNoFollow creates or truncates name for writing; Windows has no O_NOFOLLOW.
+-func createNoFollow(name string) (*os.File, error) {
+-	return os.OpenFile(name, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0o644)
+-}
 ```
 
-**File**: `utils/http.go` (modified, +37/-24)
+**File**: `cmd/mcpRunner.go` (modified, +197/-102)
 ```diff
-@@ -6,6 +6,7 @@ import (
+@@ -5,18 +5,21 @@ import (
+ 	"bytes"
+ 	"context"
+ 	"encoding/json"
++	"errors"
  	"fmt"
  	"io"
  	"net/http"
 +	"net/url"
+ 	"os"
+ 	"os/exec"
+-	"path"
+ 	"path/filepath"
++	"regexp"
  	"strings"
+ 	"sync"
  	"time"
- )
-@@ -24,6 +25,9 @@ const (
- // enabled but no valid credential was presented (missing/expired license).
- var ErrHubAuthRequired = errors.New("hub requires authentication: set a valid license (config 'license') or credentials")
  
-+// ErrRedirectOutsideHub is returned when a redirect leaves the Hub origin.
-+var ErrRedirectOutsideHub = errors.New("refusing redirect outside the Hub origin")
-+
- // hubAuthRoundTripper attaches the CLI's Hub credential to every request so any
- // client built with it authenticates to a gated Hub. It prefers a scoped
- // ServiceAccount token (CLI_AUTH_HEADER) when present, falling back to the
-@@ -72,27 +76,50 @@ func staticToken(saToken string) func() string {
- 	return func() string { return saToken }
+ 	"github.com/rs/zerolog"
++	"k8s.io/apimachinery/pkg/util/validation"
+ 
+ 	"github.com/kubeshark/kubeshark/config"
+ 	"github.com/kubeshark/kubeshark/config/configStructs"
+@@ -162,7 +165,7 @@ type mcpServer struct {
+ 	cachedAt           time.Time       // When the cache was populated
+ 	hubMCPMu           sync.Mutex
+ 	tokenSource        func() string // hub SA token source; proxy mode auto-renews, URL mode is the static --token. nil → License-Key
+-	downloadDir        string        // base dir download_file is confined to (CWE-22); empty → CWD at call time
++	downloadDir        string        // directory download_file writes into; empty resolves through mcpDownloadDir
  }
  
--// StopOnSSORedirect is an *http.Client CheckRedirect that does NOT follow
--// SSO-style auth redirects (302 Found / 303 See Other) — it returns the
--// redirect response so callers can detect auth-required via IsAuthRequired
--// instead of silently following it to an HTML login page (and, for downloads,
--// writing that page to disk). Other redirects (301/307/308) are still followed.
--func StopOnSSORedirect(req *http.Request, _ []*http.Request) error {
-+// CheckHubRedirect returns SSO responses and rejects redirects outside the Hub origin.
-+func CheckHubRedirect(req *http.Request, via []*http.Request) error {
- 	if req.Response != nil {
- 		switch req.Response.StatusCode {
- 		case http.StatusFound, http.StatusSeeOther:
- 			return http.ErrUseLastResponse
- 		}
+ const hubMCPCacheTTL = 5 * time.Minute
+@@ -209,7 +212,6 @@ func runMCPWithConfig(setFlags []string, directURL string, allowDestructive bool
+ 		directURL:        directURL,
+ 		urlMode:          urlMode,
+ 		allowDestructive: allowDestructive,
+-		downloadDir:      mcpDownloadDir(),
  	}
-+	if len(via) == 0 || !allowedRedirect(via[len(via)-1].URL, req.URL) {
-+		return ErrRedirectOutsideHub
-+	}
- 	return nil
+ 
+ 	// If URL mode, validate the URL is accessible on startup
+@@ -464,7 +466,7 @@ func (s *mcpServer) handleInitialize(req *jsonRPCRequest) {
+ Downloading files (e.g., PCAP exports):
+ When a tool like export_snapshot_pcap returns a relative file path, you MUST use the file tools to retrieve the file:
+ - get_file_url: Resolves the relative path to a full download URL you can share with the user.
+-- download_file: Downloads the file to the local filesystem so it can be opened or analyzed.
++- download_file: Saves the PCAP into the local Kubeshark downloads directory and returns its path.
+ Typical workflow: call export_snapshot_pcap → receive a relative path → call download_file with that path → share the local file path with the user.`
+ 
+ 	if s.urlMode {
+@@ -561,17 +563,17 @@ func (s *mcpServer) handleListTools(req *jsonRPCRequest) {
+ 	})
+ 	tools = append(tools, mcpTool{
+ 		Name:        "download_file",
+-		Description: "When a tool (e.g., export_snapshot_pcap) returns a relative file path, use this tool to download the file to the local filesystem. This is the preferred way to retrieve PCAP exports and other files from Kubeshark.",
++		Description: "When export_snapshot_pcap returns a download path, use this tool to save the PCAP into the local Kubeshark downloads directory (~/.kubeshark/downloads, or KUBESHARK_MCP_DOWNLOAD_DIR). Returns the local file path. This is the preferred way to retrieve PCAP exports from Kubeshark.",
+ 		InputSchema: json.RawMessage(`{
+ 			"type": "object",
+ 			"properties": {
+ 				"path": {
+ 					"type": "string",
+-					"description": "The relative file path returned by a Hub tool (e.g., '/snapshots/abc/data.pcap')"
++					"description": "The download path returned by a Hub tool (e.g., '/mcp/snapshots/abc/pcap')"
+ 				},
+ 				"dest": {
+ 					"type": "string",
+-					"description": "Local destination file path. If not provided, uses the filename from the path in the current directory."
++					"description": "File name to save as, ending in .pcap or .pcapng. Defaults to the name the Hub suggests. Existing files are never overwritten."
+ 				}
+ 			},
+ 			"required": ["path"]
+@@ -864,46 +866,57 @@ func (s *mcpServer) callGetFileURL(args map[string]any) (string, bool) {
+ 	return fullURL, false
  }
  
-+func allowedRedirect(from, to *url.URL) bool {
-+	if !strings.EqualFold(from.Hostname(), to.Hostname()) {
-+		return false
-+	}
-+	if strings.EqualFold(from.Scheme, to.Scheme) {
-+		return originPort(from) == originPort(to)
-+	}
-+	return strings.EqualFold(from.Scheme, "http") && strings.EqualFold(to.Scheme, "https") &&
-+		originPort(from) == "80" && originPort(to) == "443"
-+}
-+
-+func originPort(u *url.URL) string {
-+	if port := u.Port(); port != "" {
-+		return port
-+	}
-+	if strings.EqualFold(u.Scheme, "https") {
-+		return "443"
-+	}
-+	if strings.EqualFold(u.Scheme, "http") {
-+		return "80"
-+	}
-+	return ""
-+}
-+
- // NewHubHTTPClient returns an *http.Client that authenticates to the Hub with
- // the License-Key header.
- func NewHubHTTPClient(timeout time.Duration, licenseKey string) *http.Client {
- 	return &http.Client{
- 		Timeout:       timeout,
--		CheckRedirect: StopOnSSORedirect,
-+		CheckRedirect: CheckHubRedirect,
- 		Transport:     &hubAuthRoundTripper{licenseKey: licenseKey},
- 	}
- }
-@@ -103,7 +130,7 @@ func NewHubHTTPClient(timeout time.Duration, licenseKey string) *http.Client {
- func NewHubHTTPClientWithToken(timeout time.Duration, saToken, licenseKey string) *http.Client {
- 	return &http.Client{
- 		Timeout:       timeout,
--		CheckRedirect: StopOnSSORedirect,
-+		CheckRedirect: CheckHubRedirect,
- 		Transport:     &hubAuthRoundTripper{saTokenFunc: staticToken(saToken), licenseKey: licenseKey},
- 	}
- }
-@@ -115,7 +142,7 @@ func NewHubHTTPClientWithToken(timeout time.Duration, saToken, licenseKey string
- func NewHubHTTPClientWithTokenSource(timeout time.Duration, saTokenFunc func() string, licenseKey string) *http.Client {
- 	return &http.Client{
- 		Timeout:       timeout,
--		CheckRedirect: StopOnSSORedirect,
-+		CheckRedirect: CheckHubRedirect,
- 		Transport:     &hubAuthRoundTripper{saTokenFunc: saTokenFunc, licenseKey: licenseKey},
- 	}
- }
-@@ -141,7 +168,7 @@ func HubAuthTransportWithTokenSource(saTokenFunc func() string, licenseKey strin
- 
- // IsAuthRequired reports whether the response indicates the Hub demanded
- // authentication — a 401, or a 302/303 redirect to an SSO login page (the
--// hub clients are configured not to follow those; see StopOnSSORedirect).
-+// hub clients are configured not to follow those; see CheckHubRedirect).
- func IsAuthRequired(resp *http.Response) bool {
- 	return resp != nil && (resp.StatusCode == http.StatusUnauthorized ||
- 		resp.StatusCode == http.StatusFound || resp.StatusCode == http.StatusSeeOther)
-@@ -159,20 +186,6 @@ func Get(url string, client *http.Client) (*http.Response, error) {
- 	return checkError(client.Do(req))
- }
- 
--// Post - When err is nil, resp always contains a non-nil resp.Body.
--// Caller should close resp.Body when done reading from it.
--func Post(url, contentType string, body io.Reader, client *http.Client, licenseKey string) (*http.Response, error) {
--	req, err := http.NewRequest(http.MethodPost, url, body)
--	if err != nil {
--		return nil, err
--	}
--	AddIgnoreCaptureHeader(req)
--	req.Header.Set("Content-Type", "application/json")
--	req.Header.Set("License-Key", licenseKey)
--
--	return checkError(client.Do(req))
--}
--
- // Do - When err is nil, resp always contains a non-nil resp.Body.
- // Caller should close resp.Body when done reading from it.
- func Do(req *http.Reques
-```
-
-**File**: `utils/http_test.go` (added, +221/-0)
-```diff
-@@ -0,0 +1,221 @@
-+package utils
-+
-+import (
-+	"errors"
-+	"io"
-+	"net/http"
-+	"net/http/httptest"
-+	"strings"
-+	"sync/atomic"
-+	"testing"
-+	"time"
++const (
++	mcpDownloadDirEnv = "KUBESHARK_MCP_DOWNLOAD_DIR"
++	hubPathSegment    = `[A-Za-z0-9_-][A-Za-z0-9._-]*`
 +)
 +
-+func TestHubHTTPClientRedirects(t *testing.T) {
-+	factories := []struct {
-+		name      string
-+		token     string
-+		newClient func() *http.Client
++var (
++	hubPCAPPath      = regexp.MustCompile(`^/mcp/(?:snapshots/(` + hubPathSegment + `)(?:/dissections/(` + hubPathSegment + `)/entries/(` + hubPathSegment + `))?|entries/(` + hubPathSegment + `)/(` + hubPathSegment + `))/pcap$`)
++	hubPCAPQueryKeys = map[string]bool{"nodes": true, "bpf_filter": true, "start_time": true, "end_time": true, "filename": true}
++)
++
+ func (s *mcpServer) callDownloadFile(args map[string]any) (string, bool) {
+ 	filePath, _ := args["path"].(string)
+ 	if filePath == "" {
+ 		return "Error: 'path' parameter is required", true
+ 	}
+-
+-	baseURL, err := s.getBaseURL()
++	urlPath, query, defaultName, err := parseHubPCAPPath(filePath)
+ 	if err != nil {
+ 		return fmt.Sprintf("Error: %v", err), true
+ 	}
+ 
+-	// Ensure path starts with / and reject "../" traversal so a caller can't
+-	// climb outside the Hub API namespace (CWE-22).
+-	if !strings.HasPrefix(filePath, "/") {
+-		filePath = "/" + filePath
++	name, _ := args["dest"].(string)
++	if name == "" {
++		name = query.Get("filename")
+ 	}
+-	if hasDotDotSegment(filePath) {
+-		return "Error: 'path' must not contain '..' segments", true
++	if name == "" {
++		name = defaultName
++	}
++	if !isDownloadFileName(name) {
++		return fmt.Sprintf("Error: %q is not a plain file name ending in .pcap or .pcapng", name), true
+ 	}
+ 
+-	fullURL := strings.TrimSuffix(baseURL, "/") + filePath
+-
+-	// Resolve the destination, confined to the working directory so a
+-	// caller-supplied 'dest' cannot tr
+```
+
+**File**: `cmd/mcp_test.go` (modified, +234/-181)
+```diff
+@@ -10,7 +10,10 @@ import (
+ 	"path/filepath"
+ 	"runtime"
+ 	"strings"
++	"sync/atomic"
+ 	"testing"
++
++	"github.com/kubeshark/kubeshark/config"
+ )
+ 
+ func newTestMCPServer() *mcpServer {
+@@ -502,33 +505,64 @@ func TestMCP_ToolCallResult_ContentFormat(t *testing.T) {
+ }
+ 
+ func TestMCP_CommandArgs(t *testing.T) {
+-	// Test start command args building
++	prevConfigPath, prevKubeconfig := config.ConfigFilePath, config.Config.Kube.ConfigPathStr
++	t.Cleanup(func() { config.ConfigFilePath, config.Config.Kube.ConfigPathStr = prevConfigPath, prevKubeconfig })
++	config.ConfigFilePath = "/home/u/.kubeshark/config.yaml"
++	config.Config.Kube.ConfigPathStr = ""
++	const pinned = "--config-path /home/u/.kubeshark/config.yaml"
++
+ 	for _, tc := range []struct {
+-		args     map[string]any
+-		expected string
++		args          map[string]any
++		setFlags      []string
++		expected      string
++		wantNamespace string
+ 	}{
+-		{map[string]any{}, "tap --set headless=true"},
+-		{map[string]any{"pod_regex": "nginx.*"}, "tap nginx.* --set headless=true"},
+-		{map[string]any{"namespaces": "default"}, "tap -n default --set headless=true"},
+-		{map[string]any{"release_namespace": "ks"}, "tap -s ks --set headless=true"},
++		{map[string]any{}, nil, "tap --set headless=true " + pinned, config.Config.Tap.Release.Namespace},
++		{map[string]any{"pod_regex": "nginx.*"}, nil, "tap --set headless=true " + pinned + " -- nginx.*", config.Config.Tap.Release.Namespace},
++		{map[string]any{"pod_regex": "--set=tap.docker.registry=evil"}, nil, "tap --set headless=true " + pinned + " -- --set=tap.docker.registry=evil", config.Config.Tap.Release.Namespace},
++		{map[string]any{"namespaces": "default, kube-system"}, nil, "tap -n default -n kube-system --set headless=true " + pinned, config.Config.Tap.Release.Namespace},
++		{map[string]any{"release_namespace": "ks"}, []string{"tap.docker.tag=v52.3"}, "tap -s ks --set tap.docker.tag=v52.3 --set headless=true " + pinned, "ks"},
+ 	} {
+-		cmdArgs := []string{"tap"}
+-		if v, _ := tc.args["pod_regex"].(string); v != "" {
+-			cmdArgs = append(cmdArgs, v)
++		got, namespace, err := startKubesharkArgs(tc.args, tc.setFlags)
++		if err != nil {
++			t.Fatalf("Unexpected error for %v: %v", tc.args, err)
+ 		}
+-		if v, _ := tc.args["namespaces"].(string); v != "" {
+-			for ns := range strings.SplitSeq(v, ",") {
+-				cmdArgs = append(cmdArgs, "-n", strings.TrimSpace(ns))
+-			}
++		if joined := strings.Join(got, " "); joined != tc.expected || namespace != tc.wantNamespace {
++			t.Errorf("Expected %q in %q, got %q in %q", tc.expected, tc.wantNamespace, joined, namespace)
+ 		}
+-		if v, _ := tc.args["release_namespace"].(string); v != "" {
+-			cmdArgs = append(cmdArgs, "-s", v)
++	}
++
++	for _, args := range []map[string]any{
++		{"namespaces": "default,--set=tap.docker.registry=evil"},
++		{"release_namespace": "-s"},
++		{"release_namespace": "Bad_Namespace"},
++	} {
++		if got, _, err := startKubesharkArgs(args, nil); err == nil {
++			t.Errorf("Expected %v to be rejected, got %q", args, got)
+ 		}
+-		cmdArgs = append(cmdArgs, "--set", "headless=true")
+-		if got := strings.Join(cmdArgs, " "); got != tc.expected {
+-			t.Errorf("Expected %q, got %q", tc.expected, got)
++	}
++
++	for _, tc := range []struct {
++		args     map[string]any
++		expected string
 +	}{
-+		{"license", "", func() *http.Client { return NewHubHTTPClient(time.Second, "test-license") }},
-+		{"fixed token", "test-token", func() *http.Client {
-+			return NewHubHTTPClientWithToken(time.Second, "test-token", "test-license")
-+		}},
-+		{"fixed token fallback", "", func() *http.Client {
-+			return NewHubHTTPClientWithToken(time.Second, "", "test-license")
-+		}},
-+		{"token source", "test-token", func() *http.Client {
-+			return NewHubHTTPClientWithTokenSource(time.Second, func() string { return "test-token" }, "test-license")
-+		}},
-+		{"token source fallback", "", func() *http.Client {
-+			return NewHubHTTPClientWithTokenSource(time.Second, func() string { return "" }, "test-license")
-+		}},
-+		{"download token", "test-token", func() *http.Client {
-+			return &http.Client{
-+				CheckRedirect: CheckHubRedirect,
-+				Transport:     HubAuthTransportWithTokenSource(func() string { return "test-token" }, "test-license", http.DefaultTransport),
-+			}
-+		}},
-+		{"download fallback", "", func() *http.Client {
-+			return &http.Client{
-+				CheckRedirect: CheckHubRedirect,
-+				Transport:     HubAuthTransportWithTokenSource(nil, "test-license", http.DefaultTransport),
-+			}
-+		}},
++		{map[string]any{}, "clean " + pinned},
++		{map[string]any{"release_namespace": "ks"}, "clean -s ks " + pinned},
++	} {
++		got, err := stopKubesharkArgs(tc.args)
++		if err != nil || strings.Join(got, " ") != tc.expected {
++			t.Errorf("Expected %q, got %q (err %v)", tc.expected, strings.Join(got, " "), err)
+ 		}
+ 	}
++	if got, err := stopKubesharkArgs(map[string]any{"release_namespace": "../ks"}); err == nil {
++		t.Errorf("Expected an invalid release namespace to be rejected, got %q", got)
 +	}
-+	type redirectCase struct {
-+		name        string
-+		status      int
-+		crossOrigin bool
-+	}
-+	var cases []redirectCase
-+	for _, status := range []int{http.StatusMovedPermanently, http.StatusTemporaryRedirect, http.StatusPermanentRedirect} {
-+		cases = append(cases,
-+			redirectCase{http.StatusText(status) + "/same origin", status, false},
-+			redirectCase{http.StatusText(status) + "/different port", status, true},
-+		)
-+	}
-+	for _, factory := range factories {
-+		for _, rc := range cases {
-+			t.Run(factory.name+"/"+rc.name, func(t *testing.T) {
-+				var destinationRequests atomic.Int32
-+				destination := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+					destinationRequests.Add(1)
-+					if got := r.Header.Get(CLI_AUTH_HEADER); got != factory.token {
-+						t.Errorf("token = %q, want %q", got, factory.token)
-+					}
-+					wantLicense := ""
-+					if factory.token == "" {
-+						wantLicense = "test-license"
-+					}
-+					if got := r.Header.Get(LICENSE_KEY_HEADER); got != wantLicense {
-+						t.Errorf("license = %q, want %q", got, wantLicense)
-+					}
-+					if rc.status == http.StatusTemporaryRedirect || rc.status == http.StatusPermanentRedirect {
-+						body, err := io.ReadAll(r.Body)
-+						if err != nil || r.Method != http.MethodPost || string(body) != "tool-call" {
-+							t.Errorf("redirected tool call: method=%s body=%q err=%v", r.Method, body, err)
-+						}
-+					}
-+					w.WriteHeader(http.StatusNoContent)
-+				})
-+				target := httptest.NewServer(destination)
-+				defer target.Close()
-+				hub := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+					if r.URL.Path == "/done" {
-+						destination.ServeHTTP(w, r)
-+						return
-+					}
-+					location := "/done"
-+					if rc.crossOrigin {
-+						location = target.URL + "/done"
-+					}
-+					http.Redirect(w, r, location, rc.status)
-+				}))
-+				defer hub.Close()
 +
-+				resp, err := factory.newClient().Post(hub.URL+"/redirect", "application/json", strings.NewReader("tool-call"))
-+				if resp != nil {
-+					defer resp.Body.Close()
-+				}
-+				if rc.crossOrigin {
-+					if !errors.Is(err, ErrRedirectOutsideHub) {
-+						t.Fatalf("cross-origin request error = %v", err)
-+					}
-+					if got := destinationRequests.Load(); got != 0 {
-+						t.Fatalf("cross-origin destination received %d requests", got)
-+					}
-+					return
-+				}
-+				if err != nil {
-+					t.Fatal(err)
-+				}
-+				if resp.StatusCode != http.StatusNoContent || destinationRequests.Load() != 1 {
-+					t.Fatalf("same-origin redirect: status=%d destination requests=%d", resp.StatusCode, destinationRequests.Load())
-+				}
-+			})
++	config.Config.Kube.ConfigPathStr = "/home/u/.kube/other"
++	got, _, err := startKubesharkArgs(map[string]any{}, nil)
++	if want := "tap --set headless=true " + pinned + " --set kube.configPath=/home/u/.kube/other"; err != nil || strings.Join(got, " ") != want {
++		t.Errorf("Expected %q, got %q (err %v)", want, strings.Join(got, " "), err)
++	}
+ }
+ 
+ func TestMCP_PrettyPrintJSON(t *testing.T) {
+@@ -643,212 +677,231 @@ func TestMCP_GetFileURL_MissingPath(t *testing.T) {
+ 	}
+ }
+ 
+-func TestMCP_DownloadFile(t *testing.T) {
+-	fileContent := "test pcap data content"
+-	mockServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+-		if r.URL.Path == "/api/snapshots/abc/data.pcap" {
+-			_, _ = w.Write([]byte(fileContent))
+-		} else {
+-			w.WriteHeader(http.StatusNotFound)
+-		}
+-	}))
+-	defer mockServer.Close()
+-
+-	// Use temp dir for download destination
+-	tmpDir := t.TempDir()
+-	dest := filepath.Join(tmpDir, "downloaded.pcap")
+-
+-	s := &mcpServer{
+-		httpClient:         &http.Client{},
+-		stdin:              &bytes.Buffer{},
+-		stdout:             &bytes.Buffer{},
+-		hubBaseURL:         mockServer.URL + "/api/mcp",
+-		backendInitialized: true,
+-		downloadDir:        tmpDir,
+-
+```
+
+**File**: `cmd/pcapDumpRunner_test.go` (modified, +4/-26)
+```diff
+@@ -121,8 +121,11 @@ func TestSecureDestPath_RejectsSymlinkEscape(t *testing.T) {
+ 	if err := os.Symlink(victim, filepath.Join(base, "linkfile.pcap")); err != nil {
+ 		t.Fatalf("Failed to create file symlink: %v", err)
+ 	}
++	if err := os.Symlink(filepath.Join(outside, "missing.pcap"), filepath.Join(base, "dangling.pcap")); err != nil {
++		t.Fatalf("Failed to create dangling symlink: %v", err)
++	}
+ 
+-	for _, dest := range []string{"linkdir/escaped.pcap", "linkfile.pcap"} {
++	for _, dest := range []string{"linkdir/escaped.pcap", "linkfile.pcap", "dangling.pcap"} {
+ 		if _, err := secureDestPath(base, dest); err == nil {
+ 			t.Errorf("Expected %q to be rejected", dest)
+ 		}
+@@ -173,28 +176,3 @@ func TestMergePCAPs_RefusesExistingOrSymlinkedOutput(t *testing.T) {
+ 		t.Error("Merge followed the symlink and created its target")
+ 	}
+ }
+-
+-func TestCreateNoFollow_RefusesSymlinkedDest(t *testing.T) {
+-	if runtime.GOOS == "windows" {
+-		t.Skip("O_NOFOLLOW is not available on Windows")
+-	}
+-
+-	base := t.TempDir()
+-	outside := t.TempDir()
+-	victim := filepath.Join(outside, "victim.pcap")
+-	if err := os.WriteFile(victim, []byte("original"), 0o600); err != nil {
+-		t.Fatalf("Failed to seed victim file: %v", err)
+-	}
+-	link := filepath.Join(base, "link.pcap")
+-	if err := os.Symlink(victim, link); err != nil {
+-		t.Fatalf("Failed to create symlink: %v", err)
+-	}
+-
+-	if f, err := createNoFollow(link); err == nil {
+-		f.Close()
+-		t.Fatal("Expected createNoFollow to refuse a symlinked destination")
+-	}
+-	if content, err := os.ReadFile(victim); err != nil || string(content) != "original" {
+-		t.Errorf("Victim file was modified: %q, err %v", content, err)
+-	}
+-}
+```
+
+**File**: `cmd/securePath.go` (modified, +3/-0)
+```diff
+@@ -64,6 +64,9 @@ func resolveSymlinkedPath(p string) (string, error) {
+ 		if !errors.Is(err, os.ErrNotExist) {
+ 			return "", err
+ 		}
++		if _, lerr := os.Lstat(cur); lerr == nil {
++			return "", fmt.Errorf("%s is a dangling symlink", cur)
 +		}
-+	}
-+}
+ 		parent := filepath.Dir(cur)
+ 		if parent == cur {
+ 			// Walked up to the root without finding an existing ancestor.
+```
+
+**File**: `mcp/README.md` (modified, +2/-0)
+```diff
+@@ -224,6 +224,8 @@ Found 5 services connecting to postgres:5432:
+ | `--list-tools` | List available tools and exit |
+ | `--mcp-config` | Print Claude Desktop config JSON |
+ 
++`download_file` saves PCAP exports to `~/.kubeshark/downloads` and never overwrites an existing file. Set `KUBESHARK_MCP_DOWNLOAD_DIR` to use another directory; it may not be, or contain, your home directory, `~/.ssh`, `~/.kube` or `~/.kubeshark`.
 +
-+func TestHubHTTPClientFollowsHTTPSUpgrade(t *testing.T) {
-+	var got http.Header
-+	client := NewHubHTTPClientWithToken(time.Second, "test-token", "test-license")
-+	client.Transport.(*hubAuthRoundTripper).base = roundTripFunc(func(r *http.Request) *http.Response {
-+		if r.URL.Scheme == "http" {
-+			return redirectResponse(r, http.StatusPermanentRedirect, "https://hub.example/done")
-+		}
-+		got = r.Header.Clone()
-+		return &http.Response{StatusCode: http.StatusNoContent, Body: http.NoBody, Request: r}
-+	})
-+
-+	resp, err := client.Post("http://hub.example/api", "application/json", strings.NewReader("tool-call"))
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	resp.Body.Close()
-+	if resp.StatusCode != http.StatusNoContent || got.Get(CLI_AUTH_HEADER) != "test-token" {
-+		t.Fatalf("upgrade: status=%d token=%q", resp.StatusCode, got.Get(CLI_AUTH_HEA
+ ## KFL (Kubeshark Filter Language)
+ 
+ Query traffic using KFL syntax:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2000** (2026-12-23): mcp: keep downloads out of the working directory and pin the config of child kubeshark commands (@corest)
 - **PR #1994** (closed): fix(proxy): do not expose credentialed Hub responses to any origin (@akshaytheflash)
 - **PR #1993** (2026-12-21): Refuse cross-origin and DNS-rebound requests to the local proxy (@corest)
 - **PR #1992** (closed): fix(proxy): do not expose credentialed Hub responses to any origin (@akshaytheflash)
 - **PR #1989** (closed): :bookmark: Release v53.7.0 (@corest)
 - **PR #1988** (2026-12-20): Keep MCP sessions alive after oversized input messages (@corest)
-- **PR #1987** (2026-12-21): Prevent Hub credentials from following cross-origin redirects (@corest)
 
 ---
 
@@ -1470,81 +1109,6 @@ Co-authored-by: Alon Girmonsky <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Refuse cross-origin and DNS-rebound requests to the local proxy
-
-**RULE**:
-When implementing operations in `kubernetes/proxy.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubeshark/kubeshark. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `23df2c85`: Refuse cross-origin and DNS-rebound requests to the local proxy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `kubernetes/proxy.go`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-	proxiedPath := getSelfHubProxiedHostAndPath(selfNamespace, selfServiceName)
-	filter := newProxyFilter(proxyHost, proxiedPath)
-		Handler: getRerouteHttpHandlerSelfAPI(proxyHandler, proxiedPath),
-// Only loopback names, IP literals and the bind host are accepted, so a DNS-rebound name cannot reach the proxy.
-func newProxyFilter(proxyHost string, proxiedPath string) *proxy.FilterServer {
-	return &proxy.FilterServer{
-		AcceptPaths: []*regexp.Regexp{regexp.MustCompile("^" + regexp.QuoteMeta(proxiedPath) + "(/|$)")},
-		RejectPaths: proxy.MakeRegexpArrayOrDie(proxy.DefaultPathRejectRE),
-		AcceptHosts: []*regexp.Regexp{
-			regexp.MustCompile(`^localhost$`),
-			regexp.MustCompile(`^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$`),
-			regexp.MustCompile(`^\[?[0-9a-fA-F]*:[0-9a-fA-F:.]*\]?$`),
-			regexp.MustCompile("^" + regexp.QuoteMeta(proxyHost) + "$"),
-		},
-		RejectMethods: proxy.MakeRegexpArrayOrDie(proxy.DefaultMethodRejectRE),
-	}
-}
-
-// Identity providers deliver their response as a form POST from their own origin.
-var identityProviderCallbackPaths = map[string]bool{
-	"/saml/acs":     true,
-	"/dex/callback": true,
-}
-
-func isSameOrigin(origin string, host string) bool {
-	u, err := url.Parse(origin)
-	r
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-	filter := &proxy.FilterServer{
-		AcceptPaths:   proxy.MakeRegexpArrayOrDie(proxy.DefaultPathAcceptRE),
-		RejectPaths:   proxy.MakeRegexpArrayOrDie(proxy.DefaultPathRejectRE),
-		AcceptHosts:   proxy.MakeRegexpArrayOrDie("^.*"),
-		RejectMethods: proxy.MakeRegexpArrayOrDie(proxy.DefaultMethodRejectRE),
-	}
-	mux := http.NewServeMux()
-	mux.Handle(k8sProxyApiPrefix, getRerouteHttpHandlerSelfAPI(proxyHandler, selfNamespace, selfServiceName))
-	mux.Handle("/static/", getRerouteHttpHandlerSelfStatic(proxyHandler, selfNamespace, selfServiceName))
-		Handler: mux,
-func getRerouteHttpHandlerSelfAPI(proxyHandler http.Handler, selfNamespace string, selfServiceName string) http.Handler {
-		w.Header().Set("Access-Control-Allow-Origin", "*")
-		w.Header().Set("Access-Control-Allow-Credentials", "true")
-		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With, x-session-token")
-		w.Header().Set("Access-Control-Allow-Methods", "POST, OPTIONS, GET, PUT, DELETE")
-		proxiedPath := getSelfHubProxiedHostAndPath(selfNamespace, selfServiceName)
-
-		//avoid redirecting several times
-		if !strings.
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `23df2c85` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

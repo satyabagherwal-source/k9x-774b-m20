@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T18:49:52.979Z",
+  "last_updated": "2026-12-24T19:08:39.254Z",
   "total_verified_learnings": 9403,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -243032,7 +243032,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Bingsu/adetailer",
       "source_version": "hf-bingsu-adetailer",
-      "content_hash": "f3e85534ca23a544793a85287e01c85c7d40b25fc9bfcc9b9e5bde5185d33401",
+      "content_hash": "7ba3d6c9b2b0f74289b6784085dadb9330db14bd86cde0732ed725feb556e994",
       "dossier_path": "07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md",
       "promoted_rules": [
@@ -243057,7 +243057,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T20:29:29.880Z",
+      "verified_at": "2026-12-24T19:08:21.340Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243074,9 +243074,9 @@
       "title": "Research & Knowledge Intelligence: Bingsu/adetailer Core Invariants",
       "repository": "Bingsu/adetailer",
       "source_version": "hf-bingsu-adetailer",
-      "content_hash": "77b6d08b5a0a88be04188fb153e88aec72ae739df5ce9b6b558280f0638c5bbb",
+      "content_hash": "2fc6eca9b7694c392a17a43060bdaebbe59e5bede1b241e697d966fac9a71cfb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T20:29:30.897Z"
+      "persisted_at": "2026-12-24T19:08:22.420Z"
     },
     "learn-github-argoproj-argo-events": {
       "learning_id": "learn-github-argoproj-argo-events",
@@ -243515,9 +243515,9 @@
       "title": "Research & Knowledge Intelligence: hf-bingsu-adetailer-learnings Core Invariants",
       "repository": "hf-bingsu-adetailer-learnings",
       "source_version": "HEAD",
-      "content_hash": "e159862e9942dbf7506b8c56a2c3e661c1ca87f33560f20d907c0e146acba09c",
+      "content_hash": "ef2dc2313b01497cedb08a66b13908194a292236c25f4e31238fa06c7d0b5140",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T20:29:54.907Z"
+      "persisted_at": "2026-12-24T19:08:35.055Z"
     },
     "candidate_directive-deps-update-go-and-crypto-security-baseline": {
       "item_id": "candidate_directive-deps-update-go-and-crypto-security-baseline",
@@ -518921,8 +518921,8 @@
       "slug": "kubeshark-kubeshark",
       "platform": "github",
       "source_url": "https://github.com/kubeshark/kubeshark",
-      "source_version": "23df2c85",
-      "content_hash": "efb2f446d93377f10b7e4e6fb438ed453132240be939497a106ead9d3244aef7",
+      "source_version": "b0543976",
+      "content_hash": "7016e90da597f5228d6498645f9edda2a5b9af06695219602295f4e298c82613",
       "dossier_path": "07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md",
       "promoted_rules": [
@@ -518962,7 +518962,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T05:12:30.741Z",
+      "verified_at": "2026-12-24T19:08:30.088Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -536041,10 +536041,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kubeshark-kubeshark-technical-construction-intelligence-kubeshark-kubeshark-core.md",
       "title": "Technical Construction Intelligence: kubeshark/kubeshark Core Invariants",
       "repository": "kubeshark/kubeshark",
-      "source_version": "23df2c85",
-      "content_hash": "de7d0bece76bdc1ae2647cc3ec3a8346e310c7453413c1c91dfb48e4db399e93",
+      "source_version": "b0543976",
+      "content_hash": "44be4a93ca15f91420ca2aec7c5afa6ddee87459fd4e8aa0180bc077f7020c80",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T05:12:31.901Z"
+      "persisted_at": "2026-12-24T19:08:31.147Z"
     },
     "rule-14821": {
       "learning_id": "rule-14821",
@@ -536080,9 +536080,9 @@
       "title": "Technical Construction Intelligence: kubeshark-kubeshark-learnings Core Invariants",
       "repository": "kubeshark-kubeshark-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ccccbcf7d483846892f367e74fef30e6a65beaefb003a02c77d75b8315557b9",
+      "content_hash": "469063748a61cbbf044cd65625807b8ba13ce75662705a7632236155f9869e3e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T05:12:43.423Z"
+      "persisted_at": "2026-12-24T19:08:36.270Z"
     },
     "candidate_directive-ci-add-benches-compilation-job-to-the-workspace-workflow": {
       "item_id": "candidate_directive-ci-add-benches-compilation-job-to-the-workspace-workflow",
@@ -545414,13 +545414,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PQ4Q-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q1Q7-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "cdc9a1fd65d59f9ac061b49594506c9c23f05abc4f654088c00ac9be94ce1f81",
+      "content_hash": "5fd5a50a37665b8563159ecb9d46b4b7c20476717124740900c21dc0d5aaab1d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T17:16:24.843Z"
+      "persisted_at": "2026-12-24T19:08:38.336Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -545430,9 +545430,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a783293d9095ac8574fc45b7778c271856dfeae705299e804c733121e7d8b7a",
+      "content_hash": "da36a815ec0162a7b1c9b01ec33fbff45bdc03647e31ae96561c71eaad0c4b62",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T17:16:25.317Z"
+      "persisted_at": "2026-12-24T19:08:38.825Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -545442,9 +545442,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "928026364e5a8fabdd3d6e28d573732fd716d2c9f1697763b68f74d8342852bf",
+      "content_hash": "1cb3309ce9ae2c06851013f8960f42086848480a56a13b57ddb5fcccdd7dc751",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T17:16:25.732Z"
+      "persisted_at": "2026-12-24T19:08:39.254Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
