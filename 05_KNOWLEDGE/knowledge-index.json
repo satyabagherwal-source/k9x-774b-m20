@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T21:08:46.352Z",
-  "total_verified_learnings": 9405,
+  "last_updated": "2026-12-24T21:21:42.445Z",
+  "total_verified_learnings": 9406,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40612,
+  "total_items": 40620,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -247667,7 +247667,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/canberkkkkkk/ema-lightning",
       "source_version": "hf-canberkkkkkk-ema-lightning",
-      "content_hash": "734215fce57d9deac210f9e23e4d65a21a05b9660bf581cbd91c3fc55796f211",
+      "content_hash": "571dd7d1e817952758f86a58fa32bc420299af13a871c2921b53e47c786560a7",
       "dossier_path": "07_PROJECT_LEARNING/hf-canberkkkkkk-ema-lightning-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-canberkkkkkk-ema-lightning-learnings.md",
       "promoted_rules": [
@@ -247687,7 +247687,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T22:29:10.440Z",
+      "verified_at": "2026-12-24T21:20:43.736Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247704,9 +247704,9 @@
       "title": "Research & Knowledge Intelligence: canberkkkkkk/ema-lightning Core Invariants",
       "repository": "canberkkkkkk/ema-lightning",
       "source_version": "hf-canberkkkkkk-ema-lightning",
-      "content_hash": "8238b1e110b769aebc87895d75d4e9686e75c9c27351bcba89221229524c04a5",
+      "content_hash": "d8a3a09fc667bbf83b661eee86357f0855c91a8c1f2cb2de0c9686bb910b0e73",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T22:29:11.457Z"
+      "persisted_at": "2026-12-24T21:20:44.577Z"
     },
     "learn-github-pola-rs-polars": {
       "learning_id": "learn-github-pola-rs-polars",
@@ -248188,9 +248188,9 @@
       "title": "Research & Knowledge Intelligence: hf-canberkkkkkk-ema-lightning-learnings Core Invariants",
       "repository": "hf-canberkkkkkk-ema-lightning-learnings",
       "source_version": "HEAD",
-      "content_hash": "7b526a051ff2333a42839f0e629bc7d6a00bf183e4b1e46f38be5180622d13f6",
+      "content_hash": "31f7bba03461579a2560eb1f4f4daaa19292d34299ab2d8419405a0a27c50de8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T22:29:28.604Z"
+      "persisted_at": "2026-12-24T21:21:40.290Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -299914,8 +299914,8 @@
       "slug": "tickernelz-opencode-mem",
       "platform": "github",
       "source_url": "https://github.com/tickernelz/opencode-mem",
-      "source_version": "61631b66",
-      "content_hash": "c5238eea9d0fb27d824f2de75f33ae21d1b5d6d52e827721264d04425ae17d21",
+      "source_version": "cffc1c0c",
+      "content_hash": "3a6e0b28c42d25b6db1234165e00b24ed775e1a52987126a141b3a464d35ba68",
       "dossier_path": "07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
       "promoted_rules": [
@@ -299968,6 +299968,11 @@
           "number": 15573,
           "title": "Empirical Invariant Guard in files.ts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15811,
+          "title": "Empirical Invariant Guard in mem-host-client.ts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -299975,7 +299980,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T05:21:03.754Z",
+      "verified_at": "2026-12-24T21:20:58.238Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -300017,10 +300022,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "repository": "tickernelz/opencode-mem",
-      "source_version": "61631b66",
-      "content_hash": "840b6a241fc6f5b6e70d8a6023b0e2129ef7c4360a84bef84fe98c11f90185ce",
+      "source_version": "cffc1c0c",
+      "content_hash": "5ef775b8d938b707162cff00757506ee5736e8112c604834fd8775f99945a4de",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T05:21:04.955Z"
+      "persisted_at": "2026-12-24T21:20:59.527Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem",
@@ -300029,10 +300034,10 @@
       "relative_path": "08_VERIFICATION/tickernelz-opencode-mem-verification-protocol-empirical-defect-shield-for-ticker.md",
       "title": "Verification Protocol: Empirical Defect Shield for tickernelz/opencode-mem",
       "repository": "tickernelz/opencode-mem",
-      "source_version": "61631b66",
-      "content_hash": "972fe9f3d67214812a6e9b2d9478df6e97f91588f9b2c5b1b22939230d01be84",
+      "source_version": "cffc1c0c",
+      "content_hash": "cdf0b87d32c6d70ab529591029fd358f4d1f8da968e3d31f08cb61e830a35518",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T05:21:05.276Z"
+      "persisted_at": "2026-12-24T21:20:59.967Z"
     },
     "candidate_directive-add-min-count-privacy-threshold-default-5": {
       "item_id": "candidate_directive-add-min-count-privacy-threshold-default-5",
@@ -300078,9 +300083,9 @@
       "title": "Technical Construction Intelligence: tickernelz-opencode-mem-learnings Core Invariants",
       "repository": "tickernelz-opencode-mem-learnings",
       "source_version": "HEAD",
-      "content_hash": "c8a55a94f50e0f3153593f4bdab2225bf796e940f2fdde976a30f8dd455a3fd5",
+      "content_hash": "8c6a9c57fabf85652d4a985f2fe866518cf59422a73d3a598d540ef6c337c1f9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T21:52:31.755Z"
+      "persisted_at": "2026-12-24T21:21:42.061Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem-learni",
@@ -300090,9 +300095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tickernelz-opencode-mem-learnings",
       "repository": "tickernelz-opencode-mem-learnings",
       "source_version": "HEAD",
-      "content_hash": "d37d02e6edb477d0f7fec542f39a29b27612298b311fe10100ef9cc53d8c7fb3",
+      "content_hash": "eb0f8e6f3af692875a21efbba8e0dfea9b0e43f2720c5eccc0bfdf620166b2fb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T21:52:32.001Z"
+      "persisted_at": "2026-12-24T21:21:42.445Z"
     },
     "candidate_directive-synthesize-add-min-count-privacy-threshold-default-5": {
       "item_id": "candidate_directive-synthesize-add-min-count-privacy-threshold-default-5",
@@ -571674,6 +571679,127 @@
       "content_hash": "410f0e885dc7834ec010b3cd693eb81c8fb138b5aa042255f40a3c6625438b17",
       "domain_letter": "J",
       "persisted_at": "2026-12-24T21:08:44.183Z"
+    },
+    "learn-github-wasasquatch-was-node-suite-comfyui": {
+      "learning_id": "learn-github-wasasquatch-was-node-suite-comfyui",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "WASasquatch/was-node-suite-comfyui",
+      "repository": "WASasquatch/was-node-suite-comfyui",
+      "slug": "wasasquatch-was-node-suite-comfyui",
+      "platform": "github",
+      "source_url": "https://github.com/WASasquatch/was-node-suite-comfyui",
+      "source_version": "23e1d4ad",
+      "content_hash": "5e990fea3889c90abb312d6907d7c768d03052a0cd8c2953ff70c9c0e6b5f1e3",
+      "dossier_path": "07_PROJECT_LEARNING/wasasquatch-was-node-suite-comfyui-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/wasasquatch-was-node-suite-comfyui-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 15810,
+          "title": "Add attention weight, boost, named and drawn curves, sharpness and taper to cond",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-24T21:20:40.649Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-15810": {
+      "learning_id": "rule-15810",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15810,
+      "title": "Add attention weight, boost, named and drawn curves, sharpness and taper to cond",
+      "source_url": "https://github.com/WASasquatch/was-node-suite-comfyui",
+      "source_version": "23e1d4ad",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T21:20:40.649Z"
+    },
+    "candidate_directive-add-attention-weight-boost-named-and-drawn-curves-sharpness-and-taper-to-cond": {
+      "item_id": "candidate_directive-add-attention-weight-boost-named-and-drawn-curves-sharpness-and-taper-to-cond",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H2AG-add-attention-weight-boost-named-and-drawn-curves-sharpness-and-taper-to-cond.md",
+      "title": "Add attention weight, boost, named and drawn curves, sharpness and taper to cond",
+      "repository": "wasasquatch-was-node-suite-comfyui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "27faf40b30442edd9ecdb844a787ee00526418a44787f2404a98dde52d6edc99",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T21:21:37.242Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-wasasquatch-was-node-suite-comfyui-core-inva": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-wasasquatch-was-node-suite-comfyui-core-inva",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-wasasquatch-was-node-suite-comfyui-technical-construction-intelligence-wasasquat.md",
+      "title": "Technical Construction Intelligence: WASasquatch/was-node-suite-comfyui Core Invariants",
+      "repository": "WASasquatch/was-node-suite-comfyui",
+      "source_version": "23e1d4ad",
+      "content_hash": "90ead673179b1d8c2049a9c80c1927ee2bb9d395a729b8c876b115070d076576",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T21:20:41.887Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-wasasquatch-was-node-suite-com": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wasasquatch-was-node-suite-com",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/wasasquatch-was-node-suite-comfyui-learnings-verification-protocol-empirical-def.md",
+      "title": "Verification Protocol: Empirical Defect Shield for wasasquatch-was-node-suite-comfyui-learnings",
+      "repository": "wasasquatch-was-node-suite-comfyui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c1227707880f63bd867984c10956342756dd84c51bdc3fb1ec16a87b92435544",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-24T21:21:39.413Z"
+    },
+    "rule-15811": {
+      "learning_id": "rule-15811",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15811,
+      "title": "Empirical Invariant Guard in mem-host-client.ts",
+      "source_url": "https://github.com/tickernelz/opencode-mem",
+      "source_version": "cffc1c0c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T21:20:58.238Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-mem-host-client-ts": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-mem-host-client-ts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H5OB-empirical-invariant-guard-in-mem-host-client-ts.md",
+      "title": "Empirical Invariant Guard in mem-host-client.ts",
+      "repository": "tickernelz-opencode-mem-learnings",
+      "source_version": "HEAD",
+      "content_hash": "affece016b33833752b307ee6c55bb7bd5812967c11e70d78b87d981ddee8acb",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-24T21:21:41.628Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-wasasquatch-was-node-suite-comfyui-learnings": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-wasasquatch-was-node-suite-comfyui-learnings",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-wasasquatch-was-node-suite-comfyui-learnings-technical-construction-intelligence.md",
+      "title": "Technical Construction Intelligence: wasasquatch-was-node-suite-comfyui-learnings Core Invariants",
+      "repository": "wasasquatch-was-node-suite-comfyui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "379e5b0d1098caa26a8d83e1e47637bd7c2e2f29b09648221b6fa117b77814ba",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T21:21:38.999Z"
     }
   },
   "ai-builder-brain": {

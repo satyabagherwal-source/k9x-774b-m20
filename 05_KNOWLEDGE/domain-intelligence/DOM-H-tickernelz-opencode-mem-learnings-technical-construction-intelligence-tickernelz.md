@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T21:52:31.255Z",
+  "timestamp": "2026-12-24T21:21:41.442Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tickernelz-opencode-mem-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tickernelz-opencode-mem-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T21:52:31.255Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T21:21:41.442Z`  
 > **Learning ID**: `LEARN-EVO-tickernelz-opencode-mem-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 90%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tickernelz-opencode-mem-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md`  
 > **Source**: github ([https://github.com/tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem))  
-> **Source Version**: `9555e5ab`  
+> **Source Version**: `cffc1c0c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T21:50:45.983Z  
+> **Timestamp**: 2026-12-24T21:20:56.930Z  
 > **Learning ID**: `learn-github-tickernelz-opencode-mem`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T21:50:45.852Z  
+> **Harvest Timestamp**: 2026-12-24T21:20:56.925Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: OpenCode plugin that gives coding agents persistent memory using local vector database
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 1961 stars
+- **Stars / Engagement**: 1974 stars
 
 ---
 
@@ -1126,1122 +1126,219 @@ console.log("wrote", out, `${resvg.width}x${resvg.height}`);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9b73e0e6` (2026-12-20)
-**Commit Message**: Merge pull request #576 from tickernelz/fix/575-nonblocking-storage
+### Incident Patch 1: `8c494f7a` (2026-12-23)
+**Commit Message**: Merge pull request #586 from rorotheworld/post-compaction-start-fix
 
-fix(storage): prevent storage handoff from blocking plugin setup
+fix(host): keep compaction memory restore from starting a run
 
-**File**: `README.md` (modified, +2/-0)
+**File**: `src/host/mem-host-client.ts` (modified, +2/-0)
 ```diff
-@@ -97,6 +97,8 @@ For the supported host platforms, see [Prerequisites](#prerequisites). For the l
- 
- Full 2.x → 3.0 checklist (config removals, `/api/v2`, exports, Nomic prefixes): [docs/MIGRATION-3.0.md](https://github.com/tickernelz/opencode-mem/blob/40ba2ff/docs/MIGRATION-3.0.md).
- 
-+Plugin setup and provider registration do not wait for the storage handoff. If another process holds the database, memory requests, DB-backed skills, and the web UI may wait up to 10 seconds for the handoff before initialization continues.
-+
- On macOS and Linux, multiple OpenCode sessions can share the same `storagePath` via Turso’s experimental `multiprocess_wal` (every process must use the same mode — restart all sessions after upgrading). On Windows the engine rejects that flag, so only one OpenCode session can own the memory databases at a time.
- 
- `tursoMultiprocessWal: false` opens in single-owner mode instead: other processes then fail with `database is locked` rather than sharing the store. That is the safer choice if non-plugin tools touch the same files, because a _writing_ foreign SQLite process makes Turso’s WAL index stale and its own next write is silently lost. `tursoAutoHeal` (default `true`) moves a store’s `-shm`/`-tshm` index sidecars into `storagePath/recovery/<db>-<timestamp>/` and retries once when an open fails with a stale WAL index, after verifying a copy of the main database. A non-empty `-wal` is never moved, so committed but uncheckpointed transactions survive; only an absent or 0-byte `-wal` is removed. Concurrent sessions serialise healing through `storagePath/recovery/<db>.lock`.
+@@ -359,6 +359,8 @@ export function createMemHostClient(ctx: Context, toastRpc?: ToastEmitter) {
+             text,
+             description: "memory context",
+             metadata: body.parts?.[0]?.metadata,
++            // Keep restored memory in the inbox so compaction does not start an agent turn.
++            resume: false,
+           });
+           return { data, response: new Response(null, { status: 200 }) };
+         }
 ```
 
-**File**: `src/host/adapter.ts` (modified, +17/-10)
+**File**: `tests/host/v2-mem-host-client.test.ts` (modified, +16/-1)
 ```diff
-@@ -53,6 +53,7 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
-     );
-   }
- 
-+  const controller = new AbortController();
-   const contexts = new Map<string, string>();
-   const messageIDs = new Map<string, string>();
-   const suppressed = new Set<string>();
-@@ -75,6 +76,7 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
-       return;
-     }
- 
-+    if (controller.signal.aborted) return;
-     const nextIds = new Set(skills.map((skill) => skill.id));
- 
-     await ctx.skill.transform((editor) => {
-@@ -135,16 +137,18 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
-     } as any)
-   );
- 
--  await registerDbSkills();
-+  const refreshSkills = async () => {
-+    try {
-+      if (runtime.storageReady && !(await runtime.storageReady)) return;
-+      if (controller.signal.aborted) return;
-+      await registerDbSkills();
-+      if (!controller.signal.aborted) await ctx.skill?.reload?.();
-+    } catch (error) {
-+      log("Failed to reload OpenCode skills", { error: String(error) });
-+    }
-+  };
-   const unsubscribeSkills = onSkillsChanged(() => {
--    void (async () => {
--      try {
--        await registerDbSkills();
--        await ctx.skill?.reload?.();
--      } catch (error) {
--        log("Failed to reload OpenCode skills after DB change", { error: String(error) });
--      }
--    })();
-+    void refreshSkills();
+@@ -376,11 +376,16 @@ describe("OpenCode v2 host client", () => {
+     await client.session.delete({ sessionID });
    });
  
-   await ctx.session.hook("prompt", async (event) => {
-@@ -197,7 +201,6 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
-     );
+-  it("maps V1 noReply prompts to V2 synthetic messages", async () => {
++  it("restores memory without resuming and queues only the next user prompt", async () => {
++    const prompts: unknown[] = [];
+     let syntheticInput: any;
+     const ctx = createContext({
+       session: {
+         ...createContext().session,
++        prompt: async (input: unknown) => {
++          prompts.push(input);
++          return input;
++        },
+         synthetic: async (input: any) => {
+           syntheticInput = input;
+           return input;
+@@ -401,7 +406,17 @@ describe("OpenCode v2 host client", () => {
+       text: "restored memory",
+       description: "memory context",
+       metadata: { source: "memory" },
++      resume: false,
+     });
++    expect(prompts).toHaveLength(0);
++
++    await client.session.prompt({
++      path: { id: "ses-1" },
++      body: { parts: [{ type: "text", text: "continue" }] },
++    });
++    expect(prompts).toEqual([
++      expect.objectContaining({ sessionID: "ses-1", text: "continue", delivery: "queue" }),
++    ]);
    });
  
--  const controller = new AbortController();
-   const watcher = (async () => {
-     if (!ctx.event?.subscribe) return;
-     try {
-@@ -217,6 +220,10 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
-     }
-   })();
- 
-+  // The host must be able to finish setup before the DB becomes available.
-+  if (runtime.storageReady) void refreshSkills();
-+  else await registerDbSkills();
-+
-   return async () => {
-     unsubscribeSkills();
-     controller.abort();
-```
-
-**File**: `src/index.ts` (modified, +89/-68)
-```diff
-@@ -8,6 +8,7 @@ import { buildMemoryProvenanceSuffix } from "./memory/memory-provenance.js";
- import { getTags } from "./memory/tags.js";
- import { stripPrivateContent, isFullyPrivate, sanitizeMemoryContent } from "./memory/privacy.js";
- import { awaitCaptureDrain, performAutoCapture } from "./capture/auto-capture.js";
-+import { isCaptureEvidenceEvent } from "./capture/capture-evidence-events.js";
- import { CaptureEvidenceRecorder } from "./capture/capture-evidence.js";
- import { performUserProfileLearning } from "./profile/user-memory-learning.js";
- import { userPromptManager } from "./profile/user-prompt/user-prompt-manager.js";
-@@ -48,9 +49,6 @@ export {
-   notifyAutoCaptureProviderStatus,
- } from "./capture/auto-capture-config-status.js";
- 
--/** Module-local: hot-reloaded package copies must warm again; siblings share. */
--let pluginStorageWarmedUp = false;
--
- export function isStructuredSummaryPromptMessage(userMessage: string): boolean {
-   // This is the plugin's own structured-summary or profile-analysis request.
-   // Capturing it would create self-referential memories / an infinite learning loop.
-@@ -367,6 +365,7 @@ export async function configureOpencodeHostTransport(ctx: {
- export type MemoryRuntimeHost = MemPluginInput;
- 
- export interface MemoryRuntime {
-+  storageReady?: Promise<boolean>;
-   dispose(): Promise<void>;
-   memoryContext: {
-     ownsPendingCaptureSession?(sessionID: string): Promise<boolean>;
-@@ -451,24 +450,6 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
-   // storage probe also covers a 2.x→3.x hot-reload where the old copy never
-   // registered the generation gate.
-   await claimPluginTurso();
--  if (isConfigured()) {
--    await waitForExclusiveStorageAccess();
--  }
--
--  if (!pluginStorageWarmedUp && isConfigured()) {
--    // Fire-and-forget: DB ready + embedding model must not block plugin init.
--    (async () => {
--      try {
--        // Storage only. Embedding weights load on the first embed, then idle out
--        // via embeddingIdleTimeoutMs (default 10 minutes).
--        await memoryClient.ensureStorageReady();
--        pluginStorageWarmedUp = true;
--      } catch (error) {
--        log("Plugin memory warmup failed", { error: String(error) });
--      }
--    })();
--  }
--
-   await configureOpencodeHostTransport(ctx);
- 
-   // Re-reads the provider directory into the connectivity snapshot. On success
-@@ -585,50 +566,7 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
-     clearConnectedProvidersRefresher(providerRefresher);
-   };
- 
--  let tursoReadyForWeb = !isConfigured();
--  if (CONFIG.webServerEnabled && isConfigured()) {
--    try {
--      await ensureTursoReady();
--      tursoReadyForWeb = true;
--    } catch (error) {
--      log("Turso ready gate failed before web server start", { error: String(error) });
--      if (ctx.client?.tui) {
--        const { isTursoMultiProcessLockError } =
--          await import("./storage/turso/connection-manager.js");
--        const lockHeld = isTursoMultiProcessLockError(error);
--        const errorText = String(error);
--        ctx.client.tui
--          .showToast({
--            body: {
--              title: "Memory Explorer",
--              message: lockHeld
--                ? process.platform === "win32"
--                  ? "Memory DB locked by another OpenCode session (Windows is single-owner)"
--                  : "Memory DB locked by another session — close it or restart all OpenCode windows"
--                : `Database startup failed; web UI not started (${errorText})`,
--              variant: "error",
--              duration: 10000,
--            },
--          })
--          .catch(() => {});
--      }
--    }
--  }
--
--  if (isConfigured() && CONFIG.memoryBackend === "markdown") {
--    try {
--      if (!tursoReadyForWeb) {
--        await ensureTursoReady();
--        tursoReadyForWeb = true;
--      }
--      const { startMarkdownBackend } = await import("./storage/markdown/backend.js");
--      await startMarkdownBackend();
--    } catch (mdError) {
--      log("Markdown backend failed to start", { error: String(mdError) });
--    }
--  }
--
--  if (CONFIG.webServerEnabled && tursoReadyForWeb) {
-+  function startWebUI() {
-     const webAuth = new WebAuth({
-       password: CONFIG.webServerAuthPassword,
-       username: CONFIG.webServerAuthUsername,
-@@ -643,7 +581,11 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
-       loadProviderDirectory,
-       reloadConfig,
-     })
--      .then((server) => {
-+      .then(async (server) => {
-+        if (cleanedUp) {
-+          await server.stop();
-+          return;
-+        }
-         webServer = server;
-         const url = webServer.getUrl();
- 
-@@ -725,6 +667,75 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
-       });
-   }
- 
-+  // Only DB consumers wait for the probe. Provider discovery and host registration
-+  // must finish even while another process ho
-```
-
-**File**: `src/storage/turso/storage-handoff.ts` (modified, +8/-1)
-```diff
-@@ -40,13 +40,19 @@ function pickProbeDb(storagePath: string): string | undefined {
-  * a *cross-process* holder (another OpenCode window).
-  */
- export async function waitForExclusiveStorageAccess(
--  options: { timeoutMs?: number; intervalMs?: number; yieldTurns?: number } = {}
-+  options: {
-+    timeoutMs?: number;
-+    intervalMs?: number;
-+    yieldTurns?: number;
-+    signal?: AbortSignal;
-+  } = {}
- ): Promise<void> {
-   const yieldTurns = Math.max(0, options.yieldTurns ?? 2);
-   for (let i = 0; i < yieldTurns; i++) {
-     await new Promise<void>((resolve) => setImmediate(resolve));
-   }
- 
-+  if (options.signal?.aborted) return;
-   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
-   const intervalMs = options.intervalMs ?? DEFAULT_INTERVAL_MS;
-   // Tests often mock CONFIG with isConfigured() true but no storagePath.
-@@ -66,6 +72,7 @@ export async function waitForExclusiveStorageAccess(
-   const deadline = Date.now() + timeoutMs;
-   let attempts = 0;
-   while (Date.now() <= deadline) {
-+    if (options.signal?.aborted) return;
-     attempts += 1;
-     try {
-       const db = await connect(probe, opts);
-```
-
-**File**: `tests/fixtures/v2-provider-refresh.mjs` (modified, +77/-5)
-```diff
-@@ -32,6 +32,42 @@ const listDelayMs = scenario === "burst" ? 25 : 0;
- 
- let listCalls = 0;
- const logs = [];
-+const blocked = scenario.startsWith("handoff");
-+const starts = [];
-+let releaseStorage;
-+if (blocked) {
-+  const watchdog = setTimeout(() => {
-+    throw new Error("Setup or disposal blocked on handoff");
-+  }, 5000);
-+  const pending = new Promise((resolve) => {
-+    releaseStorage = () => {
-+      clearTimeout(watchdog);
-+      resolve();
-+    };
-+  });
-+  mock.module(moduleUrl("storage/turso/storage-handoff"), () => ({
-+    waitForExclusiveStorageAccess: ({ signal } = {}) => {
-+      signal?.addEventListener("abort", releaseStorage, { once: true });
-+      return pending;
-+    },
-+  }));
-+  mock.module(moduleUrl("storage/turso/ready"), () => ({
-+    ensureTursoReady: async () => starts.push("ready"),
-+  }));
-+  mock.module(moduleUrl("storage/markdown/backend"), () => ({
-+    startMarkdownBackend: async () => starts.push("markdown"),
-+    stopMarkdownBackend() {},
-+  }));
-+  mock.module(moduleUrl("skills/skills-manager"), () => ({
-+    skillsManager: {
-+      list: async () => {
-+        starts.push("skills");
-+        return [];
-+      },
-+    },
-+    onSkillsChanged: () => () => {},
-+  }));
-+}
- const toasts = [];
- let failedAttempts = 0;
- let released = false;
-@@ -75,7 +111,8 @@ mock.module(moduleUrl("config"), () => ({
-     showErrorToasts: true,
-     chatMessage: { enabled: false },
-     compaction: { enabled: false },
--    webServerEnabled: false,
-+    webServerEnabled: blocked,
-+    memoryBackend: blocked ? "markdown" : "database",
-     autoUpdate: { enabled: false },
-     storagePath: process.env.HOME,
-   },
-@@ -85,7 +122,8 @@ mock.module(moduleUrl("config"), () => ({
- 
- mock.module(moduleUrl("memory/client"), () => ({
-   memoryClient: {
--    warmup: async () => {},
-+    ensureStorageReady: async () => starts.push("warmup"),
-+    warmup: async () => starts.push("tool"),
-     close: async () => {},
-     listMemories: async () => ({ success: true, memories: [] }),
-     addMemory: async () => ({ success: true, id: "mem-unexpected" }),
-@@ -152,7 +190,16 @@ mock.module(moduleUrl("shared/logger"), () => ({
- }));
- 
- mock.module(moduleUrl("server/web-server"), () => ({
--  startWebServer: async () => null,
-+  startWebServer: async () => {
-+    starts.push("web");
-+    return {
-+      getUrl: () => "",
-+      setOnTakeoverCallback() {},
-+      setOnPortsExhaustedCallback() {},
-+      isServerOwner: () => false,
-+      stop() {},
-+    };
-+  },
-   WebServer: class {},
- }));
- 
-@@ -172,7 +219,10 @@ const fakeCtx = {
-     },
-   },
- };
--const client = createMemHostClient(fakeCtx);
-+const client = createMemHostClient(
-+  fakeCtx,
-+  blocked ? { events: { emit: async () => {} } } : undefined
-+);
- const runtime = await startMemoryRuntime({ directory: "/workspace/project", client });
- 
- /** Real adapter wiring; events stay gated until init has settled. */
-@@ -204,7 +254,29 @@ function makeAdapter(events) {
- 
- const output = {};
- 
--if (scenario === "bootstrap") {
-+if (blocked) {
-+  const adapter = makeAdapter([
-+    { type: "provider.updated", location: { directory: "/workspace/project" }, data: {} },
-+  ]);
-+  adapter.ctx.skill = { transform: async () => {} };
-+  const cleanup = await registerMemoryPlugin(adapter.ctx, runtime);
-+  await poll(() => opencodeProvider.isProviderConnected("opencode"));
-+  adapter.releaseGate();
-+  await adapter.drained;
-+  output.refreshed = await poll(() => opencodeProvider.isProviderConnected("newapi"));
-+  const tool = scenario === "handoff" ? runtime.executeMemoryTool({ mode: "list" }, {}) : undefined;
-+  await new Promise((resolve) => setImmediate(resolve));
-+  output.before = [...starts];
-+  if (scenario === "handoff-dispose") await cleanup();
-+  releaseStorage();
-+  await tool;
-+  if (tool) {
-+    await poll(() => starts.includes("skills") && starts.includes("web"));
-+    await cleanup();
-+  }
-+  await new Promise((resolve) => setImmediate(resolve));
-+  output.after = starts;
-+} else if (scenario === "bootstrap") {
-   const adapter = makeAdapter([
-     { type: "provider.updated", location: { directory: "/workspace/project" }, data: {} },
-   ]);
-```
-
-**File**: `tests/host/v2-provider-refresh.test.ts` (modified, +16/-0)
-```diff
-@@ -46,6 +46,22 @@ function runScenario(scenario: string) {
- }
- 
- describe("provider connectivity snapshot refresh (late provider registration)", () => {
-+  it("registers and refreshes providers while storage consumers wait for handoff", () => {
-+    const result = runScenario("handoff");
-+    expect([result.exitCode, result.stderr]).toEqual([0, ""]);
-+    expect(result.parsed.refreshed).toBe(true);
-+    expect(result.parsed.before).toEqual([]);
-+    expect(result.parsed.after).toEqual(
-+      expect.arrayContaining(["warmup", "markdown", "web", "skills", "tool"])
-+    );
-+  }, 30_000);
-+
-+  it("disposes during handoff without starting late storage consumers", () => {
-+    const result = runScenario("handoff-dispose");
-+    expect([result.exitCode, result.stderr]).toEqual([0, ""]);
-+    expect(result.parsed.after).toEqual([]);
-+  }, 30_000);
-+
-   it("bootstraps with only 'opencode', then refreshes through the real event path", () => {
-     const result = runScenario("bootstrap");
- 
+   it("normalizes tool results into Tool.Result shape", () => {
 ```
 
 ---
 
-### Incident Patch 2: `9732deaa` (2026-12-20)
-**Commit Message**: fix(storage): prevent storage handoff from blocking plugin setup
+### Incident Patch 2: `7e21c2b0` (2026-12-23)
+**Commit Message**: Merge pull request #588 from tickernelz/fix/redact-private-tool-results
 
-**File**: `README.md` (modified, +2/-0)
+fix(capture): redact private tool output before truncation
+
+**File**: `README.md` (modified, +3/-2)
 ```diff
-@@ -97,6 +97,8 @@ For the supported host platforms, see [Prerequisites](#prerequisites). For the l
+@@ -40,8 +40,9 @@ Recognized formats include supported GitHub tokens, OpenAI/Anthropic/OpenRouter/
+ shapes, Slack tokens, AWS access key IDs, bearer credentials and PEM private keys, plus
+ conservative credential assignments. Replacements retain useful surrounding context. Existing
+ `<private>...</private>` protection remains: nested or unclosed regions fail closed. An unclosed
+-PEM private-key opener similarly redacts to the end of that text. Sanitization precedes capture
+-length limits so a cutoff does not leave part of a recognized credential behind. Plugin diagnostic
++PEM private-key opener similarly redacts to the end of that text. Auto-capture removes private
++regions from joined tool results before shortening them. Credential checks on large tool results
++scan only the first and last 2 KiB of the redacted text before the final 2 KiB excerpt. Plugin diagnostic
+ strings use the same sanitizer; matches are never reported separately.
  
- Full 2.x → 3.0 checklist (config removals, `/api/v2`, exports, Nomic prefixes): [docs/MIGRATION-3.0.md](https://github.com/tickernelz/opencode-mem/blob/40ba2ff/docs/MIGRATION-3.0.md).
- 
-+Plugin setup and provider registration do not wait for the storage handoff. If another process holds the database, memory requests, DB-backed skills, and the web UI may wait up to 10 seconds for the handoff before initialization continues.
-+
- On macOS and Linux, multiple OpenCode sessions can share the same `storagePath` via Turso’s experimental `multiprocess_wal` (every process must use the same mode — restart all sessions after upgrading). On Windows the engine rejects that flag, so only one OpenCode session can own the memory databases at a time.
- 
- `tursoMultiprocessWal: false` opens in single-owner mode instead: other processes then fail with `database is locked` rather than sharing the store. That is the safer choice if non-plugin tools touch the same files, because a _writing_ foreign SQLite process makes Turso’s WAL index stale and its own next write is silently lost. `tursoAutoHeal` (default `true`) moves a store’s `-shm`/`-tshm` index sidecars into `storagePath/recovery/<db>-<timestamp>/` and retries once when an open fails with a stale WAL index, after verifying a copy of the main database. A non-empty `-wal` is never moved, so committed but uncheckpointed transactions survive; only an absent or 0-byte `-wal` is removed. Concurrent sessions serialise healing through `storagePath/recovery/<db>.lock`.
+ **Limits:** this is best-effort protection for the plugin's memory copies, not OpenCode's original
 ```
 
-**File**: `src/host/adapter.ts` (modified, +17/-10)
+**File**: `src/capture/capture-tool-evidence.ts` (modified, +5/-6)
 ```diff
-@@ -53,6 +53,7 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
-     );
+@@ -1,4 +1,4 @@
+-import { sanitizeMemoryContent } from "../memory/privacy.js";
++import { sanitizeMemoryContent, stripPrivateContent } from "../memory/privacy.js";
+ import { truncateToMaxBytes, utf8ByteLength } from "../shared/utils/context-limit.js";
+ 
+ // Fixed, additive budgets: raising the general capture context limit must not
+@@ -49,11 +49,10 @@ export function extractToolOutcome(state: any): Pick<ToolCallInfo, "status" | "o
    }
- 
-+  const controller = new AbortController();
-   const contexts = new Map<string, string>();
-   const messageIDs = new Map<string, string>();
-   const suppressed = new Set<string>();
-@@ -75,6 +76,7 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
-       return;
-     }
- 
-+    if (controller.signal.aborted) return;
-     const nextIds = new Set(skills.map((skill) => skill.id));
- 
-     await ctx.skill.transform((editor) => {
-@@ -135,16 +137,18 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
-     } as any)
-   );
- 
--  await registerDbSkills();
-+  const refreshSkills = async () => {
-+    try {
-+      if (runtime.storageReady && !(await runtime.storageReady)) return;
-+      if (controller.signal.aborted) return;
-+      await registerDbSkills();
-+      if (!controller.signal.aborted) await ctx.skill?.reload?.();
-+    } catch (error) {
-+      log("Failed to reload OpenCode skills", { error: String(error) });
+   if (typeof state?.error === "string") parts.push(state.error);
+   else if (typeof state?.error?.message === "string") parts.push(state.error.message);
+-  // Bound before sanitizing: multi-megabyte tool logs must not run every
+-  // credential regex over the full payload. The kept excerpt is only
+-  // MAX_CAPTURE_TOOL_RESULT_BYTES; a 2× pre-bound leaves headroom so a split
+-  // UTF-8 / private tag at the cut still fails closed under sanitize.
+-  const bounded = truncateToMaxBytes(parts.join("\n"), MAX_CAPTURE_TOOL_RESULT_BYTES * 2, "");
++  // Head/tail truncation can drop a private opener but keep its contents.
++  // Scan tags first, keeping the costlier credential checks bounded on large logs.
++  const redacted = stripPrivateContent(parts.join("\n"));
++  const bounded = truncateToMaxBytes(redacted, MAX_CAPTURE_TOOL_RESULT_BYTES * 2, "");
+   const text = sanitizeMemoryContent(bounded);
+   return {
+     status: knownStatus,
+```
+
+**File**: `tests/capture/capture-outcome-evidence.test.ts` (modified, +15/-0)
+```diff
+@@ -77,6 +77,21 @@ describe("bounded outcome evidence", () => {
+       ]).toolCalls
+     ).toHaveLength(2);
+   });
++  it("redacts private text even when head/tail truncation would discard its opener (#587)", () => {
++    const output =
++      "public start" +
++      "x".repeat(4096) +
++      "<private>" +
++      "y".repeat(4096) +
++      "PRIVATE_MARKER</private>public end";
++    const { toolCalls } = extract([tool("completed", output)]);
++    const context = buildMarkdownContext("Check results", [], toolCalls, null, 65536);
++    for (const text of [toolCalls[0]!.output, context]) {
++      expect(text).not.toContain("PRIVATE_MARKER");
++      expect(text).toContain("public start");
++      expect(text).toContain("public end");
 +    }
-+  };
-   const unsubscribeSkills = onSkillsChanged(() => {
--    void (async () => {
--      try {
--        await registerDbSkills();
--        await ctx.skill?.reload?.();
--      } catch (error) {
--        log("Failed to reload OpenCode skills after DB change", { error: String(error) });
--      }
--    })();
-+    void refreshSkills();
-   });
- 
-   await ctx.session.hook("prompt", async (event) => {
-@@ -197,7 +201,6 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
-     );
-   });
- 
--  const controller = new AbortController();
-   const watcher = (async () => {
-     if (!ctx.event?.subscribe) return;
-     try {
-@@ -217,6 +220,10 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
-     }
-   })();
- 
-+  // The host must be able to finish setup before the DB becomes available.
-+  if (runtime.storageReady) void refreshSkills();
-+  else await registerDbSkills();
-+
-   return async () => {
-     unsubscribeSkills();
-     controller.abort();
-```
-
-**File**: `src/index.ts` (modified, +89/-68)
-```diff
-@@ -8,6 +8,7 @@ import { buildMemoryProvenanceSuffix } from "./memory/memory-provenance.js";
- import { getTags } from "./memory/tags.js";
- import { stripPrivateContent, isFullyPrivate, sanitizeMemoryContent } from "./memory/privacy.js";
- import { awaitCaptureDrain, performAutoCapture } from "./capture/auto-capture.js";
-+import { isCaptureEvidenceEvent } from "./capture/capture-evidence-events.js";
- import { CaptureEvidenceRecorder } from "./capture/capture-evidence.js";
- import { performUserProfileLearning } from "./profile/user-memory-learning.js";
- import { userPromptManager } from "./profile/user-prompt/user-prompt-manager.js";
-@@ -48,9 +49,6 @@ export {
-   notifyAutoCaptureProviderStatus,
- } from "./capture/auto-capture-config-status.js";
- 
--/** Module-local: hot-reloaded package copies must warm again; siblings share. */
--let pluginStorageWarmedUp = false;
--
- export function isStructuredSummaryPromptMessage(userMessage: string): boolean {
-   // This is the plugin's own structured-summary or profile-analysis request.
-   // Capturing it would create self-referential memories / an infinite learning loop.
-@@ -367,6 +365,7 @@ export async function configureOpencodeHostTransport(ctx: {
- export type MemoryRuntimeHost = MemPluginInput;
- 
- export interface MemoryRuntime {
-+  storageReady?: Promise<boolean>;
-   dispose(): Promise<void>;
-   memoryContext: {
-     ownsPendingCaptureSession?(sessionID: string): Promise<boolean>;
-@@ -451,24 +450,6 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
-   // storage probe also covers a 2.x→3.x hot-reload where the old copy never
-   // registered the generation gate.
-   await claimPluginTurso();
--  if (isConfigured()) {
--    await waitForExclusiveStorageAccess();
--  }
--
--  if (!pluginStorageWarmedUp && isConfigured()) {
--    // Fire-and-forget: DB ready + embedding model must not block plugin init.
--    (async () => {
--      try {
--        // Storage only. Embedding weights load on the first embed, then idle out
--        // via embeddingIdleTimeoutMs (default 10 minutes).
--        await memoryClient.ensureStorageReady();
--        pluginStorageWarmedUp = true;
--      } catch (error) {
--        log("Plugin memory warmup failed", { error: String(error) });
--      }
--    })();
--  }
--
-   await configureOpencodeHostTransport(ctx);
- 
-   // Re-reads the provider directory into the connectivity snapshot. On success
-@@ -585,50 +566,7 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
-     clearConnectedProvidersRefresher(providerRefresher);
-   };
- 
--  let tursoReadyForWeb = !isConfigured();
--  if (CONFIG.webServerEnabled && isConfigured()) {
--    try {
--      await ensureTursoReady();
--      tursoReadyForWeb = true;
--    } catch (error) {
--      log("Turso ready gate failed before web server start", { error: String(error) });
--      if (ctx.client?.tui) {
--        const { isTursoMultiProcessLockError } =
--          await import("./storage/turso/connection-manager.js");
--        const lockHeld = isTursoMultiProcessLockError(error);
--        const errorText = String(error);
--        ctx.client.tui
--          .showToast({
--            body: {
--              title: "Memory Explorer",
--              message: lockHeld
--                ? process.platform === "win32"
--                  ? "Memory DB locked by another OpenCode session (Windows is single-owner)"
--                  : "Memory DB locked by another session — close it or restart all OpenCode windows"
--                : `Database startup failed; web UI not started (${errorText})`,
--              variant: "error",
--              duration: 10000,
--            },
--          })
--          .catch(() => {});
--      }
--    }
--  }
--
--  if (isConfigured() && CONFIG.memoryBackend === "markdown") {
--    try {
--      if (!tursoReadyForWeb) {
--        await ensureTursoReady();
--        tursoReadyForWeb = true;
--      }
--      const { startMarkdownBackend } = await import("./storage/markdown/backend.js");
--      await startMarkdownBackend();
--    } catch (mdError) {
--      log("Markdown backend failed to start", { error: String(mdError) });
--    }
--  }
--
--  if (CONFIG.webServerEnabled && tursoReadyForWeb) {
-+  function startWebUI() {
-     const webAuth = new WebAuth({
-       password: CONFIG.webServerAuthPassword,
-       username: CONFIG.webServerAuthUsername,
-@@ -643,7 +581,11 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
-       loadProviderDirectory,
-       reloadConfig,
-     })
--      .then((server) => {
-+      .then(async (server) => {
-+        if (cleanedUp) {
-+          await server.stop();
-+          return;
-+        }
-         webServer = server;
-         const url = webServer.getUrl();
- 
-@@ -725,6 +667,75 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
-       });
-   }
- 
-+  // Only DB consumers wait for the probe. Provider discovery and host registration
-+  // must finish even while another process ho
-```
-
-**File**: `src/storage/turso/storage-handoff.ts` (modified, +8/-1)
-```diff
-@@ -40,13 +40,19 @@ function pickProbeDb(storagePath: string): string | undefined {
-  * a *cross-process* holder (another OpenCode window).
-  */
- export async function waitForExclusiveStorageAccess(
--  options: { timeoutMs?: number; intervalMs?: number; yieldTurns?: number } = {}
-+  options: {
-+    timeoutMs?: number;
-+    intervalMs?: number;
-+    yieldTurns?: number;
-+    signal?: AbortSignal;
-+  } = {}
- ): Promise<void> {
-   const yieldTurns = Math.max(0, options.yieldTurns ?? 2);
-   for (let i = 0; i < yieldTurns; i++) {
-     await new Promise<void>((resolve) => setImmediate(resolve));
-   }
- 
-+  if (options.signal?.aborted) return;
-   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
-   const intervalMs = options.intervalMs ?? DEFAULT_INTERVAL_MS;
-   // Tests often mock CONFIG with isConfigured() true but no storagePath.
-@@ -66,6 +72,7 @@ export async function waitForExclusiveStorageAccess(
-   const deadline = Date.now() + timeoutMs;
-   let attempts = 0;
-   while (Date.now() <= deadline) {
-+    if (options.signal?.aborted) return;
-     attempts += 1;
-     try {
-       const db = await connect(probe, opts);
-```
-
-**File**: `tests/fixtures/v2-provider-refresh.mjs` (modified, +77/-5)
-```diff
-@@ -32,6 +32,42 @@ const listDelayMs = scenario === "burst" ? 25 : 0;
- 
- let listCalls = 0;
- const logs = [];
-+const blocked = scenario.startsWith("handoff");
-+const starts = [];
-+let releaseStorage;
-+if (blocked) {
-+  const watchdog = setTimeout(() => {
-+    throw new Error("Setup or disposal blocked on handoff");
-+  }, 5000);
-+  const pending = new Promise((resolve) => {
-+    releaseStorage = () => {
-+      clearTimeout(watchdog);
-+      resolve();
-+    };
 +  });
-+  mock.module(moduleUrl("storage/turso/storage-handoff"), () => ({
-+    waitForExclusiveStorageAccess: ({ signal } = {}) => {
-+      signal?.addEventListener("abort", releaseStorage, { once: true });
-+      return pending;
-+    },
-+  }));
-+  mock.module(moduleUrl("storage/turso/ready"), () => ({
-+    ensureTursoReady: async () => starts.push("ready"),
-+  }));
-+  mock.module(moduleUrl("storage/markdown/backend"), () => ({
-+    startMarkdownBackend: async () => starts.push("markdown"),
-+    stopMarkdownBackend() {},
-+  }));
-+  mock.module(moduleUrl("skills/skills-manager"), () => ({
-+    skillsManager: {
-+      list: async () => {
-+        starts.push("skills");
-+        return [];
-+      },
-+    },
-+    onSkillsChanged: () => () => {},
-+  }));
-+}
- const toasts = [];
- let failedAttempts = 0;
- let released = false;
-@@ -75,7 +111,8 @@ mock.module(moduleUrl("config"), () => ({
-     showErrorToasts: true,
-     chatMessage: { enabled: false },
-     compaction: { enabled: false },
--    webServerEnabled: false,
-+    webServerEnabled: blocked,
-+    memoryBackend: blocked ? "markdown" : "database",
-     autoUpdate: { enabled: false },
-     storagePath: process.env.HOME,
-   },
-@@ -85,7 +122,8 @@ mock.module(moduleUrl("config"), () => ({
- 
- mock.module(moduleUrl("memory/client"), () => ({
-   memoryClient: {
--    warmup: async () => {},
-+    ensureStorageReady: async () => starts.push("warmup"),
-+    warmup: async () => starts.push("tool"),
-     close: async () => {},
-     listMemories: async () => ({ success: true, memories: [] }),
-     addMemory: async () => ({ success: true, id: "mem-unexpected" }),
-@@ -152,7 +190,16 @@ mock.module(moduleUrl("shared/logger"), () => ({
- }));
- 
- mock.module(moduleUrl("server/web-server"), () => ({
--  startWebServer: async () => null,
-+  startWebServer: async () => {
-+    starts.push("web");
-+    return {
-+      getUrl: () => "",
-+      setOnTakeoverCallback() {},
-+      setOnPortsExhaustedCallback() {},
-+      isServerOwner: () => false,
-+      stop() {},
-+    };
-+  },
-   WebServer: class {},
- }));
- 
-@@ -172,7 +219,10 @@ const fakeCtx = {
-     },
-   },
- };
--const client = createMemHostClient(fakeCtx);
-+const client = createMemHostClient(
-+  fakeCtx,
-+  blocked ? { events: { emit: async () => {} } } : undefined
-+);
- const runtime = await startMemoryRuntime({ directory: "/workspace/project", client });
- 
- /** Real adapter wiring; events stay gated until init has settled. */
-@@ -204,7 +254,29 @@ function makeAdapter(events) {
- 
- const output = {};
- 
--if (scenario === "bootstrap") {
-+if (blocked) {
-+  const adapter = makeAdapter([
-+    { type: "provider.updated", location: { directory: "/workspace/project" }, data: {} },
-+  ]);
-+  adapter.ctx.skill = { transform: async () => {} };
-+  const cleanup = await registerMemoryPlugin(adapter.ctx, runtime);
-+  await poll(() => opencodeProvider.isProviderConnected("opencode"));
-+  adapter.releaseGate();
-+  await adapter.drained;
-+  output.refreshed = await poll(() => opencodeProvider.isProviderConnected("newapi"));
-+  const tool = scenario === "handoff" ? runtime.executeMemoryTool({ mode: "list" }, {}) : undefined;
-+  await new Promise((resolve) => setImmediate(resolve));
-+  output.before = [...starts];
-+  if (scenario === "handoff-dispose") await cleanup();
-+  releaseStorage();
-+  await tool;
-+  if (tool) {
-+    await poll(() => starts.includes("skills") && starts.includes("web"));
-+    await cleanup();
-+  }
-+  await new Promise((resolve) => setImmediate(resolve));
-+  output.after = starts;
-+} else if (scenario === "bootstrap") {
-   const adapter = makeAdapter([
-     { type: "provider.updated", location: { directory: "/workspace/project" }, data: {} },
-   ]);
-```
-
-**File**: `tests/host/v2-provider-refresh.test.ts` (modified, +16/-0)
-```diff
-@@ -46,6 +46,22 @@ function runScenario(scenario: string) {
- }
- 
- describe("provider connectivity snapshot refresh (late provider registration)", () => {
-+  it("registers and refreshes providers while storage consumers wait for handoff", () => {
-+    const result = runScenario("handoff");
-+    expect([result.exitCode, result.stderr]).toEqual([0, ""]);
-+    expect(result.parsed.refreshed).toBe(true);
-+    expect(result.parsed.before).toEqual([]);
-+    expect(result.parsed.after).toEqual(
-+      expect.arrayContaining(["warmup", "markdown", "web", "skills", "tool"])
-+    );
-+  }, 30_000);
-+
-+  it("disposes during handoff without starting late storage consumers", () => {
-+    const result = runScenario("handoff-dispose");
-+    expect([result.exitCode, result.stderr]).toEqual([0, ""]);
-+    expect(result.parsed.after).toEqual([]);
-+  }, 30_000);
-+
-   it("bootstraps with only 'opencode', then refreshes through the real event path", () => {
-     const result = runScenario("bootstrap");
- 
+   it("redacts entire V2 text results before UTF8 truncation, including split private regions", () => {
+     const result = extractToolOutcome({
+       status: "completed",
 ```
 
 ---
 
-### Incident Patch 3: `063b21f6` (2026-12-20)
-**Commit Message**: fix(ui): keep explorer toolbars stable across language changes
+### Incident Patch 3: `d9573c74` (2026-12-23)
+**Commit Message**: fix(capture): redact private tool output before truncation
 
-**File**: `web/src/App.svelte` (modified, +26/-29)
+**File**: `README.md` (modified, +3/-2)
 ```diff
-@@ -1,4 +1,6 @@
- <script lang="ts">
-+  import Broom from "@lucide/svelte/icons/broom";
-+  import MoonStar from "@lucide/svelte/icons/moon-star";
-   import Loader from "@lucide/svelte/icons/loader";
-   import Menu from "@lucide/svelte/icons/menu";
-   import PanelLeftClose from "@lucide/svelte/icons/panel-left-close";
-@@ -156,11 +158,6 @@
+@@ -40,8 +40,9 @@ Recognized formats include supported GitHub tokens, OpenAI/Anthropic/OpenRouter/
+ shapes, Slack tokens, AWS access key IDs, bearer credentials and PEM private keys, plus
+ conservative credential assignments. Replacements retain useful surrounding context. Existing
+ `<private>...</private>` protection remains: nested or unclosed regions fail closed. An unclosed
+-PEM private-key opener similarly redacts to the end of that text. Sanitization precedes capture
+-length limits so a cutoff does not leave part of a recognized credential behind. Plugin diagnostic
++PEM private-key opener similarly redacts to the end of that text. Auto-capture removes private
++regions from joined tool results before shortening them. Credential checks on large tool results
++scan only the first and last 2 KiB of the redacted text before the final 2 KiB excerpt. Plugin diagnostic
+ strings use the same sanitizer; matches are never reported separately.
  
-   function onLangToggle() {
-     langLabel = cycleLanguage().toUpperCase();
--    void explorer.loadMemories();
--    void explorer.loadStats();
--    if (router.view === "profile") void profile.loadUserProfile();
--    if (router.view === "skills") void skills.loadSkills();
--    if (router.view === "markdown") void markdownVault.loadStatus();
+ **Limits:** this is best-effort protection for the plugin's memory copies, not OpenCode's original
+```
+
+**File**: `src/capture/capture-tool-evidence.ts` (modified, +5/-6)
+```diff
+@@ -1,4 +1,4 @@
+-import { sanitizeMemoryContent } from "../memory/privacy.js";
++import { sanitizeMemoryContent, stripPrivateContent } from "../memory/privacy.js";
+ import { truncateToMaxBytes, utf8ByteLength } from "../shared/utils/context-limit.js";
+ 
+ // Fixed, additive budgets: raising the general capture context limit must not
+@@ -49,11 +49,10 @@ export function extractToolOutcome(state: any): Pick<ToolCallInfo, "status" | "o
    }
- 
-   async function openMarkdownFile(file: { id: string }) {
-@@ -327,8 +324,10 @@
-       {/if}
- 
-       {#if router.view === "project"}
--        <div class={PAGE_TOOLBAR}>
--          <div class={cn("flex w-full min-w-0 flex-wrap items-center", GAP)}>
-+        <div class={cn(PAGE_TOOLBAR, "@container/memories")}>
-+          <div
-+            class="grid grid-cols-[4rem_minmax(0,1fr)] items-center gap-2 @min-[26rem]/memories:grid-cols-[9rem_minmax(0,1fr)] @min-[38rem]/memories:grid-cols-[9rem_minmax(0,1fr)_auto]"
-+          >
-             <TagFilter
-               tags={explorer.tags}
-               value={explorer.selectedTags}
-@@ -342,10 +341,10 @@
-               onChange={explorer.onTagFilterChange}
-             />
- 
--            <div class="flex min-w-0 flex-[1_1_12rem] justify-center">
-+            <div class="min-w-0">
-               <SearchInput
-                 id="search-input"
--                class="w-full max-w-xl"
-+                class="w-full"
-                 placeholder={i18n.t("placeholder-search")}
-                 bind:value={explorer.searchInput}
-                 showClear={explorer.isSearching || !!explorer.searchInput}
-@@ -355,26 +354,24 @@
-               />
-             </div>
- 
--            <div class={cn("flex flex-wrap items-center", GAP)}>
--              <Button type="button" variant="outline" onclick={explorer.runCleanup}>
--                <Trash2 class={ICON_SM} aria-hidden="true" />
--                {i18n.t("btn-cleanup")}
--              </Button>
--              <Button type="button" variant="outline" onclick={explorer.runDeduplication}>
--                <RefreshCw class={ICON_SM} aria-hidden="true" />
--                {i18n.t("btn-deduplicate")}
--              </Button>
--              <Button type="button" variant="outline" onclick={explorer.openTrash}>
--                {i18n.t("btn-trash")}
--              </Button>
--              <Button
--                type="button"
--                variant="outline"
--                disabled={explorer.dreamingBusy}
--                onclick={explorer.runDreaming}
--              >
--                {i18n.t("btn-dreaming")}
--              </Button>
-+            <div
-+              class="col-span-full grid grid-cols-[repeat(5,2.5rem)] justify-between gap-2 @min-[38rem]/memories:col-span-1 @min-[64rem]/memories:grid-cols-[8rem_12rem_8rem_7.5rem_2.5rem]"
-+            >
-+              {#each [{ key: "btn-cleanup", icon: Broom, run: explorer.runCleanup }, { key: "btn-deduplicate", icon: RefreshCw, run: explorer.runDeduplication }, { key: "btn-trash", icon: Trash2, run: explorer.openTrash }, { key: "btn-dreaming", icon: MoonStar, run: explorer.runDreaming, busy: explorer.dreamingBusy }] as action (action.key)}
-+                {@const label = i18n.t(action.key)}
-+                <Button
-+                  type="button"
-+                  variant="outline"
-+                  class="px-0"
-+                  aria-label={label}
-+                  title={label}
-+                  disabled={action.busy}
-+                  onclick={action.run}
-+                >
-+                  <action.icon class={ICON_SM} aria-hidden="true" />
-+                  <span class="hidden @min-[64rem]/memories:inline">{label}</span>
-+                </Button>
-+              {/each}
-               <Button
-                 variant="default"
-                 size="icon"
+   if (typeof state?.error === "string") parts.push(state.error);
+   else if (typeof state?.error?.message === "string") parts.push(state.error.message);
+-  // Bound before sanitizing: multi-megabyte tool logs must not run every
+-  // credential regex over the full payload. The kept excerpt is only
+-  // MAX_CAPTURE_TOOL_RESULT_BYTES; a 2× pre-bound leaves headroom so a split
+-  // UTF-8 / private tag at the cut still fails closed under sanitize.
+-  const bounded = truncateToMaxBytes(parts.join("\n"), MAX_CAPTURE_TOOL_RESULT_BYTES * 2, "");
++  // Head/tail truncation can drop a private opener but keep its contents.
++  // Scan tags first, keeping the costlier credential checks bounded on large logs.
++  const redacted = stripPrivateContent(parts.join("\n"));
++  const bounded = truncateToMaxBytes(redacted, MAX_CAPTURE_TOOL_RESULT_BYTES * 2, "");
+   const text = sanitizeMemoryContent(bounded);
+   return {
+     status: knownStatus,
 ```
 
-**File**: `web/src/lib/components/explorer/ChangelogDialog.svelte` (modified, +1/-1)
+**File**: `tests/capture/capture-outcome-evidence.test.ts` (modified, +15/-0)
 ```diff
-@@ -72,7 +72,7 @@
-               <span class="font-medium">v{entry.version}</span>
-               <span class="text-muted-foreground">{entry.changeType}</span>
-               <span class="text-muted-foreground ml-auto">
--                {formatDate(entry.createdAt)}
-+                {formatDate(entry.createdAt, i18n.language)}
-               </span>
-             </div>
-             <p class="text-sm">{entry.changeSummary}</p>
-```
-
-**File**: `web/src/lib/components/explorer/MarkdownVaultView.svelte` (modified, +2/-2)
-```diff
-@@ -89,7 +89,7 @@
-             {#if status.lastReconcileAt}
-               <span class="text-xs text-muted-foreground">
-                 {i18n.t("markdown-last-sync", {
--                  date: formatDate(new Date(status.lastReconcileAt).toISOString()),
-+                  date: formatDate(new Date(status.lastReconcileAt).toISOString(), i18n.language),
-                 })}
-               </span>
-             {/if}
-@@ -142,7 +142,7 @@
-             </div>
-             <p class="truncate font-mono text-xs text-muted-foreground">{file.relPath}</p>
-             <div class={cn("flex items-center text-xs text-muted-foreground", GAP_TIGHT)}>
--              <span>{formatDate(new Date(file.mtimeMs).toISOString())}</span>
-+              <span>{formatDate(new Date(file.mtimeMs).toISOString(), i18n.language)}</span>
-             </div>
-           </div>
-         {/each}
-```
-
-**File**: `web/src/lib/components/explorer/MemoryCard.svelte` (modified, +4/-4)
-```diff
-@@ -54,12 +54,12 @@
-   const i18n = useI18n();
- 
-   const pairPinned = $derived(memory?.isPinned || false);
--  const pairDates = $derived(memory ? dateInfo(memory) : null);
-+  const pairDates = $derived(memory ? dateInfo(memory, i18n.language) : null);
-   const pairSim = $derived(memory ? similarityLabel(memory) : null);
-   const promptIsLinked = $derived(!!item?.linkedMemoryId);
-   const memoryPinned = $derived(item?.isPinned || false);
-   const memoryIsLinked = $derived(!!item?.linkedPromptId);
--  const memoryDates = $derived(item ? dateInfo(item) : null);
-+  const memoryDates = $derived(item ? dateInfo(item, i18n.language) : null);
-   const memorySim = $derived(item ? similarityLabel(item) : null);
- </script>
- 
-@@ -180,7 +180,7 @@
-         <MessageCircle class={cn(ICON_SM, "shrink-0")} />
-         <span class="font-medium text-foreground/80">{i18n.t("badge-prompt")}</span>
-         <span>·</span>
--        <span>{formatDate(prompt.createdAt)}</span>
-+        <span>{formatDate(prompt.createdAt, i18n.language)}</span>
-       </div>
-       <p class="text-sm whitespace-pre-wrap wrap-break-word text-muted-foreground">
-         {prompt.content}
-@@ -201,7 +201,7 @@
-     })}
-     <div class={cn("flex flex-wrap items-center text-xs text-muted-foreground", GAP_TIGHT)}>
-       <MessageCircle class={ICON_SM} />
--      <span>{formatDate(item.createdAt)}</span>
-+      <span>{formatDate(item.createdAt, i18n.language)}</span>
-     </div>
-     <p class="text-sm whitespace-pre-wrap wrap-break-word">{item.content}</p>
-     {#if promptIsLinked}
-```
-
-**File**: `web/src/lib/components/explorer/ProfileView.svelte` (modified, +36/-19)
-```diff
-@@ -19,15 +19,7 @@
-   import { pageSlice } from "$lib/pagination";
-   import { parseProfileField, type ProfileField } from "$lib/profile-utils";
-   import type { ProfileItem, UserProfile } from "$lib/types";
--  import {
--    GAP,
--    GAP_TIGHT,
--    ICON_SM,
--    ICON_WELL,
--    META_CHIP,
--    STACK_SECTION,
--    STACK_TIGHT,
--  } from "$lib/ui/styles";
-+  import { GAP, ICON_SM, ICON_WELL, META_CHIP, STACK_SECTION, STACK_TIGHT } from "$lib/ui/styles";
-   import { cn } from "$lib/utils";
- 
-   type Props = {
-@@ -145,26 +137,51 @@
-     <p class="text-sm">{profile?.message || i18n.t("empty-preferences")}</p>
-   </div>
- {:else if profileData}
--  <div class={STACK_SECTION}>
--    <div class={cn("flex flex-wrap items-center justify-between", GAP)}>
-+  <div class={cn(STACK_SECTION, "@container/profile")}>
-+    <div
-+      class="flex flex-col items-start gap-2 @min-[50rem]/profile:flex-row @min-[50rem]/profile:items-center @min-[50rem]/profile:justify-between"
-+    >
-       <span class={META_CHIP}>
-         {i18n.t("profile-meta", {
-           count: profile.totalPromptsAnalyzed ?? 0,
--          date: profile.lastAnalyzedAt ? formatDate(profile.lastAnalyzedAt) : "—",
-+          date: profile.lastAnalyzedAt ? formatDate(profile.lastAnalyzedAt, i18n.language) : "—",
-         })}
-       </span>
--      <div class={cn("flex flex-wrap items-center", GAP_TIGHT)}>
--        <Button type="button" variant="outline" onclick={() => onCleanup?.()}>
-+      <div
-+        class="grid grid-cols-[repeat(3,2.5rem)] gap-1.5 @min-[31rem]/profile:grid-cols-[12.5rem_9rem_9rem]"
-+      >
-+        <Button
-+          class="px-0"
-+          aria-label={i18n.t("btn-ai-cleanup")}
-+          title={i18n.t("btn-ai-cleanup")}
-+          type="button"
-+          variant="outline"
-+          onclick={() => onCleanup?.()}
-+        >
-           <Sparkles class={ICON_SM} aria-hidden="true" />
--          {i18n.t("btn-ai-cleanup")}
-+          <span class="hidden @min-[31rem]/profile:inline">{i18n.t("btn-ai-cleanup")}</span>
-         </Button>
--        <Button type="button" variant="outline" onclick={() => onRefresh?.()}>
-+        <Button
-+          class="px-0"
-+          aria-label={i18n.t("btn-refresh")}
-+          title={i18n.t("btn-refresh")}
-+          type="button"
-+          variant="outline"
-+          onclick={() => onRefresh?.()}
-+        >
-           <RefreshCw class={ICON_SM} aria-hidden="true" />
--          {i18n.t("btn-refresh")}
-+          <span class="hidden @min-[31rem]/profile:inline">{i18n.t("btn-refresh")}</span>
-         </Button>
--        <Button type="button" variant="outline" onclick={() => (changelogOpen = true)}>
-+        <Button
-+          class="px-0"
-+          aria-label={i18n.t("btn-history")}
-+          title={i18n.t("btn-history")}
-+          type="button"
-+          variant="outline"
-+          onclick={() => (changelogOpen = true)}
-+        >
-           <RotateCcwClock class={ICON_SM} aria-hidden="true" />
--          {i18n.t("btn-history")}
-+          <span class="hidden @min-[31rem]/profile:inline">{i18n.t("btn-history")}</span>
-         </Button>
-       </div>
-     </div>
-```
-
-**File**: `web/src/lib/components/explorer/SkillsView.svelte` (modified, +1/-1)
-```diff
-@@ -64,7 +64,7 @@
-             <p class="text-sm">{skill.description}</p>
-           {/if}
-           <div class={cn("flex items-center text-xs text-muted-foreground", GAP_TIGHT)}>
--            <span>{formatDate(skill.updatedAt)}</span>
-+            <span>{formatDate(skill.updatedAt, i18n.language)}</span>
-           </div>
-         </div>
-       {/each}
-```
-
-**File**: `web/src/lib/components/explorer/StatsView.svelte` (modified, +1/-1)
-```diff
-@@ -59,7 +59,7 @@
-   }
- 
-   function date(value: string | null | undefined) {
--    return value ? formatDate(value) : "—";
-+    return value ? formatDate(value, i18n.language) : "—";
-   }
- </script>
- 
-```
-
-**File**: `web/src/lib/components/explorer/TagFilter.svelte` (modified, +3/-3)
-```diff
-@@ -106,15 +106,15 @@
-   <Button
-     type="button"
-     variant="outline"
--    class={cn(active && "border-primary/50 text-primary")}
-+    class={cn("w-full px-0", active && "border-primary/50 text-primary")}
-     aria-expanded={open}
-     aria-haspopup="menu"
-     aria-label={title}
-     {title}
-     onclick={() => (open = !open)}
-   >
-     <ListFilter class={ICON_SM} aria-hidden="true" />
--    <span>{filterLabel}</span>
-+    <span class="hidden @min-[26rem]/memories:inline">{filterLabel}</span>
-     {#if active}
-       <span
-         class="rounded-full bg-primary px-1.5 text-[10px] font-semibold text-primary-foreground"
-@@ -125,7 +125,7 @@
-     <ChevronDown
-       class={cn(
-         ICON_SM,
--        "transition-transform motion-reduce:transition-none",
-+        "hidden transition-transform motion-reduce:transition-none @min-[26rem]/memories:block",
-         open && "rotate-180"
-       )}
-       aria-hidden="true"
+@@ -77,6 +77,21 @@ describe("bounded outcome evidence", () => {
+       ]).toolCalls
+     ).toHaveLength(2);
+   });
++  it("redacts private text even when head/tail truncation would discard its opener (#587)", () => {
++    const output =
++      "public start" +
++      "x".repeat(4096) +
++      "<private>" +
++      "y".repeat(4096) +
++      "PRIVATE_MARKER</private>public end";
++    const { toolCalls } = extract([tool("completed", output)]);
++    const context = buildMarkdownContext("Check results", [], toolCalls, null, 65536);
++    for (const text of [toolCalls[0]!.output, context]) {
++      expect(text).not.toContain("PRIVATE_MARKER");
++      expect(text).toContain("public start");
++      expect(text).toContain("public end");
++    }
++  });
+   it("redacts entire V2 text results before UTF8 truncation, including split private regions", () => {
+     const result = extractToolOutcome({
+       status: "completed",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #579** (2026-12-21): chore(deps): bump the minor-and-patch group across 2 directories with 11 updates (@dependabot[bot])
-- **PR #578** (2026-12-21): feat(memory): improve recall, safeguard memory updates and simplify setup (@EyJunge1)
-- **PR #577** (2026-12-20): fix(ui): improve memory explorer responsiveness, search consistency and dialog behavior (@EyJunge1)
-- **PR #576** (2026-12-20): fix(storage): prevent storage handoff from blocking plugin setup (@EyJunge1)
-- **PR #574** (2026-12-16): chore(release): 3.1.1 (@EyJunge1)
-- **PR #573** (2026-12-16): fix(plugin): scope internal AI sessions to the triggering project (@EyJunge1)
+- **PR #589** (2026-12-23): chore(release): prepare 3.2.1 (@EyJunge1)
+- **PR #588** (2026-12-23): fix(capture): redact private tool output before truncation (@EyJunge1)
+- **PR #586** (2026-12-23): fix(host): keep compaction memory restore from starting a run (@rorotheworld)
+- **PR #584** (2026-12-21): fix(turso): revalidate lock contents before cleanup and heartbeat (@EyJunge1)
+- **PR #582** (2026-12-21): fix(backup): support Git for Windows and prepare 3.2.0 (@EyJunge1)
+- **PR #581** (2026-12-21): feat(backup): add optional Git backups, restore and multi-device sync (@EyJunge1)
 
 ---
 
@@ -2261,22 +1358,22 @@ fix(storage): prevent storage handoff from blocking plugin setup
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in README.md
+## X. Empirical Invariant Guard in mem-host-client.ts
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/host/mem-host-client.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9b73e0e6`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8c494f7a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/host/mem-host-client.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-Plugin setup and provider registration do not wait for the storage handoff. If another process holds the database, memory requests, DB-backed skills, and the web UI may wait up to 10 seconds for the handoff before initialization continues.
-
+            // Keep restored memory in the inbox so compaction does not start an agent turn.
+            resume: false,
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2286,7 +1383,7 @@ Plugin setup and provider registration do not wait for the storage handoff. If a
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9b73e0e6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8c494f7a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

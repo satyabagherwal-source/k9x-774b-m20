@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T21:08:45.922Z",
-  "total_records": 4746,
+  "last_updated": "2026-12-24T21:21:42.061Z",
+  "total_records": 4749,
   "domains": {
     "A": {
       "total": 60,
@@ -2630,7 +2630,7 @@
       ]
     },
     "H": {
-      "total": 1291,
+      "total": 1294,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3922,7 +3922,10 @@
         "domain_intelligence-technical-construction-intelligence-greptimeteam-greptimedb-core-invariants",
         "domain_intelligence-technical-construction-intelligence-mirabase-mirabase-core-invariants",
         "domain_intelligence-technical-construction-intelligence-mirabase-mirabase-learnings-core-invariants",
-        "DOM-H-4B1EED4C"
+        "DOM-H-4B1EED4C",
+        "domain_intelligence-technical-construction-intelligence-wasasquatch-was-node-suite-comfyui-core-inva",
+        "DOM-H-9AD56A3C",
+        "domain_intelligence-technical-construction-intelligence-wasasquatch-was-node-suite-comfyui-learnings"
       ]
     },
     "I": {
@@ -19619,8 +19622,8 @@
       "title": "Research & Knowledge Intelligence: canberkkkkkk/ema-lightning Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-canberkkkkkk-ema-lightning-research-knowledge-intelligence-canberkkkkkk-ema-l.md",
       "repository": "canberkkkkkk/ema-lightning",
-      "content_hash": "8238b1e110b769aebc87895d75d4e9686e75c9c27351bcba89221229524c04a5",
-      "created_at": "2026-12-19T22:29:11.457Z"
+      "content_hash": "d8a3a09fc667bbf83b661eee86357f0855c91a8c1f2cb2de0c9686bb910b0e73",
+      "created_at": "2026-12-24T21:20:44.577Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-core-invariants",
@@ -19697,8 +19700,8 @@
       "title": "Research & Knowledge Intelligence: hf-canberkkkkkk-ema-lightning-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-canberkkkkkk-ema-lightning-learnings-research-knowledge-intelligence-hf-canbe.md",
       "repository": "hf-canberkkkkkk-ema-lightning-learnings",
-      "content_hash": "7b526a051ff2333a42839f0e629bc7d6a00bf183e4b1e46f38be5180622d13f6",
-      "created_at": "2026-12-19T22:29:28.604Z"
+      "content_hash": "31f7bba03461579a2560eb1f4f4daaa19292d34299ab2d8419405a0a27c50de8",
+      "created_at": "2026-12-24T21:21:40.290Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -30519,8 +30522,8 @@
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "repository": "tickernelz/opencode-mem",
-      "content_hash": "840b6a241fc6f5b6e70d8a6023b0e2129ef7c4360a84bef84fe98c11f90185ce",
-      "created_at": "2026-12-23T05:21:04.955Z"
+      "content_hash": "5ef775b8d938b707162cff00757506ee5736e8112c604834fd8775f99945a4de",
+      "created_at": "2026-12-24T21:20:59.527Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l",
@@ -30537,8 +30540,8 @@
       "title": "Technical Construction Intelligence: tickernelz-opencode-mem-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-learnings-technical-construction-intelligence-tickernelz.md",
       "repository": "tickernelz-opencode-mem-learnings",
-      "content_hash": "c8a55a94f50e0f3153593f4bdab2225bf796e940f2fdde976a30f8dd455a3fd5",
-      "created_at": "2026-12-21T21:52:31.755Z"
+      "content_hash": "8c6a9c57fabf85652d4a985f2fe866518cf59422a73d3a598d540ef6c337c1f9",
+      "created_at": "2026-12-24T21:21:42.061Z"
     },
     "domain_intelligence-research-knowledge-intelligence-reflection-beam-1-0-501b-a23b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-reflection-beam-1-0-501b-a23b-core-invariants",
@@ -86225,6 +86228,58 @@
       "confidence": 0.69,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-24T21:08:38.226Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-wasasquatch-was-node-suite-comfyui-core-inva": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-wasasquatch-was-node-suite-comfyui-core-inva",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: WASasquatch/was-node-suite-comfyui Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-wasasquatch-was-node-suite-comfyui-technical-construction-intelligence-wasasquat.md",
+      "repository": "WASasquatch/was-node-suite-comfyui",
+      "content_hash": "90ead673179b1d8c2049a9c80c1927ee2bb9d395a729b8c876b115070d076576",
+      "created_at": "2026-12-24T21:20:41.887Z"
+    },
+    "DOM-H-9AD56A3C": {
+      "record_id": "DOM-H-9AD56A3C",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "off: Every node under WAS SuiteLLM models documents indexes retrieval query",
+      "content": "Every node under **WAS Suite/LLM**: models, documents, indexes, retrieval, query and chat engines, memory, agents and evaluation",
+      "content_hash": "3f8a3389d5923d9e94ceb8b34638a9aa293046d6cd6f42fd1e4284226c992389",
+      "summary": "Every node under **WAS Suite/LLM**: models, documents, indexes, retrieval, query and chat engines, memory, agents and evaluation -> Every node under **WAS Suite/LLM**: models, documents, indexes, retrieval, query and chat engines, memory, agents and evaluation",
+      "provenance": {
+        "source_uri": "project://wasasquatch-was-node-suite-comfyui/wasasquatch-was-node-suite-comfyui-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`features.llm`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (wasasquatch-was-node-suite-comfyui)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of wasasquatch-was-node-suite-comfyui"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-24T21:21:34.485Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-wasasquatch-was-node-suite-comfyui-learnings": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-wasasquatch-was-node-suite-comfyui-learnings",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: wasasquatch-was-node-suite-comfyui-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-wasasquatch-was-node-suite-comfyui-learnings-technical-construction-intelligence.md",
+      "repository": "wasasquatch-was-node-suite-comfyui-learnings",
+      "content_hash": "379e5b0d1098caa26a8d83e1e47637bd7c2e2f29b09648221b6fa117b77814ba",
+      "created_at": "2026-12-24T21:21:38.999Z"
     }
   }
 }

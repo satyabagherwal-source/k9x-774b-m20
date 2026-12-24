@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-09ZI",
-    "timestamp": "2026-12-22T22:57:12.078Z",
-    "repository": "wcandillon/react-native-skia",
-    "learningId": "learn-github-wcandillon-react-native-skia",
-    "contentHash": "819a2228912eb66074c47e7a1e563657e129b2e4ed0610bd9b67a97e33022ead",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-0HKY",
-    "timestamp": "2026-12-22T22:57:21.922Z",
-    "repository": "arangodb/arangodb",
-    "learningId": "learn-github-arangodb-arangodb",
-    "contentHash": "db539fdb6fd1bc8621ea5cb0b70af908c0cc5c72418b484b2c2a2ba3210ddf97",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-FJYO",
-    "timestamp": "2026-12-22T23:09:04.848Z",
-    "repository": "microsoft/Florence-2-base",
-    "learningId": "learn-huggingface-microsoft-florence-2-base",
-    "contentHash": "0734af5f4aef5ca99e4b865e94b553f503182db5cf72b8fc7885ef2bd499cafd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-FM6B",
     "timestamp": "2026-12-22T23:09:07.715Z",
     "repository": "apache/maka",
@@ -7490,6 +7445,51 @@
     "repository": "Open-Source-Legal/OpenContracts",
     "learningId": "learn-github-open-source-legal-opencontracts",
     "contentHash": "2bba00fb822da27c8fa24b65fb2771866e9cf389a14fe7dc96346273d730d9ed",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-FUZH",
+    "timestamp": "2026-12-24T21:20:41.117Z",
+    "repository": "WASasquatch/was-node-suite-comfyui",
+    "learningId": "learn-github-wasasquatch-was-node-suite-comfyui",
+    "contentHash": "5e990fea3889c90abb312d6907d7c768d03052a0cd8c2953ff70c9c0e6b5f1e3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-FXCI",
+    "timestamp": "2026-12-24T21:20:44.178Z",
+    "repository": "canberkkkkkk/ema-lightning",
+    "learningId": "learn-huggingface-canberkkkkkk-ema-lightning",
+    "contentHash": "571dd7d1e817952758f86a58fa32bc420299af13a871c2921b53e47c786560a7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-G8KR",
+    "timestamp": "2026-12-24T21:20:58.731Z",
+    "repository": "tickernelz/opencode-mem",
+    "learningId": "learn-github-tickernelz-opencode-mem",
+    "contentHash": "3a6e0b28c42d25b6db1234165e00b24ed775e1a52987126a141b3a464d35ba68",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

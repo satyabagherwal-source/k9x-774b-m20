@@ -6208,3 +6208,7 @@ https://github.com/mirabase/mirabase
 # --- Automatically Discovered by AI Scout Engine [2026-12-24T20:13:13.884Z] ---
 # [AI-AGENTS] axoviq-ai/synthadoc (1350 score) - Synthadoc: An open-source LLM knowledge compilation engine that turns raw docume
 https://github.com/axoviq-ai/synthadoc
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-24T21:20:35.040Z] ---
+# [AI-AGENTS] WASasquatch/was-node-suite-comfyui (1214 score) - Create images and finish them like a pro, with prompt edits, masking, retouching
+https://github.com/WASasquatch/was-node-suite-comfyui

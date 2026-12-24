@@ -24988,5 +24988,20 @@
     "qualityScore": 1350,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-24T20:09:46.686Z"
+  },
+  {
+    "name": "was-node-suite-comfyui",
+    "fullName": "WASasquatch/was-node-suite-comfyui",
+    "url": "https://github.com/WASasquatch/was-node-suite-comfyui",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Create images and finish them like a pro, with prompt edits, masking, retouching and film-grade color. Direct AI films, turn photos into Gaussian splat worlds, and build AI agents into modular, repeatable workflows you control. 860+ nodes for ComfyUI, 180+ example workflows, local or hosted LLMs with RAG and MCP, and no extra installs to start.",
+    "stars": 1929,
+    "forks": 313,
+    "openIssues": 3,
+    "language": "Python",
+    "qualityScore": 1214,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-24T21:17:17.425Z"
   }
 ]

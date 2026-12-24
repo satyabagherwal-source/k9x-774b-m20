@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-24T21:08:38.292Z",
+  "updated_at": "2026-12-24T21:21:34.550Z",
   "statistics": {
-    "total_nodes": 1212,
+    "total_nodes": 1213,
     "total_edges": 423,
     "domain_distribution": {
       "D": 576,
       "M": 1,
-      "H": 327,
+      "H": 328,
       "J": 42,
       "K": 108,
       "L": 34,
@@ -27015,6 +27015,28 @@
       ],
       "created_at": "2026-12-24T21:08:38.292Z",
       "updated_at": "2026-12-24T21:08:38.292Z"
+    },
+    "DOM-H-9AD56A3C": {
+      "id": "DOM-H-9AD56A3C",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "off: Every node under WAS SuiteLLM models documents indexes retrieval query",
+      "summary": "Every node under **WAS Suite/LLM**: models, documents, indexes, retrieval, query and chat engines, memory, agents and evaluation -> Every node under **WAS Suite/LLM**: models, documents, indexes, retrieval, query and chat engines, memory, agents and evaluation",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://wasasquatch-was-node-suite-comfyui/wasasquatch-was-node-suite-comfyui-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`features.llm`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (wasasquatch-was-node-suite-comfyui)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-24T21:21:34.550Z",
+      "updated_at": "2026-12-24T21:21:34.550Z"
     }
   },
   "edges": [

@@ -21700,3 +21700,7 @@ Every entry in this ledger must capture:
 | `learn-github-react-react-native-web` | `https://github.com/necolas/react-native-web` | `711aeea6` | Multi-dimensional audit evidence | 2026-12-24T21:07:59.450Z |
 | `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `cf89d14b` | Multi-dimensional audit evidence | 2026-12-24T21:08:05.464Z |
 | `learn-dom-h-4b1eed4c` | `project://necolas-react-native-web` | `711aeea6` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/necolas-react-native-web-learnings.md` | 2026-12-24T21:08:38.296Z |
+| `learn-github-wasasquatch-was-node-suite-comfyui` | `https://github.com/WASasquatch/was-node-suite-comfyui` | `23e1d4ad` | Multi-dimensional audit evidence | 2026-12-24T21:20:41.122Z |
+| `learn-huggingface-canberkkkkkk-ema-lightning` | `https://huggingface.co/canberkkkkkk/ema-lightning` | `hf-canberk` | Multi-dimensional audit evidence | 2026-12-24T21:20:44.183Z |
+| `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `cffc1c0c` | Multi-dimensional audit evidence | 2026-12-24T21:20:58.737Z |
+| `learn-dom-h-9ad56a3c` | `project://wasasquatch-was-node-suite-comfyui` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wasasquatch-was-node-suite-comfyui-learnings.md` | 2026-12-24T21:21:34.554Z |

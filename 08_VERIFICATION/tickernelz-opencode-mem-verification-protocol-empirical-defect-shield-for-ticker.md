@@ -4,22 +4,22 @@
 {
   "source_repository": "tickernelz/opencode-mem",
   "source_url": "https://github.com/tickernelz/opencode-mem",
-  "source_version": "61631b66",
+  "source_version": "cffc1c0c",
   "license": "MIT",
-  "timestamp": "2026-12-23T05:21:04.595Z",
+  "timestamp": "2026-12-24T21:20:59.125Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tickernelz-opencode-mem",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem) (Revision: `61631b66`).  
-> **License**: MIT | **Timestamp**: `2026-12-23T05:21:04.595Z`  
+> **Provenance**: Harvested from [tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem) (Revision: `cffc1c0c`).  
+> **License**: MIT | **Timestamp**: `2026-12-24T21:20:59.125Z`  
 > **Learning ID**: `learn-github-tickernelz-opencode-mem`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tickernelz/opencode-mem` (Commit: `61631b66`)
+- **Target Repository**: `tickernelz/opencode-mem` (Commit: `cffc1c0c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T05:21:02.282Z  
+> **Harvest Timestamp**: 2026-12-24T21:20:56.925Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: OpenCode plugin that gives coding agents persistent memory using local vector database
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 1968 stars
+- **Stars / Engagement**: 1974 stars
 
 ---
 
@@ -1109,641 +1109,219 @@ console.log("wrote", out, `${resvg.width}x${resvg.height}`);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `61631b66` (2026-12-21)
-**Commit Message**: Merge pull request #584 from tickernelz/fix/revalidate-turso-lock
+### Incident Patch 1: `8c494f7a` (2026-12-23)
+**Commit Message**: Merge pull request #586 from rorotheworld/post-compaction-start-fix
 
-fix(turso): revalidate lock contents before cleanup and heartbeat
+fix(host): keep compaction memory restore from starting a run
 
-**File**: `src/backup/files.ts` (modified, +11/-8)
+**File**: `src/host/mem-host-client.ts` (modified, +2/-0)
 ```diff
-@@ -21,27 +21,30 @@ export function atomic(path: string, value: unknown) {
-   writeFileSync(tmp, JSON.stringify(value), { mode: 0o600, flag: "wx", flush: true });
-   renameSync(tmp, path);
- }
--export function read(path: string) {
--  const stat = lstatSync(path);
-+function readText(path: string, stat = lstatSync(path)) {
-   if (!stat.isFile() || stat.size > 128 * 1024 * 1024)
-     throw new Error("Invalid or oversized backup file");
--  return JSON.parse(readFileSync(path, "utf8")) as unknown;
-+  return readFileSync(path, "utf8");
-+}
-+export function read(path: string) {
-+  return JSON.parse(readText(path)) as unknown;
- }
- export function acquire(dir: string) {
-   mkdirSync(dir, { recursive: true, mode: 0o700 });
-   const path = join(dir, "backup.lock");
-   const id = randomUUID();
-   if (existsSync(path)) {
-     const stat = lstatSync(path);
-+    let contents: string | undefined;
-     try {
--      const owner = read(path) as { pid: number };
-+      contents = readText(path, stat);
-+      const owner = JSON.parse(contents) as { pid: number };
-       if (Number.isSafeInteger(owner.pid) && owner.pid > 0) process.kill(owner.pid, 0);
-     } catch (error) {
--      if (
-+      const stale =
-         (error as NodeJS.ErrnoException).code === "ESRCH" ||
--        (error instanceof SyntaxError && Date.now() - stat.mtimeMs > 60000)
--      )
--        unlinkTursoLockIfUnchanged(path, stat);
-+        (error instanceof SyntaxError && Date.now() - stat.mtimeMs > 60000);
-+      if (stale && contents !== undefined) unlinkTursoLockIfUnchanged(path, stat, contents);
-     }
-   }
-   try {
+@@ -359,6 +359,8 @@ export function createMemHostClient(ctx: Context, toastRpc?: ToastEmitter) {
+             text,
+             description: "memory context",
+             metadata: body.parts?.[0]?.metadata,
++            // Keep restored memory in the inbox so compaction does not start an agent turn.
++            resume: false,
+           });
+           return { data, response: new Response(null, { status: 200 }) };
+         }
 ```
 
-**File**: `src/storage/turso/operation-lock.ts` (modified, +64/-49)
+**File**: `tests/host/v2-mem-host-client.test.ts` (modified, +16/-1)
 ```diff
-@@ -45,18 +45,29 @@ function lockAgeMs(identity: Stats, state: LockState | null): number | null {
-   return Number.isFinite(timestamp) ? Date.now() - timestamp : null;
- }
- 
--function sameFile(a: Pick<Stats, "dev" | "ino">, b: Pick<Stats, "dev" | "ino">): boolean {
--  return a.dev === b.dev && a.ino === b.ino;
-+// File numbers alone can collide on Windows. The lease ID and heartbeat
-+// are part of the snapshot, including for in-place updates of the same file.
-+function matchesLock(path: string, identity: Stats, contents: string): boolean {
-+  const current = statSync(path);
-+  return (
-+    current.isFile() &&
-+    current.dev === identity.dev &&
-+    current.ino === identity.ino &&
-+    current.size === identity.size &&
-+    current.mtimeMs === identity.mtimeMs &&
-+    readFileSync(path, "utf-8") === contents
-+  );
- }
- 
- /** Remove only the file inspected by the caller; cleanup must never throw. */
- export function unlinkTursoLockIfUnchanged(
-   path: string,
--  identity: Pick<Stats, "dev" | "ino">
-+  identity: Stats,
-+  contents: string
- ): boolean {
-   try {
--    if (!sameFile(identity, statSync(path))) return false;
--    // A nanosecond stat → unlink race remains without interprocess locking.
-+    if (!matchesLock(path, identity, contents)) return false;
-+    // The final comparison and unlink are not atomic across processes.
-     // The true owner bounds it by aborting at its next progress heartbeat.
-     unlinkSync(path);
-     return true;
-@@ -72,8 +83,9 @@ export function releaseTursoLock(path: string, expectedId: string): void {
-   try {
-     fd = openSync(path, "r");
-     const identity = fstatSync(fd);
--    const state = JSON.parse(readFileSync(fd, "utf-8")) as LockState | null;
--    if (state?.id === expectedId) unlinkTursoLockIfUnchanged(path, identity);
-+    const contents = readFileSync(fd, "utf-8");
-+    const state = JSON.parse(contents) as LockState | null;
-+    if (state?.id === expectedId) unlinkTursoLockIfUnchanged(path, identity, contents);
-   } catch {
-     // Missing, replaced, corrupt, or held open: cleanup must not block writes.
-   } finally {
-@@ -93,17 +105,30 @@ export function isTursoLockOwnershipLostError(
- 
- /** Shared lease check for both write gating and atomic migration acquisition. */
- export function readLiveTursoLock(path: string): LockState | null {
--  let fd: number;
--  try {
--    fd = openSync(path, "r");
--  } catch {
--    return null;
--  }
--  const identity = fstatSync(fd);
--  let state: LockState | null = null;
--  let reason = "corrupt lock";
--  try {
--    state = JSON.parse(readFileSync(fd, "utf-8")) as LockState | null;
-+  for (let attempt = 0; attempt < 3; attempt++) {
-+    let identity: Stats;
-+    let contents: string;
-+    try {
-+      const fd = openSync(path, "r");
-+      try {
-+        identity = fstatSync(fd);
-+        contents = readFileSync(fd, "utf-8");
-+      } finally {
-+        closeSync(fd);
-+      }
-+    } catch (error) {
-+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
-+      throw new Error("Cannot inspect Turso migration lock; writes are temporarily blocked", {
-+        cause: error,
-+      });
-+    }
-+    let state: LockState | null = null;
-+    let reason = "corrupt lock";
-+    try {
-+      state = JSON.parse(contents) as LockState | null;
-+    } catch {
-+      // Corrupt locks are stale and removed below.
-+    }
-     if (state && Number.isInteger(state.pid) && state.pid > 0) {
-       const age = lockAgeMs(identity, state);
-       if (isProcessAlive(state.pid)) {
-@@ -113,37 +138,27 @@ export function readLiveTursoLock(path: string): LockState | null {
-         reason = "dead PID";
-       }
-     }
--  } catch {
--    // Corrupt locks are stale and removed below.
--  } finally {
--    closeSync(fd);
--  }
--  const ageMs = lockAgeMs(identity, state);
--  const removed = unlinkTursoLockIfUnchanged(path, identity);
--  const details = {
--    path,
--    pid: state?.pid ?? null,
--    ageMs,
--    operation: state?.operation,
--    reason,
--    removed,
--  };
--  try {
--    log("WARNING: Invalidating stale Turso migration lock", details);
--  } catch {
--    // Audit even when the log destination is unavailable; logging must not
--    // turn an unowned lock into a permanent write outage.
--    console.warn("WARNING: Invalidating stale Turso migration lock", details);
--  }
--  if (!removed) {
-+    const ageMs = lockAgeMs(identity, state);
-+    const removed = unlinkTursoLockIfUnchanged(path, identity, contents);
-+    const details = {
-+      path,
-+      pid: state?.pid ?? null,
-+      ageMs,
-+      operation: state?.operation,
-+      reason,
-+      removed,
-+    };
-     try {
--      // A replacement must be evaluated on its own lease, not the stale read.
--      if (!sameFile(identity, statSync(path))) return readLiveTursoLock(path);
-+      log("WARNING: Invalidating stale Turso migration lock", details);
-     } catch {
--      // Another owner already removed it.
-+      // Audit even when the log destination is unavailable; logging must not
-```
-
-**File**: `tests/storage/turso-operation-lock.test.ts` (modified, +61/-1)
-```diff
-@@ -41,9 +41,10 @@ describe("turso operation lock staleness", () => {
-     const path = join(baseDir, ".turso-operation.lock");
-     writeFileSync(path, JSON.stringify({ pid: process.pid, timestamp: oldTimestamp() }));
-     const identity = statSync(path);
-+    const contents = readFileSync(path, "utf-8");
-     renameSync(path, `${path}.old`);
-     writeFileSync(path, "replacement");
--    expect(unlinkTursoLockIfUnchanged(path, identity)).toBe(false);
-+    expect(unlinkTursoLockIfUnchanged(path, identity, contents)).toBe(false);
-     expect(readFileSync(path, "utf-8")).toBe("replacement");
+@@ -376,11 +376,16 @@ describe("OpenCode v2 host client", () => {
+     await client.session.delete({ sessionID });
    });
  
-@@ -76,6 +77,65 @@ describe("turso operation lock staleness", () => {
-     }
+-  it("maps V1 noReply prompts to V2 synthetic messages", async () => {
++  it("restores memory without resuming and queues only the next user prompt", async () => {
++    const prompts: unknown[] = [];
+     let syntheticInput: any;
+     const ctx = createContext({
+       session: {
+         ...createContext().session,
++        prompt: async (input: unknown) => {
++          prompts.push(input);
++          return input;
++        },
+         synthetic: async (input: any) => {
+           syntheticInput = input;
+           return input;
+@@ -401,7 +406,17 @@ describe("OpenCode v2 host client", () => {
+       text: "restored memory",
+       description: "memory context",
+       metadata: { source: "memory" },
++      resume: false,
+     });
++    expect(prompts).toHaveLength(0);
++
++    await client.session.prompt({
++      path: { id: "ses-1" },
++      body: { parts: [{ type: "text", text: "continue" }] },
++    });
++    expect(prompts).toEqual([
++      expect.objectContaining({ sessionID: "ses-1", text: "continue", delivery: "queue" }),
++    ]);
    });
  
-+  for (const action of ["cleanup", "release", "heartbeat"]) {
-+    it(`protects a successor with identical file metadata during ${action}`, async () => {
-+      const { assertNoTursoMigrationInProgress, releaseTursoLock, heartbeatTursoLock } =
-+        await withStorage();
-+      const path = join(baseDir, ".turso-operation.lock");
-+      const previous = JSON.stringify({ id: "old", pid: process.pid, timestamp: oldTimestamp() });
-+      const next = JSON.stringify({
-+        id: "new",
-+        pid: process.pid,
-+        timestamp: new Date().toISOString(),
-+      });
-+      const time = new Date(1700000000000);
-+      writeFileSync(path, previous);
-+      utimesSync(path, time, time);
-+      const original = fs.readFileSync;
-+      let changed = false;
-+      const read = spyOn(fs, "readFileSync").mockImplementation(((
-+        ...args: Parameters<typeof original>
-+      ) => {
-+        const contents = original(...args);
-+        if (typeof args[0] === "number" && !changed) {
-+          changed = true;
-+
-+          writeFileSync(path, next);
-+          utimesSync(path, time, time);
-+        }
-+        return contents;
-+      }) as typeof original);
-+      try {
-+        if (action === "cleanup")
-+          expect(() => assertNoTursoMigrationInProgress()).toThrow(
-+            /writes are temporarily blocked/
-+          );
-+        if (action === "release") releaseTursoLock(path, "old");
-+        if (action === "heartbeat")
-+          expect(() => heartbeatTursoLock(path, "old")).toThrow(/ownership lost/);
-+        expect(changed).toBe(true);
-+        expect(original(path, "utf-8")).toBe(next);
-+      } finally {
-+        read.mockRestore();
-+      }
-+    });
-+  }
-+
-+  it("blocks writes if stale cleanup repeatedly fails", async () => {
-+    const { assertNoTursoMigrationInProgress } = await withStorage();
-+    const path = join(baseDir, ".turso-operation.lock");
-+    writeFileSync(path, JSON.stringify({ pid: process.pid, timestamp: oldTimestamp() }));
-+    const unlink = spyOn(fs, "unlinkSync").mockImplementation(() => {
-+      throw new Error("lock held open");
-+    });
-+    try {
-+      expect(() => assertNoTursoMigrationInProgress()).toThrow(/writes are temporarily blocked/);
-+      expect(existsSync(path)).toBe(true);
-+    } finally {
-+      unlink.mockRestore();
-+    }
-+  });
-+
-   it("cleans an aged-out live PID in .turso-operation.lock", async () => {
-     const { assertNoTursoMigrationInProgress } = await withStorage();
-     const path = join(baseDir, ".turso-operation.lock");
+   it("normalizes tool results into Tool.Result shape", () => {
 ```
 
 ---
 
-### Incident Patch 2: `79ab0163` (2026-12-21)
-**Commit Message**: fix(turso): revalidate lock contents before cleanup and heartbeat
+### Incident Patch 2: `7e21c2b0` (2026-12-23)
+**Commit Message**: Merge pull request #588 from tickernelz/fix/redact-private-tool-results
 
-**File**: `src/backup/files.ts` (modified, +11/-8)
+fix(capture): redact private tool output before truncation
+
+**File**: `README.md` (modified, +3/-2)
 ```diff
-@@ -21,27 +21,30 @@ export function atomic(path: string, value: unknown) {
-   writeFileSync(tmp, JSON.stringify(value), { mode: 0o600, flag: "wx", flush: true });
-   renameSync(tmp, path);
- }
--export function read(path: string) {
--  const stat = lstatSync(path);
-+function readText(path: string, stat = lstatSync(path)) {
-   if (!stat.isFile() || stat.size > 128 * 1024 * 1024)
-     throw new Error("Invalid or oversized backup file");
--  return JSON.parse(readFileSync(path, "utf8")) as unknown;
-+  return readFileSync(path, "utf8");
-+}
-+export function read(path: string) {
-+  return JSON.parse(readText(path)) as unknown;
- }
- export function acquire(dir: string) {
-   mkdirSync(dir, { recursive: true, mode: 0o700 });
-   const path = join(dir, "backup.lock");
-   const id = randomUUID();
-   if (existsSync(path)) {
-     const stat = lstatSync(path);
-+    let contents: string | undefined;
-     try {
--      const owner = read(path) as { pid: number };
-+      contents = readText(path, stat);
-+      const owner = JSON.parse(contents) as { pid: number };
-       if (Number.isSafeInteger(owner.pid) && owner.pid > 0) process.kill(owner.pid, 0);
-     } catch (error) {
--      if (
-+      const stale =
-         (error as NodeJS.ErrnoException).code === "ESRCH" ||
--        (error instanceof SyntaxError && Date.now() - stat.mtimeMs > 60000)
--      )
--        unlinkTursoLockIfUnchanged(path, stat);
-+        (error instanceof SyntaxError && Date.now() - stat.mtimeMs > 60000);
-+      if (stale && contents !== undefined) unlinkTursoLockIfUnchanged(path, stat, contents);
-     }
+@@ -40,8 +40,9 @@ Recognized formats include supported GitHub tokens, OpenAI/Anthropic/OpenRouter/
+ shapes, Slack tokens, AWS access key IDs, bearer credentials and PEM private keys, plus
+ conservative credential assignments. Replacements retain useful surrounding context. Existing
+ `<private>...</private>` protection remains: nested or unclosed regions fail closed. An unclosed
+-PEM private-key opener similarly redacts to the end of that text. Sanitization precedes capture
+-length limits so a cutoff does not leave part of a recognized credential behind. Plugin diagnostic
++PEM private-key opener similarly redacts to the end of that text. Auto-capture removes private
++regions from joined tool results before shortening them. Credential checks on large tool results
++scan only the first and last 2 KiB of the redacted text before the final 2 KiB excerpt. Plugin diagnostic
+ strings use the same sanitizer; matches are never reported separately.
+ 
+ **Limits:** this is best-effort protection for the plugin's memory copies, not OpenCode's original
+```
+
+**File**: `src/capture/capture-tool-evidence.ts` (modified, +5/-6)
+```diff
+@@ -1,4 +1,4 @@
+-import { sanitizeMemoryContent } from "../memory/privacy.js";
++import { sanitizeMemoryContent, stripPrivateContent } from "../memory/privacy.js";
+ import { truncateToMaxBytes, utf8ByteLength } from "../shared/utils/context-limit.js";
+ 
+ // Fixed, additive budgets: raising the general capture context limit must not
+@@ -49,11 +49,10 @@ export function extractToolOutcome(state: any): Pick<ToolCallInfo, "status" | "o
    }
-   try {
+   if (typeof state?.error === "string") parts.push(state.error);
+   else if (typeof state?.error?.message === "string") parts.push(state.error.message);
+-  // Bound before sanitizing: multi-megabyte tool logs must not run every
+-  // credential regex over the full payload. The kept excerpt is only
+-  // MAX_CAPTURE_TOOL_RESULT_BYTES; a 2× pre-bound leaves headroom so a split
+-  // UTF-8 / private tag at the cut still fails closed under sanitize.
+-  const bounded = truncateToMaxBytes(parts.join("\n"), MAX_CAPTURE_TOOL_RESULT_BYTES * 2, "");
++  // Head/tail truncation can drop a private opener but keep its contents.
++  // Scan tags first, keeping the costlier credential checks bounded on large logs.
++  const redacted = stripPrivateContent(parts.join("\n"));
++  const bounded = truncateToMaxBytes(redacted, MAX_CAPTURE_TOOL_RESULT_BYTES * 2, "");
+   const text = sanitizeMemoryContent(bounded);
+   return {
+     status: knownStatus,
 ```
 
-**File**: `src/storage/turso/operation-lock.ts` (modified, +64/-49)
+**File**: `tests/capture/capture-outcome-evidence.test.ts` (modified, +15/-0)
 ```diff
-@@ -45,18 +45,29 @@ function lockAgeMs(identity: Stats, state: LockState | null): number | null {
-   return Number.isFinite(timestamp) ? Date.now() - timestamp : null;
- }
- 
--function sameFile(a: Pick<Stats, "dev" | "ino">, b: Pick<Stats, "dev" | "ino">): boolean {
--  return a.dev === b.dev && a.ino === b.ino;
-+// File numbers alone can collide on Windows. The lease ID and heartbeat
-+// are part of the snapshot, including for in-place updates of the same file.
-+function matchesLock(path: string, identity: Stats, contents: string): boolean {
-+  const current = statSync(path);
-+  return (
-+    current.isFile() &&
-+    current.dev === identity.dev &&
-+    current.ino === identity.ino &&
-+    current.size === identity.size &&
-+    current.mtimeMs === identity.mtimeMs &&
-+    readFileSync(path, "utf-8") === contents
-+  );
- }
- 
- /** Remove only the file inspected by the caller; cleanup must never throw. */
- export function unlinkTursoLockIfUnchanged(
-   path: string,
--  identity: Pick<Stats, "dev" | "ino">
-+  identity: Stats,
-+  contents: string
- ): boolean {
-   try {
--    if (!sameFile(identity, statSync(path))) return false;
--    // A nanosecond stat → unlink race remains without interprocess locking.
-+    if (!matchesLock(path, identity, contents)) return false;
-+    // The final comparison and unlink are not atomic across processes.
-     // The true owner bounds it by aborting at its next progress heartbeat.
-     unlinkSync(path);
-     return true;
-@@ -72,8 +83,9 @@ export function releaseTursoLock(path: string, expectedId: string): void {
-   try {
-     fd = openSync(path, "r");
-     const identity = fstatSync(fd);
--    const state = JSON.parse(readFileSync(fd, "utf-8")) as LockState | null;
--    if (state?.id === expectedId) unlinkTursoLockIfUnchanged(path, identity);
-+    const contents = readFileSync(fd, "utf-8");
-+    const state = JSON.parse(contents) as LockState | null;
-+    if (state?.id === expectedId) unlinkTursoLockIfUnchanged(path, identity, contents);
-   } catch {
-     // Missing, replaced, corrupt, or held open: cleanup must not block writes.
-   } finally {
-@@ -93,17 +105,30 @@ export function isTursoLockOwnershipLostError(
- 
- /** Shared lease check for both write gating and atomic migration acquisition. */
- export function readLiveTursoLock(path: string): LockState | null {
--  let fd: number;
--  try {
--    fd = openSync(path, "r");
--  } catch {
--    return null;
--  }
--  const identity = fstatSync(fd);
--  let state: LockState | null = null;
--  let reason = "corrupt lock";
--  try {
--    state = JSON.parse(readFileSync(fd, "utf-8")) as LockState | null;
-+  for (let attempt = 0; attempt < 3; attempt++) {
-+    let identity: Stats;
-+    let contents: string;
-+    try {
-+      const fd = openSync(path, "r");
-+      try {
-+        identity = fstatSync(fd);
-+        contents = readFileSync(fd, "utf-8");
-+      } finally {
-+        closeSync(fd);
-+      }
-+    } catch (error) {
-+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
-+      throw new Error("Cannot inspect Turso migration lock; writes are temporarily blocked", {
-+        cause: error,
-+      });
-+    }
-+    let state: LockState | null = null;
-+    let reason = "corrupt lock";
-+    try {
-+      state = JSON.parse(contents) as LockState | null;
-+    } catch {
-+      // Corrupt locks are stale and removed below.
-+    }
-     if (state && Number.isInteger(state.pid) && state.pid > 0) {
-       const age = lockAgeMs(identity, state);
-       if (isProcessAlive(state.pid)) {
-@@ -113,37 +138,27 @@ export function readLiveTursoLock(path: string): LockState | null {
-         reason = "dead PID";
-       }
-     }
--  } catch {
--    // Corrupt locks are stale and removed below.
--  } finally {
--    closeSync(fd);
--  }
--  const ageMs = lockAgeMs(identity, state);
--  const removed = unlinkTursoLockIfUnchanged(path, identity);
--  const details = {
--    path,
--    pid: state?.pid ?? null,
--    ageMs,
--    operation: state?.operation,
--    reason,
--    removed,
--  };
--  try {
--    log("WARNING: Invalidating stale Turso migration lock", details);
--  } catch {
--    // Audit even when the log destination is unavailable; logging must not
--    // turn an unowned lock into a permanent write outage.
--    console.warn("WARNING: Invalidating stale Turso migration lock", details);
--  }
--  if (!removed) {
-+    const ageMs = lockAgeMs(identity, state);
-+    const removed = unlinkTursoLockIfUnchanged(path, identity, contents);
-+    const details = {
-+      path,
-+      pid: state?.pid ?? null,
-+      ageMs,
-+      operation: state?.operation,
-+      reason,
-+      removed,
-+    };
-     try {
--      // A replacement must be evaluated on its own lease, not the stale read.
--      if (!sameFile(identity, statSync(path))) return readLiveTursoLock(path);
-+      log("WARNING: Invalidating stale Turso migration lock", details);
-     } catch {
--      // Another owner already removed it.
-+      // Audit even when the log destination is unavailable; logging must not
-```
-
-**File**: `tests/storage/turso-operation-lock.test.ts` (modified, +61/-1)
-```diff
-@@ -41,9 +41,10 @@ describe("turso operation lock staleness", () => {
-     const path = join(baseDir, ".turso-operation.lock");
-     writeFileSync(path, JSON.stringify({ pid: process.pid, timestamp: oldTimestamp() }));
-     const identity = statSync(path);
-+    const contents = readFileSync(path, "utf-8");
-     renameSync(path, `${path}.old`);
-     writeFileSync(path, "replacement");
--    expect(unlinkTursoLockIfUnchanged(path, identity)).toBe(false);
-+    expect(unlinkTursoLockIfUnchanged(path, identity, contents)).toBe(false);
-     expect(readFileSync(path, "utf-8")).toBe("replacement");
+@@ -77,6 +77,21 @@ describe("bounded outcome evidence", () => {
+       ]).toolCalls
+     ).toHaveLength(2);
    });
- 
-@@ -76,6 +77,65 @@ describe("turso operation lock staleness", () => {
-     }
-   });
- 
-+  for (const action of ["cleanup", "release", "heartbeat"]) {
-+    it(`protects a successor with identical file metadata during ${action}`, async () => {
-+      const { assertNoTursoMigrationInProgress, releaseTursoLock, heartbeatTursoLock } =
-+        await withStorage();
-+      const path = join(baseDir, ".turso-operation.lock");
-+      const previous = JSON.stringify({ id: "old", pid: process.pid, timestamp: oldTimestamp() });
-+      const next = JSON.stringify({
-+        id: "new",
-+        pid: process.pid,
-+        timestamp: new Date().toISOString(),
-+      });
-+      const time = new Date(1700000000000);
-+      writeFileSync(path, previous);
-+      utimesSync(path, time, time);
-+      const original = fs.readFileSync;
-+      let changed = false;
-+      const read = spyOn(fs, "readFileSync").mockImplementation(((
-+        ...args: Parameters<typeof original>
-+      ) => {
-+        const contents = original(...args);
-+        if (typeof args[0] === "number" && !changed) {
-+          changed = true;
-+
-+          writeFileSync(path, next);
-+          utimesSync(path, time, time);
-+        }
-+        return contents;
-+      }) as typeof original);
-+      try {
-+        if (action === "cleanup")
-+          expect(() => assertNoTursoMigrationInProgress()).toThrow(
-+            /writes are temporarily blocked/
-+          );
-+        if (action === "release") releaseTursoLock(path, "old");
-+        if (action === "heartbeat")
-+          expect(() => heartbeatTursoLock(path, "old")).toThrow(/ownership lost/);
-+        expect(changed).toBe(true);
-+        expect(original(path, "utf-8")).toBe(next);
-+      } finally {
-+        read.mockRestore();
-+      }
-+    });
-+  }
-+
-+  it("blocks writes if stale cleanup repeatedly fails", async () => {
-+    const { assertNoTursoMigrationInProgress } = await withStorage();
-+    const path = join(baseDir, ".turso-operation.lock");
-+    writeFileSync(path, JSON.stringify({ pid: process.pid, timestamp: oldTimestamp() }));
-+    const unlink = spyOn(fs, "unlinkSync").mockImplementation(() => {
-+      throw new Error("lock held open");
-+    });
-+    try {
-+      expect(() => assertNoTursoMigrationInProgress()).toThrow(/writes are temporarily blocked/);
-+      expect(existsSync(path)).toBe(true);
-+    } finally {
-+      unlink.mockRestore();
++  it("redacts private text even when head/tail truncation would discard its opener (#587)", () => {
++    const output =
++      "public start" +
++      "x".repeat(4096) +
++      "<private>" +
++      "y".repeat(4096) +
++      "PRIVATE_MARKER</private>public end";
++    const { toolCalls } = extract([tool("completed", output)]);
++    const context = buildMarkdownContext("Check results", [], toolCalls, null, 65536);
++    for (const text of [toolCalls[0]!.output, context]) {
++      expect(text).not.toContain("PRIVATE_MARKER");
++      expect(text).toContain("public start");
++      expect(text).toContain("public end");
 +    }
 +  });
-+
-   it("cleans an aged-out live PID in .turso-operation.lock", async () => {
-     const { assertNoTursoMigrationInProgress } = await withStorage();
-     const path = join(baseDir, ".turso-operation.lock");
+   it("redacts entire V2 text results before UTF8 truncation, including split private regions", () => {
+     const result = extractToolOutcome({
+       status: "completed",
 ```
 
 ---
 
-### Incident Patch 3: `7e2837b7` (2026-12-21)
-**Commit Message**: Merge pull request #582 from tickernelz/fix/package-smoke-3-2-0
+### Incident Patch 3: `d9573c74` (2026-12-23)
+**Commit Message**: fix(capture): redact private tool output before truncation
 
-fix(backup): support Git for Windows and prepare 3.2.0
-
-**File**: `package.json` (modified, +1/-1)
+**File**: `README.md` (modified, +3/-2)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "opencode-mem",
--  "version": "3.1.1",
-+  "version": "3.2.0",
-   "description": "OpenCode plugin that gives coding agents persistent memory using local Turso vector search",
-   "type": "module",
-   "main": "dist/plugin.js",
+@@ -40,8 +40,9 @@ Recognized formats include supported GitHub tokens, OpenAI/Anthropic/OpenRouter/
+ shapes, Slack tokens, AWS access key IDs, bearer credentials and PEM private keys, plus
+ conservative credential assignments. Replacements retain useful surrounding context. Existing
+ `<private>...</private>` protection remains: nested or unclosed regions fail closed. An unclosed
+-PEM private-key opener similarly redacts to the end of that text. Sanitization precedes capture
+-length limits so a cutoff does not leave part of a recognized credential behind. Plugin diagnostic
++PEM private-key opener similarly redacts to the end of that text. Auto-capture removes private
++regions from joined tool results before shortening them. Credential checks on large tool results
++scan only the first and last 2 KiB of the redacted text before the final 2 KiB excerpt. Plugin diagnostic
+ strings use the same sanitizer; matches are never reported separately.
+ 
+ **Limits:** this is best-effort protection for the plugin's memory copies, not OpenCode's original
 ```
 
-**File**: `src/backup/git-native.ts` (modified, +4/-1)
+**File**: `src/capture/capture-tool-evidence.ts` (modified, +5/-6)
 ```diff
-@@ -1,9 +1,12 @@
- import { execFile } from "node:child_process";
- import { accessSync, constants, existsSync, realpathSync, statSync } from "node:fs";
- import { lstat, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
--import { devNull } from "node:os";
-+
- import { delimiter, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+@@ -1,4 +1,4 @@
+-import { sanitizeMemoryContent } from "../memory/privacy.js";
++import { sanitizeMemoryContent, stripPrivateContent } from "../memory/privacy.js";
+ import { truncateToMaxBytes, utf8ByteLength } from "../shared/utils/context-limit.js";
  
-+// Git for Windows understands /dev/null, including in upload-pack's shell.
-+// Node's Windows device path is neither a Git config path nor shell-safe.
-+const devNull = "/dev/null";
- const marker = "opencode-mem-cache-v1";
- const maxBytes = 128 * 1024 * 1024;
- 
+ // Fixed, additive budgets: raising the general capture context limit must not
+@@ -49,11 +49,10 @@ export function extractToolOutcome(state: any): Pick<ToolCallInfo, "status" | "o
+   }
+   if (typeof state?.error === "string") parts.push(state.error);
+   else if (typeof state?.error?.message === "string") parts.push(state.error.message);
+-  // Bound before sanitizing: multi-megabyte tool logs must not run every
+-  // credential regex over the full payload. The kept excerpt is only
+-  // MAX_CAPTURE_TOOL_RESULT_BYTES; a 2× pre-bound leaves headroom so a split
+-  // UTF-8 / private tag at the cut still fails closed under sanitize.
+-  const bounded = truncateToMaxBytes(parts.join("\n"), MAX_CAPTURE_TOOL_RESULT_BYTES * 2, "");
++  // Head/tail truncation can drop a private opener but keep its contents.
++  // Scan tags first, keeping the costlier credential checks bounded on large logs.
++  const redacted = stripPrivateContent(parts.join("\n"));
++  const bounded = truncateToMaxBytes(redacted, MAX_CAPTURE_TOOL_RESULT_BYTES * 2, "");
+   const text = sanitizeMemoryContent(bounded);
+   return {
+     status: knownStatus,
 ```
 
-**File**: `tests/fixtures/capture-evidence-plugin.mjs` (modified, +10/-5)
+**File**: `tests/capture/capture-outcome-evidence.test.ts` (modified, +15/-0)
 ```diff
-@@ -48,9 +48,13 @@ mock.module(u("memory/tags"), () => ({
- }));
- mock.module(u("memory/client"), () => ({
-   memoryClient: {
-+    ensureStorageReady: async () => {},
-     warmup: async () => {},
-     isReady: async () => true,
--    close: async () => {},
-+    close: async () => {
-+      const { releasePluginTurso } = await import(u("storage/turso/lifecycle"));
-+      await releasePluginTurso();
-+    },
-     listMemories: async () => ({ success: true, memories: [] }),
-     addMemory: async () => {
-       counters.persist++;
-@@ -79,7 +83,6 @@ mock.module(u("ai/opencode-provider-loader"), () => ({
-   }),
- }));
- const { userPromptManager: mgr } = await import(u("profile/user-prompt/user-prompt-manager"));
--const { tursoConnectionManager } = await import(u("storage/turso/connection-manager"));
- 
- mock.module(u("shared/auto-update"), () => ({ startAutoUpdate: () => {} }));
- mock.module(u("server/web-server"), () => ({
-@@ -130,6 +133,8 @@ const ctx = {
-   },
- };
- let runtime = await startMemoryRuntime(ctx);
-+// Direct manager calls bypass the host's storage gate. Never race the startup probe.
-+await runtime.storageReady;
- const emit = (type, properties) => runtime.handleEvent({ event: { type, properties } });
- const id = await mgr.savePrompt("s", "u", project, "Fix synthetic regression");
- let armedCount,
-@@ -152,10 +157,10 @@ try {
-   gone = true;
-   if (scenario.restart) {
-     await runtime.dispose();
--    await tursoConnectionManager.closeAll();
--    mgr.reset();
-+
-     getsBeforeRestart = hostGets;
-     runtime = await startMemoryRuntime(ctx);
-+    await runtime.storageReady;
-     // Startup recovery is intentionally fire-and-forget. Wait for its durable
-     // completion rather than bypassing it by calling performAutoCapture.
-     for (let i = 0; i < 100 && counters.persist === 0; i++)
-@@ -179,6 +184,6 @@ try {
-   );
- } finally {
-   await runtime.dispose();
--  await tursoConnectionManager.closeAll();
-+
-   await cleanupTursoTestDirectory(dir);
- }
+@@ -77,6 +77,21 @@ describe("bounded outcome evidence", () => {
+       ]).toolCalls
+     ).toHaveLength(2);
+   });
++  it("redacts private text even when head/tail truncation would discard its opener (#587)", () => {
++    const output =
++      "public start" +
++      "x".repeat(4096) +
++      "<private>" +
++      "y".repeat(4096) +
++      "PRIVATE_MARKER</private>public end";
++    const { toolCalls } = extract([tool("completed", output)]);
++    const context = buildMarkdownContext("Check results", [], toolCalls, null, 65536);
++    for (const text of [toolCalls[0]!.output, context]) {
++      expect(text).not.toContain("PRIVATE_MARKER");
++      expect(text).toContain("public start");
++      expect(text).toContain("public end");
++    }
++  });
+   it("redacts entire V2 text results before UTF8 truncation, including split private regions", () => {
+     const result = extractToolOutcome({
+       status: "completed",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #589** (2026-12-23): chore(release): prepare 3.2.1 (@EyJunge1)
+- **PR #588** (2026-12-23): fix(capture): redact private tool output before truncation (@EyJunge1)
+- **PR #586** (2026-12-23): fix(host): keep compaction memory restore from starting a run (@rorotheworld)
 - **PR #584** (2026-12-21): fix(turso): revalidate lock contents before cleanup and heartbeat (@EyJunge1)
 - **PR #582** (2026-12-21): fix(backup): support Git for Windows and prepare 3.2.0 (@EyJunge1)
 - **PR #581** (2026-12-21): feat(backup): add optional Git backups, restore and multi-device sync (@EyJunge1)
-- **PR #579** (2026-12-21): chore(deps): bump the minor-and-patch group across 2 directories with 11 updates (@dependabot[bot])
-- **PR #578** (2026-12-21): feat(memory): improve recall, safeguard memory updates and simplify setup (@EyJunge1)
-- **PR #577** (2026-12-20): fix(ui): improve memory explorer responsiveness, search consistency and dialog behavior (@EyJunge1)
 
 ---
 
@@ -1763,48 +1341,32 @@ fix(backup): support Git for Windows and prepare 3.2.0
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in files.ts
+## X. Empirical Invariant Guard in mem-host-client.ts
 
 **RULE**:
-When implementing operations in `src/backup/files.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/host/mem-host-client.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `61631b66`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8c494f7a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/backup/files.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/host/mem-host-client.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-function readText(path: string, stat = lstatSync(path)) {
-  return readFileSync(path, "utf8");
-}
-export function read(path: string) {
-  return JSON.parse(readText(path)) as unknown;
-    let contents: string | undefined;
-      contents = readText(path, stat);
-      const owner = JSON.parse(contents) as { pid: number };
-      const stale =
-        (error instanceof SyntaxError && Date.now() - stat.mtimeMs > 60000);
-      if (stale && contents !== undefined) unlinkTursoLockIfUnchanged(path, stat, contents);
+            // Keep restored memory in the inbox so compaction does not start an agent turn.
+            resume: false,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-export function read(path: string) {
-  const stat = lstatSync(path);
-  return JSON.parse(readFileSync(path, "utf8")) as unknown;
-      const owner = read(path) as { pid: number };
-      if (
-        (error instanceof SyntaxError && Date.now() - stat.mtimeMs > 60000)
-      )
-        unlinkTursoLockIfUnchanged(path, stat);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `61631b66` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8c494f7a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

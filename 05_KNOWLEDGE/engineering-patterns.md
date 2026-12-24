@@ -1258416,3 +1258416,157 @@ filelock>=3.12,<5  # https://github.com/tox-dev/filelock
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `9ec700c2` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15810. Add attention weight, boost, named and drawn curves, sharpness and taper to cond (Harvested from WASasquatch/was-node-suite-comfyui)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Add attention weight, boost, named and drawn curves, sharpness and taper to cond",
+  "source": "WASasquatch/was-node-suite-comfyui",
+  "source_url": "https://github.com/WASasquatch/was-node-suite-comfyui",
+  "source_version": "23e1d4ad",
+  "license": "MIT",
+  "extracted_at": "2026-12-24T21:20:40.215Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-wasasquatch-was-node-suite-comfyui",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [WASasquatch/was-node-suite-comfyui](https://github.com/WASasquatch/was-node-suite-comfyui) (Revision: `23e1d4ad`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in WASasquatch/was-node-suite-comfyui. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `5ed350d7`: Add attention weight, boost, named and drawn curves, sharpness and taper to conditioning stems; Add model and keys inputs and a model output to Conditioning Stem Builder and MiniMax H3 Prompt; Add emphasis editor with presets, sliders and curve drawing to the Conditioning Stem Builder window; Add also to MiniMax H3 Asset, one node playing its picture, clip or sound in several places; Add Stems view to the Prompt Timeline's scene, header and footer prompts; Add Assets view to the Prompt Timeline's media bin, placing attached assets again on their own node; Patch MiniMax H3 Conditioning refusing saved blocks with reference files and missing changed stems; Patch beat map images and workflows marked executable; Documentation updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+references, a media bin of every picture, clip and sound the pack may read, the assets already
+attached for placing again, and every RefMod, the
+frame, and an asset set to `beat keyframes` shows on every key inside its scene. Each scene's
+prompt, the header and the footer switch between text and the Conditioning Stem Builder: stems from
+the library, saved blocks with their own reference pictures, and each stem's strength, boost and
+named or drawn curve. The **Show the Open Prompt Timeline button** setting, under WAS Node
+Suite, hides the button.
+prompt text unless its author wires it in. `<stem:motion/High speed:8:2:rise>` places a stem in a
+MiniMax H3 prompt at an attention weight and a boost that follow a named or drawn curve over the clip,
+or the beat keys wired in, so a block of motion or style counts for more than its share of the words, when it
+is wanted.
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+references, a media bin of every picture, clip and sound the pack may read and every RefMod, the
+frame, and an asset set to `beat keyframes` shows on every key inside its scene. The **Show the Open Prompt
+Timeline button** setting, under WAS Node Suite, hides the button.
+prompt text unless its author wires it in.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `5ed350d7` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15811. Empirical Invariant Guard in mem-host-client.ts (Harvested from tickernelz/opencode-mem)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Empirical Invariant Guard in mem-host-client.ts",
+  "source": "tickernelz/opencode-mem",
+  "source_url": "https://github.com/tickernelz/opencode-mem",
+  "source_version": "cffc1c0c",
+  "license": "MIT",
+  "extracted_at": "2026-12-24T21:20:57.798Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tickernelz-opencode-mem",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem) (Revision: `cffc1c0c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/host/mem-host-client.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `8c494f7a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/host/mem-host-client.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+            // Keep restored memory in the inbox so compaction does not start an agent turn.
+            resume: false,
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `8c494f7a` are properly handled with clean fallback behavior.

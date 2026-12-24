@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T21:08:43.643Z",
+  "updated_at": "2026-12-24T21:21:36.660Z",
   "stats": {
-    "total_discovered": 22585,
-    "approved_pending_harvest": 21482,
+    "total_discovered": 22595,
+    "approved_pending_harvest": 21492,
     "harvested_count": 0,
     "rejected_count": 1103,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21420,
+      "COMMUNITY_AND_EXPERT": 21430,
       "OFFICIAL_DOCUMENTATION": 686,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -489181,6 +489181,226 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
         "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-77CD99F4E377": {
+      "id": "SRC-77CD99F4E377",
+      "url": "https://github.com/WASasquatch/was-node-suite-comfyui",
+      "title": "https://github.com/WASasquatch/was-node-suite-comfyui",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T21:21:34.660Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wasasquatch-was-node-suite-comfyui-learnings.md",
+        "fileName": "wasasquatch-was-node-suite-comfyui-learnings.md"
+      }
+    },
+    "SRC-9E654DFB7B88": {
+      "id": "SRC-9E654DFB7B88",
+      "url": "https://github.com/fblissjr/ComfyUI-h3-explorations",
+      "title": "https://github.com/fblissjr/ComfyUI-h3-explorations",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T21:21:34.917Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wasasquatch-was-node-suite-comfyui-learnings.md",
+        "fileName": "wasasquatch-was-node-suite-comfyui-learnings.md"
+      }
+    },
+    "SRC-94D0BC86BC91": {
+      "id": "SRC-94D0BC86BC91",
+      "url": "https://img.shields.io/badge/ComfyUI-Custom_Node-blue",
+      "title": "https://img.shields.io/badge/ComfyUI-Custom_Node-blue",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T21:21:35.157Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wasasquatch-was-node-suite-comfyui-learnings.md",
+        "fileName": "wasasquatch-was-node-suite-comfyui-learnings.md"
+      }
+    },
+    "SRC-45D6CE01666B": {
+      "id": "SRC-45D6CE01666B",
+      "url": "https://img.shields.io/badge/Open_Manager-Compatible-yellow",
+      "title": "https://img.shields.io/badge/Open_Manager-Compatible-yellow",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T21:21:35.351Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wasasquatch-was-node-suite-comfyui-learnings.md",
+        "fileName": "wasasquatch-was-node-suite-comfyui-learnings.md"
+      }
+    },
+    "SRC-2539E928CA79": {
+      "id": "SRC-2539E928CA79",
+      "url": "https://github.com/WASasquatch/open-manager-comfyui",
+      "title": "https://github.com/WASasquatch/open-manager-comfyui",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T21:21:35.540Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wasasquatch-was-node-suite-comfyui-learnings.md",
+        "fileName": "wasasquatch-was-node-suite-comfyui-learnings.md"
+      }
+    },
+    "SRC-7E4EDBFDD514": {
+      "id": "SRC-7E4EDBFDD514",
+      "url": "https://img.shields.io/badge/Discord-Open_Nodes-5865F2?logo=discord&logoColor=white",
+      "title": "https://img.shields.io/badge/Discord-Open_Nodes-5865F2?logo=discord&logoColor=white",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T21:21:35.847Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wasasquatch-was-node-suite-comfyui-learnings.md",
+        "fileName": "wasasquatch-was-node-suite-comfyui-learnings.md"
+      }
+    },
+    "SRC-AF3DBCFF5A51": {
+      "id": "SRC-AF3DBCFF5A51",
+      "url": "https://discord.gg/y7FRDaNNun",
+      "title": "https://discord.gg/y7FRDaNNun",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T21:21:36.053Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wasasquatch-was-node-suite-comfyui-learnings.md",
+        "fileName": "wasasquatch-was-node-suite-comfyui-learnings.md"
+      }
+    },
+    "SRC-8C7CEA90D289": {
+      "id": "SRC-8C7CEA90D289",
+      "url": "https://img.shields.io/badge/Donate-PayPal-blue.svg",
+      "title": "https://img.shields.io/badge/Donate-PayPal-blue.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T21:21:36.271Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wasasquatch-was-node-suite-comfyui-learnings.md",
+        "fileName": "wasasquatch-was-node-suite-comfyui-learnings.md"
+      }
+    },
+    "SRC-683D96FFEA37": {
+      "id": "SRC-683D96FFEA37",
+      "url": "https://paypal.me/ThompsonJordan?country.x=US&locale.x=en_US",
+      "title": "https://paypal.me/ThompsonJordan?country.x=US&locale.x=en_US",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T21:21:36.464Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wasasquatch-was-node-suite-comfyui-learnings.md",
+        "fileName": "wasasquatch-was-node-suite-comfyui-learnings.md"
+      }
+    },
+    "SRC-685D8DED4218": {
+      "id": "SRC-685D8DED4218",
+      "url": "https://github.com/WASasquatch/was-node-suite-comfyui.git",
+      "title": "https://github.com/WASasquatch/was-node-suite-comfyui.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T21:21:36.660Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wasasquatch-was-node-suite-comfyui-learnings.md",
+        "fileName": "wasasquatch-was-node-suite-comfyui-learnings.md"
       }
     }
   }

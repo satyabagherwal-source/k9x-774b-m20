@@ -21667,3 +21667,7 @@
 | `CYCLE-20261224-ZJ9V` | `2026-12-24T21:07:59.443Z` | `react/react-native-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15808` | Yes (`c677ef68...`) |
 | `CYCLE-20261224-ZNX0` | `2026-12-24T21:08:05.460Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15809` | Yes (`2bba00fb...`) |
 | `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T21:08:38.296Z` | `necolas-react-native-web` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-4B1EED4C` [Domain H] | Yes (`3f9c2717...`) |
+| `CYCLE-20261224-FUZH` | `2026-12-24T21:20:41.117Z` | `WASasquatch/was-node-suite-comfyui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15810` | Yes (`5e990fea...`) |
+| `CYCLE-20261224-FXCI` | `2026-12-24T21:20:44.178Z` | `canberkkkkkk/ema-lightning` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-canberkkkkkk-ema-lightning-learnings.md` | Yes (`571dd7d1...`) |
+| `CYCLE-20261224-G8KR` | `2026-12-24T21:20:58.731Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15811` | Yes (`3a6e0b28...`) |
+| `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T21:21:34.554Z` | `wasasquatch-was-node-suite-comfyui` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-9AD56A3C` [Domain H] | Yes (`3f8a3389...`) |
