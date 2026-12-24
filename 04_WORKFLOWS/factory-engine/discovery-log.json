@@ -24958,5 +24958,20 @@
     "downloads": 802,
     "qualityScore": 2522,
     "discoveredAt": "2026-12-24T15:28:15.976Z"
+  },
+  {
+    "name": "mirabase",
+    "fullName": "mirabase/mirabase",
+    "url": "https://github.com/mirabase/mirabase",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Give your agents precise context. Mirabase is an open-source context system for AI agents, the Agentic Dropbox: files in, context out. The Context Compiler turns versioned files, searchable knowledge and long-term memory into one cited, token-budgeted context pack per task. One Space shared by Claude Code, Codex, Cursor and any MCP client.",
+    "stars": 1420,
+    "forks": 93,
+    "openIssues": 80,
+    "language": "TypeScript",
+    "qualityScore": 1048,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-24T19:33:33.957Z"
   }
 ]

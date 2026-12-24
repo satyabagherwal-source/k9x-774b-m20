@@ -6200,3 +6200,7 @@ https://github.com/TencentCloud/Octop
 # --- Automatically Discovered by AI Scout Engine [2026-12-24T15:30:23.843Z] ---
 # [HUGGINGFACE-AI-MODELS] FermionResearch/Neutrino-2 (2522 score) - Verified Hugging Face Model: FermionResearch/Neutrino-2 (172 likes, 802 download
 https://huggingface.co/FermionResearch/Neutrino-2
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-24T19:36:57.920Z] ---
+# [AI-AGENTS] mirabase/mirabase (1048 score) - Give your agents precise context. Mirabase is an open-source context system for 
+https://github.com/mirabase/mirabase

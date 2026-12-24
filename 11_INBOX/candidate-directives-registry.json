@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T19:24:15.416Z",
+  "last_updated": "2026-12-24T19:37:32.586Z",
   "directives": [
     {
       "id": "CD-001",
@@ -187179,6 +187179,59 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-24",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-QNG5",
+      "directive_title": "read PDFs with unpdf 3 and e-mail with postal-mime 4",
+      "source_repo": "mirabase/mirabase",
+      "source_commit": "81960ffa",
+      "staged_file": "11_INBOX/candidate-directives/CD-QNG5-read-pdfs-with-unpdf-3-and-e-mail-with-postal-mime-4.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-R7VT",
+      "directive_title": "Empirical Invariant Guard in deploy-site.yml",
+      "source_repo": "onejs-one-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-R7VT-empirical-invariant-guard-in-deploy-site-yml.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-R11M",
+      "directive_title": "[MOD-22163] Fix prefix and contains queries missing terms after GC removes a ter",
+      "source_repo": "RediSearch/RediSearch",
+      "source_commit": "578cfabd",
+      "staged_file": "11_INBOX/candidate-directives/CD-R11M-mod-22163-fix-prefix-and-contains-queries-missing-terms-after-gc-removes-a-ter.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-R5F4",
+      "directive_title": "build: read PDFs with unpdf 3 and e-mail with postal-mime 4",
+      "source_repo": "mirabase-mirabase-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-R5F4-build-read-pdfs-with-unpdf-3-and-e-mail-with-postal-mime-4.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-F2274E",
+      "directive_title": "Empirical Invariant Guard in deploy-site.yml",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "onejs-one",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F2274E-empirical-invariant-guard-in-deploy-site.md",
+      "staged_date": "2026-12-24"
     }
   ]
 }

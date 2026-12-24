@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source**: github ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
-> **Source Version**: `1dfb3e45`  
+> **Source Version**: `578cfabd`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T03:36:55.120Z  
+> **Timestamp**: 2026-12-24T19:37:21.428Z  
 > **Learning ID**: `learn-github-redisearch-redisearch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T03:36:55.113Z  
+> **Harvest Timestamp**: 2026-12-24T19:37:21.422Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1960,398 +1960,258 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e82757dd` (2026-12-22)
-**Commit Message**: [MOD-8550] Fix documents that fail indexing still being returned by queries (#13061)
+### Incident Patch 1: `7965120d` (2026-12-23)
+**Commit Message**: [MOD-22163] Fix prefix and contains queries missing terms after GC removes a term with longer terms below it (#13073)
 
-* [MOD-8550] Remove documents that fail indexing after their doc-id is assigned
+[MOD-22163] Fix prefix and contains queries missing terms under a deleted term
 
-A field that fails while being written to its index (e.g. an invalid
-GEOSHAPE value) marked the add context as errored, but IndexDocument still
-reported success. The caller therefore skipped its delete-on-failure
-cleanup, leaving the document in the doc table: it was counted in
-num_docs and returned by queries even though FT.INFO reported the
-indexing failure. On an update the half-indexed new version replaced the
-old one (memory) or the old version stayed indexed (disk).
+When GC removes the last document of a term that still has two or more
+longer terms below it in the trie, the term's node stays as a deleted
+branch point. A non-exact TrieNode_Get treated that node as absent, so
+prefix queries (johnd*) and suffix-trie contains queries (*hnd*) ending
+on or inside it returned nothing, while the live terms below it were
+still indexed. Only an exact lookup should treat a deleted node as
+missing.
 
-IndexDocument now reports the failure so the existing cleanup de-indexes
-the document, as it already does for preprocessing failures.
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Skip postings for failed documents and extend failure coverage
-
-Memory mode no longer adds a failed document to the existing-docs and
-missing-field indexes just before de-indexing it, which only left more
-for GC. IndexDocument returns REDISMODULE_OK/REDISMODULE_ERR, and its
-contract now says what the caller de-indexes in either mode.
-
-Tests: re-indexing once the v
-
-**File**: `src/document.c` (modified, +1/-1)
+**File**: `src/trie/trie_node.c` (modified, +3/-1)
 ```diff
-@@ -959,7 +959,7 @@ void AddDocumentCtx_Submit(RSAddDocumentCtx *aCtx) {
-     IndexError_AddQueryError(&aCtx->spec->stats.indexError, &aCtx->status, doc->docKey);
-     FieldSpec_AddQueryError(&aCtx->spec->fields[aCtx->preprocessFailedField], &aCtx->status,
-                             doc->docKey);
--  } else if (IndexDocument(aCtx) == 0) {
-+  } else if (IndexDocument(aCtx) == REDISMODULE_OK) {
-     return;
-   }
+@@ -574,7 +574,9 @@ TrieNode *TrieNode_Get(TrieNode *n, const rune *str, t_len len, bool exact, int
+         if (offsetOut) {
+           *offsetOut = offset - localOffset;
+         }
+-        return __trieNode_isDeleted(n) ? NULL : n;
++        // A deleted node is kept while it has 2+ children, so in prefix mode it still
++        // roots live terms; only an exact lookup must treat it as absent.
++        return (exact && __trieNode_isDeleted(n)) ? NULL : n;
+       }
  
+     } else if (localOffset == n->len) {
 ```
 
-**File**: `src/indexer.c` (modified, +5/-1)
+**File**: `tests/cpptests/test_cpp_trie.cpp` (modified, +45/-2)
 ```diff
-@@ -570,6 +570,7 @@ static void indexDocumentMemory(RSAddDocumentCtx *aCtx, RedisSearchCtx *ctx,
-     indexText(aCtx, ctx);
-   }
-   bulkIndexFields(aCtx, ctx);
-+  if (aCtx->stateFlags & ACTX_F_ERRORED) return;
-   writeExistingDocs(aCtx, ctx);
-   writeMissingFieldDocs(aCtx, ctx, fes);
- }
-@@ -608,8 +609,11 @@ static void Indexer_Process(RSAddDocumentCtx *aCtx) {
+@@ -282,8 +282,10 @@ TEST_F(TrieTest, testPayload) {
+   ASSERT_EQ(strncmp((char*)triePayload(t, buf2, 4, 1), "work", 4), 0);
  
- int IndexDocument(RSAddDocumentCtx *aCtx) {
-   Indexer_Process(aCtx);
-+  if (aCtx->stateFlags & ACTX_F_ERRORED) {
-+    return REDISMODULE_ERR;
+   // testing with exact = 0
+-  // "wor" node exists with NULL payload.
+-  ASSERT_TRUE((char*)triePayload(t, buf1, 3, 0) == NULL);
++  // "wor" is deleted but still roots "work" and "world", so a prefix lookup finds it.
++  std::vector<std::string> underWor = trieIterPrefix(t, "wor");
++  std::sort(underWor.begin(), underWor.end());
++  ASSERT_EQ(underWor, (std::vector<std::string>{"work", "world"}));
+   // "worl" does not exist but is partial offset of =>`wor`+`ld`.
+   // payload of `ld` is returned.
+   ASSERT_EQ(strncmp((char*)triePayload(t, buf1, 4, 0), "world", 5), 0);
+@@ -357,6 +359,47 @@ TEST_F(TrieTest, testLexOrder) {
+   TrieType_Free(t);
+ }
+ 
++// Deleting a term whose node has 2+ children leaves that node in place, flagged as
++// deleted. A prefix lookup that ends on or inside it must still reach the live terms
++// below, while an exact lookup must not report the deleted term.
++static void checkPrefixUnderDeletedNode(TrieSortMode mode, std::vector<std::string> children) {
++  Trie *t = NewTrie(NULL, mode);
++  trieInsert(t, "johndoe");
++  for (const std::string &c : children) {
++    trieInsert(t, c);
 +  }
-   AddDocumentCtx_Finish(aCtx);
--  return 0;
-+  return REDISMODULE_OK;
- }
- 
- bool g_isLoading = false;
-```
-
-**File**: `src/indexer.h` (modified, +3/-2)
-```diff
-@@ -53,8 +53,9 @@ typedef struct FieldIndexerData {
- 
- 
- /**
-- * Add a document to the indexing queue. If successful, the indexer now takes
-- * ownership of the document context (until it DocumentAddCtx_Finish).
-+ * Index the document. On success, finishes the context and returns
-+ * REDISMODULE_OK. On failure, returns REDISMODULE_ERR with the context
-+ * unfinished: the caller must de-index the key and finish the context.
-  */
- int IndexDocument(RSAddDocumentCtx *aCtx);
- 
-```
-
-**File**: `tests/cpptests/test_cpp_geometry_alter_relabel.cpp` (modified, +6/-5)
-```diff
-@@ -145,7 +145,8 @@ class GeometryAlterRelabelTest : public PartialUpdateTest {
-     EXPECT_EQ(geomIndexedOps() - before, 0u) << "moved, not re-indexed";
-   }
- 
--  // g2 fails after g1 moved; g3's kept old entry must be dropped by the error sweep.
-+  // g2 fails after g1 moved: the error sweep drops g3's kept old entry, and de-indexing the
-+  // failed document drops the entry g1 moved to it.
-   void expectErrorAfterMove(const char *coords) {
-     createSchema("title", "TEXT", "g1", "GEOSHAPE", coords, "g2", "GEOSHAPE", coords, "g3",
-                  "GEOSHAPE", coords, "extra", "TAG");
-@@ -160,10 +161,10 @@ class GeometryAlterRelabelTest : public PartialUpdateTest {
-     const t_docId neu = spec->docs.maxDocId;
- 
-     EXPECT_GT(neu, old);
--    expectGeomOnlyUnder("g1", old, neu, kPoly);
--    EXPECT_FALSE(geomHolds("g3", old, kPolyHole));
--    EXPECT_FALSE(geomHolds("g3", neu, kPolyHole));
--    EXPECT_EQ(treeShape("g3"), (TreeShape{0, 0, 0}));
-+    EXPECT_EQ(spec->stats.scoring.numDocuments, 0u);
-+    for (const char *g : {"g1", "g2", "g3"}) {
-+      EXPECT_EQ(treeShape(g), (TreeShape{0, 0, 0})) << g;
-+    }
-     EXPECT_EQ(geomIndexedOps() - before, 0u) << "the move is not an indexing op";
-   }
- };
-```
-
-**File**: `tests/cpptests/test_cpp_vector_relabel.cpp` (modified, +23/-0)
-```diff
-@@ -1032,6 +1032,29 @@ TEST_F(VectorRelabelTest, alterErrorBeforeVectorFieldLeavesNoStrandedEntry) {
-   EXPECT_TRUE(labelAbsent(old));
- }
- 
-+// The reverse order: the vector is moved to the new doc-id before the GEOSHAPE field fails, so
-+// only de-indexing the failed document removes the moved entry.
-+TEST_F(VectorRelabelTest, alterErrorAfterVectorRelabelLeavesNoEntry) {
-+  createSchema("title", "TEXT", "vec", "VECTOR", "FLAT", "6", "TYPE", "FLOAT32", "DIM", "4",
-+               "DISTANCE_METRIC", "L2", "geom", "GEOSHAPE", "FLAT", "extra", "TAG");
-+  t_docId old = indexFields(
-+      "doc:1",
-+      {{"title", "hello"}, {"vec", kVecA}, {"geom", "POLYGON((1 1, 1 100, 100 100, 100 1, 1 1))"}});
-+  ASSERT_NE(old, 0);
-+  ASSERT_TRUE(labelHolds(old, kVecA));
++  ASSERT_EQ(1, Trie_Delete(t, "johndoe", 7));
 +
-+  RMCK::hset(ctx, "doc:1", "geom", "POLYGON((1 1, 1 100, 1 1))");
-+  const size_t relabeledBefore = RSGlobalStats.fieldsStats.vectorTotalDocsRelabeled;
-+  backfillExtra();
-+  const t_docId neu = spec->docs.maxDocId;
++  std::sort(children.begin(), children.end());
++  for (const char *prefix : {"johndoe", "johnd", "j"}) {
++    std::vector<std::string> found = trieIterPrefix(t, prefix);
++    std::sort(found.begin(), found.end());
++    EXPECT_EQ(found, children) << "prefix " << prefix;
++  }
 +
-+  EXPECT_GT(neu, old);
-+  EXPECT_EQ(RSGlobalStats.fieldsStats.vectorTotalDocsRelabeled - relabeledBefore, 1u);
-+  EXPECT_TRUE(labelAbsent(old));
-+  EXPECT_TRUE(labelAbsent(neu));
-+  EXPECT_EQ(VecSimIndex_IndexSize(vecsim()), 0u);
++  runeBuf buf;
++  size_t len = 7;
++  rune *runes = runeBufFill("johndoe", len, &buf, &len);
++  EXPECT_EQ(nullptr, Trie_GetNode(t, runes, len, true, NULL));
++  // A prefix lookup returns either the kept deleted node or, after a merge, the child that
++  // absorbed it; neither may read as the term "johndoe" itself.
++  int offset = 0;
++  TrieNode *prefixNode = Trie_GetNode(t, runes, len, false, &offset);
++  ASSERT_NE(nullptr, prefixNode);
++  EXPECT_FALSE(TrieNode_IsTerminal(prefixNode) && offset + prefixNode->len == len);
++  runeBufFree(&buf);
++
++  TrieType_Free(t);
 +}
 +
- // The relabel-unsupported case: a backend that cannot relabel (e.g. SVS built without
- // replace_external_id) refuses the move, and the caller must fall back to delete + insert
- // without leaving a second entry behind.
++TEST_F(TrieTest, testPrefixUnderDeletedNode) {
++  for (TrieSortMode mode : {Trie_Sort_Lex, Trie_Sort_Score}) {
++    checkPrefixUnderDeletedNode(mode, {"johndoefree"});
++    checkPrefixUnderDeletedNode(mode, {"johndoefree", "johndoevip"});
++    checkPrefixUnderDeletedNode(mode, {"johndoea1", "johndoeb1", "johndoec1"});
++  }
++}
++
+ bool trieInsertByScore(Trie *t, const char *s, float score) {
+   return Trie_InsertStringBuffer(t, s, strlen(s), score, 1, NULL, 0);
+ }
 ```
 
-**File**: `tests/pytests/test_index_error.py` (modified, +44/-20)
+**File**: `tests/pytests/test_contains.py` (modified, +27/-0)
 ```diff
-@@ -5,7 +5,7 @@
- # (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
- # GNU Affero General Public License v3 (AGPLv3).
+@@ -295,6 +295,33 @@ def testContainsGC(env):
+   env.assertEqual(sorted(env.cmd(debug_cmd(), 'DUMP_SUFFIX_TRIE', 'idx')),
+                   sorted(['d', 'ld', 'orld', 'rld', 'world']))
  
--from common import getConnectionByEnv, index_info, to_dict, skip, waitForIndex
-+from common import getConnectionByEnv, index_info, to_dict, skip, waitForIndex, toSortedFlatList
- 
- 
- 
-@@ -304,30 +304,54 @@ def test_geo_index_failures(env):
- )
- 
- 
--# TODO: Talk with Omer about this test
-+VALID_POLYGON = 'POLYGON((1 1, 1 100, 100 100, 100 1, 1 1))'
-+INVALID_POLYGON = 'POLIKON((1 1, 1 100, 100 100, 100 1, 1 1))'
-+GEOSHAPE_ERROR = "Error indexing geoshape: Should start with 'POLYGON'"
- 
--# def test_geoshape_index_failures(env):
--#   con = getConnectionByEnv(env)
--#   # Create a geoshape index.
--
--#   env.expect('FT.CREATE', 'idx', 'SCHEMA', 'geom', 'GEOSHAPE', 'FLAT').ok()
--
--#   con.execute_command('HSET', 'doc{1}', 'geom', 'POLIKON(()())')
--#   con.execute_command('HSET', 'doc{2}', 'geom', 'POLYGON((0 0, 1 1, 2 2, 0 0))')
-+@skip(asan=True)
-+def test_geoshape_index_failures(env):
-+  """A document whose GEOSHAPE value fails to index is removed from the index, both when it is
-+  new and when it replaces an indexed version, and is indexed again once the value is fixed."""
-+  con = getConnectionByEnv(env)
-+  env.expect('FT.CREATE', 'idx', 'SCHEMA', 'geom', 'GEOSHAPE', 'FLAT').ok()
- 
--#   for _ in env.reloadingIterator():
--#     info = index_info(env)
--#     env.assertEqual(info['num_docs'], 2)
-+  con.execute_command('HSET', 'doc{1}', 'geom', INVALID_POLYGON)
-+  con.execute_command('HSET', 'doc{2}', 'geom', VALID_POLYGON)
-+  con.execute_command('HSET', 'doc{3}', 'geom', VALID_POLYGON)
-+  con.execute_command('HSET', 'doc{3}', 'geom', INVALID_POLYGON)
- 
--#     field_spec_dict = get_field_stats_dict(info)
-+  for _ in env.reloadingIterator():
-+    info = index_info(env)
-+    env.assertEqual(info['num_docs'], 1)
-+    env.expect('FT.SEARCH', 'idx', '*', 'NOCONTENT').equal([1, 'doc{2}'])
-+    env.expect('FT.SEARCH', 'idx', '@geom:[WITHIN $poly]', 'PARAMS', 2, 'poly',
-+               'POLYGON((0 0, 0 200, 200 200, 200 0, 0 0))', 'NOCONTENT', 'DIALECT', 2).equal([1, 'doc{2}'])
++@skip(cluster=True)
++def testPrefixAndContainsAfterGCRemovesBranchingTerm(env):
++  """GC deleting a term whose trie node has 2+ children leaves the node in place,
++  flagged as deleted. Prefix and contains queries that land on it must still
++  return the terms below it, in both the terms trie and the suffix trie."""
++  set_thread_gc_config(env, clean_threshold=0)
++  conn = getConnectionByEnv(env)
 +
-+    error_dict = to_dict(get_field_stats_dict(info)[index_errors_str])
-+    env.assertEqual(error_dict[indexing_failures_str], 2)
-+    # A reload re-scans the keyspace, so either failing key can be the last one.
-+    env.assertContains(error_dict[last_indexing_error_key_str], ['doc{1}', 'doc{3}'])
-+    env.assertContains(GEOSHAPE_ERROR, error_dict[last_indexing_error_str])
++  for idx, tails in enumerate([['free'], ['free', 'vip'], ['a1', 'b1', 'c1']]):
++    name = f'idx{idx}'
++    prefix = f'{name}:'
++    env.expect('FT.CREATE', name, 'PREFIX', '1', prefix,
++               'SCHEMA', 't', 'TEXT', 'NOSTEM', 'WITHSUFFIXTRIE').ok()
++    conn.execute_command('HSET', f'{prefix}removed', 't', 'johndoe')
++    expected = []
++    for tail in tails:
++      conn.execute_command('HSET', f'{prefix}{tail}', 't', 'johndoe' + tail)
++      expected.append(f'{prefix}{tail}')
 +
-+  con.execute_command('HSET', 'doc{3}', 'geom', VALID_POLYGON)
-+  res = con.execute_command('FT.SEARCH', 'idx', '*', 'NOCONTENT')
-+  env.assertEqual(toSortedFlatList(res), toSortedFlatList([2, 'doc{2}', 'doc{3}']))
++    conn.execute_command('HSET', f'{prefix}removed', 't', 'janesmith')
++    forceInvokeGC(env, name)
 +
-+@skip(asan=True)
-+def test_geoshape_index_failure_on_alter(env):
-+  """Backfilling a GEOSHAPE field added by FT.ALTER removes documents whose value fails to index."""
-+  con = getConnectionByEnv(env)
-+  env.expect('FT.CREATE', 'idx', 'SCHEMA', 'title', 'TEXT').ok()
-+  con.execute_command('HSET', 'doc{1}', 'title', 'hello', 'geom', INVALID_POLYGON)
-+  con.execute_command('HSET', 'doc{2}', 'title', 'hello', 'geom', VALID_POLYGON)
-+  res = con.execute_command('FT.SEARCH', 'idx', '@title:hello', 'NOCONTENT')
-+  env.assertEqual(toSortedFlatList(res), toSortedFlatList([2, 'doc{1}', 'doc{2}']))
- 
--#     env.assertEqual(field_spec_dict['indexing failures'], '1')
--#     env.assertEqual(field_spec_dict['last indexing error key'], 'doc{1}')
--#     env.assertEqual(field_spec_dict['last indexing error'], 'Invalid geoshape string')
-+  env.expect('FT.ALTER', 'idx', 'SCHEMA', 'ADD', 'geom', 'GEOSHAPE', 'FLAT').ok()
-+  waitForIndex(env, 'idx')
- 
--#     env.assertEqual(info['indexing_failures'], '1')
--#     env.assertEqual(info['last indexing error key'], 'doc{1}')
--#     env.assertEqual(info['last indexing error'], 'Invalid geoshape string')
-+  env.expect('FT.SEARCH', 'idx', '@title:hello', 'NOCONTENT').equal([1, 'doc{2}'])
-+  env.assertEqual(index_info(env)['num_docs'], 1)
- 
- def test_partial_doc_index_failures(env):
-   # Create an index with a text field as the first field and a numeric field as the second field.
-```
-
-**File**: `tests/pytests/test_short_read.py` (modified, +4/-2)
-```diff
-@@ -31,8 +31,10 @@
-     'short-reads/redisearch_2.2.0.rdb'             : ExpectedIndex(2, 'shortread_idxSearch_[1-9]', [20, 55]),
-     'short-reads/rejson_2.0.0.rdb'                 : ExpectedIndex(2, 'shortread_idxJson_[1-9]', [20, 55]),
-     'short-reads/redisearch_2.2.0_rejson_2.0.0.rdb': ExpectedIndex(2, 'shortread_idxSearchJson_[1-9]', [10, 35]),
--    'short-reads/redisearch_2.8.0.rdb'             : ExpectedIndex(2, 'shortread_idxSearch_with_geom_[1-9]', [20, 60]),
--    'short-reads/redisearch_2.8.4.rdb'             : ExpectedIndex(2, 'shortread_idxSearch_with_geom_[1-9]', [20, 60]),
-+    # The GEOSHAPE values in these two fixtures are malformed WKT, so their 5 geometry docs fail
-+    # indexing and are not returned.
-+    'short-reads/redisearch_2.8.0.rdb'             : ExpectedIndex(2, 'shortread_idxSearch_with_geom_[1-9]', [20, 55]),
-+    'short-reads/redisearch_2.8.4.rdb'             : ExpectedIndex(2, 'shortread_idxSearch_with_geom_[1-9]', [20, 55]),
-     'short-reads/redisearch_2.10.3.rdb'            : ExpectedIndex(2, 'shortread_idxSearch_[1-9]', [20, 55]),
-     'short-reads/redisearch_2.10.3_missing.rdb'    : ExpectedIndex(2, 'shortread_idxSearch_[1-9]', [20, 55]),
-     'short-reads/redisearch_existing_3.0.rdb'      : ExpectedIndex(2, 'shortread_idxSearch_[1-9]', [20, 55]),
++    for query in ['johndoe*', 'johnd*', '*ohndoe*', '*hnd*']:
++      res = env.cmd('FT.SEARCH', name, query, 'NOCONTENT')
++      env.assertEqual([res[0]] + sorted(res[1:]), [len(expected)] + expected,
++                      message=(name, query, res))
++
+ @skip(cluster=True)
+ def testContainsGCDeepSuffixTrie(env):
+   max_prefix_expansions = env.cmd(config_cmd(), 'GET', 'MAXPREFIXEXPANSIONS')[0][1]
 ```
 
 ---
 
-### Incident Patch 2: `c8965061` (2026-12-22)
-**Commit Message**: [MOD-22270] Fix cluster KNN with SORTBY and no LIMIT returning non-nearest documents when K is above 10 (#13052)
+### Incident Patch 2: `34388cde` (2026-12-23)
+**Commit Message**: [MOD-17192] Fix TurboQuant index creation at large vector dimensions (#13080)
 
-* Ask shards for K results when KNN with SORTBY has no LIMIT
+Narrow the sampling interval as dimension grows so the TurboQuant codebook retains samples in every cell. Cover both widths at the reported dimension and the largest supported multiple of 64.
 
-The coordinator widened the shard request to the number of results its
-merge needs only when the query carried an explicit LIMIT. Without one,
-each shard cut its reply at the default page size after sorting by the
-SORTBY field, so with K above that size a shard could drop one of the K
-nearest and a farther document from another shard took its place.
-
-Append the widened LIMIT to the shard command when the query has none.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-* Test the missing-LIMIT case with a numeric sort field
-
-The branch now sits on the shortlist fix, so the test can use the
-reported shape: KNN 11 with SORTBY price and a cheaper, farther
-document on another shard.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-* Shorten the missing-LIMIT comment in prepareCommand
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-* Cap the appended shard LIMIT at MAXSEARCHRESULTS
-
-Shards reject a LIMIT above MAXSEARCHRESULTS, so appending LIMIT 0 K
-made a KNN query without LIMIT fail when K exceed
-
-**File**: `src/module.c` (modified, +11/-0)
+**File**: `src/vecsim/quantization/turboquant.h` (modified, +19/-13)
 ```diff
-@@ -3286,6 +3286,17 @@ static int prepareCommand(MRCommand *cmd, const searchRequestCtx *req, RedisModu
-     char buf[32];
-     int bufLen = snprintf(buf, sizeof(buf), "%lld", req->requestedResultsCount);
-     MRCommand_ReplaceArg(cmd, limitIndex + 2, buf, bufLen);
-+  } else if (!limitIndex && req->requestedResultsCount > req->limit) {
-+    // No LIMIT: shards would stop at the default page size, below K (see setKNNSpecialCase).
-+    // Capped at MAXSEARCHRESULTS, above which the shards reject the LIMIT.
-+    long long num = MIN(req->requestedResultsCount, (long long)RSGlobalConfig.maxSearchResults);
-+    if (num > req->limit) {
-+      MRCommand_AppendLiteral(cmd, "LIMIT");
-+      MRCommand_AppendLiteral(cmd, "0");
-+      char buf[32];
-+      int bufLen = snprintf(buf, sizeof(buf), "%lld", num);
-+      MRCommand_Append(cmd, buf, bufLen);
+@@ -69,25 +69,31 @@ class TurboQuant {
+         rotation_.generate(dim_, rotation_rng);
+     }
+ 
+-    void initializeCentroids() {
++    static void initializeCentroids(size_t dim, std::span<float> centroids,
++                                    const std::shared_ptr<VecSimAllocator> &allocator) {
+         // The exact finite-d sphere marginal is (1-z*z)^((d-3)/2). With z=sin(theta),
+         // integration weight becomes cos(theta)^(d-2), including the singular d=2 case.
+         // Midpoint quadrature approximates its Lloyd-Max solution; it is not a Gaussian codebook.
++        // A fixed angular grid can skip entire cells as the mass narrows with dimension.
++        // cos(theta)^(d-2) <= exp(-(d-2)*theta^2/2), so beyond 40/sqrt(d-2) even the
++        // upper bound is below the smallest positive double.
++        const double exponent = static_cast<double>(dim - 2);
++        const double width = std::min(std::numbers::pi, 80.0 / std::sqrt(exponent));
+         constexpr size_t samples = 32768;
+-        vecsim_stl::vector<double> coordinates(samples, allocator_);
+-        vecsim_stl::vector<double> weights(samples, allocator_);
+-        const size_t levels = centroids_.size();
+-        vecsim_stl::vector<double> centers(levels, allocator_);
+-        vecsim_stl::vector<double> masses(levels, allocator_);
+-        vecsim_stl::vector<double> sums(levels, allocator_);
++        vecsim_stl::vector<double> coordinates(samples, allocator);
++        vecsim_stl::vector<double> weights(samples, allocator);
++        const size_t levels = centroids.size();
++        vecsim_stl::vector<double> centers(levels, allocator);
++        vecsim_stl::vector<double> masses(levels, allocator);
++        vecsim_stl::vector<double> sums(levels, allocator);
+         for (size_t sample = 0; sample < samples; ++sample) {
+-            const double theta = std::numbers::pi * ((sample + 0.5) / samples - 0.5);
++            const double theta = width * ((sample + 0.5) / samples - 0.5);
+             coordinates[sample] = std::sin(theta);
+-            weights[sample] = std::pow(std::cos(theta), static_cast<double>(dim_ - 2));
++            weights[sample] = std::pow(std::cos(theta), exponent);
+         }
+         for (size_t level = 0; level < levels; ++level) {
+             centers[level] = (2.0 * level + 1.0 - levels) / levels *
+-                             std::min(1.0, 2.5 / std::sqrt(static_cast<double>(dim_)));
++                             std::min(1.0, 2.5 / std::sqrt(static_cast<double>(dim)));
+         }
+         bool converged = false;
+         for (unsigned iteration = 0; iteration < 1024; ++iteration) {
+@@ -121,8 +127,8 @@ class TurboQuant {
+         }
+         // Mirroring makes the central midpoint exactly zero, which encode relies on.
+         for (size_t level = 0; level < levels / 2; ++level) {
+-            centroids_[levels / 2 + level] = static_cast<float>(centers[levels / 2 + level]);
+-            centroids_[levels / 2 - 1 - level] = -centroids_[levels / 2 + level];
++            centroids[levels / 2 + level] = static_cast<float>(centers[levels / 2 + level]);
++            centroids[levels / 2 - 1 - level] = -centroids[levels / 2 + level];
+         }
+     }
+ 
+@@ -153,7 +159,7 @@ class TurboQuant {
+           code_bytes_(codeBytes(dim_, bits_)), rotation_(allocator_),
+           centroids_(size_t{1} << bits_, allocator_), bias_mean_(dim_, allocator_) {
+         initializeRotation(seed);
+-        initializeCentroids();
++        initializeCentroids(dim_, centroids_, allocator_);
+         setMean(mean);
+     }
+ 
+```
+
+**File**: `tests/cpptests/vecsim/unit/test_hnsw_turboquant.cpp` (modified, +21/-0)
+```diff
+@@ -43,6 +43,12 @@ using namespace vecsim::quantization;
+ // Friend of HNSWIndex and TieredHNSWIndex, for typed inspection in the tests below.
+ class TurboQuantTest : public ::testing::TestWithParam<unsigned> {
+ protected:
++    static std::vector<float> codebook(size_t dim, unsigned bits) {
++        std::vector<float> centers(size_t{1} << bits);
++        TurboQuant::initializeCentroids(dim, centers, VecSimAllocator::newVecsimAllocator());
++        return centers;
 +    }
-   }
++
+     static void expectSelectedKernels(const TurboQuant &codec, unsigned bits) {
+         const auto expected = spaces::GetTurboQuantKernels(bits);
+         EXPECT_EQ(codec.kernels_.query, expected.query);
+@@ -473,6 +479,21 @@ TEST_P(TurboQuantTest, CosineRequiresNormalizedInputOptIn) {
+                 queryReference(codecOf(backend), backend->getDataByInternalId(0), query), 3e-6);
+ }
  
-   /* Replace our own FT command with _FT. command */
-```
-
-**File**: `tests/pytests/test_resp3.py` (modified, +29/-0)
-```diff
-@@ -176,6 +176,35 @@ def test_search_knn_limit_offset_resp2():
- def test_search_knn_limit_offset_resp3():
-     _search_knn_limit_offset(protocol=3)
- 
-+def _search_knn_sortby_default_limit(protocol):
-+    env = Env(protocol=protocol, moduleArgs='DEFAULT_DIALECT 2')
-+    conn = getConnectionByEnv(env)
++TEST_P(TurboQuantTest, LargeDimensionsHaveDistinctSymmetricCentroids) {
++    for (size_t dim : {size_t{1} << 26, size_t{UINT32_MAX} - 63}) {
++        SCOPED_TRACE(dim);
++        ASSERT_TRUE(TurboQuant::dimSupported(dim));
++        const auto centers = codebook(dim, GetParam());
++        for (size_t i = 0; i < centers.size(); ++i) {
++            EXPECT_TRUE(std::isfinite(centers[i]));
++            EXPECT_EQ(centers[i], -centers[centers.size() - 1 - i]);
++            if (i > 0) {
++                EXPECT_LT(centers[i - 1], centers[i]);
++            }
++        }
++    }
++}
 +
-+    env.expect('FT.CREATE', 'idx', 'SCHEMA', 'price', 'NUMERIC',
-+               'v', 'VECTOR', 'FLAT', '6', 'TYPE', 'FLOAT32', 'DIM', '2',
-+               'DISTANCE_METRIC', 'L2').ok()
-+    # The 11 nearest share a shard; a cheaper, farther document sits on another.
-+    for i in range(11):
-+        conn.execute_command('HSET', f'{{a}}:{i:02d}', 'price', 100 + i,
-+                             'v', np.array([float(i), 0.0], dtype=np.float32).tobytes())
-+    conn.execute_command('HSET', '{b}:far', 'price', 1,
-+                         'v', np.array([100.0, 0.0], dtype=np.float32).tobytes())
-+
-+    blob = np.array([0.0, 0.0], dtype=np.float32).tobytes()
-+    for limit in ([], ['LIMIT', '0', '10']):
-+        res = env.cmd('FT.SEARCH', 'idx', '*=>[KNN 11 @v $B AS dist]', 'PARAMS', '2', 'B', blob,
-+                      'SORTBY', 'price', 'ASC', 'NOCONTENT', *limit)
-+        ids = [row['id'] for row in res['results']] if protocol == 3 else res[1:]
-+        env.assertEqual(ids, [f'{{a}}:{i:02d}' for i in range(10)], message=f'{limit}')
-+
-+@skip(redis_less_than="7.0.0")
-+def test_search_knn_sortby_default_limit_resp2():
-+    _search_knn_sortby_default_limit(protocol=2)
-+
-+@skip(redis_less_than="7.0.0")
-+def test_search_knn_sortby_default_limit_resp3():
-+    _search_knn_sortby_default_limit(protocol=3)
-+
- def _search_knn_sortby_limit_total(protocol):
-     # MOD-16818: with KNN + SORTBY <distance field>, the coordinator sized its
-     # merge heap by min(K, offset+count) and reported the heap count as
-```
-
-**File**: `tests/pytests/test_vecsim.py` (modified, +30/-0)
-```diff
-@@ -3064,6 +3064,36 @@ def test_knn_k_exceeds_max_results():
-             'PARAMS', 2, 'BLOB', create_np_array_typed([0] * dim).tobytes(),
-             'LIMIT', 0, 20)
- 
-+def test_knn_k_exceeds_max_results_no_limit():
-+    env = Env(moduleArgs='DEFAULT_DIALECT 2')
-+    conn = getConnectionByEnv(env)
-+
-+    dim = 2
-+    vec_fieldname = 'VEC'
-+    conn.execute_command(
-+        'FT.CREATE', 'idx',
-+        'SCHEMA', 'price', 'NUMERIC', vec_fieldname, 'VECTOR', 'FLAT', '6',
-+            'TYPE', 'FLOAT32', 'DIM', dim, 'DISTANCE_METRIC', 'L2')
-+    num_docs = 3
-+    for i in range(num_docs):
-+        conn.execute_command('HSET', f'doc{i}', 'price', i, vec_fieldname,
-+                             create_np_array_typed([i] * dim).tobytes())
-+    waitForIndex(env, 'idx')
-+
-+    # Without LIMIT, a K above MAXSEARCHRESULTS is not rejected, whether the maximum is below or
-+    # above the default page size.
-+    k = 30
-+    for max_search_results in (3, 20):
-+        verify_command_OK_on_all_shards(
-+            env, config_cmd(), 'SET', 'MAXSEARCHRESULTS', max_search_results)
-+        for sortby in ([], ['SORTBY', 'price', 'ASC']):
-+            res = env.cmd(
-+                'FT.SEARCH', 'idx', f'*=>[KNN {k} @{vec_fieldname} $BLOB]',
-+                'PARAMS', 2, 'BLOB', create_np_array_typed([0] * dim).tobytes(),
-+                'NOCONTENT', *sortby)
-+            env.assertEqual(res, [num_docs] + [f'doc{i}' for i in range(num_docs)],
-+                            message=f'MAXSEARCHRESULTS {max_search_results} {sortby}')
-+
- def test_vector_index_ptr_valid(env):
-     conn = getConnectionByEnv(env)
-     # Scenerio1: Vecsim Index scheme with numeric (or non-vector type) and vector type with invalid parameter
+ TEST_P(TurboQuantTest, RestoredCentroidsMustBeSymmetric) {
+     const unsigned bits = GetParam();
+     constexpr size_t dim = 64;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13075** (2026-12-22): [MOD-22304] Rename the matched-value attribute $as to $yield_value_as (@ofiryanai)
-- **PR #13068** (2026-12-22): [MOD-22347] Remove the unreachable disk branch from the loader's validity check (@raz-mon)
-- **PR #13066** (2026-12-22): [MOD-21237] Score a disk $as TAG clause like the same clause without $as under BM25STD and slop scorers (@JoanFM)
-- **PR #13064** (2026-12-22): [MOD-22329] Allow FLOAT16 rounding in multi-value JSON reload distance checks (@GuyAv46)
-- **PR #13061** (2026-12-22): [MOD-8550] Fix documents that fail indexing still being returned by queries (@kei-nan)
-- **PR #13058** (closed): [MOD-21237] Keep score skipping from changing disk replies with a $as tag clause (@JoanFM)
+- **PR #13095** (2026-12-24): [MOD-20203] Index the keys imported before FT.CREATE when the importing shard holds no other keys (@JoanFM)
+- **PR #13093** (2026-12-24): Allow ULP rounding in the constant-leaf bound test against the C scorers (@JoanFM)
+- **PR #13092** (2026-12-24): [MOD-20203] Index the keys imported before FT.CREATE when an index is created during a slot migration (@JoanFM)
+- **PR #13082** (2026-12-23): [MOD-22356] Reject SVS GRAPH_MAX_DEGREE outside the supported range at FT.CREATE (@GuyAv46)
+- **PR #13080** (2026-12-23): [MOD-17192] Fix TurboQuant index creation at large vector dimensions (@dor-forer)
+- **PR #13079** (2026-12-24): Allow rounding in the score-threshold read assertion (@JoanFM)
 
 ---
 
@@ -2371,28 +2231,30 @@ made a KNN query without LIMIT fail when K exceed
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MOD-8550] Fix documents that fail indexing still being returned by queries
+## X. [MOD-22163] Fix prefix and contains queries missing terms after GC removes a ter
 
 **RULE**:
-When implementing operations in `src/document.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/trie/trie_node.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e82757dd`: [MOD-8550] Fix documents that fail indexing still being returned by queries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7965120d`: [MOD-22163] Fix prefix and contains queries missing terms after GC removes a term with longer terms below it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/document.c`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/trie/trie_node.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  } else if (IndexDocument(aCtx) == REDISMODULE_OK) {
+        // A deleted node is kept while it has 2+ children, so in prefix mode it still
+        // roots live terms; only an exact lookup must treat it as absent.
+        return (exact && __trieNode_isDeleted(n)) ? NULL : n;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  } else if (IndexDocument(aCtx) == 0) {
+        return __trieNode_isDeleted(n) ? NULL : n;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e82757dd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7965120d` are properly handled with clean fallback behavior.

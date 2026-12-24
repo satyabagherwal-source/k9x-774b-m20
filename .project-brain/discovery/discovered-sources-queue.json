@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T19:24:12.661Z",
+  "updated_at": "2026-12-24T19:37:32.090Z",
   "stats": {
-    "total_discovered": 22550,
-    "approved_pending_harvest": 21450,
+    "total_discovered": 22558,
+    "approved_pending_harvest": 21455,
     "harvested_count": 0,
-    "rejected_count": 1100,
+    "rejected_count": 1103,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21386,
+      "COMMUNITY_AND_EXPERT": 21394,
       "OFFICIAL_DOCUMENTATION": 685,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -488432,6 +488432,161 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
         "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-9D96DD51C422": {
+      "id": "SRC-9D96DD51C422",
+      "url": "https://github.com/mirabase/mirabase",
+      "title": "https://github.com/mirabase/mirabase",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T19:37:27.651Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mirabase-mirabase-learnings.md",
+        "fileName": "mirabase-mirabase-learnings.md"
+      }
+    },
+    "SRC-4AB1A6A4CAE7": {
+      "id": "SRC-4AB1A6A4CAE7",
+      "url": "https://api-keys.mirabase.invalid/",
+      "title": "https://api-keys.mirabase.invalid/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T19:37:27.857Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mirabase-mirabase-learnings.md",
+        "fileName": "mirabase-mirabase-learnings.md"
+      }
+    },
+    "SRC-6F8228C85FC9": {
+      "id": "SRC-6F8228C85FC9",
+      "url": "https://mail.invalid/",
+      "title": "https://mail.invalid/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T19:37:28.064Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mirabase-mirabase-learnings.md",
+        "fileName": "mirabase-mirabase-learnings.md"
+      }
+    },
+    "SRC-3B2CD4781852": {
+      "id": "SRC-3B2CD4781852",
+      "url": "http://$ollama_address/v1",
+      "title": "http://$ollama_address/v1",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-24T19:37:28.285Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mirabase-mirabase-learnings.md",
+        "fileName": "mirabase-mirabase-learnings.md"
+      }
+    },
+    "SRC-B9587468654B": {
+      "id": "SRC-B9587468654B",
+      "url": "http://127.0.0.1:$PORT/health",
+      "title": "http://127.0.0.1:$PORT/health",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-24T19:37:28.494Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mirabase-mirabase-learnings.md",
+        "fileName": "mirabase-mirabase-learnings.md"
+      }
+    },
+    "SRC-BE90D32E65C3": {
+      "id": "SRC-BE90D32E65C3",
+      "url": "http://127.1`/",
+      "title": "http://127.1`/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-24T19:37:28.701Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mirabase-mirabase-learnings.md",
+        "fileName": "mirabase-mirabase-learnings.md"
+      }
+    },
+    "SRC-2563532DF693": {
+      "id": "SRC-2563532DF693",
+      "url": "https://onestack.dev/",
+      "title": "https://onestack.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T19:37:31.850Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/onejs-one-learnings.md",
+        "fileName": "onejs-one-learnings.md"
+      }
+    },
+    "SRC-9A9BFFA5CEA8": {
+      "id": "SRC-9A9BFFA5CEA8",
+      "url": "https://github.com/magrinj/rn-vs-exact-chat",
+      "title": "https://github.com/magrinj/rn-vs-exact-chat",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T19:37:32.090Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/onejs-one-learnings.md",
+        "fileName": "onejs-one-learnings.md"
       }
     }
   }

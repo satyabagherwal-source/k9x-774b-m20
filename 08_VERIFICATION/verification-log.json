@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-9F6K",
-    "timestamp": "2026-12-22T21:12:20.252Z",
-    "repository": "okteto/okteto",
-    "learningId": "learn-github-okteto-okteto",
-    "contentHash": "7c0e118be4b964368c613e9b798244e293f76e4f56a63170646faaa8d170a7a0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-9GWV",
-    "timestamp": "2026-12-22T21:12:22.495Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "faa03312f50be4667ad47698718ae22be024f3f94898ade756bdf90c21414e0d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-9IRH",
-    "timestamp": "2026-12-22T21:12:24.893Z",
-    "repository": "sfu-db/connector-x",
-    "learningId": "learn-github-sfu-db-connector-x",
-    "contentHash": "261b8a188a4ae2ffd7dfb42bce01514511fae488b008a6f15753b6635338b76b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-PQM7",
-    "timestamp": "2026-12-22T21:25:01.567Z",
-    "repository": "moonshotai/Kimi-K3.1-Pro",
-    "learningId": "learn-huggingface-moonshotai-kimi-k3-1-pro",
-    "contentHash": "d85c870ecc2737f62c997da89e420dbb11101c8b4358707e9a85870c0a04c1fe",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-PWXO",
     "timestamp": "2026-12-22T21:25:09.756Z",
     "repository": "TypeWhisper/typewhisper-mac",
@@ -7490,6 +7430,66 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "066a0e287a4ee99c2e228875c4caa30f4ead32ec624145f2b9b8f4305f5301c8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-QN3V",
+    "timestamp": "2026-12-24T19:37:05.659Z",
+    "repository": "mirabase/mirabase",
+    "learningId": "learn-github-mirabase-mirabase",
+    "contentHash": "52b21dd4907b145ef04a3ada39e8cf367aa43efe8ec26f8706cd845605652fc7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-QOKZ",
+    "timestamp": "2026-12-24T19:37:07.571Z",
+    "repository": "BAAI/bge-large-en-v1.5",
+    "learningId": "learn-huggingface-baai-bge-large-en-v1-5",
+    "contentHash": "0f32d2ef3d6d7b3e254da7bb5dcacff9aab965283469ef402c9e0c2f72e6b12a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-QVM1",
+    "timestamp": "2026-12-24T19:37:16.681Z",
+    "repository": "onejs/one",
+    "learningId": "learn-github-onejs-one",
+    "contentHash": "6fa238f2670ca48652e8a93c88be2bd32ac990b63e657a4740d726566c2490e0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-R0QJ",
+    "timestamp": "2026-12-24T19:37:23.323Z",
+    "repository": "RediSearch/RediSearch",
+    "learningId": "learn-github-redisearch-redisearch",
+    "contentHash": "b56c6b7777271e0fcbd319545606f93e8e54a520d2bebd97960ec36898c4ee19",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

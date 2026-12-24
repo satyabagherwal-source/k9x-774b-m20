@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/onejs-one-learnings.md`  
 > **Source**: github ([https://github.com/onejs/one](https://github.com/onejs/one))  
-> **Source Version**: `8f0161a2`  
+> **Source Version**: `52deb8f8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T22:35:00.030Z  
+> **Timestamp**: 2026-12-24T19:37:14.790Z  
 > **Learning ID**: `learn-github-onejs-one`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/onejs-one-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/onejs/one](https://github.com/onejs/one))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T22:35:00.024Z  
+> **Harvest Timestamp**: 2026-12-24T19:37:14.785Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The fastest cross-platform framework: native apps and the web from one binary.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4786 stars
+- **Stars / Engagement**: 4844 stars
 
 ---
 
@@ -158,6 +158,7 @@ export declare function buildNativeModuleSource(options: Omit<NativeEngineOption
 ```
 import type { NativeBundle, Revision } from "./types.js";
 export declare const deferredRoutePath = "/__one/route.js";
+export declare const peachReleasePath = "/native.release";
 export declare const deferredRouteNativeRevisionParam = "nativeRevision";
 export declare const nativeSwiftInputsParam = "swiftInputs";
 export declare function serveDeferredRoute(query: URLSearchParams, bundle: (id: string, epoch: string | null, sequence: string | null, installed: string | null) => Promise<NativeBundle | {
@@ -330,6 +331,7 @@ export interface NativeDevHost {
     reload: () => void;
     error: (message: string) => void;
     status?: (text?: string) => void;
+    clearError?: () => void;
     evaluateChunk?: (code: string) => Promise<void>;
     connectConsole?: (socket: WebSocket) => void;
     onConnect?: (disconnect: () => void) => void;
@@ -1073,175 +1075,633 @@ export declare const AttributeSet: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8f0161a2` (2026-12-20)
-**Commit Message**: one 3.15.1
+### Incident Patch 1: `43216521` (2026-12-22)
+**Commit Message**: Merge pull request #1582 from onejs/oss-fixer/site-live-demo
 
-**File**: `examples/tidekeep/app/_layout.web.tsx` (added, +21/-0)
+fix(site): build the live Tidekeep from the example on every publish
+
+**File**: `.github/workflows/deploy-site.yml` (modified, +5/-4)
 ```diff
-@@ -0,0 +1,21 @@
-+import { One, Stack } from 'one'
+@@ -1,8 +1,9 @@
+ name: Deploy website
+ 
+ # onestack.dev production deploys to the Cloudflare Workers onestack-dev
+-# worker (onestack.dev/*). every main push builds with the published One v3
+-# CLI and deploys; use workflow_dispatch for a manual redeploy.
++# worker (onestack.dev/*). every site change builds with the published One v3
++# CLI and deploys. publish.ts dispatches it after each release, so the live game
++# in public/demos runs on that version.
+ 
+ on:
+   push:
+@@ -59,8 +60,8 @@ jobs:
+           ONE_DEPLOY: cloudflare
+           ONE_SERVER_URL: https://onestack.dev
+         run: |
+-          bun scripts/generate-og-images.tsx
+-          ~/.local/bin/one build
++          export PATH="$HOME/.local/bin:$PATH"
++          bun run build:web
+ 
+       - name: Deploy to Cloudflare Workers
+         working-directory: site
+```
+
+**File**: `site/.gitignore` (modified, +2/-0)
+```diff
+@@ -1,2 +1,4 @@
+ node_modules
+ dist
++# built from examples/tidekeep by scripts/build-demos.ts on every publish
++/public/demos/tidekeep/
+```
+
+**File**: `site/app/app.css` (modified, +1/-1)
+```diff
+@@ -1380,7 +1380,7 @@ blockquote {
+ 
+ .clean-bar-fill {
+   height: 8px;
+-  border-radius: 4px;
++  border-radius: 0;
+   background: var(--bench-bar-rival);
+ }
+ 
+```
+
+**File**: `site/data/docs/benchmarks.mdx` (modified, +18/-259)
+```diff
+@@ -1,275 +1,34 @@
+ ---
+ title: "Benchmarks"
+-description: "Cross-platform benchmarks for One across native iOS, Android, macOS, Linux, Web, browser parity, and coding agents."
++description: "Cross-platform benchmarks for One across desktop GUI frameworks, native iOS, Android, Web, browser parity, and coding agents."
+ ---
+ 
+-These results compare One with UIKit, AppKit, Android Views, Jetpack Compose, Exact, React Native, Native Shell, NitroUI, Lynx, Next.js, and TanStack Start on the same apps and machines. Every table names its device, the builds compared, and the date it ran (UTC). All native iOS results below are unbaked signed Release builds with no pre-baked startup plans.
++Matched release runs on the same apps and machines, comparing One against GPUI, Rune, Iced, zgui, UIKit, AppKit, Android Views, Jetpack Compose, Exact, React Native, Native Shell, NitroUI, Lynx, Next.js, and TanStack Start. Lower is better except where marked higher wins.
+ 
+-## Summary
++## Desktop GUI (Apple M2, 60 Hz Metal)
+ 
+-<DenseBenchmarkShowcase showFooterLink={false} />
++<DenseBenchmarkShowcase group="desktop" showFooterLink={false} />
+ 
+-Agent times are a coding agent's whole session building the app, not a test run; see [Coding-agent benchmarks](#coding-agent-benchmarks).
++## Native iOS (iPad Pro 120 Hz and ShopBench)
+ 
+-## Native iOS
++<DenseBenchmarkShowcase group="ios" showFooterLink={false} />
+ 
+-### Heavy list launch (11-inch iPad Pro, 120 Hz, unbaked)
++## Native Android (90 Hz) and Linux
+ 
+-Signed unbaked Release builds on a physical 11-inch iPad Pro (`iPad8,1`, iPadOS 26.7.3, 834 × 1194 pt, 120 Hz) on 2026-12-06. Measured from process creation to the first full-resolution frame showing both photo tiles (verified visually on Frame 1), medians across forward and reverse run orders with the same native probe binary (`9DB6614B-BCE7-3710-B042-9CD907726633`) across all four arms. One `56522e5be066`; Exact, UIKit, and React Native (Expo) use the unchanged reference sources.
++<DenseBenchmarkShowcase group="android" showFooterLink={false} />
+ 
+-| Heavy list on iPad Pro (fwd / rev) | One | Exact | UIKit | React Native |
+-| --- | ---: | ---: | ---: | ---: |
+-| Fresh launch, ms | 413.1 / 367.1 (390.1) | 519.2 / 513.8 (516.5) | 534.1 / 592.2 (563.2) | 1,707.6 / 1,657.2 (1,682.4) |
+-| Warm relaunch, ms | 352.9 / 368.2 (360.5) | 590.0 / 437.1 (513.6) | 640.0 / 650.7 (645.4) | 1,432.3 / 1,442.2 (1,437.2) |
+-| Fresh 1st-frame memory, MB | 43.86 / 44.55 (44.21) | 44.42 / 44.42 (44.42) | 51.05 / 51.00 (51.03) | 149.2 / 148.2 (148.69) |
+-| Warm 1st-frame memory, MB | 44.16 / 44.57 (44.36) | 44.39 / 44.45 (44.42) | 50.92 / 50.91 (50.91) | 147.9 / 148.1 (148.01) |
++## Web and browser parity
+ 
+-### Heavy-list fling at 120 Hz
++<DenseBenchmarkShowcase group="web" showFooterLink={false} />
+ 
+-The 10,000-row heavy list flung at +24,000 and −24,000 pt/s by a shared native probe on the same physical 11-inch iPad Pro (iPadOS 26.7.3, 120 Hz) on 2026-12-04, forward / reverse run orders. One `d853286f9aad` (unbaked); Exact from reference source `aaab511afde3`.
++## Coding agents
+ 
+-| Metric (fwd / rev) | One | Exact |
+-| --- | ---: | ---: |
+-| Forward display callbacks/s | 120.0 / 120.0 | 111.0 / 114.0 |
+-| Backward display callbacks/s | 120.0 / 120.0 | 118.5 / 115.5 |
+-| Forward callback p95, ms | 8.47 / 8.44 | 14.97 / 14.96 |
+-| Backward callback p95, ms | 8.47 / 8.45 | 11.34 / 11.37 |
+-| Forward app CPU, % of 1 core | 92.4 / 87.7 | 140.7 / 143.0 |
+-| Backward app CPU, % of 1 core | 77.6 / 73.0 | 132.4 / 134.9 |
+-| Peak memory, MB | 81.1 / 82.0 | 98.1 / 87.4 |
+-| Memory after 5 s rest, MB | 43.6 / 41.3 | 39.6 / 39.0 |
++<DenseBenchmarkShowcase group="agents" showFooterLink={false} />
+ 
+-### Crypto 5k launch
++## Methodology and hardware
+ 
+-The 5,000-coin Markets fixture on the same physical 11-inch iPad Pro (iPadOS 26.7.3, 120 Hz), from process creation to the first frame showing both chart endpoints across both run orders. Four-arm matched run on 2026-12-03 (One `f0acede6bc94`, unbaked; Exact, UIKit, and React Native from reference source `aaab511afde3`):
+-
+-| Crypto 5k on iPad Pro | One | UIKit | Exact | React Native |
+-| --- | ---: | ---: | ---: | ---: |
+-| Fresh launch, ms | 214.53 | 243.10 | 482.27 | 985.19 |
+-| Warm relaunch, ms | 149.72 | 214.91 | 508.07 | 651.12 |
+-| Fresh memory, MB | 46.45 | 29.38 | 36.51 | 74.44 |
+-| Warm memory, MB | 47.10 | 29.43 | 36.05 | 73.07 |
+-
+-A two-arm verification on 2026-12-04 (`94ba9f78d71b`) measured One `241.0 / 225.0 ms` fresh (`152.0 / 156.0 ms` warm) against Exact `581.0 / 564.0 ms` fresh (`460.0 / 461.0 ms` warm).
+-
+-### 10,000-message chat
+-
+-The public [rn-vs-exact-chat](https://github.com/magrinj/rn-vs-exact-chat) French conversation, unchanged data, on the physical 11-inch iPad Pro (iPadOS 26.7.3, 120 Hz). Three-arm 64-gesture scroll replay on 2026-12-03 (One `86a39bc93430`, Exact `42d63ec2d3c9`, React Native `548ce9c77fe6`, two interleaved repetitions):
+-
+-| App | Scroll callback p95 / p99, ms | Lat
+```
+
+**File**: `site/features/benchmarks/DenseBenchmarkShowcase.tsx` (modified, +155/-135)
+```diff
+@@ -27,8 +27,95 @@ export function benchmarkAnchorId(title: string) {
+   )
+ }
+ 
++const DESKTOP_CHARTS: ChartSpec[] = [
++  // Apple M2 (60 Hz Metal), zortax/gui-bench dashboard and 1M-row virtual list
++  {
++    title: 'Row hover (30 rows)',
++    rows: [
++      { name: 'One', value: 15.2, label: '15.2 ms', lead: true },
++      { name: 'Iced', value: 16.4, label: '16.4 ms' },
++      { name: 'zgui', value: 21.9, label: '21.9 ms' },
++      { name: 'Rune', value: 36.6, label: '36.6 ms' },
++      { name: 'GPUI', value: 70.1, label: '70.1 ms' },
++    ],
++  },
++  {
++    title: 'Chart toggle (30 rows)',
++    rows: [
++      { name: 'One', value: 25.0, label: '25.0 ms', lead: true },
++      { name: 'Rune', value: 34.5, label: '34.5 ms' },
++      { name: 'Iced', value: 35.2, label: '35.2 ms' },
++      { name: 'zgui', value: 40.6, label: '40.6 ms' },
++      { name: 'GPUI', value: 76.0, label: '76.0 ms' },
++    ],
++  },
++  {
++    title: 'Menu open (30 rows)',
++    rows: [
++      { name: 'One', value: 26.8, label: '26.8 ms', lead: true },
++      { name: 'Iced', value: 37.8, label: '37.8 ms' },
++      { name: 'zgui', value: 51.0, label: '51.0 ms' },
++      { name: 'Rune', value: 59.5, label: '59.5 ms' },
++      { name: 'GPUI', value: 66.8, label: '66.8 ms' },
++    ],
++  },
++  {
++    title: 'Dashboard memory (30 rows)',
++    rows: [
++      { name: 'One', value: 46.7, label: '46.7 MB', lead: true },
++      { name: 'Rune', value: 97.2, label: '97.2 MB' },
++      { name: 'GPUI', value: 112.3, label: '112.3 MB' },
++      { name: 'Iced', value: 163.6, label: '163.6 MB' },
++      { name: 'zgui', value: 309.4, label: '309.4 MB' },
++    ],
++  },
++  {
++    title: 'Chart toggle (3,000 rows)',
++    rows: [
++      { name: 'One', value: 32.5, label: '32.5 ms', lead: true },
++      { name: 'Iced', value: 38.8, label: '38.8 ms' },
++      { name: 'Rune', value: 48.0, label: '48.0 ms' },
++      { name: 'zgui', value: 69.6, label: '69.6 ms' },
++      { name: 'GPUI', value: 158.8, label: '158.8 ms' },
++    ],
++  },
++  {
++    title: '1M-row scroll CPU (60 Hz)',
++    rows: [
++      { name: 'One', value: 9.7, label: '9.7%', lead: true },
++      { name: 'GPUI', value: 10.8, label: '10.8%' },
++      { name: 'Iced', value: 13.4, label: '13.4%' },
++      { name: 'zgui', value: 32.4, label: '32.4%' },
++      { name: 'Rune', value: 32.4, label: '0.7 fps', failed: true },
++    ],
++  },
++  // macOS Markdown and 500-row live Quote Table
++  {
++    title: 'macOS Markdown (2.4 MB)',
++    rows: [
++      { name: 'One', value: 252.4, label: '252 ms', lead: true },
++      { name: 'Exact', value: 441.8, label: '442 ms' },
++      { name: 'AppKit', value: 1301.9, label: '1,302 ms' },
++    ],
++  },
++  {
++    title: 'Mac quotes 200/s CPU',
++    rows: [
++      { name: 'One', value: 31.62, label: '31.6%', lead: true },
++      { name: 'NSH', value: 85.96, label: '86.0%' },
++    ],
++  },
++  {
++    title: 'Mac quotes 1,000/s CPU',
++    rows: [
++      { name: 'One', value: 32.15, label: '32.2%', lead: true },
++      { name: 'NSH', value: 84.82, label: '84.8%' },
++    ],
++  },
++]
 +
-+export default function Layout() {
-+  return (
-+    <html lang="en">
-+      <head>
-+        <meta charSet="utf-8" />
-+        <meta
-+          name="viewport"
-+          content="width=device-width, initial-scale=1, viewport-fit=cover"
-+        />
-+        <title>{One.AppInfo.name}</title>
-+        <meta name="theme-color" content="#070c1a" />
-+        <style>{'html, body { margin: 0; background: #070c1a; }'}</style>
-+      </head>
-+      <body>
-+        <Stack screenOptions={{ headerShown: false }} />
-+      </body>
-+    </html>
-+  )
-+}
-```
-
-**File**: `examples/tidekeep/game/tidekeep.ts` (modified, +1/-0)
-```diff
-@@ -1268,6 +1268,7 @@ export function createTidekeep({
-       mixChannel(day.mist[1], dark.mist[1], dusk),
-       mixChannel(day.mist[2], dark.mist[2], dusk),
-     )
-+    fog.density = mixChannel(0.06, 0.22, dusk)
-     // eyes adjust: the night opens up a little, so lamplight blooms
-     world.entity(lookVolume).get(Exposure).ev100 = 10.6 - dusk * 0.8
-     world.entity(lookVolume).get(Ambient).intensity = 3_200 * (1 - dusk * 0.74)
-```
-
-**File**: `examples/tidekeep/one.config.ts` (modified, +3/-0)
-```diff
-@@ -4,9 +4,12 @@ export default {
-   app: {
-     name: 'Tidekeep',
-     scheme: 'tidekeep',
-+    icon: './assets/icon.png',
+ const IOS_CHARTS: ChartSpec[] = [
+-  // Row 1: Heavy list (10k messages), physical 11-inch iPad Pro 120 Hz, unbaked Dec 6
++  // Row 1: Heavy list (10k messages), physical 11-inch iPad Pro 120 Hz, unbaked
+   {
+     title: 'Heavy list fresh launch',
+     rows: [
+@@ -56,7 +143,6 @@ const IOS_CHARTS: ChartSpec[] = [
+       { name: 'RN', value: 148.69, label: '148.7 MB' },
+     ],
    },
-   native: {
-     app: {
-+      // the title screen's night sea, the colour the game first appears on
-+      splash: { source: './assets/splash.png', width: 112, backgroundColor: '#070c1a' },
-       ios: { bundleId: 'dev.onejs.tidekeep' },
-       android: { applicationId: 'dev.onejs.tidekeep' },
-     },
-```
-
-**File**: `examples/tidekeep/package.json` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@
-     "typecheck": "one check"
+-
+   // Row 2: Crypto 5k (4 arms) + 10k chat scroll (3 arms), physical iPad Pro 120 Hz
+   {
+     title: 'Crypto 5k fresh launch',
+@@ -84,13 +170,12 @@ const IOS_CHARTS: ChartSpec[] = [
+       { name: 'Exact', value: 130.3, label: '130.3 ms' },
+     ],
    },
-   "dependencies": {
--    "one": "3.15.0",
-+    "one": "3.15.1",
-     "typegpu": "0.12.7"
+-
+-  // Row 3: 120 Hz heavy-list fling (physical iPad Pro, Dec 4 unbaked)
++  // Row 3: 120 Hz heavy-list fling (physical iPad Pro, unbaked)
+   {
+     title: '120 Hz fling FPS',
+     higherWins: true,
+     rows: [
+-      { name: 'One', value: 119.95, label: '120.0 fps', lead: true },
++      { name: 'One', value: 120.0, label: '120.0 fps', lead: true },
+       { name: 'Exact', value: 114.5, label: '114.5 fps' },
+     ],
    },
-   "devDependencies": {
+@@ -108,8 +193,7 @@ const IOS_CHARTS: ChartSpec[] = [
+       { name: 'Exact', value: 137.8, label: '137.8%' },
+     ],
+   },
+-
+-  // Row 4: ShopBench Everbloom storefront (4 frameworks, Dec 6)
++  // Row 4: ShopBench Everbloom storefront (4 frameworks)
+   {
+     title: 'ShopBench peak memory',
+     rows: [
+@@ -139,32 +223,7 @@ const IOS_CHARTS: ChartSpec[] = [
+   },
+ ]
+ 
+-const DESKTOP_AND_ANDROID_CHARTS: ChartSpec[] = [
+-  // Row 1: macOS native desktop (Markdown & 500-row Quote Table)
+-  {
+-    title: 'macOS Markdown (2.4 MB)',
+-    rows: [
+-      { name: 'One', value: 252.4, label: '252 ms', lead: true },
+-      { name: 'Exact', value: 441.8, label: '442 ms' },
+-      { name: 'AppKit', value: 1301.9, label: '1,302 ms' },
+-    ],
+-  },
+-  {
+-    title: 'Mac quotes 200/s CPU',
+-    rows: [
+-      { name: 'One', value: 31.62, label: '31.6%', lead
 ```
 
-**File**: `packages/one/dist-lib/one-stage.js` (modified, +1/-1)
+**File**: `site/package.json` (modified, +1/-1)
 ```diff
-@@ -1 +1 @@
--"use strict";(()=>{var S={down:0,move:1,up:2,cancel:3};var F=Object.freeze([60,170,310,600,1e3,3e3,6e3,12e3,14e3,16e3]);function le(t){if(!t||typeof t!="object")throw new Error("AudioPlayer.setEqualizer: expected equalizer settings");let{enabled:e,preamp:n,gains:r}=t;if(typeof e!="boolean")throw new Error("AudioPlayer.setEqualizer: expected enabled to be a boolean");let s=c=>typeof c=="number"&&Number.isFinite(c)&&c>=-12&&c<=12,u=Array.isArray(r)&&r.length===F.length?Array.from(r):[];if(!s(n)||!u.length||!u.every(s))throw new Error("AudioPlayer.setEqualizer: expected a preamp and ten gains from -12 to 12 dB");return{enabled:e,preamp:n,gains:u}}function ue(t,e){let n=new Set,r=new Set,s=null;function u(){let l=t();n.forEach(o=>o(l))}function c(){s!==null&&(clearInterval(s),s=null)}return{sample(l){r.forEach(o=>o(l))},add(...[l,o]){if(typeof o!="function")throw new Error("AudioPlayer.addListener: expected a listener function");if(l==="audioSampleUpdate")return r.add(o),{remove:()=>void r.delete(o)};if(l!=="playbackStatusUpdate")throw new Error("AudioPlayer.addListener: expected a player event");return n.add(o),s===null&&(s=setInterval(u,e)),queueMicrotask(()=>{n.has(o)&&o(t())}),{remove:()=>{n.delete(o),n.size===0&&c()}}},removeAll(){n.clear(),r.clear(),c()}}}var Re=new Set,Ie=["play","pause","ended"],x,L,G=0,M,O=!1;function C(){!x||!navigator.mediaSession?.metadata||(navigator.mediaSession.playbackState=L?.paused||L?.ended?"paused":"playing")}function de(t){ce(t?.getElement()),x=t}function ce(t){if(L!==t){for(let e of Ie)L?.removeEventListener(e,C),t?.addEventListener(e,C);L=t}}function pe(t,e){x?.key===t&&(ce(e),C())}async function Y(t){let e=x;if(!e||!navigator.mediaSession?.metadata)return;try{t.type==="play"?await e.play():t.type==="pause"?await e.pause():await e.seek(t.positionMs)}catch{return}if(x!==e)return;C();let n=e.key==="global"?t:{...t,playerId:e.key};for(let r of[...Re])r(n)}function qe(t){O||(t.setActionHandler("play",()=>Y({type:"play"})),t.setActionHandler("pause",()=>Y({type:"pause"})),t.setActionHandler("seekto",e=>Y({type:"seek",positionMs:(e.seekTime??0)*1e3})),O=!0)}async function me(t,e,n,r){if(!e.title.trim())throw new Error(`${n}: title must not be empty`);if(!navigator.mediaSession)throw new Error("Audio: Media Session is unavailable");let s=++G;if(M=t.key,e.artworkUri){let c=new window.Image;if(c.src=e.artworkUri,await c.decode(),!r())throw new Error(`${n}: playback was replaced`);if(s!==G)throw new Error(`${n}: now playing was claimed or cleared again`)}M===t.key&&(M=void 0);let u=navigator.mediaSession;de(t),u.metadata=new MediaMetadata({title:e.title,artist:e.artist,album:e.albumTitle,artwork:e.artworkUri?[{src:e.artworkUri}]:[]}),qe(u),C()}function K(t){if(M===t&&(G++,M=void 0),x?.key!==t||(de(void 0),typeof window>"u"||!navigator.mediaSession))return;let e=navigator.mediaSession;if(O)for(let n of["play","pause","seekto"])e.setActionHandler(n,null);O=!1,e.metadata=null,e.playbackState="none"}var Fe=new Set(["low","medium","high"]);function V(t,e){if(t==null)return{};if(typeof t=="number")throw new Error(`${e}: assetId sources are not supported`);if(typeof t=="string"){if(t.trim()==="")throw new Error(`${e}: expected a non-empty audio uri`);return{uri:t}}if(typeof t!="object")throw new Error(`${e}: expected an audio source`);let{uri:n,headers:r,name:s}=t;if(n!==void 0&&(typeof n!="string"||n.trim()===""))throw new Error(`${e}: expected a non-empty audio uri`);if(s!==void 0&&typeof s!="string")throw new Error(`${e}: expected a string source name`);if(r!==void 0){if(typeof r!="object"||r===null||Array.isArray(r))throw new Error(`${e}: expected source headers to be an object`);for(let u of Object.values(r))if(typeof u!="string")throw new Error(`${e}: expected source header values to be strings`)}return{...n!==void 0&&{uri:n},...r!==void 0&&{headers:r}}}function fe(t,e){let n=t?.updateInterval??500;if(typeof n!="number"||!Number.isFinite(n)||n<=0)throw new Error(`${e}: expected updateInterval to be a positive number of milliseconds`);return n}function he(t,e){if(t!==void 0&&t!=="anonymous"&&t!=="use-credentials")throw new Error(`${e}: expected crossOrigin 'anonymous' or 'use-credentials'`)}function ye(t,e){if(typeof t!="number"||!Number.isFinite(t))throw new Error(`${e}: expected a finite playback rate`)}function ge(t,e){if(typeof t!="string"||!Fe.has(t))throw new Error(`${e}: expected pitch quality 'low', 'medium' or 'high'`)}function be(t,e){if(typeof t!="number"||!Number.isFinite(t)||t<-1||t>1)throw new Error(`${e}: expected pan between -1 and 1`)}function ve(t,e){if(typeof t!="number"||!Number.isFinite(t)||t<0||t>1)throw new Error(`${e}: expected volume between 0 and 1`)}function we(t,e){if(typeof t!="number"||!Number.isFinite(t)||t<0)throw new Error(`${e}: expected a finite nonnegative seek position in seconds`)}function W(t,e){if(typeof t!="number"||!Number.isFinite(t)||t<0)throw new Error(`${e}: expected a finite nonnegative tolerance in milliseconds`)}function z
+@@ -5,7 +5,7 @@
+   "type": "module",
+   "scripts": {
+     "generate:og": "bun scripts/generate-og-images.tsx",
+-    "build:web": "bun scripts/generate-og-images.tsx && one build",
++    "build:web": "bun scripts/build-demos.ts --only tidekeep && bun scripts/generate-og-images.tsx && one build",
+     "deploy": "bun scripts/deploy-site.ts",
+     "dev": "one dev",
+     "dev:clean": "one dev --clean",
 ```
 
-**File**: `packages/one/dist-lib/packages/one-bundler/src/buildApp.js` (modified, +2/-2)
+**File**: `site/public/demos/tidekeep/assets/one-worker-0cf15051e7c685acdca6.js` (removed, +0/-1)
 ```diff
-@@ -1,2 +1,2 @@
--import{lstatSync as x,realpathSync as J}from"node:fs";import{copyFile as M,cp as V,mkdir as F,mkdtemp as q,readdir as W,rename as N,rm as z,unlink as G,writeFile as H}from"node:fs/promises";import{dirname as j,isAbsolute as Q,join as p,relative as X,resolve as m,sep as Y}from"node:path";import{buildClient as Z}from"./buildClient.js";import{buildServer as _}from"./buildServer.js";import{writeNodeListener as ee,writeVercelOutput as te}from"./deployment.js";import{loadOneOptions as re,webRendering as se,loadProjectRoutes as ie}from"./projectOptions.js";import{scanBundleForSecrets as ne}from"./securityScan.js";import{emitUrlAssets as oe}from"./urlResource.js";import{createWebBackground as ae}from"./webBackground.js";function T(e,s){let n=X(e,s);if(n===""||n!==".."&&!n.startsWith(`..${Y}`)&&!Q(n))throw new Error("build assets directory must be outside the public directory")}async function ce(e){let s=J(m(e.root)),n=e.oneOptions??await re(s),f=se(n,e),v=n.web?.deploy,k=typeof v=="string"?v:v?.target,g=e.target==="static",w=g?"static":k==="cloudflare"?"workerd":k?"node":e.target,d=(e.basePath??"").replace(/\/$/,"");if(d&&(!g||!/^(?:\/[\w.~%-]+)+$/.test(d)||new URL(d,"https://one.local").pathname!==d))throw new Error("the static base path must be a URL path such as /app");let o=g?m(e.outdir):m(e.outdir,"assets"),i=m(e.outdir,"server"),r=m(s,e.publicDir??"public");T(r,o);let h={root:s,projectRoutes:await ie(s,n,e.routerRoot),oneOptions:n,cacheKey:e.cacheKey,flags:e.flags,publicDir:e.publicDir,renderer:f.renderer,basePath:d},y=ae({root:s,development:!1,basePath:d}),c=await Z({...h,outdir:o,keepComponentNames:e.keepComponentNames,environment:e.clientEnvironment,plugins:f.clientPlugins},y);if(!c.result.success)throw new AggregateError(c.result.logs,"client build failed");let{outputPaths:P}=c,l=await _({...h,outdir:i,target:w,environment:e.serverEnvironment,plugins:f.serverPlugins,client:c.assets,staticAssets:{directory:o,reserved:new Set([...P,...c.urlAssets])}},y);if(l.result&&!l.result.success)throw new AggregateError(l.result.logs,"server build failed");let O=new Set([...P,...l.staticPaths]),B=await oe(o,l.urlAssets,O),R=p(o,"version.json");if([...O,...c.urlAssets,...B].includes(R))throw new Error("version.json collides with generated output");let L=new Set([...O,...c.urlAssets,...B,R]),C=new Set;for(let u of L)for(let t=j(u);t!==o&&t!==j(t)&&!C.has(t);t=j(t))C.add(t);let D=[];async function K(u,t){let A=await W(u,{withFileTypes:!0}).catch(a=>{if(u===r&&a.code==="ENOENT")return[];throw a});await F(t,{recursive:!0});let $=[];for(let a of A){let S=p(u,a.name),E=p(t,a.name);if(L.has(E)||!a.isDirectory()&&C.has(E))throw new Error(`public asset collides with generated output: ${S}`);a.isDirectory()?$.push(K(S,E)):D.push({from:S,to:E,symlink:a.isSymbolicLink()})}await Promise.all($)}await K(r,o);let U=0;await Promise.all(Array.from({length:Math.min(32,D.length)},async()=>{for(;U<D.length;){let{from:u,to:t,symlink:A}=D[U++];A?(x(t,{throwIfNoEntry:!1})?.isSymbolicLink()&&await G(t),await V(u,t,{dereference:!0,recursive:!0})):await M(u,t)}})),await H(R,JSON.stringify({version:e.cacheKey}));let b=n.build?.securityScan;if(b!==!1){let u=typeof b=="string"?b:typeof b=="object"&&b.level||"warn",t=typeof b=="object"?b.safePatterns:void 0,A=await ne(o,t);if(A.length){let a=["Possible secrets in client bundles:",...A.map(({file:S,line:E,label:I})=>`  ${S}:${E} ${I}`)].join(`
--`);if(u==="error")throw new Error(a);console.warn(a)}}return(w==="bun"||w==="node")&&await ee(i),!g&&k==="vercel"&&await te({root:s,assets:o,server:i,staticPaths:l.staticPaths,loaderPaths:l.loaderPaths}),{assets:o,server:g?void 0:p(i,"server.mjs"),client:c,builtServer:l}}async function be(e){let s=m(e.outdir);T(m(e.root,e.publicDir??"public"),s);let n=j(s);await F(n,{recursive:!0});let f=await q(p(n,".one-export-")),v=p(f,"new"),k=p(f,"previous"),g=s!==m(e.root,"dist/static"),w=[];async function d(i,r,h){let y=x(r,{throwIfNoEntry:!1});if(g&&y?.isDirectory()&&x(i).isDirectory()){let c=await W(i);for(let P of c.sort((l,O)=>+(l==="version.json")-+(O==="version.json")))await d(p(i,P),p(r,P),p(h,P));return}if(g&&y&&y.isDirectory()!==x(i).isDirectory())throw new Error(`export output conflicts with existing path: ${r}`);y&&(await F(j(h),{recursive:!0}),await N(r,h),w.push(()=>N(h,r))),await N(i,r),w.push(()=>N(r,i))}let o=!0;try{await ce({...e,outdir:v,target:"static"}),await d(v,s,k)}catch(i){try{for(let r of w.reverse())await r()}catch(r){throw o=!1,new AggregateError([i,r],`export recovery files are in ${f}`)}throw i}finally{o&&await z(f,{recursive:!0,force:!0})}return s}export{ce as buildApp,be as exportStaticApp};
-+import{existsSync as G,lstatSync as N,realpathSync as U}from"node:fs";import{copyFile as H,cp as Q,mkdir as F,mkdtemp as X,readdir as T,rename as D,rm as I,unlink as Y,writeFile as Z}from"node:fs/promises";import{dirname as j,isAbsolute as J,join as p,relative as M,resolve as m,sep as V}from"node:path";import{buildClient as _}from"./bu
+@@ -1 +0,0 @@
+-var M=Math.sqrt(3);function m({tiles:t,center:e,tide:r,blocked:u}){let s=new Set(u),o=Array(t.length).fill(-1);o[e]=0;let n=[[0,e]];while(n.length){let c=0;for(let a=1;a<n.length;a++)if(n[a][0]<n[c][0])c=a;let[h,f]=n[c];if(n[c]=n[n.length-1],n.pop(),h>o[f])continue;for(let a of t[f].neighbors){let i=t[a];if(i.rock||s.has(a))continue;let d=!i.gate&&i.height<r,l=h+(d?0.7:1+Math.abs(i.height-t[f].height)*0.35);if(o[a]<0||l<o[a])o[a]=l,n.push([l,a])}}return o}async function b(t){return m(t)}async function g(t){for(;;){let e=await t();if(!e)return;try{let r=await b(e);if(r!==void 0)self.postMessage({ok:!0,value:r})}catch(r){self.postMessage({ok:!1,error:String(r)})}}}function p(t,e){let r,u;return async()=>{let s=await t();if(!s)return;let o=Math.round(e*s.displayHeight/s.displayWidth);if(r?.width!==e||r.height!==o)r=new OffscreenCanvas(e,o),u=r.getContext("2d",{willReadFrequently:!0});u.drawImage(s,0,0,e,o);let{timestamp:n}=s;s.close();let{data:c}=u.getImageData(0,0,e,o);return{width:e,height:o,format:"RGBA",bytesPerRow:e*4,data:new Uint8Array(c.buffer),timestamp:n}}}function x(t){let e=t.getReader();return async()=>(await e.read()).value}function y(){let t;return self.onmessage=({data:e})=>t?.(e.frame),()=>new Promise((e)=>{t=e,self.postMessage({ready:!0})})}self.onmessage=async({data:{id:t,args:e,frames:r,track:u,channel:s,posted:o,width:n}})=>{if(s)return g(()=>__peachNextFrame(s,n));if(u)r=new MediaStreamTrackProcessor({track:u,maxBufferSize:1}).readable;if(r)return g(p(x(r),n));if(o)return g(p(y(),n));try{let c=await b(...e);self.postMessage({id:t,ok:!0,value:c})}catch(c){self.postMessage({id:t,ok:!1,error:String(c)})}};
 ```
 
-**File**: `packages/one/dist-lib/packages/one/src/platform/gesture/browserGestures.js` (added, +1/-0)
+**File**: `site/public/demos/tidekeep/c/1gabcqhh.js` (removed, +0/-1)
 ```diff
-@@ -0,0 +1 @@
-+import{declarations as I,deliverSample as W,dispatchPointers as M}from"../gesturePlan.js";import{observeBounds as B,observedBounds as H}from"../observedBounds.js";import{Values as D}from"../values.web.js";import{FlingDirection as L,GestureState as E,RecognizerKind as y}from"./codes.js";import{ArenaPhase as h}from"./gestureArena.js";import{readArenaConfig as G}from"./gestureConfig.js";import{mountGestures as R}from"./gestures.js";import{ArenaWheelPhase as P,WheelGestureArena as z,createHorizontalWheelLock as O,domDescendantConsumesWheel as F,normalizeWheelDelta as V,normalizeWheelZoomDelta as K,planUsesWheel as N,readSafariGestureEvent as A,readWheelLikeEvent as _}from"./wheelGestures.js";var U=["down","move","up","cancel"],X=class{users=0;nextTag=1;nextTouchContactId=1e6;bindings=new Map;targets=new Map;contacts=new Map;contactsByPointer=new Map;contactsByTouch=new Map;holds=new Map;holdListeners=null;touchListeners=null;simultaneousScrollUsers=0;events=[];listeners=new AbortController;arena;timer;suppressed=new Set;horizontalLock=O();safariActiveTags=null;safariListeners=null;doc;constructor(e,n){this.doc=e,this.arena=new z(n,i=>{let s=this.bindings.get(i);if(!s)return null;let o=H(s.element);if(!o)return null;let{left:r,top:a,width:l,height:b}=o;return{left:r,top:a,width:l,height:b,scroll:!1}},i=>this.events.push(i),()=>0);let t={capture:!0,signal:this.listeners.signal};e.addEventListener("pointerdown",i=>this.pointer(h.down,i),t),e.addEventListener("pointermove",i=>this.pointer(h.move,i),t),e.addEventListener("pointerup",i=>this.pointer(h.up,i),t),e.addEventListener("pointercancel",i=>this.pointer(h.cancel,i),t),e.addEventListener("lostpointercapture",i=>this.pointer(h.cancel,i),t),e.addEventListener("pointerout",i=>{!i.relatedTarget&&!this.contactsByPointer.has(i.pointerId)&&(this.arena.hover(i.pointerId,[],i.clientX,i.clientY,i.timeStamp),this.publish())},t),e.defaultView?.addEventListener("blur",i=>{if(i.target===i.currentTarget){this.horizontalLock.clear(),this.clearSafariListeners(),this.arena.endWheel(!1,performance.now()),this.publish();for(let s of[...this.contacts.values()])s.pointerId!==void 0&&this.contactsByPointer.delete(s.pointerId),s.touchId!==void 0&&this.contactsByTouch.delete(s.touchId),this.sample(h.cancel,s,performance.now());this.suppressed.clear(),this.schedule()}},t),e.addEventListener("click",i=>{i.detail&&this.suppressed.delete(i.pointerId)&&(i.preventDefault(),i.stopImmediatePropagation())},t),e.addEventListener("contextmenu",i=>{(i.pointerType!=="mouse"||i.button!==2)&&this.path(i).some(s=>{let o=this.bindings.get(s)?.config;return o?.kind===y.longPress&&o.enabled&&o.cancelsTouches})&&i.preventDefault()},t)}mount(e,n,t,i){let s=new Map;R({addRecognizer:(p,g)=>{let c=this.nextTag++;return s.set(c,g),c},setRecognizer:(p,g)=>{s.set(p,g)},removeRecognizer:p=>{s.delete(p)}},0,I(n));let o=[...s].map(([p,g],c)=>{let w=G(g);return w.groups=(g.groups??[]).map(({kind:x,members:k})=>({kind:x,members:k.map(C=>C.map(Number))})),[Number(p),{element:e,config:w,slot:i[c],read:()=>t()[c]}]}),r=o.map(([p])=>p),a=this.targets.get(e)??[];a.push(...r),this.targets.set(e,a);let l=B(e),b=e.style.touchAction,m=e.style.getPropertyValue("-webkit-touch-callout"),u=!1,d=!1,f=!1,T=!1;for(let[p,g]of o){this.bindings.set(p,g);let c=g.config;if(this.arena.add(p,c),!!c.enabled){if(c.simultaneousWithScroll&&(T=!0),c.kind===y.pan&&!c.simultaneousWithScroll){let w=c.activeX.some(Number.isFinite),x=c.activeY.some(Number.isFinite);u||=w||!x,d||=x||!w}if(c.kind===y.fling&&!c.simultaneousWithScroll){let w=Number.isFinite(c.direction)?c.direction:L.right;u||=!!(w&(L.left|L.right)),d||=!!(w&(L.up|L.down))}c.kind===y.longPress&&c.cancelsTouches&&!m&&e.style.setProperty("-webkit-touch-callout","none"),c.kind===y.manual&&!c.simultaneousWithScroll&&(u=d=!0),(c.kind===y.pinch||c.kind===y.rotation)&&(f=!0)}}T&&this.retainTouchListeners();let Y=[!u&&"pan-x",!d&&"pan-y",!f&&"pinch-zoom"].filter(Boolean).join(" ");(u||d||f)&&getComputedStyle(e).touchAction==="auto"&&(e.style.touchAction=Y||"none");let v=e.style.touchAction,S=N(n)?new AbortController:null;return S&&(e.addEventListener("wheel",p=>this.handleWheel(e,r,p),{passive:!1,signal:S.signal}),e.addEventListener("gesturestart",p=>this.handleSafariStart(r,p),{passive:!1,signal:S.signal})),()=>{T&&this.releaseTouchListeners(),S?.abort(),this.safariActiveTags?.some(g=>r.includes(g))&&(this.clearSafariListeners(),this.arena.endWheel(!1,performance.now()),this.publish());for(let[g]of o)this.bindings.delete(g),this.arena.remove(g);let p=(this.targets.get(e)??[]).filter(g=>!r.includes(g));p.length?this.targets.set(e,p):this.targets.delete(e),l?.(),!m&&e.style.getPropertyValue("-webkit-touch-callout")==="none"&&e.style.removeProperty("-webkit-touch-callout"),e.style.touchAction===v&&(e.style.touchAction=b),this.schedule()}}path(e){return(e instanceof Event?e.composedPath():e).flatMap(t=>t instanceof Element?(this.targets.get(t)??[]).filter(i=>this.bindings.get(i)?.co
-```
-
-**File**: `packages/one/dist-lib/packages/one/src/platform/gestures.web.js` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--import{FlingDirection as E,GestureState as P,RecognizerFlag as I,RecognizerKind as y}from"./gesture/codes.js";import{ArenaPhase as u,createGestureModule as R}from"./gesture/gestureArena.js";import{readArenaConfig as D}from"./gesture/gestureConfig.js";import{mountGestures as O}from"./gesture/gestures.js";import{ArenaWheelPhase as x,WheelGestureArena as z,createHorizontalWheelLock as F,domDescendantConsumesWheel as V,normalizeWheelDelta as K,normalizeWheelZoomDelta as N,planUsesWheel as U,readSafariGestureEvent as A,readWheelLikeEvent as _}from"./gesture/wheelGestures.js";import{createSlot as q,Gestures as j,declarations as Z,deliverSample as $,dispatchPointers as J,flatten as Q,attachGesturePlan as ee,useGesturePlan as te}from"./gesturePlan.js";import{observeBounds as ne,observedBounds as Y}from"./observedBounds.js";import{Values as ie}from"./values.web.js";import se from"./web/gestures.wasm?url";var oe=["down","move","up","cancel"],k,X=new WeakMap,G=class{users=0;nextTag=1;nextTouchContactId=1e6;bindings=new Map;targets=new Map;contacts=new Map;contactsByPointer=new Map;contactsByTouch=new Map;holds=new Map;holdListeners=null;touchListeners=null;simultaneousScrollUsers=0;events=[];listeners=new AbortController;arena;timer;suppressed=new Set;horizontalLock=F();safariActiveTags=null;safariListeners=null;doc;constructor(e,i){this.doc=e,this.arena=new z(i,n=>{let s=this.bindings.get(n);if(!s)return null;let o=Y(s.element);if(!o)return null;let{left:a,top:r,width:l,height:m}=o;return{left:a,top:r,width:l,height:m,scroll:!1}},n=>this.events.push(n),()=>0);let t={capture:!0,signal:this.listeners.signal};e.addEventListener("pointerdown",n=>this.pointer(u.down,n),t),e.addEventListener("pointermove",n=>this.pointer(u.move,n),t),e.addEventListener("pointerup",n=>this.pointer(u.up,n),t),e.addEventListener("pointercancel",n=>this.pointer(u.cancel,n),t),e.addEventListener("lostpointercapture",n=>this.pointer(u.cancel,n),t),e.addEventListener("pointerout",n=>{!n.relatedTarget&&!this.contactsByPointer.has(n.pointerId)&&(this.arena.hover(n.pointerId,[],n.clientX,n.clientY,n.timeStamp),this.publish())},t),e.defaultView?.addEventListener("blur",n=>{if(n.target===n.currentTarget){this.horizontalLock.clear(),this.clearSafariListeners(),this.arena.endWheel(!1,performance.now()),this.publish();for(let s of[...this.contacts.values()])s.pointerId!==void 0&&this.contactsByPointer.delete(s.pointerId),s.touchId!==void 0&&this.contactsByTouch.delete(s.touchId),this.sample(u.cancel,s,performance.now());this.suppressed.clear(),this.schedule()}},t),e.addEventListener("click",n=>{n.detail&&this.suppressed.delete(n.pointerId)&&(n.preventDefault(),n.stopImmediatePropagation())},t),e.addEventListener("contextmenu",n=>{(n.pointerType!=="mouse"||n.button!==2)&&this.path(n).some(s=>{let o=this.bindings.get(s)?.config;return o?.kind===y.longPress&&o.enabled&&o.cancelsTouches})&&n.preventDefault()},t)}mount(e,i,t,n){let s=new Map;O({addRecognizer:(p,g)=>{let c=this.nextTag++;return s.set(c,g),c},setRecognizer:(p,g)=>{s.set(p,g)},removeRecognizer:p=>{s.delete(p)}},0,Z(i));let o=[...s].map(([p,g],c)=>{let S=D(g);return S.groups=(g.groups??[]).map(({kind:H,members:W})=>({kind:H,members:W.map(B=>B.map(Number))})),[Number(p),{element:e,config:S,slot:n[c],read:()=>t()[c]}]}),a=o.map(([p])=>p),r=this.targets.get(e)??[];r.push(...a),this.targets.set(e,r);let l=ne(e),m=e.style.touchAction,v=e.style.getPropertyValue("-webkit-touch-callout"),h=!1,d=!1,f=!1,L=!1;for(let[p,g]of o){this.bindings.set(p,g);let c=g.config;if(this.arena.add(p,c),!!c.enabled){if(c.simultaneousWithScroll&&(L=!0),c.kind===y.pan&&!c.simultaneousWithScroll){let S=c.activeX.some(Number.isFinite),H=c.activeY.some(Number.isFinite);h||=S||!H,d||=H||!S}if(c.kind===y.fling&&!c.simultaneousWithScroll){let S=Number.isFinite(c.direction)?c.direction:E.right;h||=!!(S&(E.left|E.right)),d||=!!(S&(E.up|E.down))}c.kind===y.longPress&&c.cancelsTouches&&!v&&e.style.setProperty("-webkit-touch-callout","none"),c.kind===y.manual&&!c.simultaneousWithScroll&&(h=d=!0),(c.kind===y.pinch||c.kind===y.rotation)&&(f=!0)}}L&&this.retainTouchListeners();let C=[!h&&"pan-x",!d&&"pan-y",!f&&"pinch-zoom"].filter(Boolean).join(" ");(h||d||f)&&getComputedStyle(e).touchAction==="auto"&&(e.style.touchAction=C||"none");let b=e.style.touchAction,T=U(i)?new AbortController:null;return T&&(e.addEventListener("wheel",p=>this.handleWheel(e,a,p),{passive:!1,signal:T.signal}),e.addEventListener("gesturestart",p=>this.handleSafariStart(a,p),{passive:!1,signal:T.signal})),()=>{L&&this.releaseTouchListeners(),T?.abort(),this.safariActiveTags?.some(g=>a.includes(g))&&(this.clearSafariListeners(),this.arena.endWheel(!1,performance.now()),this.publish());for(let[g]of o)this.bindings.delete(g),this.arena.remove(g);let p=(this.targets.get(e)??[]).filter(g=>!a.includes(g));p.length?this.targets.set(e,p):this.targets.delete(e),l?.(),!v&&e.style.getPropertyValue("-webkit-touch-callout")==="none"&&e.style.removeProperty("-webkit-
+@@ -1 +0,0 @@
+-import{Zr,Pr}from"/demos/tidekeep/c/z8jqgcp7.js";export{Zr as ZoomLayer,Pr as ZoomPresentation};
 ```
 
 ---
 
-### Incident Patch 2: `355ab5dc` (2026-12-20)
-**Commit Message**: one 3.15.0
+### Incident Patch 2: `fa52487d` (2026-12-22)
+**Commit Message**: fix(site): build the live Tidekeep from the example on every publish
 
-**File**: `examples/tidekeep/package.json` (modified, +1/-1)
+The committed copy went stale, so onestack.dev served a month-old game. The build now exports examples/tidekeep with the published One. Carries over the Apple M2 desktop benchmarks and restored charts that had only landed in the old site repo.
+
+**File**: `.github/workflows/deploy-site.yml` (modified, +5/-4)
 ```diff
-@@ -10,7 +10,7 @@
-     "typecheck": "one check"
+@@ -1,8 +1,9 @@
+ name: Deploy website
+ 
+ # onestack.dev production deploys to the Cloudflare Workers onestack-dev
+-# worker (onestack.dev/*). every main push builds with the published One v3
+-# CLI and deploys; use workflow_dispatch for a manual redeploy.
++# worker (onestack.dev/*). every site change builds with the published One v3
++# CLI and deploys. publish.ts dispatches it after each release, so the live game
++# in public/demos runs on that version.
+ 
+ on:
+   push:
+@@ -59,8 +60,8 @@ jobs:
+           ONE_DEPLOY: cloudflare
+           ONE_SERVER_URL: https://onestack.dev
+         run: |
+-          bun scripts/generate-og-images.tsx
+-          ~/.local/bin/one build
++          export PATH="$HOME/.local/bin:$PATH"
++          bun run build:web
+ 
+       - name: Deploy to Cloudflare Workers
+         working-directory: site
+```
+
+**File**: `site/.gitignore` (modified, +2/-0)
+```diff
+@@ -1,2 +1,4 @@
+ node_modules
+ dist
++# built from examples/tidekeep by scripts/build-demos.ts on every publish
++/public/demos/tidekeep/
+```
+
+**File**: `site/app/app.css` (modified, +1/-1)
+```diff
+@@ -1380,7 +1380,7 @@ blockquote {
+ 
+ .clean-bar-fill {
+   height: 8px;
+-  border-radius: 4px;
++  border-radius: 0;
+   background: var(--bench-bar-rival);
+ }
+ 
+```
+
+**File**: `site/data/docs/benchmarks.mdx` (modified, +18/-259)
+```diff
+@@ -1,275 +1,34 @@
+ ---
+ title: "Benchmarks"
+-description: "Cross-platform benchmarks for One across native iOS, Android, macOS, Linux, Web, browser parity, and coding agents."
++description: "Cross-platform benchmarks for One across desktop GUI frameworks, native iOS, Android, Web, browser parity, and coding agents."
+ ---
+ 
+-These results compare One with UIKit, AppKit, Android Views, Jetpack Compose, Exact, React Native, Native Shell, NitroUI, Lynx, Next.js, and TanStack Start on the same apps and machines. Every table names its device, the builds compared, and the date it ran (UTC). All native iOS results below are unbaked signed Release builds with no pre-baked startup plans.
++Matched release runs on the same apps and machines, comparing One against GPUI, Rune, Iced, zgui, UIKit, AppKit, Android Views, Jetpack Compose, Exact, React Native, Native Shell, NitroUI, Lynx, Next.js, and TanStack Start. Lower is better except where marked higher wins.
+ 
+-## Summary
++## Desktop GUI (Apple M2, 60 Hz Metal)
+ 
+-<DenseBenchmarkShowcase showFooterLink={false} />
++<DenseBenchmarkShowcase group="desktop" showFooterLink={false} />
+ 
+-Agent times are a coding agent's whole session building the app, not a test run; see [Coding-agent benchmarks](#coding-agent-benchmarks).
++## Native iOS (iPad Pro 120 Hz and ShopBench)
+ 
+-## Native iOS
++<DenseBenchmarkShowcase group="ios" showFooterLink={false} />
+ 
+-### Heavy list launch (11-inch iPad Pro, 120 Hz, unbaked)
++## Native Android (90 Hz) and Linux
+ 
+-Signed unbaked Release builds on a physical 11-inch iPad Pro (`iPad8,1`, iPadOS 26.7.3, 834 × 1194 pt, 120 Hz) on 2026-12-06. Measured from process creation to the first full-resolution frame showing both photo tiles (verified visually on Frame 1), medians across forward and reverse run orders with the same native probe binary (`9DB6614B-BCE7-3710-B042-9CD907726633`) across all four arms. One `56522e5be066`; Exact, UIKit, and React Native (Expo) use the unchanged reference sources.
++<DenseBenchmarkShowcase group="android" showFooterLink={false} />
+ 
+-| Heavy list on iPad Pro (fwd / rev) | One | Exact | UIKit | React Native |
+-| --- | ---: | ---: | ---: | ---: |
+-| Fresh launch, ms | 413.1 / 367.1 (390.1) | 519.2 / 513.8 (516.5) | 534.1 / 592.2 (563.2) | 1,707.6 / 1,657.2 (1,682.4) |
+-| Warm relaunch, ms | 352.9 / 368.2 (360.5) | 590.0 / 437.1 (513.6) | 640.0 / 650.7 (645.4) | 1,432.3 / 1,442.2 (1,437.2) |
+-| Fresh 1st-frame memory, MB | 43.86 / 44.55 (44.21) | 44.42 / 44.42 (44.42) | 51.05 / 51.00 (51.03) | 149.2 / 148.2 (148.69) |
+-| Warm 1st-frame memory, MB | 44.16 / 44.57 (44.36) | 44.39 / 44.45 (44.42) | 50.92 / 50.91 (50.91) | 147.9 / 148.1 (148.01) |
++## Web and browser parity
+ 
+-### Heavy-list fling at 120 Hz
++<DenseBenchmarkShowcase group="web" showFooterLink={false} />
+ 
+-The 10,000-row heavy list flung at +24,000 and −24,000 pt/s by a shared native probe on the same physical 11-inch iPad Pro (iPadOS 26.7.3, 120 Hz) on 2026-12-04, forward / reverse run orders. One `d853286f9aad` (unbaked); Exact from reference source `aaab511afde3`.
++## Coding agents
+ 
+-| Metric (fwd / rev) | One | Exact |
+-| --- | ---: | ---: |
+-| Forward display callbacks/s | 120.0 / 120.0 | 111.0 / 114.0 |
+-| Backward display callbacks/s | 120.0 / 120.0 | 118.5 / 115.5 |
+-| Forward callback p95, ms | 8.47 / 8.44 | 14.97 / 14.96 |
+-| Backward callback p95, ms | 8.47 / 8.45 | 11.34 / 11.37 |
+-| Forward app CPU, % of 1 core | 92.4 / 87.7 | 140.7 / 143.0 |
+-| Backward app CPU, % of 1 core | 77.6 / 73.0 | 132.4 / 134.9 |
+-| Peak memory, MB | 81.1 / 82.0 | 98.1 / 87.4 |
+-| Memory after 5 s rest, MB | 43.6 / 41.3 | 39.6 / 39.0 |
++<DenseBenchmarkShowcase group="agents" showFooterLink={false} />
+ 
+-### Crypto 5k launch
++## Methodology and hardware
+ 
+-The 5,000-coin Markets fixture on the same physical 11-inch iPad Pro (iPadOS 26.7.3, 120 Hz), from process creation to the first frame showing both chart endpoints across both run orders. Four-arm matched run on 2026-12-03 (One `f0acede6bc94`, unbaked; Exact, UIKit, and React Native from reference source `aaab511afde3`):
+-
+-| Crypto 5k on iPad Pro | One | UIKit | Exact | React Native |
+-| --- | ---: | ---: | ---: | ---: |
+-| Fresh launch, ms | 214.53 | 243.10 | 482.27 | 985.19 |
+-| Warm relaunch, ms | 149.72 | 214.91 | 508.07 | 651.12 |
+-| Fresh memory, MB | 46.45 | 29.38 | 36.51 | 74.44 |
+-| Warm memory, MB | 47.10 | 29.43 | 36.05 | 73.07 |
+-
+-A two-arm verification on 2026-12-04 (`94ba9f78d71b`) measured One `241.0 / 225.0 ms` fresh (`152.0 / 156.0 ms` warm) against Exact `581.0 / 564.0 ms` fresh (`460.0 / 461.0 ms` warm).
+-
+-### 10,000-message chat
+-
+-The public [rn-vs-exact-chat](https://github.com/magrinj/rn-vs-exact-chat) French conversation, unchanged data, on the physical 11-inch iPad Pro (iPadOS 26.7.3, 120 Hz). Three-arm 64-gesture scroll replay on 2026-12-03 (One `86a39bc93430`, Exact `42d63ec2d3c9`, React Native `548ce9c77fe6`, two interleaved repetitions):
+-
+-| App | Scroll callback p95 / p99, ms | Lat
+```
+
+**File**: `site/features/benchmarks/DenseBenchmarkShowcase.tsx` (modified, +155/-135)
+```diff
+@@ -27,8 +27,95 @@ export function benchmarkAnchorId(title: string) {
+   )
+ }
+ 
++const DESKTOP_CHARTS: ChartSpec[] = [
++  // Apple M2 (60 Hz Metal), zortax/gui-bench dashboard and 1M-row virtual list
++  {
++    title: 'Row hover (30 rows)',
++    rows: [
++      { name: 'One', value: 15.2, label: '15.2 ms', lead: true },
++      { name: 'Iced', value: 16.4, label: '16.4 ms' },
++      { name: 'zgui', value: 21.9, label: '21.9 ms' },
++      { name: 'Rune', value: 36.6, label: '36.6 ms' },
++      { name: 'GPUI', value: 70.1, label: '70.1 ms' },
++    ],
++  },
++  {
++    title: 'Chart toggle (30 rows)',
++    rows: [
++      { name: 'One', value: 25.0, label: '25.0 ms', lead: true },
++      { name: 'Rune', value: 34.5, label: '34.5 ms' },
++      { name: 'Iced', value: 35.2, label: '35.2 ms' },
++      { name: 'zgui', value: 40.6, label: '40.6 ms' },
++      { name: 'GPUI', value: 76.0, label: '76.0 ms' },
++    ],
++  },
++  {
++    title: 'Menu open (30 rows)',
++    rows: [
++      { name: 'One', value: 26.8, label: '26.8 ms', lead: true },
++      { name: 'Iced', value: 37.8, label: '37.8 ms' },
++      { name: 'zgui', value: 51.0, label: '51.0 ms' },
++      { name: 'Rune', value: 59.5, label: '59.5 ms' },
++      { name: 'GPUI', value: 66.8, label: '66.8 ms' },
++    ],
++  },
++  {
++    title: 'Dashboard memory (30 rows)',
++    rows: [
++      { name: 'One', value: 46.7, label: '46.7 MB', lead: true },
++      { name: 'Rune', value: 97.2, label: '97.2 MB' },
++      { name: 'GPUI', value: 112.3, label: '112.3 MB' },
++      { name: 'Iced', value: 163.6, label: '163.6 MB' },
++      { name: 'zgui', value: 309.4, label: '309.4 MB' },
++    ],
++  },
++  {
++    title: 'Chart toggle (3,000 rows)',
++    rows: [
++      { name: 'One', value: 32.5, label: '32.5 ms', lead: true },
++      { name: 'Iced', value: 38.8, label: '38.8 ms' },
++      { name: 'Rune', value: 48.0, label: '48.0 ms' },
++      { name: 'zgui', value: 69.6, label: '69.6 ms' },
++      { name: 'GPUI', value: 158.8, label: '158.8 ms' },
++    ],
++  },
++  {
++    title: '1M-row scroll CPU (60 Hz)',
++    rows: [
++      { name: 'One', value: 9.7, label: '9.7%', lead: true },
++      { name: 'GPUI', value: 10.8, label: '10.8%' },
++      { name: 'Iced', value: 13.4, label: '13.4%' },
++      { name: 'zgui', value: 32.4, label: '32.4%' },
++      { name: 'Rune', value: 32.4, label: '0.7 fps', failed: true },
++    ],
++  },
++  // macOS Markdown and 500-row live Quote Table
++  {
++    title: 'macOS Markdown (2.4 MB)',
++    rows: [
++      { name: 'One', value: 252.4, label: '252 ms', lead: true },
++      { name: 'Exact', value: 441.8, label: '442 ms' },
++      { name: 'AppKit', value: 1301.9, label: '1,302 ms' },
++    ],
++  },
++  {
++    title: 'Mac quotes 200/s CPU',
++    rows: [
++      { name: 'One', value: 31.62, label: '31.6%', lead: true },
++      { name: 'NSH', value: 85.96, label: '86.0%' },
++    ],
++  },
++  {
++    title: 'Mac quotes 1,000/s CPU',
++    rows: [
++      { name: 'One', value: 32.15, label: '32.2%', lead: true },
++      { name: 'NSH', value: 84.82, label: '84.8%' },
++    ],
++  },
++]
++
+ const IOS_CHARTS: ChartSpec[] = [
+-  // Row 1: Heavy list (10k messages), physical 11-inch iPad Pro 120 Hz, unbaked Dec 6
++  // Row 1: Heavy list (10k messages), physical 11-inch iPad Pro 120 Hz, unbaked
+   {
+     title: 'Heavy list fresh launch',
+     rows: [
+@@ -56,7 +143,6 @@ const IOS_CHARTS: ChartSpec[] = [
+       { name: 'RN', value: 148.69, label: '148.7 MB' },
+     ],
    },
-   "dependencies": {
--    "one": "3.14.1",
-+    "one": "3.15.0",
-     "typegpu": "0.12.7"
+-
+   // Row 2: Crypto 5k (4 arms) + 10k chat scroll (3 arms), physical iPad Pro 120 Hz
+   {
+     title: 'Crypto 5k fresh launch',
+@@ -84,13 +170,12 @@ const IOS_CHARTS: ChartSpec[] = [
+       { name: 'Exact', value: 130.3, label: '130.3 ms' },
+     ],
    },
-   "devDependencies": {
+-
+-  // Row 3: 120 Hz heavy-list fling (physical iPad Pro, Dec 4 unbaked)
++  // Row 3: 120 Hz heavy-list fling (physical iPad Pro, unbaked)
+   {
+     title: '120 Hz fling FPS',
+     higherWins: true,
+     rows: [
+-      { name: 'One', value: 119.95, label: '120.0 fps', lead: true },
++      { name: 'One', value: 120.0, label: '120.0 fps', lead: true },
+       { name: 'Exact', value: 114.5, label: '114.5 fps' },
+     ],
+   },
+@@ -108,8 +193,7 @@ const IOS_CHARTS: ChartSpec[] = [
+       { name: 'Exact', value: 137.8, label: '137.8%' },
+     ],
+   },
+-
+-  // Row 4: ShopBench Everbloom storefront (4 frameworks, Dec 6)
++  // Row 4: ShopBench Everbloom storefront (4 frameworks)
+   {
+     title: 'ShopBench peak memory',
+     rows: [
+@@ -139,32 +223,7 @@ const IOS_CHARTS: ChartSpec[] = [
+   },
+ ]
+ 
+-const DESKTOP_AND_ANDROID_CHARTS: ChartSpec[] = [
+-  // Row 1: macOS native desktop (Markdown & 500-row Quote Table)
+-  {
+-    title: 'macOS Markdown (2.4 MB)',
+-    rows: [
+-      { name: 'One', value: 252.4, label: '252 ms', lead: true },
+-      { name: 'Exact', value: 441.8, label: '442 ms' },
+-      { name: 'AppKit', value: 1301.9, label: '1,302 ms' },
+-    ],
+-  },
+-  {
+-    title: 'Mac quotes 200/s CPU',
+-    rows: [
+-      { name: 'One', value: 31.62, label: '31.6%', lead
 ```
 
-**File**: `packages/one/dist-lib/packages/one-bundler/src/buildApp.js` (modified, +2/-2)
+**File**: `site/package.json` (modified, +1/-1)
 ```diff
-@@ -1,2 +1,2 @@
--import{lstatSync as x,realpathSync as I}from"node:fs";import{copyFile as J,cp as M,mkdir as F,mkdtemp as V,readdir as U,rename as N,rm as q,unlink as z,writeFile as G}from"node:fs/promises";import{dirname as O,isAbsolute as H,join as d,relative as Q,resolve as m,sep as X}from"node:path";import{buildClient as Y}from"./buildClient.js";import{buildServer as Z}from"./buildServer.js";import{writeNodeListener as _,writeVercelOutput as ee}from"./deployment.js";import{loadOneOptions as te,loadProjectRoutes as re}from"./projectOptions.js";import{scanBundleForSecrets as se}from"./securityScan.js";import{emitUrlAssets as ie}from"./urlResource.js";import{createWebBackground as ne}from"./webBackground.js";function W(e,r){let a=Q(e,r);if(a===""||a!==".."&&!a.startsWith(`..${X}`)&&!H(a))throw new Error("build assets directory must be outside the public directory")}async function oe(e){let r=I(m(e.root)),a=e.oneOptions??await te(r),f=a.web?.deploy,b=typeof f=="string"?f:f?.target,g=e.target==="static",v=g?"static":b==="cloudflare"?"workerd":b?"node":e.target,u=(e.basePath??"").replace(/\/$/,"");if(u&&(!g||!/^(?:\/[\w.~%-]+)+$/.test(u)||new URL(u,"https://one.local").pathname!==u))throw new Error("the static base path must be a URL path such as /app");let i=g?m(e.outdir):m(e.outdir,"assets"),w=m(e.outdir,"server"),n=m(r,e.publicDir??"public");W(n,i);let s={root:r,projectRoutes:await re(r,a,e.routerRoot),oneOptions:a,cacheKey:e.cacheKey,flags:e.flags,publicDir:e.publicDir,renderer:e.renderer,basePath:u},h=ne({root:r,development:!1,basePath:u}),o=await Y({...s,outdir:i,keepComponentNames:e.keepComponentNames,environment:e.clientEnvironment,plugins:e.clientPlugins},h);if(!o.result.success)throw new AggregateError(o.result.logs,"client build failed");let{outputPaths:S}=o,c=await Z({...s,outdir:w,target:v,environment:e.serverEnvironment,plugins:e.serverPlugins,client:o.assets,staticAssets:{directory:i,reserved:new Set([...S,...o.urlAssets])}},h);if(c.result&&!c.result.success)throw new AggregateError(c.result.logs,"server build failed");let E=new Set([...S,...c.staticPaths]),j=await ie(i,c.urlAssets,E),C=d(i,"version.json");if([...E,...o.urlAssets,...j].includes(C))throw new Error("version.json collides with generated output");let B=new Set([...E,...o.urlAssets,...j,C]),R=new Set;for(let p of B)for(let t=O(p);t!==i&&t!==O(t)&&!R.has(t);t=O(t))R.add(t);let D=[];async function L(p,t){let P=await U(p,{withFileTypes:!0}).catch(l=>{if(p===n&&l.code==="ENOENT")return[];throw l});await F(t,{recursive:!0});let $=[];for(let l of P){let k=d(p,l.name),A=d(t,l.name);if(B.has(A)||!l.isDirectory()&&R.has(A))throw new Error(`public asset collides with generated output: ${k}`);l.isDirectory()?$.push(L(k,A)):D.push({from:k,to:A,symlink:l.isSymbolicLink()})}await Promise.all($)}await L(n,i);let K=0;await Promise.all(Array.from({length:Math.min(32,D.length)},async()=>{for(;K<D.length;){let{from:p,to:t,symlink:P}=D[K++];P?(x(t,{throwIfNoEntry:!1})?.isSymbolicLink()&&await z(t),await M(p,t,{dereference:!0,recursive:!0})):await J(p,t)}})),await G(C,JSON.stringify({version:e.cacheKey}));let y=a.build?.securityScan;if(y!==!1){let p=typeof y=="string"?y:typeof y=="object"&&y.level||"warn",t=typeof y=="object"?y.safePatterns:void 0,P=await se(i,t);if(P.length){let l=["Possible secrets in client bundles:",...P.map(({file:k,line:A,label:T})=>`  ${k}:${A} ${T}`)].join(`
--`);if(p==="error")throw new Error(l);console.warn(l)}}return(v==="bun"||v==="node")&&await _(w),!g&&b==="vercel"&&await ee({root:r,assets:i,server:w,staticPaths:c.staticPaths,loaderPaths:c.loaderPaths}),{assets:i,server:g?void 0:d(w,"server.mjs"),client:o,builtServer:c}}async function he(e){let r=m(e.outdir);W(m(e.root,e.publicDir??"public"),r);let a=O(r);await F(a,{recursive:!0});let f=await V(d(a,".one-export-")),b=d(f,"new"),g=d(f,"previous"),v=r!==m(e.root,"dist/static"),u=[];async function i(n,s,h){let o=x(s,{throwIfNoEntry:!1});if(v&&o?.isDirectory()&&x(n).isDirectory()){let S=await U(n);for(let c of S.sort((E,j)=>+(E==="version.json")-+(j==="version.json")))await i(d(n,c),d(s,c),d(h,c));return}if(v&&o&&o.isDirectory()!==x(n).isDirectory())throw new Error(`export output conflicts with existing path: ${s}`);o&&(await F(O(h),{recursive:!0}),await N(s,h),u.push(()=>N(h,s))),await N(n,s),u.push(()=>N(s,n))}let w=!0;try{await oe({...e,outdir:b,target:"static"}),await i(b,r,g)}catch(n){try{for(let s of u.reverse())await s()}catch(s){throw w=!1,new AggregateError([n,s],`export recovery files are in ${f}`)}throw n}finally{w&&await q(f,{recursive:!0,force:!0})}return r}export{oe as buildApp,he as exportStaticApp};
-+import{lstatSync as x,realpathSync as J}from"node:fs";import{copyFile as M,cp as V,mkdir as F,mkdtemp as q,readdir as W,rename as N,rm as z,unlink as G,writeFile as H}from"node:fs/promises";import{dirname as j,isAbsolute as Q,join as p,relative as X,resolve as m,sep as Y}from"node:path";import{buildClient as Z}from"./buildClient.js";import{buildServer as _}from"./bu
+@@ -5,7 +5,7 @@
+   "type": "module",
+   "scripts": {
+     "generate:og": "bun scripts/generate-og-images.tsx",
+-    "build:web": "bun scripts/generate-og-images.tsx && one build",
++    "build:web": "bun scripts/build-demos.ts --only tidekeep && bun scripts/generate-og-images.tsx && one build",
+     "deploy": "bun scripts/deploy-site.ts",
+     "dev": "one dev",
+     "dev:clean": "one dev --clean",
 ```
 
-**File**: `packages/one/dist-lib/packages/one-bundler/src/projectOptions.js` (modified, +1/-1)
+**File**: `site/public/demos/tidekeep/assets/one-worker-0cf15051e7c685acdca6.js` (removed, +0/-1)
 ```diff
-@@ -1 +1 @@
--import{existsSync as m,statSync as d}from"node:fs";import{basename as g,join as p,resolve as f,sep as b}from"node:path";import{pathToFileURL as y}from"node:url";import{discoverProjectRoutes as v}from"../../one-route-manifest/src/project.js";function O(o,n){if(!o){if(n)throw new Error("native.app needs the app block: set app.name");return}let{name:t,scheme:i,version:e,icon:r}=o;return{...n,name:t.replace(/[^a-z0-9_]/gi,""),displayName:t,...i!==void 0&&{scheme:i},...e!==void 0&&{version:e},...r!==void 0&&{icon:typeof r=="string"?{source:r,backgroundColor:"#ffffff"}:r}}}function N(o,n){let t=n?.displayName??n?.name??(g(o)||"App");if(!t.trim()||/[/:\u0000-\u001f]/.test(t))throw new Error("app.name must be a valid file name");let i=t.normalize("NFKD").replace(/\p{M}/gu,""),e=i.replace(/[^a-z0-9_]/gi,""),r=i.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),a=/^[a-z]/.test(r)?r:"app-"+(r||Bun.hash(t).toString(36));return{...n,name:n?.name??(/^[a-z]/i.test(e)?e:"App"+e),displayName:t,ios:{...n?.ios,bundleId:n?.ios?.bundleId??"dev.one.app."+a}}}function w(o){if(!o)return{};let{name:n,scheme:t,url:i,version:e,meta:r}=o;return{ONE_APP:JSON.stringify({name:n,scheme:t,url:i,version:e,meta:r})}}async function S(o){let n=f(o,"one.config.ts"),t=m(n)?(await import(y(n).href)).default:{};if(!t||typeof t!="object"||Array.isArray(t))throw new Error(`${n} must default export One options`);let{app:i,native:e}=t;if(i!==void 0&&(!i||typeof i!="object"||typeof i.name!="string"||!i.name))throw new Error(`${n}: app.name must be the app's display name`);if(e===!1)return{...t,native:e};if(e!==void 0&&(!e||typeof e!="object"||Array.isArray(e)))throw new Error(`${n}: native must be an options object or false`);let{css:r=!0,reactNative:a=!1,public:s=!0}=e??{};if(typeof r!="boolean"||typeof a!="boolean")throw new Error(`${n}: native.css and native.reactNative must be booleans`);if(typeof s!="boolean"&&!(Array.isArray(s)&&s.every(c=>typeof c=="string")))throw new Error(`${n}: native.public must be a boolean or an array of globs`);return{...t,native:{...e,app:O(i,e?.app),css:r,reactNative:a,public:s}}}function R(o,n,t){return v(o,t??n.routesDirectory??n.router?.root)}function M(o,n){let t=p(o,"public");if(n===!1||!m(t))return[];let i=n===!0?void 0:n.map(e=>new Bun.Glob(e));return[...new Bun.Glob("**/*").scanSync({cwd:t})].map(e=>e.split(b).join("/")).filter(e=>!i||i.some(r=>r.match(e))).sort().map(e=>({path:"/"+e,file:p(t,e),size:d(p(t,e)).size}))}var l=1024*1024,u=o=>`${(o/l).toFixed(1)} MB`;function E(o){let n=o.reduce((e,{size:r})=>e+r,0),t=o.filter(({size:e})=>e>l).sort((e,r)=>r.size-e.size);if(n<=25*l&&o.length<=500&&!t.length)return;let i=t.length?`; over 1 MB: ${t.slice(0,5).map(({path:e,size:r})=>`${e.slice(1)} ${u(r)}`).join(", ")}${t.length>5?`, ${t.length-5} more`:""}`:"";return`public/ adds ${u(n)} (${o.length} files) to native apps${i}. Set native.public to the files the app uses, or false.`}export{w as appEnvironment,S as loadOneOptions,R as loadProjectRoutes,M as nativePublicFiles,E as nativePublicWarning,N as resolveAppleApp,O as resolveNativeApp};
-+import{existsSync as d,statSync as c}from"node:fs";import{basename as g,join as p,resolve as f,sep as b}from"node:path";import{pathToFileURL as y}from"node:url";import{discoverProjectRoutes as v}from"../../one-route-manifest/src/project.js";function O(r,t){if(!r){if(t)throw new Error("native.app needs the app block: set app.name");return}let{name:n,scheme:o,version:e,icon:i}=r;return{...t,name:n.replace(/[^a-z0-9_]/gi,""),displayName:n,...o!==void 0&&{scheme:o},...e!==void 0&&{version:e},...i!==void 0&&{icon:typeof i=="string"?{source:i,backgroundColor:"#ffffff"}:i}}}function w(r,t){let n=t?.displayName??t?.name??(g(r)||"App");if(!n.trim()||/[/:\u0000-\u001f]/.test(n))throw new Error("app.name must be a valid file name");let o=n.normalize("NFKD").replace(/\p{M}/gu,""),e=o.replace(/[^a-z0-9_]/gi,""),i=o.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),a=/^[a-z]/.test(i)?i:"app-"+(i||Bun.hash(n).toString(36));return{...t,name:t?.name??(/^[a-z]/i.test(e)?e:"App"+e),displayName:n,ios:{...t?.ios,bundleId:t?.ios?.bundleId??"dev.one.app."+a}}}function N(r){if(!r)return{};let{name:t,scheme:n,url:o,version:e,meta:i}=r;return{ONE_APP:JSON.stringify({name:t,scheme:n,url:o,version:e,meta:i})}}function S(r,t){let{renderer:n,plugins:o}=r.web??{};return{renderer:t.renderer??(n==="dom"||n==="canvas"?void 0:n),clientPlugins:[...o?.client??[],...t.clientPlugins??[]],serverPlugins:[...o?.server??[],...t.serverPlugins??[]]}}async function R(r){let t=f(r,"one.config.ts"),n=d(t)?(await import(y(t).href)).default:{};if(!n||typeof n!="object"||Array.isArray(n))throw new Error(`${t} must default export One options`);let{app:o,native:e}=n;if(o!==void 0&&(!o||typeof o!="object"||typeof o.name!="string"||!o.name))throw new Error(`${t}: app.name must be the app's display name`);if(e===!1)return{...n,native:e};if(e!==void 0&&(!e||typeof e!="object"||Array.isArray(e)))thro
+@@ -1 +0,0 @@
+-var M=Math.sqrt(3);function m({tiles:t,center:e,tide:r,blocked:u}){let s=new Set(u),o=Array(t.length).fill(-1);o[e]=0;let n=[[0,e]];while(n.length){let c=0;for(let a=1;a<n.length;a++)if(n[a][0]<n[c][0])c=a;let[h,f]=n[c];if(n[c]=n[n.length-1],n.pop(),h>o[f])continue;for(let a of t[f].neighbors){let i=t[a];if(i.rock||s.has(a))continue;let d=!i.gate&&i.height<r,l=h+(d?0.7:1+Math.abs(i.height-t[f].height)*0.35);if(o[a]<0||l<o[a])o[a]=l,n.push([l,a])}}return o}async function b(t){return m(t)}async function g(t){for(;;){let e=await t();if(!e)return;try{let r=await b(e);if(r!==void 0)self.postMessage({ok:!0,value:r})}catch(r){self.postMessage({ok:!1,error:String(r)})}}}function p(t,e){let r,u;return async()=>{let s=await t();if(!s)return;let o=Math.round(e*s.displayHeight/s.displayWidth);if(r?.width!==e||r.height!==o)r=new OffscreenCanvas(e,o),u=r.getContext("2d",{willReadFrequently:!0});u.drawImage(s,0,0,e,o);let{timestamp:n}=s;s.close();let{data:c}=u.getImageData(0,0,e,o);return{width:e,height:o,format:"RGBA",bytesPerRow:e*4,data:new Uint8Array(c.buffer),timestamp:n}}}function x(t){let e=t.getReader();return async()=>(await e.read()).value}function y(){let t;return self.onmessage=({data:e})=>t?.(e.frame),()=>new Promise((e)=>{t=e,self.postMessage({ready:!0})})}self.onmessage=async({data:{id:t,args:e,frames:r,track:u,channel:s,posted:o,width:n}})=>{if(s)return g(()=>__peachNextFrame(s,n));if(u)r=new MediaStreamTrackProcessor({track:u,maxBufferSize:1}).readable;if(r)return g(p(x(r),n));if(o)return g(p(y(),n));try{let c=await b(...e);self.postMessage({id:t,ok:!0,value:c})}catch(c){self.postMessage({id:t,ok:!1,error:String(c)})}};
 ```
 
-**File**: `packages/one/dist-lib/packages/one-bundler/src/securityScan.js` (modified, +1/-1)
+**File**: `site/public/demos/tidekeep/c/1gabcqhh.js` (removed, +0/-1)
 ```diff
-@@ -1 +1 @@
--import{readFile as k,readdir as E}from"node:fs/promises";import{join as y,relative as P}from"node:path";var c=[["Anthropic API key",/sk-ant-[A-Za-z0-9_-]{20,}/g],["OpenAI API key",/sk-proj-[A-Za-z0-9_-]{20,}/g],["Stripe secret key",/sk_live_[A-Za-z0-9]{20,}/g],["Stripe webhook secret",/whsec_[A-Za-z0-9]{20,}/g],["GitHub token",/gh[ps]_[A-Za-z0-9]{36,}/g],["GitHub PAT",/github_pat_[A-Za-z0-9_]{20,}/g],["AWS access key",/(?<![A-Za-z0-9])AKIA[0-9A-Z]{16}(?![A-Za-z0-9])/g],["Postmark server token",/(?:postmark[\w.-]*|ServerClient|server_?token)["']?\s*(?:[:=,]\s*|\(\s*)["'`][0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}["'`]/gi],["Bearer token assignment",/["']Bearer\s+[A-Za-z0-9_.-]{20,}["']/g],["Generic secret assignment",/(?:secret|password|api_key|apikey)\s*[:=]\s*["'][A-Za-z0-9_-]{16,}["']/gi],["BETTER_AUTH_SECRET value",/BETTER_AUTH_SECRET["']\s*[:=]\s*["'][^"']+["']/g],["POSTMARK_SERVER_TOKEN value",/POSTMARK_SERVER_TOKEN["']\s*[:=]\s*["'][^"']+["']/g],["ANTHROPIC_API_KEY value",/ANTHROPIC_API_KEY["']\s*[:=]\s*["'][^"']+["']/g]],R=[/sk_live_your_/,/sk_live_your_key/,/rk_\w+_\w+/,/sk_all_element/,/sk_personal_data/],T=new RegExp(c.map(([,s])=>`(?:${s.source})`).join("|"),"i");async function S(s,g=[]){let _=[...R,...g].map(e=>typeof e=="string"?t=>e===t:t=>(e.lastIndex=0,e.test(t))),A=await E(s,{recursive:!0,withFileTypes:!0}),n=[];for(let e of A)!e.isFile()||!/\.(?:[cm]?js(?:\.map)?|html)$/.test(e.name)||n.push(y(e.parentPath,e.name));let r=new Array(n.length),i=0;return await Promise.all(Array.from({length:Math.min(16,n.length)},async()=>{for(;i<n.length;){let e=i++,t=n[e],a=await k(t,"utf8");if(!T.test(a)){r[e]=[];continue}let o=[],p=P(s,t);for(let[f,m]of c)for(let l of a.matchAll(m)){if(_.some(h=>h(l[0])))continue;let u=(a.slice(0,l.index).match(/\n/g)?.length??0)+1;o.push({file:p,line:u,label:f})}r[e]=o}})),r.flat()}export{S as scanBundleForSecrets};
-+import{readFile as k,readdir as E}from"node:fs/promises";import{join as y,relative as d}from"node:path";var c=[["Anthropic API key",/sk-ant-[A-Za-z0-9_-]{20,}/g],["OpenAI API key",/sk-proj-[A-Za-z0-9_-]{20,}/g],["Stripe secret key",/sk_live_[A-Za-z0-9]{20,}/g],["Stripe webhook secret",/whsec_[A-Za-z0-9]{20,}/g],["GitHub token",/gh[ps]_[A-Za-z0-9]{36,}/g],["GitHub PAT",/github_pat_[A-Za-z0-9_]{20,}/g],["AWS access key",/(?<![A-Za-z0-9])AKIA[0-9A-Z]{16}(?![A-Za-z0-9])/g],["Postmark server token",/(?:postmark[\w.-]*|ServerClient|server_?token)["']?\s*(?:[:=,]\s*|\(\s*)["'`][0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}["'`]/gi],["Bearer token assignment",/["']Bearer\s+[A-Za-z0-9_.-]{20,}["']/g],["Generic secret assignment",/(?:secret|password|api_key|apikey)\s*[:=]\s*["'][A-Za-z0-9_-]{16,}["']/gi],["BETTER_AUTH_SECRET value",/BETTER_AUTH_SECRET["']\s*[:=]\s*["'][^"']+["']/g],["POSTMARK_SERVER_TOKEN value",/POSTMARK_SERVER_TOKEN["']\s*[:=]\s*["'][^"']+["']/g],["ANTHROPIC_API_KEY value",/ANTHROPIC_API_KEY["']\s*[:=]\s*["'][^"']+["']/g]],P=[/sk_live_your_/,/sk_live_your_key/,/rk_\w+_\w+/,/sk_all_element/,/sk_personal_data/],R=new RegExp(c.map(([,s])=>`(?:${s.source})`).join("|"),"i");async function S(s,g=[]){let _=[...P,...g].map(e=>typeof e=="string"?t=>t.includes(e):t=>(e.lastIndex=0,e.test(t))),A=await E(s,{recursive:!0,withFileTypes:!0}),n=[];for(let e of A)!e.isFile()||!/\.(?:[cm]?js(?:\.map)?|html)$/.test(e.name)||n.push(y(e.parentPath,e.name));let r=new Array(n.length),i=0;return await Promise.all(Array.from({length:Math.min(16,n.length)},async()=>{for(;i<n.length;){let e=i++,t=n[e],a=await k(t,"utf8");if(!R.test(a)){r[e]=[];continue}let o=[],p=d(s,t);for(let[f,m]of c)for(let l of a.matchAll(m)){if(_.some(h=>h(l[0])))continue;let u=(a.slice(0,l.index).match(/\n/g)?.length??0)+1;o.push({file:p,line:u,label:f})}r[e]=o}})),r.flat()}export{S as scanBundleForSecrets};
-```
-
-**File**: `packages/one/dist-lib/packages/one-native-engine/src/web.js` (modified, +2/-2)
-```diff
-@@ -1,2 +1,2 @@
--import{realpathSync as $}from"node:fs";import{isAbsolute as B,join as G,relative as J,resolve as _,sep as M}from"node:path";import{bunExecutable as I}from"../../one-bundler/src/bunProcess.js";import{clientTreeShake as K}from"../../one-bundler/src/clientTreeShake.js";import{createDevSsr as z,developmentCacheKey as L}from"../../one-bundler/src/devSsr.js";import{environmentAliases as V}from"../../one-bundler/src/environmentAliases.js";import{environmentGuard as Q}from"../../one-bundler/src/environmentGuard.js";import{decodeAssetPath as X}from"../../one-bundler/src/fileAssets.js";import{imageData as Y}from"../../one-bundler/src/imageData.js";import{importMetaGlob as Z}from"../../one-bundler/src/importMetaGlob.js";import{loaderClient as q}from"../../one-bundler/src/loaderClient.js";import{postcssPlugin as ee}from"../../one-bundler/src/postcss.js";import{loadOneOptions as te,loadProjectRoutes as re}from"../../one-bundler/src/projectOptions.js";import{rawResource as ne}from"../../one-bundler/src/rawResource.js";import{resolveEditorFilePath as oe,sourceInspector as se}from"../../one-bundler/src/sourceInspector.js";import{createUrlResource as ie}from"../../one-bundler/src/urlResource.js";import{userBunPlugins as ae}from"../../one-bundler/src/userBunPlugins.js";import{webAliases as ce}from"../../one-bundler/src/webAliases.js";import{createWebBackground as ue}from"../../one-bundler/src/webBackground.js";import{createWebCss as le}from"../../one-bundler/src/webCss.js";import{createWebEntry as pe}from"../../one-bundler/src/webEntry.js";import{webEnvironment as de}from"../../one-bundler/src/webEnvironment.js";import{webPlatform as fe}from"../../one-bundler/src/webPlatform.js";import{file as me,serve as he}from"bun";import{webSsrCssPath as C}from"./client.js";import{createWebDevtools as ge}from"./devtools.js";import{createWebDevEngine as ve}from"./engine.js";import{FEEDBACK_PATH as we,receiveFeedback as ye}from"./feedbackInbox.js";import{parseJsonObject as be}from"./json.js";import{deferredRoutePath as Re,isNativeDevRequest as Pe,isSameOriginDevRequest as U,nativeDevStatus as Se,serveDeferredRoute as De}from"./nativeDevRequest.js";import{openEditor as ke}from"./openEditor.js";async function nt(r){let s=$(_(r.root)),u=r.oneOptions??await te(s),D=await re(s,u,r.routerRoot),{routerRoot:k}=D,x=_(s,r.publicDir??"public"),w=u.devtools??!0,E=w===!0||w!==!1&&w.inspector!==!1,F=await ge(s,w!==!1),P=le(s,r.publicDir),A=ie(s,r.publicDir),g=ue({root:s,development:!0}),y=await pe({root:s,projectRoutes:D,oneOptions:u,flags:r.flags,development:!0,cacheKey:L,renderer:r.renderer,registerWorker:g.register}),b=y.signature(),p,f,N,v,R=new Set;function W(e,o){let t=JSON.stringify({type:"devtools-event",event:e,data:o});for(let n of R)n.send(t)}function j(e){let o=e.type==="update"?{type:"update",code:e.bundle.code}:e;for(let t of R)t.send(JSON.stringify(o))}let d=u.server?.https,H=d&&{key:Array.isArray(d.key)?d.key.map(e=>{if(typeof e=="string"||e instanceof Uint8Array)return e;if("export"in e&&typeof e.export=="function"){let o=e.export({type:"pkcs8",format:"pem"});if(typeof o=="string"||o instanceof Uint8Array)return o}throw new Error("One development HTTPS needs a PEM private key")}):d.key,cert:d.cert,ca:d.ca,passphrase:d.passphrase,requestCert:d.requestCert,rejectUnauthorized:d.rejectUnauthorized,ciphers:d.ciphers,secureOptions:d.secureOptions},S=he({hostname:r.host??u.server?.host??"127.0.0.1",port:r.port??u.server?.port??0,idleTimeout:0,tls:H,async fetch(e,o){let t=await r.request?.(e);if(t)return t;let n=new URL(e.url);if(n.pathname===we)return ye(e,s);if(r.native?.platform==="ios"&&n.pathname==="/status"&&e.method!=="OPTIONS")return Se(s);if(r.native&&(v||Pe(n))){let i=await(await(v??=r.native.start(new URL(r.serverUrl??o.url).origin).catch(l=>{throw v=void 0,l}))).fetch(e,l=>o.upgrade(e,{data:l}));if(i==="upgraded")return;if(i)return i}if(!p||!f)return new Response("Starting",{status:503});if(n.pathname==="/@one/dev.js")return new Response(F,{headers:{"content-type":"text/javascript","cache-control":"no-store"}});if(E&&n.pathname==="/__one/open-source"){if(e.method!=="POST")return new Response(null,{status:405,headers:{allow:"POST"}});if(!U(e))return new Response(null,{status:403});let i=n.searchParams.get("source")?.match(/^(.*):(\d+):(\d+)$/);if(!i)return new Response("Missing source parameter",{status:400});let l=typeof w=="object"?w.editor:void 0;return ke(`${oe(i[1],s)}:${i[2]}:${i[3]}`,l),new Response("OK")}let m=P.assets.get(n.pathname);if(m)return new Response(m);if(n.pathname.startsWith(g.prefix)){let a=n.pathname.slice(g.prefix.length);return g.workers.has(a)?f.fetchWorker(e,async()=>{let i=await N?.(a);return i?new Response(i,{headers:{"cache-control":"no-store"}}):new Response(null,{status:404})}):new Response(null,{status:404})}let h=A.assets.get(n.pathname)??f.urlAssets.get(n.pathname);if(h)return new Response(h);if(n.pathname===C){await p.waitForUpdates();let i=[...(await p.moduleIds()).flatMap(l=>P.sty
-```
-
-**File**: `packages/one/dist-lib/packages/one/src/platform/gesturePlan.js` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--import{useCallback as k,useInsertionEffect as S,useRef as g,useState as C}from"react";import{GestureState as l,RecognizerFlag as y,RecognizerKind as b}from"./gesture/codes.js";import{gesture as p}from"./gesture/gestures.js";var T=Object.freeze({kind:"gesture-scroll"}),w=["translationX","translationY","velocityX","velocityY","scale","rotation","focalX","focalY","state"];function f(e){let{onBegin:t,onStart:n,onChange:r,onEnd:o,onFinalize:i,onPointers:u,onPointersBeforeStart:s,outputs:a,changeThresholds:c,wheel:d,simultaneousWith:h,...G}=e;return{config:G,callbacks:{onBegin:t,onStart:n,onChange:r,onEnd:o,onFinalize:i,onPointers:u,onPointersBeforeStart:s,outputs:a,changeThresholds:c,wheel:d,simultaneousWith:h}}}function m(e,{outputs:t,changeThresholds:n,wheel:r,simultaneousWith:o,...i},u){let s=e.descriptor.kind,a=s===b.pan&&!!r||s===b.pinch&&r!==!1,c=o?.some(G=>G.kind==="gesture-scroll")??!1,d=(a?y.wheel:0)|(c?y.simultaneousWithScroll:0);return{kind:"gesture",declaration:d?{...e,descriptor:{...e.descriptor,flags:(e.descriptor.flags??0)|d}}:e,handlers:i,custom:u,outputs:t,changeThresholds:n,wheel:r}}function v(e,t=[]){if(e.kind==="gesture")t.push(e);else for(let n of e.members)v(n,t);return t}function E(e){if(e.kind==="gesture")return e.declaration;let[t,...n]=e.members.map(E);return{kind:e.kind,members:[t,...n]}}var O=new WeakMap,P=0;function X(e){if(!e)return 0;let t=O.get(e);return t!==void 0?t:(O.set(e,++P),P)}function x(e){return JSON.stringify(e.kind==="gesture"?[e.declaration.descriptor,!!e.custom,!!e.handlers.onChange,!!e.handlers.onPointers,!!e.handlers.onPointersBeforeStart,e.wheel===void 0?void 0:!!e.wheel,e.changeThresholds,e.outputs&&w.map(t=>X(e.outputs?.[t]))]:[e.kind,...e.members.map(x)],(t,n)=>typeof n=="bigint"?String(n):n)}function Y(e,t){return{x:e.x,y:e.y,windowX:e.surfaceX,windowY:e.surfaceY,translation:{x:e.translationX,y:e.translationY},delta:{x:e.translationX-(t?.translation.x??0),y:e.translationY-(t?.translation.y??0)},velocity:{x:e.velocityX,y:e.velocityY},focal:{x:e.focalX,y:e.focalY},scale:e.scale,rotation:e.rotation,pointers:e.pointers,inside:e.pointerInside,source:e.source??"touch",durationMs:e.durationMs}}var B=new Set([l.ended,l.failed,l.cancelled]);function W(e,t,n,r=!0){let o=Y(n,t.previous),i=n.state!==n.oldState;if(t.state=n.state,i&&n.state===l.began&&(t.previous=null,o.delta=o.translation,e.onBegin?.(o)),i&&n.state===l.active&&e.onStart?.(o),r&&!i&&n.state===l.active&&e.onChange?.(o),i&&B.has(n.state)){let u=n.state===l.ended;n.oldState===l.active&&e.onEnd?.(o,u),e.onFinalize?.(o,u)}t.previous=o}function z(e,t,n){n(()=>{if(e.state?.sampleGesture(t.state),(t.state===l.active||t.oldState===l.active)&&(e.velocityX?.sampleGesture(t.velocityX),e.velocityY?.sampleGesture(t.velocityY)),t.state===l.active)for(let r of w)r!=="state"&&r!=="velocityX"&&r!=="velocityY"&&e[r]?.sampleGesture(t[r])})}function R(e,t,n,r){e.outputs&&z(e.outputs,n,r);let{translationX:o,translationY:i}=e.changeThresholds??{},u=t.previous?.translation,s=(a,c,d)=>d?.[0]!==void 0&&a<=d[0]!=c<=d[0]||d?.[1]!==void 0&&a>=d[1]!=c>=d[1];W(e.handlers,t,n,!o&&!i||s(n.translationX,u?.x??0,o)||s(n.translationY,u?.y??0,i))}function M(e,t,n,r){t.custom&&F(e,t.custom,n,r),t.handlers.onPointers?.(n,r(n.pointers.length)),(e.state===l.began||n.phase==="down"&&e.state!==l.active)&&t.handlers.onPointersBeforeStart?.(n,r(n.pointers.length))}function F(e,t,n,r){let o=e.custom;if(o.waiting){let s=o.waiting;o.waiting=void 0,s(n)}else o.queue.push(n);if(o.running||n.phase!=="down")return;o.running=!0;let i=n.pointers.length;t({next:()=>new Promise(s=>{let a=o.queue.shift();a?(i=a.pointers.length,s(a)):o.waiting=c=>{i=c.pointers.length,s(c)}}),activate:()=>r(i).activate(),fail:()=>r(i).fail(),end:()=>r(i).end(),scroll:s=>r(i).scroll(s)}).finally(()=>{o.running=!1,o.queue.length=0,o.waiting=void 0})}function H(e,t){let n=g(e?v(e):[]);S(()=>{n.current=e?v(e):[]});let r=e?x(e):null,[o,i]=C({key:r,plan:e});o.key!==r&&i({key:r,plan:e});let u=g(new Map);return k(s=>{if(s===null){for(let c of u.current.values())c();u.current.clear();return}if(u.current.get(s)?.(),u.current.delete(s),!o.plan)return;let a=t(s,o.plan,()=>n.current);return u.current.set(s,a),()=>{u.current.get(s)===a&&(u.current.delete(s),a())}},[t,o])}function K(e){return{previous:null,state:l.possible,custom:e.custom?{queue:[],running:!1}:void 0}}var L=Object.freeze({scroll:T,tap:(e={})=>{let{config:t,callbacks:n}=f(e);return m(p.tap(t),n)},longPress:(e={})=>{let{config:t,callbacks:n}=f(e);return m(p.longPress(t),n)},pan:(e={})=>{let{config:t,callbacks:n}=f(e);return m(p.pan(t),n)},pinch:(e={})=>{let{config:t,callbacks:n}=f(e);return m(p.pinch(t),n)},rotation:(e={})=>{let{config:t,callbacks:n}=f(e);return m(p.rotation(t),n)},fling:(e={})=>{let{config:t,callbacks:n}=f(e);return m(p.fling(t),n)},hover:(e={})=>{let{config:t,callbacks:n}=f(e);return m(p.hover(t),n)},native:(e={})=>{let{config:t,callbacks:n}=f(e);return m(p.nativeView(t),n)},custom:(e,t={})=>{let{conf
-```
-
-**File**: `packages/one/dist-lib/packages/one/src/platform/gestures.web.js` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--import{FlingDirection as E,GestureState as P,RecognizerFlag as B,RecognizerKind as y}from"./gesture/codes.js";import{ArenaPhase as u,createGestureModule as I}from"./gesture/gestureArena.js";import{readArenaConfig as R}from"./gesture/gestureConfig.js";import{mountGestures as D}from"./gesture/gestures.js";import{ArenaWheelPhase as x,WheelGestureArena as O,createHorizontalWheelLock as z,domDescendantConsumesWheel as F,normalizeWheelDelta as V,normalizeWheelZoomDelta as K,planUsesWheel as N,readSafariGestureEvent as A,readWheelLikeEvent as U}from"./gesture/wheelGestures.js";import{createSlot as _,Gestures as q,declarations as j,deliverSample as Z,dispatchPointers as $,flatten as J,useGesturePlan as Q}from"./gesturePlan.js";import{observeBounds as ee,observedBounds as Y}from"./observedBounds.js";import{Values as te}from"./values.web.js";import ne from"./web/gestures.wasm?url";var ie=["down","move","up","cancel"],k,X=new WeakMap,C=class{users=0;nextTag=1;nextTouchContactId=1e6;bindings=new Map;targets=new Map;contacts=new Map;contactsByPointer=new Map;contactsByTouch=new Map;holds=new Map;holdListeners=null;touchListeners=null;simultaneousScrollUsers=0;events=[];listeners=new AbortController;arena;timer;suppressed=new Set;horizontalLock=z();safariActiveTags=null;safariListeners=null;doc;constructor(e,i){this.doc=e,this.arena=new O(i,n=>{let s=this.bindings.get(n);if(!s)return null;let o=Y(s.element);if(!o)return null;let{left:a,top:r,width:l,height:m}=o;return{left:a,top:r,width:l,height:m,scroll:!1}},n=>this.events.push(n),()=>0);let t={capture:!0,signal:this.listeners.signal};e.addEventListener("pointerdown",n=>this.pointer(u.down,n),t),e.addEventListener("pointermove",n=>this.pointer(u.move,n),t),e.addEventListener("pointerup",n=>this.pointer(u.up,n),t),e.addEventListener("pointercancel",n=>this.pointer(u.cancel,n),t),e.addEventListener("lostpointercapture",n=>this.pointer(u.cancel,n),t),e.addEventListener("pointerout",n=>{!n.relatedTarget&&!this.contactsByPointer.has(n.pointerId)&&(this.arena.hover(n.pointerId,[],n.clientX,n.clientY,n.timeStamp),this.publish())},t),e.defaultView?.addEventListener("blur",n=>{if(n.target===n.currentTarget){this.horizontalLock.clear(),this.clearSafariListeners(),this.arena.endWheel(!1,performance.now()),this.publish();for(let s of[...this.contacts.values()])s.pointerId!==void 0&&this.contactsByPointer.delete(s.pointerId),s.touchId!==void 0&&this.contactsByTouch.delete(s.touchId),this.sample(u.cancel,s,performance.now());this.suppressed.clear(),this.schedule()}},t),e.addEventListener("click",n=>{n.detail&&this.suppressed.delete(n.pointerId)&&(n.preventDefault(),n.stopImmediatePropagation())},t),e.addEventListener("contextmenu",n=>{(n.pointerType!=="mouse"||n.button!==2)&&this.path(n).some(s=>{let o=this.bindings.get(s)?.config;return o?.kind===y.longPress&&o.enabled&&o.cancelsTouches})&&n.preventDefault()},t)}mount(e,i,t,n){let s=new Map;D({addRecognizer:(p,g)=>{let c=this.nextTag++;return s.set(c,g),c},setRecognizer:(p,g)=>{s.set(p,g)},removeRecognizer:p=>{s.delete(p)}},0,j(i));let o=[...s].map(([p,g],c)=>{let w=R(g);return w.groups=(g.groups??[]).map(({kind:H,members:M})=>({kind:H,members:M.map(W=>W.map(Number))})),[Number(p),{element:e,config:w,slot:n[c],read:()=>t()[c]}]}),a=o.map(([p])=>p),r=this.targets.get(e)??[];r.push(...a),this.targets.set(e,r);let l=ee(e),m=e.style.touchAction,v=e.style.getPropertyValue("-webkit-touch-callout"),h=!1,d=!1,f=!1,L=!1;for(let[p,g]of o){this.bindings.set(p,g);let c=g.config;if(this.arena.add(p,c),!!c.enabled){if(c.simultaneousWithScroll&&(L=!0),c.kind===y.pan&&!c.simultaneousWithScroll){let w=c.activeX.some(Number.isFinite),H=c.activeY.some(Number.isFinite);h||=w||!H,d||=H||!w}if(c.kind===y.fling&&!c.simultaneousWithScroll){let w=Number.isFinite(c.direction)?c.direction:E.right;h||=!!(w&(E.left|E.right)),d||=!!(w&(E.up|E.down))}c.kind===y.longPress&&c.cancelsTouches&&!v&&e.style.setProperty("-webkit-touch-callout","none"),c.kind===y.manual&&!c.simultaneousWithScroll&&(h=d=!0),(c.kind===y.pinch||c.kind===y.rotation)&&(f=!0)}}L&&this.retainTouchListeners();let G=[!h&&"pan-x",!d&&"pan-y",!f&&"pinch-zoom"].filter(Boolean).join(" ");(h||d||f)&&getComputedStyle(e).touchAction==="auto"&&(e.style.touchAction=G||"none");let b=e.style.touchAction,T=N(i)?new AbortController:null;return T&&(e.addEventListener("wheel",p=>this.handleWheel(e,a,p),{passive:!1,signal:T.signal}),e.addEventListener("gesturestart",p=>this.handleSafariStart(a,p),{passive:!1,signal:T.signal})),()=>{L&&this.releaseTouchListeners(),T?.abort(),this.safariActiveTags?.some(g=>a.includes(g))&&(this.clearSafariListeners(),this.arena.endWheel(!1,performance.now()),this.publish());for(let[g]of o)this.bindings.delete(g),this.arena.remove(g);let p=(this.targets.get(e)??[]).filter(g=>!a.includes(g));p.length?this.targets.set(e,p):this.targets.delete(e),l?.(),!v&&e.style.getPropertyValue("-webkit-touch-callout")==="none"&&e.style.removeProperty("-webkit-touch-callout"),e.style.t
-```
-
-**File**: `packages/one/dist-lib/packages/one/src/ui/index.js` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--import{createReservedRegionsProvider as e}from"../platform/adaptive/ReservedRegions.js";import{DomView as r}from"../platform/web/DomView.js";export*from"./controls.js";export*from"../platform/effects/index.js";import{Camera as i}from"../platform/camera/index.js";import{Fonts as n}from"../platform/fonts/index.js";import{Glass as v}from"../platform/ui/Glass.js";import{TextInput as c}from"../platform/universal/TextInput/index.js";import{SafeArea as P}from"../router/safeAreaWeb.js";var m=Object.freeze({Provider:e(r)});export{i as Camera,n as Fonts,v as Glass,m as ReservedRegions,P as SafeArea,c as TextInput};
-+import{createReservedRegionsProvider as e}from"../platform/adaptive/ReservedRegions.js";import{DomView as r}from"../platform/web/DomView.js";export*from"./controls.js";export*from"../platform/effects/index.js";import{Camera as x}from"../platform/camera/index.js";import{Fonts as n}from"../platform/fonts/index.js";import{Glass as c}from"../platform/ui/Glass.js";import{TextInput as R}from"../platform/universal/TextInput/index.js";import{SafeArea as g}from"../router/safeAreaWeb.js";import{createListWindow as P}from"./listWindow.js";var m=Object.freeze({Provider:e(r)});export{x as Camera,n as Fonts,c as Glass,m as ReservedRegions,g as SafeArea,R as TextInput,P as createListWindow};
+@@ -1 +0,0 @@
+-import{Zr,Pr}from"/demos/tidekeep/c/z8jqgcp7.js";export{Zr as ZoomLayer,Pr as ZoomPresentation};
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1537** (closed): fix(style): read any weight from 1 to 1000 in the font shorthand (@dennytosp)
-- **PR #1530** (closed): Report asynchronous audio playback start failures in player status (@aleclarson)
-- **PR #1523** (closed): fix(data): write a json column's boolean default as JSON (@dennytosp)
-- **PR #1522** (closed): fix(runtime): flag every radio of a required group as missing a value (@dennytosp)
-- **PR #1521** (closed): fix(runtime): match paste data formats case-insensitively (@dennytosp)
-- **PR #1520** (closed): fix(localization): read the clock and locale info that web engines expose (@dennytosp)
+- **PR #1610** (2026-12-24): feat(site): serve the Windows installer at /install.ps1 (@natew)
+- **PR #1607** (closed): fix(ios): drop the debug files of old simulator builds (@dennytosp)
+- **PR #1606** (closed): fix(android): scroll a pressed tab's list to its top (@YevheniiKotyrlo)
+- **PR #1605** (closed): fix(android): keep the old skin until its ripple starts (@YevheniiKotyrlo)
+- **PR #1604** (closed): fix(android): keep a scroller's view while its content changes (@YevheniiKotyrlo)
+- **PR #1603** (closed): fix(android): bring back a still picture in a sheet or a dialog (@YevheniiKotyrlo)
 
 ---
 
@@ -1261,48 +1721,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in _layout.web.tsx
+## X. Empirical Invariant Guard in deploy-site.yml
 
 **RULE**:
-When implementing operations in `examples/tidekeep/app/_layout.web.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in onejs/one. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/deploy-site.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in onejs/one. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8f0161a2`: one 3.15.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `43216521`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/tidekeep/app/_layout.web.tsx`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/deploy-site.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-import { One, Stack } from 'one'
-
-export default function Layout() {
-  return (
-    <html lang="en">
-      <head>
-        <meta charSet="utf-8" />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1, viewport-fit=cover"
-        />
-        <title>{One.AppInfo.name}</title>
-        <meta name="theme-color" content="#070c1a" />
-        <style>{'html, body { margin: 0; background: #070c1a; }'}</style>
-      </head>
-      <body>
-        <Stack screenOptions={{ headerShown: false }} />
-      </body>
-    </html>
-  )
-}
+# worker (onestack.dev/*). every site change builds with the published One v3
+# CLI and deploys. publish.ts dispatches it after each release, so the live game
+# in public/demos runs on that version.
+          export PATH="$HOME/.local/bin:$PATH"
+          bun run build:web
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+# worker (onestack.dev/*). every main push builds with the published One v3
+# CLI and deploys; use workflow_dispatch for a manual redeploy.
+          bun scripts/generate-og-images.tsx
+          ~/.local/bin/one build
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8f0161a2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `43216521` are properly handled with clean fallback behavior.

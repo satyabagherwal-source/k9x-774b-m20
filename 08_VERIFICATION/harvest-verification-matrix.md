@@ -21642,3 +21642,7 @@
 | `CYCLE-20261224-9LSZ` | `2026-12-24T19:23:50.819Z` | `lilylilith/QI_2.1_AnyAngle` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md` | Yes (`de4d8dde...`) |
 | `CYCLE-20261224-9X0I` | `2026-12-24T19:24:05.346Z` | `linkerd/linkerd2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15792` | Yes (`85752707...`) |
 | `CYCLE-20261224-9XAB` | `2026-12-24T19:24:05.699Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15793` | Yes (`066a0e28...`) |
+| `CYCLE-20261224-QN3V` | `2026-12-24T19:37:05.659Z` | `mirabase/mirabase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15794` | Yes (`52b21dd4...`) |
+| `CYCLE-20261224-QOKZ` | `2026-12-24T19:37:07.571Z` | `BAAI/bge-large-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-large-en-v1.5-learnings.md` | Yes (`0f32d2ef...`) |
+| `CYCLE-20261224-QVM1` | `2026-12-24T19:37:16.681Z` | `onejs/one` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15795` | Yes (`6fa238f2...`) |
+| `CYCLE-20261224-R0QJ` | `2026-12-24T19:37:23.323Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15796` | Yes (`b56c6b77...`) |

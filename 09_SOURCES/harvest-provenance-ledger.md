@@ -21675,3 +21675,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-lilylilith-qi_2-1_anyangle` | `https://huggingface.co/lilylilith/QI_2.1_AnyAngle` | `hf-lilylil` | Multi-dimensional audit evidence | 2026-12-24T19:23:50.826Z |
 | `learn-github-linkerd-linkerd2` | `https://github.com/linkerd/linkerd2` | `576e663c` | Multi-dimensional audit evidence | 2026-12-24T19:24:05.354Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `f04072a1` | Multi-dimensional audit evidence | 2026-12-24T19:24:05.705Z |
+| `learn-github-mirabase-mirabase` | `https://github.com/mirabase/mirabase` | `81960ffa` | Multi-dimensional audit evidence | 2026-12-24T19:37:05.666Z |
+| `learn-huggingface-baai-bge-large-en-v1-5` | `https://huggingface.co/BAAI/bge-large-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-24T19:37:07.578Z |
+| `learn-github-onejs-one` | `https://github.com/onejs/one` | `52deb8f8` | Multi-dimensional audit evidence | 2026-12-24T19:37:16.687Z |
+| `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `578cfabd` | Multi-dimensional audit evidence | 2026-12-24T19:37:23.330Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T19:24:05.719Z",
+  "last_updated": "2026-12-24T19:37:23.340Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1715,14 +1715,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-large-en-v1-5",
-      "content_hash": "fe08f8147dac4cbf3239f907a2589f5fc81a765e85392e0dd006bfdd36f112ea",
-      "verified_at": "2026-12-19T20:53:50.961Z",
+      "content_hash": "0f32d2ef3d6d7b3e254da7bb5dcacff9aab965283469ef402c9e0c2f72e6b12a",
+      "verified_at": "2026-12-24T19:37:07.587Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T20:53:50.961Z"
+      "last_updated": "2026-12-24T19:37:07.587Z"
     },
     "zai-org/GLM-5.3": {
       "repository": "zai-org/GLM-5.3",
@@ -9156,14 +9156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-redisearch-redisearch",
-      "content_hash": "dfd257e18557f4b368d0081e49580ffd07acff6394626f2dc4fe21bc36a53228",
-      "verified_at": "2026-12-23T03:36:57.047Z",
+      "content_hash": "b56c6b7777271e0fcbd319545606f93e8e54a520d2bebd97960ec36898c4ee19",
+      "verified_at": "2026-12-24T19:37:23.339Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T03:36:57.047Z"
+      "last_updated": "2026-12-24T19:37:23.339Z"
     },
     "taiga-family/taiga-ui": {
       "repository": "taiga-family/taiga-ui",
@@ -10446,14 +10446,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-onejs-one",
-      "content_hash": "fc0753e2884e5c589c4c0d2799c40c769543cbcc758a39f389352f8952b099b1",
-      "verified_at": "2026-12-20T22:35:02.232Z",
+      "content_hash": "6fa238f2670ca48652e8a93c88be2bd32ac990b63e657a4740d726566c2490e0",
+      "verified_at": "2026-12-24T19:37:16.697Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T22:35:02.232Z"
+      "last_updated": "2026-12-24T19:37:16.697Z"
     },
     "influxdata/influxdb": {
       "repository": "influxdata/influxdb",
@@ -23414,6 +23414,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-24T15:30:30.720Z"
+    },
+    "mirabase/mirabase": {
+      "repository": "mirabase/mirabase",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-mirabase-mirabase",
+      "content_hash": "52b21dd4907b145ef04a3ada39e8cf367aa43efe8ec26f8706cd845605652fc7",
+      "verified_at": "2026-12-24T19:37:05.677Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-24T19:37:05.677Z"
     }
   },
   "repos": {

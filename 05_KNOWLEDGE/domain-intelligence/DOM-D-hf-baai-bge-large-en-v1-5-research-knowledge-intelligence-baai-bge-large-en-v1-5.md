@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/BAAI/bge-large-en-v1.5",
   "source_version": "hf-baai-bge-large-en-v1.5",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T20:53:51.309Z",
+  "timestamp": "2026-12-24T19:37:07.986Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-baai-bge-large-en-v1-5",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [BAAI/bge-large-en-v1.5](https://huggingface.co/BAAI/bge-large-en-v1.5) (Revision: `hf-baai-bg`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T20:53:51.309Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T19:37:07.986Z`  
 > **Learning ID**: `learn-huggingface-baai-bge-large-en-v1-5`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-baai-bge-large-en-v1.5-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/BAAI/bge-large-en-v1.5](https://huggingface.co/BAAI/bge-large-en-v1.5))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T20:53:49.967Z  
+> **Harvest Timestamp**: 2026-12-24T19:37:06.625Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: feature-extraction
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 17777465 downloads | 705 likes
+- **Stars / Engagement**: 13934466 downloads | 710 likes
 
 ---
 
