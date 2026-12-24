@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T17:16:09.266Z",
+  "last_updated": "2026-12-24T17:33:51.326Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1595,14 +1595,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-argmaxinc-whisperkit-coreml",
-      "content_hash": "00f97ff1740484593e1c3e20c9287a7ee409fba1ae7980ced99770b9136eaba7",
-      "verified_at": "2026-12-19T19:06:37.227Z",
+      "content_hash": "8199470be6dbb0db6025f5cc96b9b6f36e410cbfb6848e076fd38445d3346c49",
+      "verified_at": "2026-12-24T17:33:34.344Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T19:06:37.227Z"
+      "last_updated": "2026-12-24T17:33:34.344Z"
     },
     "Qwen/Qwen3-8B": {
       "repository": "Qwen/Qwen3-8B",
@@ -8556,14 +8556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ytsaurus-ytsaurus",
-      "content_hash": "b12383db4dfb82ec1c6f46eed71a9b87ff7f2f7c0aa108ea4b1f02dadfb438da",
-      "verified_at": "2026-12-23T01:48:10.514Z",
+      "content_hash": "06e0ca784be0a13d510acc93ef81a9fafee7024c197aed10f1ebd6496924d9e1",
+      "verified_at": "2026-12-24T17:33:51.325Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T01:48:10.514Z"
+      "last_updated": "2026-12-24T17:33:51.325Z"
     },
     "franken-ui/ui": {
       "repository": "franken-ui/ui",
@@ -9336,14 +9336,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
-      "content_hash": "acdfdcfa096771a22e1a43c6e1bb0e7e601120a320e305cb8725a9bb08645398",
-      "verified_at": "2026-12-22T04:34:13.518Z",
+      "content_hash": "a2f25694e86f61675abb9e797ebfbb308612c8343f0089fd63ba0965f1a7d249",
+      "verified_at": "2026-12-24T17:33:37.342Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T04:34:13.518Z"
+      "last_updated": "2026-12-24T17:33:37.342Z"
     },
     "xinthink/react-native-material-kit": {
       "repository": "xinthink/react-native-material-kit",

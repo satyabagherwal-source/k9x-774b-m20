@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-4IAL",
-    "timestamp": "2026-12-22T18:48:32.925Z",
-    "repository": "oven-sh/bun",
-    "learningId": "learn-github-oven-sh-bun",
-    "contentHash": "4ca8158c514eccb0f3d11746439749f30b28ed7f67e9c255468ef08ec6d9da01",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-4RC1",
-    "timestamp": "2026-12-22T18:48:44.641Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "53337809bd52c28ff4d480abf86477e70e70eaf1bdd4945e023ca6df97bbfdc7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-TKQA",
-    "timestamp": "2026-12-22T19:08:02.482Z",
-    "repository": "xiaomi-research/Xiaomi-OCR-0",
-    "learningId": "learn-huggingface-xiaomi-research-xiaomi-ocr-0",
-    "contentHash": "b7b6d702b641c6006913fe864105b18af8c4218a0ddf13ee30b561822a4ccbec",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-TN07",
     "timestamp": "2026-12-22T19:08:05.431Z",
     "repository": "astral-sh/uv",
@@ -7490,6 +7445,51 @@
     "repository": "kubearmor/KubeArmor",
     "learningId": "learn-github-kubearmor-kubearmor",
     "contentHash": "b0fb1fa44348567313332250b2e132744b9c565c2419f8e1fea508632fcf5ea3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-BSHG",
+    "timestamp": "2026-12-24T17:33:34.324Z",
+    "repository": "argmaxinc/whisperkit-coreml",
+    "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml",
+    "contentHash": "8199470be6dbb0db6025f5cc96b9b6f36e410cbfb6848e076fd38445d3346c49",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-BUSP",
+    "timestamp": "2026-12-24T17:33:37.321Z",
+    "repository": "Dicklesworthstone/destructive_command_guard",
+    "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
+    "contentHash": "a2f25694e86f61675abb9e797ebfbb308612c8343f0089fd63ba0965f1a7d249",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-C5L5",
+    "timestamp": "2026-12-24T17:33:51.305Z",
+    "repository": "ytsaurus/ytsaurus",
+    "learningId": "learn-github-ytsaurus-ytsaurus",
+    "contentHash": "06e0ca784be0a13d510acc93ef81a9fafee7024c197aed10f1ebd6496924d9e1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

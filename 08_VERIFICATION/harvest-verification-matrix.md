@@ -21616,3 +21616,7 @@
 | `CYCLE-20261224-XNXQ` | `2026-12-24T16:54:35.630Z` | `google/gemma-4-26B-A4B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md` | Yes (`c5b56bd1...`) |
 | `CYCLE-20261224-PCH1` | `2026-12-24T17:16:07.141Z` | `intfloat/multilingual-e5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md` | Yes (`513ef95e...`) |
 | `CYCLE-20261224-PE3I` | `2026-12-24T17:16:09.246Z` | `kubearmor/KubeArmor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15781` | Yes (`b0fb1fa4...`) |
+| `CYCLE-20261224-BSHG` | `2026-12-24T17:33:34.324Z` | `argmaxinc/whisperkit-coreml` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md` | Yes (`8199470b...`) |
+| `CYCLE-20261224-BUSP` | `2026-12-24T17:33:37.321Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15782` | Yes (`a2f25694...`) |
+| `CYCLE-20261224-C5L5` | `2026-12-24T17:33:51.305Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15783` | Yes (`06e0ca78...`) |
+| `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T17:34:42.284Z` | `dicklesworthstone-destructive_command_guard` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-005EF1FB` [Domain I] | Yes (`fe654d97...`) |

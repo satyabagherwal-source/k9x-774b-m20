@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T01:48:20.720Z",
+  "timestamp": "2026-12-24T17:33:58.419Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ytsaurus-ytsaurus-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ytsaurus-ytsaurus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T01:48:20.720Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T17:33:58.419Z`  
 > **Learning ID**: `LEARN-EVO-ytsaurus-ytsaurus-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ytsaurus-ytsaurus-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source**: github ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
-> **Source Version**: `bf26938c`  
+> **Source Version**: `6beda50d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T01:48:08.244Z  
+> **Timestamp**: 2026-12-24T17:33:48.931Z  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T01:48:08.239Z  
+> **Harvest Timestamp**: 2026-12-24T17:33:48.925Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YTsaurus is a scalable and fault-tolerant open-source big data platform.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2333 stars
+- **Stars / Engagement**: 2334 stars
 
 ---
 
@@ -1223,546 +1223,432 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `32d25c0b` (2026-12-22)
-**Commit Message**: YT-18571: Support timeouts in all future combiners
+### Incident Patch 1: `b5577818` (2026-12-24)
+**Commit Message**: [yt/go] YT-25644 Fix retries of ExecTx and cross-cell CopyNode and MoveNode
 
-All seven combiners accept `Timeout` and `TimeoutInvoker` in `TFutureCombinerOptions`. A single timer avoids per-input timers and wrapper promises. The delayed executor uses its own invoker by default.
+* Changelog entry
+Type: fix
+Component: go-sdk
 
-Timeout enforcement is asynchronous and best-effort. Each undelivered input can contribute a `Timeout` error under the combiner’s usual rules. `AllSet` preserves results already delivered. `CancelInputOnShortcut` controls whether pending work is canceled.
+Fix retries of cross-cell `CopyNode` and `MoveNode`, and keep the parent transaction when `StartTxOptions` are reused, including in `ExecTx` retries.
+commit_hash:f4a86ca6eae4db1520aa1d1d2a35b5e6dbff0173
 
-`AllSetWithTimeout` remains available as a deprecated wrapper. Use `AllSet(futures, {.Timeout = timeout, .TimeoutInvoker = invoker})` instead.
-commit_hash:614fede782848e250e80443b360eb1009f3aba5a
-
-**File**: `yt/yt/core/actions/future-inl.h` (modified, +183/-116)
+**File**: `yt/go/yt/integration/transaction_test.go` (modified, +7/-0)
 ```diff
-@@ -2198,10 +2198,13 @@ class TFutureCombinerBase
-     : public TRefCounted
- {
- protected:
-+    //! Repeated futures occupy distinct input slots.
-     const std::vector<TFuture<T>> Futures_;
-+    const bool CancelInputOnShortcut_;
- 
--    explicit TFutureCombinerBase(std::vector<TFuture<T>> futures)
-+    TFutureCombinerBase(std::vector<TFuture<T>> futures, bool cancelInputOnShortcut)
-         : Futures_(std::move(futures))
-+        , CancelInputOnShortcut_(cancelInputOnShortcut)
-     { }
- 
-     void CancelFutures(const TError& error)
-@@ -2211,78 +2214,156 @@ class TFutureCombinerBase
-         }
-     }
- 
--    bool TryAcquireFuturesCancelLatch()
-+    bool TryAcquireCancelationLatch()
-     {
--        return !FuturesCancelLatch_.exchange(true);
-+        return !CancelationLatch_.exchange(true);
-     }
- 
-     void OnCanceled(const TError& error)
-     {
--        if (TryAcquireFuturesCancelLatch()) {
-+        if (TryAcquireCancelationLatch()) {
-             CancelFutures(error);
-         }
-     }
- 
--private:
--    std::atomic<bool> FuturesCancelLatch_ = false;
--};
-+    template <class TResult, class TOnResult>
-+    TFuture<TResult> RunWithTimeout(
-+        const TPromise<TResult>& promise,
-+        const TFutureCombinerOptions& options,
-+        TOnResult onResult)
-+    {
-+        ResultLatches_ = std::make_unique<std::atomic<bool>[]>(Futures_.size());
-+        SubscriptionCookies_.resize(Futures_.size(), NullFutureCallbackCookie);
-+        for (int index = 0; index < std::ssize(Futures_) && !promise.IsSet(); ++index) {
-+            SubscriptionCookies_[index] = Futures_[index].Subscribe(BIND_NO_PROPAGATE(
-+                [this_ = MakeStrong(this), index, onResult] (const TErrorOr<T>& result) {
-+                    if (this_->TryAcquireResultLatch(index)) {
-+                        onResult(index, result);
-+                    }
-+                }));
-+        }
- 
--template <class T>
--class TFutureCombinerWithSubscriptionBase
--    : public TFutureCombinerBase<T>
--{
--protected:
--    using TFutureCombinerBase<T>::TFutureCombinerBase;
-+        bool propagateCancelation = options.PropagateCancelationToInput;
-+        if (propagateCancelation) {
-+            promise.OnCanceled(BIND_NO_PROPAGATE(&TFutureCombinerBase::OnCanceled, MakeWeak(this)));
-+        }
+@@ -201,6 +201,13 @@ func (s *Suite) TestNestedTransactions(ctx context.Context, t *testing.T, yc yt.
+ 	ok, err = yc.NodeExists(ctx, p, nil)
+ 	require.NoError(t, err)
+ 	require.False(t, ok)
 +
-+        // Lock the combiner before accessing its promise or calling onResult.
-+        auto cookie = NConcurrency::TDelayedExecutor::Submit(
-+            BIND_NO_PROPAGATE([weakThis = MakeWeak(this), &promise, onResult, propagateCancelation] (bool aborted) {
-+                auto this_ = weakThis.Lock();
-+                if (!this_ || promise.IsSet()) {
-+                    return;
-+                }
-+
-+                if (aborted) {
-+                    auto error = TError(NYT::EErrorCode::Canceled, "Combiner timeout aborted");
-+                    if (promise.TrySet(error) && this_->CancelInputOnShortcut_ && this_->TryAcquireCancelationLatch()) {
-+                        this_->CancelFutures(error);
-+                    }
-+                    return;
-+                }
-+
-+                // Defer shortcut cancelation until repeated inputs have received their timeouts.
-+                bool cancel = false;
-+                auto error = TError(NYT::EErrorCode::Timeout, "Operation timed out");
-+                for (int index = 0; index < std::ssize(this_->Futures_) && !promise.IsSet(); ++index) {
-+                    if (this_->TryAcquireResultLatch(index)) {
-+                        if (this_->CancelInputOnShortcut_ && !cancel) {
-+                            cancel = this_->TryAcquireCancelationLatch();
-+                        }
-+                        onResult(index, error);
-+                    }
-+                }
-+                if (cancel && (propagateCancelation || !promise.IsCanceled())) {
-+                    this_->CancelFutures(error);
-+                }
-+            }),
-+            *options.Timeout,
-+            options.TimeoutInvoker);
-+
-+        promise.ToFuture().AsVoid().Subscribe(BIND_NO_PROPAGATE([this_ = MakeStrong(this), cookie] (const TError& /*error*/) {
-+            NConcurrency::TDelayedExecutor::Cancel(cookie);
-+            this_->UnsubscribeFromFutures();
-+        }));
-+        return promise;
-+    }
++	options := &yt.StartTxOptions{TransactionOptions: &yt.TransactionOptions{TransactionID: rootTx.ID()}}
++	tx, err := yc.BeginTx(ctx, options)
++	require.NoError(t, err)
++	_, err = tx.BeginTx(ctx, options)
++	require.NoError(t, err)
++	require.Equal(t, rootTx.ID(), options.TransactionID)
+ }
  
-     void RegisterSubscriptionCookies(std::vector<TFutureCallbackCookie>&& cookies)
-     {
-         SubscriptionCookies_ = std::move(cookies);
--        YT_ASSERT(this->Futures_.size() == SubscriptionCookies_.size());
-+        YT_ASSERT(Futures_.size() == SubscriptionCookies_.size());
-         MaybeUnsubscribeFromFutures();
-     }
- 
-     void OnCombinerFinished()
-     {
--        MaybeUnsubscribeFromFutures();
-+        // Timed combiners unsubscribe via the promise, including on external cancelation.
-+        if (!ResultLatches_) {
-+            MaybeUnsubscribeFromFutures();
-+        }
-     }
- 
- private:
-+    //! Only one of caller cancelation, shortcut, and timeout may cancel the inputs.
-+    std::atomic<bool> CancelationLatch_ = false;
-+ 
+ func (s *Suite) TestExecTx_retries(ctx context.Context, t *testing.T, yc yt.Client) {
 ```
 
-**File**: `yt/yt/core/actions/future.h` (modified, +11/-3)
+**File**: `yt/go/yt/internal/httpclient/client.go` (modified, +5/-5)
 ```diff
-@@ -753,6 +753,15 @@ struct TFutureCombinerOptions
-     //! when the combined future gets set. E.g. when #AnySucceeded
-     //! notices some of its inputs being set, it cancels the others.
-     bool CancelInputOnShortcut = true;
-+
-+    //! The timeout is enforced asynchronously on a best-effort basis.
-+    //! A single timer avoids the per-input timers and promises created by WithTimeout.
-+    //! Pending inputs get EErrorCode::Timeout. CancelInputOnShortcut controls input cancelation.
-+    std::optional<TDuration> Timeout = std::nullopt;
-+
-+    //! Runs the timeout callback. If null, the delayed executor uses its own invoker.
-+    //! Use a custom invoker for large batches to avoid delaying unrelated timers.
-+    IInvokerPtr TimeoutInvoker = nullptr;
- };
+@@ -438,15 +438,14 @@ func (c *httpClient) doInTx(ctx context.Context, call *internal.Call) (res *inte
+ 		panic("doInTx: params has no TransactionOptions()")
+ 	}
  
- //! Result type returned by #AnySetMatching.
-@@ -826,9 +835,8 @@ TFuture<std::vector<TErrorOr<T>>> AllSet(
-     std::vector<TFuture<T>> futures,
-     TFutureCombinerOptions options = {});
+-	var txOpts yt.TransactionOptions
+-	if *params.TransactionOptions() != nil {
+-		txOpts = **params.TransactionOptions()
+-	}
++	// The command puts its own transaction into params, but a retry must start from the same parent.
++	parent := *params.TransactionOptions()
++	defer func() { *params.TransactionOptions() = parent }()
  
--//! Same as above, but with an additional timeout parameter: a timeout error is returned for futures
--//! that don't complete within the given duration.
--//! The timeout event is handled in #invoker (DelayedExecutor is null).
-+//! \deprecated Use `AllSet(futures, {.Timeout = timeout, .TimeoutInvoker = invoker})`.
-+//! #timeout and a non-null #invoker override the corresponding options.
- template <class T>
- TFuture<std::vector<TErrorOr<T>>> AllSetWithTimeout(
-     std::vector<TFuture<T>> futures,
+ 	ctx, cancel := context.WithCancel(ctx)
+ 	defer cancel()
+ 
+-	tx, err := c.BeginTx(ctx, &yt.StartTxOptions{TransactionOptions: &txOpts})
++	tx, err := c.BeginTx(ctx, &yt.StartTxOptions{TransactionOptions: parent})
+ 	if err != nil {
+ 		return nil, err
+ 	}
+@@ -455,6 +454,7 @@ func (c *httpClient) doInTx(ctx context.Context, call *internal.Call) (res *inte
+ 	commandCall.DisableRetries = true
+ 	res, err = tx.(*internal.TxInterceptor).Invoke(ctx, &commandCall)
+ 	if err != nil {
++		_ = tx.Abort()
+ 		return
+ 	}
+ 
 ```
 
-**File**: `yt/yt/core/actions/unittests/future_ut.cpp` (modified, +209/-0)
+**File**: `yt/go/yt/internal/rpcclient/client.go` (modified, +7/-0)
 ```diff
-@@ -1498,6 +1498,147 @@ TEST_F(TFutureTest, AllCombinerDontPropagateCancelation)
+@@ -19,6 +19,7 @@ import (
+ 	"go.ytsaurus.tech/library/go/core/xerrors"
+ 	"go.ytsaurus.tech/yt/go/bus"
+ 	"go.ytsaurus.tech/yt/go/compression"
++	"go.ytsaurus.tech/yt/go/guid"
+ 	"go.ytsaurus.tech/yt/go/proto/client/api/rpc_proxy"
+ 	"go.ytsaurus.tech/yt/go/proto/core/misc"
+ 	"go.ytsaurus.tech/yt/go/ypath"
+@@ -414,6 +415,7 @@ func (c *client) invoke(
+ }
  
- ////////////////////////////////////////////////////////////////////////////////
+ type requestWithTransactionalOptions interface {
++	TransactionalRequest
+ 	GetTransactionalOptions() *rpc_proxy.TTransactionalOptions
+ }
  
-+TEST_F(TFutureTest, AllSetTimeout)
-+{
-+    auto promise = NewPromise<int>();
-+    auto combined = AllSet(
-+        std::vector{MakeFuture(42), promise.ToFuture()},
-+        {.CancelInputOnShortcut = false, .Timeout = TDuration::Zero()});
-+
-+    auto results = WaitFor(combined)
-+        .ValueOrThrow();
-+    ASSERT_EQ(2u, results.size());
-+    ASSERT_TRUE(results[0].IsOK());
-+    EXPECT_EQ(42, results[0].Value());
-+    EXPECT_EQ(NYT::EErrorCode::Timeout, results[1].GetCode());
-+    EXPECT_FALSE(promise.IsCanceled());
-+    promise.Set(17);
-+}
-+
-+TEST_F(TFutureTest, TimedAllSetReleasesInputsOnCancelation)
-+{
-+    auto pending = NewPromise<TRefCountedPtr>();
-+    TWeakPtr<TRefCounted> weak;
-+    {
-+        auto value = New<TRefCounted>();
-+        weak = MakeWeak(value);
-+        auto combined = AllSet(
-+            std::vector{MakeFuture(std::move(value)), pending.ToFuture()},
-+            {.PropagateCancelationToInput = false, .Timeout = TDuration::Minutes(1)});
-+
-+        EXPECT_TRUE(combined.Cancel(TError("Canceled")));
-+        EXPECT_FALSE(pending.IsCanceled());
-+    }
-+
-+    WaitFor(TDelayedExecutor::MakeDelayed(TDuration::Zero()))
-+        .ThrowOnError();
-+    EXPECT_TRUE(weak.IsExpired());
-+}
-+
-+TEST_F(TFutureTest, SingleInputTimeout)
-+{
-+    auto promise = NewPromise<void>();
-+    std::vector futures{promise.ToFuture()};
-+    TFutureCombinerOptions options{
-+        .CancelInputOnShortcut = false,
-+        .Timeout = TDuration::Zero(),
-+    };
-+
-+    EXPECT_EQ(NYT::EErrorCode::Timeout, WaitFor(AnySet(futures, options)).GetCode());
-+    EXPECT_EQ(NYT::EErrorCode::Timeout, WaitFor(AllSucceeded(futures, options)).GetCode());
-+    for (const auto& combined : {AnySucceeded(futures, options), AnyNSucceeded(futures, /*n*/ 1, options)}) {
-+        auto error = WaitFor(combined);
-+        EXPECT_EQ(NYT::EErrorCode::FutureCombinerFailure, error.GetCode());
-+        ASSERT_EQ(1u, error.InnerErrors().size());
-+        EXPECT_EQ(NYT::EErrorCode::Timeout, error.InnerErrors()[0].GetCode());
-+    }
-+    EXPECT_FALSE(promise.IsCanceled());
-+}
-+
-+TEST_F(TFutureTest, AnySetTimeoutBeforeReadyInputCallback)
-+{
-+    auto queue = New<TActionQueue>();
-+    auto invoker = CreateSuspendableInvoker(queue->GetInvoker());
-+    WaitUntilSet(invoker->Suspend());
-+
-+    auto pending = NewPromise<int>();
-+    auto ready = NewPromise<int>();
-+    auto combined = AnySet(
-+        std::vector{pending.ToFuture(), ready.ToFuture()},
-+        {.Timeout = TDuration::Zero(), .TimeoutInvoker = invoker});
-+
-+    ready.ToFuture().AsVoid().Subscribe(BIND([invoker, combined] (const TError& /*error*/) {
-+        invoker->Resume();
-+        EXPECT_TRUE(combined.BlockingWait(TDuration::Seconds(5)));
-+    }));
-+    ready.Set(42);
-+
-+    EXPECT_EQ(NYT::EErrorCode::Timeout, combined.GetOrCrash().GetCode());
-+}
-+
-+TEST_F(TFutureTest, AnyNSetTimeout)
-+{
-+    auto promise = NewPromise<int>();
-+    auto combined = AnyNSet(
-+        std::vector{promise.ToFuture(), MakeFuture(42), promise.ToFuture()},
-+        /*n*/ 2,
-+        {.Timeout = TDuration::Zero()});
-+
-+    auto results = WaitFor(combined)
-+        .ValueOrThrow();
-+    ASSERT_EQ(2u, results.size());
-+    ASSERT_TRUE(results[0].IsOK());
-+    EXPECT_EQ(42, results[0].Value());
-+    EXPECT_EQ(NYT::EErrorCode::Timeout, results[1].GetCode());
-+}
-+
-+TEST_F(TFutureTest, AnySetMatchingCancelationDuringTimeout)
-+{
-+    auto queue = New<TActionQueue>();
-+    auto invoker = queue->GetInvoker();
-+    auto pending = NewPromise<void>();
-+    auto entered = NewPromise<void>();
-+    auto resume = NewPromise<void>();
-+    auto combined = AnySetMatching(
-+        std::vector{pending.ToFuture()},
-+        [entered, resume] (const TError& /*error*/) noexcept {
-+            entered.Set();
-+            EXPECT_TRUE(resume.ToFuture().BlockingWait(TDuration::Seconds(5)));
-+            return false;
-+        },
-+        {
-+            .PropagateCancelationToInput = false,
-+            .Timeout = TDuration::Zero(),
-+            .TimeoutInvoker = invoker,
-+        });
-+
-+    ASSERT_TRUE(entered.ToFuture().BlockingWait(TDuration::Seconds(5)));
-+    EXPECT_TRUE(combined.Cancel(TError("Canceled")));
-+    resume.Set();
-+    WaitFor(BIND([] { }).AsyncVia(invoker).Run())
-+        .ThrowOnError();
-+    EXPECT_FALSE(pending.IsCanceled());
-+}
-+
-+TEST_F(TFutureTest, AnySetMatchingTimeout)
-+{
-+    auto queue = New<TActionQueue>();
-+    auto invoker = queue->GetInvoker();
-+    auto promise = NewPromise<void>();
-+    auto combined = AnySetMatching(
-+        std::vector{OKFuture, promise.ToFuture()},
-+        [invoker] (const TError& error) noexcept {
-+            return error.GetCode() == NYT::EErrorCode::Timeout && GetCurrentInvoker() == invoker.Get();
-+        },
-+        {.Timeout = TDuration::Zero(), .TimeoutInvoker = invoker});
-+
-+    auto result = WaitFor(combined)
+@@ -440,6 +442,8 @@ func (c *client) invokeInTx(
+ 		txOpts.SuppressTransactionCoordinatorSync = protoTxOpts.GetSuppressTransactionCoordinatorSync()
+ 		txOpts.SuppressUpstreamSync = protoTxOpts.GetSuppressUpstreamSync()
+ 	}
++	// The command puts its own transaction into the request, but a retry must start from the same parent.
++	defer req.SetTxOptions(&TransactionOptions{TransactionOptions: txOpts})
+ 
+ 	ctx, cancel := context.WithCancel(ctx)
+ 	defer cancel()
+@@ -450,8 +454,11 @@ func (c *client) invokeInTx(
+ 	}
+ 
+ 	commandCall := *call
++	// Otherwise a late response to a failed attempt is taken for the response to the next one.
++	commandCall.CallID = guid.New()
+ 	commandCall.DisableRetries = true
+ 	if err := tx.(*TxInterceptor).Invoke(ctx, &commandCall, rsp, opts...); err != nil {
++		_ = tx.Abort()
+ 		return err
+ 	}
+ 
+```
 
+**File**: `yt/go/yt/internal/rpcclient/tx.go` (modified, +5/-11)
+```diff
+@@ -51,17 +51,13 @@ func BeginTx(
+ 	config *yt.Config,
+ 	opts *yt.StartTxOptions,
+ ) (yt.Tx, error) {
+-	if opts == nil {
+-		opts = &yt.StartTxOptions{}
+-	}
+-
+-	updatedOptions := *opts
++	opts = internal.CopyStartTxOptions(opts)
+ 	if opts.Timeout == nil {
+ 		txTimeout := yson.Duration(config.GetTxTimeout())
+-		updatedOptions.Timeout = &txTimeout
++		opts.Timeout = &txTimeout
+ 	}
+ 
+-	txID, err := e.StartTx(ctx, &updatedOptions)
++	txID, err := e.StartTx(ctx, opts)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+@@ -71,7 +67,7 @@ func BeginTx(
+ 		pingOpts.TransactionID = yt.TxID{}
+ 	}
+ 
+-	tx, err := newTx(ctx, e, log, stop, config, txID, time.Duration(*updatedOptions.Timeout), pingOpts)
++	tx, err := newTx(ctx, e, log, stop, config, txID, time.Duration(*opts.Timeout), pingOpts)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+@@ -158,9 +154,7 @@ func (t *TxInterceptor) BeginTx(
+ 		return
+ 	}
+ 
+-	if opts == nil {
+-		opts = &yt.StartTxOptions{}
+-	}
++	opts = internal.CopyStartTxOptions(opts)
+ 	if opts.TransactionOptions == nil {
+ 		opts.TransactionOptions = &yt.TransactionOptions{}
+ 	}
+```
+
+**File**: `yt/go/yt/internal/transaction.go` (modified, +18/-11)
+```diff
+@@ -8,6 +8,7 @@ import (
+ 	"golang.org/x/xerrors"
+ 
+ 	"go.ytsaurus.tech/library/go/core/log"
++	"go.ytsaurus.tech/library/go/ptr"
+ 	"go.ytsaurus.tech/yt/go/ypath"
+ 	"go.ytsaurus.tech/yt/go/yson"
+ 	"go.ytsaurus.tech/yt/go/yt"
+@@ -34,17 +35,13 @@ func BeginTx(
+ 	config *yt.Config,
+ 	options *yt.StartTxOptions,
+ ) (yt.Tx, error) {
+-	if options == nil {
+-		options = &yt.StartTxOptions{}
+-	}
+-
+-	updatedOptions := *options
++	options = CopyStartTxOptions(options)
+ 	if options.Timeout == nil {
+ 		txTimeout := yson.Duration(config.GetTxTimeout())
+-		updatedOptions.Timeout = &txTimeout
++		options.Timeout = &txTimeout
+ 	}
+ 
+-	txID, err := e.StartTx(ctx, &updatedOptions)
++	txID, err := e.StartTx(ctx, options)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+@@ -54,7 +51,7 @@ func BeginTx(
+ 		pingOpts.TransactionID = yt.TxID{}
+ 	}
+ 
+-	tx, err := newTx(ctx, e, log, stop, config, txID, time.Duration(*updatedOptions.Timeout), pingOpts)
++	tx, err := newTx(ctx, e, log, stop, config, txID, time.Duration(*options.Timeout), pingOpts)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+@@ -98,6 +95,18 @@ func AttachTx(
+ 	return tx, nil
+ }
+ 
++func CopyStartTxOptions(options *yt.StartTxOptions) *yt.StartTxOptions {
++	if options == nil {
++		return &yt.StartTxOptions{}
++	}
++
++	optionsCopy := *options
++	if options.TransactionOptions != nil {
++		optionsCopy.TransactionOptions = ptr.T(*options.TransactionOptions)
++	}
++	return &optionsCopy
++}
++
+ func newTx(
+ 	ctx context.Context,
+ 	e Encoder,
+@@ -139,9 +148,7 @@ func (t *TxInterceptor) BeginTx(ctx context.Context, options *yt.StartTxOptions)
+ 		return
+ 	}
+ 
+-	if options == nil {
+-		options = &yt.StartTxOptions{}
+-	}
++	options = CopyStartTxOptions(options)
+ 	if options.TransactionOptions == nil {
+ 		options.TransactionOptions = &yt.TransactionOptions{}
+ 	}
+```
+
+**File**: `yt/go/yt/multicell/cross_cell_commands_test.go` (modified, +108/-0)
+```diff
+@@ -5,6 +5,7 @@ import (
+ 	"fmt"
+ 	"net"
+ 	"net/http"
++	"path"
+ 	"sync/atomic"
+ 	"testing"
+ 	"time"
+@@ -16,6 +17,7 @@ import (
+ 	"go.ytsaurus.tech/yt/go/ypath"
+ 	"go.ytsaurus.tech/yt/go/yt"
+ 	"go.ytsaurus.tech/yt/go/yt/clienttest"
++	"go.ytsaurus.tech/yt/go/yt/internal"
+ 	"go.ytsaurus.tech/yt/go/yt/internal/httpclient"
+ 	"go.ytsaurus.tech/yt/go/yt/internal/rpcclient"
+ 	"go.ytsaurus.tech/yt/go/yttest"
+@@ -181,6 +183,56 @@ func TestCrossCellCopyingInTx(t *testing.T) {
+ 	}
+ }
+ 
++func TestCrossCellCopyingRetryAfterLostResponse(t *testing.T) {
++	env := yttest.New(t)
++
++	portalEntrance := ypath.Path("//home/some-portal-retry")
++	portalCellID := 3
++	yc := clienttest.NewHTTPClient(t, env.L)
++	_, err := yc.CreateNode(env.Ctx, portalEntrance, yt.NodePortalEntrance,
++		&yt.CreateNodeOptions{Attributes: map[string]any{"exit_cell_tag": portalCellID}})
++	require.NoError(t, err)
++
++	srcPath := portalEntrance.Child("src-table")
++	_, err = yc.CreateNode(env.Ctx, srcPath, yt.NodeTable, nil)
++	require.NoError(t, err)
++
++	for _, tc := range []struct {
++		name string
++		yc   yt.Client
++		inTx bool
++	}{
++		{"http", clienttest.NewHTTPClient(t, env.L), false},
++		{"http-in-tx", clienttest.NewHTTPClient(t, env.L), true},
++		{"rpc", clienttest.NewRPCClient(t, env.L), false},
++		{"rpc-in-tx", clienttest.NewRPCClient(t, env.L), true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			var yc yt.CypressClient = tc.yc
++			if tc.inTx {
++				tx, err := tc.yc.BeginTx(env.Ctx, nil)
++				require.NoError(t, err)
++				defer tx.Abort()
++				yc = tx
++			}
++
++			dstPath := env.TmpPath()
++			transport := &lossyTransport{}
++			_, err := yc.CopyNode(withLossyTransport(env.Ctx, transport), srcPath, dstPath, nil)
++			require.NoError(t, err)
++			require.Greater(t, transport.copies.Load(), uint32(2))
++
++			exists, err := yc.NodeExists(env.Ctx, dstPath, nil)
++			require.NoError(t, err)
++			require.True(t, exists)
++
++			exists, err = tc.yc.NodeExists(env.Ctx, dstPath, nil)
++			require.NoError(t, err)
++			require.Equal(t, !tc.inTx, exists)
++		})
++	}
++}
++
+ type timeoutNetError struct {
+ }
+ 
+@@ -287,3 +339,59 @@ func newDisconnectedRPCConnDialer(t *testing.T, connect chan struct{}, retriesCo
+ 		return newDisconnectedRPCConn(ctx, addr, connect)
+ 	}
+ }
++
++func withLossyTransport(ctx context.Context, transport *lossyTransport) context.Context {
++	ctx = httpclient.WithRoundTripper(ctx, &lossyRoundTripper{transport})
++	return rpcclient.WithDialer(ctx, func(ctx context.Context, addr string) rpcclient.BusConn {
++		return &lossyRPCConn{BusConn: rpcclient.DefaultDial(ctx, addr), lossyTransport: transport}
++	})
++}
++
++// lossyTransport loses the response to the first copy in a new transaction and slows down the abort of that transaction.
++type lossyTransport struct {
++	copies atomic.Uint32
++}
++
++func (l *lossyTransport) onRequest(command string) (loseResponse bool) {
++	switch command {
++	case string(internal.VerbAbortTransaction), string(rpcclient.MethodAbortTransaction):
++		time.Sleep(2 * time.Second) // Longer than the pause between attempts.
++	case string(internal.VerbCopy), string(rpcclient.MethodCopyNode):
++		// The first copy fails with a cross-cell error, only the second one runs in a new transaction.
++		return l.copies.Add(1) == 2
++	}
++	return false
++}
++
++type lossyRoundTripper struct {
++	*lossyTransport
++}
++
++func (l *lossyRoundTripper) RoundTrip(req *http.Request) (*http.Response, error) {
++	loseResponse := l.onRequest(path.Base(req.URL.Path))
++	rsp, err := http.DefaultClient.Do(req)
++	if err == nil && loseResponse {
++		_ = rsp.Body.Close()
++		return nil, &timeoutNetError{}
++	}
++	return rsp, err
++}
++
++type lossyRPCConn struct {
++	rpcclient.BusConn
++	*lossyTransport
++}
++
++func (c *lossyRPCConn) Send(
++	ctx context.Context,
++	service, method string,
++	request, reply proto.Message,
++	opts ...bus.SendOption,
++) error {
++	loseResponse := c.onRequest(method)
++	err := c.BusConn.Send(ctx, service, method, request, reply, opts...)
++	if err == nil && loseResponse {
++		return &timeoutNetError{}
++	}
++	return err
++}
+```
+
+**File**: `yt/go/yt/reader.go` (modified, +1/-5)
+```diff
+@@ -395,11 +395,7 @@ func ReadTableRaw(
+ 		r.options = *options
+ 	}
+ 
+-	var parentTx *TransactionOptions
+-	if r.options.TransactionOptions != nil {
+-		parentTx = ptr.T(*r.options.TransactionOptions)
+-	}
+-	tx, err := ycTx.BeginTx(ctx, &StartTxOptions{TransactionOptions: parentTx})
++	tx, err := ycTx.BeginTx(ctx, &StartTxOptions{TransactionOptions: r.options.TransactionOptions})
+ 	if err != nil {
+ 		return nil, xerrors.Errorf("yt: failed to start read transaction: %w", err)
+ 	}
 ```
 
 ---
 
-### Incident Patch 2: `9fb57dc6` (2026-12-22)
-**Commit Message**: matplotlib: fix Path.__deepcopy__ recursion on Python 3.14
+### Incident Patch 2: `f98f7780` (2026-12-24)
+**Commit Message**: YT-30955: Increase wait timeout for two delayed passes in TestControllerInfo::test_bad_object
+commit_hash:47d99d36e0f022d9a438b55610e07494bccf9256
 
-Чинит contrib/python/Cartopy/tests (cartopy.tests.mpl.test_ticker.py::test_lonlatformatter_non_geoaxes[LongitudeFormatter-E] и [LatitudeFormatter-N]) на Python 3.14:
-
-    File "matplotlib/path.py", line 285, in __deepcopy__
-        p = copy.deepcopy(super(), memo)
-    ... (повторяется до RecursionError)
-
-**Root cause.** Python 3.14 регистрирует copyreg-редьюсер для `super` (`copyreg.pickle_super`), поэтому `copy.deepcopy(super(), memo)` в `Path.__deepcopy__` восстанавливает super-объект через deepcopy его `__self__` (самого Path) до того, как Path попадёт в memo, и рекурсивно вызывает `Path.__deepcopy__`. Это ломает любой deepcopy Path — в частности копирование свойств тиков обычной `matplotlib.axis.Axis`.
-
-**Фикс.** Backport upstream matplotlib c7edce3820d9 "Implement Path.__deepcopy__ avoiding infinite recursion" (есть в 3.10.x) как `patches/06-pr30198-path-deepcopy.patch`
-  (https://github.com/matplotlib/matplotlib/pull/30198): копия создаётся через `cls.__new__`, кладётся в memo, затем deepcopy-ятся элементы `__dict__`; `deepcopy()` становится обычным методом, делегирующим `copy.deepcopy`. Заодно обновлён `path.pyi`.
-
-
-
-**File**: `contrib/python/matplotlib/py3/matplotlib/path.py` (modified, +23/-3)
+**File**: `yt/yt/tests/integration/queues/test_queue_agent.py` (modified, +2/-1)
 ```diff
-@@ -276,17 +276,37 @@ def copy(self):
-         """
-         return copy.copy(self)
+@@ -6566,7 +6566,8 @@ def get_timestamps():
+         })
  
--    def __deepcopy__(self, memo=None):
-+    def __deepcopy__(self, memo):
-         """
-         Return a deepcopy of the `Path`.  The `Path` will not be
-         readonly, even if the source `Path` is.
-         """
-         # Deepcopying arrays (vertices, codes) strips the writeable=False flag.
--        p = copy.deepcopy(super(), memo)
-+        cls = type(self)
-+        memo[id(self)] = p = cls.__new__(cls)
-+
-+        for k, v in self.__dict__.items():
-+            setattr(p, k, copy.deepcopy(v, memo))
-+
-         p._readonly = False
-         return p
+         pass_index = bad_object_orchid.get_pass_index()
+-        wait(lambda: bad_object_orchid.get_pass_index() - pass_index >= 2)
++        # NB(apachee): Two delayed passes take at least 2 * CONTROLLER_DELAY_SECONDS, which is equal to the default wait timeout.
++        wait(lambda: bad_object_orchid.get_pass_index() - pass_index >= 2, timeout=3 * self.CONTROLLER_DELAY_SECONDS)
+         good_object_orchid.wait_fresh_pass()
  
--    deepcopy = __deepcopy__
-+    def deepcopy(self, memo=None):
-+        """
-+        Return a deep copy of the `Path`.  The `Path` will not be readonly,
-+        even if the source `Path` is.
-+
-+        Parameters
-+        ----------
-+        memo : dict, optional
-+            A dictionary to use for memoizing, passed to `copy.deepcopy`.
-+
-+        Returns
-+        -------
-+        Path
-+            A deep copy of the `Path`, but not readonly.
-+        """
-+        return copy.deepcopy(self, memo)
- 
-     @classmethod
-     def make_compound_path_from_polys(cls, XY):
-```
-
-**File**: `contrib/python/matplotlib/py3/matplotlib/path.pyi` (modified, +2/-2)
-```diff
-@@ -44,8 +44,8 @@ class Path:
-     @property
-     def readonly(self) -> bool: ...
-     def copy(self) -> Path: ...
--    def __deepcopy__(self, memo: dict[int, Any] | None = ...) -> Path: ...
--    deepcopy = __deepcopy__
-+    def __deepcopy__(self, memo: dict[int, Any]) -> Path: ...
-+    def deepcopy(self, memo: dict[int, Any] | None = None) -> Path: ...
- 
-     @classmethod
-     def make_compound_path_from_polys(cls, XY: ArrayLike) -> Path: ...
+         min_ts = get_timestamps()[0]
 ```
 
 ---
 
-### Incident Patch 3: `b738739c` (2026-12-22)
-**Commit Message**: [client] fix throw instead of abort on missing value in yson pull parser
-commit_hash:89dd9cc94dfe5ba78e9448752bf1d10a95f4f9d0
+### Incident Patch 3: `00a94377` (2026-12-24)
+**Commit Message**: Restore the pod memory limit on Flow dashboards
+commit_hash:b5c61761739ab052d728afb14140877406963922
 
-**File**: `yt/yt/client/complex_types/check_yson_token.cpp` (modified, +0/-10)
+**File**: `yt/admin/dashboards/yt_dashboards/flow/common.py` (modified, +6/-2)
 ```diff
-@@ -17,16 +17,6 @@ void ThrowUnexpectedYsonTokenException(
-     ThrowUnexpectedYsonTokenException(descriptor.GetDescription(), cursor, expected);
- }
+@@ -308,10 +308,14 @@ def build_resource_usage(component: str, add_component_to_title: bool, backend:
+     )
  
--void EnsureVariantValuePresent(
--    const TComplexTypeFieldDescriptor& descriptor,
--    const TYsonPullParserCursor& cursor)
--{
--    if (cursor->GetType() == EYsonItemType::EndList) {
--        THROW_ERROR_EXCEPTION("Missing variant value while parsing %Qv",
--            descriptor.GetDescription());
--    }
--}
--
- ////////////////////////////////////////////////////////////////////////////////
- 
- } // namespace NYT::NComplexTypes
-```
-
-**File**: `yt/yt/client/complex_types/check_yson_token.h` (modified, +0/-5)
-```diff
-@@ -19,11 +19,6 @@ void ThrowUnexpectedYsonTokenException(
-     const NYson::TYsonPullParserCursor& cursor,
-     const std::vector<NYson::EYsonItemType>& expected);
- 
--//! Throws if #cursor points to the end of a variant list, i.e. the variant value is missing.
--void EnsureVariantValuePresent(
--    const NTableClient::TComplexTypeFieldDescriptor& descriptor,
--    const NYson::TYsonPullParserCursor& cursor);
--
- ////////////////////////////////////////////////////////////////////////////////
- 
- } // namespace NYT::NComplexTypes
-```
-
-**File**: `yt/yt/client/complex_types/yson_format_conversion.cpp` (modified, +0/-2)
-```diff
-@@ -837,7 +837,6 @@ TYsonCursorConverter CreateNamedToPositionalVariantStructConverter(
-                 descriptor.GetDescription());
-         }
-         cursor->Next();
--        EnsureVariantValuePresent(descriptor, *cursor);
- 
-         const auto& [variantIndex, converter] = it->second;
-         ysonConsumer->OnBeginList();
-@@ -910,7 +909,6 @@ TYsonCursorConverter CreateVariantStructFieldsConverter(
-         ysonConsumer->OnInt64Scalar(tag);
- 
-         cursor->Next();
--        EnsureVariantValuePresent(descriptor, *cursor);
-         ysonConsumer->OnListItem();
-         alternatives[tag].second(cursor, ysonConsumer);
- 
-```
-
-**File**: `yt/yt/client/complex_types/yson_scanners.h` (modified, +0/-1)
-```diff
-@@ -81,7 +81,6 @@ TComplexTypeYsonScanner CreateVariantScanner(
-                 alternatives.size());
-         }
-         cursor->Next();
--        EnsureVariantValuePresent(descriptor, *cursor);
- 
-         applier.OnVariantAlternative(alternatives[tag], cursor, consumer);
- 
-```
-
-**File**: `yt/yt/client/unittests/named_yson_token_ut.cpp` (modified, +11/-1)
-```diff
-@@ -207,7 +207,8 @@ TEST(TNamedPositionalYsonConverterTest, VariantStruct)
-     CHECK_BIDIRECTIONAL(IntStringVariant, "[1; foo]", "[string; foo]");
- 
-     CHECK_NAMED_TO_POSITIONAL_THROWS(IntStringVariant, "[str; foo]", "Unknown variant field");
--    CHECK_NAMED_TO_POSITIONAL_THROWS(IntStringVariant, "[int]", "Missing variant value");
-+    CHECK_NAMED_TO_POSITIONAL_THROWS(IntStringVariant, "[int]", "while expecting a value");
-+    CHECK_POSITIONAL_TO_NAMED_THROWS(IntStringVariant, "[0]", "while expecting a value");
- }
- 
- TEST(TNamedPositionalYsonConverterTest, Optional)
-@@ -252,6 +253,9 @@ TEST(TNamedPositionalYsonConverterTest, Tuple)
-         Tuple(KeyValueStruct, IntStringVariant, Utf8()),
-         "[[foo; bar]; [0; 5]; foo]",
-         "[{key=foo; value=bar}; [int; 5]; foo;]");
-+
-+    CHECK_POSITIONAL_TO_NAMED_THROWS(Tuple(KeyValueStruct, Utf8()), "[[foo; bar];]", "while expecting a value");
-+    CHECK_NAMED_TO_POSITIONAL_THROWS(Tuple(KeyValueStruct, Utf8()), "[{key=foo; value=bar};]", "while expecting a value");
- }
- 
- TEST(TNamedPositionalYsonConverterTest, VariantTuple)
-@@ -261,6 +265,9 @@ TEST(TNamedPositionalYsonConverterTest, VariantTuple)
-     CHECK_BIDIRECTIONAL(type, "[0; [foo; #]]", "[0; {key=foo; value=#}]");
-     CHECK_BIDIRECTIONAL(type, "[1; [1; bar]]", "[1; [string; bar]]");
-     CHECK_BIDIRECTIONAL(type, "[2; qux]", "[2; qux]");
-+
-+    CHECK_POSITIONAL_TO_NAMED_THROWS(type, "[2]", "while expecting a value");
-+    CHECK_NAMED_TO_POSITIONAL_THROWS(type, "[2]", "while expecting a value");
- }
- 
- TEST(TNamedPositionalYsonConverterTest, Dict)
-@@ -269,6 +276,9 @@ TEST(TNamedPositionalYsonConverterTest, Dict)
-         Dict(KeyValueStruct, IntStringVariant),
-         "[ [[foo; #]; [0; 0]] ; [[bar; qux;]; [1; baz;]]; ]",
-         "[ [{key=foo; value=#}; [int; 0]] ; [{key=bar; value=qux;}; [string; baz;]] ]");
-+
-+    CHECK_POSITIONAL_TO_NAMED_THROWS(Dict(KeyValueStruct, Utf8()), "[[[foo; #]]]", "while expecting a value");
-+    CHECK_NAMED_TO_POSITIONAL_THROWS(Dict(KeyValueStruct, Utf8()), "[[{key=foo; value=#}]]", "while expecting a value");
- }
- 
- TEST(TNamedPositionalYsonConverterTest, StringDictAsYsonMap)
-```
-
-**File**: `yt/yt/core/yson/pull_parser-inl.h` (modified, +4/-1)
-```diff
-@@ -861,10 +861,13 @@ void TYsonPullParser::TraverseComplexValueOrAttributes(
-             visitor->OnString(previousItem.UncheckedAsString());
-             return;
- 
-+        case EYsonItemType::EndList:
-+            THROW_ERROR_EXCEPTION("Unexpected %Qlv while expecting a value",
-+                previousItem.GetType());
-+
-         case EYsonItemType::EndOfStream:
-         case EYsonItemType::EndAttributes:
-         case EYsonItemType::EndMap:
--        case EYsonItemType::EndList:
-             YT_ABORT();
-     }
-     YT_ABORT();
+     if backend == "monitoring":
+-        memory = (
++        memory = MultiSensor(
+             MonitoringExpr(sensor("yt.porto.memory.memory_usage"))
+             .value("container_category", "pod")
+-            .alias("Memory Usage - {{host}}")
++            .alias("Memory Usage - {{host}}"),
++            MonitoringExpr(sensor("yt.porto.memory.memory_limit"))
++            .value("container_category", "pod")
++            .series_min()
++            .alias("Memory Limit (min across pods)"),
+         )
+     else:
+         memory = MultiSensor(
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1967** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
+- **PR #1964** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1959** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1953** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1951** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1939** (closed): yt/go: add UserScript.DockerImage and structured secure_vault values (@omri-sha)
-- **PR #1934** (closed): [YQL agent] Add qtworker, udf_resolver and udf_dep_stub to QT image (@loochek)
-- **PR #1933** (closed): SQL translation for CDC compression settings. NBYDB-2641 (@dcherednik)
 
 ---
 
@@ -1782,68 +1668,37 @@ commit_hash:89dd9cc94dfe5ba78e9448752bf1d10a95f4f9d0
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. YT-18571: Support timeouts in all future combiners
+## X. [yt/go] YT-25644 Fix retries of ExecTx and cross-cell CopyNode and MoveNode
 
 **RULE**:
-When implementing operations in `yt/yt/core/actions/future-inl.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yt/go/yt/integration/transaction_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `32d25c0b`: YT-18571: Support timeouts in all future combiners. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b5577818`: [yt/go] YT-25644 Fix retries of ExecTx and cross-cell CopyNode and MoveNode. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yt/core/actions/future-inl.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/go/yt/integration/transaction_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    //! Repeated futures occupy distinct input slots.
-    const bool CancelInputOnShortcut_;
-    TFutureCombinerBase(std::vector<TFuture<T>> futures, bool cancelInputOnShortcut)
-        , CancelInputOnShortcut_(cancelInputOnShortcut)
-    bool TryAcquireCancelationLatch()
-        return !CancelationLatch_.exchange(true);
-        if (TryAcquireCancelationLatch()) {
-    template <class TResult, class TOnResult>
-    TFuture<TResult> RunWithTimeout(
-        const TPromise<TResult>& promise,
-        const TFutureCombinerOptions& options,
-        TOnResult onResult)
-    {
-        ResultLatches_ = std::make_unique<std::atomic<bool>[]>(Futures_.size());
-        SubscriptionCookies_.resize(Futures_.size(), NullFutureCallbackCookie);
-        for (int index = 0; index < std::ssize(Futures_) && !promise.IsSet(); ++index) {
-            SubscriptionCookies_[index] = Futures_[index].Subscribe(BIND_NO_PROPAGATE(
-                [this_ = MakeStrong(this), index, onResult] (const TErrorOr<T>& result) {
-                    if (this_->TryAcquireResultLatch(index)) {
-                        onResult(index, result);
-                    }
-                }));
-        }
-        bool propagateCancelation = 
+
+	options := &yt.StartTxOptions{TransactionOptions: &yt.TransactionOptions{TransactionID: rootTx.ID()}}
+	tx, err := yc.BeginTx(ctx, options)
+	require.NoError(t, err)
+	_, err = tx.BeginTx(ctx, options)
+	require.NoError(t, err)
+	require.Equal(t, rootTx.ID(), options.TransactionID)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    explicit TFutureCombinerBase(std::vector<TFuture<T>> futures)
-    bool TryAcquireFuturesCancelLatch()
-        return !FuturesCancelLatch_.exchange(true);
-        if (TryAcquireFuturesCancelLatch()) {
-private:
-    std::atomic<bool> FuturesCancelLatch_ = false;
-};
-template <class T>
-class TFutureCombinerWithSubscriptionBase
-    : public TFutureCombinerBase<T>
-{
-protected:
-    using TFutureCombinerBase<T>::TFutureCombinerBase;
-        YT_ASSERT(this->Futures_.size() == SubscriptionCookies_.size());
-        MaybeUnsubscribeFromFutures();
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `32d25c0b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b5577818` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

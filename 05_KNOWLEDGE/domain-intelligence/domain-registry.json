@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T17:16:25.317Z",
-  "total_records": 4738,
+  "last_updated": "2026-12-24T17:34:43.775Z",
+  "total_records": 4739,
   "domains": {
     "A": {
       "total": 60,
@@ -3923,7 +3923,7 @@
       ]
     },
     "I": {
-      "total": 282,
+      "total": 283,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4206,7 +4206,8 @@
         "domain_intelligence-content-information-intelligence-pytest-dev-pytest-testinfra-core-invariants",
         "DOM-I-3FCB3500",
         "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-core-invariants",
-        "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-learnings-core-invariants",
+        "DOM-I-005EF1FB"
       ]
     },
     "J": {
@@ -18165,8 +18166,8 @@
       "title": "Research & Knowledge Intelligence: argmaxinc/whisperkit-coreml Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-argmaxinc-whisperkit-coreml-research-knowledge-intelligence-argmaxinc-whisper.md",
       "repository": "argmaxinc/whisperkit-coreml",
-      "content_hash": "f6dceb25b44655d3ab26225eb3c099bcfee24652f50bb320919d42ee50bc8d6b",
-      "created_at": "2026-12-19T19:06:37.812Z"
+      "content_hash": "d2f093cc2de6446d5bf603ef78bfe2d0fe897c808a90dafa5d686a6853cc1aa7",
+      "created_at": "2026-12-24T17:33:34.860Z"
     },
     "DOM-D-53B3E45E": {
       "record_id": "DOM-D-53B3E45E",
@@ -18216,8 +18217,8 @@
       "title": "Research & Knowledge Intelligence: hf-argmaxinc-whisperkit-coreml-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-argmaxinc-whisperkit-coreml-learnings-research-knowledge-intelligence-hf-argm.md",
       "repository": "hf-argmaxinc-whisperkit-coreml-learnings",
-      "content_hash": "88d0f5f30afd184ef99408f194bd8379a2bfe130a48167e97f92b238f32e9765",
-      "created_at": "2026-12-19T19:07:00.709Z"
+      "content_hash": "356545071e11324768a6852b6d15029df3f11905b71ea44987977993b26dfcb7",
+      "created_at": "2026-12-24T17:33:56.660Z"
     },
     "DOM-D-8A33F79B": {
       "record_id": "DOM-D-8A33F79B",
@@ -25169,8 +25170,8 @@
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "content_hash": "ad9df76b9357b8309e7303f479d7625931d0d35ac4ca8a52a478bc4d83bfca81",
-      "created_at": "2026-12-22T04:34:14.216Z"
+      "content_hash": "12259cbbee40b4c70de706b0d8bfefca55fcff6a1d39688380767e9bd7d65dc3",
+      "created_at": "2026-12-24T17:33:38.480Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants",
@@ -25187,8 +25188,8 @@
       "title": "Architecture Intelligence: dicklesworthstone-destructive_command_guard-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-learnings-architecture-intelligence-.md",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
-      "content_hash": "015534f01aef0945e6378dbbdfa828b4ddf525deea72287a5982a7766e71e3da",
-      "created_at": "2026-12-20T12:54:59.074Z"
+      "content_hash": "ea43d1ddfe9c4cea4b996b19427700506ba96e7f708397c02ad23a8207132a94",
+      "created_at": "2026-12-24T17:34:43.775Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-learnings-core-invariants",
@@ -25997,8 +25998,8 @@
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "repository": "ytsaurus/ytsaurus",
-      "content_hash": "0a52f9911f99335fa311720ef7de041cc13a48d1871c96c25f83a62f1348bbdb",
-      "created_at": "2026-12-23T01:48:11.358Z"
+      "content_hash": "2448afcd3f6f60a37ef838ae9247ae92b95710ee6c6d88c9184eaa8d66bf3ff4",
+      "created_at": "2026-12-24T17:33:52.347Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -26015,8 +26016,8 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-learnings-technical-construction-intelligence-ytsaurus-ytsauru.md",
       "repository": "ytsaurus-ytsaurus-learnings",
-      "content_hash": "3cccd172ac65813a5849cc02930275f2651879f5013e4cedf69648833c6dc1bf",
-      "created_at": "2026-12-23T01:48:21.334Z"
+      "content_hash": "fc48cc0191177a5966976a90e999e9d739b89abdab33e776fcc1eb2cb2a419c2",
+      "created_at": "2026-12-24T17:33:59.184Z"
     },
     "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants",
@@ -86087,6 +86088,40 @@
       "repository": "GreptimeTeam/greptimedb",
       "content_hash": "683ec23fd7895c337c1cc38f675b28f00d0cacda9d5e076dc6310a47888ad511",
       "created_at": "2026-12-24T16:11:07.360Z"
+    },
+    "DOM-I-005EF1FB": {
+      "record_id": "DOM-I-005EF1FB",
+      "domain_letter": "I",
+      "domain_id": "content_information",
+      "domain_name": "Content & Information Intelligence",
+      "secondary_domains": [],
+      "title": "1: Schema version for forward compatibility",
+      "content": "Schema version for forward compatibility",
+      "content_hash": "fe654d9710ea93ea65d63989b8e0166af4dc3f5e786e39b2ef60973b4470ab0f",
+      "summary": "Schema version for forward compatibility -> Schema version for forward compatibility",
+      "provenance": {
+        "source_uri": "project://dicklesworthstone-destructive_command_guard/dicklesworthstone-destructive_command_guard-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`schema_version`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dicklesworthstone-destructive_command_guard)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of dicklesworthstone-destructive_command_guard"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-24T17:34:42.183Z"
     }
   }
 }

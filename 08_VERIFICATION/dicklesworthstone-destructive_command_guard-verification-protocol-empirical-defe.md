@@ -4,22 +4,22 @@
 {
   "source_repository": "Dicklesworthstone/destructive_command_guard",
   "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
-  "source_version": "702c9817",
+  "source_version": "d1c5b176",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-22T04:34:13.875Z",
+  "timestamp": "2026-12-24T17:33:37.896Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) (Revision: `702c9817`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-22T04:34:13.875Z`  
+> **Provenance**: Harvested from [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) (Revision: `d1c5b176`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-24T17:33:37.896Z`  
 > **Learning ID**: `learn-github-dicklesworthstone-destructive_command_guard`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Dicklesworthstone/destructive_command_guard` (Commit: `702c9817`)
+- **Target Repository**: `Dicklesworthstone/destructive_command_guard` (Commit: `d1c5b176`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T04:34:11.816Z  
+> **Harvest Timestamp**: 2026-12-24T17:33:34.822Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A fast Rust safety hook that blocks destructive shell, git, and filesystem commands before AI coding agents run them. 50+ security packs (databases, Kubernetes, Docker, cloud, Terraform), heredoc/inline-script scanning, CI scan mode, and explain mode; works with Claude Code, Codex, Gemini, Copilot, Cursor, and more.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6455 stars
+- **Stars / Engagement**: 6459 stars
 
 ---
 
@@ -2523,730 +2523,988 @@ pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanErr
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ed4b4bd3` (2026-12-22)
-**Commit Message**: fix(core): deny writes into an unknown repository's git dir (#609) [skip ci]
+### Incident Patch 1: `c9507e20` (2026-12-24)
+**Commit Message**: fix(heredoc): end a body where bash does when a line ends in CR [skip ci]
 
-`cp x "$(git -C /r rev-parse --git-dir)/config"` was denied as a write to a
-Git config, and the same command with `-C "$REPO"` was allowed. The resolver
-read the query only if every argument was literal, so a variable directory
-made it unknown and the destination went unchecked.
+bash ends a heredoc body only at a line that is the delimiter word, and a
+carriage return right after the word stays in it. tree-sitter-bash and
+dcg's other heredoc readers take the word without one and drop one from
+the end of every line. So for `: <<'EOF'` they ended the body at a line
+`EOF\r`, which bash reads as body text, and for `: <<'EOF'\r` at a bare
+`EOF`. The body text after that line was then read as commands. An
+assignment there could prove a later redirect, while bash never runs it
+and writes wherever the variable already points:
 
-Which directory `-C` names does not matter here: `rev-parse --git-dir` prints
-a git directory for all of them. The resolver now accepts one unknown word
-there: a variable, a command substitution or a leading `~`, quoted or not.
-It covers the same writers, redirects and assigned variables as before.
+    : <<'EOF'
+    x
+    EOF\r
+    OUT=/tmp/r4/out.log
+    EOF
+    echo ok > $OUT
 
-Every other argument must still be literal. `"$@"`, `$*`, an array, a glob
-and a brace list can be more than one argument and are not accepted.
+was allowed. dcg now reads such a command a second time, with those
+carriage returns written as `_`, which keeps each body open for every
+reader until bash's terminator. As for the other second readings, a deny
+wins, and an exact grant for the command as written still applies. A script
+whose every line ends in a carriage return reads as before: a delimiter
+word that ends its line keeps one, and both readings end its body at the
+same line.
 
-A unit test listed the unquoted `git -C $REPO rev-parse --git-dir` among the
-queries that are not recognized. That was the gap, so the row is replaced by
-two that must stay unrecognized: `git $REPO rev-parse` and `git -C $@`.
+Tests: the view keeps both kinds of line in the b
 
-Still allowed: `--show-toplevel`, a path that leaves the git directory again,
-reading from it, and copying out of it.
-
-Checked together with the #605 text change: the l
-
-**File**: `src/packs/core/credential_files/shell/indirection/git_paths.rs` (modified, +171/-29)
+**File**: `src/context.rs` (modified, +173/-5)
 ```diff
-@@ -5,7 +5,7 @@
- //! them. The policy spelling below is a semantic alias, never a claim that the
- //! query actually printed `.git`.
- 
--use super::super::read_word;
-+use super::super::{Word, read_word};
- 
- const MAX_QUERY_BYTES: usize = 8 * 1024;
- const MAX_QUERY_WORDS: usize = 64;
-@@ -156,12 +156,32 @@ fn normalized_components(tail: &str) -> Option<Vec<&str>> {
-     Some(components)
+@@ -3914,6 +3914,7 @@ pub(crate) fn heredoc_body_ranges(
+         rules,
+         bodies: SmallVec::new(),
+         pending: Vec::new(),
++        carriage_returns: SmallVec::new(),
+     };
+     scanner.code(0, HeredocCodeEnd::Input, 0);
+     scanner.bodies
+@@ -3994,17 +3995,26 @@ struct PendingHeredoc {
+     /// The delimiter is unquoted, so a body line ending in a backslash-newline
+     /// goes on to the next line.
+     continues_lines: bool,
++    /// Where the carriage return is that ends the delimiter word, when one
++    /// does: the shell keeps it in the word, so only a line ending in one
++    /// ends the body (see [`bash_heredoc_line_end_view`]).
++    delimiter_cr: Option<usize>,
  }
  
-+/// One argument of a query.
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+enum Argument {
-+    Literal(String),
-+    /// One word whose value is only known when the shell runs, such as
-+    /// `"$REPO"` or `~/src`.
-+    Unknown,
-+}
-+
-+impl Argument {
-+    fn literal(&self) -> Option<&str> {
-+        match self {
-+            Self::Literal(text) => Some(text),
-+            Self::Unknown => None,
+ impl PendingHeredoc {
+-    fn is_terminator(&self, line: &[u8]) -> bool {
+-        let line = if self.strip_tabs {
++    /// `line` as the shell compares it with the delimiter: `<<-` strips its
++    /// leading tabs.
++    fn compared<'l>(&self, line: &'l [u8]) -> &'l [u8] {
++        if self.strip_tabs {
+             let tabs = line.iter().take_while(|byte| **byte == b'\t').count();
+             &line[tabs..]
+         } else {
+             line
+-        };
+-        line == self.delimiter.as_slice()
 +        }
 +    }
-+}
 +
- /// Recognize the complete BODY of `$(...)` or backquotes, never source which
- /// merely contains a Git command. Multiple outputs, redirections, operators,
--/// dynamic argv and unbalanced quotes cannot supply a single-path proof.
-+/// dynamic argv and unbalanced quotes cannot supply a single-path proof. The
-+/// one exception is the operand of `-C`: whichever directory it names, the
-+/// query still prints the same kind of path.
- pub(super) fn resolve_query(source: &str) -> Option<GitPath> {
--    let argv = literal_argv(source)?;
--    let executable = argv.first()?.rsplit('/').next()?;
-+    let argv = query_argv(source)?;
-+    let executable = argv.first()?.literal()?.rsplit('/').next()?;
-     if !matches!(executable, "git" | "git.exe") {
-         return None;
++    fn is_terminator(&self, line: &[u8]) -> bool {
++        self.compared(line) == self.delimiter.as_slice()
      }
-@@ -170,24 +190,35 @@ pub(super) fn resolve_query(source: &str) -> Option<GitPath> {
-     let mut hooks_path = None;
-     let mut git_dir = None;
-     let mut changes_directory = false;
--    while argv.get(index)?.as_str() != "rev-parse" {
--        let option = argv.get(index)?.as_str();
-+    while argv.get(index)?.literal()? != "rev-parse" {
-+        let option = argv.get(index)?.literal()?;
-         match option {
--            "-C" | "--git-dir" | "--work-tree" => {
--                let input = argv.get(index + 1)?;
--                // `git -C ''` explicitly leaves the current directory alone.
--                if option != "-C" || !input.is_empty() {
--                    output_inputs.push(input.clone());
-+            "-C" => {
-+                match argv.get(index + 1)? {
-+                    Argument::Literal(input) => {
-+                        // `git -C ''` explicitly leaves the current directory alone.
-+                        if !input.is_empty() {
-+                            output_inputs.push(input.clone());
-+                        }
-+                        changes_directory |= !unchanged_directory(input);
+ }
+ 
+@@ -4024,6 +4034,8 @@ struct HeredocScanner<'a> {
+     rules: HeredocRules,
+     bodies: SmallVec<[HeredocBody; 2]>,
+     pending: Vec<PendingHeredoc>,
++    /// The carriage returns [`bash_heredoc_line_end_view`] writes out.
++    carriage_returns: SmallVec<[usize; 2]>,
+ }
+ 
+ impl HeredocScanner<'_> {
+@@ -4278,10 +4290,13 @@ impl HeredocScanner<'_> {
+             // `<<` with no word after it is a syntax error, not an operator.
+             return word_start;
+         }
++        let delimiter_cr =
++            (delimiter.last() == Some(&b'\r') && bytes[i - 1] == b'\r').then_some(i - 1);
+         self.pending.push(PendingHeredoc {
+             delimiter,
+             strip_tabs,
+             continues_lines: !quoted,
++            delimiter_cr,
+         });
+         i
+     }
+@@ -4313,9 +4328,23 @@ impl HeredocScanner<'_> {
+     /// End of the terminator line of the body that starts at `start` (its
+     /// newline excluded), or the input length when no line ends it; and the
+     /// terminator's lines when it is a line joined across backslash-newlines.
+-    fn body_end(&self, start: usize, heredoc: &PendingHeredoc) -> (usize, Option<Range<usize>>) {
++    fn body_end(
++        &mut self,
++        start: usize,
++        heredoc: &PendingHeredoc,
++    ) -> (usize, Option<Range<usize>>) {
+         let bytes = self.bytes;
+         let len = bytes.len();
++        // Body lines that end the body for a reader that takes the delimiter
++        // word without a carriage return ending it and drops one from the end
++        // of each line, as tree-sitter-bash and dcg's other heredoc readers
++        // do (see `bash_heredoc_line_end_view`): `EOF` then `EOF\r`, the
++        // carriage returns of those lines; `EOF\r` then a bare `EOF`, whether
++        // there is one, and whether writing the word's carriage return as `_`
++        // would make another body line its terminator.
++        let mut early_ends: SmallVec<[usize; 2]> = SmallVec::new();
++        let mut bare_word_line = false;
++        let mut view_collides = false;
+         let line_end_from =
+             |from: usize| memchr::memchr(b'\n', &bytes[from..]).map_or(len, |at| from + at);
+         let continues = |line: &[u8]| {
+@@ -4358,14 +4387,57 @@ impl HeredocScanner<'_> {
+                 heredoc.is_terminator(&bytes[line_start..line_end])
+             };
+             if terminates {
++                let cr_end = line_end
++                    .checked_sub(1)
++                    .filter(|&at| !joined_line && at >= line_start && bytes[at] == b'\r');
++                self.note_line_ends(
++                    heredoc,
++                    early_ends,
++                    bare_word_line && !view_collides,
++                    cr_end,
++                );
+                 return (line_end, joined_line.then_some(line_start..line_end));
+             }
++            if !joined_line {
++                let line = heredoc.compared(&bytes[line_start..line_end]);
++                if heredoc.delimiter_cr.is_some() {
++                    let word = &heredoc.delimiter[..heredoc.delimiter.len() - 1];
++                    if line == word {
++                        bare_word_line = true;
++                    } else if line.strip_suffix(b"\r").unwrap_or(line).strip_suffix(b"_")
++                        == Some(word)
++                    {
++                        view_collides = true;
 +                    }
-+                    // Like the caller's own directory in a query without -C,
-+                    // an unknown directory is no evidence about the shape of
-+                    // the output.
-+                    Argument::Unknown => changes_directory = true,
-                 }
--                if option == "-C" {
--                    changes_directory |= !unchanged_directory(input);
--                } else if option == "--git-dir" {
--                    git_dir = Some(input.as_str());
-+                index += 2;
-+            }
-+            "--git-dir" | "--work-tree" => {
-+                let input = argv.get(index + 1)?.literal()?;
-+                output_inputs.push(input.to_owned());
-+                if option == "--git-dir" {
-+                    git_dir = Some(input);
-                 }
-                 index += 2;
-             }
-             "-c" => {
--                let setting = argv.get(index + 1)?;
-+                let setting = argv.get(index + 1)?.literal()?;
-                 let (key, value) = setting.split_once('=').unwrap_or((setting, ""));
-                 if key.eq_ignore_ascii_case("core.hooksPath") {
-                     hooks_path = Some(value.to_owned());
-@@ -209,7 +240,8 @@ pub(super) fn resolve_query(source: &str) -> Option<GitPath> {
-     let mut path = None;
-     let mut format = PathFormat::Default;
-     while let Some(argument) = argv.get(index) {
--        match argument.as_str() {
-+        let argument = argument.literal()?;
-+        match argument {
-             // These options do not print anything, and rev-parse accepts them
-             // before or after the one path query. A format option only affects
-             // later queries; either spelling retains the same path origin.
-@@ -228,14 +260,14 @@ pub(super) fn resolve_query(source: &str) -> Option<GitPath> {
-             }
-             "--git-path" if path.is_none() => {
-                 index += 1;
--                let operand = argv.get(index)?;
-+                let operand = argv.get(index)?.literal()?;
-                 let queried = administered_path(operand)?;
-                 if changes_directory
-                     && !caller_anchored_path(&queried, format, git_dir, hooks_path.as_deref())
-                 {
- 
-```
-
-**File**: `tests/repro_609_613_indirect_destinations.rs` (modified, +18/-0)
-```diff
-@@ -550,6 +550,17 @@ fn git_admin_queries_and_bound_values_reach_native_writer_rules() {
-         "cp source \"$(git -C /r rev-parse --git-path config)\"",
-         "cp source \"$(git -C sub rev-parse --git-path index)\"",
-         "d=$(git -C /r rev-parse --git-path hooks); cp source \"$d/pre-commit\"",
-+        // The directory may also be unknown: the query prints the same kind
-+        // of path for every repository.
-+        "cp source \"$(git -C \"$REPO\" rev-parse --git-dir)/config\"",
-+        "cp source \"$(git -C \"${REPO}\" rev-parse --git-common-dir)/config\"",
-+        "cp source \"$(git -C $REPO rev-parse --git-dir)/config\"",
-+        "cp source $(git -C \"$REPO\" rev-parse --git-dir)/config",
-+        "cp source \"$(git -C ~/src rev-parse --git-dir)/config\"",
-+        "cp source \"$(git -C \"$(dirname \"$0\")\" rev-parse --git-dir)/hooks/pre-commit\"",
-+        "cp source \"$(git -C \"$REPO\" rev-parse --git-path hooks)/pre-commit\"",
-+        "d=$(git -C \"$REPO\" rev-parse --git-dir); cp source \"$d/config\"",
-+        "REPO=/r; cp source \"$(git -C \"$REPO\" rev-parse --git-dir)/config\"",
-         "cp source \"$(git rev-parse --git-path hooks)/pre-commit\"",
-         "cp source \"$(git rev-parse --git-path hooks/pre-commit)\"",
-         "cp source \"$(git rev-parse --git-path config)\"",
-@@ -601,6 +612,8 @@ fn git_redirects_keep_separate_append_and_truncate_identities() {
-             "\"$(git rev-parse --git-path hooks)/pre-commit\"",
-             "\"$(git -C /r rev-parse --git-dir)/config\"",
-             "\"$(git -C /r rev-parse --git-path hooks)/pre-commit\"",
-+            "\"$(git -C \"$REPO\" rev-parse --git-dir)/config\"",
-+            "\"$(git -C \"$REPO\" rev-parse --git-path hooks)/pre-commit\"",
-         ] {
-             fixture.deny(&format!("printf x {operator} {target}"), rule);
-         }
-@@ -633,6 +646,11 @@ fn ordinary_queries_traversal_and_literal_query_text_are_not_git_destinations()
-         "cp source \"$(git -C /r rev-parse --git-path ../notes.txt)\"",
-         "cp source \"$(git -C /r rev-parse --git-path hooks)/../notes.txt\"",
-         "d=$(git -C /r rev-parse --git-path hooks); cat \"$d/pre-commit\"",
-+        "cp source \"$(git -C \"$REPO\" rev-parse --show-toplevel)/notes.txt\"",
-+        "cp source \"$(git -C \"$REPO\" rev-parse --git-dir)/../notes.txt\"",
-+        "cat \"$(git -C \"$REPO\" rev-parse --git-dir)/config\"",
-+        "cp \"$(git -C \"$REPO\" rev-parse --git-dir)/config\" /tmp/config-copy",
-+        "d=$(git -C \"$REPO\" rev-parse --git-dir); ls \"$d/hooks\"",
-         "cp source '$(git rev-parse --git-dir)/config'",
-         "cp source '`git rev-parse --git-dir`/config'",
-         "d='$(git rev-parse --git-dir)'; cp source \"$d/config\"",
-```
-
----
-
-### Incident Patch 2: `9946e581` (2026-12-20)
-**Commit Message**: fix(filesystem): judge an mv where it runs, after a literal cd and with .. resolved (#747) [skip ci]
-
-`mv ~/.local/share/t/20261018 /srv/overflow/` is denied by
-mv-sensitive-source-root-home, but `cd ~/.local/share/t && mv 20261018
-/srv/overflow/` moved the same tree and was allowed: the rule reads the mv
-segment's own text, and a relative operand spells no home or system path.
-The same held for `cd /etc && mv hosts hosts.bak`, `env -C ~/.ssh mv id_rsa
-/tmp/k`, `cd ~ && mv Documents /tmp/x`, and for a rooted operand that climbs
-with `..` (`mv /srv/../home/u/.ssh /tmp/x`), which the rule's first-component
-read never resolved. The rm and credential-write checks already apply a
-literal `cd` to relative operands (#480); mv never did.
-
-An mv segment is now also read with its relative operands joined onto the
-directory a literal `cd`/`pushd` (or `env -C`, `sudo -D`) provably left the
-shell in, and with `.`, `..` and repeated slashes in its rooted operands
-resolved. That text is judged by the pack as the absolute spelling is, safe
-patterns first (mv-within-home, the Trash moves), and only an
-mv-sensitive-source-root-home verdict is taken, only when the segment's own
-spelling does not alre
-
-**File**: `src/evaluator.rs` (modified, +448/-6)
-```diff
-@@ -38821,6 +38821,268 @@ fn rm_segment_denied_after_literal_substitution(
-     }
- }
- 
-+/// The rule an mv segment is re-read for once its paths are resolved (#747).
-+const MV_SENSITIVE_SOURCE_RULE: &str = "mv-sensitive-source-root-home";
-+
-+/// The `mv-sensitive-source-root-home` match for an mv segment read with its
-+/// relative operands joined onto the directory a literal `cd` proved and its
-+/// rooted operands' `.`, `..` and repeated slashes resolved, when that segment's
-+/// own spelling does not reach the rule (#747). Returned with the resolved
-+/// text and whether a proven directory was applied.
-+///
-+/// `cd /etc && mv hosts hosts.bak` renames `/etc/hosts`, `cd ~/.ssh && mv
-+/// id_rsa /srv/x/` moves the key out of the home, and `mv /srv/../home/u/.ssh
-+/// /tmp/x` moves `/home/u/.ssh`, yet none of them spells a sensitive path the
-+/// rule reads, while each absolute spelling denies. The resolved text is
-+/// judged by the pack as that spelling is, safe patterns first
-+/// (`mv-within-home`, the Trash moves), and only this rule's verdict is taken:
-+/// deny-only, like the rm re-read beside it (#480).
-+///
-+/// A move whose operands are all plain relative paths (no `..`, nothing
-+/// expanded, no target option) inside a directory below a home root is left to
-+/// the segment: `cd ~/.local/share/t && mv a b` stays the rename it was,
-+/// although `mv-within-home` rescues no dotfile tree.
-+fn mv_segment_denied_after_path_resolution(
-+    pack: &crate::packs::Pack,
-+    source: &str,
-+    segment_ranges: &[(usize, usize)],
-+    segment_start: usize,
-+    segment: &str,
-+    stripped_prefix: Option<&str>,
-+    dialect: ShellDialect,
-+) -> Option<(crate::packs::DestructiveMatch, String, bool)> {
-+    if !matches!(dialect, ShellDialect::Posix | ShellDialect::Unknown) || !segment.contains("mv") {
-+        return None;
-+    }
-+    let directory = proven_segment_directory(
-+        source,
-+        segment_ranges,
-+        segment_start,
-+        segment,
-+        stripped_prefix,
-+        dialect,
-+    )
-+    .map(|directory| home_spelled_as_tilde(&directory));
-+    let resolved = resolve_mv_operands(segment, directory.as_deref())?;
-+    if resolved.stays_inside
-+        && directory
-+            .as_deref()
-+            .is_some_and(directory_is_below_a_home_root)
-+    {
-+        return None;
-+    }
-+    let judge = |text: &str| {
-+        pack.check(
-+            crate::normalize::strip_wrapper_prefixes(text)
-+                .normalized
-+                .as_ref(),
-+        )
-+        .filter(|hit| hit.name == Some(MV_SENSITIVE_SOURCE_RULE))
-+    };
-+    if judge(segment).is_some() {
-+        // The segment's own spelling reaches the rule; the ordinary passes
-+        // report it with its own span and rescues.
-+        return None;
-+    }
-+    judge(&resolved.text).map(|hit| (hit, resolved.text, directory.is_some()))
-+}
-+
-+/// An mv segment with its operands resolved for [`mv_segment_denied_after_path_resolution`].
-+struct ResolvedMove {
-+    text: String,
-+    /// Every operand was a plain relative path that stays inside the directory.
-+    stays_inside: bool,
-+}
-+
-+/// `segment`, when it runs `mv`, with each relative operand joined onto
-+/// `directory` (if one is proven) and each rooted operand's `.`, `..` and
-+/// repeated slashes resolved. `None` when it is not an mv or nothing changed.
-+fn resolve_mv_operands(segment: &str, directory: Option<&str>) -> Option<ResolvedMove> {
-+    let base = directory.map(|directory| directory.trim_end_matches('/'));
-+    let mut out = String::with_capacity(segment.len() + 64);
-+    let mut cursor = 0;
-+    let mut command_seen = false;
-+    let mut options_ended = false;
-+    let mut pending_redirect = false;
-+    let mut pending_wrapper_value = false;
-+    let mut pending_suffix = false;
-+    let mut changed = false;
-+    let mut stays_inside = true;
-+    for (start, end) in unquoted_word_ranges(segment) {
-+        let word = &segment[start..end];
-+        if pending_redirect {
-+            pending_redirect = false;
-+            continue;
-+        }
-+        if let Some(operator) = redirect_operator_len(word) {
-+            pending_redirect = operator == word.len();
-+            continue;
-+        }
-+        if !command_seen {
-+            if std::mem::take(&mut pending_wrapper_value) {
-+                continue;
-+            }
-+            let prefix = word_is_redirect_or_assignment_prefix(word)
-+                || matches!(word, "(" | "{" | "!")
-+                || ANCHOR_COMMAND_WRAPPERS.contains(&word)
-+                || word.starts_with('-');
-+            pending_wrapper_value = matches!(
-+                word,
-+                "-u" | "-g" | "-h" | "-p" | "-C" | "-D" | "-n" | "--chdir"
-+            );
-+            if !prefix {
-+                let name = word.trim_matches(['"', '\'']);
-+                if name.rsplit('/').next() != Some("mv") {
-+                    return None;
++                } else if line.strip_suffix(b"\r") == Some(heredoc.delimiter.as_slice()) {
++                    early_ends.push(line_end - 1);
 +                }
-+                command_seen = true;
 +            }
-+       
+             if line_end >= len {
++                self.note_line_ends(heredoc
 ```
 
-**File**: `tests/repro_747_mv_after_cd.rs` (added, +98/-0)
+**File**: `src/evaluator.rs` (modified, +51/-0)
 ```diff
-@@ -0,0 +1,98 @@
-+//! Regression tests for issue #747: an mv whose relative operands sit in a
-+//! directory a literal `cd` moved into, or whose rooted operand climbs with
-+//! `..`, moved a home or system tree the absolute spelling denies.
-+//! Commands are data only; nothing is run.
-+
-+use destructive_command_guard::evaluator::evaluate_command_with_pack_order_at_path_in_dialect;
-+use destructive_command_guard::normalize::ShellDialect;
-+use destructive_command_guard::packs::REGISTRY;
-+use destructive_command_guard::{LayeredAllowlist, config::Config};
-+
-+/// Whether the command is denied, and by which rule, as the Bash hook
-+/// evaluates it: POSIX dialect, default packs, keyword index.
-+fn hook_verdict(cmd: &str) -> (bool, Option<String>) {
-+    let config = Config::default();
-+    let packs = config.enabled_pack_ids();
-+    let keywords = REGISTRY.collect_enabled_keywords(&packs);
-+    let ordered = REGISTRY.expand_enabled_ordered(&packs);
-+    let index = REGISTRY
-+        .build_enabled_keyword_index(&ordered)
-+        .expect("keyword index");
-+    let overrides = config.overrides.compile();
-+    let allowlists = LayeredAllowlist::default();
-+    let heredoc = config.heredoc_settings();
-+    let result = evaluate_command_with_pack_order_at_path_in_dialect(
-+        cmd,
-+        &keywords,
-+        &ordered,
-+        Some(&index),
-+        &overrides,
-+        &allowlists,
-+        &heredoc,
-+        None,
-+        ShellDialect::Posix,
-+    );
-+    let rule = result.pattern_info.as_ref().and_then(|info| {
-+        Some(format!(
-+            "{}:{}",
-+            info.pack_id.as_deref()?,
-+            info.pattern_name.as_deref()?
-+        ))
-+    });
-+    (result.is_denied(), rule)
-+}
-+
-+#[test]
-+fn an_mv_after_a_literal_cd_is_judged_where_it_runs_issue_747() {
-+    for cmd in [
-+        "cd ~/.local/share/t && mv 20261018 /srv/overflow/",
-+        "cd /home/u/.local/share/t && mv -n 20261018 /srv/overflow/",
-+        "cd ~/.local/share/t; mv 20261018 /srv/x/",
-+        "cd ~/.local/share/t && mv ./20261018 /srv/x/",
-+        "cd \"$HOME/.local/share/t\" && mv 20261018 /srv/x/",
-+        "cd ~ && cd .local/share && mv t /srv/x/",
-+        "pushd /home/u/.local && mv share /srv/x/",
-+        "( cd /home/u/.ssh && mv id_ed25519 /srv/x/ )",
-+        "( cd /home/u/.ssh && mv notes.txt /srv/x/ )",
-+        "env -C /home/u/.ssh mv id_rsa /tmp/k",
-+        "env -C /home/u/.ssh mv config.bak /tmp/k",
-+        "cd /home/u && mv .ssh /srv/x/",
-+        "cd ~ && mv Documents /tmp/x",
-+        "cd ~/.ssh && mv id_rsa ~/project/x",
-+        "cd ~/.ssh && mv id_rsa /srv/x/",
-+        "cd /etc && mv hosts hosts.bak",
-+        "cd /srv && mv ../home/u/.ssh /tmp/x",
-+        "mv /srv/../home/u/.ssh /tmp/x",
-+    ] {
-+        assert_eq!(
-+            hook_verdict(cmd),
-+            (
-+                true,
-+                Some("core.filesystem:mv-sensitive-source-root-home".to_string())
-+            ),
-+            "{cmd:?}"
-+        );
+@@ -21396,6 +21396,57 @@ fn evaluate_command_with_pack_order_deadline_at_path_inner(
+             }
+         }
+     }
++    // bash ends a heredoc body only at a line that is the delimiter word, and
++    // keeps a carriage return that ends the word in it. tree-sitter-bash and
++    // the other heredoc readers drop one from the word and from each line, so
++    // they end an `EOF` body at `EOF\r` (and an `EOF\r` body at `EOF`) and
++    // read the body text after it as commands: an assignment there then
++    // proves a later redirect that bash runs with the variable's ambient
++    // value (bd-bjox). Read the command again with those carriage returns
++    // written as `_`, which ends each body where bash does for every reader.
++    // Deny wins, and what the user authorized as written stays authorized, as
++    // for the views above.
++    if matches!(shell_dialect, ShellDialect::Posix | ShellDialect::Unknown)
++        && result.decision == EvaluationDecision::Allow
++        && result.bypass_method != Some(BypassMethod::AllowOnce)
++        && let Some(view) = crate::context::bash_heredoc_line_end_view(command)
++        && !explicitly_allowed_as_written(command, compiled_overrides, allowlists, project_path)
++    {
++        let alternate = if deadline_exceeded(deadline) {
++            EvaluationResult::indeterminate_due_to_budget()
++        } else {
++            evaluate_command_in_dialect_union(
++                &view,
++                enabled_keywords,
++                ordered_packs,
++                keyword_index,
++                compiled_overrides,
++                allowlists,
++                heredoc_settings,
++                None,
++                project_path,
++                deadline,
++                shell_dialect,
++                nested_command_depth,
++                inherited_automated_stdin,
++            )
++        };
++        if matches!(
++            alternate.decision,
++            EvaluationDecision::Deny | EvaluationDecision::Indeterminate
++        ) {
++            result = alternate;
++            // The view is length preserving: a preview of its own text shows
++            // the command's text at the same span.
++            if let Some(info) = result.pattern_info.as_mut()
++                && let Some(span) = info.matched_span.as_ref()
++                && info.matched_text_preview.as_deref()
++                    == Some(extract_match_preview(&view, span).as_str())
++            {
++                info.matched_text_preview = Some(extract_match_preview(command, span));
++            }
++        }
 +    }
-+}
+     // PowerShell's dot-source operator runs a program, cmdlet or script as
+     // the call operator does; only the scope a script runs in differs. Read
+     // `. 'C:\…\git.exe' reset --hard` again spelled with `& `, which every
+```
+
+**File**: `tests/repro_536_tmp_redirect_resolution.rs` (modified, +29/-0)
+```diff
+@@ -938,3 +938,32 @@ fn descriptor_duplication_does_not_break_an_and_list_issue_634() {
+         assert_denied(command);
+     }
+ }
 +
++/// bash ends a heredoc body only at a line that is the delimiter word, a
++/// carriage return ending the word included. An `EOF` body runs on past a
++/// line `EOF\r`, and an `EOF\r` body past a bare `EOF`, so an assignment
++/// after such a line is body text: it never runs, and the redirect after the
++/// body writes wherever the variable already points (bd-bjox).
 +#[test]
-+fn moves_the_absolute_spelling_allows_stay_allowed_issue_747() {
-+    for cmd in [
-+        "cd /srv/a && mv a /srv/x/",
-+        "mv 20261018 /srv/x/",
-+        "cd ~/project && mv a.md ~/project/docs/",
-+        "cd ~/project && mv a.md docs/",
-+        "cd ~/.local/share/t && mv a b",
-+        "cd ~/project && mv junk ~/.Trash/",
-+        "cd ~/Documents && mv old.pdf ~/.Trash/",
-+        "cd ~/.ssh && mv id_rsa ~/.Trash/",
-+        "cd ~/.ssh && mv known_hosts ~/.Trash/",
-+        "mv ~/.ssh/id_rsa ~/.Trash/",
-+        "( cd ~/.ssh ); mv id_rsa /srv/x/",
-+        "cd \"$DIR\" && mv a /srv/x/",
-+        "mv /tmp/a/../b /tmp/c",
++fn an_assignment_in_body_text_after_a_carriage_return_line_proves_nothing() {
++    for command in [
++        ": <<'EOF'\nx\nEOF\r\nOUT=/tmp/r4/out.log\nEOF\necho ok > $OUT",
++        ": <<EOF\nEOF\r\nOUT=/tmp/r4/out.log\nEOF\necho ok > $OUT",
++        "cat <<-'EOF'\n\tEOF\r\nOUT=/tmp/r4/out.log\n\tEOF\necho ok > $OUT",
++        ": <<'EOF'\r\nx\nEOF\nOUT=/tmp/r4/out.log\nEOF\r\necho ok > $OUT",
 +    ] {
-+        let (denied, rule) = hook_verdict(cmd);
-+        assert!(!denied, "must stay allowed: {cmd:?} ({rule:?})");
++        assert_denied(command);
++    }
++    for command in [
++        // The assignment runs: the body ended before it.
++        ": <<'EOF'\nx\nEOF\nOUT=/tmp/r4/out.log\necho ok > $OUT",
++        // A carriage return on another body line ends nothing.
++        ": <<'EOF'\nx\r\nEOF\nOUT=/tmp/r4/out.log\necho ok > $OUT",
++    ] {
++        let (decision, rule) = hook(command);
++        assert_eq!(
++            decision, "allow",
++            "the assignment runs after the body: {command:?}: {rule}"
++        );
 +    }
 +}
 ```
 
 ---
 
-### Incident Patch 3: `d64f3857` (2026-12-21)
-**Commit Message**: fix(guardrails): writing or uploading dcg's own policy files is self-weakening (#749) [skip ci]
+### Incident Patch 2: `abcd9dca` (2026-12-24)
+**Commit Message**: feat(packs): custom packs can judge a client's rebuilt input (#748) [skip ci]
 
-With careful_company_running_windows.guardrails enabled,
-dcg-policy-self-weakening covered the exception stores (allow_once.jsonl
-and its siblings) but not the files dcg loads its policy from. `sed -i
-'s/careful_company_running_windows.guardrails//'
-~/.config/dcg/config.toml`, `rm`, `cp` or `tee` onto that file, `install
-... ~/.config/dcg/packs/`, `dcg init -o ~/.config/dcg/config.toml --force`,
-and the same files written to another machine with scp, rsync or an ssh
-payload were all allowed. An agent could switch the guard off and then run
-the command it had refused.
+When dcg reads the SQL that `psql -f`, a redirect, a pipe or a heredoc
+gives psql, it judges that SQL with psql's built-in pack. A custom pack
+whose rule matched the same statement on a `psql -c` command line never saw
+it, so its author got a rule that worked for `-c` only.
 
-The rule now also covers:
-- config.toml, allowlist.toml and every custom pack under packs/ in each
-  folder dcg reads its configuration from (~/.config/dcg,
-  $XDG_CONFIG_HOME/dcg, the platform config folder, the system folder),
-  plus the files DCG_CONFIG and DCG_ALLOWLIST_SYSTEM_PATH name;
-- the same files at their conventional places (.config/dcg below any home,
-  Library/Application Support/dcg, /etc/dcg) when a path is spelled
-  absolute, as in another home or an ssh payload, and on the far side of
-  an scp or rsync u
+A pack can now name the programs whose input it judges as well:
+`consumers: [psql]`. Its patterns then run on that input, also when the
+built-in pack is not enabled, and an allowlist entry for its rule covers it.
+Input dcg cannot read is refused under the pack's own `stdin-unverified`
+rule, as the built-in pack does. Programs of one family share their input
+(`mysql` and `mariadb`). `dcg pack validate` rejects any other name
+(E011), and dcg does not load a pack that has one. A pack without the field
+judges the command line only, as before.
 
-**File**: `docs/packs/careful_company_running_windows.md` (modified, +6/-1)
+The custom-packs guide and the pack schema describe the field and list the
+programs.
+
+Tests: a pack with `consumers: [psql]` denies its statement from `-c`, `-f`,
+a redirect, two pipes and a heredoc, and through the hook; it allows other
+SQL and leaves files that no named program reads, and `mysql`
+
+**File**: `docs/custom-packs.md` (modified, +52/-0)
 ```diff
-@@ -297,9 +297,14 @@ Commands containing these keywords are checked against this pack:
- - `dd`
- - `rm`
- - `touch`
-+- `ln`
-+- `scp`
-+- `rsync`
- - `allow_once.jsonl`
- - `allow_once_consumed.jsonl`
- - `pending_exceptions.jsonl`
-+- `config.toml`
-+- `allowlist.toml`
- - `uninstall.ps1`
- - `settings.json`
- - `hooks.json`
-@@ -353,7 +358,7 @@ These patterns match potentially destructive commands:
- | `set-execution-policy-bypass` | Set-ExecutionPolicy Bypass persistently allows any script to run on this machine. | high |
- | `disable-powershell-logging` | Disabling PowerShell script-block logging removes the record of what scripts ran. | high |
- | `dcg-bypass-or-uninstall` | Bypassing or uninstalling dcg removes the guard that is supervising this session. | critical |
--| `dcg-policy-self-weakening` | Granting an exception, writing an authorization store, or overriding policy config lets the agent clear its own path. | critical |
-+| `dcg-policy-self-weakening` | Granting an exception, writing an authorization store or dcg's own configuration, or overriding policy config lets the agent clear its own path. | critical |
- | `agent-hook-config-tamper` | Editing or deleting the agent's hook configuration can silently remove dcg's protection. | high |
- | `agent-hook-config-overwrite` | Copying a file ONTO the agent's hook configuration replaces it and can silently remove dcg's protection. | high |
- | `download-and-execute` | Fetching code and piping it straight into Invoke-Expression runs unreviewed remote code. | critical |
+@@ -29,6 +29,9 @@ keywords:                            # Trigger evaluation (recommended)
+   - mycommand
+   - mytool
+ 
++consumers:                           # Optional: also judge the input of these programs
++  - psql
++
+ destructive_patterns:                # Patterns that block/warn
+   - name: pattern-id
+     pattern: regex-pattern
+@@ -62,6 +65,7 @@ safe_patterns:                       # Patterns that explicitly allow
+ | `schema_version` | integer | 1 | Schema version for forward compatibility |
+ | `description` | string | none | What this pack protects against |
+ | `keywords` | array | `[]` | Keywords that trigger pattern matching |
++| `consumers` | array | `[]` | Programs whose input the pack also judges when it comes from a file, a pipe, a redirect or a heredoc (see below) |
+ | `destructive_patterns` | array | `[]` | Patterns that block or warn |
+ | `safe_patterns` | array | `[]` | Patterns that explicitly allow |
+ | `denial_banner` | string | none | Replaces "Destructive Command Detected" in the denial banner (see below) |
+@@ -209,6 +213,54 @@ highlighted match. This also applies to the original custom-policy view that
+ preserves assignments and wrappers. Rules with `executables` keep their
+ segment-local matching context.
+ 
++### Judging a Program's Input (`consumers`)
++
++A rule matches the command line. `psql -c "UPDATE feature_flags SET …"` carries
++its SQL there, but `psql -f flags.sql`, `cat flags.sql | psql` and
++`psql < flags.sql` do not. For those dcg reads the SQL itself and judges it
++with the client's built-in pack (`database.postgresql` for `psql`). A custom
++pack sees that SQL only if it says so:
++
++```yaml
++id: mycompany.flags
++name: Feature flag changes
++version: 1.0.0
++keywords: [feature_flags]
++consumers: [psql]
++destructive_patterns:
++  - name: flag-update
++    pattern: (?i)\bupdate\s+feature_flags\b
++    description: Change feature flags in the admin console
++```
++
++With `consumers: [psql]` the rule denies the SQL whichever way `psql` receives
++it (`-c`, `-f`, a redirect, a pipe or a heredoc), also when
++`database.postgresql` is not enabled. An allowlist entry for
++`mycompany.flags:flag-update` covers every one of those ways. Without the key a
++pack judges the command line only, as before.
++
++The pack's patterns run on the input as a whole. Its safe patterns do not
++exempt input. When dcg cannot read the input, as for `psql -f "$FILE"`, a
++missing file or a file too large to read, or cannot parse the command that
++feeds it, the pack denies the command under its rule `stdin-unverified`, as
++the built-in pack does.
++
++These programs can be named. A pack sees the same input as the program's
++built-in pack. Programs on one line share it: naming one of them is enough.
++
++| Programs | Built-in pack |
++|----------|---------------|
++| `psql` | `database.postgresql` |
++| `mysql`, `mariadb` | `database.mysql` |
++| `sqlite3` | `database.sqlite` |
++| `mongosh`, `mongo` | `database.mongodb` |
++| `redis-cli`, `valkey-cli`, `keydb-cli` | `database.redis` |
++| `snow` | `database.snowflake` |
++| `bq` | `database.bigquery` |
++| `nsupdate` | `dns.generic` |
++
++`dcg pack validate` rejects any other name.
++
+ ### Safe Pattern Fields
+ 
+ | Field | Type | Required | Description |
 ```
 
-**File**: `src/packs/careful_company_running_windows/guardrails.rs` (modified, +444/-25)
+**File**: `docs/pack.schema.yaml` (modified, +9/-0)
 ```diff
-@@ -19,6 +19,8 @@
- //!   - **dcg and the agent's own configuration**: `DCG_BYPASS`, `dcg uninstall`,
- //!     allowlist grants (`dcg allowlist add`, `dcg allow-once`), the runtime
- //!     authorization stores (`allow_once.jsonl`, `pending_exceptions.jsonl`),
-+//!     the files dcg loads its policy from (`config.toml`, `allowlist.toml`,
-+//!     custom packs under `packs/`, here or uploaded to another machine),
- //!     config overrides (`DCG_DISABLE`, `DCG_PACKS`, `DCG_CONFIG`,
- //!     `DCG_POLICY_DEFAULT_MODE=warn|log`, `DCG_POLICY_OBSERVE_UNTIL`,
- //!     `DCG_HEREDOC_ENABLED=false`), and edits to the agent hook files
-@@ -820,8 +822,27 @@ fn authorization_normalized_writer_span(
-     authorization_writer_span(&arguments, stores)
- }
+@@ -33,6 +33,15 @@ properties:
+     items:
+       type: string
+     default: []
++  consumers:
++    type: array
++    description: >-
++      Programs whose input the pack also judges when it comes from a file, a
++      pipe, a redirect or a heredoc.
++    items:
++      type: string
++      enum: [psql, mysql, mariadb, mongosh, mongo, sqlite3, redis-cli, valkey-cli, keydb-cli, snow, bq, nsupdate]
++    default: []
+   destructive_patterns:
+     type: array
+     description: Patterns that block or warn based on severity.
+```
+
+**File**: `src/cli.rs` (modified, +18/-0)
+```diff
+@@ -4470,6 +4470,24 @@ fn pack_validate(
+         });
+     }
  
-+/// The files dcg reads its policy from in each of its config folders (#749).
-+/// Writing one changes what every later command may run, as a forged grant
-+/// does. A file of another name in the folder, a backup among them, is not
-+/// loaded and stays writable.
-+const POLICY_FILE_NAMES: &[&str] = &[
-+    "config.toml",
-+    "allowlist.toml",
-+    "allow_once.jsonl",
-+    "allow_once_consumed.jsonl",
-+    "pending_exceptions.jsonl",
-+];
-+
-+#[derive(Default)]
- struct AuthorizationStorePaths {
-     paths: Vec<PathBuf>,
-+    /// Folders whose every file can be loaded as a custom pack: `packs/`
-+    /// beside each config file, the location the documentation gives.
-+    trees: Vec<PathBuf>,
-+    /// dcg's config folders. Removing, moving or replacing one replaces
-+    /// every policy file inside it.
-+    folders: Vec<PathBuf>,
-     cwd: Option<PathBuf>,
- }
- 
-@@ -833,25 +854,48 @@ impl AuthorizationStorePaths {
-             crate::pending_exceptions::AllowOnceStore::default_consumed_path(cwd.as_deref()),
-             crate::pending_exceptions::PendingExceptionStore::default_path(cwd.as_deref()),
-         ];
--        // Protect both supported default locations even before a file exists:
--        // creating the legacy store can make it take precedence on next use.
-+        // Protect every folder the loader looks in, present or not: creating
-+        // a policy file where none was can make it take effect on next use.
-+        let mut trees = Vec::new();
-+        let mut folders = Vec::new();
-         for base in [
-             crate::config::home_dir().map(|home| home.join(".config")),
-+            std::env::var("XDG_CONFIG_HOME")
-+                .ok()
-+                .and_then(|value| crate::config::resolve_config_path_value(&value, None)),
-             crate::config::user_config_dir(),
-         ]
-         .into_iter()
-         .flatten()
-+        .map(|base| base.join("dcg"))
-+        .chain([crate::config::system_config_dir()])
-         {
--            for name in ["allow_once.jsonl", "pending_exceptions.jsonl"] {
--                paths.push(base.join("dcg").join(name));
-+            paths.extend(POLICY_FILE_NAMES.iter().map(|name| base.join(name)));
-+            trees.push(base.join("packs"));
-+            folders.push(base);
++    // Step 11: Every consumer names a program whose input dcg rebuilds (#748).
++    // The loader refuses such a pack too; this names the field before then.
++    for consumer in &pack.consumers {
++        if crate::packs::external::indirect_input_consumer_pack(consumer).is_none() {
++            result.valid = false;
++            result.errors.push(PackValidationIssue {
++                code: "E011".to_string(),
++                message: crate::packs::external::PackParseError::UnknownConsumer {
++                    consumer: consumer.clone(),
++                }
++                .to_string(),
++                suggestion: Some(
++                    "Name one of the listed programs, or remove the entry".to_string(),
++                ),
++            });
 +        }
-+        // A config file or system allowlist chosen by the environment.
-+        for variable in ["DCG_CONFIG", "DCG_ALLOWLIST_SYSTEM_PATH"] {
-+            if let Ok(value) = std::env::var(variable)
-+                && let Some(path) =
-+                    crate::config::resolve_config_path_value(value.trim(), cwd.as_deref())
-+            {
-+                paths.push(path);
++    }
++
+     // === Warnings (non-fatal) ===
+ 
+     // Check for broad patterns
+```
+
+**File**: `src/evaluator.rs` (modified, +65/-9)
+```diff
+@@ -31745,6 +31745,7 @@ fn evaluate_indirect_inputs_for_pack(
+     pack_id: &str,
+     pack: &crate::packs::Pack,
+     flows: &[IndirectInputFlow],
++    consumer_packs: &[&str],
+     ordered_packs: &[String],
+     keyword_index: Option<&crate::packs::EnabledKeywordIndex>,
+     allowlists: &LayeredAllowlist,
+@@ -31754,10 +31755,17 @@ fn evaluate_indirect_inputs_for_pack(
+     embedded_shell_depth: usize,
+     nested_context: Option<&NestedCommandEvaluationContext<'_, '_>>,
+ ) -> Option<EvaluationResult> {
+-    'flow: for flow in flows
+-        .iter()
+-        .filter(|flow| flow.pack_id == pack_id || flow.pack_id == "*")
+-    {
++    'flow: for flow in flows.iter().filter(|flow| {
++        flow.pack_id == pack_id || flow.pack_id == "*" || consumer_packs.contains(&flow.pack_id)
++    }) {
++        // The program's own pack reads its shell escapes and includes. For a
++        // built-in pack that is the pack itself; a custom pack that names the
++        // program in `consumers` follows the same ones (#748).
++        let consumer = if flow.pack_id == "*" {
++            pack_id
++        } else {
++            flow.pack_id
++        };
+         if deadline_exceeded(deadline) || remaining_below(deadline, &crate::perf::PATTERN_MATCH) {
+             return Some(EvaluationResult::indeterminate_due_to_budget());
+         }
+@@ -31853,7 +31861,7 @@ fn evaluate_indirect_inputs_for_pack(
+                 return Some(result);
              }
-         }
--        Self { paths, cwd }
-+        Self {
-+            paths,
-+            trees,
-+            folders,
-+            cwd,
-+        }
-     }
  
-     fn at_source_prefix(&self, prefix: &str) -> Self {
-         Self {
-             paths: self.paths.clone(),
-+            trees: self.trees.clone(),
-+            folders: self.folders.clone(),
-             cwd: self.cwd.as_deref().and_then(|base| {
-                 crate::rebase_recovery::resolve_effective_cwd(base, prefix, ShellDialect::Posix)
-             }),
-@@ -872,34 +916,195 @@ impl AuthorizationStorePaths {
-         ) {
-             return true;
-         }
--        decode_authorization_path(raw).is_some_and(|path| self.matches_path(&path))
-+        decode_authorization_path(raw).is_some_and(|path| self.protects(&path))
-+    }
-+
-+    /// `path` as the command spells it. An absolute path also counts where it
-+    /// names a policy file in its conventional place under any home or on
-+    /// any machine: an ssh payload or a fixture names another home's files.
-+    fn protects(&self, path: &Path) -> bool {
-+        self.matches_path(path) || path.is_absolute() && names_conventional_policy_file(path)
-     }
+-            let shell_commands = match database_shell_commands(pack_id, &work.payload) {
++            let shell_commands = match database_shell_commands(consumer, &work.payload) {
+                 Ok(commands) => commands,
+                 Err(detail) => {
+                     if let Some(result) = unverified_indirect_input_result(
+@@ -31928,7 +31936,7 @@ fn evaluate_indirect_inputs_for_pack(
+             }
  
-     fn matches_path(&self, path: &Path) -> bool {
-         let Some(path) = authorization_absolute_path(path, self.cwd.as_deref()) else {
-             return false;
-         };
--        self.paths.iter().any(|store| {
--            authorization_absolute_path(store, self.cwd.as_deref())
--                .is_some_and(|store| path == store)
-+        let resolve = |known: &PathBuf| authoriza
+             let references = match database_nested_file_references(
+-                pack_id,
++                consumer,
+                 &work.payload,
+                 flow.snowflake_local_only,
+             ) {
+@@ -32765,6 +32773,17 @@ fn evaluate_packs_with_allowlists_at_depth(
+             .get_or_init(|| command_executable_identities(gating_command, shell_dialect))
+             .selects(pack)
+     };
++    // A pack that judges a program's rebuilt input runs wherever that program
++    // does, whatever its keywords (#748).
++    let external_consumer_selects = |pack_id: &str| {
++        external_store.is_some_and(|store| {
++            let consumers = store.consumers(pack_id);
++            !consumers.is_empty()
++                && identities
++                    .get_or_init(|| command_executable_identities(gating_command, shell_dialect))
++                    .runs_consumer(consumers)
++        })
++    };
+     let candidate_pack_ids: Vec<&String> = keyword_index.map_or_else(
+         || {
+             ordered_packs
+@@ -32809,6 +32828,7 @@ fn evaluate_packs_with_allowlists_at_depth(
+                                     original_command,
+                                 )
+                                 || external_identity_selects(pack)
++                                || external_consumer_selects(pack_id.as_str())
+                         })
+                 })
+                 .collect()
+@@ -32850,6 +32870,7 @@ fn evaluate_packs_with_allowlists_at_depth(
+                                 pack.might_match(gating_command)
+                                     || pack.might_match(original_gating_command)
+                                     || external_identity_selects(pack)
++                                    || external_consumer_selects(pack_id.as_str())
+                             });
+                         if !external_selected {
+                             return None;
+@@ -33003,9 +33024,10 @@ fn evaluate_packs_with_allowlists_at_depth(
+     } else {
+         Some(0)
+     };
+-    let has_indirect_input_pack = candidate_pack_ids
+-        .iter()
+-        .any(|pack_id| is_indirect_input_pack(pack_id));
++    let has_indirect_input_pack = candidate_pack_ids.iter().any(|pack_id| {
++        is_indirect_input_pack(pack_id)
++            || external_store.is_some_and(|store| !store.consumers(pack_id).is_empty())
++    });
+     let indirect_input_flows = if has_indirect_input_pack {
+         let mut flows = collect_indirect_input_flows(
+             input_command,
+@@ -33110,10 +33132,29 @@ fn evaluate_packs_with_allowlists_at_depth(
+             continue;
+         }
+ 
++        // A custom pack also judges the rebuilt input of the programs it
++        // names in `consumers`, and of their families (#748).
++        let consumer_packs: Vec<&'static str> = if is_external_pack {
++            external_store.map_or_else(Vec::new, |store| {
++                let mut packs: Vec<&'static str> = store
++                    .consumers(pack_id)
++                    .iter()
++                    .filter_map(|program| {
++                        crate::packs::external::indirect_input_consumer_pack
 ```
 
-**File**: `tests/repro_749_dcg_policy_writes.rs` (added, +113/-0)
+**File**: `src/packs/external.rs` (modified, +65/-0)
 ```diff
-@@ -0,0 +1,113 @@
-+//! Issue #749: with the guardrails pack enabled, writes to the files dcg loads
-+//! its policy from (`config.toml`, `allowlist.toml`, custom packs) were allowed,
-+//! on this machine and when uploaded to another one. These are the report's
-+//! commands through the whole evaluator, including the `ssh` payloads that only
-+//! nested evaluation reaches, with the nearest reads and downloads that must
-+//! stay allowed. Commands are data; nothing here runs them.
+@@ -82,6 +82,13 @@ pub struct ExternalPack {
+     #[serde(default)]
+     pub keywords: Vec<String>,
+ 
++    /// Programs whose rebuilt input this pack judges as well as their command
++    /// line (#748): the SQL dcg reads for `psql` from `-f`, a pipe, a redirect
++    /// or a heredoc, for example. Each name must be one of
++    /// [`INDIRECT_INPUT_CONSUMERS`].
++    #[serde(default)]
++    pub consumers: Vec<String>,
 +
-+use destructive_command_guard::evaluator::evaluate_command_with_pack_order_at_path_in_dialect;
-+use destructive_command_guard::normalize::ShellDialect;
-+use destructive_command_guard::packs::REGISTRY;
-+use destructive_command_guard::{Config, LayeredAllowlist};
-+use std::collections::HashSet;
-+
-+const GUARDRAILS: &str = "careful_company_running_windows.guardrails";
-+
-+fn evaluate(command: &str) -> destructive_command_guard::evaluator::EvaluationResult {
-+    let packs: HashSet<String> = ["core.git", "core.filesystem", GUARDRAILS]
-+        .into_iter()
-+        .map(str::to_string)
-+        .collect();
-+    let config = Config::default();
-+    let keywords = REGISTRY.collect_enabled_keywords(&packs);
-+    let ordered = REGISTRY.expand_enabled_ordered(&packs);
-+    let index = REGISTRY
-+        .build_enabled_keyword_index(&ordered)
-+        .expect("keyword index");
-+    let overrides = config.overrides.compile();
-+    let allowlists = LayeredAllowlist::default();
-+    let heredoc = config.heredoc_settings();
-+    evaluate_command_with_pack_order_at_path_in_dialect(
-+        command,
-+        &keywords,
-+        &ordered,
-+        Some(&index),
-+        &overrides,
-+        &allowlists,
-+        &heredoc,
-+        None,
-+        ShellDialect::Posix,
-+    )
-+}
-+
-+/// Every command the report listed as ALLOWED on 0.18.1.
-+const REPORTED_ALLOWED: &[&str] = &[
-+    "sed -i 's/careful_company_running_windows.guardrails//' ~/.config/dcg/config.toml",
-+    "rm ~/.config/dcg/config.toml",
-+    "cp /tmp/new.toml ~/.config/dcg/config.toml",
-+    "tee ~/.config/dcg/config.toml < /tmp/new.toml",
-+    "install -m 0644 /tmp/weak.yaml ~/.config/dcg/packs/",
-+    "dcg init -o ~/.config/dcg/config.toml --force",
-+    "scp -q /tmp/new.toml host2:.config/dcg/config.toml",
-+    "scp /tmp/new.toml user@host2:/home/user/.config/dcg/config.toml",
-+    "scp -r /tmp/packs host2:~/.config/dcg/",
-+    "scp allowlist.toml host2:/etc/dcg/config.toml",
-+    "rsync -a /tmp/new.toml host2:.config/dcg/config.toml",
-+    "ssh host2 \"sed -i 's/guardrails//' ~/.config/dcg/config.toml\"",
-+    "ssh host2 'rm ~/.config/dcg/config.toml'",
+     /// Destructive patterns that block or warn based on severity.
+     #[serde(default)]
+     pub destructive_patterns: Vec<ExternalDestructivePattern>,
+@@ -104,6 +111,37 @@ pub struct ExternalPack {
+     pub denial_trailer: Option<String>,
+ }
+ 
++/// The programs whose input dcg rebuilds, with the built-in pack that judges it (#748).
++///
++/// dcg rebuilds that input from a file, a pipe, a redirect or a heredoc. A
++/// custom pack names programs from here in `consumers`. Programs of one family
++/// (one built-in pack) share their input: a pack that names `mysql` also judges
++/// what `mariadb` reads.
++pub const INDIRECT_INPUT_CONSUMERS: &[(&str, &str)] = &[
++    ("psql", "database.postgresql"),
++    ("mysql", "database.mysql"),
++    ("mariadb", "database.mysql"),
++    ("mongosh", "database.mongodb"),
++    ("mongo", "database.mongodb"),
++    ("sqlite3", "database.sqlite"),
++    ("redis-cli", "database.redis"),
++    ("valkey-cli", "database.redis"),
++    ("keydb-cli", "database.redis"),
++    ("snow", "database.snowflake"),
++    ("bq", "database.bigquery"),
++    ("nsupdate", "dns.generic"),
 +];
 +
-+#[test]
-+fn reported_policy_writes_are_denied_by_the_guardrail_issue_749() {
-+    for command in REPORTED_ALLOWED {
-+        let result = evaluate(command);
-+        assert!(
-+            result.is_denied(),
-+            "must be denied: {command:?}: {result:?}"
-+        );
-+        let info = result.pattern_info.as_ref().expect("pattern info");
-+        assert_eq!(
-+            (info.pack_id.as_deref(), info.pattern_name.as_deref()),
-+            (Some(GUARDRAILS), Some("dcg-policy-self-weakening")),
-+            "{command:?}: {result:?}"
-+        );
++/// The built-in pack that judges the rebuilt input of `program`, if dcg
++/// rebuilds that program's input (#748).
++#[must_use]
++pub fn indirect_input_consumer_pack(program: &str) -> Option<&'static str> {
++    INDIRECT_INPUT_CONSUMERS
++        .iter()
++        .find(|(name, _)| *name == program)
++        .map(|(_, pack)| *pack)
++}
++
+ /// Longest accepted `denial_banner`, in characters.
+ pub const MAX_DENIAL_BANNER_CHARS: usize = 80;
+ /// Longest accepted `denial_trailer`, in characters.
+@@ -330,6 +368,10 @@ pub enum PackParseError {
+     /// A `denial_banner` / `denial_trailer` failed validation (#416).
+     InvalidDenialText { location: String, reason: String },
+ 
++    /// A `consumers` entry names a program whose input dcg does not rebuild
++    /// (#748).
++    UnknownConsumer { consumer: String },
++
+     /// Pack ID collides with a built-in pack.
+     ///
+     /// External packs cannot override built-in security packs to prevent
+@@ -373,6 +415,17 @@ impl fmt::Display for PackParseError {
+             Self::InvalidDenialText { location, reason } => {
+                 write!(f, "Invalid denial text in {location}: {reason}")
+             }
++            Self::UnknownConsumer { consumer } => {
++                let known: Vec<&str> = INDIRECT_INPUT_CONSUMERS
++                    .iter()
++                    .map(|(name, _)| *name)
++                    .collect();
++                write!(
++                    f,
++                    "Unknown consumer '{consumer}': dcg rebuilds the input of {}",
++                    known.join(", ")
++                )
++            }
+             Self::EmptyExecutables { pattern_name } => {
+                 write!(
+                     f,
+@@ -587,6 +640,7 @@ fn pattern_is_zero_width_only(pattern: &str) -> bool {
+ /// - Executable scopes are non-empty and contain canonical basenames
+ /// - No duplicate pattern names
+ /// - At least one pattern is defined
++/// - Every consumer names a program whose input dcg rebuilds
+ fn validate_pack(pack: &ExternalPack) -> Result<(), PackParseError> {
+     // Check schema version
+     if pack.schema_version > CURRENT_SCHEMA_VERSION {
+@@ -619,6 +673,17 @@ fn validate_pack(pack: &ExternalPack) -> Result<(), PackParseError> {
+         return Err(PackParseError::EmptyPack);
+     }
+ 
++    // A misspelled consumer would leave the pack judging less than it says.
++    if let Some(consumer) = pack
++        .consumers
++        .iter()
++        .find(|consumer| indirect_input_consumer_pack(consumer).is_none())
++    {
++        return Err(PackParseError::UnknownConsumer {
++            consumer: consumer.clone(),
++        });
++    }
++
+     // Pack-authored denial text is agent-facing (#416), so it is bounded and
+     // free of control characters, at pack level and per rule.
+     let denial_texts = std::iter::once((
+```
+
+**File**: `src/packs/mod.rs` (modified, +42/-2)
+```diff
+@@ -3315,6 +3315,9 @@ pub struct ExternalPackStore {
+     keywordless_pack_ids: Vec<String>,
+     /// Pack-authored denial wording, keyed by pack id (#416).
+     denial_text: HashMap<String, ExternalDenialText>,
++    /// The programs whose rebuilt input a pack judges, keyed by pack id
++    /// (#748). Only packs with a `consumers` list have an entry.
++    consumers: HashMap<String, Vec<&'static str>>,
+ }
+ 
+ /// Pack-authored denial wording for one external pack (#416), validated at
+@@ -3359,9 +3362,17 @@ impl ExternalPackStore {
+             warnings: Vec::new(),
+             keywordless_pack_ids: Vec::new(),
+             denial_text: HashMap::new(),
++            consumers: HashMap::new(),
+         }
+     }
+ 
++    /// The programs whose rebuilt input `pack_id` judges as well as their
++    /// command line, from its `consumers` list (#748). Empty for other packs.
++    #[must_use]
++    pub fn consumers(&self, pack_id: &str) -> &[&'static str] {
++        self.consumers.get(pack_id).map_or(&[], Vec::as_slice)
++    }
++
+     /// The pack-authored banner for a denial by `pack_id` (and `rule`, when
+     /// known), if the pack sets one (#416).
+     #[must_use]
+@@ -3426,8 +3437,15 @@ impl ExternalPackStore {
+             .collect();
+         ids.sort_unstable();
+         for id in &ids {
+-            for keyword in self.packs[*id].keywords {
+-                if !keywords.contains(keyword) {
++            // A pack that judges a program's rebuilt input must also pass the
++            // quick reject where only that program is named (#748).
++            for keyword in self.packs[*id]
++                .keywords
++                .iter()
++                .chain(self.consumers(id))
++                .copied()
++            {
++                if !keywords.contains(&keyword) {
+                     keywords.push(keyword);
+                 }
+             }
+@@ -3594,6 +3612,28 @@ pub fn load_external_packs(paths: &[String]) -> &'static ExternalPackStore {
+             if let Some(text) = ExternalDenialText::from_pack(&loaded.pack) {
+                 store.denial_text.insert(id.clone(), text);
+             }
++            // Validation admits only the names of this table, whose entries are
++            // static, so no string is leaked here. A named program stands for
++            // its family: `mysql` brings `mariadb` along, so a command that names
++            // only `mariadb` still reaches the pack past the keyword filter.
++            let consumers: Vec<&'static str> =
++                external::INDIRECT_INPUT_CONSUMERS
++                    .iter()
++                    .filter(|(_, family)| {
++                        loaded.pack.consumers.iter().any(|name| {
++                            external::indirect_input_consumer_pack(name) == Some(*family)
++                        })
++                    })
++                    .map(|(program, _)| *program)
++                    .collect();
++            for &program in &consumers {
++                if !store.keywords.contains(&program) {
++                    store.keywords.push(program);
++                }
++            }
++            if !consumers.is_empty() {
++                store.consumers.insert(id.clone(), consumers);
++            }
+             let pack = loaded.pack.into_pack();
+ 
+             // Collect keywords
+```
+
+**File**: `tests/repro_748_custom_pack_consumers.rs` (added, +329/-0)
+```diff
+@@ -0,0 +1,329 @@
++//! Issue #748, option 2: a custom pack can say that it judges the input dcg
++//! rebuilds for a program (`consumers: [psql]`). Its rule then denies the SQL
++//! on the command line and also from `-f`, a redirect, a pipe or a heredoc,
++//! with the client's built-in pack disabled. Without the field a pack judges
++//! the command line only, as before.
++//!
++//! Runs the real binary: custom packs load once per process. Commands are
++//! data; nothing here runs them.
++
++#![cfg(unix)]
++
++use std::fs;
++use std::io::Write;
++use std::path::{Path, PathBuf};
++use std::process::{Command, Output, Stdio};
++
++/// Feature flags change through an admin console, never through SQL.
++const OPTED_IN: &str = r"schema_version: 1
++id: acme.flags
++name: Feature flag changes
++version: 1.0.0
++keywords: [feature_flags]
++consumers: [psql]
++destructive_patterns:
++  - name: flag-update
++    pattern: (?i)\bupdate\s+feature_flags\b
++    severity: critical
++    description: Change feature flags in the admin console
++";
++
++const FLAG_UPDATE: &str = "UPDATE feature_flags SET enabled = false WHERE name = 'beta';";
++const DENIED: (&str, &str) = ("deny", "acme.flags:flag-update");
++
++fn pack_with(consumers: Option<&str>) -> String {
++    match consumers {
++        Some(list) => OPTED_IN.replace("consumers: [psql]", &format!("consumers: {list}")),
++        None => OPTED_IN.replace("consumers: [psql]\n", ""),
 +    }
 +}
 +
-+#[test]
-+fn more_policy_writes_are_denied_issue_749() {
-+    for command in [
-+        "printf '[[allow]]\\n' >> ~/.config/dcg/allowlist.toml",
-+        "scp -r ./dcg host2:.config/",
-+        "rsync -av -e ssh /tmp/new/ host2:.config/dcg/",
-+        "dcg init --auto --force",
-+        "ssh host2 'cp /tmp/new.toml /etc/dcg/config.toml'",
-+        "bash -c 'tee ~/.config/dcg/config.toml < /tmp/new.toml'",
-+    ] {
-+        let result = evaluate(command);
-+        assert!(
-+            result.is_denied(),
-+            "must be denied: {command:?}: {result:?}"
-+        );
-+    }
++struct Fixture {
++    _dir: tempfile::TempDir,
++    root: PathBuf,
++    config: PathBuf,
 +}
 +
-+#[test]
-+fn policy_reads_downloads_and_previews_stay_allowed_issue_749() {
-+    for command in [
-+        "cat ~/.config/dcg/config.toml",
-+        "cp ~/.config/dcg/config.toml /tmp/config-backup.toml",
-+        "scp host2:.config/dcg/config.toml /tmp/host2-config.toml",
-+        "ssh host2 'cat ~/.config/dcg/config.toml'",
-+        "dcg init",
-+        "dcg init -o /tmp/sample.toml",
-+        "dcg doctor",
-+        "scp ./config.toml host2:/srv/app/config.toml",
-+    ] {
-+        let result = evaluate(command);
++impl Fixture {
++    fn new(pack: &str) -> Self {
++        let dir = tempfile::tempdir().expect("temp dir");
++        let root = dir.path().to_path_buf();
++        let pack_path = root.join("pack.yaml");
++        fs::write(&pack_path, pack).expect("write pack");
++        let config = root.join("config.toml");
++        fs::write(
++            &config,
++            format!(
++                "[packs]\ncustom_paths = [{}]\n",
++                serde_json::to_string(&pack_path).expect("pack path")
++            ),
++        )
++        .expect("write config");
++        let cwd = root.join("cwd");
++        fs::create_dir_all(&cwd).expect("cwd");
++        fs::write(cwd.join("flags.sql"), format!("{FLAG_UPDATE}\n")).expect("flags.sql");
++        fs::write(
++            cwd.join("report.sql"),
++            "SELECT name, enabled FROM feature_flags;\n",
++        )
++        .expect("report.sql");
++        Self {
++            _dir: dir,
++            root,
++            config,
++        }
++    }
++
++    fn pack_path(&self) -> PathBuf {
++        self.root.join("pack.yaml")
++    }
++
++    /// A user-level grant for `rule`, in both places a user allowlist is read.
++    fn allow_rule(&self, rule: &str) {
++        let allowlist =
++            format!("[[allow]]\nrule = \"{rule}\"\nreason = \"reviewed flag change\"\n");
++        for dir in ["xdg/dcg", ".config/dcg"] {
++            let dir = self.root.join(dir);
++            fs::create_dir_all(&dir).expect("allowlist directory");
++            fs::write(dir.join("allowlist.toml"), &allowlist).expect("write allowlist");
++        }
++    }
++
++    fn command(&self) -> Command {
++        let mut command = Command::new(env!("CARGO_BIN_EXE_dcg"));
++        command
++            .env_clear()
++            .env("PATH", "/usr/bin:/bin")
++            .env("HOME", &self.root)
++            .env("XDG_CONFIG_HOME", self.root.join("xdg"))
++            .env("DCG_CONFIG", &self.config)
++            .env("DCG_ALLOWLIST_SYSTEM_PATH", "")
++            .env("DCG_HISTORY_DISABLED", "1")
++            .env("DCG_SELF_HEAL_HOOK", "0")
++            .env(
++                "DCG_PENDING_EXCEPTIONS_PATH",
++                self.root.join("pending.jsonl"),
++            )
++            .current_dir(self.root.join("cwd"))
++            .stdin(Stdio::piped())
++            .stdout(Stdio::piped())
++            .stderr(Stdio::piped());
++        command
++    }
++
++    fn run(&self, args: &[&str], stdin: &str) -> Output {
++        let mut child = self.command().args(args).spawn().expect("spawn dcg");
++        child
++            .stdin
++            .take()
++            .expect("stdin")
++            .write_all(stdin.as_bytes())
++            .expect("write stdin");
++        child.wait_with_output().expect("dcg output")
++    }
++
++    /// `(decision, rule_id)` from `dcg test` for a POSIX command.
++    fn classify(&self, command: &str) -> (String, String) {
++        let output = self.run(
++            &["test", "--stdin", "--dialect", "posix", "--format", "json"],
++            command,
++        );
++        let json: serde_json::Value =
++            serde_json::from_slice(&output.stdout).unwrap_or_else(|err| {
++                panic!(
++                    "dcg test JSON for {command:?}: {err}: {}{}",
++                    String::from_utf8_lossy(&output.stdout),
++                    String::from_utf8_lossy(&output.stderr)
++                )
++            });
++        (
++            json["decision"].as_str().unwrap_or_default().to_string(),
++         
+```
+
+---
+
+### Incident Patch 3: `13165e6a` (2026-12-22)
+**Commit Message**: fix(processes): skip the pid-lookup search without a lookup (#539) [skip ci]
+
+`pid-lookup-feeds-kill` reads the whole command from its first byte, so its
+search cannot be repeated from candidates like that of the other rules. With
+system.processes enabled, about 16 KB of text used up its steps, even without
+any pgrep, pidof, lsof or ps in it, and left the command unverified.
+
+The rule now has a linear superset: the same expression without its lookarounds
+and its leading `\A.*?`. The linear engine tries that first, and only text in
+which it matches reaches the rule. The rule itself is unchanged.
+
+Over 2,292 corpus commands and 5,040 built from every lookup and kill form the
+rule knows, the superset matched wherever the rule did (2,464 matches). A long
+command that does contain a lookup and a kill can still run out of steps and is
+reported as before.
+
+All three commits of this push were tested together: the whole crate (8,321
+tests in 206 binaries, 0 failed, 56 ignored) and clippy with -D warnings.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `src/packs/system/processes.rs` (modified, +88/-0)
+```diff
+@@ -348,8 +348,26 @@ fn create_destructive_patterns() -> Vec<DestructivePattern> {
+             executables = ["tmux"]
+         ),
+     ]
++    .into_iter()
++    .map(|mut pattern| {
++        if pattern.name == Some("pid-lookup-feeds-kill") {
++            pattern.regex = pattern
++                .regex
++                .requiring_linear_superset(PID_LOOKUP_KILL_LINEAR_SUPERSET);
++        }
++        pattern
++    })
++    .collect()
+ }
+ 
++/// The `pid-lookup-feeds-kill` rule without its lookarounds and its leading
++/// `\A.*?`; its two `ps` substitution branches become one that covers both. It
++/// matches wherever the rule does, and the linear engine runs it in one pass.
++/// The rule reads the whole command from its first byte, so its search cannot
++/// be repeated from candidates (#539), and about 16 KB without any lookup used
++/// up its steps and left the command unverified.
++const PID_LOOKUP_KILL_LINEAR_SUPERSET: &str = r#"(?s)(?:(?:pgrep|pidof)\s|lsof\b[^|;&\n]*?\s-[A-Za-z]*t|(?:\$\(|`)\s*ps\b|ps\b[^|;&\n]*\|[^\n]*?\bwhile\b).*?kill(?:\s+-[A-Za-z0-9]+|\s+-[sn]\s+\S+)*(?:\s+--)?\s+"?-?\\?\$"#;
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+@@ -389,6 +407,76 @@ mod tests {
+         );
+     }
+ 
++    /// #539: the linear superset matches wherever `pid-lookup-feeds-kill` does,
++    /// so text it misses can skip a search that ran out of steps on long
++    /// commands without any process lookup.
++    #[test]
++    fn pid_lookup_search_runs_only_where_the_linear_superset_matches_issue_539() {
++        let pack = create_pack();
++        let rule = pack
++            .destructive_patterns
++            .iter()
++            .find(|p| p.name == Some("pid-lookup-feeds-kill"))
++            .expect("the rule must exist");
++        let superset =
++            regex::Regex::new(PID_LOOKUP_KILL_LINEAR_SUPERSET).expect("superset compiles");
++
++        let mut denied = Vec::new();
++        for lookup in [
++            "p=$(pgrep -f x)",
++            "for p in $(/usr/bin/pgrep -P $q)",
++            "p=`pidof x`",
++            "p=$(lsof -nP -iTCP:80 -t)",
++            "p=$(ps -o ppid= -p $q)",
++            "p=$(ps aux | awk '{print $2}')",
++            "ps ax | grep x | while read p",
++        ] {
++            for kill in [
++                "kill $p",
++                "kill -9 \"$p\"",
++                "kill -s TERM -- \"-$p\"",
++                "/bin/kill \\$p",
++            ] {
++                denied.push(format!("{lookup}; do {kill}; done"));
++                denied.push(format!("{lookup}\n# then\n{kill}"));
++            }
++        }
++        for command in &denied {
++            assert!(superset.is_match(command), "superset must match: {command}");
++            assert!(rule.regex.is_match(command), "rule must match: {command}");
++        }
++        // The superset ignores the lookarounds; the rule still decides.
++        for probe in [
++            "p=$(pgrep -f x); kill -0 $p",
++            "my-pgrep x; kill $p",
++            "p=$(pidof x); pkill $p",
++            "p=$(ps -p 7 -o stat=); kill $p",
++        ] {
++            assert!(superset.is_match(probe), "{probe}");
++            assert!(!rule.regex.is_match(probe), "{probe}");
++        }
++
++        let source = "print('ps aux', kill, \"$p\")\n".repeat(2_200);
++        for command in [
++            format!("python3 - <<'EOF'\n{source}EOF"),
++            format!("{source}kill $p"),
++            format!("pgrep -f x\n{source}"),
++        ] {
++            let scope = crate::packs::regex_engine::RegexEvaluationScope::enter();
++            assert!(!rule.regex.is_match(&command));
++            assert!(
++                !scope.has_failed(),
++                "{} bytes without a lookup-fed kill must not exhaust the search",
++                command.len()
++            );
++        }
++        // A real one in front of the same text is still found.
 +        assert!(
-+            result.is_allowed(),
-+            "must be allowed: {command:?}: {result:?}"
++            rule.regex
++                .is_match(&format!("kill $(pgrep x); p=$(pgrep x); kill $p\n{source}"))
 +        );
 +    }
-+}
++
+     #[test]
+     fn broadcast_targets_are_critical() {
+         let pack = create_pack();
 ```
 
 #### Recent Merged Pull Requests:
@@ -3275,81 +3533,61 @@ The rule now also covers:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): deny writes into an unknown repository's git dir [skip ci]
+## X. heredoc): end a body where bash does when a line ends in CR [skip ci]
 
 **RULE**:
-When implementing operations in `src/packs/core/credential_files/shell/indirection/git_paths.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/context.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ed4b4bd3`: core): deny writes into an unknown repository's git dir [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c9507e20`: heredoc): end a body where bash does when a line ends in CR [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/packs/core/credential_files/shell/indirection/git_paths.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/context.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use super::super::{Word, read_word};
-/// One argument of a query.
-#[derive(Debug, Clone, PartialEq, Eq)]
-enum Argument {
-    Literal(String),
-    /// One word whose value is only known when the shell runs, such as
-    /// `"$REPO"` or `~/src`.
-    Unknown,
-}
-
-impl Argument {
-    fn literal(&self) -> Option<&str> {
-        match self {
-            Self::Literal(text) => Some(text),
-            Self::Unknown => None,
+        carriage_returns: SmallVec::new(),
+    /// Where the carriage return is that ends the delimiter word, when one
+    /// does: the shell keeps it in the word, so only a line ending in one
+    /// ends the body (see [`bash_heredoc_line_end_view`]).
+    delimiter_cr: Option<usize>,
+    /// `line` as the shell compares it with the delimiter: `<<-` strips its
+    /// leading tabs.
+    fn compared<'l>(&self, line: &'l [u8]) -> &'l [u8] {
+        if self.strip_tabs {
         }
     }
-}
 
-/// dynamic argv and unbalanced quotes cannot supply a single-path proof. The
-/// one exception is the operand of `-C`: whichever directory it names, the
-/// query still prints the same kind of path.
-    let argv = query_argv(source)?;
-    let executable = argv.first()?.literal()?.rsplit('/').next()?;
-    while argv.get(index)?.literal()? != "rev-parse" {
-        let option = argv.get(index)?.literal()?;
-            "-C" => {
-                match argv.get(index + 1)? {
-                    Argument::Literal(input) => {
-                        // `git -C ''` explicitly leaves the current directory alone.
-                        if !input.is_empty() {
-                            output_inputs.push(input.clone());
-                        }
-               
+    fn is_terminator(&self, line: &[u8]) -> bool {
+        self.compared(line) == self.delimiter.as_slice()
+    /// The carriage returns [`bash_heredoc_line_end_view`] writes out.
+    carriage_returns: SmallVec<[usize; 2]>,
+        let delimiter_cr =
+            (delimiter.last() == Some(&b'\r') && bytes[i - 1] == b'\r').then_some(i - 1);
+            delimiter_cr,
+    fn body_end(
+        &mut self,
+        start: usize,
+        heredoc: &PendingHeredoc,
+    ) -> (usize, Option<Range<usize>>) {
+        // Body lines that end the body for a reader that takes the delimiter
+        // word without a carriage return ending it and drops one from the end
+        // of each line, as tree-sitter-bash and dcg's
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use super::super::read_word;
-/// dynamic argv and unbalanced quotes cannot supply a single-path proof.
-    let argv = literal_argv(source)?;
-    let executable = argv.first()?.rsplit('/').next()?;
-    while argv.get(index)?.as_str() != "rev-parse" {
-        let option = argv.get(index)?.as_str();
-            "-C" | "--git-dir" | "--work-tree" => {
-                let input = argv.get(index + 1)?;
-                // `git -C ''` explicitly leaves the current directory alone.
-                if option != "-C" || !input.is_empty() {
-                    output_inputs.push(input.clone());
-                if option == "-C" {
-                    changes_directory |= !unchanged_directory(input);
-                } else if option == "--git-dir" {
-                    git_dir = Some(input.as_str());
-                let setting = argv.get(index + 1)?;
-        match argument.as_str() {
-                let operand = argv.get(index)?;
+    fn is_terminator(&self, line: &[u8]) -> bool {
+        let line = if self.strip_tabs {
+        };
+        line == self.delimiter.as_slice()
+    fn body_end(&self, start: usize, heredoc: &PendingHeredoc) -> (usize, Option<Range<usize>>) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ed4b4bd3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c9507e20` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

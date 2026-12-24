@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T17:16:25.732Z",
+  "last_updated": "2026-12-24T17:34:44.848Z",
   "total_verified_learnings": 9403,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40536,
+  "total_items": 40541,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -241837,7 +241837,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/argmaxinc/whisperkit-coreml",
       "source_version": "hf-argmaxinc-whisperkit-coreml",
-      "content_hash": "00f97ff1740484593e1c3e20c9287a7ee409fba1ae7980ced99770b9136eaba7",
+      "content_hash": "8199470be6dbb0db6025f5cc96b9b6f36e410cbfb6848e076fd38445d3346c49",
       "dossier_path": "07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md",
       "promoted_rules": [],
@@ -241846,7 +241846,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T19:06:36.635Z",
+      "verified_at": "2026-12-24T17:33:33.708Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241863,9 +241863,9 @@
       "title": "Research & Knowledge Intelligence: argmaxinc/whisperkit-coreml Core Invariants",
       "repository": "argmaxinc/whisperkit-coreml",
       "source_version": "hf-argmaxinc-whisperkit-coreml",
-      "content_hash": "f6dceb25b44655d3ab26225eb3c099bcfee24652f50bb320919d42ee50bc8d6b",
+      "content_hash": "d2f093cc2de6446d5bf603ef78bfe2d0fe897c808a90dafa5d686a6853cc1aa7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T19:06:37.812Z"
+      "persisted_at": "2026-12-24T17:33:34.860Z"
     },
     "candidate_directive-clean-up-json-enumerator-source-logging-for-per-source-debug": {
       "item_id": "candidate_directive-clean-up-json-enumerator-source-logging-for-per-source-debug",
@@ -241911,9 +241911,9 @@
       "title": "Research & Knowledge Intelligence: hf-argmaxinc-whisperkit-coreml-learnings Core Invariants",
       "repository": "hf-argmaxinc-whisperkit-coreml-learnings",
       "source_version": "HEAD",
-      "content_hash": "88d0f5f30afd184ef99408f194bd8379a2bfe130a48167e97f92b238f32e9765",
+      "content_hash": "356545071e11324768a6852b6d15029df3f11905b71ea44987977993b26dfcb7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T19:07:00.709Z"
+      "persisted_at": "2026-12-24T17:33:56.660Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
@@ -250940,8 +250940,8 @@
       "slug": "ytsaurus-ytsaurus",
       "platform": "github",
       "source_url": "https://github.com/ytsaurus/ytsaurus",
-      "source_version": "bf26938c",
-      "content_hash": "b12383db4dfb82ec1c6f46eed71a9b87ff7f2f7c0aa108ea4b1f02dadfb438da",
+      "source_version": "6beda50d",
+      "content_hash": "06e0ca784be0a13d510acc93ef81a9fafee7024c197aed10f1ebd6496924d9e1",
       "dossier_path": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "promoted_rules": [
@@ -251119,6 +251119,11 @@
           "number": 15541,
           "title": "Support timeouts in all future combiners",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15783,
+          "title": "[yt/go] YT-25644 Fix retries of ExecTx and cross-cell CopyNode and MoveNode",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251126,7 +251131,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T01:48:09.899Z",
+      "verified_at": "2026-12-24T17:33:50.639Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251180,10 +251185,10 @@
       "relative_path": "08_VERIFICATION/ytsaurus-ytsaurus-verification-protocol-empirical-defect-shield-for-ytsaurus-yts.md",
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus/ytsaurus",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "bf26938c",
-      "content_hash": "d65e5e48864594c2bd54c77ded4364c8cff6f090d628a30c307d4b79c35fcb8d",
+      "source_version": "6beda50d",
+      "content_hash": "4f4e067e23ac013aef1b510387a3b04fa436b9738e93552f66274ca73054a431",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T01:48:11.729Z"
+      "persisted_at": "2026-12-24T17:33:52.805Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core",
@@ -251241,9 +251246,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus-ytsaurus-learnings",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "bbb39019c45c9cb1cfc82eff402c878849a1966a27a08b624578f153da21f3fe",
+      "content_hash": "0c8de9c8340d909531c568decbb2a922c4a2a696b9cea46c67eea2ab1016a01f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T01:48:21.693Z"
+      "persisted_at": "2026-12-24T17:33:59.644Z"
     },
     "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf": {
       "learning_id": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
@@ -271013,8 +271018,8 @@
       "slug": "dicklesworthstone-destructive_command_guard",
       "platform": "github",
       "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
-      "source_version": "702c9817",
-      "content_hash": "acdfdcfa096771a22e1a43c6e1bb0e7e601120a320e305cb8725a9bb08645398",
+      "source_version": "d1c5b176",
+      "content_hash": "a2f25694e86f61675abb9e797ebfbb308612c8343f0089fd63ba0965f1a7d249",
       "dossier_path": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "promoted_rules": [
@@ -271117,6 +271122,11 @@
           "number": 15391,
           "title": "deny writes into an unknown repository's git dir [skip ci]",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15782,
+          "title": "end a body where bash does when a line ends in CR [skip ci]",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -271124,7 +271134,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T04:34:13.154Z",
+      "verified_at": "2026-12-24T17:33:36.721Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271166,34 +271176,34 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "source_version": "702c9817",
-      "content_hash": "ad9df76b9357b8309e7303f479d7625931d0d35ac4ca8a52a478bc4d83bfca81",
+      "source_version": "d1c5b176",
+      "content_hash": "12259cbbee40b4c70de706b0d8bfefca55fcff6a1d39688380767e9bd7d65dc3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T04:34:14.216Z"
+      "persisted_at": "2026-12-24T17:33:38.480Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma",
       "artifact_type": "architecture_decision",
       "target_folder": "12_DECISIONS",
-      "relative_path": "12_DECISIONS/ADR-dicklesworthstone-destructive_command_guard-adr-subsystem-boundary-modular-decou.md",
-      "title": "ADR: Subsystem Boundary & Modular Decoupling in Dicklesworthstone/destructive_command_guard",
-      "repository": "Dicklesworthstone/destructive_command_guard",
-      "source_version": "702c9817",
-      "content_hash": "50a121fd55d4f28088b1dbbe4f93f7c158f8594d92a4e69f706ff304008cd440",
+      "relative_path": "12_DECISIONS/ADR-dicklesworthstone-destructive_command_guard-learnings-adr-subsystem-boundary-mod.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in dicklesworthstone-destructive_command_guard-learnings",
+      "repository": "dicklesworthstone-destructive_command_guard-learnings",
+      "source_version": "HEAD",
+      "content_hash": "79aab7c126ffcbaf7c1a7c5370edd97e457712bc1e28d1403fa1e512550d69c7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T04:34:14.521Z"
+      "persisted_at": "2026-12-24T17:34:44.337Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dicklesworthstone-destructive_command_guard-verification-protocol-empirical-defe.md",
-      "title": "Verification Protocol: Empirical Defect Shield for Dicklesworthstone/destructive_command_guard",
-      "repository": "Dicklesworthstone/destructive_command_guard",
-      "source_version": "702c9817",
-      "content_hash": "d680ad61f343739bb5d454b974f119336a5e69dbe835b52e1405d2f8b9fba1d5",
+      "relative_path": "08_VERIFICATION/dicklesworthstone-destructive_command_guard-learnings-verification-protocol-empi.md",
+      "title": "Verification Protocol: Empirical Defect Shield for dicklesworthstone-destructive_command_guard-learnings",
+      "repository": "dicklesworthstone-destructive_command_guard-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3cfa44a980b67dd154ab334134bdf87c715d1c1c8051fb7530119d5ff9840f39",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T04:34:14.830Z"
+      "persisted_at": "2026-12-24T17:34:44.848Z"
     },
     "rule-8661": {
       "learning_id": "rule-8661",
@@ -271265,9 +271275,9 @@
       "title": "Architecture Intelligence: dicklesworthstone-destructive_command_guard-learnings Core Invariants",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
       "source_version": "HEAD",
-      "content_hash": "015534f01aef0945e6378dbbdfa828b4ddf525deea72287a5982a7766e71e3da",
+      "content_hash": "ea43d1ddfe9c4cea4b996b19427700506ba96e7f708397c02ad23a8207132a94",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T12:54:59.074Z"
+      "persisted_at": "2026-12-24T17:34:43.775Z"
     },
     "rule-8662": {
       "learning_id": "rule-8662",
@@ -275480,10 +275490,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "bf26938c",
-      "content_hash": "0a52f9911f99335fa311720ef7de041cc13a48d1871c96c25f83a62f1348bbdb",
+      "source_version": "6beda50d",
+      "content_hash": "2448afcd3f6f60a37ef838ae9247ae92b95710ee6c6d88c9184eaa8d66bf3ff4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T01:48:11.358Z"
+      "persisted_at": "2026-12-24T17:33:52.347Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -275505,9 +275515,9 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "3cccd172ac65813a5849cc02930275f2651879f5013e4cedf69648833c6dc1bf",
+      "content_hash": "fc48cc0191177a5966976a90e999e9d739b89abdab33e776fcc1eb2cb2a419c2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T01:48:21.334Z"
+      "persisted_at": "2026-12-24T17:33:59.184Z"
     },
     "rule-8701": {
       "learning_id": "rule-8701",
@@ -570547,6 +570557,70 @@
       "content_hash": "ea1fd19d6df0d76f07d339c1e4105ae73112f2a9f4c5b85c9298d706876f6cee",
       "domain_letter": "D",
       "persisted_at": "2026-12-24T17:16:20.105Z"
+    },
+    "rule-15782": {
+      "learning_id": "rule-15782",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15782,
+      "title": "end a body where bash does when a line ends in CR [skip ci]",
+      "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
+      "source_version": "d1c5b176",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T17:33:36.721Z"
+    },
+    "candidate_directive-end-a-body-where-bash-does-when-a-line-ends-in-cr-skip-ci": {
+      "item_id": "candidate_directive-end-a-body-where-bash-does-when-a-line-ends-in-cr-skip-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BV8M-end-a-body-where-bash-does-when-a-line-ends-in-cr-skip-ci.md",
+      "title": "end a body where bash does when a line ends in CR [skip ci]",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "source_version": "d1c5b176",
+      "content_hash": "f2cddbda354caface85c7c67d4c6be7cdd7277a3b67d4ef1b0d0e56ed53749c9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T17:33:37.897Z"
+    },
+    "rule-15783": {
+      "learning_id": "rule-15783",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15783,
+      "title": "[yt/go] YT-25644 Fix retries of ExecTx and cross-cell CopyNode and MoveNode",
+      "source_url": "https://github.com/ytsaurus/ytsaurus",
+      "source_version": "6beda50d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T17:33:50.639Z"
+    },
+    "candidate_directive-yt-go-yt-25644-fix-retries-of-exectx-and-cross-cell-copynode-and-movenode": {
+      "item_id": "candidate_directive-yt-go-yt-25644-fix-retries-of-exectx-and-cross-cell-copynode-and-movenode",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CB8U-yt-go-yt-25644-fix-retries-of-exectx-and-cross-cell-copynode-and-movenode.md",
+      "title": "[yt/go] YT-25644 Fix retries of ExecTx and cross-cell CopyNode and MoveNode",
+      "repository": "ytsaurus-ytsaurus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c0cde1dbea957df21a26ce8c3e207b3e1e929d54fdc4332261e25d632051b8c4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T17:33:58.638Z"
+    },
+    "candidate_directive-heredoc-end-a-body-where-bash-does-when-a-line-ends-in-cr-skip-ci": {
+      "item_id": "candidate_directive-heredoc-end-a-body-where-bash-does-when-a-line-ends-in-cr-skip-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D9L5-heredoc-end-a-body-where-bash-does-when-a-line-ends-in-cr-skip-ci.md",
+      "title": "heredoc): end a body where bash does when a line ends in CR [skip ci]",
+      "repository": "dicklesworthstone-destructive_command_guard-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3586759975a9f2ce7e7a0c40b5221aa6b015e426f17286c581d7aec0b0195690",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T17:34:43.147Z"
     }
   },
   "ai-builder-brain": {

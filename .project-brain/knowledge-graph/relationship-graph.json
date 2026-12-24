@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-24T15:31:18.923Z",
+  "updated_at": "2026-12-24T17:34:42.277Z",
   "statistics": {
-    "total_nodes": 1210,
+    "total_nodes": 1211,
     "total_edges": 423,
     "domain_distribution": {
       "D": 576,
@@ -17,7 +17,7 @@
       "F": 74,
       "B": 18,
       "E": 3,
-      "I": 25,
+      "I": 26,
       "C": 1,
       "A": 1
     },
@@ -26971,6 +26971,28 @@
       ],
       "created_at": "2026-12-24T15:31:18.923Z",
       "updated_at": "2026-12-24T15:31:18.923Z"
+    },
+    "DOM-I-005EF1FB": {
+      "id": "DOM-I-005EF1FB",
+      "domain": "I",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "1: Schema version for forward compatibility",
+      "summary": "Schema version for forward compatibility -> Schema version for forward compatibility",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://dicklesworthstone-destructive_command_guard/dicklesworthstone-destructive_command_guard-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`schema_version`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dicklesworthstone-destructive_command_guard)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "I",
+        "Content & Information Intelligence"
+      ],
+      "created_at": "2026-12-24T17:34:42.277Z",
+      "updated_at": "2026-12-24T17:34:42.277Z"
     }
   },
   "edges": [
