@@ -915,8 +915,8 @@
     "sourceUrl": "https://huggingface.co/openai/gpt-oss-120b",
     "sourceVersion": "hf-openai-gpt-oss-120b",
     "license": "Open-Source",
-    "contentHash": "80b33ac24edeac73d0a5c6f9c4fb5559d043e91a4c90b8a0586ecb8e494ab564",
-    "lastHarvestedAt": "2026-12-19T11:08:01.786Z",
+    "contentHash": "ff193b67eba370e6ca85d3e9d70fab5e25b070becebafd409f12627228249df4",
+    "lastHarvestedAt": "2026-12-24T08:01:00.592Z",
     "learningId": "learn-huggingface-openai-gpt-oss-120b"
   },
   "hf-zai-org-glm-5.2": {
@@ -4983,10 +4983,10 @@
     "repository": "kucherenko/jscpd",
     "platform": "github",
     "sourceUrl": "https://github.com/kucherenko/jscpd",
-    "sourceVersion": "bc8f3cbc",
+    "sourceVersion": "1db99d3d",
     "license": "MIT",
-    "contentHash": "c19790981e793af1001b4ac4b950b9af647c9a2de8684e99b3b66588789b2568",
-    "lastHarvestedAt": "2026-12-18T13:54:37.012Z",
+    "contentHash": "4a7f7328ee5888d9a2b45256ba562880f51b7ef1b5004163a9df6efaeb65a6fa",
+    "lastHarvestedAt": "2026-12-24T08:06:31.455Z",
     "learningId": "learn-github-kucherenko-jscpd"
   },
   "akveo-kittentricks": {

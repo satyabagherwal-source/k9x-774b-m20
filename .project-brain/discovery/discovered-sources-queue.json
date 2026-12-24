@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T07:15:17.579Z",
+  "updated_at": "2026-12-24T08:06:37.504Z",
   "stats": {
-    "total_discovered": 22378,
-    "approved_pending_harvest": 21291,
+    "total_discovered": 22381,
+    "approved_pending_harvest": 21294,
     "harvested_count": 0,
     "rejected_count": 1087,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21230,
+      "COMMUNITY_AND_EXPERT": 21233,
       "OFFICIAL_DOCUMENTATION": 682,
       "STANDARDS_AND_SPECIFICATIONS": 258,
       "ENGINEERING_BLOGS": 16,
@@ -484739,6 +484739,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aome510-spotify-player-learnings.md",
         "fileName": "aome510-spotify-player-learnings.md"
+      }
+    },
+    "SRC-CA340F14B579": {
+      "id": "SRC-CA340F14B579",
+      "url": "https://github.com/kucherenko/jscpd/issues/1403",
+      "title": "https://github.com/kucherenko/jscpd/issues/1403",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T08:06:36.821Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
+        "fileName": "kucherenko-jscpd-learnings.md"
+      }
+    },
+    "SRC-402D682BF756": {
+      "id": "SRC-402D682BF756",
+      "url": "https://github.com/kucherenko/jscpd/pull/1404",
+      "title": "https://github.com/kucherenko/jscpd/pull/1404",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T08:06:37.185Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
+        "fileName": "kucherenko-jscpd-learnings.md"
+      }
+    },
+    "SRC-85D4C0D6861D": {
+      "id": "SRC-85D4C0D6861D",
+      "url": "https://github.com/himanshujain112",
+      "title": "https://github.com/himanshujain112",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T08:06:37.504Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
+        "fileName": "kucherenko-jscpd-learnings.md"
       }
     }
   }

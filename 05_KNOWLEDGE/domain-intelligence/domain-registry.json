@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T07:44:21.586Z",
+  "last_updated": "2026-12-24T08:06:42.283Z",
   "total_records": 4721,
   "domains": {
     "A": {
@@ -11454,8 +11454,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "196434a561a6161d58c28da8bcd25a23c8dab99f54f7e5cf9a3d9a7e2bb65568",
-      "created_at": "2026-12-24T04:21:29.042Z"
+      "content_hash": "71af511693bcda179037efa516fc89c66ecb78caa1a0ee7ed239fc5e7802c552",
+      "created_at": "2026-12-24T08:06:42.283Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12183,8 +12183,8 @@
       "title": "Technical Construction Intelligence: kucherenko/jscpd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-technical-construction-intelligence-kucherenko-jscpd-core-invar.md",
       "repository": "kucherenko/jscpd",
-      "content_hash": "37b761a68fd8cc958451c8704c43d86d57e0c967cb967d2dfc1c2afc931edda0",
-      "created_at": "2026-12-18T13:54:38.272Z"
+      "content_hash": "cdbe38adeeebf949add767e5ae7daedbc902b10ce1a183e039fe5b16888ea1a8",
+      "created_at": "2026-12-24T08:06:32.434Z"
     },
     "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants",
@@ -12201,8 +12201,8 @@
       "title": "Technical Construction Intelligence: kucherenko-jscpd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-learnings-technical-construction-intelligence-kucherenko-jscpd-.md",
       "repository": "kucherenko-jscpd-learnings",
-      "content_hash": "8aaf0b015a8bbb0d5605b3087221463acbd4a7a46ffaf3f88df5cb5be49112c5",
-      "created_at": "2026-12-18T13:55:40.227Z"
+      "content_hash": "fc8cf77066f13b689795354dec7fe1ca345aaec3bf896dae3d87dbd4a260bdda",
+      "created_at": "2026-12-24T08:06:38.598Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu",
@@ -15126,8 +15126,8 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-120b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-120b-research-knowledge-intelligence-openai-gpt-oss-120b-core-.md",
       "repository": "openai/gpt-oss-120b",
-      "content_hash": "9f3776d88d9a26abade5f499fac039283aa1718418871e6fdfad366476977995",
-      "created_at": "2026-12-19T11:08:02.149Z"
+      "content_hash": "7b41f916336de8b7a5a8e68db54a9c66ab341208118b5ebb865d63e9e155567a",
+      "created_at": "2026-12-24T08:01:01.051Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-core-invariants",
@@ -15237,8 +15237,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-120b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-120b-learnings-research-knowledge-intelligence-hf-openai-gpt-o.md",
       "repository": "hf-openai-gpt-oss-120b-learnings",
-      "content_hash": "80663fa572f27f7d9d16b9bf9eb2856b5e22c9695fd6e5ba53652efffa19b3cc",
-      "created_at": "2026-12-19T11:08:54.735Z"
+      "content_hash": "bdaa28f9ddbdf9b79f15b83baa1c58daf109a60205c95f8963fa632ceaa1b328",
+      "created_at": "2026-12-24T08:06:40.031Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant",

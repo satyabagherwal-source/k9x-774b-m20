@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-24T07:01:40.573Z",
+    "lastChecked": "2026-12-24T08:01:09.831Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-24T07:01:40.573Z"
+    "lastVerified": "2026-12-24T08:01:09.831Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T07:44:16.819Z",
-    "lastVerified": "2026-12-24T07:44:16.819Z",
+    "lastChecked": "2026-12-24T08:06:35.864Z",
+    "lastVerified": "2026-12-24T08:06:35.864Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -606,9 +606,9 @@
   "defguard-defguard": {
     "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-12-24T01:10:59.968Z",
+    "lastChecked": "2026-12-24T08:01:04.838Z",
     "revisionIdentifier": "c95311cb",
-    "lastVerified": "2026-12-24T01:10:59.968Z"
+    "lastVerified": "2026-12-24T08:01:04.838Z"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -4022,5 +4022,60 @@
     "lastChecked": "2026-12-24T07:44:14.302Z",
     "revisionIdentifier": "4c10ba4b",
     "lastVerified": "2026-12-24T07:44:14.302Z"
+  },
+  "kucherenko-jscpd": {
+    "name": "kucherenko/jscpd",
+    "officialUrl": "https://github.com/kucherenko/jscpd",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-24T08:00:58.096Z",
+    "lastVerified": "2026-12-24T08:00:58.096Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kucherenko-jscpd",
+    "contentHash": "4a7f7328ee5888d9a2b45256ba562880f51b7ef1b5004163a9df6efaeb65a6fa",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-openai-gpt-oss-120b": {
+    "name": "openai/gpt-oss-120b",
+    "officialUrl": "https://huggingface.co/openai/gpt-oss-120b",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T08:00:57.505Z",
+    "lastVerified": "2026-12-24T08:00:57.505Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openai-gpt-oss-120b",
+    "contentHash": "ff193b67eba370e6ca85d3e9d70fab5e25b070becebafd409f12627228249df4",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ivpusic-react-native-image-crop-picker": {
+    "name": "react-native-image-crop-picker",
+    "officialUrl": "https://github.com/ivpusic/react-native-image-crop-picker",
+    "lastChecked": "2026-12-24T08:00:59.854Z",
+    "revisionIdentifier": "a18a50d4",
+    "lastVerified": "2026-12-24T08:00:59.854Z"
+  },
+  "vinceanalytics-vince": {
+    "name": "vince",
+    "officialUrl": "https://github.com/vinceanalytics/vince",
+    "lastChecked": "2026-12-24T08:01:02.542Z",
+    "revisionIdentifier": "fc06f7a2",
+    "lastVerified": "2026-12-24T08:01:02.542Z"
+  },
+  "cozodb-cozo": {
+    "name": "cozo",
+    "officialUrl": "https://github.com/cozodb/cozo",
+    "lastChecked": "2026-12-24T08:01:07.327Z",
+    "revisionIdentifier": "481af058",
+    "lastVerified": "2026-12-24T08:01:07.327Z"
   }
 }

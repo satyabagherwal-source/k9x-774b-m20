@@ -21563,3 +21563,5 @@ Every entry in this ledger must capture:
 | `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `a385a685` | Multi-dimensional audit evidence | 2026-12-24T07:31:12.592Z |
 | `learn-huggingface-tongyi-mai-z-image-turbo` | `https://huggingface.co/Tongyi-MAI/Z-Image-Turbo` | `hf-tongyi-` | Multi-dimensional audit evidence | 2026-12-24T07:44:05.299Z |
 | `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `e3e399c0` | Multi-dimensional audit evidence | 2026-12-24T07:44:07.290Z |
+| `learn-huggingface-openai-gpt-oss-120b` | `https://huggingface.co/openai/gpt-oss-120b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-24T08:01:00.592Z |
+| `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `1db99d3d` | Multi-dimensional audit evidence | 2026-12-24T08:06:31.455Z |

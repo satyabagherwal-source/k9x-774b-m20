@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T07:44:07.297Z",
-  "total_cycles_completed": 20204,
-  "total_learnings_persisted": 20204,
-  "total_rules_promoted": 17010,
+  "last_updated": "2026-12-24T08:06:31.463Z",
+  "total_cycles_completed": 20206,
+  "total_learnings_persisted": 20206,
+  "total_rules_promoted": 17011,
   "history": [
-    {
-      "timestamp": "2026-12-23T13:44:04.762Z",
-      "repository": "tencent/Hy4-flash",
-      "learningId": "learn-huggingface-tencent-hy4-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T13:44:13.687Z",
-      "repository": "mattermost/mattermost",
-      "learningId": "learn-github-mattermost-mattermost",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T13:44:16.319Z",
       "repository": "prometheus/prometheus",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-24T07:44:07.297Z",
       "repository": "mtkennerly/ludusavi",
       "learningId": "learn-github-mtkennerly-ludusavi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T08:01:00.598Z",
+      "repository": "openai/gpt-oss-120b",
+      "learningId": "learn-huggingface-openai-gpt-oss-120b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T08:06:31.463Z",
+      "repository": "kucherenko/jscpd",
+      "learningId": "learn-github-kucherenko-jscpd",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

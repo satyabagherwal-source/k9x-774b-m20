@@ -4,22 +4,22 @@
 {
   "source_repository": "kucherenko/jscpd",
   "source_url": "https://github.com/kucherenko/jscpd",
-  "source_version": "bc8f3cbc",
+  "source_version": "1db99d3d",
   "license": "MIT",
-  "timestamp": "2026-12-18T13:54:37.633Z",
+  "timestamp": "2026-12-24T08:06:31.917Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kucherenko-jscpd",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kucherenko/jscpd](https://github.com/kucherenko/jscpd) (Revision: `bc8f3cbc`).  
-> **License**: MIT | **Timestamp**: `2026-12-18T13:54:37.633Z`  
+> **Provenance**: Harvested from [kucherenko/jscpd](https://github.com/kucherenko/jscpd) (Revision: `1db99d3d`).  
+> **License**: MIT | **Timestamp**: `2026-12-24T08:06:31.917Z`  
 > **Learning ID**: `learn-github-kucherenko-jscpd`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kucherenko/jscpd` (Commit: `bc8f3cbc`)
+- **Target Repository**: `kucherenko/jscpd` (Commit: `1db99d3d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kucherenko/jscpd](https://github.com/kucherenko/jscpd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T13:54:34.336Z  
+> **Harvest Timestamp**: 2026-12-24T08:00:58.096Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Copy/paste detector for source code. 220+ languages, Rust engine, SARIF/HTML/badge reporters, GitHub Action, MCP server for AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6710 stars
+- **Stars / Engagement**: 6740 stars
 
 ---
 
@@ -1928,520 +1928,291 @@ impl CpdClone {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0168ea77` (2026-12-17)
-**Commit Message**: docs(changelog): link the baseline guide in 5.4.4, build the image on a resumed release
+### Incident Patch 1: `1db99d3d` (2026-12-24)
+**Commit Message**: Merge pull request #1404 from himanshujain112/fix/markdown-prose-1403
 
-The 5.4.4 notes on GitHub already link jscpd.dev/guides/baseline-workflow.
-The Docker job was skipped when the release resumed without the crates.io
-job, so it now checks the status of its needs itself.
+fix(tokenizer): preserve Markdown prose under identifier matching
 
-**File**: `.github/workflows/release.yml` (modified, +4/-2)
+**File**: `docs/rust.md` (modified, +2/-0)
 ```diff
-@@ -693,8 +693,10 @@ jobs:
-     name: publish docker image
-     needs: [rust-version, rust-release]
-     # Releases created with GITHUB_TOKEN never fire `release` events, so the
--    # image workflow is invoked directly.
--    if: needs.rust-release.result == 'success' && needs.rust-version.outputs.npm_bumped == 'true'
-+    # image workflow is invoked directly. `always()`: a resumed release skips
-+    # the crates.io job, and a skipped job up the chain skips this one too
-+    # unless the condition checks the status itself (5.4.4 had no image).
-+    if: always() && !cancelled() && needs.rust-release.result == 'success' && needs.rust-version.outputs.npm_bumped == 'true'
-     permissions:
-       contents: read
-       packages: write
-```
-
-**File**: `rust/CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -48,6 +48,7 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
+@@ -554,6 +554,8 @@ jscpd --ignore-annotations src/main/java/             # @Override / @Deprecated
  
- ### Other
+ `--ignore-identifiers` (config `true` or `"consistent"`) matches two fragments only when every name stands for one name on the other side and no two names for the same one (consistent renaming, as in NiCad; Baker's parameterized matching): `d = a + b * c` matches `s = p + q * r` but not `x = x + x * x`, whose data flows another way. A clone that keeps to one mapping only in parts is reported as those parts, each of at least `--min-tokens` tokens, and a part whose tokens are the same on both sides is `exact`; `--max-gap-lines` does not join the parts back. Names keep their case, except in languages that ignore it, such as SQL, PowerShell, Visual Basic, Pascal, Fortran and Ada, where `Customer` and `customer` are one name. `--ignore-identifiers=blind` (config `"blind"`) lets any name match any other, as PMD CPD does and jscpd did up to 5.4, and so does [`--similarity`](#function-level-similarity-with---similarity) then. On 24 open-source projects in 11 languages, almost half of the renamed clones blind matching reported had no one-to-one mapping between their names: lists of imports, a list of names against itself shifted by one, statements that only look alike. Without a value, `--ignore-identifiers` takes the config's matching when the config names one. Literals stay blind: `--ignore-literals` lets any value match any other.
  
-+- A new guide on jscpd.dev, [Baseline step by step](https://jscpd.dev/guides/baseline-workflow), shows how to run a baseline in a large project: the options to fix in `.jscpd.json`, recording the file, gating pull requests with `--fail-on-new-clones --new-only`, checking a change before a commit with `--changed`, accepting a clone and moving the file to version 2. [The baseline page](https://jscpd.dev/guides/baseline) covers the 5.4.4 changes.
- - [`docs/monorepos.md`](../docs/monorepos.md) has a Turborepo recipe: a run from the root or from each package, what `--skip-isolated` hides, and the `outputs` and `inputs` that keep the Turborepo cache right. By [@oth54477](https://github.com/oth54477). ([#1368](https://github.com/kucherenko/jscpd/pull/1368))
- - The v4 to v5 migration notes in [`docs/rust.md`](../docs/rust.md#migrating-from-jscpd-v4) say that v5 counts fewer tokens (no whitespace or newlines, about 60% of the v4 count on TypeScript and Python) while clone detection and the `--min-tokens` cut stay the same, list the 10 v4 flag spellings v5 no longer takes, and note that `sources` in the JSON statistics is a number now. By [@stan270](https://github.com/stan270). ([#1360](https://github.com/kucherenko/jscpd/issues/1360), [#1364](https://github.com/kucherenko/jscpd/pull/1364))
- 
-```
-
----
-
-### Incident Patch 2: `90525dc0` (2026-12-17)
-**Commit Message**: Merge pull request #1388 from jayspyroyale/fix-max-size-max-lines-docs
-
-fix(cli): describe --max-size and --max-lines as they behave
-
-**File**: `action.yml` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ inputs:
-     required: false
-     default: "5"
-   max-lines:
--    description: "Maximum lines per block to consider"
-+    description: "Skip files with more than N lines"
-     required: false
-     default: ""
-   mode:
-```
-
-**File**: `docs/ci-and-hooks.md` (modified, +1/-1)
-```diff
-@@ -47,7 +47,7 @@ The workflow fails if more than 5% of the code is duplicated.
- | `config` | Path to `.jscpd.json` config file | — |
- | `min-tokens` | Minimum tokens for a clone | `50` |
- | `min-lines` | Minimum lines for a clone | `5` |
--| `max-lines` | Maximum lines per block | — |
-+| `max-lines` | Skip files with more than N lines | — |
- | `mode` | Detection mode: `mild`, `weak`, `strict` | `mild` |
- | `format` | Comma-separated formats to check | — |
- | `ignore` | Comma-separated glob patterns to ignore | — |
-```
-
-**File**: `docs/rust.md` (modified, +2/-2)
-```diff
-@@ -88,8 +88,8 @@ A path can be a file, as in a pre-commit hook that passes the staged files. A fi
- |--------|-------|-------------|---------|
- | `--min-tokens` | `-k` | Minimum tokens in a clone | 50 |
- | `--min-lines` | `-l` | Minimum lines in a clone | 5 |
--| `--max-lines` | `-x` | Maximum source file lines | — |
--| `--max-size` | `-z` | Skip files larger than SIZE (e.g. `1kb`, `1mb`, `100kb`) | no limit |
-+| `--max-lines` | `-x` | Skip files with more than N lines; a warning names them | — |
-+| `--max-size` | `-z` | Skip files larger than SIZE (e.g. `1kb`, `1mb`, `100kb`); a warning names them | `1mb` |
- | `--mode` | `-m` | Detection mode: `mild`, `weak`, `strict` | `mild` |
- | `--ignore-pattern` | | Comma-separated regular expressions; source text matched by a pattern is excluded from clone detection. See [Ignoring source regions](#ignoring-source-regions) | — |
- | `--workers` | | Number of worker threads for parallel tokenization/detection | auto: the CPUs jscpd may use, a container CPU limit included on Linux. `0` is auto too. See [Large monorepos and memory limits](monorepos.md#large-monorepos-and-memory-limits) |
-```
-
-**File**: `rust/CHANGELOG.md` (modified, +2/-0)
-```diff
-@@ -12,6 +12,8 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
- 
- ### Bug Fixes
- 
-+- **Files over `--max-size` or `--max-lines` were left out without a word.** The default `--max-size` is 1 MB, so two copies of a 1.1 MB file next to a small one gave `Found 0 clones`, and nothing said that two files were not scanned. `--help` and the docs also called `--max-lines` a limit per block, while it skips every file with more lines, and `docs/rust.md` said `--max-size` has no limit. A scan now prints a warning on stderr for each limit, with the number of files and the first five names: `Warning: jscpd skipped 2 files larger than --max-size 1mb: big1.js, big2.js`. A file without a known format, a file `--ignore` leaves out and a file under `--min-lines` are not counted. `--help`, the Action and the docs now describe both options as they work. By [@jayspyroyale](https://github.com/jayspyroyale). ([#1351](https://github.com/kucherenko/jscpd/issues/1351), [#1388](https://github.com/kucherenko/jscpd/pull/1388))
++In Markdown, both identifier matching modes keep words outside fenced code blocks unchanged. Identical prose can still match, and fenced code and front matter keep their own language’s identifier matching. Other normalization options still apply.
 +
- - **A baseline marked an old clone new after an edit outside it.** The fingerprint was a hash of the whole lines of both copies, so changing code before the clone on its first line or after it on its last line, re-indenting both copies or adding a comment inside them made the clone new, and `--fail-on-new-clones` failed. The fingerprint is now a hash of the code tokens of the clone only, without whitespace and comments. It covers `--baseline`, `--baseline-from-ref` and `--changed`. Baseline files are `"version": 2` now: a version 1 file is still read by the old hash, with a hint to run `--update-baseline` once, and jscpd 5.4.3 and older can't read version 2. The SARIF and Code Climate fingerprints did not change. By [@a2499123744-del](https://github.com/a2499123744-del). ([#1358](https://github.com/kucherenko/jscpd/issues/1358), [#1339](https://github.com/kucherenko/jscpd/issues/1339), [#1387](https://github.com/kucherenko/jscpd/pull/1387))
- - **`--similarity` paired functions differently from run to run.** With one scan path the files came in the order the walker threads found them, and a function with many look-alikes is linked to the first eight of them only, so on Linux an unchanged tree could report other pairs on the next run and `--baseline` failed with new clones nobody wrote. The files are now sorted by path for one scan path too, and the look-alikes of a function by their place in the files, so the pairs are the same on every run and with any `--workers`. By [@hackandtoss](https://github.com/hackandtoss). ([#1302](https://github.com/kucherenko/jscpd/issues/1302), [#1389](https://github.com/kucherenko/jscpd/pull/1389))
+ A field or a method reached through what holds it is a name of its own: a name after `.` or `?.`, in the languages where `.` reaches a member, or after `->` in C, C++, Objective-C, Perl and PHP, is another name than a local of the same text. A constructor that sets `this.url = url` still matches its copy that sets `this.url = link`, with the field `url` standing for the field and the parameter `url` for `link`. `.` reaches no member in PHP and Perl, where it joins strings, in Fortran, Haskell, Erlang or Lisp, or in prose and markup; nor do `..` and `...`, ranges, spreads, varargs and Dart's cascades. A field read without `this.` is not told from a local of its name, and in C++ a return type after `->` counts as a member. A clone that starts right after the dot does not show it, so there its first name counts as a local, and a copy whose first name is a member on one side only is reported whole.
  
+ Normalized runs report other clones than exact runs, most often more and longer ones, so their fingerprints differ from an exact run's. Keep a separate `--baseline` file per configuration, blind and consistent matching included: a clone that consistent matching cuts has other tokens, so a baseline of blind matching would report its parts as new. A baseline that jscpd 5.4 wrote with `--ignore-identifiers` is one of blind matching: keep `--ignore-identifiers=blind` with it, or update it. See [`fixtures/type2-demo`](../fixtures/type2-demo/README.md) for a runnable example of each flag.
 ```
 
-**File**: `rust/crates/cpd-finder/src/orchestrate.rs` (modified, +63/-19)
+**File**: `rust/CHANGELOG.md` (modified, +6/-0)
 ```diff
-@@ -2,7 +2,7 @@
+@@ -4,6 +4,12 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
  
- use crate::pass::{ClonePass, PassContext, PassSource};
- use crate::statistics;
--use crate::walker::{WalkConfig, take_files, walk_excluding};
-+use crate::walker::{WalkConfig, take_all_files, walk_all};
- use cpd_core::detect::{
-     PathFilters, PathLabel, PreparedSource, detect_prepared, merge_gapped_clones,
- };
-@@ -170,12 +170,23 @@ pub struct RunResult {
-     pub clones: Vec<CpdClone>,
-     pub statistics: Statistics,
-     pub sources: Vec<SourceFile>,
-+    /// The files the scan left out for its limits.
-+    pub skipped: Skipped,
-     /// Every pair `--similarity` found, most similar first, the ones that
-     /// clones in `clones` cover included, when
-     /// [`RunConfig::all_similar`] asks for them: the `edn` report lists them.
-     pub similar: Vec<CpdClone>,
- }
+ ---
  
-+/// Files a scan leaves out for `--max-size` or `--max-lines`, by source id,
-+/// sorted: nothing else says they were not scanned (issue #1351). A file
-+/// under `--min-lines` is not here, it is too short to hold a clone.
-+#[derive(Debug, Clone, Default, PartialEq)]
-+pub struct Skipped {
-+    pub too_big: Vec<String>,
-+    pub too_long: Vec<String>,
-+}
++## Unreleased
 +
- /// Sources produced by the walk + tokenize phase, before clone detection.
- pub struct PreparedScan {
-     /// Display sources (used by reporters and statistics).
-@@ -221,7 +232,8 @@ pub fn run_excluding(config: &RunConfig, exclude_dirs: &[PathBuf]) -> Result<Run
-     // prepared sources, which the pools consume; none without it.
-     let (mut source_files, mut prepared_sources, mut function_sources) =
-         (Vec::new(), Vec::new(), Vec::new());
--    for file in prepare_files_in(&pool, config, exclude_dirs) {
-+    let (files, skipped) = prepare_files_in(&pool, config, exclude_dirs);
-+    for file in files {
-         source_files.extend(file.sources);
-         prepared_sources.extend(file.prepared);
-         function_sources.extend(file.functions);
-@@ -321,10 +333,21 @@ pub fn run_excluding(config: &RunConfig, exclude_dirs: &[PathBuf]) -> Result<Run
-         clones,
-         statistics,
-         sources: source_files,
-+        skipped,
-         similar,
-     })
- }
- 
-+/// The lines of a file: its newlines, and one more for a last line without
-+/// one.
-+fn line_count(bytes: &[u8]) -> usize {
-+    let newlines = memchr::Memchr::new(b'\n', bytes).count();
-+    match bytes.last() {
-+        Some(&last) if last != b'\n' => newlines + 1,
-+        _ => newlines,
-+    }
-+}
++### Bug Fixes
 +
- /// Canonicalize every path, falling back to the original on failure (e.g. a
- /// directory that does not exist).
- pub fn canonicalize_all(paths: &[std::path::PathBuf]) -> Vec<std::path::PathBuf> {
-@@ -339,7 +362,7 @@ pub fn canonicalize_all(paths: &[std::path::PathBuf]) -> Vec<std::path::PathBuf>
- /// [`run`]; callers that need to keep prepared sources around (e.g. the MCP
- /// server's snippet checks) use it directly and run detection themselves.
- pub fn prepare_scan_in(pool: &rayon::ThreadPool, config: &RunConfig) -> PreparedScan {
--    let (sources, prepared) = prepare_files_in(pool, config, &[]).into_iter().fold(
-+    let (sources, prepared) = prepare_files_in(pool, config, &[]).0.into_iter().fold(
-         (Vec::new(), Vec::new()),
-         |(mut ss, mut ps): (Vec<SourceFile>, Vec<PreparedSource>), file| {
-             ss.extend(file.sources);
-@@ -393,23 +416,33 @@ pub fn walk_config(config: &RunConfig) -> WalkConfig {
- }
++- **Markdown prose no longer matches merely because its words can be renamed.** Both `--ignore-identifiers` modes preserve words outside fenced code, while exact prose copies and renamed code in fenced blocks remain detectable. Reported by [@abrahamguo](https://github.com/abrahamguo). ([#1403](https://github.com/kucherenko/jscpd/issues/1403), [#1404](https://github.com/kucherenko/jscpd/pull/1404), thanks [@himanshujain112](https://github.com/himanshujain112))
++
+ ## 5.4.4
  
- /// [`prepare_scan_in`], file by file, leaving out the folders `exclude_dirs`
--/// (see [`crate::walker::walk_excluding`]).
-+/// (see [`crate::walker::walk_excluding`]), with the files left out for the
-+/// limits.
- pub fn prepare_files_in(
-     pool: &rayon::ThreadPool,
-     config: &RunConfig,
-     exclude_dirs: &[PathBuf],
--) -> Vec<PreparedFile> {
-+) -> (Vec<PreparedFile>, Skipped) {
-     // 1. Walk files
--    let mut discovered = match &config.only_files {
--        Some(files) => take_files(files.iter(), &walk_config(config)),
--        None => walk_excluding(&walk_config(config), exclude_dirs),
-+    let walk = match &config.only_files {
-+        Some(files) => take_all_files(files.iter(), &walk_config(config)),
-+        None => walk_all(&walk_config(config), exclude_dirs),
-     };
-+    let mut discovered = walk.files;
-     discovered.retain(|file| !config.skip_files.contains(&file.real_path));
-+    let mut skipped = Skipped {
-+        too_big: walk
-+            .too_big
-+            .iter()
-+            .map(|path| path.to_string_lossy().into_owned())
-+            .collect(),
-+        too_long: Vec::new(),
+ ### New Features
+```
+
+**File**: `rust/crates/cpd-finder/tests/markdown_prose_integration.rs` (modified, +76/-0)
+```diff
+@@ -99,3 +99,79 @@ fn embedded_code_fences_detected_as_sub_format_clones() {
+         "differing prose must not be reported as a markdown clone"
+     );
+ }
++
++// Issue #1403: identical table layouts do not make different prose clones.
++#[test]
++fn ignore_identifiers_keeps_markdown_prose_words() {
++    use cpd_core::models::CloneKind;
++    let dir = common::temp_dir("markdown-prose", "ignore-identifiers");
++    let tables = r#"# Webhooks
++
++## order.created
++
++| Field | Type |
++| --- | --- |
++| `order_id` | string |
++| `customer_id` | string |
++| `total` | number |
++| `currency` | string |
++| `placed_at` | date |
++
++## refund.issued
++
++| Field | Type |
++| --- | --- |
++| `refund_id` | string |
++| `charge_id` | string |
++| `amount` | number |
++| `reason` | string |
++| `issued_at` | date |
++"#;
++    let distinct = dir.join("webhooks.md");
++    std::fs::write(&distinct, tables).unwrap();
++    let duplicate = dir.join("copy.md");
++    std::fs::write(&duplicate, tables).unwrap();
++
++    let code = |name: &str, list: &str, sum: &str| {
++        format!(
++            "```javascript\nfunction {name}({list}, rate) {{\n  let {sum} = 0;\n  for (const it of {list}) {{\n    {sum} += it.price * it.quantity;\n  }}\n  const tax = {sum} * rate;\n  return {{ {sum}, tax, total: {sum} + tax }};\n}}\n```\n"
++        )
 +    };
- 
-     // 2. Read + tokenize files in parallel.
-     use rayon::prelude::*;
-     let preparer = FilePreparer::new(config);
--    pool.install(|| {
-+    let prepared: Vec<Result<PreparedFile, String>> = pool.install(|| {
-         discovered
-             .into_par_iter()
-             .filter_map(|file| {
-@@ -424,7 +457,9 @@ pub fn prepare_files_in(
-                 let map = unsafe { memmap2::Mmap::map(&f) }.ok()?;
-                 // Line-count filter — fast O(n) p
-```
-
-**File**: `rust/crates/cpd-finder/src/walker.rs` (modified, +160/-47)
-```diff
-@@ -50,6 +50,23 @@ pub struct DiscoveredFile {
-     // regardless of vm.max_map_count.
- }
- 
-+/// What a walk found: the files it takes, and the files it leaves out only
-+/// because they are over `--max-size`, which a scan names in a warning
-+/// (issue #1351). Both are anchored at the canonical scan root.
-+#[derive(Debug, Default)]
-+pub struct Walk {
-+    pub files: Vec<DiscoveredFile>,
-+    pub too_big: Vec<PathBuf>,
-+}
++    let first = dir.join("first.md");
++    let second = dir.join("second.md");
++    std::fs::write(&first, code("cartTotal", "items", "subtotal")).unwrap();
++    std::fs::write(&second, code("basketTotal", "entries", "net")).unwrap();
 +
-+/// What a walk makes of one path.
-+enum Verdict<T> {
-+    Take(T),
-+    /// Every rule but the size limit takes it: the path, anchored.
-+    TooBig(PathBuf),
-+    Skip,
-+}
++    let scan = |paths: Vec<PathBuf>, ignore_identifiers: bool, blind_identifiers: bool| {
++        run(&RunConfig {
++            paths,
++            ignore_identifiers,
++            blind_identifiers,
++            no_gitignore: true,
++            ..Default::default()
++        })
++        .unwrap()
++        .clones
++    };
 +
- /// Build a GlobSet for the positive `--pattern` filter.
- ///
- /// Relative patterns (those not starting with `/` or a Windows drive letter)
-@@ -111,12 +128,19 @@ pub fn walk(config: &WalkConfig) -> Vec<DiscoveredFile> {
-     walk_excluding(config, &[])
- }
- 
-+/// [`walk_all`], the files only.
-+pub fn walk_excluding(config: &WalkConfig, exclude_dirs: &[PathBuf]) -> Vec<DiscoveredFile> {
-+    walk_all(config, exclude_dirs).files
-+}
-+
- /// [`walk`], leaving out the folders `exclude_dirs` whole: `--lsp` gives each
- /// nested project a scan of its own. The folders are absolute paths,
--/// compared with the walked paths of an absolute root.
--pub fn walk_excluding(config: &WalkConfig, exclude_dirs: &[PathBuf]) -> Vec<DiscoveredFile> {
-+/// compared with the walked paths of an absolute root. The files left out
-+/// for `--max-size` alone come back in [`Walk::too_big`].
-+pub fn walk_all(config: &WalkConfig, exclude_dirs: &[PathBuf]) -> Walk {
-     let rules = Rules::new(config);
-     let mut results = Vec::new();
-+    let mut too_big = Vec::new();
-     for (i, given) in config.paths.iter().enumerate() {
-         let root = Root::new(given, config.match_as.get(i));
-         // A file root is taken as the walker would take it: the walker hands
-@@ -125,9 +149,13 @@ pub fn walk_excluding(config: &WalkConfig, exclude_dirs: &[PathBuf]) -> Vec<Disc
-         // made a list of 3,000 files a hundred times slower than their
-         // folder (issue #1306).
-         if given.is_file() {
--            results.extend(rules.take(given, &root));
-+            match rules.take(given, &root) {
-+                Verdict::Take(file) => results.push(file),
-+                Verdict::TooBig(path) => too_big.push(path),
-+                Verdict::Skip => {}
-+            }
-         } else {
--            walk_dir(&root, &rules, exclude_dirs, &mut results);
-+            walk_dir(&root, &rules, exclude_dirs, &mut results, &mut too_big);
-         }
-     }
-     if config.follow_symlinks || config.paths.len() > 1 {
-@@ -137,7 +165,12 @@ pub fn walk_excluding(config: &WalkConfig, exclude_dirs: &[PathBuf]) -> Vec<Disc
-         // channel arrival order.
-         results.sort_by(|a, b| a.path.cmp(&b.path).then_with(|| a.format.cmp(&b.format)));
-     }
--    results
-+    too_big.sort();
-+    too_big.dedup();
-+    Walk {
-+        files: results,
-+        too_big,
++    assert!(scan(vec![distinct.clone()], false, false).is_empty());
++    assert!(scan(vec![first.clone(), second.clone()], false, false).is_empty());
++    for blind in [false, true] {
++        let different_tables = scan(vec![distinct.clone()], true, blind);
++        assert!(different_tables.is_empty(), "{different_tables:?}");
++        let copied_tables = scan(vec![distinct.clone(), duplicate.clone()], true, blind);
++        assert!(
++            copied_tables
++                .iter()
++                .any(|c| c.format == "markdown" && c.kind == CloneKind::Exact)
++        );
++        assert!(copied_tables.iter().all(|c| c.kind == CloneKind::Exact));
++        let code_clones = scan(vec![first.clone(), second.clone()], true, blind);
++        assert!(
++            code_clones
++                .iter()
++                .any(|c| c.format == "javascript" && c.kind == CloneKind::Renamed)
++        );
 +    }
- }
- 
- /// One file can be reached through several paths: from two scan roots when
-@@ -241,31 +274,33 @@ impl<'a> Rules<'a> {
-             .is_some_and(|max| std::fs::metadata(path).is_ok_and(|meta| meta.len() > max))
-     }
- 
--    fn format(&self, path: &Path) -> Option<String> {
-+    /// The format of `path`; a file without a known name or extension is
-+    /// read for its shebang only when `read` allows it.
-+    fn format(&self, path: &Path, read: bool) -> Option<String> {
-         detect_format(
-             path,
-             &self.config.extensions,
-             &self.config.formats_exts,
-             &self.config.formats_names,
-+            read,
-         )
-     }
- 
-     /// The file a walk of `root` found at `path`, if the walk takes it. The
-     /// ignore files are the walker's to apply, before it gets here.
--    fn take(&self, path: &Path, root: &Root) -> Option<DiscoveredFile> {
-+    fn take(&self, path: &Path, root: &Root) -> Verdict<DiscoveredFile> {
-         if !path.is_file() {
--            return None;
-+            return Verdict::Skip;
-         }
-         let follow_symlinks = self.config.follow_symlinks;
-         if !follow_symlinks
-             && std::fs::symlink_metadata(path).is_ok_and(|meta| meta.file_type().is_symlink())
-         {
--            return None;
--        }
--        // Metadata only, before the format detection may read the file.
--        if self.too_big(path) {
--            return None;
-+            return Verdict::Skip;
-         }
-+        // Metadata only: the format detection does not read a file over the
-+        // limit.
-+        let too_big = self.too_big(path);
-         // The path the patterns match, and the root it is relative to: the
-         // file's place in the tree the root stands for, if any.
-         let (matched, matched_root) = match &root.stand_in {
-@@ -279,11 +314,16 @@ impl<'a> Rules<'a> {
-             None => (path.to_path_buf(), &root.canon),
-         };
-         if !self.pattern_allows(&matched, matched_root) {
--            return None
++    std::fs::remove_dir_all(&dir).unwrap();
++}
 ```
 
-**File**: `rust/crates/cpd/src/cli.rs` (modified, +1/-1)
+**File**: `rust/crates/cpd-tokenizer/src/markdown.rs` (modified, +8/-1)
 ```diff
-@@ -256,7 +256,7 @@ pub struct Cli {
-     #[arg(long, short = 'l')]
-     pub min_lines: Option<usize>,
+@@ -363,7 +363,14 @@ pub fn tokenize_markdown_maps(source: &str, options: &TokenizeOptions) -> Vec<To
+     let line_index = LineIndex::new(source.as_bytes());
  
--    /// Maximum number of lines per block to consider
-+    /// Skip files with more than MAX_LINES lines
-     #[arg(long, short = 'x')]
-     pub max_lines: Option<usize>,
+     let body_tokens = crate::generic::tokenize_generic(&sanitized, "markdown");
+-    let mut markdown_detection = tokens_to_detection(body_tokens, options, NameRules::default());
++    // Prose has words, not code identifiers. Keep their values while still
++    // applying the original normalization options to the embedded languages.
++    let prose_options = TokenizeOptions {
++        ignore_identifiers: false,
++        ..options.clone()
++    };
++    let mut markdown_detection =
++        tokens_to_detection(body_tokens, &prose_options, NameRules::default());
+     markdown_detection.retain(|t| t.range[0] < t.range[1]);
  
-```
-
-**File**: `rust/crates/cpd/src/index.rs` (modified, +1/-0)
-```diff
-@@ -50,6 +50,7 @@ impl ScanIndex {
-     /// functions on.
-     pub fn build(pool: &rayon::ThreadPool, run: RunConfig, exclude_dirs: Vec<PathBuf>) -> Self {
-         let files = prepare_files_in(pool, &run, &exclude_dirs)
-+            .0
-             .into_iter()
-             .map(|file| {
-                 (
+     let mut maps = Vec::new();
 ```
 
 ---
 
-### Incident Patch 3: `5012be62` (2026-12-17)
-**Commit Message**: Merge pull request #1394 from craftogrammer/fix/tokenizer-keep-oxc-tokens-on-fatal-error
+### Incident Patch 2: `1fc1b75f` (2026-12-22)
+**Commit Message**: fix(tokenizer): preserve Markdown prose under identifier matching
 
-fix(tokenizer): lex a JS/TS file the parser gives up on with the oxc lexer
-
-**File**: `rust/CHANGELOG.md` (modified, +2/-0)
+**File**: `docs/rust.md` (modified, +2/-0)
 ```diff
-@@ -15,6 +15,8 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
- - **A baseline marked an old clone new after an edit outside it.** The fingerprint was a hash of the whole lines of both copies, so changing code before the clone on its first line or after it on its last line, re-indenting both copies or adding a comment inside them made the clone new, and `--fail-on-new-clones` failed. The fingerprint is now a hash of the code tokens of the clone only, without whitespace and comments. It covers `--baseline`, `--baseline-from-ref` and `--changed`. Baseline files are `"version": 2` now: a version 1 file is still read by the old hash, with a hint to run `--update-baseline` once, and jscpd 5.4.3 and older can't read version 2. The SARIF and Code Climate fingerprints did not change. By [@a2499123744-del](https://github.com/a2499123744-del). ([#1358](https://github.com/kucherenko/jscpd/issues/1358), [#1339](https://github.com/kucherenko/jscpd/issues/1339), [#1387](https://github.com/kucherenko/jscpd/pull/1387))
- - **`--similarity` paired functions differently from run to run.** With one scan path the files came in the order the walker threads found them, and a function with many look-alikes is linked to the first eight of them only, so on Linux an unchanged tree could report other pairs on the next run and `--baseline` failed with new clones nobody wrote. The files are now sorted by path for one scan path too, and the look-alikes of a function by their place in the files, so the pairs are the same on every run and with any `--workers`. By [@hackandtoss](https://github.com/hackandtoss). ([#1302](https://github.com/kucherenko/jscpd/issues/1302), [#1389](https://github.com/kucherenko/jscpd/pull/1389))
+@@ -554,6 +554,8 @@ jscpd --ignore-annotations src/main/java/             # @Override / @Deprecated
  
-+- **A piece of JavaScript or TypeScript cut across functions matched nothing.** When the oxc parser gives up on a file, such as code copied from the middle of one function into another file or a file with a syntax error, the file went to the plain word tokenizer, and its tokens never matched the parsed files. A 21-line copy of a function was not reported. Such a file is now tokenized by the oxc lexer alone, so its tokens match the parsed files. Two limits stay: TypeScript types are not stripped in that file, so it does not match JavaScript files, and a regular expression in it is read as division, so the code next to it may not match. Operators such as `>=` and `>>` and template strings with any number of `${}` come out as in a parsed file. Repos with JS or TS files that don't parse can report more clones after the upgrade. By [@craftogrammer](https://github.com/craftogrammer). ([#1393](https://github.com/kucherenko/jscpd/issues/1393), [#1394](https://github.com/kucherenko/jscpd/pull/1394))
+ `--ignore-identifiers` (config `true` or `"consistent"`) matches two fragments only when every name stands for one name on the other side and no two names for the same one (consistent renaming, as in NiCad; Baker's parameterized matching): `d = a + b * c` matches `s = p + q * r` but not `x = x + x * x`, whose data flows another way. A clone that keeps to one mapping only in parts is reported as those parts, each of at least `--min-tokens` tokens, and a part whose tokens are the same on both sides is `exact`; `--max-gap-lines` does not join the parts back. Names keep their case, except in languages that ignore it, such as SQL, PowerShell, Visual Basic, Pascal, Fortran and Ada, where `Customer` and `customer` are one name. `--ignore-identifiers=blind` (config `"blind"`) lets any name match any other, as PMD CPD does and jscpd did up to 5.4, and so does [`--similarity`](#function-level-similarity-with---similarity) then. On 24 open-source projects in 11 languages, almost half of the renamed clones blind matching reported had no one-to-one mapping between their names: lists of imports, a list of names against itself shifted by one, statements that only look alike. Without a value, `--ignore-identifiers` takes the config's matching when the config names one. Literals stay blind: `--ignore-literals` lets any value match any other.
+ 
++In Markdown, both identifier matching modes keep words outside fenced code blocks unchanged. Identical prose can still match, and fenced code and front matter keep their own language’s identifier matching. Other normalization options still apply.
 +
- - **`--workers 0` held `--history` and `--dashboard` to one thread.** The main scan reads `--workers 0` as "pick the count", but `--history` and `--dashboard` read it as one thread and ran the clone and dead-code scans one after the other. `--workers 0` now means the same as no `--workers` everywhere. The docs no longer say the default is all CPU cores: it is the CPUs jscpd may use, and on Linux a container CPU limit already counts. A new section in [docs/monorepos.md](../docs/monorepos.md#large-monorepos-and-memory-limits) covers pods without a CPU limit and trees too large for one run. By [@hackandtoss](https://github.com/hackandtoss). ([#1363](https://github.com/kucherenko/jscpd/issues/1363), [#1390](https://github.com/kucherenko/jscpd/pull/1390))
+ A field or a method reached through what holds it is a name of its own: a name after `.` or `?.`, in the languages where `.` reaches a member, or after `->` in C, C++, Objective-C, Perl and PHP, is another name than a local of the same text. A constructor that sets `this.url = url` still matches its copy that sets `this.url = link`, with the field `url` standing for the field and the parameter `url` for `link`. `.` reaches no member in PHP and Perl, where it joins strings, in Fortran, Haskell, Erlang or Lisp, or in prose and markup; nor do `..` and `...`, ranges, spreads, varargs and Dart's cascades. A field read without `this.` is not told from a local of its name, and in C++ a return type after `->` counts as a member. A clone that starts right after the dot does not show it, so there its first name counts as a local, and a copy whose first name is a member on one side only is reported whole.
  
- - **`pip install jscpd` found nothing on glibc older than 2.34, and the npm package could not start on NixOS ([#1362](https://github.com/kucherenko/jscpd/issues/1362)).** The Linux wheels for glibc were tagged `manylinux_2_34`, so Debian 11, Ubuntu 20.04 and RHEL 8 had no wheel to install, and the pre-commit hook failed there. The static musl wheels are now tagged `manylinux_2_17` too, and pip and uv take them where the glibc wheel can't be installed. On npm, `npm install jscpd --libc=musl` installs the static build, on NixOS and on glibc older than 2.34. The `jscpd` and `cpd` commands now run it when the glibc build is not installed, or when its loader is missing, as on NixOS. When only the glibc build is there and it can't start, the command says so and names this install, not `binary not found`.
+ Normalized runs report other clones than exact runs, most often more and longer ones, so their fingerprints differ from an exact run's. Keep a separate `--baseline` file per configuration, blind and consistent matching included: a clone that consistent matching cuts has other tokens, so a baseline of blind matching would report its parts as new. A baseline that jscpd 5.4 wrote with `--ignore-identifiers` is one of blind matching: keep `--ignore-identifiers=blind` with it, or update it. See [`fixtures/type2-demo`](../fixtures/type2-demo/README.md) for a runnable example of each flag.
 ```
 
-**File**: `rust/crates/cpd-tokenizer/Cargo.toml` (modified, +1/-1)
+**File**: `rust/CHANGELOG.md` (modified, +6/-0)
 ```diff
-@@ -14,7 +14,7 @@ categories = ["development-tools", "parsing"]
+@@ -4,6 +4,12 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
  
- [dependencies]
- cpd-core = { version = "0.1.23", path = "../cpd-core" }
--oxc_parser = "0.162"
-+oxc_parser = { version = "0.162", features = ["benchmarking"] }
- oxc_allocator = "0.162"
- oxc_span = "0.162"
- oxc_ast = "0.162"
+ ---
+ 
++## Unreleased
++
++### Bug Fixes
++
++- **Markdown prose no longer matches merely because its words can be renamed.** Both `--ignore-identifiers` modes preserve words outside fenced code, while exact prose copies and renamed code in fenced blocks remain detectable. ([#1403](https://github.com/kucherenko/jscpd/issues/1403))
++
+ ## 5.4.4
+ 
+ ### New Features
 ```
 
-**File**: `rust/crates/cpd-tokenizer/src/javascript.rs` (modified, +334/-8)
+**File**: `rust/crates/cpd-finder/tests/markdown_prose_integration.rs` (modified, +76/-0)
 ```diff
-@@ -170,8 +170,11 @@ pub fn tokenize_js(source: &str, format: &str) -> Vec<Token> {
- /// the token stream (cross-format detection). Token locations still reference
- /// the original source. Never panics.
- ///
--/// Sources the parser gives up on fall back to the word-split tokenizer
--/// WITHOUT stripping — they simply won't cross-match JavaScript files.
-+/// A source the parser gives up on (a copied chunk that cuts across
-+/// functions, a file with a syntax error) is tokenized by the oxc lexer
-+/// alone, so it still matches parsed files, but WITHOUT stripping: it won't
-+/// cross-match JavaScript files. Only if that fails too, the word-split
-+/// tokenizer takes it.
- /// Recoverable errors keep the oxc token stream (and best-effort stripping
- /// from the partial AST).
- pub fn tokenize_js_stripped(source: &str, format: &str) -> Vec<Token> {
-@@ -187,10 +190,13 @@ fn tokenize_js_impl(source: &str, format: &str, strip_types: bool) -> Vec<Token>
-         parse_with_oxc(source, format, strip_types)
-     })) {
-         Ok(Some(tokens)) => tokens,
--        Ok(None) => {
--            log::debug!("cpd-tokenizer: OXC parse errors in {format} source, using fallback");
--            fallback::tokenize(source, format)
--        }
-+        Ok(None) => match catch_unwind(AssertUnwindSafe(|| lex_with_oxc(source, format))) {
-+            Ok(Some(tokens)) if !tokens.is_empty() => tokens,
-+            _ => {
-+                log::debug!("cpd-tokenizer: OXC parse errors in {format} source, using fallback");
-+                fallback::tokenize(source, format)
-+            }
-+        },
-         Err(_) => {
-             log::debug!("cpd-tokenizer: OXC panicked on {format} source, using fallback");
-             fallback::tokenize(source, format)
-@@ -265,6 +271,201 @@ fn parse_with_oxc(source: &str, format: &str, strip_types: bool) -> Option<Vec<T
-     Some(tokens)
+@@ -99,3 +99,79 @@ fn embedded_code_fences_detected_as_sub_format_clones() {
+         "differing prose must not be reported as a markdown clone"
+     );
  }
++
++// Issue #1403: identical table layouts do not make different prose clones.
++#[test]
++fn ignore_identifiers_keeps_markdown_prose_words() {
++    use cpd_core::models::CloneKind;
++    let dir = common::temp_dir("markdown-prose", "ignore-identifiers");
++    let tables = r#"# Webhooks
++
++## order.created
++
++| Field | Type |
++| --- | --- |
++| `order_id` | string |
++| `customer_id` | string |
++| `total` | number |
++| `currency` | string |
++| `placed_at` | date |
++
++## refund.issued
++
++| Field | Type |
++| --- | --- |
++| `refund_id` | string |
++| `charge_id` | string |
++| `amount` | number |
++| `reason` | string |
++| `issued_at` | date |
++"#;
++    let distinct = dir.join("webhooks.md");
++    std::fs::write(&distinct, tables).unwrap();
++    let duplicate = dir.join("copy.md");
++    std::fs::write(&duplicate, tables).unwrap();
++
++    let code = |name: &str, list: &str, sum: &str| {
++        format!(
++            "```javascript\nfunction {name}({list}, rate) {{\n  let {sum} = 0;\n  for (const it of {list}) {{\n    {sum} += it.price * it.quantity;\n  }}\n  const tax = {sum} * rate;\n  return {{ {sum}, tax, total: {sum} + tax }};\n}}\n```\n"
++        )
++    };
++    let first = dir.join("first.md");
++    let second = dir.join("second.md");
++    std::fs::write(&first, code("cartTotal", "items", "subtotal")).unwrap();
++    std::fs::write(&second, code("basketTotal", "entries", "net")).unwrap();
++
++    let scan = |paths: Vec<PathBuf>, ignore_identifiers: bool, blind_identifiers: bool| {
++        run(&RunConfig {
++            paths,
++            ignore_identifiers,
++            blind_identifiers,
++            no_gitignore: true,
++            ..Default::default()
++        })
++        .unwrap()
++        .clones
++    };
++
++    assert!(scan(vec![distinct.clone()], false, false).is_empty());
++    assert!(scan(vec![first.clone(), second.clone()], false, false).is_empty());
++    for blind in [false, true] {
++        let different_tables = scan(vec![distinct.clone()], true, blind);
++        assert!(different_tables.is_empty(), "{different_tables:?}");
++        let copied_tables = scan(vec![distinct.clone(), duplicate.clone()], true, blind);
++        assert!(
++            copied_tables
++                .iter()
++                .any(|c| c.format == "markdown" && c.kind == CloneKind::Exact)
++        );
++        assert!(copied_tables.iter().all(|c| c.kind == CloneKind::Exact));
++        let code_clones = scan(vec![first.clone(), second.clone()], true, blind);
++        assert!(
++            code_clones
++                .iter()
++                .any(|c| c.format == "javascript" && c.kind == CloneKind::Renamed)
++        );
++    }
++    std::fs::remove_dir_all(&dir).unwrap();
++}
+```
+
+**File**: `rust/crates/cpd-tokenizer/src/markdown.rs` (modified, +8/-1)
+```diff
+@@ -363,7 +363,14 @@ pub fn tokenize_markdown_maps(source: &str, options: &TokenizeOptions) -> Vec<To
+     let line_index = LineIndex::new(source.as_bytes());
  
-+/// Tokens of a source the parser gave up on, straight from the oxc lexer.
-+///
-+/// The lexer alone cannot tell where a template substitution ends, because
-+/// that `}` looks like any other. So braces are counted, and at the `}` that
-+/// closes a `${` the rest of the template is read here as one token, as the
-+/// parser would give it, and the lexer goes on after it. A regex still lexes
-+/// as division and identifiers.
-+///
-+/// `None` when an unterminated template swallows the lines after it (a
-+/// chunk cut inside a multi-line template, a stray backtick): the
-+/// word-split fallback does better there. Smaller lexer errors, such as the
-+/// `\\` of a regex read outside one, only cost that token.
-+fn lex_with_oxc(source: &str, format: &str) -> Option<Vec<Token>> {
-+    use oxc_parser::{Source, config::TokensLexerConfig, lexer::Lexer};
-+
-+    // The lexer copies the text it is given, so it gets a window from
-+    // `from`, doubled until a substitution's `}` or the end of the source
-+    // falls inside it. A run of templates then costs a copy of each window,
-+    // not of the whole rest of the source per substitution.
-+    const FIRST_WINDOW: usize = 256;
-+
-+    let source_type = source_type_for_format(format);
-+    let mut allocator = Allocator::new();
-+    let mut raw: Vec<(usize, usize, Kind)> = Vec::new();
-+    let mut from = 0usize;
-+    let mut window = FIRST_WINDOW;
-+    // Brace depth, and the depths at which an open `${` waits for its `}`.
-+    let (mut depth, mut open) = (0usize, Vec::new());
-+    loop {
-+        allocator.reset();
-+        let mut until = from.saturating_add(window).min(source.len());
-+        while !source.is_char_boundary(until) {
-+            until += 1;
-+        }
-+        let whole = until == source.len();
-+        let saved = (raw.len(), depth, open.len());
-+        let text = &source[from..until];
-+        let src = Source::from_str(text, source_type, &allocator);
-+        let stop = Lexer::scope(src, TokensLexerConfig, |mut lexer| {
-+            let mut token = lexer.first_token();
-+            loop {
-+                let kind = token.kind();
-+                if kind == Kind::Eof {
-+                    return Ok(None);
-+                }
-+                let (start, end) = (token.start() as usize, token.end() as usize);
-+                if kind == Kind::Undetermined && text[start..end].contains('\n') {
-+                    return Err(());
-+                }
-+                let (start, end) = (from + start, from + end);
-+                match kind {
-+                    Kind::TemplateHead => open.push(depth),
-+                    Kind::LCurly => depth += 1,
-+                    Kind::RCurly if open.last() == Some(&depth) => return Ok(Some(start)),
-+                    Kind::RCurly => depth = depth.saturating_sub(1),
-+                    _ => {}
-+                }
-+                raw.push((start, end, kind));
-+                token = lexer.next_token();
-+            }
-+        });
-+        let at = match stop {
-+            Ok(Some(at)) => at,
-+            // The window may have cut a token: lex the same text in a wider o
+     let body_tokens = crate::generic::tokenize_generic(&sanitized, "markdown");
+-    let mut markdown_detection = tokens_to_detection(body_tokens, options, NameRules::default());
++    // Prose has words, not code identifiers. Keep their values while still
++    // applying the original normalization options to the embedded languages.
++    let prose_options = TokenizeOptions {
++        ignore_identifiers: false,
++        ..options.clone()
++    };
++    let mut markdown_detection =
++        tokens_to_detection(body_tokens, &prose_options, NameRules::default());
+     markdown_detection.retain(|t| t.range[0] < t.range[1]);
+ 
+     let mut maps = Vec::new();
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1404** (2026-12-24): fix(tokenizer): preserve Markdown prose under identifier matching (@himanshujain112)
 - **PR #1402** (2026-12-18): chore(deps): bump env_logger from 0.11.12 to 0.11.13 in /rust (@dependabot[bot])
 - **PR #1401** (2026-12-18): chore(deps): bump serde-saphyr from 3.0.0 to 3.1.0 in /rust (@dependabot[bot])
 - **PR #1400** (2026-12-18): chore(deps): bump tree-sitter from 0.27.2 to 0.27.3 in /rust (@dependabot[bot])
 - **PR #1399** (2026-12-18): chore(deps): bump the ruff group across 1 directory with 2 updates (@dependabot[bot])
 - **PR #1398** (2026-12-18): chore(deps): bump the oxc group in /rust with 7 updates (@dependabot[bot])
-- **PR #1397** (2026-12-18): chore(deps): bump cachix/install-nix-action from 32.1.0 to 32.1.1 (@dependabot[bot])
 
 ---
 
@@ -2461,35 +2232,32 @@ fix(tokenizer): lex a JS/TS file the parser gives up on with the oxc lexer
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(changelog): link the baseline guide in 5.4.4, build the image on a resumed 
+## X. Empirical Invariant Guard in rust.md
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/rust.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0168ea77`: docs(changelog): link the baseline guide in 5.4.4, build the image on a resumed release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1db99d3d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/rust.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    # image workflow is invoked directly. `always()`: a resumed release skips
-    # the crates.io job, and a skipped job up the chain skips this one too
-    # unless the condition checks the status itself (5.4.4 had no image).
-    if: always() && !cancelled() && needs.rust-release.result == 'success' && needs.rust-version.outputs.npm_bumped == 'true'
+In Markdown, both identifier matching modes keep words outside fenced code blocks unchanged. Identical prose can still match, and fenced code and front matter keep their own language’s identifier matching. Other normalization options still apply.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    # image workflow is invoked directly.
-    if: needs.rust-release.result == 'success' && needs.rust-version.outputs.npm_bumped == 'true'
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0168ea77` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1db99d3d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

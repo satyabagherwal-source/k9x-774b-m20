@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-6C8V",
-    "timestamp": "2026-12-22T10:26:05.311Z",
-    "repository": "LiquidAI/LFM3-1.7B",
-    "learningId": "learn-huggingface-liquidai-lfm3-1-7b",
-    "contentHash": "62526268fb781804516394ea22e5637a06823be9b88ca3fa1728841185b544cb",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-6LJX",
-    "timestamp": "2026-12-22T10:26:17.373Z",
-    "repository": "gardener/gardener",
-    "learningId": "learn-github-gardener-gardener",
-    "contentHash": "72b9704324c433c366caa2d4a5f608481b602e59c600a7ff57503e3762a54442",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-RNH8",
     "timestamp": "2026-12-22T10:42:39.644Z",
     "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",
@@ -7490,6 +7460,36 @@
     "repository": "mtkennerly/ludusavi",
     "learningId": "learn-github-mtkennerly-ludusavi",
     "contentHash": "5f2bf9e31f045ed6128a549ef5db3a07c20cd4859c788ca0e731a7f2da20001c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-VGYY",
+    "timestamp": "2026-12-24T08:01:00.586Z",
+    "repository": "openai/gpt-oss-120b",
+    "learningId": "learn-huggingface-openai-gpt-oss-120b",
+    "contentHash": "ff193b67eba370e6ca85d3e9d70fab5e25b070becebafd409f12627228249df4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-2K9M",
+    "timestamp": "2026-12-24T08:06:31.450Z",
+    "repository": "kucherenko/jscpd",
+    "learningId": "learn-github-kucherenko-jscpd",
+    "contentHash": "4a7f7328ee5888d9a2b45256ba562880f51b7ef1b5004163a9df6efaeb65a6fa",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

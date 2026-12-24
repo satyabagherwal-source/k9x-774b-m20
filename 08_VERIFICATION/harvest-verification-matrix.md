@@ -21530,3 +21530,5 @@
 | `CYCLE-20261224-T5C9` | `2026-12-24T07:31:12.585Z` | `clastix/kamaji` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15727` | Yes (`a01dae17...`) |
 | `CYCLE-20261224-9PKC` | `2026-12-24T07:44:05.292Z` | `Tongyi-MAI/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md` | Yes (`32b7b31c...`) |
 | `CYCLE-20261224-9R3O` | `2026-12-24T07:44:07.284Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15728` | Yes (`5f2bf9e3...`) |
+| `CYCLE-20261224-VGYY` | `2026-12-24T08:01:00.586Z` | `openai/gpt-oss-120b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md` | Yes (`ff193b67...`) |
+| `CYCLE-20261224-2K9M` | `2026-12-24T08:06:31.450Z` | `kucherenko/jscpd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15729` | Yes (`4a7f7328...`) |
