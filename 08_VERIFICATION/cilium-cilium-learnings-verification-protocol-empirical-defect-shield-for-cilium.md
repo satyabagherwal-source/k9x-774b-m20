@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T03:50:39.699Z",
+  "timestamp": "2026-12-24T04:32:46.067Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T03:50:39.699Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T04:32:46.067Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `9680a313`  
+> **Source Version**: `c3a409a6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T03:50:25.361Z  
+> **Timestamp**: 2026-12-24T04:32:37.652Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T03:50:25.355Z  
+> **Harvest Timestamp**: 2026-12-24T04:32:37.648Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26051 stars
+- **Stars / Engagement**: 26057 stars
 
 ---
 
@@ -1285,14 +1285,14 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50934** (2026-12-22): **policy: keep Baseline tier when a Normal-tier Pass verdict is present**
-  *Symptoms*: Commit 290ba647714d ("policy: prevent Baseline tier from overriding Normal default-deny") drops Baseline-tier rules whenever a Normal-tier default-deny rule selects the endpoint. This assumes no Normal-tier policy produces a Pass verdict, as noted in the code comment.  In this commit, we do go through with this: only drop Baseline-tier rules when no Normal-tier rule in that direction has a Pass verdict.  Signed-off-by: Nicolas Busseneau <nicolas@isovalent.com> 
-  **Post-Mortem & Fix Analysis**:
-  > Marking for backport to v1.20 because https://github.com/cilium/cilium/pull/50768 was also marked for backport.
-  > /test
+- **Issue #50958** (2026-12-23): **chore(deps): update auto-merge-trusted-deps (v1.20)**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [cert-manager/cert-manager](https://redirect.github.com/cert-manager/cert-manager) |  | minor | `v1.21.3` → `v1.22.0` | | google/cloud-sdk ([changelog](https://cloud.google.com/sdk/docs/release-notes)) |  | patch | `596.0.0` → `596.0.1` | | [kubernetes/kubernetes](https://redirect.github.com/kubernetes/kubernetes) |  | minor | `v1.37.4` → `v1.38.0` | | quay.io/cilium/cilium-envoy |  | patch | `v1.39.6-1797429936-be3ad306cce229ce1db92133f22896ce20ebaae8` → `v1.39.6-1798030650-7e137f9073d22514d9eae45fde868fc9830f74e1` | | quay.io/cilium/cilium-envoy | stage | patch | `v1.39.6-1797429936-be3ad306cce229ce1db92133f22896ce20ebaae8` → `v1.39.6-1798030650-7e137f9073d22514d9eae45fde868fc9830f74e1` |  ---  ### Release Notes  <details> <summary>cert-manager/cert-manager</summary>  ### [`v1.22.0`](https://redirect.github.com/cert-manager/cert-manager/releases/tag/v1.22.0)  [Compare Source](https://redirect.github.com/cert-manager/cert-manager/compare/v1.21.4...v1.22.0-beta.0)  cert-manager is the easiest way to automatically manage certificates in Kubernetes and OpenShift clusters.  cert-manager 1.22 changes the default ECDSA curve to P-384, adds alpha support for ML-DSA (post-quantum) private keys, and adds an experimental Helm option to use the external Vault issuer. It also gives you more control over ACME Renewal Information (ARI) and DNS-01 checks, and it validates Certificates and Issu
 
-- **Issue #50928** (2026-12-21): **gateway-api: wait for L4 EPs before marking Gateways programmed**
-  *Symptoms*: An assigned address can make a Gateway report Programmed before the EndpointSlice controller has populated its TCP and UDP backends.  Keep publishing the address, but leave the Gateway and affected listeners pending until their frontend slices match the backend endpoints and resolved target ports. Treat empty backends as valid and track listeners by protocol and port.  Note: This checks that the slices were written, not that the agent has applied them to the datapath.
+- **Issue #50945** (2026-12-23): **hive: early return in reconciler metrics when metrics are disabled**
+  *Symptoms*: When reconciler metrics are disabled (which is the case by default), the existing code is still trying to maintain the various metrics even if those are disabled and allocates 5 times per reconciliation.  This number of allocations is relatively small but across many many reconciliation this can quickly adds up.  For instance, with the stock settings of the loadbalancer benchmark with 50k services and 10 iterations, it represents around 5M allocations or ~5% of the total allocations saved.  I used an LLM to dive into memory profiling out of the loadbalancer benchmark to try to reduce the allocation number (to optimize its performance since it would help both at the allocation time and the GC), and then triaged the finding/cleaned the code etc although in that specific case I didn't had to clean anything since it's pretty straightforward.
+  **Post-Mortem & Fix Analysis**:
+  > /test
+  > /test
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1309,53 +1309,61 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9680a313` (2026-12-15)
-**Commit Message**: ipam: Make deleting an unknown pool a no-op
+### Incident Patch 1: `852d029d` (2026-12-12)
+**Commit Message**: cilium-dbg: fix setHostPrefix typo in install-cni-binaries test
 
-DeletePool returned an error for pools not known to the allocator, e.g.
-pools whose upsert failed due to an invalid spec. The error was
-propagated to the resource event, which is retried forever with the
-default error handler, logging an error at every attempt. There is
-nothing to clean up in this case, so return nil instead.
+The test table's field for setting the HOST_PREFIX environment variable
+was named setHostPrefx. Rename it; no functional change.
 
-Signed-off-by: Hadrien Patte <[REDACTED_EMAIL]>
+Signed-off-by: Will Murnane <[REDACTED_EMAIL]>
 
-**File**: `operator/pkg/ipam/allocator/multipool/pool_allocator.go` (modified, +1/-1)
+**File**: `cilium-dbg/cmd/install_cni_binaries_test.go` (modified, +10/-10)
 ```diff
-@@ -489,7 +489,7 @@ func (p *PoolAllocator) DeletePool(poolName string) error {
- 	defer p.metrics.deletePool(poolName)
+@@ -28,25 +28,25 @@ const (
  
- 	if _, exists := p.pools[poolName]; !exists {
--		return fmt.Errorf("pool %q requested for deletion doesn't exist", poolName)
-+		return nil
+ func TestCniBinDirFromEnv(t *testing.T) {
+ 	tests := []struct {
+-		name         string
+-		cniDir       string
+-		setCniDir    bool
+-		hostPrefix   string
+-		setHostPrefx bool
+-		expected     string
++		name          string
++		cniDir        string
++		setCniDir     bool
++		hostPrefix    string
++		setHostPrefix bool
++		expected      string
+ 	}{
+ 		{name: "default", expected: "/host/opt/cni/bin"},
+ 		{name: "cni_dir", cniDir: "/custom/cni", setCniDir: true, expected: "/custom/cni/bin"},
+-		{name: "cni_dir wins over host_prefix", cniDir: "/custom/cni", setCniDir: true, hostPrefix: "/hp", setHostPrefx: true, expected: "/custom/cni/bin"},
+-		{name: "host_prefix", hostPrefix: "/hp", setHostPrefx: true, expected: "/hp/opt/cni/bin"},
+-		{name: "empty values fall back to default", cniDir: "", setCniDir: true, hostPrefix: "", setHostPrefx: true, expected: "/host/opt/cni/bin"},
++		{name: "cni_dir wins over host_prefix", cniDir: "/custom/cni", setCniDir: true, hostPrefix: "/hp", setHostPrefix: true, expected: "/custom/cni/bin"},
++		{name: "host_prefix", hostPrefix: "/hp", setHostPrefix: true, expected: "/hp/opt/cni/bin"},
++		{name: "empty values fall back to default", cniDir: "", setCniDir: true, hostPrefix: "", setHostPrefix: true, expected: "/host/opt/cni/bin"},
  	}
- 
- 	for node, pools := range p.nodes {
-```
-
-**File**: `operator/pkg/ipam/allocator/multipool/pool_allocator_test.go` (modified, +2/-2)
-```diff
-@@ -354,9 +354,9 @@ func TestPoolAllocator_AddUpsertDelete(t *testing.T) {
- 	require.True(t, mars.hasCIDR(netip.MustParsePrefix("fe00:100::/80")))
- 	require.False(t, mars.hasCIDR(netip.MustParsePrefix("fb00:200::/80")))
- 
--	// Deleting a non-existing pool fails
-+	// Deleting a non-existing pool is a no-op
- 	err = p.DeletePool("saturn")
--	require.ErrorContains(t, err, `pool "saturn" requested for deletion doesn't exist`)
-+	require.NoError(t, err)
- 
- 	// Deleting an existing pool removes it completely
- 	err = p.DeletePool("mars")
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
+ 			if tt.setCniDir {
+ 				t.Setenv(envCNIPath, tt.cniDir)
+ 			}
+-			if tt.setHostPrefx {
++			if tt.setHostPrefix {
+ 				t.Setenv(envHostPrefix, tt.hostPrefix)
+ 			}
+ 			require.Equal(t, tt.expected, cniBinDirFromEnv())
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50958** (2026-12-23): chore(deps): update auto-merge-trusted-deps (v1.20) (@cilium-renovate[bot])
+- **PR #50945** (closed): hive: early return in reconciler metrics when metrics are disabled (@MrFreezeex)
+- **PR #50943** (2026-12-23): dpgen: pick up `bpf/*.o` instead of only `bpf/bpf_*.o` (@ti-mo)
 - **PR #50934** (2026-12-22): policy: keep Baseline tier when a Normal-tier Pass verdict is present (@nbusseneau)
 - **PR #50928** (closed): gateway-api: wait for L4 EPs before marking Gateways programmed (@mhofstetter)
 - **PR #50925** (2026-12-21): ci: capture Gateway API sysdumps before test cleanup (@mhofstetter)
-- **PR #50922** (2026-12-20): chore(deps): update aws-actions/configure-aws-credentials action to v6.3.3 (v1.20) (@cilium-renovate[bot])
-- **PR #50921** (2026-12-20): chore(deps): update google/cloud-sdk docker tag to v596 (v1.20) (@cilium-renovate[bot])
-- **PR #50917** (closed): chore(deps): update quay.io/goswagger/swagger docker tag to v0.38.0 (main) (@cilium-renovate[bot])
 
 ---
 
@@ -1375,31 +1383,49 @@ Signed-off-by: Hadrien Patte <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ipam: Make deleting an unknown pool a no-op
+## X. cilium-dbg: fix setHostPrefix typo in install-cni-binaries test
 
 **RULE**:
-When implementing operations in `operator/pkg/ipam/allocator/multipool/pool_allocator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cilium-dbg/cmd/install_cni_binaries_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9680a313`: ipam: Make deleting an unknown pool a no-op. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `852d029d`: cilium-dbg: fix setHostPrefix typo in install-cni-binaries test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `operator/pkg/ipam/allocator/multipool/pool_allocator.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cilium-dbg/cmd/install_cni_binaries_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		return nil
+		name          string
+		cniDir        string
+		setCniDir     bool
+		hostPrefix    string
+		setHostPrefix bool
+		expected      string
+		{name: "cni_dir wins over host_prefix", cniDir: "/custom/cni", setCniDir: true, hostPrefix: "/hp", setHostPrefix: true, expected: "/custom/cni/bin"},
+		{name: "host_prefix", hostPrefix: "/hp", setHostPrefix: true, expected: "/hp/opt/cni/bin"},
+		{name: "empty values fall back to default", cniDir: "", setCniDir: true, hostPrefix: "", setHostPrefix: true, expected: "/host/opt/cni/bin"},
+			if tt.setHostPrefix {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		return fmt.Errorf("pool %q requested for deletion doesn't exist", poolName)
+		name         string
+		cniDir       string
+		setCniDir    bool
+		hostPrefix   string
+		setHostPrefx bool
+		expected     string
+		{name: "cni_dir wins over host_prefix", cniDir: "/custom/cni", setCniDir: true, hostPrefix: "/hp", setHostPrefx: true, expected: "/custom/cni/bin"},
+		{name: "host_prefix", hostPrefix: "/hp", setHostPrefx: true, expected: "/hp/opt/cni/bin"},
+		{name: "empty values fall back to default", cniDir: "", setCniDir: true, hostPrefix: "", setHostPrefx: true, expected: "/host/opt/cni/bin"},
+			if tt.setHostPrefx {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9680a313` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `852d029d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

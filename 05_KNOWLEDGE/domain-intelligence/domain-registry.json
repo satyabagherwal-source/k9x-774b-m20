@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T04:21:29.042Z",
+  "last_updated": "2026-12-24T04:32:46.544Z",
   "total_records": 4720,
   "domains": {
     "A": {
@@ -10463,8 +10463,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "ffcd43b55896b8e18427a7edd3f921a574b0cd7578898244d4b6079bd2cb6007",
-      "created_at": "2026-12-23T21:32:22.898Z"
+      "content_hash": "8f4e62bb4e91e1a30209295f4f25ad2d460567c751051ade9f31e2883382917f",
+      "created_at": "2026-12-24T04:32:39.863Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -10481,8 +10481,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "b8592776eb17f490195a4f4becb805f80f06c6ac9497bd42d6a5f8b3f61038c4",
-      "created_at": "2026-12-23T21:33:09.258Z"
+      "content_hash": "9fcb176d05da6f2f10126ac1594130fc8f1291b6b5351604177f33fe0ec5cda1",
+      "created_at": "2026-12-24T04:32:46.544Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -13553,8 +13553,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-0.6B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-0-6b-research-knowledge-intelligence-qwen-qwen3-0-6b-core-invarian.md",
       "repository": "Qwen/Qwen3-0.6B",
-      "content_hash": "b7a5ccd53e57a4cb00d937efdd71a203cc8c56e48be8c6d3c999e7fc71c3d459",
-      "created_at": "2026-12-19T06:31:19.797Z"
+      "content_hash": "7e1d4ed6be27425152120cfe633f30850ac115ec8eac14bec91cc587282c0a51",
+      "created_at": "2026-12-24T04:32:24.727Z"
     },
     "DOM-D-7BD861BF": {
       "record_id": "DOM-D-7BD861BF",
@@ -13604,8 +13604,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-0.6b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-0-6b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-0-6b-.md",
       "repository": "hf-qwen-qwen3-0.6b-learnings",
-      "content_hash": "9e2551b3fc4778d8cfa1c74e92900dbcd9cfc0ca4be9c78d12ca523a1dab2ac0",
-      "created_at": "2026-12-19T06:31:37.021Z"
+      "content_hash": "32299650e189ed6a431e67bf64ff451ba00becd35a4b97078ec972360a8b69b2",
+      "created_at": "2026-12-24T04:32:45.112Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotronlabs-re-use-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotronlabs-re-use-core-invariant",
@@ -23698,8 +23698,8 @@
       "title": "Architecture Intelligence: Nasiko-Labs/nasiko Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nasiko-labs-nasiko-architecture-intelligence-nasiko-labs-nasiko-core-invariants.md",
       "repository": "Nasiko-Labs/nasiko",
-      "content_hash": "f6f90abe50cdb5316693fcd5d0fd79c44ad5f24874c0f2d9f0b5d0a2255e5418",
-      "created_at": "2026-12-23T13:05:46.671Z"
+      "content_hash": "1891cab6ba2d043fef223d11f39620d4a67b49922fe67c6ab7c3b84129360b36",
+      "created_at": "2026-12-24T04:32:29.167Z"
     },
     "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants",
@@ -23707,8 +23707,8 @@
       "title": "Architecture Intelligence: nasiko-labs-nasiko-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nasiko-labs-nasiko-learnings-architecture-intelligence-nasiko-labs-nasiko-learni.md",
       "repository": "nasiko-labs-nasiko-learnings",
-      "content_hash": "c9978e594e178bb12ee1ae4fc03257a6e60b2f6325f26a967415241f6ab55300",
-      "created_at": "2026-12-23T13:05:59.068Z"
+      "content_hash": "3eaca327c80e54965725bd58fd4870ca0ad5f47fade4e583543bb4e992b60b00",
+      "created_at": "2026-12-24T04:32:44.103Z"
     },
     "domain_intelligence-architecture-intelligence-vi-websocat-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vi-websocat-core-invariants",

@@ -21530,3 +21530,6 @@ Every entry in this ledger must capture:
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `338caa96` | Multi-dimensional audit evidence | 2026-12-24T04:04:39.533Z |
 | `learn-dom-d-560f8f26` | `project://dosco-graphjin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dosco-graphjin-learnings.md` | 2026-12-24T04:05:27.004Z |
 | `learn-huggingface-baai-bge-m3` | `https://huggingface.co/BAAI/bge-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-24T04:21:13.366Z |
+| `learn-huggingface-qwen-qwen3-0-6b` | `https://huggingface.co/Qwen/Qwen3-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-24T04:32:24.356Z |
+| `learn-github-nasiko-labs-nasiko` | `https://github.com/Nasiko-Labs/nasiko` | `00e7c47b` | Multi-dimensional audit evidence | 2026-12-24T04:32:28.477Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `c3a409a6` | Multi-dimensional audit evidence | 2026-12-24T04:32:39.217Z |

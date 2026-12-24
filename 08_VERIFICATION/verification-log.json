@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-JY3A",
-    "timestamp": "2026-12-22T06:52:43.222Z",
-    "repository": "KRAFTON/Raon-1-mini-preview",
-    "learningId": "learn-huggingface-krafton-raon-1-mini-preview",
-    "contentHash": "ab181b752411e91c662779454a47ada536ac8c424d2bc5e2c3116e8aea6f0bdb",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-K469",
-    "timestamp": "2026-12-22T06:52:51.105Z",
-    "repository": "duongductrong/Snapzy",
-    "learningId": "learn-github-duongductrong-snapzy",
-    "contentHash": "f4396e5c84ed6550c226c622520f0a05a8a3c0281a09a4f96415d74dda2c00b9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-K592",
-    "timestamp": "2026-12-22T06:52:52.502Z",
-    "repository": "fabio-rovai/open-ontologies",
-    "learningId": "learn-github-fabio-rovai-open-ontologies",
-    "contentHash": "d54e7ae648051f87813298538a0c9a7a5a399bd2a50998fb6b94d07172f32820",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-KA3U",
     "timestamp": "2026-12-22T06:52:58.794Z",
     "repository": "paradedb/paradedb",
@@ -7492,6 +7447,51 @@
     "contentHash": "0c8eefc44e9447157ec628727f3252bda590d5e77ea6f57e4e2ae56edafedc4e",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-F7DS",
+    "timestamp": "2026-12-24T04:32:24.352Z",
+    "repository": "Qwen/Qwen3-0.6B",
+    "learningId": "learn-huggingface-qwen-qwen3-0-6b",
+    "contentHash": "37bc0f4d637abed104d57ac4f97c5aab5b0edd01a9a067d40d8636b2329fa5cd",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-FAK9",
+    "timestamp": "2026-12-24T04:32:28.473Z",
+    "repository": "Nasiko-Labs/nasiko",
+    "learningId": "learn-github-nasiko-labs-nasiko",
+    "contentHash": "4823d9a35fb6719c1afa0572a68afdabff824a89c302734a2cb6f1d08da5e940",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-FIUK",
+    "timestamp": "2026-12-24T04:32:39.212Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "55c8cb5870e88ccc9055b5f3952dcacfb9f96cb1696fe8b0e98f01e922cf87da",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

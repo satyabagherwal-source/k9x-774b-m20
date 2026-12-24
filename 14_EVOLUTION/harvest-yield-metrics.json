@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T04:21:13.373Z",
-  "total_cycles_completed": 20172,
-  "total_learnings_persisted": 20172,
-  "total_rules_promoted": 16992,
+  "last_updated": "2026-12-24T04:32:39.222Z",
+  "total_cycles_completed": 20175,
+  "total_learnings_persisted": 20175,
+  "total_rules_promoted": 16994,
   "history": [
-    {
-      "timestamp": "2026-12-23T10:15:27.869Z",
-      "repository": "react/react-native",
-      "learningId": "learn-github-react-react-native",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T10:36:04.443Z",
-      "repository": "nex-agi/Nex-N2.6",
-      "learningId": "learn-huggingface-nex-agi-nex-n2-6",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T10:36:10.941Z",
-      "repository": "rook/rook",
-      "learningId": "learn-github-rook-rook",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T10:56:54.306Z",
       "repository": "maxwell-model/Maxwell-V1-Flash",
@@ -1403,6 +1382,27 @@
       "repository": "BAAI/bge-m3",
       "learningId": "learn-huggingface-baai-bge-m3",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T04:32:24.361Z",
+      "repository": "Qwen/Qwen3-0.6B",
+      "learningId": "learn-huggingface-qwen-qwen3-0-6b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T04:32:28.482Z",
+      "repository": "Nasiko-Labs/nasiko",
+      "learningId": "learn-github-nasiko-labs-nasiko",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T04:32:39.222Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

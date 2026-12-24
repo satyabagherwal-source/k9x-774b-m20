@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T04:21:24.416Z",
-    "lastVerified": "2026-12-24T04:21:24.416Z",
+    "lastChecked": "2026-12-24T04:32:43.049Z",
+    "lastVerified": "2026-12-24T04:32:43.049Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -168,12 +168,12 @@
     "lastVerified": "2026-12-23T16:12:33.945Z"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T03:30:21.265Z",
-    "lastVerified": "2026-12-24T03:30:21.265Z",
+    "lastChecked": "2026-12-24T04:32:35.873Z",
+    "lastVerified": "2026-12-24T04:32:35.873Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -182,7 +182,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "1431f4ea"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1564,14 +1565,14 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-23T21:32:21.240Z",
-    "lastVerified": "2026-12-23T21:32:21.240Z",
+    "lastChecked": "2026-12-24T04:32:37.648Z",
+    "lastVerified": "2026-12-24T04:32:37.648Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "b63cb191125819e001cdb502f66b7fe466f2ee84bcf2cf58e816f9ca1ecdfc02",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 2,
+    "contentHash": "55c8cb5870e88ccc9055b5f3952dcacfb9f96cb1696fe8b0e98f01e922cf87da",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3249,5 +3250,60 @@
     "lastChecked": "2026-12-24T04:21:22.101Z",
     "revisionIdentifier": "7da1d48a",
     "lastVerified": "2026-12-24T04:21:22.101Z"
+  },
+  "nasiko-labs-nasiko": {
+    "name": "Nasiko-Labs/nasiko",
+    "officialUrl": "https://github.com/Nasiko-Labs/nasiko",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-24T04:32:26.909Z",
+    "lastVerified": "2026-12-24T04:32:26.909Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nasiko-labs-nasiko",
+    "contentHash": "4823d9a35fb6719c1afa0572a68afdabff824a89c302734a2cb6f1d08da5e940",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-qwen-qwen3-0.6b": {
+    "name": "Qwen/Qwen3-0.6B",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen3-0.6B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T04:32:23.387Z",
+    "lastVerified": "2026-12-24T04:32:23.387Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen3-0-6b",
+    "contentHash": "37bc0f4d637abed104d57ac4f97c5aab5b0edd01a9a067d40d8636b2329fa5cd",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "builderio-builder": {
+    "name": "builder",
+    "officialUrl": "https://github.com/BuilderIO/builder",
+    "lastChecked": "2026-12-24T04:32:26.096Z",
+    "revisionIdentifier": "9a827f61",
+    "lastVerified": "2026-12-24T04:32:26.097Z"
+  },
+  "go-dev-frame-sponge": {
+    "name": "sponge",
+    "officialUrl": "https://github.com/go-dev-frame/sponge",
+    "lastChecked": "2026-12-24T04:32:28.170Z",
+    "revisionIdentifier": "beef9eec",
+    "lastVerified": "2026-12-24T04:32:28.170Z"
+  },
+  "llphant-llphant": {
+    "name": "LLPhant",
+    "officialUrl": "https://github.com/LLPhant/LLPhant",
+    "lastChecked": "2026-12-24T04:32:33.239Z",
+    "revisionIdentifier": "9f03e7de",
+    "lastVerified": "2026-12-24T04:32:33.239Z"
   }
 }

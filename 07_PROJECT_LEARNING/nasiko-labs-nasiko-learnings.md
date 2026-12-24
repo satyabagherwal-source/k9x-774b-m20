@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md`  
 > **Source**: github ([https://github.com/Nasiko-Labs/nasiko](https://github.com/Nasiko-Labs/nasiko))  
-> **Source Version**: `d5439d88`  
+> **Source Version**: `00e7c47b`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T13:05:43.954Z  
+> **Timestamp**: 2026-12-24T04:32:26.914Z  
 > **Learning ID**: `learn-github-nasiko-labs-nasiko`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Nasiko-Labs/nasiko](https://github.com/Nasiko-Labs/nasiko))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T13:05:43.948Z  
+> **Harvest Timestamp**: 2026-12-24T04:32:26.909Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The Open Runtime for AI Agents
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 11843 stars
+- **Stars / Engagement**: 11842 stars
 
 ---
 
@@ -2251,797 +2251,49 @@ class _Operation:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c9e17a00` (2026-12-18)
-**Commit Message**: feat(ui): regroup Organization settings by job and share one page anatomy
-
-- Settings nav grouped by job: Workspace, AI behavior, Runtime,
-  Integrations, Security, Yours (SettingsGroup in edition.ts; EE and the
-  multi-tenant app place their sections and links in it).
-- Server-set values are a read-only "Set by the server" card naming each
-  env var, not disabled form rows; notes are callouts, not empty rows.
-- One save model: a sticky "Unsaved changes" bar with Save and Discard on
-  General, Flow limits, Registry, Orchestrator, Organization policy and SSO.
-- Switch rows (SettingRow trailing + SettingSwitch): the switch hugs the
-  row's right edge with an On/Off word beside it.
-- Orchestrator: confidence presets as named tiles plus a number field.
-- Budget alerts: page header with its actions, no card nested in a card.
-- A row right above a card's footer drops its hairline, so the footer no
-  longer shows a double border.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+### Incident Patch 1: `31654b9c` (2026-12-22)
+**Commit Message**: fix(ui): keep mock-only code out of live builds; the budget check fails on it (NAS-2136)
 [synced-from-private]
 
-**File**: `ui/shared/app-core/src/edition/edition.ts` (modified, +13/-7)
+**File**: `ui/scripts/check-budgets.ts` (modified, +15/-1)
 ```diff
-@@ -113,13 +113,19 @@ interface ConnectorGranteeKind {
- /** What a Settings section asks of the caller: the creator alone, or any workspace admin (`canManageUsers`). */
- export type SettingsCapability = 'superuser' | 'manage_users'
- 
-+/**
-+ * Organization settings' nav groups, by job, in the order they show: General, AI behavior, Runtime, Integrations,
-+ * Security, then Yours (the caller's own: Secrets and a layer's personal pages).
-+ */
-+export type SettingsGroup = 'general' | 'ai' | 'runtime' | 'integrations' | 'security' | 'personal'
-+
- /** A section a layer adds to Settings' in-page nav (EE: Single sign-on), at `/settings?section=<key>`. */
- export interface SettingsSection {
-   /** A later layer's section with the same key replaces this one, where it stands. */
-   key: string
-   label: string
--  /** Which nav group it sits in; Security sections come before Secrets. */
--  group: 'workspace' | 'security'
-+  /** Which nav group it sits in. */
-+  group: SettingsGroup
-   /** The row it follows in its group (e.g. `general`); the end of the group when absent. */
-   after?: string
-   /** Who may open it, matching its API's gate; `superuser` when absent. */
-@@ -134,21 +140,21 @@ export interface SettingsSection {
-  * A layer's own personal (non-admin) settings row. Unlike
-  * `SettingsSection` — which renders at `/settings?section=<key>`, a page the core redirects every non-admin
-  * away from — this is a plain nav link to the layer's own dedicated route (its own file under `routes/_app/`,
-- * same as the core's Chat context), so every user, admin or not, can reach it. Placed in the Security group,
-- * after Chat context: a data preference, the same bucket as that one, not an Account (UI/auth) one.
-+ * same as the core's Chat context), so every user, admin or not, can reach it. Placed in the Yours group,
-+ * after Secrets: a data preference, not an Account (UI/auth) one.
-  */
- export interface PersonalSettingsLink {
-   key: string
-   label: string
-   /** The layer's own route, e.g. `/settings/<name>` — not `/settings?section=`. */
-   to: string
-   /**
--   * Its nav group: Security (after Secrets) when absent. Workspace puts it after the admin's sections, and shows the
--   * group to a member for it (MT: the Free plan's admin-only Registry and MCP toolkits, which say so).
-+   * Its nav group: Yours (after Secrets) when absent. Another group puts it after that group's sections, and shows
-+   * the group to a member for it (MT: the Free plan's admin-only Registry and MCP toolkits, which say so).
-    * Account puts it in Account settings instead (the account menu's), after Password: the layer's route is then
-    * under `/account/` and renders `SettingsLayout account` (EE: Devices).
-    */
--  group?: 'workspace' | 'security' | 'account'
-+  group?: SettingsGroup | 'account'
-   /**
-    * The link is a full page load, not an in-app move: for a page the server serves as its own document (MT:
-    * `/security`, which has a stricter Content-Security-Policy than the app's).
-```
-
-**File**: `ui/shared/features/src/optimization/TiersPage.tsx` (modified, +3/-2)
-```diff
-@@ -18,11 +18,11 @@ import { PanelError } from '@nasiko/ui/composites/panel'
- import { Alert, AlertDescription } from '@nasiko/ui/primitives/alert'
- import { Button } from '@nasiko/ui/primitives/button'
- import { Input } from '@nasiko/ui/primitives/input'
--import { Switch } from '@nasiko/ui/primitives/switch'
- import {
-   SettingHeading,
-   SettingRow,
-   SettingRows,
-+  SettingSwitch,
- } from '@nasiko/features/settings/components/SettingRow'
- import { ApiError } from '@nasiko/data-access/client'
- import { tiersQuery, useSaveTiers } from './api'
-@@ -376,6 +376,7 @@ function TiersForm({
-         }}
-         last={
-           <SettingRow
-+            trailing
-             htmlFor={`${id}-compress`}
-             label={c.compressHistory}
-             hint={compressHint}
-@@ -385,7 +386,7 @@ function TiersForm({
-               control={form.control}
-               name="compress_history"
-               render={({ field }) => (
--                <Switch
-+                <SettingSwitch
-                   id={`${id}-compress`}
-                   checked={field.value}
-                   onCheckedChange={field.onChange}
-```
-
-**File**: `ui/shared/features/src/settings/SettingsLayout.tsx` (modified, +64/-61)
-```diff
-@@ -3,16 +3,16 @@
-  * panel (`SidebarPanel`: one sidebar, never two side by side); with the sidebar collapsed they fall back as Chat's
-  * rail does: the same nav in a full-height column beside the rail from 1024 px, a sheet opened from above the page
-  * below that. The page scrolls in its own column (the shell fills the viewport on /settings, as on /chat). The rows
-- * are nasiko-cloud-rs (`origin/development` a4853db4) `ui/oss/app/navigation.js` `MODULE_NAVS.settings` plus
-- * the EE layer's `nav-ext-ee.js`:
-- * - Workspace: General, (EE: Orchestrator), Flow limits, Optimization tiers (`/settings/optimization-tiers`), Registry.
-- *   `/settings?section=` for the sections of the one form.
-- * - Security: (EE: Single sign-on), Secrets (`/settings/secrets`), then a layer's `personalSettingsLinks` (its own
-- *   routes), each listed once its own `available` check, when it has one, answers true.
-- * A layer's rows come from the `settingsSections` slot, placed after the row they name. Each section is listed to
-- * whoever its API lets in (`CORE_REQUIRES`, a layer section's `requires`): an admin sees General, Flow limits and
-- * Registry, the creator every section too, a member Secrets only. A `personalSettingsLinks` row with `group: 'workspace'` sits
-- * in Workspace, after those sections, and shows the group to a member too. This is the sidebar's Organization → Settings.
-+ * are grouped by job (`SettingsGroup`, in `GROUPS` order), each group listed once it has a row the caller may open:
-+ * - Workspace: General, (EE: License). AI behavior: (EE: Orchestrator, Organization policy, Content guardrails, Memory
-+ *   recall). Runtime: Flow limits, Optimization tiers (`/settings/optimization-tiers`). Integrations: Registry, MCP
-+ *   toolkits, (EE: Budget alerts). Security: (EE: Single sign-on). Yours: Secrets (`/settings/secrets`), then a
-+ *   layer's personal pages (EE: Memory). `/settings?section=` for the sections of the one form.
-+ * A layer's sections come from the `settingsSections` slot, placed after the row they name (else at their group's
-+ * end); a layer's `personalSettingsLinks` (its own routes) close their group, each listed once its own `available`
-+ * check, when it has one, answers true. Each section is listed to whoever its API lets in (`CORE_REQUIRES`, a layer
-+ * section's `requires`): an admin sees the core's sections, the creator every section too, a member Secrets and
-+ * their own links only. This is the sidebar's Organization → Settings.
-  * With `account`, the same layout holds the account's own settings (the account menu's Settings): Appearance
-  * (`/account/appearance`; the lab's, this browser's mode and theme) and Password (`/account/password`; Change
-  * password), then a layer's `personalSettingsLinks` rows with `group: 'account'` (EE: Devices). Optimization moved to
-@@ -23,7 +23,7 @@ import { Link, useRouterState } from '@tanstack/react-router'
- import { PanelLeft, Settings } from 'lucide-react'
- import { useState, type ReactNode } from 'react'
- import { useSlots } from '@nasiko/app-core/edition/edition-context'
--import type { SettingsSection } from '@nasiko/app-core/edition/edition'
-+import type { SettingsGroup, SettingsSection } from '@nasiko/app-core/edition/edition'
- import { ACTIVE_ROW, ROW } from '@nasiko/app-core/shell/rowStyles'
- import { SidebarPanel } from '@nasiko/app-core/shell/SidebarPanel'
- import { TopBar } from '@nasiko/app-core/shell/TopBar'
-@@ -41,7 +41,7 @@ import { useMediaQuery } from '@nasiko/ui/lib/useMediaQuery'
- import { cn } from '@nasiko/ui/lib/utils'
- import { copy } from './copy'
- import { hasCapability } from './logic'
--import { CORE_REQUIRES, CORE_SECTIONS } from './search'
-+import { CORE_GROUP, CORE_REQUIRES, CORE_SECTIONS } from './search'
- 
- interface Row {
-   key: string
-@@ -51,13 +51,24 @@ interface Row {
-   to: string
-   section?: string
-   reloadDocument?: boolean
-+  group?: SettingsGroup
- }
- 
-+/** The nav's groups, in order. */
-+const GROUPS: readonly SettingsGroup[] = [
-+  'general',
-+  'ai',
-+  'runtime',
-+  'integrations',
-+  'security',
-+  'personal',
-+]
-+
- /** `rows` with each layer section inserted after the row it names (or appended). */
- function withLayer(rows: Row[], layer: readonly SettingsSection[]): Row[] {
-   const out = [...rows]
-   for (const s of layer) {
--    const row: Row = { key: s.key, label: s.label, to: '/settings', section: s.key }
-+    const row: Row = { key: s.key, label: s.label, to: '/settings', section: s.key, group: s.group }
-     const at = s.after ? out.findIndex((r) => r.key === s.after) : -1
-     if (at < 0) out.push(row)
-     else out.splice(at + 1, 0, row)
-@@ -88,11 +99,11 @@ export function SettingsLayout({
-     ),
+@@ -1,6 +1,7 @@
+ // Bundle budgets (plan §2, §8 Phase 4), from the Vite manifest, gzipped: the shell (the entry and its static
+ // imports, what every page loads first) ≤ 200 KB JS and ≤ 40 KB CSS; every lazily loaded chunk ≤ 120 KB.
+-// The mock worker (MSW + seed) only loads in mock mode and is reported, not budgeted.
++// The mock worker (MSW + seed) only loads in mock mode and is reported, not budgeted; in a live build (the
++// dist/nasiko-spa.json the build writes says `"apiMode": "live"`) it must not be there at all.
+ // An edition may raise its own limits in `<app>/budgets.json` ({"shellJs": 205}, KB), next to its dist/.
+ // Usage: node scripts/check-budgets.ts [dist…]   (default: every edition's dist/, scripts/editions.ts)
+ import { existsSync, readdirSync, readFileSync } from 'node:fs'
+@@ -42,6 +43,10 @@ export function check(dist: string, log: (line: string) => void = console.log):
+     : {}
+   for (const [k, kb] of Object.entries(limits))
+     if (k in budget) budget[k as keyof typeof BUDGET] = kb * KB
++  const spaFile = join(dist, 'nasiko-spa.json')
++  const live =
++    existsSync(spaFile) &&
++    (JSON.parse(readFileSync(spaFile, 'utf8')) as { apiMode?: string }).apiMode === 'live'
+   let ok = true
+   const report = (label: string, size: number, max: number | null) => {
+     const over = max !== null && size > max
+@@ -82,6 +87,15 @@ export function check(dist: string, log: (line: string) => void = console.log):
+     if (i < 8 || (c.max !== null && c.size > c.max)) report(c.file, c.size, c.max)
    })
-   const links = personalSettingsLinks.filter((l, i) => !l.available || linkChecks[i]?.data === true)
--  // Every user's own, like Secrets — never gated by a capability (personalSettingsLinks is a plain nav link to the layer's
--  // own route, not a `/settings?section=` page).
--  const link
-```
-
-**File**: `ui/shared/features/src/settings/SettingsPage.test.tsx` (modified, +28/-12)
-```diff
-@@ -27,16 +27,18 @@ describe('Settings: workspace sections (plans/feat-settings.md §1.1)', () => {
-     await userEvent.click(within(main).getByRole('link', { name: 'Settings' }))
-     await waitFor(() => expect(router.state.location.pathname).toBe('/settings'))
-     expect(await screen.findByRole('heading', { level: 1, name: 'General' }, T)).toBeInTheDocument()
--    // The models and default provider are the server's, shown read-only, each under its own label: no field to edit.
-+    // The models and default provider are the server's, shown read-only in one block, each beside the variable that
-+    // sets it: no field to edit.
-     await screen.findByText(copy.running.orchestrator_model.label, {}, T)
--    for (const [label, value] of [
--      [copy.running.orchestrator_model.label, 'gpt-4o-mini'],
--      [copy.running.router_model.label, 'gpt-4.1-mini'],
--      [copy.running.default_provider.label, 'openai'],
-+    expect(screen.getByRole('region', { name: copy.running.title })).toBeInTheDocument()
-+    for (const [label, value, source] of [
-+      [copy.running.orchestrator_model.label, 'gpt-4o-mini', 'OPENAI_MODEL'],
-+      [copy.running.router_model.label, 'gpt-4.1-mini', 'ROUTER_MODEL'],
-+      [copy.running.default_provider.label, 'openai', 'DEFAULT_PROVIDER'],
-     ]) {
-       const row = within(rowOf(label))
-       expect(row.getByText(value)).toBeInTheDocument()
--      expect(row.getByText(copy.running.setByServer)).toBeInTheDocument()
-+      expect(row.getByText(source)).toBeInTheDocument()
-     }
-     expect(screen.queryByRole('textbox', { name: /model/i })).not.toBeInTheDocument()
-     expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
-@@ -55,6 +57,10 @@ describe('Settings: workspace sections (plans/feat-settings.md §1.1)', () => {
-       'MCP toolkits',
-       'Secrets',
-     ])
-+    // Grouped by job; OSS has no AI behavior or Security section of its own.
-+    expect(
-+      [...nav.querySelectorAll('[data-sidebar="group-label"]')].map((l) => l.textContent),
-+    ).toEqual(['Workspace', 'Runtime', 'Integrations', 'Yours'])
-     expect(within(nav).getByRole('link', { name: 'General' })).toHaveAttribute(
-       'aria-current',
-       'page',
-@@ -104,15 +110,15 @@ describe('Settings: workspace sections (plans/feat-settings.md §1.1)', () => {
-   it('shows the flow limits the server runs, read-only, with nothing to save', async () => {
-     renderApp('/settings?section=limits')
-     await screen.findByText(copy.running.flow_timeout_secs.label, {}, T)
--    for (const [label, value] of [
--      [copy.running.max_flow_depth.label, '5'],
--      [copy.running.max_flow_fan_out.label, '20'],
--      [copy.running.max_flow_tokens.label, '100,000'],
--      [copy.running.flow_timeout_secs.label, '600'],
-+    for (const [label, value, source] of [
-+      [copy.running.max_flow_depth.label, '5', 'NASIKO_FLOW_MAX_DEPTH'],
-+      [copy.running.max_flow_fan_out.label, '20', 'NASIKO_FLOW_MAX_FAN_OUT'],
-+      [copy.running.max_flow_tokens.label, '100,000', 'NASIKO_FLOW_MAX_TOKENS'],
-+      [copy.running.flow_timeout_secs.label, '600', 'NASIKO_FLOW_TIMEOUT_SECS'],
-     ]) {
-       const row = within(rowOf(label))
-       expect(row.getByText(value)).toBeInTheDocument()
--      expect(row.getByText(copy.running.setByServer)).toBeInTheDocument()
-+      expect(row.getByText(source)).toBeInTheDocument()
-     }
-     expect(screen.queryByRole('spinbutton')).not.toBeInTheDocument()
-     expect(screen.queryByRole('button', { name: copy.save })).not.toBeInTheDocument()
-@@ -154,6 +160,16 @@ describe('Settings: workspace sections (plans/feat-settings.md §1.1)', () => {
-     expect(await screen.findByText(f.registry_url.invalid)).toBeInTheDocument()
-   })
- 
-+  it('shows Save only with an edit waiting, and Discard puts the stored value back', async () => {
-+    renderApp('/settings')
-+    const tabs = await screen.findByLabelText(f.catalog_tabs.label, {}, T)
-+    expect(screen.queryByRole('button', { name: copy.save })).not.toBeInTheDocument()
-+    await userEvent.type(tabs, 'devops')
-+    await userEvent.click(screen.getByRole('button', { name: copy.discard }))
-+    expect(await screen.findByLabelText(f.catalog_tabs.label)).toHaveValue('')
-+    expect(screen.queryByRole('button', { name: copy.save })).not.toBeInTheDocument()
-+  })
-+
-   it('asks before leaving with unsaved edits', async () => {
-     renderApp('/settings')
-     await userEvent.type(await screen.findByLabelText(f.catalog_tabs.label, {}, T), 'devops')
-```
-
-**File**: `ui/shared/features/src/settings/SettingsPage.tsx` (modified, +94/-82)
-```diff
-@@ -18,14 +18,19 @@ import { LeaveGuard } from '@nasiko/app-core/leave-guard'
- import { PageHeader } from '@nasiko/ui/composites/page-header'
- import { PageLoader } from '@nasiko/ui/composites/page-loader'
- import { PanelError } from '@nasiko/ui/composites/panel'
--import { Button } from '@nasiko/ui/primitives/button'
- import { Input } from '@nasiko/ui/primitives/input'
- import { meQuery } from '@nasiko/data-access/auth'
- import { ApiError } from '@nasiko/data-access/client'
- import { useSaveSettings, useSettings } from './api'
- import { BuiltinMcpSection } from './BuiltinMcpSection'
- import { ComposioSection } from './ComposioSection'
--import { SettingRow, SettingRows } from './components/SettingRow'
-+import {
-+  SaveBar,
-+  ServerValues,
-+  SettingNote,
-+  SettingRow,
-+  SettingRows,
-+} from './components/SettingRow'
- import { copy } from './copy'
- import { allowedSections, registryProblem, valuesOf, type SettingsValues } from './logic'
- import { CORE_SECTIONS, type CoreSection, type SettingsSearch } from './search'
-@@ -46,7 +51,18 @@ const FIELDS: Record<CoreSection, Spec[]> = {
-   mcp: [],
- }
- 
--/** What the server runs, shown read-only above each section's fields. */
-+/** The environment variable behind each value the server runs (oss/config/src/lib.rs, llm-router config.rs). */
-+const SOURCE: Record<RunningField, string> = {
-+  orchestrator_model: 'OPENAI_MODEL',
-+  router_model: 'ROUTER_MODEL',
-+  default_provider: 'DEFAULT_PROVIDER',
-+  max_flow_depth: 'NASIKO_FLOW_MAX_DEPTH',
-+  max_flow_fan_out: 'NASIKO_FLOW_MAX_FAN_OUT',
-+  max_flow_tokens: 'NASIKO_FLOW_MAX_TOKENS',
-+  flow_timeout_secs: 'NASIKO_FLOW_TIMEOUT_SECS',
-+}
-+
-+/** What the server runs, shown read-only under each section's fields. */
- const RUNNING: Record<CoreSection, readonly RunningField[]> = {
-   general: ['orchestrator_model', 'router_model', 'default_provider'],
-   limits: ['max_flow_depth', 'max_flow_fan_out', 'max_flow_tokens', 'flow_timeout_secs'],
-@@ -117,6 +133,7 @@ export function SettingsPage({
-             settings={settings.data}
-             section={section}
-             onSaved={() => setSaves((n) => n + 1)}
-+            onDiscard={() => setSaves((n) => n + 1)}
-             onInvalidIn={(s) => setSearch({ section: s === 'general' ? undefined : s })}
-           />
-         )}
-@@ -129,11 +146,14 @@ function SettingsForm({
-   settings,
-   section,
-   onSaved,
-+  onDiscard,
-   onInvalidIn,
- }: {
-   settings: Settings
-   section: CoreSection
-   onSaved: () => void
-+  /** Puts the stored values back (a fresh form, as after a save). */
-+  onDiscard: () => void
-   /** A field outside the open section failed: show its section. */
-   onInvalidIn: (s: CoreSection) => void
- }) {
-@@ -202,62 +222,52 @@ function SettingsForm({
-   }
-   return (
-     <form data-tour="settings-form" onSubmit={(e) => void onSubmit(e)} noValidate>
--      <SettingRows
--        // Flow limits has nothing to edit: no Save there, unless an edit in another section is waiting for one.
--        footer={
--          FIELDS[section].length === 0 && !isDirty ? undefined : (
--            <>
--              {isDirty ? (
--                <span className="mr-auto text-sm text-muted-foreground">{copy.unsaved}</span>
--              ) : null}
--              <Button
--                type="submit"
--                size="sm"
--                className="pointer-coarse:min-h-11"
--                disabled={save.isPending}
-+      {CORE_SECTIONS.map((s) => (
-+        // Every section stays mounted, like the legacy page's panels: hidden ones keep their inputs registered.
-+        <div key={s} hidden={s !== section} className="flex flex-col gap-4">
-+          {FIELDS[s].length ? <SettingRows>{FIELDS[s].map(control)}</SettingRows> : null}
-+          {s === 'general' ? (
-+            <SettingNote title={copy.providerKeys.label}>
-+              {copy.providerKeys.before}
-+              <Link to="/router" className="text-primary-text underline underline-offset-4">
-+                {copy.providerKeys.router}
-+              </Link>
-+              {copy.providerKeys.and}
-+              <Link
-+                to="/settings/secrets"
-+                className="text-primary-text underline underline-offset-4"
-               >
--                {save.isPending ? copy.saving : copy.save}
--              </Button>
--            </>
--          )
--        }
--      >
--        {CORE_SECTIONS.map((s) => (
--          // Every section stays mounted, like the legacy page's panels: hidden ones keep their inputs registered.
--          <div key={s} hidden={s !== section}>
--            {settings.orchestrator_model ? (
--              <RunningRows settings={settings} keys={RUNNING[s]} />
--            ) : s === 'limits' ? (
--              <SettingRow label={copy.sections.limits.label} hint={copy.running.notReported} />
--            ) : null}
--            {FIELDS[s].map(control)}
--            {s === 'general' ? (
--              <SettingRow
--                label={copy.providerKeys.label}
--                hint={
--    
-```
-
-**File**: `ui/shared/features/src/settings/components/SettingRow.tsx` (modified, +185/-10)
-```diff
-@@ -1,12 +1,20 @@
- /**
-- * Settings rows: one hairline card per group of settings, a row per setting with its label and hint on the left and
-- * the control on the right (stacked in a narrow card, or when the control needs the full width), rows divided by
-- * hairlines. A form's Save sits in the card's `footer`. The EE sections use them too, so every Settings page reads
-- * the same.
-+ * The Settings page anatomy, shared by every section (the EE ones too) so each reads the same:
-+ * - `SettingRows`: one hairline card per group of settings, a row (`SettingRow`) per setting with its label and hint on
-+ *   the left and the control on the right (stacked in a narrow card, or when the control needs the full width).
-+ * - `ServerValues`: what the server's environment fixes, read-only, in one block that names each variable once.
-+ * - `SettingNote`: a pointer elsewhere ("keys live on the LLM router"), never a row with an empty control column.
-+ * - `SettingSwitch`: an on/off setting's switch, its state also in words, for a `trailing` row.
-+ * - `SaveBar`: a form's Save, rising from the bottom of the column while there are unsaved changes.
-+ * - `SettingHeading`: a sub-heading between cards in a section (SCIM provisioning, Organization rules).
-  */
--import type { ReactNode } from 'react'
-+import { Info, Server } from 'lucide-react'
-+import type { ComponentProps, ReactNode } from 'react'
-+import { Button } from '@nasiko/ui/primitives/button'
- import { FieldError, FieldLabel } from '@nasiko/ui/primitives/field'
-+import { Switch } from '@nasiko/ui/primitives/switch'
- import { cn } from '@nasiko/ui/lib/utils'
-+import { copy } from '../copy'
- 
- /** The card: the query target for its rows' two-column switch. */
- export function SettingRows({
-@@ -16,7 +24,7 @@ export function SettingRows({
-   className,
- }: {
-   children: ReactNode
--  /** The card's action bar (a form's Save), on a muted strip under the rows. */
-+  /** The card's action bar, on a muted strip under the rows (a Settings form's Save is the `SaveBar` instead). */
-   footer?: ReactNode
-   /**
-    * Keep the action bar at the bottom of the viewport while the card is on screen (the Optimization page's unsaved
-@@ -36,6 +44,7 @@ export function SettingRows({
-       {children}
-       {footer ? (
-         <div
-+          data-setting-footer
-           className={cn(
-             'flex flex-wrap items-center justify-end gap-3 border-t border-border px-5 py-3',
-             stickyFooter ? 'sticky bottom-0 z-10 bg-muted' : 'bg-muted/40',
-@@ -55,6 +64,7 @@ export function SettingRow({
-   hintId,
-   error,
-   stacked = false,
-+  trailing = false,
-   children,
- }: {
-   /** The control's id; omit for a row with no control (a note). */
-@@ -66,14 +76,25 @@ export function SettingRow({
-   error?: string
-   /** The control goes under the label at full width (choice grids). */
-   stacked?: boolean
-+  /**
-+   * The control is small (a switch): it hugs the row's right edge at every width and the words keep the rest, instead
-+   * of floating in a 20rem column far from what it changes.
-+   */
-+  trailing?: boolean
-   children?: ReactNode
- }) {
-   return (
-     <div
-       className={cn(
--        // Hairlines between rows; a row last in its parent (the card, or a section wrapper) has none.
--        'grid gap-3 border-b border-border px-5 py-5 last:border-b-0',
--        !stacked && '@[640px]:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] @[640px]:gap-10',
-+        // Hairlines between rows; a row last in its parent (the card, or a section wrapper) has none, and neither has the
-+        // row right above the card's footer, which draws its own top border.
-+        'grid gap-3 border-b border-border px-5 py-5 last:border-b-0 [&:has(+[data-setting-footer])]:border-b-0',
-+        // Two columns only with a control: a row without one keeps the card's whole width for its words.
-+        !stacked &&
-+          children &&
-+          (trailing
-+            ? 'grid-cols-[minmax(0,1fr)_auto] gap-6'
-+            : '@[640px]:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] @[640px]:gap-10'),
-         stacked && 'gap-4',
-       )}
-     >
-@@ -92,7 +113,7 @@ export function SettingRow({
-         ) : null}
-       </div>
-       {children ? (
--        <div className={cn('min-w-0', !stacked && 'self-center')}>
-+        <div className={cn('min-w-0', !stacked && 'self-center', trailing && 'justify-self-end')}>
-           {children}
-           {error ? <FieldError className="mt-1.5">{error}</FieldError> : null}
-         </div>
-@@ -101,6 +122,160 @@ export function SettingRow({
-   )
- }
- 
-+/**
-+ * An on/off setting's switch with its state in words beside it ("On" / "Off"), so the state never rests on the off
-+ * track's pale fill alone. The word is hidden from screen readers: the switch announces its own state.
-+ */
-+export function SettingSwitch({ checked, ...props }: ComponentProps<typeof Switch>) {
-+  return (
-+    <span className="flex items-center gap-2.5">
-+      <span
-+        aria-hidden
-+        className={cn
-```
-
-**File**: `ui/shared/features/src/settings/copy.ts` (modified, +20/-3)
-```diff
-@@ -3,6 +3,7 @@
-  * ui/common/pages/settings-page.js, secrets-page.js and features/secrets-manager.js say it, except where the legacy
-  * copy was wrong about the server (marked).
-  */
-+import type { SettingsGroup } from '@nasiko/app-core/edition/edition'
- import type { SecretNameProblem } from './logic'
- 
- export const copy = {
-@@ -11,13 +12,25 @@ export const copy = {
-   accountTitle: 'Account settings',
-   nav: {
-     label: 'Settings sections',
--    workspace: 'Workspace',
--    security: 'Security',
-+    // By job (SettingsGroup): the order is the layout's.
-+    groups: {
-+      // Not 'General': the group's first row is General.
-+      general: 'Workspace',
-+      ai: 'AI behavior',
-+      runtime: 'Runtime',
-+      integrations: 'Integrations',
-+      security: 'Security',
-+      personal: 'Yours',
-+    } satisfies Record<SettingsGroup, string>,
-     account: 'Account',
-   },
-   save: 'Save changes',
-   saving: 'Saving…',
-   unsaved: 'Unsaved changes',
-+  discard: 'Discard',
-+  // SettingSwitch: a switch's state, in words beside it.
-+  switchOn: 'On',
-+  switchOff: 'Off',
-   saved: 'Settings saved',
-   saveFailed: (reason: string) => `Could not save settings: ${reason}`,
-   loadWhat: 'settings',
-@@ -236,7 +249,11 @@ export const copy = {
-       label: 'Flow timeout (seconds)',
-       hint: 'Wall-clock limit for a whole flow.',
-     },
--    setByServer: 'Set by the server',
-+    // ServerValues' header: said once for the block, not under every value.
-+    title: 'Set by the server',
-+    description:
-+      'These come from the server’s environment variables, so they can’t be changed here.',
-+    setBy: 'Set by',
-     unknown: 'Not reported',
-     notReported: 'This server doesn’t report the limits it runs.',
-   },
-```
-
-**File**: `ui/shared/features/src/settings/search.ts` (modified, +9/-1)
-```diff
-@@ -1,5 +1,5 @@
- import { z } from 'zod/mini'
--import type { SettingsCapability } from '@nasiko/app-core/edition/edition'
-+import type { SettingsCapability, SettingsGroup } from '@nasiko/app-core/edition/edition'
- import { opt } from '@nasiko/ui/lib/search'
- 
- /** The core's workspace sections, in nav order (legacy settings-page.js TABS); a layer adds its own keys. */
-@@ -17,6 +17,14 @@ export const CORE_REQUIRES: Record<CoreSection, SettingsCapability> = {
-   mcp: 'manage_users',
- }
- 
-+/** Each core section's nav group (`SettingsGroup`). */
-+export const CORE_GROUP: Record<CoreSection, SettingsGroup> = {
-+  general: 'general',
-+  limits: 'runtime',
-+  registry: 'integrations',
-+  mcp: 'integrations',
-+}
-+
- /**
-  * `/settings?section=`: a view of the page, replaced, not pushed. Any short string passes, since a layer's section
-  * (EE `sso`) is a key the core doesn't know; the page falls back to General for one nobody serves.
-```
-
----
-
-### Incident Patch 2: `2903b775` (2026-12-21)
-**Commit Message**: feat(ui): one shared list of browser noise for Sentry
-
-Errors that come from the visitor's browser (extensions, Outlook link
-scanners, injected scripts) now have one list, noise.json in the app
-shell's error reporting. scrubEvent drops them first. The web app had
-no such filter, so these reached Sentry from app.nasiko.com and the
-desktop window too.
-
-nasiko-website keeps an exact copy and runs the same drop/keep
-examples, so a rule added here filters the same error on both.
-[synced-from-private]
-
-**File**: `ui/shared/app-shell/src/errorReporting/noise.json` (added, +62/-0)
-```diff
-@@ -0,0 +1,62 @@
-+{
-+  "//": [
-+    "Errors that come from the visitor's browser, not from Nasiko's code: extensions, email link scanners and in-app browsers that inject scripts into the page. Nothing to fix, so they are dropped before they reach Sentry.",
-+    "This file is the one list for every surface: the web app and the desktop app read it here (noise.ts), and nasiko-website keeps an exact copy in site/sentry-noise.js (its scripts/sync-sentry-noise.mjs writes it from this file, and --check tells when it is behind).",
-+    "To add a rule: add it here with why and the Sentry issue it came from, add an example to drop, then run the website's sync script.",
-+    "messages: a rule matches an exception's value or its 'Type: value'; contains is a plain substring, regex a JavaScript regular expression.",
-+    "injectedFilenames: an error whose every stack frame has one of these file names ran from code injected as a string; Nasiko's code always runs from a file.",
-+    "examples: each surface's tests check that every drop example is dropped and every keep example is kept."
-+  ],
-+  "messages": [
-+    {
-+      "contains": "Object Not Found Matching Id:",
-+      "why": "Outlook Safe Links and Microsoft Defender open links in a CefSharp browser whose injected script rejects with this (getsentry/sentry-javascript#3440).",
-+      "seen": "nasiko-website"
-+    },
-+    {
-+      "regex": "^(Can't find variable: CONFIG|CONFIG is not defined)$",
-+      "why": "A Safari extension or an iOS in-app browser injects a script that expects a CONFIG global; Nasiko has none.",
-+      "seen": "nasiko-website"
-+    },
-+    {
-+      "contains": "__firefox__",
-+      "why": "Firefox for iOS injects its reader-mode script into every page; it breaks on its own.",
-+      "seen": "nasiko-website"
-+    },
-+    {
-+      "regex": "runtime\\.sendMessage\\(\\)",
-+      "why": "Safari: an extension's content script messaged its extension after the tab closed or reloaded ('Invalid call to runtime.sendMessage(). Tab not found.').",
-+      "seen": "NASIKO-WEBSITE-F"
-+    },
-+    {
-+      "contains": "Extension context invalidated",
-+      "why": "Chrome: the extension was reloaded or updated under the page.",
-+      "seen": "common in Chrome"
-+    },
-+    {
-+      "contains": "Could not establish connection. Receiving end does not exist",
-+      "why": "Chrome: an extension's content script messaged a listener that is not there.",
-+      "seen": "common in Chrome"
+   log(`     ${lazy.length} lazy chunks checked`)
++  // A live build never starts the mocks, so their chunks only add download size: the loader must sit behind the
++  // build-time literal (app-core/env.ts MOCKS_COMPILED_IN), as app-shell's mount.tsx does.
++  if (live) {
++    const mockChunks = Object.entries(manifest).filter(([key]) => MOCK_ONLY.test(key))
++    for (const [key, c] of mockChunks) {
++      ok = false
++      log(`FAIL mock code in a live build: ${c.file} (${key})`)
 +    }
-+  ],
-+  "injectedFilenames": ["<anonymous>"],
-+  "examples": {
-+    "drop": [
-+      { "type": "UnhandledRejection", "value": "Object Not Found Matching Id:2, MethodName:update, ParamCount:4" },
-+      { "type": "ReferenceError", "value": "Can't find variable: CONFIG" },
-+      { "type": "ReferenceError", "value": "CONFIG is not defined" },
-+      { "type": "TypeError", "value": "undefined is not an object (evaluating 'window.__firefox__.reader')" },
-+      { "type": "Error", "value": "Invalid call to runtime.sendMessage(). Tab not found." },
-+      { "type": "Error", "value": "Extension context invalidated." },
-+      { "type": "Error", "value": "Could not establish connection. Receiving end does not exist." },
-+      { "type": "TypeError", "value": "a is not a function", "frames": ["<anonymous>", "<anonymous>"] }
-+    ],
-+    "keep": [
-+      { "type": "TypeError", "value": "Failed to fetch" },
-+      { "type": "TypeError", "value": "Cannot read properties of undefined (reading 'sendMessage')" },
-+      { "type": "ReferenceError", "value": "CONFIG_URL is not defined" },
-+      { "type": "TypeError", "value": "a is not a function", "frames": ["<anonymous>", "https://app.nasiko.com/assets/index.js"] },
-+      { "type": "TypeError", "value": "a is not a function", "frames": [] }
-+    ]
 +  }
-+}
+   // Two chunks that import each other evaluate one before the other's bindings exist: a CommonJS dep that rolldown
+   // parks in a route chunk which imports `charts` broke every page ("m is not a function"). Any static cycle fails.
+   const cycle = findCycle(manifest)
 ```
-
-**File**: `ui/shared/app-shell/src/errorReporting/noise.test.ts` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+import { describe, expect, it } from 'vitest'
-+import type { ErrorEvent } from '@sentry/react'
-+import { isBrowserNoise, noiseExamples } from './noise'
-+import { scrubEvent } from './scrub'
-+
-+type Example = { type: string; value: string; frames?: string[] }
-+
-+const event = ({ type, value, frames }: Example) =>
-+  ({
-+    exception: {
-+      values: [
-+        { type, value, stacktrace: frames && { frames: frames.map((filename) => ({ filename })) } },
-+      ],
-+    },
-+  }) as unknown as ErrorEvent
-+
-+const label = (e: Example) => `${e.type}: ${e.value}${e.frames ? ` [${e.frames.join(', ')}]` : ''}`
-+
-+describe('browser noise (noise.json, shared with nasiko-website)', () => {
-+  it.each((noiseExamples.drop as Example[]).map((e) => [label(e), e] as const))(
-+    'drops %s',
-+    (_, e) => {
-+      expect(isBrowserNoise(event(e))).toBe(true)
-+    },
-+  )
-+
-+  it.each((noiseExamples.keep as Example[]).map((e) => [label(e), e] as const))(
-+    'keeps %s',
-+    (_, e) => {
-+      expect(isBrowserNoise(event(e))).toBe(false)
-+    },
-+  )
-+
-+  it('matches a plain message event too', () => {
-+    expect(isBrowserNoise({ message: 'Extension context invalidated.' })).toBe(true)
-+    expect(isBrowserNoise({ message: 'Something of ours broke' })).toBe(false)
-+  })
-+
-+  it('is the first thing beforeSend checks', () => {
-+    const noisy = event({
-+      type: 'Error',
-+      value: 'Invalid call to runtime.sendMessage(). Tab not found.',
-+    })
-+    expect(scrubEvent(noisy, { originalException: new Error('x') })).toBeNull()
-+    const ours = event({ type: 'TypeError', value: 'x is undefined' })
-+    expect(scrubEvent(ours, { originalException: new TypeError('x is undefined') })).not.toBeNull()
-+  })
-+})
-```
-
-**File**: `ui/shared/app-shell/src/errorReporting/noise.ts` (added, +42/-0)
-```diff
-@@ -0,0 +1,42 @@
-+import type { ErrorEvent } from '@sentry/react'
-+import noise from './noise.json'
-+
-+/**
-+ * Errors from the visitor's browser rather than from our code (extensions, link scanners, injected scripts), dropped
-+ * before they are sent. The rules live in `noise.json`, the one list every surface uses: nasiko-website keeps a copy
-+ * and runs the same examples, so a rule added here filters the same error on the website too.
-+ */
-+
-+type MessageRule = { contains?: string; regex?: string }
-+
-+const MATCHERS = (noise.messages as MessageRule[]).map((rule) => {
-+  if (rule.regex !== undefined) {
-+    const pattern = new RegExp(rule.regex)
-+    return (text: string) => pattern.test(text)
-+  }
-+  const part = rule.contains ?? ''
-+  return (text: string) => part !== '' && text.includes(part)
-+})
-+const INJECTED = new Set(noise.injectedFilenames)
-+
-+/** True when a message matches one of the rules, as the value alone or as Sentry shows it ("Type: value"). */
-+export function isNoiseMessage(type: string | undefined, value: string | undefined): boolean {
-+  const texts = [value ?? '', type && value ? `${type}: ${value}` : ''].filter(Boolean)
-+  return texts.some((text) => MATCHERS.some((matches) => matches(text)))
-+}
-+
-+/** True when every frame is injected code. No frames means we can't tell, so the error is kept. */
-+export function isInjected(filenames: (string | undefined)[]): boolean {
-+  return filenames.length > 0 && filenames.every((name) => name !== undefined && INJECTED.has(name))
-+}
-+
-+/** `beforeSend`'s first check: is this event the browser's noise rather than our bug? */
-+export function isBrowserNoise(event: Pick<ErrorEvent, 'exception' | 'message'>): boolean {
-+  const values = event.exception?.values ?? []
-+  if (values.some((v) => isNoiseMessage(v.type, v.value))) return true
-+  if (!values.length && isNoiseMessage(undefined, event.message)) return true
-+  return isInjected(values.flatMap((v) => (v.stacktrace?.frames ?? []).map((f) => f.filename)))
-+}
-+
-+/** The shared examples, for this package's tests. */
-+export const noiseExamples = noise.examples
-```
-
-**File**: `ui/shared/app-shell/src/errorReporting/scrub.ts` (modified, +3/-1)
-```diff
-@@ -1,5 +1,6 @@
- import type { BrowserOptions, Breadcrumb, ErrorEvent } from '@sentry/react'
- import { ApiError, isAbortError, isTimeoutError } from '@nasiko/data-access/client'
-+import { isBrowserNoise } from './noise'
- 
- /**
-  * What a report may say, applied in the browser before anything is sent. The server's tunnel can't read a compressed
-@@ -96,11 +97,12 @@ function scrubRequest(event: ErrorEvent): ErrorEvent {
-   }
- }
- 
--/** `beforeSend`: drop expected failures, scrub the rest. */
-+/** `beforeSend`: drop the browser's noise (noise.ts) and expected failures, scrub the rest. */
- export function scrubEvent(
-   event: ErrorEvent,
-   hint: { originalException?: unknown },
- ): ErrorEvent | null {
-+  if (isBrowserNoise(event)) return null
-   if (isExpectedFailure(hint.originalException)) return null
-   return scrubRequest(event)
- }
-```
-
----
-
-### Incident Patch 3: `dda6e8e5` (2026-12-18)
-**Commit Message**: Merge pull request #1453 from Nasiko-Labs/aditi/org-settings-ux
-
-feat(ui): regroup Organization settings by job and share one page anatomy
-[synced-from-private]
-
-
 
 #### Recent Merged Pull Requests:
 - **PR #410** (closed): test(mcp): align permission round trip with current gateway contracts (@Sharathvc23)
@@ -3069,46 +2321,42 @@ feat(ui): regroup Organization settings by job and share one page anatomy
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): regroup Organization settings by job and share one page anatomy
+## X. ui): keep mock-only code out of live builds; the budget check fails on it (NAS-2
 
 **RULE**:
-When implementing operations in `ui/shared/app-core/src/edition/edition.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Nasiko-Labs/nasiko. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ui/scripts/check-budgets.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Nasiko-Labs/nasiko. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c9e17a00`: ui): regroup Organization settings by job and share one page anatomy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `31654b9c`: ui): keep mock-only code out of live builds; the budget check fails on it (NAS-2136). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/shared/app-core/src/edition/edition.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/scripts/check-budgets.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/**
- * Organization settings' nav groups, by job, in the order they show: General, AI behavior, Runtime, Integrations,
- * Security, then Yours (the caller's own: Secrets and a layer's personal pages).
- */
-export type SettingsGroup = 'general' | 'ai' | 'runtime' | 'integrations' | 'security' | 'personal'
-
-  /** Which nav group it sits in. */
-  group: SettingsGroup
- * same as the core's Chat context), so every user, admin or not, can reach it. Placed in the Yours group,
- * after Secrets: a data preference, not an Account (UI/auth) one.
-   * Its nav group: Yours (after Secrets) when absent. Another group puts it after that group's sections, and shows
-   * the group to a member for it (MT: the Free plan's admin-only Registry and MCP toolkits, which say so).
-  group?: SettingsGroup | 'account'
+// The mock worker (MSW + seed) only loads in mock mode and is reported, not budgeted; in a live build (the
+// dist/nasiko-spa.json the build writes says `"apiMode": "live"`) it must not be there at all.
+  const spaFile = join(dist, 'nasiko-spa.json')
+  const live =
+    existsSync(spaFile) &&
+    (JSON.parse(readFileSync(spaFile, 'utf8')) as { apiMode?: string }).apiMode === 'live'
+  // A live build never starts the mocks, so their chunks only add download size: the loader must sit behind the
+  // build-time literal (app-core/env.ts MOCKS_COMPILED_IN), as app-shell's mount.tsx does.
+  if (live) {
+    const mockChunks = Object.entries(manifest).filter(([key]) => MOCK_ONLY.test(key))
+    for (const [key, c] of mockChunks) {
+      ok = false
+      log(`FAIL mock code in a live build: ${c.file} (${key})`)
+    }
+  }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  /** Which nav group it sits in; Security sections come before Secrets. */
-  group: 'workspace' | 'security'
- * same as the core's Chat context), so every user, admin or not, can reach it. Placed in the Security group,
- * after Chat context: a data preference, the same bucket as that one, not an Account (UI/auth) one.
-   * Its nav group: Security (after Secrets) when absent. Workspace puts it after the admin's sections, and shows the
-   * group to a member for it (MT: the Free plan's admin-only Registry and MCP toolkits, which say so).
-  group?: 'workspace' | 'security' | 'account'
+// The mock worker (MSW + seed) only loads in mock mode and is reported, not budgeted.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c9e17a00` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `31654b9c` are properly handled with clean fallback behavior.

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T04:21:29.347Z",
+  "last_updated": "2026-12-24T04:32:46.803Z",
   "total_verified_learnings": 9400,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40359,
+  "total_items": 40365,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "efda76f2",
-      "content_hash": "ffcd43b55896b8e18427a7edd3f921a574b0cd7578898244d4b6079bd2cb6007",
+      "source_version": "c3a409a6",
+      "content_hash": "8f4e62bb4e91e1a30209295f4f25ad2d460567c751051ade9f31e2883382917f",
       "domain_letter": "B",
-      "persisted_at": "2026-12-23T21:32:22.898Z"
+      "persisted_at": "2026-12-24T04:32:39.863Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "633123f1",
-      "content_hash": "025ab1c719d574d9d0ef259d9c9ada45b615b731cf6a436b0ca0f13a48871b2a",
+      "source_version": "c3a409a6",
+      "content_hash": "377ee3114bdc611ad9bd5abe6ad183b0138104d0058f3e7d344d1d81dc4846df",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T12:22:58.970Z"
+      "persisted_at": "2026-12-24T04:32:40.194Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "b8592776eb17f490195a4f4becb805f80f06c6ac9497bd42d6a5f8b3f61038c4",
+      "content_hash": "9fcb176d05da6f2f10126ac1594130fc8f1291b6b5351604177f33fe0ec5cda1",
       "domain_letter": "B",
-      "persisted_at": "2026-12-23T21:33:09.258Z"
+      "persisted_at": "2026-12-24T04:32:46.544Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "2ba70507989d85c6b2f1e53fd7aaa0800bda7881905ec79c5e7516aa3229f2dd",
+      "content_hash": "c1c2f8bfbd6e2d2b7562b98479fcf596f00f5dcbe1b3daa80f440712fd151e9f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T03:50:40.858Z"
+      "persisted_at": "2026-12-24T04:32:46.803Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -215514,8 +215514,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "efda76f2",
-      "content_hash": "b63cb191125819e001cdb502f66b7fe466f2ee84bcf2cf58e816f9ca1ecdfc02",
+      "source_version": "c3a409a6",
+      "content_hash": "55c8cb5870e88ccc9055b5f3952dcacfb9f96cb1696fe8b0e98f01e922cf87da",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215948,6 +215948,11 @@
           "number": 15620,
           "title": "pick up `bpf/*.o` instead of only `bpf/bpf_*.o`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15715,
+          "title": "fix setHostPrefix typo in install-cni-binaries test",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215955,7 +215960,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T21:32:21.839Z",
+      "verified_at": "2026-12-24T04:32:38.783Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220302,7 +220307,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-0.6B",
       "source_version": "hf-qwen-qwen3-0.6b",
-      "content_hash": "9e3ee42f5bd838de21cdcc6ce5dbf992f9e5f19dc68102aceb63bb8a88031066",
+      "content_hash": "37bc0f4d637abed104d57ac4f97c5aab5b0edd01a9a067d40d8636b2329fa5cd",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md",
       "promoted_rules": [
@@ -220327,7 +220332,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T06:31:18.860Z",
+      "verified_at": "2026-12-24T04:32:23.918Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220344,9 +220349,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-0.6B Core Invariants",
       "repository": "Qwen/Qwen3-0.6B",
       "source_version": "hf-qwen-qwen3-0.6b",
-      "content_hash": "b7a5ccd53e57a4cb00d937efdd71a203cc8c56e48be8c6d3c999e7fc71c3d459",
+      "content_hash": "7e1d4ed6be27425152120cfe633f30850ac115ec8eac14bec91cc587282c0a51",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T06:31:19.797Z"
+      "persisted_at": "2026-12-24T04:32:24.727Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-0-6b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-0-6b-learnings-core-invariants",
@@ -220356,9 +220361,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-0.6b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-0.6b-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e2551b3fc4778d8cfa1c74e92900dbcd9cfc0ca4be9c78d12ca523a1dab2ac0",
+      "content_hash": "32299650e189ed6a431e67bf64ff451ba00becd35a4b97078ec972360a8b69b2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T06:31:37.021Z"
+      "persisted_at": "2026-12-24T04:32:45.112Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
@@ -265617,8 +265622,8 @@
       "slug": "nasiko-labs-nasiko",
       "platform": "github",
       "source_url": "https://github.com/Nasiko-Labs/nasiko",
-      "source_version": "d5439d88",
-      "content_hash": "fe610e1113c23dd5b173d3ced423843c6a904cadbea766e14bed74ac9994ff28",
+      "source_version": "00e7c47b",
+      "content_hash": "4823d9a35fb6719c1afa0572a68afdabff824a89c302734a2cb6f1d08da5e940",
       "dossier_path": "07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md",
       "promoted_rules": [
@@ -265681,6 +265686,11 @@
           "number": 15622,
           "title": "regroup Organization settings by job and share one page anatomy",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15714,
+          "title": "keep mock-only code out of live builds; the budget check fails on it (NAS-2",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -265688,7 +265698,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T13:05:45.324Z",
+      "verified_at": "2026-12-24T04:32:28.038Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265730,10 +265740,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nasiko-labs-nasiko-architecture-intelligence-nasiko-labs-nasiko-core-invariants.md",
       "title": "Architecture Intelligence: Nasiko-Labs/nasiko Core Invariants",
       "repository": "Nasiko-Labs/nasiko",
-      "source_version": "d5439d88",
-      "content_hash": "f6f90abe50cdb5316693fcd5d0fd79c44ad5f24874c0f2d9f0b5d0a2255e5418",
+      "source_version": "00e7c47b",
+      "content_hash": "1891cab6ba2d043fef223d11f39620d4a67b49922fe67c6ab7c3b84129360b36",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T13:05:46.671Z"
+      "persisted_at": "2026-12-24T04:32:29.167Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nasiko-labs-nasiko": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nasiko-labs-nasiko",
@@ -265742,10 +265752,10 @@
       "relative_path": "08_VERIFICATION/nasiko-labs-nasiko-verification-protocol-empirical-defect-shield-for-nasiko-labs.md",
       "title": "Verification Protocol: Empirical Defect Shield for Nasiko-Labs/nasiko",
       "repository": "Nasiko-Labs/nasiko",
-      "source_version": "d5439d88",
-      "content_hash": "9cde0de63630f0ed6370ba778ba7c1317bfd3bec9963181ca73ec11e3bc06e09",
+      "source_version": "00e7c47b",
+      "content_hash": "58ae99f149b660d8ba54688166acaf1a78e8c90f9c6151a8faa1b56b7ce0513f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T13:05:47.090Z"
+      "persisted_at": "2026-12-24T04:32:29.513Z"
     },
     "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants",
@@ -265755,9 +265765,9 @@
       "title": "Architecture Intelligence: nasiko-labs-nasiko-learnings Core Invariants",
       "repository": "nasiko-labs-nasiko-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9978e594e178bb12ee1ae4fc03257a6e60b2f6325f26a967415241f6ab55300",
+      "content_hash": "3eaca327c80e54965725bd58fd4870ca0ad5f47fade4e583543bb4e992b60b00",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T13:05:59.068Z"
+      "persisted_at": "2026-12-24T04:32:44.103Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nasiko-labs-nasiko-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nasiko-labs-nasiko-learnings",
@@ -265767,9 +265777,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nasiko-labs-nasiko-learnings",
       "repository": "nasiko-labs-nasiko-learnings",
       "source_version": "HEAD",
-      "content_hash": "b12678e0f8a636018a2fcfb70a707f0cec1bccdacd9601d2e810d80b1a232f4b",
+      "content_hash": "43443acd7468f4a53222b213982e52ae28e3903ad7f09735089fbe90c6f8d87c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T13:05:59.386Z"
+      "persisted_at": "2026-12-24T04:32:44.427Z"
     },
     "rule-8612": {
       "learning_id": "rule-8612",
@@ -567917,6 +567927,82 @@
       "content_hash": "6865aa26efdb10468e00d61c057dc2f5c713db17cef8cabac88869a4c076780f",
       "domain_letter": "K",
       "persisted_at": "2026-12-24T03:48:39.029Z"
+    },
+    "rule-15714": {
+      "learning_id": "rule-15714",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15714,
+      "title": "keep mock-only code out of live builds; the budget check fails on it (NAS-2",
+      "source_url": "https://github.com/Nasiko-Labs/nasiko",
+      "source_version": "00e7c47b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T04:32:28.038Z"
+    },
+    "candidate_directive-keep-mock-only-code-out-of-live-builds-the-budget-check-fails-on-it-nas-2": {
+      "item_id": "candidate_directive-keep-mock-only-code-out-of-live-builds-the-budget-check-fails-on-it-nas-2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FAU0-keep-mock-only-code-out-of-live-builds-the-budget-check-fails-on-it-nas-2.md",
+      "title": "keep mock-only code out of live builds; the budget check fails on it (NAS-2",
+      "repository": "Nasiko-Labs/nasiko",
+      "source_version": "00e7c47b",
+      "content_hash": "67464b7d19f2845ac977c55d2c27b50908a90b03a1e3b535b6e0cf57d1c43a5f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T04:32:28.825Z"
+    },
+    "rule-15715": {
+      "learning_id": "rule-15715",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15715,
+      "title": "fix setHostPrefix typo in install-cni-binaries test",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "c3a409a6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T04:32:38.783Z"
+    },
+    "candidate_directive-fix-sethostprefix-typo-in-install-cni-binaries-test": {
+      "item_id": "candidate_directive-fix-sethostprefix-typo-in-install-cni-binaries-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FJ4J-fix-sethostprefix-typo-in-install-cni-binaries-test.md",
+      "title": "fix setHostPrefix typo in install-cni-binaries test",
+      "repository": "cilium/cilium",
+      "source_version": "c3a409a6",
+      "content_hash": "2903007b7f589dff7298633ce54730d2649dca1a23fa49201c00969cd8eea474",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-24T04:32:39.572Z"
+    },
+    "candidate_directive-ui-keep-mock-only-code-out-of-live-builds-the-budget-check-fails-on-it-nas-2": {
+      "item_id": "candidate_directive-ui-keep-mock-only-code-out-of-live-builds-the-budget-check-fails-on-it-nas-2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FMC4-ui-keep-mock-only-code-out-of-live-builds-the-budget-check-fails-on-it-nas-2.md",
+      "title": "ui): keep mock-only code out of live builds; the budget check fails on it (NAS-2",
+      "repository": "nasiko-labs-nasiko-learnings",
+      "source_version": "HEAD",
+      "content_hash": "156b6e15325cddc7976c35c5c3a3cf0344daa9bf3cb3a613fc633a6220ce6e02",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T04:32:43.733Z"
+    },
+    "candidate_directive-cilium-dbg-fix-sethostprefix-typo-in-install-cni-binaries-test": {
+      "item_id": "candidate_directive-cilium-dbg-fix-sethostprefix-typo-in-install-cni-binaries-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FO9I-cilium-dbg-fix-sethostprefix-typo-in-install-cni-binaries-test.md",
+      "title": "cilium-dbg: fix setHostPrefix typo in install-cni-binaries test",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "33f89d0f19e82d0ef26a06be13bc552d67f65b6ffebd84609aa1edc5507b5ea8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-24T04:32:46.230Z"
     }
   },
   "ai-builder-brain": {

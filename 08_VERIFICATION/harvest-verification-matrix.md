@@ -21497,3 +21497,6 @@
 | `CYCLE-20261224-FISL` | `2026-12-24T04:04:39.525Z` | `dosco/deeporg` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dosco-graphjin-learnings.md` | Yes (`da968dd5...`) |
 | `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T04:05:27.004Z` | `dosco-graphjin` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-560F8F26` [Domain D] | Yes (`4b39d481...`) |
 | `CYCLE-20261224-0TN3` | `2026-12-24T04:21:13.359Z` | `BAAI/bge-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md` | Yes (`0c8eefc4...`) |
+| `CYCLE-20261224-F7DS` | `2026-12-24T04:32:24.352Z` | `Qwen/Qwen3-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md` | Yes (`37bc0f4d...`) |
+| `CYCLE-20261224-FAK9` | `2026-12-24T04:32:28.473Z` | `Nasiko-Labs/nasiko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15714` | Yes (`4823d9a3...`) |
+| `CYCLE-20261224-FIUK` | `2026-12-24T04:32:39.212Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15715` | Yes (`55c8cb58...`) |

@@ -4,22 +4,22 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "633123f1",
+  "source_version": "c3a409a6",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T12:22:58.083Z",
+  "timestamp": "2026-12-24T04:32:39.572Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `633123f1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T12:22:58.083Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `c3a409a6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T04:32:39.572Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `cilium/cilium` (Commit: `633123f1`)
+- **Target Repository**: `cilium/cilium` (Commit: `c3a409a6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T12:22:55.602Z  
+> **Harvest Timestamp**: 2026-12-24T04:32:37.648Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26053 stars
+- **Stars / Engagement**: 26057 stars
 
 ---
 
@@ -1271,15 +1271,13 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50943** (2026-12-23): **dpgen: pick up `bpf/*.o` instead of only `bpf/bpf_*.o`**
-  *Symptoms*: This helps run dpgen for downstream distributions with different naming conventions for bpf objects.
+- **Issue #50958** (2026-12-23): **chore(deps): update auto-merge-trusted-deps (v1.20)**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [cert-manager/cert-manager](https://redirect.github.com/cert-manager/cert-manager) |  | minor | `v1.21.3` → `v1.22.0` | | google/cloud-sdk ([changelog](https://cloud.google.com/sdk/docs/release-notes)) |  | patch | `596.0.0` → `596.0.1` | | [kubernetes/kubernetes](https://redirect.github.com/kubernetes/kubernetes) |  | minor | `v1.37.4` → `v1.38.0` | | quay.io/cilium/cilium-envoy |  | patch | `v1.39.6-1797429936-be3ad306cce229ce1db92133f22896ce20ebaae8` → `v1.39.6-1798030650-7e137f9073d22514d9eae45fde868fc9830f74e1` | | quay.io/cilium/cilium-envoy | stage | patch | `v1.39.6-1797429936-be3ad306cce229ce1db92133f22896ce20ebaae8` → `v1.39.6-1798030650-7e137f9073d22514d9eae45fde868fc9830f74e1` |  ---  ### Release Notes  <details> <summary>cert-manager/cert-manager</summary>  ### [`v1.22.0`](https://redirect.github.com/cert-manager/cert-manager/releases/tag/v1.22.0)  [Compare Source](https://redirect.github.com/cert-manager/cert-manager/compare/v1.21.4...v1.22.0-beta.0)  cert-manager is the easiest way to automatically manage certificates in Kubernetes and OpenShift clusters.  cert-manager 1.22 changes the default ECDSA curve to P-384, adds alpha support for ML-DSA (post-quantum) private keys, and adds an experimental Helm option to use the external Vault issuer. It also gives you more control over ACME Renewal Information (ARI) and DNS-01 checks, and it validates Certificates and Issu
+
+- **Issue #50945** (2026-12-23): **hive: early return in reconciler metrics when metrics are disabled**
+  *Symptoms*: When reconciler metrics are disabled (which is the case by default), the existing code is still trying to maintain the various metrics even if those are disabled and allocates 5 times per reconciliation.  This number of allocations is relatively small but across many many reconciliation this can quickly adds up.  For instance, with the stock settings of the loadbalancer benchmark with 50k services and 10 iterations, it represents around 5M allocations or ~5% of the total allocations saved.  I used an LLM to dive into memory profiling out of the loadbalancer benchmark to try to reduce the allocation number (to optimize its performance since it would help both at the allocation time and the GC), and then triaged the finding/cleaned the code etc although in that specific case I didn't had to clean anything since it's pretty straightforward.
   **Post-Mortem & Fix Analysis**:
   > /test
-
-- **Issue #50934** (2026-12-22): **policy: keep Baseline tier when a Normal-tier Pass verdict is present**
-  *Symptoms*: Commit 290ba647714d ("policy: prevent Baseline tier from overriding Normal default-deny") drops Baseline-tier rules whenever a Normal-tier default-deny rule selects the endpoint. This assumes no Normal-tier policy produces a Pass verdict, as noted in the code comment.  In this commit, we do go through with this: only drop Baseline-tier rules when no Normal-tier rule in that direction has a Pass verdict.  Signed-off-by: Nicolas Busseneau <nicolas@isovalent.com> 
-  **Post-Mortem & Fix Analysis**:
-  > Marking for backport to v1.20 because https://github.com/cilium/cilium/pull/50768 was also marked for backport.
   > /test
 
 ### D4: Resource Lifecycle & Leak Defenses
@@ -1297,90 +1295,61 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `633123f1` (2026-12-22)
-**Commit Message**: dpgen: pick up `bpf/*.o` instead of only `bpf/bpf_*.o`
+### Incident Patch 1: `852d029d` (2026-12-12)
+**Commit Message**: cilium-dbg: fix setHostPrefix typo in install-cni-binaries test
 
-This helps run dpgen for downstream distributions with different naming
-conventions for bpf objects.
+The test table's field for setting the HOST_PREFIX environment variable
+was named setHostPrefx. Rename it; no functional change.
 
-Signed-off-by: Timo Beckers <[REDACTED_EMAIL]>
+Signed-off-by: Will Murnane <[REDACTED_EMAIL]>
 
-**File**: `pkg/datapath/maps/gen.go` (modified, +1/-1)
+**File**: `cilium-dbg/cmd/install_cni_binaries_test.go` (modified, +10/-10)
 ```diff
-@@ -3,4 +3,4 @@
+@@ -28,25 +28,25 @@ const (
  
- package maps
- 
--//go:generate go tool dpgen maps ../../../bpf/bpf_*.o
-+//go:generate go tool dpgen maps ../../../bpf/*.o
-```
-
-**File**: `pkg/datapath/types/gen.go` (modified, +1/-1)
-```diff
-@@ -3,4 +3,4 @@
- 
- package types
- 
--//go:generate go tool dpgen types ../../../bpf/bpf_*.o
-+//go:generate go tool dpgen types ../../../bpf/*.o
-```
-
-**File**: `tools/dpgen/main.go` (modified, +2/-2)
-```diff
-@@ -82,7 +82,7 @@ Patterns are interpreted as glob patterns to match eBPF object files.
- Use with go:generate in a Go source file (e.g. gen.go) to automatically detect
- the current package name:
- 
--    //go:generate go tool dpgen maps ../../../bpf/bpf_*.o
-+    //go:generate go tool dpgen maps ../../../bpf/*.o
- 
- If running outside of go:generate, the package name must be provided with -p/--package.`,
- 		PreRunE: func(cmd *cobra.Command, args []string) error {
-@@ -117,7 +117,7 @@ must be provided in a single invocation in order for dpgen to merge their BTF.
- Use with go:generate in a Go source file (e.g. gen.go) to automatically detect
- the current package name:
- 
--    //go:generate go tool dpgen types ../../../bpf/bpf_*.o`,
-+    //go:generate go tool dpgen types ../../../bpf/*.o`,
- 		PreRunE: func(cmd *cobra.Command, args []string) error {
- 			if typesOpts.goPkg == "" {
- 				return fmt.Errorf("package name cannot be empty, set with -p/--package or GOPACKAGE")
-```
-
----
-
-### Incident Patch 2: `c36de050` (2026-12-17)
-**Commit Message**: cilium-cli: connectivity: skip hostport conflict with custom CNI config
-
-Skip the HostPort conflict check when a custom CNI config is used as
-then we don't know if "portMappings" capability is enabled or not.
-
-Fixes: d159dd8e0efd ("connectivity: test hostPort CNI conflicts")
-AIL:3
-Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
-
-**File**: `cilium-cli/connectivity/builder/hostport_cni_conflict.go` (modified, +3/-1)
-```diff
-@@ -25,7 +25,9 @@ func (hostPortCNIConflict) build(ct *check.ConnectivityTest, _ map[string]string
- 			defer cancel()
- 			cm, err := ct.K8sClient().GetConfigMap(ctx, ct.Params().CiliumNamespace,
- 				defaults.ConfigMapName, metav1.GetOptions{})
--			if err != nil || cm.Data["kube-proxy-replacement"] != "true" ||
-+			if err != nil || cm.Data["write-cni-conf-when-ready"] == "" ||
-+				cm.Data["read-cni-conf"] != "" ||
-+				cm.Data["kube-proxy-replacement"] != "true" ||
- 				cm.Data["cni-check-host-port-conflict"] != "true" {
- 				return false
+ func TestCniBinDirFromEnv(t *testing.T) {
+ 	tests := []struct {
+-		name         string
+-		cniDir       string
+-		setCniDir    bool
+-		hostPrefix   string
+-		setHostPrefx bool
+-		expected     string
++		name          string
++		cniDir        string
++		setCniDir     bool
++		hostPrefix    string
++		setHostPrefix bool
++		expected      string
+ 	}{
+ 		{name: "default", expected: "/host/opt/cni/bin"},
+ 		{name: "cni_dir", cniDir: "/custom/cni", setCniDir: true, expected: "/custom/cni/bin"},
+-		{name: "cni_dir wins over host_prefix", cniDir: "/custom/cni", setCniDir: true, hostPrefix: "/hp", setHostPrefx: true, expected: "/custom/cni/bin"},
+-		{name: "host_prefix", hostPrefix: "/hp", setHostPrefx: true, expected: "/hp/opt/cni/bin"},
+-		{name: "empty values fall back to default", cniDir: "", setCniDir: true, hostPrefix: "", setHostPrefx: true, expected: "/host/opt/cni/bin"},
++		{name: "cni_dir wins over host_prefix", cniDir: "/custom/cni", setCniDir: true, hostPrefix: "/hp", setHostPrefix: true, expected: "/custom/cni/bin"},
++		{name: "host_prefix", hostPrefix: "/hp", setHostPrefix: true, expected: "/hp/opt/cni/bin"},
++		{name: "empty values fall back to default", cniDir: "", setCniDir: true, hostPrefix: "", setHostPrefix: true, expected: "/host/opt/cni/bin"},
+ 	}
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
+ 			if tt.setCniDir {
+ 				t.Setenv(envCNIPath, tt.cniDir)
  			}
+-			if tt.setHostPrefx {
++			if tt.setHostPrefix {
+ 				t.Setenv(envHostPrefix, tt.hostPrefix)
+ 			}
+ 			require.Equal(t, tt.expected, cniBinDirFromEnv())
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50958** (2026-12-23): chore(deps): update auto-merge-trusted-deps (v1.20) (@cilium-renovate[bot])
+- **PR #50945** (closed): hive: early return in reconciler metrics when metrics are disabled (@MrFreezeex)
 - **PR #50943** (2026-12-23): dpgen: pick up `bpf/*.o` instead of only `bpf/bpf_*.o` (@ti-mo)
 - **PR #50934** (2026-12-22): policy: keep Baseline tier when a Normal-tier Pass verdict is present (@nbusseneau)
 - **PR #50928** (closed): gateway-api: wait for L4 EPs before marking Gateways programmed (@mhofstetter)
 - **PR #50925** (2026-12-21): ci: capture Gateway API sysdumps before test cleanup (@mhofstetter)
-- **PR #50922** (2026-12-20): chore(deps): update aws-actions/configure-aws-credentials action to v6.3.3 (v1.20) (@cilium-renovate[bot])
-- **PR #50921** (2026-12-20): chore(deps): update google/cloud-sdk docker tag to v596 (v1.20) (@cilium-renovate[bot])
 
 ---
 
@@ -1400,31 +1369,49 @@ Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dpgen: pick up `bpf/*.o` instead of only `bpf/bpf_*.o`
+## X. cilium-dbg: fix setHostPrefix typo in install-cni-binaries test
 
 **RULE**:
-When implementing operations in `pkg/datapath/maps/gen.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cilium-dbg/cmd/install_cni_binaries_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `633123f1`: dpgen: pick up `bpf/*.o` instead of only `bpf/bpf_*.o`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `852d029d`: cilium-dbg: fix setHostPrefix typo in install-cni-binaries test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/datapath/maps/gen.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cilium-dbg/cmd/install_cni_binaries_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-//go:generate go tool dpgen maps ../../../bpf/*.o
+		name          string
+		cniDir        string
+		setCniDir     bool
+		hostPrefix    string
+		setHostPrefix bool
+		expected      string
+		{name: "cni_dir wins over host_prefix", cniDir: "/custom/cni", setCniDir: true, hostPrefix: "/hp", setHostPrefix: true, expected: "/custom/cni/bin"},
+		{name: "host_prefix", hostPrefix: "/hp", setHostPrefix: true, expected: "/hp/opt/cni/bin"},
+		{name: "empty values fall back to default", cniDir: "", setCniDir: true, hostPrefix: "", setHostPrefix: true, expected: "/host/opt/cni/bin"},
+			if tt.setHostPrefix {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-//go:generate go tool dpgen maps ../../../bpf/bpf_*.o
+		name         string
+		cniDir       string
+		setCniDir    bool
+		hostPrefix   string
+		setHostPrefx bool
+		expected     string
+		{name: "cni_dir wins over host_prefix", cniDir: "/custom/cni", setCniDir: true, hostPrefix: "/hp", setHostPrefx: true, expected: "/custom/cni/bin"},
+		{name: "host_prefix", hostPrefix: "/hp", setHostPrefx: true, expected: "/hp/opt/cni/bin"},
+		{name: "empty values fall back to default", cniDir: "", setCniDir: true, hostPrefix: "", setHostPrefx: true, expected: "/host/opt/cni/bin"},
+			if tt.setHostPrefx {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `633123f1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `852d029d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

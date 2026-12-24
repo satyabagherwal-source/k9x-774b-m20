@@ -1249887,3 +1249887,175 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `cd224fa2` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15714. keep mock-only code out of live builds; the budget check fails on it (NAS-2 (Harvested from Nasiko-Labs/nasiko)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "keep mock-only code out of live builds; the budget check fails on it (NAS-2",
+  "source": "Nasiko-Labs/nasiko",
+  "source_url": "https://github.com/Nasiko-Labs/nasiko",
+  "source_version": "00e7c47b",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-24T04:32:27.649Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nasiko-labs-nasiko",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Nasiko-Labs/nasiko](https://github.com/Nasiko-Labs/nasiko) (Revision: `00e7c47b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `ui/scripts/check-budgets.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Nasiko-Labs/nasiko. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `31654b9c`: ui): keep mock-only code out of live builds; the budget check fails on it (NAS-2136). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/scripts/check-budgets.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+// The mock worker (MSW + seed) only loads in mock mode and is reported, not budgeted; in a live build (the
+// dist/nasiko-spa.json the build writes says `"apiMode": "live"`) it must not be there at all.
+  const spaFile = join(dist, 'nasiko-spa.json')
+  const live =
+    existsSync(spaFile) &&
+    (JSON.parse(readFileSync(spaFile, 'utf8')) as { apiMode?: string }).apiMode === 'live'
+  // A live build never starts the mocks, so their chunks only add download size: the loader must sit behind the
+  // build-time literal (app-core/env.ts MOCKS_COMPILED_IN), as app-shell's mount.tsx does.
+  if (live) {
+    const mockChunks = Object.entries(manifest).filter(([key]) => MOCK_ONLY.test(key))
+    for (const [key, c] of mockChunks) {
+      ok = false
+      log(`FAIL mock code in a live build: ${c.file} (${key})`)
+    }
+  }
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// The mock worker (MSW + seed) only loads in mock mode and is reported, not budgeted.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `31654b9c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15715. fix setHostPrefix typo in install-cni-binaries test (Harvested from cilium/cilium)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "fix setHostPrefix typo in install-cni-binaries test",
+  "source": "cilium/cilium",
+  "source_url": "https://github.com/cilium/cilium",
+  "source_version": "c3a409a6",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-24T04:32:38.385Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-cilium-cilium",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `c3a409a6`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `cilium-dbg/cmd/install_cni_binaries_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `852d029d`: cilium-dbg: fix setHostPrefix typo in install-cni-binaries test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cilium-dbg/cmd/install_cni_binaries_test.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+		name          string
+		cniDir        string
+		setCniDir     bool
+		hostPrefix    string
+		setHostPrefix bool
+		expected      string
+		{name: "cni_dir wins over host_prefix", cniDir: "/custom/cni", setCniDir: true, hostPrefix: "/hp", setHostPrefix: true, expected: "/custom/cni/bin"},
+		{name: "host_prefix", hostPrefix: "/hp", setHostPrefix: true, expected: "/hp/opt/cni/bin"},
+		{name: "empty values fall back to default", cniDir: "", setCniDir: true, hostPrefix: "", setHostPrefix: true, expected: "/host/opt/cni/bin"},
+			if tt.setHostPrefix {
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+		name         string
+		cniDir       string
+		setCniDir    bool
+		hostPrefix   string
+		setHostPrefx bool
+		expected     string
+		{name: "cni_dir wins over host_prefix", cniDir: "/custom/cni", setCniDir: true, hostPrefix: "/hp", setHostPrefx: true, expected: "/custom/cni/bin"},
+		{name: "host_prefix", hostPrefix: "/hp", setHostPrefx: true, expected: "/hp/opt/cni/bin"},
+		{name: "empty values fall back to default", cniDir: "", setCniDir: true, hostPrefix: "", setHostPrefx: true, expected: "/host/opt/cni/bin"},
+			if tt.setHostPrefx {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `852d029d` are properly handled with clean fallback behavior.

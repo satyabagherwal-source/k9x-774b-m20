@@ -745,8 +745,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-0.6B",
     "sourceVersion": "hf-qwen-qwen3-0.6b",
     "license": "Open-Source",
-    "contentHash": "9e3ee42f5bd838de21cdcc6ce5dbf992f9e5f19dc68102aceb63bb8a88031066",
-    "lastHarvestedAt": "2026-12-19T06:31:19.341Z",
+    "contentHash": "37bc0f4d637abed104d57ac4f97c5aab5b0edd01a9a067d40d8636b2329fa5cd",
+    "lastHarvestedAt": "2026-12-24T04:32:24.356Z",
     "learningId": "learn-huggingface-qwen-qwen3-0-6b"
   },
   "hf-google-t5-t5-small": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "efda76f2",
+    "sourceVersion": "c3a409a6",
     "license": "Apache-2.0",
-    "contentHash": "b63cb191125819e001cdb502f66b7fe466f2ee84bcf2cf58e816f9ca1ecdfc02",
-    "lastHarvestedAt": "2026-12-23T21:32:22.341Z",
+    "contentHash": "55c8cb5870e88ccc9055b5f3952dcacfb9f96cb1696fe8b0e98f01e922cf87da",
+    "lastHarvestedAt": "2026-12-24T04:32:39.217Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -4293,10 +4293,10 @@
     "repository": "Nasiko-Labs/nasiko",
     "platform": "github",
     "sourceUrl": "https://github.com/Nasiko-Labs/nasiko",
-    "sourceVersion": "d5439d88",
+    "sourceVersion": "00e7c47b",
     "license": "NOASSERTION",
-    "contentHash": "fe610e1113c23dd5b173d3ced423843c6a904cadbea766e14bed74ac9994ff28",
-    "lastHarvestedAt": "2026-12-23T13:05:45.850Z",
+    "contentHash": "4823d9a35fb6719c1afa0572a68afdabff824a89c302734a2cb6f1d08da5e940",
+    "lastHarvestedAt": "2026-12-24T04:32:28.477Z",
     "learningId": "learn-github-nasiko-labs-nasiko"
   },
   "berty-berty": {

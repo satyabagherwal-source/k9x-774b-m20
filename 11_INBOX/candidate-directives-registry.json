@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T04:21:28.685Z",
+  "last_updated": "2026-12-24T04:32:46.230Z",
   "directives": [
     {
       "id": "CD-001",
@@ -185364,6 +185364,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9092A6-agent-give-the-darwin-x64-plugin-smoke-a.md",
       "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-FAU0",
+      "directive_title": "keep mock-only code out of live builds; the budget check fails on it (NAS-2",
+      "source_repo": "Nasiko-Labs/nasiko",
+      "source_commit": "00e7c47b",
+      "staged_file": "11_INBOX/candidate-directives/CD-FAU0-keep-mock-only-code-out-of-live-builds-the-budget-check-fails-on-it-nas-2.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-FJ4J",
+      "directive_title": "fix setHostPrefix typo in install-cni-binaries test",
+      "source_repo": "cilium/cilium",
+      "source_commit": "c3a409a6",
+      "staged_file": "11_INBOX/candidate-directives/CD-FJ4J-fix-sethostprefix-typo-in-install-cni-binaries-test.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-FMC4",
+      "directive_title": "ui): keep mock-only code out of live builds; the budget check fails on it (NAS-2",
+      "source_repo": "nasiko-labs-nasiko-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FMC4-ui-keep-mock-only-code-out-of-live-builds-the-budget-check-fails-on-it-nas-2.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-FO9I",
+      "directive_title": "cilium-dbg: fix setHostPrefix typo in install-cni-binaries test",
+      "source_repo": "cilium-cilium-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FO9I-cilium-dbg-fix-sethostprefix-typo-in-install-cni-binaries-test.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "K"
     }
   ]
 }
