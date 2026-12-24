@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T20:39:46.143Z",
+  "last_updated": "2026-12-24T20:56:41.239Z",
   "total_verified_learnings": 9405,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40605,
+  "total_items": 40607,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113015,25 +113015,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "3f15bbdd",
-      "content_hash": "b515430f0439429db64e1381e8339e0bbe6b4b342454c56507d3e4bce7880481",
+      "source_version": "8f48234e",
+      "content_hash": "d048535607fefc11842ebe094674b88616e24fcf1e63b72beb7be4e12e0375b2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T19:29:13.704Z"
+      "persisted_at": "2026-12-24T20:56:28.762Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "3f15bbdd",
-      "content_hash": "7af7fb28f42a3a2a1d99458d8bb0e6300debd1d72ef5e2baa6f35d3edbca2b47",
+      "source_version": "8f48234e",
+      "content_hash": "5b7ffd6b916120b9fc96844c0f9999b87e81af7322834d8dc9bae32960db556d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T19:29:14.101Z"
+      "persisted_at": "2026-12-24T20:56:29.173Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -214572,13 +214572,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-turso",
+      "slug": "tursodatabase-limbo",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/turso",
-      "source_version": "b6e13ccd",
-      "content_hash": "142ea954303a53da6315be72553e229efe5886939d7f7b6353fec4748b9d5c64",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "8f48234e",
+      "content_hash": "dba2821450c5fbafaf3d830b394504d5a2a9578b1a0feab65c82fdba3df9d4a6",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214843,7 +214843,7 @@
         {
           "number": 15626,
           "title": "Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native' f",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214851,7 +214851,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T13:26:00.973Z",
+      "verified_at": "2026-12-24T20:56:27.250Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246856,7 +246856,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/GEV-26B-Decide",
       "source_version": "hf-autotrust-gev-26b-decide",
-      "content_hash": "85bf43fc020b897c963e3ea722ff38c66fef50671d84719c05493dbc7c2783b4",
+      "content_hash": "af5f1f949fb6d64597dea71ba9c1b176c1ae917b7f40b1f35f2ae4f4b2f1800e",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md",
       "promoted_rules": [
@@ -246881,7 +246881,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T21:59:04.705Z",
+      "verified_at": "2026-12-24T20:55:00.931Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246898,9 +246898,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/GEV-26B-Decide Core Invariants",
       "repository": "autotrust/GEV-26B-Decide",
       "source_version": "hf-autotrust-gev-26b-decide",
-      "content_hash": "fa95e214f99c29c1a53ddd080e09b7889ff9ac95119b96ac8e4d6155460decf6",
+      "content_hash": "35bd6b61c4f65d56fd74a060aaa05638e0963686ef8d456db61777d6d7d8ebde",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T21:59:05.479Z"
+      "persisted_at": "2026-12-24T20:55:01.990Z"
     },
     "domain_intelligence-technical-construction-intelligence-oven-sh-bun-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-oven-sh-bun-learnings-core-invariants",
@@ -246934,9 +246934,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-gev-26b-decide-learnings Core Invariants",
       "repository": "hf-autotrust-gev-26b-decide-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ed514936babc26a67dc51157b890681956cd146908cc989dd019f228739b377",
+      "content_hash": "413f396fd6286c006c5d5ffcc32092eeab7935c5ebca7ac3baabdf65f0468239",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T21:59:18.855Z"
+      "persisted_at": "2026-12-24T20:56:33.079Z"
     },
     "learn-huggingface-google-embeddinggemma-2": {
       "learning_id": "learn-huggingface-google-embeddinggemma-2",
@@ -270868,8 +270868,8 @@
       "slug": "fabio-rovai-open-ontologies",
       "platform": "github",
       "source_url": "https://github.com/fabio-rovai/open-ontologies",
-      "source_version": "8f10ad6f",
-      "content_hash": "7be0735f2bc92d27bc75e8a965c3f72ac0cd20ee4b5793aa0e6729706dd24dd6",
+      "source_version": "9e6b6b42",
+      "content_hash": "624d03bb92e2aeddc844efd9542cbab373acb24cb07e1585ea84d3d173188e18",
       "dossier_path": "07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
       "promoted_rules": [
@@ -270932,6 +270932,11 @@
           "number": 15630,
           "title": "Debug and test builds keep line tables only",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15807,
+          "title": "The changelog records the incremental blank-object fix",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -270939,7 +270944,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T13:55:46.366Z",
+      "verified_at": "2026-12-24T20:55:19.802Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270993,10 +270998,10 @@
       "relative_path": "08_VERIFICATION/fabio-rovai-open-ontologies-verification-protocol-empirical-defect-shield-for-fa.md",
       "title": "Verification Protocol: Empirical Defect Shield for fabio-rovai/open-ontologies",
       "repository": "fabio-rovai/open-ontologies",
-      "source_version": "8f10ad6f",
-      "content_hash": "4aa1e14c2dda876dbb2e641270c34ba2efbe7fb8c419db9faede00361d642b79",
+      "source_version": "9e6b6b42",
+      "content_hash": "df6d818b01bf1aab70eb2f1cdfc64c3b3472e91bd7d712fa2b5c2d2ad0396a1f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T13:55:47.888Z"
+      "persisted_at": "2026-12-24T20:55:21.824Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-conwayresearch-underdog-woof-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-conwayresearch-underdog-woof-learnings-core-i",
@@ -271030,9 +271035,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fabio-rovai-open-ontologies-learnings",
       "repository": "fabio-rovai-open-ontologies-learnings",
       "source_version": "HEAD",
-      "content_hash": "d25e91e9ed330cc482e38555962daf95e72f6af7629c80d2b59e756d31f91a80",
+      "content_hash": "d38c95f3692a5f7aeff548346bad4d4bfbae10a5669b2acb36af9c49edb5e4cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T13:56:01.826Z"
+      "persisted_at": "2026-12-24T20:56:35.899Z"
     },
     "learn-huggingface-cactus-compute-mirage": {
       "learning_id": "learn-huggingface-cactus-compute-mirage",
@@ -277772,9 +277777,9 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "repository": "tursodatabase-limbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "537f83b1285ce63514ac9b5461919cc8aa13d05b8578f50add02115ae2897db2",
+      "content_hash": "ac41c8db8f18f9fbdba017d1369e10cda4894906306ff32c7f6bbd0fccd2d539",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T21:26:19.265Z"
+      "persisted_at": "2026-12-24T20:56:40.826Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-limbo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-limbo-learnings",
@@ -277784,9 +277789,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase-limbo-learnings",
       "repository": "tursodatabase-limbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "abac2f4807fbe060e1ac0d808dd342220e4d1e7bc8984c0a8d0f79a9db1aea79",
+      "content_hash": "b4870a7f3b438107305f9e9a14d531bf0a04be107addeb56f5bbffe1bf76e837",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T21:26:19.565Z"
+      "persisted_at": "2026-12-24T20:56:41.239Z"
     },
     "rule-8724": {
       "learning_id": "rule-8724",
@@ -330785,10 +330790,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fabio-rovai-open-ontologies-quality-verification-intelligence-fabio-rovai-open-o.md",
       "title": "Quality & Verification Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "repository": "fabio-rovai/open-ontologies",
-      "source_version": "8f10ad6f",
-      "content_hash": "776be92f72a4b4a02a11e3c7bdb01fab4cbd5d75bdc1aaabb54aa018b138c308",
+      "source_version": "9e6b6b42",
+      "content_hash": "bac15ad8be334f31f91d01b0c2959c8bf42bec549f60e41dc3886dc2c85e4293",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T13:55:47.590Z"
+      "persisted_at": "2026-12-24T20:55:21.406Z"
     },
     "rule-9561": {
       "learning_id": "rule-9561",
@@ -361635,9 +361640,9 @@
       "title": "Quality & Verification Intelligence: fabio-rovai-open-ontologies-learnings Core Invariants",
       "repository": "fabio-rovai-open-ontologies-learnings",
       "source_version": "HEAD",
-      "content_hash": "c3656721c93bce40a91996e808dcc2081448316f852b0ec7f635e1047ade0e38",
+      "content_hash": "0ac82731cd5bbaedd9f15dcb48b034d9e7bea87ba1a5de4e815c6fab5a1d93a7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T13:56:01.562Z"
+      "persisted_at": "2026-12-24T20:56:35.483Z"
     },
     "rule-10267": {
       "learning_id": "rule-10267",
@@ -565066,26 +565071,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 15626,
       "title": "Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native' f",
-      "source_url": "https://github.com/tursodatabase/turso",
-      "source_version": "b6e13ccd",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "8f48234e",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-23T13:26:00.973Z"
+      "verified_at": "2026-12-24T20:56:27.250Z"
     },
     "candidate_directive-merge-build-deps-bump-semver-from-7-8-5-to-7-8-6-in-examples-react-native-f": {
       "item_id": "candidate_directive-merge-build-deps-bump-semver-from-7-8-5-to-7-8-6-in-examples-react-native-f",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2ID4-merge-build-deps-bump-semver-from-7-8-5-to-7-8-6-in-examples-react-native-f.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KZ9U-merge-build-deps-bump-semver-from-7-8-5-to-7-8-6-in-examples-react-native-f.md",
       "title": "Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native' f",
-      "repository": "tursodatabase-turso-learnings",
+      "repository": "tursodatabase-limbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "442dd7a1761ce94519e0d690cacf62a153b21849063dbd73fba9ec0ab2b9c32a",
+      "content_hash": "e322213f62775dec3d313beee16affd8b3ec32c8a14722d0d1eea278f5340134",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T13:26:44.345Z"
+      "persisted_at": "2026-12-24T20:56:40.340Z"
     },
     "domain_intelligence-human-need-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "item_id": "domain_intelligence-human-need-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -571569,6 +571574,32 @@
       "content_hash": "41599235c318c40a2044f47bd12ffc3e5c479ded9a2c7d6d3dad8fbd4f1a6bb2",
       "domain_letter": "D",
       "persisted_at": "2026-12-24T20:39:42.543Z"
+    },
+    "rule-15807": {
+      "learning_id": "rule-15807",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15807,
+      "title": "The changelog records the incremental blank-object fix",
+      "source_url": "https://github.com/fabio-rovai/open-ontologies",
+      "source_version": "9e6b6b42",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T20:55:19.802Z"
+    },
+    "candidate_directive-the-changelog-records-the-incremental-blank-object-fix": {
+      "item_id": "candidate_directive-the-changelog-records-the-incremental-blank-object-fix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KV5U-the-changelog-records-the-incremental-blank-object-fix.md",
+      "title": "The changelog records the incremental blank-object fix",
+      "repository": "fabio-rovai-open-ontologies-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4c575acbd8ab120f645f18d780d205a33ed7711c49f92bf6366fdc1a9a0b498f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-24T20:56:35.011Z"
     }
   },
   "ai-builder-brain": {

@@ -21693,3 +21693,6 @@ Every entry in this ledger must capture:
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `200685dc` | Multi-dimensional audit evidence | 2026-12-24T20:25:17.548Z |
 | `learn-huggingface-autotrust-jev-27b-vl` | `https://huggingface.co/autotrust/JEV-27B-VL` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-24T20:39:26.477Z |
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `a9f5f406` | Multi-dimensional audit evidence | 2026-12-24T20:39:35.983Z |
+| `learn-huggingface-autotrust-gev-26b-decide` | `https://huggingface.co/autotrust/GEV-26B-Decide` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-24T20:55:01.432Z |
+| `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `9e6b6b42` | Multi-dimensional audit evidence | 2026-12-24T20:55:20.387Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `8f48234e` | Multi-dimensional audit evidence | 2026-12-24T20:56:27.757Z |

@@ -105,8 +105,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/GEV-26B-Decide",
     "sourceVersion": "hf-autotrust-gev-26b-decide",
     "license": "Open-Source",
-    "contentHash": "85bf43fc020b897c963e3ea722ff38c66fef50671d84719c05493dbc7c2783b4",
-    "lastHarvestedAt": "2026-12-19T21:59:05.091Z",
+    "contentHash": "af5f1f949fb6d64597dea71ba9c1b176c1ae917b7f40b1f35f2ae4f4b2f1800e",
+    "lastHarvestedAt": "2026-12-24T20:55:01.432Z",
     "learningId": "learn-huggingface-autotrust-gev-26b-decide"
   },
   "hf-convaiinnovations-laya": {
@@ -6263,10 +6263,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/limbo",
-    "sourceVersion": "2c412492",
+    "sourceVersion": "8f48234e",
     "license": "MIT",
-    "contentHash": "4eb669c08428829b8daf10d07140ff9d67252715526cf5e871f9aa03cdf2968e",
-    "lastHarvestedAt": "2026-12-23T04:52:02.390Z",
+    "contentHash": "dba2821450c5fbafaf3d830b394504d5a2a9578b1a0feab65c82fdba3df9d4a6",
+    "lastHarvestedAt": "2026-12-24T20:56:27.757Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "carbon-design-system-carbon": {
@@ -11443,10 +11443,10 @@
     "repository": "fabio-rovai/open-ontologies",
     "platform": "github",
     "sourceUrl": "https://github.com/fabio-rovai/open-ontologies",
-    "sourceVersion": "8f10ad6f",
+    "sourceVersion": "9e6b6b42",
     "license": "MIT",
-    "contentHash": "7be0735f2bc92d27bc75e8a965c3f72ac0cd20ee4b5793aa0e6729706dd24dd6",
-    "lastHarvestedAt": "2026-12-23T13:55:46.869Z",
+    "contentHash": "624d03bb92e2aeddc844efd9542cbab373acb24cb07e1585ea84d3d173188e18",
+    "lastHarvestedAt": "2026-12-24T20:55:20.387Z",
     "learningId": "learn-github-fabio-rovai-open-ontologies"
   },
   "hf-liquidai-lfm3-vl-2b": {

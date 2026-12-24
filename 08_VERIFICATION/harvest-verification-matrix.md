@@ -21660,3 +21660,6 @@
 | `CYCLE-20261224-GMHZ` | `2026-12-24T20:25:17.543Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15805` | Yes (`43fa918c...`) |
 | `CYCLE-20261224-YTJB` | `2026-12-24T20:39:26.471Z` | `autotrust/AutoTrust-Decider-Pro-Vision-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-27b-vl-learnings.md` | Yes (`9a5a9fee...`) |
 | `CYCLE-20261224-Z0VD` | `2026-12-24T20:39:35.977Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15806` | Yes (`0aca2af6...`) |
+| `CYCLE-20261224-IUY9` | `2026-12-24T20:55:01.425Z` | `autotrust/GEV-26B-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md` | Yes (`af5f1f94...`) |
+| `CYCLE-20261224-J9KT` | `2026-12-24T20:55:20.381Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15807` | Yes (`624d03bb...`) |
+| `CYCLE-20261224-KPK7` | `2026-12-24T20:56:27.751Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15626` | Yes (`dba28214...`) |

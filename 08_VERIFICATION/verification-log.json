@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-Z6XF",
-    "timestamp": "2026-12-22T22:28:21.843Z",
-    "repository": "rqlite/rqlite",
-    "learningId": "learn-github-rqlite-rqlite",
-    "contentHash": "f02b3c9862130078149bd419a96dcf045a31566ac855bab9e7d0166e94760603",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-JCIH",
-    "timestamp": "2026-12-22T22:44:02.201Z",
-    "repository": "ricursiveAI/Ripple-65B-Preview",
-    "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview",
-    "contentHash": "57be5f638fedbe5d4cf415fd877cf5a8ccdb9e737c342fc4fa40927dea3b33c9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-JEVI",
-    "timestamp": "2026-12-22T22:44:05.262Z",
-    "repository": "xevrion/hatchzip",
-    "learningId": "learn-github-xevrion-hatchzip",
-    "contentHash": "98b61ac22d2e34630459d8f6ce0cbc1e517a993164a899ebc1c0a3eece75042c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-JNNM",
     "timestamp": "2026-12-22T22:44:16.642Z",
     "repository": "apple/foundationdb",
@@ -7490,6 +7445,51 @@
     "repository": "prometheus/prometheus",
     "learningId": "learn-github-prometheus-prometheus",
     "contentHash": "0aca2af636061737eaaf931a810092f8925070017364226ce5d5e475c759dfd0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-IUY9",
+    "timestamp": "2026-12-24T20:55:01.425Z",
+    "repository": "autotrust/GEV-26B-Decide",
+    "learningId": "learn-huggingface-autotrust-gev-26b-decide",
+    "contentHash": "af5f1f949fb6d64597dea71ba9c1b176c1ae917b7f40b1f35f2ae4f4b2f1800e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-J9KT",
+    "timestamp": "2026-12-24T20:55:20.381Z",
+    "repository": "fabio-rovai/open-ontologies",
+    "learningId": "learn-github-fabio-rovai-open-ontologies",
+    "contentHash": "624d03bb92e2aeddc844efd9542cbab373acb24cb07e1585ea84d3d173188e18",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-KPK7",
+    "timestamp": "2026-12-24T20:56:27.751Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "dba2821450c5fbafaf3d830b394504d5a2a9578b1a0feab65c82fdba3df9d4a6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

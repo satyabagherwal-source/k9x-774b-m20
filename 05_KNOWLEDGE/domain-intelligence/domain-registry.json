@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T20:39:45.702Z",
+  "last_updated": "2026-12-24T20:56:40.826Z",
   "total_records": 4745,
   "domains": {
     "A": {
@@ -10954,10 +10954,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "b515430f0439429db64e1381e8339e0bbe6b4b342454c56507d3e4bce7880481",
-      "created_at": "2026-12-23T19:29:13.704Z"
+      "content_hash": "d048535607fefc11842ebe094674b88616e24fcf1e63b72beb7be4e12e0375b2",
+      "created_at": "2026-12-24T20:56:28.762Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -19402,8 +19402,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/GEV-26B-Decide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-gev-26b-decide-research-knowledge-intelligence-autotrust-gev-26b-de.md",
       "repository": "autotrust/GEV-26B-Decide",
-      "content_hash": "fa95e214f99c29c1a53ddd080e09b7889ff9ac95119b96ac8e4d6155460decf6",
-      "created_at": "2026-12-19T21:59:05.479Z"
+      "content_hash": "35bd6b61c4f65d56fd74a060aaa05638e0963686ef8d456db61777d6d7d8ebde",
+      "created_at": "2026-12-24T20:55:01.990Z"
     },
     "DOM-D-23D3BE33": {
       "record_id": "DOM-D-23D3BE33",
@@ -19504,8 +19504,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-gev-26b-decide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-gev-26b-decide-learnings-research-knowledge-intelligence-hf-autotru.md",
       "repository": "hf-autotrust-gev-26b-decide-learnings",
-      "content_hash": "5ed514936babc26a67dc51157b890681956cd146908cc989dd019f228739b377",
-      "created_at": "2026-12-19T21:59:18.855Z"
+      "content_hash": "413f396fd6286c006c5d5ffcc32092eeab7935c5ebca7ac3baabdf65f0468239",
+      "created_at": "2026-12-24T20:56:33.079Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-embeddinggemma-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-embeddinggemma-2-core-invariants",
@@ -26417,8 +26417,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-limbo-learnings",
-      "content_hash": "537f83b1285ce63514ac9b5461919cc8aa13d05b8578f50add02115ae2897db2",
-      "created_at": "2026-12-21T21:26:19.265Z"
+      "content_hash": "ac41c8db8f18f9fbdba017d1369e10cda4894906306ff32c7f6bbd0fccd2d539",
+      "created_at": "2026-12-24T20:56:40.826Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants",
@@ -38292,8 +38292,8 @@
       "title": "Quality & Verification Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fabio-rovai-open-ontologies-quality-verification-intelligence-fabio-rovai-open-o.md",
       "repository": "fabio-rovai/open-ontologies",
-      "content_hash": "776be92f72a4b4a02a11e3c7bdb01fab4cbd5d75bdc1aaabb54aa018b138c308",
-      "created_at": "2026-12-23T13:55:47.590Z"
+      "content_hash": "bac15ad8be334f31f91d01b0c2959c8bf42bec549f60e41dc3886dc2c85e4293",
+      "created_at": "2026-12-24T20:55:21.406Z"
     },
     "domain_intelligence-research-knowledge-intelligence-harness-hub-qwen3-8-27b-opencode-adapted-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-harness-hub-qwen3-8-27b-opencode-adapted-core-in",
@@ -44587,8 +44587,8 @@
       "title": "Quality & Verification Intelligence: fabio-rovai-open-ontologies-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fabio-rovai-open-ontologies-learnings-quality-verification-intelligence-fabio-ro.md",
       "repository": "fabio-rovai-open-ontologies-learnings",
-      "content_hash": "c3656721c93bce40a91996e808dcc2081448316f852b0ec7f635e1047ade0e38",
-      "created_at": "2026-12-23T13:56:01.562Z"
+      "content_hash": "0ac82731cd5bbaedd9f15dcb48b034d9e7bea87ba1a5de4e815c6fab5a1d93a7",
+      "created_at": "2026-12-24T20:56:35.483Z"
     },
     "DOM-H-23B9B1A9": {
       "record_id": "DOM-H-23B9B1A9",
