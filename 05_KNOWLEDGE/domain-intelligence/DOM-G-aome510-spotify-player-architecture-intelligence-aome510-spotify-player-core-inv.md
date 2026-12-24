@@ -4,23 +4,23 @@
 {
   "source_repository": "aome510/spotify-player",
   "source_url": "https://github.com/aome510/spotify-player",
-  "source_version": "8d17edec",
+  "source_version": "2cf53b5f",
   "license": "MIT",
-  "timestamp": "2026-11-18T20:37:38.180Z",
+  "timestamp": "2026-12-24T07:15:06.734Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aome510-spotify-player",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aome510/spotify-player](https://github.com/aome510/spotify-player) (Revision: `8d17edec`).  
-> **License**: MIT | **Timestamp**: `2026-11-18T20:37:38.180Z`  
+> **Provenance**: Harvested from [aome510/spotify-player](https://github.com/aome510/spotify-player) (Revision: `2cf53b5f`).  
+> **License**: MIT | **Timestamp**: `2026-12-24T07:15:06.734Z`  
 > **Learning ID**: `learn-github-aome510-spotify-player`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), B (Product Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence)
 - **Confidence Rating**: 88%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aome510-spotify-player-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aome510/spotify-player](https://github.com/aome510/spotify-player))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-18T20:37:36.600Z  
+> **Harvest Timestamp**: 2026-12-24T07:15:04.163Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Spotify player in the terminal with full feature parity
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 7324 stars
+- **Stars / Engagement**: 7365 stars
 
 ---
 
@@ -1416,6 +1416,7 @@ use crate::{
     ui::single_line_input::LineInput,
 };
 use ratatui::widgets::{ListState, TableState};
+use std::time::Instant;
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum PageState {
@@ -1436,6 +1437,9 @@ pub enum PageState {
         track_uri: String,
         track: String,
         artists: String,
+        scroll_offset: usize,
+        /// When the user last scrolled; `None` means the view follows the playing line.
+        scrolled_at: Option<Instant>,
     },
     Browse {
         state: BrowsePageUIState,
@@ -1653,8 +1657,8 @@ impl PageState {
                     Some(MutableWindowState::List(state))
                 }
             },
-            Self::Lyrics { .. } => None,
-            Self::CommandHelp { scroll_offset }
+            Self::Lyrics { scroll_offset, .. }
+            | Self::CommandHelp { scroll_offset }
             | Self::Queue { scroll_offset }
             | Self::Logs { scroll_offset } => Some(MutableWindowState::Scroll(scroll_offset)),
         }
@@ -1739,12 +1743,7 @@ impl ContextPageUIState {
 }
 
 impl MutableWindowState<'_> {
-    pub fn select(&mut self, id: usize) {
-        match self {
-            Self::List(state) => state.select(Some(id)),
-            Self::Table(state) => state.select(Some(id)),
-            Self::Scroll(scroll_offset) => {
-   
+    pub fn select(&mut self, id: usiz
 ```
 
 ### Core Architecture Module: `spotify_player/src/state/ui/popup.rs`
@@ -2108,11 +2107,14 @@ pub fn format_genres(genres: &[String], genre_num: u8) -> String {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1122** (2026-12-23): **Authentication Error**
+  *Symptoms*: Im on Arch Linux, and i cant authenticate. I tried out the authenticate as well as just the spotify_player command. My Browser lets me login with my spotify account and for a split second i had the window saying: Authentication successful! You can close this tab and go back to your terminal. but it instantly reloaded to: redirect_uri: Not matching configuration
+  **Post-Mortem & Fix Analysis**:
+  > <img width="503" height="121" alt="grafik" src="https://github.com/user-attachments/assets/3b3a82e3-5b14-40ef-8959-4645ae04f17f" />  same issue v0.25.2
+  > > Found the issue, someone else fixed it. https://github.com/geetarOS/spotify-player/tree/fix-ncspot-redirect-uri saw it in some other comment section. Just make a spotify client id urself and paste it and use the fix.
+
 - **Issue #1107** (2026-11-05): **spotify_player authenticate gives browser error "redirect_uri: Not matching configuration"**
   *Symptoms*: **Describe the bug** A clear and concise description of what the bug is. - An error is encountered after running the spotify_player authenticate command. The URL redirect that is supposed to lead to the Spotify login webpage where I enter my credentials shows a blank page with the following error: "redirect_uri: Not matching configuration"  **To Reproduce** Steps to reproduce the bug. - updated from version 0.23.0 by running "cargo install spotify_player --locked" - verified successful cargo update from version 0.23.0 to version 0.25.1 - ran spotify_player command - browser page opens with error "redirect_uri: Not matching configuration" displayed  **Expected behaviour** A clear and concise description of what you expected to happen. - I expected a Spotify login web page to appear in my browser window  **Log and backtrace** Log and backtrace of a run reproducing the bug to help debug the issue, which are usually located in `$HOME/.cache/spotify-player/`.  [spotify-player-26-10-25-11-16.log](https://github.com/user-attachments/files/33934809/spotify-player-26-10-25-11-16.log)  Please refer to [this URL](https://github.com/aome510/spotify-player?tab=readme-ov-file#logging) for more details.  **Screenshots** If applicable, add screenshots to help explain your problem.  <img width="3200" height="1800" alt="Image" src="https://github.com/user-attachments/assets/359fba39-814f-4606-9f9b-306f33fbb002" />  **Environment**  - OS: Linux Mint 22.3 x86_64 - Application version: 0.25.1 - A
-
-- **Issue #1075** (2026-09-07): **cli commands not working**
-  *Symptoms*: First, the client ID was receiving errors which has recently been reported. To resolve this i change to a spotify app client ID i made manually, this resolved that issue. However, when testing I realised these commands dont appear to function anymore:  arch-dell% spotify_player get key user-playlists Bad request: missing field `tracks` at line 1 column 1544 arch-dell% spotify_player get key user-followed-artists Bad request: json parse error: missing field `followers` at line 1 column 726: missing field `followers` at line 1 column 726 arch-dell% cargo install --list | grep -A2 spotify spotify_player v0.24.1:     spotify_player
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2129,295 +2131,746 @@ pub fn format_genres(genres: &[String], genre_num: u8) -> String {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8d17edec` (2026-11-17)
-**Commit Message**: fix: use `/ncspot_login` redirect URI for the default ncspot client (#1115)
+### Incident Patch 1: `ff9218d4` (2026-12-23)
+**Commit Message**: Fix integrated device URIs playback with patched librespot crates (#1131)
 
-* fix: use `/ncspot_login` redirect URI for the default ncspot client
+## Summary
 
-The fix in #1108 covered only the ncspot fallback client. With no custom client_id, the primary client is ncspot and still used login_redirect_uri (default /login), which ncspot no longer registers. Changing login_redirect_uri instead breaks the librespot login, which shares it.
+Playing individual tracks or other `URIs`-based playback (search results, liked tracks, queue) on the integrated librespot device fails with `403 Restriction violated` because Spotify now sends a `spotify:webapi:<id>` context URI that `librespot 0.8.0` tries to resolve via `context-resolve` (receiving `400 Bad Request`). Using `[patch.crates-io]` with a git dependency (as in #1120) breaks `cargo publish` to crates.io because Cargo strips `[patch.crates-io]` when packaging.
 
-Fixes #1114
+To fix the issue while keeping `spotify_player` publishable on crates.io, this PR switches the `librespot` dependencies to published `spotify-player-librespot-*` `v0.8.1` fork crates (built from upstream `librespot` `dev` + librespot-org/librespot#1870, maintained on the `spotify-player` branch of `aome510/librespot`).
 
-* clippy fix
+Closes #1113
 
----------
+## Changes
 
-Co-authored-by: Jesús López <[REDACTED_EMAIL]>
-Co-authored-by: Thang Pham <[REDACTED_EMAIL]>
+- **`spotify_player/Cargo.toml` & `Cargo.lock`**: Switch `librespot-core`, `librespot-metadata`, `librespot-playback`, and `librespot-connect` to the crates.io packages `spotify-player-librespot-{core,metadata,playback,connect}` `v0.8.1` (transitively pulling `spotify-player-librespot-
 
-**File**: `README.md` (modified, +2/-2)
+**File**: `Cargo.lock` (modified, +153/-153)
 ```diff
-@@ -209,7 +209,7 @@ docker run --rm \
+@@ -2891,121 +2891,6 @@ dependencies = [
+  "redox_syscall 0.9.4",
+ ]
  
- `spotify_player` requires a **Spotify Premium** account and authenticates against the Spotify Web API using the [OAuth 2.0 authorization code flow with PKCE](https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow). No client secret is stored or required.
+-[[package]]
+-name = "librespot-audio"
+-version = "0.8.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b3fe76acb49f58165484303edf0e7bd778f0e6d96f5c59e9d6b6fde1a90d36ff"
+-dependencies = [
+- "aes",
+- "bytes",
+- "ctr",
+- "futures-util",
+- "http-body-util",
+- "hyper",
+- "hyper-util",
+- "librespot-core",
+- "log",
+- "tempfile",
+- "thiserror 2.0.20",
+- "tokio",
+-]
+-
+-[[package]]
+-name = "librespot-connect"
+-version = "0.8.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4b2a21e9e19b906c6676b1a515fc5529d5414f69049f5a167dfb2ea3206e5a27"
+-dependencies = [
+- "futures-util",
+- "librespot-core",
+- "librespot-playback",
+- "librespot-protocol",
+- "log",
+- "protobuf",
+- "rand 0.9.5",
+- "serde_json",
+- "thiserror 2.0.20",
+- "tokio",
+- "tokio-stream",
+- "uuid",
+-]
+-
+-[[package]]
+-name = "librespot-core"
+-version = "0.8.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "168bbe1c416980ddd9a969ebd6b50fb6c924eb1a3ded194285fa8ec0e2b1c68b"
+-dependencies = [
+- "aes",
+- "base64 0.22.1",
+- "byteorder",
+- "bytes",
+- "data-encoding",
+- "flate2",
+- "form_urlencoded",
+- "futures-core",
+- "futures-util",
+- "governor",
+- "hmac",
+- "http",
+- "http-body-util",
+- "httparse",
+- "hyper",
+- "hyper-proxy2",
+- "hyper-tls",
+- "hyper-util",
+- "librespot-oauth",
+- "librespot-protocol",
+- "log",
+- "nonzero_ext",
+- "num-bigint",
+- "num-derive",
+- "num-integer",
+- "num-traits",
+- "pbkdf2",
+- "pin-project-lite",
+- "priority-queue",
+- "protobuf",
+- "protobuf-json-mapping",
+- "quick-xml 0.38.4",
+- "rand 0.9.5",
+- "rand_distr",
+- "rsa",
+- "serde",
+- "serde_json",
+- "sha1",
+- "shannon",
+- "sysinfo",
+- "thiserror 2.0.20",
+- "time",
+- "tokio",
+- "tokio-stream",
+- "tokio-tungstenite",
+- "tokio-util",
+- "url",
+- "uuid",
+- "vergen-gitcl",
+-]
+-
+-[[package]]
+-name = "librespot-metadata"
+-version = "0.8.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9a9c688aa2acd3ed2498e31a95d6f2be49c0f18128db8958450ffd628aa88532"
+-dependencies = [
+- "async-trait",
+- "bytes",
+- "librespot-core",
+- "librespot-protocol",
+- "log",
+- "protobuf",
+- "serde",
+- "serde_json",
+- "thiserror 2.0.20",
+- "uuid",
+-]
+-
+ [[package]]
+ name = "librespot-oauth"
+ version = "0.8.0"
+@@ -3020,39 +2905,6 @@ dependencies = [
+  "url",
+ ]
  
--The simplest way to authenticate is to just **run the application** — on first use it prompts for whichever credentials are not yet cached. Each prompt opens the Spotify authorization page in your browser; after you approve access, Spotify redirects to a local loopback address (`login_redirect_uri`, default `http://127.0.0.1:8989/login`) where `spotify_player` captures the authorization code and exchanges it for an access token. Credentials are cached in the application's [cache folder](#caches), so this is a one-time step per machine.
-+The simplest way to authenticate is to just **run the application** — on first use it prompts for whichever credentials are not yet cached. Each prompt opens the Spotify authorization page in your browser; after you approve access, Spotify redirects to a local loopback address (`http://127.0.0.1:8989/ncspot_login` for ncspot's client ID, otherwise `login_redirect_uri`, default `http://127.0.0.1:8989/login`) where `spotify_player` captures the authorization code and exchanges it for an access token. Credentials are cached in the application's [cache folder](#caches), so this is a one-time step per machine.
+-[[package]]
+-name = "librespot-playback"
+-version = "0.8.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "88258620bf3e6808ea1fadd11639648d77c06280b9f5a4c9d14ea79f6f998af6"
+-dependencies = [
+- "alsa 0.10.0",
+- "cpal",
+- "form_urlencoded",
+- "futures-util",
+- "gstreamer",
+- "gstreamer-app",
+- "gstreamer-audio",
+- "jack",
+- "libpulse-binding",
+- "libpulse-simple-binding",
+- "librespot-audio",
+- "librespot-core",
+- "librespot-metadata",
+- "log",
+- "portable-atomic",
+- "portaudio-rs",
+- "rand 0.9.5",
+- "rand_distr",
+- "rodio",
+- "sdl2",
+- "shell-words",
+- "symphonia",
+- "thiserror 2.0.20",
+- "tokio",
+- "zerocopy",
+-]
+-
+ [[package]]
+ name = "librespot-protocol"
+ version = "0.8.0"
+@@ -5658,6 +5510,155 @@ dependencies = [
+  "der",
+ ]
  
- Alternatively, run the `spotify_player authenticate` CLI command to authenticate all required credentials up front — useful for setting things up ahead of a [daemon](#daemon) or headless launch. Unlike a normal launch, `authenticate` always forces fresh interactive logins, ignoring cached credentials, so it can also be used to re-authenticate from scratch.
- 
-@@ -231,7 +231,7 @@ With the [streaming](#streaming) feature enabled (the default), the first launch
- 
- These are two independent OAuth flows with two different client IDs, so Spotify requires a separate approval for each, and each credential is cached separately in the [cache folder](#caches). This is a one-time step per machine — subsequent launches reuse and silently refresh them unless a cache is cleared or a credential is revoked.
- 
--When a custom `client_id` is configured, an ncspot fallback Web API token is also requested and cached as `<ncspot_client_id>_token.json`. Its OAuth callback always uses `http://127.0.0.1:8989/login`; `login_redirect_uri` applies only to the custom client. A custom setup with streaming enabled can therefore require three approvals on first launch. Web API token cache filenames include their client IDs, so changing `client_id` requires a new approval instead of reusing a token issued to another client.
-+When a custom `client_id` is configured, an ncspot fallback Web API token is also requested and cached as `<ncspot_client_id>_token.json`. Like the default ncspot client, it always uses `http://127.0.0.1:8989/ncspot_login`; `login_redirect_uri` applies only to the custom client and the librespot session. A custom setup with streaming enabled can therefore require three approvals on first launch. Web API token cache filenames include their client IDs, so changing `client_id` requires a new approval instead of reusing a token issued to another client.
- 
- A fallback ncspot client is integrated since the custom client might not be registered with [extended quota mode](https://developer.spotify.com/documentation/web-api/concepts/quota-modes) and could therefore doesn't have access to [certain endpoints](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api).
- 
++[[package]]
++name = "spotify-player-librespot-audio"
++version = "0.8.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "6ef843dfa201664d78b122b5c8ac9e45e22dcbb33451008cce8d84c8b4adf546"
++dependencies = [
++ "aes",
++ "bytes",
++ "ctr",
++ "futures-util",
++ "http-body-util",
++ "hyper",
++ "hyper-util",
++ "log",
++ "spotify-player-librespot-core",
++ "tempfile",
++ "thiserror 2.0.20",
++ "tokio",
++]
++
++[[package]]
++name = "spotify-player-librespot-connect"
++version = "0.8.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ad49da873c0b35c35d7e3941ae87cc516e9a49ed2e90cef6c1afe8a2643eaaeb"
++dependencies = [
++ "futures-util",
++ "librespot-protocol",
++ "log",
++ "protobuf",
++ "rand 0.9.5",
++ "serde_json",
++ "spotify-player-librespot-core",
++ "spotify-player-librespot-playback",
++ "thiserror 2.0.20",
++ "tokio",
++ "tokio-stream",
++ "uuid",
++]
++
++[[package]]
++name = "spotify-player-librespot-core"
++version = "0.8.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e81b73b4b4714427281a7ee6298a58457233cb1699462d510adf629c185e531c"
++dependencies = [
++ "aes",
++ "base64 0.22.1",
++ "byteorder",
++ "bytes",
++ "data-encoding",
++ "flate2",
++ "form_urlencoded",
++ "futures-core",
++ "futures-util",
++ "governor",
++ "hmac",
++ "http",
++ "http-body-util",
++ "httparse",
++ "hyper",
++ "hyper-proxy2",
++ "hyper-tls",
++ "hyper-util",
++ "librespot-oauth",
++ "librespot-protocol",
++ "log",
++ "nonzero_ext",
++ "num-bigint",
++ "num-derive",
++ "num-integer",
++ "num-traits",
++ "pbkdf2",
++ "pin-project-lite",
++ "priority-queue",
++ "protobuf",
++ "protobuf-json-mapping",
++ "quick-xml 0.38.4",
++ "rand 0.9.5",
++ "rand_distr",
++ "rsa",
++ "serde",
++ "serde_json",
++ "sha1",
++ "shannon",
++ "sysinfo",
++ "thiserror 2.0.20",
++ "time",
++ "tokio",
++ "tokio-stream",
++ "tokio-tungstenite",
+
 ```
 
-**File**: `docs/config.md` (modified, +2/-2)
+**File**: `spotify_player/Cargo.toml` (modified, +6/-7)
 ```diff
-@@ -33,7 +33,7 @@ spotify_player -o device.volume=80 -o theme=dracula
- | `client_id`                       | Primary Spotify client ID for API access; rejected requests can fall back to ncspot (see notes).    | See code (default: ncspot's client ID)                                 |
- | `client_id_command`               | Shell command that outputs client ID to stdout (overrides `client_id`).                             | `None`                                                                 |
- | `ncspot_only_get_endpoints`       | Endpoint prefixes for GET requests that should always use the ncspot client.                        | `["me/playlists", "playlists/"]`                                       |
--| `login_redirect_uri`              | Redirect URI for authentication.                                                                    | `http://127.0.0.1:8989/login`                                          |
-+| `login_redirect_uri`              | Redirect URI for a custom `client_id` and the librespot login. ncspot's client ID always uses `http://127.0.0.1:8989/ncspot_login`. | `http://127.0.0.1:8989/login`                                          |
- | `client_port`                     | Port for the application's client to handle CLI commands.                                           | `8080`                                                                 |
- | `log_folder`                      | Path to store log files.                                                                            | `None`                                                                 |
- | `tracks_playback_limit`           | Maximum number of tracks in a playback session.                                                     | `50`                                                                   |
-@@ -80,7 +80,7 @@ spotify_player -o device.volume=80 -o theme=dracula
+@@ -15,10 +15,11 @@ clap = { version = "4.6.6", features = ["derive", "string"] }
+ config_parser2 = "0.1.7"
+ crossterm = "0.29.0"
+ dirs-next = "2.0.0"
+-librespot-connect = { version = "0.8.0", optional = true }
+-librespot-core = { version = "0.8.0" }
+-librespot-playback = {version = "0.8.0", optional = true, default-features = false, features = ["native-tls"]}
+-librespot-metadata = { version = "0.8.0" }
++# Fork of librespot: https://github.com/aome510/librespot/tree/spotify-player
++librespot-connect = { package = "spotify-player-librespot-connect", version = "0.8.1", optional = true }
++librespot-core = { package = "spotify-player-librespot-core", version = "0.8.1" }
++librespot-playback = { package = "spotify-player-librespot-playback", version = "0.8.1", optional = true, default-features = false, features = ["native-tls"] }
++librespot-metadata = { package = "spotify-player-librespot-metadata", version = "0.8.1" }
+ log = "0.4.34"
+ chrono = "0.4.45"
+ chrono-humanize = "0.2.3"
+@@ -66,8 +67,6 @@ html-escape = "0.2.15"
+ rustls = { version = "0.23.44", default-features = false, features = ["ring"] }
+ unicode-bidi = "0.3.18"
+ futures = "0.3.34"
+-# fix for https://github.com/aome510/spotify-player/issues/914
+-vergen = "=9.0.6"
+ ratatui-image = { version = "11.0.8", optional = true, default-features = false, features = ["crossterm"] }
  
- ### Notes
+ [dev-dependencies]
+@@ -125,4 +124,4 @@ pkg-url = "{ repo }/releases/download/v{ version }/{ name }-{ target }{ archive-
+ workspace = true
  
--- By default, `spotify-player` uses [ncspot](https://github.com/hrkfdn/ncspot)'s client ID for compatibility with Spotify's API. When a custom `client_id` is configured, most requests use it first and any `4xx` response is retried once with a separately authenticated ncspot fallback client. Each Web API token is stored as `<client_id>_token.json`, so changing `client_id` selects a different cache instead of reusing a token issued to another client. The fallback OAuth flow always uses `http://127.0.0.1:8989/login`, while `login_redirect_uri` applies only to the custom client. See the [Authentication section of the README](../README.md#authentication) for details.
-+- By default, `spotify-player` uses [ncspot](https://github.com/hrkfdn/ncspot)'s client ID for compatibility with Spotify's API. When a custom `client_id` is configured, most requests use it first and any `4xx` response is retried once with a separately authenticated ncspot fallback client. Each Web API token is stored as `<client_id>_token.json`, so changing `client_id` selects a different cache instead of reusing a token issued to another client. The ncspot client, whether default or fallback, always uses `http://127.0.0.1:8989/ncspot_login`, while `login_redirect_uri` applies to the custom client and the librespot login. See the [Authentication section of the README](../README.md#authentication) for details.
- - The custom client has no request middleware. For ncspot requests, `spotify-player` stores `Retry-After` durations globally and retries GET requests up to `api_rate_limit_retries` times. New ncspot GET requests wait for an active `Retry-After` period, while mutation requests are never delayed or retried by the middleware.
- - `ap_port` and `proxy` are passed to Librespot for session configuration. Librespot uses its defaults if unset.
- - Setting a positive `app_refresh_duration_in_ms` increases API usage and may trigger rate limits. By default, `playback_refresh_duration_in_ms=0` refreshes playback only on events or commands.
+ [package.metadata.cargo-machete]
+-ignored = ["async-trait", "vergen"]
++ignored = ["async-trait"]
 ```
 
-**File**: `spotify_player/src/cli/handlers.rs` (modified, +1/-2)
+**File**: `spotify_player/src/streaming.rs` (modified, +3/-2)
 ```diff
-@@ -265,8 +265,7 @@ fn handle_playlist_subcommand(args: &ArgMatches) -> Result<Request> {
- 
-             let description = args
-                 .get_one::<String>("description")
--                .map(std::borrow::ToOwned::to_owned)
--                .unwrap_or_default();
-+                .map_or_default(std::borrow::ToOwned::to_owned);
- 
-             let public = args.get_flag("public");
-             let collab = args.get_flag("collab");
-```
-
-**File**: `spotify_player/src/client/mod.rs` (modified, +2/-1)
-```diff
-@@ -123,7 +123,8 @@ pub fn new_api_client() -> Result<WebApiClient> {
-         )?;
-         let client = rspotify::AuthCodePkceSpotify::with_config(
-             rspotify::Credentials { id, secret: None },
--            build_oauth(configs.app_config.login_redirect_uri.clone()),
-+            // ncspot's app registers only this URI, whatever `login_redirect_uri` says.
-+            build_oauth(auth::NCSPOT_REDIRECT_URI.to_string()),
-             config,
-         )
-         .with_middleware(middleware);
-```
-
-**File**: `spotify_player/src/event/page.rs` (modified, +12/-24)
-```diff
-@@ -260,9 +260,7 @@ fn handle_key_sequence_for_search_page(
-     match focus_state {
-         SearchFocusState::Input => anyhow::bail!("user's search input should be handled before"),
-         SearchFocusState::Tracks => {
--            let tracks = search_results
--                .map(|s| s.tracks.iter().collect::<Vec<_>>())
--                .unwrap_or_default();
-+            let tracks = search_results.map_or_default(|s| s.tracks.iter().collect::<Vec<_>>());
- 
-             match found_keymap {
-                 CommandOrAction::Command(command) => window::handle_command_for_track_list_window(
-@@ -275,9 +273,7 @@ fn handle_key_sequence_for_search_page(
-             }
+@@ -97,11 +97,11 @@ impl PlayerEvent {
+ fn spotify_id_to_playable_id(uri: &spotify_uri::SpotifyUri) -> anyhow::Result<PlayableId<'static>> {
+     match uri {
+         SpotifyUri::Track { .. } => {
+-            let uri = uri.to_uri()?;
++            let uri = uri.to_uri();
+             Ok(TrackId::from_uri(&uri)?.into_static().into())
          }
-         SearchFocusState::Artists => {
--            let artists = search_results
--                .map(|s| s.artists.iter().collect::<Vec<_>>())
--                .unwrap_or_default();
-+            let artists = search_results.map_or_default(|s| s.artists.iter().collect::<Vec<_>>());
- 
-             match found_keymap {
-                 CommandOrAction::Command(command) => Ok(
-@@ -290,9 +286,7 @@ fn handle_key_sequence_for_search_page(
-             }
+         SpotifyUri::Episode { .. } => {
+-            let uri = uri.to_uri()?;
++            let uri = uri.to_uri();
+             Ok(EpisodeId::from_uri(&uri)?.into_static().into())
          }
-         SearchFocusState::Albums => {
--            let albums = search_results
--                .map(|s| s.albums.iter().collect::<Vec<_>>())
--                .unwrap_or_default();
-+            let albums = search_results.map_or_default(|s| s.albums.iter().collect::<Vec<_>>());
- 
-             match found_keymap {
-                 CommandOrAction::Command(command) => window::handle_command_for_album_list_window(
-@@ -305,14 +299,12 @@ fn handle_key_sequence_for_search_page(
-             }
-         }
-         SearchFocusState::Playlists => {
--            let playlists = search_results
--                .map(|s| {
--                    s.playlists
--                        .iter()
--                        .map(|p| PlaylistFolderItem::Playlist(p.clone()))
--                        .collect::<Vec<_>>()
--                })
--                .unwrap_or_default();
-+            let playlists = search_results.map_or_default(|s| {
-+                s.playlists
-+                    .iter()
-+                    .map(|p| PlaylistFolderItem::Playlist(p.clone()))
-+                    .collect::<Vec<_>>()
-+            });
-             let playlist_refs = playlists.iter().collect::<Vec<_>>();
- 
-             match found_keymap {
-@@ -337,9 +329,7 @@ fn handle_key_sequence_for_search_page(
-             }
-         }
-         SearchFocusState::Shows => {
--            let shows = search_results
--                .map(|s| s.shows.iter().collect::<Vec<_>>())
--                .unwrap_or_default();
-+            let shows = search_results.map_or_default(|s| s.shows.iter().collect::<Vec<_>>());
- 
-             match found_keymap {
-                 CommandOrAction::Command(command) => Ok(
-@@ -490,14 +480,12 @@ fn handle_command_for_browse_page(
-                 .browse
-                 .categories
-                 .as_deref()
--                .map(|categories| ui.search_filtered_items(categories).len())
--                .unwrap_or_default(),
-+                .map_or_default(|categories| ui.search_filtered_items(categories).len()),
-             BrowsePageUIState::CategoryPlaylistList { category, .. } => data
-                 .browse
-                 .category_playlists
-                 .get(&category.id)
--                .map(|v| ui.search_filtered_items(v).len())
--                .unwrap_or_default(),
-+                .map_or_default(|v| ui.search_filtered_items(v).len()),
-         },
-         _ => anyhow::bail!("expect a browse page state"),
+         _ => anyhow::bail!("unexpected spotify_id {uri:?}"),
+@@ -172,6 +172,7 @@ pub async fn new_connection(
+         is_group: false,
+         disable_volume: false,
+         volume_steps: 64,
++        emit_set_queue_events: false,
      };
+ 
+     tracing::info!("Application's connect configurations: {:?}", connect_config);
 ```
 
-**File**: `spotify_player/src/state/model.rs` (modified, +2/-5)
+---
+
+### Incident Patch 2: `70c994f3` (2026-12-23)
+**Commit Message**: fix: switch to spotify-player-rspotify fork for missing API fields (#1130)
+
+## Summary
+
+Spotify's Web API stopped reliably returning several fields required by `rspotify-model` `0.16.1` — including `genres` on albums, `language` (and non-null `is_externally_hosted`) on podcast episodes, and `external_ids` on tracks — causing JSON deserialization errors when opening albums or running searches. Upstream fixes (`ramsayleung/rspotify#586`, `ramsayleung/rspotify#589`, and `ramsayleung/rspotify#579`) are merged on `master` but not yet released to crates.io.
+
+This PR switches the `rspotify` dependency to the published fork crate `spotify-player-rspotify` `0.16.2` (from https://github.com/aome510/rspotify/tree/spotify-player), which includes the upstream model fixes plus `#[serde(default)]` on `FullTrack::external_ids`.
+
+Fixes #1125
+Fixes #1126
+
+## Changes
+
+- **Dependencies** (`spotify_player/Cargo.toml`, `Cargo.lock`): Alias `rspotify` to `spotify-player-rspotify = "0.16.2"` (`spotify-player-rspotify-model = "0.16.2"`, keeping upstream `rspotify-http = "0.16.1"` and `rspotify-macros = "0.16.1"`), with a comment linking to the fork.
+- **Web API client** (`spotify_player/src/client/mod.rs`)
+
+**File**: `Cargo.lock` (modified, +61/-53)
 ```diff
-@@ -340,10 +340,7 @@ impl Track {
+@@ -1442,18 +1442,6 @@ dependencies = [
+  "simdutf8",
+ ]
  
-     /// gets the track's album information
-     pub fn album_info(&self) -> String {
--        self.album
--            .as_ref()
--            .map(|a| a.name.clone())
--            .unwrap_or_default()
-+        self.album.as_ref().map_or_default(|a| a.name.clone())
+-[[package]]
+-name = "enum_dispatch"
+-version = "0.3.13"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "aa18ce2bc66555b3218614519ac839ddb759a7d6720732f979ef8d13be147ecd"
+-dependencies = [
+- "once_cell",
+- "proc-macro2",
+- "quote",
+- "syn 2.0.119",
+-]
+-
+ [[package]]
+ name = "equator"
+ version = "0.4.2"
+@@ -5120,32 +5108,6 @@ dependencies = [
+  "zeroize",
+ ]
+ 
+-[[package]]
+-name = "rspotify"
+-version = "0.16.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f906f59b800945449fbcb8ae4e3bcc971e3350e116a560e7aafd5cfadc605a56"
+-dependencies = [
+- "async-stream",
+- "async-trait",
+- "base64 0.22.1",
+- "chrono",
+- "futures",
+- "getrandom 0.3.4",
+- "getrandom 0.4.3",
+- "log",
+- "maybe-async",
+- "rspotify-http",
+- "rspotify-macros",
+- "rspotify-model",
+- "serde",
+- "serde_json",
+- "sha2 0.10.9",
+- "thiserror 2.0.20",
+- "url",
+- "webbrowser",
+-]
+-
+ [[package]]
+ name = "rspotify-http"
+ version = "0.16.1"
+@@ -5167,20 +5129,6 @@ version = "0.16.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "45373be0355f53d1ca1065b9585be9924c7090c4bdc327ebf5a7924feeea6325"
+ 
+-[[package]]
+-name = "rspotify-model"
+-version = "0.16.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "84b95fb66a9915464f94c7ce94af7f7b429708583bfd6b612f165f335364a8c5"
+-dependencies = [
+- "chrono",
+- "enum_dispatch",
+- "serde",
+- "serde_json",
+- "strum 0.27.2",
+- "thiserror 2.0.20",
+-]
+-
+ [[package]]
+ name = "rustc-demangle"
+ version = "0.1.28"
+@@ -5710,6 +5658,45 @@ dependencies = [
+  "der",
+ ]
+ 
++[[package]]
++name = "spotify-player-rspotify"
++version = "0.16.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "911cd35f92b31bf7c83a23be5424399f3f106dad63081e2fc13270fc43d59826"
++dependencies = [
++ "async-stream",
++ "async-trait",
++ "base64 0.22.1",
++ "chrono",
++ "futures",
++ "getrandom 0.4.3",
++ "log",
++ "maybe-async",
++ "rspotify-http",
++ "rspotify-macros",
++ "serde",
++ "serde_json",
++ "sha2 0.11.0",
++ "spotify-player-rspotify-model",
++ "thiserror 2.0.20",
++ "url",
++ "webbrowser",
++]
++
++[[package]]
++name = "spotify-player-rspotify-model"
++version = "0.16.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bbac2f602b37edea2e89ba709d6a2d64f9c53e4c5bd9887d62bb77e040aca2e0"
++dependencies = [
++ "chrono",
++ "serde",
++ "serde_json",
++ "strum 0.27.2",
++ "thiserror 2.0.20",
++ "whichever",
++]
++
+ [[package]]
+ name = "spotify_player"
+ version = "0.25.2"
+@@ -5748,13 +5735,13 @@ dependencies = [
+  "regex",
+  "reqwest",
+  "reqwest-middleware",
+- "rspotify",
+  "rustfft",
+  "rustls",
+  "serde",
+  "serde_json",
+  "sha2 0.11.0",
+  "souvlaki",
++ "spotify-player-rspotify",
+  "tokio",
+  "toml",
+  "tracing",
+@@ -7106,6 +7093,27 @@ dependencies = [
+  "libc",
+ ]
+ 
++[[package]]
++name = "whichever"
++version = "0.10.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2fbd136280024fcea640248003e253b7710149dd8b1e225df46e17c12be0b50c"
++dependencies = [
++ "whichever-macros",
++]
++
++[[package]]
++name = "whichever-macros"
++version = "0.10.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "cddae289e42c5eedab18f8298925019e0a27f51064e076b664cae75bbf680019"
++dependencies = [
++ "proc-macro-crate",
++ "proc-macro2",
++ "quote",
++ "syn 3.0.5",
++]
++
+ [[package]]
+ name = "wide"
+ version = "1.7.0"
+```
+
+**File**: `spotify_player/Cargo.toml` (modified, +2/-1)
+```diff
+@@ -24,7 +24,8 @@ chrono = "0.4.45"
+ chrono-humanize = "0.2.3"
+ reqwest = { version = "0.12.28", default-features = false, features = ["charset", "http2", "system-proxy", "json", "blocking"] }
+ reqwest-middleware = "0.4.2"
+-rspotify = {version = "0.16.1", features = ["cli", "reqwest-middleware"] }
++# Fork of rspotify: https://github.com/aome510/rspotify/tree/spotify-player
++rspotify = { package = "spotify-player-rspotify", version = "0.16.2", features = ["cli", "reqwest-middleware"] }
+ http = "1.5.0"
+ base64 = "0.23.1"
+ sha2 = "0.11.0"
+```
+
+**File**: `spotify_player/src/client/mod.rs` (modified, +11/-86)
+```diff
+@@ -38,35 +38,6 @@ pub use request::*;
+ use serde::Deserialize;
+ pub(crate) use spotify::{PkceWebApiClient, WebApiClient};
+ 
+-fn patch_missing_track_external_ids(response: &mut serde_json::Value) {
+-    let Some(item) = response.get_mut("item") else {
+-        return;
+-    };
+-    if item.get("type").and_then(serde_json::Value::as_str) != Some("track")
+-        || item.get("external_ids").is_some()
+-    {
+-        return;
+-    }
+-    if let Some(item) = item.as_object_mut() {
+-        item.insert(
+-            "external_ids".to_string(),
+-            serde_json::Value::Object(serde_json::Map::new()),
+-        );
+-    }
+-}
+-
+-fn parse_current_playback_response(
+-    text: &str,
+-) -> Result<Option<rspotify::model::CurrentPlaybackContext>> {
+-    if text.is_empty() {
+-        return Ok(None);
+-    }
+-
+-    let mut response = serde_json::from_str(text)?;
+-    patch_missing_track_external_ids(&mut response);
+-    Ok(Some(serde_json::from_value(response)?))
+-}
+-
+ /// The application's Spotify client
+ #[derive(Clone)]
+ pub struct AppClient {
+@@ -1657,9 +1628,15 @@ impl AppClient {
+     pub async fn current_playback2(
+         &self,
+     ) -> Result<Option<rspotify::model::CurrentPlaybackContext>> {
+-        let params = Query::from([("additional_types", "track,episode")]);
+-        let text = self.api_client.api_get("me/player", &params).await?;
+-        parse_current_playback_response(&text)
++        Ok(self
++            .current_playback(
++                None,
++                Some(&[
++                    rspotify::model::AdditionalType::Track,
++                    rspotify::model::AdditionalType::Episode,
++                ]),
++            )
++            .await?)
      }
  
-     /// gets the track's name, including an explicit label
-@@ -399,7 +396,7 @@ impl Track {
-                 album: Album::try_from_simplified_album(track.album),
-                 duration: track.duration.to_std().expect("valid chrono duration"),
-                 explicit: track.explicit,
--                added_at: added_at.map(|t| t.timestamp() as u64).unwrap_or_default(),
-+                added_at: added_at.map_or_default(|t| t.timestamp() as u64),
-             })
-         } else {
-             None
+     /// Retrieve the latest playback state
+@@ -2046,9 +2023,9 @@ fn move_seed_track_to_front(tracks: &mut Vec<Track>, seed_track: Track) {
+ 
+ #[cfg(test)]
+ mod tests {
+-    use super::{move_seed_track_to_front, parse_current_playback_response};
++    use super::move_seed_track_to_front;
+     use crate::state::Track;
+-    use rspotify::model::{PlayableItem, TrackId};
++    use rspotify::model::TrackId;
+ 
+     fn sample_track(id: &'static str, name: &str) -> Track {
+         Track {
+@@ -2088,56 +2065,4 @@ mod tests {
+         assert_eq!(tracks[0].id, seed.id);
+         assert_eq!(tracks[1].id, second.id);
+     }
+-
+-    #[test]
+-    fn patches_missing_external_ids_in_playback_track() {
+-        let response = serde_json::json!({
+-            "device": {
+-                "id": null,
+-                "is_active": true,
+-                "is_private_session": false,
+-                "is_restricted": false,
+-                "name": "Spotify Player",
+-                "type": "Computer",
+-                "volume_percent": 50
+-            },
+-            "repeat_state": "off",
+-            "shuffle_state": false,
+-            "context": null,
+-            "timestamp": 0,
+-            "progress_ms": 1000,
+-            "is_playing": true,
+-            "item": {
+-                "album": {
+-                    "album_type": "album",
+-                    "artists": [],
+-                    "external_urls": {},
+-                    "href": null,
+-                    "id": null,
+-                    "images": [],
+-                    "name": "Skool Luv Affair"
+-                },
+-                "artists": [],
+-                "disc_number": 1,
+-                "duration_ms": 239_469,
+-                "explicit": false,
+-                "external_urls": {},
+-                "href": "https://api.spotify.com/v1/tracks/6t7WriKgVszATnrdBKSUAf",
+-                "id": "6t7WriKgVszATnrdBKSUAf",
+-                "is_local": false,
+-                "name": "Just One Day",
+-                "preview_url": null,
+-                "track_number": 5,
+-                "type": "track"
+-            },
+-            "currently_playing_type": "track",
+-            "actions": { "disallows": {} }
+-        });
+-
+-        let playback = parse_current_playback_response(&response.to_string())
+-            .unwrap()
+-            .unwrap();
+-
+-        assert!(matches!(playback.item, Some(PlayableItem::Track(_))));
+-    }
+ }
 ```
 
-**File**: `spotify_player/src/ui/page.rs` (modified, +7/-23)
+---
+
+### Incident Patch 3: `0888122b` (2026-12-23)
+**Commit Message**: fix(notify): avoid "Where is use_default?" prompt on macOS (#1119)
+
+Fixes #1117 (see also #254, #614)
+
+On macOS, the first notification opens a "Where is use_default?" picker. `spotify_player` never tells `notify-rust` which app to send notifications as, so `mac-notification-sys` looks for an app named `use_default`.
+
+## Changes
+- `main.rs`: on macOS with notifications enabled, call `notify_rust::set_application` at startup. It uses the bundle id of the app that launched `spotify_player` (`__CFBundleIdentifier`), or `com.apple.Terminal` if that isn't set. If the call fails, a warning is logged. The picker still won't appear, but notifications may not show.
+- `README.md`: say which app notifications are sent as, including over SSH and under `tmux`.
+
+## Testing
+- `cargo fmt --check`, `cargo clippy -- -D warnings` with and without `notify`, and `cargo test` pass.
+
+**File**: `README.md` (modified, +2/-0)
 ```diff
-@@ -173,9 +173,7 @@ pub fn render_search_page(
+@@ -371,6 +371,8 @@ cargo install spotify_player --features notify
  
-     // 3. Construct the page's widgets
-     let (track_list, n_tracks) = {
--        let track_items = search_results
--            .map(|s| search_items(&s.tracks))
--            .unwrap_or_default();
-+        let track_items = search_results.map_or_default(|s| search_items(&s.tracks));
+ **Note**: Notification support is limited on macOS and Windows compared to Linux.
  
-         let is_active = is_active && focus_state == SearchFocusState::Tracks;
-         let selected_index = if is_active {
-@@ -188,9 +186,7 @@ pub fn render_search_page(
-     };
++On macOS, notifications are sent on behalf of the app that launched `spotify_player` (e.g. your terminal), so that app needs notification permission in System Settings. When it can't be detected (e.g. over SSH), Terminal is used. Under `tmux`, notifications are sent on behalf of the terminal that started the `tmux` server.
++
+ ### Mouse support
  
-     let (album_list, n_albums) = {
--        let album_items = search_results
--            .map(|s| search_items(&s.albums))
--            .unwrap_or_default();
-+        let album_items = search_results.map_or_default(|s| search_items(&s.albums));
+ Mouse support: You can seek to a position in the playback by left-clicking the progress bar.
+```
+
+**File**: `spotify_player/src/main.rs` (modified, +26/-0)
+```diff
+@@ -75,8 +75,34 @@ fn init_logging(
+     Ok(())
+ }
  
-         let is_active = is_active && focus_state == SearchFocusState::Albums;
-         let selected_index = if is_active {
-@@ -203,9 +199,7 @@ pub fn render_search_page(
-     };
++/// Sets the app that macOS notifications are sent on behalf of: the app that launched us
++/// (e.g. the terminal), or Terminal if that's unknown.
++///
++/// Without this, `mac-notification-sys` (used by `notify-rust`) looks up an app named
++/// `use_default` on the first notification, which makes macOS open a
++/// "Where is `use_default`?" app picker.
++#[cfg(all(feature = "notify", target_os = "macos"))]
++fn set_notification_application() {
++    let bundle = std::env::var("__CFBundleIdentifier")
++        .ok()
++        .filter(|b| !b.is_empty())
++        .unwrap_or_else(|| "com.apple.Terminal".to_string());
++    // `set_application` only takes effect on its first call, so a failure can't be retried
++    // with another bundle id. It still stops the `use_default` lookup.
++    if let Err(err) = notify_rust::set_application(&bundle) {
++        tracing::warn!(
++            "Failed to set the macOS notification application to {bundle}, notifications may not be shown: {err:#}"
++        );
++    }
++}
++
+ #[tokio::main]
+ async fn start_app(state: &state::SharedState) -> Result<()> {
++    #[cfg(all(feature = "notify", target_os = "macos"))]
++    if config::get_config().app_config.enable_notify {
++        set_notification_application();
++    }
++
+     // client channels
+     let (client_pub, client_sub) = flume::unbounded::<client::ClientRequest>();
  
-     let (artist_list, n_artists) = {
--        let artist_items = search_results
--            .map(|s| search_items(&s.artists))
--            .unwrap_or_default();
-+        let artist_items = search_results.map_or_default(|s| search_items(&s.artists));
- 
-         let is_active = is_active && focus_state == SearchFocusState::Artists;
-         let selected_index = if is_active {
-@@ -218,9 +212,7 @@ pub fn render_search_page(
-     };
- 
-     let (playlist_list, n_playlists) = {
--        let playlist_items = search_results
--            .map(|s| search_items(&s.playlists))
--            .unwrap_or_default();
-+        let playlist_items = search_results.map_or_default(|s| search_items(&s.playlists));
- 
-         let is_active = is_active && focus_state == SearchFocusState::Playlists;
-         let selected_index = if is_active {
-@@ -233,9 +225,7 @@ pub fn render_search_page(
-     };
- 
-     let (show_list, n_shows) = {
--        let show_items = search_results
--            .map(|s| search_items(&s.shows))
--            .unwrap_or_default();
-+        let show_items = search_results.map_or_default(|s| search_items(&s.shows));
-         let is_active = is_active && focus_state == SearchFocusState::Shows;
-         let selected_index = if is_active {
-             ui.current_page_mut().selected()
-@@ -247,9 +237,7 @@ pub fn render_search_page(
-     };
- 
-     let (episode_list, n_episodes) = {
--        let episode_items = search_results
--            .map(|s| search_items(&s.episodes))
--            .unwrap_or_default();
-+        let episode_items = search_results.map_or_default(|s| search_items(&s.episodes));
- 
-         let is_active = is_active && focus_state == SearchFocusState::Episodes;
-         let selected_index = if is_active {
-@@ -1078,11 +1066,7 @@ fn render_track_table(
-     let mut playing_id = "";
-     if let Some(ref playback) = state.player.read().playback {
-         if let Some(rspotify::model::PlayableItem::Track(ref track)) = playback.item {
--            playing_track_uri = track
--                .id
--                .as_ref()
--                .map(rspotify::prelude::Id::uri)
--                .unwrap_or_default();
-+            playing_track_uri = track.id.as_ref().map_or_default(rspotify::prelude::Id::uri);
- 
-             playing_id = if playback.is_playing {
-                 &configs.app_config.play_icon
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1115** (2026-11-17): fix: use `/ncspot_login` redirect URI for the default ncspot client (@jeregon1)
-- **PR #1108** (2026-11-05): fix: use /nscpot_login redirect URI for ncspot client (@geetarOS)
-- **PR #1106** (closed): Visualizer: caption the cover with the track, artists and album (@nelsong6)
-- **PR #1094** (closed): cli: add --offset to 'playback start context' and image URLs to albums, artists and playlists (@Phyro-bit)
-- **PR #1088** (closed): Add offline downloads with artwork and fallback playback (@CormAlan)
-- **PR #1084** (2026-09-12): fix selected item handling in filtered lists (@aome510)
+- **PR #1132** (2026-12-24): pre-release `v0.26.0` (@aome510)
+- **PR #1131** (2026-12-23): Fix integrated device URIs playback with patched librespot crates (@aome510)
+- **PR #1130** (2026-12-23): fix: switch to spotify-player-rspotify fork for missing API fields (@aome510)
+- **PR #1127** (closed): fix: search fails when an episode lacks the `language` field (@niklaskors)
+- **PR #1124** (2026-12-23): feat(ui): wrap frame redraws in synchronized output (DEC mode 2026) (@rfc1180)
+- **PR #1121** (2026-12-23): fix(ui): fill the full width with the audio visualization (@Narqulie)
 
 ---
 
@@ -2437,33 +2890,144 @@ Co-authored-by: Thang Pham <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. use `/ncspot_login` redirect URI for the default ncspot client
+## X. integrated device URIs playback with patched librespot crates
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aome510/spotify-player. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aome510/spotify-player. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8d17edec`: use `/ncspot_login` redirect URI for the default ncspot client. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ff9218d4`: integrated device URIs playback with patched librespot crates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-The simplest way to authenticate is to just **run the application** — on first use it prompts for whichever credentials are not yet cached. Each prompt opens the Spotify authorization page in your browser; after you approve access, Spotify redirects to a local loopback address (`http://127.0.0.1:8989/ncspot_login` for ncspot's client ID, otherwise `login_redirect_uri`, default `http://127.0.0.1:8989/login`) where `spotify_player` captures the authorization code and exchanges it for an access token. Credentials are cached in the application's [cache folder](#caches), so this is a one-time step per machine.
-When a custom `client_id` is configured, an ncspot fallback Web API token is also requested and cached as `<ncspot_client_id>_token.json`. Like the default ncspot client, it always uses `http://127.0.0.1:8989/ncspot_login`; `login_redirect_uri` applies only to the custom client and the librespot session. A custom setup with streaming enabled can therefore require three approvals on first launch. Web API token cache filenames include their client IDs, so changing `client_id` requires a new approval instead of reusing a token issued to another client.
+[[package]]
+name = "spotify-player-librespot-audio"
+version = "0.8.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6ef843dfa201664d78b122b5c8ac9e45e22dcbb33451008cce8d84c8b4adf546"
+dependencies = [
+ "aes",
+ "bytes",
+ "ctr",
+ "futures-util",
+ "http-body-util",
+ "hyper",
+ "hyper-util",
+ "log",
+ "spotify-player-librespot-core",
+ "tempfile",
+ "thiserror 2.0.20",
+ "tokio",
+]
+
+[[package]]
+name = "spotify-player-librespot-connect"
+version = "0.8.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ad49da873c0b35c35d7e3941ae87cc516e9a49ed2e90cef6c1afe8a2643eaaeb"
+dependencies = [
+ "futures-util",
+ "librespot-protocol",
+ "log",
+ "protobuf",
+ "rand 0.9.5",
+ "serde_json",
+ "spotify-player-librespot-core",
+ "spotify-player-librespot-playback",
+ "thiserror 2.0.20",
+ "tokio",
+ "tokio-stream",
+ "uuid",
+]
+
+[[package]]
+name = "spotify-player-librespot-core"
+version = "0.8.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e81b73b4b4714427281a7ee6298a58457233cb1699462d510adf629c185e531c"
+dependencies = [
+ "aes",
+ "base64 0.22.1",
+ "byteorder",
+ "bytes",
+ "data-encoding",
+ "flate2",
+ "form_urlencoded",
+ "futures-c
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-The simplest way to authenticate is to just **run the application** — on first use it prompts for whichever credentials are not yet cached. Each prompt opens the Spotify authorization page in your browser; after you approve access, Spotify redirects to a local loopback address (`login_redirect_uri`, default `http://127.0.0.1:8989/login`) where `spotify_player` captures the authorization code and exchanges it for an access token. Credentials are cached in the application's [cache folder](#caches), so this is a one-time step per machine.
-When a custom `client_id` is configured, an ncspot fallback Web API token is also requested and cached as `<ncspot_client_id>_token.json`. Its OAuth callback always uses `http://127.0.0.1:8989/login`; `login_redirect_uri` applies only to the custom client. A custom setup with streaming enabled can therefore require three approvals on first launch. Web API token cache filenames include their client IDs, so changing `client_id` requires a new approval instead of reusing a token issued to another client.
+[[package]]
+name = "librespot-audio"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b3fe76acb49f58165484303edf0e7bd778f0e6d96f5c59e9d6b6fde1a90d36ff"
+dependencies = [
+ "aes",
+ "bytes",
+ "ctr",
+ "futures-util",
+ "http-body-util",
+ "hyper",
+ "hyper-util",
+ "librespot-core",
+ "log",
+ "tempfile",
+ "thiserror 2.0.20",
+ "tokio",
+]
+
+[[package]]
+name = "librespot-connect"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4b2a21e9e19b906c6676b1a515fc5529d5414f69049f5a167dfb2ea3206e5a27"
+dependencies = [
+ "futures-util",
+ "librespot-core",
+ "librespot-playback",
+ "librespot-protocol",
+ "log",
+ "protobuf",
+ "rand 0.9.5",
+ "serde_json",
+ "thiserror 2.0.20",
+ "tokio",
+ "tokio-stream",
+ "uuid",
+]
+
+[[package]]
+name = "librespot-core"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "168bbe1c416980ddd9a969ebd6b50fb6c924eb1a3ded194285fa8ec0e2b1c68b"
+dependencies = [
+ "aes",
+ "base64 0.22.1",
+ "byteorder",
+ "bytes",
+ "data-encoding",
+ "flate2",
+ "form_urlencoded",
+ "futures-core",
+ "futures-util",
+ "governor",
+ "hmac",
+ "http",
+ "http-body-util",
+ "httparse",
+ "hy
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8d17edec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ff9218d4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

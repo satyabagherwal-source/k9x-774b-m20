@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T07:01:29.774Z",
-  "total_cycles_completed": 20197,
-  "total_learnings_persisted": 20197,
-  "total_rules_promoted": 17006,
+  "last_updated": "2026-12-24T07:15:06.283Z",
+  "total_cycles_completed": 20199,
+  "total_learnings_persisted": 20199,
+  "total_rules_promoted": 17007,
   "history": [
-    {
-      "timestamp": "2026-12-23T13:05:45.857Z",
-      "repository": "Nasiko-Labs/nasiko",
-      "learningId": "learn-github-nasiko-labs-nasiko",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T13:05:50.235Z",
-      "repository": "react-hook-form/react-hook-form",
-      "learningId": "learn-github-react-hook-form-react-hook-form",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T13:05:53.051Z",
       "repository": "envoyproxy/envoy",
@@ -1403,6 +1389,20 @@
       "repository": "MiniMaxAI/MiniMax-H3",
       "learningId": "learn-huggingface-minimaxai-minimax-h3",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T07:15:03.694Z",
+      "repository": "Qwen/Qwen3.8-Flash-Next",
+      "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T07:15:06.283Z",
+      "repository": "aome510/spotify-player",
+      "learningId": "learn-github-aome510-spotify-player",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

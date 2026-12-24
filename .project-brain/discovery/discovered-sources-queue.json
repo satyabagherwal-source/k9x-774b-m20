@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T06:42:47.411Z",
+  "updated_at": "2026-12-24T07:15:17.579Z",
   "stats": {
-    "total_discovered": 22371,
-    "approved_pending_harvest": 21284,
+    "total_discovered": 22378,
+    "approved_pending_harvest": 21291,
     "harvested_count": 0,
     "rejected_count": 1087,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21224,
+      "COMMUNITY_AND_EXPERT": 21230,
       "OFFICIAL_DOCUMENTATION": 682,
-      "STANDARDS_AND_SPECIFICATIONS": 257,
+      "STANDARDS_AND_SPECIFICATIONS": 258,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 169,
       "LEGAL_AND_REGULATORY": 6,
@@ -484585,6 +484585,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
         "fileName": "nucleoidai-nucleoid-learnings.md"
+      }
+    },
+    "SRC-5C1DD1A7FCE6": {
+      "id": "SRC-5C1DD1A7FCE6",
+      "url": "https://github.com/user-attachments/assets/3b3a82e3-5b14-40ef-8959-4645ae04f17f",
+      "title": "https://github.com/user-attachments/assets/3b3a82e3-5b14-40ef-8959-4645ae04f17f",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T07:15:15.647Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aome510-spotify-player-learnings.md",
+        "fileName": "aome510-spotify-player-learnings.md"
+      }
+    },
+    "SRC-8B431714DF90": {
+      "id": "SRC-8B431714DF90",
+      "url": "https://github.com/geetarOS/spotify-player/tree/fix-ncspot-redirect-uri",
+      "title": "https://github.com/geetarOS/spotify-player/tree/fix-ncspot-redirect-uri",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T07:15:15.909Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aome510-spotify-player-learnings.md",
+        "fileName": "aome510-spotify-player-learnings.md"
+      }
+    },
+    "SRC-9120813AEFF9": {
+      "id": "SRC-9120813AEFF9",
+      "url": "https://github.com/aome510/librespot/tree/spotify-player",
+      "title": "https://github.com/aome510/librespot/tree/spotify-player",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T07:15:16.579Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aome510-spotify-player-learnings.md",
+        "fileName": "aome510-spotify-player-learnings.md"
+      }
+    },
+    "SRC-DFB063C759D9": {
+      "id": "SRC-DFB063C759D9",
+      "url": "https://github.com/aome510/spotify-player/issues/914",
+      "title": "https://github.com/aome510/spotify-player/issues/914",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T07:15:16.820Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aome510-spotify-player-learnings.md",
+        "fileName": "aome510-spotify-player-learnings.md"
+      }
+    },
+    "SRC-2BD37C6A7235": {
+      "id": "SRC-2BD37C6A7235",
+      "url": "https://github.com/aome510/rspotify/tree/spotify-player",
+      "title": "https://github.com/aome510/rspotify/tree/spotify-player",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T07:15:17.113Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aome510-spotify-player-learnings.md",
+        "fileName": "aome510-spotify-player-learnings.md"
+      }
+    },
+    "SRC-EA109B0ABFF1": {
+      "id": "SRC-EA109B0ABFF1",
+      "url": "https://api.spotify.com/v1/tracks/6t7WriKgVszATnrdBKSUAf",
+      "title": "https://api.spotify.com/v1/tracks/6t7WriKgVszATnrdBKSUAf",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T07:15:17.341Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aome510-spotify-player-learnings.md",
+        "fileName": "aome510-spotify-player-learnings.md"
+      }
+    },
+    "SRC-3DCC2AE45ECE": {
+      "id": "SRC-3DCC2AE45ECE",
+      "url": "https://www.rfc-editor.org/rfc/rfc1180",
+      "title": "IETF RFC 1180",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T07:15:17.579Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aome510-spotify-player-learnings.md",
+        "fileName": "aome510-spotify-player-learnings.md"
       }
     }
   }

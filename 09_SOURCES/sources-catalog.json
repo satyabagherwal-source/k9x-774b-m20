@@ -875,8 +875,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
     "sourceVersion": "hf-qwen-qwen3.8-flash-next",
     "license": "Open-Source",
-    "contentHash": "bfdc5fb6c657b103cad94d64b0be8ce764cc5b8abddd53ae59f60bd37807a500",
-    "lastHarvestedAt": "2026-12-19T09:37:52.890Z",
+    "contentHash": "ef9ff8abaaba9284e6b16b19672f0446b5580785614c42798d60744f667f0718",
+    "lastHarvestedAt": "2026-12-24T07:15:03.686Z",
     "learningId": "learn-huggingface-qwen-qwen3-8-flash-next"
   },
   "hf-deepseek-ai-deepseek-v4-pro": {
@@ -4843,10 +4843,10 @@
     "repository": "aome510/spotify-player",
     "platform": "github",
     "sourceUrl": "https://github.com/aome510/spotify-player",
-    "sourceVersion": "8d17edec",
+    "sourceVersion": "2cf53b5f",
     "license": "MIT",
-    "contentHash": "6bd64b79da60a67e3711f30703812c0777a4de53741ebf4108340dc537b5516d",
-    "lastHarvestedAt": "2026-11-18T20:37:37.916Z",
+    "contentHash": "d2387de521ae14345c551b7508dd423b3405b58f109ea998acb1f4232773e4e2",
+    "lastHarvestedAt": "2026-12-24T07:15:06.277Z",
     "learningId": "learn-github-aome510-spotify-player"
   },
   "react-native-device-info-react-native-device-info": {

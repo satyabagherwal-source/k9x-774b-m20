@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T07:01:45.613Z",
+  "last_updated": "2026-12-24T07:15:23.603Z",
   "total_records": 4721,
   "domains": {
     "A": {
@@ -14856,8 +14856,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3.8-Flash-Next Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8-flash-next-research-knowledge-intelligence-qwen-qwen3-8-flash-ne.md",
       "repository": "Qwen/Qwen3.8-Flash-Next",
-      "content_hash": "2cc6080a0fedd05411297c392daa4d0ef8c988ad17834d2ad5a50e46e5b28258",
-      "created_at": "2026-12-19T09:37:53.337Z"
+      "content_hash": "b5867097646e9ac9277740a04e24d81ea9e85cb94c3ac2b0ee3ac01139e69922",
+      "created_at": "2026-12-24T07:15:04.176Z"
     },
     "domain_intelligence-architecture-intelligence-software-mansion-react-native-reanimated-core-invarian": {
       "record_id": "domain_intelligence-architecture-intelligence-software-mansion-react-native-reanimated-core-invarian",
@@ -14925,8 +14925,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3.8-flash-next-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8-flash-next-learnings-research-knowledge-intelligence-hf-qwen-qwe.md",
       "repository": "hf-qwen-qwen3.8-flash-next-learnings",
-      "content_hash": "f0175190cdebf25f94b1f604ec42a366077e931390acd723955d59c1e4b2f9aa",
-      "created_at": "2026-12-19T09:37:59.103Z"
+      "content_hash": "a09797d65a450221cdd26e99da3059b6d001d701f9e7bd14ba481b47573dc440",
+      "created_at": "2026-12-24T07:15:20.022Z"
     },
     "domain_intelligence-architecture-intelligence-software-mansion-react-native-reanimated-learnings-cor": {
       "record_id": "domain_intelligence-architecture-intelligence-software-mansion-react-native-reanimated-learnings-cor",
@@ -20371,8 +20371,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "1f4bf2de237c382a64e8e5dd3be04da2031bfa34223ea7272d937aa7228a5cec",
-      "created_at": "2026-12-23T14:43:42.760Z"
+      "content_hash": "b75d52c1d8cde031559df804d4947ddb8cc9cc4ad2f418a60c7a44080effa9f6",
+      "created_at": "2026-12-24T07:15:23.603Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -34657,8 +34657,8 @@
       "title": "Architecture Intelligence: aome510/spotify-player Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aome510-spotify-player-architecture-intelligence-aome510-spotify-player-core-inv.md",
       "repository": "aome510/spotify-player",
-      "content_hash": "ff515ac8d836f6814c777d15c8e4f21b88b98b3a12e6845029662ed876e7a73c",
-      "created_at": "2026-11-18T20:37:38.365Z"
+      "content_hash": "4d951e95d7ea1a89076521ebe7366bf112a34e59efcb372141309d35b7a737ae",
+      "created_at": "2026-12-24T07:15:07.246Z"
     },
     "domain_intelligence-architecture-intelligence-aome510-spotify-player-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aome510-spotify-player-learnings-core-invariants",
@@ -34666,8 +34666,8 @@
       "title": "Architecture Intelligence: aome510-spotify-player-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aome510-spotify-player-learnings-architecture-intelligence-aome510-spotify-playe.md",
       "repository": "aome510-spotify-player-learnings",
-      "content_hash": "0bfbcf338196e054f6b9437220535effda6f916dbd0530bec42f600b22b292e3",
-      "created_at": "2026-11-18T20:37:59.380Z"
+      "content_hash": "d5e0ad7d5d63bc7d12a6a8c5a8ac6c612821e17e3b45ca595f853c7cb400e45a",
+      "created_at": "2026-12-24T07:15:18.599Z"
     },
     "domain_intelligence-quality-verification-intelligence-clastix-kamaji-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-clastix-kamaji-core-invariants",

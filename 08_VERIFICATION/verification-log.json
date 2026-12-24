@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-DMYU",
-    "timestamp": "2026-12-22T09:35:46.566Z",
-    "repository": "baidu/Unlimited-OCR-2",
-    "learningId": "learn-huggingface-baidu-unlimited-ocr-2",
-    "contentHash": "cdecae1b3c88c447fac9a7bd4c1c091b997abd5ef7d27dcc34e0fde24165135a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-DPIN",
-    "timestamp": "2026-12-22T09:35:49.871Z",
-    "repository": "restatedev/restate",
-    "learningId": "learn-github-restatedev-restate",
-    "contentHash": "e01b1d176e0c04050eb68503caf7a0b45565931f0e169836a4da516eee50e088",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-DUR3",
     "timestamp": "2026-12-22T09:35:56.655Z",
     "repository": "projectcontour/contour",
@@ -7492,6 +7462,36 @@
     "contentHash": "1da874a731c34a4f9de8789c69d50060b2aa75514dc2b71eebe65740a5c64233",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-8DPH",
+    "timestamp": "2026-12-24T07:15:03.653Z",
+    "repository": "Qwen/Qwen3.8-Flash-Next",
+    "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
+    "contentHash": "ef9ff8abaaba9284e6b16b19672f0446b5580785614c42798d60744f667f0718",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-8FQ7",
+    "timestamp": "2026-12-24T07:15:06.271Z",
+    "repository": "aome510/spotify-player",
+    "learningId": "learn-github-aome510-spotify-player",
+    "contentHash": "d2387de521ae14345c551b7508dd423b3405b58f109ea998acb1f4232773e4e2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
